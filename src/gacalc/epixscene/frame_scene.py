@@ -52,6 +52,8 @@ _LABEL_OFFSET: Point = Point(x=6, y=4)
 _NO_OFFSET: Point = Point(x=0, y=0)
 ORIGIN2: Point = Point(x=0, y=0)
 ORIGIN3: Point = Point(x=0, y=0, z=0)
+_E1: Point = Point(x=1, y=0, z=0)
+_E2: Point = Point(x=0, y=1, z=0)
 # One camera for every 3D figure in the notebook, so a reader can follow the remainder
 # from step to step. From here the x and y axes project well apart (about 60 degrees),
 # so the plane of v_1, v_2 reads as a plane rather than a sliver.
@@ -83,6 +85,7 @@ __all__ = [
     "angle_mark",
     "arrow",
     "box_edges",
+    "coordinate_grid",
     "dashed_arrow",
     "hidden_axes",
     "line",
@@ -273,6 +276,22 @@ def plane_grid(a: Point, b: Point, extent: int = 2) -> None:
         epix.pen(color=PLANE_GRID, width=1.0 if step == 0 else 0.5)
         epix.line(tail=step * a - extent * b, head=step * a + extent * b)
         epix.line(tail=step * b - extent * a, head=step * b + extent * a)
+
+
+def coordinate_grid(
+    a: Point = _E1, b: Point = _E2, low: int = -1, high: int = 3
+) -> None:
+    """The graph paper of a coordinate plane, lines only: the plane of the basis vectors
+    ``a`` and ``b`` (the floor, ``e_1`` and ``e_2``, by default), a line at every whole
+    step from ``low`` to ``high`` along each. Drawn first, under the figure's own
+    vectors, it shows where the floor is and lets a coordinate be counted off; it has
+    no fill, so it hides nothing and does not compete with a shaded plane."""
+    epix.line_style(style="-")
+    step: int
+    for step in range(low, high + 1):
+        epix.pen(color=PLANE_GRID, width=0.9 if step == 0 else 0.4)
+        epix.line(tail=step * a + low * b, head=step * a + high * b)
+        epix.line(tail=step * b + low * a, head=step * b + high * a)
 
 
 def hidden_axes() -> None:

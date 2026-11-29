@@ -53,6 +53,7 @@ from gacalc.epixscene.frame_scene import (
     Point,
     arrow,
     box_edges,
+    coordinate_grid,
     dashed_arrow,
     note,
     patch,
@@ -123,6 +124,7 @@ UPPER_RIGHT: Point = Point(x=6.0, y=3.6)
 EQUATION_AT: Point = Point(x=0, y=0, z=3.4)
 fig: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig:
+    coordinate_grid()
     patch(corners=[ORIGIN3, P_V1, P_V1 + P_V2, P_V2], color=PLANE_FILL)
     arrow(
         head=P_V1,
@@ -196,6 +198,7 @@ show_difference(base_area * height, volume)
 # %%
 fig_volume: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_volume:
+    coordinate_grid()
     patch(corners=[ORIGIN3, P_V1, P_V1 + P_V2, P_V2], color=PLANE_FILL)
     box_edges(a=P_V1, b=P_V2, c=P_V3, color=BLUE, width=0.8)
     dashed_arrow(tail=P_V3 + (-1) * P_W3, head=P_V3, color=GREEN)
@@ -233,6 +236,7 @@ sympy.Matrix(f.to_matrix(G, n=3, backend=MatrixBackend.SYMPY))[:3, :3]
 # %%
 fig_forward: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_forward:
+    coordinate_grid()
     box_edges(
         a=Point(x=1, y=0, z=0),
         b=Point(x=0, y=1, z=0),
@@ -320,6 +324,7 @@ w_2.dot(v_3).scalar_part()
 # %%
 fig_step_0: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_step_0:
+    coordinate_grid()
     patch(corners=[ORIGIN3, P_V1, P_V1 + P_V2, P_V2], color=PLANE_FILL)
     arrow(head=P_V1, color=BLUE, text=r"$\vec{\mathbf{v}}_1$", offset=Point(x=4, y=-8))
     arrow(head=P_V2, color=BLUE, text=r"$\vec{\mathbf{v}}_2$", offset=Point(x=4, y=4))
@@ -366,6 +371,7 @@ at_values(x_3, values)
 w_3_dot_y: Real = w_3.dot(y).scalar_part()
 fig_step_1: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_step_1:
+    coordinate_grid()
     patch(corners=[ORIGIN3, P_V1, P_V1 + P_V2, P_V2], color=PLANE_FILL)
     arrow(
         head=P_V3,
@@ -423,6 +429,7 @@ at_values(r_1, values)
 P_R1: Point = point(coordinates=list(at_values(r_1, values)))
 fig_step_2: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_step_2:
+    coordinate_grid()
     patch(corners=[ORIGIN3, P_V1, P_V1 + P_V2, P_V2], color=PLANE_FILL)
     arrow(
         head=P_V3,
@@ -490,6 +497,7 @@ P_R2: Point = point(coordinates=list(at_values(r_2, values)))
 w_2_dot_r_1: Real = w_2.dot(r_1).scalar_part()
 fig_step_3: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_step_3:
+    coordinate_grid()
     patch(corners=[ORIGIN3, P_V1, P_V1 + P_V2, P_V2], color=PLANE_FILL)
     arrow(
         head=P_V2,
@@ -585,6 +593,7 @@ P_X1_V1: Point = point(coordinates=list(at_values(Scalar(x_1) * v_1, values)))
 P_X2_V2: Point = point(coordinates=list(at_values(Scalar(x_2) * v_2, values)))
 fig_result: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_result:
+    coordinate_grid()
     arrow(head=P_Y, color=RED, text=r"$\vec{\mathbf{y}} = f(\vec{\mathbf{x}})$")
     arrow(
         head=P_X1_V1,
@@ -677,6 +686,7 @@ reciprocal_3.dot(v_3).scalar_part()
 # %%
 fig_reciprocal: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_reciprocal:
+    coordinate_grid()
     patch(corners=[ORIGIN3, P_V1, P_V1 + P_V2, P_V2], color=PLANE_FILL)
     arrow(head=P_V1, color=BLUE, text=r"$\vec{\mathbf{v}}_1$", offset=Point(x=4, y=-8))
     arrow(head=P_V2, color=BLUE, text=r"$\vec{\mathbf{v}}_2$", offset=Point(x=4, y=4))

@@ -48,6 +48,7 @@ from gacalc.epixscene.frame_scene import (
     PendingFigure,
     Point,
     arrow,
+    coordinate_grid,
     patch,
     point,
     right_angle,
@@ -265,6 +266,7 @@ fig_space: PendingFigure
 with scene_3d(
     lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT, scale_in=1.4, basis=False
 ) as fig_space:
+    coordinate_grid()
     patch(corners=[Point(x=0, y=0, z=0), P_Q, P_Q + P_W, P_W])
     arrow(
         head=P_Q,

@@ -59,7 +59,7 @@ from gacalc.epixscene.bootstrap_live import (
     right_angle,
     scene_around,
 )
-from gacalc.epixscene.frame_scene import scene_3d
+from gacalc.epixscene.frame_scene import coordinate_grid, scene_3d
 from gacalc.frame import Frame, InverseMethod, reciprocal_frame
 from gacalc.functions import InvertibleFunction
 from gacalc.g2 import Scalar, e_1, e_2
@@ -538,6 +538,7 @@ fig_space: PendingFigure
 with scene_3d(
     lower_left=Point(x=-1.0, y=-1.6), upper_right=Point(x=5.4, y=3.6)
 ) as fig_space:
+    coordinate_grid()
     # The reciprocal vectors are short, so each label goes where its arrow leaves room.
     upper_labels: list[tuple[Point, LabelPos]] = [
         (Point(x=4, y=-8), LabelPos.br),

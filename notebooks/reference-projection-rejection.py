@@ -51,6 +51,7 @@ from gacalc.epixscene.frame_scene import (
     PendingFigure,
     Point,
     arrow,
+    coordinate_grid,
     hidden_axes,
     note,
     plane_grid,
@@ -257,6 +258,7 @@ P_ONTO_VECTOR: Point = point(
 )
 fig_space_vector: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space_vector:
+    coordinate_grid()
     arrow(head=P_ONTO_VECTOR, color=GREEN, width=2.4)
     arrow(
         head=P_P,

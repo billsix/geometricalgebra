@@ -12,6 +12,9 @@ Releases before 0.0.14 predate this changelog and are not retro-documented here 
 ## [Unreleased]
 
 ### Added
+- **`gacalc.epixscene.frame_scene.coordinate_grid(a, b, low=-1, high=3)`**: the graph paper of a
+  coordinate plane (the floor by default), lines only, for a 3D figure. `scene3d.plane3` now rules its
+  patch with a line at every whole step unless `faint=True`.
 - **`gacalc.epixscene.frame_scene.angle_mark(first, second, text, turn=False, ...)`**: the angle
   between two vectors as a labelled sector, 2D or 3D; `turn=True` ends the arc in an arrowhead at the
   second vector. Re-exported by `bootstrap_live`.

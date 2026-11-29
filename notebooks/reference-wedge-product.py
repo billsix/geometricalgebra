@@ -52,6 +52,7 @@ from gacalc.epixscene.frame_scene import (
     angle_mark,
     arrow,
     box_edges,
+    coordinate_grid,
     note,
     patch,
     point,
@@ -282,6 +283,7 @@ P_Q: Point = point(coordinates=list(at_values(q, values_space)))
 P_W: Point = point(coordinates=list(at_values(w, values_space)))
 fig_space: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
+    coordinate_grid()
     patch(corners=[Point(x=0, y=0, z=0), P_P, P_P + P_Q, P_Q])
     angle_mark(first=P_P, second=P_Q, text=r"$\theta$", turn=True)
     box_edges(a=P_P, b=P_Q, c=P_W, color=GRAY_EDGE)

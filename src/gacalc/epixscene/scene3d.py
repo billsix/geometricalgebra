@@ -10,6 +10,7 @@ these replace.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Generator
 from contextlib import contextmanager
 
@@ -60,6 +61,8 @@ _AXIS_Z: Point = Point(x=0.0, y=0.0, z=1.5)
 _PATCH_LOW: float = -0.3
 _PATCH_HIGH: float = 1.6
 _PLANE_FILL: epix.Color = epix.rgb(r=0.80, g=0.86, b=0.95)
+# the grid lines drawn on a plane patch: the patch's blue, darker
+_PLANE_GRID: epix.Color = epix.rgb(r=0.55, g=0.64, b=0.80)
 _BLACK: epix.Color = epix.black()  # hoisted out of a default arg (ruff B008)
 _VEC3_LABEL_OFFSET: Point = Point(x=5, y=4)
 
@@ -142,9 +145,11 @@ def axes3() -> None:
 
 
 def plane3(plane: str, faint: bool = False) -> None:
-    """A light-filled square patch of the named plane (``e_12``/``e_23``/``e_31``).
+    """A light-filled square patch of the named plane (``e_12``/``e_23``/``e_31``),
+    ruled with a line at every whole step.
 
-    ``faint=True`` draws it lighter, for the overview showing all three at once."""
+    ``faint=True`` draws it lighter and unruled, for the overview showing all three at
+    once."""
     lo: float = _PATCH_LOW
     hi: float = _PATCH_HIGH
     if plane == "e_12":  # the xy-plane, z = 0
@@ -176,6 +181,20 @@ def plane3(plane: str, faint: bool = False) -> None:
     epix.fill(color=fill)
     epix.Path(data=corners, closed=True, filled=True).draw()
     epix.nofill()
+    if not faint:
+        # the plane's graph paper: a line at every whole step, heavier at the origin
+        step: int
+        for step in range(math.ceil(lo), math.floor(hi) + 1):
+            part: float = (step - lo) / (hi - lo)
+            epix.pen(color=_PLANE_GRID, width=0.9 if step == 0 else 0.4)
+            epix.line(
+                tail=corners[0] + part * (corners[1] - corners[0]),
+                head=corners[3] + part * (corners[2] - corners[3]),
+            )
+            epix.line(
+                tail=corners[0] + part * (corners[3] - corners[0]),
+                head=corners[1] + part * (corners[2] - corners[1]),
+            )
 
 
 def project_onto(plane: str) -> Point:

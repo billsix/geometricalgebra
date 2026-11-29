@@ -258,6 +258,13 @@ Rules for every figure, prebuilt or drawn live in a notebook.
   sign of the wedge. Drop the label, with a comment, where another label already sits there. The sweep that
   applied this: `tasks/archive/2026/11/29/figures-show-angle-on-dot-and-turn-direction-on-wedge.md`.
 
+- **Show the coordinate plane in a space figure** (William Emerison Six <billsix@gmail.com>, 2026-11-29). A
+  3D figure whose own drawing does not already rule a plane calls `frame_scene.coordinate_grid()` first: the
+  graph paper of the `e_1`, `e_2` plane, lines only, so it hides nothing. A figure that rules its own tilted
+  plane (`plane_grid`) gets no floor grid: two grids at once are hard to read. The prebuilt coordinate-plane
+  patches (`scene3d.plane3`) are ruled the same way. The sweep that applied this:
+  `tasks/archive/2026/11/29/figures-show-the-coordinate-plane-grid-in-space.md`.
+
 ## Executable notebooks: the Sphinx-in-venv requirement (hard-won, 2026-08-03)
 
 The book's notebooks `import gacalc`, and myst_nb runs them in a Jupyter kernel. For

@@ -55,6 +55,7 @@ from gacalc.epixscene.frame_scene import (
     Point,
     angle_mark,
     arrow,
+    coordinate_grid,
     patch,
     point,
     right_angle,
@@ -205,6 +206,7 @@ P_R: Point = point(coordinates=list(at_values(r, values)))
 P_D: Point = point(coordinates=list(at_values(d, values)))
 fig_dual: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_dual:
+    coordinate_grid()
     patch(corners=[Point(x=0, y=0, z=0), P_A, P_A + P_B, P_B])
     angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
     arrow(head=P_A, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)

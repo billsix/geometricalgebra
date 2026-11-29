@@ -48,6 +48,7 @@ from gacalc.epixscene.frame_scene import (
     PendingFigure,
     Point,
     arrow,
+    coordinate_grid,
     dashed_arrow,
     note,
     point,
@@ -105,6 +106,7 @@ P_A: Point = point(coordinates=list(at_values(a, values)))
 P_B: Point = point(coordinates=list(at_values(b, values)))
 fig_given: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_given:
+    coordinate_grid()
     arrow(head=P_A, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, text=r"$\vec{\mathbf{b}}$")
 fig_given
@@ -191,6 +193,7 @@ P_A_ALIGNED: Point = point(coordinates=list(at_values(a_aligned, values)))
 P_B_ALIGNED: Point = point(coordinates=list(at_values(b_aligned, values)))
 fig_aligned: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_aligned:
+    coordinate_grid()
     dashed_arrow(tail=ORIGIN3, head=P_A, text=r"$\vec{\mathbf{a}}$")
     dashed_arrow(tail=ORIGIN3, head=P_B, text=r"$\vec{\mathbf{b}}$")
     arrow(head=P_A_ALIGNED, text=r"$\vec{\mathbf{a}}'$")
@@ -241,6 +244,7 @@ at_values(across_part, values)
 P_X: Point = point(coordinates=list(at_values(x_part, values)))
 fig_keep_x: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_keep_x:
+    coordinate_grid()
     arrow(head=P_A_ALIGNED, text=r"$\vec{\mathbf{a}}'$")
     arrow(
         head=P_X,
@@ -300,6 +304,7 @@ at_values(rejection, values)
 P_PROJECTION: Point = point(coordinates=list(at_values(projection, values)))
 fig_back: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_back:
+    coordinate_grid()
     arrow(head=P_A, text=r"$\vec{\mathbf{a}}$")
     arrow(
         head=P_PROJECTION,
