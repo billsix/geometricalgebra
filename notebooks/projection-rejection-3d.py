@@ -53,9 +53,11 @@ from gacalc.epixscene.frame_scene import (
     PendingFigure,
     Point,
     arrow,
+    hidden_axes,
     note,
-    patch,
+    plane_grid,
     point,
+    right_angle,
     scene_3d,
 )
 from gacalc.g3 import Bivector, Scalar, Vector, Versor, e_1, e_2, e_3, e_12, e_13, e_23
@@ -171,23 +173,25 @@ sympy.simplify(sympy.sympify(rejection_plane.dot(q).scalar_part()))
 
 # %%
 values: list[tuple[sympy.Symbol, Real]] = [
-    (a_1, 1),
+    (a_1, 1.25),
     (a_2, 1),
-    (a_3, 2),
-    (p_1, 2),
-    (p_2, 0),
+    (a_3, 1.5),
+    (p_1, 1),
+    (p_2, 0.5),
     (p_3, 0),
     (q_1, 0),
-    (q_2, 2),
-    (q_3, 1),
+    (q_2, 1),
+    (q_3, 0.5),
 ]
-LOWER_LEFT: Point = Point(x=-3.0, y=-2.4)
-UPPER_RIGHT: Point = Point(x=4.6, y=3.6)
+LOWER_LEFT: Point = Point(x=-3.2, y=-2.2)
+UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 
 
 # %% [markdown]
-# Drawn at the plot values: the plane shaded, the projection in green lying in it, and
-# the rejection in blue standing out of it.
+# Drawn at the plot values. The plane is ruled with its own graph paper, a line at every
+# whole step of $\vec{\mathbf{p}}$ and of $\vec{\mathbf{q}}$; the projection, in green,
+# lies in it, and the rejection, in blue, stands straight out of it. The dashed lines
+# are the axes seen through the plane.
 
 # %%
 P_A: Point = point(coordinates=list(at_values(a, values)))
@@ -196,7 +200,20 @@ P_Q: Point = point(coordinates=list(at_values(q, values)))
 P_PROJECTION: Point = point(coordinates=list(at_values(projection_plane, values)))
 fig_plane: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_plane:
-    patch(corners=[-1 * P_P - P_Q, P_P - P_Q, P_P + P_Q, P_Q - P_P])
+    plane_grid(a=P_P, b=P_Q)
+    hidden_axes()
+    arrow(
+        head=P_P,
+        text=r"$\vec{\mathbf{p}}$",
+        offset=Point(x=4, y=-6),
+        align=LabelPos.b,
+    )
+    arrow(
+        head=P_Q,
+        text=r"$\vec{\mathbf{q}}$",
+        offset=Point(x=-6, y=4),
+        align=LabelPos.l,
+    )
     arrow(
         head=P_PROJECTION,
         color=GREEN,
@@ -211,6 +228,9 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_plane:
         color=BLUE,
         offset=Point(x=8, y=0),
         align=LabelPos.r,
+    )
+    right_angle(
+        corner=P_PROJECTION, toward_a=-1 * P_PROJECTION, toward_b=P_A - P_PROJECTION
     )
     arrow(head=P_A, text=r"$\vec{\mathbf{a}}$")
 fig_plane

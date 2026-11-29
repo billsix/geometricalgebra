@@ -51,8 +51,9 @@ from gacalc.epixscene.frame_scene import (
     PendingFigure,
     Point,
     arrow,
+    hidden_axes,
     note,
-    patch,
+    plane_grid,
     point,
     right_angle,
     scene_3d,
@@ -140,7 +141,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 # Drawn at those values: the projection in green along $\vec{\mathbf{a}}$, the
 # rejection in blue across it.
 
-# %%
+# %% tags=["remove-input"]
 P_A: Point = point(coordinates=list(at_values(a, values_plane)))
 P_B: Point = point(coordinates=list(at_values(b, values_plane)))
 P_PROJECTION: Point = point(coordinates=list(at_values(projection, values_plane)))
@@ -231,15 +232,15 @@ q_2: sympy.Symbol
 q_3: sympy.Symbol
 q_1, q_2, q_3 = sympy.symbols("q_1 q_2 q_3", real=True)
 values_space: list[tuple[sympy.Symbol, Real]] = [
-    (p_1, 2),
-    (p_2, 1),
+    (p_1, 1),
+    (p_2, 0.5),
     (p_3, 0),
     (q_1, 0),
-    (q_2, 2),
-    (q_3, 1),
-    (v_1, 1),
+    (q_2, 1),
+    (q_3, 0.5),
+    (v_1, 1.25),
     (v_2, 1),
-    (v_3, 2),
+    (v_3, 1.5),
 ]
 LOWER_LEFT: Point = Point(x=-3.0, y=-2.4)
 UPPER_RIGHT: Point = Point(x=4.6, y=3.6)
@@ -248,7 +249,7 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.6)
 # Drawn at those values: the projection in green along $\vec{\mathbf{p}}$, the
 # rejection in blue across it.
 
-# %%
+# %% tags=["remove-input"]
 P_P: Point = point(coordinates=list(at_values(p, values_space)))
 P_V: Point = point(coordinates=list(at_values(v, values_space)))
 P_ONTO_VECTOR: Point = point(
@@ -256,9 +257,14 @@ P_ONTO_VECTOR: Point = point(
 )
 fig_space_vector: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space_vector:
-    arrow(head=P_P, text=r"$\vec{\mathbf{p}}$", align=LabelPos.b)
-    arrow(head=P_V, text=r"$\vec{\mathbf{v}}$")
     arrow(head=P_ONTO_VECTOR, color=GREEN, width=2.4)
+    arrow(
+        head=P_P,
+        text=r"$\vec{\mathbf{p}}$",
+        offset=Point(x=0, y=8),
+        align=LabelPos.t,
+    )
+    arrow(head=P_V, text=r"$\vec{\mathbf{v}}$")
     note(
         at=P_ONTO_VECTOR,
         text=r"$\operatorname{proj}_{\vec{\mathbf{p}}}(\vec{\mathbf{v}})$",
@@ -335,18 +341,27 @@ projection_onto_plane: g3.Vector = v.projected_onto(B).simplified()
 show_difference(projection_onto_plane, v - rejection_from_plane)
 
 # %% [markdown]
-# Drawn at the values above: the plane shaded, the projection in green lying in it, and
-# the rejection in blue standing out of it.
+# Drawn at the values above. The plane is ruled with its own graph paper, a line at
+# every whole step of $\vec{\mathbf{p}}$ and of $\vec{\mathbf{q}}$, so the projection,
+# in green, can be read off as so many $\vec{\mathbf{p}}$ plus so many
+# $\vec{\mathbf{q}}$. The rejection, in blue, stands straight out of the plane. The
+# dashed lines are the axes seen through the plane.
 
-# %%
+# %% tags=["remove-input"]
 P_Q: Point = point(coordinates=list(at_values(q, values_space)))
 P_ONTO_PLANE: Point = point(
     coordinates=list(at_values(projection_onto_plane, values_space))
 )
 fig_space_plane: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space_plane:
-    patch(corners=[-1 * P_P - P_Q, P_P - P_Q, P_P + P_Q, P_Q - P_P])
-    arrow(head=P_P, text=r"$\vec{\mathbf{p}}$", align=LabelPos.b)
+    plane_grid(a=P_P, b=P_Q)
+    hidden_axes()
+    arrow(
+        head=P_P,
+        text=r"$\vec{\mathbf{p}}$",
+        offset=Point(x=4, y=-6),
+        align=LabelPos.b,
+    )
     arrow(
         head=P_Q,
         text=r"$\vec{\mathbf{q}}$",
@@ -357,7 +372,7 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space_plane
         head=P_ONTO_PLANE,
         color=GREEN,
         text=r"$\operatorname{proj}_{B}(\vec{\mathbf{v}})$",
-        offset=Point(x=6, y=-6),
+        offset=Point(x=8, y=-6),
         align=LabelPos.br,
     )
     arrow(head=P_V, tail=P_ONTO_PLANE, color=BLUE)
@@ -367,6 +382,9 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space_plane
         color=BLUE,
         offset=Point(x=8, y=0),
         align=LabelPos.r,
+    )
+    right_angle(
+        corner=P_ONTO_PLANE, toward_a=-1 * P_ONTO_PLANE, toward_b=P_V - P_ONTO_PLANE
     )
     arrow(head=P_V, text=r"$\vec{\mathbf{v}}$")
 fig_space_plane

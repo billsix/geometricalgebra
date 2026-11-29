@@ -39,6 +39,8 @@ from gacalc.epixscene.scene3d import PendingFigure, basis_vectors3
 
 RED: epix.Color = epix.rgb(r=0.75, g=0.0, b=0.0)
 PLANE_FILL: epix.Color = epix.rgb(r=0.80, g=0.86, b=0.95)
+# the grid lines drawn on a plane patch: the patch's blue, darker
+PLANE_GRID: epix.Color = epix.rgb(r=0.55, g=0.64, b=0.80)
 # the unit square/cube a map starts from; an explicit RGB, because a tint of black
 # fills dark in the eepic output
 GRAY_FILL: epix.Color = epix.rgb(r=0.88, g=0.88, b=0.88)
@@ -54,6 +56,12 @@ ORIGIN3: Point = Point(x=0, y=0, z=0)
 # so the plane of v_1, v_2 reads as a plane rather than a sliver.
 CAMERA: Point = Point(x=5.0, y=-10.0, z=7.0)
 SCALE_3D_IN: float = 0.75  # inches per projected unit in a 3D figure
+# the heads of the three light axis arrows of a 3D figure
+_AXIS_HEADS_3D: tuple[Point, Point, Point] = (
+    Point(x=4.8, y=0, z=0),
+    Point(x=0, y=3.8, z=0),
+    Point(x=0, y=0, z=3.0),
+)
 
 __all__ = [
     "BLUE",
@@ -65,6 +73,7 @@ __all__ = [
     "ORIGIN2",
     "ORIGIN3",
     "PLANE_FILL",
+    "PLANE_GRID",
     "PURPLE",
     "PURPLE_FILL",
     "RED",
@@ -73,9 +82,11 @@ __all__ = [
     "arrow",
     "box_edges",
     "dashed_arrow",
+    "hidden_axes",
     "line",
     "note",
     "patch",
+    "plane_grid",
     "point",
     "right_angle",
     "scene_2d",
@@ -161,11 +172,7 @@ def scene_3d(
         epix.camera.at(CAMERA)
         epix.pen(color=epix.black(intensity=0.5), width=0.8)
         axis: Point
-        for axis in (
-            Point(x=4.8, y=0, z=0),
-            Point(x=0, y=3.8, z=0),
-            Point(x=0, y=0, z=3.0),
-        ):
+        for axis in _AXIS_HEADS_3D:
             epix.arrow(tail=ORIGIN3, head=axis, scale=0.6)
         yield fig
         # after the figure's own drawing, so a filled patch cannot hide them
@@ -243,6 +250,40 @@ def patch(corners: Sequence[Point], color: epix.Color = PLANE_FILL) -> None:
     epix.fill(color=color)
     epix.Path(data=list(corners), closed=True, filled=True).draw()
     epix.nofill()
+
+
+def plane_grid(a: Point, b: Point, extent: int = 2) -> None:
+    """The plane of ``a`` and ``b`` as a filled parallelogram reaching ``extent`` steps
+    of each vector either side of the origin, ruled with the plane's own graph paper:
+    a line at every whole step of ``a`` and of ``b``, the two through the origin
+    heavier. A point of the plane is then read off as so many ``a`` plus so many
+    ``b``."""
+    patch(
+        corners=[
+            -extent * a - extent * b,
+            extent * a - extent * b,
+            extent * a + extent * b,
+            extent * b - extent * a,
+        ]
+    )
+    step: int
+    for step in range(-extent, extent + 1):
+        epix.pen(color=PLANE_GRID, width=1.0 if step == 0 else 0.5)
+        epix.line(tail=step * a - extent * b, head=step * a + extent * b)
+        epix.line(tail=step * b - extent * a, head=step * b + extent * a)
+
+
+def hidden_axes() -> None:
+    """The three axes of :func:`scene_3d` again, dashed. Drawn after a filled patch, it
+    shows the stretch of each axis the patch covers, as if seen through it; over the
+    stretch that was never covered, the dashes fall on the solid line and change
+    nothing."""
+    epix.dashed()
+    epix.pen(color=epix.black(intensity=0.5), width=0.6)
+    axis: Point
+    for axis in _AXIS_HEADS_3D:
+        epix.line(tail=ORIGIN3, head=axis)
+    epix.line_style(style="-")  # back to solid for whatever draws next
 
 
 def right_angle(
