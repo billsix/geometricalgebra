@@ -51,6 +51,7 @@ from gacalc.epixscene.frame_scene import (
     PendingFigure,
     Point,
     arrow,
+    coordinate_grid,
     hidden_axes,
     note,
     plane_grid,
@@ -58,7 +59,7 @@ from gacalc.epixscene.frame_scene import (
     right_angle,
     scene_3d,
 )
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import at_values, show_difference, values_for
 
 # %% [markdown]
 # ## The plane
@@ -185,19 +186,8 @@ fig_plane
 # The vector to project onto, $\vec{\mathbf{p}}$:
 
 # %%
-p_1: sympy.Symbol
-p_2: sympy.Symbol
-p_3: sympy.Symbol
-w_1: sympy.Symbol
-w_2: sympy.Symbol
-w_3: sympy.Symbol
-p_1, p_2, p_3, w_1, w_2, w_3 = sympy.symbols("p_1 p_2 p_3 w_1 w_2 w_3", real=True)
-p: g3.Vector = (
-    g3.Scalar(p_1) * g3.e_1 + g3.Scalar(p_2) * g3.e_2 + g3.Scalar(p_3) * g3.e_3
-)
-w: g3.Vector = (
-    g3.Scalar(w_1) * g3.e_1 + g3.Scalar(w_2) * g3.e_2 + g3.Scalar(w_3) * g3.e_3
-)
+p: g3.Vector = g3.G.symbolic_vector(prefix="p")
+w: g3.Vector = g3.G.symbolic_vector(prefix="w")
 p
 
 # %% [markdown]
@@ -227,20 +217,9 @@ rejection_from_vector
 # $\vec{\mathbf{q}}$ is a second vector, used in the next section.
 
 # %%
-q_1: sympy.Symbol
-q_2: sympy.Symbol
-q_3: sympy.Symbol
-q_1, q_2, q_3 = sympy.symbols("q_1 q_2 q_3", real=True)
 values_space: list[tuple[sympy.Symbol, Real]] = [
-    (p_1, 1),
-    (p_2, 0.5),
-    (p_3, 0),
-    (q_1, 0),
-    (q_2, 1),
-    (q_3, 0.5),
-    (w_1, 1.25),
-    (w_2, 1),
-    (w_3, 1.5),
+    *values_for(p, [1, 0.5, 0]),
+    *values_for(w, [1.25, 1, 1.5]),
 ]
 LOWER_LEFT: Point = Point(x=-3.0, y=-2.4)
 UPPER_RIGHT: Point = Point(x=4.6, y=3.6)
@@ -257,6 +236,7 @@ P_ONTO_VECTOR: Point = point(
 )
 fig_space_vector: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space_vector:
+    coordinate_grid()
     arrow(head=P_ONTO_VECTOR, color=GREEN, width=2.4)
     arrow(
         head=P_P,
@@ -313,9 +293,7 @@ w.rejected_away_from(g3.e_12)
 # $B = \vec{\mathbf{p}} \wedge \vec{\mathbf{q}}$:
 
 # %%
-q: g3.Vector = (
-    g3.Scalar(q_1) * g3.e_1 + g3.Scalar(q_2) * g3.e_2 + g3.Scalar(q_3) * g3.e_3
-)
+q: g3.Vector = g3.G.symbolic_vector(prefix="q")
 B: g3.Bivector = (p ^ q).simplified()
 B
 
@@ -341,16 +319,25 @@ projection_onto_plane: g3.Vector = w.projected_onto(B).simplified()
 show_difference(projection_onto_plane, w - rejection_from_plane)
 
 # %% [markdown]
-# Drawn at the values above. The plane is ruled with its own graph paper, a line at
+# The values of $\vec{\mathbf{q}}$ used to draw the figure, added to the ones above:
+
+# %%
+values_with_q: list[tuple[sympy.Symbol, Real]] = [
+    *values_space,
+    *values_for(q, [0, 1, 0.5]),
+]
+
+# %% [markdown]
+# Drawn at those values. The plane is ruled with its own graph paper, a line at
 # every whole step of $\vec{\mathbf{p}}$ and of $\vec{\mathbf{q}}$, so the projection,
 # in green, can be read off as so many $\vec{\mathbf{p}}$ plus so many
 # $\vec{\mathbf{q}}$. The rejection, in blue, stands straight out of the plane. The
 # dashed lines are the axes seen through the plane.
 
 # %% tags=["remove-input"]
-P_Q: Point = point(coordinates=list(at_values(q, values_space)))
+P_Q: Point = point(coordinates=list(at_values(q, values_with_q)))
 P_ONTO_PLANE: Point = point(
-    coordinates=list(at_values(projection_onto_plane, values_space))
+    coordinates=list(at_values(projection_onto_plane, values_with_q))
 )
 fig_space_plane: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space_plane:

@@ -51,8 +51,10 @@ from gacalc.epixscene.frame_scene import (
     PendingFigure,
     Point,
     arrow,
+    coordinate_grid,
     dashed_arrow,
     point,
+    right_angle,
     scene_3d,
 )
 from gacalc.functions import InvertibleFunction, inverse
@@ -107,6 +109,7 @@ P_A: Point = point(coordinates=list(at_values(a, values)))
 P_B: Point = point(coordinates=list(at_values(b, values)))
 fig_given: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_given:
+    coordinate_grid()
     arrow(head=P_A, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, text=r"$\vec{\mathbf{b}}$")
 fig_given
@@ -198,6 +201,7 @@ P_A_ALIGNED: Point = point(coordinates=list(at_values(a_aligned, values)))
 P_B_ALIGNED: Point = point(coordinates=list(at_values(b_aligned, values)))
 fig_aligned: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_aligned:
+    coordinate_grid()
     dashed_arrow(tail=ORIGIN3, head=P_A, text=r"$\vec{\mathbf{a}}$")
     dashed_arrow(tail=ORIGIN3, head=P_B, text=r"$\vec{\mathbf{b}}$")
     arrow(
@@ -265,6 +269,7 @@ P_B_REDUCED: Point = point(coordinates=list(at_values(b_reduced, values)))
 P_CROSS_REDUCED: Point = point(coordinates=list(at_values(cross_reduced, values)))
 fig_reduced: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_reduced:
+    coordinate_grid()
     arrow(
         head=P_A_ALIGNED,
         text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
@@ -278,6 +283,8 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_reduced:
         text=r"$|\vec{\mathbf{a}}| * b''_2 * \vec{\mathbf{e}}_3$",
         align=LabelPos.l,
     )
+    right_angle(corner=ORIGIN3, toward_a=P_A_ALIGNED, toward_b=P_CROSS_REDUCED)
+    right_angle(corner=ORIGIN3, toward_a=P_B_REDUCED, toward_b=P_CROSS_REDUCED)
 fig_reduced
 
 # %% [markdown]
@@ -307,6 +314,7 @@ at_values(by_standard_position, values)
 P_CROSS: Point = point(coordinates=list(at_values(by_standard_position, values)))
 fig_back: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_back:
+    coordinate_grid()
     arrow(head=P_A, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, text=r"$\vec{\mathbf{b}}$")
     arrow(
@@ -315,6 +323,8 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_back:
         text=r"$\vec{\mathbf{a}} \times \vec{\mathbf{b}}$",
         align=LabelPos.l,
     )
+    right_angle(corner=ORIGIN3, toward_a=P_A, toward_b=P_CROSS)
+    right_angle(corner=ORIGIN3, toward_a=P_B, toward_b=P_CROSS)
 fig_back
 
 # %% [markdown]

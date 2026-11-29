@@ -55,7 +55,7 @@ from gacalc.epixscene.frame_scene import (
     point,
 )
 from gacalc.functions import InvertibleFunction
-from gacalc.nbdisplay import at_values
+from gacalc.nbdisplay import at_values, values_for
 from gacalc.transforms import inverse, scale_non_uniform, translate, uniform_scale
 
 # %% [markdown]
@@ -64,13 +64,8 @@ from gacalc.transforms import inverse, scale_non_uniform, translate, uniform_sca
 # The vector to move, $\vec{\mathbf{v}}$:
 
 # %%
-v_1: sympy.Symbol
-v_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-v_1, v_2, b_1, b_2 = sympy.symbols("v_1 v_2 b_1 b_2", real=True)
-v: g2.Vector = g2.Scalar(v_1) * g2.e_1 + g2.Scalar(v_2) * g2.e_2
-b: g2.Vector = g2.Scalar(b_1) * g2.e_1 + g2.Scalar(b_2) * g2.e_2
+v: g2.Vector = g2.G.symbolic_vector(prefix="v")
+b: g2.Vector = g2.G.symbolic_vector(prefix="b")
 v
 
 # %% [markdown]
@@ -127,11 +122,9 @@ inverse(scale_then_shift)(v)
 
 # %%
 values_plane: list[tuple[sympy.Symbol, Real]] = [
-    (v_1, 1),
-    (v_2, 0.5),
+    *values_for(v, [1, 0.5]),
     (m, 2),
-    (b_1, -0.5),
-    (b_2, 1.5),
+    *values_for(b, [-0.5, 1.5]),
 ]
 
 # %% [markdown]
@@ -169,19 +162,8 @@ fig_plane
 # $\vec{\mathbf{w}}$:
 
 # %%
-w_1: sympy.Symbol
-w_2: sympy.Symbol
-w_3: sympy.Symbol
-c_1: sympy.Symbol
-c_2: sympy.Symbol
-c_3: sympy.Symbol
-w_1, w_2, w_3, c_1, c_2, c_3 = sympy.symbols("w_1 w_2 w_3 c_1 c_2 c_3", real=True)
-w: g3.Vector = (
-    g3.Scalar(w_1) * g3.e_1 + g3.Scalar(w_2) * g3.e_2 + g3.Scalar(w_3) * g3.e_3
-)
-c: g3.Vector = (
-    g3.Scalar(c_1) * g3.e_1 + g3.Scalar(c_2) * g3.e_2 + g3.Scalar(c_3) * g3.e_3
-)
+w: g3.Vector = g3.G.symbolic_vector(prefix="w")
+c: g3.Vector = g3.G.symbolic_vector(prefix="c")
 w
 
 # %% [markdown]

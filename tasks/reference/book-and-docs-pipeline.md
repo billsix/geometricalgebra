@@ -245,8 +245,25 @@ Rules for every figure, prebuilt or drawn live in a notebook.
   meet at 90 degrees and the reader is meant to know it (a rejection against its projection, a normal against
   its plane, a cross product against its factors, the vectors of an orthogonal frame), draw the right-angle
   square: `gacalc.epixscene.frame_scene.right_angle(corner=, toward_a=, toward_b=)`, which works in the plane
-  and in space. A figure that leaves one out says why in a comment. The sweep over the existing figures is
-  `tasks/figures-mark-every-right-angle.md`.
+  and in space. A figure that leaves one out says why in a comment. The basis vectors carry their own square
+  at the origin (`scene2d.basis_vectors`, `scene3d.basis_vectors3`); a figure that draws its own basis vectors
+  marks them itself. Graph-paper grid lines are not marked cell by cell. The sweep that applied this:
+  `tasks/archive/2026/11/29/figures-mark-every-right-angle.md`.
+
+- **Show the angle of a dot product, and the turn of a wedge** (William Emerison Six <billsix@gmail.com>,
+  2026-11-29). A figure that illustrates the dot product of two vectors draws the angle between them:
+  `frame_scene.angle_mark(first=, second=, text=r"$\theta$")`, a purple sector, in the plane or in space. A
+  figure that illustrates their wedge, or their geometric product, passes `turn=True`: the arc then ends in an
+  arrowhead at the second vector, the sense of the turn from the first factor to the second, which is the
+  sign of the wedge. Drop the label, with a comment, where another label already sits there. The sweep that
+  applied this: `tasks/archive/2026/11/29/figures-show-angle-on-dot-and-turn-direction-on-wedge.md`.
+
+- **Show the coordinate plane in a space figure** (William Emerison Six <billsix@gmail.com>, 2026-11-29). A
+  3D figure whose own drawing does not already rule a plane calls `frame_scene.coordinate_grid()` first: the
+  graph paper of the `e_1`, `e_2` plane, lines only, so it hides nothing. A figure that rules its own tilted
+  plane (`plane_grid`) gets no floor grid: two grids at once are hard to read. The prebuilt coordinate-plane
+  patches (`scene3d.plane3`) are ruled the same way. The sweep that applied this:
+  `tasks/archive/2026/11/29/figures-show-the-coordinate-plane-grid-in-space.md`.
 
 ## Executable notebooks: the Sphinx-in-venv requirement (hard-won, 2026-08-03)
 

@@ -53,7 +53,6 @@
 # them are listed at the end.
 
 # %%
-import math
 
 import sympy
 
@@ -65,15 +64,16 @@ from gacalc.epixscene.frame_scene import (
     LabelPos,
     PendingFigure,
     Point,
+    angle_mark,
     arrow,
     box_edges,
+    coordinate_grid,
     note,
     patch,
     point,
     scene_3d,
 )
-from gacalc.epixscene.scene2d import wedge
-from gacalc.nbdisplay import at_values
+from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
 # ## The plane
@@ -81,13 +81,8 @@ from gacalc.nbdisplay import at_values
 # The first vector, $\vec{\mathbf{a}}$:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: g2.Vector = g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2
-b: g2.Vector = g2.Scalar(b_1) * g2.e_1 + g2.Scalar(b_2) * g2.e_2
+a: g2.Vector = g2.G.symbolic_vector(prefix="a")
+b: g2.Vector = g2.G.symbolic_vector(prefix="b")
 a
 
 # %% [markdown]
@@ -153,10 +148,8 @@ a.signed_area(b)
 
 # %%
 values_plane: list[tuple[sympy.Symbol, Real]] = [
-    (a_1, 2),
-    (a_2, 0.5),
-    (b_1, 0.5),
-    (b_2, 1.5),
+    *values_for(a, [2, 0.5]),
+    *values_for(b, [0.5, 1.5]),
 ]
 
 # %% [markdown]
@@ -173,12 +166,7 @@ P_B: Point = point(coordinates=list(at_values(b, values_plane)))
 fig_plane: PendingFigure
 with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_plane:
     patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
-    wedge(
-        start=math.atan2(P_A.x2(), P_A.x1()),
-        finish=math.atan2(P_B.x2(), P_B.x1()),
-        text=r"$\theta$",
-        radius=0.6,
-    )
+    angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
     arrow(
         head=P_B,
@@ -196,19 +184,8 @@ fig_plane
 # The first vector, $\vec{\mathbf{p}}$:
 
 # %%
-p_1: sympy.Symbol
-p_2: sympy.Symbol
-p_3: sympy.Symbol
-q_1: sympy.Symbol
-q_2: sympy.Symbol
-q_3: sympy.Symbol
-p_1, p_2, p_3, q_1, q_2, q_3 = sympy.symbols("p_1 p_2 p_3 q_1 q_2 q_3", real=True)
-p: g3.Vector = (
-    g3.Scalar(p_1) * g3.e_1 + g3.Scalar(p_2) * g3.e_2 + g3.Scalar(p_3) * g3.e_3
-)
-q: g3.Vector = (
-    g3.Scalar(q_1) * g3.e_1 + g3.Scalar(q_2) * g3.e_2 + g3.Scalar(q_3) * g3.e_3
-)
+p: g3.Vector = g3.G.symbolic_vector(prefix="p")
+q: g3.Vector = g3.G.symbolic_vector(prefix="q")
 p
 
 # %% [markdown]
@@ -263,13 +240,7 @@ p.area(q)
 # Three vectors span a box. With a third vector, $\vec{\mathbf{w}}$:
 
 # %%
-w_1: sympy.Symbol
-w_2: sympy.Symbol
-w_3: sympy.Symbol
-w_1, w_2, w_3 = sympy.symbols("w_1 w_2 w_3", real=True)
-w: g3.Vector = (
-    g3.Scalar(w_1) * g3.e_1 + g3.Scalar(w_2) * g3.e_2 + g3.Scalar(w_3) * g3.e_3
-)
+w: g3.Vector = g3.G.symbolic_vector(prefix="w")
 w
 
 # %% [markdown]
@@ -298,15 +269,9 @@ p.signed_volume(q, w)
 
 # %%
 values_space: list[tuple[sympy.Symbol, Real]] = [
-    (p_1, 2),
-    (p_2, 0.5),
-    (p_3, 0),
-    (q_1, 0),
-    (q_2, 2),
-    (q_3, 0.5),
-    (w_1, 0.25),
-    (w_2, -0.75),
-    (w_3, 1.5),
+    *values_for(p, [2, 0.5, 0]),
+    *values_for(q, [0, 2, 0.5]),
+    *values_for(w, [0.25, -0.75, 1.5]),
 ]
 LOWER_LEFT: Point = Point(x=-2.6, y=-1.6)
 UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
@@ -324,7 +289,9 @@ P_Q: Point = point(coordinates=list(at_values(q, values_space)))
 P_W: Point = point(coordinates=list(at_values(w, values_space)))
 fig_space: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
+    coordinate_grid()
     patch(corners=[Point(x=0, y=0, z=0), P_P, P_P + P_Q, P_Q])
+    angle_mark(first=P_P, second=P_Q, text=r"$\theta$", turn=True)
     box_edges(a=P_P, b=P_Q, c=P_W, color=GRAY_EDGE)
     arrow(
         head=P_P,

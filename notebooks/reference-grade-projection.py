@@ -40,7 +40,6 @@
 # end.
 
 # %%
-import sympy
 
 from gacalc import g2, g3
 from gacalc.base import MultiVectorBase
@@ -90,13 +89,8 @@ A.r_vector_part(2)
 # The product of two vectors:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: g2.Vector = g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2
-b: g2.Vector = g2.Scalar(b_1) * g2.e_1 + g2.Scalar(b_2) * g2.e_2
+a: g2.Vector = g2.G.symbolic_vector(prefix="a")
+b: g2.Vector = g2.G.symbolic_vector(prefix="b")
 R: g2.Versor = a * b
 R
 
@@ -148,19 +142,8 @@ A_space.r_vector_part(3)
 # As in the plane, the product of two vectors has a grade-0 part and a grade-2 part:
 
 # %%
-p_1: sympy.Symbol
-p_2: sympy.Symbol
-p_3: sympy.Symbol
-q_1: sympy.Symbol
-q_2: sympy.Symbol
-q_3: sympy.Symbol
-p_1, p_2, p_3, q_1, q_2, q_3 = sympy.symbols("p_1 p_2 p_3 q_1 q_2 q_3", real=True)
-p: g3.Vector = (
-    g3.Scalar(p_1) * g3.e_1 + g3.Scalar(p_2) * g3.e_2 + g3.Scalar(p_3) * g3.e_3
-)
-q: g3.Vector = (
-    g3.Scalar(q_1) * g3.e_1 + g3.Scalar(q_2) * g3.e_2 + g3.Scalar(q_3) * g3.e_3
-)
+p: g3.Vector = g3.G.symbolic_vector(prefix="p")
+q: g3.Vector = g3.G.symbolic_vector(prefix="q")
 R_space: g3.Versor = p * q
 R_space.r_vector_part(0)
 
@@ -178,13 +161,7 @@ R_space.r_vector_part(2)
 # volume of the box they span:
 
 # %%
-w_1: sympy.Symbol
-w_2: sympy.Symbol
-w_3: sympy.Symbol
-w_1, w_2, w_3 = sympy.symbols("w_1 w_2 w_3", real=True)
-w: g3.Vector = (
-    g3.Scalar(w_1) * g3.e_1 + g3.Scalar(w_2) * g3.e_2 + g3.Scalar(w_3) * g3.e_3
-)
+w: g3.Vector = g3.G.symbolic_vector(prefix="w")
 grade_3_part: MultiVectorBase = (p * q * w).r_vector_part(3)
 grade_3_part.simplified()
 

@@ -46,6 +46,8 @@ from _rotation_scene import (
     wedge,
 )
 
+from gacalc.epixscene.frame_scene import right_angle
+
 # %%
 x_prime: Point = polar(radius=1, angle=BETA)
 y_prime: Point = polar(radius=1, angle=BETA + math.pi / 2)
@@ -93,6 +95,7 @@ with unit_circle_scene(
         text=r"$r * (\cos(\theta) * \vec{\mathbf{x'}} + \sin(\theta) * \vec{\mathbf{y'}})$",
     )
     epix.label_angle(t=0)
+    right_angle(corner=foot, toward_a=-1 * foot, toward_b=rotated - foot, size=0.08)
 
 # %%
 fig

@@ -76,6 +76,8 @@ BACKGROUND: str = "#f2f2f2"
 # The basis vectors are drawn in this dark gray, lighter than the black vectors a
 # figure is about, so they read as the frame, not as a subject; their labels match.
 BASIS: epix.Color = epix.black(intensity=0.6)
+# the side of the right-angle square drawn between the basis vectors
+_BASIS_SQUARE: float = 0.14
 # The axis lines, lighter still: they only orient the reader, and carry no label.
 AXIS_LINE: epix.Color = epix.black(intensity=0.4)
 
@@ -86,12 +88,21 @@ def basis_vectors() -> None:
 
     Every 2D figure shows them: a direction is a basis vector, and a coordinate is a
     number of steps along one, so the axes are labelled by these arrows, not by
-    ``x`` and ``y``."""
+    ``x`` and ``y``. A small square at the origin marks the right angle between
+    them."""
     epix.line_style(style="-")  # solid, whatever the figure left set
     epix.nofill()
     epix.pen(color=BASIS, width=1.4)
     epix.arrow(tail=ORIGIN, head=Point(x=1, y=0), scale=0.6)
     epix.arrow(tail=ORIGIN, head=Point(x=0, y=1), scale=0.6)
+    # the right-angle square between them
+    epix.pen(color=BASIS, width=0.8)
+    epix.line(
+        tail=Point(x=_BASIS_SQUARE, y=0), head=Point(x=_BASIS_SQUARE, y=_BASIS_SQUARE)
+    )
+    epix.line(
+        tail=Point(x=_BASIS_SQUARE, y=_BASIS_SQUARE), head=Point(x=0, y=_BASIS_SQUARE)
+    )
     epix.label_color(color=BASIS)
     epix.label(
         at=Point(x=1, y=0),

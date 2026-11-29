@@ -41,7 +41,9 @@ from gacalc.epixscene.frame_scene import (
     PLANE_FILL,
     PendingFigure,
     Point,
+    angle_mark,
     arrow,
+    coordinate_grid,
     patch,
     point,
     scene_3d,
@@ -101,7 +103,10 @@ fig_pair: PendingFigure
 with scene_3d(
     lower_left=Point(x=-2.6, y=-2.2), upper_right=Point(x=5.4, y=3.6)
 ) as fig_pair:
+    coordinate_grid()
     patch(corners=[ORIGIN3, P_P, P_P + P_Q, P_Q], color=PLANE_FILL)
+    # no label on the angle: the label of e_2 sits there
+    angle_mark(first=P_P, second=P_Q, turn=True)
     arrow(head=P_P, text=r"$\vec{\mathbf{p}}$")
     arrow(head=P_Q, text=r"$\vec{\mathbf{q}}$")
 fig_pair

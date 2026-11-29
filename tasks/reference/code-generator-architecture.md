@@ -286,6 +286,15 @@ class `RType(…)` — every value type is `@typing.final`, so there is no `type
 `type(<via_var>)(…)` for the grade-preserving sandwich (build via the operand's type); otherwise
 `cast(<T>, RType(…))`.
 
+**Symbolic constructors and typed grade parts on the full class (2026-11-29).** `symbolic_factory_defs`
+emits one classmethod per graded type on `G_n` (`symbolic_scalar`, `symbolic_vector`, …, `symbolic_versor`,
+`symbolic_odd`), each constructing that type with real symbols named by blade (`symbol_name_expr`:
+`p_1`, `B_{12}`, the scalar `p_0`, or the bare prefix when it is the only coefficient);
+`symbolic_multivector` uses the same names. `G_n`'s `r_vector_part` constructs the grade's own type, with one
+`Literal` `@overload` per grade, and `even_part` / `odd_part` return `Versor` / `Odd` (or `Scalar` / `Vector`
+where the dimension has no such class). `r_vector_part`'s implementation carries
+`# ty: ignore[invalid-method-override]`, since the base declares `-> Self`.
+
 **Dimension-known methods (`dimension_known_methods` in `generate_class`).** Five methods whose
 result is *entirely* fixed once the dimension is chosen are emitted as the closed form / constant
 rather than delegating to base's general `n`-parametrized runtime algorithm: `dual`,

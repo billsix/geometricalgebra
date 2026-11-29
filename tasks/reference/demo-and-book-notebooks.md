@@ -31,6 +31,13 @@ lesson (2026-11-29, `tasks/archive/2026/11/29/reference-notebooks-per-operation-
 - **Both dimensions in one notebook:** `from gacalc import g2, g3`, and every name qualified
   (`g2.Vector`, `g3.e_1`), since the two modules export the same names. The plane's vectors are `a`,
   `b`, `v`; space's are `p`, `q`, `w`, because a Python name cannot be rebound to a different type.
+- **Symbolic vectors come from the constructors** (William Emerison Six <billsix@gmail.com>, 2026-11-29):
+  `p: g3.Vector = g3.G.symbolic_vector(prefix="p")`, not a declaration per symbol and a hand-assembled sum,
+  and their plot values from `values_for(p, [2, 0.5, 0])`. A vector must exist before a plot-value list
+  names it, so one introduced late gets its own list (`values_with_q = [*values_space, *values_for(q, …)]`).
+  The long form stays only where a hand-written form uses single coordinates by name (the plane sections
+  of `reference-projection-rejection` and `reference-reflection`). The teaching and demo notebooks still use
+  the long form: `tasks/symbolic-constructors-sweep-the-teaching-notebooks.md`.
 - **Figure cells are tagged `remove-input`**, so the page shows the figure without the 25 lines that
   draw it; the code stays in the notebook for a reader who runs it. `hide-input` collapses the code in
   the HTML but the PDF still prints it.

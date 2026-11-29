@@ -47,6 +47,7 @@ from gacalc.epixscene.bootstrap_live import (
     BLACK,
     BLUE,
     GREEN,
+    ORIGIN2,
     PURPLE,
     LabelPos,
     PendingFigure,
@@ -55,9 +56,10 @@ from gacalc.epixscene.bootstrap_live import (
     dashed_arrow,
     note,
     point,
+    right_angle,
     scene_around,
 )
-from gacalc.epixscene.frame_scene import scene_3d
+from gacalc.epixscene.frame_scene import coordinate_grid, scene_3d
 from gacalc.frame import Frame, InverseMethod, reciprocal_frame
 from gacalc.functions import InvertibleFunction
 from gacalc.g2 import Scalar, e_1, e_2
@@ -189,6 +191,8 @@ with scene_around(points=[P_A_1, P_A_2, P_UPPER_1, P_UPPER_2]) as fig_frame:
     arrow(head=P_A_2, color=BLACK, text=r"$\vec{\mathbf{a}}_2$", align=LabelPos.l)
     arrow(head=P_UPPER_1, color=GREEN, text=r"$\vec{\mathbf{a}}^1$")
     arrow(head=P_UPPER_2, color=BLUE, text=r"$\vec{\mathbf{a}}^2$", align=LabelPos.l)
+    right_angle(corner=ORIGIN2, toward_a=P_A_2, toward_b=P_UPPER_1)
+    right_angle(corner=ORIGIN2, toward_a=P_A_1, toward_b=P_UPPER_2)
 fig_frame
 
 # %% [markdown]
@@ -534,6 +538,7 @@ fig_space: PendingFigure
 with scene_3d(
     lower_left=Point(x=-1.0, y=-1.6), upper_right=Point(x=5.4, y=3.6)
 ) as fig_space:
+    coordinate_grid()
     # The reciprocal vectors are short, so each label goes where its arrow leaves room.
     upper_labels: list[tuple[Point, LabelPos]] = [
         (Point(x=4, y=-8), LabelPos.br),

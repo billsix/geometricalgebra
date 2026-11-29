@@ -35,6 +35,7 @@ from _geometry_scene import (
     ANG_UPPER_RIGHT,
 )
 
+from gacalc.epixscene.frame_scene import angle_mark
 from gacalc.epixscene.scene2d import (
     BLUE,
     GREEN,
@@ -43,7 +44,6 @@ from gacalc.epixscene.scene2d import (
     PendingFigure,
     Point,
     epix,
-    polar,
     unit_circle_scene,
 )
 
@@ -66,17 +66,8 @@ with unit_circle_scene(
         at=(1 / 3) * (ANG_A + ANG_B + ANG_C) + Point(x=0.15, y=0.0),
         text=r"$\frac{1}{2} * |\vec{\mathbf{u}} \wedge \vec{\mathbf{v}}|$",
     )
-    # the angle's measure, an arc at the vertex
-    epix.pen(color=PURPLE, width=1.0)
-    arc: list[Point] = [
-        ANG_B + polar(radius=0.3, angle=START + (FINISH - START) * i / 24)
-        for i in range(25)
-    ]
-    epix.Path(data=arc, closed=False, filled=False).draw()
-    epix.label(
-        at=ANG_B + polar(radius=0.42, angle=(START + FINISH) / 2),
-        text=r"$\theta$",
-    )
+    # the angle's measure at the vertex, with the turn from the first side to the second
+    angle_mark(first=U, second=V, text=r"$\theta$", turn=True, corner=ANG_B, radius=0.3)
     # the two sides of the angle, from the vertex
     epix.pen(color=GREEN, width=1.8)
     epix.arrow(tail=ANG_B, head=ANG_A, scale=0.7)

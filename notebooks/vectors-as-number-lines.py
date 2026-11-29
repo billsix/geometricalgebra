@@ -45,6 +45,7 @@ from gacalc.epixscene.bootstrap_live import (
     Point,
     arrow,
     point,
+    right_angle,
     scene_around,
 )
 from gacalc.epixscene.line_scene import slanted_number_line
@@ -197,6 +198,7 @@ with scene_around(
     slanted_number_line(unit=P_E2, low=-3, high=3, color=BLUE, labels=(-2, 2), side=1)
     arrow(head=P_E1, color=GREEN, text=r"$\vec{\mathbf{e}}_1$")
     arrow(head=P_E2, color=BLUE, text=r"$\vec{\mathbf{e}}_2$")
+    right_angle(corner=Point(x=0, y=0), toward_a=P_E1, toward_b=P_E2)
 fig_axes
 
 # %% [markdown]

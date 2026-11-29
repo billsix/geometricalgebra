@@ -48,13 +48,14 @@ from gacalc.epixscene.frame_scene import (
     PendingFigure,
     Point,
     arrow,
+    coordinate_grid,
     patch,
     point,
     right_angle,
     scene_3d,
 )
 from gacalc.frame import reciprocal_frame
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import at_values, show_difference, values_for
 
 # %% [markdown]
 # ## The plane
@@ -72,13 +73,8 @@ from gacalc.nbdisplay import at_values, show_difference
 # The first frame vector, $\vec{\mathbf{a}}$:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: g2.Vector = g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2
-b: g2.Vector = g2.Scalar(b_1) * g2.e_1 + g2.Scalar(b_2) * g2.e_2
+a: g2.Vector = g2.G.symbolic_vector(prefix="a")
+b: g2.Vector = g2.G.symbolic_vector(prefix="b")
 a
 
 # %% [markdown]
@@ -127,10 +123,8 @@ a_reciprocal.dot(b).simplified()
 
 # %%
 values_plane: list[tuple[sympy.Symbol, Real]] = [
-    (a_1, 2),
-    (a_2, 0.5),
-    (b_1, 0.5),
-    (b_2, 1.5),
+    *values_for(a, [2, 0.5]),
+    *values_for(b, [0.5, 1.5]),
 ]
 
 # %% [markdown]
@@ -188,26 +182,9 @@ fig_plane
 # the signed volume of the frame:
 
 # %%
-p_1: sympy.Symbol
-p_2: sympy.Symbol
-p_3: sympy.Symbol
-q_1: sympy.Symbol
-q_2: sympy.Symbol
-q_3: sympy.Symbol
-w_1: sympy.Symbol
-w_2: sympy.Symbol
-w_3: sympy.Symbol
-p_1, p_2, p_3, q_1, q_2, q_3 = sympy.symbols("p_1 p_2 p_3 q_1 q_2 q_3", real=True)
-w_1, w_2, w_3 = sympy.symbols("w_1 w_2 w_3", real=True)
-p: g3.Vector = (
-    g3.Scalar(p_1) * g3.e_1 + g3.Scalar(p_2) * g3.e_2 + g3.Scalar(p_3) * g3.e_3
-)
-q: g3.Vector = (
-    g3.Scalar(q_1) * g3.e_1 + g3.Scalar(q_2) * g3.e_2 + g3.Scalar(q_3) * g3.e_3
-)
-w: g3.Vector = (
-    g3.Scalar(w_1) * g3.e_1 + g3.Scalar(w_2) * g3.e_2 + g3.Scalar(w_3) * g3.e_3
-)
+p: g3.Vector = g3.G.symbolic_vector(prefix="p")
+q: g3.Vector = g3.G.symbolic_vector(prefix="q")
+w: g3.Vector = g3.G.symbolic_vector(prefix="w")
 p_reciprocal: MultiVectorBase = reciprocal_frame([p, q, w])[0].simplified()
 p_reciprocal
 
@@ -238,15 +215,9 @@ p_reciprocal.dot(q).simplified()
 
 # %%
 values_space: list[tuple[sympy.Symbol, Real]] = [
-    (p_1, 1),
-    (p_2, -0.5),
-    (p_3, 1),
-    (q_1, 1),
-    (q_2, 0.25),
-    (q_3, 0),
-    (w_1, 0),
-    (w_2, 1),
-    (w_3, 0.25),
+    *values_for(p, [1, -0.5, 1]),
+    *values_for(q, [1, 0.25, 0]),
+    *values_for(w, [0, 1, 0.25]),
 ]
 LOWER_LEFT: Point = Point(x=-1.4, y=-1.0)
 UPPER_RIGHT: Point = Point(x=2.6, y=2.0)
@@ -265,6 +236,7 @@ fig_space: PendingFigure
 with scene_3d(
     lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT, scale_in=1.4, basis=False
 ) as fig_space:
+    coordinate_grid()
     patch(corners=[Point(x=0, y=0, z=0), P_Q, P_Q + P_W, P_W])
     arrow(
         head=P_Q,

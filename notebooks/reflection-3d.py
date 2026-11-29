@@ -48,6 +48,7 @@ from gacalc.base import Real
 from gacalc.epixscene.frame_scene import (
     BLUE,
     GREEN,
+    ORIGIN3,
     PURPLE,
     LabelPos,
     PendingFigure,
@@ -56,6 +57,7 @@ from gacalc.epixscene.frame_scene import (
     dashed_arrow,
     patch,
     point,
+    right_angle,
     scene_3d,
 )
 from gacalc.g3 import Bivector, Scalar, Vector, e_1, e_2, e_3
@@ -151,6 +153,9 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_line:
     arrow(head=P_PROJECTION_A, color=GREEN, width=2.4)
     arrow(head=P_V, tail=P_PROJECTION_A, color=BLUE)
     arrow(head=P_ACROSS_A, tail=P_PROJECTION_A, color=BLUE)
+    right_angle(
+        corner=P_PROJECTION_A, toward_a=P_PROJECTION_A, toward_b=P_V - P_PROJECTION_A
+    )
     arrow(head=P_V, text=r"$\vec{\mathbf{v}}$")
     arrow(head=P_A, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
     arrow(head=P_ACROSS_A, color=PURPLE, text=r"reflection")
@@ -234,6 +239,11 @@ with scene_3d(
     arrow(head=P_PROJECTION_B, color=GREEN, width=2.4)
     arrow(head=P_V, tail=P_PROJECTION_B, color=BLUE)
     arrow(head=P_IN_B, tail=P_PROJECTION_B, color=BLUE)
+    right_angle(
+        corner=P_PROJECTION_B,
+        toward_a=-1 * P_PROJECTION_B,
+        toward_b=P_V - P_PROJECTION_B,
+    )
     arrow(head=P_V, text=r"$\vec{\mathbf{v}}$")
     arrow(head=P_IN_B, color=PURPLE, text=r"mirror image")
 fig_plane
@@ -318,6 +328,8 @@ with scene_3d(
 ) as fig_normal:
     patch(corners=[-1 * P_P - P_Q, P_P - P_Q, P_P + P_Q, P_Q - P_P])
     arrow(head=P_N, color=BLUE, text=r"$\vec{\mathbf{n}}$", align=LabelPos.l)
+    right_angle(corner=ORIGIN3, toward_a=P_P, toward_b=P_N)
+    right_angle(corner=ORIGIN3, toward_a=P_Q, toward_b=P_N)
     arrow(head=P_V, text=r"$\vec{\mathbf{v}}$")
     arrow(head=P_IN_B, color=PURPLE, text=r"mirror in $B$")
     arrow(head=P_ACROSS_N, color=GREEN, text=r"across $\vec{\mathbf{n}}$")

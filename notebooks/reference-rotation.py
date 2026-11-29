@@ -49,7 +49,6 @@
 # that teach rotation are listed at the end.
 
 # %%
-import math
 
 import sympy
 
@@ -61,15 +60,16 @@ from gacalc.epixscene.frame_scene import (
     LabelPos,
     PendingFigure,
     Point,
+    angle_mark,
     arrow,
     dashed_arrow,
     hidden_axes,
     plane_grid,
     point,
+    right_angle,
     scene_3d,
 )
-from gacalc.epixscene.scene2d import wedge
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import at_values, show_difference, values_for
 from gacalc.standardposition import in_plane, rotation_from_to
 from gacalc.transforms import plane_rotation, versor_rotation
 
@@ -86,10 +86,7 @@ from gacalc.transforms import plane_rotation, versor_rotation
 # The vector to turn, $\vec{\mathbf{v}}$:
 
 # %%
-v_1: sympy.Symbol
-v_2: sympy.Symbol
-v_1, v_2 = sympy.symbols("v_1 v_2", real=True)
-v: g2.Vector = g2.Scalar(v_1) * g2.e_1 + g2.Scalar(v_2) * g2.e_2
+v: g2.Vector = g2.G.symbolic_vector(prefix="v")
 v
 
 # %% [markdown]
@@ -149,13 +146,8 @@ show_difference(rotated, (v * turn).simplified())
 # In coordinates:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: g2.Vector = g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2
-b: g2.Vector = g2.Scalar(b_1) * g2.e_1 + g2.Scalar(b_2) * g2.e_2
+a: g2.Vector = g2.G.symbolic_vector(prefix="a")
+b: g2.Vector = g2.G.symbolic_vector(prefix="b")
 carried: g2.Vector = rotation_from_to(from_vector=a, to_vector=b)(v).simplified()
 carried
 
@@ -178,8 +170,7 @@ R
 
 # %%
 values_plane: list[tuple[sympy.Symbol, Real]] = [
-    (v_1, 2),
-    (v_2, 0.5),
+    *values_for(v, [2, 0.5]),
     (theta, sympy.pi / 3),
 ]
 
@@ -192,12 +183,7 @@ P_V: Point = point(coordinates=list(at_values(v, values_plane)))
 P_ROTATED: Point = point(coordinates=list(at_values(rotated, values_plane)))
 fig_plane: PendingFigure
 with scene_around(points=[P_V, P_ROTATED]) as fig_plane:
-    wedge(
-        start=math.atan2(P_V.x2(), P_V.x1()),
-        finish=math.atan2(P_ROTATED.x2(), P_ROTATED.x1()),
-        text=r"$\theta$",
-        radius=0.7,
-    )
+    angle_mark(first=P_V, second=P_ROTATED, text=r"$\theta$", turn=True)
     arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
     arrow(
         head=P_ROTATED,
@@ -216,13 +202,7 @@ fig_plane
 # vector to turn, $\vec{\mathbf{w}}$:
 
 # %%
-w_1: sympy.Symbol
-w_2: sympy.Symbol
-w_3: sympy.Symbol
-w_1, w_2, w_3 = sympy.symbols("w_1 w_2 w_3", real=True)
-w: g3.Vector = (
-    g3.Scalar(w_1) * g3.e_1 + g3.Scalar(w_2) * g3.e_2 + g3.Scalar(w_3) * g3.e_3
-)
+w: g3.Vector = g3.G.symbolic_vector(prefix="w")
 w
 
 
@@ -271,19 +251,8 @@ rotor
 # |\vec{\mathbf{q}}|$:
 
 # %%
-p_1: sympy.Symbol
-p_2: sympy.Symbol
-p_3: sympy.Symbol
-q_1: sympy.Symbol
-q_2: sympy.Symbol
-q_3: sympy.Symbol
-p_1, p_2, p_3, q_1, q_2, q_3 = sympy.symbols("p_1 p_2 p_3 q_1 q_2 q_3", real=True)
-p: g3.Vector = (
-    g3.Scalar(p_1) * g3.e_1 + g3.Scalar(p_2) * g3.e_2 + g3.Scalar(p_3) * g3.e_3
-)
-q: g3.Vector = (
-    g3.Scalar(q_1) * g3.e_1 + g3.Scalar(q_2) * g3.e_2 + g3.Scalar(q_3) * g3.e_3
-)
+p: g3.Vector = g3.G.symbolic_vector(prefix="p")
+q: g3.Vector = g3.G.symbolic_vector(prefix="q")
 g3.Vector.versor_from_vectors(from_vector=p, to_vector=q)
 
 # %% [markdown]
@@ -300,9 +269,7 @@ g3.Vector.versor_from_vectors(from_vector=p, to_vector=q)
 
 # %%
 values_space: list[tuple[sympy.Symbol, Real]] = [
-    (w_1, 1.5),
-    (w_2, 0),
-    (w_3, 1.5),
+    *values_for(w, [1.5, 0, 1.5]),
     (theta, sympy.pi / 2),
 ]
 LOWER_LEFT: Point = Point(x=-3.2, y=-2.2)
@@ -316,13 +283,19 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 # %% tags=["remove-input"]
 P_W: Point = point(coordinates=list(at_values(w, values_space)))
 P_TURNED: Point = point(coordinates=list(at_values(turned, values_space)))
+P_W_FOOT: Point = Point(x=P_W.x1(), y=P_W.x2(), z=0)
+P_TURNED_FOOT: Point = Point(x=P_TURNED.x1(), y=P_TURNED.x2(), z=0)
 fig_space: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
     plane_grid(a=Point(x=1, y=0, z=0), b=Point(x=0, y=1, z=0))
     hidden_axes()
-    dashed_arrow(tail=P_W, head=Point(x=P_W.x1(), y=P_W.x2(), z=0))
-    dashed_arrow(
-        tail=P_TURNED, head=Point(x=P_TURNED.x1(), y=P_TURNED.x2(), z=0), color=BLUE
+    dashed_arrow(tail=P_W, head=P_W_FOOT)
+    dashed_arrow(tail=P_TURNED, head=P_TURNED_FOOT, color=BLUE)
+    right_angle(corner=P_W_FOOT, toward_a=-1 * P_W_FOOT, toward_b=P_W - P_W_FOOT)
+    right_angle(
+        corner=P_TURNED_FOOT,
+        toward_a=-1 * P_TURNED_FOOT,
+        toward_b=P_TURNED - P_TURNED_FOOT,
     )
     arrow(head=P_W, text=r"$\vec{\mathbf{w}}$")
     arrow(

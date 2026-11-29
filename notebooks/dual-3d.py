@@ -48,13 +48,17 @@ import sympy
 from gacalc.base import Real
 from gacalc.epixscene.frame_scene import (
     BLUE,
+    ORIGIN3,
     PURPLE,
     LabelPos,
     PendingFigure,
     Point,
+    angle_mark,
     arrow,
+    coordinate_grid,
     patch,
     point,
+    right_angle,
     scene_3d,
 )
 from gacalc.g3 import Bivector, Scalar, Trivector, Vector, Versor, e_1, e_2, e_3, e_123
@@ -202,11 +206,16 @@ P_R: Point = point(coordinates=list(at_values(r, values)))
 P_D: Point = point(coordinates=list(at_values(d, values)))
 fig_dual: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_dual:
+    coordinate_grid()
     patch(corners=[Point(x=0, y=0, z=0), P_A, P_A + P_B, P_B])
+    angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
     arrow(head=P_A, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
     arrow(head=P_B, text=r"$\vec{\mathbf{b}}$")
     arrow(head=P_R, color=BLUE, text=r"$\vec{\mathbf{r}}$", align=LabelPos.l)
     arrow(head=P_D, color=PURPLE, text=r"$\vec{\mathbf{d}}$")
+    right_angle(corner=ORIGIN3, toward_a=P_A, toward_b=P_D)
+    right_angle(corner=ORIGIN3, toward_a=P_B, toward_b=P_D)
+    right_angle(corner=ORIGIN3, toward_a=P_A, toward_b=P_R)
 fig_dual
 
 # %% [markdown]

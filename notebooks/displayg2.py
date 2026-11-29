@@ -46,7 +46,7 @@ import warnings
 
 from IPython.display import Math, display
 
-from gacalc.g2 import G
+from gacalc.g2 import G, Vector
 from gacalc.nbdisplay import show_difference, show_mult
 
 # turn warnings into exceptions
@@ -123,14 +123,14 @@ A_full
 # $\vec{\mathbf{a}}$,
 
 # %%
-a_vec: G = G.symbolic_multivector(prefix="a").r_vector_part(1)
+a_vec: Vector = G.symbolic_multivector(prefix="a").r_vector_part(1)
 a_vec
 
 # %% [markdown]
 # and a second one, $\vec{\mathbf{b}}$:
 
 # %%
-b_vec: G = G.symbolic_multivector(prefix="b").r_vector_part(1)
+b_vec: Vector = G.symbolic_multivector(prefix="b").r_vector_part(1)
 b_vec
 
 # %% [markdown]
