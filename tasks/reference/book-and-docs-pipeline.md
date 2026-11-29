@@ -237,6 +237,17 @@ scene inside `with epix.figure(...) as fig:` and leaves `fig` at module level.
   exits 2 with a message naming the flag, and `make docs` stops there — the book needs the
   full image anyway (`BUILD_DOCS=1`).
 
+## Figure conventions
+
+Rules for every figure, prebuilt or drawn live in a notebook.
+
+- **Mark every right angle** (William Emerison Six <billsix@gmail.com>, 2026-11-29). Where two drawn segments
+  meet at 90 degrees and the reader is meant to know it (a rejection against its projection, a normal against
+  its plane, a cross product against its factors, the vectors of an orthogonal frame), draw the right-angle
+  square: `gacalc.epixscene.frame_scene.right_angle(corner=, toward_a=, toward_b=)`, which works in the plane
+  and in space. A figure that leaves one out says why in a comment. The sweep over the existing figures is
+  `tasks/figures-mark-every-right-angle.md`.
+
 ## Executable notebooks: the Sphinx-in-venv requirement (hard-won, 2026-08-03)
 
 The book's notebooks `import gacalc`, and myst_nb runs them in a Jupyter kernel. For

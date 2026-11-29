@@ -123,7 +123,8 @@ The library is split one-concept-per-file so a newcomer can import just the alge
   `venn_scene`; CC0, each module says so). ePiX is built from source in the image and is not on
   PyPI, so they import only where it is installed; `import gacalc` never loads them
   (`tests/test_epixscene_import_boundary.py`), and the root `conftest.py` skips them when `epix`
-  is missing.
+  is missing. **Every right angle in a figure gets the right-angle square** (`frame_scene.right_angle`);
+  figure rules: `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
 - `notebooks/` — **every notebook** (jupytext percent-format `.py`; `notebooks/README.md` lists them),
   the one directory `make jupyter` opens. Three kinds, by role
   (`tasks/reference/demo-and-book-notebooks.md`, `book-notebook-teaching-style.md`): the book's
