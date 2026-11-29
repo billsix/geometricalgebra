@@ -1,6 +1,6 @@
 # Notebooks: one call for a symbolic vector, in place of the repeated symbol setup
 
-**Status:** proposed — needs go-ahead (an investigation first; it reports before any notebook changes)
+**Status:** investigated 2026-11-29; recommendation written; waiting on the maintainer's answers to the three open questions
 **Priority:** 4
 **Difficulty:** 5
 **Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>)
@@ -53,19 +53,61 @@ p
 - The first notebooks a student meets teach how a symbolic vector is built; those should keep the long form
   once.
 
-## What to investigate
+## Investigation result (2026-11-29)
 
-1. A constructor on the graded classes, for example `g3.Vector.symbolic("p")`, giving
-   `p_1 * e_1 + p_2 * e_2 + p_3 * e_3` with real symbols, and the matching ones for `Bivector`, `Scalar`,
-   `Rotor`. It is generated code: change the generator, not `g2.py`/`g3.py`
-   (`tasks/reference/code-generator-architecture.md`).
-2. How the notebook then names a coordinate for the plot values and the hand forms. Candidates: unpack from the
-   vector (`p_1, p_2, p_3 = p.coefficients()`), let `at_values` take a vector and its numbers
-   (`(p, (1, 0.5, 0))`), or recreate the symbol by name with `sympy.Symbol("p_1", real=True)`.
-3. Whether the short form reads better to a student or hides something they need; compare one reference
-   notebook and one teaching notebook before and after.
-4. Which notebooks keep the long form on purpose.
+Measured and prototyped; no notebook or library file was changed.
+
+- **Size.** 56 notebooks declare 442 symbols on 441 `name: sympy.Symbol` lines, before the `sympy.symbols(...)`
+  call and the line that assembles each vector. In most of the 18 reference notebooks the symbols are used for
+  nothing else except the list of plot values.
+- **"Symbolic multivector, then take a grade" does not work as hoped.** `g3.G.symbolic_multivector(prefix="p")`
+  returns the general type `G`, and its grade projection `r_vector_part(1)` also returns `G`, not
+  `g3.Vector`. So `p.projected_onto(...)`, the typed products and the display of a vector would all change.
+  Its symbols are also `p0 … p7` by blade position and not real.
+- **A constructor on each graded class works.** Prototype (a free function over the class's own constructor
+  parameters, run in the image): `symbolic(g3.Vector, "p")` gives `g3.Vector` with `p_1, p_2, p_3`;
+  `symbolic(g3.Bivector, "B")` gives `B_{12}, B_{13}, B_{23}`; a versor gets `R_0, R_{12}, …`. All symbols
+  real. The LaTeX display is the same as today's.
+- **A symbol made again by name is the same symbol.** `sympy.Symbol("p_1", real=True)` equals the coefficient
+  inside the constructed vector, and the vector equals the hand-assembled one. A notebook that needs one
+  coordinate by name can therefore still get it.
+- **Plot values need no symbols.** Iterating a vector yields its coefficients, so
+  `list(zip(p, [2, 0.5, 0]))` is already the `(symbol, number)` list that `at_values` takes.
+
+## Recommendation
+
+Add a generated classmethod `symbolic(prefix)` to every graded class of `g1`, `g2`, `g3` (and the `gn`
+equivalent), and a small `nbdisplay.values_for(p, [2, 0.5, 0])` so the plot-value cell reads plainly. The block
+in the request becomes:
+
+```python
+p: g3.Vector = g3.Vector.symbolic("p")
+w: g3.Vector = g3.Vector.symbolic("w")
+p
+```
+
+and its plot values:
+
+```python
+values_space: list[tuple[sympy.Symbol, Real]] = [
+    *values_for(p, [2, 0.5, 0]),
+    *values_for(w, [0.25, -0.75, 1.5]),
+]
+```
+
+Sweep the reference notebooks and the later teaching notebooks to this form. Keep the long form in the
+notebooks that teach how a symbolic vector is built (`defining-g2`, the first of the bootstrap pages) and in
+the ones whose prose works with individual coordinates on nearly every line (`frame-qr-2d`, 57 such lines;
+`bootstrap-rotation`, 31; `frame-qr-3d`, 22).
+
+Costs: a public API addition (`CHANGELOG.md`), a generator change
+(`tasks/reference/code-generator-architecture.md`; never edit `g2.py`/`g3.py` by hand), new generated
+doctests, and a diff across roughly 40 notebooks that must each be re-executed.
 
 ## Open questions
 
-None until the investigation reports.
+1. Go ahead with `symbolic(prefix)` on the graded classes, as recommended?
+2. Symbol names for a bivector: `B_{12}` (what the prototype does, and what the book's prose writes), or
+   `B_12`?
+3. Should the sweep cover every notebook that can take the short form (about 40), or the 18 reference
+   notebooks first?
