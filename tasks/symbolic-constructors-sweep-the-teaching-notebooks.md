@@ -5,8 +5,8 @@ after seeing the reference notebooks)
 **Priority:** 5
 **Difficulty:** 4
 **Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>)
-**Depends on:** `tasks/symbolic-constructor-to-replace-repeated-symbol-setup-in-notebooks.md` (the
-constructors and the sweep of the 18 reference notebooks; archived under `tasks/archive/2026/11/29/` once done)
+**Depends on:** `tasks/archive/2026/11/29/symbolic-constructor-to-replace-repeated-symbol-setup-in-notebooks.md`
+(done: the constructors and the sweep of the 18 reference notebooks)
 
 ## BLUF
 
@@ -26,6 +26,10 @@ keeps the long form, and `make format`, `make check-notebooks`, `make test`, `ma
 - A notebook that needs one coordinate by name after using the constructor writes
   `sympy.Symbol("p_1", real=True)`: a symbol made again with the same name and assumptions is the same symbol.
 - Plot values: `nbdisplay.values_for(p, [2, 0.5, 0])`.
+- The codemod that converted the reference notebooks is
+  `tasks/adhoc/symbolic-constructor-to-replace-repeated-symbol-setup-in-notebooks/use_symbolic_constructors.py`.
+  It handles vectors only and leaves alone any vector whose coordinates are used by name; it is reusable here,
+  and is removed when this task is archived.
 - Notebook rules: `tasks/reference/demo-and-book-notebooks.md`.
 
 ## Open questions

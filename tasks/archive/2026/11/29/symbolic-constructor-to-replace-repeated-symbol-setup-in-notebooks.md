@@ -36,8 +36,9 @@
   coefficient is `p_0`, or the bare prefix when it is the type's only coefficient.
   `MultiVectorBase.symbolic_multivector` (`src/gacalc/base.py`) and the generated one use the same names.
 - **`gacalc.nbdisplay.values_for(value, numbers)`**: the plot-value pairs of one symbolic value.
-- **The 18 reference notebooks**, by the codemod that was kept until this record was archived
-  (`tasks/adhoc/.../use_symbolic_constructors.py`, removed in the archive commit): 538 lines removed, 132
+- **The 18 reference notebooks**, by the codemod
+  `tasks/adhoc/symbolic-constructor-to-replace-repeated-symbol-setup-in-notebooks/use_symbolic_constructors.py`
+  (kept for the follow-up sweep, `tasks/symbolic-constructors-sweep-the-teaching-notebooks.md`): 538 lines removed, 132
   added. The block in the request is now
 
   ```python
