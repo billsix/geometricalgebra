@@ -1,6 +1,6 @@
 # Space figures: draw the grid of a coordinate plane, with its basis vectors, where it helps
 
-**Status:** proposed — needs go-ahead
+**Status:** go-ahead given 2026-11-29
 **Priority:** 4
 **Difficulty:** 3
 **Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>)
@@ -43,7 +43,6 @@ leaving it out, and `make format`, `make check-notebooks`, `make test` and `make
    grid. Record each skip here with its reason.
 4. Add the rule to `tasks/reference/book-and-docs-pipeline.md`, section "Figure conventions".
 
-## Open questions
+## Decisions
 
-1. When a figure already has a ruled, tilted plane (the projection figures), should it also get the floor grid?
-   Recommendation: no, two grids at once are hard to read; decide per figure after the pilot.
+- Question 1: no floor grid on a figure that already rules its own tilted plane (William Emerison Six <billsix@gmail.com>, 2026-11-29).

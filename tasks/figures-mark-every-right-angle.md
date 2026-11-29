@@ -1,6 +1,6 @@
 # Figures: mark every right angle with the right-angle square
 
-**Status:** proposed — needs go-ahead (the rule for new figures is already written; the sweep is not started)
+**Status:** go-ahead given 2026-11-29 (the rule for new figures is already written; the sweep is not started)
 **Priority:** 4
 **Difficulty:** 4
 **Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>)
@@ -41,9 +41,7 @@ a recorded reason, and `make format`, `make check-notebooks`, `make test` and `m
 3. Consider merging the four helpers into the one in `frame_scene`, keeping the old names as thin callers.
 4. Record the per-figure result (marked / none present / skipped, why) in this task.
 
-## Open questions
+## Decisions
 
-1. Should the right angle between the standard basis vectors at the origin be marked in every figure, or only
-   where the figure is about perpendicularity? Recommendation: only where it is the subject; a square at the
-   origin of every figure adds clutter, and the *One Dimension* chapter is trying to make the reader stop
-   assuming perpendicular axes.
+- Question 1: mark the right angle between the basis vectors at the origin in **every** figure (William Emerison Six <billsix@gmail.com>, 2026-11-29); the
+  maintainer may revisit it after seeing the result.

@@ -1,6 +1,6 @@
 # Figures: show the angle wherever a dot product is drawn, and the turn direction wherever a wedge is drawn
 
-**Status:** proposed — needs go-ahead
+**Status:** go-ahead given 2026-11-29
 **Priority:** 4
 **Difficulty:** 4
 **Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>)
@@ -50,10 +50,7 @@ on the list below has the marks (or a written reason it cannot), the helpers tha
 4. Write the rule into `tasks/reference/book-and-docs-pipeline.md`, section "Figure conventions", so new figures
    follow it.
 
-## Open questions
+## Decisions
 
-1. For the turn mark on a wedge figure: (a) one sector with an arrowhead on its arc, serving as both the angle
-   and the direction, or (b) the plain angle sector plus a separate curved arrow inside the parallelogram?
-   Recommendation: (a), one mark, less clutter.
-2. Should a figure that shows the geometric product of two vectors (dot plus wedge) get the wedge treatment?
-   Recommendation: yes.
+- Question 1: (a), one angle sector with an arrowhead on its arc (William Emerison Six <billsix@gmail.com>, 2026-11-29).
+- Question 2: yes, a figure of the geometric product of two vectors gets the angle and the turn mark (William Emerison Six <billsix@gmail.com>, 2026-11-29).
