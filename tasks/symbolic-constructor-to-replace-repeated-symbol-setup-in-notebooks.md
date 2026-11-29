@@ -1,6 +1,6 @@
 # Notebooks: one call for a symbolic vector, in place of the repeated symbol setup
 
-**Status:** investigated 2026-11-29; recommendation written; waiting on the maintainer's answers to the three open questions
+**Status:** go-ahead given 2026-11-29; decisions below; in progress
 **Priority:** 4
 **Difficulty:** 5
 **Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>)
@@ -104,10 +104,16 @@ Costs: a public API addition (`CHANGELOG.md`), a generator change
 (`tasks/reference/code-generator-architecture.md`; never edit `g2.py`/`g3.py` by hand), new generated
 doctests, and a diff across roughly 40 notebooks that must each be re-executed.
 
-## Open questions
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-11-29)
 
-1. Go ahead with `symbolic(prefix)` on the graded classes, as recommended?
-2. Symbol names for a bivector: `B_{12}` (what the prototype does, and what the book's prose writes), or
-   `B_12`?
-3. Should the sweep cover every notebook that can take the short form (about 40), or the 18 reference
-   notebooks first?
+- The constructors go on the general class `G`, as a family beside `symbolic_multivector`:
+  `g3.G.symbolic_vector(prefix="p")`, and the same for scalar, bivector, trivector, versor. Each returns its
+  graded class. This supersedes the `g3.Vector.symbolic("p")` spelling in the recommendation above; the reason
+  is that one spelling then works in `g1`, `g2`, `g3` and, later, `gn`. Only one spelling is offered.
+- Symbols are numbered by blade and real: `p_1, p_2, p_3`; `B_{12}, B_{13}, B_{23}` (braces, so the
+  subscript renders as two digits).
+- `symbolic_multivector` is renumbered the same way and made real, flagged as a breaking change in
+  `CHANGELOG.md`.
+- The sweep covers the 18 reference notebooks first. The rest is its own task:
+  `tasks/symbolic-constructors-sweep-the-teaching-notebooks.md`.
+- Typed grade projections on `G` are a separate task: `tasks/g-grade-projections-return-graded-types.md`.
