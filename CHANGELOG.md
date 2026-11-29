@@ -12,6 +12,9 @@ Releases before 0.0.14 predate this changelog and are not retro-documented here 
 ## [Unreleased]
 
 ### Added
+- **`gacalc.epixscene.frame_scene.angle_mark(first, second, text, turn=False, ...)`**: the angle
+  between two vectors as a labelled sector, 2D or 3D; `turn=True` ends the arc in an arrowhead at the
+  second vector. Re-exported by `bootstrap_live`.
 - **`gacalc.epixscene`: the basis vectors carry a right-angle square.** `scene2d.basis_vectors` and
   `scene3d.basis_vectors3` now draw a small square at the origin between each pair, so every figure
   built on them gains the mark.

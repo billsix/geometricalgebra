@@ -35,6 +35,7 @@ from _bootstrap_scene import (
     colored_segment,
 )
 
+from gacalc.epixscene.frame_scene import angle_mark
 from gacalc.epixscene.scene2d import (
     ORIGIN,
     PendingFigure,
@@ -54,6 +55,9 @@ with unit_circle_scene(
     disc=False,
 ) as fig:
     parallelogram(corner_a=PRODUCT_A, corner_b=PRODUCT_B)
+    angle_mark(
+        first=PRODUCT_A, second=PRODUCT_B, text=r"$\theta$", turn=True, label_at=0.72
+    )
     vector(
         head=PRODUCT_A,
         text=r"$\vec{\mathbf{a}}$",

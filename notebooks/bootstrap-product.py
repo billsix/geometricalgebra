@@ -49,6 +49,7 @@ from gacalc.epixscene.bootstrap_live import (
     LabelPos,
     PendingFigure,
     Point,
+    angle_mark,
     arrow,
     dashed_arrow,
     note,
@@ -129,6 +130,7 @@ P_B: Point = point(coordinates=list(at_values(b, values)))
 P_FOOT: Point = point(coordinates=list(at_values(b.projected_onto(a), values)))
 fig_product: PendingFigure
 with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_product:
+    angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
     dashed_arrow(tail=P_A, head=P_A + P_B, color=BLACK)
     dashed_arrow(tail=P_B, head=P_A + P_B, color=BLACK)
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")

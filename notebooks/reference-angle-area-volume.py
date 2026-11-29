@@ -53,7 +53,6 @@
 # them are listed at the end.
 
 # %%
-import math
 
 import sympy
 
@@ -65,6 +64,7 @@ from gacalc.epixscene.frame_scene import (
     LabelPos,
     PendingFigure,
     Point,
+    angle_mark,
     arrow,
     box_edges,
     note,
@@ -72,7 +72,6 @@ from gacalc.epixscene.frame_scene import (
     point,
     scene_3d,
 )
-from gacalc.epixscene.scene2d import wedge
 from gacalc.nbdisplay import at_values
 
 # %% [markdown]
@@ -173,12 +172,7 @@ P_B: Point = point(coordinates=list(at_values(b, values_plane)))
 fig_plane: PendingFigure
 with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_plane:
     patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
-    wedge(
-        start=math.atan2(P_A.x2(), P_A.x1()),
-        finish=math.atan2(P_B.x2(), P_B.x1()),
-        text=r"$\theta$",
-        radius=0.6,
-    )
+    angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
     arrow(
         head=P_B,
@@ -325,6 +319,7 @@ P_W: Point = point(coordinates=list(at_values(w, values_space)))
 fig_space: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
     patch(corners=[Point(x=0, y=0, z=0), P_P, P_P + P_Q, P_Q])
+    angle_mark(first=P_P, second=P_Q, text=r"$\theta$", turn=True)
     box_edges(a=P_P, b=P_Q, c=P_W, color=GRAY_EDGE)
     arrow(
         head=P_P,

@@ -49,7 +49,6 @@
 # that teach rotation are listed at the end.
 
 # %%
-import math
 
 import sympy
 
@@ -61,6 +60,7 @@ from gacalc.epixscene.frame_scene import (
     LabelPos,
     PendingFigure,
     Point,
+    angle_mark,
     arrow,
     dashed_arrow,
     hidden_axes,
@@ -69,7 +69,6 @@ from gacalc.epixscene.frame_scene import (
     right_angle,
     scene_3d,
 )
-from gacalc.epixscene.scene2d import wedge
 from gacalc.nbdisplay import at_values, show_difference
 from gacalc.standardposition import in_plane, rotation_from_to
 from gacalc.transforms import plane_rotation, versor_rotation
@@ -193,12 +192,7 @@ P_V: Point = point(coordinates=list(at_values(v, values_plane)))
 P_ROTATED: Point = point(coordinates=list(at_values(rotated, values_plane)))
 fig_plane: PendingFigure
 with scene_around(points=[P_V, P_ROTATED]) as fig_plane:
-    wedge(
-        start=math.atan2(P_V.x2(), P_V.x1()),
-        finish=math.atan2(P_ROTATED.x2(), P_ROTATED.x1()),
-        text=r"$\theta$",
-        radius=0.7,
-    )
+    angle_mark(first=P_V, second=P_ROTATED, text=r"$\theta$", turn=True)
     arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
     arrow(
         head=P_ROTATED,

@@ -49,6 +49,7 @@ from gacalc.epixscene.frame_scene import (
     LabelPos,
     PendingFigure,
     Point,
+    angle_mark,
     arrow,
     note,
     patch,
@@ -201,6 +202,7 @@ P_CROSS: Point = point(coordinates=list(at_values(cross, values_space)))
 fig_space: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
     patch(corners=[Point(x=0, y=0, z=0), P_P, P_P + P_Q, P_Q])
+    angle_mark(first=P_P, second=P_Q, text=r"$\theta$", turn=True)
     arrow(
         head=P_P,
         text=r"$\vec{\mathbf{p}}$",

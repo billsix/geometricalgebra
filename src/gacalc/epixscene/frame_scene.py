@@ -19,6 +19,7 @@ CC0, like the other figure helpers.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Generator, Sequence
 from contextlib import contextmanager
 
@@ -79,6 +80,7 @@ __all__ = [
     "RED",
     "PendingFigure",
     "Point",
+    "angle_mark",
     "arrow",
     "box_edges",
     "dashed_arrow",
@@ -284,6 +286,60 @@ def hidden_axes() -> None:
     for axis in _AXIS_HEADS_3D:
         epix.line(tail=ORIGIN3, head=axis)
     epix.line_style(style="-")  # back to solid for whatever draws next
+
+
+def angle_mark(
+    first: Point,
+    second: Point,
+    text: str = "",
+    radius: float | None = None,
+    turn: bool = False,
+    corner: Point = ORIGIN3,
+    label_at: float = 0.6,
+) -> None:
+    """The angle from the direction ``first`` to the direction ``second``, as a purple
+    filled sector at ``corner`` in the plane of the two, labelled ``text`` in purple.
+    2D or 3D.
+
+    With ``turn=True`` the arc ends in an arrowhead at ``second``: the sense of the
+    turn from the first vector to the second, which is the orientation of their wedge.
+    ``radius`` defaults to three tenths of the shorter of the two vectors;
+    ``label_at`` places the label along the bisector, as a fraction of the radius
+    (more than 1 puts it outside a narrow sector)."""
+
+    if radius is None:
+        radius = 0.3 * min(first.norm(), second.norm())
+    along: Point = (1 / first.norm()) * first
+    # how far ``second`` reaches along ``first``, and what is left of it across
+    reach: float = (
+        second.x1() * along.x1() + second.x2() * along.x2() + second.x3() * along.x3()
+    )
+    across_raw: Point = second - reach * along
+    across: Point = (1 / across_raw.norm()) * across_raw
+    angle: float = math.atan2(across_raw.norm(), reach)
+    steps: int = 24
+    arc: list[Point] = [
+        corner
+        + (radius * math.cos(angle * i / steps)) * along
+        + (radius * math.sin(angle * i / steps)) * across
+        for i in range(steps + 1)
+    ]
+    epix.fill(color=PURPLE_FILL)
+    epix.pen(color=PURPLE_FILL, width=0.3)
+    epix.Path(data=[corner, *arc], closed=True, filled=True).draw()
+    epix.nofill()
+    epix.pen(color=PURPLE, width=1.1 if turn else 0.8)
+    epix.Path(data=arc, closed=False, filled=False).draw()
+    if turn:
+        epix.arrow(tail=arc[-4], head=arc[-1], scale=0.6)
+    if text:
+        note(
+            at=corner
+            + (label_at * radius * math.cos(angle / 2)) * along
+            + (label_at * radius * math.sin(angle / 2)) * across,
+            text=text,
+            color=PURPLE,
+        )
 
 
 def right_angle(

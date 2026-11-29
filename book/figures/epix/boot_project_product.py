@@ -37,6 +37,7 @@ from _bootstrap_scene import (
     colored_vector,
 )
 
+from gacalc.epixscene.frame_scene import angle_mark
 from gacalc.epixscene.scene2d import (
     PendingFigure,
     Point,
@@ -54,6 +55,7 @@ with unit_circle_scene(
     epix.pen(color=epix.black(intensity=0.5), width=0.8)
     epix.dashed()
     epix.line(tail=INVERSE_B, head=INVERSE_PROJ)
+    angle_mark(first=INVERSE_B, second=INVERSE_A, text=r"$\theta$")
     epix.line_style(style="-")
     right_angle_at(corner=INVERSE_PROJ, angle=INVERSE_A_ANGLE + math.pi / 2)
     vector(

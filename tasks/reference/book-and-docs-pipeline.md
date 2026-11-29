@@ -250,6 +250,14 @@ Rules for every figure, prebuilt or drawn live in a notebook.
   marks them itself. Graph-paper grid lines are not marked cell by cell. The sweep that applied this:
   `tasks/archive/2026/11/29/figures-mark-every-right-angle.md`.
 
+- **Show the angle of a dot product, and the turn of a wedge** (William Emerison Six <billsix@gmail.com>,
+  2026-11-29). A figure that illustrates the dot product of two vectors draws the angle between them:
+  `frame_scene.angle_mark(first=, second=, text=r"$\theta$")`, a purple sector, in the plane or in space. A
+  figure that illustrates their wedge, or their geometric product, passes `turn=True`: the arc then ends in an
+  arrowhead at the second vector, the sense of the turn from the first factor to the second, which is the
+  sign of the wedge. Drop the label, with a comment, where another label already sits there. The sweep that
+  applied this: `tasks/archive/2026/11/29/figures-show-angle-on-dot-and-turn-direction-on-wedge.md`.
+
 ## Executable notebooks: the Sphinx-in-venv requirement (hard-won, 2026-08-03)
 
 The book's notebooks `import gacalc`, and myst_nb runs them in a Jupyter kernel. For

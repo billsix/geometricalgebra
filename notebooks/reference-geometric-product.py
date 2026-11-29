@@ -49,6 +49,7 @@ from gacalc.epixscene.frame_scene import (
     LabelPos,
     PendingFigure,
     Point,
+    angle_mark,
     arrow,
     dashed_arrow,
     note,
@@ -166,6 +167,7 @@ P_ALONG: Point = point(coordinates=list(at_values(b.projected_onto(a), values_pl
 fig_plane: PendingFigure
 with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_plane:
     patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
+    angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
     arrow(head=P_ALONG, color=GREEN, width=3.2)
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
     arrow(

@@ -46,6 +46,7 @@ from gacalc.epixscene.frame_scene import (
     LabelPos,
     PendingFigure,
     Point,
+    angle_mark,
     arrow,
     note,
     patch,
@@ -136,6 +137,7 @@ with scene_around(
     points=[P_A, P_B, P_A + P_B, Point(x=-1.2, y=0)], basis=False
 ) as fig_plane:
     patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
+    angle_mark(first=P_A, second=P_B, turn=True)
     arrow(head=P_A, color=BLACK)
     arrow(head=P_B, color=BLACK)
     note(
