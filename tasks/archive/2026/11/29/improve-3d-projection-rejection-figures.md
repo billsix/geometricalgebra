@@ -1,7 +1,7 @@
 # Better figures for projection and rejection in space: a grid on the plane, axes seen through it
 
 **Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>) · **Done:** 2026-11-29
-**Followed:** `tasks/reference-notebooks-per-operation-replace-cheat-sheets.md`, whose pilot notebook drew the
+**Followed:** `tasks/archive/2026/11/29/reference-notebooks-per-operation-replace-cheat-sheets.md`, whose pilot notebook drew the
 figures this task improved.
 
 ## The request (2026-11-29, paraphrased)
@@ -41,4 +41,4 @@ left as they are: whether they get the grid is the maintainer's call. The camera
 
 Each figure was looked at as rendered by the notebook. `entrypoint/format.sh`, `pyright notebooks/` and
 `pytest -m "not slow"` passed in the container (2026-11-29). The book build with these figures is recorded in
-`tasks/reference-notebooks-per-operation-replace-cheat-sheets.md`.
+`tasks/archive/2026/11/29/reference-notebooks-per-operation-replace-cheat-sheets.md`.

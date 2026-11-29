@@ -18,7 +18,7 @@ until `tasks/archive/2026/11/19/notebooks-one-directory.md` merged them.
 | Classes | the graded `g2`/`g3` types | the full `G` classes, with bare-name aliases (the `CLAUDE.md` carve-out) |
 
 A third kind, the **reference notebook** (`reference-<operation>.py`), is a lookup page, not a
-lesson (2026-11-29, `tasks/reference-notebooks-per-operation-replace-cheat-sheets.md`):
+lesson (2026-11-29, `tasks/archive/2026/11/29/reference-notebooks-per-operation-replace-cheat-sheets.md`):
 
 - **Role and place:** one operation each; an appendix of the book (`index.rst`, last toctree), and the
   target of a row of the one-page reference card `book/docs/reference-card.rst`.
