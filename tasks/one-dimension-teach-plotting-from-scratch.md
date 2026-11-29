@@ -34,7 +34,7 @@ notebook read that way, the two open questions are answered, and `make format`, 
   `book/docs/proof-dependencies.dot`); `tasks/reference/book-notebook-teaching-style.md`.
 - **What the chapter does today.** Three parts. (1) "Two pieces": the input is `x * e_1` on a number line; the
   uniform scale `S_m` stretches it by `m`, the translate `T_b` slides it by `b`; `f = T_b ∘ S_m`
-  (`eq-mx-plus-b`, cited by both reference cards). (2) The notebook
+  (`eq-mx-plus-b`, cited by the reference notebook `notebooks/reference-scaling-translation.py`). (2) The notebook
   draws the familiar graph paper for `y = m * x + b`: families of slopes (`b = 0`) and intercepts (`m = 1`).
   (3) "Along one direction": for each input `x` a number line on the left shows `x * e_1` in black and a second
   number line on the right shows the output, with the **scale step** `m * x * e_1` as a green arrow and the
@@ -88,10 +88,10 @@ notebook read that way, the two open questions are answered, and `make format`, 
 2. **Where do scale and translate on relative number lines go, given the answer to 1?** The maintainer wants them
    after the plot. With (a) the plot is two pages later, so the section would sit on `plotting-a-table`, after the
    turn, where it can reuse `relative-graph-paper`'s language; the one-dimension chapter would then no longer mention
-   `S_m` and `T_b` at all, and `eq-mx-plus-b` (cited by `cheat-sheet-2d.rst` and
-   `cheat-sheet-3d.rst`) would move with it. The alternative is to keep the section on `one-dimension` after the
+   `S_m` and `T_b` at all, and `eq-mx-plus-b` (cited by
+   `notebooks/reference-scaling-translation.py`) would move with it. The alternative is to keep the section on `one-dimension` after the
    stacked number lines (before the turn), which keeps `eq-mx-plus-b` where it is. I recommend the section follow
-   the plot, on `plotting-a-table`, and that `eq-mx-plus-b` move there with the cards' citations updated. Is that the
+   the plot, on `plotting-a-table`, and that `eq-mx-plus-b` move there with the reference notebook's citation updated. Is that the
    order you want?
 
 ## Plan
@@ -102,7 +102,7 @@ notebook read that way, the two open questions are answered, and `make format`, 
 3. Write the relative-number-line scale and translate section (step 5) in the notebook and page it lands on; new
    helpers in `src/gacalc/epixscene/line_scene.py` for a number line whose origin and unit are those of a function
    (`number_line` takes `origin` today; it needs a unit), with every argument by keyword.
-4. Update what cites the old chapter: `eq-mx-plus-b` in `book/docs/cheat-sheet-2d.rst` and `cheat-sheet-3d.rst`; `book/docs/proof-dependencies.dot`; `tasks/reference/book-outline.md`;
+4. Update what cites the old chapter: `eq-mx-plus-b` in `notebooks/reference-scaling-translation.py`; `book/docs/proof-dependencies.dot`; `tasks/reference/book-outline.md`;
    `tasks/reference/teaching-order-and-dependencies.md`; `notebooks/README.md`; the forward pointer at the end of
    `one-dimension.rst` to `plotting-a-table`.
 5. Three forms: the Lean twin of the turn already exists (`plotted_point_eq`); the relative-number-line section needs

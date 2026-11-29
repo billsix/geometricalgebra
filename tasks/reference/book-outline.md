@@ -21,27 +21,33 @@ everything else (sets, number lines, relative graph paper, orthogonal, the dual,
 definition) was inferred and is open for the maintainer to reorder. The maintainer's raw ideas are
 preserved verbatim in the appendix.
 
-**Current reading order** (`book/docs/index.rst`: an unnumbered "Reference cards" toctree, then
-the captioned, numbered parts):
+**Current reading order** (`book/docs/index.rst`: an unnumbered "Reference card" toctree, the
+captioned, numbered parts, the API reference, then the appendix):
 
-- **Reference cards** (before Part I; not lessons): `cheat-sheet-gn`, `cheat-sheet-2d` and
-  `cheat-sheet-3d`. `cheat-sheet-gn` holds, once, every formula that is true in every dimension
-  𝒢ₙ (product rules, grade projection, reverse, magnitude, inverse, dot, wedge, projection and
-  rejection onto a blade, reflection, dual, scalar product, contractions). The plane and space
-  cards cite it. Each of their operations is a chain of partial bindings that starts at the kinds
-  of argument (vectors, a bivector, a trivector, a versor) and ends at coordinates, with as many
-  steps as the operation needs. Each card opens with its names by kind: scalars, vectors, the unit
-  of area or volume, a bivector `B = a ∧ b`, a versor `R = a * b`, a trivector `V = a ∧ b ∧ c`
-  (space), any multivector `A`; every name is defined even where no formula uses it. The parts of
-  a multivector are written with the grade projection `⟨A⟩_r`, never a subscript (a vector's
-  coordinates `a_1`, `a_2` keep theirs), and the unit planes are written as the product
-  `e₁ * e₂`. Each chain ends with "Taught in" links (`:doc:` / `:eq:`) to the pages that teach
-  it, so a card can show results before the book reaches them without breaking the teaching
-  order. Operations gacalc has but the book does not teach (even/odd parts, `exp`) sit in a last
-  "Also in gacalc" section that links to the API reference. When a page adds or relabels a
-  formula on a card, update the card. The coordinate forms were checked against gacalc by a
-  one-time script (`tasks/archive/2026/11/20/book-formula-cheat-sheets-2d-3d.md` says how to
-  get it back from git).
+- **Reference card** (before Part I; not a lesson): `book/docs/reference-card.rst`, one page. A
+  table with a row per operation: its name, its form in every dimension 𝒢ₙ, and the gacalc call.
+  Each name links to that operation's reference notebook in the appendix. When an operation is
+  added, add its row and its notebook together.
+- **Appendix — Reference notebooks** (last; not lessons): eighteen notebooks,
+  `notebooks/reference-<operation>.py`, one operation each: geometric product, grade projection,
+  reverse, magnitude, inverse, dot product, wedge product, cross product, angle/area/volume,
+  projection and rejection, reflection, rotation, dual, scaling and translation, reciprocal frame,
+  scalar product and contractions, even and odd parts, exponential. Each has a section for the
+  plane and one for space and, per kind of argument (vectors, a bivector, a trivector, a versor):
+  the formula, the gacalc call, the coordinates the call computes on symbolic values, and an ePiX
+  figure. Each ends with "Taught in" links (`{doc}` / `{eq}`) to the pages that teach it, so it
+  can show results before the book reaches them without breaking the teaching order. The three
+  operations the book does not teach (scalar product and contractions, even and odd parts, the
+  exponential) link to the API reference instead. When a page adds or relabels a formula an
+  operation's notebook cites, update the notebook. Rules for this kind of notebook:
+  `tasks/reference/demo-and-book-notebooks.md`. They replaced three hand-written reference cards
+  (`tasks/archive/2026/11/20/book-formula-cheat-sheets-2d-3d.md`,
+  `tasks/archive/2026/11/22/cheat-sheet-gn-section-and-explicit-names.md`), whose coordinate rows
+  had to be checked against gacalc by a one-time script; a notebook's coordinates are gacalc's own
+  output.
+- **In the PDF** every page of a toctree is a chapter, and the reference notebooks are lettered
+  appendices: the two headings on the root page are rubrics, not sections (under a section, every
+  page became a section of that one chapter), and a raw `\appendix` precedes the last toctree.
 - **Part I — The plane:** hook, canonical-form, one-dimension, multiplication, trigonometry, sets,
   vectors-as-number-lines, vector-addition, geometry-from-vectors, rotate (proof pages
   `proof-rotate`, `proof-rotate-from-a-to-b`), geometric-product, plotting-a-table,

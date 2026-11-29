@@ -1,0 +1,310 @@
+# ---
+# jupyter:
+#   kernelspec:
+#     display_name: Python 3
+#     language: python
+#     name: python3
+# ---
+
+# %% tags=["remove-cell"]
+# Copyright (c) 2025-2026 William Emerison Six
+# SPDX-License-Identifier: LGPL-2.1-only
+#
+# This library is free software; you can redistribute it and/or modify
+# it under the terms of the GNU Lesser General Public License, version
+# 2.1, as published by the Free Software Foundation.
+#
+# This library is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License (the LICENSE file in this repository)
+# for more details.
+
+# %% [markdown]
+# # Reference: The Wedge Product
+#
+# The wedge product of two multivectors keeps, from the product of each pair of their
+# parts, the part whose grade is the sum of the two grades. In every dimension:
+#
+# $$
+# A \wedge B = \sum_{r, s}
+#   \langle \langle A \rangle_r * \langle B \rangle_s \rangle_{r + s}
+# $$
+#
+# In gacalc this is `A ^ B`, or `A.wedge(B)`. The wedge of two vectors is a bivector:
+# the parallelogram they span, with its area and the plane it lies in.
+#
+# This page is for looking things up. For each kind of $A$ and $B$ it gives the formula,
+# the gacalc call, the coordinates that call computes, and a figure. The pages that
+# teach the wedge product are listed at the end.
+
+# %%
+import sympy
+
+from gacalc import g2, g3
+from gacalc.base import MultiVectorBase, Real
+from gacalc.epixscene.bootstrap_live import BLACK, scene_around
+from gacalc.epixscene.frame_scene import (
+    GRAY_EDGE,
+    LabelPos,
+    PendingFigure,
+    Point,
+    arrow,
+    box_edges,
+    note,
+    patch,
+    point,
+    scene_3d,
+)
+from gacalc.nbdisplay import at_values, show_difference
+
+# %% [markdown]
+# ## The plane
+#
+# ### Two vectors
+#
+# $$
+# \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}
+#   = \langle \vec{\mathbf{a}} * \vec{\mathbf{b}} \rangle_2
+#   = \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+# $$
+#
+# The first vector, $\vec{\mathbf{a}}$:
+
+# %%
+a_1: sympy.Symbol
+a_2: sympy.Symbol
+b_1: sympy.Symbol
+b_2: sympy.Symbol
+a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
+a: g2.Vector = g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2
+b: g2.Vector = g2.Scalar(b_1) * g2.e_1 + g2.Scalar(b_2) * g2.e_2
+a
+
+# %% [markdown]
+# and the second, $\vec{\mathbf{b}}$:
+
+# %%
+b
+
+# %% [markdown]
+# The wedge product, in coordinates. gacalc prints the unit of area
+# $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ as $\mathbf{e}_{12}$:
+
+# %%
+a ^ b
+
+# %% [markdown]
+# It is the grade-2 part of the product $\vec{\mathbf{a}} * \vec{\mathbf{b}}$. The
+# difference between the two:
+
+# %%
+grade_2_part: MultiVectorBase = (a * b).r_vector_part(2)
+show_difference(grade_2_part, a ^ b)
+
+# %% [markdown]
+# It is also $\vec{\mathbf{a}}$ times the rejection of $\vec{\mathbf{b}}$ from
+# $\vec{\mathbf{a}}$. The difference:
+
+# %%
+show_difference((a * b.rejected_away_from(a)).simplified(), a ^ b)
+
+# %% [markdown]
+# The order matters: $\vec{\mathbf{b}} \wedge \vec{\mathbf{a}}
+# = -\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$. Their sum:
+
+# %%
+(b ^ a) + (a ^ b)
+
+# %% [markdown]
+# The values used to draw the figure. Change them and rerun.
+
+# %%
+values_plane: list[tuple[sympy.Symbol, Real]] = [
+    (a_1, 2),
+    (a_2, 0.5),
+    (b_1, 0.5),
+    (b_2, 1.5),
+]
+
+# %% [markdown]
+# Drawn at those values. The number in $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$ is the
+# area of the parallelogram, with a plus sign when the turn from $\vec{\mathbf{a}}$ to
+# $\vec{\mathbf{b}}$ is counterclockwise. At these values the wedge is:
+
+# %%
+at_values(a ^ b, values_plane)
+
+# %% tags=["remove-input"]
+P_A: Point = point(coordinates=list(at_values(a, values_plane)))
+P_B: Point = point(coordinates=list(at_values(b, values_plane)))
+fig_plane: PendingFigure
+with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_plane:
+    patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
+    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+    arrow(
+        head=P_B,
+        color=BLACK,
+        text=r"$\vec{\mathbf{b}}$",
+        offset=Point(x=-6, y=4),
+        align=LabelPos.l,
+    )
+    note(
+        at=0.5 * (P_A + P_B),
+        text=r"$\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$",
+    )
+fig_plane
+
+# %% [markdown]
+# ### A vector and a bivector
+#
+# The plane has no grade 3, so the wedge of a vector and a bivector is zero:
+
+# %%
+a ^ (a ^ b)
+
+# %% [markdown]
+# ## Space
+#
+# ### Two vectors
+#
+# $$
+# \vec{\mathbf{p}} \wedge \vec{\mathbf{q}}
+#   = \langle \vec{\mathbf{p}} * \vec{\mathbf{q}} \rangle_2
+# $$
+#
+# The first vector, $\vec{\mathbf{p}}$:
+
+# %%
+p_1: sympy.Symbol
+p_2: sympy.Symbol
+p_3: sympy.Symbol
+q_1: sympy.Symbol
+q_2: sympy.Symbol
+q_3: sympy.Symbol
+p_1, p_2, p_3, q_1, q_2, q_3 = sympy.symbols("p_1 p_2 p_3 q_1 q_2 q_3", real=True)
+p: g3.Vector = (
+    g3.Scalar(p_1) * g3.e_1 + g3.Scalar(p_2) * g3.e_2 + g3.Scalar(p_3) * g3.e_3
+)
+q: g3.Vector = (
+    g3.Scalar(q_1) * g3.e_1 + g3.Scalar(q_2) * g3.e_2 + g3.Scalar(q_3) * g3.e_3
+)
+p
+
+# %% [markdown]
+# and the second, $\vec{\mathbf{q}}$:
+
+# %%
+q
+
+# %% [markdown]
+# The wedge product, in coordinates. It has a part in each coordinate plane; each number
+# is the signed area of the parallelogram's shadow on that plane:
+
+# %%
+B: g3.Bivector = p ^ q
+B
+
+# %% [markdown]
+# As in the plane, it is the grade-2 part of the product. The difference:
+
+# %%
+grade_2_part_space: MultiVectorBase = (p * q).r_vector_part(2)
+show_difference(grade_2_part_space, B)
+
+# %% [markdown]
+# ### A vector and a bivector, and three vectors
+#
+# With $B = \vec{\mathbf{p}} \wedge \vec{\mathbf{q}}$:
+#
+# $$
+# \vec{\mathbf{w}} \wedge B = \langle \vec{\mathbf{w}} * B \rangle_3
+#   = \vec{\mathbf{w}} \wedge \vec{\mathbf{p}} \wedge \vec{\mathbf{q}}
+#   = \det(\vec{\mathbf{w}}, \vec{\mathbf{p}}, \vec{\mathbf{q}})
+#   * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3
+# $$
+#
+# The vector, $\vec{\mathbf{w}}$:
+
+# %%
+w_1: sympy.Symbol
+w_2: sympy.Symbol
+w_3: sympy.Symbol
+w_1, w_2, w_3 = sympy.symbols("w_1 w_2 w_3", real=True)
+w: g3.Vector = (
+    g3.Scalar(w_1) * g3.e_1 + g3.Scalar(w_2) * g3.e_2 + g3.Scalar(w_3) * g3.e_3
+)
+w
+
+# %% [markdown]
+# Its wedge with $B$, in coordinates. gacalc prints the unit of volume
+# $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3$ as $\mathbf{e}_{123}$:
+
+# %%
+volume_element: g3.Trivector = (w ^ B).simplified()
+volume_element
+
+# %% [markdown]
+# The number in it is the signed volume of the box the three vectors span, the
+# determinant $\det(\vec{\mathbf{w}}, \vec{\mathbf{p}}, \vec{\mathbf{q}})$, which gacalc
+# computes as `w.signed_volume(p, q)`. The difference:
+
+# %%
+show_difference(volume_element, g3.Scalar(w.signed_volume(p, q)) * g3.e_123)
+
+# %% [markdown]
+# The values used to draw the figure. Change them and rerun.
+
+# %%
+values_space: list[tuple[sympy.Symbol, Real]] = [
+    (p_1, 2),
+    (p_2, 0.5),
+    (p_3, 0),
+    (q_1, 0),
+    (q_2, 2),
+    (q_3, 0.5),
+    (w_1, 0.25),
+    (w_2, -0.75),
+    (w_3, 1.5),
+]
+LOWER_LEFT: Point = Point(x=-2.6, y=-1.6)
+UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
+
+# %% [markdown]
+# Drawn at those values: the parallelogram $\vec{\mathbf{p}} \wedge \vec{\mathbf{q}}$
+# shaded, and the box that $\vec{\mathbf{w}}$ sweeps it into.
+
+# %% tags=["remove-input"]
+P_P: Point = point(coordinates=list(at_values(p, values_space)))
+P_Q: Point = point(coordinates=list(at_values(q, values_space)))
+P_W: Point = point(coordinates=list(at_values(w, values_space)))
+fig_space: PendingFigure
+with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
+    patch(corners=[Point(x=0, y=0, z=0), P_P, P_P + P_Q, P_Q])
+    box_edges(a=P_P, b=P_Q, c=P_W, color=GRAY_EDGE)
+    arrow(
+        head=P_P,
+        text=r"$\vec{\mathbf{p}}$",
+        offset=Point(x=4, y=-6),
+        align=LabelPos.b,
+    )
+    arrow(head=P_Q, text=r"$\vec{\mathbf{q}}$")
+    arrow(
+        head=P_W,
+        text=r"$\vec{\mathbf{w}}$",
+        offset=Point(x=0, y=8),
+        align=LabelPos.t,
+    )
+    note(
+        at=0.5 * (P_P + P_Q),
+        text=r"$\vec{\mathbf{p}} \wedge \vec{\mathbf{q}}$",
+    )
+fig_space
+
+# %% [markdown]
+# ## Taught in
+#
+# - The plane: {doc}`../product-from-projection`; and {doc}`../bootstrap-product`,
+#   equation {eq}`eq-bootstrap-dot-wedge-proj-rej`.
+# - Space: {doc}`../projection-rejection-3d`, {doc}`../dual-3d` and
+#   {doc}`../proof-reciprocal-frame`.

@@ -26,6 +26,9 @@ Releases before 0.0.14 predate this changelog and are not retro-documented here 
   (`scene2d`, `scene3d`, `frame_scene`, `bootstrap_live`, `line_scene`, `paper_scene`,
   `venn_scene`), moved into the package from `book/figures/epix/`. It needs ePiX
   (github.com/billsix/epix-mirror), which is not on PyPI; `import gacalc` never loads it.
+- **`gacalc.epixscene.frame_scene.plane_grid(a, b, extent=2)` and `hidden_axes()`**: a plane in a 3D
+  figure drawn as a patch ruled with its own graph paper (a line at every whole step of `a` and of
+  `b`), and the axes dashed where a patch covers them.
 - **`nbdisplay.show_cancellation(left, right, left_name, right_name)`** (and the
   `cancellation_latex` it displays): both sides of an identity expanded, then their difference
   blade by blade with each cancelling pair of terms marked by a shared number under an

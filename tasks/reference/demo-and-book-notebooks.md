@@ -7,7 +7,7 @@ notebooks like a graphing calculator, so there is one place to find them. The bo
 notebooks and the 11 demo notebooks were two directories (`book/docs/notebooks/` and `notebooks/`)
 until `tasks/archive/2026/11/19/notebooks-one-directory.md` merged them.
 
-## Two kinds, by role
+## Three kinds, by role
 
 | | Companion ("book notebook") | Exploration ("demo notebook", `display*.py`) |
 | --- | --- | --- |
@@ -16,6 +16,31 @@ until `tasks/archive/2026/11/19/notebooks-one-directory.md` merged them.
 | Values | symbolic throughout; numbers only in one plot-values cell and the figures | numbers before symbols |
 | Figures | live ePiX, through `gacalc.epixscene` | matplotlib, through `gacalc.nbplotutils` |
 | Classes | the graded `g2`/`g3` types | the full `G` classes, with bare-name aliases (the `CLAUDE.md` carve-out) |
+
+A third kind, the **reference notebook** (`reference-<operation>.py`), is a lookup page, not a
+lesson (2026-11-29, `tasks/reference-notebooks-per-operation-replace-cheat-sheets.md`):
+
+- **Role and place:** one operation each; an appendix of the book (`index.rst`, last toctree), and the
+  target of a row of the one-page reference card `book/docs/reference-card.rst`.
+- **Shape:** the form in every dimension and the gacalc call, in Markdown; then a section for the
+  plane and one for space; in each, a subsection per kind of argument with the formula, the call on
+  symbolic values, its output, and a live ePiX figure at plot values; last, "Taught in" links to the
+  teaching pages (`{doc}`../page``, `{eq}`label``; the paths are relative to `book/docs/notebooks/`).
+- **Headings are plain names** ("A vector onto a vector"), not the questions or claims a lesson's
+  headings are.
+- **Both dimensions in one notebook:** `from gacalc import g2, g3`, and every name qualified
+  (`g2.Vector`, `g3.e_1`), since the two modules export the same names. The plane's vectors are `a`,
+  `b`, `v`; space's are `p`, `q`, `w`, because a Python name cannot be rebound to a different type.
+- **Figure cells are tagged `remove-input`**, so the page shows the figure without the 25 lines that
+  draw it; the code stays in the notebook for a reader who runs it. `hide-input` collapses the code in
+  the HTML but the PDF still prints it.
+- **Where a hand-written form says more than the computed one** (one number times a vector, twice the
+  projection minus the vector), state it in Markdown and show its difference from the computed value
+  with `show_difference`. Where the computed coordinates run past a few lines (projection onto a
+  general plane, a rotation from one vector to another in space), do not print them: say so, and
+  check the call against a shorter form.
+- **An operation that only sorts terms** (grade projection, the reverse, even and odd parts, the
+  contractions) has no figure, and its opening says so.
 
 The differences are the notebook's role, not its location: the teaching rules for each kind are in
 `tasks/reference/book-notebook-teaching-style.md`. The two sets began apart because of history,

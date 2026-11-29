@@ -17,13 +17,13 @@ rotation, the geometric product, projection, reflection, and the algebra behind 
 starts again from the geometric product in three dimensions. Part IV collects the explorations:
 notebooks with no page of their own, which you can run and change yourself.
 
-Three reference cards come first: one for the formulas that hold in every dimension, one for the
-plane and one for space. The plane's and space's start each formula from the general line and fill
-it in down to coordinates, with a link to the page that teaches each one. They are for looking
-things up; the book itself starts at Part I.
+A reference card comes first: one page that lists every operation with its form in every
+dimension and the call that computes it. Each row links to a reference notebook in the appendix,
+which shows that operation for the plane and for space, in coordinates and with figures, and links
+to the pages that teach it. The card and the appendix are for looking things up; the book itself
+starts at Part I.
 
-Running the notebooks yourself
-------------------------------
+.. rubric:: Running the notebooks yourself
 
 Each page that calculates has a companion notebook, shown after the page, and Part IV is
 notebooks only. Every one of them runs on your own computer, like a graphing calculator: change
@@ -32,8 +32,7 @@ repository (https://github.com/billsix/geometricalgebra), ``make jupyter`` start
 in the ``notebooks/`` directory, which holds every notebook. Its ``README.md`` lists each
 notebook with its page.
 
-How the results build on each other
------------------------------------
+.. rubric:: How the results build on each other
 
 Each result is built only from results before it. A solid arrow from one box to another means
 the second is built from the first; a dashed arrow means the second is checked against the
@@ -43,11 +42,9 @@ first. Part III rebuilds the plane from scratch, so it is its own chain.
 
 .. toctree::
    :maxdepth: 1
-   :caption: Reference cards
+   :caption: Reference card
 
-   cheat-sheet-gn
-   cheat-sheet-2d
-   cheat-sheet-3d
+   reference-card
 
 .. toctree::
    :maxdepth: 2
@@ -124,8 +121,33 @@ first. Part III rebuilds the plane from scratch, so it is its own chain.
 
    api
 
+.. Everything after this line is an appendix in the PDF: each reference notebook is a lettered
+   chapter. The two headings above are rubrics, not sections, so that every page of the toctrees
+   is a chapter of the PDF; under a section they would all be sections of that one chapter.
+
+.. raw:: latex
+
+   \appendix
+
 .. toctree::
    :maxdepth: 1
    :caption: Appendix — Reference notebooks
 
+   notebooks/reference-geometric-product
+   notebooks/reference-grade-projection
+   notebooks/reference-reverse
+   notebooks/reference-magnitude
+   notebooks/reference-inverse
+   notebooks/reference-dot-product
+   notebooks/reference-wedge-product
+   notebooks/reference-cross-product
+   notebooks/reference-angle-area-volume
    notebooks/reference-projection-rejection
+   notebooks/reference-reflection
+   notebooks/reference-rotation
+   notebooks/reference-dual
+   notebooks/reference-scaling-translation
+   notebooks/reference-reciprocal-frame
+   notebooks/reference-scalar-product-contractions
+   notebooks/reference-even-odd-parts
+   notebooks/reference-exponential

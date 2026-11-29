@@ -5,13 +5,17 @@ again, the way you would use a graphing calculator. Start JupyterLab from the re
 root with `make jupyter` (it opens here, at http://127.0.0.1:8888); the files are
 percent-format `.py` notebooks, which JupyterLab opens as notebooks.
 
-There are two kinds:
+There are three kinds:
 
 - **Companions.** Each one goes with a page of the book, *Geometry 2*, and computes what
   the page derives, with every coordinate a symbol. Numbers appear only to draw the
   figures, and a cell near the top holds them: change it and rerun to see new pictures.
 - **Explorations.** Each one tours a part of the library, with numbers first and symbols
   after. They make up Part IV of the book.
+- **Reference notebooks.** Each one is a page to look one operation up on: its formula,
+  the gacalc call, the coordinates that call computes, and a figure, for the plane and
+  for space. They make up the book's appendix, and the book's one-page reference card
+  links to each.
 
 The notebooks that draw figures use ePiX, which the project's container image builds; it
 is not on PyPI.
@@ -79,3 +83,26 @@ is not on PyPI.
 | `displayg3measures.py` | 𝒢₃: areas and volumes |
 | `displayvectorcalc.py` | Vector calculus in 𝒢₃ — i, j, k and the cross product |
 | `displayproofs.py` | Proofs you can check, term by term |
+
+## Appendix — Reference notebooks
+
+| Notebook | Operation |
+| --- | --- |
+| `reference-geometric-product.py` | The geometric product |
+| `reference-grade-projection.py` | Grade projection |
+| `reference-reverse.py` | The reverse |
+| `reference-magnitude.py` | Magnitude |
+| `reference-inverse.py` | The inverse |
+| `reference-dot-product.py` | The dot product |
+| `reference-wedge-product.py` | The wedge product |
+| `reference-cross-product.py` | The cross product |
+| `reference-angle-area-volume.py` | Angle, area, volume and the unit bivector |
+| `reference-projection-rejection.py` | Projection and rejection |
+| `reference-reflection.py` | Reflection |
+| `reference-rotation.py` | Rotation |
+| `reference-dual.py` | The dual |
+| `reference-scaling-translation.py` | Scaling and translation |
+| `reference-reciprocal-frame.py` | The reciprocal frame |
+| `reference-scalar-product-contractions.py` | The scalar product and the contractions |
+| `reference-even-odd-parts.py` | Even and odd parts |
+| `reference-exponential.py` | The exponential |

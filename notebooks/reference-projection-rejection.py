@@ -176,10 +176,10 @@ fig_plane
 # The formulas are the plane's, with a third coordinate:
 #
 # $$
-# \operatorname{proj}_{\vec{\mathbf{p}}}(\vec{\mathbf{v}})
-#   = (\vec{\mathbf{v}} \cdot \vec{\mathbf{p}}) * \vec{\mathbf{p}}^{-1}, \qquad
-# \operatorname{rej}_{\vec{\mathbf{p}}}(\vec{\mathbf{v}})
-#   = (\vec{\mathbf{v}} \wedge \vec{\mathbf{p}}) * \vec{\mathbf{p}}^{-1}
+# \operatorname{proj}_{\vec{\mathbf{p}}}(\vec{\mathbf{w}})
+#   = (\vec{\mathbf{w}} \cdot \vec{\mathbf{p}}) * \vec{\mathbf{p}}^{-1}, \qquad
+# \operatorname{rej}_{\vec{\mathbf{p}}}(\vec{\mathbf{w}})
+#   = (\vec{\mathbf{w}} \wedge \vec{\mathbf{p}}) * \vec{\mathbf{p}}^{-1}
 # $$
 #
 # The vector to project onto, $\vec{\mathbf{p}}$:
@@ -188,38 +188,38 @@ fig_plane
 p_1: sympy.Symbol
 p_2: sympy.Symbol
 p_3: sympy.Symbol
-v_1: sympy.Symbol
-v_2: sympy.Symbol
-v_3: sympy.Symbol
-p_1, p_2, p_3, v_1, v_2, v_3 = sympy.symbols("p_1 p_2 p_3 v_1 v_2 v_3", real=True)
+w_1: sympy.Symbol
+w_2: sympy.Symbol
+w_3: sympy.Symbol
+p_1, p_2, p_3, w_1, w_2, w_3 = sympy.symbols("p_1 p_2 p_3 w_1 w_2 w_3", real=True)
 p: g3.Vector = (
     g3.Scalar(p_1) * g3.e_1 + g3.Scalar(p_2) * g3.e_2 + g3.Scalar(p_3) * g3.e_3
 )
-v: g3.Vector = (
-    g3.Scalar(v_1) * g3.e_1 + g3.Scalar(v_2) * g3.e_2 + g3.Scalar(v_3) * g3.e_3
+w: g3.Vector = (
+    g3.Scalar(w_1) * g3.e_1 + g3.Scalar(w_2) * g3.e_2 + g3.Scalar(w_3) * g3.e_3
 )
 p
 
 # %% [markdown]
-# and the vector to project, $\vec{\mathbf{v}}$:
+# and the vector to project, $\vec{\mathbf{w}}$:
 
 # %%
-v
+w
 
 # %% [markdown]
 # The projection, in coordinates. As in the plane, it is the number
-# $\frac{\vec{\mathbf{v}} \cdot \vec{\mathbf{p}}}{|\vec{\mathbf{p}}|^2}$ times
+# $\frac{\vec{\mathbf{w}} \cdot \vec{\mathbf{p}}}{|\vec{\mathbf{p}}|^2}$ times
 # $\vec{\mathbf{p}}$:
 
 # %%
-projection_onto_vector: g3.Vector = v.projected_onto(p).simplified()
+projection_onto_vector: g3.Vector = w.projected_onto(p).simplified()
 projection_onto_vector
 
 # %% [markdown]
 # The rejection, in coordinates:
 
 # %%
-rejection_from_vector: g3.Vector = v.rejected_away_from(p).simplified()
+rejection_from_vector: g3.Vector = w.rejected_away_from(p).simplified()
 rejection_from_vector
 
 # %% [markdown]
@@ -238,9 +238,9 @@ values_space: list[tuple[sympy.Symbol, Real]] = [
     (q_1, 0),
     (q_2, 1),
     (q_3, 0.5),
-    (v_1, 1.25),
-    (v_2, 1),
-    (v_3, 1.5),
+    (w_1, 1.25),
+    (w_2, 1),
+    (w_3, 1.5),
 ]
 LOWER_LEFT: Point = Point(x=-3.0, y=-2.4)
 UPPER_RIGHT: Point = Point(x=4.6, y=3.6)
@@ -251,7 +251,7 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.6)
 
 # %% tags=["remove-input"]
 P_P: Point = point(coordinates=list(at_values(p, values_space)))
-P_V: Point = point(coordinates=list(at_values(v, values_space)))
+P_W: Point = point(coordinates=list(at_values(w, values_space)))
 P_ONTO_VECTOR: Point = point(
     coordinates=list(at_values(projection_onto_vector, values_space))
 )
@@ -264,23 +264,23 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space_vecto
         offset=Point(x=0, y=8),
         align=LabelPos.t,
     )
-    arrow(head=P_V, text=r"$\vec{\mathbf{v}}$")
+    arrow(head=P_W, text=r"$\vec{\mathbf{w}}$")
     note(
         at=P_ONTO_VECTOR,
-        text=r"$\operatorname{proj}_{\vec{\mathbf{p}}}(\vec{\mathbf{v}})$",
+        text=r"$\operatorname{proj}_{\vec{\mathbf{p}}}(\vec{\mathbf{w}})$",
         color=GREEN,
         offset=Point(x=0, y=-10),
         align=LabelPos.br,
     )
-    arrow(head=P_V, tail=P_ONTO_VECTOR, color=BLUE)
+    arrow(head=P_W, tail=P_ONTO_VECTOR, color=BLUE)
     note(
-        at=0.5 * (P_ONTO_VECTOR + P_V),
-        text=r"$\operatorname{rej}_{\vec{\mathbf{p}}}(\vec{\mathbf{v}})$",
+        at=0.5 * (P_ONTO_VECTOR + P_W),
+        text=r"$\operatorname{rej}_{\vec{\mathbf{p}}}(\vec{\mathbf{w}})$",
         color=BLUE,
         offset=Point(x=8, y=0),
         align=LabelPos.r,
     )
-    right_angle(corner=P_ONTO_VECTOR, toward_a=P_P, toward_b=P_V - P_ONTO_VECTOR)
+    right_angle(corner=P_ONTO_VECTOR, toward_a=P_P, toward_b=P_W - P_ONTO_VECTOR)
 fig_space_vector
 
 # %% [markdown]
@@ -289,8 +289,8 @@ fig_space_vector
 # A plane through the origin is a bivector $B$:
 #
 # $$
-# \operatorname{proj}_{B}(\vec{\mathbf{v}}) = (\vec{\mathbf{v}} \cdot B) * B^{-1},
-# \qquad \operatorname{rej}_{B}(\vec{\mathbf{v}}) = (\vec{\mathbf{v}} \wedge B) * B^{-1}
+# \operatorname{proj}_{B}(\vec{\mathbf{w}}) = (\vec{\mathbf{w}} \cdot B) * B^{-1},
+# \qquad \operatorname{rej}_{B}(\vec{\mathbf{w}}) = (\vec{\mathbf{w}} \wedge B) * B^{-1}
 # $$
 #
 # When $B$ is a coordinate plane, the projection keeps two coordinates and the rejection
@@ -298,13 +298,13 @@ fig_space_vector
 # which gacalc names `e_12`:
 
 # %%
-v.projected_onto(g3.e_12)
+w.projected_onto(g3.e_12)
 
 # %% [markdown]
 # and the rejection from it:
 
 # %%
-v.rejected_away_from(g3.e_12)
+w.rejected_away_from(g3.e_12)
 
 # %% [markdown]
 # ### A vector onto any plane
@@ -322,23 +322,23 @@ B
 # %% [markdown]
 # The rejection, in coordinates. The denominator is $|B|^2$, and each coordinate carries
 # the same second factor, the number in
-# $\vec{\mathbf{v}} \wedge B = \det(\vec{\mathbf{v}}, \vec{\mathbf{p}}, \vec{\mathbf{q}}) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3$:
+# $\vec{\mathbf{w}} \wedge B = \det(\vec{\mathbf{w}}, \vec{\mathbf{p}}, \vec{\mathbf{q}}) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3$:
 
 # %%
-rejection_from_plane: g3.Vector = v.rejected_away_from(B).simplified()
+rejection_from_plane: g3.Vector = w.rejected_away_from(B).simplified()
 rejection_from_plane
 
 # %% [markdown]
-# The projection is what is left of $\vec{\mathbf{v}}$,
-# $\operatorname{proj}_{B}(\vec{\mathbf{v}}) = \vec{\mathbf{v}} -
-# \operatorname{rej}_{B}(\vec{\mathbf{v}})$. Its coordinates are not printed here: with
+# The projection is what is left of $\vec{\mathbf{w}}$,
+# $\operatorname{proj}_{B}(\vec{\mathbf{w}}) = \vec{\mathbf{w}} -
+# \operatorname{rej}_{B}(\vec{\mathbf{w}})$. Its coordinates are not printed here: with
 # every coordinate a symbol they fill fourteen lines. The call is
-# `v.projected_onto(B)`; the difference between it and $\vec{\mathbf{v}}$ minus the
+# `w.projected_onto(B)`; the difference between it and $\vec{\mathbf{w}}$ minus the
 # rejection:
 
 # %%
-projection_onto_plane: g3.Vector = v.projected_onto(B).simplified()
-show_difference(projection_onto_plane, v - rejection_from_plane)
+projection_onto_plane: g3.Vector = w.projected_onto(B).simplified()
+show_difference(projection_onto_plane, w - rejection_from_plane)
 
 # %% [markdown]
 # Drawn at the values above. The plane is ruled with its own graph paper, a line at
@@ -371,22 +371,22 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space_plane
     arrow(
         head=P_ONTO_PLANE,
         color=GREEN,
-        text=r"$\operatorname{proj}_{B}(\vec{\mathbf{v}})$",
+        text=r"$\operatorname{proj}_{B}(\vec{\mathbf{w}})$",
         offset=Point(x=8, y=-6),
         align=LabelPos.br,
     )
-    arrow(head=P_V, tail=P_ONTO_PLANE, color=BLUE)
+    arrow(head=P_W, tail=P_ONTO_PLANE, color=BLUE)
     note(
-        at=0.5 * (P_V + P_ONTO_PLANE),
-        text=r"$\operatorname{rej}_{B}(\vec{\mathbf{v}})$",
+        at=0.5 * (P_W + P_ONTO_PLANE),
+        text=r"$\operatorname{rej}_{B}(\vec{\mathbf{w}})$",
         color=BLUE,
         offset=Point(x=8, y=0),
         align=LabelPos.r,
     )
     right_angle(
-        corner=P_ONTO_PLANE, toward_a=-1 * P_ONTO_PLANE, toward_b=P_V - P_ONTO_PLANE
+        corner=P_ONTO_PLANE, toward_a=-1 * P_ONTO_PLANE, toward_b=P_W - P_ONTO_PLANE
     )
-    arrow(head=P_V, text=r"$\vec{\mathbf{v}}$")
+    arrow(head=P_W, text=r"$\vec{\mathbf{w}}$")
 fig_space_plane
 
 # %% [markdown]

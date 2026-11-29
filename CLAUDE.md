@@ -125,9 +125,11 @@ The library is split one-concept-per-file so a newcomer can import just the alge
   (`tests/test_epixscene_import_boundary.py`), and the root `conftest.py` skips them when `epix`
   is missing.
 - `notebooks/` — **every notebook** (jupytext percent-format `.py`; `notebooks/README.md` lists them),
-  the one directory `make jupyter` opens. Two kinds, by role
-  (`tasks/reference/book-notebook-teaching-style.md`): the book's **companions**, one per page and
-  named after it, and the **explorations** that make up the book's Part IV: `displaymv.py`
+  the one directory `make jupyter` opens. Three kinds, by role
+  (`tasks/reference/demo-and-book-notebooks.md`, `book-notebook-teaching-style.md`): the book's
+  **companions**, one per page and named after it; the **reference notebooks**
+  (`reference-<operation>.py`, one operation each, the book's appendix, linked from the one-page
+  `book/docs/reference-card.rst`); and the **explorations** that make up the book's Part IV: `displaymv.py`
   (general `Gn`), `displayg2.py`/`displayg3.py` (the product with the specialized classes) and their
   follow-ons `displayg2areas.py`, `displayg2transforms.py`, `displayg3measures.py`,
   `displaygraded.py` (graded subtypes), `displayvectorcalc.py` (i/j/k display symbols + `cross`),
