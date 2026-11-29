@@ -32,6 +32,7 @@ from _projection_scene import (
     B,
 )
 
+from gacalc.epixscene.frame_scene import right_angle
 from gacalc.epixscene.scene2d import (
     PendingFigure,
     Point,
@@ -61,6 +62,7 @@ with unit_circle_scene(lower_left=SP_LOWER_LEFT, upper_right=SP_UPPER_RIGHT) as 
         align=epix.LabelPos.r,
     )
     dashed_vector(tail=A, head=PROJ)
+    right_angle(corner=PROJ, toward_a=-1 * PROJ, toward_b=A - PROJ, size=0.1)
 
 # %%
 fig

@@ -52,6 +52,7 @@ from gacalc.epixscene.bootstrap_live import (
     dashed_arrow,
     note,
     point,
+    right_angle,
     scene_around,
 )
 from gacalc.functions import InvertibleFunction, inverse
@@ -241,6 +242,7 @@ with scene_around(points=[P_A, P_B, -1 * P_B, P_REFLECTION]) as fig_parts:
     )
     arrow(head=P_A, tail=P_PROJECTION, color=BLUE)
     arrow(head=P_REFLECTION, tail=P_PROJECTION, color=BLUE)
+    right_angle(corner=P_PROJECTION, toward_a=P_PROJECTION, toward_b=P_A - P_PROJECTION)
     note(
         at=0.5 * (P_PROJECTION + P_A),
         text=r"$\operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",

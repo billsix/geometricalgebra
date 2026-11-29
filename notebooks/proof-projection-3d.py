@@ -51,6 +51,7 @@ from gacalc.epixscene.frame_scene import (
     dashed_arrow,
     note,
     point,
+    right_angle,
     scene_3d,
 )
 from gacalc.functions import InvertibleFunction, inverse
@@ -250,6 +251,7 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_keep_x:
         align=LabelPos.bl,
     )
     arrow(head=P_A_ALIGNED, tail=P_X, color=BLUE)
+    right_angle(corner=P_X, toward_a=-1 * P_X, toward_b=P_A_ALIGNED - P_X)
 fig_keep_x
 
 # %% [markdown]
@@ -307,6 +309,9 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_back:
     )
     arrow(head=P_B, text=r"$\vec{\mathbf{b}}$", align=LabelPos.b)
     arrow(head=P_A, tail=P_PROJECTION, color=BLUE)
+    right_angle(
+        corner=P_PROJECTION, toward_a=-1 * P_PROJECTION, toward_b=P_A - P_PROJECTION
+    )
     note(
         at=0.5 * (P_PROJECTION + P_A),
         text=r"$\operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",

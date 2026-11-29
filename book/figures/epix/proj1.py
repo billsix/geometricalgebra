@@ -32,6 +32,7 @@ from _projection_scene import (
     B,
 )
 
+from gacalc.epixscene.frame_scene import right_angle
 from gacalc.epixscene.scene2d import (
     PendingFigure,
     Point,
@@ -65,6 +66,7 @@ with unit_circle_scene(
     )
     # the perpendicular dropped from a to its foot on the line
     dashed_vector(tail=A, head=PROJ)
+    right_angle(corner=PROJ, toward_a=-1 * PROJ, toward_b=A - PROJ, size=0.1)
 
 # %%
 fig

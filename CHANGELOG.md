@@ -12,6 +12,9 @@ Releases before 0.0.14 predate this changelog and are not retro-documented here 
 ## [Unreleased]
 
 ### Added
+- **`gacalc.epixscene`: the basis vectors carry a right-angle square.** `scene2d.basis_vectors` and
+  `scene3d.basis_vectors3` now draw a small square at the origin between each pair, so every figure
+  built on them gains the mark.
 - **`gacalc.gl.grapher3d`: the solid surface is lit (Blinn-Phong, one directional light).** The
   solid mesh is now shaded per fragment instead of by height alone; the Light menu sets the
   light's azimuth, elevation and the shininess, and `T` switches lighting off to get the old

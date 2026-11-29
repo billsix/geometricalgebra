@@ -24,6 +24,7 @@ from __future__ import annotations
 
 from _projection_scene import PROJ, PROJ_LOWER_LEFT, PROJ_UPPER_RIGHT, A
 
+from gacalc.epixscene.frame_scene import right_angle
 from gacalc.epixscene.scene2d import (
     BLUE,
     GREEN,
@@ -58,6 +59,7 @@ with unit_circle_scene(
     epix.pen(color=GREEN, width=2.0)
     epix.arrow(tail=PROJ, head=A, scale=0.7)
     epix.label_color(color=epix.black())
+    right_angle(corner=PROJ, toward_a=-1 * PROJ, toward_b=A - PROJ, size=0.1)
 
 # %%
 fig

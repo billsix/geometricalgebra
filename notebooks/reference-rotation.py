@@ -66,6 +66,7 @@ from gacalc.epixscene.frame_scene import (
     hidden_axes,
     plane_grid,
     point,
+    right_angle,
     scene_3d,
 )
 from gacalc.epixscene.scene2d import wedge
@@ -316,13 +317,19 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 # %% tags=["remove-input"]
 P_W: Point = point(coordinates=list(at_values(w, values_space)))
 P_TURNED: Point = point(coordinates=list(at_values(turned, values_space)))
+P_W_FOOT: Point = Point(x=P_W.x1(), y=P_W.x2(), z=0)
+P_TURNED_FOOT: Point = Point(x=P_TURNED.x1(), y=P_TURNED.x2(), z=0)
 fig_space: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
     plane_grid(a=Point(x=1, y=0, z=0), b=Point(x=0, y=1, z=0))
     hidden_axes()
-    dashed_arrow(tail=P_W, head=Point(x=P_W.x1(), y=P_W.x2(), z=0))
-    dashed_arrow(
-        tail=P_TURNED, head=Point(x=P_TURNED.x1(), y=P_TURNED.x2(), z=0), color=BLUE
+    dashed_arrow(tail=P_W, head=P_W_FOOT)
+    dashed_arrow(tail=P_TURNED, head=P_TURNED_FOOT, color=BLUE)
+    right_angle(corner=P_W_FOOT, toward_a=-1 * P_W_FOOT, toward_b=P_W - P_W_FOOT)
+    right_angle(
+        corner=P_TURNED_FOOT,
+        toward_a=-1 * P_TURNED_FOOT,
+        toward_b=P_TURNED - P_TURNED_FOOT,
     )
     arrow(head=P_W, text=r"$\vec{\mathbf{w}}$")
     arrow(

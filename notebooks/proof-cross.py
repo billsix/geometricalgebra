@@ -53,6 +53,7 @@ from gacalc.epixscene.frame_scene import (
     arrow,
     dashed_arrow,
     point,
+    right_angle,
     scene_3d,
 )
 from gacalc.functions import InvertibleFunction, inverse
@@ -278,6 +279,8 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_reduced:
         text=r"$|\vec{\mathbf{a}}| * b''_2 * \vec{\mathbf{e}}_3$",
         align=LabelPos.l,
     )
+    right_angle(corner=ORIGIN3, toward_a=P_A_ALIGNED, toward_b=P_CROSS_REDUCED)
+    right_angle(corner=ORIGIN3, toward_a=P_B_REDUCED, toward_b=P_CROSS_REDUCED)
 fig_reduced
 
 # %% [markdown]
@@ -315,6 +318,8 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_back:
         text=r"$\vec{\mathbf{a}} \times \vec{\mathbf{b}}$",
         align=LabelPos.l,
     )
+    right_angle(corner=ORIGIN3, toward_a=P_A, toward_b=P_CROSS)
+    right_angle(corner=ORIGIN3, toward_a=P_B, toward_b=P_CROSS)
 fig_back
 
 # %% [markdown]

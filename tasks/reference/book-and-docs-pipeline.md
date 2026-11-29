@@ -245,8 +245,10 @@ Rules for every figure, prebuilt or drawn live in a notebook.
   meet at 90 degrees and the reader is meant to know it (a rejection against its projection, a normal against
   its plane, a cross product against its factors, the vectors of an orthogonal frame), draw the right-angle
   square: `gacalc.epixscene.frame_scene.right_angle(corner=, toward_a=, toward_b=)`, which works in the plane
-  and in space. A figure that leaves one out says why in a comment. The sweep over the existing figures is
-  `tasks/figures-mark-every-right-angle.md`.
+  and in space. A figure that leaves one out says why in a comment. The basis vectors carry their own square
+  at the origin (`scene2d.basis_vectors`, `scene3d.basis_vectors3`); a figure that draws its own basis vectors
+  marks them itself. Graph-paper grid lines are not marked cell by cell. The sweep that applied this:
+  `tasks/archive/2026/11/29/figures-mark-every-right-angle.md`.
 
 ## Executable notebooks: the Sphinx-in-venv requirement (hard-won, 2026-08-03)
 

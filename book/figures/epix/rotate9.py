@@ -47,6 +47,7 @@ from _rotation_scene import (
     wedge,
 )
 
+from gacalc.epixscene.frame_scene import right_angle
 from gacalc.epixscene.scene2d import dashed_vector
 
 # %%
@@ -142,6 +143,10 @@ with unit_circle_scene(
     )
     epix.label_angle(t=0)
     epix.label_color(color=epix.black())
+    right_angle(corner=foot, toward_a=-1 * foot, toward_b=rotated - foot, size=0.08)
+    right_angle(
+        corner=big_foot, toward_a=-1 * big_foot, toward_b=result - big_foot, size=0.1
+    )
 
 # %%
 fig

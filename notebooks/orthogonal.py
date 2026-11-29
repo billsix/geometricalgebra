@@ -46,6 +46,7 @@ from gacalc.epixscene.bootstrap_live import (
     BLACK,
     BLUE,
     GREEN,
+    ORIGIN2,
     PURPLE,
     LabelPos,
     PendingFigure,
@@ -53,6 +54,7 @@ from gacalc.epixscene.bootstrap_live import (
     arrow,
     dashed_arrow,
     point,
+    right_angle,
     scene_around,
 )
 from gacalc.frame import make_orthogonal_frame
@@ -151,6 +153,7 @@ with scene_around(points=[P_A, P_B, -1 * P_B, P_PROJECTION, P_REJECTION]) as fig
         color=PURPLE,
         text=r"$rej_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
     )
+    right_angle(corner=ORIGIN2, toward_a=P_B, toward_b=P_REJECTION)
 fig_split
 
 # %% [markdown]
@@ -232,6 +235,7 @@ fig_frame: PendingFigure
 with scene_around(points=[P_W_1, P_W_2, -1 * P_W_1, -1 * P_W_2]) as fig_frame:
     arrow(head=P_W_1, color=GREEN, text=r"$\vec{\mathbf{w}}_1$")
     arrow(head=P_W_2, color=PURPLE, text=r"$\vec{\mathbf{w}}_2$")
+    right_angle(corner=ORIGIN2, toward_a=P_W_1, toward_b=P_W_2)
 fig_frame
 
 # %% [markdown]

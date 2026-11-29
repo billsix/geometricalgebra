@@ -84,7 +84,8 @@ def frame_scene(
 
 def basis_vectors3() -> None:
     r"""The unit basis vectors :math:`\vec{\mathbf{e}}_1`, :math:`\vec{\mathbf{e}}_2`,
-    :math:`\vec{\mathbf{e}}_3` as arrows from the origin, labelled (the 3D
+    :math:`\vec{\mathbf{e}}_3` as arrows from the origin, labelled, with a small square
+    marking the right angle between each pair (the 3D
     :func:`gacalc.epixscene.scene2d.basis_vectors`)."""
     epix.line_style(style="-")  # solid, whatever the figure left set
     epix.nofill()
@@ -96,6 +97,18 @@ def basis_vectors3() -> None:
         Point(x=0, y=0, z=1),
     ):
         epix.arrow(tail=ORIGIN3, head=head, scale=0.6)
+    # the right-angle square between each pair of them
+    epix.pen(color=BASIS, width=0.8)
+    side: float = 0.18
+    first: Point
+    second: Point
+    for first, second in (
+        (Point(x=side, y=0, z=0), Point(x=0, y=side, z=0)),
+        (Point(x=0, y=side, z=0), Point(x=0, y=0, z=side)),
+        (Point(x=side, y=0, z=0), Point(x=0, y=0, z=side)),
+    ):
+        epix.line(tail=first, head=first + second)
+        epix.line(tail=first + second, head=second)
     epix.label_color(color=BASIS)
     epix.label(
         at=Point(x=1, y=0, z=0),

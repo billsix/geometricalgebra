@@ -40,6 +40,8 @@ from _rotation_scene import (
     wedge,
 )
 
+from gacalc.epixscene.frame_scene import right_angle
+
 # %%
 unit_point: Point = polar(radius=1, angle=BETA)
 a: Point = polar(radius=R, angle=BETA)
@@ -65,6 +67,7 @@ with unit_circle_scene() as fig:
         offset=Point(x=0, y=-13),
     )
     vector(head=a, text=r"$r * (\cos(\beta),\ \sin(\beta))$")
+    right_angle(corner=foot, toward_a=-1 * foot, toward_b=unit_point - foot, size=0.1)
 
 # %%
 fig

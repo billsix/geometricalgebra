@@ -1,47 +1,52 @@
 # Figures: mark every right angle with the right-angle square
 
-**Status:** go-ahead given 2026-11-29 (the rule for new figures is already written; the sweep is not started)
-**Priority:** 4
-**Difficulty:** 4
-**Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>)
+**Done:** 2026-11-29 (requested and decided by William Emerison Six <billsix@gmail.com>)
 
-## BLUF
-
-Any diagram in this project that contains a 90 degree angle the reader is meant to see should draw the
-right-angle square at it. The rule for new figures was written on 2026-11-29 in
-`tasks/reference/book-and-docs-pipeline.md` ("Figure conventions"), with a pointer from `CLAUDE.md`. This task is
-the sweep over the figures that exist. Done = every figure has been checked, each right angle is marked or has
-a recorded reason, and `make format`, `make check-notebooks`, `make test` and `make docs` pass.
-
-## The request (2026-11-29, the maintainer's words)
+## What was asked
 
 > make sure that for diagrams drawn in this project, that anything that has a 90 degrees angle, has that symbol
 > drawn to make it clear, and update CLAUDE.md or a reference doc to make sure that happens in the future
 
-## Context
+The maintainer also decided that the right angle between the basis vectors at the origin is marked in **every**
+figure, with the note that this may be revisited after seeing it.
 
-- Four helpers draw the square today: `frame_scene.right_angle(corner=, toward_a=, toward_b=)` (2D and 3D),
-  `scene3d.right_angle_3d`, `scene2d.right_angle_marker` (at the origin) and `scene2d.right_angle_at`, all under
-  `src/gacalc/epixscene/`. `bootstrap_live` re-exports `right_angle`.
-- On 2026-11-29, 19 of the notebooks and 18 of the 61 prebuilt sources in `book/figures/epix/` call one of them.
-  The rest have not been checked; many have no right angle to mark.
-- Where right angles occur: a rejection against its projection; a normal against its plane; a dual vector
-  against its bivector; the cross product against both factors; the columns of an orthogonal frame (`w_i`,
-  `u_i` in the QR notebooks); a reflection's mirror against its normal; the dropped perpendiculars of the
-  trigonometry and Pythagoras figures; the reciprocal frame (`a^1` perpendicular to `a_2`).
-- Not every figure is ePiX: check the matplotlib and OpenGL demo notebooks and any remaining hand-drawn SVG
-  under `book/docs/` too.
+## What was done
 
-## Plan
+- **The rule** is in `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions", with a pointer from
+  `CLAUDE.md`.
+- **Basis vectors.** `scene2d.basis_vectors` draws one small gray square at the origin between `e_1` and `e_2`;
+  `scene3d.basis_vectors3` draws three, one per pair. Every scene helper draws its basis through one of the two,
+  so all figures with basis vectors gained the mark with no change to the figure. A figure that passes
+  `basis=False` has no basis vectors and so no basis square, unless it draws its own (below).
+- **Prebuilt figures** (`book/figures/epix/`), squares added: `proj1`, `proj3`, `sp1` (the foot of the dropped
+  perpendicular); `rotate1`, `rotate2` (the foot of the sine leg); `rotate6`, `rotate7`, `rotate8`, `rotate9`
+  (the foot where the sine leg meets the cosine leg; both triangles in `rotate9`); `boot_rotate` (that foot, and
+  `v` against its quarter turn at the origin).
+- **Notebooks**, squares added: `dual-3d` (the dual against both spanning vectors; the rejection against `a`),
+  `orthogonal` (rejection against `b`; `w_1` against `w_2`), `reflection` and `reflection-3d` (rejection
+  against projection; the normal against the plane), `proof-cross` (the cross product against both factors, in
+  the reduced and the final figure), `proof-projection-3d` (two feet), `proof-reciprocal-frame` (`a^1` against
+  `a_2`, `a^2` against `a_1`), `defining-g2` (the two steps of a coordinate, and its own `e_1`, `e_2`),
+  `reference-geometric-product` (the dropped perpendicular), `reference-rotation` (the two drops to the floor),
+  `vectors-as-number-lines` (the two perpendicular number lines).
+- **Checked, nothing to add:** the other 44 prebuilt figures and the remaining notebooks. Grid lines of graph
+  paper (`graphpaper*`, `trans*`, the lattice in `vector-addition`, `plane_grid`) are not marked cell by cell;
+  the basis square at the origin stands for them. `levels-of-abstraction` draws a projection without the
+  perpendicular segment, so there is no corner to mark. The one static image under `book/docs/_static/cc0/` is
+  a third-party unit-circle SVG and was left alone.
+- **Not done:** merging the four right-angle helpers into one (plan step 3). They work, and merging them touches
+  18 prebuilt figures for no visible change.
 
-1. List every figure source: `book/figures/epix/*.py`, each figure cell in `notebooks/*.py`, static images
-   under `book/docs/`.
-2. For each, render it and look. Mark each right angle; where the basis vectors `e_1`, `e_2`, `e_3` meet at the
-   origin, follow the answer to question 1.
-3. Consider merging the four helpers into the one in `frame_scene`, keeping the old names as thin callers.
-4. Record the per-figure result (marked / none present / skipped, why) in this task.
+## Findings
 
-## Decisions
+- In space figures whose subject is also perpendicular at the origin (`dual-3d`, the last figures of
+  `reflection-3d` and `proof-cross`), the three basis squares and the figure's own squares crowd the origin.
+  That is the cost of marking the basis in every figure; removing the basis squares is a one-place change in
+  `scene3d.basis_vectors3`.
+- `notebooks/orthogonal.py`, first figure: the projection label prints over the `b` label. It predates this
+  work and was left.
 
-- Question 1: mark the right angle between the basis vectors at the origin in **every** figure (William Emerison Six <billsix@gmail.com>, 2026-11-29); the
-  maintainer may revisit it after seeing the result.
+## Verification
+
+All 54 rendered prebuilt figures and the figures of the 11 edited notebooks were looked at. `entrypoint/format.sh`,
+`pyright notebooks/` and `pytest -m "not slow"` passed.

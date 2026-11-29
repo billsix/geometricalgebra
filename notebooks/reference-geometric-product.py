@@ -54,6 +54,7 @@ from gacalc.epixscene.frame_scene import (
     note,
     patch,
     point,
+    right_angle,
 )
 from gacalc.nbdisplay import at_values, show_difference, show_mult
 
@@ -175,6 +176,7 @@ with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_plane:
         align=LabelPos.l,
     )
     dashed_arrow(tail=P_B, head=P_ALONG)
+    right_angle(corner=P_ALONG, toward_a=-1 * P_ALONG, toward_b=P_B - P_ALONG)
     note(
         at=0.5 * (P_A + P_B) + Point(x=0.3, y=0.3),
         text=r"$\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$",

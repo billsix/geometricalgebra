@@ -37,6 +37,7 @@ from _bootstrap_scene import (
     colored_vector,
 )
 
+from gacalc.epixscene.frame_scene import right_angle
 from gacalc.epixscene.scene2d import (
     ORIGIN,
     PendingFigure,
@@ -97,6 +98,13 @@ with unit_circle_scene(
         offset=Point(x=4, y=7),
         align=epix.LabelPos.tr,
     )
+    right_angle(
+        corner=ROTATE_COS_PART,
+        toward_a=-1 * ROTATE_COS_PART,
+        toward_b=ROTATE_RESULT - ROTATE_COS_PART,
+        size=0.1,
+    )
+    right_angle(corner=ORIGIN, toward_a=ROTATE_V, toward_b=ROTATE_V_PERP, size=0.1)
 
 # %%
 fig
