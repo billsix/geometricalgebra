@@ -52,7 +52,7 @@ from gacalc.epixscene.frame_scene import (
     arrow,
     point,
 )
-from gacalc.nbdisplay import at_values
+from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
 # ## The plane
@@ -69,13 +69,8 @@ from gacalc.nbdisplay import at_values
 # The vector $\vec{\mathbf{a}}$:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: g2.Vector = g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2
-b: g2.Vector = g2.Scalar(b_1) * g2.e_1 + g2.Scalar(b_2) * g2.e_2
+a: g2.Vector = g2.G.symbolic_vector(prefix="a")
+b: g2.Vector = g2.G.symbolic_vector(prefix="b")
 a
 
 # %% [markdown]
@@ -130,7 +125,9 @@ R.inverse().simplified()
 # The values used to draw the figure. Change them and rerun.
 
 # %%
-values_plane: list[tuple[sympy.Symbol, Real]] = [(a_1, 1.5), (a_2, 0.75)]
+values_plane: list[tuple[sympy.Symbol, Real]] = [
+    *values_for(a, [1.5, 0.75]),
+]
 
 # %% [markdown]
 # Drawn at those values: $\vec{\mathbf{a}}$ and its inverse, in blue, along the same
@@ -164,19 +161,8 @@ fig_plane
 # ### A vector
 
 # %%
-p_1: sympy.Symbol
-p_2: sympy.Symbol
-p_3: sympy.Symbol
-q_1: sympy.Symbol
-q_2: sympy.Symbol
-q_3: sympy.Symbol
-p_1, p_2, p_3, q_1, q_2, q_3 = sympy.symbols("p_1 p_2 p_3 q_1 q_2 q_3", real=True)
-p: g3.Vector = (
-    g3.Scalar(p_1) * g3.e_1 + g3.Scalar(p_2) * g3.e_2 + g3.Scalar(p_3) * g3.e_3
-)
-q: g3.Vector = (
-    g3.Scalar(q_1) * g3.e_1 + g3.Scalar(q_2) * g3.e_2 + g3.Scalar(q_3) * g3.e_3
-)
+p: g3.Vector = g3.G.symbolic_vector(prefix="p")
+q: g3.Vector = g3.G.symbolic_vector(prefix="q")
 p.inverse()
 
 # %% [markdown]

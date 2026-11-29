@@ -70,10 +70,7 @@ turn
 # (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)}$ and `v.rotate(theta)`:
 
 # %%
-v_1: sympy.Symbol
-v_2: sympy.Symbol
-v_1, v_2 = sympy.symbols("v_1 v_2", real=True)
-v: g2.Vector = g2.Scalar(v_1) * g2.e_1 + g2.Scalar(v_2) * g2.e_2
+v: g2.Vector = g2.G.symbolic_vector(prefix="v")
 show_difference((v * turn).simplified(), v.rotate(theta))
 
 # %% [markdown]

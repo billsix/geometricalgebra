@@ -56,8 +56,8 @@ warnings.filterwarnings("error", category=RuntimeWarning)
 # Two general vectors of space, $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$:
 
 # %%
-a_vec: G = G.symbolic_multivector(prefix="a").r_vector_part(1)
-b_vec: G = G.symbolic_multivector(prefix="b").r_vector_part(1)
+a_vec: Vector = G.symbolic_multivector(prefix="a").r_vector_part(1)
+b_vec: Vector = G.symbolic_multivector(prefix="b").r_vector_part(1)
 a_vec
 
 # %% [markdown]
@@ -82,7 +82,7 @@ area(a_vec, b_vec)
 # (`signed_area` exists only in 𝒢₂.) A third vector, $\vec{\mathbf{c}}$:
 
 # %%
-c_vec: G = G.symbolic_multivector(prefix="c").r_vector_part(1)
+c_vec: Vector = G.symbolic_multivector(prefix="c").r_vector_part(1)
 c_vec
 
 # %% [markdown]

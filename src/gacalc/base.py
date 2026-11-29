@@ -946,29 +946,31 @@ class MultiVectorBase(abc.ABC):
 
     @classmethod
     def symbolic_multivector(cls, n: int, prefix: str) -> typing.Self:
-        """A general multivector of 𝒢ₙ with a distinct symbolic coefficient on every
-        basis blade — ``prefix0`` * 1 + ``prefix1`` * e₁ + … over all  2ⁿ  blades.
+        """A general multivector of 𝒢ₙ with a distinct real symbolic coefficient on
+        every basis blade, named from ``prefix`` and the blade's indices —
+        ``prefix_0`` * 1 + ``prefix_1`` * e₁ + … + ``prefix_{12}`` * e₁₂ + … over all
+        2ⁿ  blades.
 
         The workhorse for proving an identity symbolically: build one of these,
         run the operation, and check the result simplifies to the expected form.
 
         Args:
             n: the dimension of the algebra (gives 2ⁿ symbolic coefficients).
-            prefix: the base name for the generated ``sympy`` symbols (``"a"``
-                gives ``a0``, ``a1``, …).
+            prefix: the letter the symbols start with (``"a"`` gives ``a_0``,
+                ``a_1``, …, ``a_{12}``, …; several indices are braced so LaTeX sets
+                them all as the subscript).
 
         Returns:
-            Self: a multivector carrying one distinct symbol per basis blade.
+            Self: a multivector carrying one distinct real symbol per basis blade.
 
         Examples:
             In one dimension there are two blades, 1 and e₁, so two symbols:
 
             >>> import sympy
             >>> from gacalc.gn import e_1, MultiVector
-            >>> a0: sympy.Symbol
-            >>> a1: sympy.Symbol
-            >>> a0, a1 = sympy.symbols("a0 a1")
-            >>> MultiVector.symbolic_multivector(1, "a") == a0 + a1 * e_1
+            >>> a_0: sympy.Symbol = sympy.Symbol("a_0", real=True)
+            >>> a_1: sympy.Symbol = sympy.Symbol("a_1", real=True)
+            >>> MultiVector.symbolic_multivector(1, "a") == a_0 + a_1 * e_1
             True
 
             In the plane every grade is present -- scalar, vector and bivector:
@@ -976,9 +978,25 @@ class MultiVectorBase(abc.ABC):
             >>> MultiVector.symbolic_multivector(2, "b").grades()
             [0, 1, 2]
         """
-        mv: list[MultiVectorBase] = list(cls.bases(n))
-        symbols: list[sympy.Symbol] = sympy.symbols(prefix + ":" + str(len(mv)))
-        return sum([s * blade for s, blade in zip(symbols, mv)], start=cls.zero())
+
+        def symbol(blade: Blade) -> sympy.Symbol:
+            indices: str = "".join(str(i) for i in blade)
+            match len(blade):
+                case 0:
+                    return sympy.Symbol(prefix + "_0", real=True)
+                case 1:
+                    return sympy.Symbol(prefix + "_" + indices, real=True)
+                case _:
+                    return sympy.Symbol(prefix + "_{" + indices + "}", real=True)
+
+        # the same order as ``bases``: the powerset of the indices, by grade
+        blades: chain[Blade] = chain.from_iterable(
+            combinations(range(1, n + 1), r) for r in range(n + 1)
+        )
+        return sum(
+            [symbol(b) * unit for b, unit in zip(blades, cls.bases(n), strict=True)],
+            start=cls.zero(),
+        )
 
     @classmethod
     def unit_pseudoscalar_squared(cls, n: int) -> typing.Self:

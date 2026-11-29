@@ -5345,6 +5345,85 @@ def generate_scalar(n: int, name: str, full_name: str) -> list[ast.stmt]:
     ]
 
 
+def symbol_name_expr(blade: Blade, alone: bool) -> ast.expr:
+    """``prefix + "_<subscript>"`` for the symbolic coefficient on ``blade``.
+
+    The subscript is the blade's indices, braced when there are several so LaTeX sets
+    them all as the subscript: ``p_1``, ``B_{12}``.  The scalar coefficient is ``p_0``,
+    or the bare ``prefix`` when it is the type's only coefficient (``alone``)."""
+    if blade == ():
+        return (
+            name_ref("prefix")
+            if alone
+            else ast.BinOp(name_ref("prefix"), ast.Add(), constant("_0"))
+        )
+    indices: str = "".join(str(i) for i in blade)
+    suffix: str = "_" + indices if len(blade) == 1 else "_{" + indices + "}"
+    return ast.BinOp(name_ref("prefix"), ast.Add(), constant(suffix))
+
+
+def symbolic_coefficients(blades: Sequence[Blade]) -> list[tuple[str, ast.expr]]:
+    """``(field, sympy.Symbol(<name>, real=True))`` for each blade, in order."""
+    return [
+        (
+            field_name(b),
+            call(
+                attribute("sympy", "Symbol"),
+                [symbol_name_expr(b, alone=len(blades) == 1)],
+                real=constant(True),
+            ),
+        )
+        for b in blades
+    ]
+
+
+def symbolic_factory_defs(n: int) -> list[ast.stmt]:
+    """The ``symbolic_scalar`` / ``symbolic_vector`` / … classmethods of the full class:
+    one per graded type of 𝒢ₙ, each returning that type with a distinct real symbol
+    on every blade it holds."""
+
+    def symbol_text(blade: Blade, alone: bool) -> str:
+        if blade == ():
+            return "p" if alone else "p_0"
+        indices: str = "".join(str(i) for i in blade)
+        return "p_" + indices if len(blade) == 1 else "p_{" + indices + "}"
+
+    def factory(spec: TypeSpec) -> ast.stmt:
+        alone: bool = len(spec.blades) == 1
+        shown: str = ", ".join(
+            f"{field_name(b)}={symbol_text(b, alone)}" for b in spec.blades
+        )
+        method: str = "symbolic_" + spec.name.lower()
+        doc: str = (
+            f"A {spec.name} of 𝒢{_subscript(n)} with a distinct real symbol on every\n"
+            "blade it holds, named from ``prefix`` and the blade's indices.\n"
+            "\n"
+            "Args:\n"
+            "    prefix: the letter the symbols start with.\n"
+            "\n"
+            "Returns:\n"
+            f"    {spec.name}: the symbolic value, for computing with coordinates left\n"
+            "    as symbols.\n"
+            "\n"
+            "Examples:\n"
+            f"    >>> from gacalc.g{n} import G\n"
+            f'    >>> G.{method}(prefix="p")\n'
+            f"    g{n}.{spec.name}({shown})\n"
+        )
+        return function_def(
+            method,
+            [
+                doc_expr(doc),
+                return_stmt(construct(spec.name, symbolic_coefficients(spec.blades))),
+            ],
+            params=[argument("cls"), argument("prefix", name_ref("str"))],
+            decorators=[name_ref("classmethod")],
+            returns=name_ref(spec.name),
+        )
+
+    return [factory(spec) for spec in [scalar_spec(n), *graded_specs(n)]]
+
+
 def generate_class(n: int, name: str) -> list[ast.stmt]:
     """The full all-blades G_n class, hand-built as `ast` nodes (level C)."""
 
@@ -5510,11 +5589,14 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
             returns=self_ann,
         )
 
+    # The grade-g part is built as that grade's own type (Scalar, Vector, Bivector, …),
+    # so a literal ``r`` types precisely through the @overload stubs below; a grade
+    # 𝒢ₙ does not have comes back as the zero Scalar, as on the graded types.
     rvp_cases: list[ast.match_case] = [
         ast.match_case(
             pattern=ast.MatchValue(constant(g)),
             body=result_stmts(
-                name,
+                grade_name(g),
                 [
                     (field_name(b), attribute("self", field_name(b)))
                     for b in by_grade[g]
@@ -5525,9 +5607,46 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
     ]
     rvp_cases.append(
         ast.match_case(
-            pattern=ast.MatchAs(pattern=None, name=None), body=result_stmts(name, [])
+            pattern=ast.MatchAs(pattern=None, name=None),
+            body=result_stmts(
+                scalar_spec(n).name, [(field_name(()), cast_coef(constant(0)))]
+            ),
         )
     )
+    rvp_overload_stubs: list[ast.stmt] = [
+        function_def(
+            "r_vector_part",
+            [ast.Expr(constant(...))],
+            params=[argument("self"), argument("r", annotation)],
+            decorators=[attribute("typing", "overload")],
+            returns=returns,
+        )
+        for annotation, returns in [
+            *(
+                (
+                    subscript(attribute("typing", "Literal"), constant(g)),
+                    name_ref(grade_name(g)),
+                )
+                for g in range(n + 1)
+            ),
+            # a non-literal ``r: int`` can select any grade part
+            (name_ref("int"), name_ref("MultiVectorBase")),
+        ]
+    ]
+    rvp_impl: ast.FunctionDef = function_def(
+        "r_vector_part",
+        method_doc_stmts("r_vector_part")
+        + [ast.Match(subject=name_ref("r"), cases=rvp_cases)],
+        params=[argument("self"), argument("r", name_ref("int"))],
+        returns=name_ref("MultiVectorBase"),
+    )
+    # the base declares ``-> Self``; the full class returns each grade's own type
+    rvp_impl.decorator_list.append(
+        header_comment("ty: ignore[invalid-method-override]")
+    )
+    # the classes holding the even grades and the odd grades of 𝒢ₙ
+    even_type: str = "Versor" if n >= 2 else scalar_spec(n).name
+    odd_type: str = "Odd" if n >= 3 else grade_name(1)
 
     rev_pairs: list[tuple[str, ast.expr]] = []
     b: Blade
@@ -5665,29 +5784,7 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
                 [
                     ast.If(
                         default_dim_test(),
-                        [
-                            return_stmt(
-                                construct(
-                                    "cls",
-                                    [
-                                        (
-                                            field_name(b),
-                                            call(
-                                                attribute("sympy", "Symbol"),
-                                                [
-                                                    ast.BinOp(
-                                                        name_ref("prefix"),
-                                                        ast.Add(),
-                                                        constant(str(i)),
-                                                    )
-                                                ],
-                                            ),
-                                        )
-                                        for i, b in enumerate(blades)
-                                    ],
-                                )
-                            )
-                        ],
+                        [return_stmt(construct("cls", symbolic_coefficients(blades)))],
                         [],
                     ),
                     return_stmt(
@@ -5706,6 +5803,7 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
                 decorators=[name_ref("classmethod")],
                 returns=self_ann,
             ),
+            *symbolic_factory_defs(n),
         ]
 
     body: list[ast.stmt] = [
@@ -5757,13 +5855,8 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
         grades_method(
             [(g, [field_name(b) for b in by_grade[g]]) for g in range(n + 1)]
         ),
-        function_def(
-            "r_vector_part",
-            method_doc_stmts("r_vector_part")
-            + [ast.Match(subject=name_ref("r"), cases=rvp_cases)],
-            params=[argument("self"), argument("r", name_ref("int"))],
-            returns=self_ann,
-        ),
+        *rvp_overload_stubs,
+        rvp_impl,
         function_def(
             "reverse",
             method_doc_stmts("reverse") + result_stmts(name, rev_pairs),
@@ -5771,13 +5864,13 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
         ),
         function_def(
             "even_part",
-            method_doc_stmts("even_part") + result_stmts(name, grade_copy(0)),
-            returns=self_ann,
+            method_doc_stmts("even_part") + result_stmts(even_type, grade_copy(0)),
+            returns=name_ref(even_type),
         ),
         function_def(
             "odd_part",
-            method_doc_stmts("odd_part") + result_stmts(name, grade_copy(1)),
-            returns=self_ann,
+            method_doc_stmts("odd_part") + result_stmts(odd_type, grade_copy(1)),
+            returns=name_ref(odd_type),
         ),
         is_close_method(name, fields),
         iter_method(blades),

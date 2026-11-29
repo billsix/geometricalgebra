@@ -495,3 +495,43 @@ def test_graded_type_raises_on_a_blade_it_cannot_hold(
 def test_full_class_builds_every_blade() -> None:
     assert g3.G.unit_pseudoscalar(3) == g3.G.e_123
     assert len(list(g3.G.bases())) == 8
+
+
+def test_symbolic_factories_return_the_graded_type_with_blade_named_real_symbols() -> (
+    None
+):
+    p: g3.Vector = g3.G.symbolic_vector(prefix="p")
+    assert type(p) is g3.Vector
+    assert list(p) == [sympy.Symbol(f"p_{i}", real=True) for i in (1, 2, 3)]
+    plane: g3.Bivector = g3.G.symbolic_bivector(prefix="B")
+    assert type(plane) is g3.Bivector
+    assert list(plane) == [
+        sympy.Symbol("B_{" + indices + "}", real=True) for indices in ("12", "13", "23")
+    ]
+    assert list(g3.G.symbolic_scalar(prefix="s")) == [sympy.Symbol("s", real=True)]
+    assert type(g3.G.symbolic_trivector(prefix="T")) is g3.Trivector
+    assert type(g3.G.symbolic_versor(prefix="R")) is g3.Versor
+    assert type(g3.G.symbolic_odd(prefix="o")) is g3.Odd
+    assert type(g2.G.symbolic_vector(prefix="a")) is g2.Vector
+    assert type(g2.G.symbolic_versor(prefix="R")) is g2.Versor
+    assert type(g1.G.symbolic_vector(prefix="a")) is g1.Vector
+    # the general multivector uses the same names
+    assert g3.G.symbolic_multivector(prefix="p").r_vector_part(1) == p
+
+
+def test_full_class_grade_projections_return_the_graded_type() -> None:
+    space: g3.G = g3.G.symbolic_multivector(prefix="a")
+    assert type(space.r_vector_part(0)) is g3.Scalar
+    assert type(space.r_vector_part(1)) is g3.Vector
+    assert type(space.r_vector_part(2)) is g3.Bivector
+    assert type(space.r_vector_part(3)) is g3.Trivector
+    assert space.r_vector_part(4) == g3.Scalar(0)
+    assert type(space.even_part()) is g3.Versor
+    assert type(space.odd_part()) is g3.Odd
+    assert space.even_part() + space.odd_part() == space
+    plane: g2.G = g2.G.symbolic_multivector(prefix="a")
+    assert type(plane.even_part()) is g2.Versor
+    assert type(plane.odd_part()) is g2.Vector
+    line: g1.G = g1.G.symbolic_multivector(prefix="a")
+    assert type(line.even_part()) is g1.Scalar
+    assert type(line.odd_part()) is g1.Vector

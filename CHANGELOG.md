@@ -12,6 +12,12 @@ Releases before 0.0.14 predate this changelog and are not retro-documented here 
 ## [Unreleased]
 
 ### Added
+- **`G.symbolic_scalar`, `symbolic_vector`, `symbolic_bivector`, `symbolic_trivector`,
+  `symbolic_versor`, `symbolic_odd`** (classmethods of the full class in `g1`, `g2`, `g3`; each
+  exists where the algebra has that type): `g3.G.symbolic_vector(prefix="p")` is a `g3.Vector` with
+  the real symbols `p_1, p_2, p_3`; a bivector gets `B_{12}, B_{13}, B_{23}`.
+- **`gacalc.nbdisplay.values_for(value, numbers)`**: the `(symbol, number)` pairs giving each
+  symbolic coefficient its number, for `at_values`.
 - **`gacalc.epixscene.frame_scene.coordinate_grid(a, b, low=-1, high=3)`**: the graph paper of a
   coordinate plane (the floor by default), lines only, for a 3D figure. `scene3d.plane3` now rules its
   patch with a line at every whole step unless `faint=True`.
@@ -79,6 +85,15 @@ Releases before 0.0.14 predate this changelog and are not retro-documented here 
   coordinate versions of both, with the plane's normal written out from its coordinates.
 
 ### Changed
+- **BREAKING: `symbolic_multivector` names its symbols by blade and makes them real.** They were
+  `a0, a1, …` by position with no assumptions; they are now `a_0` (the scalar), `a_1`, `a_2`,
+  `a_{12}`, … with `real=True`, in `MultiVectorBase` and in the generated `G` classes. Code that
+  rebuilt those symbols by name (`sympy.symbols("a0 a1")`) no longer gets the same symbols.
+- **BREAKING: the grade projections of the full class `G` (`g1`, `g2`, `g3`) return the graded
+  type.** `G.r_vector_part(r)` returns `Scalar`, `Vector`, `Bivector` or `Trivector` for
+  `r` = 0, 1, 2, 3 (typed through `Literal` overloads; a grade the algebra lacks gives the zero
+  `Scalar`), `G.even_part()` returns `Versor` (`Scalar` in `g1`), and `G.odd_part()` returns `Vector`
+  (`Odd` in `g3`). They returned `G`. The values are equal to the old ones; their class differs.
 - **`base.latex_visible_length`** counts a `\frac` as the wider of its numerator and
   denominator (they stack), not both, so a long value with fractions breaks into fewer rows.
 - **A long value's LaTeX breaks into rows.** `_repr_latex_` / `blade_dict_latex` (new `width`

@@ -40,7 +40,6 @@
 # no figure. The pages that teach it are listed at the end.
 
 # %%
-import sympy
 
 from gacalc import g2, g3
 from gacalc.nbdisplay import show_difference
@@ -58,13 +57,8 @@ from gacalc.nbdisplay import show_difference
 # A vector is its own reverse:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: g2.Vector = g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2
-b: g2.Vector = g2.Scalar(b_1) * g2.e_1 + g2.Scalar(b_2) * g2.e_2
+a: g2.Vector = g2.G.symbolic_vector(prefix="a")
+b: g2.Vector = g2.G.symbolic_vector(prefix="b")
 a.reverse()
 
 # %% [markdown]
@@ -128,19 +122,8 @@ A.reverse()
 # The bivector $B = \vec{\mathbf{p}} \wedge \vec{\mathbf{q}}$:
 
 # %%
-p_1: sympy.Symbol
-p_2: sympy.Symbol
-p_3: sympy.Symbol
-q_1: sympy.Symbol
-q_2: sympy.Symbol
-q_3: sympy.Symbol
-p_1, p_2, p_3, q_1, q_2, q_3 = sympy.symbols("p_1 p_2 p_3 q_1 q_2 q_3", real=True)
-p: g3.Vector = (
-    g3.Scalar(p_1) * g3.e_1 + g3.Scalar(p_2) * g3.e_2 + g3.Scalar(p_3) * g3.e_3
-)
-q: g3.Vector = (
-    g3.Scalar(q_1) * g3.e_1 + g3.Scalar(q_2) * g3.e_2 + g3.Scalar(q_3) * g3.e_3
-)
+p: g3.Vector = g3.G.symbolic_vector(prefix="p")
+q: g3.Vector = g3.G.symbolic_vector(prefix="q")
 B_space: g3.Bivector = p ^ q
 B_space
 

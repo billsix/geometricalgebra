@@ -58,7 +58,7 @@ from gacalc.epixscene.frame_scene import (
     right_angle,
     scene_3d,
 )
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import at_values, show_difference, values_for
 
 # %% [markdown]
 # ## Space
@@ -89,19 +89,8 @@ g3.e_3.cross(g3.e_1)
 # The first vector, $\vec{\mathbf{p}}$:
 
 # %%
-p_1: sympy.Symbol
-p_2: sympy.Symbol
-p_3: sympy.Symbol
-q_1: sympy.Symbol
-q_2: sympy.Symbol
-q_3: sympy.Symbol
-p_1, p_2, p_3, q_1, q_2, q_3 = sympy.symbols("p_1 p_2 p_3 q_1 q_2 q_3", real=True)
-p: g3.Vector = (
-    g3.Scalar(p_1) * g3.e_1 + g3.Scalar(p_2) * g3.e_2 + g3.Scalar(p_3) * g3.e_3
-)
-q: g3.Vector = (
-    g3.Scalar(q_1) * g3.e_1 + g3.Scalar(q_2) * g3.e_2 + g3.Scalar(q_3) * g3.e_3
-)
+p: g3.Vector = g3.G.symbolic_vector(prefix="p")
+q: g3.Vector = g3.G.symbolic_vector(prefix="q")
 p
 
 # %% [markdown]
@@ -166,13 +155,7 @@ show_difference(cross.magnitude() ** 2, p.area(q) ** 2)
 # computes as `p.signed_volume(q, w)`. The difference between the two:
 
 # %%
-w_1: sympy.Symbol
-w_2: sympy.Symbol
-w_3: sympy.Symbol
-w_1, w_2, w_3 = sympy.symbols("w_1 w_2 w_3", real=True)
-w: g3.Vector = (
-    g3.Scalar(w_1) * g3.e_1 + g3.Scalar(w_2) * g3.e_2 + g3.Scalar(w_3) * g3.e_3
-)
+w: g3.Vector = g3.G.symbolic_vector(prefix="w")
 show_difference(w.dot(cross).scalar_part(), p.signed_volume(q, w))
 
 # %% [markdown]
@@ -180,12 +163,8 @@ show_difference(w.dot(cross).scalar_part(), p.signed_volume(q, w))
 
 # %%
 values_space: list[tuple[sympy.Symbol, Real]] = [
-    (p_1, 1.5),
-    (p_2, 0.5),
-    (p_3, 0),
-    (q_1, 0),
-    (q_2, 1.5),
-    (q_3, 0.5),
+    *values_for(p, [1.5, 0.5, 0]),
+    *values_for(q, [0, 1.5, 0.5]),
 ]
 LOWER_LEFT: Point = Point(x=-1.6, y=-1.6)
 UPPER_RIGHT: Point = Point(x=4.6, y=3.4)

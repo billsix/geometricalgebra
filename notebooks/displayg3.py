@@ -47,7 +47,7 @@ import warnings
 from IPython.display import Math, display
 
 from gacalc.base import MultiVectorBase
-from gacalc.g3 import G
+from gacalc.g3 import Bivector, G, Vector
 from gacalc.nbdisplay import show_difference, show_mult
 from gacalc.nbplotutils import plot_multivector
 
@@ -142,14 +142,14 @@ A_full
 # Its arrow part is a general vector $\vec{\mathbf{a}}$,
 
 # %%
-a_vec: G = G.symbolic_multivector(prefix="a").r_vector_part(1)
+a_vec: Vector = G.symbolic_multivector(prefix="a").r_vector_part(1)
 a_vec
 
 # %% [markdown]
 # and a second one is $\vec{\mathbf{b}}$:
 
 # %%
-b_vec: G = G.symbolic_multivector(prefix="b").r_vector_part(1)
+b_vec: Vector = G.symbolic_multivector(prefix="b").r_vector_part(1)
 b_vec
 
 # %% [markdown]
@@ -258,7 +258,7 @@ for x in G.bases():
 # the cross product. The wedge of $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$,
 
 # %%
-B: G = a_vec ^ b_vec
+B: Bivector = a_vec ^ b_vec
 B
 
 # %% [markdown]

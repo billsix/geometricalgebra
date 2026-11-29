@@ -91,6 +91,45 @@ def at_values(
             return number_at(value)
 
 
+def values_for(
+    value: MultiVectorBase, numbers: Sequence[Real]
+) -> list[tuple[sympy.Symbol, Real]]:
+    """The ``(symbol, number)`` pairs that give each symbolic coefficient of ``value``
+    its number, in blade order: the plot values of one symbolic vector, ready for
+    :func:`at_values`.
+
+    Args:
+        value: a multivector whose every coefficient is a single symbol, as built by
+            ``G.symbolic_vector`` and its siblings.
+        numbers: one number per coefficient, in the order ``value`` displays them.
+
+    Returns:
+        list[tuple[sympy.Symbol, Real]]: the pairs.
+
+    Raises:
+        ValueError: if a coefficient is not a single symbol, or the counts differ.
+
+    >>> from gacalc.g2 import G, Vector
+    >>> a: Vector = G.symbolic_vector(prefix="a")
+    >>> values_for(a, [3, 4])
+    [(a_1, 3), (a_2, 4)]
+    >>> at_values(a.magnitude(), values_for(a, [3, 4]))
+    5
+    """
+    coefficients: list[Real] = list(value)
+    if len(coefficients) != len(numbers):
+        raise ValueError(
+            f"{len(coefficients)} coefficients but {len(numbers)} numbers given"
+        )
+
+    def symbol(coefficient: Real) -> sympy.Symbol:
+        if not isinstance(coefficient, sympy.Symbol):
+            raise ValueError(f"the coefficient {coefficient} is not a single symbol")
+        return coefficient
+
+    return [(symbol(c), number) for c, number in zip(coefficients, numbers)]
+
+
 def _blade_terms(mv: MultiVectorBase) -> list[MultiVectorBase]:
     """The single-blade multivectors that sum to ``mv`` (its product-table terms),
     ordered by grade, then by blade.

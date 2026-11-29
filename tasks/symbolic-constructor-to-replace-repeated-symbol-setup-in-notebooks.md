@@ -1,119 +1,61 @@
 # Notebooks: one call for a symbolic vector, in place of the repeated symbol setup
 
-**Status:** go-ahead given 2026-11-29; decisions below; in progress
-**Priority:** 4
-**Difficulty:** 5
-**Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>)
+**Done:** 2026-11-29 (requested and decided by William Emerison Six <billsix@gmail.com>)
 
-## BLUF
+## What was asked
 
-Most notebooks open with ten or more lines that declare sympy symbols and assemble a symbolic vector from them,
-and the student reads that block again in every notebook. Find out whether one call, such as the existing
-`symbolic_multivector` followed by a grade projection, or a new constructor that takes the letter ("a", "b"),
-can replace it. Done = a written recommendation with a before/after of one notebook, the maintainer's decision,
-and, if approved, the constructor plus the sweep over the notebooks with the usual gates passing.
+> take a look at stuff like this [eleven lines declaring six symbols and assembling two vectors], and see if it
+> could be better to just call the symbolic multivector method or whatever, and call a grade on it, so that we
+> don't have to have the student see the code to create symbolic versions over and over again. You could
+> parameterize the beginnings like "a" or "b" I think.
 
-## The request (2026-11-29, the maintainer's words)
+## What was found
 
-> take a look at stuff like this [the block below], and see if it could be better to just call the symbolic
-> multivector method or whatever, and call a grade on it, so that we don't have to have the student see the code
-> to create symbolic versions over and over again. You could parameterize the beginnings like "a" or "b" I think.
+- 56 notebooks declared 442 symbols on 441 `name: sympy.Symbol` lines.
+- "Symbolic multivector, then take a grade" did not give a vector: `G.symbolic_multivector(...)` and its
+  `r_vector_part(1)` both returned the general type `G`, with symbols `p0 … p7` numbered by position and not
+  real. (The grade projection now returns the graded type:
+  `tasks/archive/2026/11/29/g-grade-projections-return-graded-types.md`.)
+- A symbol made again by name with the same assumptions is the same symbol, and iterating a vector yields its
+  coefficients, so neither single coordinates nor plot values need the declarations.
 
-```python
-p_1: sympy.Symbol
-p_2: sympy.Symbol
-p_3: sympy.Symbol
-w_1: sympy.Symbol
-w_2: sympy.Symbol
-w_3: sympy.Symbol
-p_1, p_2, p_3, w_1, w_2, w_3 = sympy.symbols("p_1 p_2 p_3 w_1 w_2 w_3", real=True)
-p: g3.Vector = (
-    g3.Scalar(p_1) * g3.e_1 + g3.Scalar(p_2) * g3.e_2 + g3.Scalar(p_3) * g3.e_3
-)
-w: g3.Vector = (
-    g3.Scalar(w_1) * g3.e_1 + g3.Scalar(w_2) * g3.e_2 + g3.Scalar(w_3) * g3.e_3
-)
-p
-```
+## Decisions (the maintainer, 2026-11-29)
 
-## Context (facts checked 2026-11-29)
+- A family of classmethods on the general class `G`, beside `symbolic_multivector`, and no second spelling on
+  the graded classes: one spelling then works in `g1`, `g2`, `g3` and can later be added to `gn`.
+- Symbols named by blade and real: `p_1, p_2, p_3`; `B_{12}, B_{13}, B_{23}`, braced so the subscript
+  renders as two digits.
+- `symbolic_multivector` renamed the same way and made real, as a flagged breaking change.
+- The 18 reference notebooks first; the rest is `tasks/symbolic-constructors-sweep-the-teaching-notebooks.md`.
 
-- Size: 116 `sympy.symbols(` calls across 56 files in `notebooks/`.
-- `MultiVectorBase.symbolic_multivector(n, prefix)` exists (`src/gacalc/base.py`; the generated `g2`/`g3`
-  classes carry it with `n` optional). It cannot be dropped in as is, for four reasons:
-  1. its symbols are named `a0, a1, …` by blade position, so in space the bivector coefficients are `a4…a6`,
-     where the book writes `a_1, a_2, a_3` for a vector and `B_{12}` and so on for a bivector;
-  2. the symbols are not created with `real=True`, which the notebooks rely on for simplification;
-  3. it returns a general multivector, and whether `.grade(1)` on it is typed `g3.Vector` for pyright and ty
-     has to be checked;
-  4. the notebooks use the symbols themselves afterwards: the plot values are a list of `(symbol, number)`
-     pairs for `nbdisplay.at_values`, and hand-written coordinate forms are built from `a_1`, `b_2`.
-- Every binding in a notebook is annotated (`tasks/reference/demo-and-book-notebooks.md`), which is why the
-  block above is as long as it is.
-- The first notebooks a student meets teach how a symbolic vector is built; those should keep the long form
-  once.
+## What was done
 
-## Investigation result (2026-11-29)
+- **Library** (generated; the change is in `tools/gen_specialized.py`, `symbolic_factory_defs`):
+  `G.symbolic_scalar`, `symbolic_vector`, `symbolic_bivector`, `symbolic_trivector`, `symbolic_versor`,
+  `symbolic_odd`, each present where the dimension has that type and each returning it. The scalar
+  coefficient is `p_0`, or the bare prefix when it is the type's only coefficient.
+  `MultiVectorBase.symbolic_multivector` (`src/gacalc/base.py`) and the generated one use the same names.
+- **`gacalc.nbdisplay.values_for(value, numbers)`**: the plot-value pairs of one symbolic value.
+- **The 18 reference notebooks**, by the codemod that was kept until this record was archived
+  (`tasks/adhoc/.../use_symbolic_constructors.py`, removed in the archive commit): 538 lines removed, 132
+  added. The block in the request is now
 
-Measured and prototyped; no notebook or library file was changed.
+  ```python
+  p: g3.Vector = g3.G.symbolic_vector(prefix="p")
+  w: g3.Vector = g3.G.symbolic_vector(prefix="w")
+  ```
 
-- **Size.** 56 notebooks declare 442 symbols on 441 `name: sympy.Symbol` lines, before the `sympy.symbols(...)`
-  call and the line that assembles each vector. In most of the 18 reference notebooks the symbols are used for
-  nothing else except the list of plot values.
-- **"Symbolic multivector, then take a grade" does not work as hoped.** `g3.G.symbolic_multivector(prefix="p")`
-  returns the general type `G`, and its grade projection `r_vector_part(1)` also returns `G`, not
-  `g3.Vector`. So `p.projected_onto(...)`, the typed products and the display of a vector would all change.
-  Its symbols are also `p0 … p7` by blade position and not real.
-- **A constructor on each graded class works.** Prototype (a free function over the class's own constructor
-  parameters, run in the image): `symbolic(g3.Vector, "p")` gives `g3.Vector` with `p_1, p_2, p_3`;
-  `symbolic(g3.Bivector, "B")` gives `B_{12}, B_{13}, B_{23}`; a versor gets `R_0, R_{12}, …`. All symbols
-  real. The LaTeX display is the same as today's.
-- **A symbol made again by name is the same symbol.** `sympy.Symbol("p_1", real=True)` equals the coefficient
-  inside the constructed vector, and the vector equals the hand-assembled one. A notebook that needs one
-  coordinate by name can therefore still get it.
-- **Plot values need no symbols.** Iterating a vector yields its coefficients, so
-  `list(zip(p, [2, 0.5, 0]))` is already the `(symbol, number)` list that `at_values` takes.
+- **Kept in the long form:** the plane sections of `reference-projection-rejection` and
+  `reference-reflection`, whose hand-written forms use `a_1`, `b_2` by name; and the symbols that are not
+  vector coordinates (`theta`, `m`, `m_1 … m_3`).
+- **Two notebooks needed a second plot-value list**, because a vector must now exist before a list names it:
+  `reference-dot-product` (`values_with_v`) and `reference-projection-rejection` (`values_with_q`), each with
+  a one-line Markdown lead-in.
+- **Rule** for reference notebooks: `tasks/reference/demo-and-book-notebooks.md`. Generator note:
+  `tasks/reference/code-generator-architecture.md`. `CHANGELOG.md`: two Added entries, one BREAKING.
+- **Not done:** the same family for `gacalc.gn`, which has no graded classes to return.
 
-## Recommendation
+## Verification
 
-Add a generated classmethod `symbolic(prefix)` to every graded class of `g1`, `g2`, `g3` (and the `gn`
-equivalent), and a small `nbdisplay.values_for(p, [2, 0.5, 0])` so the plot-value cell reads plainly. The block
-in the request becomes:
-
-```python
-p: g3.Vector = g3.Vector.symbolic("p")
-w: g3.Vector = g3.Vector.symbolic("w")
-p
-```
-
-and its plot values:
-
-```python
-values_space: list[tuple[sympy.Symbol, Real]] = [
-    *values_for(p, [2, 0.5, 0]),
-    *values_for(w, [0.25, -0.75, 1.5]),
-]
-```
-
-Sweep the reference notebooks and the later teaching notebooks to this form. Keep the long form in the
-notebooks that teach how a symbolic vector is built (`defining-g2`, the first of the bootstrap pages) and in
-the ones whose prose works with individual coordinates on nearly every line (`frame-qr-2d`, 57 such lines;
-`bootstrap-rotation`, 31; `frame-qr-3d`, 22).
-
-Costs: a public API addition (`CHANGELOG.md`), a generator change
-(`tasks/reference/code-generator-architecture.md`; never edit `g2.py`/`g3.py` by hand), new generated
-doctests, and a diff across roughly 40 notebooks that must each be re-executed.
-
-## Decisions (William Emerison Six <billsix@gmail.com>, 2026-11-29)
-
-- The constructors go on the general class `G`, as a family beside `symbolic_multivector`:
-  `g3.G.symbolic_vector(prefix="p")`, and the same for scalar, bivector, trivector, versor. Each returns its
-  graded class. This supersedes the `g3.Vector.symbolic("p")` spelling in the recommendation above; the reason
-  is that one spelling then works in `g1`, `g2`, `g3` and, later, `gn`. Only one spelling is offered.
-- Symbols are numbered by blade and real: `p_1, p_2, p_3`; `B_{12}, B_{13}, B_{23}` (braces, so the
-  subscript renders as two digits).
-- `symbolic_multivector` is renumbered the same way and made real, flagged as a breaking change in
-  `CHANGELOG.md`.
-- The sweep covers the 18 reference notebooks first. The rest is its own task:
-  `tasks/symbolic-constructors-sweep-the-teaching-notebooks.md`.
-- Typed grade projections on `G` are a separate task: `tasks/g-grade-projections-return-graded-types.md`.
+Tests added in `tests/test_graded.py`. All 18 reference notebooks executed. `entrypoint/format.sh`,
+`pyright notebooks/`, `pytest -m "not slow"` and the full book build passed.

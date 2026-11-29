@@ -116,7 +116,8 @@ The library is split one-concept-per-file so a newcomer can import just the alge
   both sides of an identity cancelling term by term, `show_difference(left, right)`, just that
   cancellation (multivectors or numbers; each cancelling pair numbered alike under an
   `\underbrace`), and `at_values(value, values)`,
-  which substitutes plot values into a symbolic result; usable by the book's notebooks,
+  which substitutes plot values into a symbolic result (`values_for(p, [2, 0.5, 0])` makes the pairs for a
+  vector built by `G.symbolic_vector(prefix="p")`); usable by the book's notebooks,
   re-exported from `nbplotutils` for the demo notebooks.
 - `src/gacalc/epixscene/` — the **ePiX scene helpers** the book's figures and live-figure notebooks
   draw with (`scene2d`, `scene3d`, `frame_scene`, `bootstrap_live`, `line_scene`, `paper_scene`,

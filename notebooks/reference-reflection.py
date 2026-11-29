@@ -57,7 +57,7 @@ from gacalc.epixscene.frame_scene import (
     right_angle,
     scene_3d,
 )
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import at_values, show_difference, values_for
 
 # %% [markdown]
 # ## The plane
@@ -165,26 +165,9 @@ fig_plane
 # The vector to reflect, $\vec{\mathbf{w}}$:
 
 # %%
-p_1: sympy.Symbol
-p_2: sympy.Symbol
-p_3: sympy.Symbol
-q_1: sympy.Symbol
-q_2: sympy.Symbol
-q_3: sympy.Symbol
-w_1: sympy.Symbol
-w_2: sympy.Symbol
-w_3: sympy.Symbol
-p_1, p_2, p_3, q_1, q_2, q_3 = sympy.symbols("p_1 p_2 p_3 q_1 q_2 q_3", real=True)
-w_1, w_2, w_3 = sympy.symbols("w_1 w_2 w_3", real=True)
-p: g3.Vector = (
-    g3.Scalar(p_1) * g3.e_1 + g3.Scalar(p_2) * g3.e_2 + g3.Scalar(p_3) * g3.e_3
-)
-q: g3.Vector = (
-    g3.Scalar(q_1) * g3.e_1 + g3.Scalar(q_2) * g3.e_2 + g3.Scalar(q_3) * g3.e_3
-)
-w: g3.Vector = (
-    g3.Scalar(w_1) * g3.e_1 + g3.Scalar(w_2) * g3.e_2 + g3.Scalar(w_3) * g3.e_3
-)
+p: g3.Vector = g3.G.symbolic_vector(prefix="p")
+q: g3.Vector = g3.G.symbolic_vector(prefix="q")
+w: g3.Vector = g3.G.symbolic_vector(prefix="w")
 w
 
 # %% [markdown]
@@ -234,15 +217,9 @@ show_difference(
 
 # %%
 values_space: list[tuple[sympy.Symbol, Real]] = [
-    (p_1, 1),
-    (p_2, 0.5),
-    (p_3, 0),
-    (q_1, 0),
-    (q_2, 1),
-    (q_3, 0.5),
-    (w_1, 1.25),
-    (w_2, 1),
-    (w_3, 1.5),
+    *values_for(p, [1, 0.5, 0]),
+    *values_for(q, [0, 1, 0.5]),
+    *values_for(w, [1.25, 1, 1.5]),
 ]
 LOWER_LEFT: Point = Point(x=-3.2, y=-2.2)
 UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
