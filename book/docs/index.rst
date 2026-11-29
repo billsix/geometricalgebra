@@ -123,3 +123,9 @@ first. Part III rebuilds the plane from scratch, so it is its own chain.
    :caption: Reference
 
    api
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Appendix — Reference notebooks
+
+   notebooks/reference-projection-rejection

@@ -1,7 +1,7 @@
 # Reference notebooks, one per operation, in an appendix; they replace the three reference cards
 
-**Status:** proposed — needs go-ahead to start the pilot (phase 1); phases 2–5 then wait on the
-maintainer's review of the pilot
+**Status:** pilot done 2026-11-29 and staged; waiting on the maintainer's review of it (see "Pilot
+findings"); phases 2–5 not started
 **Priority:** 3
 **Difficulty:** 7
 **Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>)
@@ -127,7 +127,56 @@ merge.
 Phases 2–5 are large; if the pilot shows they need their own commit boundaries, split this into an umbrella
 with step tasks then.
 
+## Pilot findings (2026-11-29)
+
+The pilot is `notebooks/reference-projection-rejection.py`, in a new last toctree of
+`book/docs/index.rst`, "Appendix — Reference notebooks". Built with `entrypoint/docs.sh` in the container
+(the `make docs` run line, without the `: image` rebuild): exit 0, 0 equations or tables too wide, 0 boxes too
+tall.
+
+- **Cost.** The notebook runs in 7 s (`jupytext --execute`). No symbolic step takes over half a second with
+  `g2` / `g3`. The whole book build took 9 min 23 s; the notebook's share is not measurable against that.
+- **How the computed coordinates read.** Vector onto vector, plane and space: readable as printed, close to
+  the cards' hand-written rows. Each plane result is followed by the card's "one number times a vector" form
+  and a `show_difference` against it. Onto a coordinate plane: two terms. Onto a general plane: the rejection
+  is three readable lines; the projection is fourteen lines of expanded polynomial, so the notebook does not
+  print it and instead checks `v.projected_onto(B)` against `v` minus the rejection.
+- **Figures.** Live ePiX works for both: `scene_around` (`gacalc.epixscene.bootstrap_live`) for the plane,
+  `scene_3d` and `patch` (`gacalc.epixscene.frame_scene`) for space. `arrow`, `note`, `point` and
+  `right_angle` are the same functions in both, so one notebook imports them once. The space figures render
+  correctly in the PDF. Labels needed hand placement to keep clear of the basis-vector labels.
+- **Links.** `{doc}` and `{eq}` roles in a Markdown cell resolve (`nb_render_markdown_format = "myst"`); the
+  PDF prints them with page and equation numbers. Paths are relative to `book/docs/notebooks/`
+  (`{doc}`../projection``).
+- **Two dimensions in one notebook.** `g2` and `g3` export the same names (`Vector`, `Scalar`, `e_1`), so the
+  notebook imports the modules and writes `g2.Vector`, `g3.e_1`. A Python name cannot be rebound to a
+  different type (`ty`, pyright), so the space sections use other letters than the plane's: the plane has
+  `a`, `b` (the cards' names), space has `p`, `q`, `v`. The space card's `B = a ∧ b` is `B = p ∧ q` here.
+- **Headings are plain names** ("A vector onto a vector"), not the questions or claims the teaching style
+  asks of a lesson, since the page is for lookup.
+- **Length in the PDF: 10 pages for one operation**, most of it the figure-drawing cells (about 25 lines of
+  code each). Eighteen notebooks at that rate add 150 to 200 pages to a 650-page PDF.
+- **The PDF has no appendix.** The whole book is sections of one LaTeX chapter ("Chapter 2. How the results
+  build on each other"), so a raw `\appendix` before the toctree numbered the page ".1" under that chapter's
+  running head. It was removed; the page is numbered like the other sections. A lettered appendix needs the
+  book's LaTeX sectioning changed first, which is its own piece of work. In the HTML the caption alone marks
+  it.
+- **Predates this task:** the build logs `Undefined substitution referenced: "A"` for the docstring of
+  `MultiVectorBase.exp` (`src/gacalc/base.py`). Not touched.
+
+Not done in the pilot, left for phase 5: the `notebooks/README.md` row and the third notebook kind in
+`tasks/reference/demo-and-book-notebooks.md` and `CLAUDE.md`.
+
 ## Open questions
 
-None block the pilot. The pilot review is where the template, the grouping, the file names and the appendix
-placement are confirmed.
+For the pilot review (William Emerison Six <billsix@gmail.com> to answer):
+
+1. Should the figure-drawing code cells be hidden in the book (myst-nb's `hide-input` tag: collapsed in the
+   HTML; what it does in the PDF is unchecked), so a reference page shows formulas, calls, coordinates and figures? The agent
+   recommends yes; the code stays in the notebook for anyone who runs it.
+2. Is the template right as it stands (formula by kind, call, computed coordinates, the card's form checked
+   against it, figure, "Taught in"), or what should change before the other 17 are written?
+3. Are different vector letters for the plane (`a`, `b`) and for space (`p`, `q`, `v`) acceptable, the cost
+   of one notebook covering both?
+4. Should a real PDF appendix (changing the book's LaTeX sectioning) be part of this task, or is the last
+   toctree with the "Appendix" caption enough for now? The agent recommends the caption for now.
