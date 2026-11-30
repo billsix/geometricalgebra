@@ -154,7 +154,9 @@ P_W2: Point = point(coordinates=list(at_values(w_2, values)))
 P_U1: Point = point(coordinates=list(at_values(u_1, values)))
 P_U2: Point = point(coordinates=list(at_values(u_2, values)))
 fig: PendingFigure
-with scene_2d(lower_left=Point(x=-1.2, y=-0.6), upper_right=Point(x=3.0, y=2.6)) as fig:
+with scene_2d(
+    lower_left=Point(x=-1.2, y=-0.6), upper_right=Point(x=3.0, y=2.6), unit_circle=True
+) as fig:
     arrow(head=P_V1, color=BLUE, text=r"$\vec{\mathbf{v}}_1 = \vec{\mathbf{w}}_1$")
     arrow(head=P_V2, color=BLUE, text=r"$\vec{\mathbf{v}}_2$", offset=Point(x=6, y=2))
     arrow(
@@ -484,7 +486,7 @@ fig_r
 # %%
 fig_qr: PendingFigure
 with scene_2d(
-    lower_left=Point(x=-1.2, y=-0.6), upper_right=Point(x=4.6, y=3.4)
+    lower_left=Point(x=-1.2, y=-0.6), upper_right=Point(x=4.6, y=3.4), unit_circle=True
 ) as fig_qr:
     patch(corners=[ORIGIN2, P_R1, P_R1 + P_R2, P_R2], color=GRAY_FILL)
     patch(corners=[ORIGIN2, P_V1, P_V1 + P_V2, P_V2], color=PURPLE_FILL)
@@ -935,7 +937,7 @@ sympy.simplify(sympy.sympify(reciprocal_2.dot(a_2).scalar_part()))
 # %%
 fig_reciprocal: PendingFigure
 with scene_2d(
-    lower_left=PEEL_LOWER_LEFT, upper_right=PEEL_UPPER_RIGHT
+    lower_left=PEEL_LOWER_LEFT, upper_right=PEEL_UPPER_RIGHT, unit_circle=True
 ) as fig_reciprocal:
     arrow(
         head=P_A1,

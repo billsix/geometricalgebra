@@ -23,7 +23,9 @@ LOW: Point = Point(x=-2.0, y=-0.6)
 HIGH: Point = Point(x=3.4, y=4.6)
 
 fig: PendingFigure
-with unit_circle_scene(lower_left=LOW, upper_right=HIGH, disc=False) as fig:
+with unit_circle_scene(
+    lower_left=LOW, upper_right=HIGH, disc=False, ruled=False
+) as fig:
     draw_grid(angle=0.0, color=epix.black(intensity=0.2), width=0.7, dots=False)
     draw_grid(angle=ANGLE, color=BLUE, width=0.9, dots=True)
 

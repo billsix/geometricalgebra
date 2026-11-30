@@ -92,7 +92,7 @@ at_values(quarter_turn, values)
 P_V: Point = point(coordinates=list(at_values(v, values)))
 P_QUARTER: Point = point(coordinates=list(at_values(quarter_turn, values)))
 fig_quarter: PendingFigure
-with scene_around(points=[P_V, P_QUARTER]) as fig_quarter:
+with scene_around(points=[P_V, P_QUARTER], unit_circle=True) as fig_quarter:
     arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
     arrow(
         head=P_QUARTER,
@@ -147,7 +147,7 @@ at_values(rotated, values)
 P_COS: Point = point(coordinates=list(at_values(cos_part, values)))
 P_ROTATED: Point = point(coordinates=list(at_values(rotated, values)))
 fig_rotated: PendingFigure
-with scene_around(points=[P_V, P_QUARTER, P_ROTATED]) as fig_rotated:
+with scene_around(points=[P_V, P_QUARTER, P_ROTATED], unit_circle=True) as fig_rotated:
     arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
     arrow(
         head=P_QUARTER,

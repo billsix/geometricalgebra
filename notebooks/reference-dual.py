@@ -124,7 +124,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 P_A: Point = point(coordinates=list(at_values(a, values_plane)))
 P_DUAL: Point = point(coordinates=list(at_values(a.dual(), values_plane)))
 fig_plane: PendingFigure
-with scene_around(points=[P_A, P_DUAL]) as fig_plane:
+with scene_around(points=[P_A, P_DUAL], unit_circle=True) as fig_plane:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_DUAL, color=BLUE, text=r"$\vec{\mathbf{a}}^{*}$")
     right_angle(corner=Point(x=0, y=0), toward_a=P_A, toward_b=P_DUAL)

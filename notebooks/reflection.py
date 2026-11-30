@@ -158,7 +158,9 @@ P_A_ALIGNED: Point = point(coordinates=list(at_values(a_aligned, values)))
 P_B_ALIGNED: Point = point(coordinates=list(at_values(R(b), values)))
 P_FLIPPED: Point = point(coordinates=list(at_values(flipped, values)))
 fig_flip: PendingFigure
-with scene_around(points=[P_A_ALIGNED, P_B_ALIGNED, P_FLIPPED]) as fig_flip:
+with scene_around(
+    points=[P_A_ALIGNED, P_B_ALIGNED, P_FLIPPED], unit_circle=True
+) as fig_flip:
     arrow(head=P_A_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{a}}'$")
     arrow(head=P_B_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{b}}'$", align=LabelPos.b)
     arrow(
@@ -190,7 +192,9 @@ at_values(reflection, values)
 # %%
 P_REFLECTION: Point = point(coordinates=list(at_values(reflection, values)))
 fig_back: PendingFigure
-with scene_around(points=[P_A, P_B, -1 * P_B, P_REFLECTION]) as fig_back:
+with scene_around(
+    points=[P_A, P_B, -1 * P_B, P_REFLECTION], unit_circle=True
+) as fig_back:
     dashed_arrow(tail=-1 * P_B, head=P_B, color=BLACK)
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$", align=LabelPos.b)
@@ -230,7 +234,9 @@ rejection
 # %%
 P_PROJECTION: Point = point(coordinates=list(at_values(projection, values)))
 fig_parts: PendingFigure
-with scene_around(points=[P_A, P_B, -1 * P_B, P_REFLECTION]) as fig_parts:
+with scene_around(
+    points=[P_A, P_B, -1 * P_B, P_REFLECTION], unit_circle=True
+) as fig_parts:
     dashed_arrow(tail=-1 * P_B, head=P_B, color=BLACK)
     arrow(head=P_PROJECTION, color=GREEN, width=2.4)
     note(

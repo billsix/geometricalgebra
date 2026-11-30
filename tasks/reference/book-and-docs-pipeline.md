@@ -265,6 +265,15 @@ Rules for every figure, prebuilt or drawn live in a notebook.
   patches (`scene3d.plane3`) are ruled the same way. The sweep that applied this:
   `tasks/archive/2026/11/29/figures-show-the-coordinate-plane-grid-in-space.md`.
 
+- **Rule the plane, and draw the unit circle where length is compared with 1** (William Emerison Six
+  <billsix@gmail.com>, 2026-11-29). Every plane figure is ruled with the whole-step coordinate grid: the
+  scenes draw it themselves (`bootstrap_live.scene_around`, `frame_scene.scene_2d`,
+  `scene2d.unit_circle_scene`). A figure whose subject is a grid or number line of its own passes
+  `ruled=False`. A live figure that compares a length with 1 (an inverse, a reciprocal vector, a magnitude),
+  draws unit vectors, or turns or reflects a vector passes `unit_circle=True`; a projection, area or sum
+  figure does not, since the circle would be a curve with no meaning there. The sweep that applied this,
+  with the figure-by-figure lists: `tasks/archive/2026/11/30/figures-coordinate-grid-and-unit-circle-in-the-plane.md`.
+
 ## Executable notebooks: the Sphinx-in-venv requirement (hard-won, 2026-08-03)
 
 The book's notebooks `import gacalc`, and myst_nb runs them in a Jupyter kernel. For

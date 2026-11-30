@@ -25,7 +25,9 @@ HIGH: Point = Point(x=3.4, y=4.6)
 MOVERS: list[Point] = [Point(x=3.0, y=0.0), Point(x=0.0, y=3.0), Point(x=2.0, y=2.0)]
 
 fig: PendingFigure
-with unit_circle_scene(lower_left=LOW, upper_right=HIGH, disc=False) as fig:
+with unit_circle_scene(
+    lower_left=LOW, upper_right=HIGH, disc=False, ruled=False
+) as fig:
     draw_grid(angle=0.0, color=FAINT, width=0.8, dots=True)
     for mover in MOVERS:
         moved: Point = rotate(point=mover, angle=ANGLE)

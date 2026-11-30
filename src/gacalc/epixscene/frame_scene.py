@@ -30,12 +30,15 @@ from gacalc.base import Real
 from gacalc.epixscene.scene2d import (
     BACKGROUND,
     BLUE,
+    COORDINATE_GRID,
     GREEN,
     PURPLE,
     PURPLE_FILL,
     UNIT_SCALE_IN,
     basis_vectors,
+    grid,
 )
+from gacalc.epixscene.scene2d import unit_circle as draw_unit_circle
 from gacalc.epixscene.scene3d import PendingFigure, basis_vectors3
 
 RED: epix.Color = epix.rgb(r=0.75, g=0.0, b=0.0)
@@ -113,14 +116,29 @@ def point(coordinates: Sequence[Real]) -> Point:
 
 @contextmanager
 def scene_2d(
-    lower_left: Point, upper_right: Point, basis: bool = True
+    lower_left: Point,
+    upper_right: Point,
+    basis: bool = True,
+    ruled: bool = True,
+    unit_circle: bool = False,
 ) -> Generator[PendingFigure]:
     """A 2D figure with light, unlabelled axes and the labelled basis vectors, at the
     book's 2D scale.
 
     The axes carry no ``x``/``y`` labels: the basis vectors name the directions (and
     in these notebooks ``x`` and ``y`` name vectors). Pass ``basis=False`` for a
-    figure that draws the basis vectors itself."""
+    figure that draws the basis vectors itself.
+
+    The box is ruled with the whole-step coordinate grid; pass ``ruled=False`` for a
+    figure whose subject is a grid or number line of its own. ``unit_circle=True``
+    draws the unit circle, for a figure that compares a length with 1 or turns a
+    vector."""
+    if unit_circle:
+        # widen the box to hold the whole circle
+        lower_left = Point(x=min(lower_left.x1(), -1.15), y=min(lower_left.x2(), -1.15))
+        upper_right = Point(
+            x=max(upper_right.x1(), 1.15), y=max(upper_right.x2(), 1.15)
+        )
     width: float = upper_right.x1() - lower_left.x1()
     height: float = upper_right.x2() - lower_left.x2()
     size: str = f"{width * UNIT_SCALE_IN:.2f}x{height * UNIT_SCALE_IN:.2f}in"
@@ -132,6 +150,10 @@ def scene_2d(
         background=BACKGROUND,
     ) as fig:
         epix.font_size(size="large")
+        if ruled:
+            grid(lower_left=lower_left, upper_right=upper_right, color=COORDINATE_GRID)
+        if unit_circle:
+            draw_unit_circle()
         epix.pen(color=epix.black(intensity=0.5), width=0.8)
         epix.arrow(
             tail=Point(x=lower_left.x1() + 0.2, y=0),

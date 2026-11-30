@@ -1,44 +1,53 @@
-# Plane figures: draw the coordinate grid, and the unit circle where length is compared with 1
+# Plane figures: the coordinate grid, and the unit circle where length is compared with 1
 
-**Status:** decided, ready to implement — needs go-ahead to start
-**Priority:** 4
-**Difficulty:** 4
-**Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>)
-**Related:** `tasks/archive/2026/11/29/figures-show-the-coordinate-plane-grid-in-space.md` (the floor grid in
-space figures, done), `tasks/reference/book-and-docs-pipeline.md` ("Figure conventions")
+**Done:** 2026-11-30 (William Emerison Six <billsix@gmail.com> asked for it on 2026-11-29)
+**Rule:** `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions"
+**Related:** `tasks/archive/2026/11/29/figures-show-the-coordinate-plane-grid-in-space.md`
 
-## BLUF
+## What was asked
 
-The maintainer asked (2026-11-29) for the figure in `notebooks/reference-inverse.py` to show a coordinate
-grid and the unit circle, and for a survey of every other figure that would gain from the same. The survey
-is below: none of the 74 plane figures drawn live in notebooks has either, 32 of them are about a length
-compared with 1 or about a turn, and the prebuilt figures split into ones with the circle and no grid and
-ones with neither. Done = the listed figures draw the grid (and the circle where listed), the rule is in
-"Figure conventions", and `make format`, `make check-notebooks`, `make test`, `make docs` pass with no
-label made unreadable.
+The figure in `notebooks/reference-inverse.py` should show a coordinate grid and the unit circle, and every
+other figure that would gain from the same should get it. At the plot values `a = (1.5, 0.75)`, `|a|` is
+about 1.68 and `|a^-1|` about 0.60, so the unit circle falls between the two arrowheads: the sentence under
+the figure, drawn.
 
-## Context
+## What was done
 
-- Why the inverse figure wants both: at the plot values `a = (1.5, 0.75)`, `|a|` is about 1.68 and
-  `|a^-1|` about 0.60. The unit circle falls between the two arrowheads, which is the sentence under the
-  figure ("a vector longer than 1 has an inverse shorter than 1") drawn. The grid lets the reader read the
-  coordinates off the picture.
-- Live plane figures are drawn with `scene_around` (`src/gacalc/epixscene/bootstrap_live.py`, fits the box
-  to the points) or `scene_2d` (`src/gacalc/epixscene/frame_scene.py`, explicit box). Both draw two gray
-  axes and the basis vectors and nothing else.
-- Prebuilt figures (`book/figures/epix/*.py`) use `scene2d.unit_circle_scene`, which draws the unit circle
-  as a light filled disc with a gray outline when `disc=True`. `scene2d.grid(lower_left, upper_right)`
-  draws whole-step lines and skips the two that fall on the axes; only the graph-paper and translation
-  figures call it.
-- In space, `frame_scene.coordinate_grid()` already rules the floor (previous task).
-- `tools/check_epix_keywords.py` reports nested helper functions in the epixscene modules as unknown
-  callees and fails `make format`: write the new drawing code without nested functions.
-- To look at every figure at once, build the book (`make docs`), then montage the images each
-  `output/gacalc/html/notebooks/*.html` page references (`_images/<64 hex>.png`, in page order) and
-  `output/gacalc/html/_static/epix/*.png` into contact sheets with ImageMagick `montage -label`. That is
-  how this survey was made.
+- **The scenes rule the plane themselves.** `bootstrap_live.scene_around`, `frame_scene.scene_2d` and
+  `scene2d.unit_circle_scene` draw the whole-step grid across their box, in the new
+  `scene2d.COORDINATE_GRID` gray, which is fainter than the axes so labels stay readable over it.
+  `ruled=False` leaves it out.
+- **`unit_circle=True`** on `scene_around` and `scene_2d` draws the circle as an outline
+  (`scene2d.unit_circle()`); both widen their box to hold the whole circle.
+- **Live figures:** the 32 figures of list A pass `unit_circle=True`; the 38 of list B get the grid from the
+  default; the 4 plane figures of list C pass `ruled=False`. The edits were made by a one-shot codemod,
+  removed at archive.
+- **Prebuilt figures:** all 42 listed get the grid from `unit_circle_scene`; `graphpaper1` to `5`, `trans1`
+  and `trans2` pass `ruled=False`; `rotate_goal`, which builds its figure by hand, calls `grid` itself.
+- **One label moved:** in `proof-reciprocal-frame`, first figure, the circle made the figure smaller and
+  the `a^1` label landed on the `e_1` label; it now sits below its arrowhead.
 
-## Survey (2026-11-29, from the built images)
+## Findings
+
+- A grid drawn in `scene2d.GRID`, the gray of the graph-paper figures, was as dark as the axes and struck
+  through labels; hence the fainter `COORDINATE_GRID`.
+- The grid spans the scene's box, not the canvas: a long label widens the canvas past the box, and the
+  lines stop where the axes stop. Running the grid past the box makes the canvas grow and the drawing
+  shrink, so it was not done.
+- In the prebuilt circle figures the box is about -1.2 to 1.7, so the only grid lines besides the axes are
+  the two tangent to the circle at 1; the grid adds little there.
+- Label collisions that predate this work and were left alone: `orthogonal` first figure (`proj` on
+  `b`), `reflection` fourth figure (`proj` on `e_2`), `rotation-from-vectors` both figures (a label on a
+  basis label), `bootstrap-projection` third figure (`x * e_1` on `e_1`).
+
+## Verification
+
+`entrypoint/format.sh`, pyright over `notebooks/`, the everyday tests and the full book build (HTML and PDF,
+0 boxes too wide or too tall) passed with every figure inspected on contact sheets. The label move and the
+`rotate_goal` grid colour came after that build; the gates, the notebook's execution and a re-render of the
+prebuilt figures passed after them.
+
+## The lists (survey of 2026-11-29, from the built images)
 
 Names are `<notebook>#<n>`, the n-th figure on that notebook's page.
 
@@ -94,17 +103,6 @@ unrelated to the point.
   `geom-angle`, `geom-line`, `geom-parallelogram`, `geom-segment`, `geom-triangle`.
 - **Leave:** `graphpaper1` to `5`, `trans1`, `trans2` (the grid is the subject), `g2subsets`, the four
   `proj3d-*` (ruled planes already).
-
-## Plan
-
-1. `scene_around` and `scene_2d` gain the grid (whole steps across the box, the gray of `scene2d.GRID`,
-   drawn first so it is under everything) and a `unit_circle` argument that draws the circle as an
-   outline. The grid is on by default (decision 1).
-2. Apply list A and list B; build; look at every changed figure on a contact sheet; move or drop any
-   label the grid or circle makes hard to read, and log each one here.
-3. Prebuilt figures: the grid for all 42 listed (decision 3).
-4. Add the rule to "Figure conventions" in `tasks/reference/book-and-docs-pipeline.md`, a pointer in
-   `CLAUDE.md` if the rule needs one, and a `CHANGELOG.md` `[Unreleased]` entry for the new arguments.
 
 ## Decisions (William Emerison Six <billsix@gmail.com>, 2026-11-29)
 

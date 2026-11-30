@@ -169,7 +169,7 @@ P_B: Point = point(coordinates=list(at_values(b, values)))
 P_INVERSE: Point = point(coordinates=list(at_values(a_inverse, values)))
 P_PROJECTION: Point = point(coordinates=list(at_values(projection, values)))
 fig_product: PendingFigure
-with scene_around(points=[P_A, P_B]) as fig_product:
+with scene_around(points=[P_A, P_B], unit_circle=True) as fig_product:
     # no label on the angle: the label of the inverse of a sits there
     angle_mark(first=P_A, second=P_B, turn=True)
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")

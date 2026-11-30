@@ -210,7 +210,7 @@ values_with_v: list[tuple[sympy.Symbol, Real]] = [
 P_V: Point = point(coordinates=list(at_values(v, values_with_v)))
 P_V_DOT_B: Point = point(coordinates=list(at_values(dot_with_bivector, values_with_v)))
 fig_bivector: PendingFigure
-with scene_around(points=[P_V, P_V_DOT_B]) as fig_bivector:
+with scene_around(points=[P_V, P_V_DOT_B], unit_circle=True) as fig_bivector:
     arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$", align=LabelPos.b)
     arrow(head=P_V_DOT_B, color=BLUE, text=r"$\vec{\mathbf{v}} \cdot B$")
     right_angle(corner=Point(x=0, y=0), toward_a=P_V, toward_b=P_V_DOT_B)

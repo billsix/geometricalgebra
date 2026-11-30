@@ -186,10 +186,19 @@ P_A_2: Point = point(coordinates=list(at_values(a_2, values)))
 P_UPPER_1: Point = point(coordinates=list(at_values(reciprocal[0], values)))
 P_UPPER_2: Point = point(coordinates=list(at_values(reciprocal[1], values)))
 fig_frame: PendingFigure
-with scene_around(points=[P_A_1, P_A_2, P_UPPER_1, P_UPPER_2]) as fig_frame:
+with scene_around(
+    points=[P_A_1, P_A_2, P_UPPER_1, P_UPPER_2], unit_circle=True
+) as fig_frame:
     arrow(head=P_A_1, color=BLACK, text=r"$\vec{\mathbf{a}}_1$")
     arrow(head=P_A_2, color=BLACK, text=r"$\vec{\mathbf{a}}_2$", align=LabelPos.l)
-    arrow(head=P_UPPER_1, color=GREEN, text=r"$\vec{\mathbf{a}}^1$")
+    # below its arrowhead, clear of the e_1 label
+    arrow(
+        head=P_UPPER_1,
+        color=GREEN,
+        text=r"$\vec{\mathbf{a}}^1$",
+        offset=Point(x=0, y=-8),
+        align=LabelPos.b,
+    )
     arrow(head=P_UPPER_2, color=BLUE, text=r"$\vec{\mathbf{a}}^2$", align=LabelPos.l)
     right_angle(corner=ORIGIN2, toward_a=P_A_2, toward_b=P_UPPER_1)
     right_angle(corner=ORIGIN2, toward_a=P_A_1, toward_b=P_UPPER_2)
@@ -303,7 +312,7 @@ show_difference(rebuilt, y)
 P_Y: Point = point(coordinates=list(at_values(y, values)))
 P_X1_A1: Point = point(coordinates=list(at_values(Scalar(x_1) * a_1, values)))
 fig_rebuilt: PendingFigure
-with scene_around(points=[P_A_1, P_A_2, P_Y]) as fig_rebuilt:
+with scene_around(points=[P_A_1, P_A_2, P_Y], unit_circle=True) as fig_rebuilt:
     arrow(head=P_Y, color=PURPLE, text=r"$\vec{\mathbf{y}}$")
     arrow(head=P_X1_A1, color=GREEN, text=r"$x_1 * \vec{\mathbf{a}}_1$")
     arrow(head=P_Y, tail=P_X1_A1, color=BLUE)

@@ -18,6 +18,11 @@ Releases before 0.0.14 predate this changelog and are not retro-documented here 
   the real symbols `p_1, p_2, p_3`; a bivector gets `B_{12}, B_{13}, B_{23}`.
 - **`gacalc.nbdisplay.values_for(value, numbers)`**: the `(symbol, number)` pairs giving each
   symbolic coefficient its number, for `at_values`.
+- **`gacalc.epixscene`: plane scenes rule the coordinate grid, and can draw the unit circle.**
+  `bootstrap_live.scene_around`, `frame_scene.scene_2d` and `scene2d.unit_circle_scene` now draw the
+  whole-step grid across the box; pass the new `ruled=False` to leave it out. `scene_around` and `scene_2d`
+  take `unit_circle=True` (with it, `scene_around` fits the whole circle), and `scene2d.unit_circle()`
+  draws the outline on its own. Existing figures gain grid lines.
 - **`gacalc.epixscene.frame_scene.coordinate_grid(a, b, low=-1, high=3)`**: the graph paper of a
   coordinate plane (the floor by default), lines only, for a 3D figure. `scene3d.plane3` now rules its
   patch with a line at every whole step unless `faint=True`.

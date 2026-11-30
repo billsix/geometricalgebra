@@ -144,7 +144,7 @@ P_B: Point = point(coordinates=list(at_values(b, values)))
 P_V: Point = point(coordinates=list(at_values(v, values)))
 P_ROTATED: Point = point(coordinates=list(at_values(one_sided, values)))
 fig_one_sided: PendingFigure
-with scene_around(points=[P_A, P_B, P_V, P_ROTATED]) as fig_one_sided:
+with scene_around(points=[P_A, P_B, P_V, P_ROTATED], unit_circle=True) as fig_one_sided:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
     arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
@@ -212,7 +212,7 @@ h: Vector = Scalar(b.magnitude()) * a + Scalar(a.magnitude()) * b
 P_H: Point = point(coordinates=list(at_values(h.normalize(), values)))
 P_SANDWICH: Point = point(coordinates=list(at_values(sandwich, values)))
 fig_sandwich: PendingFigure
-with scene_around(points=[P_A, P_B, P_V, P_SANDWICH]) as fig_sandwich:
+with scene_around(points=[P_A, P_B, P_V, P_SANDWICH], unit_circle=True) as fig_sandwich:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
     dashed_arrow(

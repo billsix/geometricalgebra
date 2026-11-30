@@ -48,7 +48,7 @@ q_image: Point = Point(x=TRANS_Q.x1() + B.x1(), y=TRANS_Q.x2() + B.x2())
 
 fig: PendingFigure
 with unit_circle_scene(
-    lower_left=TRANS_LOWER_LEFT, upper_right=TRANS_UPPER_RIGHT, disc=False
+    lower_left=TRANS_LOWER_LEFT, upper_right=TRANS_UPPER_RIGHT, disc=False, ruled=False
 ) as fig:
     # the original paper, faint, and the same paper slid by b, solid
     grid(lower_left=TRANS_LOWER_LEFT, upper_right=TRANS_UPPER_RIGHT, faint=True)
