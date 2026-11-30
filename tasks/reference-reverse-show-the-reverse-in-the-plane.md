@@ -1,11 +1,8 @@
 # Reference page on the reverse: draw the reverse in the plane
 
-**Status:** decided, ready to implement — needs go-ahead to start
-**Priority:** 4
-**Difficulty:** 2
-**Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
+**Done:** 2026-11-30, asked for the same day by William Emerison Six <billsix@gmail.com>
 
-## BLUF
+## What was asked
 
 `notebooks/reference-reverse.py` has no figure and says so ("The reverse changes signs and draws nothing").
 The maintainer wants the plane section to show the reverse: the same picture twice, the two vectors and
@@ -13,7 +10,7 @@ their parallelogram, with the arrow on the angle going from the first vector to 
 the second to the first in the other. Done = the plane section draws that pair, the sentence saying the
 page has no figure is replaced, and `make format`, `make check-notebooks`, `make docs` pass.
 
-## Context
+## Background
 
 - The page: `notebooks/reference-reverse.py`. Its plane section builds `a` and `b` with
   `g2.G.symbolic_vector(prefix=...)`, then `B = a ^ b` and `R = a * b`, and shows `B.reverse()`,
@@ -33,13 +30,16 @@ page has no figure is replaced, and `make format`, `make check-notebooks`, `make
   In the picture that is: same vectors, same angle, same area, opposite sense of turn. The prose under
   the second figure should say that in one sentence.
 
-## Plan
+## What was done
 
-1. Add a plot-values cell and two figure cells to the plane section: the first with
-   `angle_mark(first=P_A, second=P_B, turn=True)` and the parallelogram labelled for `a * b`, the second
-   identical except `angle_mark(first=P_B, second=P_A, turn=True)` and the label for `b * a`.
-2. Replace the "no figure" sentence in the intro.
-3. Execute the notebook, look at both figures, run the gates and the book build.
+- `notebooks/reference-reverse.py`, under "A versor": a plot-values cell and two figures at the same
+  values. The first shows `a * b` with the turn mark from `a` to `b`; the second shows `b * a`, identical
+  except that `angle_mark` is called with the two vectors swapped. The sentence under the second says what
+  stays (vectors, angle, area, so the plain number) and what changes (the sense of the turn, so the sign of
+  the bivector part).
+- The intro no longer says the page has no figure.
+- Checked: the notebook formats, lints, type-checks and executes; both figures were looked at. The gates
+  and the book build were run once for the whole batch of four tasks.
 
 ## Options considered and what was decided
 
