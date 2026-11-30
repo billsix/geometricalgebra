@@ -53,6 +53,7 @@ from gacalc.epixscene.bootstrap_live import (
     Point,
     arrow,
     dashed_arrow,
+    note,
     point,
     right_angle,
     scene_around,
@@ -142,16 +143,23 @@ with scene_around(points=[P_A, P_B, -1 * P_B, P_PROJECTION, P_REJECTION]) as fig
     dashed_arrow(tail=-1 * P_B, head=P_B, color=BLACK)
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$", align=LabelPos.b)
-    arrow(
-        head=P_PROJECTION,
+    arrow(head=P_PROJECTION, color=BLUE)
+    # under the far half of the projection: clear of the e_1 label near the origin
+    # and of the b label at the tip
+    note(
+        at=0.5 * P_PROJECTION,
+        text=r"$\operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
         color=BLUE,
-        text=r"$proj_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
-        align=LabelPos.b,
+        offset=Point(x=10, y=-8),
+        align=LabelPos.br,
     )
+    # left of its tip, clear of the e_2 label
     arrow(
         head=P_REJECTION,
         color=PURPLE,
-        text=r"$rej_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
+        text=r"$\operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
+        offset=Point(x=-6, y=4),
+        align=LabelPos.l,
     )
     right_angle(corner=ORIGIN2, toward_a=P_B, toward_b=P_REJECTION)
 fig_split

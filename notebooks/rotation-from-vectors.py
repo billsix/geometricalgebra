@@ -139,7 +139,8 @@ with scene_around(points=[P_A_HAT, P_B_HAT], unit_circle=True) as fig_unit:
         head=P_B_HAT,
         color=PURPLE,
         text=r"$\hat{\mathbf{a}} * R = \hat{\mathbf{b}}$",
-        align=LabelPos.l,
+        # right of the tip: the e_2 label is on its left
+        align=LabelPos.tr,
     )
 fig_unit
 
@@ -250,8 +251,9 @@ with scene_around(
         head=P_V,
         color=BLACK,
         text=r"$\vec{\mathbf{v}}$",
-        offset=Point(x=0, y=-8),
-        align=LabelPos.b,
+        # above the tip: the e_1 label is below it
+        offset=Point(x=4, y=8),
+        align=LabelPos.t,
     )
     arrow(
         head=P_V_ROTATED,

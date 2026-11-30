@@ -1,19 +1,16 @@
 # Fix the label collisions in the live plane figures
 
-**Status:** proposed — needs go-ahead
-**Priority:** 5
-**Difficulty:** 2
-**Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
+**Done:** 2026-11-30, asked for the same day by William Emerison Six <billsix@gmail.com>
 **Source:** the findings of `tasks/archive/2026/11/30/figures-coordinate-grid-and-unit-circle-in-the-plane.md`
 
-## BLUF
+## What was asked
 
 In several live plane figures one label is drawn on top of another, usually a result's label on a basis
 vector's label. The archived grid task listed five; a second look at the contact sheets found five more of
 the same kind. Done = in each figure below every label can be read, `make format`, `make check-notebooks`
 and `make docs` pass, and a contact sheet of the changed figures has been looked at.
 
-## Context
+## Background
 
 - The figures are drawn in the notebooks with `arrow(...)` and `note(...)` from
   `src/gacalc/epixscene/frame_scene.py` (re-exported by `bootstrap_live`). Both take `offset=Point(x=, y=)`
@@ -48,15 +45,30 @@ Found on the second look:
 9. `bootstrap-rotation-from-projection#2`: the `cos(theta) * v` label is on the `e_2` label.
 10. `projection#1`: the `proj_a(b)` label touches the `e_1` label.
 
-## Plan
+## What was done
 
-1. For each figure, move the result's label (not the basis label) with `offset` and `align`, with a
-   one-line comment saying what it is kept clear of.
-2. Where the result lies along a basis vector (5, 6, 7), consider `basis=False` on the scene only if moving
-   the label cannot clear it; the figure then has to draw and mark the basis vectors itself.
-3. Execute the changed notebooks, look at the figures, then run the gates and the book build.
+All ten labels were moved with `offset` and `align` (in two cases by anchoring the label at a different
+point of its arrow); each has a comment saying what it is kept clear of. No figure needed `basis=False`.
 
-## Options considered
+| Figure | What moved |
+| --- | --- |
+| `orthogonal#1` | `proj_b(a)` from the tip to under the far half of the projection; `rej_b(a)` to the left of its tip. Both labels now use `\operatorname`. |
+| `reflection#4` | `proj_b(a)` from above the projection to the right of its tip, under the mirror line. |
+| `rotation-from-vectors#1` | `a-hat * R = b-hat` from the left of the tip to its right. |
+| `rotation-from-vectors#2` | `v` from below its tip to above it. |
+| `bootstrap-projection#3`, `proof-projection#3` | `x * e_1` from below the leg to above it, inside the triangle. |
+| `product-from-projection#1` | `x` from below the leg to above it. |
+| `bootstrap-rotation#2` | `cos(theta) * v` from under the middle of the green arrow to its tip. |
+| `bootstrap-rotation-from-projection#2` | `cos(theta) * v` lower and further right. |
+| `projection#1` | `proj_a(b)` from under the middle of the projection to under its tip. |
+
+- One second pass: in `orthogonal#1` the first placement of `proj_b(a)` landed on the `e_1` label.
+- In `bootstrap-rotation-from-projection#2` the `cos(theta) * v` label still crosses the vertical axis
+  line; it no longer touches another label.
+- Checked: the nine notebooks format, lint, type-check and execute; all ten figures were looked at. The
+  gates and the book build were run once for the whole batch of four tasks.
+
+## Options considered and what was decided
 
 - **Which label moves?** The result's label, not the basis label: the basis labels are drawn by one shared
   function and sit in the same place in every figure. Moving them per figure was not considered further.
@@ -65,7 +77,3 @@ Found on the second look:
 - **Scope:** the maintainer asked for the five collisions the archived task listed; the second look found
   five more of the same kind. Options: (a) fix all ten, so the pass is done once, **chosen** (William
   Emerison Six <billsix@gmail.com>, 2026-11-30); (b) only the five first listed, rejected.
-
-## Open questions
-
-1. Go ahead?

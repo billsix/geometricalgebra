@@ -248,8 +248,9 @@ with scene_around(points=[P_V, P_ROTATED], unit_circle=True) as fig_second:
         at=0.5 * P_COS,
         text=r"$\cos(\theta) * \vec{\mathbf{v}}$",
         color=GREEN,
-        offset=Point(x=6, y=0),
-        align=LabelPos.r,
+        # lower and further right, clear of the e_2 label
+        offset=Point(x=12, y=-10),
+        align=LabelPos.br,
     )
     arrow(head=P_ROTATED, tail=P_COS, color=BLUE)
     note(
