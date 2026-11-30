@@ -1,11 +1,8 @@
 # Show the geometric product in the plane through cos^2 + sin^2 = 1
 
-**Status:** decided, ready to implement — needs go-ahead to start
-**Priority:** 4
-**Difficulty:** 4
-**Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
+**Done:** 2026-11-30, asked for the same day by William Emerison Six <billsix@gmail.com>
 
-## BLUF
+## What was asked
 
 The maintainer wants the geometric product of two vectors in the plane shown so that its main point is a
 formula the student knows from high school, `cos^2 + sin^2 = 1`: the product `a * b` has a dot part of
@@ -15,7 +12,7 @@ figure makes the two parts and the whole visible, the dot-product and wedge-prod
 the matching figure (decision 4), and `make format`, `make check-notebooks`, `make docs`
 pass.
 
-## Context
+## Background
 
 - The mathematics. `a * b = a . b + a ^ b`, with `a . b = |a| |b| cos(theta)` and
   `|a ^ b| = |a| |b| sin(theta)`. The magnitude of the versor is
@@ -36,23 +33,31 @@ pass.
 - Teaching style for book pages: `tasks/reference/book-notebook-teaching-style.md`; reference pages:
   `tasks/reference/demo-and-book-notebooks.md`.
 
-## Plan
+## What was done
 
-1. Symbols first: with `a` and `b` symbolic, show `(a . b)^2 + |a ^ b|^2 - |a|^2 |b|^2` simplifying to
-   zero (`show_difference`), then the same with the angle written in.
-2. The figure: `a` and `b` with the angle and its turn arrow; `b` split into its projection on `a`
-   (length `|b| cos(theta)`, green) and its rejection (length `|b| sin(theta)`, blue), right angle marked.
-   That triangle, scaled by `|a|`, is the right triangle with legs `|a| |b| cos(theta)` and
-   `|a| |b| sin(theta)` and hypotenuse `|a| |b|`, which is the Pythagorean theorem and `cos^2 + sin^2 = 1`
-   at once. Label the three sides with those expressions.
-3. One short paragraph tying the picture to the formula.
-4. The matching figures (decision 4): in `notebooks/reference-dot-product.py`, plane section, the same
-   triangle with the leg `|a| |b| cos(theta)` drawn strongly and labelled as `a . b`, the other leg faint;
-   in `notebooks/reference-wedge-product.py`, plane section, the same triangle with the leg
-   `|a| |b| sin(theta)` drawn strongly and labelled as `|a ^ b|`. Same plot values, same box and same
-   colours on all three pages, so a reader who has seen one recognises the others. Each page says in one
-   sentence which leg it is about and links the other two.
-5. Execute the three notebooks, look at the three figures together, run the gates and the book build.
+- **A shared helper.** `frame_scene.product_triangle(first, second, dot_leg, wedge_leg)` draws the triangle
+  of `b` over `a` scaled by `|a|`: the green leg `|a||b|cos(theta)`, the blue leg `|a||b|sin(theta)`, the
+  purple hypotenuse `|a||b|`, both vectors, the angle and the right angle. Three pages draw the same
+  picture, so it is one function; `product_triangle_corners` gives the two far corners for sizing a scene.
+  The labelled triangle is the scaled one because only that triangle has sides of those lengths.
+- **`notebooks/reference-geometric-product.py`**, new subsection "The size of the product": the squared
+  formula, the sum of the two squared parts in coordinates, its difference from `|a|^2 |b|^2`, and the
+  triangle with both legs coloured.
+- **`notebooks/reference-dot-product.py`** and **`notebooks/reference-wedge-product.py`**: the same
+  triangle after each page's plane figure, with the other page's leg thin and gray, and links to the other
+  two pages.
+- **Same plot values on the pages:** `reference-wedge-product` (and `reference-reverse`) used
+  `a = (2, 0.5)`; they now use `a = (2, 1)` like the dot and geometric-product pages. The existing plane
+  figures of the three pages were compared: same values and colours; they differ only in what each page is
+  about (the dot page has no parallelogram, the wedge page no projection).
+- **Label placement:** the label of `a` first sat inside the right-angle square; it is set back from the
+  tip.
+- **`tools/check_epix_keywords.py`** reports a positional argument to a helper it does not know, so the
+  private `_label_side` is called by keyword.
+- The rule that the three pages share their plane figures is in "Figure conventions",
+  `tasks/reference/book-and-docs-pipeline.md`; the helper is in `CHANGELOG.md`.
+- Checked: the four notebooks format, lint, type-check and execute; the six plane figures were looked at
+  together. The gates and the book build were run once for the whole batch of four tasks.
 
 ## Options considered and what was decided
 

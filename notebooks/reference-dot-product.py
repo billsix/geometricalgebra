@@ -58,6 +58,8 @@ from gacalc.epixscene.frame_scene import (
     note,
     plane_grid,
     point,
+    product_triangle,
+    product_triangle_corners,
     right_angle,
     scene_3d,
 )
@@ -147,6 +149,23 @@ with scene_around(points=[P_A, P_B]) as fig_vectors:
     )
     right_angle(corner=P_ALONG, toward_a=P_A, toward_b=P_B - P_ALONG)
 fig_vectors
+
+# %% [markdown]
+# The dot product is one leg of a right triangle. Scale the triangle of
+# $\vec{\mathbf{b}}$ over $\vec{\mathbf{a}}$ by the length of $\vec{\mathbf{a}}$: the
+# green leg, along $\vec{\mathbf{a}}$, has length
+# $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \cos\theta$, the dot product. The other
+# leg, in gray, is the magnitude of the wedge ({doc}`reference-wedge-product`), and the
+# hypotenuse is $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$, the magnitude of the product
+# ({doc}`reference-geometric-product`).
+
+# %% tags=["remove-input"]
+fig_triangle: PendingFigure
+with scene_around(
+    points=[P_A, P_B, *product_triangle_corners(first=P_A, second=P_B)]
+) as fig_triangle:
+    product_triangle(first=P_A, second=P_B, wedge_leg=False)
+fig_triangle
 
 # %% [markdown]
 # ### A vector and a bivector

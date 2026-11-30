@@ -55,6 +55,8 @@ from gacalc.epixscene.frame_scene import (
     note,
     patch,
     point,
+    product_triangle,
+    product_triangle_corners,
     right_angle,
 )
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
@@ -177,6 +179,54 @@ with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_plane:
         text=r"$\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$",
     )
 fig_plane
+
+# %% [markdown]
+# ### The size of the product
+#
+# The two parts of the product are the two legs of a right triangle, and the lengths of
+# the vectors multiplied are its hypotenuse:
+#
+# $$
+# |\vec{\mathbf{a}} * \vec{\mathbf{b}}|^2
+#   = (\vec{\mathbf{a}} \cdot \vec{\mathbf{b}})^2
+#     + |\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|^2
+#   = |\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2 * (\cos^2\theta + \sin^2\theta)
+#   = |\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2
+# $$
+#
+# The square of the dot product plus the square of the wedge's magnitude, in
+# coordinates:
+
+# %%
+parts_squared: sympy.Expr = sympy.expand(
+    sympy.sympify(a.dot(b).scalar_part()) ** 2 + (a ^ b).magnitude() ** 2
+)
+parts_squared
+
+# %% [markdown]
+# That is the product of the two squared lengths. The difference between the two:
+
+# %%
+show_difference(parts_squared, a.magnitude() ** 2 * b.magnitude() ** 2)
+
+# %% [markdown]
+# Drawn at the plot values. Scale the triangle of $\vec{\mathbf{b}}$ over
+# $\vec{\mathbf{a}}$ by the length of $\vec{\mathbf{a}}$. Its green leg, along
+# $\vec{\mathbf{a}}$, is the dot product. Its blue leg, at a right angle to
+# $\vec{\mathbf{a}}$, is the magnitude of the wedge. Its hypotenuse, in purple, is
+# $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$. The Pythagorean theorem on this triangle
+# is the formula above, and it is $\cos^2\theta + \sin^2\theta = 1$ scaled by
+# $|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2$. The same triangle is drawn on
+# {doc}`reference-dot-product`, which is about the green leg, and on
+# {doc}`reference-wedge-product`, which is about the blue one.
+
+# %% tags=["remove-input"]
+fig_size: PendingFigure
+with scene_around(
+    points=[P_A, P_B, *product_triangle_corners(first=P_A, second=P_B)]
+) as fig_size:
+    product_triangle(first=P_A, second=P_B)
+fig_size
 
 # %% [markdown]
 # ## Space

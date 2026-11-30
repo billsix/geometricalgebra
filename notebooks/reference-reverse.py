@@ -117,7 +117,7 @@ show_difference(R.reverse(), b * a)
 
 # %%
 values_plane: list[tuple[sympy.Symbol, Real]] = [
-    *values_for(a, [2, 0.5]),
+    *values_for(a, [2, 1]),
     *values_for(b, [0.5, 1.5]),
 ]
 
