@@ -32,17 +32,14 @@ theta: sympy.Symbol = sympy.Symbol("theta", real=True)
 def assert_same(left: MultiVectorBase | Real, right: MultiVectorBase | Real) -> None:
     """Assert that ``left - right`` simplifies to zero, coefficient by coefficient
     for multivectors."""
-    match left, right:
-        case MultiVectorBase(), MultiVectorBase():
-            coefficient: Real
-            for coefficient in (left - right).simplified():
-                assert sympy.simplify(sympy.sympify(coefficient)) == 0
-        case MultiVectorBase(), _:
-            raise TypeError("compare a multivector with a multivector")
-        case _, MultiVectorBase():
-            raise TypeError("compare a multivector with a multivector")
-        case _:
-            assert sympy.simplify(sympy.sympify(left) - sympy.sympify(right)) == 0
+    if isinstance(left, MultiVectorBase) and isinstance(right, MultiVectorBase):
+        coefficient: Real
+        for coefficient in (left - right).simplified():
+            assert sympy.simplify(sympy.sympify(coefficient)) == 0
+    elif isinstance(left, MultiVectorBase) or isinstance(right, MultiVectorBase):
+        raise TypeError("compare a multivector with a multivector")
+    else:
+        assert sympy.simplify(sympy.sympify(left) - sympy.sympify(right)) == 0
 
 
 def test_cross_product() -> None:
