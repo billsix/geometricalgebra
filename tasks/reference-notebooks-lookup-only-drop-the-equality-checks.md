@@ -27,14 +27,15 @@ notebook contains from now on. Done = every page has been read and trimmed, the 
   the vector), it shows the form's difference from the computed value with `show_difference`. The check
   guards a hand-written formula against being wrong; the reader never needed to watch it. This task moves
   the guard into the test suite and takes it off the page.
-- **Count on `master`, 2026-11-30:** 37 `show_difference(` cells in 13 of the 18 pages:
-  `reference-dot-product` 5; `reference-geometric-product`, `reference-reflection`,
-  `reference-wedge-product` 4 each; `reference-cross-product`, `reference-projection-rejection` 3 each;
-  `reference-dual`, `reference-magnitude`, `reference-reciprocal-frame`, `reference-reverse`,
-  `reference-rotation`, `reference-scalar-product-contractions` 2 each; `reference-exponential` 1. Recount
-  with `bash -c "grep -c 'show_difference(' notebooks/reference-*.py"`: the branch
-  `reference-figures-reverse-magnitude-product-and-labels` adds two more (in `reference-magnitude` and
-  `reference-geometric-product`); they are removed here with the rest (decision 6).
+- **Count on `master`, 2026-11-30** (after the figure batch was merged): 37 `show_difference(` cells in 13
+  of the 18 pages: `reference-dot-product` 5; `reference-geometric-product`, `reference-reflection`,
+  `reference-wedge-product` 4 each; `reference-cross-product`, `reference-magnitude`,
+  `reference-projection-rejection` 3 each; `reference-dual`, `reference-reciprocal-frame`,
+  `reference-reverse`, `reference-rotation`, `reference-scalar-product-contractions` 2 each;
+  `reference-exponential` 1. Recount with `bash -c "grep -c 'show_difference(' notebooks/reference-*.py"`.
+  Two of the 37 were added by the figure batch (`a * rej_a(b)` against `a ^ b` on `reference-magnitude`;
+  the squared parts against the squared lengths on `reference-geometric-product`); they are removed here
+  with the rest (decision 6).
 - **Their shape:** a Markdown sentence that states an identity and ends "The difference between the two:"
   (or "The difference:"), then a code cell calling `show_difference(left, right)`. Removing the code cell
   leaves a sentence that has to be rewritten, not just cut.
@@ -102,6 +103,5 @@ Earlier choices:
 
 - **Demonstrating by cancellation** is what the pages did. Rejected by the maintainer, 2026-11-30: "I don't
   care to see things cancel to know they are equal."
-- **Where the task was made:** on its own branch, `reference-notebooks-lookup-only`, apart from the figure
-  batch, as asked. It must be rebased onto `master` after the figure batch is merged, because that batch
-  edits several of the same pages.
+- **Where the task was made:** on its own branch, apart from the figure batch, as asked. Both are merged
+  into `master` now, so the work starts from `master`.
