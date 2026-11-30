@@ -106,12 +106,34 @@ unrelated to the point.
 - **Leave:** `graphpaper1` to `5`, `trans1`, `trans2` (the grid is the subject), `g2subsets`, the four
   `proj3d-*` (ruled planes already).
 
-## Decisions (William Emerison Six <billsix@gmail.com>, 2026-11-29)
+## Options considered and what was decided
 
-1. **The grid is on by default.** `scene_around` and `scene_2d` draw it unless told `grid=False`; the 4 plane
-   figures of list C opt out. A new figure then gets the grid without anyone remembering.
-2. **The unit circle goes on list A only**, not on every plane figure: in a projection or area figure it would
-   be a curve with no meaning.
-3. **The prebuilt figures get the grid in this task**, all 42 listed, so a prebuilt figure and the live figure
-   of the same idea look alike.
-4. **No unit circle in the space figure `reference-rotation#2`**: its tilted ruled plane already carries a lot.
+Decided by William Emerison Six <billsix@gmail.com>, 2026-11-29; each item lists every option that was on the table.
+
+1. **Is the grid on by default?**
+   - (a) `scene_around` and `scene_2d` draw it unless told `ruled=False`, and the 4 plane figures of list C
+     opt out. **Chosen**: 70 of the 74 live plane figures wanted it, and a new figure gets it without
+     anyone remembering.
+   - (b) Each figure asks for it. Rejected.
+2. **Which figures get the unit circle?**
+   - (a) List A only. **Chosen.**
+   - (b) Every plane figure, the way most prebuilt figures have it. Rejected: in a projection or area
+     figure the circle is a curve with no meaning.
+3. **Do the prebuilt figures get the grid in the same task?**
+   - (a) Yes, all 42 listed, so a prebuilt figure and the live figure of the same idea look alike.
+     **Chosen.**
+   - (b) Live figures only, prebuilt in a follow-up. Rejected.
+4. **A unit circle on the plane of the space figure `reference-rotation#2`?**
+   - (a) No. **Chosen**: its tilted ruled plane already carries a lot.
+   - (b) Yes, as the one space figure where it might help. Rejected.
+
+Choices made during the work, without a question to the maintainer:
+
+- **The argument is named `ruled`**, not `grid`, because `grid` is the name of the function that draws it.
+- **A fainter gray for this grid** (`COORDINATE_GRID`) instead of the graph-paper figures' `GRID`; see
+  Findings.
+- **The grid stops at the scene's box** instead of running to the canvas edge; see Findings.
+- **A scene with the unit circle widens its box to hold the whole circle**, instead of letting the box
+  clip it: a clipped arc is hard to recognise as the unit circle. The cost is a smaller drawing.
+- **The live circle is an outline**, not the filled disc of the prebuilt figures: on the gray background
+  the disc's fill is barely visible, and an outline hides nothing.

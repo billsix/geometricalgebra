@@ -56,6 +56,16 @@ Found on the second look:
    the label cannot clear it; the figure then has to draw and mark the basis vectors itself.
 3. Execute the changed notebooks, look at the figures, then run the gates and the book build.
 
+## Options considered
+
+- **Which label moves?** The result's label, not the basis label: the basis labels are drawn by one shared
+  function and sit in the same place in every figure. Moving them per figure was not considered further.
+- **Automatic placement** (a label that avoids others whatever the plot values) was set aside: it is a
+  different, larger piece of work, and the collisions here are fixed by two arguments each.
+- **Scope:** the maintainer asked for the five collisions the archived task listed; the second look found
+  five more of the same kind. Options: (a) fix all ten, so the pass is done once, **chosen** (William
+  Emerison Six <billsix@gmail.com>, 2026-11-30); (b) only the five first listed, rejected.
+
 ## Open questions
 
 1. Go ahead?
