@@ -18,6 +18,9 @@ Releases before 0.0.14 predate this changelog and are not retro-documented here 
   the real symbols `p_1, p_2, p_3`; a bivector gets `B_{12}, B_{13}, B_{23}`.
 - **`gacalc.nbdisplay.values_for(value, numbers)`**: the `(symbol, number)` pairs giving each
   symbolic coefficient its number, for `at_values`.
+- **`gacalc.epixscene.frame_scene.product_triangle(first, second, dot_leg=True, wedge_leg=True)`**: the
+  right triangle of the geometric product of two plane vectors, with legs `|a||b|cos θ` and `|a||b|sin θ`
+  and hypotenuse `|a||b|`; `product_triangle_corners` gives its far corners for sizing a scene.
 - **`gacalc.epixscene`: plane scenes rule the coordinate grid, and can draw the unit circle.**
   `bootstrap_live.scene_around`, `frame_scene.scene_2d` and `scene2d.unit_circle_scene` now draw the
   whole-step grid across the box; pass the new `ruled=False` to leave it out. `scene_around` and `scene_2d`

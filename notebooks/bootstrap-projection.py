@@ -205,8 +205,9 @@ with scene_around(points=[P_A_ROTATED, P_B_ROTATED]) as fig_base:
         at=0.5 * P_X,
         text=r"$x * \vec{\mathbf{e}}_1$",
         color=GREEN,
-        offset=Point(x=0, y=-10),
-        align=LabelPos.b,
+        # above the leg, inside the triangle: the e_1 label is below it
+        offset=Point(x=0, y=8),
+        align=LabelPos.t,
     )
     arrow(head=P_B_ROTATED, tail=P_X, color=BLUE)
     note(

@@ -123,11 +123,12 @@ with scene_around(points=[P_A, P_B]) as fig_parts:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
     arrow(head=P_PROJECTION, color=GREEN, width=2.4)
+    # under the tip of the projection, clear of the e_1 label
     note(
-        at=0.5 * P_PROJECTION,
+        at=P_PROJECTION,
         text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
         color=GREEN,
-        offset=Point(x=12, y=-12),
+        offset=Point(x=4, y=-12),
         align=LabelPos.br,
     )
     arrow(head=P_B, tail=P_PROJECTION, color=BLUE)

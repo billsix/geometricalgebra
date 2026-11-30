@@ -157,8 +157,9 @@ with scene_around(points=[P_A, P_B, P_A_LANDED, P_B_LANDED]) as fig_landed:
         at=0.5 * P_X,
         text=r"$x$",
         color=GREEN,
-        offset=Point(x=0, y=-10),
-        align=LabelPos.b,
+        # above the leg: the e_1 label is below it
+        offset=Point(x=0, y=8),
+        align=LabelPos.t,
     )
     arrow(head=P_A_LANDED, tail=P_X, color=BLUE)
     note(

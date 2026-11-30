@@ -276,6 +276,14 @@ Rules for every figure, prebuilt or drawn live in a notebook.
   figure does not, since the circle would be a curve with no meaning there. The sweep that applied this,
   with the figure-by-figure lists: `tasks/archive/2026/11/30/figures-coordinate-grid-and-unit-circle-in-the-plane.md`.
 
+- **The product triangle is one picture on three pages** (William Emerison Six <billsix@gmail.com>,
+  2026-11-30). `frame_scene.product_triangle(first=, second=)` draws the right triangle whose legs are the dot
+  product and the magnitude of the wedge and whose hypotenuse is `|a| |b|`. The reference pages for the
+  geometric product, the dot product and the wedge product each draw it at the same plot values
+  (`a = (2, 1)`, `b = (0.5, 1.5)`); the dot page passes `wedge_leg=False` and the wedge page
+  `dot_leg=False`, which grays the other leg. A plane figure added to one of the three pages gets its
+  counterpart on the other two.
+
 ## Executable notebooks: the Sphinx-in-venv requirement (hard-won, 2026-08-03)
 
 The book's notebooks `import gacalc`, and myst_nb runs them in a Jupyter kernel. For

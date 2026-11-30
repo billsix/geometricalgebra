@@ -96,6 +96,8 @@ __all__ = [
     "patch",
     "plane_grid",
     "point",
+    "product_triangle",
+    "product_triangle_corners",
     "right_angle",
     "scene_2d",
     "scene_3d",
@@ -381,6 +383,93 @@ def angle_mark(
             text=text,
             color=PURPLE,
         )
+
+
+def product_triangle_corners(first: Point, second: Point) -> tuple[Point, Point]:
+    """The two far corners of :func:`product_triangle`, for sizing a scene: the foot
+    of the right angle and the tip of the hypotenuse."""
+    along: Point = (1 / first.norm()) * first
+    reach: float = (
+        second.x1() * along.x1() + second.x2() * along.x2() + second.x3() * along.x3()
+    )
+    return (first.norm() * reach) * along, first.norm() * second
+
+
+def _label_side(direction: Point) -> epix.LabelPos:
+    """The label alignment that puts a label on the side ``direction`` points to."""
+    vertical: str = "t" if direction.x2() >= 0 else "b"
+    horizontal: str = "r" if direction.x1() >= 0 else "l"
+    return epix.LabelPos[vertical + horizontal]
+
+
+def product_triangle(
+    first: Point, second: Point, dot_leg: bool = True, wedge_leg: bool = True
+) -> None:
+    """The right triangle of the geometric product of two plane vectors, the triangle
+    of ``second`` over ``first`` scaled by the length of ``first``.
+
+    Its leg along ``first`` has length :math:`|a| |b| \\cos\\theta`, the dot product
+    (green); its other leg has length :math:`|a| |b| \\sin\\theta`, the magnitude of
+    the wedge (blue); its hypotenuse has length :math:`|a| |b|`, the magnitude of the
+    product (purple). So the Pythagorean theorem on it reads
+    :math:`(a \\cdot b)^2 + |a \\wedge b|^2 = |a|^2 |b|^2`.
+
+    ``dot_leg=False`` or ``wedge_leg=False`` draws that leg thin and gray, for a page
+    about the other one. Both vectors, the angle and the right angle are drawn too."""
+    foot: Point
+    tip: Point
+    foot, tip = product_triangle_corners(first=first, second=second)
+    along: Point = (1 / first.norm()) * first
+    across: Point = (1 / (tip - foot).norm()) * (tip - foot)
+    hypotenuse: Point = (1 / tip.norm()) * tip
+    # the side of the hypotenuse away from the triangle
+    lean: float = across.x1() * hypotenuse.x1() + across.x2() * hypotenuse.x2()
+    outward_raw: Point = across - lean * hypotenuse
+    outward: Point = (1 / outward_raw.norm()) * outward_raw
+    dot_color: epix.Color = GREEN if dot_leg else GRAY_EDGE
+    wedge_color: epix.Color = BLUE if wedge_leg else GRAY_EDGE
+    angle_mark(first=first, second=second, text=r"$\theta$", turn=wedge_leg)
+    epix.pen(color=PURPLE, width=1.6)
+    epix.line(tail=ORIGIN2, head=tip)
+    epix.pen(color=dot_color, width=3.2 if dot_leg else 1.0)
+    epix.line(tail=ORIGIN2, head=foot)
+    epix.pen(color=wedge_color, width=3.2 if wedge_leg else 1.0)
+    epix.line(tail=foot, head=tip)
+    right_angle(corner=foot, toward_a=-1 * along, toward_b=across)
+    # the label of ``first`` sits back from its tip, clear of the right-angle square
+    arrow(
+        head=first,
+        text=r"$\vec{\mathbf{a}}$",
+        offset=8 * across - 18 * along,
+        align=_label_side(direction=across - along),
+    )
+    arrow(
+        head=second,
+        text=r"$\vec{\mathbf{b}}$",
+        offset=-8 * outward,
+        align=_label_side(direction=-1 * outward),
+    )
+    note(
+        at=0.5 * foot,
+        text=r"$|\vec{\mathbf{a}}| |\vec{\mathbf{b}}| \cos\theta$",
+        color=dot_color,
+        offset=-10 * across,
+        align=_label_side(direction=-1 * across),
+    )
+    note(
+        at=0.5 * (foot + tip),
+        text=r"$|\vec{\mathbf{a}}| |\vec{\mathbf{b}}| \sin\theta$",
+        color=wedge_color,
+        offset=10 * along,
+        align=_label_side(direction=along),
+    )
+    note(
+        at=0.6 * tip,
+        text=r"$|\vec{\mathbf{a}}| |\vec{\mathbf{b}}|$",
+        color=PURPLE,
+        offset=10 * outward,
+        align=_label_side(direction=outward),
+    )
 
 
 def right_angle(

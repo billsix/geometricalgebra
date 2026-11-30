@@ -239,12 +239,13 @@ with scene_around(
 ) as fig_parts:
     dashed_arrow(tail=-1 * P_B, head=P_B, color=BLACK)
     arrow(head=P_PROJECTION, color=GREEN, width=2.4)
+    # right of the projection's tip and under the mirror line, clear of the e_2 label
     note(
-        at=0.5 * P_PROJECTION,
+        at=P_PROJECTION,
         text=r"$\operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
         color=GREEN,
-        offset=Point(x=-2, y=8),
-        align=LabelPos.tl,
+        offset=Point(x=16, y=-4),
+        align=LabelPos.br,
     )
     arrow(head=P_A, tail=P_PROJECTION, color=BLUE)
     arrow(head=P_REFLECTION, tail=P_PROJECTION, color=BLUE)

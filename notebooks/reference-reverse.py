@@ -36,13 +36,27 @@
 # `A.reverse()`.
 #
 # This page is for looking things up. For the plane and for space it gives the reverse
-# of each kind of value. The reverse changes signs and draws nothing, so this page has
-# no figure. The pages that teach it are listed at the end.
+# of each kind of value. In the plane a pair of figures shows the reverse of a product
+# of two vectors: the same picture, turned the other way. The pages that teach it are
+# listed at the end.
 
 # %%
+import sympy
 
 from gacalc import g2, g3
-from gacalc.nbdisplay import show_difference
+from gacalc.base import Real
+from gacalc.epixscene.bootstrap_live import BLACK, scene_around
+from gacalc.epixscene.frame_scene import (
+    LabelPos,
+    PendingFigure,
+    Point,
+    angle_mark,
+    arrow,
+    note,
+    patch,
+    point,
+)
+from gacalc.nbdisplay import at_values, show_difference, values_for
 
 # %% [markdown]
 # ## The plane
@@ -97,6 +111,66 @@ R.reverse()
 
 # %%
 show_difference(R.reverse(), b * a)
+
+# %% [markdown]
+# The values used to draw the figures. Change them and rerun.
+
+# %%
+values_plane: list[tuple[sympy.Symbol, Real]] = [
+    *values_for(a, [2, 1]),
+    *values_for(b, [0.5, 1.5]),
+]
+
+# %% [markdown]
+# Drawn at those values, $\vec{\mathbf{a}} * \vec{\mathbf{b}}$: the two vectors, the
+# parallelogram they span, and the turn from the first factor, $\vec{\mathbf{a}}$, to
+# the second, $\vec{\mathbf{b}}$.
+
+# %% tags=["remove-input"]
+P_A: Point = point(coordinates=list(at_values(a, values_plane)))
+P_B: Point = point(coordinates=list(at_values(b, values_plane)))
+fig_product: PendingFigure
+with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_product:
+    patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
+    angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
+    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+    arrow(
+        head=P_B,
+        color=BLACK,
+        text=r"$\vec{\mathbf{b}}$",
+        offset=Point(x=-6, y=4),
+        align=LabelPos.l,
+    )
+    note(
+        at=0.5 * (P_A + P_B),
+        text=r"$\vec{\mathbf{a}} * \vec{\mathbf{b}}$",
+    )
+fig_product
+
+# %% [markdown]
+# Its reverse, $\vec{\mathbf{b}} * \vec{\mathbf{a}}$, is the same picture with the turn
+# going the other way, from $\vec{\mathbf{b}}$ to $\vec{\mathbf{a}}$. The vectors, the
+# angle and the area are unchanged, so the plain number is the same; only the sense of
+# the turn changes, which is the sign of the bivector part.
+
+# %% tags=["remove-input"]
+fig_reverse: PendingFigure
+with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_reverse:
+    patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
+    angle_mark(first=P_B, second=P_A, text=r"$\theta$", turn=True)
+    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+    arrow(
+        head=P_B,
+        color=BLACK,
+        text=r"$\vec{\mathbf{b}}$",
+        offset=Point(x=-6, y=4),
+        align=LabelPos.l,
+    )
+    note(
+        at=0.5 * (P_A + P_B),
+        text=r"$\vec{\mathbf{b}} * \vec{\mathbf{a}}$",
+    )
+fig_reverse
 
 # %% [markdown]
 # ### Any multivector

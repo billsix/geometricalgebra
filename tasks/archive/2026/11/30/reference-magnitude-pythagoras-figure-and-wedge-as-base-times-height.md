@@ -1,11 +1,8 @@
 # Reference page on magnitude: a Pythagoras figure for a vector, and the wedge as base times height
 
-**Status:** decided, ready to implement — needs go-ahead to start
-**Priority:** 4
-**Difficulty:** 3
-**Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
+**Done:** 2026-11-30, asked for the same day by William Emerison Six <billsix@gmail.com>
 
-## BLUF
+## What was asked
 
 Two changes to the figures of `notebooks/reference-magnitude.py`, asked for by the maintainer on
 2026-11-30. (1) A new figure for the magnitude of a vector, drawn the way a high-school student knows the
@@ -15,7 +12,7 @@ height of the parallelogram, and states the area as base times height. Done = bo
 page, the formula of decision 1 is the one shown, and `make format`, `make check-notebooks`,
 `make docs` pass.
 
-## Context
+## Background
 
 - The page: `notebooks/reference-magnitude.py`. Plane section: "A vector" (code only, no figure),
   "A bivector", "A versor", then one figure (`scene_around`, two vectors, the turn mark, the filled
@@ -33,16 +30,22 @@ page, the formula of decision 1 is the one shown, and `make format`, `make check
   (`a * proj_a(b)` is the dot product, a plain number), so `|a ^ b| = |a| * |rej_a(b)|`, base times
   height. Lean: `mul_eq_proj_dot_add_reject_wedge` in `proofs/GacalcProofs/StandardPosition.lean`.
 
-## Plan
+## What was done
 
-1. Under "A vector" in the plane section: a figure with the vector `a` as hypotenuse, a leg `a_1 * e_1`
-   along the axis and a leg `a_2 * e_2` up from its end, the right-angle square at the corner, each side
-   labelled with its length, and one line of prose giving `|a|^2 = a_1^2 + a_2^2`. No squares on the
-   sides (decision 2).
-2. In the wedge figure: add `rej_a(b)` in blue from the foot of the projection up to the tip of `b`, the
-   right angle at its foot, its length as a label, and the formula of decision 1 in the prose and,
-   if it fits, in the figure.
-3. Execute, look at both figures for label collisions, run the gates and the book build.
+- `notebooks/reference-magnitude.py`, under "A vector": the plot values and a Pythagoras figure. `a_1`
+  along `e_1` in green, `a_2` up from its end in blue, the right angle marked, `a` as the hypotenuse, each
+  side labelled with its length, on the grid with the unit circle. The prose gives `|a|^2 = a_1^2 + a_2^2`.
+- Under "A bivector": `a * rej_a(b)` is shown equal to `a ^ b` with `show_difference`, followed by the
+  displayed formula `|a ^ b| = |a * rej_a(b)| = |a| * |rej_a(b)|`.
+- The wedge figure draws the rejection in blue from its foot on `a` to the tip of `b`, with the right
+  angle and its length. At the plot values the reader can check base `sqrt(5)` times height `sqrt(5)/2`
+  equals the area `5/2`.
+- **Plot value changed:** `a` is `(2, 1)` instead of `(2, 0.5)`, so the triangle's legs are whole numbers
+  and it is not a sliver.
+- **Label placement:** the rejection's label first ran across the arrowhead of `a`; it sits above the tip
+  of `b`, and the area label moved inside the parallelogram to the right of the height.
+- Checked: the notebook formats, lints, type-checks and executes; both figures were looked at. The gates
+  and the book build were run once for the whole batch of four tasks.
 
 ## Options considered and what was decided
 

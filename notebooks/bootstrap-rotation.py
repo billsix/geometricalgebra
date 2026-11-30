@@ -162,11 +162,12 @@ with scene_around(points=[P_V, P_QUARTER, P_ROTATED], unit_circle=True) as fig_r
         text=r"$\vec{\mathbf{r}}(\vec{\mathbf{v}}; \theta)$",
     )
     arrow(head=P_COS, color=GREEN, width=2.4)
+    # at the tip of the green arrow, clear of the e_1 label under its middle
     note(
-        at=0.5 * P_COS,
+        at=P_COS,
         text=r"$\cos(\theta) * \vec{\mathbf{v}}$",
         color=GREEN,
-        offset=Point(x=4, y=-6),
+        offset=Point(x=6, y=-10),
         align=LabelPos.br,
     )
     arrow(head=P_ROTATED, tail=P_COS, color=BLUE)
