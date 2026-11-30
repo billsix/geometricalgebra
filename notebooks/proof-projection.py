@@ -61,8 +61,8 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.functions import InvertibleFunction, inverse
-from gacalc.g2 import Scalar, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.g2 import G, Scalar, Vector, e_1, e_2
+from gacalc.nbdisplay import at_values, show_difference, values_for
 from gacalc.standardposition import rotation_from_to
 
 # %% [markdown]
@@ -71,13 +71,8 @@ from gacalc.standardposition import rotation_from_to
 # $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ have symbolic coordinates:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+a: Vector = G.symbolic_vector(prefix="a")
+b: Vector = G.symbolic_vector(prefix="b")
 a
 
 # %% [markdown]
@@ -91,7 +86,10 @@ b
 # change, only the pictures and the substituted results.
 
 # %%
-values: list[tuple[sympy.Symbol, Real]] = [(a_1, 1), (a_2, 4), (b_1, 2), (b_2, 1)]
+values: list[tuple[sympy.Symbol, Real]] = [
+    *values_for(a, [1, 4]),
+    *values_for(b, [2, 1]),
+]
 
 # %% [markdown]
 # Drawn at the plot values:

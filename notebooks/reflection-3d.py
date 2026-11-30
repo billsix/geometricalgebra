@@ -60,8 +60,8 @@ from gacalc.epixscene.frame_scene import (
     right_angle,
     scene_3d,
 )
-from gacalc.g3 import Bivector, Scalar, Vector, e_1, e_2, e_3
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.g3 import Bivector, G, Vector
+from gacalc.nbdisplay import at_values, show_difference, values_for
 
 # %% [markdown]
 # ## The vector to reflect
@@ -69,11 +69,7 @@ from gacalc.nbdisplay import at_values, show_difference
 # $\vec{\mathbf{v}}$, every coordinate a symbol:
 
 # %%
-v_1: sympy.Symbol
-v_2: sympy.Symbol
-v_3: sympy.Symbol
-v_1, v_2, v_3 = sympy.symbols("v_1 v_2 v_3", real=True)
-v: Vector = Scalar(v_1) * e_1 + Scalar(v_2) * e_2 + Scalar(v_3) * e_3
+v: Vector = G.symbolic_vector(prefix="v")
 v
 
 # %% [markdown]
@@ -82,11 +78,7 @@ v
 # The mirror line runs through $\vec{\mathbf{a}}$:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-a_3: sympy.Symbol
-a_1, a_2, a_3 = sympy.symbols("a_1 a_2 a_3", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2 + Scalar(a_3) * e_3
+a: Vector = G.symbolic_vector(prefix="a")
 a
 
 # %% [markdown]
@@ -128,12 +120,8 @@ show_difference(a * v * a.inverse(), across_a)
 
 # %%
 values: list[tuple[sympy.Symbol, Real]] = [
-    (v_1, 1),
-    (v_2, 0),
-    (v_3, 2),
-    (a_1, 2),
-    (a_2, 2),
-    (a_3, 0),
+    *values_for(v, [1, 0, 2]),
+    *values_for(a, [2, 2, 0]),
 ]
 LOWER_LEFT: Point = Point(x=-3.0, y=-2.4)
 UPPER_RIGHT: Point = Point(x=4.0, y=3.0)
@@ -167,15 +155,8 @@ fig_line
 # The plane is $B = \vec{\mathbf{p}} \wedge \vec{\mathbf{q}}$:
 
 # %%
-p_1: sympy.Symbol
-p_2: sympy.Symbol
-p_3: sympy.Symbol
-q_1: sympy.Symbol
-q_2: sympy.Symbol
-q_3: sympy.Symbol
-p_1, p_2, p_3, q_1, q_2, q_3 = sympy.symbols("p_1 p_2 p_3 q_1 q_2 q_3", real=True)
-p: Vector = Scalar(p_1) * e_1 + Scalar(p_2) * e_2 + Scalar(p_3) * e_3
-q: Vector = Scalar(q_1) * e_1 + Scalar(q_2) * e_2 + Scalar(q_3) * e_3
+p: Vector = G.symbolic_vector(prefix="p")
+q: Vector = G.symbolic_vector(prefix="q")
 B: Bivector = (p ^ q).simplified()
 B
 
@@ -213,12 +194,8 @@ mirror
 # %%
 plane_values: list[tuple[sympy.Symbol, Real]] = [
     *values,
-    (p_1, 2),
-    (p_2, 0),
-    (p_3, 0),
-    (q_1, 0),
-    (q_2, 2),
-    (q_3, 0),
+    *values_for(p, [2, 0, 0]),
+    *values_for(q, [0, 2, 0]),
 ]
 
 # %% [markdown]

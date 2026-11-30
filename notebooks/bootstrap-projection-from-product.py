@@ -50,8 +50,8 @@ from gacalc.epixscene.bootstrap_live import (
     right_angle,
     scene_around,
 )
-from gacalc.g2 import Scalar, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference, show_mult
+from gacalc.g2 import G, Scalar, Vector, e_1, e_2
+from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 
 # %% [markdown]
 # ## The vectors
@@ -61,9 +61,7 @@ from gacalc.nbdisplay import at_values, show_difference, show_mult
 # %%
 a_1: sympy.Symbol
 a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
+a_1, a_2 = sympy.symbols("a_1 a_2", real=True)
 a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
 a
 
@@ -71,14 +69,18 @@ a
 # and $\vec{\mathbf{b}}$:
 
 # %%
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+b: Vector = G.symbolic_vector(prefix="b")
 b
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.
 
 # %%
-values: list[tuple[sympy.Symbol, Real]] = [(a_1, 2), (a_2, 1), (b_1, 1), (b_2, 2)]
+values: list[tuple[sympy.Symbol, Real]] = [
+    (a_1, 2),
+    (a_2, 1),
+    *values_for(b, [1, 2]),
+]
 
 # %% [markdown]
 # ## The inverse of a vector

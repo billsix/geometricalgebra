@@ -61,8 +61,15 @@ from gacalc.epixscene.frame_scene import (
     right_angle,
     scene_3d,
 )
-from gacalc.g3 import Bivector, Scalar, Trivector, Vector, Versor, e_1, e_2, e_3, e_123
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.g3 import (
+    Bivector,
+    G,
+    Trivector,
+    Vector,
+    Versor,
+    e_123,
+)
+from gacalc.nbdisplay import at_values, show_difference, values_for
 
 # %% [markdown]
 # ## The vectors, and the plane they span
@@ -70,21 +77,14 @@ from gacalc.nbdisplay import at_values, show_difference
 # $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$, every coordinate a symbol:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-a_3: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-b_3: sympy.Symbol
-a_1, a_2, a_3, b_1, b_2, b_3 = sympy.symbols("a_1 a_2 a_3 b_1 b_2 b_3", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2 + Scalar(a_3) * e_3
+a: Vector = G.symbolic_vector(prefix="a")
 a
 
 # %% [markdown]
 # and $\vec{\mathbf{b}}$:
 
 # %%
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2 + Scalar(b_3) * e_3
+b: Vector = G.symbolic_vector(prefix="b")
 b
 
 # %% [markdown]
@@ -184,12 +184,8 @@ show_difference(a * r * I_inverse, d)
 
 # %%
 values: list[tuple[sympy.Symbol, Real]] = [
-    (a_1, 2),
-    (a_2, 0),
-    (a_3, 0),
-    (b_1, 1),
-    (b_2, 2),
-    (b_3, 0),
+    *values_for(a, [2, 0, 0]),
+    *values_for(b, [1, 2, 0]),
 ]
 LOWER_LEFT: Point = Point(x=-3.8, y=-2.2)
 UPPER_RIGHT: Point = Point(x=4.0, y=4.6)

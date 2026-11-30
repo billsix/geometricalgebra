@@ -24,8 +24,9 @@ import re
 import sys
 
 ASSEMBLY: re.Pattern[str] = re.compile(
-    r"^(?P<name>\w+): (?P<mod>g[123])\.Vector = \(?\s*"
-    r"(?P<body>(?:g[123]\.Scalar\(\w+\) \* g[123]\.e_\d(?:\s*\+\s*)?)+)\s*\)?$",
+    r"^(?P<name>\w+): (?P<mod>g[123]\.)?Vector = \(?\s*"
+    r"(?P<body>(?:(?:g[123]\.)?Scalar\(\w+\) \* (?:g[123]\.|Vector\.)?e_\d(?:\s*\+\s*)?)+)"
+    r"\s*\)?$",
     re.MULTILINE,
 )
 SYMBOLS_CALL: re.Pattern[str] = re.compile(
@@ -58,6 +59,7 @@ def convert(source: str) -> str:
         )
 
     result: str = source
+    needs_bare_g: bool = False
     match: re.Match[str] | None
     for match in list(ASSEMBLY.finditer(source)):
         name: str = match["name"]
@@ -82,9 +84,11 @@ def convert(source: str) -> str:
             continue  # a coordinate is used by name elsewhere: keep the long form
         result = result.replace(
             match.group(0),
-            f"{name}: {match['mod']}.Vector = "
-            f'{match["mod"]}.G.symbolic_vector(prefix="{name}")',
+            f"{name}: {match['mod'] or ''}Vector = "
+            f'{match["mod"] or ""}G.symbolic_vector(prefix="{name}")',
         )
+        if match["mod"] is None:
+            needs_bare_g = True
 
         def values(
             m: re.Match[str], name: str = name, count: int = len(symbols)
@@ -111,20 +115,50 @@ def convert(source: str) -> str:
 
         result = SYMBOLS_CALL.sub(trimmed, result)
         result = result.replace("@@REMOVED@@\n", "")
-    if (
-        "values_for(" in result
-        and "values_for"
-        not in re.findall(r"^from gacalc\.nbdisplay import (.*)$", result, flags=re.M)[
-            0
-        ]
-    ):
+    # a bare-name notebook imports its classes from one of gacalc.g1/g2/g3: add G there
+    if needs_bare_g and not re.search(r"^from gacalc\.g[123] import .*\bG\b", result, re.M):
         result = re.sub(
-            r"^(from gacalc\.nbdisplay import .*)$",
-            r"\1, values_for",
+            r"^from gacalc\.(g[123]) import (?!\()",
+            r"from gacalc.\1 import G, ",
             result,
             count=1,
             flags=re.M,
         )
+        result = re.sub(
+            r"^from gacalc\.(g[123]) import \(\n",
+            r"from gacalc.\1 import (\n    G,\n",
+            result,
+            count=1 if "import G, " not in result else 0,
+            flags=re.M,
+        )
+    if "values_for(" in result and not re.search(r"import .*\bvalues_for\b|^    values_for,$", result, re.M):
+        for module in ("gacalc.nbdisplay", "gacalc.nbplotutils"):
+            if re.search(rf"^from {re.escape(module)} import (?!\()", result, re.M):
+                result = re.sub(
+                    rf"^(from {re.escape(module)} import .*)$",
+                    r"\1, values_for",
+                    result,
+                    count=1,
+                    flags=re.M,
+                )
+                break
+            if re.search(rf"^from {re.escape(module)} import \(\n", result, re.M):
+                result = re.sub(
+                    rf"^(from {re.escape(module)} import \(\n)",
+                    r"\1    values_for,\n",
+                    result,
+                    count=1,
+                    flags=re.M,
+                )
+                break
+        else:
+            result = re.sub(
+                r"^(import sympy\n)",
+                r"\1\nfrom gacalc.nbdisplay import values_for\n",
+                result,
+                count=1,
+                flags=re.M,
+            )
     return result
 
 

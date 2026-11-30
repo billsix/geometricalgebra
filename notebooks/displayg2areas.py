@@ -43,7 +43,7 @@ import warnings
 import sympy
 
 from gacalc.base import Real
-from gacalc.g2 import Scalar, Vector
+from gacalc.g2 import G, Vector
 from gacalc.measure import area, signed_area
 from gacalc.nbdisplay import show_mult
 
@@ -60,13 +60,8 @@ warnings.filterwarnings("error", category=RuntimeWarning)
 # are declared *real*, so that $\sqrt{x^2} = |x|$ behaves.
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: Vector = Scalar(a_1) * Vector.e_1 + Scalar(a_2) * Vector.e_2
-b: Vector = Scalar(b_1) * Vector.e_1 + Scalar(b_2) * Vector.e_2
+a: Vector = G.symbolic_vector(prefix="a")
+b: Vector = G.symbolic_vector(prefix="b")
 
 # %% [markdown]
 # Their dot product is a plain number,

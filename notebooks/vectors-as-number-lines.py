@@ -49,8 +49,8 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.epixscene.line_scene import slanted_number_line
-from gacalc.g2 import Scalar, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values
+from gacalc.g2 import G, Scalar, Vector, e_1, e_2
+from gacalc.nbdisplay import at_values, values_for
 from gacalc.transforms import coordinate_along
 
 # %% [markdown]
@@ -59,10 +59,7 @@ from gacalc.transforms import coordinate_along
 # Take any arrow $\vec{\mathbf{v}}$ that is not zero, with symbolic coordinates:
 
 # %%
-v_1: sympy.Symbol
-v_2: sympy.Symbol
-v_1, v_2 = sympy.symbols("v_1 v_2", real=True)
-v: Vector = Scalar(v_1) * e_1 + Scalar(v_2) * e_2
+v: Vector = G.symbolic_vector(prefix="v")
 v
 
 # %% [markdown]
@@ -79,7 +76,9 @@ on_line
 # The values used to draw the figures. Change them and rerun.
 
 # %%
-values: list[tuple[sympy.Symbol, Real]] = [(v_1, 2), (v_2, 1)]
+values: list[tuple[sympy.Symbol, Real]] = [
+    *values_for(v, [2, 1]),
+]
 
 # %% [markdown]
 # Drawn at the plot values: $\vec{\mathbf{v}}$ in black, and its number line in green,

@@ -51,8 +51,8 @@ from gacalc.epixscene.bootstrap_live import (
 )
 from gacalc.epixscene.frame_scene import GRAY_EDGE, line
 from gacalc.functions import InvertibleFunction
-from gacalc.g2 import Scalar, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values
+from gacalc.g2 import G, Vector, e_1, e_2
+from gacalc.nbdisplay import at_values, values_for
 from gacalc.transforms import translate
 
 # %% [markdown]
@@ -61,26 +61,24 @@ from gacalc.transforms import translate
 # $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$, every coordinate a symbol:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+a: Vector = G.symbolic_vector(prefix="a")
 a
 
 # %% [markdown]
 # and $\vec{\mathbf{b}}$:
 
 # %%
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+b: Vector = G.symbolic_vector(prefix="b")
 b
 
 # %% [markdown]
 # The values used to draw the figures. Change them and rerun.
 
 # %%
-values: list[tuple[sympy.Symbol, Real]] = [(a_1, 2), (a_2, 1), (b_1, 1), (b_2, 2)]
+values: list[tuple[sympy.Symbol, Real]] = [
+    *values_for(a, [2, 1]),
+    *values_for(b, [1, 2]),
+]
 
 # %% [markdown]
 # ## $\vec{\mathbf{a}} + \vec{\mathbf{b}} = \vec{\mathbf{b}} + \vec{\mathbf{a}}$

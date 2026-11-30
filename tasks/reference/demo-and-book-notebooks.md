@@ -36,8 +36,9 @@ lesson (2026-11-29, `tasks/archive/2026/11/29/reference-notebooks-per-operation-
   and their plot values from `values_for(p, [2, 0.5, 0])`. A vector must exist before a plot-value list
   names it, so one introduced late gets its own list (`values_with_q = [*values_space, *values_for(q, …)]`).
   The long form stays only where a hand-written form uses single coordinates by name (the plane sections
-  of `reference-projection-rejection` and `reference-reflection`). The teaching and demo notebooks still use
-  the long form: `tasks/symbolic-constructors-sweep-the-teaching-notebooks.md`.
+  of `reference-projection-rejection` and `reference-reflection`). The teaching and demo notebooks use the constructors too, except where the code names single
+  coordinates or the page teaches how a symbolic vector is assembled (`defining-g2`); the list is in
+  `tasks/archive/2026/11/30/symbolic-constructors-sweep-the-teaching-notebooks.md`.
 - **A reference page states; it does not demonstrate** (William Emerison Six <billsix@gmail.com>, 2026-11-30). An equivalent form of the
   operation is given as one formula line followed by where it is proved: a Lean theorem
   (``Proof: `mul_proj_eq_dot` in `proofs/GacalcProofs/Bootstrap2D.lean`.``) or a teaching page. Where no

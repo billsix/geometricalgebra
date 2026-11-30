@@ -54,7 +54,7 @@ from gacalc.epixscene.bootstrap_live import (
 from gacalc.functions import inverse
 from gacalc.g2 import (
     Bivector,
-    Scalar,
+    G,
     Vector,
     Versor,
     e_1,
@@ -62,7 +62,7 @@ from gacalc.g2 import (
     e_12,
     rotate_90_degrees,
 )
-from gacalc.nbdisplay import at_values, show_difference, show_mult
+from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 
 # %% [markdown]
 # ## The vector and its dual
@@ -70,10 +70,7 @@ from gacalc.nbdisplay import at_values, show_difference, show_mult
 # $\vec{\mathbf{a}}$ has symbolic coordinates:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-a_1, a_2 = sympy.symbols("a_1 a_2", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+a: Vector = G.symbolic_vector(prefix="a")
 a
 
 # %% [markdown]
@@ -110,7 +107,9 @@ a * I_inverse
 # change, only the picture.
 
 # %%
-values: list[tuple[sympy.Symbol, Real]] = [(a_1, 3), (a_2, 2)]
+values: list[tuple[sympy.Symbol, Real]] = [
+    *values_for(a, [3, 2]),
+]
 
 # %% [markdown]
 # Drawn at the plot values, with the dual in purple:
