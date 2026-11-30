@@ -42,7 +42,7 @@
 import sympy
 
 from gacalc import g2, g3
-from gacalc.base import MultiVectorBase, Real
+from gacalc.base import Real
 from gacalc.epixscene.bootstrap_live import BLACK, scene_around
 from gacalc.epixscene.frame_scene import (
     GRAY_EDGE,
@@ -60,7 +60,7 @@ from gacalc.epixscene.frame_scene import (
     product_triangle_corners,
     scene_3d,
 )
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
 # ## The plane
@@ -94,19 +94,13 @@ b
 a ^ b
 
 # %% [markdown]
-# It is the grade-2 part of the product $\vec{\mathbf{a}} * \vec{\mathbf{b}}$. The
-# difference between the two:
-
-# %%
-grade_2_part: MultiVectorBase = (a * b).r_vector_part(2)
-show_difference(grade_2_part, a ^ b)
+# It is the grade-2 part of the product $\vec{\mathbf{a}} * \vec{\mathbf{b}}$. Proof:
+# `wedge_eq_rVectorPart_two` in `proofs/GacalcProofs/GradeProjection.lean`.
 
 # %% [markdown]
 # It is also $\vec{\mathbf{a}}$ times the rejection of $\vec{\mathbf{b}}$ from
-# $\vec{\mathbf{a}}$. The difference:
-
-# %%
-show_difference((a * b.rejected_away_from(a)).simplified(), a ^ b)
+# $\vec{\mathbf{a}}$. Proof: `mul_reject_eq_wedge` in
+# `proofs/GacalcProofs/Bootstrap2D.lean`.
 
 # %% [markdown]
 # The order matters: $\vec{\mathbf{b}} \wedge \vec{\mathbf{a}}
@@ -211,11 +205,8 @@ B: g3.Bivector = p ^ q
 B
 
 # %% [markdown]
-# As in the plane, it is the grade-2 part of the product. The difference:
-
-# %%
-grade_2_part_space: MultiVectorBase = (p * q).r_vector_part(2)
-show_difference(grade_2_part_space, B)
+# As in the plane, it is the grade-2 part of the product. Proof:
+# `wedge_eq_rVectorPart_two` in `proofs/GacalcProofs/GradeProjection.lean`.
 
 # %% [markdown]
 # ### A vector and a bivector, and three vectors
@@ -246,10 +237,12 @@ volume_element
 # %% [markdown]
 # The number in it is the signed volume of the box the three vectors span, the
 # determinant $\det(\vec{\mathbf{w}}, \vec{\mathbf{p}}, \vec{\mathbf{q}})$, which gacalc
-# computes as `w.signed_volume(p, q)`. The difference:
+# computes as `w.signed_volume(p, q)`. Proof that the squares agree:
+# `normSq_wedge3_eq_signedVolume_sq` in `proofs/GacalcProofs/Measures.lean`; for the
+# sign, (proof: to be written)
 
 # %%
-show_difference(volume_element, g3.Scalar(w.signed_volume(p, q)) * g3.e_123)
+w.signed_volume(p, q)
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.

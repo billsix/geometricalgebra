@@ -38,6 +38,15 @@ lesson (2026-11-29, `tasks/archive/2026/11/29/reference-notebooks-per-operation-
   The long form stays only where a hand-written form uses single coordinates by name (the plane sections
   of `reference-projection-rejection` and `reference-reflection`). The teaching and demo notebooks still use
   the long form: `tasks/symbolic-constructors-sweep-the-teaching-notebooks.md`.
+- **A reference page states; it does not demonstrate** (William Emerison Six <billsix@gmail.com>, 2026-11-30). An equivalent form of the
+  operation is given as one formula line followed by where it is proved: a Lean theorem
+  (``Proof: `mul_proj_eq_dot` in `proofs/GacalcProofs/Bootstrap2D.lean`.``) or a teaching page. Where no
+  proof exists yet the line ends `(proof: to be written)`. No cell shows a difference cancelling
+  (`show_difference`, `show_cancellation`) and none expands a product term by term (`show_mult`): those
+  belong to the teaching pages. A page may show an equivalent gacalc call and its output beside the
+  operation's own (`R.reverse()`, then `b * a`). Every hand-written form on a reference page is asserted
+  in `tests/test_reference_notebook_identities.py`, one test per page; add the assertion when adding the
+  formula. Record: `tasks/archive/2026/11/30/reference-notebooks-lookup-only-drop-the-equality-checks.md`.
 - **Figure cells are tagged `remove-input`**, so the page shows the figure without the 25 lines that
   draw it; the code stays in the notebook for a reader who runs it. `hide-input` collapses the code in
   the HTML but the PDF still prints it.

@@ -56,7 +56,7 @@ from gacalc.epixscene.frame_scene import (
     right_angle,
     scene_3d,
 )
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
 # ## The plane
@@ -84,10 +84,8 @@ a
 a.dual()
 
 # %% [markdown]
-# That is $\vec{\mathbf{a}} * I^{-1}$. The difference between the two:
-
-# %%
-show_difference(a.dual(), a * g2.e_12.inverse())
+# That is $\vec{\mathbf{a}} * I^{-1}$, the definition of the dual. Proof of the
+# coordinates: `dual_vec` in `proofs/GacalcProofs/G2.lean`.
 
 # %% [markdown]
 # ### A bivector
@@ -169,11 +167,8 @@ B_space: g3.Bivector = p ^ q
 B_space.dual()
 
 # %% [markdown]
-# That vector is the cross product
-# $\vec{\mathbf{p}} \times \vec{\mathbf{q}}$. The difference between the two:
-
-# %%
-show_difference(B_space.dual(), p.cross(q))
+# That vector is the cross product $\vec{\mathbf{p}} \times \vec{\mathbf{q}}$, which the
+# Lean proofs define as this dual: `cross` in `proofs/GacalcProofs/Cross.lean`.
 
 # %% [markdown]
 # ### A trivector

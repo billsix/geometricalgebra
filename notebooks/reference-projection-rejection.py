@@ -59,7 +59,7 @@ from gacalc.epixscene.frame_scene import (
     right_angle,
     scene_3d,
 )
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
 # ## The plane
@@ -99,15 +99,9 @@ projection: g2.Vector = b.projected_onto(a).simplified()
 projection
 
 # %% [markdown]
-# Both coordinates share one number,
-# $\frac{a_1 * b_1 + a_2 * b_2}{a_1^2 + a_2^2}$, so the projection is that number times
-# $\vec{\mathbf{a}}$. The difference between the two ways of writing it:
-
-# %%
-show_difference(
-    projection,
-    g2.Scalar((a_1 * b_1 + a_2 * b_2) / (a_1**2 + a_2**2)) * a,
-)
+# Both coordinates share one number, $\frac{a_1 * b_1 + a_2 * b_2}{a_1^2 + a_2^2}$, so
+# the projection is that number times $\vec{\mathbf{a}}$. Proof:
+# `proj_eq_dot_mul_inverse` in `proofs/GacalcProofs/Bootstrap2D.lean`.
 
 # %% [markdown]
 # The rejection, in coordinates:
@@ -119,13 +113,7 @@ rejection
 # %% [markdown]
 # It is the number $\frac{a_1 * b_2 - a_2 * b_1}{a_1^2 + a_2^2}$ times
 # $\vec{\mathbf{a}}$ turned a quarter turn,
-# $-a_2 * \vec{\mathbf{e}}_1 + a_1 * \vec{\mathbf{e}}_2$. The difference:
-
-# %%
-show_difference(
-    rejection,
-    g2.Scalar((a_1 * b_2 - a_2 * b_1) / (a_1**2 + a_2**2)) * a.rotate_90_degrees(),
-)
+# $-a_2 * \vec{\mathbf{e}}_1 + a_1 * \vec{\mathbf{e}}_2$. (proof: to be written)
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.
@@ -308,15 +296,13 @@ rejection_from_plane
 
 # %% [markdown]
 # The projection is what is left of $\vec{\mathbf{w}}$,
-# $\operatorname{proj}_{B}(\vec{\mathbf{w}}) = \vec{\mathbf{w}} -
-# \operatorname{rej}_{B}(\vec{\mathbf{w}})$. Its coordinates are not printed here: with
-# every coordinate a symbol they fill fourteen lines. The call is
-# `w.projected_onto(B)`; the difference between it and $\vec{\mathbf{w}}$ minus the
-# rejection:
+# $\operatorname{proj}_{B}(\vec{\mathbf{w}}) = \vec{\mathbf{w}} - \operatorname{rej}_{B}(\vec{\mathbf{w}})$.
+# Its coordinates are not printed here: with every coordinate a symbol they fill
+# fourteen lines. The call is `w.projected_onto(B)`. Proof: `project_eq_sub_reject` in
+# `proofs/GacalcProofs/Projection3D.lean`.
 
 # %%
 projection_onto_plane: g3.Vector = w.projected_onto(B).simplified()
-show_difference(projection_onto_plane, w - rejection_from_plane)
 
 # %% [markdown]
 # The values of $\vec{\mathbf{q}}$ used to draw the figure, added to the ones above:

@@ -119,6 +119,9 @@ The library is split one-concept-per-file so a newcomer can import just the alge
   which substitutes plot values into a symbolic result (`values_for(p, [2, 0.5, 0])` makes the pairs for a
   vector built by `G.symbolic_vector(prefix="p")`); usable by the book's notebooks,
   re-exported from `nbplotutils` for the demo notebooks.
+- **Reference notebooks state identities and never demonstrate them** (no `show_difference` or `show_mult`
+  there); each stated form is asserted in `tests/test_reference_notebook_identities.py`. Rules:
+  `tasks/reference/demo-and-book-notebooks.md`.
 - `src/gacalc/epixscene/` — the **ePiX scene helpers** the book's figures and live-figure notebooks
   draw with (`scene2d`, `scene3d`, `frame_scene`, `bootstrap_live`, `line_scene`, `paper_scene`,
   `venn_scene`; CC0, each module says so). ePiX is built from source in the image and is not on

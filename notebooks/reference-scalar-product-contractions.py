@@ -55,7 +55,6 @@
 import sympy
 
 from gacalc import g2, g3
-from gacalc.nbdisplay import show_difference
 
 # %% [markdown]
 # ## The plane
@@ -94,10 +93,10 @@ a < b
 
 # %% [markdown]
 # A vector into a bivector gives a vector, the same as their dot product
-# $\vec{\mathbf{a}} \cdot B$. The difference between the two:
+# $\vec{\mathbf{a}} \cdot B$. (proof: to be written)
 
 # %%
-show_difference((a < B).simplified(), a.dot(B).simplified())
+(a < B).simplified()
 
 # %% [markdown]
 # A bivector into a vector gives zero: there is no part of grade $1 - 2$.
@@ -146,11 +145,11 @@ p.scalar_product(q)
 # %% [markdown]
 # ### The left contraction
 #
-# A vector into a bivector gives a vector, the same as their dot product. The
-# difference between the two:
+# A vector into a bivector gives a vector, the same as their dot product. (proof: to be
+# written)
 
 # %%
-show_difference((w < B_space).simplified(), w.dot(B_space).simplified())
+(w < B_space).simplified()
 
 # %% [markdown]
 # A vector into a trivector gives a bivector:

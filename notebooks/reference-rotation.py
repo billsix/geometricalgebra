@@ -69,7 +69,7 @@ from gacalc.epixscene.frame_scene import (
     right_angle,
     scene_3d,
 )
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import at_values, values_for
 from gacalc.standardposition import in_plane, rotation_from_to
 from gacalc.transforms import plane_rotation, versor_rotation
 
@@ -96,11 +96,11 @@ v
 v.rotate_90_degrees()
 
 # %% [markdown]
-# That is $\vec{\mathbf{v}}$ times the unit of area, which gacalc names `e_12`. The
-# difference between the two:
+# That is $\vec{\mathbf{v}}$ times the unit of area, which gacalc names `e_12`. (proof:
+# to be written)
 
 # %%
-show_difference(v.rotate_90_degrees(), v * g2.e_12)
+v * g2.e_12
 
 # %% [markdown]
 # ### By an angle
@@ -121,12 +121,13 @@ rotated: g2.Vector = v.rotate(theta)
 rotated
 
 # %% [markdown]
-# The difference between that and $\vec{\mathbf{v}} * (\cos(\theta) + \sin(\theta) *
-# \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$:
+# That is
+# $\vec{\mathbf{v}} * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$.
+# Proof: `vec_mul_fullAngleRotor` in `proofs/GacalcProofs/Rotation2D.lean`.
 
 # %%
 turn: g2.Versor = g2.Scalar(sympy.cos(theta)) + g2.Scalar(sympy.sin(theta)) * g2.e_12
-show_difference(rotated, (v * turn).simplified())
+(v * turn).simplified()
 
 # %% [markdown]
 # ### From the direction of one vector to the direction of another

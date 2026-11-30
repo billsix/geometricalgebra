@@ -59,7 +59,7 @@ from gacalc.epixscene.frame_scene import (
     product_triangle_corners,
     right_angle,
 )
-from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
+from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
 # ## The plane
@@ -118,24 +118,15 @@ a
 b
 
 # %% [markdown]
-# Their product, term by term: each term of $\vec{\mathbf{a}}$ times each term of
-# $\vec{\mathbf{b}}$, reduced with the rules above.
-
-# %%
-show_mult(a, b)
-
-# %% [markdown]
 # The product, in coordinates: a plain number and a multiple of the unit of area.
 
 # %%
 a * b
 
 # %% [markdown]
-# The plain number is the dot product and the other part is the wedge. The difference
-# between the product and their sum:
-
-# %%
-show_difference(a * b, a.dot(b) + (a ^ b))
+# The plain number is the dot product and the other part is the wedge:
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}} = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.
+# Proof: `mul_eq_dot_add_wedge` in `proofs/GacalcProofs/G2.lean`.
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.
@@ -204,10 +195,8 @@ parts_squared: sympy.Expr = sympy.expand(
 parts_squared
 
 # %% [markdown]
-# That is the product of the two squared lengths. The difference between the two:
-
-# %%
-show_difference(parts_squared, a.magnitude() ** 2 * b.magnitude() ** 2)
+# That is the product of the two squared lengths, Lagrange's identity. Proof:
+# `lagrange_2d` in `proofs/GacalcProofs/Lagrange.lean`.
 
 # %% [markdown]
 # Drawn at the plot values. Scale the triangle of $\vec{\mathbf{b}}$ over
@@ -276,17 +265,13 @@ q
 p * q
 
 # %% [markdown]
-# As in the plane, it is the dot product plus the wedge. The difference:
-
-# %%
-show_difference(p * q, p.dot(q) + (p ^ q))
+# As in the plane, it is the dot product plus the wedge. Proof: `mul_eq_dot_add_wedge`
+# in `proofs/GacalcProofs/G3.lean`.
 
 # %% [markdown]
-# The unit of volume commutes with every vector, so with every multivector. The
-# difference between $I * \vec{\mathbf{p}}$ and $\vec{\mathbf{p}} * I$:
-
-# %%
-show_difference(g3.e_123 * p, p * g3.e_123)
+# The unit of volume commutes with every vector, so with every multivector:
+# $I * \vec{\mathbf{p}} = \vec{\mathbf{p}} * I$. Proof: `I_mul_comm` in
+# `proofs/GacalcProofs/G3.lean`.
 
 # %% [markdown]
 # The figures for the two parts in space are on {doc}`reference-dot-product` and

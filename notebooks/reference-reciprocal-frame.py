@@ -55,7 +55,7 @@ from gacalc.epixscene.frame_scene import (
     scene_3d,
 )
 from gacalc.frame import reciprocal_frame
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
 # ## The plane
@@ -100,11 +100,8 @@ b_reciprocal: MultiVectorBase = reciprocal[1].simplified()
 b_reciprocal
 
 # %% [markdown]
-# The difference between $\vec{\mathbf{a}}^1$ and
-# $\vec{\mathbf{b}} * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})^{-1}$:
-
-# %%
-show_difference(a_reciprocal, (b * (a ^ b).inverse()).simplified())
+# That is $\vec{\mathbf{b}} * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})^{-1}$. Proof of
+# the coordinates: `recip1_vec` in `proofs/GacalcProofs/ReciprocalFrame2D.lean`.
 
 # %% [markdown]
 # $\vec{\mathbf{a}}^1$ has dot product $1$ with $\vec{\mathbf{a}}$:
@@ -189,14 +186,8 @@ p_reciprocal: MultiVectorBase = reciprocal_frame([p, q, w])[0].simplified()
 p_reciprocal
 
 # %% [markdown]
-# The difference between that and $\vec{\mathbf{q}} \times \vec{\mathbf{w}}$ divided by
-# the signed volume:
-
-# %%
-show_difference(
-    p_reciprocal,
-    (g3.Scalar(1 / p.signed_volume(q, w)) * q.cross(w)).simplified(),
-)
+# That is $\vec{\mathbf{q}} \times \vec{\mathbf{w}}$ divided by the signed volume.
+# (proof: to be written)
 
 # %% [markdown]
 # It has dot product $1$ with $\vec{\mathbf{p}}$:

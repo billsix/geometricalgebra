@@ -56,7 +56,7 @@ from gacalc.epixscene.frame_scene import (
     patch,
     point,
 )
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
 # ## The plane
@@ -106,11 +106,11 @@ R
 R.reverse()
 
 # %% [markdown]
-# That is the product in the other order, $\vec{\mathbf{b}} * \vec{\mathbf{a}}$. The
-# difference between the two:
+# That is the product in the other order, $\vec{\mathbf{b}} * \vec{\mathbf{a}}$. Proof:
+# `reverse_mul_vec` in `proofs/GacalcProofs/G2.lean`.
 
 # %%
-show_difference(R.reverse(), b * a)
+b * a
 
 # %% [markdown]
 # The values used to draw the figures. Change them and rerun.
@@ -221,11 +221,13 @@ g3.e_123.reverse()
 # ### A versor
 #
 # The reverse of $R = \vec{\mathbf{p}} * \vec{\mathbf{q}}$ is
-# $\vec{\mathbf{q}} * \vec{\mathbf{p}}$. The difference between the two:
+# $\vec{\mathbf{q}} * \vec{\mathbf{p}}$. Proof: `reverse_mul` in
+# `proofs/GacalcProofs/Sandwich.lean` with `reverse_vec` in
+# `proofs/GacalcProofs/G3.lean`.
 
 # %%
 R_space: g3.Versor = p * q
-show_difference(R_space.reverse(), q * p)
+R_space.reverse()
 
 # %% [markdown]
 # ### Any multivector

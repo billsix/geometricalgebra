@@ -1,71 +1,61 @@
 # Reference notebooks: lookup only, without the cells that show two things are equal
 
-**Status:** decided, ready to implement — needs go-ahead to start
-**Priority:** 4
-**Difficulty:** 4
-**Created:** 2026-11-30 (William Emerison Six <billsix@gmail.com>)
-**Related:** `tasks/archive/2026/11/29/reference-notebooks-per-operation-replace-cheat-sheets.md` (the task
-that created the pages), `tasks/reference/demo-and-book-notebooks.md` (their rules today)
+**Done:** 2026-11-30, asked for the same day by William Emerison Six <billsix@gmail.com>
+**Rule:** `tasks/reference/demo-and-book-notebooks.md` ("A reference page states; it does not demonstrate")
 
-## BLUF
+## What was asked
 
-The 18 reference notebooks (`notebooks/reference-*.py`) were scoped as lookup pages, not lessons, yet they
-contain cells that demonstrate an identity by showing a difference cancel to zero. The maintainer does not
-want those on a reference page (2026-11-30: "I don't care to see things cancel to know they are equal").
-Study all 18 against their original scope, remove what does not belong, and write down what a reference
-notebook contains from now on. Done = every page has been read and trimmed, the rule is in the docs, and
-`make format`, `make check-notebooks`, `make test`, `make docs` pass.
+The 18 reference notebooks (`notebooks/reference-*.py`) were scoped as lookup pages, yet 13 of them held 37
+cells that demonstrated an identity by showing a difference cancel to zero. The maintainer did not want
+those on a reference page ("I don't care to see things cancel to know they are equal"). The checks came
+from the archived rule "Hand-written forms are checked, not trusted"
+(`tasks/archive/2026/11/29/reference-notebooks-per-operation-replace-cheat-sheets.md`): they guarded
+hand-written formulas against being wrong.
 
-## Context
+## What was done
 
-- **The original scope** (`tasks/reference/demo-and-book-notebooks.md`, "reference notebook"): one
-  operation per page; the form in every dimension and the gacalc call; a section for the plane and one
-  for space; per kind of argument, the formula, the call on symbolic values, its output and a live figure;
-  "Taught in" links last. Nothing there asks for a demonstration that two forms agree.
-- **Where the checks came from:** the archived task's rule "Hand-written forms are checked, not trusted":
-  where a page states a form gacalc does not print (one number times a vector; twice the projection minus
-  the vector), it shows the form's difference from the computed value with `show_difference`. The check
-  guards a hand-written formula against being wrong; the reader never needed to watch it. This task moves
-  the guard into the test suite and takes it off the page.
-- **Count on `master`, 2026-11-30** (after the figure batch was merged): 37 `show_difference(` cells in 13
-  of the 18 pages: `reference-dot-product` 5; `reference-geometric-product`, `reference-reflection`,
-  `reference-wedge-product` 4 each; `reference-cross-product`, `reference-magnitude`,
-  `reference-projection-rejection` 3 each; `reference-dual`, `reference-reciprocal-frame`,
-  `reference-reverse`, `reference-rotation`, `reference-scalar-product-contractions` 2 each;
-  `reference-exponential` 1. Recount with `bash -c "grep -c 'show_difference(' notebooks/reference-*.py"`.
-  Two of the 37 were added by the figure batch (`a * rej_a(b)` against `a ^ b` on `reference-magnitude`;
-  the squared parts against the squared lengths on `reference-geometric-product`); they are removed here
-  with the rest (decision 6).
-- **Their shape:** a Markdown sentence that states an identity and ends "The difference between the two:"
-  (or "The difference:"), then a code cell calling `show_difference(left, right)`. Removing the code cell
-  leaves a sentence that has to be rewritten, not just cut.
-- **Other lesson-like content to look for while reading each page:** term-by-term expansions
-  (`show_mult` in `reference-geometric-product`), "predict, then run" prompts, derivation steps that
-  build a result up instead of stating it, and intermediate values shown only to be compared.
-- The identities themselves are proved elsewhere: on the teaching pages each page links under "Taught
-  in", and in Lean (`proofs/GacalcProofs/`).
-- The one-page card `book/docs/reference-card.rst` links to these pages row by row; a removed heading
-  must not leave a dangling link.
+- **All 37 `show_difference` cells are gone from the pages**, and the term-by-term expansion (`show_mult`)
+  from `reference-geometric-product`. Each sentence that introduced a check now states the identity,
+  where short as a formula, and ends with where it is proved.
+- **The guard moved to the test suite:** `tests/test_reference_notebook_identities.py`, one test per page
+  (13 tests, 37 assertions), each assertion under a comment naming the heading it guards.
+- **Where a section would have shown nothing**, the page shows an equivalent call's output instead
+  (decision 3): `w.dot(cross)`, `(v * turn).simplified()`, `height`, `w.reflected_across(p)`, `b * a`,
+  `R_space.reverse()`, `v * g2.e_12`, the two contractions, `w.signed_volume(p, q)`.
+- **The rule** is in `tasks/reference/demo-and-book-notebooks.md`, with one line in `CLAUDE.md`.
+- No heading was removed, so `book/docs/reference-card.rst` is unaffected.
 
-## Plan
+## Identities without a proof
 
-1. Read all 18 pages and make a table here: page, cell, what it shows, and keep / rewrite / remove / move
-   to a test.
-2. For each `show_difference` cell: add one assertion to the test suite that the hand-written form equals
-   the computed value (a new `tests/test_reference_notebook_identities.py`, one test per page, each
-   assertion commented with the page and heading it guards), then remove the cell from the page.
-3. Rewrite the sentence before each removed cell as one formula line, followed by a link to the teaching
-   page or Lean theorem that proves the identity. Where no proof exists yet, write the placeholder
-   `(proof: to be written)` and list the identity in this document under "Identities without a proof"; none
-   is expected.
-4. Remove the term-by-term expansions (`show_mult` on `reference-geometric-product`) and any other lesson
-   content found in step 1.
-5. Where an equivalent form is a gacalc call a reader might want, the page may show that call and its
-   output beside the operation's own (decision 3); it shows no difference between them.
-6. Write the rule into the reference-notebook rules of `tasks/reference/demo-and-book-notebooks.md`, with
-   one line in `CLAUDE.md`.
-7. Gates and the book build; look at each page once in the built book for orphaned sentences, and check
-   that no row of `book/docs/reference-card.rst` points at a removed heading.
+Seven statements carry the placeholder `(proof: to be written)`; the maintainer expected none. Each is
+asserted by the test suite, so it is checked, not proved:
+
+| Page | Statement |
+|---|---|
+| `reference-dot-product` (plane, vector and bivector) | `v . B` is `v` turned a quarter turn times the number in `B` |
+| `reference-dot-product` (space, vector and bivector) | `w . (p ^ q) = (w . p) * q - (w . q) * p` |
+| `reference-projection-rejection` (plane) | the rejection is one number times `a` turned a quarter turn |
+| `reference-reciprocal-frame` (space) | the first reciprocal vector is `q x w` over the signed volume |
+| `reference-rotation` (quarter turn) | `v.rotate_90_degrees()` is `v * e_12` |
+| `reference-scalar-product-contractions` (plane and space) | a vector contracted into a bivector is their dot product |
+| `reference-wedge-product` (three vectors) | the sign of `w ^ p ^ q` against `w.signed_volume(p, q)`; the squares are proved |
+
+Proofs cited that are definitions, not theorems, in the Lean development: the cross product as the dual of
+the wedge (`cross`), the reflection in a plane (`reflectPlane`). The citations name the definition.
+
+## Findings
+
+- `reference-exponential` takes `theta` positive; with a merely real `theta` the exponential's output keeps
+  `Abs(theta)` and the identity does not simplify. The test uses a positive symbol, as the page does.
+- The count this task started from was first written as "37 on `master` plus two from the figure batch";
+  37 was the total, counted from a working tree that already held the batch.
+- How it was done: a one-shot codemod listing, per page, the cell, the new prose and the code that
+  replaces the check; removed at archive.
+
+## Verification
+
+The 13 changed notebooks format, lint, type-check and execute; the new tests pass; the full gates and the
+book build were run at the end of the overnight batch (recorded in the last task archived that night).
 
 ## Options considered and what was decided
 

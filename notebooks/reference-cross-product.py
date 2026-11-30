@@ -58,7 +58,7 @@ from gacalc.epixscene.frame_scene import (
     right_angle,
     scene_3d,
 )
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
 # ## Space
@@ -114,10 +114,10 @@ cross
 p ^ q
 
 # %% [markdown]
-# The cross product is that wedge times $I^{-1}$. The difference between the two:
-
-# %%
-show_difference(cross, ((p ^ q) * g3.e_123.inverse()).simplified())
+# The cross product is that wedge times $I^{-1}$:
+# $\vec{\mathbf{p}} \times \vec{\mathbf{q}} = (\vec{\mathbf{p}} \wedge \vec{\mathbf{q}}) * I^{-1}$.
+# That is its definition in the Lean proofs: `cross` in
+# `proofs/GacalcProofs/Cross.lean`.
 
 # %% [markdown]
 # It is perpendicular to both vectors. Its dot product with $\vec{\mathbf{p}}$:
@@ -132,11 +132,9 @@ sympy.simplify(sympy.sympify(cross.dot(p).scalar_part()))
 sympy.simplify(sympy.sympify(cross.dot(q).scalar_part()))
 
 # %% [markdown]
-# Its length is the area of the parallelogram. The difference between the squares of the
-# two:
-
-# %%
-show_difference(cross.magnitude() ** 2, p.area(q) ** 2)
+# Its length is the area of the parallelogram:
+# $|\vec{\mathbf{p}} \times \vec{\mathbf{q}}| = |\vec{\mathbf{p}} \wedge \vec{\mathbf{q}}|$.
+# Proof: `normSq_dual_of_isBivector` in `proofs/GacalcProofs/Reflect.lean`.
 
 # %% [markdown]
 # The order matters: $\vec{\mathbf{q}} \times \vec{\mathbf{p}}
@@ -150,13 +148,13 @@ show_difference(cross.magnitude() ** 2, p.area(q) ** 2)
 #
 # The dot product of a third vector $\vec{\mathbf{w}}$ with the cross product is the
 # signed volume of the box the three span,
-# $\vec{\mathbf{w}} \cdot (\vec{\mathbf{p}} \times \vec{\mathbf{q}})
-# = \det(\vec{\mathbf{p}}, \vec{\mathbf{q}}, \vec{\mathbf{w}})$, which gacalc
-# computes as `p.signed_volume(q, w)`. The difference between the two:
+# $\vec{\mathbf{w}} \cdot (\vec{\mathbf{p}} \times \vec{\mathbf{q}}) = \det(\vec{\mathbf{p}}, \vec{\mathbf{q}}, \vec{\mathbf{w}})$,
+# which gacalc also computes as `p.signed_volume(q, w)`. Proof:
+# `dot_cross_eq_signedVolume` in `proofs/GacalcProofs/Cross.lean`.
 
 # %%
 w: g3.Vector = g3.G.symbolic_vector(prefix="w")
-show_difference(w.dot(cross).scalar_part(), p.signed_volume(q, w))
+w.dot(cross)
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.

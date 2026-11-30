@@ -46,7 +46,6 @@
 import sympy
 
 from gacalc import g2, g3
-from gacalc.nbdisplay import show_difference
 
 # %% [markdown]
 # ## The plane
@@ -65,13 +64,15 @@ turn: g2.Versor = (g2.Scalar(theta) * g2.e_12).exp()
 turn
 
 # %% [markdown]
-# A vector times that rotor is the vector turned by $\theta$. For a vector
-# $\vec{\mathbf{v}}$, the difference between $\vec{\mathbf{v}} * e^{\theta *
-# (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)}$ and `v.rotate(theta)`:
+# A vector times that rotor is the vector turned by $\theta$:
+# $\vec{\mathbf{v}} * e^{\theta * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)}$ is
+# `v.rotate(theta)`. Proof: `expBivector_eq_fullAngleRotor` in
+# `proofs/GacalcProofs/Exp.lean` with `vec_mul_fullAngleRotor` in
+# `proofs/GacalcProofs/Rotation2D.lean`.
 
 # %%
 v: g2.Vector = g2.G.symbolic_vector(prefix="v")
-show_difference((v * turn).simplified(), v.rotate(theta))
+(v * turn).simplified()
 
 # %% [markdown]
 # ## Space
