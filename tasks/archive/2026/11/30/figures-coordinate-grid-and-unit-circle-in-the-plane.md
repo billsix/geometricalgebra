@@ -40,6 +40,8 @@ the figure, drawn.
   `b`), `reflection` fourth figure (`proj` on `e_2`), `rotation-from-vectors` both figures (a label on a
   basis label), `bootstrap-projection` third figure (`x * e_1` on `e_1`).
 
+Follow-up for the collisions (ten, on a second look): `tasks/figures-fix-label-collisions-in-plane-figures.md`.
+
 ## Verification
 
 `entrypoint/format.sh`, pyright over `notebooks/`, the everyday tests and the full book build (HTML and PDF,

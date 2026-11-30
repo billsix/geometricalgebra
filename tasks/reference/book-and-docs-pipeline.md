@@ -142,7 +142,8 @@ scene inside `with epix.figure(...) as fig:` and leaves `fig` at module level.
   siblings.
   - `src/gacalc/epixscene/scene2d.py` is the **generic** 2D stage and primitives every figure builds
     from: colours, `polar`, `unit_circle_scene` (the disc-and-axes stage, with a `disc: bool = True`
-    toggle so a figure that doesn't need the circle still gets axes, and a `basis: bool = True` toggle;
+    toggle so a figure that doesn't need the circle still gets axes, a `basis: bool = True` toggle, and a
+    `ruled: bool = True` toggle for the coordinate grid;
     the axes are light, unlabelled lines and `basis_vectors()` draws the labelled unit `e₁`, `e₂`
     after the figure's body, never `x`/`y`: only `line_scene.graph_paper_scene`, the high-school graph
     of `y = m * x + b` in `one-dimension`, labels its axes `x` and `y`;
@@ -194,7 +195,8 @@ scene inside `with epix.figure(...) as fig:` and leaves `fig` at module level.
     `boot_sp2`–`boot_sp5`, copies of `sp2`–`sp5` with `a` and `b` swapped so that Part III
     projects `b` onto `a`; the Part I `sp*` figures are unchanged.
   - `gacalc.epixscene.frame_scene` is the stage for the live-rendered frame / QR notebooks: `scene_2d` /
-    `scene_3d` (light, **unlabelled** axes, because there `x` and `y` name vectors; one fixed
+    `scene_3d` (light, **unlabelled** axes, because there `x` and `y` name vectors; `scene_2d` rules the
+    coordinate grid unless `ruled=False` and draws the unit circle with `unit_circle=True`; one fixed
     `CAMERA = (5, -10, 7)`, chosen so the x and y axes project about 60° apart and the plane of
     `v_1, v_2` reads as a plane), `point(coordinates=list(v))` (a gacalc vector's coefficients
     to an ePiX `Point`; the module takes coordinates, never gacalc objects), `arrow` /
