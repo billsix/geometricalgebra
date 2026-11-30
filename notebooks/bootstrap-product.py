@@ -197,7 +197,7 @@ at_values(quarter_turn, values)
 # %%
 P_QUARTER: Point = point(coordinates=list(at_values(b.rotate_90_degrees(), values)))
 fig_quarter: PendingFigure
-with scene_around(points=[P_B, P_QUARTER]) as fig_quarter:
+with scene_around(points=[P_B, P_QUARTER], unit_circle=True) as fig_quarter:
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
     arrow(
         head=P_QUARTER,

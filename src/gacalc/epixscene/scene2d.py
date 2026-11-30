@@ -36,12 +36,14 @@ __all__: list[str] = [
     "GREEN",
     "BLUE",
     "GRID",
+    "COORDINATE_GRID",
     "BACKGROUND",
     "PendingFigure",
     "Point",
     "epix",
     "polar",
     "unit_circle_scene",
+    "unit_circle",
     "BASIS",
     "basis_vectors",
     "vector",
@@ -65,6 +67,8 @@ PURPLE_FILL: epix.Color = epix.rgb(r=0xDD / 255, g=0xCA / 255, b=0xD4 / 255)
 GREEN: epix.Color = epix.rgb(r=0.0, g=0.5, b=0.0)
 BLUE: epix.Color = epix.rgb(r=0.0, g=0.0, b=0.75)
 GRID: epix.Color = epix.black(intensity=0.8)  # light gray graph-paper lines
+# the coordinate grid under a figure: fainter than GRID, which draws a figure's subject
+COORDINATE_GRID: epix.Color = epix.black(intensity=0.2)
 # Every ePiX PNG in the book is opaque in this colour, the disc's own fill
 # (epix.white(0.95)), so a dark-mode page shows a uniform light panel instead of a
 # transparent sheet: tools/render_epix_figures.py flattens the prebuilt figures onto
@@ -130,6 +134,7 @@ def unit_circle_scene(
     upper_right: Point = DEFAULT_UPPER_RIGHT,
     disc: bool = True,
     basis: bool = True,
+    ruled: bool = True,
 ) -> Generator[PendingFigure]:
     """``epix.figure`` with the axes, the labelled basis vectors and, by default, the
     unit disc drawn.
@@ -140,6 +145,9 @@ def unit_circle_scene(
     The axes are light and unlabelled; the directions are named by
     :func:`basis_vectors`. Pass ``basis=False`` for a figure that draws
     :math:`\\vec{\\mathbf{e}}_1` and :math:`\\vec{\\mathbf{e}}_2` itself.
+
+    The box is ruled with the whole-step coordinate grid (:func:`grid`); pass
+    ``ruled=False`` for a figure whose subject is a grid of its own.
     """
     width: float = upper_right.x1() - lower_left.x1()
     height: float = upper_right.x2() - lower_left.x2()
@@ -153,6 +161,8 @@ def unit_circle_scene(
             epix.fill(color=epix.white(intensity=0.95))
             epix.circle(center=ORIGIN, radius=1)
             epix.nofill()
+        if ruled:
+            grid(lower_left=lower_left, upper_right=upper_right, color=COORDINATE_GRID)
         # light axis lines, unlabelled: the basis vectors name the directions
         epix.pen(color=AXIS_LINE, width=0.8)
         epix.line(
@@ -167,6 +177,12 @@ def unit_circle_scene(
         # after the figure's own drawing, so a filled patch cannot hide them
         if basis:
             basis_vectors()
+
+
+def unit_circle() -> None:
+    """The unit circle as an outline, for a figure that compares a length with 1."""
+    epix.pen(color=epix.black(intensity=0.45), width=0.9)
+    epix.circle(center=ORIGIN, radius=1)
 
 
 def vector(

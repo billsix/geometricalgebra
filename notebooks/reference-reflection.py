@@ -135,7 +135,9 @@ P_B: Point = point(coordinates=list(at_values(b, values_plane)))
 P_REFLECTION: Point = point(coordinates=list(at_values(reflection, values_plane)))
 P_FOOT: Point = 0.5 * (P_A + P_REFLECTION)
 fig_plane: PendingFigure
-with scene_around(points=[P_A, P_B, P_REFLECTION, -0.3 * P_B]) as fig_plane:
+with scene_around(
+    points=[P_A, P_B, P_REFLECTION, -0.3 * P_B], unit_circle=True
+) as fig_plane:
     line(tail=-0.3 * P_B, head=1.2 * P_B)
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$", align=LabelPos.b)
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")

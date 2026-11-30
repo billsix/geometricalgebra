@@ -32,7 +32,7 @@ import epix
 from epix import Point
 from epix.figure import _Pending as PendingFigure  # what epix.figure() yields
 
-from gacalc.epixscene.scene2d import AXIS_LINE, basis_vectors
+from gacalc.epixscene.scene2d import AXIS_LINE, COORDINATE_GRID, basis_vectors, grid
 
 ORIGIN: Point = Point(x=0, y=0)
 A_LENGTH: float = 1.7  # |a|: matches _rotation_scene.R so every rotate figure agrees
@@ -67,6 +67,13 @@ with epix.figure(
     epix.fill(color=epix.white(intensity=0.95))
     epix.circle(center=ORIGIN, radius=1)
     epix.nofill()
+
+    # the whole-step coordinate grid
+    grid(
+        lower_left=Point(x=-1.6, y=-1.3),
+        upper_right=Point(x=1.5, y=1.4),
+        color=COORDINATE_GRID,
+    )
 
     # light, unlabelled axis lines; the basis vectors name the directions
     epix.pen(color=AXIS_LINE, width=0.8)

@@ -129,7 +129,9 @@ P_AFTER_1: Point = point(coordinates=list(at_values(v.rotate(theta_1), values_v)
 P_AFTER_2: Point = point(coordinates=list(at_values(v.rotate(theta_2), values_v)))
 P_BOTH: Point = point(coordinates=list(at_values(first_then_second, values_v)))
 fig_commute: PendingFigure
-with scene_around(points=[P_V, P_AFTER_1, P_AFTER_2, P_BOTH]) as fig_commute:
+with scene_around(
+    points=[P_V, P_AFTER_1, P_AFTER_2, P_BOTH], unit_circle=True
+) as fig_commute:
     arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
     arrow(
         head=P_BOTH,
@@ -226,7 +228,7 @@ values: list[tuple[sympy.Symbol, Real]] = [(a_1, 3), (a_2, 1), (b_1, 1), (b_2, 2
 P_A: Point = point(coordinates=list(at_values(a, values)))
 P_B: Point = point(coordinates=list(at_values(b, values)))
 fig_given: PendingFigure
-with scene_around(points=[P_A, P_B]) as fig_given:
+with scene_around(points=[P_A, P_B], unit_circle=True) as fig_given:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
 fig_given
@@ -295,7 +297,9 @@ at_values(b_prime, values)
 P_A_ON_AXIS: Point = point(coordinates=list(at_values(a_on_axis, values)))
 P_B_PRIME: Point = point(coordinates=list(at_values(b_prime, values)))
 fig_turn_1: PendingFigure
-with scene_around(points=[P_A, P_B, P_A_ON_AXIS, P_B_PRIME]) as fig_turn_1:
+with scene_around(
+    points=[P_A, P_B, P_A_ON_AXIS, P_B_PRIME], unit_circle=True
+) as fig_turn_1:
     dashed_arrow(
         tail=Point(x=0, y=0), head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$"
     )
@@ -350,7 +354,9 @@ at_values(a_turned, values)
 # %%
 P_A_TURNED: Point = point(coordinates=list(at_values(a_turned, values)))
 fig_turn_2: PendingFigure
-with scene_around(points=[P_A_ON_AXIS, P_B_PRIME, P_A_TURNED]) as fig_turn_2:
+with scene_around(
+    points=[P_A_ON_AXIS, P_B_PRIME, P_A_TURNED], unit_circle=True
+) as fig_turn_2:
     arrow(
         head=P_A_ON_AXIS,
         color=BLACK,
@@ -404,7 +410,7 @@ at_values(a_image, values)
 # %%
 P_A_IMAGE: Point = point(coordinates=list(at_values(a_image, values)))
 fig_turn_3: PendingFigure
-with scene_around(points=[P_A, P_B, P_A_IMAGE]) as fig_turn_3:
+with scene_around(points=[P_A, P_B, P_A_IMAGE], unit_circle=True) as fig_turn_3:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(
         head=P_A_IMAGE,

@@ -138,7 +138,7 @@ P_A: Point = point(coordinates=list(at_values(a, values)))
 P_QUARTER: Point = point(coordinates=list(at_values(quarter_turn, values)))
 P_ROTATED: Point = point(coordinates=list(at_values(full_angle_result, values)))
 fig_rotor: PendingFigure
-with scene_around(points=[P_A, P_QUARTER, P_ROTATED]) as fig_rotor:
+with scene_around(points=[P_A, P_QUARTER, P_ROTATED], unit_circle=True) as fig_rotor:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(
         head=P_QUARTER,

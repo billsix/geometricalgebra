@@ -89,7 +89,7 @@ values: list[tuple[sympy.Symbol, Real]] = [(v_1, 2), (v_2, 1)]
 # %%
 P_V: Point = point(coordinates=list(at_values(v, values)))
 fig_line: PendingFigure
-with scene_around(points=[-2 * P_V, 3 * P_V]) as fig_line:
+with scene_around(points=[-2 * P_V, 3 * P_V], ruled=False) as fig_line:
     slanted_number_line(unit=P_V, low=-2, high=3, color=GREEN, labels=(-2, -1, 2, 3))
     arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
 fig_line
@@ -155,7 +155,7 @@ P_P: Point = point(coordinates=list(at_values(p, values)))
 # a unit step across the line, to set the two number lines either side of it
 ACROSS: Point = (1 / P_V.norm()) * Point(x=-P_V.x2(), y=P_V.x1())
 fig_two: PendingFigure
-with scene_around(points=[-1 * P_V, 4 * P_V]) as fig_two:
+with scene_around(points=[-1 * P_V, 4 * P_V], ruled=False) as fig_two:
     slanted_number_line(
         unit=P_V,
         low=-1,
@@ -192,7 +192,7 @@ P_E1: Point = point(coordinates=list(e_1))
 P_E2: Point = point(coordinates=list(e_2))
 fig_axes: PendingFigure
 with scene_around(
-    points=[-3 * P_E1, 3 * P_E1, -3 * P_E2, 3 * P_E2], basis=False
+    points=[-3 * P_E1, 3 * P_E1, -3 * P_E2, 3 * P_E2], basis=False, ruled=False
 ) as fig_axes:
     slanted_number_line(unit=P_E1, low=-3, high=3, color=GREEN, labels=(-2, 2), side=-1)
     slanted_number_line(unit=P_E2, low=-3, high=3, color=BLUE, labels=(-2, 2), side=1)

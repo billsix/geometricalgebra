@@ -133,7 +133,7 @@ show_difference(a_hat * R, b_hat)
 P_A_HAT: Point = point(coordinates=list(at_values(a_hat, angle_values)))
 P_B_HAT: Point = point(coordinates=list(at_values(b_hat, angle_values)))
 fig_unit: PendingFigure
-with scene_around(points=[P_A_HAT, P_B_HAT]) as fig_unit:
+with scene_around(points=[P_A_HAT, P_B_HAT], unit_circle=True) as fig_unit:
     arrow(head=P_A_HAT, color=BLACK, text=r"$\hat{\mathbf{a}}$")
     arrow(
         head=P_B_HAT,
@@ -241,7 +241,9 @@ P_B: Point = point(coordinates=list(at_values(b, values)))
 P_V: Point = point(coordinates=list(at_values(v, values)))
 P_V_ROTATED: Point = point(coordinates=list(at_values(rotated_versor, values)))
 fig_any_length: PendingFigure
-with scene_around(points=[P_A, P_B, P_V, P_V_ROTATED]) as fig_any_length:
+with scene_around(
+    points=[P_A, P_B, P_V, P_V_ROTATED], unit_circle=True
+) as fig_any_length:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
     arrow(

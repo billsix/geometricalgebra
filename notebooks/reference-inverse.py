@@ -137,7 +137,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 P_A: Point = point(coordinates=list(at_values(a, values_plane)))
 P_INVERSE: Point = point(coordinates=list(at_values(a.inverse(), values_plane)))
 fig_plane: PendingFigure
-with scene_around(points=[P_A, P_INVERSE]) as fig_plane:
+with scene_around(points=[P_A, P_INVERSE], unit_circle=True) as fig_plane:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(
         head=P_INVERSE,

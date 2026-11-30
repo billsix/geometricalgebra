@@ -233,7 +233,7 @@ P_V: Point = point(coordinates=list(at_values(v, values)))
 P_COS: Point = point(coordinates=list(at_values(cos_part, values)))
 P_ROTATED: Point = point(coordinates=list(at_values(rotated, values)))
 fig_second: PendingFigure
-with scene_around(points=[P_V, P_ROTATED]) as fig_second:
+with scene_around(points=[P_V, P_ROTATED], unit_circle=True) as fig_second:
     arrow(head=P_ROTATED, color=PURPLE)
     note(
         at=0.5 * P_ROTATED,

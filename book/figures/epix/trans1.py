@@ -42,7 +42,7 @@ from gacalc.epixscene.scene2d import (
 # %%
 fig: PendingFigure
 with unit_circle_scene(
-    lower_left=TRANS_LOWER_LEFT, upper_right=TRANS_UPPER_RIGHT, disc=False
+    lower_left=TRANS_LOWER_LEFT, upper_right=TRANS_UPPER_RIGHT, disc=False, ruled=False
 ) as fig:
     grid(lower_left=TRANS_LOWER_LEFT, upper_right=TRANS_UPPER_RIGHT)
     vector(

@@ -119,7 +119,7 @@ values: list[tuple[sympy.Symbol, Real]] = [(a_1, 3), (a_2, 2)]
 P_A: Point = point(coordinates=list(at_values(a, values)))
 P_A_DUAL: Point = point(coordinates=list(at_values(a_dual, values)))
 fig_dual: PendingFigure
-with scene_around(points=[P_A, P_A_DUAL]) as fig_dual:
+with scene_around(points=[P_A, P_A_DUAL], unit_circle=True) as fig_dual:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_A_DUAL, color=PURPLE, text=r"$\vec{\mathbf{a}} * I^{-1}$")
     right_angle(corner=Point(x=0, y=0), toward_a=P_A, toward_b=P_A_DUAL)

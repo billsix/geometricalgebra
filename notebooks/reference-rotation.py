@@ -182,7 +182,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 P_V: Point = point(coordinates=list(at_values(v, values_plane)))
 P_ROTATED: Point = point(coordinates=list(at_values(rotated, values_plane)))
 fig_plane: PendingFigure
-with scene_around(points=[P_V, P_ROTATED]) as fig_plane:
+with scene_around(points=[P_V, P_ROTATED], unit_circle=True) as fig_plane:
     angle_mark(first=P_V, second=P_ROTATED, text=r"$\theta$", turn=True)
     arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
     arrow(

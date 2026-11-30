@@ -213,7 +213,7 @@ P_SHIFT: Point = point(coordinates=list(at_values(b, values)))
 
 fig_lattice: PendingFigure
 with scene_around(
-    points=[Point(x=2, y=2), Point(x=2, y=2) + P_SHIFT, P_SHIFT]
+    points=[Point(x=2, y=2), Point(x=2, y=2) + P_SHIFT, P_SHIFT], ruled=False
 ) as fig_lattice:
     k: int
     for k in range(3):

@@ -139,7 +139,7 @@ P_A_RECIPROCAL: Point = point(coordinates=list(at_values(a_reciprocal, values_pl
 P_B_RECIPROCAL: Point = point(coordinates=list(at_values(b_reciprocal, values_plane)))
 fig_plane: PendingFigure
 with scene_around(
-    points=[P_A, P_B, P_A_RECIPROCAL, P_B_RECIPROCAL], basis=False
+    points=[P_A, P_B, P_A_RECIPROCAL, P_B_RECIPROCAL], basis=False, unit_circle=True
 ) as fig_plane:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")

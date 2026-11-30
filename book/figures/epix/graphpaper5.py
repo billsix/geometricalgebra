@@ -24,7 +24,9 @@ LOW: Point = Point(x=-2.0, y=-0.6)
 HIGH: Point = Point(x=3.4, y=4.6)
 
 fig: PendingFigure
-with unit_circle_scene(lower_left=LOW, upper_right=HIGH, disc=False) as fig:
+with unit_circle_scene(
+    lower_left=LOW, upper_right=HIGH, disc=False, ruled=False
+) as fig:
     draw_grid(angle=ANGLE, color=epix.black(intensity=0.45), width=0.8, dots=False)
     curve: list[Point] = parabola_points(angle=ANGLE, x_min=0.0, x_max=1.8)
     epix.pen(color=GREEN, width=1.8)
