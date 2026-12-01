@@ -14,11 +14,11 @@
 # %% [markdown]
 # # rotate4 — name the two directions x′ and y′
 #
-# The two perpendicular unit directions get names, $\vec{\mathbf{x'}}$ and
-# $\vec{\mathbf{y'}}$, so their details can be set aside for a moment, just as $r$ was.
+# The two perpendicular unit directions get names, $\hat{\mathbf{u}}$ and
+# $\hat{\mathbf{w}}$, so their details can be set aside for a moment, just as the length was.
 # One step of the `proof- rotate.rst` sequence; the geometry (β, θ, r) is shared with
 # the other steps through `_rotation_scene.py`, so the last step lands exactly on the
-# goal figure's $\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$. Built with the `epix`
+# goal figure's $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$. Built with the `epix`
 # Python package (github.com/billsix/epix-mirror) in the style of its `notebooks/`.
 
 # %%
@@ -45,10 +45,10 @@ y_prime: Point = polar(radius=1, angle=BETA + math.pi / 2)
 fig: PendingFigure
 with unit_circle_scene() as fig:
     right_angle_marker(angle=BETA)
-    vector(head=x_prime, text=r"$\vec{\mathbf{x'}}$")
+    vector(head=x_prime, text=r"$\hat{\mathbf{u}}$")
     vector(
         head=y_prime,
-        text=r"$\vec{\mathbf{y'}}$",
+        text=r"$\hat{\mathbf{w}}$",
         offset=Point(x=-7, y=4),
         align=epix.LabelPos.l,
     )

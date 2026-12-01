@@ -12,10 +12,10 @@
 # ---
 
 # %% [markdown]
-# # proj2 — projection (along $\vec{\mathbf{b}}$) and rejection (perpendicular)
+# # proj2 — projection (along $\vec{\mathbf{a}}$) and rejection (perpendicular)
 #
-# The projection of $\vec{\mathbf{a}}$ onto $\vec{\mathbf{b}}$ (blue, along
-# $\vec{\mathbf{b}}$) and the rejection (green, perpendicular), meeting at a right
+# The projection of $\vec{\mathbf{x}}$ onto $\vec{\mathbf{a}}$ (blue, along
+# $\vec{\mathbf{a}}$) and the rejection (green, perpendicular), meeting at a right
 # angle. Built with the `epix` package; `tools/render_epix_figures.py` writes
 # `_static/epix/proj2.{pdf,png}`. CC0.
 
@@ -45,13 +45,13 @@ with unit_circle_scene(
 ) as fig:
     vector(
         head=A,
-        text=r"$\vec{\mathbf{a}}$",
+        text=r"$\vec{\mathbf{x}}$",
         offset=Point(x=-6, y=7),
         align=epix.LabelPos.l,
     )
     vector(
         head=B,
-        text=r"$\vec{\mathbf{b}}$",
+        text=r"$\vec{\mathbf{a}}$",
         offset=Point(x=8, y=3),
         align=epix.LabelPos.l,
     )
@@ -60,11 +60,11 @@ with unit_circle_scene(
     epix.arrow(tail=ORIGIN, head=PROJ, scale=0.7)
     epix.dot(at=PROJ)
     epix.label_color(color=BLUE)
-    # below and right of the foot, past b's head and above the x-axis
+    # below and right of the foot, past b's head and above the e_1 axis
     epix.label(
         at=PROJ,
         offset=Point(x=8, y=-9),
-        text=r"$\mathrm{proj}_{\vec{\mathbf{b}}}\,\vec{\mathbf{a}}$",
+        text=r"$\mathrm{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
         align=epix.LabelPos.br,
     )
     # rejection: green, from the foot up to a (perpendicular to b)
@@ -75,7 +75,7 @@ with unit_circle_scene(
     epix.label(
         at=mid,
         offset=Point(x=8, y=0),
-        text=r"$\mathrm{rej}_{\vec{\mathbf{b}}}\,\vec{\mathbf{a}}$",
+        text=r"$\mathrm{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
         align=epix.LabelPos.r,
     )
     epix.label_color(color=epix.black())

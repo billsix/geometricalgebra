@@ -22,7 +22,7 @@ are trivial: keep the first coordinate for the projection, the second coordinate
 So rotate :math:`\vec{\mathbf{a}}` onto the :math:`\vec{\mathbf{e}}_1` axis, carrying :math:`\vec{\mathbf{x}}` along, read off the two
 coordinates there, and rotate back.
 
-.. figure:: _static/epix/boot-sp2.*
+.. figure:: _static/epix/sp2.*
    :align: center
    :alt: the angle theta that a makes with the e1 axis
 
@@ -41,7 +41,7 @@ Call that rotation :math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{
 :eq:`eq-bootstrap-rotation` it sends :math:`\vec{\mathbf{a}}` to :math:`|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`, and its
 inverse, the same rotation with the sine negated, sends it back.
 
-.. figure:: _static/epix/boot-sp3.*
+.. figure:: _static/epix/sp3.*
    :align: center
    :alt: x and a rotated so a lies on the e1 axis
 
@@ -82,7 +82,7 @@ of :math:`\vec{\mathbf{x}}` along :math:`\vec{\mathbf{a}}` depends on nothing el
 lies along :math:`\vec{\mathbf{e}}_1` the rotation does nothing, and
 :eq:`eq-bootstrap-projection-definition` gives back the base cases.
 
-.. figure:: _static/epix/boot-sp4.*
+.. figure:: _static/epix/sp4.*
    :align: center
    :alt: in standard position, the projection is the first coordinate of x-prime and the rejection its second coordinate
 
@@ -123,7 +123,7 @@ The two add back to :math:`\vec{\mathbf{x}}`,
 :math:`\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) + \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = \vec{\mathbf{x}}`,
 because :math:`x'_1 * \vec{\mathbf{e}}_1 + x'_2 * \vec{\mathbf{e}}_2` was the whole rotated :math:`\vec{\mathbf{x}}`.
 
-.. figure:: _static/epix/boot-sp5.*
+.. figure:: _static/epix/sp5.*
    :align: center
    :alt: rotated back, the projection of x along a and the rejection across a
 

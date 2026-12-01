@@ -12,13 +12,13 @@
 # ---
 
 # %% [markdown]
-# # boot_project_product — projection is $(\vec{\mathbf{b}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$
+# # boot_project_product — projection is $(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$
 #
 # $\vec{\mathbf{a}}^{-1} = \vec{\mathbf{a}} / |\vec{\mathbf{a}}|^2$ points along
 # $\vec{\mathbf{a}}$ (purple; shorter, since $|\vec{\mathbf{a}}| > 1$). Scaling it by
-# the number $\vec{\mathbf{b}} \cdot \vec{\mathbf{a}}$ lands on the projection of
-# $\vec{\mathbf{b}}$ onto $\vec{\mathbf{a}}$ (green), the foot of the perpendicular from
-# $\vec{\mathbf{b}}$. Built with `epix`; written to
+# the number $\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}$ lands on the projection of
+# $\vec{\mathbf{x}}$ onto $\vec{\mathbf{a}}$ (green), the foot of the perpendicular from
+# $\vec{\mathbf{x}}$. Built with `epix`; written to
 # `_static/epix/boot-project-product.{pdf,png}`. CC0.
 
 # %%
@@ -66,14 +66,14 @@ with unit_circle_scene(
     )
     vector(
         head=INVERSE_B,
-        text=r"$\vec{\mathbf{b}}$",
+        text=r"$\vec{\mathbf{x}}$",
         offset=Point(x=-5, y=6),
         align=epix.LabelPos.l,
     )
     colored_vector(
         head=INVERSE_PROJ,
         color=GREEN,
-        text=r"$(\vec{\mathbf{b}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$",
+        text=r"$(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$",
         offset=Point(x=4, y=-8),
         align=epix.LabelPos.br,
     )

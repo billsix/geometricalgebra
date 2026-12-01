@@ -74,7 +74,7 @@ with unit_circle_scene(
         tail=ORIGIN,
         head=PRODUCT_FOOT,
         color=GREEN,
-        text=r"$x$",
+        text=r"$b'_1$",
         offset=Point(x=4, y=-8),
         align=epix.LabelPos.br,
     )
@@ -82,7 +82,7 @@ with unit_circle_scene(
         tail=PRODUCT_FOOT,
         head=PRODUCT_B,
         color=BLUE,
-        text=r"$y$",
+        text=r"$b'_2$",
         offset=Point(x=6, y=0),
         align=epix.LabelPos.r,
     )

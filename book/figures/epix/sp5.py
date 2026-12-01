@@ -12,11 +12,11 @@
 # ---
 
 # %% [markdown]
-# # sp5 — rotate back: the projection and rejection of the original $\vec{\mathbf{a}}$
+# # sp5 — rotate back: the projection and rejection of the original $\vec{\mathbf{x}}$
 #
 # Undo the rotation by $+\theta$ and the coordinate split from `sp4` lands exactly on
-# the projection (blue) and rejection (green) of the original $\vec{\mathbf{a}}$ onto
-# $\vec{\mathbf{b}}$ — the same answer the geometric-algebra formula gives. Built with
+# the projection (blue) and rejection (green) of the original $\vec{\mathbf{x}}$ onto
+# $\vec{\mathbf{a}}$ — the same answer the geometric-algebra formula gives. Built with
 # the `epix` package; `tools/render_epix_figures.py` writes
 # `_static/epix/sp5.{pdf,png}`. CC0.
 
@@ -44,13 +44,13 @@ fig: PendingFigure
 with unit_circle_scene(lower_left=SP_LOWER_LEFT, upper_right=SP_UPPER_RIGHT) as fig:
     vector(
         head=A,
-        text=r"$\vec{\mathbf{a}}$",
+        text=r"$\vec{\mathbf{x}}$",
         offset=Point(x=-6, y=7),
         align=epix.LabelPos.l,
     )
     vector(
         head=B,
-        text=r"$\vec{\mathbf{b}}$",
+        text=r"$\vec{\mathbf{a}}$",
         offset=Point(x=9, y=2),
         align=epix.LabelPos.l,
     )
@@ -59,11 +59,11 @@ with unit_circle_scene(lower_left=SP_LOWER_LEFT, upper_right=SP_UPPER_RIGHT) as 
     epix.arrow(tail=ORIGIN, head=PROJ, scale=0.7)
     epix.dot(at=PROJ)
     epix.label_color(color=BLUE)
-    # below and right of the foot, past b's head and above the x-axis
+    # below and right of the foot, past b's head and above the e_1 axis
     epix.label(
         at=PROJ,
         offset=Point(x=8, y=-9),
-        text=r"$\mathrm{proj}_{\vec{\mathbf{b}}}\,\vec{\mathbf{a}}$",
+        text=r"$\mathrm{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
         align=epix.LabelPos.br,
     )
     # rejection perpendicular (green)

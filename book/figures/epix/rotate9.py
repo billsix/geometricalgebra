@@ -12,13 +12,13 @@
 # ---
 
 # %% [markdown]
-# # rotate9 — a's triangle is the unit triangle, scaled
+# # rotate9 — x's triangle is the unit triangle, scaled
 #
 # The two right triangles — the one on the unit circle (legs $\cos(\theta)$,
-# $\sin(\theta)$) and $\vec{\mathbf{a}}$'s own (legs $r * \cos(\theta)$,
+# $\sin(\theta)$) and $\vec{\mathbf{x}}$'s own (legs $r * \cos(\theta)$,
 # $r * \sin(\theta)$) — have the same angles, so they are **similar**:
-# $\vec{\mathbf{a}}$'s legs are just the unit legs scaled by $r$. That is why scaling
-# the unit result by $r$ lands exactly on the rotated $\vec{\mathbf{a}}$. The small
+# $\vec{\mathbf{x}}$'s legs are just the unit legs scaled by $r$. That is why scaling
+# the unit result by $r$ lands exactly on the rotated $\vec{\mathbf{x}}$. The small
 # triangle is drawn on top (a lighter shade of its big counterpart's colour) so the
 # shared shape stays visible. Last step of the `proof-rotate.rst` sequence; geometry
 # shared through `_rotation_scene.py`. Built with the `epix` Python package
@@ -63,7 +63,7 @@ y_prime: Point = polar(radius=1, angle=BETA + math.pi / 2)
 rotated: Point = polar(radius=1, angle=BETA + THETA)
 foot: Point = polar(radius=math.cos(THETA), angle=BETA)
 
-# a's similar triangle, radius R (= |a|)
+# x's similar triangle, radius R (= |x|)
 result: Point = polar(radius=R, angle=BETA + THETA)
 big_foot: Point = polar(radius=R * math.cos(THETA), angle=BETA)
 
@@ -72,10 +72,10 @@ with unit_circle_scene(
     lower_left=Point(x=-2.7, y=-1.3), upper_right=Point(x=2.0, y=2.7)
 ) as fig:
     wedge(start=BETA, finish=BETA + THETA, text=r"$\theta$")
-    vector(head=x_prime, text=r"$\vec{\mathbf{x'}}$")
+    vector(head=x_prime, text=r"$\hat{\mathbf{u}}$")
     vector(
         head=y_prime,
-        text=r"$\vec{\mathbf{y'}}$",
+        text=r"$\hat{\mathbf{w}}$",
         offset=Point(x=-7, y=4),
         align=epix.LabelPos.l,
     )
@@ -95,13 +95,13 @@ with unit_circle_scene(
         tail=big_foot,
         head=result,
         color=GREEN,
-        text=r"$r * \sin(\theta)$",
+        text=r"$|\vec{\mathbf{x}}| * \sin(\theta)$",
         angle=BETA - math.pi / 2,
-        offset=Point(x=16, y=11),
+        offset=Point(x=0, y=14),
     )
     vector(
         head=result,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$",
+        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
         offset=Point(x=6, y=10),
     )
 
@@ -131,7 +131,7 @@ with unit_circle_scene(
     epix.label(
         at=polar(radius=0.66, angle=BETA),
         offset=Point(x=22, y=-10),
-        text=r"$r * \cos(\theta)$",
+        text=r"$|\vec{\mathbf{x}}| * \cos(\theta)$",
         align=epix.LabelPos.c,
     )
     epix.label_color(color=LIGHT_BLUE)

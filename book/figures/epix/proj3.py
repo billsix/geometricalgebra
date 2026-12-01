@@ -12,11 +12,11 @@
 # ---
 
 # %% [markdown]
-# # proj3 — $\vec{\mathbf{a}}=\mathrm{proj}+\mathrm{rej}$
+# # proj3 — $\vec{\mathbf{x}}=\mathrm{proj}+\mathrm{rej}$
 #
-# Projection and rejection add up tip-to-tail to $\vec{\mathbf{a}}$: go along
-# $\vec{\mathbf{b}}$ to the foot (blue), then perpendicular up to $\vec{\mathbf{a}}$
-# (green), and you have arrived at $\vec{\mathbf{a}}$. Built with the `epix` package;
+# Projection and rejection add up tip-to-tail to $\vec{\mathbf{x}}$: go along
+# $\vec{\mathbf{a}}$ to the foot (blue), then perpendicular up to $\vec{\mathbf{x}}$
+# (green), and you have arrived at $\vec{\mathbf{x}}$. Built with the `epix` package;
 # `tools/render_epix_figures.py` writes `_static/epix/proj3.{pdf,png}`. CC0.
 
 # %%
@@ -46,8 +46,8 @@ with unit_circle_scene(
     vector(
         head=A,
         text=(
-            r"$\vec{\mathbf{a}}=\mathrm{proj}_{\vec{\mathbf{b}}}\,\vec{\mathbf{a}}"
-            r"+\mathrm{rej}_{\vec{\mathbf{b}}}\,\vec{\mathbf{a}}$"
+            r"$\vec{\mathbf{x}}=\mathrm{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})"
+            r"+\mathrm{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$"
         ),
         offset=Point(x=-4, y=12),
         align=epix.LabelPos.r,

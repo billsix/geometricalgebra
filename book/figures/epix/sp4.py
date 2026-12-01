@@ -14,9 +14,9 @@
 # %% [markdown]
 # # sp4 — in standard position the projection is just a coordinate
 #
-# With $\vec{\mathbf{b}}'$ on the x-axis, projecting onto it is trivial: the projection
-# of $\vec{\mathbf{a}}'$ is its x-coordinate (blue), and the rejection is its
-# y-coordinate (green). Built with the `epix` package; `tools/render_epix_figures.py`
+# With $\vec{\mathbf{a}}'$ on the e_1 axis, projecting onto it is trivial: the projection
+# of $\vec{\mathbf{x}}'$ is its first coordinate (blue), and the rejection is its
+# second coordinate (green). Built with the `epix` package; `tools/render_epix_figures.py`
 # writes `_static/epix/sp4.{pdf,png}`. CC0.
 
 # %%
@@ -47,17 +47,17 @@ with unit_circle_scene(
 ) as fig:
     vector(
         head=A_ROT,
-        text=r"$\vec{\mathbf{a}}'$",
+        text=r"$\vec{\mathbf{x}}'$",
         offset=Point(x=7, y=4),
         align=epix.LabelPos.r,
     )
     vector(
         head=B_ROT,
-        text=r"$\vec{\mathbf{b}}'$",
+        text=r"$\vec{\mathbf{a}}'$",
         offset=Point(x=7, y=-10),
         align=epix.LabelPos.l,
     )
-    # projection = x-coordinate of a', blue along the x-axis
+    # projection = first coordinate of a', blue along the e_1 axis
     epix.pen(color=BLUE, width=2.0)
     epix.arrow(tail=ORIGIN, head=PROJ_ROT, scale=0.7)
     epix.dot(at=PROJ_ROT)
@@ -66,17 +66,17 @@ with unit_circle_scene(
     epix.label(
         at=0.5 * PROJ_ROT,
         offset=Point(x=0, y=-6),
-        text=r"$a'_1$",
+        text=r"$x'_1$",
         align=epix.LabelPos.b,
     )
-    # rejection = y-coordinate of a', green and vertical
+    # rejection = second coordinate of a', green and vertical
     epix.pen(color=GREEN, width=2.0)
     epix.arrow(tail=PROJ_ROT, head=A_ROT, scale=0.7)
     epix.label_color(color=GREEN)
     mid: Point = Point(
         x=(PROJ_ROT.x1() + A_ROT.x1()) / 2, y=(PROJ_ROT.x2() + A_ROT.x2()) / 2
     )
-    epix.label(at=mid, offset=Point(x=6, y=0), text=r"$a'_2$", align=epix.LabelPos.r)
+    epix.label(at=mid, offset=Point(x=6, y=0), text=r"$x'_2$", align=epix.LabelPos.r)
     epix.label_color(color=epix.black())
     right_angle_at(corner=PROJ_ROT, angle=math.pi / 2)
 

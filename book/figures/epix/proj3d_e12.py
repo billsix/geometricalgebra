@@ -12,9 +12,9 @@
 # ---
 
 # %% [markdown]
-# # proj3d_e12 — projection of $\vec{\mathbf{a}}$ onto the $\mathbf{e}_{12}$ (xy) plane
+# # proj3d_e12 — projection of $\vec{\mathbf{x}}$ onto the $\mathbf{e}_{12}$ (xy) plane
 #
-# $\vec{\mathbf{a}}$ split against the $\mathbf{e}_{12}$ plane: the projection (blue)
+# $\vec{\mathbf{x}}$ split against the $\mathbf{e}_{12}$ plane: the projection (blue)
 # lies in the plane, the rejection (green) is the perpendicular remainder, meeting at a
 # right angle. Built with the `epix` package; `tools/render_epix_figures.py` writes
 # `_static/epix/proj3d-e12.{pdf,png}`. CC0.
@@ -46,7 +46,7 @@ with frame_scene() as fig:
     proj: Point = project_onto(plane="e_12")
     vector3(
         head=A,
-        text=r"$\vec{\mathbf{a}}$",
+        text=r"$\vec{\mathbf{x}}$",
         offset=Point(x=5, y=5),
         align=epix.LabelPos.l,
     )
@@ -58,7 +58,7 @@ with frame_scene() as fig:
     epix.label(
         at=proj,
         offset=Point(x=-10, y=-11),
-        text=r"$\mathrm{proj}_{\mathbf{e}_{12}}\,\vec{\mathbf{a}}$",
+        text=r"$\mathrm{proj}(\vec{\mathbf{x}}; \mathbf{e}_{12})$",
         align=epix.LabelPos.c,
     )
     # rejection: perpendicular to the plane, green
@@ -69,7 +69,7 @@ with frame_scene() as fig:
     epix.label(
         at=mid_rej,
         offset=Point(x=5, y=0),
-        text=r"$\mathrm{rej}_{\mathbf{e}_{12}}\,\vec{\mathbf{a}}$",
+        text=r"$\mathrm{rej}(\vec{\mathbf{x}}; \mathbf{e}_{12})$",
         align=epix.LabelPos.r,
     )
     epix.label_color(color=epix.black())

@@ -12,9 +12,9 @@
 # ---
 
 # %% [markdown]
-# # proj3d_e31 — projection of $\vec{\mathbf{a}}$ onto the $\mathbf{e}_{31}$ (zx) plane
+# # proj3d_e31 — projection of $\vec{\mathbf{x}}$ onto the $\mathbf{e}_{31}$ (zx) plane
 #
-# $\vec{\mathbf{a}}$ split against the $\mathbf{e}_{31}$ plane: the projection (blue)
+# $\vec{\mathbf{x}}$ split against the $\mathbf{e}_{31}$ plane: the projection (blue)
 # lies in the plane, the rejection (green, along y) is the perpendicular remainder. (The
 # book writes this plane $\mathbf{e}_{31}$, cyclically; gacalc writes its product the
 # other way round,
@@ -49,7 +49,7 @@ with frame_scene() as fig:
     proj: Point = project_onto(plane="e_31")
     vector3(
         head=A,
-        text=r"$\vec{\mathbf{a}}$",
+        text=r"$\vec{\mathbf{x}}$",
         offset=Point(x=11, y=12),
         align=epix.LabelPos.l,
     )
@@ -60,7 +60,7 @@ with frame_scene() as fig:
     epix.label(
         at=proj,
         offset=Point(x=-8, y=4),
-        text=r"$\mathrm{proj}_{\mathbf{e}_{31}}\,\vec{\mathbf{a}}$",
+        text=r"$\mathrm{proj}(\vec{\mathbf{x}}; \mathbf{e}_{31})$",
         align=epix.LabelPos.tl,
     )
     epix.pen(color=GREEN, width=2.0)
@@ -70,7 +70,7 @@ with frame_scene() as fig:
     epix.label(
         at=mid_rej,
         offset=Point(x=14, y=12),
-        text=r"$\mathrm{rej}_{\mathbf{e}_{31}}\,\vec{\mathbf{a}}$",
+        text=r"$\mathrm{rej}(\vec{\mathbf{x}}; \mathbf{e}_{31})$",
         align=epix.LabelPos.l,
     )
     epix.label_color(color=epix.black())

@@ -111,8 +111,8 @@ def colored_segment(
     epix.label_color(color=epix.black())
 
 
-# Step 1, the precalculus rotation: v, its quarter turn, and the blend
-# cos(theta) * v + sin(theta) * r(v; pi/2).
+# Step 1, the precalculus rotation: x, its quarter turn, and the blend
+# cos(theta) * x + sin(theta) * r(x; pi/2).
 ROTATE_V_ANGLE: float = math.radians(15)
 ROTATE_THETA: float = math.radians(55)
 ROTATE_V: Point = polar(radius=1.2, angle=ROTATE_V_ANGLE)
@@ -124,8 +124,8 @@ ROTATE_RESULT: Point = polar(radius=1.2, angle=ROTATE_V_ANGLE + ROTATE_THETA)
 
 # Step 3, the rotation from a to b, from projection: two copies of one triangle. The
 # first is b measured against a: x along a, y across, hypotenuse |b|, angle theta at the
-# origin. The second is the same triangle on v, outside the angle from a to b: legs
-# cos(theta) * v along v and sin(theta) * r(v; pi/2) across, hypotenuse the rotated v.
+# origin. The second is the same triangle on x, outside the angle from a to b: legs
+# cos(theta) * x along x and sin(theta) * r(x; pi/2) across, hypotenuse the rotated x.
 FROM_PROJ_A_ANGLE: float = math.radians(12)
 FROM_PROJ_B_ANGLE: float = math.radians(57)
 FROM_PROJ_THETA: float = FROM_PROJ_B_ANGLE - FROM_PROJ_A_ANGLE
@@ -156,7 +156,7 @@ INVERSE_A_INV: Point = polar(radius=1 / 1.5, angle=INVERSE_A_ANGLE)
 INVERSE_B: Point = polar(radius=1.5, angle=math.radians(45))
 INVERSE_PROJ: Point = foot_on_line(point=INVERSE_B, direction=INVERSE_A)
 
-# Step 6, rotation through the product: the angle theta from a to b, applied to v.
+# Step 6, rotation through the product: the angle theta from a to b, applied to x.
 ONESIDED_A_ANGLE: float = math.radians(10)
 ONESIDED_B_ANGLE: float = math.radians(60)
 ONESIDED_A: Point = polar(radius=1.0, angle=ONESIDED_A_ANGLE)
