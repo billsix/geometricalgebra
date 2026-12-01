@@ -41,6 +41,7 @@ import argparse
 import pathlib
 import re
 import sys
+from collections.abc import Sequence
 
 ROOT: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
 OVERFULL: re.Pattern[str] = re.compile(
@@ -53,7 +54,7 @@ TOO_HIGH: re.Pattern[str] = re.compile(
 )
 
 
-def kind_of(block: list[str]) -> str:
+def kind_of(block: Sequence[str]) -> str:
     """``table``, ``equation`` or ``text``: what the ``.tex`` lines of one box are.
 
     >>> kind_of([r"\\end{tabulary}"])

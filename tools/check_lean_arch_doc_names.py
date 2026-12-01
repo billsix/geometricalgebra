@@ -71,8 +71,9 @@ def main() -> None:
     counts: dict[str, int] = {}
     token: str
     for token in TICKED.findall(section(DOC.read_text())):
-        for word in re.split(r"[\s,;()/]+", token):
-            word = word.strip("*.:")
+        piece: str
+        for piece in re.split(r"[\s,;()/]+", token):
+            word: str = piece.strip("*.:")
             if not word or not IDENT.match(word):
                 continue
             short: str = word.split(".")[-1]

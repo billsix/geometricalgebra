@@ -290,7 +290,7 @@ route, and `versor_from_vectors`/`versor_rotation`/`projection_rotation`), citin
 (`fullAngleRotorFromTo_carry`, `projRotation_*`); it has a companion notebook `notebooks/rotation-from-vectors.py`.
 
 - **Prose + companion notebook** (gacalc + sympy/plot): hook, canonical-form,
-  one-dimension, vectors-as-number-lines, relative-graph-paper, vector-addition,
+  notation, one-dimension, vectors-as-number-lines, relative-graph-paper, vector-addition,
   geometry-from-vectors, rotate,
   geometric-product, plotting-a-table, projection, product-from-projection, reflection, orthogonal, dual, defining-g2,
   levels-of-abstraction, three-dimensions, projection-rejection-3d, frames-qr (`frame-qr-2d`,

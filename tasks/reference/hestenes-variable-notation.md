@@ -76,6 +76,9 @@ feasibility basis for Greek names, not a math source.
 
 ## Related
 
+- `tasks/reference/function-notation.md` — in the book, a function's input is `x` and its output `y`; this doc's
+  letter-case rule still says which are vectors.
+
 - `tasks/archive/2026/10/05/consider-renaming-scalar-to-real.md` — a separate naming axis (the
   *word* "scalar" vs "real"), orthogonal to this letter-case convention.
 - CLAUDE.md "Coding standard (Python)" carries the one-line pointer here; CLAUDE.md "Math notation

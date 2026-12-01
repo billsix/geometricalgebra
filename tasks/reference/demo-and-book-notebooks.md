@@ -122,3 +122,10 @@ Before that, pyright excluded the 31 live-figure notebooks, and ty allowed `epix
 (`tasks/archive/2026/11/19/epix-type-stubs-for-pyright.md`). Without the types, pyright reports
 every name imported from a module it cannot resolve, re-exports included ("is unknown import
 symbol").
+
+## Renaming variables in the notebooks by script
+
+Rename Python names by token (`tokenize`), and LaTeX only inside comments and strings: a regular expression over the
+whole file also matches Python (`P_A` read as a LaTeX subscript broke every figure cell, 2026-12-01). A keyword
+argument (`Point(x=…)`) and an attribute (`.x`) are not variables. Rename the plot-point constants (`P_A`) in the same pass,
+then run every notebook with `tools/run_notebook_cells.py` (about 10 minutes) before building the book (about 15).
