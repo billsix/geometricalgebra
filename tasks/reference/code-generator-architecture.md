@@ -293,7 +293,7 @@ emits one classmethod per graded type on `G_n` (`symbolic_scalar`, `symbolic_vec
 `symbolic_multivector` uses the same names. `G_n`'s `r_vector_part` constructs the grade's own type, with one
 `Literal` `@overload` per grade, and `even_part` / `odd_part` return `Versor` / `Odd` (or `Scalar` / `Vector`
 where the dimension has no such class). `r_vector_part`'s implementation carries
-`# ty: ignore[invalid-method-override]`, since the base declares `-> Self`.
+`# ty: ignore[incompatible-method-override]`, since the base declares `-> Self`.
 
 **Dimension-known methods (`dimension_known_methods` in `generate_class`).** Five methods whose
 result is *entirely* fixed once the dimension is chosen are emitted as the closed form / constant

@@ -89,7 +89,7 @@ def header_comment(text: str) -> ast.expr:
     Append the result to a ``FunctionDef``'s ``decorator_list`` (last, so it sits
     directly above the ``def``); ``module_source`` removes it and writes
     ``# <text>`` at the end of the ``def`` line.  ``text`` is e.g.
-    ``"ty: ignore[invalid-method-override]"``.
+    ``"ty: ignore[incompatible-method-override]"``.
     """
     return ast.Constant(_HEADER_COMMENT_OPEN + text + _HEADER_COMMENT_CLOSE)
 

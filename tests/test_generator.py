@@ -225,7 +225,7 @@ def test_mark_graded_return_overrides_marks_only_conflicting_overrides() -> None
     )
     gen.mark_graded_return_overrides(module.body, "G")
     source: str = astbuild.module_source(module.body)
-    suppression: str = "  # ty: ignore[invalid-method-override]"
+    suppression: str = "  # ty: ignore[incompatible-method-override]"
     marked: list[str] = [
         line.strip().removesuffix(suppression)
         for line in source.splitlines()
