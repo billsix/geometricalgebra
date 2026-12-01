@@ -1,44 +1,37 @@
 # Lean proofs: finish what the fit cleanup left
 
-**Status:** ready — go-ahead given (William Emerison Six <billsix@gmail.com>, 2026-12-01), in the overnight batch on branch `overnight-2026-12-01`; not started
-**Priority:** 7
-**Difficulty:** 5
-**Created:** 2026-11-23 (William Emerison Six <billsix@gmail.com>)
-**Source:** the archived `tasks/archive/2026/11/23/lean-proofs-fit-cleanup.md` (phase 5, and phase 7's "Not done")
+**Status:** done 2026-12-01 (overnight batch, branch `overnight-2026-12-01`): two items done, three closed with reasons
+**Created:** 2026-11-23
 
-## BLUF
+## What was done, item by item
 
-Five small items from the Lean fit cleanup were left on purpose. None is a correctness problem: each makes
-a proof or a statement closer to the house style ("objects in, scalars only in the body", one proof per fact,
-every result cited from the book). Done = each item is done or declined with a reason, `make lean` passes, and
-`tasks/reference/lean-ga-proof-architecture.md` still describes the files.
+1. **The three coordinate leaves of `ProjectionRotation3D.lean`** (`inplane_perp_reject`, `versor_mul_project_eq`,
+   `versor_mul_reject_comm`): **kept as coordinate proofs**, the case the task foresaw. A structural proof needs that the
+   in-plane product of a vector in the plane of `f ∧ t` with `f` and `t` stays a vector in that plane, and that
+   `project_onto`/`reject` give vectors; the corpus has no such closure lemmas (no `isVector_project`,
+   `isVector_reject` or in-plane closure; only `isBivector_wedge`, `isBivector_unitPlane`), so adding them would be a
+   project of its own.
+2. **`hrn` in `projRotation_eq_sandwich`: done.** The 𝒢₃ `normSq_versorFromVectors_eq`, `normSq_versorFromVectors` and
+   `normSq_versorFromVectors_ne_zero` moved from `Rotor.lean` up into `ProjectionRotation3D.lean` (same namespace, so the
+   names are unchanged). A new lemma, `magnitude_mul_add_dot_ne_zero_of_wedge`, shows by Lagrange that a nondegenerate
+   plane `|f∧t|² ≠ 0` forces `|f|*|t| + f·t ≠ 0`, so `projRotation_eq_sandwich` derives `|R|² ≠ 0` itself and takes one
+   hypothesis fewer, and so does `rotorSandwich_rotorFromVectors_eq_projRotation`. The other `Rotor` theorems that carry
+   `hr` (`isRotor_rotorFromVectors`, `…_carries_from_to`) have no plane hypothesis to derive it from, so they keep it.
+   `tasks/reference/lean-ga-proof-architecture.md` says where the theorems live now.
+3. **`Bootstrap2D` against `RotateFromTo2D` and `Projection2D`: no duplicate found.** `Projection2D.lean` holds
+   `reject_perp_dot`, `wedge_I_eq_zero`, `reject_from_I_eq_zero`; `RotateFromTo2D.lean` holds the `rotPlane` and
+   `rotateFromTo` results. Neither states `mul_proj_eq_dot`, `mul_reject_eq_wedge` or their neighbours for 𝒢₂; the only
+   similar statements are `StandardPosition.lean`'s, for 𝒢₃, a different algebra. `Bootstrap2D.lean` keeps them, and the
+   `bootstrap-*` pages cite them there.
+4. **`G2.lean`'s late sections: left as they are.** They already follow `tasks/reference/algebra-teaching-order.md`:
+   the reverse after the product, and the dual after the algebra laws as in `G3.lean`. The one difference from `G3`, the
+   "dual of a vector is perpendicular" theorem sitting after the dot/wedge facts, is forced, since its proof uses them.
+   Moving only the dual's definition up to mirror `G3` would be cosmetic and costs a full rebuild.
+5. **The `exp` docstring: done.** `MultiVectorBase.exp` names `GacalcProofs.G2.rotor_eq_expBivector` and
+   `GacalcProofs.G3.planeRotor_eq_expBivector12` (`proofs/GacalcProofs/Exp.lean`); the generator copies the docstring
+   into `g1`–`g3`. The same edit put `e^s` and `cos(|A|) + sin(|A|) * Â` in code markup, which ended the book build's
+   "Undefined substitution referenced: A" error.
 
-## Context
-
-Read first: `tasks/reference/lean-ga-proof-architecture.md` ("Coordinates only when needed", "Structural proofs
-over brute `ring`", "Build discipline"). A full `lake build` takes about 20 minutes; edit one module at a time
-with `lake env lean proofs/GacalcProofs/<File>.lean` from `proofs/`.
-
-## Items
-
-1. **Three coordinate leaves of `ProjectionRotation3D.lean`.** `inplane_perp_reject`, `versor_mul_project_eq` and
-   `versor_mul_reject_comm` still compute on coordinates with `field_simp; ring`. They mention `f` and `t`
-   themselves, not just the plane, so they do not generalize to an arbitrary bivector the way `project_perp_reject`
-   did. Try a structural proof (the in-plane product `P f t` is in the plane because the plane bivector is `f ∧ t`)
-   and keep the coordinate body only if the structural one needs the unavailable `IsBivector`-closure lemmas.
-2. **`hrn` (`|R|² ≠ 0`) in `projRotation_eq_sandwich`.** It follows from the nondegenerate plane, but the closed
-   form `normSq_versorFromVectors` lives in `Rotor.lean`, which imports `ProjectionRotation3D.lean`. Move
-   `normSq_versorFromVectors_eq`/`normSq_versorFromVectors` (𝒢₃) upstream, derive `hrn`, and drop `hr` from the
-   `Rotor` theorems that carry it.
-3. **`Bootstrap2D` against `RotateFromTo2D`.** `Bootstrap2D`'s `mul_proj_eq_dot`, `mul_reject_eq_wedge` and neighbours
-   restate part of what `RotateFromTo2D` and `Projection2D` already give; decide which file owns each and delete the
-   duplicate, citing the survivor from `book/docs/bootstrap-*.rst`.
-4. **`G2.lean`'s late sections.** `G1` and the early `G2` follow the teaching order; the duals and reverse sections of
-   `G2.lean` were not regrouped against `G3.lean` and `tasks/reference/algebra-teaching-order.md`.
-5. **The Python `exp` docstring and the generator.** `MultiVectorBase.exp`'s docstring states that `exp(−(θ/2)*i)` is the
-   rotor but does not name the Lean theorem `rotor_eq_expBivector`; add the citation where the docstring is generated
-   (`tools/gen_specialized.py`'s custom-docs table), then `make generate`, `make check-generated`, `make check-regions`.
-
-## Open questions
-
-None.
+Gates: `make lean` (`proofs/check.sh`): `lake build --wfail` (8960 jobs), no `sorry`/`admit`, and the axioms gate (1120
+declarations on `propext`, `Classical.choice`, `Quot.sound` only). For item 5, `make format`'s steps (lean image) and the
+`exp` doctests; the generator's determinism and doc-region checks ran earlier in the batch on the same generator.
