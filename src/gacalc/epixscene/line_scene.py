@@ -9,6 +9,11 @@ Three kinds of picture:
   on a number line on the right, both pointing the same way
   (:func:`number_lines_scene`, :func:`number_line`, :func:`step`). Stacked one row per
   input, the output tips trace the familiar line when the page is turned sideways;
+- **relative number lines**: the input's number line with, above it, one number line
+  per step of a composition, each the line the step leaves behind (its origin moved,
+  its unit stretched), so a point can be counted on any of them, as skip counting is
+  taught (:func:`relative_lines_scene`, :func:`relative_number_line`,
+  :func:`count_across`);
 - **a vector's number line** in the plane, its multiples ``t * v`` with a tick at each
   integer (:func:`slanted_number_line`), for ``vectors-as-number-lines.py``;
 - **a table plotted in the plane**: each input ``x * e_1`` with its output ``y * e_1``
@@ -52,6 +57,7 @@ __all__: list[str] = [
     "PURPLE",
     "PendingFigure",
     "Point",
+    "count_across",
     "graph_line",
     "graph_paper_scene",
     "line_through",
@@ -59,6 +65,8 @@ __all__: list[str] = [
     "number_lines_scene",
     "plot_row",
     "plotted_table_scene",
+    "relative_lines_scene",
+    "relative_number_line",
     "slanted_number_line",
     "step",
     "tip",
@@ -220,6 +228,86 @@ def tip(
             text=text,
             align=epix.LabelPos.t,
         )
+
+
+RELATIVE_SPACING: float = 1.4  # the height between two relative number lines
+
+
+@contextmanager
+def relative_lines_scene(
+    low: float, high: float, lines: int
+) -> Generator[PendingFigure]:
+    """A figure for ``lines`` horizontal number lines, ``RELATIVE_SPACING`` apart, the
+    first at height 0, spanning the positions ``low`` to ``high``."""
+    lower_left: Point = Point(x=low - 3.0, y=-0.9)
+    upper_right: Point = Point(x=high + 1.5, y=(lines - 1) * RELATIVE_SPACING + 0.9)
+    width: float = upper_right.x1() - lower_left.x1()
+    height: float = upper_right.x2() - lower_left.x2()
+    size: str = f"{width * GRAPH_UNIT_IN:.2f}x{height * GRAPH_UNIT_IN * 1.6:.2f}in"
+    fig: PendingFigure
+    with epix.figure(
+        lower_left=lower_left, upper_right=upper_right, size=size, background=BACKGROUND
+    ) as fig:
+        epix.font_size(size="footnotesize")
+        yield fig
+
+
+def relative_number_line(
+    line: int,
+    origin: float,
+    unit: float,
+    low: int,
+    high: int,
+    color: epix.Color,
+    text: str,
+) -> None:
+    """Number line ``line`` of a :func:`relative_lines_scene`: its ``0`` at the position
+    ``origin``, its ``1`` one ``unit`` further, a tick and a label at every integer from
+    ``low`` to ``high``, and its name ``text`` at the left end, all in ``color``."""
+    y: float = line * RELATIVE_SPACING
+    start: float = origin + low * unit
+    end: float = origin + high * unit
+    epix.pen(color=color, width=0.9)
+    epix.arrow(
+        tail=Point(x=min(start, end), y=y),
+        head=Point(x=max(start, end) + 0.6, y=y),
+        scale=0.5,
+    )
+    epix.label_color(color=color)
+    mark: int
+    for mark in range(low, high + 1):
+        at: float = origin + mark * unit
+        epix.pen(color=color, width=1.4 if mark == 0 else 0.9)
+        tick: float = 2 * _TICK if mark == 0 else _TICK
+        epix.line(tail=Point(x=at, y=y - tick), head=Point(x=at, y=y + tick))
+        epix.label(
+            at=Point(x=at, y=y),
+            offset=Point(x=0, y=-6),
+            text=f"${mark}$",
+            align=epix.LabelPos.b,
+        )
+    epix.label(
+        at=Point(x=min(start, end), y=y),
+        offset=Point(x=-8, y=0),
+        text=text,
+        align=epix.LabelPos.l,
+    )
+
+
+def count_across(
+    top_line: int, top_at: float, bottom_line: int, bottom_at: float, color: epix.Color
+) -> None:
+    """A dashed line from the position ``top_at`` on relative line ``top_line`` down to
+    ``bottom_at`` on ``bottom_line``, with a dot at each end: one point, counted on two
+    lines."""
+    top: Point = Point(x=top_at, y=top_line * RELATIVE_SPACING)
+    bottom: Point = Point(x=bottom_at, y=bottom_line * RELATIVE_SPACING)
+    epix.pen(color=color, width=0.9)
+    epix.dashed()
+    epix.line(tail=top, head=bottom)
+    epix.line_style(style="-")
+    epix.dot(at=top)
+    epix.dot(at=bottom)
 
 
 def slanted_number_line(

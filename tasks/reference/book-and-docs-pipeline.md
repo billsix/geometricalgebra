@@ -206,8 +206,9 @@ scene inside `with epix.figure(...) as fig:` and leaves `fig` at module level.
     `tasks/archive/2026/11/19/fill-placeholder-book-notebooks.md`). `gacalc.epixscene.venn_scene`
     `g2_subsets_scene()` draws the 𝒢₂ subsets diagram (also prebuilt as `g2subsets.py`, for
     `defining-g2`). `gacalc.epixscene.line_scene` draws `one-dimension`'s graph paper (`graph_paper_scene`,
-    `graph_line`) and its rows of paired number lines (`number_lines_scene`, `number_line`, `step`,
-    `tip`), and `vectors-as-number-lines`' number line along any vector (`slanted_number_line`). `gacalc.epixscene.paper_scene` draws graph paper carried by a function (`paper_scene`,
+    `graph_line`) its rows of paired number lines (`number_lines_scene`, `number_line`, `tip`), and its
+    relative number lines, one per step of a composition (`relative_lines_scene`, `relative_number_line`,
+    `count_across`), and `vectors-as-number-lines`' number line along any vector (`slanted_number_line`). `gacalc.epixscene.paper_scene` draws graph paper carried by a function (`paper_scene`,
     `carried_paper`) for `relative-graph-paper`. The function comes in
     as a `Mapping` Protocol whose parameters are named, so that each call passes keywords; a plain
     `Callable` forces positional calls, which `check_epix_keywords` fails as an "unknown callee".
