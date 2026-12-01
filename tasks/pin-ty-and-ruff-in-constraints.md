@@ -1,6 +1,6 @@
 # Pin `ty` and `ruff` in the venv, so a fresh image runs the same gate as an old one
 
-**Status:** proposed — needs go-ahead
+**Status:** ready — go-ahead given 2026-12-01
 **Priority:** 4
 **Difficulty:** 2
 **Created:** 2026-12-01 (from `tasks/archive/2026/12/01/fix-ci-format-ty-rule-renamed.md`)
@@ -21,6 +21,11 @@ github.com/billsix/Programming3DComputerGraphics already pins both in its `requi
 "Python dependencies — how they are pinned"). The pin should be the version CI uses today, ty 0.0.107 and ruff 0.17.4, so
 the generator's `incompatible-method-override` suppression stays valid.
 
+## Decisions
+
+- Pin both `ty` and `ruff` in the venv and remove them from the dnf list: yes (William Emerison Six
+  <billsix@gmail.com>, 2026-12-01, answering "install `ty` and `ruff` into the venv, pinned in `constraints.txt`").
+
 ## Open questions
 
-1. Pin both `ty` and `ruff` in the venv and remove them from the dnf list? *(Recommend yes.)*
+None.
