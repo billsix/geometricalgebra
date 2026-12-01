@@ -140,8 +140,14 @@ shell:  ## Get Shell into a ephermeral container made from the image
 	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) -it --rm $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh
 
 .PHONY: shell-exec
-shell-exec: image ## Run a script/command in the container env (no TTY): make shell-exec SCRIPT=path | CMD='...'
+# First line of a target that runs in the image and must not build it: say what to run
+# when the image is absent.
+REQUIRE_IMAGE = @$(CONTAINER_CMD) image exists $(CONTAINER_NAME) || \
+	{ echo "no '$(CONTAINER_NAME)' image: run 'make image' first"; exit 2; }
+
+shell-exec: ## Run a script/command in the container env (no TTY): make shell-exec SCRIPT=path | CMD='...'
 	@[ -n "$(SCRIPT)$(CMD)" ] || { echo 'usage: make shell-exec SCRIPT=<repo-relative path> | CMD="..."'; exit 2; }
+	$(REQUIRE_IMAGE)
 	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm $(SHELL_RUN_FLAGS) $(CONTAINER_NAME) /shell.sh $(SHELL_EXEC_ARGS)
 
 
@@ -351,7 +357,8 @@ check-generated: image ## (container) verify tools/gen_specialized.py is determi
 # pyproject.toml's dependencies + extras and entrypoint/image-requirements.in), resolved
 # for the image's own Python. Needs the network; then `make image` and the gates.
 .PHONY: update-pins
-update-pins: image ## (container, network) re-resolve constraints.txt, the image's pinned Python versions
+update-pins: ## (container, network) re-resolve constraints.txt, the image's pinned Python versions
+	$(REQUIRE_IMAGE)
 	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm \
 		-v $(CURDIR):/gacalc:Z \
 		--entrypoint /bin/bash \
