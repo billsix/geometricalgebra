@@ -163,7 +163,7 @@ RUN --mount=type=bind,source=entrypoint/04-install-docs.sh,target=/usr/local/bin
 # drivers) for the book's LaTeX-native figures; EPIX_COMMIT is the ONE place its pin
 # lives (tasks/archive/2026/10/07/epix-plot-integration.md). `make test` needs neither.
 ARG USE_EPIX=0
-ARG EPIX_COMMIT=5f7a8c29f86c26dcc9fc1670cc99b0b32878a399
+ARG EPIX_COMMIT=fd02850e3f398c4888e010037965616442d915df
 
 # ePiX (github.com/billsix/epix-mirror), pinned to EPIX_COMMIT, built from source with
 # Meson into /usr/local -- the `epix`/`elaps`/`flix`/`laps` drivers + libepix for the
