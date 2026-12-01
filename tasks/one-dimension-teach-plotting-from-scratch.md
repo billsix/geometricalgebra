@@ -1,6 +1,6 @@
 # One Dimension: teach plotting from scratch, then scale and translate on relative number lines
 
-**Status:** question 1 answered 2026-11-25 (see Decisions); question 2 is still open and blocks the rest; not started
+**Status:** ready — both questions answered (see Decisions); not started. Do after `tasks/composition-captions-use-function-notation.md`, whose labels this chapter's notebook displays
 **Priority:** 3
 **Difficulty:** 5
 **Created:** 2026-11-22 (William Emerison Six <billsix@gmail.com>)
@@ -77,7 +77,7 @@ read `s(x; m)`, `t(x; b)` and `f(□; m, b) = t(□; b) ∘ s(□; m)`.
    `m * x + b` on the other. Count on either. Drawn the way `relative-graph-paper` draws a carried sheet. No blue
    arrow.
 
-## Open questions (Q1 answered 2026-11-25; Q2's form answered, its placement still open)
+## Open questions (both answered; see Decisions)
 
 1. **Where does the turn by `e_1 * e_2` go?** The maintainer expected it at the end of this chapter. It is now its own
    page after `geometric-product` because the turn needs `e_2` and the product, taught later (a construction may use
@@ -96,11 +96,12 @@ read `s(x; m)`, `t(x; b)` and `f(□; m, b) = t(□; b) ∘ s(□; m)`.
    `notebooks/reference-scaling-translation.py`) would move with it. The alternative is to keep the section on `one-dimension` after the
    stacked number lines (before the turn), which keeps `eq-mx-plus-b` where it is. I recommend the section follow
    the plot, on `plotting-a-table`, and that `eq-mx-plus-b` move there with the reference notebook's citation updated. Is that the
-   order you want?
+   order you want? **Answered 2026-12-01: the section stays on `one-dimension` (Decisions, item 3), not the
+   recommendation above.**
 
 ## Plan
 
-1. Settle questions 1 and 2.
+1. [x] Settle questions 1 and 2.
 2. Rewrite `notebooks/one-dimension.py` and `book/docs/one-dimension.rst` per steps 1 to 3 (and the end-of-chapter
    pointer of answer 1(a)). Remove the blue and green step arrows and the translate/scale pictures from the chapter.
 3. Write the relative-number-line scale and translate section (step 5) in the notebook and page it lands on; new
@@ -123,6 +124,9 @@ read `s(x; m)`, `t(x; b)` and `f(□; m, b) = t(□; b) ∘ s(□; m)`.
    `tasks/archive/2026/12/01/function-notation-general-input-x.md`, because this chapter's `f(x * e_1)`, `S_m(x * e_1)` and `T_b(x * e_1)`
    were the clearest cases of an argument written out in basis vectors. The notation here changed; question 2's
    placement is still open. That task changed only the notation on this page, and this one keeps the rewrite.
+4. 2026-12-01 (William Emerison Six <billsix@gmail.com>, "your recommendation to all"): question 2's placement was
+   answered (Decisions, item 3). The task should follow `tasks/composition-captions-use-function-notation.md`, since
+   `notebooks/one-dimension.py` displays gacalc's labels.
 
 ## Decisions (William Emerison Six <billsix@gmail.com>, 2026-11-25)
 
@@ -130,4 +134,6 @@ read `s(x; m)`, `t(x; b)` and `f(□; m, b) = t(□; b) ∘ s(□; m)`.
 
 2. **The form of the scale and translate section** (William Emerison Six <billsix@gmail.com>, 2026-11-25): relative number lines drawn above or below the other number lines, the way "skip counting" is shown to elementary school students, except that it is skip counting **and a translation**. With several operations, `n` relative number lines sit next to each other for `n` operations.
 
-**Placement is still open (one yes/no, below).** The answer describes the picture, not the page. My reading is that "the other number lines" are the stacked number lines of `one-dimension`, so the section stays on `one-dimension`, after those lines and before the turn, which keeps `eq-mx-plus-b` where it is (the cheat sheets still cite it). That is the alternative to the earlier recommendation (move the section to `plotting-a-table` with `eq-mx-plus-b`). Not started until the placement is confirmed.
+The placement was read from this answer: "the other number lines" are the stacked number lines of `one-dimension`, so the section stays there (item 3).
+
+3. **Placement of the scale and translate section** (William Emerison Six <billsix@gmail.com>, 2026-12-01, "your recommendation to all"): it stays on `one-dimension`, after the stacked number lines and before the forward pointer to the turn on `plotting-a-table`. `eq-mx-plus-b` stays where it is, so `notebooks/reference-scaling-translation.py` keeps its citation; plan step 4's update of that citation is needed only if the label changes.

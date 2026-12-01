@@ -1,6 +1,6 @@
 # Function captions printed by gacalc follow the book's notation
 
-**Status:** proposed — needs go-ahead, and answers to the open questions
+**Status:** ready — the three questions were answered 2026-12-01 (see "Decisions"); not started
 **Priority:** 4
 **Difficulty:** 4
 **Created:** 2026-12-01 (William Emerison Six <billsix@gmail.com>: "make a task for the composition captions")
@@ -58,7 +58,7 @@ caption). So do the explorations `displaytransforms.py`, `displayg2transforms.py
 
 ## Plan
 
-1. [ ] Answer the open questions; record them here.
+1. [x] Answer the open questions; record them here (Decisions).
 2. [ ] Change the labels in `transforms.py`, `standardposition.py`, `base.py`, `frame.py` and the generator. One small helper
    that joins a name and its constants, if it removes repetition.
 3. [ ] Update the pinned tests, and the docstring examples that print a label. `CHANGELOG.md`, `[Unreleased]`, "Changed".
@@ -66,12 +66,16 @@ caption). So do the explorations `displaytransforms.py`, `displayg2transforms.py
    as a sum, and the matplotlib titles of the explorations.
 5. [ ] `make format`, `make check-generated`, `make check-regions`, `make check-notebooks`, `make test`, `make docs`.
 
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-01: "your recommendation to all")
+
+1. **The labels gacalc prints change,** as an exception to "the library stays as it is": a reader sees them, and only
+   strings change. Library code and docstrings otherwise stay as they are.
+2. **A label prints its constants' values,** as now (`t(□; b_1 e_1 + b_2 e_2)`). gacalc builds the label from the value
+   and does not know the name `b`; a caption that gets too long is passed by hand.
+3. **A rotation's undo prints as the inverse,** `r⁻¹(□; a, b)`, not with its constants exchanged (rule 6 of
+   `tasks/reference/function-notation.md`). `t(□; −b)` and `s(□; 1/m)` stay as they are, since those are the inverses a
+   reader computes.
+
 ## Open questions
 
-1. Do the labels gacalc prints change, as an exception to "the library stays as it is"? *(Recommend yes: a reader sees
-   them, and only strings change.)*
-2. Does a label print its constants' values (`t(□; b_1 e_1 + b_2 e_2)`), as it does now? *(Recommend yes. The label is
-   built from the value, and gacalc does not know the name `b`. A caption that gets too long can be passed by hand.)*
-3. Is the undo of a rotation printed as the inverse, `r⁻¹(□; a, b)`, rather than with its constants exchanged, as
-   `rotation_from_to` does now? *(Recommend yes; it is the book's rule. `t(□; −b)` and `s(□; 1/m)` stay as they are, since
-   those are the inverses a reader computes.)*
+None open.
