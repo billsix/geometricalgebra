@@ -16,8 +16,8 @@
 #
 # The goal picture of `rotate.rst` / `proof-rotate.rst`: a point $\vec{\mathbf{x}}$ in
 # the plane (drawn as a vector from the origin), its rotation
-# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$ by the angle $\theta$, the angle marked as
-# a wedge, and the unit circle for scale. Built with the `epix` Python package
+# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$ by the angle $\theta$, the angle marked
+# as a wedge, and the unit circle for scale. Built with the `epix` Python package
 # (github.com/billsix/epix-mirror) in the style of its `notebooks/`;
 # `tools/render_epix_figures.py` runs this file and writes
 # `_static/epix/rotate-goal.{pdf,png}` for the book. CC0, like the hand-drawn SVG it

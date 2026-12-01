@@ -63,42 +63,42 @@ from gacalc.nbdisplay import at_values, show_difference
 # %% [markdown]
 # ## 1. Rotations commute (in 2D)
 #
-# A general vector $\vec{\mathbf{v}}$, every coordinate a symbol, and two angles:
+# A general vector $\vec{\mathbf{x}}$, every coordinate a symbol, and two angles:
 
 # %%
-v_1: sympy.Symbol
-v_2: sympy.Symbol
+x_1: sympy.Symbol
+x_2: sympy.Symbol
 theta_1: sympy.Symbol
 theta_2: sympy.Symbol
-v_1, v_2, theta_1, theta_2 = sympy.symbols("v_1 v_2 theta_1 theta_2", real=True)
-v: Vector = Scalar(v_1) * e_1 + Scalar(v_2) * e_2
-v
+x_1, x_2, theta_1, theta_2 = sympy.symbols("x_1 x_2 theta_1 theta_2", real=True)
+x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+x
 
 # %% [markdown]
 # The values used to draw the figures in this section. Change them and rerun.
 
 # %%
 values_v: list[tuple[sympy.Symbol, Real]] = [
-    (v_1, 2),
-    (v_2, 1),
+    (x_1, 2),
+    (x_2, 1),
     (theta_1, sympy.pi / 6),
     (theta_2, sympy.pi / 3),
 ]
 
 # %% [markdown]
 # The rotation of *Proof: Rotate* is `Vector.rotate`,
-# $r(\vec{\mathbf{v}}; \theta) = \cos(\theta) * \vec{\mathbf{v}} + \sin(\theta) * r(\vec{\mathbf{v}}; \pi/2)$.
+# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$.
 # Rotate by $\theta_1$, then by $\theta_2$:
 
 # %%
-first_then_second: Vector = v.rotate(theta_1).rotate(theta_2).simplified()
+first_then_second: Vector = x.rotate(theta_1).rotate(theta_2).simplified()
 first_then_second
 
 # %% [markdown]
 # and in the other order:
 
 # %%
-second_then_first: Vector = v.rotate(theta_2).rotate(theta_1).simplified()
+second_then_first: Vector = x.rotate(theta_2).rotate(theta_1).simplified()
 second_then_first
 
 # %% [markdown]
@@ -111,45 +111,45 @@ show_difference(first_then_second, second_then_first)
 # Each order is the single rotation by $\theta_1 + \theta_2$:
 
 # %%
-v.rotate(theta_1 + theta_2).simplified()
+x.rotate(theta_1 + theta_2).simplified()
 
 # %% [markdown]
 # The difference from the first order:
 
 # %%
-show_difference(first_then_second, v.rotate(theta_1 + theta_2))
+show_difference(first_then_second, x.rotate(theta_1 + theta_2))
 
 # %% [markdown]
-# Drawn at the plot values: $\vec{\mathbf{v}}$ turned by $\theta_1$ first (green) or by
+# Drawn at the plot values: $\vec{\mathbf{x}}$ turned by $\theta_1$ first (green) or by
 # $\theta_2$ first (blue), and both orders landing on the same vector (purple).
 
 # %%
-P_V: Point = point(coordinates=list(at_values(v, values_v)))
-P_AFTER_1: Point = point(coordinates=list(at_values(v.rotate(theta_1), values_v)))
-P_AFTER_2: Point = point(coordinates=list(at_values(v.rotate(theta_2), values_v)))
+P_X: Point = point(coordinates=list(at_values(x, values_v)))
+P_AFTER_1: Point = point(coordinates=list(at_values(x.rotate(theta_1), values_v)))
+P_AFTER_2: Point = point(coordinates=list(at_values(x.rotate(theta_2), values_v)))
 P_BOTH: Point = point(coordinates=list(at_values(first_then_second, values_v)))
 fig_commute: PendingFigure
 with scene_around(
-    points=[P_V, P_AFTER_1, P_AFTER_2, P_BOTH], unit_circle=True
+    points=[P_X, P_AFTER_1, P_AFTER_2, P_BOTH], unit_circle=True
 ) as fig_commute:
-    arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
+    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
     arrow(
         head=P_BOTH,
         color=PURPLE,
-        text=r"$r(r(\vec{\mathbf{v}};\theta_1);\theta_2)$",
+        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{r}}(\vec{\mathbf{x}};\theta_1);\theta_2)$",
         align=LabelPos.l,
     )
     dashed_arrow(
         tail=Point(x=0, y=0),
         head=P_AFTER_1,
         color=GREEN,
-        text=r"$r(\vec{\mathbf{v}};\theta_1)$",
+        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}};\theta_1)$",
     )
     dashed_arrow(
         tail=Point(x=0, y=0),
         head=P_AFTER_2,
         color=BLUE,
-        text=r"$r(\vec{\mathbf{v}};\theta_2)$",
+        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}};\theta_2)$",
         align=LabelPos.l,
     )
 fig_commute
@@ -163,9 +163,9 @@ fig_commute
 
 
 # %%
-def rotate_cs(v: Vector, cos: Real, sin: Real) -> Vector:
+def rotate_cs(x: Vector, cos: Real, sin: Real) -> Vector:
     """*Proof: Rotate*'s rotation, given its cosine and sine, not its angle."""
-    return Scalar(cos) * v + Scalar(sin) * v.rotate_90_degrees()
+    return Scalar(cos) * x + Scalar(sin) * x.rotate_90_degrees()
 
 
 # %% [markdown]
@@ -178,14 +178,14 @@ s_1: sympy.Symbol
 c_2: sympy.Symbol
 s_2: sympy.Symbol
 c_1, s_1, c_2, s_2 = sympy.symbols("c_1 s_1 c_2 s_2", real=True)
-turns_1_then_2: Vector = rotate_cs(rotate_cs(v, c_1, s_1), c_2, s_2).simplified()
+turns_1_then_2: Vector = rotate_cs(rotate_cs(x, c_1, s_1), c_2, s_2).simplified()
 turns_1_then_2
 
 # %% [markdown]
 # the other order:
 
 # %%
-turns_2_then_1: Vector = rotate_cs(rotate_cs(v, c_2, s_2), c_1, s_1).simplified()
+turns_2_then_1: Vector = rotate_cs(rotate_cs(x, c_2, s_2), c_1, s_1).simplified()
 turns_2_then_1
 
 # %% [markdown]
@@ -234,11 +234,11 @@ with scene_around(points=[P_A, P_B], unit_circle=True) as fig_given:
 fig_given
 
 # %% [markdown]
-# ### Turn 1: swing $\vec{\mathbf{a}}$ onto the x-axis
+# ### Turn 1: swing $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis
 #
-# The cosine and sine of $R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$ are read off
-# $\vec{\mathbf{a}}$, with $\beta$ the angle of $\vec{\mathbf{a}}$. The cosine,
-# $\cos(-\beta) = a_1 / |\vec{\mathbf{a}}|$:
+# The cosine and sine of $\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$
+# are read off $\vec{\mathbf{a}}$, with $\beta$ the angle of $\vec{\mathbf{a}}$. The
+# cosine, $\cos(-\beta) = a_1 / |\vec{\mathbf{a}}|$:
 
 # %%
 cos_1: Real = a_1 / a.magnitude()
@@ -252,7 +252,7 @@ sin_1: Real = -a_2 / a.magnitude()
 sin_1
 
 # %% [markdown]
-# $R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{a}})$:
+# $\vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$:
 
 # %%
 a_on_axis: Vector = rotate_cs(a, cos_1, sin_1).simplified()
@@ -272,7 +272,7 @@ show_difference(a_on_axis, Scalar(a.magnitude()) * e_1)
 
 # %% [markdown]
 # $\vec{\mathbf{b}}$ rides along to
-# $\vec{\mathbf{b}}' = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}})$:
+# $\vec{\mathbf{b}}' = \vec{\mathbf{r}}(\vec{\mathbf{b}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$:
 
 # %%
 b_prime: Vector = rotate_cs(b, cos_1, sin_1).simplified()
@@ -319,8 +319,8 @@ fig_turn_1
 # %% [markdown]
 # ### Turn 2: in standard position, turn $\vec{\mathbf{e}}_1$ onto $\vec{\mathbf{b}}'$
 #
-# The cosine and sine of $R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'}$ are read off
-# $\vec{\mathbf{b}}'$. Rotations keep lengths, so
+# The cosine and sine of $\vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}')$
+# are read off $\vec{\mathbf{b}}'$. Rotations keep lengths, so
 # $|\vec{\mathbf{b}}'| = |\vec{\mathbf{b}}|$. The cosine:
 
 # %%
@@ -367,7 +367,7 @@ with scene_around(
     arrow(
         head=P_A_TURNED,
         color=PURPLE,
-        text=r"$R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'}(|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1)$",
+        text=r"$\tfrac{|\vec{\mathbf{a}}|}{|\vec{\mathbf{b}}|} * \vec{\mathbf{b}}'$",
         align=LabelPos.l,
     )
     arrow(
@@ -382,12 +382,13 @@ fig_turn_2
 # %% [markdown]
 # ### Turn 3: undo turn 1
 #
-# $(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}$ has the same cosine and the sine
-# negated. The three turns, applied to the general $\vec{\mathbf{v}}$:
+# $\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$ has the same
+# cosine and the sine negated. The three turns, applied to the general
+# $\vec{\mathbf{x}}$:
 
 # %%
 three_turns: Vector = rotate_cs(
-    rotate_cs(rotate_cs(v, cos_1, sin_1), cos_2, sin_2), cos_1, -sin_1
+    rotate_cs(rotate_cs(x, cos_1, sin_1), cos_2, sin_2), cos_1, -sin_1
 ).simplified()
 three_turns
 
@@ -415,7 +416,7 @@ with scene_around(points=[P_A, P_B, P_A_IMAGE], unit_circle=True) as fig_turn_3:
     arrow(
         head=P_A_IMAGE,
         color=PURPLE,
-        text=r"$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
+        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{b}})$",
         align=LabelPos.l,
     )
     arrow(
@@ -446,10 +447,10 @@ sin_ab: Real = (a_1 * b_2 - a_2 * b_1) / (a.magnitude() * b.magnitude())
 sin_ab
 
 # %% [markdown]
-# That one rotation, applied to $\vec{\mathbf{v}}$:
+# That one rotation, applied to $\vec{\mathbf{x}}$:
 
 # %%
-one_turn: Vector = rotate_cs(v, cos_ab, sin_ab).simplified()
+one_turn: Vector = rotate_cs(x, cos_ab, sin_ab).simplified()
 one_turn
 
 # %% [markdown]

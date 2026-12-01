@@ -115,11 +115,11 @@ fig_given
 # Each of the three turns is the rotation from one direction to another of *Proof:
 # Rotate from the Direction of a to the Direction of b* (`rotation_from_to`), applied in
 # one coordinate plane by `in_plane(rotation, first, second, v)`: it copies
-# $\vec{\mathbf{v}}$'s coordinates along the two basis vectors into a 2D vector, rotates
+# $\vec{\mathbf{x}}$'s coordinates along the two basis vectors into a 2D vector, rotates
 # it, and writes the pair back, leaving the third coordinate alone.
 
 # %% [markdown]
-# ## Step 1: swing $\vec{\mathbf{a}}$'s shadow in the $\mathbf{e}_{12}$ plane onto the x-axis
+# ## Step 1: swing $\vec{\mathbf{a}}$'s shadow in the $\mathbf{e}_{12}$ plane onto the $\vec{\mathbf{e}}_1$ axis
 #
 # The rotation from $\vec{\mathbf{a}}$'s shadow
 # $a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2$ to $\vec{\mathbf{e}}_1$:
@@ -157,9 +157,9 @@ R_xz
 
 
 # %%
-def align_a(v: Vector) -> Vector:
+def align_a(x: Vector) -> Vector:
     """Steps 1 and 2: the two turns that put ``a`` on ``e_1``."""
-    return in_plane(R_xz, e_1, e_3, in_plane(R_xy, e_1, e_2, v))
+    return in_plane(R_xz, e_1, e_3, in_plane(R_xy, e_1, e_2, x))
 
 
 # %% [markdown]

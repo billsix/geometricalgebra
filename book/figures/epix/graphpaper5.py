@@ -33,7 +33,10 @@ with unit_circle_scene(
     epix.Path(data=curve, closed=False, filled=False).draw()
     epix.label_color(color=GREEN)
     epix.label(
-        at=curve[-1], offset=Point(x=10, y=2), text="$x_2 = x_1^2$", align=epix.LabelPos.l
+        at=curve[-1],
+        offset=Point(x=10, y=2),
+        text="$x_2 = x_1^2$",
+        align=epix.LabelPos.l,
     )
     epix.label_color(color=epix.black())
 

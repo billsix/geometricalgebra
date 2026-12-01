@@ -191,9 +191,7 @@ scene inside `with epix.figure(...) as fig:` and leaves `fig` at module level.
     coloured primitives whose label takes the element's colour: `colored_vector` (an arrow) and
     `colored_segment` (a line labelled at its midpoint). Draw the black vectors before the coloured
     segments that lie along them, or the black hides the colour. `FROM_PROJ_*` draws Step 3's
-    one triangle twice (on `a`, then on `v` outside the angle from `a` to `b`). Step 2 uses
-    `boot_sp2`–`boot_sp5`, copies of `sp2`–`sp5` with `a` and `b` swapped so that Part III
-    projects `b` onto `a`; the Part I `sp*` figures are unchanged.
+    one triangle twice (on `a`, then on `v` outside the angle from `a` to `b`). Step 2 uses Part I's `sp2`–`sp5`.
   - `gacalc.epixscene.frame_scene` is the stage for the live-rendered frame / QR notebooks: `scene_2d` /
     `scene_3d` (light, **unlabelled** axes, because there `x` and `y` name vectors; `scene_2d` rules the
     coordinate grid unless `ruled=False` and draws the unit circle with `unit_circle=True`; one fixed

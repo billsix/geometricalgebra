@@ -172,8 +172,8 @@ fig_difference
 # ## Translate: adding the same vector to everything
 #
 # Fix $\vec{\mathbf{b}}$ and let the other input vary, and $+$ becomes a one-input
-# machine, `translate(b=b)`: feed it any point $\vec{\mathbf{v}}$, get
-# $\vec{\mathbf{v}} + \vec{\mathbf{b}}$. This is **partial binding**: one of the two
+# machine, `translate(b=b)`: feed it any point $\vec{\mathbf{x}}$, get
+# $\vec{\mathbf{x}} + \vec{\mathbf{b}}$. This is **partial binding**: one of the two
 # blanks of $+$ filled in. It moves every point the same way, so applying it to the
 # whole plane slides the graph paper by $\vec{\mathbf{b}}$.
 

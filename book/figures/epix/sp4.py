@@ -14,10 +14,10 @@
 # %% [markdown]
 # # sp4 — in standard position the projection is just a coordinate
 #
-# With $\vec{\mathbf{a}}'$ on the e_1 axis, projecting onto it is trivial: the projection
-# of $\vec{\mathbf{x}}'$ is its first coordinate (blue), and the rejection is its
-# second coordinate (green). Built with the `epix` package; `tools/render_epix_figures.py`
-# writes `_static/epix/sp4.{pdf,png}`. CC0.
+# With $\vec{\mathbf{a}}'$ on the e_1 axis, projecting onto it is trivial: the
+# projection of $\vec{\mathbf{x}}'$ is its first coordinate (blue), and the rejection is
+# its second coordinate (green). Built with the `epix` package;
+# `tools/render_epix_figures.py` writes `_static/epix/sp4.{pdf,png}`. CC0.
 
 # %%
 from __future__ import annotations

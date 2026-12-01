@@ -60,52 +60,61 @@ from gacalc.transforms import translate, uniform_scale
 # %% [markdown]
 # ## The function, from two pieces
 #
-# The input is a number $x$ on a number line. We write it as $x * \vec{\mathbf{e}}_1$:
-# $x$ steps along the number line's direction, $\vec{\mathbf{e}}_1$. (The chapter
-# *Vectors as Number Lines* says more about that arrow; for now it just means "this
-# way along the line".)
+# The input is an arrow on a number line, $\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1$:
+# $x_1$ steps along the number line's direction, $\vec{\mathbf{e}}_1$. (The chapter
+# *Vectors as Number Lines* says more about that arrow; for now it just means "this way
+# along the line".) The input is:
 
 # %%
 m: sympy.Symbol
-b: sympy.Symbol
-x: sympy.Symbol
-m, b, x = sympy.symbols("m b x", real=True)
-x_input: Vector = Scalar(x) * e_1
-x_input
+b_1: sympy.Symbol
+x_1: sympy.Symbol
+m, b_1, x_1 = sympy.symbols("m b_1 x_1", real=True)
+x: Vector = Scalar(x_1) * e_1
+x
 
 # %% [markdown]
-# **Uniform scale by $m$** stretches the input by the factor $m$ (and flips it if $m$ is
-# negative):
+# and the arrow to slide by, $\vec{\mathbf{b}} = b_1 * \vec{\mathbf{e}}_1$:
 
 # %%
-uniform_scale(m=m)(x_input)
+b: Vector = Scalar(b_1) * e_1
+b
 
 # %% [markdown]
-# **Translate by $b$** slides it $b$ steps along the line:
+# **Uniform scale**, $s(\vec{\mathbf{x}}; m)$, stretches the input by the factor $m$
+# (and flips it if $m$ is negative):
 
 # %%
-translate(b=Scalar(b) * e_1)(x_input)
+uniform_scale(m=m)(x)
 
 # %% [markdown]
-# Scale first, then translate: the composition $f = T_{b} \circ S_{m}$, read right to
-# left like $\sin(\cos(x))$, the inner function first.
+# **Translate**, $t(\vec{\mathbf{x}}; \vec{\mathbf{b}})$, slides it by
+# $\vec{\mathbf{b}}$ along the line:
 
 # %%
-f: InvertibleFunction[Vector] = translate(b=Scalar(b) * e_1) @ uniform_scale(m=m)
+translate(b=b)(x)
+
+# %% [markdown]
+# Scale first, then translate. The composition
+# $f(\Box; m, \vec{\mathbf{b}}) = t(\Box; \vec{\mathbf{b}}) \circ s(\Box; m)$ is read
+# right to left, the inner function first.
+
+# %%
+f: InvertibleFunction[Vector] = translate(b=b) @ uniform_scale(m=m)
 f
 
 # %% [markdown]
-# Applied to $x * \vec{\mathbf{e}}_1$, it gives $(m * x + b) * \vec{\mathbf{e}}_1$:
-# the familiar $m * x + b$, pointing along the same line.
+# The output, $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}})$, is the
+# familiar $m * \vec{\mathbf{x}} + \vec{\mathbf{b}}$, pointing along the same line:
 
 # %%
-f(x_input)
+f(x)
 
 # %% [markdown]
-# The output's number, its coordinate along $\vec{\mathbf{e}}_1$:
+# The output's number, its coordinate $y_1$ along $\vec{\mathbf{e}}_1$:
 
 # %%
-f(x_input).coefficient(e_1)
+f(x).coefficient(e_1)
 
 # %% [markdown]
 # ## The familiar picture: graph paper
@@ -113,29 +122,29 @@ f(x_input).coefficient(e_1)
 # To draw the graph you know, put each input $x$ across and its output up, and join the
 # points. A line is fixed by two points, so the inputs $-6$ and $6$ are enough. The
 # helper below reads the output number from $f$ itself, at chosen values of $m$ and
-# $b$:
+# $b_1$:
 
 
 # %%
 def output_at(m_value: Real, b_value: Real, x_value: Real) -> float:
-    """The number ``f(x * e_1)`` with ``m``, ``b`` and ``x`` set to the given values."""
-    output: Vector = at_values(f(x_input), [(m, m_value), (b, b_value), (x, x_value)])
+    """The output's coordinate, with ``m``, ``b_1`` and ``x_1`` set to the given values."""
+    output: Vector = at_values(f(x), [(m, m_value), (b_1, b_value), (x_1, x_value)])
     return float(output.coefficient(e_1))
 
 
 def label(m_value: Real, b_value: Real) -> str:
     """The equation ``y = m * x + b`` at the given values, as LaTeX."""
-    expression: sympy.Expr = sympy.sympify(f(x_input).coefficient(e_1)).subs(
-        {m: m_value, b: b_value}
+    expression: sympy.Expr = sympy.sympify(f(x).coefficient(e_1)).subs(
+        {m: m_value, b_1: b_value}
     )
     return f"$y = {sympy.latex(expression, mul_symbol='*')}$"
 
 
 # %% [markdown]
-# ### Changing the slope: $b = 0$
+# ### Changing the slope: $\vec{\mathbf{b}} = 0$
 #
-# With $b = 0$ only the scale acts, and every line passes through the origin. Before
-# running the cell, predict which line is steepest, and which one falls.
+# With $\vec{\mathbf{b}} = 0$ only the scale acts, and every line passes through the
+# origin. Before running the cell, predict which line is steepest, and which one falls.
 
 # %%
 slopes: list[Real] = [2, 1, sympy.Rational(1, 2), -1]
@@ -158,7 +167,7 @@ fig_slopes
 # ### Changing the intercept: $m = 1$
 #
 # With $m = 1$ the scale does nothing, and only the translate acts: each line is the
-# line $y = x$ slid up or down by $b$.
+# line $y = x$ slid up or down by $b_1$.
 
 # %%
 intercepts: list[Real] = [3, 1, 0, -2]
@@ -183,13 +192,13 @@ fig_intercepts
 # The values used for the rest of the notebook. Change them and rerun.
 
 # %%
-values: list[tuple[sympy.Symbol, Real]] = [(m, 2), (b, 1)]
+values: list[tuple[sympy.Symbol, Real]] = [(m, 2), (b_1, 1)]
 
 # %% [markdown]
 # The function at those values:
 
 # %%
-at_values(f(x_input), values)
+at_values(f(x), values)
 
 # %% [markdown]
 # and its graph:
@@ -214,12 +223,12 @@ fig_line
 #
 # The graph paper puts the output on a second axis, but nothing in $f$ points up: the
 # input points along $\vec{\mathbf{e}}_1$ and so does the output. So draw it that way.
-# For each input, a number line on the left shows $x * \vec{\mathbf{e}}_1$ (black), and
+# For each input, a number line on the left shows $\vec{\mathbf{x}}$ (black), and
 # a number line on the right, pointing the same way, shows the output: the scale step
-# $m * x * \vec{\mathbf{e}}_1$ in green, then the translate step
-# $b * \vec{\mathbf{e}}_1$ in blue, landing on the output (the purple dot).
+# $m * \vec{\mathbf{x}}$ in green, then the translate step
+# $\vec{\mathbf{b}}$ in blue, landing on the output (the purple dot).
 #
-# One input at a time, from $x = -5$ to $x = 5$:
+# One input at a time, from $x_1 = -5$ to $x_1 = 5$:
 
 # %%
 inputs: list[int] = list(range(-5, 6))
@@ -258,7 +267,7 @@ for k in inputs:
 # %% [markdown]
 # ## Turn your head
 #
-# Now stack all eleven rows in one picture, $x = -5$ at the top and $x = 5$ at the
+# Now stack all eleven rows in one picture, $x_1 = -5$ at the top and $x_1 = 5$ at the
 # bottom. Before running the cell, predict: if you tilt your head to the right, so the
 # top of the picture points left, what shape do the purple output dots make?
 
@@ -271,17 +280,17 @@ with number_lines_scene(rows=len(inputs), low=low, high=high) as fig_stack:
 fig_stack
 
 # %% [markdown]
-# Tilted, the rows run left to right from $x = -5$ to $x = 5$, and each output dot sits
-# as far "up" as its output is large. The dots fall on a straight line: the graph of
-# $y = m * x + b$ from the graph-paper picture. Nothing about the function changed. The
-# graph paper spread the outputs out sideways, one column per input, so they could be
-# seen all at once; along one direction, each input and its output share a line.
+# Tilted, the rows run left to right from $x_1 = -5$ to $x_1 = 5$, and each output dot
+# sits as far "up" as its output is large. The dots fall on a straight line: the graph
+# of $y = m * x + b$ from the graph-paper picture. Nothing about the function changed.
+# The graph paper spread the outputs out sideways, one column per input, so they could
+# be seen all at once; along one direction, each input and its output share a line.
 #
-# The check, at every input at once: the output number is $m * x + b$, the
+# The check, at every input at once: the output number is $m * x_1 + b_1$, the
 # difference is
 
 # %%
-show_difference(f(x_input).coefficient(e_1), m * x + b)
+show_difference(f(x).coefficient(e_1), m * x_1 + b_1)
 
 # %% [markdown]
 # This one-direction picture is the one to keep. In the plane, inputs and outputs are

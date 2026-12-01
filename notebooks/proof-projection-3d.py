@@ -24,15 +24,15 @@
 # # Projection in space, one plane at a time — calculations
 #
 # Companion to the *Proof: Projection in Space, One Plane at a Time* chapter. In the
-# plane, projecting $\vec{\mathbf{a}}$ onto $\vec{\mathbf{b}}$ took one rotation: turn
-# $\vec{\mathbf{b}}$ onto the x-axis, keep the x-coordinate, turn back. In space one
-# rotation is not enough, so the construction turns one plane at a time: first the
-# $xy$-shadow of $\vec{\mathbf{b}}$ onto the x-axis, then the $z$-part down. This
-# notebook works each step with symbolic coordinates, so every result is a formula for
-# every $\vec{\mathbf{a}}$ and every nonzero $\vec{\mathbf{b}}$, and checks that the
-# result is the projection and that projection and rejection add back to
-# $\vec{\mathbf{a}}$. Numbers appear only to draw the figures. The Lean theorems are
-# `projectSP_eq_proj` and `rejectSP_eq_reject` in
+# plane, projecting $\vec{\mathbf{x}}$ onto $\vec{\mathbf{a}}$ took one rotation: turn
+# $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis, keep the first coordinate, turn
+# back. In space one rotation is not enough, so the construction turns one plane at a
+# time: first the $xy$-shadow of $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis,
+# then the $z$-part down. This notebook works each step with symbolic coordinates, so
+# every result is a formula for every $\vec{\mathbf{x}}$ and every nonzero
+# $\vec{\mathbf{a}}$, and checks that the result is the projection and that projection
+# and rejection add back to $\vec{\mathbf{x}}$. Numbers appear only to draw the figures.
+# The Lean theorems are `projectSP_eq_proj` and `rejectSP_eq_reject` in
 # `proofs/GacalcProofs/StandardPosition.lean`.
 
 # %%
@@ -63,32 +63,32 @@ from gacalc.standardposition import in_plane, rotation_from_to
 # %% [markdown]
 # ## The vectors
 #
-# $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$, every coordinate a symbol:
+# $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$, every coordinate a symbol:
 
 # %%
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-b_3: sympy.Symbol
-b_1, b_2, b_3 = sympy.symbols("b_1 b_2 b_3", real=True)
-a: Vector = G.symbolic_vector(prefix="a")
-a
+a_1: sympy.Symbol
+a_2: sympy.Symbol
+a_3: sympy.Symbol
+a_1, a_2, a_3 = sympy.symbols("a_1 a_2 a_3", real=True)
+x: Vector = G.symbolic_vector(prefix="x")
+x
 
 # %% [markdown]
-# and $\vec{\mathbf{b}}$:
+# and $\vec{\mathbf{a}}$:
 
 # %%
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2 + Scalar(b_3) * e_3
-b
+a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2 + Scalar(a_3) * e_3
+a
 
 # %% [markdown]
 # The values used to draw the figures. Change them and rerun.
 
 # %%
 values: list[tuple[sympy.Symbol, Real]] = [
-    *values_for(a, [1, 3, 3]),
-    (b_1, 2),
-    (b_2, 1),
-    (b_3, 2),
+    *values_for(x, [1, 3, 3]),
+    (a_1, 2),
+    (a_2, 1),
+    (a_3, 2),
 ]
 LOWER_LEFT: Point = Point(x=-2.6, y=-2.2)
 UPPER_RIGHT: Point = Point(x=5.4, y=3.6)
@@ -97,48 +97,48 @@ UPPER_RIGHT: Point = Point(x=5.4, y=3.6)
 # Drawn at the plot values:
 
 # %%
+P_X: Point = point(coordinates=list(at_values(x, values)))
 P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
 fig_given: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_given:
     coordinate_grid()
+    arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
     arrow(head=P_A, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_B, text=r"$\vec{\mathbf{b}}$")
 fig_given
 
 # %% [markdown]
-# ## Step 1: swing $\vec{\mathbf{b}}$'s shadow in the $\mathbf{e}_{12}$ plane onto the x-axis
+# ## Step 1: swing $\vec{\mathbf{a}}$'s shadow in the $\mathbf{e}_{12}$ plane onto the $\vec{\mathbf{e}}_1$ axis
 #
 # Each turn is the rotation from one direction to another of *Proof: Rotate from the
 # Direction of a to the Direction of b* (`rotation_from_to`), applied in one coordinate
 # plane by `in_plane(rotation, first, second, v)`, which leaves the third coordinate
-# alone. The first is the rotation from $\vec{\mathbf{b}}$'s shadow
-# $b_1 * \vec{\mathbf{e}}_1 + b_2 * \vec{\mathbf{e}}_2$ to $\vec{\mathbf{e}}_1$:
+# alone. The first is the rotation from $\vec{\mathbf{a}}$'s shadow
+# $a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2$ to $\vec{\mathbf{e}}_1$:
 
 # %%
 R_xy: InvertibleFunction[g2.Vector] = rotation_from_to(
-    g2.Scalar(b_1) * g2.e_1 + g2.Scalar(b_2) * g2.e_2, g2.e_1
+    g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2, g2.e_1
 )
 R_xy
 
 # %% [markdown]
-# It leaves $\vec{\mathbf{b}}$ in the $\mathbf{e}_{13}$ plane, at
-# $k * \vec{\mathbf{e}}_1 + b_3 * \vec{\mathbf{e}}_3$ with $k$ the length of the shadow:
+# It leaves $\vec{\mathbf{a}}$ in the $\mathbf{e}_{13}$ plane, at
+# $k * \vec{\mathbf{e}}_1 + a_3 * \vec{\mathbf{e}}_3$ with $k$ the length of the shadow:
 
 # %%
-b_step_1: Vector = in_plane(R_xy, e_1, e_2, b).simplified()
-b_step_1
+a_step_1: Vector = in_plane(R_xy, e_1, e_2, a).simplified()
+a_step_1
 
 # %% [markdown]
-# ## Step 2: swing $\vec{\mathbf{b}}$ down onto $\vec{\mathbf{e}}_1$
+# ## Step 2: swing $\vec{\mathbf{a}}$ down onto $\vec{\mathbf{e}}_1$
 #
-# The rotation, in the $\mathbf{e}_{13}$ plane, from $\vec{\mathbf{b}}$'s new direction
+# The rotation, in the $\mathbf{e}_{13}$ plane, from $\vec{\mathbf{a}}$'s new direction
 # to $\vec{\mathbf{e}}_1$:
 
 # %%
 R_xz: InvertibleFunction[g2.Vector] = rotation_from_to(
-    g2.Scalar(b_step_1.coefficient(e_1)) * g2.e_1
-    + g2.Scalar(b_step_1.coefficient(e_3)) * g2.e_2,
+    g2.Scalar(a_step_1.coefficient(e_1)) * g2.e_1
+    + g2.Scalar(a_step_1.coefficient(e_3)) * g2.e_2,
     g2.e_1,
 )
 R_xz
@@ -155,60 +155,60 @@ def align(v: Vector) -> Vector:
 
 
 # %% [markdown]
-# $\vec{\mathbf{b}}$ lands on $\vec{\mathbf{e}}_1$ at its length $|\vec{\mathbf{b}}|$:
-
-# %%
-b_aligned: Vector = align(b).simplified()
-b_aligned
-
-# %% [markdown]
-# and $\vec{\mathbf{a}}$ rides along to $\vec{\mathbf{a}}'$:
+# $\vec{\mathbf{a}}$ lands on $\vec{\mathbf{e}}_1$ at its length $|\vec{\mathbf{a}}|$:
 
 # %%
 a_aligned: Vector = align(a).simplified()
 a_aligned
 
 # %% [markdown]
-# At the plot values, $\vec{\mathbf{b}}$ on $\vec{\mathbf{e}}_1$:
+# and $\vec{\mathbf{x}}$ rides along to $\vec{\mathbf{x}}'$:
 
 # %%
-at_values(b_aligned, values)
+x_aligned: Vector = align(x).simplified()
+x_aligned
 
 # %% [markdown]
-# and $\vec{\mathbf{a}}'$:
+# At the plot values, $\vec{\mathbf{a}}$ on $\vec{\mathbf{e}}_1$:
 
 # %%
 at_values(a_aligned, values)
 
 # %% [markdown]
+# and $\vec{\mathbf{x}}'$:
+
+# %%
+at_values(x_aligned, values)
+
+# %% [markdown]
 # Drawn at the plot values:
 
 # %%
+P_X_ALIGNED: Point = point(coordinates=list(at_values(x_aligned, values)))
 P_A_ALIGNED: Point = point(coordinates=list(at_values(a_aligned, values)))
-P_B_ALIGNED: Point = point(coordinates=list(at_values(b_aligned, values)))
 fig_aligned: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_aligned:
     coordinate_grid()
+    dashed_arrow(tail=ORIGIN3, head=P_X, text=r"$\vec{\mathbf{x}}$")
     dashed_arrow(tail=ORIGIN3, head=P_A, text=r"$\vec{\mathbf{a}}$")
-    dashed_arrow(tail=ORIGIN3, head=P_B, text=r"$\vec{\mathbf{b}}$")
-    arrow(head=P_A_ALIGNED, text=r"$\vec{\mathbf{a}}'$")
+    arrow(head=P_X_ALIGNED, text=r"$\vec{\mathbf{x}}'$")
     arrow(
-        head=P_B_ALIGNED,
-        text=r"$|\vec{\mathbf{b}}| * \vec{\mathbf{e}}_1$",
+        head=P_A_ALIGNED,
+        text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
         offset=Point(x=-4, y=-10),
         align=LabelPos.bl,
     )
 fig_aligned
 
 # %% [markdown]
-# ## Step 3: on the x-axis, keep the x-coordinate
+# ## Step 3: on the $\vec{\mathbf{e}}_1$ axis, keep the first coordinate
 #
-# Projecting onto $\vec{\mathbf{e}}_1$ keeps $\vec{\mathbf{a}}'$'s x-coordinate,
+# Projecting onto $\vec{\mathbf{e}}_1$ keeps $\vec{\mathbf{x}}'$'s first coordinate,
 # $x * \vec{\mathbf{e}}_1$; the rest, the $\vec{\mathbf{e}}_2$ and $\vec{\mathbf{e}}_3$
 # parts, is the rejection there:
 
 # %%
-x_part: Vector = (Scalar(a_aligned.coefficient(e_1)) * e_1).simplified()
+x_part: Vector = (Scalar(x_aligned.coefficient(e_1)) * e_1).simplified()
 x_part
 
 # %% [markdown]
@@ -216,7 +216,7 @@ x_part
 
 # %%
 across_part: Vector = (
-    Scalar(a_aligned.coefficient(e_2)) * e_2 + Scalar(a_aligned.coefficient(e_3)) * e_3
+    Scalar(x_aligned.coefficient(e_2)) * e_2 + Scalar(x_aligned.coefficient(e_3)) * e_3
 )
 across_part
 
@@ -236,21 +236,21 @@ at_values(across_part, values)
 # Drawn at the plot values:
 
 # %%
-P_X: Point = point(coordinates=list(at_values(x_part, values)))
+P_ALONG: Point = point(coordinates=list(at_values(x_part, values)))
 fig_keep_x: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_keep_x:
     coordinate_grid()
-    arrow(head=P_A_ALIGNED, text=r"$\vec{\mathbf{a}}'$")
+    arrow(head=P_X_ALIGNED, text=r"$\vec{\mathbf{x}}'$")
     arrow(
-        head=P_X,
+        head=P_ALONG,
         color=GREEN,
         width=2.4,
         text=r"$x * \vec{\mathbf{e}}_1$",
         offset=Point(x=-4, y=-10),
         align=LabelPos.bl,
     )
-    arrow(head=P_A_ALIGNED, tail=P_X, color=BLUE)
-    right_angle(corner=P_X, toward_a=-1 * P_X, toward_b=P_A_ALIGNED - P_X)
+    arrow(head=P_X_ALIGNED, tail=P_ALONG, color=BLUE)
+    right_angle(corner=P_ALONG, toward_a=-1 * P_ALONG, toward_b=P_X_ALIGNED - P_ALONG)
 fig_keep_x
 
 # %% [markdown]
@@ -266,8 +266,8 @@ def rotate_back(v: Vector) -> Vector:
 
 
 # %% [markdown]
-# The kept x-coordinate goes back to the projection of $\vec{\mathbf{a}}$ onto
-# $\vec{\mathbf{b}}$:
+# The kept first coordinate goes back to the projection of $\vec{\mathbf{x}}$ onto
+# $\vec{\mathbf{a}}$:
 
 # %%
 projection: Vector = rotate_back(x_part).simplified()
@@ -300,21 +300,21 @@ P_PROJECTION: Point = point(coordinates=list(at_values(projection, values)))
 fig_back: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_back:
     coordinate_grid()
-    arrow(head=P_A, text=r"$\vec{\mathbf{a}}$")
+    arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
     arrow(
         head=P_PROJECTION,
         color=GREEN,
         width=2.4,
-        text=r"$\operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
+        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
     )
-    arrow(head=P_B, text=r"$\vec{\mathbf{b}}$", align=LabelPos.b)
-    arrow(head=P_A, tail=P_PROJECTION, color=BLUE)
+    arrow(head=P_A, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+    arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
     right_angle(
-        corner=P_PROJECTION, toward_a=-1 * P_PROJECTION, toward_b=P_A - P_PROJECTION
+        corner=P_PROJECTION, toward_a=-1 * P_PROJECTION, toward_b=P_X - P_PROJECTION
     )
     note(
-        at=0.5 * (P_PROJECTION + P_A),
-        text=r"$\operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
+        at=0.5 * (P_PROJECTION + P_X),
+        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
         color=BLUE,
         offset=Point(x=6, y=0),
         align=LabelPos.r,
@@ -322,7 +322,7 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_back:
 fig_back
 
 # %% [markdown]
-# ## Checks, for every $\vec{\mathbf{a}}$ and every nonzero $\vec{\mathbf{b}}$
+# ## Checks, for every $\vec{\mathbf{x}}$ and every nonzero $\vec{\mathbf{a}}$
 #
 # ### The construction is the projection
 #
@@ -333,20 +333,20 @@ projection
 
 # %% [markdown]
 # The projection
-# $\operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) = (\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}) * \vec{\mathbf{b}}^{-1}$
+# $\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$
 # is:
 
 # %%
-a.projected_onto(b).simplified()
+x.projected_onto(a).simplified()
 
 # %% [markdown]
 # Their difference:
 
 # %%
-show_difference(projection, a.projected_onto(b))
+show_difference(projection, x.projected_onto(a))
 
 # %% [markdown]
-# ### The projection plus the rejection is $\vec{\mathbf{a}}$
+# ### The projection plus the rejection is $\vec{\mathbf{x}}$
 #
 # The sum:
 
@@ -354,13 +354,13 @@ show_difference(projection, a.projected_onto(b))
 (projection + rejection).simplified()
 
 # %% [markdown]
-# and $\vec{\mathbf{a}}$:
+# and $\vec{\mathbf{x}}$:
 
 # %%
-a
+x
 
 # %% [markdown]
 # Their difference:
 
 # %%
-show_difference(projection + rejection, a)
+show_difference(projection + rejection, x)

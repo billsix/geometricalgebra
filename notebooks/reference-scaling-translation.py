@@ -27,8 +27,8 @@
 # they are the $m * x + b$ of a line, for vectors. In every dimension:
 #
 # $$
-# S_m(\vec{\mathbf{v}}) = m * \vec{\mathbf{v}}, \qquad
-# T_{\vec{\mathbf{b}}}(\vec{\mathbf{v}}) = \vec{\mathbf{v}} + \vec{\mathbf{b}}
+# s(\vec{\mathbf{x}}; m) = m * \vec{\mathbf{x}}, \qquad
+# t(\vec{\mathbf{x}}; \vec{\mathbf{b}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}
 # $$
 #
 # In gacalc these are functions built by `uniform_scale(m=m)`,
@@ -61,12 +61,12 @@ from gacalc.transforms import inverse, scale_non_uniform, translate, uniform_sca
 # %% [markdown]
 # ## The plane
 #
-# The vector to move, $\vec{\mathbf{v}}$:
+# The vector to move, $\vec{\mathbf{x}}$:
 
 # %%
-v: g2.Vector = g2.G.symbolic_vector(prefix="v")
+x: g2.Vector = g2.G.symbolic_vector(prefix="x")
 b: g2.Vector = g2.G.symbolic_vector(prefix="b")
-v
+x
 
 # %% [markdown]
 # ### Uniform scale
@@ -76,7 +76,7 @@ v
 # %%
 m: sympy.Symbol = sympy.Symbol("m", real=True)
 scale: InvertibleFunction[g2.Vector] = uniform_scale(m=m)
-scale(v)
+scale(x)
 
 # %% [markdown]
 # ### Scale each axis
@@ -89,7 +89,7 @@ m_2: sympy.Symbol
 m_3: sympy.Symbol
 m_1, m_2, m_3 = sympy.symbols("m_1 m_2 m_3", real=True)
 scale_axes: InvertibleFunction[g2.Vector] = scale_non_uniform(m_1, m_2)
-scale_axes(v)
+scale_axes(x)
 
 # %% [markdown]
 # ### Translation
@@ -98,57 +98,57 @@ scale_axes(v)
 
 # %%
 shift: InvertibleFunction[g2.Vector] = translate(b=b)
-shift(v)
+shift(x)
 
 # %% [markdown]
 # ### Scale, then translate
 #
 # `@` composes two functions; the one on the right is applied first. Scaling and then
-# translating is $m * \vec{\mathbf{v}} + \vec{\mathbf{b}}$:
+# translating is $m * \vec{\mathbf{x}} + \vec{\mathbf{b}}$:
 
 # %%
 scale_then_shift: InvertibleFunction[g2.Vector] = shift @ scale
-scale_then_shift(v)
+scale_then_shift(x)
 
 # %% [markdown]
 # Its inverse undoes the translation first and then the scale,
-# $(\vec{\mathbf{v}} - \vec{\mathbf{b}}) / m$:
+# $(\vec{\mathbf{x}} - \vec{\mathbf{b}}) / m$:
 
 # %%
-inverse(scale_then_shift)(v)
+inverse(scale_then_shift)(x)
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.
 
 # %%
 values_plane: list[tuple[sympy.Symbol, Real]] = [
-    *values_for(v, [1, 0.5]),
+    *values_for(x, [1, 0.5]),
     (m, 2),
     *values_for(b, [-0.5, 1.5]),
 ]
 
 # %% [markdown]
-# Drawn at those values: $\vec{\mathbf{v}}$; in green, $\vec{\mathbf{v}}$ scaled by $m$,
+# Drawn at those values: $\vec{\mathbf{x}}$; in green, $\vec{\mathbf{x}}$ scaled by $m$,
 # along the same line; and in blue, $\vec{\mathbf{b}}$ added at the head of the scaled
-# vector, which ends at $m * \vec{\mathbf{v}} + \vec{\mathbf{b}}$.
+# vector, which ends at $m * \vec{\mathbf{x}} + \vec{\mathbf{b}}$.
 
 # %% tags=["remove-input"]
-P_V: Point = point(coordinates=list(at_values(v, values_plane)))
-P_SCALED: Point = point(coordinates=list(at_values(scale(v), values_plane)))
-P_MOVED: Point = point(coordinates=list(at_values(scale_then_shift(v), values_plane)))
+P_X: Point = point(coordinates=list(at_values(x, values_plane)))
+P_SCALED: Point = point(coordinates=list(at_values(scale(x), values_plane)))
+P_MOVED: Point = point(coordinates=list(at_values(scale_then_shift(x), values_plane)))
 fig_plane: PendingFigure
-with scene_around(points=[P_V, P_SCALED, P_MOVED]) as fig_plane:
+with scene_around(points=[P_X, P_SCALED, P_MOVED]) as fig_plane:
     arrow(
         head=P_SCALED,
         color=GREEN,
-        text=r"$m * \vec{\mathbf{v}}$",
+        text=r"$m * \vec{\mathbf{x}}$",
         offset=Point(x=8, y=-8),
         align=LabelPos.br,
     )
     arrow(
-        head=P_V,
+        head=P_X,
         color=BLACK,
-        text=r"$\vec{\mathbf{v}}$",
+        text=r"$\vec{\mathbf{x}}$",
         offset=Point(x=-4, y=8),
         align=LabelPos.tl,
     )
@@ -159,26 +159,26 @@ fig_plane
 # ## Space
 #
 # The same calls work in space, with a third coordinate. The vector to move,
-# $\vec{\mathbf{w}}$:
+# $\vec{\mathbf{x}}$:
 
 # %%
-w: g3.Vector = g3.G.symbolic_vector(prefix="w")
+x_space: g3.Vector = g3.G.symbolic_vector(prefix="x")
 c: g3.Vector = g3.G.symbolic_vector(prefix="c")
-w
+x_space
 
 # %% [markdown]
 # ### Uniform scale
 
 # %%
 scale_space: InvertibleFunction[g3.Vector] = uniform_scale(m=m)
-scale_space(w)
+scale_space(x_space)
 
 # %% [markdown]
 # ### Scale each axis
 
 # %%
 scale_axes_space: InvertibleFunction[g3.Vector] = scale_non_uniform(m_1, m_2, m_3)
-scale_axes_space(w)
+scale_axes_space(x_space)
 
 # %% [markdown]
 # ### Translation
@@ -187,7 +187,7 @@ scale_axes_space(w)
 
 # %%
 shift_space: InvertibleFunction[g3.Vector] = translate(b=c)
-shift_space(w)
+shift_space(x_space)
 
 # %% [markdown]
 # ## Taught in

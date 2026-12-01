@@ -132,7 +132,7 @@ with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_parts:
     arrow(head=P_SHADOW, color=GREEN, width=2.4)
     note(
         at=0.5 * P_SHADOW,
-        text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
+        text=r"$\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
         color=GREEN,
         offset=Point(x=4, y=-6),
         align=LabelPos.br,

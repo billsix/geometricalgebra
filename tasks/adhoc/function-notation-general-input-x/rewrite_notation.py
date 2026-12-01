@@ -37,7 +37,7 @@ def syntax(text: str) -> str:
             head, lambda m, n=name: rf"\operatorname{{{n}}}(\Box; {m[1] or m[2]})", text
         )
     text = re.sub(
-        rf"(?<![A-Za-z])P{SUB}", lambda m: rf"\operatorname{{proj}}(\Box; {m[1] or m[2]})", text
+        rf"(?<![A-Za-z])P_\{{({VEC})\}}", r"\\operatorname{proj}(\\Box; \1)", text
     )
     turn: str = rf"R_\{{({VEC})\}}\^\{{({VEC})\}}"
     text = re.sub(

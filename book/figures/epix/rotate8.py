@@ -16,9 +16,9 @@
 #
 # Finally the direction is scaled back to the length $r$ we set aside:
 # $r * (\cos(\theta) * \hat{\mathbf{u}} + \sin(\theta) * \hat{\mathbf{w}})$ — the
-# rotated point $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$ of the goal figure. One step
-# of the `proof-rotate.rst` sequence; the geometry (β, θ, r) is shared with the other
-# steps through `_rotation_scene.py`, so the last step lands exactly on the goal
+# rotated point $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$ of the goal figure. One
+# step of the `proof-rotate.rst` sequence; the geometry (β, θ, r) is shared with the
+# other steps through `_rotation_scene.py`, so the last step lands exactly on the goal
 # figure's $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$. Built with the `epix` Python
 # package (github.com/billsix/epix-mirror) in the style of its `notebooks/`.
 

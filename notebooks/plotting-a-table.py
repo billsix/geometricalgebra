@@ -25,12 +25,13 @@
 #
 # Companion to *Plotting a Table*. As a child you plotted a function by filling in a
 # table of inputs and outputs and marking the points. *One Dimension* drew each row of
-# that table on one line: the input $x * \vec{\mathbf{e}}_1$ and the output
-# $f(x) * \vec{\mathbf{e}}_1$. This notebook takes the next step. Multiplying the output
-# by $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ turns it a quarter turn, so it points
-# along $\vec{\mathbf{e}}_2$, and the input plus the turned output is the point
-# $(x, f(x))$ you used to mark on graph paper. The notebook computes the table, the
-# turn and the plot with symbols, then checks why the product turns a vector.
+# that table on one line: the input $\vec{\mathbf{x}}$ and the output
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}})$. This notebook takes the
+# next step. Multiplying the output by $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ turns
+# it a quarter turn, so it points along $\vec{\mathbf{e}}_2$, and the input plus the
+# turned output is the point $(x_1, y_1)$ you used to mark on graph paper. The notebook
+# computes the table, the turn and the plot with symbols, then checks why the product
+# turns a vector.
 #
 # Every formula is computed with symbols; numbers appear only to draw the figures.
 
@@ -62,48 +63,57 @@ from gacalc.transforms import translate, uniform_scale
 # %% [markdown]
 # ## The function and its table
 #
-# The function of *One Dimension*, $f = T_b \circ S_m$: scale by $m$, then translate by
-# $b$. This time the vectors live in the plane, because the output is about to be
-# turned. The input is $x * \vec{\mathbf{e}}_1$:
+# The function of *One Dimension*,
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}}$:
+# scale by $m$, then translate by $\vec{\mathbf{b}}$. This time the vectors live in the
+# plane, because the output is about to be turned. The input is
+# $\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1$:
 
 # %%
 m: sympy.Symbol
-b: sympy.Symbol
-x: sympy.Symbol
-m, b, x = sympy.symbols("m b x", real=True)
-x_input: Vector = Scalar(x) * e_1
-x_input
+b_1: sympy.Symbol
+x_1: sympy.Symbol
+m, b_1, x_1 = sympy.symbols("m b_1 x_1", real=True)
+x: Vector = Scalar(x_1) * e_1
+x
+
+# %% [markdown]
+# and the arrow to slide by, $\vec{\mathbf{b}} = b_1 * \vec{\mathbf{e}}_1$:
+
+# %%
+b: Vector = Scalar(b_1) * e_1
+b
 
 # %% [markdown]
 # The function:
 
 # %%
-f: InvertibleFunction[Vector] = translate(b=Scalar(b) * e_1) @ uniform_scale(m=m)
+f: InvertibleFunction[Vector] = translate(b=b) @ uniform_scale(m=m)
 f
 
 # %% [markdown]
-# and the output for the input $x * \vec{\mathbf{e}}_1$:
+# and the output, $\vec{\mathbf{y}}$:
 
 # %%
-f(x_input)
+f(x)
 
 # %% [markdown]
 # The values used to fill in the table and draw the figures. Change them and rerun.
 
 # %%
-values: list[tuple[sympy.Symbol, Real]] = [(m, 1), (b, 2)]
-at_values(f(x_input), values)
+values: list[tuple[sympy.Symbol, Real]] = [(m, 1), (b_1, 2)]
+at_values(f(x), values)
 
 
 # %% [markdown]
-# The table a child makes, read from $f$ itself: the inputs $x$ on the top row and the
-# outputs $f(x)$ below them.
+# The table a child makes, read from $f$ itself: the inputs $x_1$ on the top row and the
+# outputs $y_1$ below them.
 
 
 # %%
 def output_number(input_number: int) -> sympy.Expr:
-    """The number ``f(input_number * e_1)`` along ``e_1``, at the table's values."""
-    output: Vector = at_values(f(x_input), [*values, (x, input_number)])
+    """The output's coordinate along ``e_1``, at the table's values."""
+    output: Vector = at_values(f(x), [*values, (x_1, input_number)])
     return sympy.sympify(output.coefficient(e_1))
 
 
@@ -115,7 +125,7 @@ table
 # %% [markdown]
 # ## The same table as vectors, along one direction
 #
-# *One Dimension* drew each row on one line. Here is the row $x = 2$: the input
+# *One Dimension* drew each row on one line. Here is the row $x_1 = 2$: the input
 # $2 * \vec{\mathbf{e}}_1$ in black on the left, and the output on a number line
 # on the right, in purple. Both point the same way.
 
@@ -161,12 +171,12 @@ i
 # The output, multiplied by it:
 
 # %%
-turned: Vector = f(x_input) * i
+turned: Vector = f(x) * i
 turned
 
 # %% [markdown]
-# The same number, $m * x + b$, now sits on $\vec{\mathbf{e}}_2$. Why: the output
-# is $(m * x + b) * \vec{\mathbf{e}}_1$, and
+# The same number, $y_1 = m * x_1 + b_1$, now sits on $\vec{\mathbf{e}}_2$. Why: the
+# output is $y_1 * \vec{\mathbf{e}}_1$, and
 # $\vec{\mathbf{e}}_1 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$ has two equal unit
 # vectors side by side, which multiply to $1$, leaving $\vec{\mathbf{e}}_2$. The product
 # of the two factors, computed:
@@ -178,7 +188,7 @@ e_1 * i
 # The length did not change. The square of the output's length:
 
 # %%
-f(x_input).magnitude_squared()
+f(x).magnitude_squared()
 
 # %% [markdown]
 # and of the turned output:
@@ -187,7 +197,7 @@ f(x_input).magnitude_squared()
 turned.magnitude_squared()
 
 # %% [markdown]
-# They are equal. At the row $x = 2$, drawn: the output, dashed green along
+# They are equal. At the row $x_1 = 2$, drawn: the output, dashed green along
 # $\vec{\mathbf{e}}_1$, and the output after the product, purple along
 # $\vec{\mathbf{e}}_2$, a quarter turn counterclockwise.
 
@@ -207,20 +217,20 @@ fig_turn
 # %% [markdown]
 # ## Plot the table
 #
-# Put the turned output at the tip of its input, with vector addition. The point for
-# the input $x$:
+# Put the turned output at the tip of its input, with vector addition. The point
+# $p(\vec{\mathbf{x}}; m, \vec{\mathbf{b}})$:
 
 # %%
-plotted: Vector = x_input + f(x_input) * i
+plotted: Vector = x + f(x) * i
 plotted
 
 # %% [markdown]
-# It is the pair $(x, m * x + b)$ on graph paper: $x$ steps along
-# $\vec{\mathbf{e}}_1$, $m * x + b$ steps along $\vec{\mathbf{e}}_2$. The check, against
-# the point written out directly:
+# It is the pair $(x_1, m * x_1 + b_1)$ on graph paper: $x_1$ steps along
+# $\vec{\mathbf{e}}_1$, $m * x_1 + b_1$ steps along $\vec{\mathbf{e}}_2$. The check,
+# against the point written out directly:
 
 # %%
-graph_paper_point: Vector = x_input + Scalar(m * x + b) * e_2
+graph_paper_point: Vector = x + Scalar(m * x_1 + b_1) * e_2
 graph_paper_point
 
 # %% [markdown]
@@ -233,7 +243,7 @@ show_difference(plotted, graph_paper_point)
 # At the row $x = 2$:
 
 # %%
-at_values(plotted, [*values, (x, 2)])
+at_values(plotted, [*values, (x_1, 2)])
 
 # %% [markdown]
 # Drawn for that one row: the input in black along $\vec{\mathbf{e}}_1$, the turned
@@ -290,46 +300,46 @@ e_1 * (e_1 * e_2)
 e_2 * (e_1 * e_2)
 
 # %% [markdown]
-# So an arrow $\vec{\mathbf{v}} = v_1 * \vec{\mathbf{e}}_1 + v_2 * \vec{\mathbf{e}}_2$
-# goes to $-v_2 * \vec{\mathbf{e}}_1 + v_1 * \vec{\mathbf{e}}_2$. With symbols for
-# $v_1$ and $v_2$:
+# So an arrow $\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2$
+# goes to $-x_2 * \vec{\mathbf{e}}_1 + x_1 * \vec{\mathbf{e}}_2$. With symbols for
+# $x_1$ and $x_2$:
 
 # %%
-v: Vector = G.symbolic_vector(prefix="v")
-v
+x_general: Vector = G.symbolic_vector(prefix="x")
+x_general
 
 # %% [markdown]
 # and the arrow after the product:
 
 # %%
-turned_v: Vector = v * i
-turned_v
+turned_x: Vector = x_general * i
+turned_x
 
 # %% [markdown]
 # Same length (the square of the length of each):
 
 # %%
-v.magnitude_squared()
+x_general.magnitude_squared()
 
 # %%
-turned_v.magnitude_squared()
+turned_x.magnitude_squared()
 
 # %% [markdown]
 # and perpendicular: the dot product of the two arrows is $0$.
 
 # %%
-v.dot(turned_v).scalar_part()
+x_general.dot(turned_x).scalar_part()
 
 # %% [markdown]
 # The turn is counterclockwise: $\vec{\mathbf{e}}_1$ goes to $\vec{\mathbf{e}}_2$.
-# This is the quarter turn $r(\vec{\mathbf{v}}; \pi/2)$ of *The Geometric Product*,
+# This is the quarter turn $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$ of *The Geometric Product*,
 # one operation with one name.
 #
-# **Third,** doing it twice gives $-\vec{\mathbf{v}}$: two quarter turns are a half
+# **Third,** doing it twice gives $-\vec{\mathbf{x}}$: two quarter turns are a half
 # turn.
 
 # %%
-turned_v * i
+turned_x * i
 
 # %% [markdown]
 # That is why $(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * (\vec{\mathbf{e}}_1 *
@@ -352,7 +362,7 @@ i * e_1
 # axis, and the graph comes out upside down:
 
 # %%
-plotted_left: Vector = x_input + i * f(x_input)
+plotted_left: Vector = x + i * f(x)
 plotted_left
 
 # %% [markdown]
@@ -372,7 +382,8 @@ fig_mirror
 # %% [markdown]
 # ## A table that is not a line
 #
-# Nothing above used $m * x + b$. The same four steps for $f(x) = x * x$, the parabola
+# Nothing above used $m * \vec{\mathbf{x}} + \vec{\mathbf{b}}$. The same four steps for
+# $f(\vec{\mathbf{x}}) = x_1 * \vec{\mathbf{x}}$, the parabola
 # you plotted next as a child: the input, the output along $\vec{\mathbf{e}}_1$, the
 # turn, the plot.
 
@@ -384,18 +395,18 @@ def square(vector: Vector) -> Vector:
     return Scalar(number * number) * e_1
 
 
-square(x_input)
+square(x)
 
 # %% [markdown]
 # Turned by $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ and put at the tip of the input:
 
 # %%
-parabola_point: Vector = x_input + square(x_input) * i
+parabola_point: Vector = x + square(x) * i
 parabola_point
 
 # %% [markdown]
-# It is $x * \vec{\mathbf{e}}_1 + x * x * \vec{\mathbf{e}}_2$. The table for
-# $x = -3$ to $x = 3$, drawn:
+# It is $x_1 * \vec{\mathbf{e}}_1 + x_1 * x_1 * \vec{\mathbf{e}}_2$. The table for
+# $x_1 = -3$ to $x_1 = 3$, drawn:
 
 # %%
 parabola_inputs: list[int] = list(range(-3, 4))

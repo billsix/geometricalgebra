@@ -32,9 +32,9 @@
 # Companion to *Step 4: The Geometric Product, from Projection*. Every step is computed
 # with symbolic coordinates, so each result is a formula for every $\vec{\mathbf{a}}$
 # and $\vec{\mathbf{b}}$: $\vec{\mathbf{b}}$ measured against $\vec{\mathbf{a}}$ (Step
-# 2) gives $x$ and $y$, and the product is
-# $|\vec{\mathbf{a}}| * (x + y * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$. Then the
-# quarter turn as a product, and the dot and wedge as $\vec{\mathbf{a}}$ times the
+# 2) gives $b'_1$ and $b'_2$, and the product is
+# $|\vec{\mathbf{a}}| * (b'_1 + b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$. Then
+# the quarter turn as a product, and the dot and wedge as $\vec{\mathbf{a}}$ times the
 # projection and the rejection. Numbers appear only to draw the figures; change them and
 # rerun. Each check shows both sides, then their difference.
 
@@ -92,10 +92,11 @@ values: list[tuple[sympy.Symbol, Real]] = [
 # %% [markdown]
 # ## The product from projection
 #
-# Step 2 puts $\vec{\mathbf{b}}$ in $\vec{\mathbf{a}}$'s standard position: Step 1's
-# rotation by minus the angle of $\vec{\mathbf{a}}$ carries $\vec{\mathbf{b}}$ to
-# $(x, y)$. $x$ is the signed length of $\vec{\mathbf{b}}$'s shadow on
-# $\vec{\mathbf{a}}$ and $y$ its height above $\vec{\mathbf{a}}$.
+# Let Step 2's input be $\vec{\mathbf{b}}$. It puts $\vec{\mathbf{b}}$ in
+# $\vec{\mathbf{a}}$'s standard position: Step 1's rotation by minus the angle of
+# $\vec{\mathbf{a}}$ carries $\vec{\mathbf{b}}$ to $(b'_1, b'_2)$. $b'_1$ is the signed
+# length of $\vec{\mathbf{b}}$'s shadow on $\vec{\mathbf{a}}$ and $b'_2$ its height
+# above $\vec{\mathbf{a}}$.
 
 # %%
 measured: Vector = b.rotate(-sympy.atan2(a_2, a_1)).simplified()
@@ -103,7 +104,7 @@ measured
 
 # %% [markdown]
 # The product keeps both, times $|\vec{\mathbf{a}}|$:
-# $|\vec{\mathbf{a}}| * (x + y * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$. The
+# $|\vec{\mathbf{a}}| * (b'_1 + b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$. The
 # plain-number part is the dot product and the $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$
 # part, the signed area of the parallelogram, is the wedge.
 
@@ -140,7 +141,7 @@ with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_product:
     arrow(head=P_FOOT, color=GREEN, width=2.4)
     note(
         at=0.5 * P_FOOT,
-        text=r"$x$",
+        text=r"$b'_1$",
         color=GREEN,
         offset=Point(x=4, y=-6),
         align=LabelPos.br,
@@ -148,7 +149,7 @@ with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_product:
     arrow(head=P_B, tail=P_FOOT, color=BLUE)
     note(
         at=0.5 * (P_FOOT + P_B),
-        text=r"$y$",
+        text=r"$b'_2$",
         color=BLUE,
         offset=Point(x=6, y=0),
         align=LabelPos.r,
@@ -181,7 +182,7 @@ show_mult(a, b)
 #
 # Multiplying by $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ on the right turns a vector a
 # quarter turn: $\vec{\mathbf{b}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$ is Step
-# 1's $r(\vec{\mathbf{b}}; \pi/2)$.
+# 1's $\vec{\mathbf{r}}(\vec{\mathbf{b}}; \pi/2)$.
 
 # %%
 quarter_turn: MultiVectorBase = b * (e_1 * e_2)
@@ -293,7 +294,7 @@ show_difference(b * b, Scalar(b.magnitude_squared()))
 quarter_turn
 
 # %% [markdown]
-# Step 1's $r(\vec{\mathbf{b}}; \pi/2)$:
+# Step 1's $\vec{\mathbf{r}}(\vec{\mathbf{b}}; \pi/2)$:
 
 # %%
 b.rotate_90_degrees()
@@ -305,9 +306,9 @@ b.rotate_90_degrees()
 show_difference(quarter_turn, b.rotate_90_degrees())
 
 # %% [markdown]
-# ### $\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ is the dot product
+# ### $\vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$ is the dot product
 #
-# $\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ was:
+# $\vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$ was:
 
 # %%
 along
@@ -325,9 +326,9 @@ a.dot(b).simplified()
 show_difference(along, a.dot(b))
 
 # %% [markdown]
-# ### $\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ is the wedge
+# ### $\vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$ is the wedge
 #
-# $\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ was:
+# $\vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$ was:
 
 # %%
 across
@@ -347,7 +348,7 @@ show_difference(across, a.wedge(b))
 # %% [markdown]
 # ### Measured the other way, the dot keeps its value and the wedge changes sign
 #
-# $\vec{\mathbf{b}} * \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$:
+# $\vec{\mathbf{b}} * \operatorname{proj}(\vec{\mathbf{a}}; \vec{\mathbf{b}})$:
 
 # %%
 (b * a.projected_onto(b)).simplified()
@@ -359,7 +360,7 @@ show_difference(across, a.wedge(b))
 show_difference(b * a.projected_onto(b), a.dot(b))
 
 # %% [markdown]
-# $\vec{\mathbf{b}} * \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$:
+# $\vec{\mathbf{b}} * \operatorname{rej}(\vec{\mathbf{a}}; \vec{\mathbf{b}})$:
 
 # %%
 (b * a.rejected_away_from(b)).simplified()

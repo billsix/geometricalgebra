@@ -29,15 +29,16 @@
 # $\theta$:
 #
 # $$
-# \vec{\mathbf{v}} \mapsto R * \vec{\mathbf{v}} * \tilde{R}, \qquad
+# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = R * \vec{\mathbf{x}} * \tilde{R}, \qquad
 # R = \cos(\theta / 2) - \sin(\theta / 2) * i
 # $$
 #
 # and from the direction of $\vec{\mathbf{a}}$ to the direction of $\vec{\mathbf{b}}$:
 #
 # $$
-# \vec{\mathbf{v}} \mapsto R * \vec{\mathbf{v}} * R^{-1}, \qquad
-# R = \vec{\mathbf{b}} * \vec{\mathbf{a}} + |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|
+# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}}) = R *
+# \vec{\mathbf{x}} * R^{-1}, \qquad R = \vec{\mathbf{b}} * \vec{\mathbf{a}} +
+# |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|
 # $$
 #
 # In gacalc these are `plane_rotation(a, b)(θ)` and
@@ -79,37 +80,37 @@ from gacalc.transforms import plane_rotation, versor_rotation
 # ### The quarter turn
 #
 # $$
-# \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)
-#   = \vec{\mathbf{v}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)
+#   = \vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
 # $$
 #
-# The vector to turn, $\vec{\mathbf{v}}$:
+# The vector to turn, $\vec{\mathbf{x}}$:
 
 # %%
-v: g2.Vector = g2.G.symbolic_vector(prefix="v")
-v
+x: g2.Vector = g2.G.symbolic_vector(prefix="x")
+x
 
 # %% [markdown]
 # Turned a quarter turn counterclockwise, in coordinates:
 
 # %%
-v.rotate_90_degrees()
+x.rotate_90_degrees()
 
 # %% [markdown]
-# That is $\vec{\mathbf{v}}$ times the unit of area, which gacalc names `e_12`. (proof:
+# That is $\vec{\mathbf{x}}$ times the unit of area, which gacalc names `e_12`. (proof:
 # to be written)
 
 # %%
-v * g2.e_12
+x * g2.e_12
 
 # %% [markdown]
 # ### By an angle
 #
 # $$
-# \vec{\mathbf{r}}(\vec{\mathbf{v}}; \theta)
-#   = \cos(\theta) * \vec{\mathbf{v}}
-#   + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)
-#   = \vec{\mathbf{v}} * (\cos(\theta)
+# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)
+#   = \cos(\theta) * \vec{\mathbf{x}}
+#   + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)
+#   = \vec{\mathbf{x}} * (\cos(\theta)
 #   + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
 # $$
 #
@@ -117,17 +118,17 @@ v * g2.e_12
 
 # %%
 theta: sympy.Symbol = sympy.Symbol("theta", real=True)
-rotated: g2.Vector = v.rotate(theta)
+rotated: g2.Vector = x.rotate(theta)
 rotated
 
 # %% [markdown]
 # That is
-# $\vec{\mathbf{v}} * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$.
+# $\vec{\mathbf{x}} * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$.
 # Proof: `vec_mul_fullAngleRotor` in `proofs/GacalcProofs/Rotation2D.lean`.
 
 # %%
 turn: g2.Versor = g2.Scalar(sympy.cos(theta)) + g2.Scalar(sympy.sin(theta)) * g2.e_12
-(v * turn).simplified()
+(x * turn).simplified()
 
 # %% [markdown]
 # ### From the direction of one vector to the direction of another
@@ -138,9 +139,9 @@ turn: g2.Versor = g2.Scalar(sympy.cos(theta)) + g2.Scalar(sympy.sin(theta)) * g2
 # \vec{\mathbf{b}}$.
 #
 # $$
-# R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{v}})
-#   = \frac{(a_1 * b_1 + a_2 * b_2) * \vec{\mathbf{v}}
-#   + (a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)}
+# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}})
+#   = \frac{(a_1 * b_1 + a_2 * b_2) * \vec{\mathbf{x}}
+#   + (a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)}
 #   {|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|}
 # $$
 #
@@ -149,7 +150,7 @@ turn: g2.Versor = g2.Scalar(sympy.cos(theta)) + g2.Scalar(sympy.sin(theta)) * g2
 # %%
 a: g2.Vector = g2.G.symbolic_vector(prefix="a")
 b: g2.Vector = g2.G.symbolic_vector(prefix="b")
-carried: g2.Vector = rotation_from_to(from_vector=a, to_vector=b)(v).simplified()
+carried: g2.Vector = rotation_from_to(from_vector=a, to_vector=b)(x).simplified()
 carried
 
 # %% [markdown]
@@ -161,35 +162,35 @@ R: MultiVectorBase = g2.Vector.versor_from_vectors(from_vector=a, to_vector=b)
 R
 
 # %% [markdown]
-# The difference between $R * \vec{\mathbf{v}} * R^{-1}$ and the coordinates above:
+# The difference between $R * \vec{\mathbf{x}} * R^{-1}$ and the coordinates above:
 
 # %%
-(R * v * R.inverse() - carried).simplified()
+(R * x * R.inverse() - carried).simplified()
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.
 
 # %%
 values_plane: list[tuple[sympy.Symbol, Real]] = [
-    *values_for(v, [2, 0.5]),
+    *values_for(x, [2, 0.5]),
     (theta, sympy.pi / 3),
 ]
 
 # %% [markdown]
-# Drawn at those values: $\vec{\mathbf{v}}$ and, in blue, $\vec{\mathbf{v}}$ turned by
+# Drawn at those values: $\vec{\mathbf{x}}$ and, in blue, $\vec{\mathbf{x}}$ turned by
 # $\theta$. The two have the same length.
 
 # %% tags=["remove-input"]
-P_V: Point = point(coordinates=list(at_values(v, values_plane)))
+P_X: Point = point(coordinates=list(at_values(x, values_plane)))
 P_ROTATED: Point = point(coordinates=list(at_values(rotated, values_plane)))
 fig_plane: PendingFigure
-with scene_around(points=[P_V, P_ROTATED], unit_circle=True) as fig_plane:
-    angle_mark(first=P_V, second=P_ROTATED, text=r"$\theta$", turn=True)
-    arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
+with scene_around(points=[P_X, P_ROTATED], unit_circle=True) as fig_plane:
+    angle_mark(first=P_X, second=P_ROTATED, text=r"$\theta$", turn=True)
+    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
     arrow(
         head=P_ROTATED,
         color=BLUE,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{v}}; \theta)$",
+        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
     )
 fig_plane
 
@@ -200,11 +201,11 @@ fig_plane
 #
 # A rotation in the plane of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$ turns the
 # first two coordinates as the plane's rotation does and leaves the third alone. The
-# vector to turn, $\vec{\mathbf{w}}$:
+# vector to turn, $\vec{\mathbf{x}}$:
 
 # %%
-w: g3.Vector = g3.G.symbolic_vector(prefix="w")
-w
+x_space: g3.Vector = g3.G.symbolic_vector(prefix="x")
+x_space
 
 
 # %% [markdown]
@@ -217,7 +218,7 @@ def turn_by_theta(u: g2.Vector) -> g2.Vector:
     return u.rotate(theta)
 
 
-turned: MultiVectorBase = in_plane(turn_by_theta, g3.e_1, g3.e_2, w)
+turned: MultiVectorBase = in_plane(turn_by_theta, g3.e_1, g3.e_2, x_space)
 turned
 
 # %% [markdown]
@@ -231,10 +232,10 @@ rotor: g3.Versor = (
 rotor
 
 # %% [markdown]
-# The difference between $R * \vec{\mathbf{w}} * \tilde{R}$ and the coordinates above:
+# The difference between $R * \vec{\mathbf{x}} * \tilde{R}$ and the coordinates above:
 
 # %%
-(rotor * w * rotor.reverse() - turned).simplified()
+(rotor * x_space * rotor.reverse() - turned).simplified()
 
 # %% [markdown]
 # `plane_rotation(g3.e_1, g3.e_2)(theta)` is that rotation as a function, for any two
@@ -242,7 +243,7 @@ rotor
 # above:
 
 # %%
-(plane_rotation(g3.e_1, g3.e_2)(theta)(w) - turned).simplified()
+(plane_rotation(g3.e_1, g3.e_2)(theta)(x_space) - turned).simplified()
 
 # %% [markdown]
 # ### From the direction of one vector to the direction of another
@@ -270,7 +271,7 @@ g3.Vector.versor_from_vectors(from_vector=p, to_vector=q)
 
 # %%
 values_space: list[tuple[sympy.Symbol, Real]] = [
-    *values_for(w, [1.5, 0, 1.5]),
+    *values_for(x_space, [1.5, 0, 1.5]),
     (theta, sympy.pi / 2),
 ]
 LOWER_LEFT: Point = Point(x=-3.2, y=-2.2)
@@ -278,31 +279,35 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 
 # %% [markdown]
 # Drawn at those values: the plane of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$,
-# $\vec{\mathbf{w}}$, and in blue $\vec{\mathbf{w}}$ turned by $\theta$ in that plane.
+# $\vec{\mathbf{x}}$, and in blue $\vec{\mathbf{x}}$ turned by $\theta$ in that plane.
 # The dashed lines drop each one to the plane: the foot turns, the height stays.
 
 # %% tags=["remove-input"]
-P_W: Point = point(coordinates=list(at_values(w, values_space)))
+P_X_SPACE: Point = point(coordinates=list(at_values(x_space, values_space)))
 P_TURNED: Point = point(coordinates=list(at_values(turned, values_space)))
-P_W_FOOT: Point = Point(x=P_W.x1(), y=P_W.x2(), z=0)
+P_X_SPACE_FOOT: Point = Point(x=P_X_SPACE.x1(), y=P_X_SPACE.x2(), z=0)
 P_TURNED_FOOT: Point = Point(x=P_TURNED.x1(), y=P_TURNED.x2(), z=0)
 fig_space: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
     plane_grid(a=Point(x=1, y=0, z=0), b=Point(x=0, y=1, z=0))
     hidden_axes()
-    dashed_arrow(tail=P_W, head=P_W_FOOT)
+    dashed_arrow(tail=P_X_SPACE, head=P_X_SPACE_FOOT)
     dashed_arrow(tail=P_TURNED, head=P_TURNED_FOOT, color=BLUE)
-    right_angle(corner=P_W_FOOT, toward_a=-1 * P_W_FOOT, toward_b=P_W - P_W_FOOT)
+    right_angle(
+        corner=P_X_SPACE_FOOT,
+        toward_a=-1 * P_X_SPACE_FOOT,
+        toward_b=P_X_SPACE - P_X_SPACE_FOOT,
+    )
     right_angle(
         corner=P_TURNED_FOOT,
         toward_a=-1 * P_TURNED_FOOT,
         toward_b=P_TURNED - P_TURNED_FOOT,
     )
-    arrow(head=P_W, text=r"$\vec{\mathbf{w}}$")
+    arrow(head=P_X_SPACE, text=r"$\vec{\mathbf{x}}$")
     arrow(
         head=P_TURNED,
         color=BLUE,
-        text=r"$\vec{\mathbf{w}}$ turned",
+        text=r"$\vec{\mathbf{x}}$ turned",
         offset=Point(x=-6, y=4),
         align=LabelPos.l,
     )

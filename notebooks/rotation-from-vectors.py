@@ -57,7 +57,7 @@ from gacalc.transforms import projection_rotation, versor_rotation
 # %% [markdown]
 # ## Two unit vectors
 #
-# $\hat{\mathbf{a}}$ at angle $\alpha$ from the x-axis:
+# $\hat{\mathbf{a}}$ at angle $\alpha$ from the $\vec{\mathbf{e}}_1$ axis:
 
 # %%
 alpha: sympy.Symbol
@@ -148,11 +148,11 @@ fig_unit
 # ## Vectors of any length
 #
 # Three routes build a rotation from two vectors alone, with no angle argument:
-# `versor_rotation` (the versor sandwich $R * \vec{\mathbf{v}} * R^{-1}$),
+# `versor_rotation` (the versor sandwich $R * \vec{\mathbf{x}} * R^{-1}$),
 # `projection_rotation` (projection, rejection and the geometric product), and
 # `rotation_from_to` (the three turns of *Proof: Rotate from a to b*). They give the
 # same rotation whatever the lengths of the inputs. Take $\vec{\mathbf{a}}$,
-# $\vec{\mathbf{b}}$ and $\vec{\mathbf{v}}$, every coordinate a symbol:
+# $\vec{\mathbf{b}}$ and $\vec{\mathbf{x}}$, every coordinate a symbol:
 
 # %%
 a: Vector = G.symbolic_vector(prefix="a")
@@ -166,11 +166,11 @@ b: Vector = G.symbolic_vector(prefix="b")
 b
 
 # %% [markdown]
-# and $\vec{\mathbf{v}}$:
+# and $\vec{\mathbf{x}}$:
 
 # %%
-v: Vector = G.symbolic_vector(prefix="v")
-v
+x: Vector = G.symbolic_vector(prefix="x")
+x
 
 # %% [markdown]
 # The values used to draw the second figure. Change them and rerun.
@@ -179,14 +179,14 @@ v
 values: list[tuple[sympy.Symbol, Real]] = [
     *values_for(a, [2, 0]),
     *values_for(b, [1, 1]),
-    *values_for(v, [1, 0]),
+    *values_for(x, [1, 0]),
 ]
 
 # %% [markdown]
-# The versor route on $\vec{\mathbf{v}}$:
+# The versor route on $\vec{\mathbf{x}}$:
 
 # %%
-rotated_versor: Vector = versor_rotation(from_vector=a, to_vector=b)(v).simplified()
+rotated_versor: Vector = versor_rotation(from_vector=a, to_vector=b)(x).simplified()
 rotated_versor
 
 # %% [markdown]
@@ -194,7 +194,7 @@ rotated_versor
 
 # %%
 rotated_projection: MultiVectorBase = projection_rotation(from_vector=a, to_vector=b)(
-    v
+    x
 ).simplified()
 rotated_projection
 
@@ -202,7 +202,7 @@ rotated_projection
 # and the three turns:
 
 # %%
-rotated_three_turns: Vector = rotation_from_to(a, b)(v).simplified()
+rotated_three_turns: Vector = rotation_from_to(a, b)(x).simplified()
 rotated_three_turns
 
 # %% [markdown]
@@ -218,7 +218,7 @@ rotated_three_turns
 (rotated_versor - rotated_three_turns).simplified()
 
 # %% [markdown]
-# At the plot values, the rotated $\vec{\mathbf{v}}$:
+# At the plot values, the rotated $\vec{\mathbf{x}}$:
 
 # %%
 at_values(rotated_versor, values)
@@ -229,26 +229,26 @@ at_values(rotated_versor, values)
 # %%
 P_A: Point = point(coordinates=list(at_values(a, values)))
 P_B: Point = point(coordinates=list(at_values(b, values)))
-P_V: Point = point(coordinates=list(at_values(v, values)))
-P_V_ROTATED: Point = point(coordinates=list(at_values(rotated_versor, values)))
+P_X: Point = point(coordinates=list(at_values(x, values)))
+P_X_ROTATED: Point = point(coordinates=list(at_values(rotated_versor, values)))
 fig_any_length: PendingFigure
 with scene_around(
-    points=[P_A, P_B, P_V, P_V_ROTATED], unit_circle=True
+    points=[P_A, P_B, P_X, P_X_ROTATED], unit_circle=True
 ) as fig_any_length:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
     arrow(
-        head=P_V,
+        head=P_X,
         color=BLACK,
-        text=r"$\vec{\mathbf{v}}$",
+        text=r"$\vec{\mathbf{x}}$",
         # above the tip: the e_1 label is below it
         offset=Point(x=4, y=8),
         align=LabelPos.t,
     )
     arrow(
-        head=P_V_ROTATED,
+        head=P_X_ROTATED,
         color=PURPLE,
-        text=r"$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{v}})$",
+        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}})$",
         offset=Point(x=-6, y=4),
         align=LabelPos.l,
     )

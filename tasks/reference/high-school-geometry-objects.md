@@ -109,11 +109,11 @@ objects that need the dot and the wedge.
 | Object (lesson, exercises p.) | Textbook definition, paraphrased | Vector construction | gacalc |
 | --- | --- | --- | --- |
 | sine, cosine, tangent of an acute angle (8-3, p. 510) | ratios of the sides of a right triangle | `cos(θ) = u · v / (\|u\| * \|v\|)`; `sin(θ) * \|u\| * \|v\|` is the `e₁₂` part of `u ∧ v` | |
-| translation (9-1, p. 550) | every point moved the same distance in the same direction | `v ↦ v + b` | `translate(b=b)` |
-| reflection (9-2, p. 557) | each point mapped to its mirror image across a line | `v ↦ 2 * proj_n(v) − v` | `Vector.reflect(across=n)` |
-| rotation (9-3, p. 564) | each point turned through an angle about a center | `r(v; θ) = cos(θ) * v + sin(θ) * r(v; π/2)` | `v.rotate(θ)` |
+| translation (9-1, p. 550) | every point moved the same distance in the same direction | `t(x; b) = x + b` | `translate(b=b)` |
+| reflection (9-2, p. 557) | each point mapped to its mirror image across a line | `ref(x; n) = 2 * proj(x; n) − x` | `Vector.reflect(across=n)` |
+| rotation (9-3, p. 564) | each point turned through an angle about a center | `r(x; θ) = cos(θ) * x + sin(θ) * r(x; π/2)` | `x.rotate(θ)` |
 | composition of isometries, congruence transformation (9-4, 9-5) | one transformation after another; a composition that preserves size and shape | composition of functions | `@`, `compose([...])` |
-| dilation (9-6, p. 590) | each point scaled by a factor from a center | `v ↦ c + k * (v − c)` | `uniform_scale(m=k)` conjugated by `translate` |
+| dilation (9-6, p. 590) | each point scaled by a factor from a center | `f(x; c, k) = c + k * (x − c)` | `uniform_scale(m=k)` conjugated by `translate` |
 | area of a parallelogram, triangle (10-1, p. 619) | base times height; half that | `\|u ∧ v\|`, `\|u ∧ v\| / 2`; from the corners, the surveyor's formula | `measure.area(u, v)` |
 | regular polygon (10-3, p. 632) | equal sides and equal angles | vertices `c + r(p − c; 2 * π * k / n)` | `v.rotate(2 * sympy.pi * k / n)` |
 | circle, center, radius, arc, central angle (10-6, p. 654) | the set of points in a plane at one distance from a center | `{c + r(r_0; θ)}`: a radius vector `r_0` rotated by every `θ` | `c + r_0.rotate(θ)` |

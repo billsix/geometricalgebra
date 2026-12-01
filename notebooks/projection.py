@@ -23,14 +23,15 @@
 # %% [markdown]
 # # Projection and rejection, and what they do to the product — calculations
 #
-# Companion to *Projection*. The projection of $\vec{\mathbf{b}}$ onto
-# $\vec{\mathbf{a}}$ is the part of $\vec{\mathbf{b}}$ along $\vec{\mathbf{a}}$; the
-# rejection is the part across. (*Proof: Projection by Rotating to Standard Position*
-# derives how to compute them.) This notebook draws the two parts, checks that they add
-# back to $\vec{\mathbf{b}}$, and then multiplies each part by $\vec{\mathbf{a}}$: the
-# part along gives a plain number and the part across gives a piece of plane. Those two
-# products split $\vec{\mathbf{a}} * \vec{\mathbf{b}}$ in two, and the next chapter,
-# *The Product from Projection*, gives the two halves their names.
+# Companion to *Projection*. Let its input be $\vec{\mathbf{x}} = \vec{\mathbf{b}}$. The
+# projection of $\vec{\mathbf{b}}$ onto $\vec{\mathbf{a}}$ is the part of
+# $\vec{\mathbf{b}}$ along $\vec{\mathbf{a}}$; the rejection is the part across.
+# (*Proof: Projection by Rotating to Standard Position* derives how to compute them.)
+# This notebook draws the two parts, checks that they add back to $\vec{\mathbf{b}}$,
+# and then multiplies each part by $\vec{\mathbf{a}}$: the part along gives a plain
+# number and the part across gives a piece of plane. Those two products split
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}}$ in two, and the next chapter, *The Product from
+# Projection*, gives the two halves their names.
 #
 # Every step is computed with symbolic coordinates; numbers appear only to draw the
 # figures and in the first product tables. The Lean theorems are `mul_proj_eq_dot` and
@@ -77,7 +78,7 @@ b
 
 # %% [markdown]
 # The projection of $\vec{\mathbf{b}}$ onto $\vec{\mathbf{a}}$,
-# $\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$, is a multiple of
+# $\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$, is a multiple of
 # $\vec{\mathbf{a}}$:
 
 # %%
@@ -85,7 +86,7 @@ projection: Vector = b.projected_onto(a).simplified()
 projection
 
 # %% [markdown]
-# and the rejection, $\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$, is what
+# and the rejection, $\operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$, is what
 # is left:
 
 # %%
@@ -124,7 +125,7 @@ with scene_around(points=[P_A, P_B]) as fig_parts:
     # under the tip of the projection, clear of the e_1 label
     note(
         at=P_PROJECTION,
-        text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
+        text=r"$\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
         color=GREEN,
         offset=Point(x=4, y=-12),
         align=LabelPos.br,
@@ -132,7 +133,7 @@ with scene_around(points=[P_A, P_B]) as fig_parts:
     arrow(head=P_B, tail=P_PROJECTION, color=BLUE)
     note(
         at=0.5 * (P_PROJECTION + P_B),
-        text=r"$\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
+        text=r"$\operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
         color=BLUE,
         offset=Point(x=6, y=0),
         align=LabelPos.r,
@@ -147,8 +148,8 @@ fig_parts
 #
 # $$
 # \vec{\mathbf{a}} * \vec{\mathbf{b}}
-#   = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
-#   + \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
+#   = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
+#   + \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}).
 # $$
 #
 # What does each piece look like? Predict before running: the projection points the same

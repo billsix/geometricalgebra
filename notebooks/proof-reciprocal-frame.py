@@ -337,7 +337,7 @@ fig_rebuilt
 # $x_1 = (\vec{\mathbf{m}} \cdot \vec{\mathbf{y}}) / (\vec{\mathbf{m}} \cdot \vec{\mathbf{a}}_1)$:
 # the height of $\vec{\mathbf{y}}$ above $\vec{\mathbf{a}}_2$'s line over the height of
 # $\vec{\mathbf{a}}_1$. In the plane the quarter turn of $\vec{\mathbf{a}}_2$,
-# $r(\vec{\mathbf{a}}_2; \pi/2)$, is such an $\vec{\mathbf{m}}$:
+# $\vec{\mathbf{r}}(\vec{\mathbf{a}}_2; \pi/2)$, is such an $\vec{\mathbf{m}}$:
 
 # %%
 m: MultiVectorBase = a_2.rotate_90_degrees()
@@ -415,7 +415,8 @@ show_difference(w_2_over_length, reciprocal[1])
 # %% [markdown]
 # ## Theorems 7 and 8: both inverses undo the frame's map, and they agree
 #
-# `Frame.to_invertible_function` sends $\vec{\mathbf{e}}_i \mapsto \vec{\mathbf{a}}_i$.
+# `Frame.to_invertible_function` is
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{a}}_1, \dots, \vec{\mathbf{a}}_n) = \sum_k x_k * \vec{\mathbf{a}}_k$.
 # Its inverse reads the coordinates either with the reciprocal frame or by peeling the
 # frame from its last vector. Each round trip is the identity, and the two inverses
 # agree on a general vector. The coordinates $\vec{\mathbf{x}}$:

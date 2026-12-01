@@ -27,8 +27,8 @@
 # part that sticks out of it around. In every dimension:
 #
 # $$
-# \operatorname{ref}_{B}(A)
-#   = \operatorname{proj}_{B}(A) - \operatorname{rej}_{B}(A)
+# \operatorname{ref}(A; B)
+#   = \operatorname{proj}(A; B) - \operatorname{rej}(A; B)
 # $$
 #
 # In gacalc it is `A.reflected_across(B)`.
@@ -65,43 +65,43 @@ from gacalc.nbdisplay import at_values, values_for
 # ### A vector in the line of a vector
 #
 # $$
-# \operatorname{ref}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})
-#   = \vec{\mathbf{b}} * \vec{\mathbf{a}} * \vec{\mathbf{b}}^{-1}
+# \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+#   = \vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}
 # $$
 #
-# The vector to reflect, $\vec{\mathbf{a}}$:
+# The vector to reflect, $\vec{\mathbf{x}}$:
 
 # %%
+x_1: sympy.Symbol
+x_2: sympy.Symbol
 a_1: sympy.Symbol
 a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
+x_1, x_2, a_1, a_2 = sympy.symbols("x_1 x_2 a_1 a_2", real=True)
+x: g2.Vector = g2.Scalar(x_1) * g2.e_1 + g2.Scalar(x_2) * g2.e_2
 a: g2.Vector = g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2
-b: g2.Vector = g2.Scalar(b_1) * g2.e_1 + g2.Scalar(b_2) * g2.e_2
-a
+x
 
 # %% [markdown]
-# and the vector whose line is the mirror, $\vec{\mathbf{b}}$:
+# and the vector whose line is the mirror, $\vec{\mathbf{a}}$:
 
 # %%
-b
+a
 
 # %% [markdown]
 # The reflection, in coordinates:
 
 # %%
-reflection: g2.Vector = a.reflected_across(b).simplified()
+reflection: g2.Vector = x.reflected_across(a).simplified()
 reflection
 
 # %% [markdown]
-# It is twice the projection of $\vec{\mathbf{a}}$ onto $\vec{\mathbf{b}}$, minus
-# $\vec{\mathbf{a}}$:
-# $\frac{2 * (a_1 * b_1 + a_2 * b_2)}{b_1^2 + b_2^2} * \vec{\mathbf{b}} - \vec{\mathbf{a}}$.
+# It is twice the projection of $\vec{\mathbf{x}}$ onto $\vec{\mathbf{a}}$, minus
+# $\vec{\mathbf{x}}$:
+# $\frac{2 * (x_1 * a_1 + x_2 * a_2)}{a_1^2 + a_2^2} * \vec{\mathbf{a}} - \vec{\mathbf{x}}$.
 # Proof: `reflectVec_eq` in `proofs/GacalcProofs/Reflect.lean`.
 
 # %% [markdown]
-# It is also the product $\vec{\mathbf{b}} * \vec{\mathbf{a}} * \vec{\mathbf{b}}^{-1}$.
+# It is also the product $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$.
 # Proof: `reflectVec_eq_sandwich` in `proofs/GacalcProofs/Reflect.lean`.
 
 # %% [markdown]
@@ -109,36 +109,36 @@ reflection
 
 # %%
 values_plane: list[tuple[sympy.Symbol, Real]] = [
-    (a_1, 0.5),
-    (a_2, 1.75),
-    (b_1, 2),
-    (b_2, 1),
+    (x_1, 0.5),
+    (x_2, 1.75),
+    (a_1, 2),
+    (a_2, 1),
 ]
 
 # %% [markdown]
-# Drawn at those values: the line of $\vec{\mathbf{b}}$ is the mirror, and the
-# reflection is in blue. The dashed line from $\vec{\mathbf{a}}$ to its reflection
-# crosses the mirror at a right angle, at the projection of $\vec{\mathbf{a}}$.
+# Drawn at those values: the line of $\vec{\mathbf{a}}$ is the mirror, and the
+# reflection is in blue. The dashed line from $\vec{\mathbf{x}}$ to its reflection
+# crosses the mirror at a right angle, at the projection of $\vec{\mathbf{x}}$.
 
 # %% tags=["remove-input"]
+P_X: Point = point(coordinates=list(at_values(x, values_plane)))
 P_A: Point = point(coordinates=list(at_values(a, values_plane)))
-P_B: Point = point(coordinates=list(at_values(b, values_plane)))
 P_REFLECTION: Point = point(coordinates=list(at_values(reflection, values_plane)))
-P_FOOT: Point = 0.5 * (P_A + P_REFLECTION)
+P_FOOT: Point = 0.5 * (P_X + P_REFLECTION)
 fig_plane: PendingFigure
 with scene_around(
-    points=[P_A, P_B, P_REFLECTION, -0.3 * P_B], unit_circle=True
+    points=[P_X, P_A, P_REFLECTION, -0.3 * P_A], unit_circle=True
 ) as fig_plane:
-    line(tail=-0.3 * P_B, head=1.2 * P_B)
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$", align=LabelPos.b)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
+    line(tail=-0.3 * P_A, head=1.2 * P_A)
+    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
     arrow(
         head=P_REFLECTION,
         color=BLUE,
-        text=r"$\operatorname{ref}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
+        text=r"$\operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
     )
-    dashed_arrow(tail=P_A, head=P_REFLECTION)
-    right_angle(corner=P_FOOT, toward_a=P_B, toward_b=P_A - P_FOOT)
+    dashed_arrow(tail=P_X, head=P_REFLECTION)
+    right_angle(corner=P_FOOT, toward_a=P_A, toward_b=P_X - P_FOOT)
 fig_plane
 
 # %% [markdown]
@@ -149,26 +149,26 @@ fig_plane
 # The formula is the plane's:
 #
 # $$
-# \operatorname{ref}_{\vec{\mathbf{p}}}(\vec{\mathbf{w}})
-#   = \vec{\mathbf{p}} * \vec{\mathbf{w}} * \vec{\mathbf{p}}^{-1}
-#   = \frac{2 * (\vec{\mathbf{w}} \cdot \vec{\mathbf{p}})}{|\vec{\mathbf{p}}|^2}
-#     * \vec{\mathbf{p}} - \vec{\mathbf{w}}
+# \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{p}})
+#   = \vec{\mathbf{p}} * \vec{\mathbf{x}} * \vec{\mathbf{p}}^{-1}
+#   = \frac{2 * (\vec{\mathbf{x}} \cdot \vec{\mathbf{p}})}{|\vec{\mathbf{p}}|^2}
+#     * \vec{\mathbf{p}} - \vec{\mathbf{x}}
 # $$
 #
-# The vector to reflect, $\vec{\mathbf{w}}$:
+# The vector to reflect, $\vec{\mathbf{x}}$:
 
 # %%
 p: g3.Vector = g3.G.symbolic_vector(prefix="p")
 q: g3.Vector = g3.G.symbolic_vector(prefix="q")
-w: g3.Vector = g3.G.symbolic_vector(prefix="w")
-w
+x_space: g3.Vector = g3.G.symbolic_vector(prefix="x")
+x_space
 
 # %% [markdown]
 # Its reflection in the line of $\vec{\mathbf{p}}$ is twice the projection minus
-# $\vec{\mathbf{w}}$. Proof: `reflectVec_eq` in `proofs/GacalcProofs/Reflect.lean`.
+# $\vec{\mathbf{x}}$. Proof: `reflectVec_eq` in `proofs/GacalcProofs/Reflect.lean`.
 
 # %%
-w.reflected_across(p).simplified()
+x_space.reflected_across(p).simplified()
 
 # %% [markdown]
 # ### A vector in a coordinate plane
@@ -176,14 +176,14 @@ w.reflected_across(p).simplified()
 # A plane through the origin is a bivector $B$, and reflecting in it is
 #
 # $$
-# \operatorname{ref}_{B}(\vec{\mathbf{w}}) = -B * \vec{\mathbf{w}} * B^{-1}
+# \operatorname{ref}(\vec{\mathbf{x}}; B) = -B * \vec{\mathbf{x}} * B^{-1}
 # $$
 #
 # In the plane of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, which gacalc names
 # `e_12`, the reflection changes the sign of the third coordinate:
 
 # %%
-w.reflected_across(g3.e_12)
+x_space.reflected_across(g3.e_12)
 
 # %% [markdown]
 # ### A vector in any plane
@@ -197,7 +197,7 @@ w.reflected_across(g3.e_12)
 
 # %%
 B: g3.Bivector = (p ^ q).simplified()
-reflection_in_plane: g3.Vector = w.reflected_across(B).simplified()
+reflection_in_plane: g3.Vector = x_space.reflected_across(B).simplified()
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.
@@ -206,7 +206,7 @@ reflection_in_plane: g3.Vector = w.reflected_across(B).simplified()
 values_space: list[tuple[sympy.Symbol, Real]] = [
     *values_for(p, [1, 0.5, 0]),
     *values_for(q, [0, 1, 0.5]),
-    *values_for(w, [1.25, 1, 1.5]),
+    *values_for(x_space, [1.25, 1, 1.5]),
 ]
 LOWER_LEFT: Point = Point(x=-3.2, y=-2.2)
 UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
@@ -214,14 +214,14 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 # %% [markdown]
 # Drawn at those values: the plane is the mirror, ruled with a line at every whole step
 # of $\vec{\mathbf{p}}$ and of $\vec{\mathbf{q}}$. The reflection is in blue, dashed
-# because it is behind the plane, as far behind as $\vec{\mathbf{w}}$ is in front. The
-# thin line from $\vec{\mathbf{w}}$ to its reflection passes straight through the
+# because it is behind the plane, as far behind as $\vec{\mathbf{x}}$ is in front. The
+# thin line from $\vec{\mathbf{x}}$ to its reflection passes straight through the
 # plane.
 
 # %% tags=["remove-input"]
 P_P: Point = point(coordinates=list(at_values(p, values_space)))
 P_Q: Point = point(coordinates=list(at_values(q, values_space)))
-P_W: Point = point(coordinates=list(at_values(w, values_space)))
+P_X_SPACE: Point = point(coordinates=list(at_values(x_space, values_space)))
 P_MIRRORED: Point = point(
     coordinates=list(at_values(reflection_in_plane, values_space))
 )
@@ -233,11 +233,11 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
         tail=Point(x=0, y=0, z=0),
         head=P_MIRRORED,
         color=BLUE,
-        text=r"$\operatorname{ref}_{B}(\vec{\mathbf{w}})$",
+        text=r"$\operatorname{ref}(\vec{\mathbf{x}}; B)$",
         offset=Point(x=8, y=-6),
         align=LabelPos.br,
     )
-    line(tail=P_W, head=P_MIRRORED, color=BLUE, width=0.6)
+    line(tail=P_X_SPACE, head=P_MIRRORED, color=BLUE, width=0.6)
     arrow(
         head=P_P,
         text=r"$\vec{\mathbf{p}}$",
@@ -250,7 +250,7 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
         offset=Point(x=-6, y=4),
         align=LabelPos.l,
     )
-    arrow(head=P_W, text=r"$\vec{\mathbf{w}}$")
+    arrow(head=P_X_SPACE, text=r"$\vec{\mathbf{x}}$")
 fig_space
 
 # %% [markdown]

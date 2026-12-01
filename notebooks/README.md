@@ -25,6 +25,7 @@ is not on PyPI.
 | Notebook | Book page |
 | --- | --- |
 | `canonical-form.py` | Exact Answers, Not Decimals |
+| `notation.py` | How This Book Writes Functions |
 | `one-dimension.py` | One Dimension: m·x + b |
 | `vectors-as-number-lines.py` | Vectors as Relative Number Lines |
 | `vector-addition.py` | Vector Addition |

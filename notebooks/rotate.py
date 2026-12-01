@@ -114,7 +114,7 @@ with scene_around(points=[P_A, P_B, P_ROTATED], unit_circle=True) as fig_rotated
     arrow(
         head=P_ROTATED,
         color=PURPLE,
-        text=r"$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
+        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{b}})$",
     )
     arrow(
         head=P_B,
@@ -181,26 +181,26 @@ theta: Real = sympy.atan2(b_2, b_1) - sympy.atan2(a_2, a_1)
 theta
 
 # %% [markdown]
-# A general vector $\vec{\mathbf{v}}$:
+# A general vector $\vec{\mathbf{x}}$:
 
 # %%
-v: Vector = G.symbolic_vector(prefix="v")
-v
+x: Vector = G.symbolic_vector(prefix="x")
+x
 
 # %% [markdown]
 # rotated by the angle $\theta$:
 
 # %%
-v.rotate(theta).simplified()
+x.rotate(theta).simplified()
 
 # %% [markdown]
 # and by the rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$:
 
 # %%
-rotate_a_to_b(v).simplified()
+rotate_a_to_b(x).simplified()
 
 # %% [markdown]
 # Their difference:
 
 # %%
-show_difference(v.rotate(theta), rotate_a_to_b(v))
+show_difference(x.rotate(theta), rotate_a_to_b(x))

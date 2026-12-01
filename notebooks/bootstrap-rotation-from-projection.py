@@ -30,12 +30,12 @@
 # # Step 3, rotation from projection — worked example
 #
 # Companion to *Step 3: Rotation from One Vector to Another, from Projection*. There are
-# three vectors: $\vec{\mathbf{a}}$, $\vec{\mathbf{b}}$, and a $\vec{\mathbf{v}}$ to
+# three vectors: $\vec{\mathbf{a}}$, $\vec{\mathbf{b}}$, and a $\vec{\mathbf{x}}$ to
 # rotate, every coordinate a symbol, so each result is a formula for all vectors. One
 # right triangle is drawn twice. The first measures $\vec{\mathbf{b}}$ against
 # $\vec{\mathbf{a}}$ (Step 2) and gives the cosine and sine of the angle from
 # $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$. The second is the same triangle on
-# $\vec{\mathbf{v}}$, and its hypotenuse is the rotated $\vec{\mathbf{v}}'$. Numbers
+# $\vec{\mathbf{x}}$, and its hypotenuse is the rotated $\vec{\mathbf{x}}'$. Numbers
 # appear only to draw the figures; change them and rerun. Each check shows both sides,
 # then their difference.
 
@@ -64,7 +64,7 @@ from gacalc.transforms import projection_rotation
 # %% [markdown]
 # ## The vectors
 #
-# $\vec{\mathbf{a}}$, $\vec{\mathbf{b}}$ and $\vec{\mathbf{v}}$, every coordinate a
+# $\vec{\mathbf{a}}$, $\vec{\mathbf{b}}$ and $\vec{\mathbf{x}}$, every coordinate a
 # symbol:
 
 # %%
@@ -84,14 +84,14 @@ b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
 b
 
 # %% [markdown]
-# and $\vec{\mathbf{v}}$:
+# and $\vec{\mathbf{x}}$:
 
 # %%
-v: Vector = G.symbolic_vector(prefix="v")
-v
+x: Vector = G.symbolic_vector(prefix="x")
+x
 
 # %% [markdown]
-# The values used to draw the figures. Change them and rerun. $\vec{\mathbf{v}}$ is
+# The values used to draw the figures. Change them and rerun. $\vec{\mathbf{x}}$ is
 # drawn outside the angle from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$, so the two
 # triangles don't overlap.
 
@@ -101,7 +101,7 @@ values: list[tuple[sympy.Symbol, Real]] = [
     (a_2, 1),
     (b_1, 1),
     (b_2, 2),
-    *values_for(v, [-1, 2]),
+    *values_for(x, [-1, 2]),
 ]
 
 
@@ -111,15 +111,15 @@ values: list[tuple[sympy.Symbol, Real]] = [
 # Step 2 puts $\vec{\mathbf{b}}$ in $\vec{\mathbf{a}}$'s standard position: Step 1's
 # rotation by $-\theta_{\vec{\mathbf{a}}}$, with
 # $\theta_{\vec{\mathbf{a}}} = \operatorname{atan2}(a_2, a_1)$ the angle of
-# $\vec{\mathbf{a}}$, carries $\vec{\mathbf{b}}$ to $(x, y)$, the signed lengths of
-# $\vec{\mathbf{b}}$'s projection onto $\vec{\mathbf{a}}$ and of its rejection.
+# $\vec{\mathbf{a}}$, carries $\vec{\mathbf{b}}$ to $(b'_1, b'_2)$, the signed lengths
+# of $\vec{\mathbf{b}}$'s projection onto $\vec{\mathbf{a}}$ and of its rejection.
 
 
 # %%
-def standard_position(onto: Vector, v: Vector) -> Vector:
+def standard_position(onto: Vector, x: Vector) -> Vector:
     """``v`` in ``onto``'s standard position (Step 2): rotated by minus the angle of
     ``onto``."""
-    return v.rotate(-sympy.atan2(onto.coefficient(e_2), onto.coefficient(e_1)))
+    return x.rotate(-sympy.atan2(onto.coefficient(e_2), onto.coefficient(e_1)))
 
 
 # %% [markdown]
@@ -171,7 +171,7 @@ with scene_around(points=[P_A, P_B]) as fig_first:
     arrow(head=P_FOOT, color=GREEN, width=2.4)
     note(
         at=0.5 * P_FOOT,
-        text=r"$x$",
+        text=r"$b'_1$",
         color=GREEN,
         offset=Point(x=4, y=-6),
         align=LabelPos.br,
@@ -179,7 +179,7 @@ with scene_around(points=[P_A, P_B]) as fig_first:
     arrow(head=P_B, tail=P_FOOT, color=BLUE)
     note(
         at=0.5 * (P_FOOT + P_B),
-        text=r"$y$",
+        text=r"$b'_2$",
         color=BLUE,
         offset=Point(x=6, y=0),
         align=LabelPos.r,
@@ -189,28 +189,28 @@ with scene_around(points=[P_A, P_B]) as fig_first:
 fig_first
 
 # %% [markdown]
-# ## The second triangle: the same angle on $\vec{\mathbf{v}}$
+# ## The second triangle: the same angle on $\vec{\mathbf{x}}$
 #
-# $\vec{\mathbf{v}}' = \cos(\theta) * \vec{\mathbf{v}} + \sin(\theta) * r(\vec{\mathbf{v}}; \pi/2)$:
-# the cosine part along $\vec{\mathbf{v}}$, the sine part across it. This step builds
+# $\vec{\mathbf{x}}' = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$:
+# the cosine part along $\vec{\mathbf{x}}$, the sine part across it. This step builds
 # the rotation out of the cosine and sine the first triangle measured, without computing
 # $\theta$, so it writes the blend out rather than calling `Vector.rotate`, which takes
 # an angle. $\vec{\mathbf{b}}$ has no part in this triangle; only the angle carries
 # over. The cosine part:
 
 # %%
-cos_part: Vector = Scalar(cos) * v
+cos_part: Vector = Scalar(cos) * x
 cos_part
 
 # %% [markdown]
 # the sine part:
 
 # %%
-sin_part: Vector = Scalar(sin) * v.rotate_90_degrees()
+sin_part: Vector = Scalar(sin) * x.rotate_90_degrees()
 sin_part
 
 # %% [markdown]
-# and $\vec{\mathbf{v}}'$, their sum:
+# and $\vec{\mathbf{x}}'$, their sum:
 
 # %%
 rotated: Vector = (cos_part + sin_part).simplified()
@@ -226,24 +226,24 @@ at_values(rotated, values)
 # Drawn at the plot values:
 
 # %%
-P_V: Point = point(coordinates=list(at_values(v, values)))
+P_X: Point = point(coordinates=list(at_values(x, values)))
 P_COS: Point = point(coordinates=list(at_values(cos_part, values)))
 P_ROTATED: Point = point(coordinates=list(at_values(rotated, values)))
 fig_second: PendingFigure
-with scene_around(points=[P_V, P_ROTATED], unit_circle=True) as fig_second:
+with scene_around(points=[P_X, P_ROTATED], unit_circle=True) as fig_second:
     arrow(head=P_ROTATED, color=PURPLE)
     note(
         at=0.5 * P_ROTATED,
-        text=r"$\vec{\mathbf{v}}'$",
+        text=r"$\vec{\mathbf{x}}'$",
         color=PURPLE,
         offset=Point(x=0, y=-10),
         align=LabelPos.b,
     )
-    arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
+    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
     arrow(head=P_COS, color=GREEN, width=2.4)
     note(
         at=0.5 * P_COS,
-        text=r"$\cos(\theta) * \vec{\mathbf{v}}$",
+        text=r"$\cos(\theta) * \vec{\mathbf{x}}$",
         color=GREEN,
         # lower and further right, clear of the e_2 label
         offset=Point(x=12, y=-10),
@@ -252,13 +252,13 @@ with scene_around(points=[P_V, P_ROTATED], unit_circle=True) as fig_second:
     arrow(head=P_ROTATED, tail=P_COS, color=BLUE)
     note(
         at=0.5 * (P_COS + P_ROTATED),
-        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)$",
+        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
         color=BLUE,
         offset=Point(x=-4, y=18),
         align=LabelPos.tl,
     )
-    right_angle(corner=P_COS, toward_a=P_V, toward_b=P_ROTATED - P_COS)
-    note(at=0.22 * (P_V + P_ROTATED), text=r"$\theta$")
+    right_angle(corner=P_COS, toward_a=P_X, toward_b=P_ROTATED - P_COS)
+    note(at=0.22 * (P_X + P_ROTATED), text=r"$\theta$")
 fig_second
 
 # %% [markdown]
@@ -269,13 +269,13 @@ fig_second
 
 
 # %%
-def rotation_by_projection(a: Vector, b: Vector, v: Vector) -> Vector:
+def rotation_by_projection(a: Vector, b: Vector, x: Vector) -> Vector:
     """The two triangles: ``b`` measured against ``a`` gives the cosine and sine, and
     the same angle is applied to ``v``."""
     measured: Vector = standard_position(a, b)
     cos: Real = measured.coefficient(e_1) / b.magnitude()
     sin: Real = measured.coefficient(e_2) / b.magnitude()
-    return (Scalar(cos) * v + Scalar(sin) * v.rotate_90_degrees()).simplified()
+    return (Scalar(cos) * x + Scalar(sin) * x.rotate_90_degrees()).simplified()
 
 
 # %% [markdown]
@@ -341,18 +341,18 @@ show_difference(cos**2 + sin**2, 1)
 sympy.simplify(sympy.sympify(cos_part.dot(sin_part).scalar_part()))
 
 # %% [markdown]
-# ### It is the composition $(R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1})^{-1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$
+# ### It is the composition $\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{b}}, \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$
 #
 # Into $\vec{\mathbf{a}}$'s standard position, then back out of $\vec{\mathbf{b}}$'s:
 # Step 1's rotation by $+\theta_{\vec{\mathbf{b}}}$, with $\theta_{\vec{\mathbf{b}}}$
 # the angle of $\vec{\mathbf{b}}$:
 
 # %%
-composed: Vector = standard_position(a, v).rotate(sympy.atan2(b_2, b_1)).simplified()
+composed: Vector = standard_position(a, x).rotate(sympy.atan2(b_2, b_1)).simplified()
 composed
 
 # %% [markdown]
-# $\vec{\mathbf{v}}'$ was:
+# $\vec{\mathbf{x}}'$ was:
 
 # %%
 rotated
@@ -366,16 +366,16 @@ show_difference(rotated, composed)
 # %% [markdown]
 # ### It keeps length
 #
-# $|\vec{\mathbf{v}}'|^2$:
+# $|\vec{\mathbf{x}}'|^2$:
 
 # %%
 sympy.simplify(sympy.sympify(rotated.magnitude_squared()))
 
 # %% [markdown]
-# $|\vec{\mathbf{v}}|^2$:
+# $|\vec{\mathbf{x}}|^2$:
 
 # %%
-v.magnitude_squared()
+x.magnitude_squared()
 
 # %% [markdown]
 # The two are equal: the rotation keeps the length.
@@ -393,7 +393,7 @@ w
 # The sum, rotated:
 
 # %%
-rotated_sum: Vector = rotation_by_projection(a, b, v + w)
+rotated_sum: Vector = rotation_by_projection(a, b, x + w)
 rotated_sum
 
 # %% [markdown]
@@ -409,15 +409,15 @@ sum_of_rotated
 # %% [markdown]
 # ### and scalar multiples to scalar multiples
 #
-# $k * \vec{\mathbf{v}}$, rotated:
+# $k * \vec{\mathbf{x}}$, rotated:
 
 # %%
 k: sympy.Symbol = sympy.Symbol("k", real=True)
-rotated_multiple: Vector = rotation_by_projection(a, b, Scalar(k) * v)
+rotated_multiple: Vector = rotation_by_projection(a, b, Scalar(k) * x)
 rotated_multiple
 
 # %% [markdown]
-# $k * \vec{\mathbf{v}}'$:
+# $k * \vec{\mathbf{x}}'$:
 
 # %%
 (Scalar(k) * rotated).simplified()
@@ -434,11 +434,11 @@ rotated_multiple
 p: sympy.Symbol
 q: sympy.Symbol
 p, q = sympy.symbols("p q", positive=True)
-rescaled: Vector = rotation_by_projection(Scalar(p) * a, Scalar(q) * b, v)
+rescaled: Vector = rotation_by_projection(Scalar(p) * a, Scalar(q) * b, x)
 rescaled
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{v}}'$:
+# Its difference from $\vec{\mathbf{x}}'$:
 
 # %%
 show_difference(rescaled, rotated)
@@ -467,14 +467,14 @@ show_difference(a_direction_rotated, b.normalize())
 # %% [markdown]
 # ### gacalc agrees
 #
-# gacalc's `projection_rotation`, applied to $\vec{\mathbf{v}}$:
+# gacalc's `projection_rotation`, applied to $\vec{\mathbf{x}}$:
 
 # %%
 turn: MultiVectorFn = projection_rotation(from_vector=a, to_vector=b)
-turn(v).simplified()
+turn(x).simplified()
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{v}}'$:
+# Its difference from $\vec{\mathbf{x}}'$:
 
 # %%
-show_difference(turn(v), rotated)
+show_difference(turn(x), rotated)

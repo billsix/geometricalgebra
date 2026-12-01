@@ -221,7 +221,7 @@ fig_volume
 # %% [markdown]
 # ## The forward map sends the unit cube to the parallelepiped
 #
-# $f(\vec{\mathbf{x}}) = x_1 * \vec{\mathbf{v}}_1 + x_2 * \vec{\mathbf{v}}_2 + x_3 * \vec{\mathbf{v}}_3$
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2, \vec{\mathbf{v}}_3) = x_1 * \vec{\mathbf{v}}_1 + x_2 * \vec{\mathbf{v}}_2 + x_3 * \vec{\mathbf{v}}_3$
 # sends each $\vec{\mathbf{e}}_i$ to $\vec{\mathbf{v}}_i$, so the unit cube (gray) lands
 # on the frame's parallelepiped (blue). Its matrix has the $\vec{\mathbf{v}}_i$ as
 # columns.
@@ -248,21 +248,21 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_forward:
     arrow(
         head=P_V1,
         color=BLUE,
-        text=r"$f(\vec{\mathbf{e}}_1)$",
+        text=r"$\vec{\mathbf{v}}_1$",
         offset=Point(x=4, y=-10),
         align=LabelPos.br,
     )
     arrow(
         head=P_V2,
         color=BLUE,
-        text=r"$f(\vec{\mathbf{e}}_2)$",
+        text=r"$\vec{\mathbf{v}}_2$",
         offset=Point(x=8, y=-14),
         align=LabelPos.r,
     )
     arrow(
         head=P_V3,
         color=BLUE,
-        text=r"$f(\vec{\mathbf{e}}_3)$",
+        text=r"$\vec{\mathbf{v}}_3$",
         offset=Point(x=-6, y=4),
         align=LabelPos.l,
     )
@@ -272,9 +272,10 @@ fig_forward
 # %% [markdown]
 # ## The inverse, one peel at a time
 #
-# Recover $\vec{\mathbf{x}}$ from $\vec{\mathbf{y}} = f(\vec{\mathbf{x}})$ by peeling
-# the frame from its last vector. The target $\vec{\mathbf{y}}$, every coordinate a
-# symbol:
+# Recover $\vec{\mathbf{x}}$ from
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2, \vec{\mathbf{v}}_3)$
+# by peeling the frame from its last vector. The target $\vec{\mathbf{y}}$, every
+# coordinate a symbol:
 
 # %%
 y_1: sympy.Symbol
@@ -594,7 +595,11 @@ P_X2_V2: Point = point(coordinates=list(at_values(Scalar(x_2) * v_2, values)))
 fig_result: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_result:
     coordinate_grid()
-    arrow(head=P_Y, color=RED, text=r"$\vec{\mathbf{y}} = f(\vec{\mathbf{x}})$")
+    arrow(
+        head=P_Y,
+        color=RED,
+        text=r"$\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2, \vec{\mathbf{v}}_3)$",
+    )
     arrow(
         head=P_X1_V1,
         color=BLUE,
@@ -628,7 +633,7 @@ general: Vector = Scalar(s_1) * e_1 + Scalar(s_2) * e_2 + Scalar(s_3) * e_3
 general
 
 # %% [markdown]
-# $f^{-1}(f(\vec{\mathbf{x}}))$:
+# $f^{-1}(f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2, \vec{\mathbf{v}}_3))$:
 
 # %%
 (inverse(f) @ f)(general).simplified()

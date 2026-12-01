@@ -54,7 +54,7 @@ The library is split one-concept-per-file so a newcomer can import just the alge
   `iter()` yields); `orthogonal_vectors()` computes their orthogonal set `w_j` (orthogonal, not
   orthonormal, so symbolic 3D stays sqrt-free and decidable); `coefficients()` computes the triangular `(w_j · v_i) / |w_j|²` table (QR with the
   lengths factored out) as projections read with `transforms.coordinate_along`;
-  `to_invertible_function(inverse_method=InverseMethod.RECIPROCAL | InverseMethod.PEEL)` maps `e_i ↦ v_i` and inverts it
+  `to_invertible_function(inverse_method=InverseMethod.RECIPROCAL | InverseMethod.PEEL)` is `y = f(x; v_1, …, v_n) = Σ x_i * v_i` and inverts it
   either through the reciprocal frame (`reciprocal_frame`, H&S eq 3.7; the default) or by a `match`
   recursion that peels the frame from its last vector. Both read each coordinate as
   `transforms.coordinate_along(P_m(y), along=P_m(v_i))`, for a normal `m` perpendicular to every frame
@@ -645,15 +645,25 @@ the reader's prior notation** (`a i + b j`, `(x + 2)(x + 3)`).
 with `<!-- notation-rule: begin -->` / `<!-- notation-rule: end -->` so a re-sweep skips it.
 <!-- notation-rule: end -->
 
+## Functions: `y = f(x; constants)`, input `x`, constants after the semicolon
+
+Wherever a reader sees math (pages, notebook prose, figure labels, reference docs, not library code, docstrings or
+Lean), a function's input is `x` and its output `y` (bold with an arrow for a vector); what is held constant goes after a
+semicolon: `f(x; m, b) = m * x + b`, `r(x; θ)`, `r(x; a, b)` (from, to), `proj(x; a)`. An argument is one name,
+never a sum of basis vectors (`f(1 * e_1)` is wrong); to evaluate, write "Let `x = 1 * e_1`. Then …". A function
+named without its input has an empty box, `proj(□; a)`. A usual spelling that differs (`proj_a(x)`) is shown once,
+with `≝`, where the operation is introduced. Axes are the `e_1` axis and the `e_2` axis. Full rules and the table of
+functions: `tasks/reference/function-notation.md`; the reader's explanation: `book/docs/notation.rst`.
+
 ## Book: one name per operation, every version an equation, simple versions first
 
-In the book, an operation keeps one name across all its versions (`proj_a(b)`, `rej_a(b)`, never
+In the book, an operation keeps one name across all its versions (`proj(x; a)`, `rej(x; a)`, never
 a new letter per method). Each version is a labelled equation, and every use cites the version it
 relies on with ``:eq:`label` ``. Versions for vectors are simple cases that later chapters
 replace with the general (multivector, onto a blade) ones; they are not the definition. Results
-built on an operation, such as `a · b = a * proj_a(b)`, are stated as results, not definitions.
+built on an operation, such as `a · b = a * proj(b; a)`, are stated as results, not definitions.
 A base case the general operation is built from keeps the operation's name, with the special
-argument (`r(v; π/2)` before `r(v; θ)`; `proj_{e₁}(b)` before `proj_a(b)`). It is stated directly
+argument (`r(x; π/2)` before `r(x; θ)`; `proj(x; e₁)` before `proj(x; a)`). It is stated directly
 as its own equation, never derived from the general case
 (`tasks/reference/reduction-to-standard-position.md`, "Base case, then general case"). A page's
 companion notebook computes every step with symbolic coordinates, uses numbers only to draw each step

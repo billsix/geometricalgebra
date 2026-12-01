@@ -23,15 +23,15 @@
 # %% [markdown]
 # # Reflection across a vector — calculations
 #
-# Companion to *Reflection*. Reflecting across the x-axis is easy: keep the
-# x-coordinate and flip the sign of the y-coordinate. To reflect across the line
-# through any nonzero $\vec{\mathbf{b}}$, do what *Proof: Projection by Rotating to
-# Standard Position* did: rotate so that $\vec{\mathbf{b}}$ lies on the x-axis, do the
-# easy reflection there, and rotate back.
+# Companion to *Reflection*. Reflecting across the $\vec{\mathbf{e}}_1$ axis is easy:
+# keep the first coordinate and flip the sign of the second coordinate. To reflect
+# across the line through any nonzero $\vec{\mathbf{a}}$, do what *Proof: Projection by
+# Rotating to Standard Position* did: rotate so that $\vec{\mathbf{a}}$ lies on the
+# $\vec{\mathbf{e}}_1$ axis, do the easy reflection there, and rotate back.
 #
 # Then the same reflection two more ways: as the projection minus the rejection, and
-# as one product, $\vec{\mathbf{b}} * \vec{\mathbf{a}} * \vec{\mathbf{b}}^{-1}$. All
-# three agree for every $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$.
+# as one product, $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$. All
+# three agree for every $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$.
 #
 # Every step is computed with symbolic coordinates; numbers appear only to draw the
 # figures.
@@ -63,108 +63,112 @@ from gacalc.standardposition import rotation_from_to
 # %% [markdown]
 # ## The vectors
 #
-# $\vec{\mathbf{a}}$ is the vector to reflect, and the mirror is the line through
-# $\vec{\mathbf{b}}$. Both have symbolic coordinates:
+# $\vec{\mathbf{x}}$ is the vector to reflect, and the mirror is the line through
+# $\vec{\mathbf{a}}$. Both have symbolic coordinates:
 
 # %%
+x: Vector = G.symbolic_vector(prefix="x")
 a: Vector = G.symbolic_vector(prefix="a")
-b: Vector = G.symbolic_vector(prefix="b")
-a
+x
 
 # %% [markdown]
-# and $\vec{\mathbf{b}}$:
+# and $\vec{\mathbf{a}}$:
 
 # %%
-b
+a
 
 # %% [markdown]
 # The values used to draw the figures. Change them and rerun.
 
 # %%
 values: list[tuple[sympy.Symbol, Real]] = [
-    *values_for(a, [1, 3]),
-    *values_for(b, [3, 1]),
+    *values_for(x, [1, 3]),
+    *values_for(a, [3, 1]),
 ]
 
 # %% [markdown]
 # Drawn at the plot values:
 
 # %%
+P_X: Point = point(coordinates=list(at_values(x, values)))
 P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
 fig_given: PendingFigure
-with scene_around(points=[P_A, P_B, -1 * P_B]) as fig_given:
-    dashed_arrow(tail=-1 * P_B, head=P_B, color=BLACK)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$", align=LabelPos.b)
+with scene_around(points=[P_X, P_A, -1 * P_A]) as fig_given:
+    dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
+    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
+    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
 fig_given
 
 # %% [markdown]
-# ## The easy case: reflecting across the x-axis
+# ## The easy case: reflecting across the $\vec{\mathbf{e}}_1$ axis
 #
-# Across the x-axis, a vector keeps its x-coordinate and its y-coordinate changes
-# sign. For a vector $x * \vec{\mathbf{e}}_1 + y * \vec{\mathbf{e}}_2$ the reflection is
-# $x * \vec{\mathbf{e}}_1 - y * \vec{\mathbf{e}}_2$. Before reading on, predict: what is
-# the reflection of $\vec{\mathbf{e}}_2$? Of $\vec{\mathbf{e}}_1$?
+# Across the $\vec{\mathbf{e}}_1$ axis, a vector keeps its first coordinate and its
+# second coordinate changes sign. For
+# $\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2$ the
+# reflection is
+# $\operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_1 * \vec{\mathbf{e}}_1 - x_2 * \vec{\mathbf{e}}_2$.
+# Before reading on, predict: what is the reflection of $\vec{\mathbf{e}}_2$? Of
+# $\vec{\mathbf{e}}_1$?
 
 # %% [markdown]
-# ## Step 1: rotate $\vec{\mathbf{b}}$ onto the x-axis, carrying $\vec{\mathbf{a}}$ along
+# ## Step 1: rotate $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis, carrying $\vec{\mathbf{x}}$ along
 #
-# The rotation from $\vec{\mathbf{b}}$'s direction to $\vec{\mathbf{e}}_1$'s,
-# $R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}$, from *Proof: Rotate from the Direction of
-# a to the Direction of b*:
+# The rotation from $\vec{\mathbf{a}}$'s direction to $\vec{\mathbf{e}}_1$'s,
+# $\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$, from *Proof: Rotate
+# from the Direction of a to the Direction of b*:
 
 # %%
-R: InvertibleFunction[Vector] = rotation_from_to(b, e_1)
-a_aligned: Vector = R(a).simplified()
-a_aligned
+R: InvertibleFunction[Vector] = rotation_from_to(a, e_1)
+x_aligned: Vector = R(x).simplified()
+x_aligned
 
 # %% [markdown]
-# $\vec{\mathbf{b}}$ itself lands on the x-axis:
+# $\vec{\mathbf{a}}$ itself lands on the $\vec{\mathbf{e}}_1$ axis:
 
 # %%
-R(b).simplified()
+R(a).simplified()
 
 # %% [markdown]
-# ## Step 2: on the x-axis, keep $x$ and flip $y$
+# ## Step 2: on the $\vec{\mathbf{e}}_1$ axis, keep $x'_1$ and flip $x'_2$
 #
-# $\vec{\mathbf{a}}'$'s coordinates there:
+# $\vec{\mathbf{x}}'$'s coordinates there:
 
 # %%
-x: Real = a_aligned.coefficient(e_1)
-y: Real = a_aligned.coefficient(e_2)
-x
+x_prime_1: Real = x_aligned.coefficient(e_1)
+x_prime_2: Real = x_aligned.coefficient(e_2)
+x_prime_1
 
 # %% [markdown]
 # and
 
 # %%
-y
+x_prime_2
 
 # %% [markdown]
-# The reflection across the x-axis, $x * \vec{\mathbf{e}}_1 - y * \vec{\mathbf{e}}_2$:
+# The reflection across the $\vec{\mathbf{e}}_1$ axis,
+# $x'_1 * \vec{\mathbf{e}}_1 - x'_2 * \vec{\mathbf{e}}_2$:
 
 # %%
-flipped: Vector = Scalar(x) * e_1 - Scalar(y) * e_2
+flipped: Vector = Scalar(x_prime_1) * e_1 - Scalar(x_prime_2) * e_2
 flipped
 
 # %% [markdown]
 # Drawn at the plot values, with the reflected vector in purple:
 
 # %%
-P_A_ALIGNED: Point = point(coordinates=list(at_values(a_aligned, values)))
-P_B_ALIGNED: Point = point(coordinates=list(at_values(R(b), values)))
+P_X_ALIGNED: Point = point(coordinates=list(at_values(x_aligned, values)))
+P_A_ALIGNED: Point = point(coordinates=list(at_values(R(a), values)))
 P_FLIPPED: Point = point(coordinates=list(at_values(flipped, values)))
 fig_flip: PendingFigure
 with scene_around(
-    points=[P_A_ALIGNED, P_B_ALIGNED, P_FLIPPED], unit_circle=True
+    points=[P_X_ALIGNED, P_A_ALIGNED, P_FLIPPED], unit_circle=True
 ) as fig_flip:
-    arrow(head=P_A_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{a}}'$")
-    arrow(head=P_B_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{b}}'$", align=LabelPos.b)
+    arrow(head=P_X_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{x}}'$")
+    arrow(head=P_A_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{a}}'$", align=LabelPos.b)
     arrow(
         head=P_FLIPPED,
         color=PURPLE,
-        text=r"$x * \vec{\mathbf{e}}_1 - y * \vec{\mathbf{e}}_2$",
+        text=r"$x'_1 * \vec{\mathbf{e}}_1 - x'_2 * \vec{\mathbf{e}}_2$",
     )
 fig_flip
 
@@ -172,7 +176,7 @@ fig_flip
 # ## Step 3: rotate back
 #
 # The inverse rotation carries the flipped vector back, giving the reflection of
-# $\vec{\mathbf{a}}$ across the line through $\vec{\mathbf{b}}$:
+# $\vec{\mathbf{x}}$ across the line through $\vec{\mathbf{a}}$:
 
 # %%
 reflection: Vector = inverse(R)(flipped).simplified()
@@ -191,38 +195,38 @@ at_values(reflection, values)
 P_REFLECTION: Point = point(coordinates=list(at_values(reflection, values)))
 fig_back: PendingFigure
 with scene_around(
-    points=[P_A, P_B, -1 * P_B, P_REFLECTION], unit_circle=True
+    points=[P_X, P_A, -1 * P_A, P_REFLECTION], unit_circle=True
 ) as fig_back:
-    dashed_arrow(tail=-1 * P_B, head=P_B, color=BLACK)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$", align=LabelPos.b)
+    dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
+    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
+    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
     arrow(head=P_REFLECTION, color=PURPLE, text=r"reflection")
 fig_back
 
 # %% [markdown]
 # ## The same reflection: projection minus rejection
 #
-# On the x-axis, $x * \vec{\mathbf{e}}_1$ was the projection and
-# $y * \vec{\mathbf{e}}_2$ the rejection, so "keep $x$, flip $y$" is the projection
-# minus the rejection. Rotating back keeps that true, so the reflection across
-# $\vec{\mathbf{b}}$ should be
+# On the $\vec{\mathbf{e}}_1$ axis, $x'_1 * \vec{\mathbf{e}}_1$ was the projection and
+# $x'_2 * \vec{\mathbf{e}}_2$ the rejection, so "keep $x'_1$, flip $x'_2$" is the
+# projection minus the rejection. Rotating back keeps that true, so the reflection
+# across $\vec{\mathbf{a}}$ should be
 #
 # $$
-# \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})
-#   - \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}).
+# \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+#   - \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}).
 # $$
 #
 # The projection:
 
 # %%
-projection: Vector = a.projected_onto(b).simplified()
+projection: Vector = x.projected_onto(a).simplified()
 projection
 
 # %% [markdown]
 # the rejection:
 
 # %%
-rejection: Vector = a.rejected_away_from(b).simplified()
+rejection: Vector = x.rejected_away_from(a).simplified()
 rejection
 
 # %% [markdown]
@@ -233,29 +237,29 @@ rejection
 P_PROJECTION: Point = point(coordinates=list(at_values(projection, values)))
 fig_parts: PendingFigure
 with scene_around(
-    points=[P_A, P_B, -1 * P_B, P_REFLECTION], unit_circle=True
+    points=[P_X, P_A, -1 * P_A, P_REFLECTION], unit_circle=True
 ) as fig_parts:
-    dashed_arrow(tail=-1 * P_B, head=P_B, color=BLACK)
+    dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
     arrow(head=P_PROJECTION, color=GREEN, width=2.4)
     # right of the projection's tip and under the mirror line, clear of the e_2 label
     note(
         at=P_PROJECTION,
-        text=r"$\operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
+        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
         color=GREEN,
         offset=Point(x=16, y=-4),
         align=LabelPos.br,
     )
-    arrow(head=P_A, tail=P_PROJECTION, color=BLUE)
+    arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
     arrow(head=P_REFLECTION, tail=P_PROJECTION, color=BLUE)
-    right_angle(corner=P_PROJECTION, toward_a=P_PROJECTION, toward_b=P_A - P_PROJECTION)
+    right_angle(corner=P_PROJECTION, toward_a=P_PROJECTION, toward_b=P_X - P_PROJECTION)
     note(
-        at=0.5 * (P_PROJECTION + P_A),
-        text=r"$\operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
+        at=0.5 * (P_PROJECTION + P_X),
+        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
         color=BLUE,
         offset=Point(x=6, y=0),
         align=LabelPos.r,
     )
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
+    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
     arrow(head=P_REFLECTION, color=PURPLE, text=r"reflection")
 fig_parts
 
@@ -281,39 +285,39 @@ show_difference(projection - rejection, reflection)
 # The geometric product gives a third way, with no rotation and no projection:
 #
 # $$
-# \vec{\mathbf{b}} * \vec{\mathbf{a}} * \vec{\mathbf{b}}^{-1}.
+# \vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}.
 # $$
 #
-# Why it works: write $\vec{\mathbf{a}}$ as its part along $\vec{\mathbf{b}}$ plus its
-# part across. The part along commutes with $\vec{\mathbf{b}}$, so the outer factors
-# cancel and it stays. The part across anticommutes with $\vec{\mathbf{b}}$ (swapping
+# Why it works: write $\vec{\mathbf{x}}$ as its part along $\vec{\mathbf{a}}$ plus its
+# part across. The part along commutes with $\vec{\mathbf{a}}$, so the outer factors
+# cancel and it stays. The part across anticommutes with $\vec{\mathbf{a}}$ (swapping
 # perpendicular vectors flips the sign), so it comes out negated. Along kept, across
 # flipped: a reflection.
 #
 # The base case first: across $\vec{\mathbf{e}}_1$, whose inverse is itself, the
-# product is $\vec{\mathbf{e}}_1 * \vec{\mathbf{a}} * \vec{\mathbf{e}}_1$. First
-# $\vec{\mathbf{e}}_1 * \vec{\mathbf{a}}$, term by term, at the plot values:
+# product is $\vec{\mathbf{e}}_1 * \vec{\mathbf{x}} * \vec{\mathbf{e}}_1$. First
+# $\vec{\mathbf{e}}_1 * \vec{\mathbf{x}}$, term by term, at the plot values:
 
 # %%
-show_mult(1 * e_1, at_values(a, values))
+show_mult(1 * e_1, at_values(x, values))
 
 # %% [markdown]
 # Then with every coordinate a symbol:
 
 # %%
-show_mult(1 * e_1, a)
+show_mult(1 * e_1, x)
 
 # %% [markdown]
-# and that times $\vec{\mathbf{e}}_1$: keep $x$, flip $y$.
+# and that times $\vec{\mathbf{e}}_1$: keep $x'_1$, flip $x'_2$.
 
 # %%
-show_mult(e_1 * a, 1 * e_1)
+show_mult(e_1 * x, 1 * e_1)
 
 # %% [markdown]
-# For the general $\vec{\mathbf{b}}$:
+# For the general $\vec{\mathbf{a}}$:
 
 # %%
-sandwich: Vector = (b * a * b.inverse()).simplified()
+sandwich: Vector = (a * x * a.inverse()).simplified()
 sandwich
 
 # %% [markdown]
@@ -323,7 +327,7 @@ sandwich
 show_difference(sandwich, reflection)
 
 # %% [markdown]
-# ## Checks, for every $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$
+# ## Checks, for every $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$
 #
 # ### A reflection keeps the length
 #
@@ -333,28 +337,28 @@ show_difference(sandwich, reflection)
 sympy.simplify(sympy.sympify(reflection.magnitude_squared()))
 
 # %% [markdown]
-# and of $\vec{\mathbf{a}}$:
+# and of $\vec{\mathbf{x}}$:
 
 # %%
-a.magnitude_squared()
+x.magnitude_squared()
 
 # %% [markdown]
 # The two squared lengths are equal, so the reflection keeps the length.
 
 # %% [markdown]
-# ### Reflecting twice gives back $\vec{\mathbf{a}}$
+# ### Reflecting twice gives back $\vec{\mathbf{x}}$
 #
 # Reflect the reflection across the same line:
 
 # %%
-twice: Vector = reflection.reflected_across(b).simplified()
+twice: Vector = reflection.reflected_across(a).simplified()
 twice
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{a}}$:
+# Its difference from $\vec{\mathbf{x}}$:
 
 # %%
-show_difference(twice, a)
+show_difference(twice, x)
 
 # %% [markdown]
 # Reflection in space, across a vector and across a plane, is *Reflection in Space*.
