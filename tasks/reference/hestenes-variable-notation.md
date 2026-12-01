@@ -18,6 +18,11 @@ codebase 2026-10-09 (William Emerison Six <billsix@gmail.com>); the sweep record
 A reader then tells the grade-class from the name alone, matching the books the library is written
 against.
 
+A **descriptive word** (`plane`, `rotor`, `origin`) carries no case signal, so the word itself has to say the
+kind; where it does not, it takes the kind as a suffix (`origin_vector`, `shadow_vector`). Values that arrive
+from a caller also get a guard: `tasks/reference/python-coding-standard-gacalc.md`, "A value typed
+`MultiVectorBase` still tells the reader its grade".
+
 ## Scope of the convention
 
 - **Locals and internal (private) helpers only.** Public parameter names are **out of scope** —
