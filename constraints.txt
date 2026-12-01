@@ -488,6 +488,8 @@ traitlets==5.16.1
     #   nbsphinx
 twine==7.0.0
     # via gacalc (pyproject.toml)
+ty==0.0.107
+    # via gacalc (pyproject.toml)
 typing-extensions==4.16.0
     # via
     #   beautifulsoup4

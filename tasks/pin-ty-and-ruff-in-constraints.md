@@ -1,31 +1,25 @@
 # Pin `ty` and `ruff` in the venv, so a fresh image runs the same gate as an old one
 
-**Status:** ready — go-ahead given 2026-12-01
-**Priority:** 4
-**Difficulty:** 2
-**Created:** 2026-12-01 (from `tasks/archive/2026/12/01/fix-ci-format-ty-rule-renamed.md`)
+**Created:** 2026-12-01 (from `tasks/archive/2026/12/01/fix-ci-format-ty-rule-renamed.md`) · **Done:** 2026-12-01
+(go-ahead from William Emerison Six <billsix@gmail.com>, answering "install `ty` and `ruff` into the venv, pinned in
+`constraints.txt`": "yes")
 
-## BLUF
+## Outcome
 
-`ty` and `ruff` are installed from Fedora's packages (`entrypoint/01-install-base.sh`), not pinned, so CI's fresh image
-and a developer's older image run different versions of the format gate, and a rename in a new `ty` broke CI on
-2026-12-01. The cross-project convention (the python-coding-standard reference doc of github.com/billsix/runClaudeInContainer,
-"Pin direct dependencies") is to `uv pip install` every Python package into `/venv` and pin the resolved set in
-`constraints.txt`. Done = `ty` and `ruff` come from `/venv` at the versions in `constraints.txt` (added to
-`entrypoint/image-requirements.in`, regenerated with `make update-pins`), dropped from the dnf list, the image rebuilt, and
-`make check-format MINIMAL_IMAGE=1` and the full-image `make format` both clean.
+The format gate's `ty` and `ruff` now come from `/venv` at the versions in `constraints.txt` (ty 0.0.107, ruff
+0.17.4), and neither is installed from dnf, so a fresh CI image and an older local one run the same gate.
+`make format` in the rebuilt full image and `make check-format MINIMAL_IMAGE=1` (CI's command, built as
+`CONTAINER_NAME=gacalc-lean` so the full image's tag was kept) both passed with no changes.
 
-## Context
+## What changed
 
-github.com/billsix/Programming3DComputerGraphics already pins both in its `requirements.txt` (that repository's `CLAUDE.md`,
-"Python dependencies — how they are pinned"). The pin should be the version CI uses today, ty 0.0.107 and ruff 0.17.4, so
-the generator's `incompatible-method-override` suppression stays valid.
+- `pyproject.toml`: `ty` joined `ruff` in the `dev` extra. `ruff` was already there and already pinned at 0.17.4; the
+  dnf copy was only shadowed by the venv's. The task had planned `entrypoint/image-requirements.in`, but the `dev`
+  extra is where the image's other gate tools live and the Dockerfile installs it with no extra step.
+- `constraints.txt`: re-resolved with `uv pip compile … -P ty==0.0.107` (the `make update-pins` command plus the one
+  pin). uv kept every existing pin; the only change is the added `ty==0.0.107`.
+- `entrypoint/01-install-base.sh`: `ruff` and `ty` dropped from the dnf list, with a comment saying where they come
+  from.
+- `CLAUDE.md` ("Pinned image dependencies"): says the gate tools are pinned through the `dev` extra.
 
-## Decisions
-
-- Pin both `ty` and `ruff` in the venv and remove them from the dnf list: yes (William Emerison Six
-  <billsix@gmail.com>, 2026-12-01, answering "install `ty` and `ruff` into the venv, pinned in `constraints.txt`").
-
-## Open questions
-
-None.
+The full image was rebuilt nested (`make image`); the changed install script reran its layer and everything after it.
