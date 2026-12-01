@@ -38,16 +38,16 @@ A perpendicular pair in the plane
 ---------------------------------
 
 Replace :math:`\vec{\mathbf{b}}` by its rejection from :math:`\vec{\mathbf{a}}`,
-:math:`\vec{\mathbf{r}} = \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})`. The part of
+:math:`\vec{\mathbf{c}} = \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})`. The part of
 :math:`\vec{\mathbf{b}}` along :math:`\vec{\mathbf{a}}` adds no area, so
-:math:`\vec{\mathbf{a}} \wedge \vec{\mathbf{r}} = \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}`. And since
-:math:`\vec{\mathbf{a}}` and :math:`\vec{\mathbf{r}}` are perpendicular, their product has no
-plain-number part: :math:`\vec{\mathbf{a}} * \vec{\mathbf{r}} = \vec{\mathbf{a}} \wedge \vec{\mathbf{r}}`,
-and :math:`\vec{\mathbf{r}} * \vec{\mathbf{a}} = -\vec{\mathbf{a}} * \vec{\mathbf{r}}`. So
+:math:`\vec{\mathbf{a}} \wedge \vec{\mathbf{c}} = \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}`. And since
+:math:`\vec{\mathbf{a}}` and :math:`\vec{\mathbf{c}}` are perpendicular, their product has no
+plain-number part: :math:`\vec{\mathbf{a}} * \vec{\mathbf{c}} = \vec{\mathbf{a}} \wedge \vec{\mathbf{c}}`,
+and :math:`\vec{\mathbf{c}} * \vec{\mathbf{a}} = -\vec{\mathbf{a}} * \vec{\mathbf{c}}`. So
 
 .. math::
 
-   \vec{\mathbf{d}} = \vec{\mathbf{a}} * \vec{\mathbf{r}} * I^{-1}.
+   \vec{\mathbf{d}} = \vec{\mathbf{a}} * \vec{\mathbf{c}} * I^{-1}.
 
 The proof
 ---------
@@ -61,17 +61,17 @@ no plain-number part.
 
    \begin{aligned}
    \vec{\mathbf{a}} \cdot \vec{\mathbf{d}}
-     &= \langle (\vec{\mathbf{a}} * \vec{\mathbf{a}}) * (\vec{\mathbf{r}} * I^{-1}) \rangle_0
-      = |\vec{\mathbf{a}}|^2 * \langle \vec{\mathbf{r}} * I^{-1} \rangle_0 = 0, \\
-   \vec{\mathbf{r}} \cdot \vec{\mathbf{d}}
-     &= \langle \vec{\mathbf{r}} * \vec{\mathbf{a}} * \vec{\mathbf{r}} * I^{-1} \rangle_0
-      = -\langle \vec{\mathbf{a}} * (\vec{\mathbf{r}} * \vec{\mathbf{r}}) * I^{-1} \rangle_0
-      = -|\vec{\mathbf{r}}|^2 * \langle \vec{\mathbf{a}} * I^{-1} \rangle_0 = 0.
+     &= \langle (\vec{\mathbf{a}} * \vec{\mathbf{a}}) * (\vec{\mathbf{c}} * I^{-1}) \rangle_0
+      = |\vec{\mathbf{a}}|^2 * \langle \vec{\mathbf{c}} * I^{-1} \rangle_0 = 0, \\
+   \vec{\mathbf{c}} \cdot \vec{\mathbf{d}}
+     &= \langle \vec{\mathbf{c}} * \vec{\mathbf{a}} * \vec{\mathbf{c}} * I^{-1} \rangle_0
+      = -\langle \vec{\mathbf{a}} * (\vec{\mathbf{c}} * \vec{\mathbf{c}}) * I^{-1} \rangle_0
+      = -|\vec{\mathbf{c}}|^2 * \langle \vec{\mathbf{a}} * I^{-1} \rangle_0 = 0.
    \end{aligned}
 
-Finally :math:`\vec{\mathbf{b}} = \lambda * \vec{\mathbf{a}} + \vec{\mathbf{r}}` for the number
+Finally :math:`\vec{\mathbf{b}} = \lambda * \vec{\mathbf{a}} + \vec{\mathbf{c}}` for the number
 :math:`\lambda` that sizes the projection, and the dot product distributes:
-:math:`\vec{\mathbf{b}} \cdot \vec{\mathbf{d}} = \lambda * (\vec{\mathbf{a}} \cdot \vec{\mathbf{d}}) + \vec{\mathbf{r}} \cdot \vec{\mathbf{d}} = 0`.
+:math:`\vec{\mathbf{b}} \cdot \vec{\mathbf{d}} = \lambda * (\vec{\mathbf{a}} \cdot \vec{\mathbf{d}}) + \vec{\mathbf{c}} \cdot \vec{\mathbf{d}} = 0`.
 Both cosines are zero, so :math:`\vec{\mathbf{d}}` meets :math:`\vec{\mathbf{a}}` and
 :math:`\vec{\mathbf{b}}` at right angles.
 

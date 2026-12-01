@@ -20,9 +20,16 @@ Reflection
    Draft. The prose is agent-drafted; the maintainer's voice pass is pending.
 
 A mirror keeps what lies along it and flips what sticks out of it. In the plane the mirror is
-a line, the line through a nonzero vector :math:`\vec{\mathbf{b}}`, and the reflection of
-:math:`\vec{\mathbf{a}}` keeps the part of :math:`\vec{\mathbf{a}}` along :math:`\vec{\mathbf{b}}` and
-flips the part across it.
+a line, the line through a nonzero vector :math:`\vec{\mathbf{a}}`, and the reflection of
+:math:`\vec{\mathbf{x}}` keeps the part of :math:`\vec{\mathbf{x}}` along :math:`\vec{\mathbf{a}}` and
+flips the part across it:
+
+.. math::
+
+   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) \overset{\text{def}}{=} \operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}).
+
+Most mathematics books write :math:`\operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})`. This book writes
+:math:`\operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})` throughout.
 
 This chapter gives the same treatment as :doc:`projection`: one easy case, then every other case
 reduced to it by a rotation, then a check that the geometric product does the same job in one
@@ -31,28 +38,28 @@ multiplication.
 The easy case
 -------------
 
-Across the x-axis, a vector keeps its x-coordinate and its y-coordinate changes sign:
+Across the :math:`\vec{\mathbf{e}}_1` axis, a vector keeps its first coordinate and its second coordinate changes sign:
 
 .. math::
    :label: eq-reflect-e1
 
-   x * \vec{\mathbf{e}}_1 + y * \vec{\mathbf{e}}_2 \;\mapsto\; x * \vec{\mathbf{e}}_1 - y * \vec{\mathbf{e}}_2.
+   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_1 * \vec{\mathbf{e}}_1 - x_2 * \vec{\mathbf{e}}_2.
 
 Any other line, by rotating to it
 ---------------------------------
 
-To reflect across the line through :math:`\vec{\mathbf{b}}`, rotate so that :math:`\vec{\mathbf{b}}` lies
-on the x-axis (the rotation :math:`R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}` of
+To reflect across the line through :math:`\vec{\mathbf{a}}`, rotate so that :math:`\vec{\mathbf{a}}` lies
+on the :math:`\vec{\mathbf{e}}_1` axis (the rotation :math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` of
 :doc:`proof-rotate-from-a-to-b`), reflect there by :eq:`eq-reflect-e1`, and rotate back. On the
-x-axis, :math:`x * \vec{\mathbf{e}}_1` is the projection and :math:`y * \vec{\mathbf{e}}_2` the rejection,
-so "keep :math:`x`, flip :math:`y`" is the projection minus the rejection, and rotating back keeps
+:math:`\vec{\mathbf{e}}_1` axis, the first coordinate along :math:`\vec{\mathbf{e}}_1` is the projection and the second
+along :math:`\vec{\mathbf{e}}_2` the rejection, so "keep the first, flip the second" is the projection minus the rejection, and rotating back keeps
 that true:
 
 .. math::
    :label: eq-reflect-vector
 
-   \operatorname{ref}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})
-     = \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) - \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}).
+   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+     = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) - \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}).
 
 The same reflection, as a product
 ---------------------------------
@@ -62,22 +69,22 @@ The geometric product gives the reflection with no rotation at all:
 .. math::
    :label: eq-reflect-sandwich
 
-   \operatorname{ref}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})
-     = \vec{\mathbf{b}} * \vec{\mathbf{a}} * \vec{\mathbf{b}}^{-1}.
+   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+     = \vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}.
 
-The part of :math:`\vec{\mathbf{a}}` along :math:`\vec{\mathbf{b}}` commutes with :math:`\vec{\mathbf{b}}`, so
-:math:`\vec{\mathbf{b}}` and :math:`\vec{\mathbf{b}}^{-1}` (the pair numbered alike) cancel around it and it stays:
+The part of :math:`\vec{\mathbf{x}}` along :math:`\vec{\mathbf{a}}` commutes with :math:`\vec{\mathbf{a}}`, so
+:math:`\vec{\mathbf{a}}` and :math:`\vec{\mathbf{a}}^{-1}` (the pair numbered alike) cancel around it and it stays:
 
 .. math::
 
-   \underbrace{\vec{\mathbf{b}}}_{1} * \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) * \underbrace{\vec{\mathbf{b}}^{-1}}_{1}
-   = \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) * \underbrace{\vec{\mathbf{b}}}_{1} * \underbrace{\vec{\mathbf{b}}^{-1}}_{1}
-   = \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}).
+   \underbrace{\vec{\mathbf{a}}}_{1} * \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) * \underbrace{\vec{\mathbf{a}}^{-1}}_{1}
+   = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) * \underbrace{\vec{\mathbf{a}}}_{1} * \underbrace{\vec{\mathbf{a}}^{-1}}_{1}
+   = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}).
 
-The part across anticommutes with :math:`\vec{\mathbf{b}}` (swapping two perpendicular vectors flips
+The part across anticommutes with :math:`\vec{\mathbf{a}}` (swapping two perpendicular vectors flips
 the sign), so it comes out negated. Along kept, across flipped: :eq:`eq-reflect-vector` again. In the easy case
-:math:`\vec{\mathbf{b}} = \vec{\mathbf{e}}_1` the product is
-:math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{a}} * \vec{\mathbf{e}}_1`, and multiplying it out gives
+:math:`\vec{\mathbf{a}} = \vec{\mathbf{e}}_1` the product is
+:math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{x}} * \vec{\mathbf{e}}_1`, and multiplying it out gives
 :eq:`eq-reflect-e1`.
 
 A reflection keeps every length, and reflecting twice across the same line gives back the vector

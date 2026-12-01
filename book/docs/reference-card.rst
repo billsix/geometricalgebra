@@ -29,7 +29,7 @@ The names used in the middle column:
 
    A, B &: \text{any multivectors}, \qquad \langle A \rangle_r = \text{the part of } A
    \text{ of grade } r, \qquad \tilde{A} = \text{the reverse of } A, \\
-   \vec{\mathbf{a}}, \vec{\mathbf{b}}, \vec{\mathbf{v}} &: \text{vectors}, \qquad
+   \vec{\mathbf{a}}, \vec{\mathbf{b}}, \vec{\mathbf{x}} &: \text{vectors}, \qquad
    m, \theta : \text{plain numbers}, \qquad i : \text{a unit bivector}, \ i * i = -1, \\
    I &= 1 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \cdots * \vec{\mathbf{e}}_n
    \quad \text{(the unit of area in the plane, of volume in space)}.
@@ -72,21 +72,21 @@ The names used in the middle column:
        :math:`\text{area} = |\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|`
      - ``a.cosine(b)``, ``a.area(b)``
    * - :doc:`Projection and rejection <notebooks/reference-projection-rejection>`
-     - :math:`\operatorname{proj}_{B}(A) = (A \cdot B) * B^{-1}`,
-       :math:`\operatorname{rej}_{B}(A) = (A \wedge B) * B^{-1}`
+     - :math:`\operatorname{proj}(A; B) = (A \cdot B) * B^{-1}`,
+       :math:`\operatorname{rej}(A; B) = (A \wedge B) * B^{-1}`
      - ``A.projected_onto(B)``, ``A.rejected_away_from(B)``
    * - :doc:`Reflection <notebooks/reference-reflection>`
-     - :math:`\operatorname{ref}_{B}(A) = \operatorname{proj}_{B}(A) - \operatorname{rej}_{B}(A)`
+     - :math:`\operatorname{ref}(A; B) = \operatorname{proj}(A; B) - \operatorname{rej}(A; B)`
      - ``A.reflected_across(B)``
    * - :doc:`Rotation <notebooks/reference-rotation>`
-     - :math:`\vec{\mathbf{v}} \mapsto R * \vec{\mathbf{v}} * \tilde{R}`,
+     - :math:`\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = R * \vec{\mathbf{x}} * \tilde{R}`,
        :math:`R = \cos(\theta / 2) - \sin(\theta / 2) * i`
      - ``plane_rotation(a, b)(θ)``
    * - :doc:`The dual <notebooks/reference-dual>`
      - :math:`A^{*} = A * I^{-1}`
      - ``A.dual()``
    * - :doc:`Scaling and translation <notebooks/reference-scaling-translation>`
-     - :math:`m * \vec{\mathbf{v}}`, :math:`\vec{\mathbf{v}} + \vec{\mathbf{b}}`
+     - :math:`s(\vec{\mathbf{x}}; m) = m * \vec{\mathbf{x}}`, :math:`t(\vec{\mathbf{x}}; \vec{\mathbf{b}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}`
      - ``uniform_scale(m=m)``, ``translate(b=b)``
    * - :doc:`The reciprocal frame <notebooks/reference-reciprocal-frame>`
      - :math:`\vec{\mathbf{a}}^1 \cdot \vec{\mathbf{a}} = 1`, :math:`\vec{\mathbf{a}}^1 \cdot \vec{\mathbf{b}} = 0`

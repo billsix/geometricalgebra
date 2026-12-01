@@ -53,6 +53,7 @@ first. Part III rebuilds the plane from scratch, so it is its own chain.
 
    hook
    canonical-form
+   notation
    one-dimension
    multiplication
    trigonometry

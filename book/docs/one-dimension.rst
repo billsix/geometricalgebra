@@ -24,23 +24,30 @@ functions.
 Two pieces
 ----------
 
-Think of the input as a number :math:`x` on a number line, written :math:`x * \vec{\mathbf{e}}_1`:
-:math:`x` steps along the line's direction :math:`\vec{\mathbf{e}}_1`. Two functions act on it.
+Think of the input as an arrow on a number line, :math:`\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1`:
+:math:`x_1` steps along the line's direction :math:`\vec{\mathbf{e}}_1`. The intercept is an arrow on the
+same line, :math:`\vec{\mathbf{b}} = b_1 * \vec{\mathbf{e}}_1`. Two functions act on the input, written the way
+:doc:`notation` says.
 
-- The **uniform scale** :math:`S_m` stretches it by the factor :math:`m`:
-  :math:`S_m(x * \vec{\mathbf{e}}_1) = m * x * \vec{\mathbf{e}}_1`. A negative :math:`m` also flips it.
-- The **translate** :math:`T_b` slides it :math:`b` steps along the line:
-  :math:`T_b(x * \vec{\mathbf{e}}_1) = x * \vec{\mathbf{e}}_1 + b * \vec{\mathbf{e}}_1`.
+- The **uniform scale** stretches it by the factor :math:`m`:
+  :math:`s(\vec{\mathbf{x}}; m) = m * \vec{\mathbf{x}}`. A negative :math:`m` also flips it.
+- The **translate** slides it along the line by :math:`\vec{\mathbf{b}}`:
+  :math:`t(\vec{\mathbf{x}}; \vec{\mathbf{b}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}`.
 
 Scale first, then translate:
 
 .. math::
    :label: eq-mx-plus-b
 
-   f = T_b \circ S_m, \qquad f(x * \vec{\mathbf{e}}_1) = (m * x + b) * \vec{\mathbf{e}}_1.
+   f(\Box; m, \vec{\mathbf{b}}) = t(\Box; \vec{\mathbf{b}}) \circ s(\Box; m),
+   \qquad
+   \vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}}.
 
-On graph paper, changing :math:`m` with :math:`b = 0` swings the line about the origin, and
-changing :math:`b` with :math:`m = 1` slides the line :math:`y = x` up and down. The companion
+In coordinates that is :math:`(m * x_1 + b_1) * \vec{\mathbf{e}}_1`, the number you would have worked out in
+high school, along :math:`\vec{\mathbf{e}}_1`.
+
+On graph paper, changing :math:`m` with :math:`\vec{\mathbf{b}} = 0` swings the line about the origin, and
+changing :math:`\vec{\mathbf{b}}` with :math:`m = 1` slides the line :math:`y = x` up and down. The companion
 notebook draws both families.
 
 Along one direction
@@ -49,9 +56,9 @@ Along one direction
 The graph paper puts the output on a second axis, but nothing in :eq:`eq-mx-plus-b` points up.
 The input points along :math:`\vec{\mathbf{e}}_1` and so does the output. So draw each input on a
 number line on the left and its output on a number line on the right, pointing the same way: the
-scale step, then the translate step, landing on :math:`m * x + b`.
+scale step, then the translate step, landing on :math:`m * \vec{\mathbf{x}} + \vec{\mathbf{b}}`.
 
-Stack those pictures for :math:`x = -5, -4, \ldots, 5`, one row each, and tilt your head to the
+Stack those pictures for :math:`x_1 = -5, -4, \ldots, 5`, one row each, and tilt your head to the
 right. The output dots fall on a straight line, the same line as on the graph paper. The graph
 paper spread the outputs out sideways, one column per input, so you could see them all at once;
 along one direction, an input and its output share a line.

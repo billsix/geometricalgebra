@@ -17,27 +17,27 @@ The Geometric Product
    Draft. The prose is agent-drafted; the maintainer's voice pass is pending.
 
 In :doc:`proof-rotate` we derived, from high-school trigonometry, that rotating a point
-:math:`\vec{\mathbf{a}}` by an angle :math:`\theta` about the origin gives
+:math:`\vec{\mathbf{x}}` by an angle :math:`\theta` about the origin gives
 
 .. math::
 
-   \vec{\mathbf{r}}(\vec{\mathbf{a}}; \theta) = \cos(\theta) * \vec{\mathbf{a}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2),
-   \qquad \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) = \begin{bmatrix} -a_2 \\ a_1 \end{bmatrix}.
+   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2),
+   \qquad \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = \begin{bmatrix} -x_2 \\ x_1 \end{bmatrix}.
 
-The 90° rotation :math:`(-a_2, a_1)` is the key. **It is a product.** Write
+The 90° rotation :math:`(-x_2, x_1)` is the key. **It is a product.** Write
 the two basis directions as :math:`\vec{\mathbf{e}}_1` and :math:`\vec{\mathbf{e}}_2`, and define their *geometric
-product* :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` — call it :math:`\mathbf{e}_{12}`. Multiplying :math:`\vec{\mathbf{a}}` by
+product* :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` — call it :math:`\mathbf{e}_{12}`. Multiplying :math:`\vec{\mathbf{x}}` by
 :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` on the right turns it 90°:
 
 .. math::
 
-   \vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = (a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2
-                   = -a_2 * \vec{\mathbf{e}}_1 + a_1 * \vec{\mathbf{e}}_2.
+   \vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = (x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2
+                   = -x_2 * \vec{\mathbf{e}}_1 + x_1 * \vec{\mathbf{e}}_2.
 
 (The two facts used, :math:`\vec{\mathbf{e}}_1 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = \vec{\mathbf{e}}_2` and :math:`\vec{\mathbf{e}}_2 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = -\vec{\mathbf{e}}_1`, are the
 multiplication rules of the algebra, spelled out in :doc:`defining-g2`.)
 
-Turn by 90° twice and the vector points the other way: :math:`(\vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = -\vec{\mathbf{a}}`.
+Turn by 90° twice and the vector points the other way: :math:`(\vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = -\vec{\mathbf{x}}`.
 So :math:`(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = -1`. This object squares to :math:`-1`, just like the imaginary unit
 :math:`i` from precalculus. :doc:`blade-square-sign` works out why, by counting.
 
@@ -45,21 +45,21 @@ So the whole rotation is a single multiplication:
 
 .. math::
 
-   \vec{\mathbf{r}}(\vec{\mathbf{a}}; \theta) &= \cos(\theta) * \vec{\mathbf{a}} + \sin(\theta) * (\vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)) \\
-                                              &= \vec{\mathbf{a}} * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2).
+   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) &= \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * (\vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)) \\
+                                              &= \vec{\mathbf{x}} * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2).
 
 Check it in coordinates. Multiply the right-hand side out, component by component, and compare
 with the formula we started from:
 
 .. math::
 
-   \vec{\mathbf{a}} * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
-     &= \cos(\theta) * (a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2) \\
-     &\quad + \sin(\theta) * (-a_2 * \vec{\mathbf{e}}_1 + a_1 * \vec{\mathbf{e}}_2) \\
-     &= (a_1 * \cos(\theta) - a_2 * \sin(\theta)) * \vec{\mathbf{e}}_1 \\
-     &\quad + (a_1 * \sin(\theta) + a_2 * \cos(\theta)) * \vec{\mathbf{e}}_2,
+   \vec{\mathbf{x}} * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+     &= \cos(\theta) * (x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2) \\
+     &\quad + \sin(\theta) * (-x_2 * \vec{\mathbf{e}}_1 + x_1 * \vec{\mathbf{e}}_2) \\
+     &= (x_1 * \cos(\theta) - x_2 * \sin(\theta)) * \vec{\mathbf{e}}_1 \\
+     &\quad + (x_1 * \sin(\theta) + x_2 * \cos(\theta)) * \vec{\mathbf{e}}_2,
 
-exactly the two coordinates of :math:`\vec{\mathbf{r}}(\vec{\mathbf{a}}; \theta)` in :doc:`proof-rotate`,
+exactly the two coordinates of :math:`\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)` in :doc:`proof-rotate`,
 equation :eq:`eq-rotate-formula`. (The Lean
 proofs state this as ``vec_mul_fullAngleRotor`` in ``proofs/GacalcProofs/Rotation2D.lean``.)
 
@@ -69,7 +69,7 @@ we mean when we say the geometric product produces a rotation — an **action**,
 number. The one-sided, full-angle form works because in two dimensions nothing lies outside
 the plane of rotation. The form that survives into three dimensions is the *half-angle*
 rotor :math:`\cos(\theta/2) - \sin(\theta/2) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` applied as a sandwich
-:math:`R * \vec{\mathbf{v}} * \tilde{R}`; gacalc's ``plane_rotation`` uses it under the hood, and the
+:math:`R * \vec{\mathbf{x}} * \tilde{R}`; gacalc's ``plane_rotation`` uses it under the hood, and the
 companion notebook checks that the two give the same answer. (gacalc's Lean proofs name the two
 objects ``fullAngleRotor`` and ``rotor``, and prove them equal in effect.)
 
@@ -82,16 +82,16 @@ addition**, rotation distributes too:
 .. math::
    :label: eq-rotation-distributive
 
-   (\vec{\mathbf{u}} + \vec{\mathbf{v}}) * R = \vec{\mathbf{u}} * R + \vec{\mathbf{v}} * R.
+   (\vec{\mathbf{a}} + \vec{\mathbf{b}}) * R = \vec{\mathbf{a}} * R + \vec{\mathbf{b}} * R.
 
 Rotating a sum is the same as rotating each piece and adding. That one fact is the whole game. Write
-any vector in the **natural basis**, :math:`\vec{\mathbf{v}} = v_1 * \vec{\mathbf{e}}_1 + v_2 * \vec{\mathbf{e}}_2`, and
+any vector in the **natural basis**, :math:`\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2`, and
 distribute:
 
 .. math::
 
-   \vec{\mathbf{v}} * R = (v_1 * \vec{\mathbf{e}}_1 + v_2 * \vec{\mathbf{e}}_2) * R
-               = v_1 * (\vec{\mathbf{e}}_1 * R) + v_2 * (\vec{\mathbf{e}}_2 * R).
+   \vec{\mathbf{x}} * R = (x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2) * R
+               = x_1 * (\vec{\mathbf{e}}_1 * R) + x_2 * (\vec{\mathbf{e}}_2 * R).
 
 A rotation is **completely determined by what it does to** :math:`\vec{\mathbf{e}}_1` **and**
 :math:`\vec{\mathbf{e}}_2` — rotate those two, and every vector's rotation follows by distributing. (This is
@@ -116,7 +116,7 @@ projection and rejection instead of rotation (:doc:`product-from-projection`), a
 same product.
 
 The companion notebook builds :math:`R` in gacalc and checks — symbolically — that
-:math:`\vec{\mathbf{a}} * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)` equals both the coordinate formula
+:math:`\vec{\mathbf{x}} * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)` equals both the coordinate formula
 above and gacalc's own rotation.
 
 .. toctree::

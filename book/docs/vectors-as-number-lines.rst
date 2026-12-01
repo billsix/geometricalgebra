@@ -16,8 +16,8 @@ Vectors as Relative Number Lines
 
    Draft. The prose is agent-drafted; the maintainer's voice pass is pending.
 
-In :doc:`one-dimension` the input :math:`x * \vec{\mathbf{e}}_1` was a number on a number line:
-:math:`\vec{\mathbf{e}}_1` gave the direction and the length of one step, and :math:`x` counted the
+In :doc:`one-dimension` the input :math:`\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1` was an arrow on a number line:
+:math:`\vec{\mathbf{e}}_1` gave the direction and the length of one step, and :math:`x_1` counted the
 steps. Nothing about :math:`\vec{\mathbf{e}}_1` was special. Any arrow :math:`\vec{\mathbf{v}}` that is
 not zero lays down a number line of its own, the multiples :math:`t * \vec{\mathbf{v}}`, with
 :math:`\vec{\mathbf{v}}` as the step: :math:`t = 1` is the tip of :math:`\vec{\mathbf{v}}`,
