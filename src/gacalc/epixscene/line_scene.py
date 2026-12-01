@@ -9,6 +9,14 @@ Three kinds of picture:
   on a number line on the right, both pointing the same way
   (:func:`number_lines_scene`, :func:`number_line`, :func:`step`). Stacked one row per
   input, the output tips trace the familiar line when the page is turned sideways;
+- **relative number lines**: the input's number line with, above it, one number line
+  per step of a composition, each the line the step leaves behind (its origin moved,
+  its unit stretched), so a point can be counted on any of them, as skip counting is
+  taught (:func:`relative_lines_scene`, :func:`relative_number_line`,
+  :func:`count_across`);
+- **a multivector's coefficients**, one number line per blade with a dot at the
+  coefficient (:func:`multivector_lines`), for the explorations ``displaymv.py`` and
+  ``displayg3.py``;
 - **a vector's number line** in the plane, its multiples ``t * v`` with a tick at each
   integer (:func:`slanted_number_line`), for ``vectors-as-number-lines.py``;
 - **a table plotted in the plane**: each input ``x * e_1`` with its output ``y * e_1``
@@ -25,9 +33,13 @@ gate). CC0, like the other figure helpers.
 from __future__ import annotations
 
 import math
-from collections.abc import Generator, Sequence
+import random
+from collections.abc import Generator, Mapping, Sequence
 from contextlib import contextmanager
 
+import sympy
+
+from gacalc.base import Blade, MultiVectorBase, Real, blade_latex
 from gacalc.epixscene.scene2d import (
     BACKGROUND,
     BLUE,
@@ -52,13 +64,17 @@ __all__: list[str] = [
     "PURPLE",
     "PendingFigure",
     "Point",
+    "count_across",
     "graph_line",
     "graph_paper_scene",
     "line_through",
+    "multivector_lines",
     "number_line",
     "number_lines_scene",
     "plot_row",
     "plotted_table_scene",
+    "relative_lines_scene",
+    "relative_number_line",
     "slanted_number_line",
     "step",
     "tip",
@@ -220,6 +236,177 @@ def tip(
             text=text,
             align=epix.LabelPos.t,
         )
+
+
+RELATIVE_SPACING: float = 1.4  # the height between two relative number lines
+
+
+@contextmanager
+def relative_lines_scene(
+    low: float, high: float, lines: int
+) -> Generator[PendingFigure]:
+    """A figure for ``lines`` horizontal number lines, ``RELATIVE_SPACING`` apart, the
+    first at height 0, spanning the positions ``low`` to ``high``."""
+    lower_left: Point = Point(x=low - 3.0, y=-0.9)
+    upper_right: Point = Point(x=high + 1.5, y=(lines - 1) * RELATIVE_SPACING + 0.9)
+    width: float = upper_right.x1() - lower_left.x1()
+    height: float = upper_right.x2() - lower_left.x2()
+    size: str = f"{width * GRAPH_UNIT_IN:.2f}x{height * GRAPH_UNIT_IN * 1.6:.2f}in"
+    fig: PendingFigure
+    with epix.figure(
+        lower_left=lower_left, upper_right=upper_right, size=size, background=BACKGROUND
+    ) as fig:
+        epix.font_size(size="footnotesize")
+        yield fig
+
+
+def relative_number_line(
+    line: int,
+    origin: float,
+    unit: float,
+    low: int,
+    high: int,
+    color: epix.Color,
+    text: str,
+) -> None:
+    """Number line ``line`` of a :func:`relative_lines_scene`: its ``0`` at the position
+    ``origin``, its ``1`` one ``unit`` further, a tick and a label at every integer from
+    ``low`` to ``high``, and its name ``text`` at the left end, all in ``color``."""
+    y: float = line * RELATIVE_SPACING
+    start: float = origin + low * unit
+    end: float = origin + high * unit
+    epix.pen(color=color, width=0.9)
+    epix.arrow(
+        tail=Point(x=min(start, end), y=y),
+        head=Point(x=max(start, end) + 0.6, y=y),
+        scale=0.5,
+    )
+    epix.label_color(color=color)
+    mark: int
+    for mark in range(low, high + 1):
+        at: float = origin + mark * unit
+        epix.pen(color=color, width=1.4 if mark == 0 else 0.9)
+        tick: float = 2 * _TICK if mark == 0 else _TICK
+        epix.line(tail=Point(x=at, y=y - tick), head=Point(x=at, y=y + tick))
+        epix.label(
+            at=Point(x=at, y=y),
+            offset=Point(x=0, y=-6),
+            text=f"${mark}$",
+            align=epix.LabelPos.b,
+        )
+    epix.label(
+        at=Point(x=min(start, end), y=y),
+        offset=Point(x=-8, y=0),
+        text=text,
+        align=epix.LabelPos.l,
+    )
+
+
+def count_across(
+    top_line: int, top_at: float, bottom_line: int, bottom_at: float, color: epix.Color
+) -> None:
+    """A dashed line from the position ``top_at`` on relative line ``top_line`` down to
+    ``bottom_at`` on ``bottom_line``, with a dot at each end: one point, counted on two
+    lines."""
+    top: Point = Point(x=top_at, y=top_line * RELATIVE_SPACING)
+    bottom: Point = Point(x=bottom_at, y=bottom_line * RELATIVE_SPACING)
+    epix.pen(color=color, width=0.9)
+    epix.dashed()
+    epix.line(tail=top, head=bottom)
+    epix.line_style(style="-")
+    epix.dot(at=top)
+    epix.dot(at=bottom)
+
+
+def multivector_lines(
+    value: MultiVectorBase, symbolic_reach: float = 0.8, random_seed: int = 0
+) -> PendingFigure:
+    """``value`` drawn as one horizontal number line per blade, stacked by grade.
+
+    Each line carries a dot at that blade's coefficient, labelled with it, and the
+    blade's name at its left end; the multivector itself is the caption. A numeric
+    coefficient is a blue dot at its value. A symbolic one has no value to mark, so
+    its purple dot sits at a seeded random position within ``symbolic_reach`` of 0,
+    labelled with the symbol, so the rows do not all stack at 0 (``random_seed`` makes
+    the picture the same on every run). Works on any representation, through
+    ``to_blade_dict``.
+    """
+    coefficients: Mapping[Blade, Real] = value.to_blade_dict()
+    blades: list[Blade] = sorted(coefficients, key=lambda blade: (len(blade), blade))
+    if not blades:
+        blades = [()]
+    # S311: these numbers only place dots in a picture; nothing depends on them
+    # being unpredictable.
+    chooser: random.Random = random.Random(x=random_seed)  # noqa: S311
+
+    def position(coefficient: Real) -> float | None:
+        """The coefficient as a number, or None when it is symbolic."""
+        try:
+            return float(coefficient)
+        except TypeError, ValueError:
+            return None
+
+    # the empty multivector has no blades; its one line, the scalar, is at 0
+    known: dict[Blade, Real] = {(): 0, **coefficients}
+    numbers: list[float | None] = [position(coefficient=known[b]) for b in blades]
+    places: list[float] = [
+        number
+        if number is not None
+        else chooser.uniform(a=-symbolic_reach, b=symbolic_reach)
+        for number in numbers
+    ]
+    reach: float = 1.2 * max(1.0, *(abs(place) for place in places))
+    rows: int = len(blades)
+    lower_left: Point = Point(x=-1.45 * reach, y=-0.6)
+    upper_right: Point = Point(x=1.1 * reach, y=rows + 0.2)
+    width: float = upper_right.x1() - lower_left.x1()
+    size: str = f"4.20x{(rows + 0.8) * 0.42:.2f}in"
+    fig: PendingFigure
+    with epix.figure(
+        lower_left=lower_left, upper_right=upper_right, size=size, background=BACKGROUND
+    ) as fig:
+        epix.font_size(size="small")
+        epix.label_color(color=epix.black())
+        epix.label(
+            at=Point(x=lower_left.x1() + 0.5 * width, y=rows - 0.2),
+            offset=Point(x=0, y=0),
+            text=value._repr_latex_(),
+            align=epix.LabelPos.c,
+        )
+        row: int
+        blade: Blade
+        number: float | None
+        place: float
+        for row, (blade, number, place) in enumerate(
+            zip(blades, numbers, places, strict=True)
+        ):
+            y: float = rows - 1 - row
+            epix.pen(color=GRID, width=0.6)
+            epix.line(tail=Point(x=-reach, y=y), head=Point(x=reach, y=y))
+            epix.pen(color=epix.black(), width=0.9)
+            epix.line(tail=Point(x=0, y=y - _TICK), head=Point(x=0, y=y + _TICK))
+            epix.label_color(color=epix.black())
+            epix.label(
+                at=Point(x=-reach, y=y),
+                offset=Point(x=-6, y=0),
+                text=f"${blade_latex(blade=blade)}$" if blade else "$1$",
+                align=epix.LabelPos.l,
+            )
+            color: epix.Color = BLUE if number is not None else PURPLE
+            epix.pen(color=color, width=1.0)
+            epix.label_color(color=color)
+            epix.dot(at=Point(x=place, y=y))
+            epix.label(
+                at=Point(x=place, y=y),
+                offset=Point(x=0, y=5),
+                text=(
+                    f"${number:g}$"
+                    if number is not None
+                    else f"${sympy.latex(expr=known[blade])}$"
+                ),
+                align=epix.LabelPos.t,
+            )
+    return fig
 
 
 def slanted_number_line(

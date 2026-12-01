@@ -12,6 +12,11 @@ Releases before 0.0.14 predate this changelog and are not retro-documented here 
 ## [Unreleased]
 
 ### Added
+- **`gacalc.epixscene.line_scene.multivector_lines(value)`**: a multivector as one number line per blade, a dot at each
+  coefficient, the ePiX picture `nbplotutils.plot_multivector` drew. **`gacalc.epixscene.paper_scene`**: `mapping_of`
+  (a gacalc function as the `Mapping` `carried_paper` takes), `carried_circle`, `labelled_triangle` and `ISOSCELES`.
+  **`frame_scene.scene_3d(camera=…)`** sets the figure's viewpoint (default `CAMERA`). **`line_scene`**:
+  `relative_lines_scene`, `relative_number_line`, `count_across`, the relative number lines of `one-dimension`.
 - **`G.symbolic_scalar`, `symbolic_vector`, `symbolic_bivector`, `symbolic_trivector`,
   `symbolic_versor`, `symbolic_odd`** (classmethods of the full class in `g1`, `g2`, `g3`; each
   exists where the algebra has that type): `g3.G.symbolic_vector(prefix="p")` is a `g3.Vector` with
@@ -173,6 +178,11 @@ Releases before 0.0.14 predate this changelog and are not retro-documented here 
   projection** instead of dividing by a vector; their values are unchanged. The "not on the line"
   `ValueError` now names the caller and its call site (`coordinate_along (transforms.py:N): …`)
   rather than starting `coordinate_along: …`.
+
+### Deprecated
+- **`gacalc.nbplotutils`** (the matplotlib helpers: `create_graphs`, `create_graphs_3d`, `draw_*`, `plot_multivector`,
+  `sine`, …). No notebook in the repository uses it now; the explorations draw with ePiX. It will be removed in a later
+  version; its display helpers live on in `gacalc.nbdisplay`.
 
 ### Fixed
 - **`nbdisplay.product_table_markdown` / `show_mult`**: a bar in a cell (`|B|^2`, sympy's

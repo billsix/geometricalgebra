@@ -32,9 +32,9 @@ import warnings
 
 import sympy
 from IPython.display import Math, display
-from matplotlib.figure import Figure
 
 from gacalc.base import MultiVectorBase, MultiVectorFn, Real
+from gacalc.epixscene.line_scene import multivector_lines
 from gacalc.gn import (
     MultiVector,
     a_1,
@@ -49,7 +49,6 @@ from gacalc.gn import (
     sym_vec3_2,
 )
 from gacalc.nbdisplay import at_values, show_cancellation, show_difference, show_mult
-from gacalc.nbplotutils import plot_multivector
 
 # turn warnings into exceptions
 warnings.filterwarnings("error", category=RuntimeWarning)
@@ -720,21 +719,19 @@ show_mult(
 # Pictures of multivectors
 # ------------------------
 #
-# `plot_multivector` draws a multivector as a stack of number lines, one per blade,
+# `multivector_lines` draws a multivector as a stack of number lines, one per blade,
 # with a dot at each coefficient. A mixed multivector of 𝒢₃:
 
 # %%
-figure: Figure = plot_multivector(
-    2 * one + 3 * e_1 - 1.5 * e_2 + 4 * e_3 + 0.7 * (e_1 * e_2)
-)
+multivector_lines(value=2 * one + 3 * e_1 - 1.5 * e_2 + 4 * e_3 + 0.7 * (e_1 * e_2))
 
 # %% [markdown]
 # A symbolic coefficient has no value to mark, so its dot sits at a small arbitrary
 # position near $0$, labelled with the symbol. An 8-dimensional symbolic vector:
 
 # %%
-figure = plot_multivector(
-    MultiVector.symbolic_multivector(n=8, prefix="a").r_vector_part(1)
+multivector_lines(
+    value=MultiVector.symbolic_multivector(n=8, prefix="a").r_vector_part(1)
 )
 
 # %% [markdown]
@@ -744,20 +741,20 @@ figure = plot_multivector(
 
 # %%
 p: MultiVector = 3 * e_1 - 1.5 * e_2
-figure = plot_multivector(p)
+multivector_lines(value=p)
 
 # %% [markdown]
 # the second vector,
 
 # %%
 q: MultiVector = 1.5 * e_1 + 5 * e_2
-figure = plot_multivector(q)
+multivector_lines(value=q)
 
 # %% [markdown]
 # and their product:
 
 # %%
-figure = plot_multivector(p * q)
+multivector_lines(value=p * q)
 
 # %% [markdown]
 # Transforms (`translate`, `scale_non_uniform`, rotations) and the graph-paper pictures

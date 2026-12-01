@@ -337,6 +337,9 @@ order. Sections A–D and G–I placement is inferred — reorder freely.*
 **B. 1D warm-up — `m·x + b`**
 - One dimension first: `m·x + b`, **input value on the left, output value on the right**,
   on **overlaid graph paper**, with vectors **showing implicitly what's happening**.
+  As built (2026-12-01, `tasks/archive/2026/12/01/one-dimension-teach-plotting-from-scratch.md`): a table,
+  each row as dots on two number lines, the stacked rows and the head-tilt ("up" as a choice), then the scale
+  and translate as relative number lines, one per step; the turn by `e_1 * e_2` is on `plotting-a-table`.
 
 **C. Review of familiar math (relate to what they know)**
 - Multiplication across the number types they grew up with — integers, signed integers,

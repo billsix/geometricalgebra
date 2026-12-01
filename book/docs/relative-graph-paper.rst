@@ -33,6 +33,7 @@ turns it about the origin. A ruler works the same way: a length means nothing un
 
 ..
    covers: pearson-geo/transformations/compositions
+   covers: im-geo/coordinate/transformations-as-functions
 
 Two ways to read a composition
 ------------------------------

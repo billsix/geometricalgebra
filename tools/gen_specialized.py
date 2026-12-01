@@ -3634,7 +3634,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
 # holds for the full representations (``Gn``, the full ``G``); a graded type returns
 # the resolved product type instead (``Vector * Vector`` is a ``Versor``,
 # ``Scalar + Vector`` a ``G``), as tasks/reference/generated-product-typing.md
-# describes.  ty reports such an override as ``invalid-method-override``.
+# describes.  ty reports such an override as ``incompatible-method-override``.
 #
 # Two groups, because ty matches the base signature differently:
 # * the base takes ``rhs: Self`` -- the override conflicts only when its
@@ -3673,12 +3673,12 @@ ANY_OPERAND_RETURN_OVERRIDES: frozenset[str] = frozenset(
 
 
 def mark_graded_return_overrides(nodes: Sequence[ast.stmt], full_name: str) -> None:
-    """Suppress ``invalid-method-override`` on each graded type's resolved-type override.
+    """Suppress ``incompatible-method-override`` on each graded type's resolved-type override.
 
     Mutates the class ``ast`` nodes in place.  In every graded class (not the full
     class), the implementation (not an ``@overload`` stub) of each method that ty
     finds incompatible with the base's ``-> Self`` -- per the two groups above --
-    gets a trailing ``# ty: ignore[invalid-method-override]`` on its ``def`` line.
+    gets a trailing ``# ty: ignore[incompatible-method-override]`` on its ``def`` line.
     The reason is at ``SELF_OPERAND_RETURN_OVERRIDES``: the base's ``-> Self`` is the
     full representations' contract, and the graded types change the return type on
     purpose.  Every other ty rule still applies to these methods.
@@ -3723,7 +3723,7 @@ def mark_graded_return_overrides(nodes: Sequence[ast.stmt], full_name: str) -> N
                     conflicts = False
             if conflicts:
                 function.decorator_list.append(
-                    header_comment("ty: ignore[invalid-method-override]")
+                    header_comment("ty: ignore[incompatible-method-override]")
                 )
 
 
@@ -5642,7 +5642,7 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
     )
     # the base declares ``-> Self``; the full class returns each grade's own type
     rvp_impl.decorator_list.append(
-        header_comment("ty: ignore[invalid-method-override]")
+        header_comment("ty: ignore[incompatible-method-override]")
     )
     # the classes holding the even grades and the odd grades of 𝒢ₙ
     even_type: str = "Versor" if n >= 2 else scalar_spec(n).name

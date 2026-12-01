@@ -98,6 +98,10 @@ scene inside `with epix.figure(...) as fig:` and leaves `fig` at module level.
   installed `gacalc.epixscene` package (below), so they run from any working directory. Pick per page: the
   prebuilt path for a figure referenced from `.rst` prose, the live path for figures that sit
   beside the computation that produced them.
+- **The pin is `fd02850`** (epix-mirror `master`, 2026-11-30; moved 2026-12-01 from `5f7a8c2`): 20 libepix bug fixes,
+  `unique_ptr` ownership and a sanitizer gate, `RenderError` (a failed render now says why) and new bindings. The book's
+  50 prebuilt figures rendered pixel-identical across the bump
+  (`tasks/archive/2026/12/01/bump-epix-mirror-to-newest.md`). Programming3DComputerGraphics pins the same commit.
 - **Referencing:** `.. figure:: _static/epix/<name>.*` — the wildcard lets Sphinx pick the PDF
   for the `latex` builder and the PNG for `html`.
 - **Dark mode:** ghostscript's `pngalpha` PNGs are transparent, which read badly on the HTML
@@ -206,8 +210,9 @@ scene inside `with epix.figure(...) as fig:` and leaves `fig` at module level.
     `tasks/archive/2026/11/19/fill-placeholder-book-notebooks.md`). `gacalc.epixscene.venn_scene`
     `g2_subsets_scene()` draws the 𝒢₂ subsets diagram (also prebuilt as `g2subsets.py`, for
     `defining-g2`). `gacalc.epixscene.line_scene` draws `one-dimension`'s graph paper (`graph_paper_scene`,
-    `graph_line`) and its rows of paired number lines (`number_lines_scene`, `number_line`, `step`,
-    `tip`), and `vectors-as-number-lines`' number line along any vector (`slanted_number_line`). `gacalc.epixscene.paper_scene` draws graph paper carried by a function (`paper_scene`,
+    `graph_line`) its rows of paired number lines (`number_lines_scene`, `number_line`, `tip`), and its
+    relative number lines, one per step of a composition (`relative_lines_scene`, `relative_number_line`,
+    `count_across`), and `vectors-as-number-lines`' number line along any vector (`slanted_number_line`). `gacalc.epixscene.paper_scene` draws graph paper carried by a function (`paper_scene`,
     `carried_paper`) for `relative-graph-paper`. The function comes in
     as a `Mapping` Protocol whose parameters are named, so that each call passes keywords; a plain
     `Callable` forces positional calls, which `check_epix_keywords` fails as an "unknown callee".
@@ -230,9 +235,16 @@ scene inside `with epix.figure(...) as fig:` and leaves `fig` at module level.
   labels placed explicitly at well-separated radii.
 - **Why Python, not `.xp`:** the maintainer's choice (2026-10-07) — one language across the
   book's notebooks and figures, and the figure source is itself a runnable notebook.
-- **Decision (2026-10-06): coexist.** `nbplotutils.py` (matplotlib) stays for the interactive
-  notebooks; ePiX is the book's LaTeX-native figure source. First ported figure:
-  `rotate-goal` (`rotate.rst`, `proof-rotate.rst`), replacing the hand-drawn CC0 SVG.
+- **ePiX draws every figure** (William Emerison Six <billsix@gmail.com>, 2026-12-01). It replaced the
+  decision of 2026-10-06 that matplotlib (`nbplotutils.py`) stay beside ePiX for the interactive
+  notebooks: the five explorations that still used it were ported
+  (`tasks/archive/2026/12/01/port-explorations-to-epix.md`), and `nbplotutils` is deprecated. The
+  first ported figure (2026-10-06) was `rotate-goal` (`rotate.rst`, `proof-rotate.rst`), replacing a
+  hand-drawn CC0 SVG.
+- **A `scene_2d` box larger than about 3 units each side does not render:** `scene_2d` draws at
+  `UNIT_SCALE_IN` (1.2 in per unit), and Ghostscript fails (`figure not rendered: elaps`) on a page
+  that large. A bigger picture uses `bootstrap_live.scene_around`, which fits its points into a fixed
+  width (found porting the explorations, 2026-12-01).
 - **Gotcha:** a lean image (`MINIMAL_IMAGE=1`, so `USE_EPIX=0`) has no `elaps`; the renderer
   exits 2 with a message naming the flag, and `make docs` stops there — the book needs the
   full image anyway (`BUILD_DOCS=1`).

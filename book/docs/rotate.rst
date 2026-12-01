@@ -11,6 +11,7 @@
 
 ..
    covers: pearson-geo/transformations/rotations
+   covers: im-geo/constructions/defining-rotations
 
 Rotate
 ======

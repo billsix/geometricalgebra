@@ -3887,8 +3887,8 @@ class MultiVectorBase(abc.ABC):
         ``hint`` parameter exists only for signatures this library doesn't
         have).  The series then sums to:
 
-        * scalar ``s``                              →  e^s
-        * A² < 0  (a bivector; the 𝒢₃ pseudoscalar) →  cos(|A|) + sin(|A|) * Â
+        * scalar ``s``                              →  ``e^s``
+        * A² < 0  (a bivector; the 𝒢₃ pseudoscalar) →  ``cos(|A|) + sin(|A|) * Â``
 
         This is the **exponential map onto the rotors** (Dorst, Fontijne &
         Mann, *Geometric Algebra for Computer Science*, §7.4): for a unit
@@ -3896,6 +3896,10 @@ class MultiVectorBase(abc.ABC):
         half-angle rotor that ``transforms.plane_rotation`` /
         ``transforms.bivector_rotation`` build — "a rotor is the exponential of
         a bivector" — and it is automatically unit (cos²(θ) + sin²(θ) = 1).
+        The Lean proofs state it as ``GacalcProofs.G2.rotor_eq_expBivector``
+        (``rotor θ = expBivector (-(θ / 2))``, in ``proofs/GacalcProofs/Exp.lean``)
+        and, for the 𝒢₃ plane of ``e_1`` and ``e_2``,
+        ``GacalcProofs.G3.planeRotor_eq_expBivector12``.
 
         Defined **only** for the scalar and negative-square (A² < 0) cases;
         raises ``ValueError`` otherwise.  That covers A² not scalar at all (a

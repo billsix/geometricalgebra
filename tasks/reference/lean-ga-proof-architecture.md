@@ -574,8 +574,10 @@ Dorst–Fontijne–Mann); the two coincide for vector·bivector, hence are easy 
 - `Rotor.lean` — the versor chain re-done with the reverse sandwich: `rotorFromVectors = normalize ∘
   versorFromVectors` is a rotor, the bridge `(R/|R|) v (R/|R|)~ = R v R⁻¹` (`rotorSandwich_normalize`) turns each
   versor theorem into a rotor theorem by one `rw`, `normSq_versorFromVectors` is `Trig.lagrange_property` plus the
-  sum-of-two-squares form `normSq_versorFromVectors_eq`, and a 2D coda ties the from-vectors rotor of two unit
-  directions to the half-angle `rotor θ`.
+  sum-of-two-squares form `normSq_versorFromVectors_eq` (the 𝒢₂ versions here; the 𝒢₃ versions live in
+  `ProjectionRotation3D.lean` since 2026-12-01, where `projRotation_eq_sandwich` derives `|R|² ≠ 0` from the
+  nondegenerate plane through `magnitude_mul_add_dot_ne_zero_of_wedge`), and a 2D coda ties the from-vectors rotor
+  of two unit directions to the half-angle `rotor θ`.
 - `PlaneRotation3D.lean` — gacalc's `plane_rotation`/`bivector_rotation` in a general 3D plane: `planeRotor θ i =
   cos(θ/2) − sin(θ/2) * i` is a rotor for a unit bivector `i`, and `rotorSandwich_planeRotor` says
   `R * v * R̃ = v⊥ + cos(θ) * v∥ + sin(θ) * (v ⌋ i)`; corollaries `cos_between_rotorSandwich_planeRotor` and

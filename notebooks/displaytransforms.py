@@ -32,8 +32,20 @@ import math
 import typing
 
 import sympy
+from IPython.display import display
 
 from gacalc.base import Real
+from gacalc.epixscene.paper_scene import (
+    ISOSCELES,
+    PendingFigure,
+    Point,
+    carried_circle,
+    carried_paper,
+    labelled_triangle,
+    mapping_of,
+    paper_scene,
+)
+from gacalc.epixscene.scene2d import epix
 from gacalc.gn import (
     InvertibleFunction,
     MultiVector,
@@ -42,20 +54,11 @@ from gacalc.gn import (
     e_1,
     e_2,
     e_3,
+    identity,
     inverse,
     plane_rotation,
     scale_non_uniform,
     translate,
-)
-from gacalc.nbplotutils import (
-    create_basis,
-    create_graphs,
-    create_unit_circle,
-    create_x_and_y,
-    draw_isoceles_triangle,
-    draw_right_triangle,
-    draw_second_right_triangle,
-    mathtext_title,
 )
 
 # %% [markdown]
@@ -139,19 +142,23 @@ inverse(compose([R(sympy.pi / 2), T(5 * e_1 + 6 * e_2)]))
 # Draw graph paper
 # ----------------
 #
-# Just draw graph paper, where one unit in the x direction is blue,
-# and one unit in the y direction is pink.  The graph paper corresponds
-# to the numbers on the left and on the bottom.
+# Graph paper carried by a rotation: the carried grid is brown, its unit along
+# $\vec{\mathbf{e}}_1$ green and its unit along $\vec{\mathbf{e}}_2$ blue, with the
+# unit circle (purple) carried too. The standard paper stays underneath in light gray.
 #
 #
 
 # %%
 fn: InvertibleFunction[MultiVector] = R(math.radians(53.130102))
-with create_graphs(graph_bounds=(5, 5)) as axes:
-    create_basis(fn=fn)
-    create_x_and_y(fn=fn)
-    create_unit_circle(fn=fn)
-    axes.set_title(mathtext_title(fn._repr_latex_()))
+fig: PendingFigure
+with paper_scene(
+    lower_left=Point(x=-5, y=-5),
+    upper_right=Point(x=5, y=5),
+    caption=fn._repr_latex_(),
+) as fig:
+    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+fig
 
 
 # %% [markdown]
@@ -165,21 +172,15 @@ with create_graphs(graph_bounds=(5, 5)) as axes:
 
 # %%
 fn: InvertibleFunction[MultiVector] = R(math.radians(53.130102))
-with create_graphs(graph_bounds=(5, 5)) as axes:
-    create_basis(fn=R(0.0))
-    create_x_and_y(fn=R(0.0))
-    create_basis(
-        fn=fn,
-        xcolor=(0, 1, 0),
-        ycolor=(1, 1, 0),
-    )
-    create_x_and_y(
-        fn=fn,
-        xcolor=(0, 1, 0),
-        ycolor=(1, 1, 0),
-    )
-    create_unit_circle(fn=fn)
-    axes.set_title(mathtext_title(fn._repr_latex_()))
+fig: PendingFigure
+with paper_scene(
+    lower_left=Point(x=-5, y=-5),
+    upper_right=Point(x=5, y=5),
+    caption=fn._repr_latex_(),
+) as fig:
+    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+fig
 
 
 # %% [markdown]
@@ -194,23 +195,25 @@ with create_graphs(graph_bounds=(5, 5)) as axes:
 
 # %%
 fn: InvertibleFunction[MultiVector] = R(math.radians(53.130102))
-with create_graphs(graph_bounds=(5, 5)) as axes:
-    create_basis(fn=R(0.0))
-    create_x_and_y(fn=R(0.0))
-    create_basis(
-        fn=fn,
-        xcolor=(0, 1, 0),
-        ycolor=(1, 1, 0),
+fig: PendingFigure
+with paper_scene(
+    lower_left=Point(x=-5, y=-5),
+    upper_right=Point(x=5, y=5),
+    caption=fn._repr_latex_(),
+) as fig:
+    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+    labelled_triangle(
+        mapped=mapping_of(function=identity(), first=e_1, second=e_2),
+        corners=[(0.0, 0.0), (3.0, 0.0), (3.0, 4.0)],
+        labels=["$(0, 0)$", "$(3, 0)$", "$(3, 4)$"],
     )
-    create_x_and_y(
-        fn=fn,
-        xcolor=(0, 1, 0),
-        ycolor=(1, 1, 0),
+    labelled_triangle(
+        mapped=mapping_of(function=identity(), first=e_1, second=e_2),
+        corners=[(0.0, 0.0), (0.0, 3.0), (-4.0, 3.0)],
+        labels=["", "$(0, 3)$", "$(-4, 3)$"],
     )
-    create_unit_circle(fn=fn)
-    draw_right_triangle()
-    draw_second_right_triangle()
-    axes.set_title(mathtext_title(fn._repr_latex_()))
+fig
 
 
 # %% [markdown]
@@ -233,13 +236,15 @@ fn: InvertibleFunction[MultiVector] = compose(
         T(2 * e_1),
     ]
 )
-with create_graphs() as axes:
-    create_basis(
-        fn=fn,
-    )
-    create_x_and_y(fn=fn)
-    create_unit_circle(fn=fn)
-    axes.set_title(mathtext_title(fn._repr_latex_()))
+fig: PendingFigure
+with paper_scene(
+    lower_left=Point(x=-4, y=-3),
+    upper_right=Point(x=6, y=6),
+    caption=fn._repr_latex_(),
+) as fig:
+    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+fig
 
 # %% [markdown]
 # Composed functions, read bottom up
@@ -252,14 +257,21 @@ with create_graphs() as axes:
 # %%
 f: InvertibleFunction[MultiVector]
 for f in compose_intermediate_fns([R(math.pi / 4), T(2 * e_1)]):
-    with create_graphs() as axes:
-        create_basis(fn=f)
-        create_x_and_y(fn=f)
-        create_x_and_y()
-        draw_isoceles_triangle(fn=f)
-        create_unit_circle(fn=f)
-        create_unit_circle()
-        axes.set_title(mathtext_title(f._repr_latex_()))
+    fig_step: PendingFigure
+    with paper_scene(
+        lower_left=Point(x=-4, y=-3),
+        upper_right=Point(x=6, y=6),
+        caption=f._repr_latex_(),
+    ) as fig_step:
+        carried_paper(
+            mapped=mapping_of(function=f, first=e_1, second=e_2), shape=ISOSCELES
+        )
+        carried_circle(mapped=mapping_of(function=f, first=e_1, second=e_2))
+        carried_circle(
+            mapped=mapping_of(function=identity(), first=e_1, second=e_2),
+            color=epix.black(intensity=0.5),
+        )
+    display(fig_step)
 
 # %% [markdown]
 # Composed functions, read top down
@@ -278,9 +290,14 @@ for f in compose_intermediate_fns(
     ],
     relative_basis=True,
 ):
-    with create_graphs() as axes:
-        create_basis(fn=f)
-        create_x_and_y(fn=f)
-        draw_isoceles_triangle(fn=f)
-        create_unit_circle(fn=f)
-        axes.set_title(mathtext_title(f._repr_latex_()))
+    fig_step: PendingFigure
+    with paper_scene(
+        lower_left=Point(x=-4, y=-3),
+        upper_right=Point(x=6, y=6),
+        caption=f._repr_latex_(),
+    ) as fig_step:
+        carried_paper(
+            mapped=mapping_of(function=f, first=e_1, second=e_2), shape=ISOSCELES
+        )
+        carried_circle(mapped=mapping_of(function=f, first=e_1, second=e_2))
+    display(fig_step)

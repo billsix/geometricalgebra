@@ -48,8 +48,7 @@ import sympy
 import gacalc.g2 as g2
 from gacalc.base import MultiVectorBase
 from gacalc.gn import Gn, e_1, e_2, e_3, projection_rotation
-from gacalc.nbdisplay import show_difference
-from gacalc.nbplotutils import show_mult
+from gacalc.nbdisplay import show_difference, show_mult
 from gacalc.transforms import ComposableFunction, InvertibleFunction, plane_rotation
 
 

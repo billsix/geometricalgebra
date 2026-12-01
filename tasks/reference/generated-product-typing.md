@@ -314,10 +314,10 @@ valid — it gives ~119 *isolation* false positives (unresolved cross-module typ
 contractions and `__lt__`/`__gt__`, `r_vector_part`, and `plane_of_rotation`. That is the contract
 of the full representations (`Gn`, the full `G`). The graded types return the resolved product type
 instead (`Vector * Vector` is a `Versor`, `Scalar + Vector` a `G`), so ty (0.0.91) reports those
-overrides as `invalid-method-override`: 121 in g1–g3.
+overrides as `incompatible-method-override`: 121 in g1–g3.
 
 The generator marks exactly those overrides with a trailing
-`# ty: ignore[invalid-method-override]` on the implementation's `def` line
+`# ty: ignore[incompatible-method-override]` on the implementation's `def` line
 (`mark_graded_return_overrides` in `tools/gen_specialized.py`, rendered through
 `astbuild.header_comment`). It follows ty's rule:
 
