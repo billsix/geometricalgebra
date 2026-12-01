@@ -216,14 +216,15 @@ version resolution is lake's own, not hand-picked):
   The script runs every step and propagates any failure (never `set -e`), and it is portable
   (container + host). The axioms step takes about 3 minutes.
 
-  **Build time (measured 2026-11-25, 24 cores, Lean v4.34.1):** a clean `lake build` of the whole
-  `GacalcProofs` library, from an empty `proofs/.lake/build` with Mathlib cached, took 2 min 42 s
-  wall (6 min 21 s CPU; the modules' own times sum to about 265 s). One module dominates the wall
-  clock: `ProjectionRotation3D.lean`, 119 s, because three 𝒢₃ theorems whose proofs end in a
-  big `field_simp` take the time (`inplane_perp_reject` about 147 s elaboration, `versor_mul_project_eq`
-  about 44 s, `versor_mul_reject_comm` about 39 s; they run in parallel, and most of it is
-  `field_simp`'s interpretation plus instantiating metavariables, not `ring`). Everything else is under 12 s
-  per module; `G3.lean` is 4 s. Find the slow declarations with
+  **Build time (measured 2026-12-01, 24 cores, Lean v4.34.1):** a clean `lake build` of the whole
+  `GacalcProofs` library, from an empty `proofs/.lake/build` with Mathlib cached, takes 61 s wall. No
+  module takes more than 12 s (`Sandwich.lean`; `ProjectionRotation3D.lean` 9.3 s, `G3.lean` 5 s). A proof
+  that ends in a big `field_simp` over 𝒢₃ coordinates is the usual cause of a slow module: on 2026-11-25
+  three of them made `ProjectionRotation3D.lean` 119 s of a 2 min 42 s build. Two ways out, both used
+  there: pull the division out first (`project_onto_eq_smul`, `reject_eq_smul` write the projection and
+  rejection as `1/|B|²` times a polynomial) so `ring` closes the rest, or prove it structurally from
+  orthogonality facts (`inplane_perp_reject` expands a four-vector product into dot products with
+  `scalar_mul_four_vectors`). Find the slow declarations with
   `lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=4000 GacalcProofs/<File>.lean`
   (names each slow theorem; plain `-Dprofiler=true` gives only totals). The tag-only CI job and a
   fresh clone pay roughly this, divided by however many cores the runner has.

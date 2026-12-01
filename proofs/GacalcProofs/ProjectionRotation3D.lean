@@ -1,6 +1,7 @@
 import GacalcProofs.G3
 import GacalcProofs.G2
 import GacalcProofs.Projection3D
+import GacalcProofs.ReciprocalFrame3D
 import GacalcProofs.Sandwich
 import GacalcProofs.Rotation3D
 import GacalcProofs.Trig
@@ -143,28 +144,16 @@ theorem normSq_mul_vec {M a : G3} (ha : IsVector a) :
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec ha
   simp only [normSq, mul, reverse, vec]; ring
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 8000 in
-/-- **Orthogonality core (`√`-free):** the *un-normalized* rotated in-plane vector
-    `(project_{f∧t} v) · f · t` is perpendicular to the rejection `reject_{f∧t} v` — their scalar
-    product `⟨… reverse(reject)⟩` is `0`. All three of `project`, `f`, `t` lie in the `f∧t` plane,
-    so their product is in-plane, hence ⊥ the (normal) rejection. A rational identity in the
-    coordinates: `field_simp; ring`. The normalized version is this times `1/(|f|*|t|)`. -/
-theorem inplane_perp_reject {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v)
-    (hn : normSq (wedge f t) ≠ 0) :
-    (mul (mul (mul (project_onto (wedge f t) v)
-          f) t)
-         (reverse (reject (wedge f t) v))).s = 0 := by
-  obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
-  obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
-  obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
-  rw [wedge_vec_eq_biv] at hn ⊢
-  have hd := normSq_biv (a1 * b2 - a2 * b1) (a1 * b3 - a3 * b1) (a2 * b3 - a3 * b2)
-  rw [hd] at hn
-  simp only [project_onto, reject, inner_vb, inverse, hd]
-  simp only [wedge, mul, reverse, smul, vec, bivector, zero]
-  field_simp [hn]
-  ring
+/-- **The projection is one scalar times a polynomial:** `project_B v = (1/|B|²) * ((v·B) * B̃)`.
+    Unfolds `inverse`; lets a proof pull the only division out before it touches coordinates. -/
+theorem project_onto_eq_smul (B v : G3) :
+    project_onto B v = smul (1 / normSq B) (mul (inner_vb v B) (reverse B)) := by
+  rw [project_onto, inverse, GacalcProofs.G3.mul_smul]
+
+/-- **The rejection is one scalar times a polynomial:** `reject_B v = (1/|B|²) * ((v∧B) * B̃)`. -/
+theorem reject_eq_smul (B v : G3) :
+    reject B v = smul (1 / normSq B) (mul (wedge v B) (reverse B)) := by
+  rw [reject, inverse, GacalcProofs.G3.mul_smul]
 
 /-- **The projection and the rejection are orthogonal (`√`-free):** `⟨project_B v · reverse(reject_B v)⟩
     = 0` for a plane `B` — the in-plane and perpendicular components of `v` meet at a right angle. A
@@ -179,6 +168,50 @@ theorem project_perp_reject {B v : G3} (hB : IsBivector B) (hv : IsVector v) (hn
   simp only [project_onto, reject, inner_vb, inverse, hd]
   simp only [mul, reverse, smul, wedge, vec, bivector, zero]
   field_simp [hn]
+  ring
+
+/-- **The scalar part of a product of four vectors** is a sum of products of dot products:
+    `⟨x*y*z*w̃⟩ = (x·y)*(z·w) − (x·z)*(y·w) + (x·w)*(y·z)`. A degree-4 polynomial identity (`ring`). -/
+theorem scalar_mul_four_vectors {x y z w : G3} (hx : IsVector x) (hy : IsVector y) (hz : IsVector z)
+    (hw : IsVector w) :
+    (mul (mul (mul x y) z) (reverse w)).s
+      = dot x y * dot z w - dot x z * dot y w + dot x w * dot y z := by
+  obtain ⟨x1, x2, x3, rfl⟩ := exists_vec hx
+  obtain ⟨y1, y2, y3, rfl⟩ := exists_vec hy
+  obtain ⟨z1, z2, z3, rfl⟩ := exists_vec hz
+  obtain ⟨w1, w2, w3, rfl⟩ := exists_vec hw
+  simp only [dot, mul, reverse, vec]
+  ring
+
+/-- **Orthogonality core (`√`-free):** the *un-normalized* rotated in-plane vector
+    `(project_{f∧t} v) · f · t` is perpendicular to the rejection `reject_{f∧t} v` — their scalar
+    product `⟨… reverse(reject)⟩` is `0`. All three of `project`, `f`, `t` lie in the `f∧t` plane,
+    so their product is in-plane, hence ⊥ the (normal) rejection. Structural: both parts are vectors,
+    `scalar_mul_four_vectors` expands the scalar part into dot products, and each term holds the
+    rejection dotted with an in-plane vector (`reject_plane_perp`, `project_perp_reject`), which is
+    `0`. The normalized version is this times `1/(|f|*|t|)`. -/
+theorem inplane_perp_reject {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v)
+    (hn : normSq (wedge f t) ≠ 0) :
+    (mul (mul (mul (project_onto (wedge f t) v)
+          f) t)
+         (reverse (reject (wedge f t) v))).s = 0 := by
+  have hPv : IsVector (project_onto (wedge f t) v) := by
+    obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
+    obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
+    obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
+    rw [project_onto_eq_smul]
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [smul, mul, inner_vb, reverse, wedge, vec] <;> ring
+  have hRv : IsVector (reject (wedge f t) v) := by
+    obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
+    obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
+    obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
+    rw [reject_eq_smul]
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [smul, mul, reverse, wedge, vec] <;> ring
+  obtain ⟨hRf, hRt, -⟩ := reject_plane_perp hf ht hv hn
+  have hPR : dot (project_onto (wedge f t) v) (reject (wedge f t) v) = 0 := by
+    have h := project_perp_reject (isBivector_wedge hf ht) hv hn
+    rwa [reverse_of_isVector hRv] at h
+  rw [scalar_mul_four_vectors hPv hf ht hRv, dot_comm t, dot_comm f, hRf, hRt, hPR]
   ring
 
 /-- **Plane Pythagoras:** `|project_B v|² + |reject_B v|² = |v|²` for a nondegenerate plane `B`. The
@@ -282,49 +315,42 @@ theorem normalizeVec_mul_versor_eq_reverse {f t : G3} (hf : IsVector f) (ht : Is
       normalizeVec, GacalcProofs.G3.smul_mul, vec_mul_bisector_eq hf ht,
       GacalcProofs.G3.smul_smul, one_div_mul_cancel hfn, GacalcProofs.G3.one_smul]
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 8000 in
 /-- **In-plane vectors anticommute through the versor:** `R P = P R̃` for `P = project_{f∧t} v` (in the
     `f∧t` plane). The scalar part `|f|*|t|*1` of `R` commutes trivially; the bivector part `t∧f`
     anticommutes with the in-plane `P` — so the identity has NO `√` (both sides carry the same
-    `|f|*|t|*P` term, which cancels), reducing to a rational core (`field_simp; ring`). -/
-theorem versor_mul_project_eq {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v)
-    (hn : normSq (wedge f t) ≠ 0) :
+    `|f|*|t|*P` term, which cancels). With the projection's scalar `1/|f∧t|²` pulled out
+    (`project_onto_eq_smul`), the rest is a polynomial identity (`ring`), so no plane hypothesis is
+    needed. -/
+theorem versor_mul_project_eq {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v) :
     mul (versorFromVectors f t)
         (project_onto (wedge f t) v)
       = mul (project_onto (wedge f t) v)
             (reverse (versorFromVectors f t)) := by
+  rw [project_onto_eq_smul, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul]
+  congr 1
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
   obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
-  rw [wedge_vec_eq_biv] at hn ⊢
-  have hd := normSq_biv (a1 * b2 - a2 * b1) (a1 * b3 - a3 * b1) (a2 * b3 - a3 * b2)
-  rw [hd] at hn
-  simp only [versorFromVectors, project_onto, inner_vb, inverse, mul, reverse, add,
-    smul, one, vec, bivector, zero]
-  ext <;> field_simp [hn] <;> ring
+  simp only [versorFromVectors, inner_vb, wedge, mul, reverse, add, smul, one, vec]
+  ext <;> ring
 
-set_option maxHeartbeats 8000000 in
-set_option maxRecDepth 8000 in
 /-- **The perpendicular (reject) part commutes with the versor:** `R Rⱼ = Rⱼ R` for
     `Rⱼ = reject_{f∧t} v` (⊥ the plane). The scalar part of `R` commutes trivially; the bivector part
     `t∧f` commutes with the normal `Rⱼ` (a vector ⊥ the plane commutes with the plane bivector) — again
-    `√`-free (`field_simp; ring`). -/
-theorem versor_mul_reject_comm {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v)
-    (hn : normSq (wedge f t) ≠ 0) :
+    `√`-free. With the rejection's scalar `1/|f∧t|²` pulled out (`reject_eq_smul`), the rest is a
+    polynomial identity (`ring`), so no plane hypothesis is needed. -/
+theorem versor_mul_reject_comm {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v) :
     mul (versorFromVectors f t)
         (reject (wedge f t) v)
       = mul (reject (wedge f t) v)
             (versorFromVectors f t) := by
+  rw [reject_eq_smul, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul]
+  congr 1
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
   obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
-  rw [wedge_vec_eq_biv] at hn ⊢
-  have hd := normSq_biv (a1 * b2 - a2 * b1) (a1 * b3 - a3 * b1) (a2 * b3 - a3 * b2)
-  rw [hd] at hn
-  simp only [versorFromVectors, reject, inverse, wedge, mul, reverse, add, smul, one, vec,
-    bivector, zero]
-  ext <;> field_simp [hn] <;> ring
+  simp only [versorFromVectors, wedge, mul, reverse, add, smul, one, vec]
+  ext <;> ring
 
 /-- **`f̂ t̂ = R̃*R⁻¹`:** the one-sided unit-vector product equals the reverse-times-inverse of the
     versor, from `f̂ t̂ R = R̃` and `R*R⁻¹ = 1`. -/
@@ -412,12 +438,12 @@ theorem projRotation_eq_sandwich {f t v : G3} (hf : IsVector f) (ht : IsVector t
       = mul (mul (project_onto (wedge f t) v) (normalizeVec f)) (normalizeVec t) := by
     symm
     rw [GacalcProofs.G3.mul_assoc, hAt, ← GacalcProofs.G3.mul_assoc,
-        ← versor_mul_project_eq hf ht hv hpn]
+        ← versor_mul_project_eq hf ht hv]
     simp only [sandwich]
   -- Perpendicular: `sandwich R Rⱼ = Rⱼ`.
   have hII : sandwich (versorFromVectors f t) (reject (wedge f t) v) = reject (wedge f t) v := by
     simp only [sandwich]
-    rw [versor_mul_reject_comm hf ht hv hpn, GacalcProofs.G3.mul_assoc,
+    rw [versor_mul_reject_comm hf ht hv, GacalcProofs.G3.mul_assoc,
         mul_inverse_self_of_isEvenVersor (isEvenVersor_versorFromVectors hf ht) hrn,
         GacalcProofs.G3.mul_one]
   -- `project + reject = v`, converting the plane wedge to its bivector literal.
