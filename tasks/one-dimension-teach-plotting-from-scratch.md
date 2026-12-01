@@ -1,6 +1,6 @@
 # One Dimension: teach plotting from scratch, then scale and translate on relative number lines
 
-**Status:** ready — both questions answered (see Decisions); not started. Do after `tasks/composition-captions-use-function-notation.md`, whose labels this chapter's notebook displays
+**Status:** ready — both questions answered (see Decisions); not started. Its notebook shows the gacalc labels changed by `tasks/archive/2026/12/01/composition-captions-use-function-notation.md` (done)
 **Priority:** 3
 **Difficulty:** 5
 **Created:** 2026-11-22 (William Emerison Six <billsix@gmail.com>)
@@ -125,7 +125,7 @@ read `s(x; m)`, `t(x; b)` and `f(□; m, b) = t(□; b) ∘ s(□; m)`.
    were the clearest cases of an argument written out in basis vectors. The notation here changed; question 2's
    placement is still open. That task changed only the notation on this page, and this one keeps the rewrite.
 4. 2026-12-01 (William Emerison Six <billsix@gmail.com>, "your recommendation to all"): question 2's placement was
-   answered (Decisions, item 3). The task should follow `tasks/composition-captions-use-function-notation.md`, since
+   answered (Decisions, item 3). The task should follow `tasks/archive/2026/12/01/composition-captions-use-function-notation.md` (done 2026-12-01), since
    `notebooks/one-dimension.py` displays gacalc's labels.
 
 ## Decisions (William Emerison Six <billsix@gmail.com>, 2026-11-25)
