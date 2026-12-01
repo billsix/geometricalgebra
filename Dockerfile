@@ -231,8 +231,11 @@ RUN --mount=type=bind,source=entrypoint/08-install-tex-labels.sh,target=/usr/loc
 # different filesystem from the layer, so uv must copy rather than hardlink;
 # UV_LINK_MODE=copy says so (uv warns otherwise).
 ENV UV_LINK_MODE=copy
-COPY pyproject.toml setup.py README.md constraints.txt /gacalc/
-RUN --mount=type=cache,target=/root/.cache/uv \
+# constraints.txt is bind-mounted for this RUN only: nothing later reads it, and a mounted
+# file's content still keys the layer's cache, so a pin bump reruns the install.
+COPY pyproject.toml setup.py README.md /gacalc/
+RUN --mount=type=bind,source=constraints.txt,target=/gacalc/constraints.txt \
+    --mount=type=cache,target=/root/.cache/uv \
     export VIRTUAL_ENV_DISABLE_PROMPT=1 && source /venv/bin/activate && \
     cd /gacalc && \
     uv pip install --python $(which python) -c constraints.txt -r pyproject.toml \
