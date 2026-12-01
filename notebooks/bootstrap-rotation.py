@@ -72,8 +72,8 @@ values: list[tuple[sympy.Symbol, Real]] = [(x_1, 2), (x_2, 1), (theta, sympy.pi 
 # %% [markdown]
 # ## The base case: the quarter turn
 #
-# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = (-x_2, x_1)$: swap the coordinates and change the sign
-# of the new first one.
+# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = (-x_2, x_1)$: swap the coordinates and
+# change the sign of the new first one.
 
 # %%
 quarter_turn: Vector = x.rotate_90_degrees()

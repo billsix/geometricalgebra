@@ -56,7 +56,7 @@ Summing the two identities: `a_∥ b + a_⊥ b = (a_∥ + a_⊥) b = a b`, which
 `a·b + a∧b`. The split of `a` into parallel/perpendicular parts *is* the split of `ab`
 into scalar/bivector parts.
 
-(That `proj_b`/`rej_b` genuinely produce the parallel and perpendicular parts is the same
+(That `proj(a; b)` and `rej(a; b)` genuinely produce the parallel and perpendicular parts is the same
 identity read the other way: `a = a b b⁻¹ = (a·b + a∧b) b⁻¹ = (a·b)b⁻¹ + (a∧b)b⁻¹`, i.e.
 `a = a_∥ + a_⊥`, with the first term a multiple of `b` and the second orthogonal to it.)
 

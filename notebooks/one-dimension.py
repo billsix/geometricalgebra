@@ -135,7 +135,7 @@ def output_at(m_value: Real, b_value: Real, x_value: Real) -> float:
 def label(m_value: Real, b_value: Real) -> str:
     """The equation ``y = m * x + b`` at the given values, as LaTeX."""
     expression: sympy.Expr = sympy.sympify(f(x).coefficient(e_1)).subs(
-        {m: m_value, b_1: b_value}
+        {m: m_value, b_1: b_value, x_1: sympy.Symbol("x")}
     )
     return f"$y = {sympy.latex(expression, mul_symbol='*')}$"
 

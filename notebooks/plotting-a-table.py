@@ -331,9 +331,9 @@ turned_x.magnitude_squared()
 x_general.dot(turned_x).scalar_part()
 
 # %% [markdown]
-# The turn is counterclockwise: $\vec{\mathbf{e}}_1$ goes to $\vec{\mathbf{e}}_2$.
-# This is the quarter turn $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$ of *The Geometric Product*,
-# one operation with one name.
+# The turn is counterclockwise: $\vec{\mathbf{e}}_1$ goes to $\vec{\mathbf{e}}_2$. This
+# is the quarter turn $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$ of *The Geometric
+# Product*, one operation with one name.
 #
 # **Third,** doing it twice gives $-\vec{\mathbf{x}}$: two quarter turns are a half
 # turn.

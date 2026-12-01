@@ -16,7 +16,7 @@ Proof: The Reciprocal Frame
 
    Draft. The prose is agent-drafted; the maintainer's voice pass is pending.
 
-In the standard basis a coordinate is one dot product: the :math:`x`-coordinate of
+In the standard basis a coordinate is one dot product: the first coordinate of
 :math:`\vec{\mathbf{y}}` is :math:`\vec{\mathbf{y}} \cdot \vec{\mathbf{e}}_1`. That works only because :math:`\vec{\mathbf{e}}_1` and
 :math:`\vec{\mathbf{e}}_2` are perpendicular and of unit length. In an **oblique** frame it fails. Take
 :math:`\vec{\mathbf{a}}_1 = 2 * \vec{\mathbf{e}}_1`, :math:`\vec{\mathbf{a}}_2 = 1 * \vec{\mathbf{e}}_1 + 3 * \vec{\mathbf{e}}_2` and

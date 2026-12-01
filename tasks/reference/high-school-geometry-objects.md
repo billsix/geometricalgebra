@@ -97,7 +97,7 @@ objects that need the dot and the wedge.
 | isosceles / equilateral / right triangle (4-5, 4-6) | two sides equal / three sides equal / one right angle | side lengths `\|b − a\|` equal; a right angle `u · v = 0` | |
 | midsegment of a triangle (5-1, p. 288) | the segment joining the midpoints of two sides | `(a + c)/2 − (a + b)/2 = (c − b)/2`: parallel to the third side, half as long | |
 | median (5-4, p. 312) | the segment from a vertex to the midpoint of the opposite side | from `a` to `(b + c) / 2`; the medians meet at the centroid `(a + b + c) / 3` | |
-| altitude (5-4) | the perpendicular segment from a vertex to the line of the opposite side | `rej_{c − b}(a − b)`, the rejection | `(a - b).reject(c - b)` |
+| altitude (5-4) | the perpendicular segment from a vertex to the line of the opposite side | `rej(a − b; c − b)`, the rejection | `(a - b).reject(c - b)` |
 | angle bisector, incenter, circumcenter (5-2, 5-3) | concurrency points of the bisectors | | |
 | parallelogram (6-2, p. 364) | a quadrilateral with both pairs of opposite sides parallel | `b − a = c − d`; its diagonals bisect each other exactly then | |
 | rhombus, rectangle, square (6-4, p. 379) | a parallelogram with four equal sides / four right angles / both | parallelogram plus `\|b − a\| = \|c − b\|` / `(b − a) · (c − b) = 0` / both | |

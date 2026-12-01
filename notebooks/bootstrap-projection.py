@@ -371,7 +371,8 @@ show_difference(projection, projection_formula)
 rejection
 
 # %% [markdown]
-# The formula $(a_1 * x_2 - a_2 * x_1) / (a_1^2 + a_2^2) * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2)$:
+# The formula
+# $(a_1 * x_2 - a_2 * x_1) / (a_1^2 + a_2^2) * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2)$:
 
 # %%
 rejection_formula: Vector = (

@@ -405,6 +405,7 @@ with scene_around(points=[P_A, P_B, P_C], basis=False) as fig_angle:
         head=P_B,
         color=GREEN,
         text=r"$\vec{\mathbf{b}} - \vec{\mathbf{a}}$",
+        align=LabelPos.l,
     )
     arrow(
         tail=P_A,

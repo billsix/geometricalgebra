@@ -35,7 +35,7 @@
 # right triangle is drawn twice. The first measures $\vec{\mathbf{b}}$ against
 # $\vec{\mathbf{a}}$ (Step 2) and gives the cosine and sine of the angle from
 # $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$. The second is the same triangle on
-# $\vec{\mathbf{x}}$, and its hypotenuse is the rotated $\vec{\mathbf{x}}'$. Numbers
+# $\vec{\mathbf{x}}$, and its hypotenuse is the rotated $\vec{\mathbf{y}}$. Numbers
 # appear only to draw the figures; change them and rerun. Each check shows both sides,
 # then their difference.
 
@@ -191,7 +191,7 @@ fig_first
 # %% [markdown]
 # ## The second triangle: the same angle on $\vec{\mathbf{x}}$
 #
-# $\vec{\mathbf{x}}' = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$:
+# $\vec{\mathbf{y}} = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$:
 # the cosine part along $\vec{\mathbf{x}}$, the sine part across it. This step builds
 # the rotation out of the cosine and sine the first triangle measured, without computing
 # $\theta$, so it writes the blend out rather than calling `Vector.rotate`, which takes
@@ -210,7 +210,7 @@ sin_part: Vector = Scalar(sin) * x.rotate_90_degrees()
 sin_part
 
 # %% [markdown]
-# and $\vec{\mathbf{x}}'$, their sum:
+# and $\vec{\mathbf{y}}$, their sum:
 
 # %%
 rotated: Vector = (cos_part + sin_part).simplified()
@@ -234,7 +234,7 @@ with scene_around(points=[P_X, P_ROTATED], unit_circle=True) as fig_second:
     arrow(head=P_ROTATED, color=PURPLE)
     note(
         at=0.5 * P_ROTATED,
-        text=r"$\vec{\mathbf{x}}'$",
+        text=r"$\vec{\mathbf{y}}$",
         color=PURPLE,
         offset=Point(x=0, y=-10),
         align=LabelPos.b,
@@ -352,7 +352,7 @@ composed: Vector = standard_position(a, x).rotate(sympy.atan2(b_2, b_1)).simplif
 composed
 
 # %% [markdown]
-# $\vec{\mathbf{x}}'$ was:
+# $\vec{\mathbf{y}}$ was:
 
 # %%
 rotated
@@ -366,7 +366,7 @@ show_difference(rotated, composed)
 # %% [markdown]
 # ### It keeps length
 #
-# $|\vec{\mathbf{x}}'|^2$:
+# $|\vec{\mathbf{y}}|^2$:
 
 # %%
 sympy.simplify(sympy.sympify(rotated.magnitude_squared()))
@@ -417,7 +417,7 @@ rotated_multiple: Vector = rotation_by_projection(a, b, Scalar(k) * x)
 rotated_multiple
 
 # %% [markdown]
-# $k * \vec{\mathbf{x}}'$:
+# $k * \vec{\mathbf{y}}$:
 
 # %%
 (Scalar(k) * rotated).simplified()
@@ -438,7 +438,7 @@ rescaled: Vector = rotation_by_projection(Scalar(p) * a, Scalar(q) * b, x)
 rescaled
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{x}}'$:
+# Its difference from $\vec{\mathbf{y}}$:
 
 # %%
 show_difference(rescaled, rotated)
@@ -474,7 +474,7 @@ turn: MultiVectorFn = projection_rotation(from_vector=a, to_vector=b)
 turn(x).simplified()
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{x}}'$:
+# Its difference from $\vec{\mathbf{y}}$:
 
 # %%
 show_difference(turn(x), rotated)
