@@ -1,100 +1,29 @@
 # Bind-mount build-only install scripts into their RUN instead of COPYing them
 
-**Status:** in progress — the 12 install scripts are converted and committed; `constraints.txt` decided (Decisions), in the overnight batch (William Emerison Six <billsix@gmail.com>, 2026-12-01); the first GitHub Actions run stays the maintainer's to check
-**Priority:** 6
-**Difficulty:** 3
+**Status:** done 2026-12-01 (overnight batch, branch `overnight-2026-12-01`)
 **Created:** 2026-11-26 (William Emerison Six <billsix@gmail.com>)
-**Source:** github.com/billsix/runClaudeInContainer `tasks/reference/build-time-bind-mounts-for-install-scripts.md` (the research and its measurements)
+**Source:** github.com/billsix/runClaudeInContainer `tasks/reference/build-time-bind-mounts-for-install-scripts.md` (the
+research and its measurements)
 
-## BLUF
+## What was done
 
-Replace each `COPY` of a build-only script (and, where nothing later needs it, a build-only input
-file) in this repo's Dockerfile(s) with a `RUN --mount=type=bind` on the `RUN` that uses it. Done
-means the candidates below are each converted or explicitly kept with a reason, `make image` builds,
-and the repo's gate passes against the new image.
-
-## Context
-
-Read first: github.com/billsix/runClaudeInContainer `tasks/reference/build-time-bind-mounts-for-install-scripts.md`, and the "Dockerfile contract" section of the maintainer's personal overlay
-template (github.com/billsix/dotfiles `.ai-coding-conventions.personal.template.md`), which states the
-rule. Worked example: github.com/billsix/geometricalgebra `Dockerfile`.
-
-The shape, one mount per script, target path unchanged so the `RUN` body stays as it is:
-
-```dockerfile
-RUN --mount=type=bind,source=entrypoint/01-install-base.sh,target=/usr/local/bin/01-install-base.sh \
-    --mount=type=cache,target=/var/cache/libdnf5 \
-    --mount=type=cache,target=/var/lib/dnf \
-    /usr/local/bin/01-install-base.sh
-```
-
-Rules that came out of the research:
-
-- Never mount the whole `entrypoint/` directory: every layer that mounts it re-runs when any file in
-  it changes.
-- No `z`, `Z` or `relabel` option on the mount. They are podman-only (Docker rejects them), and a
-  plain mount passed on an SELinux-enforcing host with a `:Z`-labelled context under both podman
-  and Docker.
-- The script must be committed executable (a mount keeps the host mode), or be run as `bash <script>`.
-- `source` is relative to the build context, which for a Dockerfile in a subdirectory is whatever
-  directory its `make image` passes to the build.
-- Keep `COPY` for anything the running container uses: dotfiles, an entrypoint or `shell.sh` baked
-  as a fallback, baked source, and any file the Makefile or another script names by its in-image path.
-
-## Candidates (surveyed 2026-11-26, a text match: read each before converting)
-
-A row is listed when a `RUN` in the same Dockerfile names the copied file's in-image path and no
-Makefile, script or workflow in the repo does. A script that is only *mentioned* inside a string the
-`RUN` writes is a false lead.
-
-**`Dockerfile`**
-
-| Copied file | Destination |
-| --- | --- |
-| `entrypoint/install-lean.sh` | `/usr/local/bin/` |
-| `proofs/lean-toolchain` | `/opt/gacalc-proofs/` |
-| `entrypoint/01-install-base.sh` | `/usr/local/bin/` |
-| `entrypoint/02-install-spyder.sh` | `/usr/local/bin/` |
-| `entrypoint/03-install-notebook-tex.sh` | `/usr/local/bin/` |
-| `entrypoint/04-install-docs.sh` | `/usr/local/bin/` |
-| `entrypoint/05-install-emacs.sh` | `/usr/local/bin/` |
-| `entrypoint/06-install-epix.sh` | `/usr/local/bin/` |
-| `entrypoint/install-epix.sh` | `/usr/local/bin/` |
-| `entrypoint/install-epix-stubs.sh` | `/usr/local/bin/` |
-| `entrypoint/07-install-gl.sh` | `/usr/local/bin/` |
-| `entrypoint/08-install-tex-labels.sh` | `/usr/local/bin/` |
-| `entrypoint/install-texexp.sh` | `/usr/local/bin/` |
-
-## Plan
-
-- [ ] Read each candidate's `RUN` and confirm the file is not needed in the finished image.
-- [ ] Convert (the conversion script used for the worked example handles the
-      `COPY entrypoint/<script>.sh /usr/local/bin/` case:
-      github.com/billsix/runClaudeInContainer
-      `tools/convert_install_copy_to_bind_mount.py`).
-- [ ] Update the Dockerfile comments that describe the removed `COPY` lines, and any `.dockerignore`
-      `!` re-include that existed only for a now-mounted file.
-- [ ] `make image`, then the repo's gate. If a workflow under `.github/` builds the image with
-      Docker, check its first run after the change (Docker 29.9.3 built the plain mount form and
-      keyed its cache on the script's content in the research).
-
-## Notes / decisions
-
-- The trial conversion built with default flags nested in the sandbox (all 31 steps, 16 minutes) and `make test` gave 1412 passed, 3 skipped. The table above is from the committed Dockerfile, before the trial.
-
-
-- 2026-12-01: the status was corrected. The trial is committed: the `Dockerfile` has 12 bind mounts and no `COPY` of an
-  install script.
-- `proofs/lean-toolchain` is a false lead: the Mathlib bake in the next layer reads it from
-  `/opt/gacalc-proofs/`, so it stays `COPY`.
-- The maintainer's host `make image` (podman, SELinux enforcing) built all 31 steps on 2026-11-27.
-- Still to do here: the first GitHub Actions run (`checks.yml` builds with Docker), and a decision on
-  the remaining candidates in the table (`constraints.txt` and the other non-script rows).
+- **The 12 install scripts** (`entrypoint/01-install-base.sh` to `08-install-tex-labels.sh`, `install-lean.sh`,
+  `install-epix.sh`, `install-epix-stubs.sh`, `install-texexp.sh`) are mounted with
+  `RUN --mount=type=bind,source=…,target=/usr/local/bin/…` on the `RUN` that runs each, not `COPY`ed: the trial
+  conversion, committed 2026-11-27 (`6308af4a`). The maintainer's host `make image` (podman, SELinux enforcing) built
+  all 31 steps that day, and the trial built nested with default flags (`make test`: 1412 passed, 3 skipped).
+- **`constraints.txt`** is mounted on the dependency `RUN` instead of `COPY`ed (Decisions, item 1): nothing later reads
+  it, since `make update-pins` works on the bind-mounted repo. The rebuilt image (2026-12-01) installed the pinned
+  versions and holds no copy of the file; `make test` passed (1441, 3 skipped).
+- **Kept as `COPY`, with the reason:** `proofs/lean-toolchain`, `proofs/lakefile.toml` and `proofs/lake-manifest.json`
+  (the Mathlib bake reads them from `/opt/gacalc-proofs/` in a later layer, and the image keeps them there);
+  `pyproject.toml`, `setup.py`, `README.md`, `src/` and `tools/` (the package install reads them, and a pulled image
+  carries them); `entrypoint/dotfiles/` and `entrypoint/entrypoint.sh` (runtime files).
+- **GitHub Actions** (`checks.yml` builds the lean image with Docker): every run since 2026-11-27 built the image with the
+  mounts, and the runs of 2026-11-27 to 2026-11-30 passed in full; the later `format` failures were the `ty` rule rename
+  (`tasks/archive/2026/12/01/fix-ci-format-ty-rule-renamed.md`), not the mounts.
 
 ## Decisions
 
-1. **`constraints.txt` is bind-mounted, not copied** (William Emerison Six <billsix@gmail.com>, 2026-12-01: "what you recommend"), as
-   github.com/billsix/Programming3DComputerGraphics's Dockerfile already does, provided nothing in the finished image
-   reads it. Each other non-script row is read and converted or kept with its reason.
-
-## Open questions
+1. **`constraints.txt` is bind-mounted, not copied** (William Emerison Six <billsix@gmail.com>, 2026-12-01: "what you
+   recommend"), as github.com/billsix/Programming3DComputerGraphics's Dockerfile does.
