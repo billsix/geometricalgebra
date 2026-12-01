@@ -5,7 +5,7 @@
 # book/ and notebooks/).
 #
 # Where each field came from (2026-12-01): the course's own pages at accessim.org, read by
-# tasks/archive/2026/12/01/external-source-outline-illustrative-mathematics-geometry.md:
+# tasks/archive/2026/12/01/external-source-outline-illustrative-mathematics-geometry.md (its read_course.py is in git history):
 # - edition: "Illustrative Mathematics | v.360 Curriculum", the newest (the maintainer's
 #   decision of 2026-11-27); course page https://accessim.org/9-12-aga/geometry?a=teacher
 # - unit and lesson TITLES and NUMBERS, and each URL: the course outline embedded in that page.
