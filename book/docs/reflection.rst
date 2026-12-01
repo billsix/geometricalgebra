@@ -11,6 +11,7 @@
 
 ..
    covers: pearson-geo/transformations/reflections
+   covers: im-geo/constructions/defining-reflections
 
 Reflection
 ==========

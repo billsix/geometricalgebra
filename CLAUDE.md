@@ -15,7 +15,8 @@ dated snapshot of every dimension (the docs, book, code, tests, proofs, build/CI
 and archive). Re-check a finding against the tree before acting on it.
 
 **External sources the book reads:** `tasks/sources/<key>.toml` holds the outline of each (today
-`pearson-geo`, a high-school geometry textbook). A book page or notebook that covers one of its
+`pearson-geo`, a printed high-school geometry textbook, and `im-geo`, Illustrative Mathematics' online Geometry
+course, v.360, CC BY-NC 4.0, cited by link). A book page or notebook that covers one of its
 entries carries a `covers: <key>/<entry id>` comment above the passage, written with the page;
 `/source-coverage` derives what is covered, planned and not addressed. Never record coverage by
 hand, and never commit the source's own wording. Rules: the external-source-outlines.md reference

@@ -23,6 +23,7 @@ frame. The definition is the right angle of :doc:`product-from-projection`.
 
 ..
    covers: pearson-geo/parallel/perpendicular-lines/perpendicular
+   covers: im-geo/coordinate/perpendicular-lines-plane
 
 The definition
 --------------

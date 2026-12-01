@@ -11,6 +11,7 @@
 
 ..
    covers: pearson-geo/right-triangles/trigonometry
+   covers: im-geo/right-triangle-trig/ratios-right-triangles
 
 Sine and Cosine
 ===============

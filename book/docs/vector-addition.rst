@@ -63,6 +63,7 @@ it holds for every pair of vectors at once.
 
 ..
    covers: pearson-geo/transformations/translations
+   covers: im-geo/constructions/defining-translations
 
 Translate: adding the same vector to everything
 -----------------------------------------------

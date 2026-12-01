@@ -1,0 +1,986 @@
+# Outline of Illustrative Mathematics' high-school Geometry course, a second source that
+# "Geometry 2" reads for topics and cites by link. Format and rules: the
+# external-source-outlines.md reference doc of github.com/billsix/runClaudeInContainer.
+# Coverage is NOT recorded here: run /source-coverage im-geo (it reads the `covers:` tags in
+# book/ and notebooks/).
+#
+# Where each field came from (2026-12-01): the course's own pages at accessim.org, read by
+# tasks/archive/2026/12/01/external-source-outline-illustrative-mathematics-geometry.md:
+# - edition: "Illustrative Mathematics | v.360 Curriculum", the newest (the maintainer's
+#   decision of 2026-11-27); course page https://accessim.org/9-12-aga/geometry?a=teacher
+# - unit and lesson TITLES and NUMBERS, and each URL: the course outline embedded in that page.
+#   Lessons are numbered within a unit, so `number` is "unit.lesson". The section a lesson
+#   sits in is its `note`.
+# - standards: each lesson page lists Common Core codes, per lesson and per activity under
+#   repeated "Building On / Addressing / Building Toward" headings; they were not entered on
+#   this pass because that structure could not be read reliably.
+# - licence: the course pages state CC BY-NC 4.0 (creativecommons.org/licenses/by-nc/4.0/).
+#   The IM name and marks are outside the licence.
+#
+# Licence and use: an outline (titles, numbers, links, own-words summaries) and a citation do
+# not depend on the licence. Quoting or adapting the course's text or figures does: CC BY-NC
+# does not fit the book's GFDL-1.3 prose, and the maintainer has not decided that. Until then,
+# treat it like the Pearson textbook: cite and link, write in the project's own words, quote
+# nothing at length. Add titles, numbers, links and own-words summaries only.
+
+citation = "Illustrative Mathematics, *Geometry* (IM v.360), accessim.org"
+title = "Geometry"
+publisher = "Illustrative Mathematics"
+edition = "IM v.360"
+licence = "CC BY-NC 4.0"
+attribution = "Illustrative Mathematics, IM v.360 Geometry, licensed under CC BY-NC 4.0"
+url = "https://accessim.org/9-12-aga/geometry?a=teacher"
+entered = 2026-12-01
+
+# -------------------------------------------------------------------------------- unit 1
+
+[[entries]]
+id = "constructions"
+number = "1"
+title = "Constructions and Rigid Transformations"
+url = "https://accessim.org/9-12-aga/geometry/unit-1"
+
+[[entries]]
+id = "constructions/build-it"
+number = "1.1"
+title = "Build It"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-a/lesson-1"
+note = "Section A: Constructions"
+
+[[entries]]
+id = "constructions/constructing-patterns"
+number = "1.2"
+title = "Constructing Patterns"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-a/lesson-2"
+note = "Section A: Constructions"
+
+[[entries]]
+id = "constructions/perpendicular-bisectors"
+number = "1.3"
+title = "Construction Techniques 1: Perpendicular Bisectors"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-a/lesson-3"
+note = "Section A: Constructions"
+
+[[entries]]
+id = "constructions/equilateral-triangles"
+number = "1.4"
+title = "Construction Techniques 2: Equilateral Triangles"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-a/lesson-4"
+note = "Section A: Constructions"
+
+[[entries]]
+id = "constructions/perpendicular-lines-angle-bisectors"
+number = "1.5"
+title = "Construction Techniques 3: Perpendicular Lines and Angle Bisectors"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-a/lesson-5"
+note = "Section A: Constructions"
+
+[[entries]]
+id = "constructions/parallel-perpendicular-lines"
+number = "1.6"
+title = "Construction Techniques 4: Parallel and Perpendicular Lines"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-a/lesson-6"
+note = "Section A: Constructions"
+
+[[entries]]
+id = "constructions/squares"
+number = "1.7"
+title = "Construction Techniques 5: Squares"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-a/lesson-7"
+note = "Section A: Constructions"
+
+[[entries]]
+id = "constructions/using-technology-constructions"
+number = "1.8"
+title = "Using Technology for Constructions"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-a/lesson-8"
+note = "Section A: Constructions"
+
+[[entries]]
+id = "constructions/speedy-delivery"
+number = "1.9"
+title = "Speedy Delivery"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-a/lesson-9"
+note = "Section A: Constructions"
+
+[[entries]]
+id = "constructions/rigid-transformations"
+number = "1.10"
+title = "Rigid Transformations"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-b/lesson-10"
+note = "Section B: Defining Rigid Transformations "
+
+[[entries]]
+id = "constructions/defining-reflections"
+number = "1.11"
+title = "Defining Reflections"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-b/lesson-11"
+note = "Section B: Defining Rigid Transformations "
+
+[[entries]]
+id = "constructions/defining-translations"
+number = "1.12"
+title = "Defining Translations"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-b/lesson-12"
+note = "Section B: Defining Rigid Transformations "
+
+[[entries]]
+id = "constructions/incorporating-rotations"
+number = "1.13"
+title = "Incorporating Rotations"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-b/lesson-13"
+note = "Section B: Defining Rigid Transformations "
+
+[[entries]]
+id = "constructions/defining-rotations"
+number = "1.14"
+title = "Defining Rotations"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-b/lesson-14"
+note = "Section B: Defining Rigid Transformations "
+
+[[entries]]
+id = "constructions/symmetry"
+number = "1.15"
+title = "Symmetry"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-c/lesson-15"
+note = "Section C: Working with Rigid Transformations"
+
+[[entries]]
+id = "constructions/more-symmetry"
+number = "1.16"
+title = "More Symmetry"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-c/lesson-16"
+note = "Section C: Working with Rigid Transformations"
+
+[[entries]]
+id = "constructions/working-rigid-transformations"
+number = "1.17"
+title = "Working with Rigid Transformations"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-c/lesson-17"
+note = "Section C: Working with Rigid Transformations"
+
+[[entries]]
+id = "constructions/practicing-point-by-point"
+number = "1.18"
+title = "Practicing Point-by-Point Transformations"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-c/lesson-18"
+note = "Section C: Working with Rigid Transformations"
+
+[[entries]]
+id = "constructions/evidence-angles-proof"
+number = "1.19"
+title = "Evidence, Angles, and Proof"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-d/lesson-19"
+note = "Section D: Evidence and Proof"
+
+[[entries]]
+id = "constructions/transformations-transversals-proof"
+number = "1.20"
+title = "Transformations, Transversals, and Proof"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-d/lesson-20"
+note = "Section D: Evidence and Proof"
+
+[[entries]]
+id = "constructions/one-hundred-eighty"
+number = "1.21"
+title = "One Hundred Eighty"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-d/lesson-21"
+note = "Section D: Evidence and Proof"
+
+[[entries]]
+id = "constructions/now-what-can-you"
+number = "1.22"
+title = "Now What Can You Build?"
+url = "https://accessim.org/9-12-aga/geometry/unit-1/section-e/lesson-22"
+note = "Section E: Let's Put It to Work"
+
+# -------------------------------------------------------------------------------- unit 2
+
+[[entries]]
+id = "congruence"
+number = "2"
+title = "Congruence"
+url = "https://accessim.org/9-12-aga/geometry/unit-2"
+
+[[entries]]
+id = "congruence/congruent-parts-1"
+number = "2.1"
+title = "Congruent Parts, Part 1"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-a/lesson-1"
+note = "Section A: Congruent Figures"
+
+[[entries]]
+id = "congruence/congruent-parts-2"
+number = "2.2"
+title = "Congruent Parts, Part 2"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-a/lesson-2"
+note = "Section A: Congruent Figures"
+
+[[entries]]
+id = "congruence/congruent-triangles-1"
+number = "2.3"
+title = "Congruent Triangles, Part 1"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-a/lesson-3"
+note = "Section A: Congruent Figures"
+
+[[entries]]
+id = "congruence/congruent-triangles-2"
+number = "2.4"
+title = "Congruent Triangles, Part 2"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-a/lesson-4"
+note = "Section A: Congruent Figures"
+
+[[entries]]
+id = "congruence/points-segments-zigzags"
+number = "2.5"
+title = "Points, Segments, and Zigzags"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-a/lesson-5"
+note = "Section A: Congruent Figures"
+
+[[entries]]
+id = "congruence/side-angle-side-triangle"
+number = "2.6"
+title = "Side-Angle-Side Triangle Congruence"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-b/lesson-6"
+note = "Section B: Triangle Congruence Theorems"
+
+[[entries]]
+id = "congruence/angle-side-angle-triangle"
+number = "2.7"
+title = "Angle-Side-Angle Triangle Congruence"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-b/lesson-7"
+note = "Section B: Triangle Congruence Theorems"
+
+[[entries]]
+id = "congruence/perpendicular-bisector-theorem"
+number = "2.8"
+title = "The Perpendicular Bisector Theorem"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-b/lesson-8"
+note = "Section B: Triangle Congruence Theorems"
+
+[[entries]]
+id = "congruence/side-side-side-triangle"
+number = "2.9"
+title = "Side-Side-Side Triangle Congruence"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-b/lesson-9"
+note = "Section B: Triangle Congruence Theorems"
+
+[[entries]]
+id = "congruence/practicing-proofs"
+number = "2.10"
+title = "Practicing Proofs"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-b/lesson-10"
+note = "Section B: Triangle Congruence Theorems"
+
+[[entries]]
+id = "congruence/side-side-angle-sometimes"
+number = "2.11"
+title = "Side-Side-Angle (Sometimes) Congruence"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-b/lesson-11"
+note = "Section B: Triangle Congruence Theorems"
+
+[[entries]]
+id = "congruence/proofs-about-quadrilaterals"
+number = "2.12"
+title = "Proofs about Quadrilaterals"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-c/lesson-12"
+note = "Section C: Proofs about Quadrilaterals"
+
+[[entries]]
+id = "congruence/proofs-about-parallelograms"
+number = "2.13"
+title = "Proofs about Parallelograms"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-c/lesson-13"
+note = "Section C: Proofs about Quadrilaterals"
+
+[[entries]]
+id = "congruence/bisect-it"
+number = "2.14"
+title = "Bisect It"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-c/lesson-14"
+note = "Section C: Proofs about Quadrilaterals"
+
+[[entries]]
+id = "congruence/congruence-quadrilaterals"
+number = "2.15"
+title = "Congruence for Quadrilaterals"
+url = "https://accessim.org/9-12-aga/geometry/unit-2/section-d/lesson-15"
+note = "Section D: Let’s Put It to Work"
+
+# -------------------------------------------------------------------------------- unit 3
+
+[[entries]]
+id = "similarity"
+number = "3"
+title = "Similarity"
+url = "https://accessim.org/9-12-aga/geometry/unit-3"
+
+[[entries]]
+id = "similarity/scale-drawings"
+number = "3.1"
+title = "Scale Drawings"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-a/lesson-1"
+note = "Section A: Properties of Dilations"
+
+[[entries]]
+id = "similarity/scale-solar-system"
+number = "3.2"
+title = "Scale of the Solar System"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-a/lesson-2"
+note = "Section A: Properties of Dilations"
+
+[[entries]]
+id = "similarity/measuring-dilations"
+number = "3.3"
+title = "Measuring Dilations"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-a/lesson-3"
+note = "Section A: Properties of Dilations"
+
+[[entries]]
+id = "similarity/dilating-lines-angles"
+number = "3.4"
+title = "Dilating Lines and Angles"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-a/lesson-4"
+note = "Section A: Properties of Dilations"
+
+[[entries]]
+id = "similarity/splitting-triangle-sides-dilation"
+number = "3.5"
+title = "Splitting Triangle Sides with Dilation (Part 1)"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-a/lesson-5"
+note = "Section A: Properties of Dilations"
+
+[[entries]]
+id = "similarity/connecting-similarity-transformations"
+number = "3.6"
+title = "Connecting Similarity and Transformations"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-b/lesson-6"
+note = "Section B: Similarity Transformations and Proportional Reasoning"
+
+[[entries]]
+id = "similarity/reasoning-about-similarity-transformations"
+number = "3.7"
+title = "Reasoning about Similarity with Transformations"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-b/lesson-7"
+note = "Section B: Similarity Transformations and Proportional Reasoning"
+
+[[entries]]
+id = "similarity/are-they-all-similar"
+number = "3.8"
+title = "Are They All Similar?"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-b/lesson-8"
+note = "Section B: Similarity Transformations and Proportional Reasoning"
+
+[[entries]]
+id = "similarity/conditions-triangle-similarity"
+number = "3.9"
+title = "Conditions for Triangle Similarity"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-b/lesson-9"
+note = "Section B: Similarity Transformations and Proportional Reasoning"
+
+[[entries]]
+id = "similarity/other-conditions-triangle-similarity"
+number = "3.10"
+title = "Other Conditions for Triangle Similarity"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-b/lesson-10"
+note = "Section B: Similarity Transformations and Proportional Reasoning"
+
+[[entries]]
+id = "similarity/splitting-triangle-sides-dilation-2"
+number = "3.11"
+title = "Splitting Triangle Sides with Dilation (Part 2)"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-b/lesson-11"
+note = "Section B: Similarity Transformations and Proportional Reasoning"
+
+[[entries]]
+id = "similarity/practice-proportional-relationships"
+number = "3.12"
+title = "Practice with Proportional Relationships"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-b/lesson-12"
+note = "Section B: Similarity Transformations and Proportional Reasoning"
+
+[[entries]]
+id = "similarity/using-pythagorean-theorem-similarity"
+number = "3.13"
+title = "Using the Pythagorean Theorem and Similarity"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-c/lesson-13"
+note = "Section C: Similarity in Right Triangles"
+
+[[entries]]
+id = "similarity/proving-pythagorean-theorem"
+number = "3.14"
+title = "Proving the Pythagorean Theorem"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-c/lesson-14"
+note = "Section C: Similarity in Right Triangles"
+
+[[entries]]
+id = "similarity/converse-pythagorean-theorem"
+number = "3.15"
+title = "Converse of the Pythagorean Theorem"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-c/lesson-15"
+note = "Section C: Similarity in Right Triangles"
+
+[[entries]]
+id = "similarity/finding-all-unknown-values"
+number = "3.16"
+title = "Finding All the Unknown Values in Triangles"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-c/lesson-16"
+note = "Section C: Similarity in Right Triangles"
+
+[[entries]]
+id = "similarity/reflection-similarity"
+number = "3.17"
+title = "Reflection Similarity"
+url = "https://accessim.org/9-12-aga/geometry/unit-3/section-d/lesson-17"
+note = "Section D: Let’s Put It to Work"
+
+# -------------------------------------------------------------------------------- unit 4
+
+[[entries]]
+id = "right-triangle-trig"
+number = "4"
+title = "Right Triangle Trigonometry"
+url = "https://accessim.org/9-12-aga/geometry/unit-4"
+
+[[entries]]
+id = "right-triangle-trig/angles-steepness"
+number = "4.1"
+title = "Angles and Steepness"
+url = "https://accessim.org/9-12-aga/geometry/unit-4/section-a/lesson-1"
+note = "Section A: Angles and Steepness"
+
+[[entries]]
+id = "right-triangle-trig/half-square"
+number = "4.2"
+title = "Half a Square"
+url = "https://accessim.org/9-12-aga/geometry/unit-4/section-a/lesson-2"
+note = "Section A: Angles and Steepness"
+
+[[entries]]
+id = "right-triangle-trig/half-equilateral-triangle"
+number = "4.3"
+title = "Half an Equilateral Triangle"
+url = "https://accessim.org/9-12-aga/geometry/unit-4/section-a/lesson-3"
+note = "Section A: Angles and Steepness"
+
+[[entries]]
+id = "right-triangle-trig/ratios-right-triangles"
+number = "4.4"
+title = "Ratios in Right Triangles"
+url = "https://accessim.org/9-12-aga/geometry/unit-4/section-a/lesson-4"
+note = "Section A: Angles and Steepness"
+
+[[entries]]
+id = "right-triangle-trig/working-ratios-right-triangles"
+number = "4.5"
+title = "Working with Ratios in Right Triangles"
+url = "https://accessim.org/9-12-aga/geometry/unit-4/section-a/lesson-5"
+note = "Section A: Angles and Steepness"
+
+[[entries]]
+id = "right-triangle-trig/working-trigonometric-ratios"
+number = "4.6"
+title = "Working with Trigonometric Ratios"
+url = "https://accessim.org/9-12-aga/geometry/unit-4/section-b/lesson-6"
+note = "Section B: Defining Trigonometric Ratios"
+
+[[entries]]
+id = "right-triangle-trig/applying-ratios-right-triangles"
+number = "4.7"
+title = "Applying Ratios in Right Triangles"
+url = "https://accessim.org/9-12-aga/geometry/unit-4/section-b/lesson-7"
+note = "Section B: Defining Trigonometric Ratios"
+
+[[entries]]
+id = "right-triangle-trig/sine-cosine-same-right"
+number = "4.8"
+title = "Sine and Cosine in the Same Right Triangle"
+url = "https://accessim.org/9-12-aga/geometry/unit-4/section-b/lesson-8"
+note = "Section B: Defining Trigonometric Ratios"
+
+[[entries]]
+id = "right-triangle-trig/trigonometry-squared"
+number = "4.9"
+title = "Trigonometry Squared "
+url = "https://accessim.org/9-12-aga/geometry/unit-4/section-b/lesson-9"
+note = "Section B: Defining Trigonometric Ratios"
+
+[[entries]]
+id = "right-triangle-trig/using-trigonometric-ratios-find"
+number = "4.10"
+title = "Using Trigonometric Ratios to Find Angles"
+url = "https://accessim.org/9-12-aga/geometry/unit-4/section-b/lesson-10"
+note = "Section B: Defining Trigonometric Ratios"
+
+[[entries]]
+id = "right-triangle-trig/solving-problems-trigonometry"
+number = "4.11"
+title = "Solving Problems with Trigonometry"
+url = "https://accessim.org/9-12-aga/geometry/unit-4/section-c/lesson-11"
+note = "Section C: Let’s Put It to Work"
+
+[[entries]]
+id = "right-triangle-trig/approximating-pi"
+number = "4.12"
+title = "Approximating Pi"
+url = "https://accessim.org/9-12-aga/geometry/unit-4/section-c/lesson-12"
+note = "Section C: Let’s Put It to Work"
+
+# -------------------------------------------------------------------------------- unit 5
+
+[[entries]]
+id = "solids"
+number = "5"
+title = "Solid Geometry"
+url = "https://accessim.org/9-12-aga/geometry/unit-5"
+
+[[entries]]
+id = "solids/solids-rotation"
+number = "5.1"
+title = "Solids of Rotation"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-a/lesson-1"
+note = "Section A: Cross-Sections, Scaling, and Area"
+
+[[entries]]
+id = "solids/slicing-solids"
+number = "5.2"
+title = "Slicing Solids"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-a/lesson-2"
+note = "Section A: Cross-Sections, Scaling, and Area"
+
+[[entries]]
+id = "solids/creating-cross-sections-by"
+number = "5.3"
+title = "Creating Cross-Sections by Dilating"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-a/lesson-3"
+note = "Section A: Cross-Sections, Scaling, and Area"
+
+[[entries]]
+id = "solids/scaling-area"
+number = "5.4"
+title = "Scaling and Area"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-a/lesson-4"
+note = "Section A: Cross-Sections, Scaling, and Area"
+
+[[entries]]
+id = "solids/scaling-unscaling"
+number = "5.5"
+title = "Scaling and Unscaling"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-a/lesson-5"
+note = "Section A: Cross-Sections, Scaling, and Area"
+
+[[entries]]
+id = "solids/scaling-solids"
+number = "5.6"
+title = "Scaling Solids"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-b/lesson-6"
+note = "Section B: Scaling Solids"
+
+[[entries]]
+id = "solids/root-problem"
+number = "5.7"
+title = "The Root of the Problem"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-b/lesson-7"
+note = "Section B: Scaling Solids"
+
+[[entries]]
+id = "solids/speaking-scaling"
+number = "5.8"
+title = "Speaking of Scaling"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-b/lesson-8"
+note = "Section B: Scaling Solids"
+
+[[entries]]
+id = "solids/cylinder-volumes"
+number = "5.9"
+title = "Cylinder Volumes"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-c/lesson-9"
+note = "Section C: Prism and Cylinder Volumes"
+
+[[entries]]
+id = "solids/cross-sections-volume"
+number = "5.10"
+title = "Cross-Sections and Volume"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-c/lesson-10"
+note = "Section C: Prism and Cylinder Volumes"
+
+[[entries]]
+id = "solids/prisms-practice"
+number = "5.11"
+title = "Prisms Practice"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-c/lesson-11"
+note = "Section C: Prism and Cylinder Volumes"
+
+[[entries]]
+id = "solids/prisms-pyramids"
+number = "5.12"
+title = "Prisms and Pyramids"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-d/lesson-12"
+note = "Section D: Understanding Pyramid Volumes"
+
+[[entries]]
+id = "solids/building-volume-formula-pyramid"
+number = "5.13"
+title = "Building a Volume Formula for a Pyramid"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-d/lesson-13"
+note = "Section D: Understanding Pyramid Volumes"
+
+[[entries]]
+id = "solids/working-pyramids"
+number = "5.14"
+title = "Working with Pyramids"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-d/lesson-14"
+note = "Section D: Understanding Pyramid Volumes"
+
+[[entries]]
+id = "solids/putting-all-solids-together"
+number = "5.15"
+title = "Putting All the Solids Together"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-d/lesson-15"
+note = "Section D: Understanding Pyramid Volumes"
+
+[[entries]]
+id = "solids/surface-area-volume"
+number = "5.16"
+title = "Surface Area and Volume"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-e/lesson-16"
+note = "Section E: Let’s Put It to Work"
+
+[[entries]]
+id = "solids/volume-density"
+number = "5.17"
+title = "Volume and Density"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-e/lesson-17"
+note = "Section E: Let’s Put It to Work"
+
+[[entries]]
+id = "solids/volume-graphing"
+number = "5.18"
+title = "Volume and Graphing"
+url = "https://accessim.org/9-12-aga/geometry/unit-5/section-e/lesson-18"
+note = "Section E: Let’s Put It to Work"
+
+# -------------------------------------------------------------------------------- unit 6
+
+[[entries]]
+id = "coordinate"
+number = "6"
+title = "Coordinate Geometry"
+url = "https://accessim.org/9-12-aga/geometry/unit-6"
+
+[[entries]]
+id = "coordinate/rigid-transformations-plane"
+number = "6.1"
+title = "Rigid Transformations in a Plane"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-a/lesson-1"
+note = "Section A: Transformations in the Plane"
+
+[[entries]]
+id = "coordinate/transformations-as-functions"
+number = "6.2"
+title = "Transformations as Functions"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-a/lesson-2"
+note = "Section A: Transformations in the Plane"
+
+[[entries]]
+id = "coordinate/types-transformations"
+number = "6.3"
+title = "Types of Transformations"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-a/lesson-3"
+note = "Section A: Transformations in the Plane"
+
+[[entries]]
+id = "coordinate/distances-circles"
+number = "6.4"
+title = "Distances and Circles"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-b/lesson-4"
+note = "Section B: Distances, Circles, and Parabolas"
+
+[[entries]]
+id = "coordinate/squares-circles"
+number = "6.5"
+title = "Squares and Circles"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-b/lesson-5"
+note = "Section B: Distances, Circles, and Parabolas"
+
+[[entries]]
+id = "coordinate/completing-square"
+number = "6.6"
+title = "Completing the Square"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-b/lesson-6"
+note = "Section B: Distances, Circles, and Parabolas"
+
+[[entries]]
+id = "coordinate/distances-parabolas"
+number = "6.7"
+title = "Distances and Parabolas"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-b/lesson-7"
+note = "Section B: Distances, Circles, and Parabolas"
+
+[[entries]]
+id = "coordinate/equations-graphs"
+number = "6.8"
+title = "Equations and Graphs"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-b/lesson-8"
+note = "Section B: Distances, Circles, and Parabolas"
+
+[[entries]]
+id = "coordinate/equations-lines"
+number = "6.9"
+title = "Equations of Lines"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-c/lesson-9"
+note = "Section C: Proving Geometric Theorems Algebraically"
+
+[[entries]]
+id = "coordinate/parallel-lines-plane"
+number = "6.10"
+title = "Parallel Lines in the Plane"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-c/lesson-10"
+note = "Section C: Proving Geometric Theorems Algebraically"
+
+[[entries]]
+id = "coordinate/perpendicular-lines-plane"
+number = "6.11"
+title = "Perpendicular Lines in the Plane"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-c/lesson-11"
+note = "Section C: Proving Geometric Theorems Algebraically"
+
+[[entries]]
+id = "coordinate/it-s-all-line"
+number = "6.12"
+title = "It’s All on the Line"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-c/lesson-12"
+note = "Section C: Proving Geometric Theorems Algebraically"
+
+[[entries]]
+id = "coordinate/intersection-points"
+number = "6.13"
+title = "Intersection Points"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-c/lesson-13"
+note = "Section C: Proving Geometric Theorems Algebraically"
+
+[[entries]]
+id = "coordinate/coordinate-proof"
+number = "6.14"
+title = "Coordinate Proof"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-c/lesson-14"
+note = "Section C: Proving Geometric Theorems Algebraically"
+
+[[entries]]
+id = "coordinate/weighted-averages"
+number = "6.15"
+title = "Weighted Averages"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-c/lesson-15"
+note = "Section C: Proving Geometric Theorems Algebraically"
+
+[[entries]]
+id = "coordinate/weighted-averages-triangle"
+number = "6.16"
+title = "Weighted Averages in a Triangle"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-c/lesson-16"
+note = "Section C: Proving Geometric Theorems Algebraically"
+
+[[entries]]
+id = "coordinate/lines-triangles"
+number = "6.17"
+title = "Lines in Triangles"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-c/lesson-17"
+note = "Section C: Proving Geometric Theorems Algebraically"
+
+[[entries]]
+id = "coordinate/applying-area-perimeter-plane"
+number = "6.18"
+title = "Applying Area and Perimeter on the Plane"
+url = "https://accessim.org/9-12-aga/geometry/unit-6/section-d/lesson-18"
+note = "Section D: Let’s Put It to Work"
+
+# -------------------------------------------------------------------------------- unit 7
+
+[[entries]]
+id = "circles"
+number = "7"
+title = "Circles"
+url = "https://accessim.org/9-12-aga/geometry/unit-7"
+
+[[entries]]
+id = "circles/lines-angles-curves"
+number = "7.1"
+title = "Lines, Angles, and Curves"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-a/lesson-1"
+note = "Section A: Lines, Angles, and Circles"
+
+[[entries]]
+id = "circles/inscribed-angles"
+number = "7.2"
+title = "Inscribed Angles"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-a/lesson-2"
+note = "Section A: Lines, Angles, and Circles"
+
+[[entries]]
+id = "circles/tangent-lines"
+number = "7.3"
+title = "Tangent Lines"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-a/lesson-3"
+note = "Section A: Lines, Angles, and Circles"
+
+[[entries]]
+id = "circles/quadrilaterals-circles"
+number = "7.4"
+title = "Quadrilaterals in Circles"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-b/lesson-4"
+note = "Section B: Polygons and Circles"
+
+[[entries]]
+id = "circles/triangles-circles"
+number = "7.5"
+title = "Triangles in Circles"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-b/lesson-5"
+note = "Section B: Polygons and Circles"
+
+[[entries]]
+id = "circles/special-point"
+number = "7.6"
+title = "A Special Point"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-b/lesson-6"
+note = "Section B: Polygons and Circles"
+
+[[entries]]
+id = "circles/circles-triangles"
+number = "7.7"
+title = "Circles in Triangles"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-b/lesson-7"
+note = "Section B: Polygons and Circles"
+
+[[entries]]
+id = "circles/arcs-sectors"
+number = "7.8"
+title = "Arcs and Sectors"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-c/lesson-8"
+note = "Section C: Measuring Circles"
+
+[[entries]]
+id = "circles/whole"
+number = "7.9"
+title = "Part to Whole"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-c/lesson-9"
+note = "Section C: Measuring Circles"
+
+[[entries]]
+id = "circles/angles-arcs-radii"
+number = "7.10"
+title = "Angles, Arcs, and Radii"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-c/lesson-10"
+note = "Section C: Measuring Circles"
+
+[[entries]]
+id = "circles/new-way-measure-angles"
+number = "7.11"
+title = "A New Way to Measure Angles"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-c/lesson-11"
+note = "Section C: Measuring Circles"
+
+[[entries]]
+id = "circles/radian-sense"
+number = "7.12"
+title = "Radian Sense"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-c/lesson-12"
+note = "Section C: Measuring Circles"
+
+[[entries]]
+id = "circles/using-radians"
+number = "7.13"
+title = "Using Radians"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-c/lesson-13"
+note = "Section C: Measuring Circles"
+
+[[entries]]
+id = "circles/putting-it-all-together"
+number = "7.14"
+title = "Putting It All Together"
+url = "https://accessim.org/9-12-aga/geometry/unit-7/section-d/lesson-14"
+note = "Section D: Let’s Put It to Work"
+
+# -------------------------------------------------------------------------------- unit 8
+
+[[entries]]
+id = "probability"
+number = "8"
+title = "Conditional Probability"
+url = "https://accessim.org/9-12-aga/geometry/unit-8"
+
+[[entries]]
+id = "probability/up-chance"
+number = "8.1"
+title = "Up to Chance"
+url = "https://accessim.org/9-12-aga/geometry/unit-8/section-a/lesson-1"
+note = "Section A: Up to Chance"
+
+[[entries]]
+id = "probability/playing-probability"
+number = "8.2"
+title = "Playing with Probability"
+url = "https://accessim.org/9-12-aga/geometry/unit-8/section-a/lesson-2"
+note = "Section A: Up to Chance"
+
+[[entries]]
+id = "probability/sample-spaces"
+number = "8.3"
+title = "Sample Spaces"
+url = "https://accessim.org/9-12-aga/geometry/unit-8/section-a/lesson-3"
+note = "Section A: Up to Chance"
+
+[[entries]]
+id = "probability/tables-relative-frequencies"
+number = "8.4"
+title = "Tables of Relative Frequencies"
+url = "https://accessim.org/9-12-aga/geometry/unit-8/section-a/lesson-4"
+note = "Section A: Up to Chance"
+
+[[entries]]
+id = "probability/combining-events"
+number = "8.5"
+title = "Combining Events"
+url = "https://accessim.org/9-12-aga/geometry/unit-8/section-a/lesson-5"
+note = "Section A: Up to Chance"
+
+[[entries]]
+id = "probability/addition-rule"
+number = "8.6"
+title = "The Addition Rule"
+url = "https://accessim.org/9-12-aga/geometry/unit-8/section-a/lesson-6"
+note = "Section A: Up to Chance"
+
+[[entries]]
+id = "probability/related-events"
+number = "8.7"
+title = "Related Events"
+url = "https://accessim.org/9-12-aga/geometry/unit-8/section-b/lesson-7"
+note = "Section B: Related Events"
+
+[[entries]]
+id = "probability/conditional-probability"
+number = "8.8"
+title = "Conditional Probability"
+url = "https://accessim.org/9-12-aga/geometry/unit-8/section-b/lesson-8"
+note = "Section B: Related Events"
+
+[[entries]]
+id = "probability/using-tables-conditional-probability"
+number = "8.9"
+title = "Using Tables for Conditional Probability"
+url = "https://accessim.org/9-12-aga/geometry/unit-8/section-b/lesson-9"
+note = "Section B: Related Events"
+
+[[entries]]
+id = "probability/using-probability-determine-whether"
+number = "8.10"
+title = "Using Probability to Determine Whether Events Are Independent"
+url = "https://accessim.org/9-12-aga/geometry/unit-8/section-b/lesson-10"
+note = "Section B: Related Events"
+
+[[entries]]
+id = "probability/probabilities-games"
+number = "8.11"
+title = "Probabilities in Games"
+url = "https://accessim.org/9-12-aga/geometry/unit-8/section-c/lesson-11"
+note = "Section C: Let's Put It to Work"

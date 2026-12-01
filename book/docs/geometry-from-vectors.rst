@@ -47,6 +47,7 @@ From here on this page names a point by its vector, and says "the point :math:`\
 
 ..
    covers: pearson-geo/tools/points-lines-planes/segment
+   covers: im-geo/coordinate/weighted-averages
 
 Segments
 --------
