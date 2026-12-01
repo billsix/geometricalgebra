@@ -1,6 +1,6 @@
 # Bump `EPIX_COMMIT` to the newest epix-mirror
 
-**Status:** proposed — needs go-ahead
+**Status:** ready — go-ahead given (William Emerison Six <billsix@gmail.com>, 2026-12-01: "your recommendation to all"), to be done before Programming3DComputerGraphics's bump; not started
 **Priority:** 6
 **Difficulty:** 3
 **Created:** 2026-12-01 (William Emerison Six <billsix@gmail.com>: "make a task in geometricalgebra and

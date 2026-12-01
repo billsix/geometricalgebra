@@ -1,6 +1,6 @@
 # Port the explorations' matplotlib plots to ePiX
 
-**Status:** proposed — needs go-ahead, and answers to the open questions
+**Status:** ready — the open questions were answered 2026-12-01 (see "Decisions"); not started
 **Priority:** 6
 **Difficulty:** 6
 **Created:** 2026-12-01 (William Emerison Six <billsix@gmail.com>: "make a task to port the explorations to epix")
@@ -56,7 +56,7 @@ remove it too.
 
 ## Plan
 
-1. [ ] Answer the open questions.
+1. [x] Answer the open questions (Decisions).
 2. [ ] For each matplotlib helper a notebook uses, find the `epixscene` helper that already does it, or write one (in
    the module it belongs to, CC0 header, by keyword, typed, with a test that runs where `epix` is installed).
    Likely new: a number-line stack for `plot_multivector` (`line_scene` has number lines), and a 3D bivector patch if
@@ -64,21 +64,23 @@ remove it too.
 3. [ ] Port the notebooks one at a time, smallest first: `displayg3`, `displaymv`, `displaygraded`, `displaytransforms`,
    `displayg2transforms`. Each figure keeps what it shows; look at each rendered figure against the old one.
 4. [ ] Remove `mathtext_title` and its calls, and any other matplotlib-only workaround found (Context, "Undo what was
-   done for matplotlib"). Do what question 1 decides with `nbplotutils`, its test and the `notebooks` extra;
+   done for matplotlib"). Deprecate `nbplotutils` (Decisions, item 1);
    `CHANGELOG.md`, `[Unreleased]`.
 5. [ ] Update `CLAUDE.md` (the `nbplotutils.py` bullet, the ePiX "coexists" sentence) and
    `tasks/reference/book-and-docs-pipeline.md` (the 2026-10-06 decision, now replaced, with the date and this task).
 6. [ ] Gates: `make format`, `make check-notebooks`, `make test`, `make docs` (look at the explorations' pages).
 
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-01: "your recommendation to all")
+
+1. **`gacalc.nbplotutils` is deprecated, then deleted later.** Once no notebook uses it, mark it deprecated in
+   `CHANGELOG.md` (`[Unreleased]`, "Deprecated") and in its module docstring; delete it, `tests/test_nbplotutils.py` and the
+   matplotlib packages of the `notebooks` extra in a later version. It is public API, and none of the maintainer's
+   repositories imports it.
+2. **Running the cell again is enough.** The explorations draw live ePiX figures that redraw when the cell is run again, as
+   `frame-qr-2d` does; no widgets (none of the five uses one today).
+3. **`plot_multivector`'s picture keeps its shape,** one number line per blade, drawn with ePiX: `displaymv` teaches it as
+   "a stack of number lines".
+
 ## Open questions
 
-1. What happens to `gacalc.nbplotutils` once no notebook uses it: (a) delete it, its test and the matplotlib extra,
-   a breaking change for anyone importing it; (b) keep it as it is, unused by the book; or (c) keep it, mark it
-   deprecated in `CHANGELOG.md`, and delete it in a later version? *(Recommend (c): it is public API, and nothing in
-   your own repositories imports it.)*
-2. Are the explorations still meant to be run interactively in JupyterLab, with figures that change when a reader edits
-   a value? Live ePiX figures redraw when the cell is run again, as `frame-qr-2d` does, but are not interactive widgets.
-   *(Recommend yes, run-the-cell-again is enough; none of the five uses a widget today.)*
-3. Should `plot_multivector`'s picture, one number line per blade, keep its shape in ePiX, or be replaced by a picture
-   of the multivector's parts (arrows for the vector part, a patch for the bivector part)? *(Recommend keep the shape:
-   `displaymv` teaches it as "a stack of number lines".)*
+None open.
