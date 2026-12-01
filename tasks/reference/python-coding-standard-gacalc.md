@@ -161,6 +161,31 @@ Two places in this repository get a narrower reading (William Emerison Six <bill
   exemption is recorded here, not as a comment in the notebook: a student's view carries no developer comments
   (`tasks/reference/book-notebook-teaching-style.md`, "Checklist").
 
+## A value typed `MultiVectorBase` still tells the reader its grade
+
+Dimension-generic code types its values `MultiVectorBase`, the one type true for every dimension and
+representation, so the annotation cannot say that a value is a vector, a plane (bivector) or a rotor. The reader
+learns it another way, chosen by where the value comes from (William Emerison Six <billsix@gmail.com>, 2026-12-01;
+record `tasks/archive/2026/12/01/show-the-grade-of-values-typed-multivectorbase.md`):
+
+- **From outside the function** (a parameter, or what a caller's function returns): check it with
+  `MultiVectorBase.require_vector` / `require_vectors`, with a comment saying the values are vectors and are
+  typed `MultiVectorBase` only because the function serves every dimension. In practice this is a vector, the one
+  grade a caller can get wrong. The example is `transforms.to_matrix`, whose `origin_vector` and
+  `direction_vectors` are images under the caller's `fn`; its matrix reads only grade-1 coefficients, so a
+  non-vector would give a wrong matrix silently.
+- **Built by the function itself**: no guard, since it would check what cannot fail. The name says the grade, by
+  the Hestenes case rule (`tasks/reference/hestenes-variable-notation.md`) or by a word that means the kind
+  (`plane`, `wedge`, `rotor`, `versor`, `blade`). Lengthen a name with its kind only where the short name
+  misleads: `shadow` became `shadow_vector` in the line-to-line maps, `others` became `other_vectors` in
+  `frame.all_wedged_except_the_kth`. Never where the case rule already says it (`a_vector`).
+
+Scope: the hand-written library modules and `examples/`. Tests, the book sources and the notebooks mostly bind the
+graded types already and are not swept. A generic signature (`to_matrix(fn: ComposableFunction[V], cls: type[V])`)
+was tried and rejected: `ty` rejects it without a cast, because `functions.py`'s type variable is unbounded (it must
+stay importable by `base.py`) and some callers probe a function typed over the base class in a concrete class
+(`tests/test_transforms.py` passes `G`).
+
 ## Tests: parametrize over the variants — gacalc worked examples (2026-11-07)
 
 The shared standard's "Tests: parametrize over the variants, don't copy the test" applied here (record:

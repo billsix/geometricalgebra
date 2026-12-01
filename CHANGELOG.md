@@ -98,6 +98,10 @@ Releases before 0.0.14 predate this changelog and are not retro-documented here 
   coordinate versions of both, with the plane's normal written out from its coordinates.
 
 ### Changed
+- **Breaking (validation tightened): `transforms.to_matrix` (and `ComposableFunction.to_matrix`) raises
+  `ValueError` when `fn` sends the origin or a basis vector to a non-vector.** The matrix reads only the grade-1
+  coefficients of those images, so such a function used to give a wrong matrix silently; every linear or affine map
+  of vectors is unaffected. Record: `tasks/archive/2026/12/01/show-the-grade-of-values-typed-multivectorbase.md`.
 - **BREAKING: the labels gacalc's functions print follow the book's `f(x; constants)` notation.**
   `latex_repr` / `latex_repr_inv` (and so `_repr_latex_()` and composed labels) now read
   `t(\Box; b)` for `translate` (was `T_{b}`), `s(\Box; m)` for the scales (was `S_{m}`),

@@ -492,7 +492,7 @@ def line_to_line_projection(
             "so the projection squashes the line to a point"
         )
     # The projection of from_vector: it spans the line the function maps onto.
-    shadow: MultiVectorBase = from_vector.projected_onto(to_vector)
+    shadow_vector: MultiVectorBase = from_vector.projected_onto(to_vector)
 
     def forward(x: MultiVectorBase) -> MultiVectorBase:
         # On the line of from_vector the restriction is the projection itself.
@@ -501,7 +501,7 @@ def line_to_line_projection(
 
     def backward(z: MultiVectorBase) -> MultiVectorBase:
         return from_vector * coordinate_along(
-            z, along=shadow, float_close_to_zero=float_close_to_zero
+            z, along=shadow_vector, float_close_to_zero=float_close_to_zero
         )
 
     constants: list[str] = [to_vector._repr_latex_().strip("$")]
@@ -574,7 +574,7 @@ def line_to_line_rejection(
             "so the rejection squashes the line to a point"
         )
     # The rejection of from_vector: it spans the line the function maps onto.
-    shadow: MultiVectorBase = from_vector.rejected_away_from(away_from)
+    shadow_vector: MultiVectorBase = from_vector.rejected_away_from(away_from)
 
     def forward(x: MultiVectorBase) -> MultiVectorBase:
         # On the line of from_vector the restriction is the rejection itself.
@@ -583,7 +583,7 @@ def line_to_line_rejection(
 
     def backward(z: MultiVectorBase) -> MultiVectorBase:
         return from_vector * coordinate_along(
-            z, along=shadow, float_close_to_zero=float_close_to_zero
+            z, along=shadow_vector, float_close_to_zero=float_close_to_zero
         )
 
     constants: list[str] = [away_from._repr_latex_().strip("$")]
@@ -666,8 +666,8 @@ def line_to_plane_projection(
     MultiVectorBase.require_vector(from_vector)
     _require_plane(to_plane, "line_to_plane_projection")
     # The projection of from_vector: it spans the line the function maps onto.
-    shadow: MultiVectorBase = from_vector.projected_onto(to_plane)
-    if _is_zero(shadow, float_close_to_zero):
+    shadow_vector: MultiVectorBase = from_vector.projected_onto(to_plane)
+    if _is_zero(shadow_vector, float_close_to_zero):
         raise ValueError(
             "line_to_plane_projection: from_vector is perpendicular to the plane, "
             "so the projection squashes the line to a point"
@@ -680,7 +680,7 @@ def line_to_plane_projection(
 
     def backward(z: MultiVectorBase) -> MultiVectorBase:
         return from_vector * coordinate_along(
-            z, along=shadow, float_close_to_zero=float_close_to_zero
+            z, along=shadow_vector, float_close_to_zero=float_close_to_zero
         )
 
     constants: list[str] = [to_plane._repr_latex_().strip("$")]
@@ -743,8 +743,8 @@ def line_from_plane_rejection(
     MultiVectorBase.require_vector(from_vector)
     _require_plane(away_from_plane, "line_from_plane_rejection")
     # The rejection of from_vector: it spans the line the function maps onto.
-    shadow: MultiVectorBase = from_vector.rejected_away_from(away_from_plane)
-    if _is_zero(shadow, float_close_to_zero):
+    shadow_vector: MultiVectorBase = from_vector.rejected_away_from(away_from_plane)
+    if _is_zero(shadow_vector, float_close_to_zero):
         raise ValueError(
             "line_from_plane_rejection: from_vector lies in the plane, "
             "so the rejection squashes the line to a point"
@@ -757,7 +757,7 @@ def line_from_plane_rejection(
 
     def backward(z: MultiVectorBase) -> MultiVectorBase:
         return from_vector * coordinate_along(
-            z, along=shadow, float_close_to_zero=float_close_to_zero
+            z, along=shadow_vector, float_close_to_zero=float_close_to_zero
         )
 
     constants: list[str] = [away_from_plane._repr_latex_().strip("$")]
@@ -1475,11 +1475,17 @@ def to_matrix(
     require_linear_or_affine(fn)
     n = require_dimension(cls, n)
 
-    origin: MultiVectorBase = fn(cls.zero())  # image of the origin -> translation col
+    # image of the origin -> the translation column
+    origin_vector: MultiVectorBase = fn(cls.zero())
     # images of the unit directions -> the first columns (the linear part)
-    directions: list[MultiVectorBase] = [
-        fn(cls.basis_vector(i + 1)) - origin for i in range(n)
+    direction_vectors: list[MultiVectorBase] = [
+        fn(cls.basis_vector(i + 1)) - origin_vector for i in range(n)
     ]
+    # These are vectors: typed MultiVectorBase only because to_matrix serves every
+    # dimension and representation. They come from the caller's fn, so check it:
+    # coords below reads only grade-1 coefficients, and a non-vector would give a
+    # wrong matrix silently.
+    MultiVectorBase.require_vectors([origin_vector, *direction_vectors])
 
     def coords(v: MultiVectorBase, bottom: int) -> list[Real]:
         # one full column: the n coordinates of v -- read straight from its
@@ -1491,7 +1497,9 @@ def to_matrix(
 
     # the matrix's columns: each unit-direction image (bottom 0), then the origin
     # (translation, bottom 1).
-    columns: list[list[Real]] = [coords(d, 0) for d in directions] + [coords(origin, 1)]
+    columns: list[list[Real]] = [coords(d, 0) for d in direction_vectors] + [
+        coords(origin_vector, 1)
+    ]
 
     match backend:
         case MatrixBackend.SYMPY:

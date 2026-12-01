@@ -527,8 +527,8 @@ def all_wedged_except_the_kth(
             f"all_wedged_except_the_kth needs 1 <= k <= {len(vectors)} (the number of "
             f"vectors); got k = {k}"
         )
-    others: list[MultiVectorBase] = [*vectors[: k - 1], *vectors[k:]]
-    return functools.reduce(operator.xor, others, type(vectors[0]).one())
+    other_vectors: list[MultiVectorBase] = [*vectors[: k - 1], *vectors[k:]]
+    return functools.reduce(operator.xor, other_vectors, type(vectors[0]).one())
 
 
 # Why x_i = a^i · y reads off a coordinate (similar right triangles standing on the
