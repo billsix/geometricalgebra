@@ -1,33 +1,28 @@
 # Install the image's Python packages with pip, not uv
 
-**Status:** in progress (go-ahead from William Emerison Six <billsix@gmail.com>, 2026-12-01)
-**Priority:** 3
-**Difficulty:** 3
-**Part of:** github.com/billsix/runClaudeInContainer `tasks/replace-uv-with-pip-in-python-image-advice.md` (the decision and the new rule)
+**Archived:** 2026-12-01
+**Part of:** github.com/billsix/runClaudeInContainer `tasks/archive/2026/12/01/replace-uv-with-pip-in-python-image-advice.md` (the decision and the new rule)
 
-## BLUF
+The image no longer uses uv. Per runClaudeInContainer `tasks/reference/python-coding-standard.md`
+("Pin direct dependencies"), the `Dockerfile` installs packages into the `--system-site-packages`
+`/venv` with `pip install --force-reinstall -c constraints.txt` (the early setuptools/wheel install,
+the pinned dependency layer, nanobind and sphinx), and gacalc itself with plain `pip install
+--no-deps --no-build-isolation .`. The entry scripts' editable installs (`entrypoint/shell.sh`,
+`jupyter.sh`, `docs.sh`, `install-epix.sh`) are plain `pip install --quiet --no-deps --no-index
+--no-build-isolation -e .`. The pip cache mount is `/root/.cache/pip`, `UV_LINK_MODE` is gone, the
+image sets `PIP_DISABLE_PIP_VERSION_CHECK=1`, and `uv` left `entrypoint/01-install-base.sh`.
 
-Replace every `uv` call in the image build, the entry scripts and `make update-pins` with pip, per
-runClaudeInContainer `tasks/reference/python-coding-standard.md` ("Pin direct dependencies"):
-`pip install --force-reinstall -c constraints.txt` for packages, plain `pip install --no-deps
---no-index --no-build-isolation -e .` for gacalc itself, and `update-pins` as a `pip freeze` of a
-clean venv. Done means no `uv` in the build, and `make ci-local` passes.
+pip cannot install a pyproject's dependencies without the project, and the dependency layer runs
+before `src/` is copied. `entrypoint/pyproject_requirements.py` (bind-mounted at build) prints
+`[project] dependencies` plus the named extras as a requirements file; the layer and `make
+update-pins` both use it. `update-pins` now writes `constraints.txt` as a `pip freeze --all` (minus
+pip) of a clean venv. `CLAUDE.md`, `tasks/reference/book-and-docs-pipeline.md`,
+`tasks/reference/emacs-lsp-setup.md` and the `install-lean.sh` comments say pip.
+`constraints.txt` is unchanged.
 
-## Context
-
-- uv sites: `Dockerfile` (the early setuptools/wheel install, the pinned dependency layer, the
-  gacalc install, `UV_LINK_MODE`), `entrypoint/{shell,jupyter,docs,install-epix}.sh`, the
-  `update-pins` recipe, `uv` in `entrypoint/01-install-base.sh`.
-- **The one thing pip cannot do directly:** the dependency layer ran `uv pip install -r
-  pyproject.toml --extra dev --extra notebooks --extra jupyter --extra gl`, which installs the
-  dependencies without gacalc (src/ is not copied yet at that layer). pip has no such option. A
-  small script, `entrypoint/pyproject_requirements.py`, prints the dependency lists as a
-  requirements file for pip; `update-pins` uses it too.
-- Docs that name uv: `CLAUDE.md` (the pins paragraph), `tasks/reference/book-and-docs-pipeline.md`,
-  `tasks/reference/emacs-lsp-setup.md`. `tasks/reference/design-decisions.md` mentions it as history.
-
-## Plan
-
-1. Switch every install, keeping the pins. `constraints.txt` stays as it is.
-2. `make image`, then `make ci-local`; run `make update-pins` once to check the recipe, then restore
-   the committed `constraints.txt`.
+**Checked 2026-12-01 (nested):** `make format` changed nothing. `make ci-local`: `checks.yml`
+format, test, generated and notebooks passed; `lean.yml` failed once when curl could not reach
+raw.githubusercontent.com (exit 7), and passed on a rerun with `--only lean.yml`. `make update-pins`
+produced the same package set as the committed lock (it differs only in dropping uv's `# via`
+comments and spelling `jaraco.classes` with a dot); the committed file was restored, so no version
+moved in this change.
