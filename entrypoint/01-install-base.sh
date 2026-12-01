@@ -32,7 +32,6 @@ dnf install -y \
     python3-wheel \
     diffutils \
     tmux \
-    uv \
     which || status=1
 
 dnf install -y pinentry || status=1

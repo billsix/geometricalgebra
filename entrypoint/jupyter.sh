@@ -7,7 +7,7 @@ cd /gacalc
 # against the live source, whether launched via `make jupyter` or from a shell
 # (mirrors shell.sh).
 python tools/gen_specialized.py
-uv pip install --python $(which python) --no-deps --no-index --no-build-isolation -e .
+pip install --quiet --no-deps --no-index --no-build-isolation -e .
 # in general this is super dangerous, but for our purposes,
 # it's fine
 # JupyterLab opens in notebooks/, where every notebook lives (notebooks/README.md lists
