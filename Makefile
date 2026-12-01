@@ -373,6 +373,16 @@ check-notebooks: image ## (container) pyright gate over notebooks/ (type regress
 		$(CONTAINER_NAME) \
 		-c 'set -e; source /venv/bin/activate; cd /gacalc; python tools/gen_specialized.py; pyright notebooks/'
 
+# Every `make` line in .github/workflows/ (checks.yml and the tag-only lean.yml),
+# run here the way CI runs it, each image built without the layer cache, then a
+# PASS/FAIL line per job. Local only: no workflow calls it. tools/ci_local.py reads
+# the workflow files each run, so a new CI job needs no change here. Run it before
+# asking to merge; CACHED=1 reuses the layer cache for a quick rerun. Rule:
+# github.com/billsix/runClaudeInContainer tasks/reference/git-workflow-conventions.md.
+.PHONY: ci-local
+ci-local: ## (local only) Run every CI job's make commands, images built fresh (CACHED=1 reuses the cache)
+	python3 tools/ci_local.py $(if $(filter 1,$(CACHED)),--cached)
+
 # Run the suite INSIDE the container (the image's pinned toolchain), like `dist`.
 # The generated g*.py are gitignored, so regenerate them first (into the
 # bind-mounted tree), then run pytest.  Exit 0 on success; on failure the inner
