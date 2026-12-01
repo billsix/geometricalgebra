@@ -55,7 +55,7 @@ from gacalc.epixscene.frame_scene import (
     point,
     right_angle,
 )
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
 # ## The plane
@@ -139,14 +139,15 @@ B: g2.Bivector = a ^ b
 B.magnitude()
 
 # %% [markdown]
-# Take $\vec{\mathbf{a}}$ as the base. The height is the rejection of
-# $\vec{\mathbf{b}}$ from $\vec{\mathbf{a}}$, the part of $\vec{\mathbf{b}}$ at a right
-# angle to $\vec{\mathbf{a}}$, and $\vec{\mathbf{a}}$ times it is the wedge. The
-# difference between the two:
+# Take $\vec{\mathbf{a}}$ as the base. The height is the rejection of $\vec{\mathbf{b}}$
+# from $\vec{\mathbf{a}}$, the part of $\vec{\mathbf{b}}$ at a right angle to
+# $\vec{\mathbf{a}}$, and $\vec{\mathbf{a}}$ times it is the wedge:
+# $\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.
+# Proof: `mul_reject_eq_wedge` in `proofs/GacalcProofs/Bootstrap2D.lean`.
 
 # %%
 height: g2.Vector = b.rejected_away_from(a)
-show_difference((a * height).simplified(), B)
+height
 
 # %% [markdown]
 # So the area is base times height:
@@ -171,11 +172,8 @@ R: g2.Versor = a * b
 R.magnitude()
 
 # %% [markdown]
-# That is the product of the two lengths, $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$. The
-# difference between the squares of the two:
-
-# %%
-show_difference(R.magnitude() ** 2, a.magnitude() ** 2 * b.magnitude() ** 2)
+# That is the product of the two lengths, $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$.
+# Proof: `lagrange_2d` in `proofs/GacalcProofs/Lagrange.lean`.
 
 # %% [markdown]
 # Drawn at the plot values: the length of each vector, and the area of the
@@ -267,12 +265,8 @@ V.magnitude()
 # ### A versor
 #
 # As in the plane, the magnitude of $R = \vec{\mathbf{p}} * \vec{\mathbf{q}}$ is
-# $|\vec{\mathbf{p}}| * |\vec{\mathbf{q}}|$. The difference between the squares of the
-# two:
-
-# %%
-R_space: g3.Versor = p * q
-show_difference(R_space.magnitude() ** 2, p.magnitude() ** 2 * q.magnitude() ** 2)
+# $|\vec{\mathbf{p}}| * |\vec{\mathbf{q}}|$. Proof: `lagrange_3d` in
+# `proofs/GacalcProofs/Lagrange.lean`.
 
 # %% [markdown]
 # The figures for area and volume in space are on {doc}`reference-angle-area-volume`.

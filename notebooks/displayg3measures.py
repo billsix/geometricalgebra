@@ -42,7 +42,7 @@ import warnings
 import sympy
 
 from gacalc.base import Real
-from gacalc.g3 import G, Scalar, Vector
+from gacalc.g3 import G, Vector
 from gacalc.measure import area, signed_volume, volume
 from gacalc.nbdisplay import show_difference
 
@@ -133,19 +133,8 @@ sympy.simplify(
 # The vectors, with real symbols so that $\sqrt{x^2} = |x|$ behaves:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-a_3: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-b_3: sympy.Symbol
-a_1, a_2, a_3, b_1, b_2, b_3 = sympy.symbols("a_1 a_2 a_3 b_1 b_2 b_3", real=True)
-a: Vector = (
-    Scalar(a_1) * Vector.e_1 + Scalar(a_2) * Vector.e_2 + Scalar(a_3) * Vector.e_3
-)
-b: Vector = (
-    Scalar(b_1) * Vector.e_1 + Scalar(b_2) * Vector.e_2 + Scalar(b_3) * Vector.e_3
-)
+a: Vector = G.symbolic_vector(prefix="a")
+b: Vector = G.symbolic_vector(prefix="b")
 
 # %% [markdown]
 # Their dot product,

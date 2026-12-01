@@ -56,8 +56,8 @@ from gacalc.epixscene.bootstrap_live import (
     right_angle,
     scene_around,
 )
-from gacalc.g2 import Scalar, Vector, Versor, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference, show_mult
+from gacalc.g2 import G, Vector, Versor
+from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 
 # %% [markdown]
 # ## The two parts
@@ -65,13 +65,8 @@ from gacalc.nbdisplay import at_values, show_difference, show_mult
 # $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ have symbolic coordinates:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+a: Vector = G.symbolic_vector(prefix="a")
+b: Vector = G.symbolic_vector(prefix="b")
 a
 
 # %% [markdown]
@@ -107,7 +102,10 @@ show_difference(projection + rejection, b)
 # The values used to draw the figures. Change them and rerun.
 
 # %%
-values: list[tuple[sympy.Symbol, Real]] = [(a_1, 3), (a_2, 1), (b_1, 1), (b_2, 3)]
+values: list[tuple[sympy.Symbol, Real]] = [
+    *values_for(a, [3, 1]),
+    *values_for(b, [1, 3]),
+]
 
 # %% [markdown]
 # Drawn at the plot values: the projection in green along $\vec{\mathbf{a}}$, the

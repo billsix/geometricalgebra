@@ -49,8 +49,8 @@ from gacalc.epixscene.bootstrap_live import (
     point,
     scene_around,
 )
-from gacalc.g2 import Scalar, Vector, Versor
-from gacalc.nbdisplay import at_values, show_difference, show_mult
+from gacalc.g2 import G, Scalar, Vector, Versor
+from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 from gacalc.standardposition import rotation_from_to
 from gacalc.transforms import projection_rotation, versor_rotation
 
@@ -155,28 +155,21 @@ fig_unit
 # $\vec{\mathbf{b}}$ and $\vec{\mathbf{v}}$, every coordinate a symbol:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-v_1: sympy.Symbol
-v_2: sympy.Symbol
-a_1, a_2, b_1, b_2, v_1, v_2 = sympy.symbols("a_1 a_2 b_1 b_2 v_1 v_2", real=True)
-a: Vector = Scalar(a_1) * Vector.e_1 + Scalar(a_2) * Vector.e_2
+a: Vector = G.symbolic_vector(prefix="a")
 a
 
 # %% [markdown]
 # and $\vec{\mathbf{b}}$:
 
 # %%
-b: Vector = Scalar(b_1) * Vector.e_1 + Scalar(b_2) * Vector.e_2
+b: Vector = G.symbolic_vector(prefix="b")
 b
 
 # %% [markdown]
 # and $\vec{\mathbf{v}}$:
 
 # %%
-v: Vector = Scalar(v_1) * Vector.e_1 + Scalar(v_2) * Vector.e_2
+v: Vector = G.symbolic_vector(prefix="v")
 v
 
 # %% [markdown]
@@ -184,12 +177,9 @@ v
 
 # %%
 values: list[tuple[sympy.Symbol, Real]] = [
-    (a_1, 2),
-    (a_2, 0),
-    (b_1, 1),
-    (b_2, 1),
-    (v_1, 1),
-    (v_2, 0),
+    *values_for(a, [2, 0]),
+    *values_for(b, [1, 1]),
+    *values_for(v, [1, 0]),
 ]
 
 # %% [markdown]

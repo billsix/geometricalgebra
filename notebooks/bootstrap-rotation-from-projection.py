@@ -57,8 +57,8 @@ from gacalc.epixscene.bootstrap_live import (
     right_angle,
     scene_around,
 )
-from gacalc.g2 import Scalar, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.g2 import G, Scalar, Vector, e_1, e_2
+from gacalc.nbdisplay import at_values, show_difference, values_for
 from gacalc.transforms import projection_rotation
 
 # %% [markdown]
@@ -72,9 +72,7 @@ a_1: sympy.Symbol
 a_2: sympy.Symbol
 b_1: sympy.Symbol
 b_2: sympy.Symbol
-v_1: sympy.Symbol
-v_2: sympy.Symbol
-a_1, a_2, b_1, b_2, v_1, v_2 = sympy.symbols("a_1 a_2 b_1 b_2 v_1 v_2", real=True)
+a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
 a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
 a
 
@@ -89,7 +87,7 @@ b
 # and $\vec{\mathbf{v}}$:
 
 # %%
-v: Vector = Scalar(v_1) * e_1 + Scalar(v_2) * e_2
+v: Vector = G.symbolic_vector(prefix="v")
 v
 
 # %% [markdown]
@@ -103,8 +101,7 @@ values: list[tuple[sympy.Symbol, Real]] = [
     (a_2, 1),
     (b_1, 1),
     (b_2, 2),
-    (v_1, -1),
-    (v_2, 2),
+    *values_for(v, [-1, 2]),
 ]
 
 
@@ -389,10 +386,7 @@ v.magnitude_squared()
 # A second vector $\vec{\mathbf{w}}$:
 
 # %%
-w_1: sympy.Symbol
-w_2: sympy.Symbol
-w_1, w_2 = sympy.symbols("w_1 w_2", real=True)
-w: Vector = Scalar(w_1) * e_1 + Scalar(w_2) * e_2
+w: Vector = G.symbolic_vector(prefix="w")
 w
 
 # %% [markdown]

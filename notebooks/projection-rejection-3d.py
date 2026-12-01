@@ -60,8 +60,16 @@ from gacalc.epixscene.frame_scene import (
     right_angle,
     scene_3d,
 )
-from gacalc.g3 import Bivector, Scalar, Vector, Versor, e_1, e_2, e_3, e_12, e_13, e_23
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.g3 import (
+    Bivector,
+    G,
+    Vector,
+    Versor,
+    e_12,
+    e_13,
+    e_23,
+)
+from gacalc.nbdisplay import at_values, show_difference, values_for
 
 # %% [markdown]
 # ## Onto a coordinate plane: keep two coordinates
@@ -69,11 +77,7 @@ from gacalc.nbdisplay import at_values, show_difference
 # $\vec{\mathbf{a}}$, every coordinate a symbol:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-a_3: sympy.Symbol
-a_1, a_2, a_3 = sympy.symbols("a_1 a_2 a_3", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2 + Scalar(a_3) * e_3
+a: Vector = G.symbolic_vector(prefix="a")
 a
 
 # %% [markdown]
@@ -123,15 +127,8 @@ a.rejected_away_from(e_13)
 # $B = \vec{\mathbf{p}} \wedge \vec{\mathbf{q}}$:
 
 # %%
-p_1: sympy.Symbol
-p_2: sympy.Symbol
-p_3: sympy.Symbol
-q_1: sympy.Symbol
-q_2: sympy.Symbol
-q_3: sympy.Symbol
-p_1, p_2, p_3, q_1, q_2, q_3 = sympy.symbols("p_1 p_2 p_3 q_1 q_2 q_3", real=True)
-p: Vector = Scalar(p_1) * e_1 + Scalar(p_2) * e_2 + Scalar(p_3) * e_3
-q: Vector = Scalar(q_1) * e_1 + Scalar(q_2) * e_2 + Scalar(q_3) * e_3
+p: Vector = G.symbolic_vector(prefix="p")
+q: Vector = G.symbolic_vector(prefix="q")
 B: Bivector = (p ^ q).simplified()
 B
 
@@ -173,15 +170,9 @@ sympy.simplify(sympy.sympify(rejection_plane.dot(q).scalar_part()))
 
 # %%
 values: list[tuple[sympy.Symbol, Real]] = [
-    (a_1, 1.25),
-    (a_2, 1),
-    (a_3, 1.5),
-    (p_1, 1),
-    (p_2, 0.5),
-    (p_3, 0),
-    (q_1, 0),
-    (q_2, 1),
-    (q_3, 0.5),
+    *values_for(a, [1.25, 1, 1.5]),
+    *values_for(p, [1, 0.5, 0]),
+    *values_for(q, [0, 1, 0.5]),
 ]
 LOWER_LEFT: Point = Point(x=-3.2, y=-2.2)
 UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
@@ -244,11 +235,7 @@ fig_plane
 # a second vector:
 
 # %%
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-b_3: sympy.Symbol
-b_1, b_2, b_3 = sympy.symbols("b_1 b_2 b_3", real=True)
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2 + Scalar(b_3) * e_3
+b: Vector = G.symbolic_vector(prefix="b")
 b
 
 # %% [markdown]

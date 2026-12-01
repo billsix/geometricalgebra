@@ -59,8 +59,8 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.frame import make_orthogonal_frame
-from gacalc.g2 import Scalar, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.g2 import G, Vector
+from gacalc.nbdisplay import at_values, show_difference, values_for
 
 # %% [markdown]
 # ## The vectors
@@ -69,13 +69,8 @@ from gacalc.nbdisplay import at_values, show_difference
 # to split it along. Both have symbolic coordinates:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+a: Vector = G.symbolic_vector(prefix="a")
+b: Vector = G.symbolic_vector(prefix="b")
 a
 
 # %% [markdown]
@@ -88,7 +83,10 @@ b
 # The values used to draw the figures. Change them and rerun.
 
 # %%
-values: list[tuple[sympy.Symbol, Real]] = [(a_1, 3), (a_2, 3), (b_1, 4), (b_2, 1)]
+values: list[tuple[sympy.Symbol, Real]] = [
+    *values_for(a, [3, 3]),
+    *values_for(b, [4, 1]),
+]
 
 # %% [markdown]
 # ## 1. The quarter turn is orthogonal
@@ -251,10 +249,7 @@ fig_frame
 # projections onto the two vectors, with no cross terms:
 
 # %%
-c_1: sympy.Symbol
-c_2: sympy.Symbol
-c_1, c_2 = sympy.symbols("c_1 c_2", real=True)
-c: Vector = Scalar(c_1) * e_1 + Scalar(c_2) * e_2
+c: Vector = G.symbolic_vector(prefix="c")
 put_back: MultiVectorBase = (c.projected_onto(w_1) + c.projected_onto(w_2)).simplified()
 put_back
 

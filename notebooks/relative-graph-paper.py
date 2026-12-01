@@ -57,8 +57,8 @@ from gacalc.epixscene.paper_scene import (
     paper_scene,
 )
 from gacalc.functions import InvertibleFunction, identity
-from gacalc.g2 import Scalar, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.g2 import G, Scalar, Vector, e_1, e_2
+from gacalc.nbdisplay import at_values, show_difference, values_for
 from gacalc.standardposition import rotation_from_to
 from gacalc.transforms import compose_intermediate_fns, translate
 
@@ -79,10 +79,7 @@ p
 # Now slide the whole sheet by a vector $\vec{\mathbf{b}}$, with the translate $T_b$:
 
 # %%
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-b_1, b_2 = sympy.symbols("b_1 b_2", real=True)
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+b: Vector = G.symbolic_vector(prefix="b")
 T: InvertibleFunction[Vector] = translate(b=b)
 T(p)
 
@@ -129,7 +126,9 @@ f(p).simplified()
 # The values used to draw the figures. Change them and rerun.
 
 # %%
-values: list[tuple[sympy.Symbol, Real]] = [(b_1, 4), (b_2, 1)]
+values: list[tuple[sympy.Symbol, Real]] = [
+    *values_for(b, [4, 1]),
+]
 
 
 # %% [markdown]

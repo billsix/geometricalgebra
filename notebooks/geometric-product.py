@@ -55,7 +55,7 @@ from gacalc.epixscene.bootstrap_live import (
     right_angle,
     scene_around,
 )
-from gacalc.g2 import Scalar, Vector, Versor
+from gacalc.g2 import G, Scalar, Vector, Versor
 from gacalc.nbdisplay import at_values, show_difference, show_mult
 
 # %% [markdown]
@@ -200,10 +200,7 @@ show_difference(full_angle_result, a.rotate(theta))
 # A second vector $\vec{\mathbf{b}}$:
 
 # %%
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-b_1, b_2 = sympy.symbols("b_1 b_2", real=True)
-b: Vector = Scalar(b_1) * Vector.e_1 + Scalar(b_2) * Vector.e_2
+b: Vector = G.symbolic_vector(prefix="b")
 b
 
 # %% [markdown]

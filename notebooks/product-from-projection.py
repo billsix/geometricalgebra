@@ -58,8 +58,8 @@ from gacalc.epixscene.bootstrap_live import (
 )
 from gacalc.epixscene.frame_scene import line, patch
 from gacalc.functions import InvertibleFunction
-from gacalc.g2 import Bivector, Scalar, Vector, Versor, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference, show_mult
+from gacalc.g2 import Bivector, G, Scalar, Vector, Versor, e_1, e_2
+from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 from gacalc.standardposition import rotation_from_to
 
 # %% [markdown]
@@ -290,17 +290,17 @@ show_difference(product, Scalar(dot) + wedge)
 # $\vec{\mathbf{a}}, \vec{\mathbf{b}}, \vec{\mathbf{c}}$:
 
 # %%
-c_1: sympy.Symbol
-c_2: sympy.Symbol
-c_1, c_2 = sympy.symbols("c_1 c_2", real=True)
-c: Vector = Scalar(c_1) * e_1 + Scalar(c_2) * e_2
+c: Vector = G.symbolic_vector(prefix="c")
 c
 
 # %% [markdown]
 # Its value for the figures, added to the others:
 
 # %%
-values_with_c: list[tuple[sympy.Symbol, Real]] = [*values, (c_1, 3), (c_2, 3)]
+values_with_c: list[tuple[sympy.Symbol, Real]] = [
+    *values,
+    *values_for(c, [3, 3]),
+]
 
 # %% [markdown]
 # ### Perpendicular: the quarter turn of a side has dot product 0 with it

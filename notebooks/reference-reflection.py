@@ -57,7 +57,7 @@ from gacalc.epixscene.frame_scene import (
     right_angle,
     scene_3d,
 )
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
 # ## The plane
@@ -97,21 +97,12 @@ reflection
 # %% [markdown]
 # It is twice the projection of $\vec{\mathbf{a}}$ onto $\vec{\mathbf{b}}$, minus
 # $\vec{\mathbf{a}}$:
-# $\frac{2 * (a_1 * b_1 + a_2 * b_2)}{b_1^2 + b_2^2} * \vec{\mathbf{b}}
-# - \vec{\mathbf{a}}$. The difference between the two:
-
-# %%
-show_difference(
-    reflection,
-    g2.Scalar(2 * (a_1 * b_1 + a_2 * b_2) / (b_1**2 + b_2**2)) * b - a,
-)
+# $\frac{2 * (a_1 * b_1 + a_2 * b_2)}{b_1^2 + b_2^2} * \vec{\mathbf{b}} - \vec{\mathbf{a}}$.
+# Proof: `reflectVec_eq` in `proofs/GacalcProofs/Reflect.lean`.
 
 # %% [markdown]
-# It is also the product $\vec{\mathbf{b}} * \vec{\mathbf{a}} *
-# \vec{\mathbf{b}}^{-1}$. The difference:
-
-# %%
-show_difference(reflection, (b * a * b.inverse()).simplified())
+# It is also the product $\vec{\mathbf{b}} * \vec{\mathbf{a}} * \vec{\mathbf{b}}^{-1}$.
+# Proof: `reflectVec_eq_sandwich` in `proofs/GacalcProofs/Reflect.lean`.
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.
@@ -173,14 +164,11 @@ w: g3.Vector = g3.G.symbolic_vector(prefix="w")
 w
 
 # %% [markdown]
-# Its reflection in the line of $\vec{\mathbf{p}}$, compared with twice the projection
-# minus $\vec{\mathbf{w}}$. The difference:
+# Its reflection in the line of $\vec{\mathbf{p}}$ is twice the projection minus
+# $\vec{\mathbf{w}}$. Proof: `reflectVec_eq` in `proofs/GacalcProofs/Reflect.lean`.
 
 # %%
-show_difference(
-    w.reflected_across(p).simplified(),
-    (g3.Scalar(2) * w.projected_onto(p) - w).simplified(),
-)
+w.reflected_across(p).simplified()
 
 # %% [markdown]
 # ### A vector in a coordinate plane
@@ -203,16 +191,13 @@ w.reflected_across(g3.e_12)
 # The plane of $\vec{\mathbf{p}}$ and $\vec{\mathbf{q}}$ is
 # $B = \vec{\mathbf{p}} \wedge \vec{\mathbf{q}}$. With every coordinate a symbol the
 # reflection's coordinates fill many lines, so they are not printed here. The call is
-# `w.reflected_across(B)`; the difference between it and the projection onto the plane
-# minus the rejection from it:
+# `w.reflected_across(B)`. It is the projection onto the plane minus the rejection from
+# it, which is how the Lean proofs define it: `reflectPlane` in
+# `proofs/GacalcProofs/Reflect.lean`.
 
 # %%
 B: g3.Bivector = (p ^ q).simplified()
 reflection_in_plane: g3.Vector = w.reflected_across(B).simplified()
-show_difference(
-    reflection_in_plane,
-    (w.projected_onto(B) - w.rejected_away_from(B)).simplified(),
-)
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.

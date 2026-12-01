@@ -47,7 +47,7 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.functions import InvertibleFunction
-from gacalc.g2 import Scalar, Vector, e_1, e_2
+from gacalc.g2 import G, Scalar, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
 from gacalc.standardposition import rotation_from_to
 
@@ -184,10 +184,7 @@ theta
 # A general vector $\vec{\mathbf{v}}$:
 
 # %%
-v_1: sympy.Symbol
-v_2: sympy.Symbol
-v_1, v_2 = sympy.symbols("v_1 v_2", real=True)
-v: Vector = Scalar(v_1) * e_1 + Scalar(v_2) * e_2
+v: Vector = G.symbolic_vector(prefix="v")
 v
 
 # %% [markdown]

@@ -63,7 +63,7 @@ from gacalc.epixscene.frame_scene import (
     right_angle,
     scene_3d,
 )
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
 # ## The plane
@@ -96,20 +96,15 @@ b
 a.dot(b)
 
 # %% [markdown]
-# It is the plain-number part of the product $\vec{\mathbf{a}} * \vec{\mathbf{b}}$. The
-# difference between the two:
-
-# %%
-show_difference((a * b).scalar_part(), a.dot(b).scalar_part())
+# It is the plain-number part of the product:
+# $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \langle \vec{\mathbf{a}} * \vec{\mathbf{b}} \rangle_0$.
+# Proof: `dot_eq_rVectorPart_zero` in `proofs/GacalcProofs/GradeProjection.lean`.
 
 # %% [markdown]
 # It is also $\vec{\mathbf{a}}$ times the projection of $\vec{\mathbf{b}}$ onto
-# $\vec{\mathbf{a}}$. The difference:
-
-# %%
-show_difference(
-    (a * b.projected_onto(a)).simplified().scalar_part(), a.dot(b).scalar_part()
-)
+# $\vec{\mathbf{a}}$:
+# $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$.
+# Proof: `mul_proj_eq_dot` in `proofs/GacalcProofs/Bootstrap2D.lean`.
 
 # %% [markdown]
 # The values used to draw the figures of the plane. Change them and rerun.
@@ -200,10 +195,7 @@ dot_with_bivector
 # %% [markdown]
 # It is $\vec{\mathbf{v}}$ turned a quarter turn,
 # $-v_2 * \vec{\mathbf{e}}_1 + v_1 * \vec{\mathbf{e}}_2$, times the number in $B$,
-# $a_1 * b_2 - a_2 * b_1$. The difference:
-
-# %%
-show_difference(dot_with_bivector, g2.Scalar(a.signed_area(b)) * v.rotate_90_degrees())
+# $a_1 * b_2 - a_2 * b_1$. (proof: to be written)
 
 # %% [markdown]
 # The order matters: $B \cdot \vec{\mathbf{v}}$ is the negative,
@@ -265,10 +257,8 @@ q
 p.dot(q)
 
 # %% [markdown]
-# As in the plane, it is the plain-number part of the product. The difference:
-
-# %%
-show_difference((p * q).scalar_part(), p.dot(q).scalar_part())
+# As in the plane, it is the plain-number part of the product. Proof:
+# `dot_eq_rVectorPart_zero` in `proofs/GacalcProofs/GradeProjection.lean`.
 
 # %% [markdown]
 # ### A vector and a bivector
@@ -303,15 +293,9 @@ dot_with_plane: g3.Vector = w.dot(B_space).simplified()
 dot_with_plane
 
 # %% [markdown]
-# The difference between that and
-# $(\vec{\mathbf{w}} \cdot \vec{\mathbf{p}}) * \vec{\mathbf{q}}
-# - (\vec{\mathbf{w}} \cdot \vec{\mathbf{q}}) * \vec{\mathbf{p}}$:
-
-# %%
-show_difference(
-    dot_with_plane,
-    g3.Scalar(w.dot(p).scalar_part()) * q - g3.Scalar(w.dot(q).scalar_part()) * p,
-)
+# That is
+# $(\vec{\mathbf{w}} \cdot \vec{\mathbf{p}}) * \vec{\mathbf{q}} - (\vec{\mathbf{w}} \cdot \vec{\mathbf{q}}) * \vec{\mathbf{p}}$.
+# (proof: to be written)
 
 # %% [markdown]
 # The values used to draw the figure of space. Change them and rerun.

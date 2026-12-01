@@ -56,8 +56,8 @@ from gacalc.epixscene.frame_scene import (
     scene_3d,
 )
 from gacalc.functions import InvertibleFunction, inverse
-from gacalc.g3 import Scalar, Vector, e_1, e_2, e_3
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.g3 import G, Scalar, Vector, e_1, e_2, e_3
+from gacalc.nbdisplay import at_values, show_difference, values_for
 from gacalc.standardposition import in_plane, rotation_from_to
 
 # %% [markdown]
@@ -66,14 +66,11 @@ from gacalc.standardposition import in_plane, rotation_from_to
 # $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$, every coordinate a symbol:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-a_3: sympy.Symbol
 b_1: sympy.Symbol
 b_2: sympy.Symbol
 b_3: sympy.Symbol
-a_1, a_2, a_3, b_1, b_2, b_3 = sympy.symbols("a_1 a_2 a_3 b_1 b_2 b_3", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2 + Scalar(a_3) * e_3
+b_1, b_2, b_3 = sympy.symbols("b_1 b_2 b_3", real=True)
+a: Vector = G.symbolic_vector(prefix="a")
 a
 
 # %% [markdown]
@@ -88,9 +85,7 @@ b
 
 # %%
 values: list[tuple[sympy.Symbol, Real]] = [
-    (a_1, 1),
-    (a_2, 3),
-    (a_3, 3),
+    *values_for(a, [1, 3, 3]),
     (b_1, 2),
     (b_2, 1),
     (b_3, 2),
