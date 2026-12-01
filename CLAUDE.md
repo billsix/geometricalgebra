@@ -415,6 +415,10 @@ over a "run it on your host" instruction.
   (the version↔changelog guard). `make check-changelog` runs that guard alone on the host. The
   vendored Emacs tree is excluded via `extend-exclude` in `pyproject.toml [tool.ruff]`, **not** a
   CLI flag (`ruff format` rejects `--extend-exclude`) — don't "fix" `format.sh` to pass it.
+- **`make ci-local`** (local only) — runs every `make` line in `.github/workflows/` (`checks.yml` and
+  `lean.yml`) with images built without the layer cache, then a PASS/FAIL line per job (~72 min;
+  `CACHED=1` reuses the cache). Run it before asking to merge. The tool is `tools/ci_local.py`, vendored
+  from github.com/billsix/runClaudeInContainer `tasks/reference/ci_local.py`.
 - **`make check-generated`** — regenerates twice, asserts byte-identical (determinism guard; ~30s,
   make/CI target, not part of the default `pytest`).
 - **`make check-notebooks`** — runs `pyright notebooks/` in the container (`make format`'s `ty`
