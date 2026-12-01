@@ -43,24 +43,27 @@ import warnings
 from collections.abc import Callable
 
 import sympy
+from IPython.display import display
 
 from gacalc.base import Real
-from gacalc.g2 import G
-from gacalc.nbplotutils import (
-    create_basis,
-    create_graphs,
-    create_unit_circle,
-    create_x_and_y,
-    draw_isoceles_triangle,
-    draw_right_triangle,
-    draw_second_right_triangle,
-    mathtext_title,
-    plot_multivector,
+from gacalc.epixscene.line_scene import multivector_lines
+from gacalc.epixscene.paper_scene import (
+    ISOSCELES,
+    PendingFigure,
+    Point,
+    carried_circle,
+    carried_paper,
+    labelled_triangle,
+    mapping_of,
+    paper_scene,
 )
+from gacalc.epixscene.scene2d import epix
+from gacalc.g2 import G
 from gacalc.transforms import (
     InvertibleFunction,
     compose,
     compose_intermediate_fns,
+    identity,
     inverse,
     plane_rotation,
     scale_non_uniform,
@@ -166,69 +169,83 @@ inverse(rotate(sympy.pi / 2))(rotate(sympy.pi / 2)(w)) - w
 # Each part on its own number line
 # --------------------------------
 #
-# `plot_multivector` draws each building block's coefficient on its own number line: a
+# `multivector_lines` draws each building block's coefficient on its own number line: a
 # plain number, two arrows and a piece of plane, all at once.
 
 # %%
-plot_multivector(2 * G.from_real(1) + 3 * e_1 - 1.5 * e_2 + 0.7 * (e_1 * e_2))
+multivector_lines(value=2 * G.from_real(1) + 3 * e_1 - 1.5 * e_2 + 0.7 * (e_1 * e_2))
 
 # %% [markdown]
 # A vector has only its two arrow parts,
 
 # %%
 u: G = 3 * e_1 - 1.5 * e_2
-plot_multivector(u)
+multivector_lines(value=u)
 
 # %% [markdown]
 # and so does a second one,
 
 # %%
 v: G = 1.5 * e_1 + 5 * e_2
-plot_multivector(v)
+multivector_lines(value=v)
 
 # %% [markdown]
 # but their product has a plain-number part and a piece-of-plane part instead:
 
 # %%
-plot_multivector(u * v)
+multivector_lines(value=u * v)
 
 # %% [markdown]
 # What does a rotation do to graph paper?
 # ---------------------------------------
 #
-# The graph-paper helpers draw a whole coordinate system through a transform. Passing
-# `cls=G` builds the grid, axes and unit circle from `g2.G` values, so the picture is
-# drawn with the plane's class end to end. The unit along $x$ is blue and the unit
-# along $y$ pink; the numbers on the left and bottom are the original axes. Turned by
-# the angle whose cosine is $3/5$:
+# The graph-paper helpers (`gacalc.epixscene.paper_scene`) draw a whole sheet carried
+# by a transform, computed with `g2.G` values: the carried grid is brown, its unit along
+# $\vec{\mathbf{e}}_1$ green and its unit along $\vec{\mathbf{e}}_2$ blue, with the
+# carried unit circle in purple; the standard paper stays underneath in light gray.
+# Turned by the angle whose cosine is $3/5$:
 
 # %%
 fn: InvertibleFunction[G] = rotate(math.radians(53.130102))
-with create_graphs(graph_bounds=(5, 5)) as axes:
-    create_basis(fn=fn, cls=G)
-    create_x_and_y(fn=fn, cls=G)
-    create_unit_circle(fn=fn, cls=G)
-    axes.set_title(mathtext_title(fn._repr_latex_()))
+fig: PendingFigure
+with paper_scene(
+    lower_left=Point(x=-5, y=-5),
+    upper_right=Point(x=5, y=5),
+    caption=fn._repr_latex_(),
+) as fig:
+    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+fig
 
 # %% [markdown]
 # Two graph papers at once
 # ------------------------
 #
-# The turned paper (green and yellow) on top of the original (blue and pink). Any point
+# The turned paper (brown) on top of the original (light gray). Any point
 # can be named in either one; the two right triangles show how the coordinates in one
 # paper are made from the other's.
 
 # %%
 fn = rotate(math.radians(53.130102))
-with create_graphs(graph_bounds=(5, 5)) as axes:
-    create_basis(fn=rotate(0.0), cls=G)
-    create_x_and_y(fn=rotate(0.0), cls=G)
-    create_basis(fn=fn, xcolor=(0, 1, 0), ycolor=(1, 1, 0), cls=G)
-    create_x_and_y(fn=fn, xcolor=(0, 1, 0), ycolor=(1, 1, 0), cls=G)
-    create_unit_circle(fn=fn, cls=G)
-    draw_right_triangle(cls=G)
-    draw_second_right_triangle(cls=G)
-    axes.set_title(mathtext_title(fn._repr_latex_()))
+fig: PendingFigure
+with paper_scene(
+    lower_left=Point(x=-5, y=-5),
+    upper_right=Point(x=5, y=5),
+    caption=fn._repr_latex_(),
+) as fig:
+    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+    labelled_triangle(
+        mapped=mapping_of(function=identity(), first=e_1, second=e_2),
+        corners=[(0.0, 0.0), (3.0, 0.0), (3.0, 4.0)],
+        labels=["$(0, 0)$", "$(3, 0)$", "$(3, 4)$"],
+    )
+    labelled_triangle(
+        mapped=mapping_of(function=identity(), first=e_1, second=e_2),
+        corners=[(0.0, 0.0), (0.0, 3.0), (-4.0, 3.0)],
+        labels=["", "$(0, 3)$", "$(-4, 3)$"],
+    )
+fig
 
 # %% [markdown]
 # Graph paper from a composition
@@ -238,11 +255,15 @@ with create_graphs(graph_bounds=(5, 5)) as axes:
 
 # %%
 fn = compose([rotate(sympy.pi / 4), translate(b=2 * e_1)])
-with create_graphs() as axes:
-    create_basis(fn=fn, cls=G)
-    create_x_and_y(fn=fn, cls=G)
-    create_unit_circle(fn=fn, cls=G)
-    axes.set_title(mathtext_title(fn._repr_latex_()))
+fig: PendingFigure
+with paper_scene(
+    lower_left=Point(x=-4, y=-3),
+    upper_right=Point(x=6, y=6),
+    caption=fn._repr_latex_(),
+) as fig:
+    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
+fig
 
 # %% [markdown]
 # Two ways to read a composition
@@ -254,14 +275,21 @@ with create_graphs() as axes:
 # %%
 f: InvertibleFunction[G]
 for f in compose_intermediate_fns([rotate(sympy.pi / 4), translate(b=2 * e_1)]):
-    with create_graphs() as axes:
-        create_basis(fn=f, cls=G)
-        create_x_and_y(fn=f, cls=G)
-        create_x_and_y(cls=G)
-        draw_isoceles_triangle(fn=f, cls=G)
-        create_unit_circle(fn=f, cls=G)
-        create_unit_circle(cls=G)
-        axes.set_title(mathtext_title(f._repr_latex_()))
+    fig_step: PendingFigure
+    with paper_scene(
+        lower_left=Point(x=-4, y=-3),
+        upper_right=Point(x=6, y=6),
+        caption=f._repr_latex_(),
+    ) as fig_step:
+        carried_paper(
+            mapped=mapping_of(function=f, first=e_1, second=e_2), shape=ISOSCELES
+        )
+        carried_circle(mapped=mapping_of(function=f, first=e_1, second=e_2))
+        carried_circle(
+            mapped=mapping_of(function=identity(), first=e_1, second=e_2),
+            color=epix.black(intensity=0.5),
+        )
+    display(fig_step)
 
 # %% [markdown]
 # **Top down**, each step measured against the paper the step before it made: first
@@ -272,9 +300,14 @@ for f in compose_intermediate_fns([rotate(sympy.pi / 4), translate(b=2 * e_1)]):
 for f in compose_intermediate_fns(
     [rotate(sympy.pi / 4), translate(b=2 * e_1)], relative_basis=True
 ):
-    with create_graphs() as axes:
-        create_basis(fn=f, cls=G)
-        create_x_and_y(fn=f, cls=G)
-        draw_isoceles_triangle(fn=f, cls=G)
-        create_unit_circle(fn=f, cls=G)
-        axes.set_title(mathtext_title(f._repr_latex_()))
+    fig_step: PendingFigure
+    with paper_scene(
+        lower_left=Point(x=-4, y=-3),
+        upper_right=Point(x=6, y=6),
+        caption=f._repr_latex_(),
+    ) as fig_step:
+        carried_paper(
+            mapped=mapping_of(function=f, first=e_1, second=e_2), shape=ISOSCELES
+        )
+        carried_circle(mapped=mapping_of(function=f, first=e_1, second=e_2))
+    display(fig_step)

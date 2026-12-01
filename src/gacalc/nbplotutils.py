@@ -14,6 +14,10 @@
 """matplotlib/LaTeX plotting helpers for the demo notebooks — pictures of
 multivectors (2-D and 3-D) and of transforms acting on them.
 
+**Deprecated:** no notebook in this repository uses it any more; the book and the
+explorations draw with ePiX (``gacalc.epixscene``). It stays for code outside the
+repository that imports it, and will be removed in a later version (CHANGELOG.md).
+
 The ``create_*`` / ``draw_*`` helpers draw inside a ``with create_graphs():``
 block (which sets up a square figure and renders it on exit).  Each takes an
 ``InvertibleFunction`` transform (default: the identity) and applies it to the
@@ -326,25 +330,6 @@ def create_x_and_y(
             textcoords="offset points",
             color=color,
         )
-
-
-def mathtext_title(label: str) -> str:
-    r"""A function's label as matplotlib can draw it, for a plot title.
-
-    matplotlib's mathtext has no ``\Box``, the empty box a function's label puts
-    where its input goes, so it becomes the Unicode box ``□``, which mathtext draws.
-
-    Args:
-        label: a label from ``latex_repr`` or ``_repr_latex_()``.
-
-    Returns:
-        str: the same label with every ``\Box`` replaced by ``□``.
-
-    Example:
-        >>> mathtext_title(r"$t(\Box; b)$")
-        '$t(□; b)$'
-    """
-    return label.replace(r"\Box", "□")
 
 
 def sine(v1: MultiVectorBase, v2: MultiVectorBase) -> Real:

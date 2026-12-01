@@ -47,9 +47,9 @@ import warnings
 from IPython.display import Math, display
 
 from gacalc.base import MultiVectorBase
+from gacalc.epixscene.line_scene import multivector_lines
 from gacalc.g3 import Bivector, G, Vector
 from gacalc.nbdisplay import show_difference, show_mult
-from gacalc.nbplotutils import plot_multivector
 
 # turn warnings into exceptions
 warnings.filterwarnings("error", category=RuntimeWarning)
@@ -433,28 +433,30 @@ a_num * b_par + a_num * b_perp - a_num * b_num
 # Each part on its own number line
 # --------------------------------
 #
-# `plot_multivector` draws each building block's coefficient on its own number line.
+# `multivector_lines` draws each building block's coefficient on its own number line.
 # An element with a number, three arrows and one plane part,
 
 # %%
-plot_multivector(2 * G.from_real(1) + 3 * e_1 - 1.5 * e_2 + 4 * e_3 + 0.7 * (e_1 * e_2))
+multivector_lines(
+    value=2 * G.from_real(1) + 3 * e_1 - 1.5 * e_2 + 4 * e_3 + 0.7 * (e_1 * e_2)
+)
 
 # %% [markdown]
 # a vector,
 
 # %%
 u: G = 3 * e_1 - 1.5 * e_2 + 2 * e_3
-plot_multivector(u)
+multivector_lines(value=u)
 
 # %% [markdown]
 # a second vector,
 
 # %%
 v: G = 1.5 * e_1 + 5 * e_2 - 1 * e_3
-plot_multivector(v)
+multivector_lines(value=v)
 
 # %% [markdown]
 # and their product, a number and three plane parts:
 
 # %%
-plot_multivector(u * v)
+multivector_lines(value=u * v)

@@ -14,6 +14,9 @@ Three kinds of picture:
   its unit stretched), so a point can be counted on any of them, as skip counting is
   taught (:func:`relative_lines_scene`, :func:`relative_number_line`,
   :func:`count_across`);
+- **a multivector's coefficients**, one number line per blade with a dot at the
+  coefficient (:func:`multivector_lines`), for the explorations ``displaymv.py`` and
+  ``displayg3.py``;
 - **a vector's number line** in the plane, its multiples ``t * v`` with a tick at each
   integer (:func:`slanted_number_line`), for ``vectors-as-number-lines.py``;
 - **a table plotted in the plane**: each input ``x * e_1`` with its output ``y * e_1``
@@ -30,9 +33,13 @@ gate). CC0, like the other figure helpers.
 from __future__ import annotations
 
 import math
-from collections.abc import Generator, Sequence
+import random
+from collections.abc import Generator, Mapping, Sequence
 from contextlib import contextmanager
 
+import sympy
+
+from gacalc.base import Blade, MultiVectorBase, Real, blade_latex
 from gacalc.epixscene.scene2d import (
     BACKGROUND,
     BLUE,
@@ -61,6 +68,7 @@ __all__: list[str] = [
     "graph_line",
     "graph_paper_scene",
     "line_through",
+    "multivector_lines",
     "number_line",
     "number_lines_scene",
     "plot_row",
@@ -308,6 +316,97 @@ def count_across(
     epix.line_style(style="-")
     epix.dot(at=top)
     epix.dot(at=bottom)
+
+
+def multivector_lines(
+    value: MultiVectorBase, symbolic_reach: float = 0.8, random_seed: int = 0
+) -> PendingFigure:
+    """``value`` drawn as one horizontal number line per blade, stacked by grade.
+
+    Each line carries a dot at that blade's coefficient, labelled with it, and the
+    blade's name at its left end; the multivector itself is the caption. A numeric
+    coefficient is a blue dot at its value. A symbolic one has no value to mark, so
+    its purple dot sits at a seeded random position within ``symbolic_reach`` of 0,
+    labelled with the symbol, so the rows do not all stack at 0 (``random_seed`` makes
+    the picture the same on every run). Works on any representation, through
+    ``to_blade_dict``.
+    """
+    coefficients: Mapping[Blade, Real] = value.to_blade_dict()
+    blades: list[Blade] = sorted(coefficients, key=lambda blade: (len(blade), blade))
+    if not blades:
+        blades = [()]
+    # S311: these numbers only place dots in a picture; nothing depends on them
+    # being unpredictable.
+    chooser: random.Random = random.Random(x=random_seed)  # noqa: S311
+
+    def position(coefficient: Real) -> float | None:
+        """The coefficient as a number, or None when it is symbolic."""
+        try:
+            return float(coefficient)
+        except TypeError, ValueError:
+            return None
+
+    # the empty multivector has no blades; its one line, the scalar, is at 0
+    known: dict[Blade, Real] = {(): 0, **coefficients}
+    numbers: list[float | None] = [position(coefficient=known[b]) for b in blades]
+    places: list[float] = [
+        number
+        if number is not None
+        else chooser.uniform(a=-symbolic_reach, b=symbolic_reach)
+        for number in numbers
+    ]
+    reach: float = 1.2 * max(1.0, *(abs(place) for place in places))
+    rows: int = len(blades)
+    lower_left: Point = Point(x=-1.45 * reach, y=-0.6)
+    upper_right: Point = Point(x=1.1 * reach, y=rows + 0.2)
+    width: float = upper_right.x1() - lower_left.x1()
+    size: str = f"4.20x{(rows + 0.8) * 0.42:.2f}in"
+    fig: PendingFigure
+    with epix.figure(
+        lower_left=lower_left, upper_right=upper_right, size=size, background=BACKGROUND
+    ) as fig:
+        epix.font_size(size="small")
+        epix.label_color(color=epix.black())
+        epix.label(
+            at=Point(x=lower_left.x1() + 0.5 * width, y=rows - 0.2),
+            offset=Point(x=0, y=0),
+            text=value._repr_latex_(),
+            align=epix.LabelPos.c,
+        )
+        row: int
+        blade: Blade
+        number: float | None
+        place: float
+        for row, (blade, number, place) in enumerate(
+            zip(blades, numbers, places, strict=True)
+        ):
+            y: float = rows - 1 - row
+            epix.pen(color=GRID, width=0.6)
+            epix.line(tail=Point(x=-reach, y=y), head=Point(x=reach, y=y))
+            epix.pen(color=epix.black(), width=0.9)
+            epix.line(tail=Point(x=0, y=y - _TICK), head=Point(x=0, y=y + _TICK))
+            epix.label_color(color=epix.black())
+            epix.label(
+                at=Point(x=-reach, y=y),
+                offset=Point(x=-6, y=0),
+                text=f"${blade_latex(blade=blade)}$" if blade else "$1$",
+                align=epix.LabelPos.l,
+            )
+            color: epix.Color = BLUE if number is not None else PURPLE
+            epix.pen(color=color, width=1.0)
+            epix.label_color(color=color)
+            epix.dot(at=Point(x=place, y=y))
+            epix.label(
+                at=Point(x=place, y=y),
+                offset=Point(x=0, y=5),
+                text=(
+                    f"${number:g}$"
+                    if number is not None
+                    else f"${sympy.latex(expr=known[blade])}$"
+                ),
+                align=epix.LabelPos.t,
+            )
+    return fig
 
 
 def slanted_number_line(

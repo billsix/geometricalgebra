@@ -108,17 +108,16 @@ The library is split one-concept-per-file so a newcomer can import just the alge
   of the surface function). Runners live in `examples/` (outside pytest's
   `testpaths`, so a test run never opens a window; `format.sh` type-checks them). Import order,
   Wayland's `PYGLFW_LIBRARY`, headless runs and the GL conventions: `tasks/reference/gl-toolkit.md`.
-- `src/gacalc/nbplotutils.py` — matplotlib/LaTeX plotting helpers for notebooks, including
-  `draw_vectors` / `draw_bivector` / `draw_angle`, which draw in 2-D (`create_graphs`) or 3-D
-  (`create_graphs_3d`).
+- `src/gacalc/nbplotutils.py` — the matplotlib plotting helpers, **deprecated** (2026-12-01): no
+  notebook uses them now (every figure is ePiX), and they stay only for outside code until a later
+  version removes them.
 - `src/gacalc/nbdisplay.py` — display-only notebook helpers (sympy + IPython, no matplotlib):
   `show_mult(a, b)`, the term-by-term product table and its sum, `show_cancellation(left, right, …)`,
   both sides of an identity cancelling term by term, `show_difference(left, right)`, just that
   cancellation (multivectors or numbers; each cancelling pair numbered alike under an
   `\underbrace`), and `at_values(value, values)`,
   which substitutes plot values into a symbolic result (`values_for(p, [2, 0.5, 0])` makes the pairs for a
-  vector built by `G.symbolic_vector(prefix="p")`); usable by the book's notebooks,
-  re-exported from `nbplotutils` for the demo notebooks.
+  vector built by `G.symbolic_vector(prefix="p")`); every notebook imports them from here.
 - **Reference notebooks state identities and never demonstrate them** (no `show_difference` or `show_mult`
   there); each stated form is asserted in `tests/test_reference_notebook_identities.py`. Rules:
   `tasks/reference/demo-and-book-notebooks.md`.
@@ -473,9 +472,9 @@ over a "run it on your host" instruction.
   a bare `epix` directory in `/` would shadow the package as a namespace package when the cwd is `/`). Scripts:
   `entrypoint/06-install-epix.sh` (packages: git, meson/g++ — g++ is a *runtime* need, the drivers
   compile each figure — ghostscript, ImageMagick, the TeX set) and `entrypoint/install-epix.sh`
-  (shallow git fetch of the pin, `meson install`). Decision (2026-10-06): ePiX **coexists** with
-  `nbplotutils.py` — matplotlib stays for the interactive notebooks; ePiX is the **book's**
-  LaTeX-native figure source, written in **Python** with the `epix` package (installed editable in
+  (shallow git fetch of the pin, `meson install`). ePiX draws **every figure**, the book's and the
+  notebooks' (the explorations moved off matplotlib on 2026-12-01, replacing the 2026-10-06 decision that
+  the two coexist): the book's LaTeX-native figure source is written in **Python** with the `epix` package (installed editable in
   `/venv`, nanobind extension built at image build): `book/figures/epix/*.py`, rendered by `make docs`
   via `tools/render_epix_figures.py` to `_static/epix/<name>.{pdf,png}` and referenced as
   `_static/epix/<name>.*`. **Every argument in a figure file is passed by keyword** — `polar(radius=1,

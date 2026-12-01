@@ -179,10 +179,12 @@ def scene_3d(
     upper_right: Point,
     scale_in: float = SCALE_3D_IN,
     basis: bool = True,
+    camera: Point = CAMERA,
 ) -> Generator[PendingFigure]:
-    """A 3D figure seen from :data:`CAMERA`, with light, unlabelled axes and the
-    labelled basis vectors (as in :func:`scene_2d`, ``x`` and ``y`` name vectors
-    here). Pass ``basis=False`` for a figure that draws the basis vectors itself.
+    """A 3D figure seen from ``camera`` (by default :data:`CAMERA`), with light,
+    unlabelled axes and the labelled basis vectors (as in :func:`scene_2d`, ``x`` and
+    ``y`` name vectors here). Pass ``basis=False`` for a figure that draws the basis
+    vectors itself.
 
     ``scale_in`` is inches per projected unit; the 3D frames are larger than the
     book's other 3D figures, so the default is smaller than
@@ -198,7 +200,7 @@ def scene_3d(
         background=BACKGROUND,
     ) as fig:
         epix.font_size(size="large")
-        epix.camera.at(CAMERA)
+        epix.camera.at(camera)
         epix.pen(color=epix.black(intensity=0.5), width=0.8)
         axis: Point
         for axis in _AXIS_HEADS_3D:
