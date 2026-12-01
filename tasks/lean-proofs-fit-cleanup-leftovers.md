@@ -1,6 +1,6 @@
 # Lean proofs: finish what the fit cleanup left
 
-**Status:** proposed — needs go-ahead (filed 2026-11-23)
+**Status:** ready — go-ahead given (William Emerison Six <billsix@gmail.com>, 2026-12-01), in the overnight batch on branch `overnight-2026-12-01`; not started
 **Priority:** 7
 **Difficulty:** 5
 **Created:** 2026-11-23 (William Emerison Six <billsix@gmail.com>)

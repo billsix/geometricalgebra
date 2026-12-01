@@ -1,6 +1,6 @@
 # Bind-mount build-only install scripts into their RUN instead of COPYing them
 
-**Status:** in progress — the 12 install scripts are converted and committed; the other candidates are undecided
+**Status:** in progress — the 12 install scripts are converted and committed; `constraints.txt` decided (Decisions), in the overnight batch (William Emerison Six <billsix@gmail.com>, 2026-12-01); the first GitHub Actions run stays the maintainer's to check
 **Priority:** 6
 **Difficulty:** 3
 **Created:** 2026-11-26 (William Emerison Six <billsix@gmail.com>)
@@ -90,5 +90,11 @@ Makefile, script or workflow in the repo does. A script that is only *mentioned*
 - The maintainer's host `make image` (podman, SELinux enforcing) built all 31 steps on 2026-11-27.
 - Still to do here: the first GitHub Actions run (`checks.yml` builds with Docker), and a decision on
   the remaining candidates in the table (`constraints.txt` and the other non-script rows).
+
+## Decisions
+
+1. **`constraints.txt` is bind-mounted, not copied** (William Emerison Six <billsix@gmail.com>, 2026-12-01: "what you recommend"), as
+   github.com/billsix/Programming3DComputerGraphics's Dockerfile already does, provided nothing in the finished image
+   reads it. Each other non-script row is read and converted or kept with its reason.
 
 ## Open questions
