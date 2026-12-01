@@ -54,6 +54,7 @@ from gacalc.nbplotutils import (
     draw_isoceles_triangle,
     draw_right_triangle,
     draw_second_right_triangle,
+    mathtext_title,
     plot_multivector,
 )
 from gacalc.transforms import (
@@ -207,7 +208,7 @@ with create_graphs(graph_bounds=(5, 5)) as axes:
     create_basis(fn=fn, cls=G)
     create_x_and_y(fn=fn, cls=G)
     create_unit_circle(fn=fn, cls=G)
-    axes.set_title(fn._repr_latex_())
+    axes.set_title(mathtext_title(fn._repr_latex_()))
 
 # %% [markdown]
 # Two graph papers at once
@@ -227,7 +228,7 @@ with create_graphs(graph_bounds=(5, 5)) as axes:
     create_unit_circle(fn=fn, cls=G)
     draw_right_triangle(cls=G)
     draw_second_right_triangle(cls=G)
-    axes.set_title(fn._repr_latex_())
+    axes.set_title(mathtext_title(fn._repr_latex_()))
 
 # %% [markdown]
 # Graph paper from a composition
@@ -241,7 +242,7 @@ with create_graphs() as axes:
     create_basis(fn=fn, cls=G)
     create_x_and_y(fn=fn, cls=G)
     create_unit_circle(fn=fn, cls=G)
-    axes.set_title(fn._repr_latex_())
+    axes.set_title(mathtext_title(fn._repr_latex_()))
 
 # %% [markdown]
 # Two ways to read a composition
@@ -260,7 +261,7 @@ for f in compose_intermediate_fns([rotate(sympy.pi / 4), translate(b=2 * e_1)]):
         draw_isoceles_triangle(fn=f, cls=G)
         create_unit_circle(fn=f, cls=G)
         create_unit_circle(cls=G)
-        axes.set_title(f._repr_latex_())
+        axes.set_title(mathtext_title(f._repr_latex_()))
 
 # %% [markdown]
 # **Top down**, each step measured against the paper the step before it made: first
@@ -276,4 +277,4 @@ for f in compose_intermediate_fns(
         create_x_and_y(fn=f, cls=G)
         draw_isoceles_triangle(fn=f, cls=G)
         create_unit_circle(fn=f, cls=G)
-        axes.set_title(f._repr_latex_())
+        axes.set_title(mathtext_title(f._repr_latex_()))
