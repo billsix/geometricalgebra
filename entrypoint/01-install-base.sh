@@ -20,6 +20,9 @@ fi
 
 status=0
 
+# ruff and ty are NOT here: they install into /venv from pyproject.toml's dev extra,
+# pinned in constraints.txt, so every image runs the same format gate (a dnf package
+# cannot be pinned).
 dnf install -y \
     python3 \
     python3-setuptools \
@@ -28,10 +31,8 @@ dnf install -y \
     python3-pytest \
     python3-wheel \
     diffutils \
-    ruff \
     tmux \
     uv \
-    ty \
     which || status=1
 
 dnf install -y pinentry || status=1

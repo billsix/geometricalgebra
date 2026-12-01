@@ -431,7 +431,9 @@ over a "run it on your host" instruction.
 - **Pinned image dependencies** — the image installs every Python package at the exact version in
   `constraints.txt` (`uv pip compile` of `pyproject.toml`'s dependencies + extras and
   `entrypoint/image-requirements.in`), applied in the Dockerfile's late dependency layer;
-  `pyproject.toml` stays loose for the library's consumers. pyright is pinned in
+  `pyproject.toml` stays loose for the library's consumers. The format gate's `ruff` and `ty` come from
+  the `dev` extra, so they are pinned there too, never installed from dnf (a dnf package cannot be pinned, and
+  CI's fresh image would get a newer gate than a local one). pyright is pinned in
   `entrypoint/01-install-base.sh`. To bump: `make update-pins` (needs the network), then `make image`
   and the gates.
 - **`make generate`** / **`make generate-all`** (g1–g5) / **`make test-all-dims`** (the full-dim gate:
