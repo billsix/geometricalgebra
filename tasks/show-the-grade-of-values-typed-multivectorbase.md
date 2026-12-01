@@ -1,6 +1,6 @@
 # Show the reader which values typed `MultiVectorBase` are vectors
 
-**Status:** proposed — needs go-ahead, and answers to the open questions
+**Status:** ready — questions answered 2026-12-01; not started ("don't start on it yet")
 **Priority:** 5
 **Difficulty:** 4 (the edits are small; choosing the rule and applying it evenly is the work)
 **Created:** 2026-11-28 (William Emerison Six <billsix@gmail.com>: "for the reader who is new, they may not
@@ -13,7 +13,7 @@ Dimension-generic code annotates its values `MultiVectorBase`, the widest type, 
 known to be a vector. `to_matrix` in `src/gacalc/transforms.py` is the example the maintainer found: the image
 of the origin and the images of the unit directions are vectors, the matrix is built from their coordinates,
 and nothing on the page says so. Done means the maintainer has chosen a rule from the options below, the rule
-is written into the project's coding standard, and the hand-written modules follow it, with `to_matrix` first.
+is written into the project's coding standard, and the hand-written library modules and `examples/` follow it, with `to_matrix` first.
 
 ## Context
 
@@ -120,7 +120,7 @@ The first three are the maintainer's; the fourth and fifth came out of the scan.
    - Against: a type checker treats it as `MultiVectorBase`, so it can state a falsehood without anyone
      noticing; the project has so far preferred types that are checked.
 
-**Agent's recommendation, to be confirmed:** combine 2 and 3 by where the value comes from. A value that
+**Chosen (see Decisions):** combine 2 and 3 by where the value comes from. A value that
 arrives from outside the function (a parameter, or the result of a caller's function, as in `to_matrix`) gets
 the guard and the comment. A value the function builds itself keeps no guard and gets a name that follows
 the Hestenes rule, lengthened with the kind only where the short name misleads. Leave option 1 with its own
@@ -129,24 +129,38 @@ task, and try option 4 on `to_matrix` alone to see what `ty` says before decidin
 ## Plan
 
 1. Answer the open questions; record the decisions here.
-2. Write the worklog: run the discovery command over the hand-written modules, `nbplotutils.py`, the
-   examples, tests, book sources and notebooks; save the output under
+2. Write the worklog: run the discovery command over the hand-written library modules and `examples/`; save the output under
    `tasks/adhoc/show-the-grade-of-values-typed-multivectorbase/data/` and mark each line vector, bivector,
    versor or general, by reading it.
 3. Apply the chosen rule to `to_matrix`, run the gate, and show the maintainer the before and after of that
    one function before going further.
-4. Apply it to the rest of the hand-written library modules, then to `nbplotutils.py`. Generated code,
-   doc-region markers and doctest output stay as they are.
+4. Apply it to the rest of the hand-written library modules and `examples/`. Generated code, doc-region
+   markers and doctest output stay as they are. `nbplotutils.py` is out of scope (deprecated 2026-12-01).
 5. Write the rule into `tasks/reference/python-coding-standard-gacalc.md`, with `to_matrix` as its example,
    and add a line to `tasks/reference/hestenes-variable-notation.md` if names change. Add a `CHANGELOG.md`
    entry only if a public name or signature changes (option 4 changes `to_matrix`'s signature).
 
+## Decisions
+
+William Emerison Six <billsix@gmail.com>, 2026-12-01, accepting the agent's recommendation on every question
+("what you recommend on all of it sound good"):
+
+1. **Rule:** combine options 2 and 3 by where the value comes from. A value that arrives from outside the
+   function (a parameter, or what a caller's function returns, as in `to_matrix`) gets
+   `require_vector`/`require_vectors` and a comment saying it is a vector typed `MultiVectorBase` only because
+   the function serves every dimension. A value the function builds itself gets no guard (it would check what
+   cannot fail) and a name under the Hestenes case rule. Option 4 (a generic `to_matrix` over `V`) is tried on
+   `to_matrix` alone and kept only if `ty` accepts it without a cast; it changes a public signature, so it
+   gets a `CHANGELOG.md` entry if kept. Option 1 stays in `tasks/gn-graded-typing-implement.md`.
+2. **Scope:** every known-grade value (vectors, bivectors such as `plane` and `wedge`, rotors and versors), but
+   by naming only; the guard goes only where a value's grade can actually be wrong, in practice a vector
+   arriving from outside.
+3. **Where:** the hand-written library modules and `examples/`. Tests, the book sources and the notebooks (the
+   237 lines) are left for a later decision; they mostly bind graded types already. `nbplotutils.py` is
+   dropped: it was deprecated on 2026-12-01.
+4. **Names:** lengthen a name with its kind only where the short name misleads (`origin`, `directions`), never
+   where the case rule already says it (`a_vector`).
+
 ## Open questions
 
-1. Which rule: the agent's recommendation (guard values that come from outside, name values built inside), or
-   one of options 1 to 5 alone? (name it)
-2. Scope: vectors only, or every known-grade value (bivectors such as `plane` and `wedge`, rotors and versors)?
-3. Do the tests, examples, book sources and notebooks (237 lines) follow the same rule, or only the library
-   modules a reader meets first?
-4. May a name carry its kind (`direction_vectors`) where the Hestenes case rule already marks it, or only
-   where the short name misleads?
+None.
