@@ -471,7 +471,7 @@ e.g. `(6, "G", "g6.py")`), then select it via `GACALC_DIMS=…,6`. `grade_name(6
 
 **Any other change goes in `tools/`** — never in `src/gacalc/`. The recipe (also in `CLAUDE.md`):
 
-1. `make generate` to materialize the current `src/gacalc/{scalar,g1,g2,g3}.py`.
+1. `make generate` to materialize the current `src/gacalc/{g1,g2,g3}.py`.
 2. Read the *actual* generated source (and a REPL repro) to understand the behavior — the outputs
    may be absent or stale in a fresh checkout because they're gitignored.
 3. Make the change in `tools/gen_specialized.py` (domain/GA logic) or `tools/astbuild.py` (node DSL /

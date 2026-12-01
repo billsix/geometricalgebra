@@ -149,6 +149,13 @@ and `v'`. This made the two-triangle construction the page's definition. Constru
 `rotPlane_fromTo_eq_rotateFromToProj` ties `rotateFromToProj` to the page's definition so all of
 its theorems still apply. The composition (b) stayed on the page as the same map.
 
+### 2026-12-01: the function notation
+
+The maintainer settled one notation for functions in the whole book
+(`tasks/function-notation-general-input-x.md`). It concerns these pages because their constants were written four ways
+(`r(v; θ)`, `proj_a`, `R_a^b`, `R_a^{e_1}`), and because the `a`-onto-`b` and `b`-onto-`a` exchanges recorded above, with
+the "names exchanged" notes on the pages, came from the input having no fixed name. No page was changed.
+
 ### What was kept and what was dropped
 
 - **Kept:**
@@ -182,6 +189,10 @@ its theorems still apply. The composition (b) stayed on the page as the same map
 - No `CHANGELOG.md` entry: no consumer-facing library change.
 
 ## Next iteration
+
+**Notation change coming (2026-12-01):** `tasks/function-notation-general-input-x.md` rewrites these six pages'
+functions as `r(x; θ)`, `proj(x; a)` and `r(x; a, b)`, and their bare `x`, `y` lengths. Do this task's next iteration
+after it, or together.
 
 The maintainer will say what to change. When work resumes, read this doc and the reference
 section above, rebuild (`make docs`), look at the six pages in the PDF, and ask what to change

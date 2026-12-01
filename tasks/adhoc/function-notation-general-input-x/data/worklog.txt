@@ -1,0 +1,432 @@
+
+== destructured argument, pages
+book/docs/bootstrap-rotation-from-product.rst:79:   \vec{\mathbf{v}} \mapsto R * \vec{\mathbf{v}} * R^{-1}.
+book/docs/bootstrap-rotation-from-projection.rst:120:directions matter) and ``rotateFromToProj_normalize`` (:math:`\hat{\mathbf{a}} \mapsto \hat{\mathbf{b}}`). The
+book/docs/one-dimension.rst:31:  :math:`S_m(x * \vec{\mathbf{e}}_1) = m * x * \vec{\mathbf{e}}_1`. A negative :math:`m` also flips it.
+book/docs/one-dimension.rst:33:  :math:`T_b(x * \vec{\mathbf{e}}_1) = x * \vec{\mathbf{e}}_1 + b * \vec{\mathbf{e}}_1`.
+book/docs/one-dimension.rst:40:   f = T_b \circ S_m, \qquad f(x * \vec{\mathbf{e}}_1) = (m * x + b) * \vec{\mathbf{e}}_1.
+book/docs/proof-reciprocal-frame.rst:166:The frame's map :math:`f` sends :math:`\vec{\mathbf{e}}_i \mapsto \vec{\mathbf{a}}_i`, so
+book/docs/proof-reciprocal-frame.rst:167::math:`f(x_1 * \vec{\mathbf{e}}_1 + \dots + x_n * \vec{\mathbf{e}}_n) = x_1 * \vec{\mathbf{a}}_1 + \dots + x_n * \vec{\mathbf{a}}_n`. Two
+book/docs/reference-card.rst:82:     - :math:`\vec{\mathbf{v}} \mapsto R * \vec{\mathbf{v}} * \tilde{R}`,
+book/docs/reflection.rst:39:   x * \vec{\mathbf{e}}_1 + y * \vec{\mathbf{e}}_2 \;\mapsto\; x * \vec{\mathbf{e}}_1 - y * \vec{\mathbf{e}}_2.
+
+== destructured argument, notebook prose
+notebooks/frame-qr-2d.py:353:# $f(\vec{\mathbf{e}}_1)$:
+notebooks/frame-qr-2d.py:365:# $f(\vec{\mathbf{e}}_2)$:
+
+== destructured argument, reference docs
+CLAUDE.md:57:  `to_invertible_function(inverse_method=InverseMethod.RECIPROCAL | InverseMethod.PEEL)` maps `e_i ↦ v_i` and inverts it
+tasks/reference/design-decisions.md:93:- **`InvertibleFunction` carries a `Linearity` tag (LINEAR<AFFINE<NONLINEAR); `to_matrix` uses it as a guard.** Int-backed enum so `compose = max(...)` *is* the lattice join; the tag is the tightest class that fits. LINEAR/AFFINE are exact under composition; NONLINEAR is a *conservative over-approximation* (a structural tagger can't see `f∘f⁻¹` collapse to identity). `to_matrix` **always emits homogeneous `(n+1)×(n+1)`** even for linear maps (graphics stores 4×4 throughout), via one unified `column i = f(e_i) − f(0)`; NONLINEAR (perspective) **raises** because the affine probe can't recover the projective last row. **Two backends:** `backend=MatrixBackend.NUMPY` (default) returns an `np.float32` 4×4 for GL; `backend=MatrixBackend.SYMPY` returns an exact `sympy.Matrix` (stays symbolic for a symbolic `fn`). The **translation lands in the last column** (column-vector / premultiply convention, matching mvp's `matrix_stack` — a cross-repo contract). `Gn` has no fixed `DIMENSION`, so `to_matrix(fn, Gn)` **raises unless you pass `n` explicitly** (`to_matrix(fn, Gn, n=3)`); the specialized classes read `DIMENSION`. — `2026/06/08/classify-functions-linear-affine-nonlinear.md`, `2026/06/08/invertiblefunction-to-matrix.md`, `2026/06/12/to-matrix-build-by-columns.md`
+tasks/reference/frames-qr-and-reciprocal-frames.md:69:The forward map `f(x) = Σ (x · e_i) v_i` (send `e_i ↦ v_i`) is multiplication by V. Given `y = f(x)`:
+
+== S_m and T_b, pages
+book/docs/one-dimension.rst:30:- The **uniform scale** :math:`S_m` stretches it by the factor :math:`m`:
+book/docs/one-dimension.rst:31:  :math:`S_m(x * \vec{\mathbf{e}}_1) = m * x * \vec{\mathbf{e}}_1`. A negative :math:`m` also flips it.
+book/docs/one-dimension.rst:32:- The **translate** :math:`T_b` slides it :math:`b` steps along the line:
+book/docs/one-dimension.rst:33:  :math:`T_b(x * \vec{\mathbf{e}}_1) = x * \vec{\mathbf{e}}_1 + b * \vec{\mathbf{e}}_1`.
+book/docs/one-dimension.rst:40:   f = T_b \circ S_m, \qquad f(x * \vec{\mathbf{e}}_1) = (m * x + b) * \vec{\mathbf{e}}_1.
+book/docs/relative-graph-paper.rst:30:sheet change. The translate :math:`T_b` of :doc:`vector-addition` slides the sheet so that its
+book/docs/relative-graph-paper.rst:40:Compose them: :math:`f = T_b \circ R`, turn then slide. There are two ways to watch it.
+book/docs/relative-graph-paper.rst:51::math:`R \circ T_b` turns the slide too, and puts the sheet's origin at :math:`R(\vec{\mathbf{b}})`
+
+== S_m and T_b, notebook prose
+notebooks/one-dimension.py:90:# Scale first, then translate: the composition $f = T_{b} \circ S_{m}$, read right to
+notebooks/plotting-a-table.py:65:# The function of *One Dimension*, $f = T_b \circ S_m$: scale by $m$, then translate by
+notebooks/reference-scaling-translation.py:30:# S_m(\vec{\mathbf{v}}) = m * \vec{\mathbf{v}}, \qquad
+notebooks/relative-graph-paper.py:79:# Now slide the whole sheet by a vector $\vec{\mathbf{b}}$, with the translate $T_b$:
+notebooks/relative-graph-paper.py:118:# Turn, then slide: $f = T_b \circ R$. It carries the spot $(x, y)$ of the standard
+notebooks/relative-graph-paper.py:174:# Read $T_b \circ R$ the way you evaluate $\sin(\cos(x))$: the inner function first.
+notebooks/relative-graph-paper.py:190:# Now read the same $T_b \circ R$ from the left. The sheet slides by
+notebooks/relative-graph-paper.py:207:# They agree because both sequences end with the same function, $T_b \circ R$; only
+notebooks/relative-graph-paper.py:233:# Left to right, the middle picture is $T_b$ alone, which carries the origin to
+notebooks/relative-graph-paper.py:243:# first and turn after, $R \circ T_b$, and the slide itself gets turned: the sheet's
+notebooks/relative-graph-paper.py:245:# composition carries the origin, first $T_b \circ R$:
+notebooks/relative-graph-paper.py:251:# then $R \circ T_b$:
+notebooks/relative-graph-paper.py:264:# Read left to right, $R \circ T_b$ says: turn the sheet about the standard origin
+notebooks/relative-graph-paper.py:267:# origin. Same picture either way, and a different picture from $T_b \circ R$.
+
+== R_from^to, pages
+book/docs/bootstrap-projection.rst:40:Call that rotation :math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}` ("from :math:`\vec{\mathbf{a}}`, to :math:`\vec{\mathbf{e}}_1`"). By
+book/docs/bootstrap-projection.rst:74:     = \big(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}\big)^{-1} \circ \operatorname{proj}_{\vec{\mathbf{e}}_1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1},
+book/docs/bootstrap-projection.rst:77:     = \big(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}\big)^{-1} \circ \operatorname{rej}_{\vec{\mathbf{e}}_1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}.
+book/docs/bootstrap-projection.rst:102:back. :math:`\big(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}\big)^{-1}` sends :math:`\vec{\mathbf{e}}_1` to the unit vector
+book/docs/bootstrap-projection.rst:112::math:`\big(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}\big)^{-1}` sends :math:`\vec{\mathbf{e}}_2` to the unit vector
+book/docs/bootstrap-rotation-from-product.rst:44:   \vec{\mathbf{v}} * (\hat{\mathbf{a}} * \hat{\mathbf{b}}) = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{v}})
+book/docs/bootstrap-rotation-from-projection.rst:63:   R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{v}}) = \vec{\mathbf{v}}'
+book/docs/bootstrap-rotation-from-projection.rst:78:Step 2's rotation :math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}` turns by :math:`-\alpha`, where :math:`\alpha` is
+book/docs/bootstrap-rotation-from-projection.rst:79::math:`\vec{\mathbf{a}}`'s angle; :math:`\big(R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}\big)^{-1}` turns by :math:`\beta`,
+book/docs/bootstrap-rotation-from-projection.rst:86:   R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}} = \big(R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}\big)^{-1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}.
+book/docs/bootstrap-rotation-from-projection.rst:106:  and the second works the same way, so :math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\hat{\mathbf{a}}) = \hat{\mathbf{b}}`.
+book/docs/proof-projection.rst:79::math:`R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}` (read "from :math:`\vec{\mathbf{b}}`, to :math:`\vec{\mathbf{e}}_1`"), whose
+book/docs/proof-projection.rst:91:   R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}}) = |\vec{\mathbf{b}}| * \vec{\mathbf{e}}_1.
+book/docs/proof-projection.rst:94::math:`R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}} = \big(R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}\big)^{-1}` rotates back, from
+book/docs/proof-projection.rst:107:since projecting onto :math:`R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}}) = |\vec{\mathbf{b}}| * \vec{\mathbf{e}}_1`
+book/docs/proof-projection.rst:114:   P_{\vec{\mathbf{b}}} = \big(R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}\big)^{-1} \circ P_{\vec{\mathbf{e}}_1} \circ R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}.
+book/docs/proof-projection.rst:118:same rotation **backwards**, :math:`\big(R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}\big)^{-1} = R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}}`.
+book/docs/proof-projection.rst:133:#. **Rotate** both vectors by :math:`R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}`:
+book/docs/proof-projection.rst:134:   :math:`\vec{\mathbf{a}}' = R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{a}})`,
+book/docs/proof-projection.rst:135:   :math:`\vec{\mathbf{b}}' = R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}}) = |\vec{\mathbf{b}}| * \vec{\mathbf{e}}_1`.
+book/docs/proof-projection.rst:138:#. **Rotate back** by :math:`\big(R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}\big)^{-1}` — the same rotation
+book/docs/proof-rotate-from-a-to-b.rst:48:   R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}} = \big(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}\big)^{-1}
+book/docs/proof-rotate-from-a-to-b.rst:49:     \circ R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}.
+book/docs/proof-rotate-from-a-to-b.rst:67::math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}` — read "from :math:`\vec{\mathbf{a}}`, to :math:`\vec{\mathbf{e}}_1`". Applied to
+book/docs/proof-rotate-from-a-to-b.rst:74:   R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{a}})
+book/docs/proof-rotate-from-a-to-b.rst:82:And it carries :math:`\vec{\mathbf{b}}` along to a new vector :math:`\vec{\mathbf{b}}' = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}})`.
+book/docs/proof-rotate-from-a-to-b.rst:92::math:`R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'}`.
+book/docs/proof-rotate-from-a-to-b.rst:98:**Step 3 — undo step 1.** Rotate back by :math:`\big(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}\big)^{-1}`, the same
+book/docs/proof-rotate-from-a-to-b.rst:146:So in :math:`\big(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}\big)^{-1} \circ R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'} \circ
+book/docs/proof-rotate-from-a-to-b.rst:147:R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}`, the outer rotation and the inner rotation — step 3 and step 1, which are
+book/docs/proof-rotate-from-a-to-b.rst:153:   R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}
+book/docs/proof-rotate-from-a-to-b.rst:154:   = \underbrace{\big(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}\big)^{-1}}_{1} \circ R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'} \circ
+book/docs/proof-rotate-from-a-to-b.rst:155:     \underbrace{R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}}_{1}
+book/docs/proof-rotate-from-a-to-b.rst:156:   = R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'} \circ \underbrace{\big(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}\big)^{-1}}_{1} \circ
+book/docs/proof-rotate-from-a-to-b.rst:157:     \underbrace{R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}}_{1}
+book/docs/proof-rotate-from-a-to-b.rst:158:   = R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'}
+book/docs/proof-rotate-from-a-to-b.rst:176:   R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{v}}) = \cos(\theta) * \vec{\mathbf{v}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{v}};\ \pi/2).
+book/docs/reflection.rst:45:on the x-axis (the rotation :math:`R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}` of
+
+== R_from^to, notebook prose
+notebooks/bootstrap-rotation-from-projection.py:344:# ### It is the composition $(R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1})^{-1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$
+notebooks/product-from-projection.py:93:# The rotation is the projection proof's $R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}$,
+notebooks/proof-projection.py:110:# Direction of b*: the rotation $R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}$ from
+notebooks/proof-projection.py:120:# angle computed: $R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}$ sends $\vec{\mathbf{e}}_1$
+notebooks/proof-projection.py:238:# $(R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1})^{-1} = R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}}$,
+notebooks/proof-rotate-from-a-to-b.py:239:# The cosine and sine of $R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$ are read off
+notebooks/proof-rotate-from-a-to-b.py:255:# $R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{a}})$:
+notebooks/proof-rotate-from-a-to-b.py:275:# $\vec{\mathbf{b}}' = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}})$:
+notebooks/proof-rotate-from-a-to-b.py:322:# The cosine and sine of $R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'}$ are read off
+notebooks/proof-rotate-from-a-to-b.py:385:# $(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}$ has the same cosine and the sine
+notebooks/reference-rotation.py:141:# R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{v}})
+notebooks/reflection.py:114:# $R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}$, from *Proof: Rotate from the Direction of
+
+== P_b, pages
+book/docs/proof-cross.rst:81:analogue of the projection capstone :math:`P_{\vec{\mathbf{b}}} = R^{-1}\circ P_{\vec{\mathbf{e}}_1}\circ R`.
+book/docs/proof-projection.rst:106:as projecting in place. Write :math:`P_{\vec{\mathbf{b}}}` for "project onto :math:`\vec{\mathbf{b}}`" — and,
+book/docs/proof-projection.rst:108:is just projecting onto the :math:`\vec{\mathbf{e}}_1` axis, that middle step is :math:`P_{\vec{\mathbf{e}}_1}`.
+book/docs/proof-projection.rst:114:   P_{\vec{\mathbf{b}}} = \big(R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}\big)^{-1} \circ P_{\vec{\mathbf{e}}_1} \circ R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}.
+
+== r( ; ), pages
+book/docs/bootstrap-product.rst:104:   \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2) = \vec{\mathbf{v}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+book/docs/bootstrap-product.rst:125::math:`\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = y * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) / |\vec{\mathbf{a}}|`, and
+book/docs/bootstrap-product.rst:126::math:`\vec{\mathbf{a}} * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) = \vec{\mathbf{a}} * \vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = |\vec{\mathbf{a}}|^2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`
+book/docs/bootstrap-product.rst:132:     = \frac{y}{|\vec{\mathbf{a}}|} * \vec{\mathbf{a}} * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) = |\vec{\mathbf{a}}| * y * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
+book/docs/bootstrap-projection-from-product.rst:76::math:`(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * \vec{\mathbf{a}} = -\vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = -\vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2)` (the quarter turn as a
+book/docs/bootstrap-projection-from-product.rst:82:     = \frac{a_1 * b_2 - a_2 * b_1}{|\vec{\mathbf{a}}|^2} * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2),
+book/docs/bootstrap-projection.rst:113::math:`\vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) / |\vec{\mathbf{a}}|`, so
+book/docs/bootstrap-projection.rst:118:   \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = y * \frac{\vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2)}{|\vec{\mathbf{a}}|}
+book/docs/bootstrap-projection.rst:119:     = \frac{a_1 * b_2 - a_2 * b_1}{a_1^2 + a_2^2} * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2).
+book/docs/bootstrap-rotation-from-product.rst:27:The quarter turn is a product, :math:`\vec{\mathbf{v}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)`
+book/docs/bootstrap-rotation-from-product.rst:36:     = \cos(\theta) * \vec{\mathbf{v}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2),
+book/docs/bootstrap-rotation-from-projection.rst:64:     = \cos(\theta) * \vec{\mathbf{v}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2).
+book/docs/bootstrap-rotation.rst:50:   \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)
+book/docs/bootstrap-rotation.rst:66:   \vec{\mathbf{r}}(\vec{\mathbf{v}}; \theta)
+book/docs/bootstrap-rotation.rst:80:   \vec{\mathbf{r}}(\vec{\mathbf{v}}; \theta) = \cos(\theta) * \vec{\mathbf{v}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2).
+book/docs/bootstrap-rotation.rst:95:  :math:`c * \vec{\mathbf{v}} + s * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)` rotates by it.
+book/docs/geometric-product.rst:24:   \vec{\mathbf{r}}(\vec{\mathbf{a}}; \theta) = \cos(\theta) * \vec{\mathbf{a}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2),
+book/docs/geometric-product.rst:25:   \qquad \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) = \begin{bmatrix} -a_2 \\ a_1 \end{bmatrix}.
+book/docs/geometric-product.rst:48:   \vec{\mathbf{r}}(\vec{\mathbf{a}}; \theta) &= \cos(\theta) * \vec{\mathbf{a}} + \sin(\theta) * (\vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)) \\
+book/docs/geometric-product.rst:62:exactly the two coordinates of :math:`\vec{\mathbf{r}}(\vec{\mathbf{a}}; \theta)` in :doc:`proof-rotate`,
+book/docs/plotting-a-table.rst:116::math:`\vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)` of :doc:`geometric-product`, the same operation
+book/docs/product-from-projection.rst:177:   \tfrac{1}{2} * (\vec{\mathbf{a}} + \vec{\mathbf{b}}) + t * r(\vec{\mathbf{b}} - \vec{\mathbf{a}}; \pi/2).
+book/docs/proof-dependencies.dot:15:        quarter [label="Quarter turn r(v; π/2)\nproof-rotate"];
+book/docs/proof-dependencies.dot:16:        rotation_by_angle [label="Rotation by an angle r(v; θ)\nproof-rotate"];
+book/docs/proof-rotate-from-a-to-b.rst:66:Substitute those into :math:`\vec{\mathbf{r}}(\,\cdot\,;\theta)` and call the result
+book/docs/proof-rotate-from-a-to-b.rst:118:   \vec{\mathbf{r}}\big(\vec{\mathbf{r}}(\vec{\mathbf{v}};\theta_1);\theta_2\big)
+book/docs/proof-rotate-from-a-to-b.rst:135:      = \vec{\mathbf{r}}(\vec{\mathbf{v}};\ \theta_1 + \theta_2),
+book/docs/proof-rotate-from-a-to-b.rst:176:   R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{v}}) = \cos(\theta) * \vec{\mathbf{v}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{v}};\ \pi/2).
+book/docs/proof-rotate.rst:41::math:`\vec{\mathbf{r}}(\vec{\mathbf{a}}; \theta)`.
+book/docs/proof-rotate.rst:138:   \vec{\mathbf{r}}(\vec{\mathbf{a}}; \theta)
+book/docs/proof-rotate.rst:159:   \vec{\mathbf{r}}(\vec{\mathbf{a}}; \theta) = \cos(\theta) * \vec{\mathbf{a}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2),
+book/docs/proof-rotate.rst:160:   \qquad \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) = \begin{bmatrix} -a_2 \\ a_1 \end{bmatrix}.
+
+== r( ; ), notebook prose
+notebooks/bootstrap-product.py:184:# 1's $r(\vec{\mathbf{b}}; \pi/2)$.
+notebooks/bootstrap-product.py:296:# Step 1's $r(\vec{\mathbf{b}}; \pi/2)$:
+notebooks/bootstrap-projection.py:372:# The formula $(a_1 * b_2 - a_2 * b_1) / (a_1^2 + a_2^2) * r(\vec{\mathbf{a}}; \pi/2)$:
+notebooks/bootstrap-rotation-from-projection.py:194:# $\vec{\mathbf{v}}' = \cos(\theta) * \vec{\mathbf{v}} + \sin(\theta) * r(\vec{\mathbf{v}}; \pi/2)$:
+notebooks/bootstrap-rotation.py:75:# $r(\vec{\mathbf{v}}; \pi/2) = (-v_2, v_1)$: swap the coordinates and change the sign
+notebooks/bootstrap-rotation.py:110:# $r(\vec{\mathbf{v}}; \theta) = \cos(\theta) * \vec{\mathbf{v}} + \sin(\theta) * r(\vec{\mathbf{v}}; \pi/2)$:
+notebooks/geometric-product.py:183:# $\cos(\theta) * \vec{\mathbf{a}} + \sin(\theta) * r(\vec{\mathbf{a}}; \pi/2)$:
+notebooks/plotting-a-table.py:325:# This is the quarter turn $r(\vec{\mathbf{v}}; \pi/2)$ of *The Geometric Product*,
+notebooks/product-from-projection.py:312:# $(\vec{\mathbf{b}} - \vec{\mathbf{a}}) \cdot r(\vec{\mathbf{b}} - \vec{\mathbf{a}}; \pi/2)$:
+notebooks/proof-reciprocal-frame.py:340:# $r(\vec{\mathbf{a}}_2; \pi/2)$, is such an $\vec{\mathbf{m}}$:
+notebooks/proof-rotate-from-a-to-b.py:90:# $r(\vec{\mathbf{v}}; \theta) = \cos(\theta) * \vec{\mathbf{v}} + \sin(\theta) * r(\vec{\mathbf{v}}; \pi/2)$.
+notebooks/reference-rotation.py:82:# \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)
+notebooks/reference-rotation.py:109:# \vec{\mathbf{r}}(\vec{\mathbf{v}}; \theta)
+notebooks/reference-rotation.py:111:#   + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)
+notebooks/reference-rotation.py:143:#   + (a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)}
+
+== r( ; ), reference docs
+CLAUDE.md:655:argument (`r(v; π/2)` before `r(v; θ)`; `proj_{e₁}(b)` before `proj_a(b)`). It is stated directly
+tasks/reference/book-outline.md:137:    `θ`: `r(v; θ) = cos(θ) * v + sin(θ) * r(v; π/2)`. Projection onto `e₁` ("keep the
+tasks/reference/book-outline.md:140:    particular argument, so it takes the same name (`r(v; π/2)`, `proj_{e₁}(b)`, `rej_{e₁}(b)`),
+tasks/reference/book-outline.md:216:  `r(v; −θ)` using the chapter-ending formula of `proof-rotate.rst`, then plugs in
+tasks/reference/high-school-geometry-objects.md:88:| perpendicular bisector (5-2, p. 296) | the line perpendicular to a segment at its midpoint | `(a + b) / 2 + t * r(b − a; π/2)` | `(a + b) / 2 + t * (b - a).rotate_90_degrees()` |
+tasks/reference/high-school-geometry-objects.md:114:| rotation (9-3, p. 564) | each point turned through an angle about a center | `r(v; θ) = cos(θ) * v + sin(θ) * r(v; π/2)` | `v.rotate(θ)` |
+tasks/reference/high-school-geometry-objects.md:118:| regular polygon (10-3, p. 632) | equal sides and equal angles | vertices `c + r(p − c; 2 * π * k / n)` | `v.rotate(2 * sympy.pi * k / n)` |
+tasks/reference/high-school-geometry-objects.md:119:| circle, center, radius, arc, central angle (10-6, p. 654) | the set of points in a plane at one distance from a center | `{c + r(r_0; θ)}`: a radius vector `r_0` rotated by every `θ` | `c + r_0.rotate(θ)` |
+tasks/reference/high-school-geometry-objects.md:122:| tangent line, chord, inscribed angle (12-1 to 12-3, pp. 767–784) | a line meeting a circle once; a segment with both ends on it; an angle with vertex on it | tangent at `p`: direction `r(p − c; π/2)`, perpendicular to the radius | |
+tasks/reference/reduction-to-standard-position.md:57:| 2D rotation | `r(v; π/2) = (−v₂, v₁)` (`g2` `rotate_90_degrees`; Lean `rot90`); later version `r(v; π/2) = v * e₁₂` (Lean `rot90_eq_mul_e12`) | `r(v; θ) = cos(θ) * v + sin(θ) * r(v; π/2)` (`g2` `Vector.rotate`) |
+tasks/reference/reduction-to-standard-position.md:66:  to the special argument (`r(v; π/2)`, `proj_{e₁}(b)`), never a new letter such as `P` or `Q`.
+tasks/reference/reduction-to-standard-position.md:172:| `bootstrap-rotation.rst` | the base case first, the quarter turn `r(v; π/2) = (−v₂, v₁)` (`eq-bootstrap-quarter-turn`); then rotation from precalculus, `cos(θ) * v + sin(θ) * r(v; π/2)` | `StandardPosition2D` `rot90`, `rotPlane_vec_eq_blend`; `Rotation2D` `rot_vec`/`rot_normSq`/`rot_add` |
+tasks/reference/reduction-to-standard-position.md:174:| `bootstrap-rotation-from-projection.rst` | the rotation from `a` to `b` of **every** `v`, one triangle drawn twice: `b` measured against `a` gives `cos(θ)`, `sin(θ)`; the same triangle on `v` is `v' = cos(θ) * v + sin(θ) * r(v; π/2)`; equals `(R_b^{e₁})⁻¹ ∘ R_a^{e₁}`; only directions matter | `Bootstrap2D` `rotPlane_fromTo_eq_rotateFromToProj`, `rotateFromToProj_eq_unalign_align`/`_preserves_dot`/`_smul_smul`/`_normalize`; `RotateFromTo2D` `bprime_coords`/`rotateFromTo_collapse` |
+tasks/reference/reduction-to-standard-position.md:191:  - on `v`: `v' = cos(θ) * v + sin(θ) * r(v; π/2)`, with `θ` marked between `v` and `v'`.
+
+== r( ; ), figures
+book/figures/epix/_bootstrap_scene.py:115:# cos(theta) * v + sin(theta) * r(v; pi/2).
+book/figures/epix/_bootstrap_scene.py:128:# cos(theta) * v along v and sin(theta) * r(v; pi/2) across, hypotenuse the rotated v.
+book/figures/epix/boot_rotate.py:19:# $\vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)$ (green), and land on the rotated vector
+book/figures/epix/boot_rotate.py:68:        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)$",
+book/figures/epix/boot_rotate.py:90:        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)$",
+book/figures/epix/boot_rotate.py:97:        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{v}}; \theta)$",
+book/figures/epix/boot_rotate_from_projection.py:125:        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)$",
+book/figures/epix/rotate1.py:21:# figure's $\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$. Built with the `epix` Python
+book/figures/epix/rotate2.py:21:# figure's $\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$. Built with the `epix` Python
+book/figures/epix/rotate3.py:22:# $\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$. Built with the `epix` Python package
+book/figures/epix/rotate4.py:21:# goal figure's $\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$. Built with the `epix`
+book/figures/epix/rotate5.py:21:# exactly on the goal figure's $\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$. Built with
+book/figures/epix/rotate6.py:21:# step lands exactly on the goal figure's $\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$.
+book/figures/epix/rotate7.py:22:# $\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$. Built with the `epix` Python package
+book/figures/epix/rotate8.py:19:# rotated point $\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$ of the goal figure. One step
+book/figures/epix/rotate8.py:22:# figure's $\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$. Built with the `epix` Python
+book/figures/epix/rotate8.py:58:)  # = r(a; theta), as in the goal figure
+book/figures/epix/rotate9.py:104:        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$",
+book/figures/epix/rotate_goal.py:19:# $\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$ by the angle $\theta$, the angle marked as
+book/figures/epix/rotate_goal.py:59:    lower_left=Point(x=-1.6, y=-1.3),  # room for the r(a;theta) label at left
+book/figures/epix/rotate_goal.py:111:        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{a}};\theta)$",
+
+== proj_ rej_ ref_, pages
+book/docs/bootstrap-product.rst:116::eq:`eq-bootstrap-projection`, :math:`\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = x * \vec{\mathbf{a}} / |\vec{\mathbf{a}}|`,
+book/docs/bootstrap-product.rst:121:   \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+book/docs/bootstrap-product.rst:125::math:`\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = y * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) / |\vec{\mathbf{a}}|`, and
+book/docs/bootstrap-product.rst:131:   \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+book/docs/bootstrap-product.rst:139:   \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}), \qquad
+book/docs/bootstrap-product.rst:140:   \vec{\mathbf{a}} \wedge \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}), \qquad
+book/docs/bootstrap-product.rst:141:   \vec{\mathbf{a}} * \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+book/docs/bootstrap-product.rst:142:     + \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
+book/docs/bootstrap-product.rst:155:   \vec{\mathbf{b}} * \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}}, \qquad
+book/docs/bootstrap-product.rst:156:   \vec{\mathbf{b}} * \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) = \vec{\mathbf{b}} \wedge \vec{\mathbf{a}}
+book/docs/bootstrap-projection-from-product.rst:45:   \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = (\vec{\mathbf{b}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}.
+book/docs/bootstrap-projection-from-product.rst:73:   \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = (\vec{\mathbf{b}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}.
+book/docs/bootstrap-projection.rst:57:   \operatorname{proj}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}}) = b_1 * \vec{\mathbf{e}}_1, \qquad
+book/docs/bootstrap-projection.rst:58:   \operatorname{rej}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}}) = b_2 * \vec{\mathbf{e}}_2.
+book/docs/bootstrap-projection.rst:73:   \operatorname{proj}_{\vec{\mathbf{a}}}
+book/docs/bootstrap-projection.rst:74:     = \big(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}\big)^{-1} \circ \operatorname{proj}_{\vec{\mathbf{e}}_1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1},
+book/docs/bootstrap-projection.rst:76:   \operatorname{rej}_{\vec{\mathbf{a}}}
+book/docs/bootstrap-projection.rst:77:     = \big(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}\big)^{-1} \circ \operatorname{rej}_{\vec{\mathbf{e}}_1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}.
+book/docs/bootstrap-projection.rst:108:   \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = x * \frac{\vec{\mathbf{a}}}{|\vec{\mathbf{a}}|}
+book/docs/bootstrap-projection.rst:118:   \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = y * \frac{\vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2)}{|\vec{\mathbf{a}}|}
+book/docs/bootstrap-projection.rst:122::math:`\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) + \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = \vec{\mathbf{b}}`,
+book/docs/dual-3d.rst:41::math:`\vec{\mathbf{r}} = \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})`. The part of
+book/docs/orthogonal.rst:57:   \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) \cdot \vec{\mathbf{b}} = 0,
+book/docs/orthogonal.rst:76:   = |\operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})|^2
+book/docs/orthogonal.rst:77:   + |\operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})|^2.
+book/docs/orthogonal.rst:91:   = \operatorname{proj}_{\vec{\mathbf{w}}_1}(\vec{\mathbf{c}})
+book/docs/orthogonal.rst:92:   + \operatorname{proj}_{\vec{\mathbf{w}}_2}(\vec{\mathbf{c}}).
+book/docs/orthogonal.rst:105:   \vec{\mathbf{w}}_2 = \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
+book/docs/orthogonal.rst:109::math:`\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})` plus :math:`\vec{\mathbf{w}}_2`. In
+book/docs/projection-rejection-3d.rst:59:to space unchanged: :math:`\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})`
+book/docs/projection-rejection-3d.rst:61::math:`\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})` is the wedge
+book/docs/projection.rst:57:     = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+book/docs/projection.rst:58:     + \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
+book/docs/reference-card.rst:75:     - :math:`\operatorname{proj}_{B}(A) = (A \cdot B) * B^{-1}`,
+book/docs/reference-card.rst:76:       :math:`\operatorname{rej}_{B}(A) = (A \wedge B) * B^{-1}`
+book/docs/reference-card.rst:79:     - :math:`\operatorname{ref}_{B}(A) = \operatorname{proj}_{B}(A) - \operatorname{rej}_{B}(A)`
+book/docs/reflection-3d.rst:25:   \operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{v}})
+book/docs/reflection-3d.rst:26:     = \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{v}}) - \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{v}})
+book/docs/reflection-3d.rst:41:   \operatorname{ref}_{B}(\vec{\mathbf{v}})
+book/docs/reflection-3d.rst:42:     = \operatorname{proj}_{B}(\vec{\mathbf{v}}) - \operatorname{rej}_{B}(\vec{\mathbf{v}}).
+book/docs/reflection-3d.rst:50::math:`\operatorname{rej}_{B}(\vec{\mathbf{v}}) = \operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})` and
+book/docs/reflection-3d.rst:51::math:`\operatorname{proj}_{B}(\vec{\mathbf{v}}) = \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})`. So
+book/docs/reflection-3d.rst:56:   \operatorname{ref}_{B}(\vec{\mathbf{v}})
+book/docs/reflection-3d.rst:57:     = \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}}) - \operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})
+book/docs/reflection-3d.rst:58:     = -\operatorname{ref}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}}).
+book/docs/reflection.rst:54:   \operatorname{ref}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})
+book/docs/reflection.rst:55:     = \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) - \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}).
+book/docs/reflection.rst:65:   \operatorname{ref}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})
+book/docs/reflection.rst:73:   \underbrace{\vec{\mathbf{b}}}_{1} * \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) * \underbrace{\vec{\mathbf{b}}^{-1}}_{1}
+book/docs/reflection.rst:74:   = \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) * \underbrace{\vec{\mathbf{b}}}_{1} * \underbrace{\vec{\mathbf{b}}^{-1}}_{1}
+book/docs/reflection.rst:75:   = \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}).
+
+== proj_ rej_ ref_, notebook prose
+notebooks/bootstrap-product.py:308:# ### $\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ is the dot product
+notebooks/bootstrap-product.py:310:# $\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ was:
+notebooks/bootstrap-product.py:328:# ### $\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ is the wedge
+notebooks/bootstrap-product.py:330:# $\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ was:
+notebooks/bootstrap-product.py:350:# $\vec{\mathbf{b}} * \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$:
+notebooks/bootstrap-product.py:362:# $\vec{\mathbf{b}} * \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$:
+notebooks/bootstrap-projection-from-product.py:105:# $\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = (\vec{\mathbf{b}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$,
+notebooks/bootstrap-projection-from-product.py:138:# $\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = (\vec{\mathbf{b}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$.
+notebooks/bootstrap-projection.py:165:# $\operatorname{proj}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}}') = x * \vec{\mathbf{e}}_1$
+notebooks/bootstrap-projection.py:167:# $\operatorname{rej}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}}') = y * \vec{\mathbf{e}}_2$
+notebooks/bootstrap-projection.py:310:# $\operatorname{proj}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}}) = b_1 * \vec{\mathbf{e}}_1$:
+notebooks/bootstrap-projection.py:329:# $\operatorname{rej}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}}) = b_2 * \vec{\mathbf{e}}_2$:
+notebooks/displayg3.py:338:# (its projection, $\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$) and the
+notebooks/displayg3.py:340:# $\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$). Multiplied by
+notebooks/displayg3.py:343:# $$\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) =
+notebooks/displayg3.py:345:# \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = \vec{\mathbf{a}} \wedge
+notebooks/dual-3d.py:97:# \vec{\mathbf{r}} = \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+notebooks/dual-3d.py:98:#   = \vec{\mathbf{b}} - \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
+notebooks/projection-rejection-3d.py:32:# $\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}} (\vec{\mathbf{b}})$ is the
+notebooks/projection-rejection-3d.py:34:# $\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ is the
+notebooks/projection.py:80:# $\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$, is a multiple of
+notebooks/projection.py:88:# and the rejection, $\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$, is what
+notebooks/projection.py:150:#   = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+notebooks/projection.py:151:#   + \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
+notebooks/proof-projection-3d.py:336:# $\operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) = (\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}) * \vec{\mathbf{b}}^{-1}$
+notebooks/proof-projection.py:177:# $\operatorname{proj}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{a}}') = x * \vec{\mathbf{e}}_1$
+notebooks/proof-projection.py:179:# $\operatorname{rej}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{a}}') = y * \vec{\mathbf{e}}_2$
+notebooks/reference-dot-product.py:76:#   = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+notebooks/reference-dot-product.py:106:# $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$.
+notebooks/reference-magnitude.py:145:# $\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.
+notebooks/reference-magnitude.py:157:#   = |\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})|
+notebooks/reference-magnitude.py:158:#   = |\vec{\mathbf{a}}| * |\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})|
+notebooks/reference-projection-rejection.py:31:# \operatorname{proj}_{B}(A) = (A \cdot B) * B^{-1}, \qquad
+notebooks/reference-projection-rejection.py:32:# \operatorname{rej}_{B}(A) = (A \wedge B) * B^{-1}
+notebooks/reference-projection-rejection.py:70:# \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+notebooks/reference-projection-rejection.py:72:# \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+notebooks/reference-projection-rejection.py:168:# \operatorname{proj}_{\vec{\mathbf{p}}}(\vec{\mathbf{w}})
+notebooks/reference-projection-rejection.py:170:# \operatorname{rej}_{\vec{\mathbf{p}}}(\vec{\mathbf{w}})
+notebooks/reference-projection-rejection.py:260:# \operatorname{proj}_{B}(\vec{\mathbf{w}}) = (\vec{\mathbf{w}} \cdot B) * B^{-1},
+notebooks/reference-projection-rejection.py:261:# \qquad \operatorname{rej}_{B}(\vec{\mathbf{w}}) = (\vec{\mathbf{w}} \wedge B) * B^{-1}
+notebooks/reference-projection-rejection.py:299:# $\operatorname{proj}_{B}(\vec{\mathbf{w}}) = \vec{\mathbf{w}} - \operatorname{rej}_{B}(\vec{\mathbf{w}})$.
+notebooks/reference-reflection.py:30:# \operatorname{ref}_{B}(A)
+notebooks/reference-reflection.py:31:#   = \operatorname{proj}_{B}(A) - \operatorname{rej}_{B}(A)
+notebooks/reference-reflection.py:68:# \operatorname{ref}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})
+notebooks/reference-reflection.py:152:# \operatorname{ref}_{\vec{\mathbf{p}}}(\vec{\mathbf{w}})
+notebooks/reference-reflection.py:179:# \operatorname{ref}_{B}(\vec{\mathbf{w}}) = -B * \vec{\mathbf{w}} * B^{-1}
+notebooks/reference-wedge-product.py:73:#   = \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+notebooks/reflection-3d.py:86:# $\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{v}}) -
+notebooks/reflection-3d.py:87:# \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{v}})$. The projection:
+notebooks/reflection-3d.py:243:# \operatorname{rej}_{B}(\vec{\mathbf{v}}) =
+notebooks/reflection-3d.py:244:# \operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}}), \qquad
+notebooks/reflection-3d.py:245:# \operatorname{proj}_{B}(\vec{\mathbf{v}}) =
+notebooks/reflection-3d.py:246:# \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}}).
+notebooks/reflection-3d.py:266:# \begin{aligned} \text{mirror in } B &= \operatorname{proj}_{B}(\vec{\mathbf{v}}) -
+notebooks/reflection-3d.py:267:# \operatorname{rej}_{B}(\vec{\mathbf{v}}) && \text{— keep in-plane, flip out-of-plane}
+notebooks/reflection-3d.py:268:# \\ &= \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})
+notebooks/reflection-3d.py:269:#      - \operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})
+notebooks/reflection-3d.py:271:#   &= -\left(\operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})
+notebooks/reflection-3d.py:272:#      - \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})\right)
+notebooks/reflection.py:211:# \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})
+notebooks/reflection.py:212:#   - \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}).
+
+== proj_ rej_ ref_, reference docs
+CLAUDE.md:649:In the book, an operation keeps one name across all its versions (`proj_a(b)`, `rej_a(b)`, never
+CLAUDE.md:653:built on an operation, such as `a · b = a * proj_a(b)`, are stated as results, not definitions.
+CLAUDE.md:655:argument (`r(v; π/2)` before `r(v; θ)`; `proj_{e₁}(b)` before `proj_a(b)`). It is stated directly
+tasks/reference/book-outline.md:139:    `proj_a = (R_a^{e₁})⁻¹ ∘ proj_{e₁} ∘ R_a^{e₁}`. The base case is the same operation with a
+tasks/reference/book-outline.md:140:    particular argument, so it takes the same name (`r(v; π/2)`, `proj_{e₁}(b)`, `rej_{e₁}(b)`),
+tasks/reference/book-outline.md:141:    never a new letter. Its formula is stated directly (`proj_{e₁}(b) = b₁ * e₁`), as a labelled
+tasks/reference/book-outline.md:145:    `a · b = a * proj_a(b)`, `a ∧ b = a * rej_a(b)`, and the mirror forms `b * proj_b(a) = a · b`
+tasks/reference/book-outline.md:146:    and `b * rej_b(a) = −(a ∧ b)` are identities stated about the product. They are not new
+tasks/reference/dot-wedge-projection-rejection.md:15:    a_∥ = proj_b(a) = (a·b) b⁻¹        a_⊥ = rej_b(a) = (a∧b) b⁻¹
+tasks/reference/dot-wedge-projection-rejection.md:29:`a · b = a * proj_a(b)` and `a ∧ b = a * rej_a(b)` (`book/docs/bootstrap-product.rst`,
+tasks/reference/dot-wedge-projection-rejection.md:32:`proj_b(a) * b = a · b` becomes `proj_a(b) * a = b · a`, and a vector along `a` commutes with
+tasks/reference/dot-wedge-projection-rejection.md:33:`a`. For the wedge the side matters. `a * rej_a(b) = a ∧ b`, while `rej_a(b) * a = b ∧ a`, because
+tasks/reference/dot-wedge-projection-rejection.md:34:a vector across `a` anticommutes with `a`. That is also why the mirror `b * rej_b(a)` is
+tasks/reference/dot-wedge-projection-rejection.md:59:(That `proj_b`/`rej_b` genuinely produce the parallel and perpendicular parts is the same
+tasks/reference/generated-product-typing.md:239:  `proj_b(a)` of a vector is a `Vector`, not `MultiVectorBase`.
+tasks/reference/high-school-geometry-objects.md:100:| altitude (5-4) | the perpendicular segment from a vertex to the line of the opposite side | `rej_{c − b}(a − b)`, the rejection | `(a - b).reject(c - b)` |
+tasks/reference/high-school-geometry-objects.md:113:| reflection (9-2, p. 557) | each point mapped to its mirror image across a line | `v ↦ 2 * proj_n(v) − v` | `Vector.reflect(across=n)` |
+tasks/reference/lean-ga-proof-architecture.md:281:  Hestenes `(…)*a⁻¹` proof structural. With these, `mul_reject_eq_wedge` (`a*(b − proj_a b) = a∧b`) and
+tasks/reference/lean-ga-proof-architecture.md:282:  `reject_vec_eq` (`(b∧a)a⁻¹ = b − proj_a b`) are now structural `rw`-chains on the split, not
+tasks/reference/lean-ga-proof-architecture.md:324:  then instantiate at `a∧b`. Used in `proj_plane_eq_project_onto` (via `reject_eq_proj_normal`,
+tasks/reference/lean-ga-proof-architecture.md:522:the validating decomposition; `proj_plane_eq_project_onto` shows the normal-based plane projection
+tasks/reference/lean-ga-proof-architecture.md:589:  `proj_plane = project_onto`, `proj_eq_dot_mul_inverse` (`proj_a b = (b·a)*a⁻¹`, 3D here, 2D in `Bootstrap2D`), and
+tasks/reference/lean-ga-proof-architecture.md:595:  (align, keep the aligned `a`'s x-component — `proj_onto_x_axis`, no product — rotate back) with
+tasks/reference/lean-ga-proof-architecture.md:644:  - `proj_eq_dot_mul_inverse` (`proj a b = (b·a)*a⁻¹`, projection of `b` onto `a` through the
+tasks/reference/lean-ga-proof-architecture.md:757:| `project` / `projected_onto` | HAS | `proj`, `project_onto`, `project_add_reject`, `proj_plane_eq_project_onto` (Projection2D/Projection3D) |
+tasks/reference/lean-ga-proof-architecture.md:785:| `standardposition.project_sp` | HAS | `projectSP` (= Python's align → keep the x-component → rotate back, same `(cos, sin)` formulas), **`projectSP_eq_proj`** (`= proj b a` for any nonzero vector `b`, the `e₃` axis included), via `proj_onto_x_axis` + `alignSP_self` + `rotXY_inv`/`rotXZ_inv` + equivariance (StandardPosition.lean) |
+tasks/reference/reduction-to-standard-position.md:58:| 2D projection | `proj_{e₁}(b) = b₁ * e₁` | `proj_a = (R_a^{e₁})⁻¹ ∘ proj_{e₁} ∘ R_a^{e₁}` (Lean `projectSP`) |
+tasks/reference/reduction-to-standard-position.md:59:| 2D rejection | `rej_{e₁}(b) = b₂ * e₂` | `rej_a = (R_a^{e₁})⁻¹ ∘ rej_{e₁} ∘ R_a^{e₁}` (Lean `rejectSP`) |
+tasks/reference/reduction-to-standard-position.md:66:  to the special argument (`r(v; π/2)`, `proj_{e₁}(b)`), never a new letter such as `P` or `Q`.
+tasks/reference/reduction-to-standard-position.md:71:  consistency check, not the base case's justification. That check is Lean's `proj_onto_x_axis`
+tasks/reference/reduction-to-standard-position.md:94:- `proj_rotXY_equivariant` / `proj_rotXZ_equivariant`: `proj (R a) (R b) = R (proj a b)` for a plane
+tasks/reference/reduction-to-standard-position.md:96:- `vecReject_rotXY_equivariant`: the same for the vector rejection `b − proj_a b`.
+tasks/reference/reduction-to-standard-position.md:102:frame projecting onto `|b| * e₁` is "keep the x-component" (`proj_onto_x_axis`), no product needed —
+tasks/reference/reduction-to-standard-position.md:173:| `bootstrap-projection.rst` | base cases `proj_{e₁}(b) = b₁ * e₁`, `rej_{e₁}(b) = b₂ * e₂`; then `proj_a`, `rej_a` = rotate `a` to the x-axis, apply the base case, rotate back | `StandardPosition2D` `proj_onto_x_axis`/`reject_onto_x_axis` (base cases), `projectSP_eq_proj`/`rejectSP_eq_reject`/`proj_rotPlane_equivariant` (stated `a` onto `b`) |
+tasks/reference/reduction-to-standard-position.md:175:| `bootstrap-product.rst` | `a * b = \|a\| * (x + y * e₁₂)`, with `x`, `y` = `b` measured in `a`'s standard position (Step 2); then, as results, `a · b = a * proj_a(b)`, `a ∧ b = a * rej_a(b)`, and the mirrors `b * proj_b(a) = a · b`, `b * rej_b(a) = −(a ∧ b)` | `StandardPosition2D` `mul_eq_magnitude_smul_alignSP`; `G2` `mul_eq_dot_add_wedge`; `Bootstrap2D` `mul_proj_eq_dot`/`mul_reject_eq_wedge`/`mul_eq_mul_proj_add_mul_reject`/`mul_proj_symm`/`mul_reject_antisymm` |
+tasks/reference/reduction-to-standard-position.md:176:| `bootstrap-projection-from-product.rst` | second versions `proj_a(b) = (b·a) * a⁻¹`, `rej_a(b) = (b∧a) * a⁻¹`, each shown equal to Step 2's | `Bootstrap2D` `proj_eq_dot_mul_inverse` |
+tasks/reference/reduction-to-standard-position.md:196:- **Names (2026-11-16):** projection and rejection are `proj_a(b)` and `rej_a(b)` in every
+tasks/reference/reduction-to-standard-position.md:224:- Equivariance — the justification: `proj_rotXY_equivariant`, `proj_rotXZ_equivariant`,
+tasks/reference/reduction-to-standard-position.md:230:- The product from projection/rejection: `mul_proj_eq_dot` (`a (proj_a b) = (b·a)·1`) and
+tasks/reference/reduction-to-standard-position.md:236:  `b`, the `e₃` axis included; `a` any multivector), via `proj_onto_x_axis` (`proj (m·e₁) v = (v₁,0,0)`),
+tasks/reference/reduction-to-standard-position.md:250:(linearity), `rotPlane_preserves_dot` (orthogonality, `cos²(θ) + sin²(θ) = 1`), `proj_rotPlane_equivariant` /
+tasks/reference/reduction-to-standard-position.md:252:(b₁/|b|, −b₂/|b|)` read off `b`), `rotPlane_inv` (negated sine undoes it), and `proj_onto_x_axis`
+tasks/reference/reduction-to-standard-position.md:279:operations under all three rotations (`proj_rotYZ_equivariant`, `vecReject_rotXZ/YZ_equivariant`,
+tasks/reference/reduction-to-standard-position.md:280:`cross_rotXY/XZ/YZ_equivariant`); and the elementary 2-D evals in the reduced frame — `proj_reduced`,
+
+== proj_ rej_ ref_, figures
+book/figures/epix/boot_sp5.py:63:        text=r"$\mathrm{proj}_{\vec{\mathbf{a}}}\,\vec{\mathbf{b}}$",
+book/figures/epix/proj2.py:67:        text=r"$\mathrm{proj}_{\vec{\mathbf{b}}}\,\vec{\mathbf{a}}$",
+book/figures/epix/proj2.py:78:        text=r"$\mathrm{rej}_{\vec{\mathbf{b}}}\,\vec{\mathbf{a}}$",
+book/figures/epix/proj3.py:49:            r"$\vec{\mathbf{a}}=\mathrm{proj}_{\vec{\mathbf{b}}}\,\vec{\mathbf{a}}"
+book/figures/epix/proj3.py:50:            r"+\mathrm{rej}_{\vec{\mathbf{b}}}\,\vec{\mathbf{a}}$"
+book/figures/epix/proj3d_e12.py:61:        text=r"$\mathrm{proj}_{\mathbf{e}_{12}}\,\vec{\mathbf{a}}$",
+book/figures/epix/proj3d_e12.py:72:        text=r"$\mathrm{rej}_{\mathbf{e}_{12}}\,\vec{\mathbf{a}}$",
+book/figures/epix/proj3d_e23.py:60:        text=r"$\mathrm{proj}_{\mathbf{e}_{23}}\,\vec{\mathbf{a}}$",
+book/figures/epix/proj3d_e23.py:70:        text=r"$\mathrm{rej}_{\mathbf{e}_{23}}\,\vec{\mathbf{a}}$",
+book/figures/epix/proj3d_e31.py:63:        text=r"$\mathrm{proj}_{\mathbf{e}_{31}}\,\vec{\mathbf{a}}$",
+book/figures/epix/proj3d_e31.py:73:        text=r"$\mathrm{rej}_{\mathbf{e}_{31}}\,\vec{\mathbf{a}}$",
+book/figures/epix/sp5.py:66:        text=r"$\mathrm{proj}_{\vec{\mathbf{b}}}\,\vec{\mathbf{a}}$",
+
+== bare f(x), pages
+book/docs/plotting-a-table.rst:21:row, worked out each output :math:`f(x)` beneath it, and marked the point (:math:`x`,
+book/docs/plotting-a-table.rst:22::math:`f(x)`) on graph paper. :doc:`one-dimension` drew each column of that table on one line:
+book/docs/plotting-a-table.rst:23:the input :math:`x * \vec{\mathbf{e}}_1` and the output :math:`f(x) * \vec{\mathbf{e}}_1`, both
+book/docs/plotting-a-table.rst:30:Take :math:`f(x) = m * x + b`, the function of :doc:`one-dimension`, at :math:`m = 1` and
+book/docs/plotting-a-table.rst:45:   * - :math:`f(x)`
+book/docs/plotting-a-table.rst:56::math:`f(x) * \vec{\mathbf{e}}_1`. Nothing so far points up.
+book/docs/plotting-a-table.rst:67:   \bigl(f(x) * \vec{\mathbf{e}}_1\bigr) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+book/docs/plotting-a-table.rst:68:   = f(x) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1) * \vec{\mathbf{e}}_2
+book/docs/plotting-a-table.rst:69:   = f(x) * \vec{\mathbf{e}}_2.
+book/docs/plotting-a-table.rst:72::math:`\vec{\mathbf{e}}_2`. The output has the same number :math:`f(x)` and the same length, but
+book/docs/plotting-a-table.rst:84:   p(x) = x * \vec{\mathbf{e}}_1 + \bigl(f(x) * \vec{\mathbf{e}}_1\bigr) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+book/docs/plotting-a-table.rst:85:        = x * \vec{\mathbf{e}}_1 + f(x) * \vec{\mathbf{e}}_2.
+book/docs/plotting-a-table.rst:88:then :math:`f(x)` steps along :math:`\vec{\mathbf{e}}_2`. Do it for every column of the table and
+book/docs/plotting-a-table.rst:126::math:`(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * \bigl(f(x) * \vec{\mathbf{e}}_1\bigr)`, turns
+book/docs/plotting-a-table.rst:127:it the other way, to :math:`-f(x) * \vec{\mathbf{e}}_2`. Every dot lands below the axis and the
+book/docs/plotting-a-table.rst:133:Nothing above used :math:`m * x + b`. Take :math:`f(x) = x * x`, the parabola you plotted next. The
+book/docs/plotting-a-table.rst:135:point :math:`p(x) = x * \vec{\mathbf{e}}_1 + x * x * \vec{\mathbf{e}}_2` traces the curve. Any
+book/docs/proof-dependencies.dot:23:        plotted_table [label="A table plotted in the plane,\nx * e₁ + f(x) * e₁ * (e₁ * e₂)\nplotting-a-table"];
+book/docs/vector-addition.rst:88::math:`f(x) = m*x + b` — the ``+ b`` half of that line, in two dimensions.)
+
+== bare x or y as a coordinate number, pages
+book/docs/bootstrap-product.rst:52:   \vec{\mathbf{a}} * \vec{\mathbf{b}} = |\vec{\mathbf{a}}| * (x + y * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+book/docs/bootstrap-product.rst:113:The numbers :math:`x` and :math:`y` were the signed lengths of :math:`\vec{\mathbf{b}}`'s projection
+book/docs/bootstrap-product.rst:116::eq:`eq-bootstrap-projection`, :math:`\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = x * \vec{\mathbf{a}} / |\vec{\mathbf{a}}|`,
+book/docs/bootstrap-product.rst:125::math:`\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = y * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) / |\vec{\mathbf{a}}|`, and
+book/docs/bootstrap-product.rst:132:     = \frac{y}{|\vec{\mathbf{a}}|} * \vec{\mathbf{a}} * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) = |\vec{\mathbf{a}}| * y * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
+book/docs/bootstrap-product.rst:167::math:`\vec{\mathbf{b}} * \vec{\mathbf{a}} = |\vec{\mathbf{b}}| * (x + y * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)` with :math:`\vec{\mathbf{a}}` measured in
+book/docs/bootstrap-projection.rst:101:its projection onto :math:`\vec{\mathbf{a}}` and of its rejection. Keep :math:`x * \vec{\mathbf{e}}_1` and rotate
+book/docs/bootstrap-projection.rst:111:The rejection keeps :math:`y * \vec{\mathbf{e}}_2` and rotates it back.
+book/docs/bootstrap-projection.rst:123:because :math:`x * \vec{\mathbf{e}}_1 + y * \vec{\mathbf{e}}_2` was the whole rotated :math:`\vec{\mathbf{b}}`.
+book/docs/one-dimension.rst:27:Think of the input as a number :math:`x` on a number line, written :math:`x * \vec{\mathbf{e}}_1`:
+book/docs/one-dimension.rst:28::math:`x` steps along the line's direction :math:`\vec{\mathbf{e}}_1`. Two functions act on it.
+book/docs/one-dimension.rst:31:  :math:`S_m(x * \vec{\mathbf{e}}_1) = m * x * \vec{\mathbf{e}}_1`. A negative :math:`m` also flips it.
+book/docs/one-dimension.rst:33:  :math:`T_b(x * \vec{\mathbf{e}}_1) = x * \vec{\mathbf{e}}_1 + b * \vec{\mathbf{e}}_1`.
+book/docs/one-dimension.rst:40:   f = T_b \circ S_m, \qquad f(x * \vec{\mathbf{e}}_1) = (m * x + b) * \vec{\mathbf{e}}_1.
+book/docs/plotting-a-table.rst:20:Long before this book you plotted functions from a table. You wrote the inputs :math:`x` in one
+book/docs/plotting-a-table.rst:21:row, worked out each output :math:`f(x)` beneath it, and marked the point (:math:`x`,
+book/docs/plotting-a-table.rst:23:the input :math:`x * \vec{\mathbf{e}}_1` and the output :math:`f(x) * \vec{\mathbf{e}}_1`, both
+book/docs/plotting-a-table.rst:36:   * - :math:`x`
+book/docs/plotting-a-table.rst:55:Each column is two arrows on one line. The input is :math:`x * \vec{\mathbf{e}}_1`. The output is
+book/docs/plotting-a-table.rst:84:   p(x) = x * \vec{\mathbf{e}}_1 + \bigl(f(x) * \vec{\mathbf{e}}_1\bigr) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+book/docs/plotting-a-table.rst:85:        = x * \vec{\mathbf{e}}_1 + f(x) * \vec{\mathbf{e}}_2.
+book/docs/plotting-a-table.rst:87:That is the point you marked on graph paper: :math:`x` steps along :math:`\vec{\mathbf{e}}_1`,
+book/docs/plotting-a-table.rst:134:output :math:`x * x * \vec{\mathbf{e}}_1` turns to :math:`x * x * \vec{\mathbf{e}}_2`, and the
+book/docs/plotting-a-table.rst:135:point :math:`p(x) = x * \vec{\mathbf{e}}_1 + x * x * \vec{\mathbf{e}}_2` traces the curve. Any
+book/docs/product-from-projection.rst:30:x-axis, and :math:`\vec{\mathbf{a}}` rode along to a new spot. Call that spot :math:`(x, y)`.
+book/docs/product-from-projection.rst:78:   \vec{\mathbf{b}} * \vec{\mathbf{a}} = |\vec{\mathbf{b}}| * (x + y * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+book/docs/proof-dependencies.dot:24:        product_from_projection [label="b * a = |b| * (x + y * e₁₂)\nproduct-from-projection"];
+book/docs/proof-projection-3d.rst:33::math:`\sin(\theta_2) = -b_3 / m`, where :math:`m = |\vec{\mathbf{b}}|`, leaving :math:`y` alone, and
+book/docs/proof-reciprocal-frame.rst:19:In the standard basis a coordinate is one dot product: the :math:`x`-coordinate of
+book/docs/proof-rotate.rst:31:the unit circle, a rotation starting from the positive :math:`x` axis.
+book/docs/proof-rotate.rst:47:From high school geometry, a Cartesian point :math:`(x, y)` can be described by its
+book/docs/reflection.rst:39:   x * \vec{\mathbf{e}}_1 + y * \vec{\mathbf{e}}_2 \;\mapsto\; x * \vec{\mathbf{e}}_1 - y * \vec{\mathbf{e}}_2.
+book/docs/reflection.rst:47:x-axis, :math:`x * \vec{\mathbf{e}}_1` is the projection and :math:`y * \vec{\mathbf{e}}_2` the rejection,
+book/docs/reflection.rst:48:so "keep :math:`x`, flip :math:`y`" is the projection minus the rejection, and rotating back keeps
+book/docs/vectors-as-number-lines.rst:19:In :doc:`one-dimension` the input :math:`x * \vec{\mathbf{e}}_1` was a number on a number line:
+book/docs/vectors-as-number-lines.rst:20::math:`\vec{\mathbf{e}}_1` gave the direction and the length of one step, and :math:`x` counted the
+book/docs/vectors-as-number-lines.rst:48::math:`(x, y)` — the first number its :math:`x`-coordinate, the second its :math:`y`-coordinate

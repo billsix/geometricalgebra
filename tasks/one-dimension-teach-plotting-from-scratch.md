@@ -17,6 +17,11 @@ the origin moves, the relative number line scales, and a point can be counted on
 notebook read that way, the two open questions are answered, and `make format`, `make check-notebooks`,
 `make test` and `make docs` pass.
 
+**Notation (2026-12-01):** `tasks/function-notation-general-input-x.md` sets how this chapter writes its function:
+`y = f(x; m, b) = m * x + b` with `x`, `y` and `b` vectors, no `S_m` or `T_b`, after a new notation chapter that
+precedes it. Where this doc says `S_m`, `T_b` or `f = T_b ∘ S_m`, read `s(x; m)`, `t(x; b)` and
+`f(□; m, b) = t(□; b) ∘ s(□; m)`.
+
 ## The request (2026-11-22, the maintainer's words)
 
 > add a new task to talk about that one dimension part of the book. I don't understand what the blue arrows are.
@@ -114,6 +119,11 @@ notebook read that way, the two open questions are answered, and `make format`, 
 
 1. 2026-11-22 (William Emerison Six <billsix@gmail.com>): asked for after reading the chapter and the new
    `plotting-a-table` page. Two questions are open; the shape above is a draft.
+2. 2026-11-25: question 1 and the form of question 2's section were answered (Decisions).
+3. 2026-12-01 (William Emerison Six <billsix@gmail.com>): the book's function notation was settled in
+   `tasks/function-notation-general-input-x.md`, because this chapter's `f(x * e_1)`, `S_m(x * e_1)` and `T_b(x * e_1)`
+   were the clearest cases of an argument written out in basis vectors. The notation here changes; question 2's
+   placement is still open. That task changes only the notation on this page, and this one keeps the rewrite.
 
 ## Decisions (William Emerison Six <billsix@gmail.com>, 2026-11-25)
 

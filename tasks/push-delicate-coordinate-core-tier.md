@@ -41,6 +41,12 @@ sanctions ("keeping an `eq_vec`-reconstruction fallback for any that still resis
   feed `proj_plane_eq_project_onto` and ProjectionRotation3D's `_coord`. Removing them needs an
   `IsBivector (wedge a b)` helper (none exists yet) and converting those two consumers first.
 
+**Checked 2026-12-01** (while re-reading every open task against the tree; the first count, nine, was wrong, because
+its pattern also matched names such as `peelLast_eq_coordinate`): two `_coord` declarations remain in `proofs/GacalcProofs/`: `reject_vec_eq_coord`
+(`StandardPosition2D.lean`) and `sin_between_eq_abs_signed_vec_coord` (`TrigEquiv.lean`). The
+`ProjectionRotation3D` ones that the work records below list as remaining no longer exist; what that file
+still computes in coordinates is in `tasks/lean-proofs-fit-cleanup-leftovers.md`, item 1.
+
 ## BLUF
 
 The object-in-getters sweep converted every **polynomial**-proof theorem to "objects in, getters in the

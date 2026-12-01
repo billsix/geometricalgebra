@@ -1,6 +1,6 @@
 # Bind-mount build-only install scripts into their RUN instead of COPYing them
 
-**Status:** in progress — the 12 install scripts are converted in the working tree (the research trial); the other candidates are undecided
+**Status:** in progress — the 12 install scripts are converted and committed; the other candidates are undecided
 **Priority:** 6
 **Difficulty:** 3
 **Created:** 2026-11-26 (William Emerison Six <billsix@gmail.com>)
@@ -83,6 +83,8 @@ Makefile, script or workflow in the repo does. A script that is only *mentioned*
 - The trial conversion built with default flags nested in the sandbox (all 31 steps, 16 minutes) and `make test` gave 1412 passed, 3 skipped. The table above is from the committed Dockerfile, before the trial.
 
 
+- 2026-12-01: the status was corrected. The trial is committed: the `Dockerfile` has 12 bind mounts and no `COPY` of an
+  install script.
 - `proofs/lean-toolchain` is a false lead: the Mathlib bake in the next layer reads it from
   `/opt/gacalc-proofs/`, so it stays `COPY`.
 - The maintainer's host `make image` (podman, SELinux enforcing) built all 31 steps on 2026-11-27.

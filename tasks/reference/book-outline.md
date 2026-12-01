@@ -56,7 +56,10 @@ captioned, numbered parts, the API reference, then the appendix):
   (`proof-projection`), product-from-projection (`rotation-from-vectors`), reflection, orthogonal,
   dual, defining-g2, levels-of-abstraction, interactive-calculator.
 - **Part II — Space:** three-dimensions, blade-square-sign, projection-rejection-3d
-  (`proof-projection-3d`, `proof-cross`), frames-qr.
+  (`proof-projection-3d`, `proof-cross`), dual-3d, reflection-3d, frames-qr
+  (`proof-reciprocal-frame`).
+- **Part III — The 2D Bootstrap:** the six `bootstrap-*` pages (see "Part III" below).
+- **Part IV — Explorations:** the eleven `notebooks/display*.py`.
 - **Reference:** api.
 
 **Decisions of 2026-11-09** (the maintainer):

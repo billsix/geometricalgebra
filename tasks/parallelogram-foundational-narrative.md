@@ -32,7 +32,7 @@ geometry, and note that two vectors implicitly define a parallelogram.
 - Archived: `tasks/archive/2026/08/24/area-volume-content.md`,
   `tasks/archive/2026/06/27/wedge-magnitude-sin-notebook.md`,
   `tasks/archive/2026/08/25/name-perpendicular-vector-not-height.md`.
-- `displaygraded-geometric-plots.md` (active) covers the oriented-parallelogram = bivector = signed-area
+- `tasks/archive/2026/11/18/displaygraded-geometric-plots.md` (done) covered the oriented-parallelogram = bivector = signed-area
   plot — the *code* side of this.
 
 ## Plan (draft)
@@ -40,7 +40,8 @@ geometry, and note that two vectors implicitly define a parallelogram.
 - [ ] **UPDATE `tasks/reference/content-area-volume.md`** (and/or `book-outline.md` as a chapter thesis)
       to add the "parallelogram is THE foundational primitive; other primitives are linear transforms of
       it; high-school-geometry grounding; two vectors imply a parallelogram" narrative.
-- [ ] If a code/notebook demo is wanted (Q1), track it with `displaygraded-geometric-plots.md`.
+- [ ] If a code/notebook demo is wanted (Q1), give it its own task (the
+      geometric-plots task this line named until 2026-12-01 is archived).
 
 ## Open questions
 

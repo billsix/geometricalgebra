@@ -138,7 +138,8 @@ The library is split one-concept-per-file so a newcomer can import just the alge
   (general `Gn`), `displayg2.py`/`displayg3.py` (the product with the specialized classes) and their
   follow-ons `displayg2areas.py`, `displayg2transforms.py`, `displayg3measures.py`,
   `displaygraded.py` (graded subtypes), `displayvectorcalc.py` (i/j/k display symbols + `cross`),
-  `displaytransforms.py` (translate/scale/rotate and the graph-paper pictures), `displayproofs.py`
+  `displaytransforms.py` (translate/scale/rotate and the graph-paper pictures), `displayrotations.py`
+  (the versor sandwich against the projection formula), `displayproofs.py`
   (laws checked term by term, each tagged with its Lean twin). `entrypoint/docs.sh` converts them
   into `book/docs/notebooks/*.ipynb` (build output) for the book; `conf.py`'s `exclude_patterns`
   lists any the book leaves out. Each starts with the license header in a `remove-cell` cell.

@@ -187,7 +187,7 @@ cross(1 * e_1, 1 * e_2) == 1 * e_3  # True; method form: (1 * e_1).cross(1 * e_2
 ```
 
 On `g3.Vector` the method is a generated closed form typed `Vector -> Vector`. Dot and the
-scalar triple product need no new names: dot is `scalar_product`, and `a · (b × c)` is
+scalar triple product need no new names: dot is `a.dot(b).scalar_part()`, and `a · (b × c)` is
 `measure.signed_volume(a, b, c)`.
 
 **The quarter turn** (𝒢₂, 0.0.20) is multiplication by the unit pseudoscalar — in 2-D,
@@ -317,7 +317,7 @@ the `Makefile` (`podman`, falling back to `docker`):
 
 ```sh
 make image                  # full image: every optional feature on (see the table)
-make image MINIMAL_IMAGE=1  # lean image (~2.4 GB vs ~7 GB): only what `make test` needs
+make image MINIMAL_IMAGE=1  # lean image (~3.4 GB vs ~17.1 GB): only what `make test` needs
 make shell                  # dev shell in the image; make test / make docs / make lean
 ```
 
@@ -342,6 +342,7 @@ The optional features are build flags. The **Makefile defaults every one to on**
 | `USE_JUPYTER` | 1 | pandoc + XeLaTeX for notebook "Export to PDF" | notebook PDF export |
 | `USE_LEAN` | 1 | Lean 4 + a baked Mathlib (several GB, the slow layer) | `make lean` |
 | `USE_EPIX` | 1 | ePiX (github.com/billsix/epix-mirror) + its Python package, for the book's figures | `make docs` |
+| `USE_TEX_LABELS` | 1 | `texExpToPng`, for TeX labels | the OpenGL graphers' labels |
 | `USE_SPYDER` | 0 | the Spyder IDE | `make spyder` |
 
 The `Dockerfile`'s own `ARG`s all default to **0**, so a bare `podman build` that bypasses

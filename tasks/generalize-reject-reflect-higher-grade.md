@@ -196,7 +196,8 @@ symbolically. Make examples in graded notebook."* Here "line"/"plane" mean **ori
 (grade-1 subspace / grade-2 subspace) — so plane→plane is exactly the grade-2-onto-grade-2 case this
 task targets (`MultiVectorBase.project` in `src/gacalc/base.py` is already grade-general; the
 restriction is in `reject`/`reflect`). The symbolic-check + graded-notebook demonstration could live
-here or in `displaygraded-geometric-plots.md`.
+here or in a new notebook task
+(`tasks/archive/2026/11/18/displaygraded-geometric-plots.md`, named here until 2026-12-01 as open, is done).
 
 **Open question 6 (blocks this addition):** confirm "line"/"plane" here mean **origin-through**
 subspaces (grade-1/grade-2) — distinct from the *affine/offset* flats in
