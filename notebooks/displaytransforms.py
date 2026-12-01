@@ -55,6 +55,7 @@ from gacalc.nbplotutils import (
     draw_isoceles_triangle,
     draw_right_triangle,
     draw_second_right_triangle,
+    mathtext_title,
 )
 
 # %% [markdown]
@@ -150,7 +151,7 @@ with create_graphs(graph_bounds=(5, 5)) as axes:
     create_basis(fn=fn)
     create_x_and_y(fn=fn)
     create_unit_circle(fn=fn)
-    axes.set_title(fn._repr_latex_())
+    axes.set_title(mathtext_title(fn._repr_latex_()))
 
 
 # %% [markdown]
@@ -178,7 +179,7 @@ with create_graphs(graph_bounds=(5, 5)) as axes:
         ycolor=(1, 1, 0),
     )
     create_unit_circle(fn=fn)
-    axes.set_title(fn._repr_latex_())
+    axes.set_title(mathtext_title(fn._repr_latex_()))
 
 
 # %% [markdown]
@@ -209,7 +210,7 @@ with create_graphs(graph_bounds=(5, 5)) as axes:
     create_unit_circle(fn=fn)
     draw_right_triangle()
     draw_second_right_triangle()
-    axes.set_title(fn._repr_latex_())
+    axes.set_title(mathtext_title(fn._repr_latex_()))
 
 
 # %% [markdown]
@@ -238,7 +239,7 @@ with create_graphs() as axes:
     )
     create_x_and_y(fn=fn)
     create_unit_circle(fn=fn)
-    axes.set_title(fn._repr_latex_())
+    axes.set_title(mathtext_title(fn._repr_latex_()))
 
 # %% [markdown]
 # Composed functions, read bottom up
@@ -258,7 +259,7 @@ for f in compose_intermediate_fns([R(math.pi / 4), T(2 * e_1)]):
         draw_isoceles_triangle(fn=f)
         create_unit_circle(fn=f)
         create_unit_circle()
-        axes.set_title(f._repr_latex_())
+        axes.set_title(mathtext_title(f._repr_latex_()))
 
 # %% [markdown]
 # Composed functions, read top down
@@ -282,4 +283,4 @@ for f in compose_intermediate_fns(
         create_x_and_y(fn=f)
         draw_isoceles_triangle(fn=f)
         create_unit_circle(fn=f)
-        axes.set_title(f._repr_latex_())
+        axes.set_title(mathtext_title(f._repr_latex_()))

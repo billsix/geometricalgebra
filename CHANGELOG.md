@@ -93,6 +93,18 @@ Releases before 0.0.14 predate this changelog and are not retro-documented here 
   coordinate versions of both, with the plane's normal written out from its coordinates.
 
 ### Changed
+- **BREAKING: the labels gacalc's functions print follow the book's `f(x; constants)` notation.**
+  `latex_repr` / `latex_repr_inv` (and so `_repr_latex_()` and composed labels) now read
+  `t(\Box; b)` for `translate` (was `T_{b}`), `s(\Box; m)` for the scales (was `S_{m}`),
+  `\vec{\mathbf{r}}(\Box; a, b)` for `rotation_from_to` and `versor_rotation` (was `R_{a}^{b}`, `R`),
+  `\vec{\mathbf{r}}(\Box; \theta)` for the default label of `plane_rotation` and `bivector_rotation`
+  (was `R_{\theta}`), `\vec{\mathbf{r}}(\Box; \pi/2)` for `g2.rotate_90_degrees()`,
+  `\operatorname{proj}`, `\operatorname{rej}` and `\operatorname{ref}` for the projections, rejections
+  and reflection (was `P_{a}`, `P^{\perp}_{a}` or `R_{a}`, `\mathrm{refl}_{a}`), and
+  `f(\Box; v_1, …, v_n)` for `Frame.to_invertible_function` (was `F`). A rotation's inverse is the name
+  raised to `-1` with the same constants (`rotation_from_to` swapped them). Code that compares a label
+  string must update it; the `plane_rotation` label hooks are unchanged. New helper:
+  `gacalc.functions.function_label(name, constants, inverse=False)`.
 - **BREAKING: `symbolic_multivector` names its symbols by blade and makes them real.** They were
   `a0, a1, …` by position with no assumptions; they are now `a_0` (the scalar), `a_1`, `a_2`,
   `a_{12}`, … with `real=True`, in `MultiVectorBase` and in the generated `G` classes. Code that

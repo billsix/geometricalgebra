@@ -328,6 +328,25 @@ def create_x_and_y(
         )
 
 
+def mathtext_title(label: str) -> str:
+    r"""A function's label as matplotlib can draw it, for a plot title.
+
+    matplotlib's mathtext has no ``\Box``, the empty box a function's label puts
+    where its input goes, so it becomes the Unicode box ``□``, which mathtext draws.
+
+    Args:
+        label: a label from ``latex_repr`` or ``_repr_latex_()``.
+
+    Returns:
+        str: the same label with every ``\Box`` replaced by ``□``.
+
+    Example:
+        >>> mathtext_title(r"$t(\Box; b)$")
+        '$t(□; b)$'
+    """
+    return label.replace(r"\Box", "□")
+
+
 def sine(v1: MultiVectorBase, v2: MultiVectorBase) -> Real:
     """The signed sine of the angle from ``v1`` to ``v2``, two vectors in the e₁e₂
     plane: the signed area of their parallelogram (the ``e₁₂`` coefficient of

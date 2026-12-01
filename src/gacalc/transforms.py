@@ -65,12 +65,14 @@ from gacalc.base import (
     validation_guard,
 )
 from gacalc.functions import (
+    ROTATION_NAME,
     ComposableFunction,
     InvertibleFunction,
     Linearity,
     MatrixBackend,
     NotInvertibleError,
     compose,
+    function_label,
     identity,
     inverse,
 )
@@ -212,9 +214,9 @@ def translate(b: V) -> InvertibleFunction[V]:
 
     return InvertibleFunction(
         func=f,
-        latex_repr=f"T_{{{b._repr_latex_()[1:-1]}}}",
+        latex_repr=function_label("t", [b._repr_latex_()[1:-1]]),
         inverse=f_inv,
-        latex_repr_inv=f"T_{{{(-b)._repr_latex_()[1:-1]}}}",
+        latex_repr_inv=function_label("t", [(-b)._repr_latex_()[1:-1]]),
         interpolate=lambda t: translate(b * t),
         linearity=Linearity.AFFINE,
     )
@@ -502,12 +504,12 @@ def line_to_line_projection(
             z, along=shadow, float_close_to_zero=float_close_to_zero
         )
 
-    label: str = "P_{" + to_vector._repr_latex_().strip("$") + "}"
+    constants: list[str] = [to_vector._repr_latex_().strip("$")]
     return InvertibleFunction(
         func=forward,
-        latex_repr=label,
+        latex_repr=function_label(r"\operatorname{proj}", constants),
         inverse=backward,
-        latex_repr_inv=label + "^{-1}",
+        latex_repr_inv=function_label(r"\operatorname{proj}", constants, inverse=True),
         linearity=Linearity.LINEAR,
     )
 
@@ -584,12 +586,12 @@ def line_to_line_rejection(
             z, along=shadow, float_close_to_zero=float_close_to_zero
         )
 
-    label: str = "R_{" + away_from._repr_latex_().strip("$") + "}"
+    constants: list[str] = [away_from._repr_latex_().strip("$")]
     return InvertibleFunction(
         func=forward,
-        latex_repr=label,
+        latex_repr=function_label(r"\operatorname{rej}", constants),
         inverse=backward,
-        latex_repr_inv=label + "^{-1}",
+        latex_repr_inv=function_label(r"\operatorname{rej}", constants, inverse=True),
         linearity=Linearity.LINEAR,
     )
 
@@ -681,12 +683,12 @@ def line_to_plane_projection(
             z, along=shadow, float_close_to_zero=float_close_to_zero
         )
 
-    label: str = "P_{" + to_plane._repr_latex_().strip("$") + "}"
+    constants: list[str] = [to_plane._repr_latex_().strip("$")]
     return InvertibleFunction(
         func=forward,
-        latex_repr=label,
+        latex_repr=function_label(r"\operatorname{proj}", constants),
         inverse=backward,
-        latex_repr_inv=label + "^{-1}",
+        latex_repr_inv=function_label(r"\operatorname{proj}", constants, inverse=True),
         linearity=Linearity.LINEAR,
     )
 
@@ -758,12 +760,12 @@ def line_from_plane_rejection(
             z, along=shadow, float_close_to_zero=float_close_to_zero
         )
 
-    label: str = "R_{" + away_from_plane._repr_latex_().strip("$") + "}"
+    constants: list[str] = [away_from_plane._repr_latex_().strip("$")]
     return InvertibleFunction(
         func=forward,
-        latex_repr=label,
+        latex_repr=function_label(r"\operatorname{rej}", constants),
         inverse=backward,
-        latex_repr_inv=label + "^{-1}",
+        latex_repr_inv=function_label(r"\operatorname{rej}", constants, inverse=True),
         linearity=Linearity.LINEAR,
     )
 
@@ -826,11 +828,15 @@ def versor_rotation(
     def backward(v: V) -> V:
         return versor_inv.sandwich(v)
 
+    constants: list[str] = [
+        from_vector._repr_latex_().strip("$"),
+        to_vector._repr_latex_().strip("$"),
+    ]
     return InvertibleFunction(
         func=forward,
-        latex_repr="R",
+        latex_repr=function_label(ROTATION_NAME, constants),
         inverse=backward,
-        latex_repr_inv="R^{-1}",
+        latex_repr_inv=function_label(ROTATION_NAME, constants, inverse=True),
         interpolate=interpolate,
         linearity=Linearity.LINEAR,
     )
@@ -982,10 +988,12 @@ def bivector_rotation(
         return InvertibleFunction(
             func=forward,
             inverse=backward,
-            latex_repr=latex_repr(theta) if latex_repr else f"R_{{{theta}}}",
+            latex_repr=latex_repr(theta)
+            if latex_repr
+            else function_label(ROTATION_NAME, [sympy.latex(theta)]),
             latex_repr_inv=latex_repr_inv(theta)
             if latex_repr_inv
-            else f"R_{{-({theta})}}",
+            else function_label(ROTATION_NAME, [sympy.latex(theta)], inverse=True),
             interpolate=lambda t: rotation(theta * t),
             linearity=Linearity.LINEAR,
         )
@@ -1029,7 +1037,8 @@ def plane_rotation(
     symbolic; a ``float`` theta stays numeric (see the coercion note in the
     body).  ``latex_repr`` / ``latex_repr_inv`` optionally map ``theta`` to
     the label of the returned function (a facade can brand its rotations,
-    e.g. mvp's ``RX_{<theta>}``); the default is ``R_{theta}``.
+    e.g. mvp's ``RX_{<theta>}``); the default is ``\vec{\mathbf{r}}(\Box; theta)``, and
+    ``\vec{\mathbf{r}}^{-1}(\Box; theta)`` for the inverse.
 
     Example:
         A quarter turn in the plane of ``e_1`` and ``e_2`` sends ``e_1`` to ``e_2``
@@ -1098,10 +1107,12 @@ def plane_rotation(
         return InvertibleFunction(
             func=forward,
             inverse=backward,
-            latex_repr=latex_repr(theta) if latex_repr else f"R_{{{theta}}}",
+            latex_repr=latex_repr(theta)
+            if latex_repr
+            else function_label(ROTATION_NAME, [sympy.latex(theta)]),
             latex_repr_inv=latex_repr_inv(theta)
             if latex_repr_inv
-            else f"R_{{-({theta})}}",
+            else function_label(ROTATION_NAME, [sympy.latex(theta)], inverse=True),
             interpolate=lambda t: rotation(theta * t),
             linearity=Linearity.LINEAR,
         )
@@ -1163,9 +1174,9 @@ def uniform_scale(m: Real) -> InvertibleFunction[V]:
         InvertibleFunction[V],
         InvertibleFunction(
             func=f,
-            latex_repr=f"S_{{{m}}}",
+            latex_repr=function_label("s", [sympy.latex(m)]),
             inverse=f_inv,
-            latex_repr_inv=rf"S_{{\frac{{1}}{{{m}}}}}",
+            latex_repr_inv=function_label("s", [rf"\frac{{1}}{{{sympy.latex(m)}}}"]),
             interpolate=lambda t: uniform_scale(1.0 + (m - 1.0) * t),
             linearity=Linearity.LINEAR,
         ),
@@ -1232,11 +1243,11 @@ def scale_non_uniform(*factors: Real) -> InvertibleFunction[V]:
         InvertibleFunction[V],
         InvertibleFunction(
             func=f,
-            latex_repr="S_{" + ",".join(str(m) for m in factors) + "}",
+            latex_repr=function_label("s", [sympy.latex(m) for m in factors]),
             inverse=f_inv,
-            latex_repr_inv="S_{"
-            + ",".join(rf"\frac{{1}}{{{m}}}" for m in factors)
-            + "}",
+            latex_repr_inv=function_label(
+                "s", [rf"\frac{{1}}{{{sympy.latex(m)}}}" for m in factors]
+            ),
             interpolate=lambda t: scale_non_uniform(
                 *[1.0 + (m - 1.0) * t for m in factors]
             ),
@@ -1690,6 +1701,8 @@ __all__ = [
     "NotInvertibleError",
     "inverse",
     "compose",
+    "function_label",
+    "ROTATION_NAME",
     "compose_intermediate_fns",
     "compose_intermediate_fns_and_fn",
     "identity",
