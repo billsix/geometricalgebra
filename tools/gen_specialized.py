@@ -5974,6 +5974,7 @@ class LineMap(NamedTuple):
     pre_check: str  # source of the checks run before anything is computed
     post_check: str  # source of the checks run once the image of self is known
     label: str  # the LaTeX letter of the map
+    latex_name: str  # the map's name in the label it prints, as the book writes it
     summary: str  # the docstring's first paragraph
     meaning: str  # what the label stands for, in the docstring
     failure: str  # when construction fails, in the docstring
@@ -6026,6 +6027,7 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                         "{where}", "is perpendicular to the plane"
                     ),
                     label="P",
+                    latex_name=r"\operatorname{proj}",
                     summary=(
                         "Projection onto the plane ``to_plane``, restricted to the line of\n"
                         "``self``: invertible, because it sends that line onto a line in the\n"
@@ -6056,6 +6058,7 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                         "{where}", "lies in the plane"
                     ),
                     label="R",
+                    latex_name=r"\operatorname{rej}",
                     summary=(
                         "Rejection away from the plane ``away_from_plane``, restricted to the\n"
                         "line of ``self``: invertible, because it sends that line onto the\n"
@@ -6095,6 +6098,7 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                     ),
                     post_check="",
                     label="P",
+                    latex_name=r"\operatorname{proj}",
                     summary=(
                         "Projection onto the line of ``to_vector``, restricted to the line of\n"
                         "``self``: invertible, because it sends one line onto the other."
@@ -6131,6 +6135,7 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                     ),
                     post_check="",
                     label="R",
+                    latex_name=r"\operatorname{rej}",
                     summary=(
                         "Rejection away from ``away_from``, restricted to the line of ``self``:\n"
                         "invertible, because it sends one line onto the other."
@@ -6248,12 +6253,12 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
             f"        d: Real = ({dot('z', 'shadow')}) * inverse_ss\n"
             f"        return Vector({', '.join(f'{f}=d * self.{f}' for f in fields)})\n"
             "\n"
-            f'    latex: str = "{spec.label}_{{" + {spec.param}._repr_latex_().strip("$") + "}}"\n'
+            f'    constants: list[str] = [{spec.param}._repr_latex_().strip("$")]\n'
             "    return InvertibleFunction(\n"
             "        func=forward,\n"
-            "        latex_repr=latex,\n"
+            f"        latex_repr=function_label({spec.latex_name!r}, constants),\n"
             "        inverse=backward,\n"
-            '        latex_repr_inv=latex + "^{-1}",\n'
+            f"        latex_repr_inv=function_label({spec.latex_name!r}, constants, inverse=True),\n"
             "        linearity=Linearity.LINEAR,\n"
             "    )\n"
         )
@@ -7531,7 +7536,7 @@ def header(name: str, n: int) -> str:
     # 𝒢₂ rotate_90_degrees() factory also needs plane_rotation, for its
     # interpolation law.  transforms imports only base/functions, so importing it
     # here is acyclic.
-    functions_import: str = "from gacalc.functions import Linearity\n"
+    functions_import: str = "from gacalc.functions import Linearity, function_label\n"
     transforms_import: str = (
         "from gacalc.transforms import plane_rotation, require_on_line\n"
         if n == 2
@@ -7817,10 +7822,14 @@ def main() -> None:
                     args=[],
                     keywords=[
                         ast.keyword(arg="func", value=name_ref("forward")),
-                        ast.keyword(arg="latex_repr", value=constant(r"R_{\pi/2}")),
+                        ast.keyword(
+                            arg="latex_repr",
+                            value=constant(r"\vec{\mathbf{r}}(\Box; \pi/2)"),
+                        ),
                         ast.keyword(arg="inverse", value=name_ref("backward")),
                         ast.keyword(
-                            arg="latex_repr_inv", value=constant(r"R_{-\pi/2}")
+                            arg="latex_repr_inv",
+                            value=constant(r"\vec{\mathbf{r}}^{-1}(\Box; \pi/2)"),
                         ),
                         ast.keyword(arg="interpolate", value=name_ref("interpolate")),
                         ast.keyword(

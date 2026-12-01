@@ -47,7 +47,7 @@ from gacalc.base import (
     resolve_float_tolerance,
     validation_guard,
 )
-from gacalc.functions import InvertibleFunction, Linearity
+from gacalc.functions import InvertibleFunction, Linearity, function_label
 from gacalc.transforms import coordinate_along
 
 
@@ -1047,10 +1047,12 @@ class Frame:
                     f"inverse_method must be an InverseMethod; got {inverse_method!r}"
                 )
 
+        # The label is f(□; v_1, …, v_n): the frame's vectors are its constants.
+        constants: list[str] = [v._repr_latex_().strip("$") for v in self.vectors]
         return InvertibleFunction(
             func=forward,
-            latex_repr="F",
+            latex_repr=function_label("f", constants),
             inverse=backward,
-            latex_repr_inv="F^{-1}",
+            latex_repr_inv=function_label("f", constants, inverse=True),
             linearity=Linearity.LINEAR,
         )

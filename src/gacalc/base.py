@@ -31,7 +31,12 @@ from typing import TypeIs
 import numpy as np
 import sympy
 
-from gacalc.functions import ComposableFunction, InvertibleFunction, Linearity
+from gacalc.functions import (
+    ComposableFunction,
+    InvertibleFunction,
+    Linearity,
+    function_label,
+)
 
 # A multivector coefficient: a plain Python number or a sympy expression
 # (symbolic mode).  Concrete `int | float | sympy.Expr` rather than the
@@ -2966,7 +2971,9 @@ class MultiVectorBase(abc.ABC):
 
         return ComposableFunction(
             fn,
-            latex_repr="P_{" + onto._repr_latex_().strip("$") + "}",
+            latex_repr=function_label(
+                r"\operatorname{proj}", [onto._repr_latex_().strip("$")]
+            ),
             linearity=Linearity.LINEAR,
         )
 
@@ -3048,7 +3055,9 @@ class MultiVectorBase(abc.ABC):
         def rejection(blade: MultiVectorBase) -> ComposableFunction[MultiVectorBase]:
             return ComposableFunction(
                 r,
-                latex_repr="P^{\\perp}_{" + blade._repr_latex_().strip("$") + "}",
+                latex_repr=function_label(
+                    r"\operatorname{rej}", [blade._repr_latex_().strip("$")]
+                ),
                 linearity=Linearity.LINEAR,
             )
 
@@ -3150,7 +3159,9 @@ class MultiVectorBase(abc.ABC):
                 MultiVectorBase.require_vector(value)
                 return components_in_plane(value) - components_exterior_to_plane(value)
 
-            label: str = "\\mathrm{refl}_{" + blade._repr_latex_().strip("$") + "}"
+            label: str = function_label(
+                r"\operatorname{ref}", [blade._repr_latex_().strip("$")]
+            )
             # an involution: r is its own inverse, same label for both directions.
             return InvertibleFunction(
                 func=r,

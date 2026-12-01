@@ -49,13 +49,18 @@ from collections.abc import Callable
 
 from gacalc import g2, g3
 from gacalc.base import MultiVectorBase, Real
-from gacalc.functions import InvertibleFunction, Linearity
+from gacalc.functions import (
+    ROTATION_NAME,
+    InvertibleFunction,
+    Linearity,
+    function_label,
+)
 
 
 def rotation_from_to(
     from_vector: g2.Vector, to_vector: g2.Vector
 ) -> InvertibleFunction[g2.Vector]:
-    """The 2D rotation turning ``from_vector``'s direction onto ``to_vector``'s.
+    r"""The 2D rotation turning ``from_vector``'s direction onto ``to_vector``'s.
 
     The book's rotation from one direction to another
     (``book/docs/proof-rotate-from-a-to-b.rst``), written as the book writes it: a
@@ -73,7 +78,8 @@ def rotation_from_to(
 
     Returns:
         gacalc.functions.InvertibleFunction[g2.Vector]: the rotation, labelled
-        :math:`R_{from}^{to}`.
+        :math:`\vec{\mathbf{r}}(\Box; from, to)`, and its inverse, labelled
+        :math:`\vec{\mathbf{r}}^{-1}(\Box; from, to)`.
 
     Raises:
         ValueError: if exactly one of ``from_vector`` and ``to_vector`` is zero.
@@ -94,14 +100,16 @@ def rotation_from_to(
         ValueError: ...cannot rotate between the zero vector and a nonzero vector...
     """
     MultiVectorBase.require_rotation_endpoints(from_vector, to_vector)
-    label_from: str = from_vector._repr_latex_().strip("$")
-    label_to: str = to_vector._repr_latex_().strip("$")
+    constants: list[str] = [
+        from_vector._repr_latex_().strip("$"),
+        to_vector._repr_latex_().strip("$"),
+    ]
     if from_vector == g2.Vector.zero():
         return InvertibleFunction(
             func=lambda v: v,
-            latex_repr=f"R_{{{label_from}}}^{{{label_to}}}",
+            latex_repr=function_label(ROTATION_NAME, constants),
             inverse=lambda v: v,
-            latex_repr_inv=f"R_{{{label_to}}}^{{{label_from}}}",
+            latex_repr_inv=function_label(ROTATION_NAME, constants, inverse=True),
             linearity=Linearity.LINEAR,
         )
     scale: Real = from_vector.magnitude() * to_vector.magnitude()
@@ -124,9 +132,9 @@ def rotation_from_to(
 
     return InvertibleFunction(
         func=forward,
-        latex_repr=f"R_{{{label_from}}}^{{{label_to}}}",
+        latex_repr=function_label(ROTATION_NAME, constants),
         inverse=backward,
-        latex_repr_inv=f"R_{{{label_to}}}^{{{label_from}}}",
+        latex_repr_inv=function_label(ROTATION_NAME, constants, inverse=True),
         linearity=Linearity.LINEAR,
     )
 

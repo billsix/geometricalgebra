@@ -580,6 +580,40 @@ def compose(
     )
 
 
+def function_label(
+    name: str, constants: typing.Sequence[str], *, inverse: bool = False
+) -> str:
+    r"""The LaTeX label of a function named without its input, ``name(\Box; c_1, c_2)``.
+
+    The book writes a function as ``f(x; constants)``: what varies goes left of the
+    semicolon, what is held constant to the right. Named without its input, the input
+    is an empty box, so a composition reads ``t(\Box; b) \circ r(\Box; \theta)``. An
+    inverse is the name raised to ``-1``, with the same constants.
+
+    Args:
+        name: the function's name in LaTeX, such as ``t`` or ``\operatorname{proj}``.
+        constants: the LaTeX of each constant, in order.
+        inverse: whether to label the function's inverse.
+
+    Returns:
+        str: the label, without dollar signs.
+
+    Example:
+        A translate, and the inverse of a rotation from one direction to another:
+
+        >>> function_label("t", ["b"])
+        't(\\Box; b)'
+        >>> function_label(r"\vec{\mathbf{r}}", ["a", "b"], inverse=True)
+        '\\vec{\\mathbf{r}}^{-1}(\\Box; a, b)'
+    """
+    raised: str = "^{-1}" if inverse else ""
+    return name + raised + r"(\Box; " + ", ".join(constants) + ")"
+
+
+#: The LaTeX name of a rotation, bold with an arrow as the book writes it.
+ROTATION_NAME: typing.Final[str] = r"\vec{\mathbf{r}}"
+
+
 def identity() -> InvertibleFunction[V]:
     """The identity function -- its own inverse, ``LINEAR``, labelled ``I``.
 

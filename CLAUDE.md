@@ -647,8 +647,8 @@ with `<!-- notation-rule: begin -->` / `<!-- notation-rule: end -->` so a re-swe
 
 ## Functions: `y = f(x; constants)`, input `x`, constants after the semicolon
 
-Wherever a reader sees math (pages, notebook prose, figure labels, reference docs, not library code, docstrings or
-Lean), a function's input is `x` and its output `y` (bold with an arrow for a vector); what is held constant goes after a
+Wherever a reader sees math (pages, notebook prose, figure labels, reference docs, and the labels gacalc's functions
+print through `functions.function_label`; not other library code, docstrings or Lean), a function's input is `x` and its output `y` (bold with an arrow for a vector); what is held constant goes after a
 semicolon: `f(x; m, b) = m * x + b`, `r(x; θ)`, `r(x; a, b)` (from, to), `proj(x; a)`. An argument is one name,
 never a sum of basis vectors (`f(1 * e_1)` is wrong); to evaluate, write "Let `x = 1 * e_1`. Then …". A function
 named without its input has an empty box, `proj(□; a)`. A usual spelling that differs (`proj_a(x)`) is shown once,

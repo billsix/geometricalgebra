@@ -2,7 +2,8 @@
 
 **Reference document.** States how a function is written wherever a reader sees math: book pages, notebook prose,
 figure labels, reference docs. Set by William Emerison Six <billsix@gmail.com>, 2026-12-01; the reader's own
-explanation is `book/docs/notation.rst`. Not Python library code, Python docstrings or Lean doc comments. Why and how it was decided:
+explanation is `book/docs/notation.rst`. Not Python library code, Python docstrings or Lean doc comments, except the labels
+gacalc's functions print (below). Why and how it was decided:
 `tasks/archive/2026/12/01/function-notation-general-input-x.md`.
 
 ## The rules
@@ -52,6 +53,18 @@ the input `b`, they are `b'`, `b'_1`, `b'_2`.
 A companion notebook's input variable is `x`, with coordinates `x_1`, `x_2`, and its figures label it so. A reference
 notebook, which has both dimensions, names the plane's input `x` and space's `x_space` (Python cannot rebind one name to
 two types); both are written `x` in the math. A plot point is `P_X`.
+
+## The labels gacalc prints
+
+A function's `latex_repr` / `latex_repr_inv`, shown as a notebook cell's output and in figure captions, follows these
+rules too (William Emerison Six <billsix@gmail.com>, 2026-12-01; record:
+`tasks/archive/2026/12/01/composition-captions-use-function-notation.md`). Every label is built by
+`gacalc.functions.function_label(name, constants, inverse=False)`: `t(\Box; b)`, `s(\Box; m)`,
+`\vec{\mathbf{r}}(\Box; a, b)` (`functions.ROTATION_NAME`), `\operatorname{proj}`, `\operatorname{rej}`,
+`\operatorname{ref}`, and `f(\Box; v_1, …, v_n)` for a frame. A constant prints as its value, since gacalc does not
+know the name a page gives it; a caption that gets too long is passed by hand. An inverse is the name raised to `-1`
+with the same constants, except that `translate` and the scales print the inverse a reader computes, `t(\Box; -b)` and
+`s(\Box; \frac{1}{m})`. `plane_rotation`'s label hooks let a caller print its own.
 
 Lean's theorems keep their own names. Several project `a` onto `b`; a page citing one says "the input is named `a` and
 the constant `b`".
