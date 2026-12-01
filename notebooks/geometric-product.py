@@ -31,7 +31,7 @@
 #
 # In the complex numbers, multiplying by $i$ turns a point a quarter turn, and
 # multiplying by $\cos(\theta) + \sin(\theta) * i$ turns it by $\theta$. The chapter
-# claims the same for vectors in the plane: rotating $\vec{\mathbf{a}}$ by $\theta$ is
+# claims the same for vectors in the plane: rotating $\vec{\mathbf{x}}$ by $\theta$ is
 # multiplying it, on the right, by the full-angle rotor
 # $R = \cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$. (This is
 # 2D only: nothing lies outside the plane.) This notebook checks that claim, with the
@@ -59,31 +59,31 @@ from gacalc.g2 import G, Scalar, Vector, Versor
 from gacalc.nbdisplay import at_values, show_difference, show_mult
 
 # %% [markdown]
-# A general vector $\vec{\mathbf{a}}$ and an angle $\theta$:
+# A general vector $\vec{\mathbf{x}}$ and an angle $\theta$:
 
 # %%
 theta: sympy.Symbol = sympy.Symbol("theta", real=True)
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-a_1, a_2 = sympy.symbols("a_1 a_2", real=True)
-a: Vector = Scalar(a_1) * Vector.e_1 + Scalar(a_2) * Vector.e_2
-a
+x_1: sympy.Symbol
+x_2: sympy.Symbol
+x_1, x_2 = sympy.symbols("x_1 x_2", real=True)
+x: Vector = Scalar(x_1) * Vector.e_1 + Scalar(x_2) * Vector.e_2
+x
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.
 
 # %%
-values: list[tuple[sympy.Symbol, Real]] = [(a_1, 2), (a_2, 1), (theta, sympy.pi / 3)]
+values: list[tuple[sympy.Symbol, Real]] = [(x_1, 2), (x_2, 1), (theta, sympy.pi / 3)]
 
 # %% [markdown]
 # ## The quarter turn
 #
 # Multiplying by the unit bivector $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$, the role
-# $i$ plays for complex numbers, turns $\vec{\mathbf{a}}$ a quarter turn. Before running
+# $i$ plays for complex numbers, turns $\vec{\mathbf{x}}$ a quarter turn. Before running
 # the cell, predict its coordinates.
 
 # %%
-quarter_turn: Vector = a * (Vector.e_1 * Vector.e_2)
+quarter_turn: Vector = x * (Vector.e_1 * Vector.e_2)
 quarter_turn
 
 # %% [markdown]
@@ -98,24 +98,24 @@ R: Versor = Scalar(sympy.cos(theta)) + Scalar(sympy.sin(theta)) * (
 R
 
 # %% [markdown]
-# The product term by term: each coordinate of $\vec{\mathbf{a}}$ times $\cos(\theta)$
+# The product term by term: each coordinate of $\vec{\mathbf{x}}$ times $\cos(\theta)$
 # stays put, and times $\sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ turns a
 # quarter turn. First at the plot values:
 
 # %%
-show_mult(at_values(a, values), at_values(R, values))
+show_mult(at_values(x, values), at_values(R, values))
 
 # %% [markdown]
 # Then with every coordinate a symbol:
 
 # %%
-show_mult(a, R)
+show_mult(x, R)
 
 # %% [markdown]
-# The sum, $\vec{\mathbf{a}} * R$:
+# The sum, $\vec{\mathbf{x}} * R$:
 
 # %%
-full_angle_result: Vector = (a * R).simplified()
+full_angle_result: Vector = (x * R).simplified()
 full_angle_result
 
 # %% [markdown]
@@ -125,7 +125,7 @@ full_angle_result
 at_values(quarter_turn, values)
 
 # %% [markdown]
-# and $\vec{\mathbf{a}} * R$:
+# and $\vec{\mathbf{x}} * R$:
 
 # %%
 at_values(full_angle_result, values)
@@ -134,20 +134,20 @@ at_values(full_angle_result, values)
 # Drawn at the plot values:
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
+P_X: Point = point(coordinates=list(at_values(x, values)))
 P_QUARTER: Point = point(coordinates=list(at_values(quarter_turn, values)))
 P_ROTATED: Point = point(coordinates=list(at_values(full_angle_result, values)))
 fig_rotor: PendingFigure
-with scene_around(points=[P_A, P_QUARTER, P_ROTATED], unit_circle=True) as fig_rotor:
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
+with scene_around(points=[P_X, P_QUARTER, P_ROTATED], unit_circle=True) as fig_rotor:
+    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
     arrow(
         head=P_QUARTER,
         color=BLUE,
-        text=r"$\vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$",
+        text=r"$\vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$",
         align=LabelPos.l,
     )
-    right_angle(corner=Point(x=0, y=0), toward_a=P_A, toward_b=P_QUARTER)
-    arrow(head=P_ROTATED, color=PURPLE, text=r"$\vec{\mathbf{a}} * R$")
+    right_angle(corner=Point(x=0, y=0), toward_a=P_X, toward_b=P_QUARTER)
+    arrow(head=P_ROTATED, color=PURPLE, text=r"$\vec{\mathbf{x}} * R$")
 fig_rotor
 
 # %% [markdown]
@@ -156,12 +156,12 @@ fig_rotor
 # ### The coordinate formula
 #
 # The coordinate formula from *Proof: Rotate*,
-# $(a_1 * \cos(\theta) - a_2 * \sin(\theta), a_1 * \sin(\theta) + a_2 * \cos(\theta))$:
+# $(x_1 * \cos(\theta) - x_2 * \sin(\theta), x_1 * \sin(\theta) + x_2 * \cos(\theta))$:
 
 # %%
 coordinate_formula: Vector = (
-    Scalar(a_1 * sympy.cos(theta) - a_2 * sympy.sin(theta))
-) * Vector.e_1 + (Scalar(a_1 * sympy.sin(theta) + a_2 * sympy.cos(theta))) * Vector.e_2
+    Scalar(x_1 * sympy.cos(theta) - x_2 * sympy.sin(theta))
+) * Vector.e_1 + (Scalar(x_1 * sympy.sin(theta) + x_2 * sympy.cos(theta))) * Vector.e_2
 coordinate_formula
 
 # %% [markdown]
@@ -180,23 +180,23 @@ show_difference(full_angle_result, coordinate_formula)
 # ### The rotation of *Proof: Rotate*
 #
 # `Vector.rotate(θ)`, the blend
-# $\cos(\theta) * \vec{\mathbf{a}} + \sin(\theta) * r(\vec{\mathbf{a}}; \pi/2)$:
+# $\cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$:
 
 # %%
-a.rotate(theta).simplified()
+x.rotate(theta).simplified()
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{a}} * R$:
+# Its difference from $\vec{\mathbf{x}} * R$:
 
 # %%
-show_difference(full_angle_result, a.rotate(theta))
+show_difference(full_angle_result, x.rotate(theta))
 
 # %% [markdown]
 # ### Rotation is distributive
 #
 # To rotate is to multiply by $R$, and the geometric product distributes over $+$, so
 # rotating a sum is rotating each piece and adding:
-# $(\vec{\mathbf{a}} + \vec{\mathbf{b}}) * R = \vec{\mathbf{a}} * R + \vec{\mathbf{b}} * R$.
+# $(\vec{\mathbf{x}} + \vec{\mathbf{b}}) * R = \vec{\mathbf{x}} * R + \vec{\mathbf{b}} * R$.
 # A second vector $\vec{\mathbf{b}}$:
 
 # %%
@@ -204,33 +204,33 @@ b: Vector = G.symbolic_vector(prefix="b")
 b
 
 # %% [markdown]
-# $(\vec{\mathbf{a}} + \vec{\mathbf{b}}) * R$:
+# $(\vec{\mathbf{x}} + \vec{\mathbf{b}}) * R$:
 
 # %%
-((a + b) * R).simplified()
+((x + b) * R).simplified()
 
 # %% [markdown]
-# $\vec{\mathbf{a}} * R + \vec{\mathbf{b}} * R$:
+# $\vec{\mathbf{x}} * R + \vec{\mathbf{b}} * R$:
 
 # %%
-(a * R + b * R).simplified()
+(x * R + b * R).simplified()
 
 # %% [markdown]
 # Multiplying a sum by $R$ is the same as multiplying each part by it.
 
 # %% [markdown]
 # So a rotation is fixed by what it does to the two basis vectors:
-# $\vec{\mathbf{a}} * R$ is
-# $a_1 * (\vec{\mathbf{e}}_1 * R) + a_2 * (\vec{\mathbf{e}}_2 * R)$:
+# $\vec{\mathbf{x}} * R$ is
+# $x_1 * (\vec{\mathbf{e}}_1 * R) + x_2 * (\vec{\mathbf{e}}_2 * R)$:
 
 # %%
 basis_decomposition: Vector = (
-    Scalar(a_1) * (Vector.e_1 * R) + Scalar(a_2) * (Vector.e_2 * R)
+    Scalar(x_1) * (Vector.e_1 * R) + Scalar(x_2) * (Vector.e_2 * R)
 ).simplified()
 basis_decomposition
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{a}} * R$:
+# Its difference from $\vec{\mathbf{x}} * R$:
 
 # %%
-show_difference(a * R, basis_decomposition)
+show_difference(x * R, basis_decomposition)

@@ -16,7 +16,7 @@
 #
 # $\vec{\mathbf{h}}$ (dashed) bisects the angle $\theta$ from $\vec{\mathbf{a}}$ to
 # $\vec{\mathbf{b}}$, so the versor $R$ built from $\vec{\mathbf{a}}$ and
-# $\vec{\mathbf{h}}$ turns by $\theta / 2$. The sandwich $R * \vec{\mathbf{v}} * R^{-1}$
+# $\vec{\mathbf{h}}$ turns by $\theta / 2$. The sandwich $R * \vec{\mathbf{x}} * R^{-1}$
 # applies that half turn twice, once from each side, and the two halves add up to
 # $\theta$. Built with `epix`; written to `_static/epix/boot-rotate-sandwich.{pdf,png}`.
 # CC0.

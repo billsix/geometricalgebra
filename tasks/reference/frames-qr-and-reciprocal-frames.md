@@ -66,7 +66,7 @@ reduction (RREF / Gauss–Jordan) instead.
 
 ## Inverting without row reduction
 
-The forward map `f(x) = Σ (x · e_i) v_i` (send `e_i ↦ v_i`) is multiplication by V. Given `y = f(x)`:
+The forward map `y = f(x; v_1, …, v_k) = Σ x_i * v_i` is multiplication by V. Given `y`:
 
 1. **Dot with the orthonormal set.** `u_j · y = Σ_i c_ij x_i`. This step is `Qᵀ y`, and it is trivial
    only because the `u_j` are orthonormal. With an oblique set, dot products mix every coordinate, and

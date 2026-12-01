@@ -67,7 +67,7 @@ usually not unit length. gacalc's :meth:`~gacalc.base.MultiVectorBase.versor_fro
 general case by building the rotor from the **angle bisector** :math:`\vec{\mathbf{h}} = |\vec{\mathbf{b}}| * \vec{\mathbf{a}} +
 |\vec{\mathbf{a}}| * \vec{\mathbf{b}}`, so the magnitudes cancel and only the directions set the rotation;
 :meth:`~gacalc.base.MultiVectorBase.rotor_from_vectors` is that versor normalized to unit length, the
-half-angle rotor that drives the sandwich :math:`R * \vec{\mathbf{v}} * \tilde{R}`. The transform factories
+half-angle rotor that drives the sandwich :math:`R * \vec{\mathbf{x}} * \tilde{R}`. The transform factories
 :func:`~gacalc.transforms.versor_rotation` and :func:`~gacalc.transforms.projection_rotation` package
 the same rotation as an :class:`~gacalc.functions.InvertibleFunction` keyed by the two vectors — again,
 no angle argument.
@@ -79,7 +79,7 @@ There is a second route to the identical rotation, and it names no angle either.
 being rotated into its part **in** the :math:`\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}` plane and its part perpendicular
 to that plane; turn the in-plane part from :math:`\vec{\mathbf{a}}`'s direction toward :math:`\vec{\mathbf{b}}`'s, and
 leave the perpendicular part fixed. In 𝒢₂ nothing is perpendicular to the only plane, so this collapses
-to the rotor action :math:`\vec{\mathbf{v}} * \hat{\mathbf{a}} * \hat{\mathbf{b}}` — the very product above.
+to the rotor action :math:`\vec{\mathbf{x}} * \hat{\mathbf{a}} * \hat{\mathbf{b}}` — the very product above.
 
 gacalc builds this as :func:`~gacalc.transforms.projection_rotation`, and the Lean proofs
 (``proofs/GacalcProofs/ProjectionRotation2D.lean``) prove it is the same map three ways: it **carries**

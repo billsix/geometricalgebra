@@ -28,8 +28,8 @@
 # blade $B$, in every dimension:
 #
 # $$
-# \operatorname{proj}_{B}(A) = (A \cdot B) * B^{-1}, \qquad
-# \operatorname{rej}_{B}(A) = (A \wedge B) * B^{-1}
+# \operatorname{proj}(A; B) = (A \cdot B) * B^{-1}, \qquad
+# \operatorname{rej}(A; B) = (A \wedge B) * B^{-1}
 # $$
 #
 # In gacalc these are `A.projected_onto(B)` and `A.rejected_away_from(B)`.
@@ -67,10 +67,10 @@ from gacalc.nbdisplay import at_values, values_for
 # ### A vector onto a vector
 #
 # $$
-# \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
-#   = (\vec{\mathbf{b}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}, \qquad
-# \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
-#   = (\vec{\mathbf{b}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}
+# \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+#   = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}, \qquad
+# \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+#   = (\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}
 # $$
 #
 # The vector to project onto, $\vec{\mathbf{a}}$:
@@ -78,28 +78,28 @@ from gacalc.nbdisplay import at_values, values_for
 # %%
 a_1: sympy.Symbol
 a_2: sympy.Symbol
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
+x_1: sympy.Symbol
+x_2: sympy.Symbol
+a_1, a_2, x_1, x_2 = sympy.symbols("a_1 a_2 x_1 x_2", real=True)
 a: g2.Vector = g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2
-b: g2.Vector = g2.Scalar(b_1) * g2.e_1 + g2.Scalar(b_2) * g2.e_2
+x: g2.Vector = g2.Scalar(x_1) * g2.e_1 + g2.Scalar(x_2) * g2.e_2
 a
 
 # %% [markdown]
-# and the vector to project, $\vec{\mathbf{b}}$:
+# and the vector to project, $\vec{\mathbf{x}}$:
 
 # %%
-b
+x
 
 # %% [markdown]
 # The projection, in coordinates:
 
 # %%
-projection: g2.Vector = b.projected_onto(a).simplified()
+projection: g2.Vector = x.projected_onto(a).simplified()
 projection
 
 # %% [markdown]
-# Both coordinates share one number, $\frac{a_1 * b_1 + a_2 * b_2}{a_1^2 + a_2^2}$, so
+# Both coordinates share one number, $\frac{a_1 * x_1 + a_2 * x_2}{a_1^2 + a_2^2}$, so
 # the projection is that number times $\vec{\mathbf{a}}$. Proof:
 # `proj_eq_dot_mul_inverse` in `proofs/GacalcProofs/Bootstrap2D.lean`.
 
@@ -107,11 +107,11 @@ projection
 # The rejection, in coordinates:
 
 # %%
-rejection: g2.Vector = b.rejected_away_from(a).simplified()
+rejection: g2.Vector = x.rejected_away_from(a).simplified()
 rejection
 
 # %% [markdown]
-# It is the number $\frac{a_1 * b_2 - a_2 * b_1}{a_1^2 + a_2^2}$ times
+# It is the number $\frac{a_1 * x_2 - a_2 * x_1}{a_1^2 + a_2^2}$ times
 # $\vec{\mathbf{a}}$ turned a quarter turn,
 # $-a_2 * \vec{\mathbf{e}}_1 + a_1 * \vec{\mathbf{e}}_2$. (proof: to be written)
 
@@ -122,8 +122,8 @@ rejection
 values_plane: list[tuple[sympy.Symbol, Real]] = [
     (a_1, 3),
     (a_2, 1),
-    (b_1, 1),
-    (b_2, 3),
+    (x_1, 1),
+    (x_2, 3),
 ]
 
 # %% [markdown]
@@ -132,29 +132,29 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 
 # %% tags=["remove-input"]
 P_A: Point = point(coordinates=list(at_values(a, values_plane)))
-P_B: Point = point(coordinates=list(at_values(b, values_plane)))
+P_X: Point = point(coordinates=list(at_values(x, values_plane)))
 P_PROJECTION: Point = point(coordinates=list(at_values(projection, values_plane)))
 fig_plane: PendingFigure
-with scene_around(points=[P_A, P_B]) as fig_plane:
+with scene_around(points=[P_A, P_X]) as fig_plane:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
+    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
     arrow(head=P_PROJECTION, color=GREEN, width=2.4)
     note(
         at=0.8 * P_PROJECTION,
-        text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
+        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
         color=GREEN,
         offset=Point(x=12, y=-12),
         align=LabelPos.br,
     )
-    arrow(head=P_B, tail=P_PROJECTION, color=BLUE)
+    arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
     note(
-        at=0.5 * (P_PROJECTION + P_B),
-        text=r"$\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
+        at=0.5 * (P_PROJECTION + P_X),
+        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
         color=BLUE,
         offset=Point(x=6, y=0),
         align=LabelPos.r,
     )
-    right_angle(corner=P_PROJECTION, toward_a=P_A, toward_b=P_B - P_PROJECTION)
+    right_angle(corner=P_PROJECTION, toward_a=P_A, toward_b=P_X - P_PROJECTION)
 fig_plane
 
 # %% [markdown]
@@ -165,39 +165,39 @@ fig_plane
 # The formulas are the plane's, with a third coordinate:
 #
 # $$
-# \operatorname{proj}_{\vec{\mathbf{p}}}(\vec{\mathbf{w}})
-#   = (\vec{\mathbf{w}} \cdot \vec{\mathbf{p}}) * \vec{\mathbf{p}}^{-1}, \qquad
-# \operatorname{rej}_{\vec{\mathbf{p}}}(\vec{\mathbf{w}})
-#   = (\vec{\mathbf{w}} \wedge \vec{\mathbf{p}}) * \vec{\mathbf{p}}^{-1}
+# \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{p}})
+#   = (\vec{\mathbf{x}} \cdot \vec{\mathbf{p}}) * \vec{\mathbf{p}}^{-1}, \qquad
+# \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{p}})
+#   = (\vec{\mathbf{x}} \wedge \vec{\mathbf{p}}) * \vec{\mathbf{p}}^{-1}
 # $$
 #
 # The vector to project onto, $\vec{\mathbf{p}}$:
 
 # %%
 p: g3.Vector = g3.G.symbolic_vector(prefix="p")
-w: g3.Vector = g3.G.symbolic_vector(prefix="w")
+x_space: g3.Vector = g3.G.symbolic_vector(prefix="x")
 p
 
 # %% [markdown]
-# and the vector to project, $\vec{\mathbf{w}}$:
+# and the vector to project, $\vec{\mathbf{x}}$:
 
 # %%
-w
+x_space
 
 # %% [markdown]
 # The projection, in coordinates. As in the plane, it is the number
-# $\frac{\vec{\mathbf{w}} \cdot \vec{\mathbf{p}}}{|\vec{\mathbf{p}}|^2}$ times
+# $\frac{\vec{\mathbf{x}} \cdot \vec{\mathbf{p}}}{|\vec{\mathbf{p}}|^2}$ times
 # $\vec{\mathbf{p}}$:
 
 # %%
-projection_onto_vector: g3.Vector = w.projected_onto(p).simplified()
+projection_onto_vector: g3.Vector = x_space.projected_onto(p).simplified()
 projection_onto_vector
 
 # %% [markdown]
 # The rejection, in coordinates:
 
 # %%
-rejection_from_vector: g3.Vector = w.rejected_away_from(p).simplified()
+rejection_from_vector: g3.Vector = x_space.rejected_away_from(p).simplified()
 rejection_from_vector
 
 # %% [markdown]
@@ -207,7 +207,7 @@ rejection_from_vector
 # %%
 values_space: list[tuple[sympy.Symbol, Real]] = [
     *values_for(p, [1, 0.5, 0]),
-    *values_for(w, [1.25, 1, 1.5]),
+    *values_for(x_space, [1.25, 1, 1.5]),
 ]
 LOWER_LEFT: Point = Point(x=-3.0, y=-2.4)
 UPPER_RIGHT: Point = Point(x=4.6, y=3.6)
@@ -218,7 +218,7 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.6)
 
 # %% tags=["remove-input"]
 P_P: Point = point(coordinates=list(at_values(p, values_space)))
-P_W: Point = point(coordinates=list(at_values(w, values_space)))
+P_X_SPACE: Point = point(coordinates=list(at_values(x_space, values_space)))
 P_ONTO_VECTOR: Point = point(
     coordinates=list(at_values(projection_onto_vector, values_space))
 )
@@ -232,23 +232,23 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space_vecto
         offset=Point(x=0, y=8),
         align=LabelPos.t,
     )
-    arrow(head=P_W, text=r"$\vec{\mathbf{w}}$")
+    arrow(head=P_X_SPACE, text=r"$\vec{\mathbf{x}}$")
     note(
         at=P_ONTO_VECTOR,
-        text=r"$\operatorname{proj}_{\vec{\mathbf{p}}}(\vec{\mathbf{w}})$",
+        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{p}})$",
         color=GREEN,
         offset=Point(x=0, y=-10),
         align=LabelPos.br,
     )
-    arrow(head=P_W, tail=P_ONTO_VECTOR, color=BLUE)
+    arrow(head=P_X_SPACE, tail=P_ONTO_VECTOR, color=BLUE)
     note(
-        at=0.5 * (P_ONTO_VECTOR + P_W),
-        text=r"$\operatorname{rej}_{\vec{\mathbf{p}}}(\vec{\mathbf{w}})$",
+        at=0.5 * (P_ONTO_VECTOR + P_X_SPACE),
+        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{p}})$",
         color=BLUE,
         offset=Point(x=8, y=0),
         align=LabelPos.r,
     )
-    right_angle(corner=P_ONTO_VECTOR, toward_a=P_P, toward_b=P_W - P_ONTO_VECTOR)
+    right_angle(corner=P_ONTO_VECTOR, toward_a=P_P, toward_b=P_X_SPACE - P_ONTO_VECTOR)
 fig_space_vector
 
 # %% [markdown]
@@ -257,8 +257,8 @@ fig_space_vector
 # A plane through the origin is a bivector $B$:
 #
 # $$
-# \operatorname{proj}_{B}(\vec{\mathbf{w}}) = (\vec{\mathbf{w}} \cdot B) * B^{-1},
-# \qquad \operatorname{rej}_{B}(\vec{\mathbf{w}}) = (\vec{\mathbf{w}} \wedge B) * B^{-1}
+# \operatorname{proj}(\vec{\mathbf{x}}; B) = (\vec{\mathbf{x}} \cdot B) * B^{-1},
+# \qquad \operatorname{rej}(\vec{\mathbf{x}}; B) = (\vec{\mathbf{x}} \wedge B) * B^{-1}
 # $$
 #
 # When $B$ is a coordinate plane, the projection keeps two coordinates and the rejection
@@ -266,13 +266,13 @@ fig_space_vector
 # which gacalc names `e_12`:
 
 # %%
-w.projected_onto(g3.e_12)
+x_space.projected_onto(g3.e_12)
 
 # %% [markdown]
 # and the rejection from it:
 
 # %%
-w.rejected_away_from(g3.e_12)
+x_space.rejected_away_from(g3.e_12)
 
 # %% [markdown]
 # ### A vector onto any plane
@@ -288,21 +288,21 @@ B
 # %% [markdown]
 # The rejection, in coordinates. The denominator is $|B|^2$, and each coordinate carries
 # the same second factor, the number in
-# $\vec{\mathbf{w}} \wedge B = \det(\vec{\mathbf{w}}, \vec{\mathbf{p}}, \vec{\mathbf{q}}) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3$:
+# $\vec{\mathbf{x}} \wedge B = \det(\vec{\mathbf{x}}, \vec{\mathbf{p}}, \vec{\mathbf{q}}) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3$:
 
 # %%
-rejection_from_plane: g3.Vector = w.rejected_away_from(B).simplified()
+rejection_from_plane: g3.Vector = x_space.rejected_away_from(B).simplified()
 rejection_from_plane
 
 # %% [markdown]
-# The projection is what is left of $\vec{\mathbf{w}}$,
-# $\operatorname{proj}_{B}(\vec{\mathbf{w}}) = \vec{\mathbf{w}} - \operatorname{rej}_{B}(\vec{\mathbf{w}})$.
+# The projection is what is left of $\vec{\mathbf{x}}$,
+# $\operatorname{proj}(\vec{\mathbf{x}}; B) = \vec{\mathbf{x}} - \operatorname{rej}(\vec{\mathbf{x}}; B)$.
 # Its coordinates are not printed here: with every coordinate a symbol they fill
 # fourteen lines. The call is `w.projected_onto(B)`. Proof: `project_eq_sub_reject` in
 # `proofs/GacalcProofs/Projection3D.lean`.
 
 # %%
-projection_onto_plane: g3.Vector = w.projected_onto(B).simplified()
+projection_onto_plane: g3.Vector = x_space.projected_onto(B).simplified()
 
 # %% [markdown]
 # The values of $\vec{\mathbf{q}}$ used to draw the figure, added to the ones above:
@@ -344,22 +344,24 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space_plane
     arrow(
         head=P_ONTO_PLANE,
         color=GREEN,
-        text=r"$\operatorname{proj}_{B}(\vec{\mathbf{w}})$",
+        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; B)$",
         offset=Point(x=8, y=-6),
         align=LabelPos.br,
     )
-    arrow(head=P_W, tail=P_ONTO_PLANE, color=BLUE)
+    arrow(head=P_X_SPACE, tail=P_ONTO_PLANE, color=BLUE)
     note(
-        at=0.5 * (P_W + P_ONTO_PLANE),
-        text=r"$\operatorname{rej}_{B}(\vec{\mathbf{w}})$",
+        at=0.5 * (P_X_SPACE + P_ONTO_PLANE),
+        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; B)$",
         color=BLUE,
         offset=Point(x=8, y=0),
         align=LabelPos.r,
     )
     right_angle(
-        corner=P_ONTO_PLANE, toward_a=-1 * P_ONTO_PLANE, toward_b=P_W - P_ONTO_PLANE
+        corner=P_ONTO_PLANE,
+        toward_a=-1 * P_ONTO_PLANE,
+        toward_b=P_X_SPACE - P_ONTO_PLANE,
     )
-    arrow(head=P_W, text=r"$\vec{\mathbf{w}}$")
+    arrow(head=P_X_SPACE, text=r"$\vec{\mathbf{x}}$")
 fig_space_plane
 
 # %% [markdown]

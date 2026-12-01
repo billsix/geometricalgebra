@@ -62,9 +62,9 @@ from gacalc.nbplotutils import (
 # =================
 #
 # A function from points to points is a *transform*. You know two from algebra:
-# $f(x) = x + b$ slides every point by $b$, and $f(x) = m * x$ stretches it. gacalc
-# names them `translate` and `scale_non_uniform`, and adds rotations. Each one is an
-# *invertible function*: it carries its own inverse, and it prints as math. The
+# $t(x; b) = x + b$ slides every point by $b$, and $s(x; m) = m * x$ stretches it.
+# gacalc names them `translate` and `scale_non_uniform`, and adds rotations. Each one is
+# an *invertible function*: it carries its own inverse, and it prints as math. The
 # pictures after them draw a transform as a sheet of graph paper moved by it.
 #
 # The names used below: $T$ translates, $S$ scales each axis by its own factor, and $R$

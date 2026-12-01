@@ -24,8 +24,8 @@
 # # Reflection in space: across a vector, and in a plane — calculations
 #
 # Companion to *Reflection in Space*. In the plane, the reflection of
-# $\vec{\mathbf{v}}$ across the line through $\vec{\mathbf{a}}$ kept the part of
-# $\vec{\mathbf{v}}$ along $\vec{\mathbf{a}}$ and flipped the part across:
+# $\vec{\mathbf{x}}$ across the line through $\vec{\mathbf{a}}$ kept the part of
+# $\vec{\mathbf{x}}$ along $\vec{\mathbf{a}}$ and flipped the part across:
 # the projection minus the rejection. The same definition works in space, and it works
 # for a plane as well as a line. This notebook reflects
 #
@@ -66,11 +66,11 @@ from gacalc.nbdisplay import at_values, show_difference, values_for
 # %% [markdown]
 # ## The vector to reflect
 #
-# $\vec{\mathbf{v}}$, every coordinate a symbol:
+# $\vec{\mathbf{x}}$, every coordinate a symbol:
 
 # %%
-v: Vector = G.symbolic_vector(prefix="v")
-v
+x: Vector = G.symbolic_vector(prefix="x")
+x
 
 # %% [markdown]
 # ## 1. Across the line through a vector
@@ -83,18 +83,18 @@ a
 
 # %% [markdown]
 # Keep the part along $\vec{\mathbf{a}}$, flip the part across:
-# $\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{v}}) -
-# \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{v}})$. The projection:
+# $\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) -
+# \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$. The projection:
 
 # %%
-projection_a: Vector = v.projected_onto(a).simplified()
+projection_a: Vector = x.projected_onto(a).simplified()
 projection_a
 
 # %% [markdown]
 # the rejection:
 
 # %%
-rejection_a: Vector = v.rejected_away_from(a).simplified()
+rejection_a: Vector = x.rejected_away_from(a).simplified()
 rejection_a
 
 # %% [markdown]
@@ -109,18 +109,18 @@ across_a
 
 # %% [markdown]
 # As in the plane, it is also one product,
-# $\vec{\mathbf{a}} * \vec{\mathbf{v}} * \vec{\mathbf{a}}^{-1}$. Its difference from the
+# $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$. Its difference from the
 # reflection:
 
 # %%
-show_difference(a * v * a.inverse(), across_a)
+show_difference(a * x * a.inverse(), across_a)
 
 # %% [markdown]
 # The values used to draw the figures. Change them and rerun.
 
 # %%
 values: list[tuple[sympy.Symbol, Real]] = [
-    *values_for(v, [1, 0, 2]),
+    *values_for(x, [1, 0, 2]),
     *values_for(a, [2, 2, 0]),
 ]
 LOWER_LEFT: Point = Point(x=-3.0, y=-2.4)
@@ -131,7 +131,7 @@ UPPER_RIGHT: Point = Point(x=4.0, y=3.0)
 # reflection in purple, on the far side of the line.
 
 # %%
-P_V: Point = point(coordinates=list(at_values(v, values)))
+P_X: Point = point(coordinates=list(at_values(x, values)))
 P_A: Point = point(coordinates=list(at_values(a, values)))
 P_PROJECTION_A: Point = point(coordinates=list(at_values(projection_a, values)))
 P_ACROSS_A: Point = point(coordinates=list(at_values(across_a, values)))
@@ -139,12 +139,12 @@ fig_line: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_line:
     dashed_arrow(tail=-1 * P_A, head=P_A)
     arrow(head=P_PROJECTION_A, color=GREEN, width=2.4)
-    arrow(head=P_V, tail=P_PROJECTION_A, color=BLUE)
+    arrow(head=P_X, tail=P_PROJECTION_A, color=BLUE)
     arrow(head=P_ACROSS_A, tail=P_PROJECTION_A, color=BLUE)
     right_angle(
-        corner=P_PROJECTION_A, toward_a=P_PROJECTION_A, toward_b=P_V - P_PROJECTION_A
+        corner=P_PROJECTION_A, toward_a=P_PROJECTION_A, toward_b=P_X - P_PROJECTION_A
     )
-    arrow(head=P_V, text=r"$\vec{\mathbf{v}}$")
+    arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
     arrow(head=P_A, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
     arrow(head=P_ACROSS_A, color=PURPLE, text=r"reflection")
 fig_line
@@ -161,19 +161,19 @@ B: Bivector = (p ^ q).simplified()
 B
 
 # %% [markdown]
-# A mirror keeps the part of $\vec{\mathbf{v}}$ in the plane and flips the part
+# A mirror keeps the part of $\vec{\mathbf{x}}$ in the plane and flips the part
 # sticking out of it. That is the same recipe as before, projection minus rejection,
 # with the plane in place of the line. The projection onto the plane:
 
 # %%
-projection_plane: Vector = v.projected_onto(B).simplified()
+projection_plane: Vector = x.projected_onto(B).simplified()
 projection_plane
 
 # %% [markdown]
 # the rejection from the plane:
 
 # %%
-rejection_plane: Vector = v.rejected_away_from(B).simplified()
+rejection_plane: Vector = x.rejected_away_from(B).simplified()
 rejection_plane
 
 # %% [markdown]
@@ -188,7 +188,7 @@ mirror
 
 # %% [markdown]
 # Values for $\vec{\mathbf{p}}$ and $\vec{\mathbf{q}}$, so the plane can be drawn: here
-# the floor, the $\mathbf{e}_{12}$ plane, so the mirror image of $\vec{\mathbf{v}}$
+# the floor, the $\mathbf{e}_{12}$ plane, so the mirror image of $\vec{\mathbf{x}}$
 # points down.
 
 # %%
@@ -214,14 +214,14 @@ with scene_3d(
 ) as fig_plane:
     patch(corners=[-1 * P_P - P_Q, P_P - P_Q, P_P + P_Q, P_Q - P_P])
     arrow(head=P_PROJECTION_B, color=GREEN, width=2.4)
-    arrow(head=P_V, tail=P_PROJECTION_B, color=BLUE)
+    arrow(head=P_X, tail=P_PROJECTION_B, color=BLUE)
     arrow(head=P_IN_B, tail=P_PROJECTION_B, color=BLUE)
     right_angle(
         corner=P_PROJECTION_B,
         toward_a=-1 * P_PROJECTION_B,
-        toward_b=P_V - P_PROJECTION_B,
+        toward_b=P_X - P_PROJECTION_B,
     )
-    arrow(head=P_V, text=r"$\vec{\mathbf{v}}$")
+    arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
     arrow(head=P_IN_B, color=PURPLE, text=r"mirror image")
 fig_plane
 
@@ -235,27 +235,27 @@ n: Vector = B.dual(3).simplified()
 n
 
 # %% [markdown]
-# Here is the observation that connects the two. The part of $\vec{\mathbf{v}}$
+# Here is the observation that connects the two. The part of $\vec{\mathbf{x}}$
 # *sticking out of the plane* is the part *along the normal*, and the part *in the
 # plane* is the part *across the normal*:
 #
 # $$
-# \operatorname{rej}_{B}(\vec{\mathbf{v}}) =
-# \operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}}), \qquad
-# \operatorname{proj}_{B}(\vec{\mathbf{v}}) =
-# \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}}).
+# \operatorname{rej}(\vec{\mathbf{x}}; B) =
+# \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{n}}), \qquad
+# \operatorname{proj}(\vec{\mathbf{x}}; B) =
+# \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{n}}).
 # $$
 #
 # The first: the rejection from the plane minus the projection onto the normal is
 
 # %%
-(rejection_plane - v.projected_onto(n)).simplified()
+(rejection_plane - x.projected_onto(n)).simplified()
 
 # %% [markdown]
 # The second: the projection onto the plane minus the rejection from the normal is
 
 # %%
-(projection_plane - v.rejected_away_from(n)).simplified()
+(projection_plane - x.rejected_away_from(n)).simplified()
 
 # %% [markdown]
 # So the two roles swap. Reflecting across the normal keeps the part along
@@ -263,13 +263,13 @@ n
 # mirror. Before reading on, predict: how are the two reflections related?
 #
 # $$
-# \begin{aligned} \text{mirror in } B &= \operatorname{proj}_{B}(\vec{\mathbf{v}}) -
-# \operatorname{rej}_{B}(\vec{\mathbf{v}}) && \text{— keep in-plane, flip out-of-plane}
-# \\ &= \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})
-#      - \operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})
+# \begin{aligned} \text{mirror in } B &= \operatorname{proj}(\vec{\mathbf{x}}; B) -
+# \operatorname{rej}(\vec{\mathbf{x}}; B) && \text{— keep in-plane, flip out-of-plane}
+# \\ &= \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{n}})
+#      - \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{n}})
 #     && \text{— the roles swap} \\
-#   &= -\left(\operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})
-#      - \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})\right)
+#   &= -\left(\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{n}})
+#      - \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{n}})\right)
 #     && \text{— factor out } -1 \\
 #   &= -(\text{reflection across } \vec{\mathbf{n}})
 # \end{aligned}
@@ -278,7 +278,7 @@ n
 # The reflection across the normal, computed directly:
 
 # %%
-across_n: Vector = v.reflected_across(n).simplified()
+across_n: Vector = x.reflected_across(n).simplified()
 across_n
 
 # %% [markdown]
@@ -307,7 +307,7 @@ with scene_3d(
     arrow(head=P_N, color=BLUE, text=r"$\vec{\mathbf{n}}$", align=LabelPos.l)
     right_angle(corner=ORIGIN3, toward_a=P_P, toward_b=P_N)
     right_angle(corner=ORIGIN3, toward_a=P_Q, toward_b=P_N)
-    arrow(head=P_V, text=r"$\vec{\mathbf{v}}$")
+    arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
     arrow(head=P_IN_B, color=PURPLE, text=r"mirror in $B$")
     arrow(head=P_ACROSS_N, color=GREEN, text=r"across $\vec{\mathbf{n}}$")
 fig_normal
@@ -316,35 +316,35 @@ fig_normal
 # ### With the product
 #
 # The product form says the same thing. The sandwich by the plane,
-# $B * \vec{\mathbf{v}} * B^{-1}$, equals the sandwich by its normal,
-# $\vec{\mathbf{n}} * \vec{\mathbf{v}} * \vec{\mathbf{n}}^{-1}$, because
+# $B * \vec{\mathbf{x}} * B^{-1}$, equals the sandwich by its normal,
+# $\vec{\mathbf{n}} * \vec{\mathbf{x}} * \vec{\mathbf{n}}^{-1}$, because
 # $B = \vec{\mathbf{n}} * I$ and $I$ commutes with every vector, so the two $I$s
 # cancel. Their difference:
 
 # %%
-show_difference(B * v * B.inverse(), n * v * n.inverse())
+show_difference(B * x * B.inverse(), n * x * n.inverse())
 
 # %% [markdown]
 # Both are the reflection across the normal, and the mirror in the plane is minus
-# either one. The mirror image plus $B * \vec{\mathbf{v}} * B^{-1}$:
+# either one. The mirror image plus $B * \vec{\mathbf{x}} * B^{-1}$:
 
 # %%
-(mirror + B * v * B.inverse()).simplified()
+(mirror + B * x * B.inverse()).simplified()
 
 # %% [markdown]
-# ## Checks, for every $\vec{\mathbf{v}}$ and every plane
+# ## Checks, for every $\vec{\mathbf{x}}$ and every plane
 #
 # ### The mirror keeps the length
 #
-# The squared length of the mirror image minus that of $\vec{\mathbf{v}}$:
+# The squared length of the mirror image minus that of $\vec{\mathbf{x}}$:
 
 # %%
-sympy.simplify(sympy.sympify(mirror.magnitude_squared() - v.magnitude_squared()))
+sympy.simplify(sympy.sympify(mirror.magnitude_squared() - x.magnitude_squared()))
 
 # %% [markdown]
-# ### Mirroring twice gives back $\vec{\mathbf{v}}$
+# ### Mirroring twice gives back $\vec{\mathbf{x}}$
 #
-# The mirror image of the mirror image, minus $\vec{\mathbf{v}}$:
+# The mirror image of the mirror image, minus $\vec{\mathbf{x}}$:
 
 # %%
-(mirror.reflected_across(B) - v).simplified()
+(mirror.reflected_across(B) - x).simplified()

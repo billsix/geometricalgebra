@@ -12,10 +12,10 @@
 # ---
 
 # %% [markdown]
-# # sp2 — the angle that carries $\vec{\mathbf{b}}$ to the x-axis
+# # sp2 — the angle that carries $\vec{\mathbf{a}}$ to the e_1 axis
 #
-# The rotation we are about to apply: $\vec{\mathbf{b}}$ makes an angle $\theta$ with
-# the x-axis, so rotating the whole picture by $-\theta$ lays $\vec{\mathbf{b}}$ flat
+# The rotation we are about to apply: $\vec{\mathbf{a}}$ makes an angle $\theta$ with
+# the e_1 axis, so rotating the whole picture by $-\theta$ lays $\vec{\mathbf{a}}$ flat
 # along it. Built with the `epix` package; `tools/render_epix_figures.py` writes
 # `_static/epix/sp2.{pdf,png}`. CC0.
 
@@ -39,13 +39,13 @@ with unit_circle_scene(lower_left=SP_LOWER_LEFT, upper_right=SP_UPPER_RIGHT) as 
     wedge(start=0.0, finish=B_ANGLE, text=r"$\theta$", radius=0.45)
     vector(
         head=A,
-        text=r"$\vec{\mathbf{a}}$",
+        text=r"$\vec{\mathbf{x}}$",
         offset=Point(x=-6, y=7),
         align=epix.LabelPos.l,
     )
     vector(
         head=B,
-        text=r"$\vec{\mathbf{b}}$",
+        text=r"$\vec{\mathbf{a}}$",
         offset=Point(x=6, y=-6),
         align=epix.LabelPos.r,
     )

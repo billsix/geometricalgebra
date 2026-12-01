@@ -20,7 +20,7 @@ later iteration, whose changes the maintainer has not yet named.
   `bootstrap-projection-from-product.rst`, `bootstrap-rotation-from-product.rst`. They form the
   captioned, numbered toctree "Part III — The 2D Bootstrap" at the end of `book/docs/index.rst`.
 - Notebooks: `notebooks/bootstrap-*.py`, same names, jupytext percent format.
-- Figures: `book/figures/epix/_bootstrap_scene.py`, `boot_*.py`. Step 2 uses `boot_sp2`–`boot_sp5`.
+- Figures: `book/figures/epix/_bootstrap_scene.py`, `boot_*.py`. Step 2 uses `sp2`–`sp5`.
 - Lean: `proofs/GacalcProofs/Bootstrap2D.lean`, plus the existing theorems each page cites.
 - The current design rules, and the page → Lean table, are in
   `tasks/reference/reduction-to-standard-position.md` ("The 2D bootstrap in the book"). This doc
@@ -39,31 +39,31 @@ Updated 2026-11-16 after `tasks/archive/2026/11/16/bootstrap-dot-wedge-from-proj
 `quarter-turn-as-named-base-case.md` and `bootstrap-notebooks-show-derivations.md`.
 
 1. **Rotation, from precalculus:** the base case first, the quarter turn
-   `r(v; π/2) = (−v₂, v₁)` (`eq-bootstrap-quarter-turn`). Then `r(v; θ) = cos(θ) * v + sin(θ) * r(v; π/2)`
+   `r(x; π/2) = (−x₂, x₁)` (`eq-bootstrap-quarter-turn`). Then `r(x; θ) = cos(θ) * x + sin(θ) * r(x; π/2)`
    from the angle-addition identities. It keeps length, angles add, and it is linear.
-2. **Projection of `b` onto `a`, from rotation:** the base cases `proj_{e₁}(b) = b₁ * e₁` and
-   `rej_{e₁}(b) = b₂ * e₂`, then `proj_a = (R_a^{e₁})⁻¹ ∘ proj_{e₁} ∘ R_a^{e₁}` (and `rej_a` the
-   same way). These give `x = (a₁*b₁ + a₂*b₂)/|a|`, `y = (a₁*b₂ − a₂*b₁)/|a|`,
-   `proj_a(b) = (a₁*b₁ + a₂*b₂)/(a₁² + a₂²) * a` and
-   `rej_a(b) = (a₁*b₂ − a₂*b₁)/(a₁² + a₂²) * r(a; π/2)`.
-3. **Rotation from `a` to `b`, from projection, for every `v`:** one right triangle drawn twice.
-   - First, `b` measured against `a`: `cos(θ) = x/|b|`, `sin(θ) = y/|b|`.
-   - Then the same triangle on `v`: `v' = cos(θ) * v + sin(θ) * r(v; π/2)`.
+2. **Projection of `x` onto `a`, from rotation:** the base cases `proj(x; e₁) = x₁ * e₁` and
+   `rej(x; e₁) = x₂ * e₂`, then `proj(□; a) = r⁻¹(□; a, e₁) ∘ proj(□; e₁) ∘ r(□; a, e₁)` (and `rej(□; a)` the
+   same way). These give `x'₁ = (a₁*x₁ + a₂*x₂)/|a|`, `x'₂ = (a₁*x₂ − a₂*x₁)/|a|`,
+   `proj(x; a) = (a₁*x₁ + a₂*x₂)/(a₁² + a₂²) * a` and
+   `rej(x; a) = (a₁*x₂ − a₂*x₁)/(a₁² + a₂²) * r(a; π/2)`.
+3. **Rotation from `a` to `b`, from projection, for every `x`:** one right triangle drawn twice.
+   - First, `b` measured against `a`: `cos(θ) = b'₁/|b|`, `sin(θ) = b'₂/|b|`.
+   - Then the same triangle on `x`: `y = cos(θ) * x + sin(θ) * r(x; π/2)`.
    - The page also shows:
-     - the composition `(R_b^{e₁})⁻¹ ∘ R_a^{e₁}`;
+     - the composition `r⁻¹(□; b, e₁) ∘ r(□; a, e₁)`;
      - that it is a rotation and linear;
      - that only directions matter;
      - `â ↦ b̂`.
-4. **The geometric product, from projection:** `a * b = |a| * (x + y * e₁₂)`. It equals the
+4. **The geometric product, from projection:** `a * b = |a| * (b'₁ + b'₂ * e₁₂)`. It equals the
    product of the multiplication rules and splits as `a · b + a ∧ b`. The page also shows:
-   - the quarter turn as a product, `r(v; π/2) = v * e₁₂`;
-   - `a · b = a * proj_a(b)` and `a ∧ b = a * rej_a(b)`, stated as results, with the mirrors
-     `b * proj_b(a) = a · b` and `b * rej_b(a) = −(a ∧ b)`;
+   - the quarter turn as a product, `r(x; π/2) = x * e₁₂`;
+   - `a · b = a * proj(b; a)` and `a ∧ b = a * rej(b; a)`, stated as results, with the mirrors
+     `b * proj(a; b) = a · b` and `b * rej(a; b) = −(a ∧ b)`;
    - `â * b̂ = cos(θ) + sin(θ) * e₁₂`.
-5. **Projection through the product:** second versions `proj_a(b) = (b · a) * a⁻¹` and
-   `rej_a(b) = (b ∧ a) * a⁻¹`, each shown equal to Step 2's.
-6. **Rotation through the product:** the one-sided `v * (â * b̂)` (2D only), then the sandwich
-   `R * v * R⁻¹` with `R = b * a + |a| * |b|`, and a proof that the two agree.
+5. **Projection through the product:** second versions `proj(x; a) = (x · a) * a⁻¹` and
+   `rej(x; a) = (x ∧ a) * a⁻¹`, each shown equal to Step 2's.
+6. **Rotation through the product:** the one-sided `x * (â * b̂)` (2D only), then the sandwich
+   `R * x * R⁻¹` with `R = b * a + |a| * |b|`, and a proof that the two agree.
 
 Each page's notebook is a worked example: set vectors, every step drawn with live ePiX, and one
 check per cell, first on those values and then symbolically (`tasks/reference/book-outline.md`,
@@ -152,9 +152,10 @@ its theorems still apply. The composition (b) stayed on the page as the same map
 ### 2026-12-01: the function notation
 
 The maintainer settled one notation for functions in the whole book
-(`tasks/function-notation-general-input-x.md`). It concerns these pages because their constants were written four ways
+(`tasks/archive/2026/12/01/function-notation-general-input-x.md`). It concerns these pages because their constants were written four ways
 (`r(v; θ)`, `proj_a`, `R_a^b`, `R_a^{e_1}`), and because the `a`-onto-`b` and `b`-onto-`a` exchanges recorded above, with
-the "names exchanged" notes on the pages, came from the input having no fixed name. No page was changed.
+the "names exchanged" notes on the pages, came from the input having no fixed name. The six pages, their notebooks and figures were rewritten
+(`r(x; θ)`, `proj(x; a)`, `r(x; a, b)`), and `boot_sp2` to `boot_sp5` were deleted as copies of `sp2` to `sp5`.
 
 ### What was kept and what was dropped
 
@@ -189,10 +190,6 @@ the "names exchanged" notes on the pages, came from the input having no fixed na
 - No `CHANGELOG.md` entry: no consumer-facing library change.
 
 ## Next iteration
-
-**Notation change coming (2026-12-01):** `tasks/function-notation-general-input-x.md` rewrites these six pages'
-functions as `r(x; θ)`, `proj(x; a)` and `r(x; a, b)`, and their bare `x`, `y` lengths. Do this task's next iteration
-after it, or together.
 
 The maintainer will say what to change. When work resumes, read this doc and the reference
 section above, rebuild (`make docs`), look at the six pages in the PDF, and ask what to change

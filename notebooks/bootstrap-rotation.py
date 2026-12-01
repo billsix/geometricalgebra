@@ -53,30 +53,30 @@ from gacalc.nbdisplay import at_values, show_difference
 # %% [markdown]
 # ## The vector and the angle
 #
-# $\vec{\mathbf{v}}$, every coordinate a symbol, and the angle $\theta$:
+# $\vec{\mathbf{x}}$, every coordinate a symbol, and the angle $\theta$:
 
 # %%
-v_1: sympy.Symbol
-v_2: sympy.Symbol
+x_1: sympy.Symbol
+x_2: sympy.Symbol
 theta: sympy.Symbol
-v_1, v_2, theta = sympy.symbols("v_1 v_2 theta", real=True)
-v: Vector = Scalar(v_1) * e_1 + Scalar(v_2) * e_2
-v
+x_1, x_2, theta = sympy.symbols("x_1 x_2 theta", real=True)
+x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+x
 
 # %% [markdown]
 # The values used to draw the figures. Change them and rerun.
 
 # %%
-values: list[tuple[sympy.Symbol, Real]] = [(v_1, 2), (v_2, 1), (theta, sympy.pi / 3)]
+values: list[tuple[sympy.Symbol, Real]] = [(x_1, 2), (x_2, 1), (theta, sympy.pi / 3)]
 
 # %% [markdown]
 # ## The base case: the quarter turn
 #
-# $r(\vec{\mathbf{v}}; \pi/2) = (-v_2, v_1)$: swap the coordinates and change the sign
-# of the new first one.
+# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = (-x_2, x_1)$: swap the coordinates and
+# change the sign of the new first one.
 
 # %%
-quarter_turn: Vector = v.rotate_90_degrees()
+quarter_turn: Vector = x.rotate_90_degrees()
 quarter_turn
 
 # %% [markdown]
@@ -89,29 +89,29 @@ at_values(quarter_turn, values)
 # Drawn at the plot values:
 
 # %%
-P_V: Point = point(coordinates=list(at_values(v, values)))
+P_X: Point = point(coordinates=list(at_values(x, values)))
 P_QUARTER: Point = point(coordinates=list(at_values(quarter_turn, values)))
 fig_quarter: PendingFigure
-with scene_around(points=[P_V, P_QUARTER], unit_circle=True) as fig_quarter:
-    arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
+with scene_around(points=[P_X, P_QUARTER], unit_circle=True) as fig_quarter:
+    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
     arrow(
         head=P_QUARTER,
         color=BLACK,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)$",
+        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
         align=LabelPos.l,
         offset=Point(x=-6, y=4),
     )
-    right_angle(corner=Point(x=0, y=0), toward_a=P_V, toward_b=P_QUARTER)
+    right_angle(corner=Point(x=0, y=0), toward_a=P_X, toward_b=P_QUARTER)
 fig_quarter
 
 # %% [markdown]
 # ## The rotation by the angle
 #
-# $r(\vec{\mathbf{v}}; \theta) = \cos(\theta) * \vec{\mathbf{v}} + \sin(\theta) * r(\vec{\mathbf{v}}; \pi/2)$:
-# the cosine part along $\vec{\mathbf{v}}$:
+# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$:
+# the cosine part along $\vec{\mathbf{x}}$:
 
 # %%
-cos_part: Vector = Scalar(sympy.cos(theta)) * v
+cos_part: Vector = Scalar(sympy.cos(theta)) * x
 cos_part
 
 # %% [markdown]
@@ -147,25 +147,25 @@ at_values(rotated, values)
 P_COS: Point = point(coordinates=list(at_values(cos_part, values)))
 P_ROTATED: Point = point(coordinates=list(at_values(rotated, values)))
 fig_rotated: PendingFigure
-with scene_around(points=[P_V, P_QUARTER, P_ROTATED], unit_circle=True) as fig_rotated:
-    arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
+with scene_around(points=[P_X, P_QUARTER, P_ROTATED], unit_circle=True) as fig_rotated:
+    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
     arrow(
         head=P_QUARTER,
         color=BLACK,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)$",
+        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
         align=LabelPos.l,
         offset=Point(x=-6, y=4),
     )
     arrow(
         head=P_ROTATED,
         color=PURPLE,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{v}}; \theta)$",
+        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
     )
     arrow(head=P_COS, color=GREEN, width=2.4)
     # at the tip of the green arrow, clear of the e_1 label under its middle
     note(
         at=P_COS,
-        text=r"$\cos(\theta) * \vec{\mathbf{v}}$",
+        text=r"$\cos(\theta) * \vec{\mathbf{x}}$",
         color=GREEN,
         offset=Point(x=6, y=-10),
         align=LabelPos.br,
@@ -173,7 +173,7 @@ with scene_around(points=[P_V, P_QUARTER, P_ROTATED], unit_circle=True) as fig_r
     arrow(head=P_ROTATED, tail=P_COS, color=BLUE)
     note(
         at=0.5 * (P_COS + P_ROTATED),
-        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)$",
+        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
         color=BLUE,
         offset=Point(x=6, y=0),
         align=LabelPos.r,
@@ -186,7 +186,7 @@ fig_rotated
 # `Vector.rotate(θ)` gives:
 
 # %%
-v.rotate(theta).simplified()
+x.rotate(theta).simplified()
 
 # %% [markdown]
 # The blend gave:
@@ -198,7 +198,7 @@ rotated
 # Their difference:
 
 # %%
-show_difference(v.rotate(theta), rotated)
+show_difference(x.rotate(theta), rotated)
 
 # %% [markdown]
 # So from here on the checks use `Vector.rotate`.
@@ -207,7 +207,7 @@ show_difference(v.rotate(theta), rotated)
 #
 # ### The base case lands a quarter turn further round
 #
-# A vector of length $r$ at angle $\beta$:
+# A vector of length $|\vec{\mathbf{x}}|$ at angle $\beta$:
 
 # %%
 r: sympy.Symbol
@@ -223,7 +223,7 @@ polar
 polar.rotate_90_degrees()
 
 # %% [markdown]
-# The vector of length $r$ at angle $\beta + \pi/2$:
+# The vector of length $|\vec{\mathbf{x}}|$ at angle $\beta + \pi/2$:
 
 # %%
 at_quarter_further: Vector = (
@@ -247,7 +247,7 @@ show_difference(polar.rotate_90_degrees(), at_quarter_further)
 polar.rotate(theta).simplified()
 
 # %% [markdown]
-# The vector of length $r$ at angle $\beta + \theta$:
+# The vector of length $|\vec{\mathbf{x}}|$ at angle $\beta + \theta$:
 
 # %%
 at_theta_further: Vector = (
@@ -269,21 +269,21 @@ show_difference(polar.rotate(theta), at_theta_further)
 
 # %%
 rotated_length_squared: Real = sympy.simplify(
-    sympy.sympify(v.rotate(theta).magnitude_squared())
+    sympy.sympify(x.rotate(theta).magnitude_squared())
 )
 rotated_length_squared
 
 # %% [markdown]
-# $\vec{\mathbf{v}}$'s length squared:
+# $\vec{\mathbf{x}}$'s length squared:
 
 # %%
-v.magnitude_squared()
+x.magnitude_squared()
 
 # %% [markdown]
 # Their difference:
 
 # %%
-show_difference(rotated_length_squared, v.magnitude_squared())
+show_difference(rotated_length_squared, x.magnitude_squared())
 
 # %% [markdown]
 # ### Rotations add their angles
@@ -293,20 +293,20 @@ show_difference(rotated_length_squared, v.magnitude_squared())
 # %%
 phi: sympy.Symbol
 phi = sympy.Symbol("phi", real=True)
-theta_then_phi: Vector = v.rotate(theta).rotate(phi).simplified()
+theta_then_phi: Vector = x.rotate(theta).rotate(phi).simplified()
 theta_then_phi
 
 # %% [markdown]
 # Rotating by $\theta + \phi$:
 
 # %%
-v.rotate(theta + phi).simplified()
+x.rotate(theta + phi).simplified()
 
 # %% [markdown]
 # Their difference:
 
 # %%
-show_difference(theta_then_phi, v.rotate(theta + phi))
+show_difference(theta_then_phi, x.rotate(theta + phi))
 
 # %% [markdown]
 # ### Rotating by $-\theta$ undoes a rotation
@@ -314,10 +314,10 @@ show_difference(theta_then_phi, v.rotate(theta + phi))
 # The rotated vector, rotated back by $-\theta$ (the sine negated):
 
 # %%
-v.rotate(theta).rotate(-theta).simplified()
+x.rotate(theta).rotate(-theta).simplified()
 
 # %% [markdown]
-# Turning by $\theta$ and then by $-\theta$ gives $\vec{\mathbf{v}}$ back.
+# Turning by $\theta$ and then by $-\theta$ gives $\vec{\mathbf{x}}$ back.
 
 # %% [markdown]
 # ### A rotation carries sums to sums
@@ -335,38 +335,38 @@ w
 # The sum, rotated:
 
 # %%
-(v + w).rotate(theta).simplified()
+(x + w).rotate(theta).simplified()
 
 # %% [markdown]
 # The sum of the rotated vectors:
 
 # %%
-(v.rotate(theta) + w.rotate(theta)).simplified()
+(x.rotate(theta) + w.rotate(theta)).simplified()
 
 # %% [markdown]
 # Their difference:
 
 # %%
-show_difference((v + w).rotate(theta), v.rotate(theta) + w.rotate(theta))
+show_difference((x + w).rotate(theta), x.rotate(theta) + w.rotate(theta))
 
 # %% [markdown]
 # ### and scalar multiples to scalar multiples
 #
-# $k * \vec{\mathbf{v}}$, rotated:
+# $k * \vec{\mathbf{x}}$, rotated:
 
 # %%
 k: sympy.Symbol
 k = sympy.Symbol("k", real=True)
-(Scalar(k) * v).rotate(theta).simplified()
+(Scalar(k) * x).rotate(theta).simplified()
 
 # %% [markdown]
-# $k$ times the rotated $\vec{\mathbf{v}}$:
+# $k$ times the rotated $\vec{\mathbf{x}}$:
 
 # %%
-(Scalar(k) * v.rotate(theta)).simplified()
+(Scalar(k) * x.rotate(theta)).simplified()
 
 # %% [markdown]
 # Their difference:
 
 # %%
-show_difference((Scalar(k) * v).rotate(theta), Scalar(k) * v.rotate(theta))
+show_difference((Scalar(k) * x).rotate(theta), Scalar(k) * x.rotate(theta))

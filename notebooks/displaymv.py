@@ -64,8 +64,9 @@ warnings.filterwarnings("error", category=RuntimeWarning)
 #
 # Our letters are the **basis vectors**
 # $\vec{\mathbf{e}}_1, \vec{\mathbf{e}}_2, \vec{\mathbf{e}}_3, \ldots$ Think of them as
-# the arrows pointing along the x-axis, the y-axis, the z-axis, and so on. A general
-# object (a *multivector*) is any sum of these, with numbers out front, for example
+# the arrows pointing along the $\vec{\mathbf{e}}_1$ axis, the $\vec{\mathbf{e}}_2$
+# axis, the $\vec{\mathbf{e}}_3$ axis, and so on. A general object (a *multivector*) is
+# any sum of these, with numbers out front, for example
 # $3 * \vec{\mathbf{e}}_1 + 4 * \vec{\mathbf{e}}_2$. To multiply two multivectors you
 # multiply every term by every term and then clean up using **three rules**.
 #

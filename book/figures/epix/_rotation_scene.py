@@ -3,8 +3,8 @@
 One picture, built up step by step across the eight proof figures: the unit disc
 with axes, the direction of :math:`\\vec{a}` at angle β, its perpendicular at β + π/2,
 the rotation angle θ, the right triangle with legs cos(θ) and sin(θ), and the result
-scaled back to length r. The constants here are the single source of the geometry, so
-every figure in the sequence agrees with the goal figure (same β, same θ, same r).
+scaled back to the length of x. The constants here are the single source of the geometry, so
+every figure in the sequence agrees with the goal figure (same β, same θ, same length).
 
 The generic 2D stage and primitives live in :mod:`gacalc.epixscene.scene2d`; this module adds the
 rotation-sequence constants and re-exports the shared helpers so the ``rotate*`` figures

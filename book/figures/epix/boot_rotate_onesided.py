@@ -12,11 +12,11 @@
 # ---
 
 # %% [markdown]
-# # boot_rotate_onesided — $\vec{\mathbf{v}} * (\hat{\mathbf{a}} * \hat{\mathbf{b}})$ turns $\vec{\mathbf{v}}$ by $\theta$
+# # boot_rotate_onesided — $\vec{\mathbf{x}} * (\hat{\mathbf{a}} * \hat{\mathbf{b}})$ turns $\vec{\mathbf{x}}$ by $\theta$
 #
 # The product of the two unit vectors carries the angle $\theta$ from $\vec{\mathbf{a}}$
-# to $\vec{\mathbf{b}}$; multiplying any $\vec{\mathbf{v}}$ by it on the right turns
-# $\vec{\mathbf{v}}$ by the same $\theta$ (purple). Built with `epix`; written to
+# to $\vec{\mathbf{b}}$; multiplying any $\vec{\mathbf{x}}$ by it on the right turns
+# $\vec{\mathbf{x}}$ by the same $\theta$ (purple). Built with `epix`; written to
 # `_static/epix/boot-rotate-onesided.{pdf,png}`. CC0.
 
 # %%
@@ -74,14 +74,14 @@ with unit_circle_scene(
     )
     vector(
         head=ONESIDED_V,
-        text=r"$\vec{\mathbf{v}}$",
+        text=r"$\vec{\mathbf{x}}$",
         offset=Point(x=4, y=6),
         align=epix.LabelPos.tr,
     )
     colored_vector(
         head=ONESIDED_V_ROT,
         color=PURPLE,
-        text=r"$\vec{\mathbf{v}} * (\hat{\mathbf{a}} * \hat{\mathbf{b}})$",
+        text=r"$\vec{\mathbf{x}} * (\hat{\mathbf{a}} * \hat{\mathbf{b}})$",
         offset=Point(x=0, y=8),
         align=epix.LabelPos.t,
     )

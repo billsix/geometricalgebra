@@ -48,7 +48,7 @@ captioned, numbered parts, the API reference, then the appendix):
 - **In the PDF** every page of a toctree is a chapter, and the reference notebooks are lettered
   appendices: the two headings on the root page are rubrics, not sections (under a section, every
   page became a section of that one chapter), and a raw `\appendix` precedes the last toctree.
-- **Part I — The plane:** hook, canonical-form, one-dimension, multiplication, trigonometry, sets,
+- **Part I — The plane:** hook, canonical-form, notation, one-dimension, multiplication, trigonometry, sets,
   vectors-as-number-lines, vector-addition, geometry-from-vectors, rotate (proof pages
   `proof-rotate`, `proof-rotate-from-a-to-b`), geometric-product, plotting-a-table,
   rotation-graph-paper,
@@ -67,7 +67,7 @@ captioned, numbered parts, the API reference, then the appendix):
 1. **The geometric product is met twice, and the two routes agree.** `geometric-product` finds it
    from rotation (the 90° turn is multiplication by `e₁₂`). `product-from-projection`, right after
    `projection`, builds it from the projection and rejection of `proof-projection`:
-   `b * a = |b| * (x + y * e₁₂)`, with `(x, y)` where `a` lands once `b` is rotated onto the x-axis.
+   `a * b = |a| * (b'_1 + b'_2 * e₁₂)`, with `b'` where `b` lands once `a` is rotated onto the `e_1` axis.
    Lean: `G2.mul_eq_magnitude_smul_alignSP` (`StandardPosition2D.lean`). This fulfils
    `proof-projection`'s promise to build the product from projection, and `rotation-from-vectors`,
    which relies on `a * b = a·b + a∧b`, hangs off it.
@@ -120,8 +120,8 @@ captioned, numbered parts, the API reference, then the appendix):
 - **An operation keeps one name; the book gives simple versions first and replaces them with
   general ones later** (William Emerison Six <billsix@gmail.com>, 2026-11-16).
   - **One name per operation.** Every formula that gives a projection is written
-    `\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})` (projection of `b` onto `a`), and
-    every one that gives a rejection `\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})`,
+    `\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})` (projection of `x` onto `a`), and
+    every one that gives a rejection `\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})`,
     whatever method produced it. Don't
     introduce a new letter for a new method of computing the same thing.
   - **Several versions, each a labelled equation.** The book will have several versions of one
@@ -137,16 +137,16 @@ captioned, numbered parts, the API reference, then the appendix):
     equation it replaces and cites it.
   - **A base case keeps the operation's name.** A general operation is often built from a special
     case of itself, as recursion builds on a base case. Rotation by `π/2` comes before rotation by
-    `θ`: `r(v; θ) = cos(θ) * v + sin(θ) * r(v; π/2)`. Projection onto `e₁` ("keep the
-    x-coordinate") comes before projection onto `a`:
-    `proj_a = (R_a^{e₁})⁻¹ ∘ proj_{e₁} ∘ R_a^{e₁}`. The base case is the same operation with a
-    particular argument, so it takes the same name (`r(v; π/2)`, `proj_{e₁}(b)`, `rej_{e₁}(b)`),
-    never a new letter. Its formula is stated directly (`proj_{e₁}(b) = b₁ * e₁`), as a labelled
+    `θ`: `r(x; θ) = cos(θ) * x + sin(θ) * r(x; π/2)`. Projection onto `e₁` ("keep the
+    first coordinate") comes before projection onto `a`:
+    `proj(□; a) = r⁻¹(□; a, e₁) ∘ proj(□; e₁) ∘ r(□; a, e₁)`. The base case is the same operation with a
+    particular argument, so it takes the same name (`r(x; π/2)`, `proj(x; e₁)`, `rej(x; e₁)`),
+    never a new letter. Its formula is stated directly (`proj(x; e₁) = x₁ * e₁`), as a labelled
     equation the general case cites. The pattern and its instances across the book are in
     `tasks/reference/reduction-to-standard-position.md` ("Base case, then general case").
   - **Results built on a named operation are named as results, not definitions.** For example,
-    `a · b = a * proj_a(b)`, `a ∧ b = a * rej_a(b)`, and the mirror forms `b * proj_b(a) = a · b`
-    and `b * rej_b(a) = −(a ∧ b)` are identities stated about the product. They are not new
+    `a · b = a * proj(b; a)`, `a ∧ b = a * rej(b; a)`, and the mirror forms `b * proj(a; b) = a · b`
+    and `b * rej(a; b) = −(a ∧ b)` are identities stated about the product. They are not new
     definitions of dot and wedge.
 - **Canonical form over decimals.** `1 + √2` is the answer. Decimal approximation is
   outside scope — a waste of attention that focuses on the wrong thing; if one is ever
@@ -216,21 +216,17 @@ These came out of reworking `proof-projection.rst`; apply them to every proof pa
   that function and substitute into it* so the reader sees where the formula comes from. Do
   **not** introduce a bare matrix / closed form "out of nowhere" and assert it is the
   rotation. Worked instance: `proof-projection.rst` writes the standard-position rotation as
-  `r(v; −θ)` using the chapter-ending formula of `proof-rotate.rst`, then plugs in
+  `r(x; −θ)` using the chapter-ending formula of `proof-rotate.rst`, then plugs in
   `cos(−θ)=b_1/|b|`, `sin(−θ)=−b_2/|b|` — reusing even the "we never need the angle itself,
   only its cosine and sine" trick that chapter established.
-- **Name a transform by what it does, from → to**, with the `R_{from}^{to}` sub/superscript
-  convention (subscript = where it starts, superscript = where it points) — the from/to
-  labelling of *Model View Projection* (`ch02.rst`'s `f_{source}^{dest}`). The inverse swaps
-  the labels. Example: `R_{\vec b}^{\vec e_1}` rotates `b`'s direction onto the `e₁` axis;
-  `R_{\vec e_1}^{\vec b}` rotates back. A reader sees the geometry in the name.
-- **Chain transforms with function composition (`∘`, read right-to-left), not nested
-  parentheses — "compose, don't nest."** Write `P_b = (R_{b}^{e_1})⁻¹ ∘ P_{e_1} ∘ R_{b}^{e_1}`,
-  not `R⁻¹(P(R(a)))`. **Write the undo-step as the explicit inverse of the step it undoes**
-  (`(R_{b}^{e_1})⁻¹`, not the label-swapped `R_{e_1}^{b}` — even though they are equal): the
-  reader must see at a glance that the last map applied is the first map inverted. This mirrors
-  the library's own `compose([...])` / `@` (`compose([f, g])` is `f ∘ g`, last applied first
-  — `src/gacalc/functions.py`).
+- **Name a transform by what it does, from → to, as constants after the semicolon:** `r(x; a, b)` is the rotation from
+  `a`'s direction to `b`'s, the from/to labelling of *Model View Projection* (`ch02.rst`). All function notation is in
+  `tasks/reference/function-notation.md`.
+- **Chain transforms with function composition (`∘`, read right-to-left), not nested parentheses — "compose, don't
+  nest."** Write `proj(□; a) = r⁻¹(□; a, e_1) ∘ proj(□; e_1) ∘ r(□; a, e_1)`. **Write the undo-step as the explicit
+  inverse of the step it undoes** (`r⁻¹(□; a, e_1)`, not `r(□; e_1, a)`, even though they are equal): the reader must see
+  at a glance that the last map applied is the first map inverted. This mirrors the library's own `compose([...])` /
+  `@` (`compose([f, g])` is `f ∘ g`, last applied first — `src/gacalc/functions.py`).
 - **Match the algebra's symbols to the diagram beside it.** When prose or algebra sits next to a
   figure and explains it, use **the figure's own variable names** — not names carried in from a
   source proof (e.g. *Model View Projection*) or an earlier section's proof. The reader is looking
@@ -255,7 +251,7 @@ These came out of reworking `proof-projection.rst`; apply them to every proof pa
   `(x, y)` ordered pairs (OpenStax *Algebra 1*, Unit 1 "Find Coordinates") and `⟨a, b⟩` /
   `a i + b j` (OpenStax *Precalculus 2e* §8.8 "Vectors"). Code cells still read `.x`/`.y`
   (the public API, kept on purpose); the page says so once. The axis *names* stay ("the
-  x-axis", "keep the x-coordinate") — the rule is about subscripts. The sweep's discovery grep
+  `e_1` axis", "keep the first coordinate") — `tasks/reference/function-notation.md`. The sweep's discovery grep
   and codemod are recorded in `tasks/archive/2026/10/09/coordinate-subscripts-indices-not-xyz.md` (the scripts
   themselves were one-shot and removed at archive; `git log` recovers them).
 - **Displayed equations are numbered, TeX-style, and cited by number** (the maintainer, 2026-10-08;

@@ -22,9 +22,9 @@ same:
 
 .. math::
 
-   \operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{v}})
-     = \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{v}}) - \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{v}})
-     = \vec{\mathbf{a}} * \vec{\mathbf{v}} * \vec{\mathbf{a}}^{-1}.
+   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+     = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) - \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+     = \vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}.
 
 In space that is a half turn about the line, not a mirror. A mirror is a plane.
 
@@ -32,35 +32,35 @@ A mirror is a plane
 -------------------
 
 For a plane :math:`B = \vec{\mathbf{p}} \wedge \vec{\mathbf{q}}` the recipe is the same, with the plane in
-place of the line: keep the part of :math:`\vec{\mathbf{v}}` in the plane, flip the part sticking out
+place of the line: keep the part of :math:`\vec{\mathbf{x}}` in the plane, flip the part sticking out
 of it.
 
 .. math::
    :label: eq-reflect-plane
 
-   \operatorname{ref}_{B}(\vec{\mathbf{v}})
-     = \operatorname{proj}_{B}(\vec{\mathbf{v}}) - \operatorname{rej}_{B}(\vec{\mathbf{v}}).
+   \operatorname{ref}(\vec{\mathbf{x}}; B)
+     = \operatorname{proj}(\vec{\mathbf{x}}; B) - \operatorname{rej}(\vec{\mathbf{x}}; B).
 
 The same mirror, from the normal
 --------------------------------
 
 The plane's dual :math:`\vec{\mathbf{n}} = B * I^{-1}` is its normal (:doc:`dual-3d`). The part of
-:math:`\vec{\mathbf{v}}` sticking out of the plane is the part along the normal, and the part in the
+:math:`\vec{\mathbf{x}}` sticking out of the plane is the part along the normal, and the part in the
 plane is the part across the normal:
-:math:`\operatorname{rej}_{B}(\vec{\mathbf{v}}) = \operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})` and
-:math:`\operatorname{proj}_{B}(\vec{\mathbf{v}}) = \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})`. So
+:math:`\operatorname{rej}(\vec{\mathbf{x}}; B) = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{n}})` and
+:math:`\operatorname{proj}(\vec{\mathbf{x}}; B) = \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{n}})`. So
 working from the normal swaps the two roles, and
 
 .. math::
 
-   \operatorname{ref}_{B}(\vec{\mathbf{v}})
-     = \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}}) - \operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}})
-     = -\operatorname{ref}_{\vec{\mathbf{n}}}(\vec{\mathbf{v}}).
+   \operatorname{ref}(\vec{\mathbf{x}}; B)
+     = \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{n}}) - \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{n}})
+     = -\operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{n}}).
 
 The two routes give the same mirror once the sign is put in: the mirror in the plane is minus the
 reflection across its normal. The product says it too. Since :math:`B = \vec{\mathbf{n}} * I` and
 :math:`I` commutes with every vector,
-:math:`B * \vec{\mathbf{v}} * B^{-1} = \vec{\mathbf{n}} * \vec{\mathbf{v}} * \vec{\mathbf{n}}^{-1}`, and the mirror
+:math:`B * \vec{\mathbf{x}} * B^{-1} = \vec{\mathbf{n}} * \vec{\mathbf{x}} * \vec{\mathbf{n}}^{-1}`, and the mirror
 is minus either.
 
 The Lean proofs state the reflection across a vector as ``reflectVec_eq``, the plane-versus-normal

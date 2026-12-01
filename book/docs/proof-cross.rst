@@ -31,28 +31,28 @@ Given two vectors :math:`\vec{\mathbf{a}}` and :math:`\vec{\mathbf{b}}` in space
 :math:`\vec{\mathbf{a}} \times \vec{\mathbf{b}}` — the vector perpendicular to both, with length
 :math:`|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta)`. As with projection, a general cross
 product is annoying, but a cross product **in standard position** is trivial: if
-:math:`\vec{\mathbf{a}} = (m, 0, 0)` lies on the x-axis and :math:`\vec{\mathbf{b}} = (b'_1, b'_2, 0)` lies in the
+:math:`\vec{\mathbf{a}} = (|\vec{\mathbf{a}}|, 0, 0)` lies on the :math:`\vec{\mathbf{e}}_1` axis and :math:`\vec{\mathbf{b}} = (b'_1, b'_2, 0)` lies in the
 :math:`\mathbf{e}_{12}` plane, then
 
 .. math::
 
-   \vec{\mathbf{a}} \times \vec{\mathbf{b}} = (0,\ 0,\ m * b'_2),
+   \vec{\mathbf{a}} \times \vec{\mathbf{b}} = (0,\ 0,\ |\vec{\mathbf{a}}| * b'_2),
 
-a pure :math:`\vec{\mathbf{e}}_3` vector — the x-axis length times :math:`\vec{\mathbf{b}}`'s height in the plane.
+a pure :math:`\vec{\mathbf{e}}_3` vector — the :math:`\vec{\mathbf{e}}_1` axis length times :math:`\vec{\mathbf{b}}`'s height in the plane.
 
 The idea: move *both* vectors into the plane
 ---------------------------------------------
 
 So we cheat exactly as before. We **rotate the whole picture** until :math:`\vec{\mathbf{a}}` lies on the
-x-axis and :math:`\vec{\mathbf{b}}` lies flat in the :math:`\mathbf{e}_{12}` plane, take the trivial
+:math:`\vec{\mathbf{e}}_1` axis and :math:`\vec{\mathbf{b}}` lies flat in the :math:`\mathbf{e}_{12}` plane, take the trivial
 cross product there, and rotate back. Whatever we do to one vector we do to both — we are turning
 the graph paper, and they ride along.
 
 One rotation no longer suffices in space, so we go **one plane at a time**, each a plain 2D rotation
 that leaves the third coordinate alone:
 
-#. **Swing** :math:`\vec{\mathbf{a}}`\ **'s** :math:`xy` **shadow onto the x-axis**, then **swing its**
-   :math:`z` **part down** — the two rotations of :doc:`proof-projection-3d`, read off
+#. **Swing** :math:`\vec{\mathbf{a}}`\ **'s** :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` **shadow onto the** :math:`\vec{\mathbf{e}}_1` **axis**, then **swing its**
+   **third coordinate down** — the two rotations of :doc:`proof-projection-3d`, read off
    :math:`\vec{\mathbf{a}}`'s coordinates, which land :math:`\vec{\mathbf{a}}` on :math:`|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`.
    Both vectors are rotated.
 #. **Swing** :math:`\vec{\mathbf{b}}` **into the plane** with a third rotation, this time about the fixed
@@ -78,7 +78,7 @@ crossing in the rotated frame and rotating back is the **same map** as crossing 
      = \mathcal{R}^{-1}\!\big(\, \mathcal{R}(\vec{\mathbf{a}}) \times \mathcal{R}(\vec{\mathbf{b}}) \,\big),
 
 read right to left: reduce both vectors, cross in standard position, rotate back. This is the cross
-analogue of the projection capstone :math:`P_{\vec{\mathbf{b}}} = R^{-1}\circ P_{\vec{\mathbf{e}}_1}\circ R`.
+analogue of the projection capstone :math:`\operatorname{proj}(\Box; \vec{\mathbf{a}}) = \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) \circ \operatorname{proj}(\Box; \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`.
 
 This is all machine-checked in ``proofs/GacalcProofs/CrossStandardPosition.lean``. The equivariance
 engine is ``cross_reduceToPlane_equivariant`` (the three elementary equivariances

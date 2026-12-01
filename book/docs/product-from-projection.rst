@@ -23,46 +23,46 @@ from there. This chapter finds the same product a second way, starting from noth
 projection and rejection of :doc:`proof-projection`. The two routes agree, and seeing why they agree
 says what the product of two vectors *means*.
 
-Where :math:`\vec{\mathbf{a}}` lands
+Where :math:`\vec{\mathbf{b}}` lands
 ------------------------------------
 
-In :doc:`proof-projection` we rotated the whole picture until :math:`\vec{\mathbf{b}}` lay flat on the
-x-axis, and :math:`\vec{\mathbf{a}}` rode along to a new spot. Call that spot :math:`(x, y)`.
+In :doc:`proof-projection` we rotated the whole picture until :math:`\vec{\mathbf{a}}` lay flat on the
+:math:`\vec{\mathbf{e}}_1` axis, and :math:`\vec{\mathbf{x}}` rode along to a new spot, :math:`\vec{\mathbf{x}}'`. Let :math:`\vec{\mathbf{x}} = \vec{\mathbf{b}}`. The
+new spot is then :math:`\vec{\mathbf{b}}' = \vec{\mathbf{r}}(\vec{\mathbf{b}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`, with coordinates
+:math:`(b'_1, b'_2)`.
 
 .. figure:: _static/epix/sp4.*
    :align: center
-   :alt: in standard position, the projection is a-prime's x-coordinate and the rejection its y-coordinate
+   :alt: in standard position, the projection is the first coordinate of x-prime and the rejection its second coordinate
 
-The x-coordinate is how far :math:`\vec{\mathbf{a}}` reaches *along* :math:`\vec{\mathbf{b}}`: the projection. The
-y-coordinate is how far it reaches *across* :math:`\vec{\mathbf{b}}`: the rejection. Nothing new so far.
+The first coordinate is how far :math:`\vec{\mathbf{b}}` reaches *along* :math:`\vec{\mathbf{a}}`: the projection. The
+second coordinate is how far it reaches *across* :math:`\vec{\mathbf{a}}`: the rejection. Nothing new so far.
 
-Now let's write those two numbers out. The rotation that lays :math:`\vec{\mathbf{b}}` on the x-axis has
-:math:`\cos(-\theta) = b_1 / |\vec{\mathbf{b}}|` and :math:`\sin(-\theta) = -b_2 / |\vec{\mathbf{b}}|`, read off
-:math:`\vec{\mathbf{b}}` as before. Put them into the rotation formula :eq:`eq-rotate-formula` of
-:doc:`proof-rotate`, applied to :math:`\vec{\mathbf{a}}`:
+Now let's write those two numbers out. The rotation that lays :math:`\vec{\mathbf{a}}` on the :math:`\vec{\mathbf{e}}_1` axis has
+:math:`\cos(-\theta) = a_1 / |\vec{\mathbf{a}}|` and :math:`\sin(-\theta) = -a_2 / |\vec{\mathbf{a}}|`, read off
+:math:`\vec{\mathbf{a}}` as before. Put them into the rotation formula :eq:`eq-rotate-formula` of
+:doc:`proof-rotate`, applied to :math:`\vec{\mathbf{b}}`:
 
 .. math::
 
-   x = \frac{a_1 * b_1 + a_2 * b_2}{|\vec{\mathbf{b}}|},
+   b'_1 = \frac{a_1 * b_1 + a_2 * b_2}{|\vec{\mathbf{a}}|},
    \qquad
-   y = \frac{b_1 * a_2 - b_2 * a_1}{|\vec{\mathbf{b}}|}.
+   b'_2 = \frac{a_1 * b_2 - a_2 * b_1}{|\vec{\mathbf{a}}|}.
 
-Both have :math:`|\vec{\mathbf{b}}|` underneath. So multiply through by :math:`|\vec{\mathbf{b}}|` and look at what
+Both have :math:`|\vec{\mathbf{a}}|` underneath. So multiply through by :math:`|\vec{\mathbf{a}}|` and look at what
 is left on top:
 
 .. math::
 
-   |\vec{\mathbf{b}}| * x = a_1 * b_1 + a_2 * b_2,
+   |\vec{\mathbf{a}}| * b'_1 = a_1 * b_1 + a_2 * b_2,
    \qquad
-   |\vec{\mathbf{b}}| * y = b_1 * a_2 - b_2 * a_1.
+   |\vec{\mathbf{a}}| * b'_2 = a_1 * b_2 - a_2 * b_1.
 
-The first is the dot product of :math:`\vec{\mathbf{b}}` and :math:`\vec{\mathbf{a}}`: the length of :math:`\vec{\mathbf{b}}`
-times the length of :math:`\vec{\mathbf{a}}`'s shadow on it. The second is the signed area of the
-parallelogram the two vectors span: the length of :math:`\vec{\mathbf{b}}` times the height of
-:math:`\vec{\mathbf{a}}` above it. We met both numerators at the end of :doc:`proof-rotate-from-a-to-b`, as
-the tops of the cosine and the sine of the angle between the vectors. (The area's sign is flipped
-there, because that chapter turned from :math:`\vec{\mathbf{a}}` to :math:`\vec{\mathbf{b}}`, and this one measures
-:math:`\vec{\mathbf{a}}` from :math:`\vec{\mathbf{b}}`.)
+The first is the dot product of :math:`\vec{\mathbf{a}}` and :math:`\vec{\mathbf{b}}`: the length of :math:`\vec{\mathbf{a}}`
+times the length of :math:`\vec{\mathbf{b}}`'s shadow on it. The second is the signed area of the
+parallelogram the two vectors span: the length of :math:`\vec{\mathbf{a}}` times the height of
+:math:`\vec{\mathbf{b}}` above it. We met both numerators at the end of :doc:`proof-rotate-from-a-to-b`, as
+the tops of the cosine and the sine of the angle between the vectors.
 
 Two numbers, one object
 -----------------------
@@ -75,41 +75,42 @@ Define
 .. math::
    :label: eq-product-from-projection
 
-   \vec{\mathbf{b}} * \vec{\mathbf{a}} = |\vec{\mathbf{b}}| * (x + y * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
-     = (a_1 * b_1 + a_2 * b_2) + (b_1 * a_2 - b_2 * a_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
+   \vec{\mathbf{a}} * \vec{\mathbf{b}} = |\vec{\mathbf{a}}| * (b'_1 + b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+     = (a_1 * b_1 + a_2 * b_2) + (a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
 
 Is this the same product as in :doc:`geometric-product`? Multiply
-:math:`(b_1 * \vec{\mathbf{e}}_1 + b_2 * \vec{\mathbf{e}}_2) * (a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2)` out with the rules from that chapter
+:math:`(a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2) * (b_1 * \vec{\mathbf{e}}_1 + b_2 * \vec{\mathbf{e}}_2)` out with the rules from that chapter
 (:math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1 = \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_2 = 1`, :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 = \mathbf{e}_{12}`, :math:`\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1 = -\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`):
 
 .. math::
 
    \begin{aligned}
-   (b_1 * \vec{\mathbf{e}}_1 + b_2 * \vec{\mathbf{e}}_2) * (a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2)
-     &= b_1 * a_1 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1 + b_1 * a_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 + b_2 * a_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1 + b_2 * a_2 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_2 \\
-     &= (a_1 * b_1 + a_2 * b_2) + (b_1 * a_2 - b_2 * a_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
+   (a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2) * (b_1 * \vec{\mathbf{e}}_1 + b_2 * \vec{\mathbf{e}}_2)
+     &= a_1 * b_1 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1 + a_1 * b_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 + a_2 * b_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1 + a_2 * b_2 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_2 \\
+     &= (a_1 * b_1 + a_2 * b_2) + (a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
    \end{aligned}
 
 It is. The rules we got from turning by 90° and the numbers we got from projecting and rejecting
 give the same object. The Lean proofs state :eq:`eq-product-from-projection` as
 ``mul_eq_magnitude_smul_alignSP`` in ``proofs/GacalcProofs/StandardPosition2D.lean``, with
-``alignSP`` the rotation onto the x-axis.
+``alignSP`` the rotation onto the :math:`\vec{\mathbf{e}}_1` axis (there :math:`\vec{\mathbf{a}}` is measured against
+:math:`\vec{\mathbf{b}}`, so read it with the names exchanged).
 
 What the product of two vectors is
 ----------------------------------
 
 So the product of two vectors carries two facts about them at once:
 
-- its plain-number part is the **dot product** :math:`\vec{\mathbf{b}} \cdot \vec{\mathbf{a}}`, which is
-  :math:`|\vec{\mathbf{b}}|` times how far :math:`\vec{\mathbf{a}}` reaches along :math:`\vec{\mathbf{b}}`;
-- its :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` part is the **wedge** :math:`\vec{\mathbf{b}} \wedge \vec{\mathbf{a}}`, which is
-  :math:`|\vec{\mathbf{b}}|` times how far :math:`\vec{\mathbf{a}}` reaches across :math:`\vec{\mathbf{b}}`.
+- its plain-number part is the **dot product** :math:`\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}`, which is
+  :math:`|\vec{\mathbf{a}}|` times how far :math:`\vec{\mathbf{b}}` reaches along :math:`\vec{\mathbf{a}}`;
+- its :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` part is the **wedge** :math:`\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}`, which is
+  :math:`|\vec{\mathbf{a}}|` times how far :math:`\vec{\mathbf{b}}` reaches across :math:`\vec{\mathbf{a}}`.
 
 That is
 
 .. math::
 
-   \vec{\mathbf{b}} * \vec{\mathbf{a}} = \vec{\mathbf{b}} \cdot \vec{\mathbf{a}} + \vec{\mathbf{b}} \wedge \vec{\mathbf{a}},
+   \vec{\mathbf{a}} * \vec{\mathbf{b}} = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}},
 
 the identity the rest of the book leans on. (In Lean it is ``mul_eq_dot_add_wedge`` in
 ``proofs/GacalcProofs/G2.lean``.) The projection and the rejection were in the product all along;
@@ -174,7 +175,7 @@ is the line through its midpoint :eq:`eq-midpoint` along the quarter turn of the
 
 .. math::
 
-   \tfrac{1}{2} * (\vec{\mathbf{a}} + \vec{\mathbf{b}}) + t * r(\vec{\mathbf{b}} - \vec{\mathbf{a}}; \pi/2).
+   \tfrac{1}{2} * (\vec{\mathbf{a}} + \vec{\mathbf{b}}) + t * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2), \qquad \vec{\mathbf{x}} = \vec{\mathbf{b}} - \vec{\mathbf{a}}.
 
 **Parallel** lines (lesson 3-1) point the same way or opposite ways: :math:`\sin(\theta) = 0`, which
 is :math:`\vec{\mathbf{u}} \wedge \vec{\mathbf{v}} = 0`. That happens exactly when one direction is

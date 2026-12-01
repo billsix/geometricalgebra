@@ -33,7 +33,7 @@ rotation from a cosine and a sine instead of using the rotation the book had jus
    and the second triangle of `notebooks/bootstrap-rotation-from-projection.py` (Step 3
    builds the rotation from the cosine and sine projection measured).
 4. **Part III starts from scratch.** The bootstrap (Steps 1–6) rebuilds the plane: Step 2's
-   projection may use only Step 1's rotation by an angle, so its notebooks rotate onto the x-axis
+   projection may use only Step 1's rotation by an angle, so its notebooks rotate onto the `e_1` axis
    with `Vector.rotate(-θ)`, `θ = atan2(a_2, a_1)` the angle of `a` (sympy turns
    `cos(atan2(a_2, a_1))` into `a_1 / |a|` itself), not with Part I's `rotation_from_to`.
 5. **A comparison may use anything** ("gacalc's projection agrees") as long as the construction
@@ -43,7 +43,7 @@ rotation from a cosine and a sine instead of using the rotation the book had jus
 
 From the toctrees in `book/docs/index.rst` and each page's own toctree:
 
-- **Part I, the plane:** … `vector-addition` → `geometry-from-vectors` (a textbook's points,
+- **Part I, the plane:** `notation` (how a function is written; numbers only) → … `vector-addition` → `geometry-from-vectors` (a textbook's points,
   segments, rays, lines and polygons from adding and stretching vectors; its angle, perpendicular,
   parallel and area wait for the dot and wedge, in `product-from-projection`'s last section) →
   `rotate` (its proofs: `proof-rotate`, the quarter turn and the rotation

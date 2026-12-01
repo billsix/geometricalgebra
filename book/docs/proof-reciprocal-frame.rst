@@ -16,7 +16,7 @@ Proof: The Reciprocal Frame
 
    Draft. The prose is agent-drafted; the maintainer's voice pass is pending.
 
-In the standard basis a coordinate is one dot product: the :math:`x`-coordinate of
+In the standard basis a coordinate is one dot product: the first coordinate of
 :math:`\vec{\mathbf{y}}` is :math:`\vec{\mathbf{y}} \cdot \vec{\mathbf{e}}_1`. That works only because :math:`\vec{\mathbf{e}}_1` and
 :math:`\vec{\mathbf{e}}_2` are perpendicular and of unit length. In an **oblique** frame it fails. Take
 :math:`\vec{\mathbf{a}}_1 = 2 * \vec{\mathbf{e}}_1`, :math:`\vec{\mathbf{a}}_2 = 1 * \vec{\mathbf{e}}_1 + 3 * \vec{\mathbf{e}}_2` and
@@ -163,17 +163,21 @@ face of :math:`\vec{\mathbf{a}}_n`, so it is an :math:`\vec{\mathbf{m}}` for the
 Theorem 7: two inverses of the frame's map
 ------------------------------------------
 
-The frame's map :math:`f` sends :math:`\vec{\mathbf{e}}_i \mapsto \vec{\mathbf{a}}_i`, so
-:math:`f(x_1 * \vec{\mathbf{e}}_1 + \dots + x_n * \vec{\mathbf{e}}_n) = x_1 * \vec{\mathbf{a}}_1 + \dots + x_n * \vec{\mathbf{a}}_n`. Two
-maps undo it:
+The frame's map holds the frame still and spends each coordinate of the input on one frame vector:
+
+.. math::
+
+   \vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{a}}_1, \dots, \vec{\mathbf{a}}_n) = x_1 * \vec{\mathbf{a}}_1 + \dots + x_n * \vec{\mathbf{a}}_n.
+
+Let :math:`\vec{\mathbf{x}} = \vec{\mathbf{e}}_i`. Then :math:`\vec{\mathbf{y}} = \vec{\mathbf{a}}_i`. Two maps undo it:
 
 * the **reciprocal** inverse reads every coordinate at once,
-  :math:`g(\vec{\mathbf{y}}) = \sum_k (\vec{\mathbf{a}}^k \cdot \vec{\mathbf{y}}) * \vec{\mathbf{e}}_k`;
+  :math:`\vec{\mathbf{x}} = \sum_k (\vec{\mathbf{a}}^k \cdot \vec{\mathbf{y}}) * \vec{\mathbf{e}}_k`;
 * the **peel** inverse reads the last coordinate with theorem 6,
   :math:`x_n = (\vec{\mathbf{w}}_n \cdot \vec{\mathbf{y}}) / |\vec{\mathbf{w}}_n|^2`, removes :math:`x_n * \vec{\mathbf{a}}_n`,
   and repeats on the smaller frame.
 
-Each is a two-sided inverse: :math:`g \circ f` and :math:`f \circ g` are both the identity.
+Each is a two-sided inverse: :math:`f^{-1} \circ f` and :math:`f \circ f^{-1}` are both the identity.
 For the reciprocal inverse this is theorem 4. For the peel, each step's dot product sees only
 the vector being solved, because :math:`\vec{\mathbf{w}}_k` is perpendicular to every earlier one.
 Lean: ``invReciprocal_frameMap``, ``frameMap_invReciprocal``, ``invPeel_frameMap`` and

@@ -25,13 +25,13 @@
 #
 # Companion to *Projection and Rejection in 3D*. In space a vector can be projected onto
 # a plane as well as onto a line. Onto a plane, the projection is the part of
-# $\vec{\mathbf{a}}$ lying in the plane and the rejection is the part sticking straight
+# $\vec{\mathbf{x}}$ lying in the plane and the rejection is the part sticking straight
 # out of it. This notebook starts with the three coordinate planes, where the answer can
 # be read off the coordinates, goes on to any plane, and ends with the 3D version of the
 # product split from *Projection*:
-# $\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}} (\vec{\mathbf{b}})$ is the
-# dot product and
-# $\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ is the
+# $\vec{\mathbf{x}} * \operatorname{proj}(\Box; \vec{\mathbf{x}}) (\vec{\mathbf{b}})$ is
+# the dot product and
+# $\vec{\mathbf{x}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{x}})$ is the
 # wedge.
 #
 # Every coordinate is a symbol; numbers appear only to draw the figures. The Lean
@@ -74,51 +74,51 @@ from gacalc.nbdisplay import at_values, show_difference, values_for
 # %% [markdown]
 # ## Onto a coordinate plane: keep two coordinates
 #
-# $\vec{\mathbf{a}}$, every coordinate a symbol:
+# $\vec{\mathbf{x}}$, every coordinate a symbol:
 
 # %%
-a: Vector = G.symbolic_vector(prefix="a")
-a
+x: Vector = G.symbolic_vector(prefix="x")
+x
 
 # %% [markdown]
 # Projecting onto the floor, the $\mathbf{e}_{12}$ plane, keeps the $\vec{\mathbf{e}}_1$
 # and $\vec{\mathbf{e}}_2$ coordinates. Predict the result, then run:
 
 # %%
-a.projected_onto(e_12)
+x.projected_onto(e_12)
 
 # %% [markdown]
 # The rejection is the rest, straight up out of the floor:
 
 # %%
-a.rejected_away_from(e_12)
+x.rejected_away_from(e_12)
 
 # %% [markdown]
-# Onto the $\mathbf{e}_{23}$ plane, the projection keeps $a_2$ and $a_3$:
+# Onto the $\mathbf{e}_{23}$ plane, the projection keeps $x_2$ and $x_3$:
 
 # %%
-a.projected_onto(e_23)
+x.projected_onto(e_23)
 
 # %% [markdown]
 # and the rejection is the $\vec{\mathbf{e}}_1$ part:
 
 # %%
-a.rejected_away_from(e_23)
+x.rejected_away_from(e_23)
 
 # %% [markdown]
 # Onto the $\mathbf{e}_{31}$ plane (gacalc writes its product the other way round,
 # $\vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_1 = -\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_3$;
 # the sign does not change which plane it is), the
-# projection keeps $a_1$ and $a_3$:
+# projection keeps $x_1$ and $x_3$:
 
 # %%
-a.projected_onto(e_13)
+x.projected_onto(e_13)
 
 # %% [markdown]
 # and the rejection is the $\vec{\mathbf{e}}_2$ part:
 
 # %%
-a.rejected_away_from(e_13)
+x.rejected_away_from(e_13)
 
 # %% [markdown]
 # ## Onto any plane
@@ -133,24 +133,24 @@ B: Bivector = (p ^ q).simplified()
 B
 
 # %% [markdown]
-# The projection of $\vec{\mathbf{a}}$ onto the plane:
+# The projection of $\vec{\mathbf{x}}$ onto the plane:
 
 # %%
-projection_plane: Vector = a.projected_onto(B).simplified()
+projection_plane: Vector = x.projected_onto(B).simplified()
 projection_plane
 
 # %% [markdown]
 # and the rejection from it:
 
 # %%
-rejection_plane: Vector = a.rejected_away_from(B).simplified()
+rejection_plane: Vector = x.rejected_away_from(B).simplified()
 rejection_plane
 
 # %% [markdown]
-# They add back to $\vec{\mathbf{a}}$; the difference:
+# They add back to $\vec{\mathbf{x}}$; the difference:
 
 # %%
-show_difference(projection_plane + rejection_plane, a)
+show_difference(projection_plane + rejection_plane, x)
 
 # %% [markdown]
 # The rejection sticks straight out of the plane: it is perpendicular to both
@@ -170,7 +170,7 @@ sympy.simplify(sympy.sympify(rejection_plane.dot(q).scalar_part()))
 
 # %%
 values: list[tuple[sympy.Symbol, Real]] = [
-    *values_for(a, [1.25, 1, 1.5]),
+    *values_for(x, [1.25, 1, 1.5]),
     *values_for(p, [1, 0.5, 0]),
     *values_for(q, [0, 1, 0.5]),
 ]
@@ -185,7 +185,7 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 # are the axes seen through the plane.
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
+P_X: Point = point(coordinates=list(at_values(x, values)))
 P_P: Point = point(coordinates=list(at_values(p, values)))
 P_Q: Point = point(coordinates=list(at_values(q, values)))
 P_PROJECTION: Point = point(coordinates=list(at_values(projection_plane, values)))
@@ -208,22 +208,22 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_plane:
     arrow(
         head=P_PROJECTION,
         color=GREEN,
-        text=r"$\operatorname{proj}_{B}(\vec{\mathbf{a}})$",
+        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; B)$",
         offset=Point(x=6, y=-6),
         align=LabelPos.br,
     )
-    arrow(head=P_A, tail=P_PROJECTION, color=BLUE)
+    arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
     note(
-        at=0.5 * (P_A + P_PROJECTION),
-        text=r"$\operatorname{rej}_{B}(\vec{\mathbf{a}})$",
+        at=0.5 * (P_X + P_PROJECTION),
+        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; B)$",
         color=BLUE,
         offset=Point(x=8, y=0),
         align=LabelPos.r,
     )
     right_angle(
-        corner=P_PROJECTION, toward_a=-1 * P_PROJECTION, toward_b=P_A - P_PROJECTION
+        corner=P_PROJECTION, toward_a=-1 * P_PROJECTION, toward_b=P_X - P_PROJECTION
     )
-    arrow(head=P_A, text=r"$\vec{\mathbf{a}}$")
+    arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
 fig_plane
 
 # %% [markdown]
@@ -231,8 +231,15 @@ fig_plane
 #
 # *Projection* split the product of two vectors in the plane: the part of
 # $\vec{\mathbf{b}}$ along $\vec{\mathbf{a}}$ gave a plain number, the dot product, and
-# the part across gave the wedge. The same split works in space. With $\vec{\mathbf{b}}$
-# a second vector:
+# the part across gave the wedge. The same split works in space. Two vectors, with
+# the input $\vec{\mathbf{x}} = \vec{\mathbf{b}}$:
+
+# %%
+a: Vector = G.symbolic_vector(prefix="a")
+a
+
+# %% [markdown]
+# and
 
 # %%
 b: Vector = G.symbolic_vector(prefix="b")

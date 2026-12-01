@@ -12,11 +12,11 @@
 # ---
 
 # %% [markdown]
-# # proj1 — the shadow of $\vec{\mathbf{a}}$ on the line through $\vec{\mathbf{b}}$
+# # proj1 — the shadow of $\vec{\mathbf{x}}$ on the line through $\vec{\mathbf{a}}$
 #
-# The setup for projection: $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ from the origin,
-# the line through $\vec{\mathbf{b}}$ (dashed), and the foot of the perpendicular
-# dropped from $\vec{\mathbf{a}}$ onto that line. Built with the `epix` package;
+# The setup for projection: $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$ from the origin,
+# the line through $\vec{\mathbf{a}}$ (dashed), and the foot of the perpendicular
+# dropped from $\vec{\mathbf{x}}$ onto that line. Built with the `epix` package;
 # `tools/render_epix_figures.py` writes `_static/epix/proj1.{pdf,png}`. CC0.
 
 # %%
@@ -54,13 +54,13 @@ with unit_circle_scene(
     epix.line_style(style="-")
     vector(
         head=A,
-        text=r"$\vec{\mathbf{a}}$",
+        text=r"$\vec{\mathbf{x}}$",
         offset=Point(x=-6, y=7),
         align=epix.LabelPos.l,
     )
     vector(
         head=B,
-        text=r"$\vec{\mathbf{b}}$",
+        text=r"$\vec{\mathbf{a}}$",
         offset=Point(x=6, y=-6),
         align=epix.LabelPos.r,
     )

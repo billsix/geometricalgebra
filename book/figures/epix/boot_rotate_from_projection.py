@@ -12,14 +12,14 @@
 # ---
 
 # %% [markdown]
-# # boot_rotate_from_projection — one triangle, on $\vec{\mathbf{a}}$ and on $\vec{\mathbf{v}}$
+# # boot_rotate_from_projection — one triangle, on $\vec{\mathbf{a}}$ and on $\vec{\mathbf{x}}$
 #
 # The first triangle measures $\vec{\mathbf{b}}$ against $\vec{\mathbf{a}}$: $x$ along
 # $\vec{\mathbf{a}}$ (green), $y$ across (blue), the angle $\theta$ between them. The
-# second is the same triangle on $\vec{\mathbf{v}}$: $\cos(\theta) * \vec{\mathbf{v}}$
-# along $\vec{\mathbf{v}}$ (green), $\sin(\theta)$ times the quarter turn of
-# $\vec{\mathbf{v}}$ across (blue), and the rotated $\vec{\mathbf{v}}'$ (purple), at the
-# same $\theta$ from $\vec{\mathbf{v}}$. Built with `epix`; written to
+# second is the same triangle on $\vec{\mathbf{x}}$: $\cos(\theta) * \vec{\mathbf{x}}$
+# along $\vec{\mathbf{x}}$ (green), $\sin(\theta)$ times the quarter turn of
+# $\vec{\mathbf{x}}$ across (blue), and the rotated $\vec{\mathbf{y}}$ (purple), at the
+# same $\theta$ from $\vec{\mathbf{x}}$. Built with `epix`; written to
 # `_static/epix/boot-rotate-from-projection.{pdf,png}`. CC0.
 
 # %%
@@ -87,7 +87,7 @@ with unit_circle_scene(
     )
     vector(
         head=FROM_PROJ_V,
-        text=r"$\vec{\mathbf{v}}$",
+        text=r"$\vec{\mathbf{x}}$",
         offset=Point(x=4, y=5),
         align=epix.LabelPos.tr,
     )
@@ -96,7 +96,7 @@ with unit_circle_scene(
         tail=ORIGIN,
         head=FROM_PROJ_B_FOOT,
         color=GREEN,
-        text=r"$x$",
+        text=r"$b'_1$",
         offset=Point(x=0, y=-8),
         align=epix.LabelPos.b,
     )
@@ -104,17 +104,17 @@ with unit_circle_scene(
         tail=FROM_PROJ_B_FOOT,
         head=FROM_PROJ_B,
         color=BLUE,
-        text=r"$y$",
+        text=r"$b'_2$",
         offset=Point(x=7, y=0),
         align=epix.LabelPos.r,
     )
     right_angle_at(corner=FROM_PROJ_B_FOOT, angle=FROM_PROJ_A_ANGLE + math.pi / 2)
-    # the same triangle on v
+    # the same triangle on x
     colored_segment(
         tail=ORIGIN,
         head=FROM_PROJ_V_COS_PART,
         color=GREEN,
-        text=r"$\cos(\theta) * \vec{\mathbf{v}}$",
+        text=r"$\cos(\theta) * \vec{\mathbf{x}}$",
         offset=Point(x=-6, y=8),
         align=epix.LabelPos.l,
     )
@@ -122,7 +122,7 @@ with unit_circle_scene(
         tail=FROM_PROJ_V_COS_PART,
         head=FROM_PROJ_V_ROTATED,
         color=BLUE,
-        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)$",
+        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
         offset=Point(x=-4, y=12),
         align=epix.LabelPos.tl,
     )
@@ -130,7 +130,7 @@ with unit_circle_scene(
     colored_vector(
         head=FROM_PROJ_V_ROTATED,
         color=PURPLE,
-        text=r"$\vec{\mathbf{v}}'$",
+        text=r"$\vec{\mathbf{y}}$",
         offset=Point(x=-6, y=0),
         align=epix.LabelPos.l,
     )

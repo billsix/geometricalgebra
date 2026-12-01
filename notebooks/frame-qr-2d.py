@@ -337,8 +337,8 @@ fig_area
 # ## The forward map sends $\vec{\mathbf{e}}_i$ to $\vec{\mathbf{v}}_i$
 #
 # `to_invertible_function()` is the linear map
-# $f(\vec{\mathbf{x}}) = x_1 * \vec{\mathbf{v}}_1 + x_2 * \vec{\mathbf{v}}_2$: it sends
-# $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{v}}_1$ and $\vec{\mathbf{e}}_2$ to
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2) = x_1 * \vec{\mathbf{v}}_1 + x_2 * \vec{\mathbf{v}}_2$:
+# it sends $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{v}}_1$ and $\vec{\mathbf{e}}_2$ to
 # $\vec{\mathbf{v}}_2$, so the unit square (gray) lands on the frame's parallelogram
 # (purple). Its matrix has the $\vec{\mathbf{v}}_i$ as columns:
 
@@ -350,7 +350,7 @@ F: sympy.Matrix = sympy.Matrix(
 F
 
 # %% [markdown]
-# $f(\vec{\mathbf{e}}_1)$:
+# Let $\vec{\mathbf{x}} = \vec{\mathbf{e}}_1$. Then $\vec{\mathbf{y}}$ is
 
 # %%
 f(1 * e_1 + 0 * e_2)
@@ -362,7 +362,7 @@ f(1 * e_1 + 0 * e_2)
 (f(1 * e_1 + 0 * e_2) - v_1).simplified()
 
 # %% [markdown]
-# $f(\vec{\mathbf{e}}_2)$:
+# Let $\vec{\mathbf{x}} = \vec{\mathbf{e}}_2$. Then $\vec{\mathbf{y}}$ is
 
 # %%
 f(0 * e_1 + 1 * e_2)
@@ -397,11 +397,11 @@ with scene_2d(
         offset=Point(x=-6, y=0),
         align=LabelPos.l,
     )
-    arrow(head=P_V1, color=BLUE, text=r"$f(\vec{\mathbf{e}}_1) = \vec{\mathbf{v}}_1$")
+    arrow(head=P_V1, color=BLUE, text=r"$\vec{\mathbf{v}}_1$")
     arrow(
         head=P_V2,
         color=BLUE,
-        text=r"$f(\vec{\mathbf{e}}_2) = \vec{\mathbf{v}}_2$",
+        text=r"$\vec{\mathbf{v}}_2$",
         offset=Point(x=0, y=8),
         align=LabelPos.t,
     )
@@ -521,9 +521,10 @@ fig_qr
 # ## The inverse, one peel at a time
 #
 # `f.inverse` recovers the coordinates $\vec{\mathbf{x}}$ from
-# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}})$ by peeling the frame from its last vector.
-# The steps below use a second frame $\vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2$ and a
-# target $\vec{\mathbf{y}}$, every coordinate a symbol:
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2)$ by
+# peeling the frame from its last vector. The steps below use a second frame
+# $\vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2$ and a target $\vec{\mathbf{y}}$, every
+# coordinate a symbol:
 
 # %%
 m_1: sympy.Symbol
@@ -835,7 +836,11 @@ fig_step_3: PendingFigure
 with scene_2d(lower_left=PEEL_LOWER_LEFT, upper_right=PEEL_UPPER_RIGHT) as fig_step_3:
     P_X1_A1: Point = point(coordinates=list(at_values(Scalar(x_1) * a_1, peel_values)))
     P_X2_A2: Point = point(coordinates=list(at_values(Scalar(x_2) * a_2, peel_values)))
-    arrow(head=P_Y, color=RED, text=r"$\vec{\mathbf{y}} = f(\vec{\mathbf{x}})$")
+    arrow(
+        head=P_Y,
+        color=RED,
+        text=r"$\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2)$",
+    )
     arrow(
         head=P_X1_A1,
         color=BLUE,
@@ -884,7 +889,8 @@ general: Vector = Scalar(s_1) * e_1 + Scalar(s_2) * e_2
 general
 
 # %% [markdown]
-# $f^{-1}(f(\vec{\mathbf{x}}))$, for the first frame:
+# $f^{-1}(f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2))$, for the first
+# frame:
 
 # %%
 (inverse(f) @ f)(general).simplified()

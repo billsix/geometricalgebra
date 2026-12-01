@@ -12,11 +12,11 @@
 # ---
 
 # %% [markdown]
-# # proj3d_overview — $\vec{\mathbf{a}}$ and the three coordinate planes
+# # proj3d_overview — $\vec{\mathbf{x}}$ and the three coordinate planes
 #
-# The setup for projection in 3D: one vector $\vec{\mathbf{a}}$ and the three coordinate
+# The setup for projection in 3D: one vector $\vec{\mathbf{x}}$ and the three coordinate
 # planes $\mathbf{e}_{12}$, $\mathbf{e}_{23}$, $\mathbf{e}_{31}$ (faint), each of which
-# $\vec{\mathbf{a}}$ can be projected onto. Built with the `epix` package;
+# $\vec{\mathbf{x}}$ can be projected onto. Built with the `epix` package;
 # `tools/render_epix_figures.py` writes `_static/epix/proj3d-overview.{pdf,png}`. CC0.
 
 # %%
@@ -42,7 +42,7 @@ with frame_scene() as fig:
     axes3()
     vector3(
         head=A,
-        text=r"$\vec{\mathbf{a}}$",
+        text=r"$\vec{\mathbf{x}}$",
         offset=Point(x=6, y=5),
         align=epix.LabelPos.l,
     )

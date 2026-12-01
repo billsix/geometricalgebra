@@ -335,14 +335,14 @@ m.dual()
 #
 # `displayg2areas.py` split the product in the plane. The split works in space too. Cut
 # $\vec{\mathbf{b}}$ against $\vec{\mathbf{a}}$ into the part along $\vec{\mathbf{a}}$
-# (its projection, $\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$) and the
+# (its projection, $\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$) and the
 # part perpendicular to it (its rejection,
-# $\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$). Multiplied by
+# $\operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$). Multiplied by
 # $\vec{\mathbf{a}}$ on the left, each part makes exactly one half of the product:
 #
-# $$\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) =
+# $$\vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}}) =
 # \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} \qquad\qquad \vec{\mathbf{a}} *
-# \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = \vec{\mathbf{a}} \wedge
+# \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}) = \vec{\mathbf{a}} \wedge
 # \vec{\mathbf{b}}$$
 #
 # The proof is in `tasks/reference/dot-wedge-projection-rejection.md`; the Lean

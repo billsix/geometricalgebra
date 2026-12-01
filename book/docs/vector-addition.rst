@@ -74,18 +74,19 @@ Translate: adding the same vector to everything
 So far :math:`\vec{\mathbf{a}} + \vec{\mathbf{b}}` has been a **one-off**: hand it two vectors, get one back. But
 watch what happens if we hold one of them still. Fix :math:`\vec{\mathbf{b}}`, and let the *other* input
 vary over every point of the plane. What used to be a two-input operation, :math:`\Box + \Box`, is
-now a **one-input machine**, :math:`\Box + \vec{\mathbf{b}}` — feed it any point :math:`\vec{\mathbf{v}}` and it hands
-back :math:`\vec{\mathbf{v}} + \vec{\mathbf{b}}`. That machine is a function. gacalc calls it ``translate(b=b)``:
+now a **one-input machine**, :math:`\Box + \vec{\mathbf{b}}` — feed it any point :math:`\vec{\mathbf{x}}` and it hands
+back :math:`\vec{\mathbf{x}} + \vec{\mathbf{b}}`. That machine is the translate of :doc:`one-dimension`, now in the
+plane. gacalc calls it ``translate(b=b)``:
 
 .. math::
 
-   \text{translate}(b = \vec{\mathbf{b}})(\vec{\mathbf{v}}) = \vec{\mathbf{v}} + \vec{\mathbf{b}}.
+   t(\vec{\mathbf{x}}; \vec{\mathbf{b}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}.
 
 Filling in one of the two blanks of a formula to turn it into a smaller function has a name:
 **partial binding**. Addition takes two arguments; bind the second to :math:`\vec{\mathbf{b}}` and one blank
 is left. (In Python the same idea is ``functools.partial(operator.add, b)``; in this book it is the
 transform ``translate(b=...)``, called by keyword because the ``b`` is the intercept of
-:math:`f(x) = m*x + b` — the ``+ b`` half of that line, in two dimensions.)
+:math:`f(x; m, b) = m * x + b` — the ``+ b`` half of that line, in two dimensions.)
 
 Here is the point worth the picture. ``translate(b=b)`` does not move one arrow — it moves **every
 point at once**. Apply it to the whole plane and the entire sheet of graph paper slides by

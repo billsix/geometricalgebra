@@ -55,12 +55,12 @@ you never rotate points one by one. A rotation is not something you do to a vect
 you do to the plane the vector lives in.
 
 And since the rotated grid is just graph paper — tilted — we can draw on it exactly as we always do.
-Here is :math:`y = x^2` plotted on the rotated frame: the same parabola you know from high school, on
+Here is the parabola you know from high school, :math:`x_2 = x_1^2`, plotted on the rotated frame: on
 paper that has simply been turned by :math:`30°`.
 
 .. figure:: _static/epix/graphpaper5.*
    :align: center
-   :alt: y = x squared plotted on the rotated graph paper
+   :alt: the parabola plotted on the rotated graph paper
 
 That is the picture: a rotation is **turned graph paper**, and whatever we draw — points, vectors,
 a parabola — comes along for the ride.

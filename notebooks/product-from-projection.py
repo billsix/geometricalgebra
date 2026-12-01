@@ -24,12 +24,13 @@
 # # The geometric product from projection and rejection — calculations
 #
 # Companion to the *Geometric Product from Projection and Rejection* chapter. Measured
-# against $\vec{\mathbf{b}}$, the vector $\vec{\mathbf{a}}$ has two numbers: how far it
-# reaches along $\vec{\mathbf{b}}$ and how far across. Rotate $\vec{\mathbf{b}}$ onto
-# the x-axis, as in the projection proof, and those are the coordinates $(x, y)$ where
-# $\vec{\mathbf{a}}$ lands. This notebook checks, with every coordinate a symbol, that
+# against $\vec{\mathbf{a}}$, the vector $\vec{\mathbf{b}}$ has two numbers: how far it
+# reaches along $\vec{\mathbf{a}}$ and how far across. Rotate $\vec{\mathbf{a}}$ onto
+# the $\vec{\mathbf{e}}_1$ axis, as in the projection proof, and those are the
+# coordinates $(b'_1, b'_2)$ where $\vec{\mathbf{b}}$ lands. This notebook checks, with
+# every coordinate a symbol, that
 #
-# $$\vec{\mathbf{b}} * \vec{\mathbf{a}} = |\vec{\mathbf{b}}| * (x + y * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2),$$
+# $$\vec{\mathbf{a}} * \vec{\mathbf{b}} = |\vec{\mathbf{a}}| * (b'_1 + b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2),$$
 #
 # and that this is the same product the multiplication rules of the geometric-product
 # chapter give. Numbers appear only to draw the figures. Each check shows both sides,
@@ -66,139 +67,140 @@ from gacalc.standardposition import rotation_from_to
 # Two general vectors:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
 b_1: sympy.Symbol
 b_2: sympy.Symbol
-a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
-a
-
-# %% [markdown]
-# and $\vec{\mathbf{b}}$:
-
-# %%
+a_1: sympy.Symbol
+a_2: sympy.Symbol
+b_1, b_2, a_1, a_2 = sympy.symbols("b_1 b_2 a_1 a_2", real=True)
 b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
 b
+
+# %% [markdown]
+# and $\vec{\mathbf{a}}$:
+
+# %%
+a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+a
 
 # %% [markdown]
 # The values used to draw the figures. Change them and rerun.
 
 # %%
-values: list[tuple[sympy.Symbol, Real]] = [(a_1, 1), (a_2, 2), (b_1, 2), (b_2, 1)]
+values: list[tuple[sympy.Symbol, Real]] = [(b_1, 1), (b_2, 2), (a_1, 2), (a_2, 1)]
 
 # %% [markdown]
-# ## Where $\vec{\mathbf{a}}$ lands when $\vec{\mathbf{b}}$ is rotated onto the x-axis
+# ## Where $\vec{\mathbf{b}}$ lands when $\vec{\mathbf{a}}$ is rotated onto the $\vec{\mathbf{e}}_1$ axis
 #
-# The rotation is the projection proof's $R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1}$,
-# from $\vec{\mathbf{b}}$'s direction to $\vec{\mathbf{e}}_1$'s (`rotation_from_to`):
+# The rotation is the projection proof's
+# $\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$, from
+# $\vec{\mathbf{a}}$'s direction to $\vec{\mathbf{e}}_1$'s (`rotation_from_to`):
 
 # %%
-R: InvertibleFunction[Vector] = rotation_from_to(b, e_1)
+R: InvertibleFunction[Vector] = rotation_from_to(a, e_1)
 R
 
 # %% [markdown]
-# It carries $\vec{\mathbf{a}}$ to $(x, y)$: $x$, how far $\vec{\mathbf{a}}$ reaches
-# along $\vec{\mathbf{b}}$ (the projection), and $y$, how far it reaches across
-# $\vec{\mathbf{b}}$ (the rejection).
+# It carries $\vec{\mathbf{b}}$ to $(b'_1, b'_2)$: $b'_1$, how far $\vec{\mathbf{b}}$
+# reaches along $\vec{\mathbf{a}}$ (the projection), and $b'_2$, how far it reaches
+# across $\vec{\mathbf{a}}$ (the rejection).
 
 # %%
-a_landed: Vector = R(a).simplified()
-a_landed
+b_landed: Vector = R(b).simplified()
+b_landed
 
 # %% [markdown]
-# $x$:
+# $b'_1$:
 
 # %%
-x: Real = a_landed.coefficient(e_1)
-x
+b_prime_1: Real = b_landed.coefficient(e_1)
+b_prime_1
 
 # %% [markdown]
-# $y$:
+# $b'_2$:
 
 # %%
-y: Real = a_landed.coefficient(e_2)
-y
+b_prime_2: Real = b_landed.coefficient(e_2)
+b_prime_2
 
 # %% [markdown]
-# At the plot values, where $\vec{\mathbf{a}}$ lands:
+# At the plot values, where $\vec{\mathbf{b}}$ lands:
 
 # %%
-at_values(a_landed, values)
+at_values(b_landed, values)
 
 # %% [markdown]
 # Drawn at the plot values:
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
 P_B: Point = point(coordinates=list(at_values(b, values)))
-P_A_LANDED: Point = point(coordinates=list(at_values(a_landed, values)))
-P_B_LANDED: Point = point(coordinates=list(at_values(R(b), values)))
-P_X: Point = point(coordinates=list(at_values(Scalar(x) * e_1, values)))
+P_A: Point = point(coordinates=list(at_values(a, values)))
+P_B_LANDED: Point = point(coordinates=list(at_values(b_landed, values)))
+P_A_LANDED: Point = point(coordinates=list(at_values(R(a), values)))
+P_ALONG: Point = point(coordinates=list(at_values(Scalar(b_prime_1) * e_1, values)))
 fig_landed: PendingFigure
-with scene_around(points=[P_A, P_B, P_A_LANDED, P_B_LANDED]) as fig_landed:
-    angle_mark(first=P_B_LANDED, second=P_A_LANDED, text=r"$\theta$", turn=True)
-    dashed_arrow(
-        tail=Point(x=0, y=0), head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$"
-    )
+with scene_around(points=[P_B, P_A, P_B_LANDED, P_A_LANDED]) as fig_landed:
+    angle_mark(first=P_A_LANDED, second=P_B_LANDED, text=r"$\theta$", turn=True)
     dashed_arrow(
         tail=Point(x=0, y=0), head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$"
     )
+    dashed_arrow(
+        tail=Point(x=0, y=0), head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$"
+    )
     arrow(
-        head=P_B_LANDED,
+        head=P_A_LANDED,
         color=BLACK,
-        text=r"$|\vec{\mathbf{b}}| * \vec{\mathbf{e}}_1$",
+        text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
         offset=Point(x=0, y=-10),
         align=LabelPos.b,
     )
-    arrow(head=P_A_LANDED, color=BLACK, text=r"$\vec{\mathbf{a}}'$")
-    arrow(head=P_X, color=GREEN, width=2.4)
+    arrow(head=P_B_LANDED, color=BLACK, text=r"$\vec{\mathbf{b}}'$")
+    arrow(head=P_ALONG, color=GREEN, width=2.4)
     note(
-        at=0.5 * P_X,
-        text=r"$x$",
+        at=0.5 * P_ALONG,
+        text=r"$b'_1$",
         color=GREEN,
         # above the leg: the e_1 label is below it
         offset=Point(x=0, y=8),
         align=LabelPos.t,
     )
-    arrow(head=P_A_LANDED, tail=P_X, color=BLUE)
+    arrow(head=P_B_LANDED, tail=P_ALONG, color=BLUE)
     note(
-        at=0.5 * (P_X + P_A_LANDED),
-        text=r"$y$",
+        at=0.5 * (P_ALONG + P_B_LANDED),
+        text=r"$b'_2$",
         color=BLUE,
         offset=Point(x=6, y=0),
         align=LabelPos.r,
     )
-    right_angle(corner=P_X, toward_a=P_B_LANDED, toward_b=P_A_LANDED - P_X)
+    right_angle(corner=P_ALONG, toward_a=P_A_LANDED, toward_b=P_B_LANDED - P_ALONG)
 fig_landed
 
 # %% [markdown]
-# ## Times $|\vec{\mathbf{b}}|$, they are the dot product and the signed area
+# ## Times $|\vec{\mathbf{a}}|$, they are the dot product and the signed area
 #
-# $|\vec{\mathbf{b}}| * x$:
+# $|\vec{\mathbf{a}}| * b'_1$:
 
 # %%
-b_times_x: Real = sympy.simplify(sympy.sympify(b.magnitude() * x))
-b_times_x
+a_times_x: Real = sympy.simplify(sympy.sympify(a.magnitude() * b_prime_1))
+a_times_x
 
 # %% [markdown]
-# Its difference from $a_1 * b_1 + a_2 * b_2$:
+# Its difference from $b_1 * a_1 + b_2 * a_2$:
 
 # %%
-show_difference(b_times_x, a_1 * b_1 + a_2 * b_2)
+show_difference(a_times_x, b_1 * a_1 + b_2 * a_2)
 
 # %% [markdown]
-# $|\vec{\mathbf{b}}| * y$:
+# $|\vec{\mathbf{a}}| * b'_2$:
 
 # %%
-b_times_y: Real = sympy.simplify(sympy.sympify(b.magnitude() * y))
-b_times_y
+a_times_y: Real = sympy.simplify(sympy.sympify(a.magnitude() * b_prime_2))
+a_times_y
 
 # %% [markdown]
-# Its difference from $b_1 * a_2 - b_2 * a_1$:
+# Its difference from $a_1 * b_2 - a_2 * b_1$:
 
 # %%
-show_difference(b_times_y, b_1 * a_2 - b_2 * a_1)
+show_difference(a_times_y, a_1 * b_2 - a_2 * b_1)
 
 # %% [markdown]
 # ## The product built from them is gacalc's geometric product
@@ -208,8 +210,8 @@ show_difference(b_times_y, b_1 * a_2 - b_2 * a_1)
 
 # %%
 built: Versor = (
-    Scalar(b.magnitude())
-    * (Versor.from_real(x) + Scalar(y) * (Vector.e_1 * Vector.e_2))
+    Scalar(a.magnitude())
+    * (Versor.from_real(b_prime_1) + Scalar(b_prime_2) * (Vector.e_1 * Vector.e_2))
 ).simplified()
 built
 
@@ -218,19 +220,19 @@ built
 # values:
 
 # %%
-show_mult(at_values(b, values), at_values(a, values))
+show_mult(at_values(a, values), at_values(b, values))
 
 # %% [markdown]
 # Then with every coordinate a symbol:
 
 # %%
-show_mult(b, a)
+show_mult(a, b)
 
 # %% [markdown]
-# $\vec{\mathbf{b}} * \vec{\mathbf{a}}$:
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}}$:
 
 # %%
-product: Versor = (b * a).simplified()
+product: Versor = (a * b).simplified()
 product
 
 # %% [markdown]
@@ -242,42 +244,42 @@ show_difference(product, built)
 # %% [markdown]
 # ## The two parts are the dot and the wedge
 #
-# The plain-number part is the dot product $\vec{\mathbf{b}} \cdot \vec{\mathbf{a}}$:
+# The plain-number part is the dot product $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}$:
 
 # %%
-dot: Real = b.dot(a).scalar_part()
+dot: Real = a.dot(b).scalar_part()
 dot
 
 # %% [markdown]
-# Its difference from $|\vec{\mathbf{b}}| * x$:
+# Its difference from $|\vec{\mathbf{a}}| * b'_1$:
 
 # %%
-show_difference(dot, b.magnitude() * x)
+show_difference(dot, a.magnitude() * b_prime_1)
 
 # %% [markdown]
 # The $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ part is the wedge
-# $\vec{\mathbf{b}} \wedge \vec{\mathbf{a}}$:
+# $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$:
 
 # %%
-wedge: Bivector = b ^ a
+wedge: Bivector = a ^ b
 wedge
 
 # %% [markdown]
 # Its difference from
-# $|\vec{\mathbf{b}}| * y * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$:
+# $|\vec{\mathbf{a}}| * b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$:
 
 # %%
-show_difference(wedge, Scalar(b.magnitude() * y) * (Vector.e_1 * Vector.e_2))
+show_difference(wedge, Scalar(a.magnitude() * b_prime_2) * (Vector.e_1 * Vector.e_2))
 
 # %% [markdown]
 # Together they are the product.
-# $\vec{\mathbf{b}} \cdot \vec{\mathbf{a}} + \vec{\mathbf{b}} \wedge \vec{\mathbf{a}}$:
+# $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$:
 
 # %%
 (Scalar(dot) + wedge).simplified()
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{b}} * \vec{\mathbf{a}}$:
+# Its difference from $\vec{\mathbf{a}} * \vec{\mathbf{b}}$:
 
 # %%
 show_difference(product, Scalar(dot) + wedge)
@@ -309,7 +311,7 @@ values_with_c: list[tuple[sympy.Symbol, Real]] = [
 # $\vec{\mathbf{b}}$ runs along the quarter turn of
 # $\vec{\mathbf{b}} - \vec{\mathbf{a}}$. Before running the cell, predict the dot
 # product of the side with its quarter turn.
-# $(\vec{\mathbf{b}} - \vec{\mathbf{a}}) \cdot r(\vec{\mathbf{b}} - \vec{\mathbf{a}}; \pi/2)$:
+# $(\vec{\mathbf{b}} - \vec{\mathbf{a}}) \cdot \vec{\mathbf{r}}(\vec{\mathbf{b}} - \vec{\mathbf{a}}; \pi/2)$:
 
 # %%
 side_dot_turn: Real = (b - a).dot((b - a).rotate_90_degrees()).scalar_part()
@@ -403,6 +405,7 @@ with scene_around(points=[P_A, P_B, P_C], basis=False) as fig_angle:
         head=P_B,
         color=GREEN,
         text=r"$\vec{\mathbf{b}} - \vec{\mathbf{a}}$",
+        align=LabelPos.l,
     )
     arrow(
         tail=P_A,

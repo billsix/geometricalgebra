@@ -1,12 +1,11 @@
 """Shared vectors for the 2D projection / rejection figures (``proj1`` … ``sp5``).
 
-The result figures show :math:`\\vec{a}` projected onto the line through
-:math:`\\vec{b}`; the derivation figures (``sp*``) rotate the whole picture so
-:math:`\\vec{b}` lies on the x-axis, read the projection off as the x-coordinate, and
-rotate back. All of them share the one :math:`\\vec{a}`, :math:`\\vec{b}` fixed here
-(``a`` is the rotation sequence's, length 1.25 at 66°; ``b`` is length 1 at 20°), so
-every figure agrees. Primitives come from :mod:`gacalc.epixscene.scene2d`. CC0, like the hand-drawn
-SVGs these replace.
+The result figures show x projected onto the line through a; the derivation figures
+(``sp*``) rotate the whole picture so a lies on the e_1 axis, read the projection off as
+the first coordinate, and rotate back. All of them share the one x and the one a fixed
+here (x, named ``A`` below, is the rotation sequence's, length 1.25 at 66°; a, named
+``B``, is length 1 at 20°), so every figure agrees. Primitives come from
+:mod:`gacalc.epixscene.scene2d`. CC0, like the hand-drawn SVGs these replace.
 """
 
 from __future__ import annotations
@@ -45,14 +44,14 @@ PROJ: Point = _project_point(a=A, b=B)  # project(a, b): along b
 LINE_LOW: Point = Point(x=-0.55 * B.x1(), y=-0.55 * B.x2())
 LINE_HIGH: Point = Point(x=1.65 * B.x1(), y=1.65 * B.x2())
 
-# Standard position: rotate everything by -B_ANGLE, so b lands on the x-axis at (|b|, 0)
-# and a's angle drops from 66° to 46°. The projection is then just a's x-coordinate.
+# Standard position: rotate everything by -B_ANGLE, so a lands on the e_1 axis at (|a|, 0)
+# and x's angle drops from 66° to 46°. The projection is then just x's first coordinate.
 A_ROT: Point = polar(radius=A_LENGTH, angle=A_ANGLE - B_ANGLE)
 B_ROT: Point = polar(radius=B_LENGTH, angle=0.0)
 PROJ_ROT: Point = Point(x=A_ROT.x1(), y=0.0)  # keep x, drop y
 
 # One box for the upright (result) figures, one for the standard-position figures (b on
-# the x-axis pushes the useful area to the right). Same UNIT_SCALE_IN, so one scale.
+# the e_1 axis pushes the useful area to the right). Same UNIT_SCALE_IN, so one scale.
 PROJ_LOWER_LEFT: Point = Point(x=-0.6, y=-0.45)
 PROJ_UPPER_RIGHT: Point = Point(x=1.7, y=1.5)
 SP_LOWER_LEFT: Point = Point(x=-0.6, y=-0.5)

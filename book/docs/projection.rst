@@ -22,30 +22,46 @@ Projection
    written. The companion page :doc:`proof-projection` derives the same result by rotating to
    standard position.
 
-The projection of :math:`\vec{\mathbf{a}}` onto :math:`\vec{\mathbf{b}}` is the part of :math:`\vec{\mathbf{a}}` that
-points along :math:`\vec{\mathbf{b}}` — its shadow on the line through :math:`\vec{\mathbf{b}}`.
+The projection of :math:`\vec{\mathbf{x}}` onto :math:`\vec{\mathbf{a}}` is the part of :math:`\vec{\mathbf{x}}` that
+points along :math:`\vec{\mathbf{a}}` — its shadow on the line through :math:`\vec{\mathbf{a}}`. Here
+:math:`\vec{\mathbf{x}}` is the input and :math:`\vec{\mathbf{a}}` is held still, so it is written
+
+.. math::
+
+   \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) \overset{\text{def}}{=} \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}).
+
+Most mathematics books write :math:`\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})`. This book writes
+:math:`\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})` throughout, with the constant after the semicolon, where
+:doc:`notation` puts every constant.
 
 .. figure:: _static/epix/proj1.*
    :align: center
-   :alt: a and b, the line through b, and the foot of the perpendicular from a
+   :alt: x and a, the line through a, and the foot of the perpendicular from x
 
-The projection runs along :math:`\vec{\mathbf{b}}`; the **rejection** is what is left over,
-perpendicular to :math:`\vec{\mathbf{b}}`.
+The projection runs along :math:`\vec{\mathbf{a}}`; the **rejection** is what is left over,
+perpendicular to :math:`\vec{\mathbf{a}}`:
+
+.. math::
+
+   \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) \overset{\text{def}}{=} \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}).
+
+Most mathematics books write :math:`\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})`, and this book writes
+:math:`\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})`.
 
 .. figure:: _static/epix/proj2.*
    :align: center
-   :alt: the projection of a along b and the rejection perpendicular to b, meeting at a right angle
+   :alt: the projection of x along a and the rejection perpendicular to a, meeting at a right angle
 
-Together they add back up to :math:`\vec{\mathbf{a}}`.
+Together they add back up to :math:`\vec{\mathbf{x}}`.
 
 .. figure:: _static/epix/proj3.*
    :align: center
-   :alt: projection plus rejection, tip-to-tail, equal to a
+   :alt: projection plus rejection, tip-to-tail, equal to x
 
 What the two parts do to the product
 ------------------------------------
 
-Multiply each part by :math:`\vec{\mathbf{a}}`. The part along :math:`\vec{\mathbf{a}}` is a number
+Let :math:`\vec{\mathbf{x}} = \vec{\mathbf{b}}`, and multiply each part by :math:`\vec{\mathbf{a}}`. The part along :math:`\vec{\mathbf{a}}` is a number
 times :math:`\vec{\mathbf{a}}`, so its product with :math:`\vec{\mathbf{a}}` is a plain number. The
 part across is perpendicular to :math:`\vec{\mathbf{a}}`, and the product of perpendicular vectors
 is a pure piece of plane, a multiple of :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`. Since
@@ -54,8 +70,8 @@ is a pure piece of plane, a multiple of :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf
 .. math::
 
    \vec{\mathbf{a}} * \vec{\mathbf{b}}
-     = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
-     + \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
+     = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
+     + \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}).
 
 The next chapter, :doc:`product-from-projection`, names the two pieces. The companion notebook
 computes each one with symbolic coordinates; the Lean proofs are ``mul_proj_eq_dot`` and

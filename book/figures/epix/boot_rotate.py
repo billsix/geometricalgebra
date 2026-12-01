@@ -12,11 +12,11 @@
 # ---
 
 # %% [markdown]
-# # boot_rotate — a rotation is a blend of $\vec{\mathbf{v}}$ and its quarter turn
+# # boot_rotate — a rotation is a blend of $\vec{\mathbf{x}}$ and its quarter turn
 #
-# To rotate $\vec{\mathbf{v}}$ by $\theta$, walk $\cos(\theta)$ of the way along
-# $\vec{\mathbf{v}}$ (blue), then $\sin(\theta)$ of the way along its quarter turn
-# $\vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)$ (green), and land on the rotated vector
+# To rotate $\vec{\mathbf{x}}$ by $\theta$, walk $\cos(\theta)$ of the way along
+# $\vec{\mathbf{x}}$ (blue), then $\sin(\theta)$ of the way along its quarter turn
+# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$ (green), and land on the rotated vector
 # (purple). Built with `epix`; `tools/render_epix_figures.py` writes
 # `_static/epix/boot-rotate.{pdf,png}`. CC0.
 
@@ -51,7 +51,7 @@ from gacalc.epixscene.scene2d import (
 
 # %%
 fig: PendingFigure
-# basis=False: the figure's own cos(theta) * v leg lies near e_1 at about unit length,
+# basis=False: the figure's own cos(theta) * x leg lies near e_1 at about unit length,
 # so the basis label would collide with its label
 with unit_circle_scene(
     lower_left=Point(x=-0.9, y=-0.45), upper_right=Point(x=1.55, y=1.5), basis=False
@@ -65,13 +65,13 @@ with unit_circle_scene(
     dashed_vector(
         tail=ORIGIN,
         head=ROTATE_V_PERP,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)$",
+        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
         offset=Point(x=-4, y=6),
         align=epix.LabelPos.l,
     )
     vector(
         head=ROTATE_V,
-        text=r"$\vec{\mathbf{v}}$",
+        text=r"$\vec{\mathbf{x}}$",
         offset=Point(x=7, y=-3),
         align=epix.LabelPos.r,
     )
@@ -79,7 +79,7 @@ with unit_circle_scene(
         tail=ORIGIN,
         head=ROTATE_COS_PART,
         color=BLUE,
-        text=r"$\cos(\theta) * \vec{\mathbf{v}}$",
+        text=r"$\cos(\theta) * \vec{\mathbf{x}}$",
         offset=Point(x=4, y=-9),
         align=epix.LabelPos.br,
     )
@@ -87,14 +87,14 @@ with unit_circle_scene(
         tail=ROTATE_COS_PART,
         head=ROTATE_RESULT,
         color=GREEN,
-        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{v}}; \pi/2)$",
+        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
         offset=Point(x=8, y=0),
         align=epix.LabelPos.r,
     )
     colored_vector(
         head=ROTATE_RESULT,
         color=PURPLE,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{v}}; \theta)$",
+        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
         offset=Point(x=4, y=7),
         align=epix.LabelPos.tr,
     )

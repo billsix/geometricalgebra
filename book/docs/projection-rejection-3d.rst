@@ -21,27 +21,27 @@ Projection and Rejection in 3D
    below are drafted and render via `make docs`; the narrative is still to be written. The
    one-plane-at-a-time derivation is :doc:`proof-projection-3d`.
 
-In three dimensions a vector :math:`\vec{\mathbf{a}}` can be projected onto any of the three coordinate
-planes :math:`\mathbf{e}_{12}` (the xy-plane), :math:`\mathbf{e}_{23}` (yz) and :math:`\mathbf{e}_{31}` (zx).
+In three dimensions a vector :math:`\vec{\mathbf{x}}` can be projected onto any of the three coordinate
+planes :math:`\mathbf{e}_{12}` (the plane you called xy), :math:`\mathbf{e}_{23}` (yz) and :math:`\mathbf{e}_{31}` (zx).
 
 .. figure:: _static/epix/proj3d-overview.*
    :align: center
-   :alt: a vector a and the three coordinate planes
+   :alt: a vector x and the three coordinate planes
 
 Onto each plane, the projection lies in the plane and the rejection is the perpendicular
 remainder.
 
 .. figure:: _static/epix/proj3d-e12.*
    :align: center
-   :alt: projection of a onto the e12 (xy) plane and the perpendicular rejection
+   :alt: projection of x onto the e12 (xy) plane and the perpendicular rejection
 
 .. figure:: _static/epix/proj3d-e23.*
    :align: center
-   :alt: projection of a onto the e23 (yz) plane and the perpendicular rejection
+   :alt: projection of x onto the e23 (yz) plane and the perpendicular rejection
 
 .. figure:: _static/epix/proj3d-e31.*
    :align: center
-   :alt: projection of a onto the e31 (zx) plane and the perpendicular rejection
+   :alt: projection of x onto the e31 (zx) plane and the perpendicular rejection
 
 .. note::
 
@@ -55,10 +55,10 @@ Onto any plane, and the product split
 The same split works for any plane through the origin, :math:`B = \vec{\mathbf{p}} \wedge
 \vec{\mathbf{q}}`: the projection lies in the plane, the rejection is perpendicular to both
 :math:`\vec{\mathbf{p}}` and :math:`\vec{\mathbf{q}}`, and the two add back up to
-:math:`\vec{\mathbf{a}}`. Onto a line, the split of the product from :doc:`projection` carries over
-to space unchanged: :math:`\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})`
+:math:`\vec{\mathbf{x}}`. Onto a line, the split of the product from :doc:`projection` carries over
+to space unchanged: :math:`\vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})`
 is the dot product :math:`\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}`, and
-:math:`\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})` is the wedge
+:math:`\vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})` is the wedge
 :math:`\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}`, now with a part in each of the three coordinate
 planes. The companion notebook computes each step with symbolic coordinates; the Lean proofs are
 ``project_add_reject`` (``proofs/GacalcProofs/Projection3D.lean``) and ``mul_proj_eq_dot`` and

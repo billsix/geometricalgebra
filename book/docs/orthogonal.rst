@@ -40,41 +40,41 @@ their dot product being zero:
 
 The test needs no angle and no square root, and it also covers the zero vector, which is orthogonal to
 every vector. The quarter turn of :doc:`plotting-a-table` is the first example: the vector
-:math:`v_1 * \vec{\mathbf{e}}_1 + v_2 * \vec{\mathbf{e}}_2` and its quarter turn
-:math:`-v_2 * \vec{\mathbf{e}}_1 + v_1 * \vec{\mathbf{e}}_2` have dot product
-:math:`v_1 * (-v_2) + v_2 * v_1 = 0`.
+:math:`\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2` and its quarter turn
+:math:`-x_2 * \vec{\mathbf{e}}_1 + x_1 * \vec{\mathbf{e}}_2` have dot product
+:math:`x_1 * (-x_2) + x_2 * x_1 = 0`.
 
 The two parts of a vector
 -------------------------
 
 Projection and rejection were built to split a vector along a direction and across it. The pieces
 :doc:`projection` drew meet at a right angle, and now that has a name: the rejection of
-:math:`\vec{\mathbf{a}}` from :math:`\vec{\mathbf{b}}` is orthogonal to :math:`\vec{\mathbf{b}}`,
+:math:`\vec{\mathbf{x}}` from :math:`\vec{\mathbf{a}}` is orthogonal to :math:`\vec{\mathbf{a}}`,
 
 .. math::
    :label: eq-rejection-orthogonal
 
-   \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) \cdot \vec{\mathbf{b}} = 0,
+   \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) \cdot \vec{\mathbf{a}} = 0,
 
 and so is the projection to the rejection, because the projection is a number times
-:math:`\vec{\mathbf{b}}`. Machine-checked as ``reject_perp_dot`` (and, as a statement about the
+:math:`\vec{\mathbf{a}}`. Machine-checked as ``reject_perp_dot`` (and, as a statement about the
 cosine, ``reject_perp``) in ``proofs/GacalcProofs/Projection2D.lean`` and
 ``proofs/GacalcProofs/StudentTrigForms.lean``, with the roles of the two vectors swapped.
 
 .. figure:: _static/epix/proj2.*
    :align: center
-   :alt: the projection of a along b and the rejection perpendicular to b, meeting at a right angle
+   :alt: the projection of x along a and the rejection perpendicular to a, meeting at a right angle
 
-Two orthogonal parts that add up to :math:`\vec{\mathbf{a}}` are the legs of a right triangle with
-:math:`\vec{\mathbf{a}}` as its hypotenuse, so their squared lengths add up to the squared length of
-:math:`\vec{\mathbf{a}}`, which is Pythagoras:
+Two orthogonal parts that add up to :math:`\vec{\mathbf{x}}` are the legs of a right triangle with
+:math:`\vec{\mathbf{x}}` as its hypotenuse, so their squared lengths add up to the squared length of
+:math:`\vec{\mathbf{x}}`, which is Pythagoras:
 
 .. math::
    :label: eq-pythagoras
 
-   |\vec{\mathbf{a}}|^2
-   = |\operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})|^2
-   + |\operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})|^2.
+   |\vec{\mathbf{x}}|^2
+   = |\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})|^2
+   + |\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})|^2.
 
 Orthogonal frames
 -----------------
@@ -87,11 +87,11 @@ multiples are projections, with nothing left over to correct:
 .. math::
    :label: eq-orthogonal-coordinates
 
-   \vec{\mathbf{c}}
-   = \operatorname{proj}_{\vec{\mathbf{w}}_1}(\vec{\mathbf{c}})
-   + \operatorname{proj}_{\vec{\mathbf{w}}_2}(\vec{\mathbf{c}}).
+   \vec{\mathbf{x}}
+   = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{w}}_1)
+   + \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{w}}_2).
 
-Each projection is found by itself, from :math:`\vec{\mathbf{c}}` and one frame vector, the way
+Each projection is found by itself, from :math:`\vec{\mathbf{x}}` and one frame vector, the way
 :doc:`projection` found it, so a frame that is orthogonal turns a vector into coordinates one
 coordinate at a time.
 
@@ -102,11 +102,11 @@ second by its rejection from the first.
 
    \vec{\mathbf{w}}_1 = \vec{\mathbf{a}},
    \qquad
-   \vec{\mathbf{w}}_2 = \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
+   \vec{\mathbf{w}}_2 = \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}).
 
 By :eq:`eq-rejection-orthogonal` they are orthogonal, and they span the same plane as
 :math:`\vec{\mathbf{a}}` and :math:`\vec{\mathbf{b}}`, because :math:`\vec{\mathbf{b}}` is
-:math:`\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})` plus :math:`\vec{\mathbf{w}}_2`. In
+:math:`\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})` plus :math:`\vec{\mathbf{w}}_2`. In
 gacalc this is ``make_orthogonal_frame``. In space the same step is taken once for each vector, rejecting
 every earlier vector: that is :doc:`frames-qr`.
 

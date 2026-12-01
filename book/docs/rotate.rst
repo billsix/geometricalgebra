@@ -47,11 +47,11 @@ That leaves two questions, and the two pages below answer them in order.
 
    .. figure:: _static/epix/rotate-goal.*
       :align: center
-      :alt: the goal — rotate a-vector by an angle
+      :alt: the goal — rotate x by an angle
 
 #. **How do we get the rotation from two vectors, without ever finding the angle?**
    :doc:`proof-rotate-from-a-to-b` does it with three of those rotations: swing :math:`\vec{\mathbf{a}}`
-   onto the x-axis, turn up to where :math:`\vec{\mathbf{b}}` went, and swing back.
+   onto the :math:`\vec{\mathbf{e}}_1` axis, turn up to where :math:`\vec{\mathbf{b}}` went, and swing back.
 
 Later, once we have the **geometric product**, rotation gets a coordinate-free definition: the
 product of the two vectors *is* the rotation (:doc:`geometric-product`,

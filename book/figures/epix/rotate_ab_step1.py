@@ -12,9 +12,9 @@
 # ---
 
 # %% [markdown]
-# # rotate_ab_step1 — swing $\vec{\mathbf{a}}$ onto the x-axis
+# # rotate_ab_step1 — swing $\vec{\mathbf{a}}$ onto the e_1 axis
 #
-# Step 1: rotate the whole picture so $\vec{\mathbf{a}}$ lands on the x-axis at
+# Step 1: rotate the whole picture so $\vec{\mathbf{a}}$ lands on the e_1 axis at
 # $|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$, and $\vec{\mathbf{b}}$ is carried to
 # $\vec{\mathbf{b}}'$. The faint dashed arrows are the originals. Built with `epix`;
 # `render_epix_figures.py`. CC0.

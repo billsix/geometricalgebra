@@ -65,30 +65,31 @@ from gacalc.transforms import compose_intermediate_fns, translate
 # %% [markdown]
 # ## Coordinates are relative to a sheet
 #
-# A point with coordinates $x$ and $y$ on the standard sheet is
-# $x * \vec{\mathbf{e}}_1 + y * \vec{\mathbf{e}}_2$:
+# A point with coordinates $x_1$ and $x_2$ on the standard sheet is
+# $\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2$:
 
 # %%
-x: sympy.Symbol
-y: sympy.Symbol
-x, y = sympy.symbols("x y", real=True)
-p: Vector = Scalar(x) * e_1 + Scalar(y) * e_2
-p
+x_1: sympy.Symbol
+x_2: sympy.Symbol
+x_1, x_2 = sympy.symbols("x_1 x_2", real=True)
+x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+x
 
 # %% [markdown]
-# Now slide the whole sheet by a vector $\vec{\mathbf{b}}$, with the translate $T_b$:
+# Now slide the whole sheet by a vector $\vec{\mathbf{b}}$, with the translate
+# $t(\Box; \vec{\mathbf{b}})$:
 
 # %%
 b: Vector = G.symbolic_vector(prefix="b")
 T: InvertibleFunction[Vector] = translate(b=b)
-T(p)
+T(x)
 
 # %% [markdown]
-# The spot that had coordinates $(x, y)$ is carried to
-# $(x + b_1) * \vec{\mathbf{e}}_1 + (y + b_2) * \vec{\mathbf{e}}_2$. Measured on the
+# The spot that had coordinates $(x_1, x_2)$ is carried to
+# $(x_1 + b_1) * \vec{\mathbf{e}}_1 + (x_2 + b_2) * \vec{\mathbf{e}}_2$. Measured on the
 # standard sheet its coordinates changed; measured on the slid sheet they are still
-# $(x, y)$: still $x$ steps of the sheet's first arrow and $y$ of its second, from the
-# sheet's own origin, which is now at $\vec{\mathbf{b}}$:
+# $(x_1, x_2)$: still $x_1$ steps of the sheet's first arrow and $x_2$ of its second,
+# from the sheet's own origin, which is now at $\vec{\mathbf{b}}$:
 
 # %%
 T(0 * e_1)
@@ -115,12 +116,13 @@ R
 R(1 * e_1)
 
 # %% [markdown]
-# Turn, then slide: $f = T_b \circ R$. It carries the spot $(x, y)$ of the standard
-# sheet to
+# Turn, then slide:
+# $f(\Box; \vec{\mathbf{b}}) = t(\Box; \vec{\mathbf{b}}) \circ \vec{\mathbf{r}}(\Box; 45°)$.
+# It carries the spot $(x_1, x_2)$ of the standard sheet to
 
 # %%
 f: InvertibleFunction[Vector] = T @ R
-f(p).simplified()
+f(x).simplified()
 
 # %% [markdown]
 # The values used to draw the figures. Change them and rerun.
@@ -171,10 +173,10 @@ draw(identity())
 # %% [markdown]
 # ## Reading right to left: every step on the standard sheet
 #
-# Read $T_b \circ R$ the way you evaluate $\sin(\cos(x))$: the inner function first.
-# The sheet turns $45°$ about the standard origin; then the turned sheet slides by
-# $\vec{\mathbf{b}}$, measured with the standard arrows. After each step, the next one
-# is measured against the standard sheet, as if nothing had moved.
+# Read $t(\Box; \vec{\mathbf{b}}) \circ \vec{\mathbf{r}}(\Box; 45°)$ with the inner
+# function first. The sheet turns $45°$ about the standard origin; then the turned sheet
+# slides by $\vec{\mathbf{b}}$, measured with the standard arrows. After each step, the
+# next one is measured against the standard sheet, as if nothing had moved.
 
 # %%
 standard_steps: list[InvertibleFunction[Vector]] = list(
@@ -187,7 +189,7 @@ for step in standard_steps:
 # %% [markdown]
 # ## Reading left to right: every step on the relative sheet
 #
-# Now read the same $T_b \circ R$ from the left. The sheet slides by
+# Now read the same composition from the left. The sheet slides by
 # $\vec{\mathbf{b}}$; then it turns $45°$, but about its **own** origin, now at
 # $\vec{\mathbf{b}}$. Read this way, the triangle turns in place, about the corner of
 # its own sheet. That is the reading that makes "turn the paddle about its center, then
@@ -204,33 +206,33 @@ for step in relative_steps:
 # Same last picture. Before reading on, ask yourself why: the middle pictures disagree,
 # so why do the ends agree?
 #
-# They agree because both sequences end with the same function, $T_b \circ R$; only
+# They agree because both sequences end with the same function, $f$; only
 # the stories in between differ. Measured on the standard sheet, the turn happened
 # first. Measured on the slid sheet, the slide happened first and the turn was about
 # the slid origin, which is the same thing said from a different sheet.
 #
 # The check, at every spot: the last function of each sequence, applied to
-# $x * \vec{\mathbf{e}}_1 + y * \vec{\mathbf{e}}_2$, against $f$ applied to it.
+# $\vec{\mathbf{x}}$, against $f(\vec{\mathbf{x}}; \vec{\mathbf{b}})$.
 # Reading right to left, their difference:
 
 # %%
-show_difference(standard_steps[-1](p), f(p))
+show_difference(standard_steps[-1](x), f(x))
 
 # %% [markdown]
 # reading left to right, their difference:
 
 # %%
-show_difference(relative_steps[-1](p), f(p))
+show_difference(relative_steps[-1](x), f(x))
 
 # %% [markdown]
-# The middle steps differ. Right to left, the middle picture is $R$ alone, which
+# The middle steps differ. Right to left, the middle picture is the turn alone, which
 # carries the origin nowhere:
 
 # %%
 standard_steps[1](0 * e_1)
 
 # %% [markdown]
-# Left to right, the middle picture is $T_b$ alone, which carries the origin to
+# Left to right, the middle picture is the slide alone, which carries the origin to
 # $\vec{\mathbf{b}}$:
 
 # %%
@@ -239,16 +241,17 @@ relative_steps[1](0 * e_1)
 # %% [markdown]
 # ## The order of the functions does matter
 #
-# Reading direction is a choice of story; the order of the functions is not. Slide
-# first and turn after, $R \circ T_b$, and the slide itself gets turned: the sheet's
-# origin lands at $R(\vec{\mathbf{b}})$ instead of $\vec{\mathbf{b}}$. Where each
-# composition carries the origin, first $T_b \circ R$:
+# Reading direction is a choice of story; the order of the functions is not. Slide first
+# and turn after, $\vec{\mathbf{r}}(\Box; 45°) \circ t(\Box; \vec{\mathbf{b}})$, and the
+# slide itself gets turned: the sheet's origin lands at
+# $\vec{\mathbf{r}}(\vec{\mathbf{b}}; 45°)$ instead of $\vec{\mathbf{b}}$. Where each
+# composition carries the origin, first turn then slide:
 
 # %%
 f(0 * e_1).simplified()
 
 # %% [markdown]
-# then $R \circ T_b$:
+# then slide then turn:
 
 # %%
 f_swapped: InvertibleFunction[Vector] = R @ T
@@ -261,21 +264,21 @@ f_swapped(0 * e_1).simplified()
 draw(f_swapped)
 
 # %% [markdown]
-# Read left to right, $R \circ T_b$ says: turn the sheet about the standard origin
+# Read left to right, slide-then-turn says: turn the sheet about the standard origin
 # first, then slide along the *turned* sheet's arrows. Read right to left it says: slide
 # along the standard arrows, then turn everything, slide included, about the standard
-# origin. Same picture either way, and a different picture from $T_b \circ R$.
+# origin. Same picture either way, and a different picture from turn-then-slide.
 
 # %% [markdown]
 # ## The coordinates, relative to each sheet
 #
-# Finally, the coordinates. The spot of the carried sheet with coordinates $(x, y)$ on
-# that sheet has standard coordinates
+# Finally, the coordinates. The spot of the carried sheet with coordinates $(x_1, x_2)$
+# on that sheet has standard coordinates
 
 # %%
-(f(p).simplified().coefficient(e_1), f(p).simplified().coefficient(e_2))
+(f(x).simplified().coefficient(e_1), f(x).simplified().coefficient(e_2))
 
 # %% [markdown]
 # and the inverse function reads them back: given a spot in standard coordinates, it
 # says where that spot is on the carried sheet. Applied to the carried spot, it returns
-# $(x, y)$.
+# $(x_1, x_2)$.
