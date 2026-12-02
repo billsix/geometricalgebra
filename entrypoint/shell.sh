@@ -16,7 +16,7 @@ cd /gacalc/
 # GACALC_DIMS default, mirroring make dist's GACALC_DIMS=1,2,3,4,5.
 DEV_DIMS=1,2,3
 GACALC_DIMS=$DEV_DIMS python tools/gen_specialized.py
-uv pip install --python $(which python) --no-deps --no-index --no-build-isolation -e .
+pip install --quiet --no-deps --no-index --no-build-isolation -e .
 # No args -> interactive shell (as before). Args (a `-c '...'` payload from
 # `make shell-exec`) -> run them after setup, in a fresh bash not under -e.
 exec bash "$@"

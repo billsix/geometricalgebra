@@ -20,7 +20,7 @@ cd /gacalc
 # gacalc. (Without the header they'd request no kernel and myst_nb would fall back to
 # a python that can't see the venv's gacalc.)
 python tools/gen_specialized.py
-uv pip install --python "$(which python)" --no-deps --no-index --no-build-isolation -e .
+pip install --quiet --no-deps --no-index --no-build-isolation -e .
 
 # Convert the percent-format notebooks (notebooks/*.py, the one notebook directory) to
 # .ipynb inside the book's source tree, so myst_nb can execute and render them as

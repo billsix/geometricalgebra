@@ -433,8 +433,10 @@ over a "run it on your host" instruction.
   source) to a gitignored `.ipynb`. **`make spyder`** opens the Spyder IDE; it needs an image built with
   `USE_SPYDER=1` (default 0) and says so if not.
 - **Pinned image dependencies** — the image installs every Python package at the exact version in
-  `constraints.txt` (`uv pip compile` of `pyproject.toml`'s dependencies + extras and
-  `entrypoint/image-requirements.in`), applied in the Dockerfile's late dependency layer;
+  `constraints.txt` (a `pip freeze` of a clean venv holding `pyproject.toml`'s dependencies + extras and
+  `entrypoint/image-requirements.in`, written by `make update-pins`), applied in the Dockerfile's late
+  dependency layer with `pip install --force-reinstall` (`entrypoint/pyproject_requirements.py` turns
+  the pyproject lists into a requirements file, since pip cannot install them without gacalc);
   `pyproject.toml` stays loose for the library's consumers. The format gate's `ruff` and `ty` come from
   the `dev` extra, so they are pinned there too, never installed from dnf (a dnf package cannot be pinned, and
   CI's fresh image would get a newer gate than a local one). pyright is pinned in

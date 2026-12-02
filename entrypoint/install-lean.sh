@@ -2,7 +2,7 @@
 # Install Lean 4 (https://lean-lang.org) — the open-source theorem prover / proof
 # assistant — via elan, its official toolchain manager. Lean is not a Fedora dnf
 # package; elan is fetched with the official curl installer (the same
-# network-at-build style this image already uses for other tools, e.g. uv pip).
+# network-at-build style this image already uses for other tools, e.g. pip).
 # elan installs into $HOME/.elan, and this installs exactly ONE toolchain (lean +
 # lake): the one the proofs pin in proofs/lean-toolchain, so `lake` never has to
 # fetch a second one and an exported image has the proofs' Lean offline. The

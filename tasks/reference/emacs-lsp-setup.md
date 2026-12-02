@@ -19,7 +19,7 @@ convention that must hold. Durable; update in place. Written 2026-10-09 (William
   each fresh container, and without network it exits (`nodeenv failed`), leaving Emacs with no Python
   completion at all (`tasks/archive/2026/11/04/emacs-python-lsp-investigation.md`). The same pyright
   serves `make check-notebooks`. `shell.sh` activates the venv, generates the gitignored `g*.py`, and
-  `uv pip install -e .`, so the server resolves `import gacalc` and the generated modules.
+  `pip install -e .`, so the server resolves `import gacalc` and the generated modules.
 - lsp-mode also starts the **ruff** add-on beside pyright. The vendored lsp-mode ships a `ty-ls` client
   too, but at priority -1 it loses to lsp-pyright's 2 whenever `pyright-langserver` is on `PATH`; if
   pyright is missing, lsp-mode silently runs ty instead (github.com/billsix/multivariate-math's image

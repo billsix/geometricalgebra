@@ -309,8 +309,8 @@ notebook pages, with the `ModuleNotFoundError` only in `_build/html/reports/note
    which has the editable-installed gacalc. If Sphinx is a **system (dnf)** package,
    `sphinx-build` runs as `/usr/bin/python3` → the *system* `python3` kernel → gacalc
    not importable → every notebook fails. The Dockerfile therefore installs
-   **sphinx/furo/nbsphinx/myst-nb into the venv** (`uv pip install --python
-   /venv/bin/python`), NOT via dnf. (This is exactly how modelviewprojection does it;
+   **sphinx/furo/nbsphinx/myst-nb into the venv** (`pip install --force-reinstall`
+   with the venv active), NOT via dnf. (This is exactly how modelviewprojection does it;
    gacalc originally used dnf sphinx and every notebook silently failed.)
 2. **The notebook sources declare the kernel.** Each `notebooks/*.py` carries
    a jupytext header (`kernelspec: name: python3`) so the converted `.ipynb` requests
@@ -452,7 +452,7 @@ Dockerfile runs when `USE_JUPYTER=1` or `BUILD_DOCS=1` (the Sphinx PDF relies on
 
 dnf (`entrypoint/04-install-docs.sh`): `ImageMagick`, `latexmk`, `texlive-luahbtex`,
 `texlive-luatex85`, `texlive-lualatex-math`, `texlive-fontspec`, `texlive-gnu-freefont`, plus the
-support set above. The venv (`uv pip`, in the Dockerfile): `sphinx`, `furo`, `nbsphinx`, `myst-nb`
+support set above. The venv (`pip`, in the Dockerfile): `sphinx`, `furo`, `nbsphinx`, `myst-nb`
 (see "Executable notebooks" for why Sphinx must be in the venv). The
 `collection-latexrecommended`/`-fontsrecommended` collections come from
 `03-install-notebook-tex.sh`, which runs whenever `BUILD_DOCS=1`. The same set was added to `runClaudeInContainer` so the sandbox can build
