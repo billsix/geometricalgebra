@@ -23,7 +23,7 @@ is not on PyPI.
 ## Part I — The plane
 
 | Notebook | Book page |
-| --- | --- |
+| -- | -- |
 | `canonical-form.py` | Exact Answers, Not Decimals |
 | `notation.py` | How This Book Writes Functions |
 | `one-dimension.py` | One Dimension: m·x + b |
@@ -48,7 +48,7 @@ is not on PyPI.
 ## Part II — Space
 
 | Notebook | Book page |
-| --- | --- |
+| -- | -- |
 | `three-dimensions.py` | Into Three Dimensions |
 | `projection-rejection-3d.py` | Projection and Rejection in 3D |
 | `proof-cross.py` | Proof: The Cross Product by Rotating to Standard Position |
@@ -61,7 +61,7 @@ is not on PyPI.
 ## Part III — The 2D bootstrap
 
 | Notebook | Book page |
-| --- | --- |
+| -- | -- |
 | `bootstrap-rotation.py` | Step 1: Rotation, from Precalculus |
 | `bootstrap-projection.py` | Step 2: Projection, from Rotation |
 | `bootstrap-rotation-from-projection.py` | Step 3: Rotation from One Vector to Another, from Projection |
@@ -72,7 +72,7 @@ is not on PyPI.
 ## Part IV — Explorations
 
 | Notebook | What it explores |
-| --- | --- |
+| -- | -- |
 | `displaymv.py` | How multiplication works in G_n |
 | `displayg2.py` | 𝒢₂: multiplying in the plane |
 | `displayg2areas.py` | 𝒢₂: angles and areas |
@@ -88,7 +88,7 @@ is not on PyPI.
 ## Appendix — Reference notebooks
 
 | Notebook | Operation |
-| --- | --- |
+| -- | -- |
 | `reference-geometric-product.py` | The geometric product |
 | `reference-grade-projection.py` | Grade projection |
 | `reference-reverse.py` | The reverse |
