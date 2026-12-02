@@ -412,7 +412,7 @@ over a "run it on your host" instruction.
 - **`entrypoint/format.sh`** (via `make format`, the real gate) — `ruff check --fix`,
   `ruff format`, `ty check` (`src` including the generated g1–g3, `tests`/`tools`/`notebooks`, all clean), and
   `tools/check_changelog.py`
-  (the version↔changelog guard). `make check-changelog` runs that guard alone on the host. The
+  (the version↔changelog guard), then mdformat over the Markdown (88 columns, the root `.mdformat.toml`). `make check-changelog` runs that guard alone on the host. The
   vendored Emacs tree is excluded via `extend-exclude` in `pyproject.toml [tool.ruff]`, **not** a
   CLI flag (`ruff format` rejects `--extend-exclude`) — don't "fix" `format.sh` to pass it.
 - **`make ci-local`** (local only) — runs every `make` line in `.github/workflows/` (`checks.yml` and
