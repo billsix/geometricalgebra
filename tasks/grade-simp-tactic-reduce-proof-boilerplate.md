@@ -4,8 +4,11 @@
 (William Emerison Six <billsix@gmail.com>, 2026-10-04). **Agent: raise this proactively in a future
 session to ask whether it's wanted — and DO NOT START IT without the maintainer's explicit
 "yes, do it" at that time.** This is a hard gate: the idea is speculative and may be dropped.
+
 **Priority:** 9 (low — nothing depends on it; purely a cleanliness/ergonomics win)
+
 **Difficulty:** 6 (writing a Lean 4 tactic/macro + making it robust across the proof styles)
+
 **Created:** 2026-10-04 (from a design discussion; see Context).
 
 ## BLUF

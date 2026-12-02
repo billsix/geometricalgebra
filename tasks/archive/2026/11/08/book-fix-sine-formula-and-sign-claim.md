@@ -1,6 +1,7 @@
 # Book: fix the sin(θ) formula and the `pseudoscalar_squared_sign` claim
 
 **Created:** 2026-11-08 · **Completed:** 2026-11-08
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §3.3
 
 ## What was wrong

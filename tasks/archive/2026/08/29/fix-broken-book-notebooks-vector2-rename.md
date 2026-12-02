@@ -1,6 +1,7 @@
 # Fix 2 broken book notebooks — stale `Vector2`/`Bivector2` imports
 
 **Created:** 2026-08-28 · **Completed:** 2026-08-28
+
 **Source:** found while running the containerized book build as the final gate for
 `tasks/archive/2026/08/29/document-composable-function-math-identity.md`
 

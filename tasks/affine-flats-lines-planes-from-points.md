@@ -1,16 +1,24 @@
 # Affine lines/planes from points (calc-3 style), not origin-oriented
 
 **Status:** blocked
+
 **Priority:** 7
+
 **Difficulty:** 7
+
 **Started:** 2026-08-27 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** tasks/sources/pearson-geo.toml tools/points-lines-planes/plane, tools/points-lines-planes/intersection
+
 **Updated:** 2026-10-04 (William Emerison Six <billsix@gmail.com>) — citations re-verified;
 line-number anchor replaced by section/row names.
+
 **Blocked on:** maintainer answers the Open questions below — chiefly full PGA/CGA substrate vs a
 lightweight pedagogical representation. **This is the most under-specified bullet and potentially the
 largest (architectural).**
+
 **Recheck:** the Open questions below are answered (maintainer-gated; `/recheck-blocked` surfaces it).
+
 **Related:** `tasks/archive/2026/11/21/book-opening-vectors-supersede-geometry-types.md` (done: the book
 side, segments, rays and lines as `a + t * (b − a)` on `book/docs/geometry-from-vectors.rst`, right after
 vector-addition; it did not wait on this task) and its survey `tasks/reference/high-school-geometry-objects.md`,

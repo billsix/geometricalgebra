@@ -1,6 +1,7 @@
 # Book: plot from a table by turning the output with `e_1 * e_2`
 
 **Status:** done 2026-11-22
+
 **Created:** 2026-11-22 (William Emerison Six <billsix@gmail.com>)
 
 ## What this did

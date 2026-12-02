@@ -1,6 +1,7 @@
 # Fix the stale and false claims in the reference docs
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §1.1, §1.2, §2.1
 
 ## What changed

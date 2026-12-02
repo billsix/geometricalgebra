@@ -1,6 +1,7 @@
 # Lean proof — the algebra laws of 𝒢₂ and 𝒢₃ (associativity, distributivity, …)
 
 **Completed:** 2026-09-29 (William Emerison Six <billsix@gmail.com>)
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md` (the Lean-proofs umbrella)
 
 Proved that the from-scratch `G2` and `G3` are **associative, unital ℝ-algebras**. Landed in

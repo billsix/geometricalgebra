@@ -1,8 +1,11 @@
 # Voice pass + figures for the "Proof: Projection by Rotating to Standard Position" book page
 
 **Status:** proposed — maintainer's own voice pass (not agent-blocked)
+
 **Priority:** 7
+
 **Difficulty:** 3
+
 **Created:** 2026-10-04 (William Emerison Six <billsix@gmail.com>), spun off at the archive of
 `tasks/archive/2026/10/04/reduce-to-standard-position.md`
 

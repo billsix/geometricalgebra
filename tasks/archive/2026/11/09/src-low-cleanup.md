@@ -1,6 +1,7 @@
 # `src/` low cleanup: present-tense docstrings, docstring notation, dead code, moved-task citations
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** tasks/review/2026/11/08/repo-review.md §4.3, §2.4
 
 ## What changed

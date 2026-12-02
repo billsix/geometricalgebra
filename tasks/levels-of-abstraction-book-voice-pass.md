@@ -1,8 +1,11 @@
 # Voice pass + figures for the "Levels of Abstraction" book page
 
 **Status:** proposed — maintainer's own voice pass (not agent-blocked)
+
 **Priority:** 7
+
 **Difficulty:** 3
+
 **Created:** 2026-10-01 (William Emerison Six <billsix@gmail.com>)
 
 ## BLUF

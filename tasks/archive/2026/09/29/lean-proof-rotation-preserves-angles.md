@@ -1,6 +1,7 @@
 # Lean proof — a rotation preserves angles (2D and 3D)
 
 **Completed:** 2026-09-29 (William Emerison Six <billsix@gmail.com>)
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md` (the Lean-proofs umbrella)
 
 Proved that the versor sandwich `R v R⁻¹` **preserves angles**, in 𝒢₂ and 𝒢₃, via the clean algebraic

@@ -1,9 +1,13 @@
 # Frame peel inverse: reconsider head-first, remove the use-before-binding closures, revise the shared recursion rule
 
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>)
+
 **Priority:** 5
+
 **Difficulty:** 3
+
 **Created:** 2026-11-18 (William Emerison Six <billsix@gmail.com>)
+
 **Follows:** `tasks/archive/2026/11/18/frame-inverse-head-first-recursion.md`
 
 ## Outcome

@@ -1,6 +1,7 @@
 # Dockerfile: fail on a failed base install, ship a working entrypoint, fix stale comments
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §8.1
 
 ## What was wrong

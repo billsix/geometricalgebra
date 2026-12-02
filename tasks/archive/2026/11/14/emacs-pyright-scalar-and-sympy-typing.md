@@ -1,6 +1,7 @@
 # Investigate the type errors Emacs (pyright) reports for reals and sympy times multivectors
 
 **Done:** 2026-11-14. **Created:** 2026-11-10 (William Emerison Six <billsix@gmail.com>).
+
 **Branch:** `sp-e3-axis-and-scalar-typing`. Durable knowledge:
 `tasks/reference/pyright-sympy-coefficient-typing.md` (the cause, the measured spellings, and "What
 the code does now"); the rule is a `CLAUDE.md` convention bullet.

@@ -2,10 +2,15 @@
 
 **Status:** PARKED — filed to preserve the idea, NOT approved for implementation (William Emerison
 Six <billsix@gmail.com>, 2026-08-28). Do not start without a fresh go-ahead.
+
 **Priority:** 9
+
 **Difficulty:** 7
+
 **Created:** 2026-08-28 (spun out of the composable-function naming/patterns investigation)
+
 **Updated:** 2026-10-04 (William Emerison Six <billsix@gmail.com>)
+
 **See also:** `tasks/archive/2026/08/29/document-composable-function-math-identity.md` (archived — the docs-only sibling — the
 investigation that produced both tasks), `tasks/reference/transform-and-composable-function-layer.md`.
 

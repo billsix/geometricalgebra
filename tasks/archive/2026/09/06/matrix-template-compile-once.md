@@ -2,6 +2,7 @@
 
 **Created:** 2026-09-06 · **Completed:** 2026-09-06 (shipped in 0.0.20, `CHANGELOG.md`
 `## [0.0.20]` › Added / Changed)
+
 **Consumer:** github.com/billsix/modelviewprojection `tasks/archive/2026/09/06/ctc-use-gacalc-matrix-template.md`
 (to delete ten hand copies of the same code from its Code-the-Classics games once a release carried this).
 

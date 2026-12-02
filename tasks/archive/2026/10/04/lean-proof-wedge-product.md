@@ -1,7 +1,9 @@
 # Lean proof — wedge product (2D and 3D), from scratch + equivalence to general
 
 **Completed:** 2026-10-04 (`make lean` green)
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`.
+
 **Durable record:** `tasks/reference/lean-ga-proof-architecture.md` (inventory; coverage rows `wedge`,
 `vectorcalc.cross`, `measure.signed_volume`).
 

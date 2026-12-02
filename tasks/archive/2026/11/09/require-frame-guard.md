@@ -1,8 +1,11 @@
 # A shared `require_frame` guard, used everywhere a frame is required
 
 **Done:** 2026-11-09
+
 **Priority:** 5
+
 **Difficulty:** 2
+
 **Source:** conversation, 2026-11-09 (William Emerison Six <billsix@gmail.com>: "you know how there
 is a standard is_vector or are_vectors check, that throws an exception? can you make a similar one
 for frames, and then always use it instead of custom checks?")

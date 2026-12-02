@@ -1,9 +1,12 @@
 # Every proof gets a student-followable Python notebook that renders math notation
 
 **Status:** proposed — needs go-ahead (on the plan + the granularity question below). This is an
+
 **umbrella initiative**: a convention plus a **backfill** of the existing proofs. Standing preference
 from William Emerison Six <billsix@gmail.com> (2026-10-29).
+
 **Priority:** 5  (valuable, not blocking)
+
 **Difficulty:** 6  (small per notebook, but there are many proofs to backfill — see the backlog)
 
 **Scope narrowed (William Emerison Six <billsix@gmail.com>, 2026-11-16):** the *style* half of this

@@ -4,9 +4,13 @@
 definitions obtained 2026-08-31 (see below); the maintainer must confirm the proposed interpretation
 (absolute unit = the scalar 1, NOT `1*e_1`) and choose the predicate/tests. Not `blocked`: the gate is
 a decision, not an external condition.
+
 **Priority:** 7
+
 **Difficulty:** 3
+
 **Started:** 2026-08-27 (William Emerison Six <billsix@gmail.com>)
+
 **Updated:** 2026-10-04 (William Emerison Six <billsix@gmail.com>) — citations re-verified.
 
 ## BLUF

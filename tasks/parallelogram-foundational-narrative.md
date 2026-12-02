@@ -1,13 +1,19 @@
 # Center the parallelogram as the foundational shape (area, linear transforms)
 
 **Status:** blocked
+
 **Priority:** 6
+
 **Difficulty:** 3
+
 **Started:** 2026-08-27 (William Emerison Six <billsix@gmail.com>)
+
 **Updated:** 2026-10-04 (William Emerison Six <billsix@gmail.com>) — citations re-verified (the book
 still has no parallelogram narrative); line-number anchor replaced by section names.
+
 **Blocked on:** maintainer answers the Open questions below (book-narrative vs code/notebook deliverable;
 which primitives).
+
 **Recheck:** the Open questions below are answered (maintainer-gated; `/recheck-blocked` surfaces it).
 
 ## BLUF

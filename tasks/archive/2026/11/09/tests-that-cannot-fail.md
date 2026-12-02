@@ -1,6 +1,7 @@
 # Tests that cannot fail: make them check something
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §6.1, §6.2
 
 ## What was wrong, and what changed

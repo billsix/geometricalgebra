@@ -1,6 +1,7 @@
 # Document the algebraic identity of the composable-function layer (reference doc + docstrings)
 
 **Created:** 2026-08-28 · **Completed:** 2026-08-28
+
 **Source:** the naming/patterns investigation of 2026-08-28
 
 Docs-only (no behaviour change). The durable content lives in

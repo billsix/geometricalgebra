@@ -2,8 +2,10 @@
 
 **Created:** 2026-10-04 · **Completed:** 2026-10-04 (William Emerison Six <billsix@gmail.com>); `make lean` /
 full `check.sh` green at every step. Cosmetic/readability work, with no correctness or performance effect.
+
 **Followed:** `tasks/archive/2026/10/04/lean-object-in-getters-out-proof-style.md` (the conversion these
 proofs came from). **Successor (exploratory):** `tasks/grade-simp-tactic-reduce-proof-boilerplate.md`.
+
 **Durable record:** `tasks/reference/lean-ga-proof-architecture.md` — "Trimming vacuous `simp` args and
 dropping unused hypotheses", "Hypotheses: what each kind is for, and how to decide", and "Structural
 proofs over brute `ring`" — and the independent review

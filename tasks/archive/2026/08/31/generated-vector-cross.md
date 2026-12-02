@@ -2,6 +2,7 @@
 
 **Created:** 2026-08-31 · **Completed:** 2026-08-31 (shipped in 0.0.18,
 `tasks/archive/2026/08/31/release-0.0.18.md`)
+
 **Source:** spun out of `tasks/archive/2026/08/31/custom-symbols-and-vector-calc.md`, where it was
 parked as a separate follow-up; the maintainer approved pulling it forward the same day ("yes,
 before release")

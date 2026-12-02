@@ -3,8 +3,11 @@
 **Status:** proposed — not started; needs the maintainer's go-ahead on the three design decisions +
 the mixed-grade-value scope (Open questions 1–4). No book re-read is needed for the homogeneous case
 (research 2026-08-22, below).
+
 **Priority:** 5
+
 **Difficulty:** 4
+
 **Created:** 2026-06-04 **Updated:** 2026-10-04 (William Emerison Six <billsix@gmail.com>)
 
 ## BLUF

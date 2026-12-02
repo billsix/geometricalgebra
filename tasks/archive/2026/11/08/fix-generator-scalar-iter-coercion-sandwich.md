@@ -1,6 +1,7 @@
 # Fix three generator bugs: `Scalar.__iter__`, full `G` with a graded operand, inexact `sandwich`
 
 **Created:** 2026-11-08 · **Completed:** 2026-11-08
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §5.1
 
 ## What was wrong

@@ -2,6 +2,7 @@
 
 **Created:** 2026-11-19 (William Emerison Six <billsix@gmail.com>), the implementation plan from
 `tasks/archive/2026/11/19/unify-demo-and-book-notebooks.md`.
+
 **Done:** 2026-11-19, branch `notebooks-one-directory`.
 
 Every notebook (the book's 32 companions and the 11 explorations) now lives in `notebooks/`, the

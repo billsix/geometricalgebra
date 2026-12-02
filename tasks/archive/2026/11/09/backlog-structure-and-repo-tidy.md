@@ -1,6 +1,7 @@
 # Backlog structure and repo tidy: proof-notebook umbrella, stale task claims, BLUF/Context everywhere, leftovers removed
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** tasks/review/2026/11/08/repo-review.md §9.1, §9.2, §10.4, §1.2
 
 ## What changed

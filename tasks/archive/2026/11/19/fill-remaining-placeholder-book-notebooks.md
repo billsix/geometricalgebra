@@ -1,7 +1,9 @@
 # Fill the five remaining placeholder book notebooks
 
 **Status:** done (2026-11-19)
+
 **Created:** 2026-11-19 (William Emerison Six <billsix@gmail.com>)
+
 **Related:** `tasks/archive/2026/11/19/fill-placeholder-book-notebooks.md` (filled the first five
 and scaffolded this task); `tasks/archive/2026/11/19/notebook-dot-wedge-projection-demo.md` (since done; it then
 records that the book has both its halves)

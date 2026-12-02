@@ -1,6 +1,7 @@
 # Lean proof — the dual of a vector is perpendicular to it (2D)
 
 **Completed:** 2026-09-29
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`
 
 ## What was done

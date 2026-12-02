@@ -1,7 +1,9 @@
 # Step 3: move mvp's OpenGL toolkit into `gacalc.gl`
 
 **Done:** 2026-11-13. **Created:** 2026-11-13.
+
 **Part of:** `tasks/archive/2026/11/13/move-mvp-gl-toolkit-to-gacalc.md`
+
 **Next:** `tasks/archive/2026/11/13/move-mvp-gl-toolkit-to-gacalc-step-4-graphers-as-library.md`
 
 ## Outcome

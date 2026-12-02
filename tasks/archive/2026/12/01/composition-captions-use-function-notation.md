@@ -1,7 +1,9 @@
 # Function captions printed by gacalc follow the book's notation
 
 **Status:** done 2026-12-01
+
 **Created:** 2026-12-01 (William Emerison Six <billsix@gmail.com>: "make a task for the composition captions")
+
 **Source:** `tasks/archive/2026/12/01/function-notation-general-input-x.md` ("Not changed: the library")
 
 ## What was done

@@ -2,8 +2,11 @@
 
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>; authorized batch
 `ready-tasks-batch-2026-11-18`)
+
 **Priority:** 7
+
 **Difficulty:** 4
+
 **Created:** 2026-11-06 (William Emerison Six <billsix@gmail.com>): "I want to know if 'peel' or
 whatever really has to start at the end. I'd like the recursion to go forwards if it can …"
 

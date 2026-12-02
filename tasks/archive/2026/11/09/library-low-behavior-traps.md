@@ -1,6 +1,7 @@
 # Library traps: graded classmethods now raise instead of returning zero; `Gn.to_blade_dict()` returns a copy
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** tasks/review/2026/11/08/repo-review.md §4.3
 
 ## What was found (reproduced in a REPL)

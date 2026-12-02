@@ -1,9 +1,11 @@
 # Lean: unit-length rotors, so the sandwich can use reverse instead of inverse
 
 **Created:** 2026-10-03 · **Completed:** 2026-10-05 (William Emerison Six <billsix@gmail.com>); gate `[lean] OK`
+
 **Harvested to:** `tasks/reference/lean-ga-proof-architecture.md` (the `IsRotor` paragraph of the versor/sandwich
 section, the coverage rows, the "transfer a chain" recipe) and `tasks/reference/unit-bivector-and-rotors.md`
 (§6 vocabulary, §7 the rotor chain, §8 the 2D pedagogy).
+
 **Follow-ons, all done the same day:** `tasks/archive/2026/10/05/lean-rot-on-g2-named-components.md`,
 `tasks/archive/2026/10/05/python-book-rotor-naming-after-lean.md`, `tasks/archive/2026/10/05/lean-rotor-from-vectors-chain.md`,
 `tasks/archive/2026/10/05/python-rotor-from-vectors-lagrange.md`.

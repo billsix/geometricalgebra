@@ -1,6 +1,7 @@
 # Add Python type annotations to local variables (source + generator)
 
 **Created:** 2026-06-05 · **Completed:** 2026-06-06
+
 **Superseded:** the "light-touch typing" policy below was replaced by the "annotate every binding" rule (see `tasks/reference/python-coding-standard-gacalc.md` and `tasks/reference/type-annotation-exemptions.md`).
 
 Type annotations were added to **local variables** (signatures were already well annotated) across

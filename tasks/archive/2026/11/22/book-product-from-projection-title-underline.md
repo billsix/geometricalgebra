@@ -1,6 +1,7 @@
 # Fix the short title underline in product-from-projection.rst
 
 **Status:** done 2026-11-22
+
 **Created:** 2026-11-21 (William Emerison Six <billsix@gmail.com>), seen in `make docs` while finishing
 `tasks/archive/2026/11/21/book-opening-vectors-supersede-geometry-types.md`.
 

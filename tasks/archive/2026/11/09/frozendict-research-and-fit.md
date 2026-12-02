@@ -1,8 +1,11 @@
 # `frozendict`: is it released, can gacalc use it, and would it improve the code?
 
 **Priority:** 6
+
 **Difficulty:** 3
+
 **Created:** 2026-11-09
+
 **Source:** conversation, 2026-11-09 (William Emerison Six <billsix@gmail.com>: "regarding
 frozendict, research online to see if it's out, and if it's in the version of python we use. And
 then, analyze the whole codebase here and see if using it, let's say for bladereal, or gn, or

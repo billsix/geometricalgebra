@@ -1,7 +1,9 @@
 # Lean proofs — inverses in 𝒢₂ and 𝒢₃: is there a general formula, and what subset to prove?
 
 **Completed:** 2026-09-29 (William Emerison Six <billsix@gmail.com>)
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md` (the Lean-proofs umbrella)
+
 **Related:** `tasks/archive/2026/09/30/lean-proofs-make-coordinate-free.md` (added
 `mul_vec_inverse_self`, the vector case).
 

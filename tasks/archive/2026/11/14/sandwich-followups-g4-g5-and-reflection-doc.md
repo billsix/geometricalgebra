@@ -1,7 +1,9 @@
 # Sandwich follow-ups: 𝒢₄/𝒢₅ operand tests, and a reflection docstring for `Vector.sandwich`
 
 **Created:** 2026-11-09
+
 **Done:** 2026-11-14, in the unattended batch on branch `autonomous-batch-2026-11-14`
+
 **Source:** the two optional leftovers of `tasks/archive/2026/11/09/generalize-sandwich-other-grades.md`
 (archived 2026-11-09 per `tasks/review/2026/11/08/repo-review.md` §9.1)
 

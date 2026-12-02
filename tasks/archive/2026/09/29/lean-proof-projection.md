@@ -1,6 +1,7 @@
 # Lean proof — projection correctness (2D and 3D; onto vectors and onto planes)
 
 **Completed:** 2026-09-29 (William Emerison Six <billsix@gmail.com>); `make lean` green
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`
 
 Proved that gacalc's projection/rejection work via the **uniform Hestenes forms** — `project_B A =

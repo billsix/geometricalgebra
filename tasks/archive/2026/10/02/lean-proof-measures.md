@@ -1,7 +1,9 @@
 # Lean proof — measures (`area`, `volume`, `signed_area`, `content`)
 
 **Completed:** 2026-10-02
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`
+
 **From:** `tasks/archive/2026/10/01/lean-coverage-gap-audit.md` (the coverage-map gap audit)
 
 ## Summary

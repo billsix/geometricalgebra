@@ -1,6 +1,7 @@
 # Lean: define 2D rotation on 𝒢₂ vectors (named components), not on bare `ℝ × ℝ` pairs
 
 **Created:** 2026-10-05 · **Completed:** 2026-10-05 (William Emerison Six <billsix@gmail.com>); gate `[lean] OK`
+
 **Harvested to:** `tasks/reference/lean-ga-proof-architecture.md` ("state on the algebra, not on bare tuples").
 
 ## Summary

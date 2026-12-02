@@ -3,6 +3,7 @@
 **Completed:** 2026-09-28 (full gate green; released as `0.1.0`) · archived 2026-10-04 together with
 `tasks/archive/2026/10/04/lean-proof-rotation-from-scratch.md` at the maintainer's request (the two share
 the "a rotor is really a unit versor" thread).
+
 **Durable record:** `tasks/reference/unit-bivector-and-rotors.md` §6 (the analysis), `CHANGELOG.md`
 `[0.1.0]` (the BREAKING entry listing every renamed public name).
 

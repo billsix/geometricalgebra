@@ -1,7 +1,9 @@
 # Retire `tools/reorder_lean.py`
 
 **Created:** 2026-11-08 · **Completed:** 2026-11-08
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §5.1
+
 **Decision:** retire the tool, not update it. William Emerison Six <billsix@gmail.com>, 2026-11-08,
 choosing option (a) over (b) "update its PLANs and wire `--check` in".
 

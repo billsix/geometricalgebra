@@ -1,11 +1,16 @@
 # Check the geometry survey's lesson page numbers against the real textbook
 
 **Status:** blocked
+
 **Priority:** 8 (blocked)
+
 **Difficulty:** 1
+
 **Created:** 2026-11-21 (William Emerison Six <billsix@gmail.com>), from
 `tasks/archive/2026/11/21/book-opening-vectors-supersede-geometry-types.md`.
+
 **Blocked on:** the maintainer's copy of Pearson *Geometry: Common Core* (2012).
+
 **Recheck:** the maintainer has the book at hand; "cleared" = `/source-coverage pearson-geo --unverified-pages` shows no rows.
 
 ## BLUF

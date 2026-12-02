@@ -1,6 +1,7 @@
 # Make the book build fail when a book notebook errors (execution gate)
 
 **Created:** 2026-08-28 · **Completed:** 2026-08-29
+
 **Source:** spun out of `tasks/archive/2026/08/29/fix-broken-book-notebooks-vector2-rename.md`, which
 showed that a broken book notebook shipped silently instead of failing the build
 

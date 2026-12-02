@@ -1,6 +1,7 @@
 # Lift Lean theorem statements from coordinate tuples to geometric objects (corpus-wide sweep)
 
 **Created:** 2026-10-03 · **Completed:** 2026-10-04 (William Emerison Six <billsix@gmail.com>)
+
 **Superseded by:** `tasks/archive/2026/10/04/lean-object-in-getters-out-proof-style.md`, the consolidated
 record. Once the maintainer stated the intent as "geometric objects in, scalars in the body, geometric
 objects out", this statement-lift and that proof-style refactor became the same effort; this doc is the

@@ -1,6 +1,7 @@
 # Dot and wedge are the parallel/perpendicular faces of the geometric product
 
 **Created:** 2026-08-03 (work record: [[verify-dot-wedge-as-projection-rejection-products]])
+
 **What this is:** a settled, book-ready result with its proof and its computational
 verification. This is the **archetype "box/unbox" result** the pedagogy survey names
 (see [[openstax-math-pedagogy]] §10 rec. 3 and §11): prove it once, box it, then treat

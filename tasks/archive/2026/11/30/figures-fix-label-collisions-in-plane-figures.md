@@ -1,6 +1,7 @@
 # Fix the label collisions in the live plane figures
 
 **Done:** 2026-11-30, asked for the same day by William Emerison Six <billsix@gmail.com>
+
 **Source:** the findings of `tasks/archive/2026/11/30/figures-coordinate-grid-and-unit-circle-in-the-plane.md`
 
 ## What was asked

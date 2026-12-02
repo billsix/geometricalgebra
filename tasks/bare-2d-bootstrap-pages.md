@@ -1,8 +1,11 @@
 # Bare-bones 2D book pages: rotation → projection → rotation → product → projection → rotation
 
 **Status:** open — first iteration merged; the maintainer will iterate on it later
+
 **Priority:** 5
+
 **Difficulty:** 6
+
 **Created:** 2026-11-14 (William Emerison Six <billsix@gmail.com>)
 
 ## BLUF

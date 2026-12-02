@@ -3,7 +3,9 @@
 **Created:** 2026-11-07 (William Emerison Six <billsix@gmail.com>): "And then make a follow up task for
 doing that to a vector and a plane, both for project, and reject. And as part of those tasks, add them to
 be coordinate versions in the generated code for g1 g2 g3 etc"
+
 **Done:** 2026-11-14, in the unattended batch on branch `autonomous-batch-2026-11-14`
+
 **Built on:** `tasks/archive/2026/11/14/line-to-line-rejection-invertible-function.md`.
 
 ## Outcome

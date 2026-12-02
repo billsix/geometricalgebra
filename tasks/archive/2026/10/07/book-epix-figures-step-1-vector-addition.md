@@ -1,6 +1,7 @@
 # Step 1: ePiX figures for vector addition and subtraction
 
 **Created:** 2026-10-07 (William Emerison Six <billsix@gmail.com>) · **Completed:** 2026-10-07 (overnight autonomous run)
+
 **Part of:** `tasks/archive/2026/10/07/book-epix-figures.md` · **Next:** `tasks/archive/2026/10/07/book-epix-figures-step-2-projection-2d.md`
 
 Figures for `book/docs/vector-addition.rst` in the rotation sequence's style: vector **addition**

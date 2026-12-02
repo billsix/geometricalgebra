@@ -1,6 +1,7 @@
 # Rewrite `make_orthogonal_frame` / `make_orthogonal_frame_hestenes` recursively, and make the Hestenes one generator-driven
 
 **Created:** 2026-10-22 (William Emerison Six <billsix@gmail.com>) · **Completed:** 2026-10-22
+
 **Part of:** the frames work — `tasks/define-frame.md` (the functions were added in its Phase 1)
 
 Both orthogonalizations in `src/gacalc/frame.py` were rewritten as a **behavior-preserving teaching

@@ -1,6 +1,7 @@
 # `nbplotutils.sine`: correct for graded vectors, and only in the plane
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §4.2
 
 ## What was wrong

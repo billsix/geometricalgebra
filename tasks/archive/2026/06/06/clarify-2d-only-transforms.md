@@ -1,6 +1,7 @@
 # Make the 2D-only transforms clearly 2D-only to users
 
 **Created:** 2026-06-05 · **Completed:** 2026-06-06
+
 **Superseded:** `rotate_90_degrees` came back, 𝒢₂-only, on 2026-09-06 (see `tasks/archive/2026/09/06/add-quarter-turn-to-g2.md`).
 
 Some `InvertibleFunction` factories in `src/geometricalgebra/transforms.py` were inherently planar

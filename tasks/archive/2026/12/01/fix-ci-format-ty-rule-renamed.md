@@ -1,6 +1,7 @@
 # CI's format job fails: ty 0.0.107 renamed the rule the generator suppresses
 
 **Status:** done 2026-12-01 (overnight batch, branch `overnight-2026-12-01`)
+
 **Created:** 2026-12-01 (William Emerison Six <billsix@gmail.com>: "when I push to github … it complains that the format
 check failed")
 

@@ -1,6 +1,7 @@
 # CI: build the lean image, and run the notebook type gate
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §8.2
 
 ## What was wrong

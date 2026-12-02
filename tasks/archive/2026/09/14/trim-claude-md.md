@@ -1,6 +1,7 @@
 # Trim geometricalgebra's CLAUDE.md (74,732 B ≈ 18.7K tok, loaded every session)
 
 **Created:** 2026-09-13 · **Completed:** 2026-09-13 (archived 2026-09-14)
+
 **Source:** github.com/billsix/runCrushInContainer
 `tasks/archive/2026/09/14/investigate-context-bloat-geometricalgebra.md` (the diagnosis); measurement
 method in github.com/billsix/runCrushInContainer `tasks/reference/crush-context-assembly.md`

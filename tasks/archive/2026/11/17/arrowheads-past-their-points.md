@@ -1,7 +1,9 @@
 # ePiX arrowheads poke past the point they should end at
 
 **Created:** 2026-11-17 (William Emerison Six <billsix@gmail.com>)
+
 **Done:** 2026-11-17
+
 **Related:** `tasks/archive/2026/11/17/book-notebooks-symbolic-proof-style.md` (the notebooks whose figures showed it);
 github.com/billsix/epix-mirror `tasks/archive/2026/11/17/arrowheads-end-on-their-points.md` (the fix)
 

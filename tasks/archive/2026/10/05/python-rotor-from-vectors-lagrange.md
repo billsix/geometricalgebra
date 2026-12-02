@@ -2,6 +2,7 @@
 
 **Created:** 2026-10-05 · **Completed:** 2026-10-05 (William Emerison Six <billsix@gmail.com>); 679 tests, format/ty,
 check-generated, check-regions all green
+
 **Harvested to:** `tasks/reference/symbolic-equality.md` (square roots: hand sympy the relation) and
 `tasks/reference/unit-bivector-and-rotors.md` §7.
 

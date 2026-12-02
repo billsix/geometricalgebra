@@ -1,12 +1,16 @@
 # Lean equivalents of `Frame` and its `InvertibleFunction`
 
 **Status:** parked — the maintainer said "hold off on that for now" about open question 1 (William Emerison Six <billsix@gmail.com>, 2026-11-04)
+
 **Priority:** 8 (parked)
+
 **Difficulty:** 6
+
 **Created:** 2026-11-04 (William Emerison Six <billsix@gmail.com>). This is the follow-up the maintainer
 asked for once the sympy version worked ("If it works symbolically in python now, then make a follow up
 task to make lean equivalent versions"). The Python side is in `src/gacalc/frame.py` `Frame`, and the
 design record is `tasks/archive/2026/11/04/frame-class-orthonormal-invertible-function.md`.
+
 **Moved out (2026-11-07):** theorems 5 and 6 were proved, for n = 2 and 3, by
 `tasks/archive/2026/11/07/lean-reciprocal-frame-and-frame-inverses.md` (`proofs/GacalcProofs/ReciprocalFrame2D.lean`,
 `ReciprocalFrame3D.lean`). Theorem 1 is proved in substance there too: each rejection is
@@ -15,6 +19,7 @@ perpendicular to the vectors it was rejected from (`G2.dot_reject_self`; `G3.rej
 `w₃·w₂ = 0`, follows because `w₂` lies in the plane of `a₁, a₂`, but it is not stated as its own
 theorem. (Reconciled 2026-11-09, `tasks/review/2026/11/08/repo-review.md` §9.1.) Theorems 2–4 remain
 here, on hold, plus that one-line corollary of theorem 1.
+
 **Overlaps:** `tasks/lean-frame-coverage.md` (Lean coverage of the rest of `frame.py`: linear
 independence, rejection Gram–Schmidt, and the Hestenes closed form; parked by the maintainer
 2026-10-04). This task needs that one's rejection-orthogonality result, so do that part first or

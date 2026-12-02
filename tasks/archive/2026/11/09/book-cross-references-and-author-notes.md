@@ -1,6 +1,7 @@
 # Book: broken cross-references and author-facing notes
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §3.2, §3.5
 
 ## What changed

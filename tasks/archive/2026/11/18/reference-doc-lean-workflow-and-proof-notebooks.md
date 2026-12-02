@@ -2,9 +2,13 @@
 
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>; authorized batch
 `ready-tasks-batch-2026-11-18`)
+
 **Part of:** `tasks/proof-notebooks-student-math-notation-style.md` (the proof-notebook umbrella)
+
 **Priority:** 6
+
 **Difficulty:** 4
+
 **Created:** 2026-09-30
 
 ## Outcome

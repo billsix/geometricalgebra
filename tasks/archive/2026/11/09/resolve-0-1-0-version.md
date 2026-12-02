@@ -1,6 +1,7 @@
 # Resolved the unreleased `0.1.0`: its changelog section folded into `[Unreleased]`, version back to `0.0.20`
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** tasks/review/2026/11/08/repo-review.md §8.3
 **Decision** (William Emerison Six <billsix@gmail.com>, 2026-11-09): fold `0.1.0` into `[Unreleased]`
 and release the combined changes as `0.1.0`, since 0.1.0 was never published.

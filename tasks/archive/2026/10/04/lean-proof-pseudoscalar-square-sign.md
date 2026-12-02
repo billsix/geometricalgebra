@@ -1,7 +1,9 @@
 # Lean proof — pseudoscalar square sign Iᵣ² = (−1)^(r(r−1)/2)
 
 **Completed:** 2026-10-04 (for n = 1, 2, 3)
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`.
+
 **Durable record:** `tasks/reference/pseudoscalar-square-sign.md` (the hand proof),
 `tasks/reference/lean-ga-proof-architecture.md` (coverage row `pseudoscalar_squared_sign`).
 

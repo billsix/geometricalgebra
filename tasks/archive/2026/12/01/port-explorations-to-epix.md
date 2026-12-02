@@ -1,6 +1,7 @@
 # Port the explorations' matplotlib plots to ePiX
 
 **Status:** done 2026-12-01 (overnight batch, branch `overnight-2026-12-01`)
+
 **Created:** 2026-12-01 (William Emerison Six <billsix@gmail.com>: "make a task to port the explorations to epix", and
 "if we made any changes to the labels to support matplotlib, those changes can be reconsidered to change back in that
 task")

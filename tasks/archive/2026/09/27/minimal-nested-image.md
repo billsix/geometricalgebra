@@ -1,6 +1,7 @@
 # Lean image for nested-podman builds — what "minimal" means for geometricalgebra
 
 **Created:** 2026-09-10 · **Completed:** 2026-09-27 (William Emerison Six <billsix@gmail.com>)
+
 **Part of:** github.com/billsix/runClaudeInContainer `tasks/minimal-image-for-nested-podman-standard.md`
 (one of its per-project children; the fleet-wide findings table is github.com/billsix/runClaudeInContainer
 `tasks/reference/minimal-nested-images.md`)

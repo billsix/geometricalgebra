@@ -2,9 +2,13 @@
 
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>; authorized batch
 `ready-tasks-batch-2026-11-18`)
+
 **Part of:** the Lean-proofs program (map: `tasks/reference/lean-ga-proof-architecture.md`)
+
 **Grew out of:** `tasks/archive/2026/09/30/lean-inverses-g2-g3.md`
+
 **Priority:** 7
+
 **Difficulty:** 7
 
 ## Outcome

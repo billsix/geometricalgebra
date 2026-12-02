@@ -1,8 +1,11 @@
 # The first external source outline: the Pearson geometry textbook
 
 **Status:** done 2026-11-27
+
 **Priority:** 4
+
 **Difficulty:** 3
+
 **Created:** 2026-11-27 (William Emerison Six <billsix@gmail.com>)
 
 ## What this did

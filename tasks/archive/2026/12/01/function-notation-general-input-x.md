@@ -1,6 +1,7 @@
 # Write every function as `f(x; constants)`: one general input vector, one output vector
 
 **Status:** done 2026-12-01
+
 **Created:** 2026-12-01 (William Emerison Six <billsix@gmail.com>)
 
 ## What was done

@@ -1,7 +1,9 @@
 # Graded types: `from_real` and `unit_pseudoscalar_squared` on a scalar-less type
 
 **Created:** 2026-11-10 (William Emerison Six <billsix@gmail.com>)
+
 **Done:** 2026-11-14, in the unattended batch on branch `autonomous-batch-2026-11-14`
+
 **Source:** `tasks/archive/2026/11/10/class-one-replaces-scalar-one.md` (investigation)
 
 ## Outcome

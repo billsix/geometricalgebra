@@ -3,6 +3,7 @@
 **What this is:** the content structure for gacalc's book — the chapter/section flow
 and the pedagogical principles that govern the writing. A **living reference doc**,
 separate from `book-and-docs-pipeline.md` (the build mechanics). The book is written
+
 **outline-first**: this doc is the skeleton; prose, graphs, and notebooks fill in later,
 and sections may be written **out of order** (section 3 before section 1 is fine), with
 **blank placeholder documents** standing in until then.

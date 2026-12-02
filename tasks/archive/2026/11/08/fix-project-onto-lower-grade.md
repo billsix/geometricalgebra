@@ -1,6 +1,7 @@
 # `project` returns 0 when the input's grade exceeds the blade's
 
 **Created:** 2026-11-08 · **Completed:** 2026-11-08
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §4.1
 
 ## What was wrong

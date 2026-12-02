@@ -1,7 +1,9 @@
 # Step 2: ePiX figures for projection and rejection in 2D — the result and the derivation
 
 **Created:** 2026-10-07 (William Emerison Six <billsix@gmail.com>) · **Completed:** 2026-10-07 (overnight autonomous run)
+
 **Part of:** `tasks/archive/2026/10/07/book-epix-figures.md` · **Depends on:** step 1 (`_scene2d.py`) ·
+
 **Next:** `tasks/archive/2026/10/07/book-epix-figures-step-3-projection-3d.md`
 
 Two figure sets for the projection pages: (a) the result — `project(a, b)` as the shadow of `a` on the

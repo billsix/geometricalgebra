@@ -1,6 +1,7 @@
 # Publish Jupyter's port 8888 on 127.0.0.1 only
 
 **Created:** 2026-11-08 · **Completed:** 2026-11-08
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §8.1 (the security finding)
 
 ## What was wrong

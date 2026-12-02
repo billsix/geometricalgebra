@@ -1,6 +1,7 @@
 # Better figures for projection and rejection in space: a grid on the plane, axes seen through it
 
 **Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>) · **Done:** 2026-11-29
+
 **Followed:** `tasks/archive/2026/11/29/reference-notebooks-per-operation-replace-cheat-sheets.md`, whose pilot notebook drew the
 figures this task improved.
 

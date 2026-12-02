@@ -1,6 +1,7 @@
 # Emit doc-region markers around every generated class and method
 
 **Created:** 2026-07-20 · **Completed:** 2026-07-20
+
 **Part of:** the gacalc-markers effort (`tasks/archive/2026/07/21/emit-doc-region-markers.md`);
 this was the generated-modules half. The hand-written half (`functions.py`, `transforms.py`)
 was also done; see the end of this record.

@@ -1,9 +1,11 @@
 # OpenStax math pedagogy — a survey for "Geometry 2"
 
 **Created:** 2026-08-03 (work record: [[openstax-math-pedagogy-survey]])
+
 **What this is:** how four OpenStax math books actually teach — explanation, worked
 examples, exercises, repetition, and how they signal "this result is settled, use it as a
 tool" — read from their LaTeX source, plus recommendations for applying it to the GA book.
+
 **Companion:** [[book-outline]] (the book's own plan and five principles) is the intended
 reader of this doc's Part II. See also [[algebra-teaching-order]] — the sibling doc on the
 *concept-ordering* (operations and properties) that drives the `G1`/`G2`/`G3` Lean-file

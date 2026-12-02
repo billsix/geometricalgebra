@@ -2,8 +2,10 @@
 
 **Created:** 2026-10-05 · **Completed:** 2026-10-05 (William Emerison Six <billsix@gmail.com>); gate `[lean] OK`,
 `Rotor.lean` built with no warnings
+
 **Harvested to:** `tasks/reference/lean-ga-proof-architecture.md` (the rotor paragraph, the "transfer a chain by
 normalize + bridge + rw" recipe, coverage rows) and `tasks/reference/unit-bivector-and-rotors.md` §7.
+
 **Python mirror:** `tasks/archive/2026/10/05/python-rotor-from-vectors-lagrange.md`.
 
 ## Summary

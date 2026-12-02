@@ -1,6 +1,7 @@
 # Extend Lean coverage to `transforms`, `standardposition`, `functions`, `g1` (and, later, `gn`)
 
 **Created:** 2026-10-04 · **Completed:** 2026-10-04 (William Emerison Six <billsix@gmail.com>)
+
 **See also:** `tasks/review/2026/10/04/lean-proof-corpus-review.md` (the coverage map that found these
 gaps, §3), `tasks/reference/lean-ga-proof-architecture.md` (how proofs are written here; its coverage map
 gained a subsection for these modules), `tasks/reference/lean-for-gacalc.md` (orientation),

@@ -1,7 +1,9 @@
 # Lean: the G2/G3 laws in teaching order, and the "scalars in" theorems
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §7.2
+
 **Related:** `tasks/push-delicate-coordinate-core-tier.md` (the `_coord` tier; it now also lists the
 three theorems left below) and `tasks/lean-proofs-remove-extras.md` (unused tactics). Both are kept
 separate.

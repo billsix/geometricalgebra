@@ -1,6 +1,7 @@
 # Removed the dead `[tool.pytest]` block; added `make spyder`, a Spyder preflight, and an all-notebooks `percentToIpynb.sh`
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** tasks/review/2026/11/08/repo-review.md §8.1
 **Decisions** (William Emerison Six <billsix@gmail.com>, 2026-11-09): keep `spyder.sh` and
 `percentToIpynb.sh`; make all three proposed improvements.

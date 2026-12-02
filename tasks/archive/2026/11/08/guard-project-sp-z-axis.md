@@ -1,6 +1,7 @@
 # `project_sp`/`reject_sp`: raise on `b` along e₃, and accept `Gn` input
 
 **Created:** 2026-11-08 · **Completed:** 2026-11-08
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §4.1, §6.1 (found independently by two readers)
 
 ## What was wrong

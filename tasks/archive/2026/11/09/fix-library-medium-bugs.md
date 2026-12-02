@@ -1,6 +1,7 @@
 # Fix the medium library bugs in `base.py`, `transforms.py` and `frame.py`
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §4.2
 
 ## What was wrong, and what changed

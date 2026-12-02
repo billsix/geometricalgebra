@@ -2,6 +2,7 @@
 
 **Created:** 2026-10-19 (William Emerison Six <billsix@gmail.com>: "sweep the lean proofs and find
 places where Real numbers are used that really could use geometric objects like g2 and g3") ·
+
 **Completed:** 2026-10-20 (William Emerison Six <billsix@gmail.com>: "I go with your recommendations")
 
 Continuation of the 2026-10-04 polynomial-tier object-lift (the house rule "Coordinates only when

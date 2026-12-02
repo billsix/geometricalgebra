@@ -1,6 +1,7 @@
 # Lean proof — a rotation preserves length (2D and 3D)
 
 **Completed:** 2026-09-29 (William Emerison Six <billsix@gmail.com>)
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md` (the Lean-proofs umbrella)
 
 Proved that the versor sandwich `R v R⁻¹` **does not change length**, in 𝒢₂ and 𝒢₃ — the isometry

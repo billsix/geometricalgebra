@@ -1,6 +1,7 @@
 # Fast path for numeric `__eq__`: don't call `sympy.simplify` when both coefficients are plain numbers
 
 **Created:** 2026-09-06 · **Completed:** 2026-09-09
+
 **Related:** `tasks/archive/2026/10/05/consolidate-symbolic-equality-predicate.md` (the symbolic
 half; this task was the numeric case that never needed sympy), `tasks/reference/symbolic-equality.md`
 (where the rationale was harvested).

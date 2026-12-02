@@ -1,7 +1,9 @@
 # Write every basis vector bold with an arrow (`\vec{\mathbf{e}}_1`) wherever a reader sees math
 
 **Status:** done (2026-11-19)
+
 **Created:** 2026-11-19 (William Emerison Six <billsix@gmail.com>)
+
 **Related:** `tasks/archive/2026/11/19/fill-placeholder-book-notebooks.md` (ran in the same batch;
 its rewrite of `defining-g2.rst` removed one site listed here)
 

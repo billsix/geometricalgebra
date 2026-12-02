@@ -1,6 +1,7 @@
 # Promote symbolic unit tests to Lean theorems (pick the worthy ones)
 
 **Created:** 2026-09-30 · **Completed:** 2026-09-30 (William Emerison Six <billsix@gmail.com>)
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md` (the Lean-proofs umbrella)
 
 ## Goal

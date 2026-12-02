@@ -2,7 +2,9 @@
 
 **Status:** done 2026-11-22/23 (done-record). The phase 5 leftovers are carried by
 `tasks/lean-proofs-fit-cleanup-leftovers.md`.
+
 **Created:** 2026-11-22 (William Emerison Six <billsix@gmail.com>)
+
 **Source:** `tasks/review/2026/11/22/lean-proofs-fit-review.md` (sections A, B, C)
 
 ## What the task was

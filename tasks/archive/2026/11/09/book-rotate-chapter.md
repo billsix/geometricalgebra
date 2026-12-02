@@ -1,6 +1,7 @@
 # Book: flesh out the rotate chapter, and show the from-to rotation in its notebook
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §3.2
 
 ## What changed

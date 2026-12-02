@@ -4,8 +4,11 @@
 start. Its revisit condition is met: the investigation reported
 (`tasks/archive/2026/10/09/investigate-osbook-latex-source-region-includes.md`); still parked until the
 maintainer picks it up.
+
 **Priority:** 10
+
 **Difficulty:** 9
+
 **Created:** 2026-10-08 (William Emerison Six <billsix@gmail.com>)
 
 ## BLUF

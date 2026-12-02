@@ -1,7 +1,9 @@
 # 2D bootstrap: proj/rej named, base cases stated, dot and wedge as `a * proj_a(b)` and `a * rej_a(b)`
 
 **Created:** 2026-11-16 (William Emerison Six <billsix@gmail.com>)
+
 **Done:** 2026-11-16
+
 **Related:** `tasks/bare-2d-bootstrap-pages.md` (the Part III pages; still open);
 `tasks/archive/2026/11/16/quarter-turn-as-named-base-case.md` (the same rules applied to the quarter turn; done);
 `tasks/archive/2026/11/19/notebook-dot-wedge-projection-demo.md` (its Q2 was answered here);

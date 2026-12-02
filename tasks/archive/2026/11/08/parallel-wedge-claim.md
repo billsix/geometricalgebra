@@ -1,7 +1,9 @@
 # Prove `a ∧ b = 0 ⟺ a ∥ b` in Lean, so the library's claim is true
 
 **Created:** 2026-11-08 · **Completed:** 2026-11-08
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §7.1, §2.2
+
 **Decision:** prove the converse rather than reword the claims. William Emerison Six
 <billsix@gmail.com>, 2026-11-08, choosing option (a) over (b).
 

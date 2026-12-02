@@ -1,8 +1,11 @@
 # Turn pyright's unused-expression rule off for the notebooks only, never per line
 
 **Completed:** 2026-11-18
+
 **Priority:** 6
+
 **Difficulty:** 1
+
 **Created:** 2026-11-18 (William Emerison Six <billsix@gmail.com>: "do type suppression for the
 unused expression … at the top of the file, instead of per line … I don't want that exception on
 every line, it clutters up the view of the notebooks")

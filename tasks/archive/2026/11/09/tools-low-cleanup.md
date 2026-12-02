@@ -1,6 +1,7 @@
 # `tools/` low cleanup: generator dead code and history comments, ePiX tool gaps, the hypothesis detector removed
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** tasks/review/2026/11/08/repo-review.md §5.4
 **Decision** (William Emerison Six <billsix@gmail.com>, 2026-11-09): delete
 `tools/detect_unused_hypotheses.py`. Lean's `unusedVariables` lint and the delete-and-rebuild method

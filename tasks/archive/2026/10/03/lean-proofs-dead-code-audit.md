@@ -1,6 +1,7 @@
 # Dead-code audit of the Lean proofs (`proofs/GacalcProofs/`)
 
 **Created:** 2026-10-03 · **Completed:** 2026-10-03 (William Emerison Six <billsix@gmail.com>)
+
 **See also:** `tasks/reference/lean-ga-proof-architecture.md`; the trigger was the sine/cosine work
 (`tasks/archive/2026/10/03/prefer-sine-cosine-presentation.md`), which surfaced dead coordinate `_dot`
 helpers and wired them up.

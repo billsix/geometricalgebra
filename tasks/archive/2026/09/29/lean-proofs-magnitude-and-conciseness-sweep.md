@@ -1,9 +1,12 @@
 # Lean proofs — collapse self-dot / two-magnitudes into one idea (conciseness sweep)
 
 **Completed:** 2026-09-29 (William Emerison Six <billsix@gmail.com>)
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md` (the Lean-proofs umbrella)
+
 **Related:** `tasks/archive/2026/09/30/lean-proofs-make-coordinate-free.md` (the leaf/structural refactor; this was its
 "collapse to a simpler idea" companion — same spirit, focused on the magnitude concept).
+
 **Built on:** the leaf layer (`normSq`, `magnitude`, `normSq_vec`, `normSq_evenVersor`, `dot_vec`)
 in `proofs/GacalcProofs/`.
 

@@ -1,7 +1,9 @@
 # The 2D quarter turn as a named base case, with its product version
 
 **Created:** 2026-11-16 (William Emerison Six <billsix@gmail.com>)
+
 **Done:** 2026-11-16, on branch `quarter-turn-and-bootstrap-notebooks`
+
 **Related:** `tasks/archive/2026/11/16/bootstrap-dot-wedge-from-proj-rej.md` (applied the same
 rules to projection and rejection); `tasks/bare-2d-bootstrap-pages.md` (the Part III pages; open)
 

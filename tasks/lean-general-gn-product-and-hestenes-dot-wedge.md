@@ -8,8 +8,11 @@ per-component algebras `proofs/GacalcProofs/G2.lean`, `G3.lean`.
 `G2`/`G3` coordinate structs) for now — it makes the algebra concrete and is **desirable for his
 learning**. This task is a *later* exploration of a more general formulation, once the component proofs
 have served their teaching purpose.
+
 **Priority:** 9
+
 **Difficulty:** 8
+
 **Created:** 2026-09-28 **Updated:** 2026-10-04 (William Emerison Six <billsix@gmail.com>)
 
 ## BLUF

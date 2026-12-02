@@ -1,6 +1,7 @@
 # Book page + notebook: the reciprocal frame and the two `Frame` inverses
 
 **Done:** 2026-11-14, in the unattended batch on branch `autonomous-batch-2026-11-14`
+
 **Source:** `tasks/archive/2026/11/07/lean-reciprocal-frame-and-frame-inverses.md` (the Lean work
 that left the prose and symbolic-Python forms unwritten)
 

@@ -2,6 +2,7 @@
 
 **Created:** 2026-09-05 · **Completed:** 2026-09-06 (implemented 2026-09-05; released as gacalc
 0.0.19 on PyPI 2026-09-05; confirmed downstream 2026-09-06)
+
 **Source:** github.com/billsix/modelviewprojection `tasks/archive/2026/09/06/ty-0072-strictness-sweep.md`
 
 ## The problem

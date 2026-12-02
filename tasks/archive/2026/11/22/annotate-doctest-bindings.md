@@ -1,6 +1,7 @@
 # Annotate every binding in the doctests
 
 **Status:** done 2026-11-22
+
 **Created:** 2026-11-22 (William Emerison Six <billsix@gmail.com>)
 
 ## What this did

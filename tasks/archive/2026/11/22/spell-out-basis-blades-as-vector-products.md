@@ -1,6 +1,7 @@
 # Spell out basis blades as products of basis vectors (`e_12` → `1 * e_1 * e_2`)
 
 **Status:** done 2026-11-22
+
 **Created:** 2026-11-22 (William Emerison Six <billsix@gmail.com>)
 
 ## What this did

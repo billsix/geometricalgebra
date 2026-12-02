@@ -1,6 +1,7 @@
 # Lean low cleanup: doc-comment notation, history comments, moved-task citations, misplaced lemmas
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** tasks/review/2026/11/08/repo-review.md §7.3, §2.4
 
 ## What changed

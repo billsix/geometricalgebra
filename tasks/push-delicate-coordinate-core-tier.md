@@ -4,7 +4,9 @@
 Cross equivariance leaves + `Projection3D.reject_vec_eq` converted (2026-10-22, see "Work record
 (2026-10-22)"); the ProjectionRotation3D degree-blowup scaffold + the delicate Sandwich/Projection3D
 `_coord` remain on their bridges. Updated 2026-10-22, William Emerison Six <billsix@gmail.com>.
+
 **Priority:** 8 (optional; the valuable polynomial tier is already done)
+
 **Difficulty:** 8 (sqrt/`magnitude` algebra + delicate `calc`/`set` capstones)
 
 **DECISION 2026-10-22 (William Emerison Six <billsix@gmail.com>): GO — implement.** Convert the

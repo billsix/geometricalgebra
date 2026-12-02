@@ -1,6 +1,7 @@
 # Standard-position project/reject: defined on the e_3 axis, built from 2-D vector-to-vector rotations
 
 **Done:** 2026-11-14. **Created:** 2026-11-10 (William Emerison Six <billsix@gmail.com>).
+
 **Branch:** `sp-e3-axis-and-scalar-typing`. Durable knowledge:
 `tasks/reference/reduction-to-standard-position.md` ("Each plane rotation is the book's 2-D rotation
 on a copied coordinate pair", "The `e₃` axis").

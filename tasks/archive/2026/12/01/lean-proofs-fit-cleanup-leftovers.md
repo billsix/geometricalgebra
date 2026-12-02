@@ -1,6 +1,7 @@
 # Lean proofs: finish what the fit cleanup left
 
 **Status:** done 2026-12-01 (overnight batch, branch `overnight-2026-12-01`): two items done, three closed with reasons
+
 **Created:** 2026-11-23
 
 ## What was done, item by item

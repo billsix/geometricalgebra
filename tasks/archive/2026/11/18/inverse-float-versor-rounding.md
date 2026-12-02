@@ -2,8 +2,11 @@
 
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>; overnight batch
 `overnight-batch-2026-11-18`)
+
 **Priority:** 3
+
 **Difficulty:** 3
+
 **Created:** 2026-11-18 (found while writing `tests/test_frame_svd.py` for
 `tasks/archive/2026/11/18/frame-svd-investigation.md`)
 

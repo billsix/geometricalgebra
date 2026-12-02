@@ -2,8 +2,11 @@
 
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>; overnight batch
 `overnight-batch-2026-11-18`)
+
 **Priority:** 6
+
 **Difficulty:** 2
+
 **Created:** 2026-11-18 (the maintainer asked: "is def term_and_coordinate still needed? … isn't
 there something else in the code that calculates this stuff?")
 

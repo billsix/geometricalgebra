@@ -1,6 +1,7 @@
 # Sine/cosine presentation — the deferred candidates
 
 **Created:** 2026-10-03 (William Emerison Six <billsix@gmail.com>) · **Completed:** 2026-10-09
+
 **Part of:** the "present in sin/cos" initiative — the first pass is `tasks/archive/2026/10/03/prefer-sine-cosine-presentation.md` (perpendicularity / parallelism / area families); principle in `CLAUDE.md` › "Presenting to students"
 
 The first-pass task converted the three clear families (perpendicularity `cos=0`, parallelism

@@ -1,6 +1,7 @@
 # Book: restructure into Part I (the plane) and Part II (space), with a second route to the product
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §3.2, §1.2, and its open questions 1–4
 **Decisions** (William Emerison Six <billsix@gmail.com>, 2026-11-09):
 

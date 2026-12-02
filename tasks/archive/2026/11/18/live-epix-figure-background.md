@@ -1,9 +1,13 @@
 # Live ePiX figures in the book's notebooks get the same light background as prebuilt ones
 
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>)
+
 **Priority:** 4
+
 **Difficulty:** 3
+
 **Created:** 2026-11-16 (William Emerison Six <billsix@gmail.com>)
+
 **Related:** github.com/billsix/epix-mirror `tasks/archive/2026/11/18/figure-background.md` (the ePiX
 half); `tasks/archive/2026/11/16/bootstrap-notebooks-show-derivations.md` (made the Part III live
 figures)

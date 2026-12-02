@@ -1,6 +1,7 @@
 # Reconcile `CLAUDE.md`'s dot-product rule, and record the unrecorded decisions
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §1.1, §2.3
 
 ## What changed

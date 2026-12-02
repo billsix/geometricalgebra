@@ -1,6 +1,7 @@
 # Book: GFDL headers on every page, `api.rst` coverage, the "turned graph paper" wording
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** tasks/review/2026/11/08/repo-review.md §3.6
 
 ## What changed

@@ -2,6 +2,7 @@
 
 **Done:** 2026-11-30; asked for on 2026-11-29 by William Emerison Six <billsix@gmail.com> as the follow-up to the reference notebooks, and
 started on the maintainer's instruction of 2026-11-30 to work through the tasks discussed
+
 **Related:** `tasks/archive/2026/11/29/symbolic-constructor-to-replace-repeated-symbol-setup-in-notebooks.md`
 
 ## What was asked

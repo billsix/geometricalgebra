@@ -1,7 +1,9 @@
 # Part III notebooks: each derivation worked with set values and live ePiX plots
 
 **Created:** 2026-11-16 (William Emerison Six <billsix@gmail.com>)
+
 **Done:** 2026-11-16, on branch `quarter-turn-and-bootstrap-notebooks`
+
 **Related:** `tasks/bare-2d-bootstrap-pages.md` (the Part III pages; open);
 `tasks/archive/2026/11/16/bootstrap-dot-wedge-from-proj-rej.md` (where the request came up);
 github.com/billsix/epix-mirror `tasks/figure-fit-to-points.md` (the follow-on there; proposed)

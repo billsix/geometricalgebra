@@ -1,7 +1,9 @@
 # Lean proof — dot product (2D and 3D), from scratch + equivalence to general
 
 **Completed:** 2026-10-04 (`make lean` green)
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md` (the Lean-proofs umbrella).
+
 **Durable record:** `tasks/reference/lean-ga-proof-architecture.md` (inventory: `G2.lean`, `G3.lean`,
 `MathlibBridge.lean`; coverage map row `dot`; "Program decisions").
 

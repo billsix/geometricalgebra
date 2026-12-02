@@ -1,6 +1,7 @@
 # Reference notebooks, one per operation, in an appendix; they replaced the three reference cards
 
 **Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>) · **Done:** 2026-11-29
+
 **Follow-up done alongside:** `tasks/archive/2026/11/29/improve-3d-projection-rejection-figures.md`
 
 The three hand-typed reference cards at the front of the book (`book/docs/cheat-sheet-gn.rst`,

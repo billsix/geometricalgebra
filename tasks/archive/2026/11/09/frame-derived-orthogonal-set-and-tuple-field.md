@@ -1,7 +1,9 @@
 # `Frame`: derive the orthogonal set instead of storing it, and make `vectors` a tuple field
 
 **Created:** 2026-11-09
+
 **Completed:** 2026-11-09, on branch `gn-frozendict-and-frame-tuple` (a committed batch)
+
 **Source:** conversation, 2026-11-09 (William Emerison Six <billsix@gmail.com>: "investigate what
 it would take to 1) not store orthogonal vectors as an instance variable, but instead make it a
 derived property, or whatever is standard python, like a method. 2) given this in the post init,

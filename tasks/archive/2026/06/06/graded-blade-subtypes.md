@@ -1,6 +1,7 @@
 # Graded / blade subtypes for G1/G2/G3 (Vector, Bivector, Rotor, ...)
 
 **Created:** 2026-06-06 · **Completed:** 2026-06-06
+
 **Superseded:** the `Vector2`/`Rotor2` names, the shared `scalar.py`, and "no Odd type" all changed later (see `tasks/archive/2026/08/13/drop-graded-type-dimension-suffixes.md`, `tasks/archive/2026/07/22/per-algebra-scalar-types.md`, `tasks/archive/2026/09/05/model-odd-graded-type.md`); the Rotor→Versor rename is `tasks/archive/2026/10/04/rename-rotor-to-versor.md`.
 
 Each dimension had a single full-multivector class (`G1`/`G2`/`G3`). Graded subtypes (vectors,

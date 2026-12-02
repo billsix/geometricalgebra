@@ -1,7 +1,9 @@
 # Bring the book notebooks to the proof-projection model: symbolic, both sides shown, taught rotations only
 
 **Created:** 2026-11-17 (William Emerison Six <billsix@gmail.com>)
+
 **Done:** 2026-11-17, on branch `book-notebooks-symbolic-proof-style`
+
 **Related:** `tasks/reference/book-notebook-teaching-style.md` ("Symbolic notebooks", the standard);
 `tasks/reference/teaching-order-and-dependencies.md` (the build-on-what-came-before rule and the
 graph); `tasks/archive/2026/11/17/arrowheads-past-their-points.md` (the figures' arrowheads);

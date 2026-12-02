@@ -3,8 +3,10 @@
 **Created:** 2026-10-04 · **Completed:** 2026-10-05 (William Emerison Six <billsix@gmail.com>); gate `[lean] OK`,
 `PlaneRotation3D.lean` built with no warnings. Spun out of
 `tasks/archive/2026/10/04/lean-coverage-extend-transforms-frame-gn.md`.
+
 **Harvested to:** `tasks/reference/lean-ga-proof-architecture.md` (the rotor paragraph + the coverage row),
 `tasks/reference/unit-bivector-and-rotors.md` §7 item 5.
+
 **Ad-hoc script:** `cofactors.py` (one-shot; removed at archive; in git history). Its output is baked into the
 proof, and the technique is described in the module header and the architecture doc.
 

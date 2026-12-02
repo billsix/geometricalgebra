@@ -1,6 +1,7 @@
 # A `ty` gate for the generated modules
 
 **Created:** 2026-11-08 · **Completed:** 2026-11-08
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §2.1, §8.1
 **Decisions** (William Emerison Six <billsix@gmail.com>, 2026-11-08):
 

@@ -1,6 +1,7 @@
 # Make the `f(x) = m·x + b` connection explicit at call sites
 
 **Created:** 2026-07-18 · **Completed:** 2026-07-18
+
 **Requested by:** the maintainer, 2026-07-18: "I want to make a connection to `f(x) = m*x + b`,
 and for the callers of translate and uniform scale to call them using the named
 parameter, i.e. `translate(b=e_1 + 3*e_2)`"

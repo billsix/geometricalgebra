@@ -1,8 +1,11 @@
 # Pin the image's dependencies without pinning the library's consumers
 
 **Priority:** 7
+
 **Difficulty:** 3
+
 **Created:** 2026-11-09
+
 **Source:** tasks/review/2026/11/08/repo-review.md §8.1
 
 ## Summary

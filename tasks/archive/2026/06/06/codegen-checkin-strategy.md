@@ -1,6 +1,7 @@
 # Decide: check in generated code, or build it / generate at runtime?
 
 **Created:** 2026-06-04 · **Completed:** 2026-06-06
+
 **Superseded:** "keep generated g*.py checked in" was reversed the next day; generated modules became gitignored build artifacts (see `tasks/archive/2026/06/07/build-time-codegen-dist.md` and `tasks/reference/design-decisions.md`).
 
 The maintainer asked whether Python has a standard way to not commit the generated `g1`/`g2`/`g3.py`

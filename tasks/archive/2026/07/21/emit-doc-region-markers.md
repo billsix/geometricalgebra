@@ -1,7 +1,9 @@
 # Emit `doc-region` markers, so modelviewprojection's book can include gacalc source
 
 **Created:** 2026-07-19 · **Completed:** 2026-07-20
+
 **Requested by:** the maintainer (William Emerison Six <billsix@gmail.com>), 2026-07-19
+
 **Consumer:** modelviewprojection,
 github.com/billsix/modelviewprojection `tasks/archive/2026/09/08/dangling-book-code-includes.md`. 25 of its book listings rendered
 EMPTY, 20 of them because the code they teach (`Vector2`, `Vector3`, `translate`,

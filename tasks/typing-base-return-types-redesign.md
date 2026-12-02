@@ -1,9 +1,13 @@
 # Make `MultiVectorBase`'s return types true: honest overloads, plus a Protocol for transforms
 
 **Status:** question 1 answered 2026-11-25 (see Decisions); still parked, not started
+
 **Priority:** 7
+
 **Difficulty:** 6
+
 **Created:** 2026-11-08
+
 **Source:** `tasks/archive/2026/11/08/test-all-dims-ty-gate.md` (option (a1), parked by William
 Emerison Six <billsix@gmail.com>, 2026-11-08, when (a2) was chosen); `tasks/review/2026/11/08/repo-review.md`
 §2.1

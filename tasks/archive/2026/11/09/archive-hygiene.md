@@ -1,6 +1,7 @@
 # Archive hygiene: done-record rewrites, "superseded" notes, and dangling references across `tasks/archive/2026/`
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §10.1, §10.2, §10.3
 **Decision** (William Emerison Six <billsix@gmail.com>, 2026-11-09): do the full done-record rewrite,
 not only the status lines.

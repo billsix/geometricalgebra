@@ -1,6 +1,7 @@
 # Lean proof — the 3D sandwich rotates correctly in its plane (matrix-free)
 
 **Completed:** 2026-09-29 (William Emerison Six <billsix@gmail.com>)
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md` (the Lean-proofs umbrella)
 
 Proved, for the actual a→b rotation `R = versorFromVectors a b` in 𝒢₃, the maintainer's three goals —

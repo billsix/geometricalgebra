@@ -1,6 +1,7 @@
 # Lean proof — the half-angle versor-from-two-vectors technique, shown in 2D
 
 **Completed:** 2026-09-29 (William Emerison Six <billsix@gmail.com>)
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md` (the Lean-proofs umbrella)
 
 Showed the maintainer's angle-free, versor-from-two-vectors rotation technique in **𝒢₂**, the

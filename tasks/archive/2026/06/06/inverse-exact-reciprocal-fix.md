@@ -1,6 +1,7 @@
 # Fix `inverse()` degrading to floats (exact reciprocal)
 
 **Created:** 2026-06-06 · **Completed:** 2026-06-06
+
 **Superseded:** the "escape hatch not taken" below was taken by the 06/13 numeric-magnitude work (see `tasks/archive/2026/06/13/magnitude-numeric-for-numeric-input.md`).
 
 ## Symptom

@@ -2,8 +2,11 @@
 
 **Status:** proposed — do not start; the maintainer said "make a task for it, but don't start
 it yet" (William Emerison Six <billsix@gmail.com>, 2026-11-22)
+
 **Priority:** 7
+
 **Difficulty:** 6
+
 **Created:** 2026-11-22 (William Emerison Six <billsix@gmail.com>)
 
 ## BLUF

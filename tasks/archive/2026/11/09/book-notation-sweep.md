@@ -1,7 +1,9 @@
 # Book: the notation sweep
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §3.4
+
 **Decision:** the basis vectors are written plain, `e_1`, `e_2`, `e_3`, as `relative-graph-paper`
 introduces them and as the code names them. (The reviewer's recommendation, taken by William Emerison
 Six <billsix@gmail.com>, 2026-11-09; recorded in `tasks/reference/book-outline.md`.)

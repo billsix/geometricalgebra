@@ -1,6 +1,7 @@
 # Reference notebooks: lookup only, without the cells that show two things are equal
 
 **Done:** 2026-11-30, asked for the same day by William Emerison Six <billsix@gmail.com>
+
 **Rule:** `tasks/reference/demo-and-book-notebooks.md` ("A reference page states; it does not demonstrate")
 
 ## What was asked

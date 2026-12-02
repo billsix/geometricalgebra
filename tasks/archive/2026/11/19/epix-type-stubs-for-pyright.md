@@ -2,6 +2,7 @@
 
 **Created:** 2026-11-19 (William Emerison Six <billsix@gmail.com>), split off from
 `tasks/archive/2026/11/19/notebooks-one-directory.md`.
+
 **Done:** 2026-11-19, branch `epix-type-stubs-for-pyright` (`ac90d6b`).
 
 pyright had excluded the 31 notebooks that draw live ePiX figures, and ty allowed `epix` to be

@@ -3,6 +3,7 @@
 **Created:** 2026-10-05 · **Completed:** 2026-10-05 (William Emerison Six <billsix@gmail.com>); `make test` 672 passed,
 format gate green. The follow-on filed by Decision 5 of
 `tasks/archive/2026/10/05/lean-unit-versors-rotors-sandwich-with-reverse.md`.
+
 **Harvested to:** `tasks/reference/unit-bivector-and-rotors.md` §6 (vocabulary) and §8 (the 2D pedagogy in the book).
 
 ## Summary

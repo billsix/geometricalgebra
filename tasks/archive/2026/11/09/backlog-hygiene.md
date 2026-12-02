@@ -1,6 +1,7 @@
 # Backlog hygiene: archive the done sandwich task, re-rate `define-frame`, reconcile frame coverage
 
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
+
 **Source:** `tasks/review/2026/11/08/repo-review.md` §9.1
 
 ## What changed

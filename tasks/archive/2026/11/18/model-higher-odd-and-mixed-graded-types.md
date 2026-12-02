@@ -2,9 +2,13 @@
 
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>; authorized batch
 `ready-tasks-batch-2026-11-18`)
+
 **Priority:** 7
+
 **Difficulty:** 5
+
 **Created:** 2026-09-05
+
 **Follows:** `tasks/archive/2026/09/05/model-odd-graded-type.md` (the 𝒢₃ `Odd_3` precedent)
 
 ## Outcome

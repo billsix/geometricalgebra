@@ -1,6 +1,7 @@
 # Notebook demo: dot = projected geometric product, wedge = rejected (2D + 3D)
 
 **Started:** 2026-08-27 (William Emerison Six <billsix@gmail.com>)
+
 **Done:** 2026-11-19
 
 The maintainer asked, verbatim: *"See if in the notebooks, for at least 2D and 3d, see if I can show

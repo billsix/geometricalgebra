@@ -1,6 +1,7 @@
 # Move modelviewprojection's Cayley graph, OpenGL toolkit and graphers into gacalc (umbrella)
 
 **Created:** 2026-11-13 · **Archived:** 2026-11-13
+
 **Source:** the investigation `tasks/archive/2026/11/13/port-cayley-graph-from-mvp-investigation.md`.
 
 ## Outcome

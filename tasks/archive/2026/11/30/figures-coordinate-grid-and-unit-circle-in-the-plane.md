@@ -1,7 +1,9 @@
 # Plane figures: the coordinate grid, and the unit circle where length is compared with 1
 
 **Done:** 2026-11-30 (William Emerison Six <billsix@gmail.com> asked for it on 2026-11-29)
+
 **Rule:** `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions"
+
 **Related:** `tasks/archive/2026/11/29/figures-show-the-coordinate-plane-grid-in-space.md`
 
 ## What was asked

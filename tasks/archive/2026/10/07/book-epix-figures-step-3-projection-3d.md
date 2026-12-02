@@ -1,6 +1,7 @@
 # Step 3: ePiX figures for projection and rejection in 3D onto the e_12, e_23 and e_31 planes
 
 **Created:** 2026-10-07 (William Emerison Six <billsix@gmail.com>) · **Completed:** 2026-10-07 (overnight autonomous run)
+
 **Part of:** `tasks/archive/2026/10/07/book-epix-figures.md` · **Depends on:** step 1 (`_scene2d.py`
 conventions), step 2 (the 2D cast and idioms) · **Next:** — (last step)
 

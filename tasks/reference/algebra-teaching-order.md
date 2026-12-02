@@ -1,16 +1,19 @@
 # The order math is taught: operations and properties, Algebra 1 → Algebra 2
 
 **Created:** 2026-10-28 (William Emerison Six <billsix@gmail.com>)
+
 **What this is:** the canonical sequence in which a standard US school algebra
 curriculum introduces the *operations* and the *algebraic properties* (commutative,
 associative, identity, inverse, distributive), distilled into ordering principles for
 sequencing the from-scratch geometric-algebra Lean files `G1.lean`/`G2.lean`/`G3.lean`.
 It answers "what order would a student expect to meet these ideas in?" so the proof
 files can mirror it.
+
 **Companion:** [[openstax-math-pedagogy]] (how the same OpenStax books *teach* — prose,
 worked examples, the box/unbox grammar — for the GA *book*). This doc is about *concept
 ordering for the proof files*; that one is about *teaching style for the book*. Read both
 when touching either.
+
 **Drove:** the reorder `tasks/archive/2026/10/29/reorder-gn-lean-to-teaching-order.md` (completed
 2026-10-29 — reordered the Lean files to this sequence with no change to any statement or proof).
 

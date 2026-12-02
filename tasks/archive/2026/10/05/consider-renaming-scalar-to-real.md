@@ -2,6 +2,7 @@
 
 **Created:** 2026-09-26 · **Completed:** 2026-10-05 (William Emerison Six <billsix@gmail.com>); the rename
 shipped with 696 tests, format/ty, `check-generated` and `check-regions` green.
+
 **Decision record:** `tasks/reference/scalar-vs-real-naming.md` (the KEEP/RENAME map and the
 deviation-from-Hestenes reasoning).
 

@@ -1,7 +1,9 @@
 # Lean proofs — made coordinate-free via a leaf/structural property algebra
 
 **Completed:** 2026-09-30 (William Emerison Six <billsix@gmail.com>); `make lean` green throughout
+
 **Part of:** `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md` (the Lean-proofs umbrella)
+
 **Built on:** the proof layer in `proofs/GacalcProofs/` — `AlgebraLaws.lean` (assoc, distributivity,
 `one_mul`/`mul_one`, `smul_mul`/`mul_smul`/`smul_smul`/`one_smul`, ⊥-anticommutation) and the
 `normSq`/`inverse`/`magnitude` abstractions (`Sandwich.lean`).

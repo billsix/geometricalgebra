@@ -2,6 +2,7 @@
 
 **Created:** 2026-11-25 (William Emerison Six <billsix@gmail.com>) · **Done:** 2026-12-01 (go-ahead from
 William Emerison Six <billsix@gmail.com>: "do 1 and 4")
+
 **Source:** `tasks/archive/2026/11/25/lean-first-build-time.md` (the measurement).
 
 ## Outcome

@@ -1,6 +1,7 @@
 # One Dimension: teach plotting from scratch, then scale and translate on relative number lines
 
 **Status:** done 2026-12-01 (overnight batch, branch `overnight-2026-12-01`)
+
 **Created:** 2026-11-22 (William Emerison Six <billsix@gmail.com>)
 
 ## The request (2026-11-22, the maintainer's words)

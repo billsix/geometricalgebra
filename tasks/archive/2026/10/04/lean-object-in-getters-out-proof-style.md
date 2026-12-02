@@ -1,6 +1,7 @@
 # Lean proofs: "geometric objects in, components out" — dissolve the scalar `_coord` layer
 
 **Created:** 2026-10-03 · **Completed:** 2026-10-04 (William Emerison Six <billsix@gmail.com>)
+
 **Absorbed:** `tasks/archive/2026/10/04/lean-lift-theorem-statements-to-objects.md` (the earlier
 statement-lift sweep, Increments 1–23). **Optional follow-up:** `tasks/push-delicate-coordinate-core-tier.md`.
 Recipes and dead-ends were harvested into `tasks/reference/lean-ga-proof-architecture.md`.

@@ -3,9 +3,13 @@
 **Status:** proposed — needs go-ahead **and** a concrete consumer. The feasibility investigation
 recommended doing this only when a dimension-agnostic `Gn` call site actually benefits from narrowing
 (otherwise `Gn` stays the simple reference). Don't build speculatively.
+
 **Priority:** 8
+
 **Difficulty:** 6
+
 **Created:** 2026-10-28 (William Emerison Six <billsix@gmail.com>)
+
 **Updated:** 2026-10-28 (William Emerison Six <billsix@gmail.com>)
 
 ## BLUF

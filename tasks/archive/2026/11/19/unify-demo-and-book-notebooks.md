@@ -3,6 +3,7 @@
 **Created:** 2026-11-18, spun off by decision 1 of
 `tasks/archive/2026/11/18/notebooks-like-displaymv.md`. The maintainer said not to start it until
 told to.
+
 **Done:** 2026-11-19.
 
 The maintainer started it on 2026-11-19 (William Emerison Six <billsix@gmail.com>): "this is a book

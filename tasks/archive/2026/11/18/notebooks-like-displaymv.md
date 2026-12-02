@@ -2,8 +2,11 @@
 
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>; overnight batch
 `overnight-batch-2026-11-18`)
+
 **Priority:** 5
+
 **Difficulty:** 6
+
 **Created:** 2026-11-18 (the maintainer: "I love notebooks/displaymv.py … figure out why I like it
 so much … update the guidance, and update all other notebooks to be similar as reasonable")
 
