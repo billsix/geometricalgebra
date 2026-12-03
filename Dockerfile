@@ -35,6 +35,11 @@ ARG USE_LEAN=0
 # the script's content is part of that layer's cache key, and no copy of it stays in
 # the image. One mount per script, with no relabel option (github.com/billsix/runClaudeInContainer
 # tasks/reference/build-time-bind-mounts-for-install-scripts.md).
+# mdformat, the Markdown formatter `make format` runs (entrypoint/format-markdown.sh), in its own
+# pinned venv: github.com/billsix/runClaudeInContainer tasks/reference/soft-line-length.md.
+RUN --mount=type=bind,source=entrypoint/install-mdformat.sh,target=/usr/local/bin/install-mdformat.sh \
+    --mount=type=bind,source=entrypoint/mdformat-requirements.txt,target=/usr/local/bin/mdformat-requirements.txt \
+    /usr/local/bin/install-mdformat.sh
 COPY proofs/lean-toolchain /opt/gacalc-proofs/
 RUN --mount=type=bind,source=entrypoint/install-lean.sh,target=/usr/local/bin/install-lean.sh \
     --mount=type=cache,target=/var/cache/libdnf5 \

@@ -1,64 +1,67 @@
 # Where gacalc deliberately does NOT annotate, and why
 
-**What this is:** the standing list of every place in gacalc that skips a type annotation
-on purpose, with the reason each one survives review. Written 2026-09-09 when the
-repo-wide annotation sweep (`tasks/archive/2026/09/09/add-more-type-annotations.md`)
+**What this is:** the standing list of every place in gacalc that skips a type
+annotation on purpose, with the reason each one survives review. Written 2026-09-09 when
+the repo-wide annotation sweep (`tasks/archive/2026/09/09/add-more-type-annotations.md`)
 brought `src/`, `tools/`, `tests/` and `notebooks/` to the point where **every**
 unannotated site is one of these.
 
-**Why it exists:** without this list, each exemption looks like an oversight, and the next
-sweep re-derives the same four dead ends. The governing rule is `CLAUDE.md` › "Coding
-standard (Python)" › "(b) Judgment calls" › **"Type annotations — annotate generously"**,
-including its escape hatch: *don't fight the checker* — a locally-correct annotation that
-forces edits to unrelated logic, or breaks flow-narrowing, is not worth it.
+**Why it exists:** without this list, each exemption looks like an oversight, and the
+next sweep re-derives the same four dead ends. The governing rule is `CLAUDE.md` ›
+"Coding standard (Python)" › "(b) Judgment calls" › **"Type annotations — annotate
+generously"**, including its escape hatch: *don't fight the checker* — a locally-correct
+annotation that forces edits to unrelated logic, or breaks flow-narrowing, is not worth
+it.
 
 ## How to see the current state
 
-**`python tools/check_annotations.py`** — the auditor built for the sweep, promoted out of
-`tasks/adhoc/` because it answers "has coverage regressed?" on any future change. It walks
-`src/`, `tools/`, `tests/` and `notebooks/` (the demo and book notebooks alike) with `ast`
-reporting: `def`s without a return
-annotation, params without one, unannotated assignments (to a bare name, or each name of an
-unpacking such as `a_1, a_2 = sympy.symbols(...)`), `for`-targets, bare generics,
-`Any`, and invariant `dict`/`list`/`set` params. A name counts as annotated only within its own
-scope (the module, a class body, or one `def`). It excludes the generated
-`src/gacalc/g*.py` (the generator owns their annotations — fix
-`tools/gen_specialized.py`, never the output) and anything gitignored, and classifies type
-aliases, `Enum` members and `_` discards out of the count, since annotating one of those changes
-what it means.
+**`python tools/check_annotations.py`** — the auditor built for the sweep, promoted out
+of `tasks/adhoc/` because it answers "has coverage regressed?" on any future change. It
+walks `src/`, `tools/`, `tests/` and `notebooks/` (the demo and book notebooks alike)
+with `ast` reporting: `def`s without a return annotation, params without one,
+unannotated assignments (to a bare name, or each name of an unpacking such as
+`a_1, a_2 = sympy.symbols(...)`), `for`-targets, bare generics, `Any`, and invariant
+`dict`/`list`/`set` params. A name counts as annotated only within its own scope (the
+module, a class body, or one `def`). It excludes the generated `src/gacalc/g*.py` (the
+generator owns their annotations — fix `tools/gen_specialized.py`, never the output) and
+anything gitignored, and classifies type aliases, `Enum` members and `_` discards out of
+the count, since annotating one of those changes what it means.
 
 `--full` prints every row, `--kind` and `--path` narrow it.
 
-**Docstring examples are covered too (since 2026-11-22).** A `>>>` example is code under the same
-rule, so every binding in one carries its type (`>>> v: Vector = 2 * Vector.e_1 + 3 * Vector.e_2`),
-and an unpacked name is declared on its own `>>>` line above the unpack (`>>> a: sympy.Symbol`, then
-`>>> a, b = sympy.symbols("a b")`). The auditor reports a bare one as a `DOCTEST` row, and the floor
-for that kind is **zero**: it has no exemptions. `ty` does not read inside a docstring, so nothing
-else checks the types. To check them, write the examples to a scratch module and run `ty` on it
-(`tasks/archive/2026/11/22/annotate-doctest-bindings.md` records the method; the extractor was a
-one-shot script and is in git history). A generated module's examples come from
-`tools/gen_specialized.py`: fix the emitting string there, never `g*.py`. Parameterize a generic in
-an example as everywhere else (`InvertibleFunction[float]`, never the bare class); use the function's
-declared return type (`InvertibleFunction[MultiVectorBase]`).
+**Docstring examples are covered too (since 2026-11-22).** A `>>>` example is code under
+the same rule, so every binding in one carries its type
+(`>>> v: Vector = 2 * Vector.e_1 + 3 * Vector.e_2`), and an unpacked name is declared on
+its own `>>>` line above the unpack (`>>> a: sympy.Symbol`, then
+`>>> a, b = sympy.symbols("a b")`). The auditor reports a bare one as a `DOCTEST` row,
+and the floor for that kind is **zero**: it has no exemptions. `ty` does not read inside
+a docstring, so nothing else checks the types. To check them, write the examples to a
+scratch module and run `ty` on it
+(`tasks/archive/2026/11/22/annotate-doctest-bindings.md` records the method; the
+extractor was a one-shot script and is in git history). A generated module's examples
+come from `tools/gen_specialized.py`: fix the emitting string there, never `g*.py`.
+Parameterize a generic in an example as everywhere else (`InvertibleFunction[float]`,
+never the bare class); use the function's declared return type
+(`InvertibleFunction[MultiVectorBase]`).
 
 **It is a report, not a gate**: it always exits 0 and no `make` target runs it, because
 deciding whether a row is an exemption needs a human (the maintainer's decision, William
 Emerison Six <billsix@gmail.com>, 2026-11-09).
 
-**Floor (re-baselined 2026-11-18):** the auditor reports **63 rows in 19 files** — every one
-either a listed exemption below or a *classified-out* row (a type alias or an `Enum` member,
-which the auditor prints but does not treat as a gap). The split: **45 classified-out** (14
-type aliases, 31 enum members, most of them from the GL and Cayley modules moved in from
-modelviewprojection) and **18 listed exemptions** (9 `Any` §1, 2 returns §2, 1 param §3, 3
-invariant params §4, 3 locals and loop targets §5). Anything *not* on this list is a genuine
-gap: annotate it, or add it here with its reason. Records:
-`tasks/archive/2026/10/09/re-baseline-annotation-auditor.md` (the earlier 32-row floor),
-`tasks/archive/2026/11/09/annotation-auditor-floor-drift.md` (the per-scope and unpacking
-detection, and the 66 gaps it found and fixed),
-`tasks/archive/2026/11/18/re-baseline-annotation-auditor-after-gl-move.md` (the moved-in GL and
-Cayley modules, 97 rows, annotated; one generator parameter widened to `Mapping`), and
-`tasks/archive/2026/11/18/notebooks-like-displaymv.md` (the 6 notebook symbol unpacks of §6,
-now declared).
+**Floor (re-baselined 2026-11-18):** the auditor reports **63 rows in 19 files** — every
+one either a listed exemption below or a *classified-out* row (a type alias or an `Enum`
+member, which the auditor prints but does not treat as a gap). The split: **45
+classified-out** (14 type aliases, 31 enum members, most of them from the GL and Cayley
+modules moved in from modelviewprojection) and **18 listed exemptions** (9 `Any` §1, 2
+returns §2, 1 param §3, 3 invariant params §4, 3 locals and loop targets §5). Anything
+*not* on this list is a genuine gap: annotate it, or add it here with its reason.
+Records: `tasks/archive/2026/10/09/re-baseline-annotation-auditor.md` (the earlier
+32-row floor), `tasks/archive/2026/11/09/annotation-auditor-floor-drift.md` (the
+per-scope and unpacking detection, and the 66 gaps it found and fixed),
+`tasks/archive/2026/11/18/re-baseline-annotation-auditor-after-gl-move.md` (the moved-in
+GL and Cayley modules, 97 rows, annotated; one generator parameter widened to
+`Mapping`), and `tasks/archive/2026/11/18/notebooks-like-displaymv.md` (the 6 notebook
+symbol unpacks of §6, now declared).
 
 ## The exemptions
 
@@ -80,26 +83,27 @@ which is additionally **variadic** (`*factors: float`), hence `Callable[..., ...
 
 ### 2. Returns left inferred (2 sites)
 
-- **`MultiVectorBase.__iter__`** (`src/gacalc/base.py`) — annotating it `Generator[Real]`
-  makes ty treat a multivector as a destructurable iterable, so the `case [*sequence]:`
-  patterns in project/reject/reflect match a lone multivector and widen the bound element
-  type. A false positive: at runtime a multivector is not a `Sequence`. The docstring
-  already states that iteration yields the coefficient values.
+- **`MultiVectorBase.__iter__`** (`src/gacalc/base.py`) — annotating it
+  `Generator[Real]` makes ty treat a multivector as a destructurable iterable, so the
+  `case [*sequence]:` patterns in project/reject/reflect match a lone multivector and
+  widen the bound element type. A false positive: at runtime a multivector is not a
+  `Sequence`. The docstring already states that iteration yields the coefficient values.
 - **`to(cls, g)`** (`tests/test_conformance.py`) — callers invoke dimension-defaulting
   methods (`dual()`, `unit_pseudoscalar()`) on the result, which only the concrete
-  specialized classes provide; `-> MultiVectorBase` would report missing-argument on those.
+  specialized classes provide; `-> MultiVectorBase` would report missing-argument on
+  those.
 
 ### 3. The dimension-defaulting test (1 param, and it is the only one)
 
 `test_implicit_dimension_methods(n, cls)` in `tests/test_conformance.py` is the **only**
 parametrized `cls` in the repo left inferred. Its subject is precisely the classmethods
 that default `n` — and on the abstract `MultiVectorBase` that `n` is *required*, so
-`cls: type[MultiVectorBase]` produces four missing-argument errors on the very calls under
-test.
+`cls: type[MultiVectorBase]` produces four missing-argument errors on the very calls
+under test.
 
 **Correcting an older, broader claim:** `to()`'s docstring used to say the parametrized
-`cls` params were all deliberately unannotated. That was never measured. Annotating all 22
-of them produced errors in exactly one test; the other 21 are now typed.
+`cls` params were all deliberately unannotated. That was never measured. Annotating all
+22 of them produced errors in exactly one test; the other 21 are now typed.
 
 ### 4. Three container params that must stay invariant
 
@@ -113,22 +117,23 @@ of them produced errors in exactly one test; the other 21 are now typed.
 
 ### 5. Locals whose declared type would lose information
 
-- **`tests/test_graded.py`** — `cases`, the loop's `val`/`expected` drawn from it, and the
-  `d` derived from `val` (2 LOCAL rows and 1 LOOP row). The inferred concrete union keeps
-  `val.dual()` (dimension-defaulting) and `val.DIMENSION` resolvable; `MultiVectorBase` does
-  not. Same root cause as §2 and §3.
+- **`tests/test_graded.py`** — `cases`, the loop's `val`/`expected` drawn from it, and
+  the `d` derived from `val` (2 LOCAL rows and 1 LOOP row). The inferred concrete union
+  keeps `val.dual()` (dimension-defaulting) and `val.DIMENSION` resolvable;
+  `MultiVectorBase` does not. Same root cause as §2 and §3.
 
-The `test_graded` rows share their shape with §2 and §3: **the abstract base is less capable
-than every concrete subclass**, because dimension-defaulting overrides drop a required
-parameter. Any exemption of this family traces back to that.
+The `test_graded` rows share their shape with §2 and §3: **the abstract base is less
+capable than every concrete subclass**, because dimension-defaulting overrides drop a
+required parameter. Any exemption of this family traces back to that.
 
 ### 6. (gone 2026-11-18) `sympy.symbols` unpacks in the pyright-checked notebooks
 
-The demo notebooks used to leave their `a_1, a_2 = sympy.symbols(...)` names undeclared: pyright
-resolved `a_1 * e_1` through sympy's `Expr.__mul__` once `a_1` was declared `sympy.Symbol`. The
-2026-11-18 notebook rewrite (`tasks/archive/2026/11/18/notebooks-like-displaymv.md`) writes the
-coefficient through the scalar constructor instead (`Scalar(a_1) * e_1`, `Gn.from_real(v1) * e_1`,
-as `CLAUDE.md` asks), so the names are declared and the rows are gone.
+The demo notebooks used to leave their `a_1, a_2 = sympy.symbols(...)` names undeclared:
+pyright resolved `a_1 * e_1` through sympy's `Expr.__mul__` once `a_1` was declared
+`sympy.Symbol`. The 2026-11-18 notebook rewrite
+(`tasks/archive/2026/11/18/notebooks-like-displaymv.md`) writes the coefficient through
+the scalar constructor instead (`Scalar(a_1) * e_1`, `Gn.from_real(v1) * e_1`, as
+`CLAUDE.md` asks), so the names are declared and the rows are gone.
 
 ## What is NOT an exemption
 

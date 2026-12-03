@@ -1,93 +1,119 @@
 # gacalc Lean proofs
 
-Machine-checked proofs of the mathematics behind gacalc's geometric-algebra
-derivations, in **Lean 4** on **Mathlib**. These are an independent check of the
-*math* (a second oracle alongside the Python test suite) — they do **not** verify
-the Python implementation.
+Machine-checked proofs of the mathematics behind gacalc's geometric-algebra derivations,
+in **Lean 4** on **Mathlib**. These are an independent check of the *math* (a second
+oracle alongside the Python test suite) — they do **not** verify the Python
+implementation.
 
 - **Build + verify:** `make lean` from the repo root (runs `proofs/check.sh` in the
   container). It runs three steps:
+
   - `lake build --wfail` (any warning fails the build);
   - a quick `sorry`/`admit` source grep;
   - the axioms gate, `scripts/CheckAxioms.lean`, which fails if any `GacalcProofs.*`
-    declaration rests on an axiom other than `propext`, `Classical.choice` and `Quot.sound`.
+    declaration rests on an axiom other than `propext`, `Classical.choice` and
+    `Quot.sound`.
 
   Needs an image built with `USE_LEAN=1` (the default full image).
+
 - **Toolchain / deps:** pinned in `lean-toolchain` (Lean `v4.34.1`) and
-  `lake-manifest.json` (the exact Mathlib revision). `.lake/` is build output +
-  the fetched Mathlib — gitignored, never committed.
-- **What's here** (35 modules under `GacalcProofs/`, grouped; every file is 𝒢₂+𝒢₃ unless noted):
-  - *Algebras:* `G1.lean` (𝒢₁ for teaching: `I² = +1`, commutative, every vector pair parallel so
-    `u*v = u·v`), `G2.lean`, `G3.lean` — coordinate structs; product/wedge/reverse (𝒢₃'s transcribed
-    verbatim from gacalc's `Gn` oracle by `tools/derive_lean_algebra.py`), the basis blades as genuine
-    elements with their multiplication table, `I² = −1`, `dot` (the scalar part of the product),
-    `dual = A*I⁻¹`, `normSq`/`magnitude`, the **algebra laws stated with each algebra** (associativity,
-    two-sided distributivity, identity, scalar laws, ⊥ vectors anticommute), the grade predicates
-    `IsVector`/`IsBivector`/`IsTrivector`;
+  `lake-manifest.json` (the exact Mathlib revision). `.lake/` is build output + the
+  fetched Mathlib — gitignored, never committed.
+
+- **What's here** (35 modules under `GacalcProofs/`, grouped; every file is 𝒢₂+𝒢₃ unless
+  noted):
+
+  - *Algebras:* `G1.lean` (𝒢₁ for teaching: `I² = +1`, commutative, every vector pair
+    parallel so `u*v = u·v`), `G2.lean`, `G3.lean` — coordinate structs;
+    product/wedge/reverse (𝒢₃'s transcribed verbatim from gacalc's `Gn` oracle by
+    `tools/derive_lean_algebra.py`), the basis blades as genuine elements with their
+    multiplication table, `I² = −1`, `dot` (the scalar part of the product),
+    `dual = A*I⁻¹`, `normSq`/`magnitude`, the **algebra laws stated with each algebra**
+    (associativity, two-sided distributivity, identity, scalar laws, ⊥ vectors
+    anticommute), the grade predicates `IsVector`/`IsBivector`/`IsTrivector`;
     `Lagrange.lean` (the real-number Lagrange identity 2D/3D); `GradeProjection.lean`
-    (`rVectorPart`/`evenPart`/`oddPart`, idempotent + complete); `Contractions.lean` (Taylor's left/right
-    contraction, grade 0 included, vs Hestenes — 𝒢₃).
-  - *Angles and trig:* `Rotation2D.lean` (2D from sin/cos: the product enacts rotation one-sided by the
-    full-angle `fullAngleRotor`, unit-vector product = that rotor of the angle; the half-angle `rotor`
-    sandwich `R v R̃`, proven equal to the one-sided form and to gacalc's inverse sandwich); `Trig.lean` (`cos_between`/`sin_between`,
-    `cos² + sin² = 1`, both preserved by the sandwich); `TrigEquiv.lean` (angle-form equivalences, signed
-    sine in 2D); `StudentTrigForms.lean` (the student-facing cosine/sine corollaries of the dot/wedge facts).
-  - *Versors and rotation:* `Versor2D.lean` / `Rotation3D.lean` (angle-free versor from two vectors:
-    bisector `h`, `R = b * a + |a| * |b|`, `R * a = |a| * h`); `Sandwich.lean` (`inverse`, `sandwich`,
-    `IsEvenVersor` (even, any magnitude) and `IsRotor` (unit versor: `R⁻¹ = R̃`, so `sandwich R v = R v R̃`);
-    `R*R̃ = |R|²*1`; the reverse-sandwich scalings of dot/normSq/wedge for ANY multivector;
-    the sandwich is an isometry — dot, length, wedge, hence angles; carries `a` to `b`; fixes its own
-    plane bivector and normal; rotations compose by multiplying versors; reverse is an anti-automorphism;
-    blade inverses);
-    `Exp.lean` (the closed-form bivector exponential is a rotor, `IsRotor`); `RotateFromTo2D.lean` (𝒢₂: the book's
-    rotation from the direction of `a` to the direction of `b`, built from cosine and sine read off the two
-    vectors, with no angle named); `Bootstrap2D.lean` (𝒢₂: the book's Part III through the product — `proj_a b = (b·a)*a⁻¹`,
-    `a*proj_a b = a·b`, `a*rej_a b = a∧b`, and the rotation from `a` to `b` as `v*(â*b̂)`); `Rotor.lean` (the versor chain
-    re-done with the reverse sandwich: `rotorFromVectors = normalize ∘ versorFromVectors` is a rotor, the
-    bridge `(R/|R|) v (R/|R|)~ = R v R⁻¹` for every `R`, hence the rotor sandwich = `projRotation`, carries
-    `a` to `b`, isometry; Lagrange gives `|versorFromVectors a b|² = 2*|a|*|b|*(|a|*|b| + a·b)`; 2D coda: the
-    from-vectors rotor of two unit directions IS the half-angle `rotor θ`); `PlaneRotation3D.lean` (𝒢₃: the
-    half-angle rotor `planeRotor θ i = cos(θ/2) − sin(θ/2)*i` of a unit bivector is a rotor and
-    `R v R̃ = v⊥ + cos θ·v∥ + sin θ·(v ⌋ i)` — the perpendicular part fixed, the in-plane part rotated by θ,
-    orientation included; corollaries `cos_between (R v R̃) v = cos θ` for in-plane `v`, the normal fixed —
-    what `plane_rotation`/`bivector_rotation` do).
-  - *Projection, rejection, reflection:* `Projection2D.lean` / `Projection3D.lean` (Hestenes
-    `proj`/`reject`/`project_onto` of a vector onto a vector or (3D) a bivector; rejection ⊥; the wedge
-    sees only the rejection; `project + reject = id`; `proj_plane = project_onto`); `Reflect.lean`
-    (`reflectVec = 2·proj − v`, an isometry — 𝒢₃, across a vector).
-  - *Standard position (the non-circular bootstrap):* `StandardPosition.lean` (elementary plane
-    rotations `rotXY`/`rotXZ`, NOT versors; preserve dot; proj/reject equivariant; align `b` to `e₁`;
-    the product from projection; `projectSP`/`rejectSP` = Python `project_sp`/`reject_sp` — align, keep the
-    x-component, unalign — proven equal to `proj`/`reject`); `CrossStandardPosition.lean` (`rotYZ`, `reduceToPlane`, cross
-    equivariance, the reduced-frame evaluations); `ProjectionRotation3D.lean` / `ProjectionRotation2D.lean`
-    (`projRotation` = Python `transforms.projection_rotation`: carries from→to, ⊥ fixed, isometry, and
-    equals the versor sandwich); `StandardPosition2D.lean` (the 2D version, one elementary plane rotation `rotPlane`: the
-    quarter turn `rot90` is the product `v*e₁₂`, `projectSP`/`rejectSP` equal `proj`/`reject`).
-  - *Cross, measures, predicates:* `Cross.lean` (`cross = dual (a∧b)`, anticommutative, ⊥ both,
-    scalar triple = signed volume — 𝒢₃); `Measures.lean` (area/volume, `|a∧b|²` Lagrange form,
-    `|a∧b∧c|² = signedVolume²`); `Predicates2D.lean` / `Predicates3D.lean` (dual ⊥; `a·b = 0 ⟺ ab = a∧b`;
-    `a ∧ b = 0 ⟺ b = k*a` for `a ≠ 0`, `wedge_eq_zero_iff_parallel`); `GeneralInverse.lean` (the general 𝒢₂/𝒢₃ inverse
-    through the grade involution and the Clifford conjugate, Hitzer–Sangwine; equals the blade/versor inverse on a 𝒢₂ vector).
-  - *High-school geometry objects:* `GeometryObjects2D.lean` (the midpoint `(a + b)/2` is the segment
-    `a + t*(b − a)` at `t = ½` and cuts it into equal halves; a triangle's sides sum to zero; the
-    midsegment is `½*(c − b)`; a quadrilateral is a parallelogram iff its diagonals share a midpoint; the
-    surveyor's area formula `(b − a) ∧ (c − a) = a∧b + b∧c + c∧a` — the book page
+    (`rVectorPart`/`evenPart`/`oddPart`, idempotent + complete); `Contractions.lean`
+    (Taylor's left/right contraction, grade 0 included, vs Hestenes — 𝒢₃).
+  - *Angles and trig:* `Rotation2D.lean` (2D from sin/cos: the product enacts rotation
+    one-sided by the full-angle `fullAngleRotor`, unit-vector product = that rotor of
+    the angle; the half-angle `rotor` sandwich `R v R̃`, proven equal to the one-sided
+    form and to gacalc's inverse sandwich); `Trig.lean` (`cos_between`/`sin_between`,
+    `cos² + sin² = 1`, both preserved by the sandwich); `TrigEquiv.lean` (angle-form
+    equivalences, signed sine in 2D); `StudentTrigForms.lean` (the student-facing
+    cosine/sine corollaries of the dot/wedge facts).
+  - *Versors and rotation:* `Versor2D.lean` / `Rotation3D.lean` (angle-free versor from
+    two vectors: bisector `h`, `R = b * a + |a| * |b|`, `R * a = |a| * h`);
+    `Sandwich.lean` (`inverse`, `sandwich`, `IsEvenVersor` (even, any magnitude) and
+    `IsRotor` (unit versor: `R⁻¹ = R̃`, so `sandwich R v = R v R̃`); `R*R̃ = |R|²*1`;
+    the reverse-sandwich scalings of dot/normSq/wedge for ANY multivector; the sandwich
+    is an isometry — dot, length, wedge, hence angles; carries `a` to `b`; fixes its own
+    plane bivector and normal; rotations compose by multiplying versors; reverse is an
+    anti-automorphism; blade inverses); `Exp.lean` (the closed-form bivector exponential
+    is a rotor, `IsRotor`); `RotateFromTo2D.lean` (𝒢₂: the book's rotation from the
+    direction of `a` to the direction of `b`, built from cosine and sine read off the
+    two vectors, with no angle named); `Bootstrap2D.lean` (𝒢₂: the book's Part III
+    through the product — `proj_a b = (b·a)*a⁻¹`, `a*proj_a b = a·b`, `a*rej_a b = a∧b`,
+    and the rotation from `a` to `b` as `v*(â*b̂)`); `Rotor.lean` (the versor chain
+    re-done with the reverse sandwich:
+    `rotorFromVectors = normalize ∘ versorFromVectors` is a rotor, the bridge
+    `(R/|R|) v (R/|R|)~ = R v R⁻¹` for every `R`, hence the rotor sandwich =
+    `projRotation`, carries `a` to `b`, isometry; Lagrange gives
+    `|versorFromVectors a b|² = 2*|a|*|b|*(|a|*|b| + a·b)`; 2D coda: the from-vectors
+    rotor of two unit directions IS the half-angle `rotor θ`); `PlaneRotation3D.lean`
+    (𝒢₃: the half-angle rotor `planeRotor θ i = cos(θ/2) − sin(θ/2)*i` of a unit
+    bivector is a rotor and `R v R̃ = v⊥ + cos θ·v∥ + sin θ·(v ⌋ i)` — the perpendicular
+    part fixed, the in-plane part rotated by θ, orientation included; corollaries
+    `cos_between (R v R̃) v = cos θ` for in-plane `v`, the normal fixed — what
+    `plane_rotation`/`bivector_rotation` do).
+  - *Projection, rejection, reflection:* `Projection2D.lean` / `Projection3D.lean`
+    (Hestenes `proj`/`reject`/`project_onto` of a vector onto a vector or (3D) a
+    bivector; rejection ⊥; the wedge sees only the rejection; `project + reject = id`;
+    `proj_plane = project_onto`); `Reflect.lean` (`reflectVec = 2·proj − v`, an isometry
+    — 𝒢₃, across a vector).
+  - *Standard position (the non-circular bootstrap):* `StandardPosition.lean`
+    (elementary plane rotations `rotXY`/`rotXZ`, NOT versors; preserve dot; proj/reject
+    equivariant; align `b` to `e₁`; the product from projection; `projectSP`/`rejectSP`
+    = Python `project_sp`/`reject_sp` — align, keep the x-component, unalign — proven
+    equal to `proj`/`reject`); `CrossStandardPosition.lean` (`rotYZ`, `reduceToPlane`,
+    cross equivariance, the reduced-frame evaluations); `ProjectionRotation3D.lean` /
+    `ProjectionRotation2D.lean` (`projRotation` = Python
+    `transforms.projection_rotation`: carries from→to, ⊥ fixed, isometry, and equals the
+    versor sandwich); `StandardPosition2D.lean` (the 2D version, one elementary plane
+    rotation `rotPlane`: the quarter turn `rot90` is the product `v*e₁₂`,
+    `projectSP`/`rejectSP` equal `proj`/`reject`).
+  - *Cross, measures, predicates:* `Cross.lean` (`cross = dual (a∧b)`, anticommutative,
+    ⊥ both, scalar triple = signed volume — 𝒢₃); `Measures.lean` (area/volume, `|a∧b|²`
+    Lagrange form, `|a∧b∧c|² = signedVolume²`); `Predicates2D.lean` /
+    `Predicates3D.lean` (dual ⊥; `a·b = 0 ⟺ ab = a∧b`; `a ∧ b = 0 ⟺ b = k*a` for
+    `a ≠ 0`, `wedge_eq_zero_iff_parallel`); `GeneralInverse.lean` (the general 𝒢₂/𝒢₃
+    inverse through the grade involution and the Clifford conjugate, Hitzer–Sangwine;
+    equals the blade/versor inverse on a 𝒢₂ vector).
+  - *High-school geometry objects:* `GeometryObjects2D.lean` (the midpoint `(a + b)/2`
+    is the segment `a + t*(b − a)` at `t = ½` and cuts it into equal halves; a
+    triangle's sides sum to zero; the midsegment is `½*(c − b)`; a quadrilateral is a
+    parallelogram iff its diagonals share a midpoint; the surveyor's area formula
+    `(b − a) ∧ (c − a) = a∧b + b∧c + c∧a` — the book page
     `book/docs/geometry-from-vectors.rst`).
-  - *Bridges to Mathlib:* `MathlibBridge.lean` — the from-scratch objects ARE the standard ones: `dot` is
-    `inner` on `EuclideanSpace` (so `real_inner_comm` and Cauchy–Schwarz apply: `abs_dot_le_magnitude_mul`),
-    the wedge is the `2×2` determinant / the three minors, the dual of the 3D wedge is `crossProduct`, the
-    signed volume is `Matrix.det`, and `rot θ` (and the 2D rotor sandwich) is `Orientation.rotation θ` on ℂ (`toC` reads a 𝒢₂ vector's `c1`/`c2`).
-  The basis blades are modelled as algebra *elements* (as in Mathlib `CliffordAlgebra` / pygae lean-ga),
-  not real fields — see `tasks/reference/lean-for-gacalc.md`. What each Python method maps to, and what
-  is NOT covered (general grades, general n, most of `frame.py`, the transform factories), is in
-  `tasks/reference/lean-ga-proof-architecture.md` (the coverage map). The reciprocal frame is covered
-  (`ReciprocalFrame2D.lean`/`ReciprocalFrame3D.lean`). The 2026-10-04 corpus review is the dated record
-  `tasks/review/2026/10/04/lean-proof-corpus-review.md`.
-- **What's planned:** a dimension-general algebra, with the general pseudoscalar sign and Hestenes
-  dot/wedge (`tasks/lean-general-gn-product-and-hestenes-dot-wedge.md`, deferred); the general multivector
-  inverse; the rest of the frame coverage
-  (`tasks/lean-frame-coverage.md`, parked); the Lean→notebook pipeline. The original program
-  (`tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`) is complete.
+  - *Bridges to Mathlib:* `MathlibBridge.lean` — the from-scratch objects ARE the
+    standard ones: `dot` is `inner` on `EuclideanSpace` (so `real_inner_comm` and
+    Cauchy–Schwarz apply: `abs_dot_le_magnitude_mul`), the wedge is the `2×2`
+    determinant / the three minors, the dual of the 3D wedge is `crossProduct`, the
+    signed volume is `Matrix.det`, and `rot θ` (and the 2D rotor sandwich) is
+    `Orientation.rotation θ` on ℂ (`toC` reads a 𝒢₂ vector's `c1`/`c2`). The basis
+    blades are modelled as algebra *elements* (as in Mathlib `CliffordAlgebra` / pygae
+    lean-ga), not real fields — see `tasks/reference/lean-for-gacalc.md`. What each
+    Python method maps to, and what is NOT covered (general grades, general n, most of
+    `frame.py`, the transform factories), is in
+    `tasks/reference/lean-ga-proof-architecture.md` (the coverage map). The reciprocal
+    frame is covered (`ReciprocalFrame2D.lean`/`ReciprocalFrame3D.lean`). The 2026-10-04
+    corpus review is the dated record
+    `tasks/review/2026/10/04/lean-proof-corpus-review.md`.
+
+- **What's planned:** a dimension-general algebra, with the general pseudoscalar sign
+  and Hestenes dot/wedge (`tasks/lean-general-gn-product-and-hestenes-dot-wedge.md`,
+  deferred); the general multivector inverse; the rest of the frame coverage
+  (`tasks/lean-frame-coverage.md`, parked); the Lean→notebook pipeline. The original
+  program (`tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`) is complete.
 
 Beginner orientation to Lean and how proofs/reuse work:
 `tasks/reference/lean-for-gacalc.md`.

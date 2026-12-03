@@ -1,29 +1,36 @@
 # Python + book: check the rotor/versor names against the Lean vocabulary
 
-**Created:** 2026-10-05 · **Completed:** 2026-10-05 (William Emerison Six <billsix@gmail.com>); `make test` 672 passed,
-format gate green. The follow-on filed by Decision 5 of
+**Created:** 2026-10-05 · **Completed:** 2026-10-05 (William Emerison Six
+<billsix@gmail.com>); `make test` 672 passed, format gate green. The follow-on filed by
+Decision 5 of
 `tasks/archive/2026/10/05/lean-unit-versors-rotors-sandwich-with-reverse.md`.
-**Harvested to:** `tasks/reference/unit-bivector-and-rotors.md` §6 (vocabulary) and §8 (the 2D pedagogy in the book).
+
+**Harvested to:** `tasks/reference/unit-bivector-and-rotors.md` §6 (vocabulary) and §8
+(the 2D pedagogy in the book).
 
 ## Summary
 
-With Lean on the vocabulary *versor = even, any magnitude; rotor = unit versor, the sandwich object;
-`fullAngleRotor` = the 2D one-sided full-angle teaching operator*, audited the Python package and the book for the
-same words on the same objects. **No public Python name changed** (the package already matched), so there was no
-`CHANGELOG` entry and no version bump; the book, a dozen test names, and several docstrings were brought into line.
+With Lean on the vocabulary *versor = even, any magnitude; rotor = unit versor, the
+sandwich object; `fullAngleRotor` = the 2D one-sided full-angle teaching operator*,
+audited the Python package and the book for the same words on the same objects. **No
+public Python name changed** (the package already matched), so there was no `CHANGELOG`
+entry and no version bump; the book, a dozen test names, and several docstrings were
+brought into line.
 
 ## Background
 
-- The maintainer's ordering: Python naming is checked **after** the Lean work landed. A pre-check during the Lean
-  task had already found the package consistent: class `Versor`; `versor_from_vectors` / `versor_rotation` use the
-  un-normalized `R v R⁻¹`; the half-angle unit object is built by `_unit_bivector_rotor_factory`'s `rotor_for`.
-- `g2.py`/`g3.py` are generated; their docstrings live in `tools/gen_specialized.py`. The book's `.ipynb` are build
-  artifacts regenerated from the `.py` by `entrypoint/docs.sh`, so only the `.py` is edited.
+- The maintainer's ordering: Python naming is checked **after** the Lean work landed. A
+  pre-check during the Lean task had already found the package consistent: class
+  `Versor`; `versor_from_vectors` / `versor_rotation` use the un-normalized `R v R⁻¹`;
+  the half-angle unit object is built by `_unit_bivector_rotor_factory`'s `rotor_for`.
+- `g2.py`/`g3.py` are generated; their docstrings live in `tools/gen_specialized.py`.
+  The book's `.ipynb` are build artifacts regenerated from the `.py` by
+  `entrypoint/docs.sh`, so only the `.py` is edited.
 
 ## Audit and what changed
 
 | object | Lean | Python / book before | outcome |
-|---|---|---|---|
+| -- | -- | -- | -- |
 | even element, any magnitude | `IsEvenVersor` | class `Versor` | match |
 | un-normalized `b·a + \|a\|\|b\|` from two vectors | `versorFromVectors` | `versor_from_vectors` | match |
 | inverse sandwich `R v R⁻¹` rotation | `sandwich` | `versor_rotation`, `MultiVectorBase.sandwich` | match |
@@ -35,9 +42,10 @@ same words on the same objects. **No public Python name changed** (the package a
 | `test_unit_bivector_i.py` cited a misspelled `unit-bivector-and-versors.md` | — | the real file is `tasks/reference/unit-bivector-and-rotors.md` | **fixed** pointer |
 | exp of a bivector "is a rotor" | `isRotor_expBivector*` | rotor | match (unit by construction) |
 
-Gates, nested against the existing image: the `make test` command (672 passed) and the `make format` command
-(ruff + ty clean). `make docs` was not run (prose-only `.rst`/notebook-markdown edits, no new roles or links); the
-next docs build is the check. Committed by the maintainer in `ffa4c70`.
+Gates, nested against the existing image: the `make test` command (672 passed) and the
+`make format` command (ruff + ty clean). `make docs` was not run (prose-only
+`.rst`/notebook-markdown edits, no new roles or links); the next docs build is the
+check. Committed by the maintainer in `ffa4c70`.
 
 ## Related
 

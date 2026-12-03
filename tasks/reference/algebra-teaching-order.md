@@ -1,18 +1,22 @@
 # The order math is taught: operations and properties, Algebra 1 → Algebra 2
 
 **Created:** 2026-10-28 (William Emerison Six <billsix@gmail.com>)
+
 **What this is:** the canonical sequence in which a standard US school algebra
 curriculum introduces the *operations* and the *algebraic properties* (commutative,
 associative, identity, inverse, distributive), distilled into ordering principles for
 sequencing the from-scratch geometric-algebra Lean files `G1.lean`/`G2.lean`/`G3.lean`.
 It answers "what order would a student expect to meet these ideas in?" so the proof
 files can mirror it.
-**Companion:** [[openstax-math-pedagogy]] (how the same OpenStax books *teach* — prose,
-worked examples, the box/unbox grammar — for the GA *book*). This doc is about *concept
-ordering for the proof files*; that one is about *teaching style for the book*. Read both
-when touching either.
-**Drove:** the reorder `tasks/archive/2026/10/29/reorder-gn-lean-to-teaching-order.md` (completed
-2026-10-29 — reordered the Lean files to this sequence with no change to any statement or proof).
+
+**Companion:** \[[openstax-math-pedagogy]\] (how the same OpenStax books *teach* —
+prose, worked examples, the box/unbox grammar — for the GA *book*). This doc is about
+*concept ordering for the proof files*; that one is about *teaching style for the book*.
+Read both when touching either.
+
+**Drove:** the reorder `tasks/archive/2026/10/29/reorder-gn-lean-to-teaching-order.md`
+(completed 2026-10-29 — reordered the Lean files to this sequence with no change to any
+statement or proof).
 
 ## How this was produced (and how to re-check it)
 
@@ -24,14 +28,14 @@ Two sources, agreeing:
    **addition before multiplication**, and **commutative/associative before
    identity/inverse before distributive**.
 2. **The in-house pedagogy anchor** — the maintainer's OpenStax ports in **impo**
-   (https://github.com/billsix/impo), the same source [[openstax-math-pedagogy]] draws
+   (https://github.com/billsix/impo), the same source \[[openstax-math-pedagogy]\] draws
    on. OpenStax *Elementary Algebra 2e* is authoritative here because the GA project
    already treats these books as its curriculum baseline.
 
 OpenStax *Elementary Algebra 2e*, Chapter 1 "Foundations", section order (verbatim):
 
 | § | Section |
-|---|---|
+| -- | -- |
 | 1.1 | Introduction to Whole Numbers |
 | 1.2 | Use the Language of Algebra |
 | 1.3 | **Add and Subtract Integers** |
@@ -61,10 +65,11 @@ numbered objectives above.)
 
 ### Operations, in teaching order
 
-Addition and subtraction are taught **before** multiplication and division — for integers
-(§1.3 before §1.4) and again for fractions (§1.6 "add and subtract" before the multiply
-lesson). Multiplication is introduced as *repeated addition*, so addition is its
-prerequisite, not a sibling. Division comes with/after multiplication (as its inverse).
+Addition and subtraction are taught **before** multiplication and division — for
+integers (§1.3 before §1.4) and again for fractions (§1.6 "add and subtract" before the
+multiply lesson). Multiplication is introduced as *repeated addition*, so addition is
+its prerequisite, not a sibling. Division comes with/after multiplication (as its
+inverse).
 
 > **Order:** addition → subtraction → multiplication → division. Then negation (additive
 > inverse) and reciprocal (multiplicative inverse) sit under the Inverse property.
@@ -78,8 +83,8 @@ prerequisite, not a sibling. Division comes with/after multiplication (as its in
 4. **Inverse** — additive inverse `−a` (`a + (−a) = 0`) before multiplicative inverse
    `1/a` (`a·(1/a) = 1`, `a ≠ 0`).
 5. **Properties of zero** — `a·0 = 0`; `0/a = 0`; `a/0` undefined.
-6. **Distributive** — `a(b+c) = ab + ac`. Taught **last** of the group, because it is the
-   one property that *links* the two operations, so it presupposes both.
+6. **Distributive** — `a(b+c) = ab + ac`. Taught **last** of the group, because it is
+   the one property that *links* the two operations, so it presupposes both.
 
 A standing scope note every text makes explicit: **commutative and associative hold only
 for addition and multiplication, not subtraction or division.** Subtraction/division are
@@ -94,14 +99,14 @@ quadratic, polynomial, radical, rational), then exponential/logarithmic, then
 sequences/series and (often) trig and complex numbers. The relevant lesson for file
 ordering is Algebra 1's Foundations unit above; Algebra 2's contribution is the habit of
 **stating a settled property once and thereafter invoking it by name** — the same
-black-box move [[openstax-math-pedagogy]] §6 describes.
+black-box move \[[openstax-math-pedagogy]\] §6 describes.
 
 ## Part II — The ordering principles (what to apply to the Lean files)
 
 Distilled from Part I, in priority order:
 
-1. **Define a thing before the first thing that uses it.** (Trivially forced by Lean, but
-   it is also the pedagogical rule: numbers → operations → properties → results.)
+1. **Define a thing before the first thing that uses it.** (Trivially forced by Lean,
+   but it is also the pedagogical rule: numbers → operations → properties → results.)
 2. **Addition/subtraction before multiplication/division.** A student meets `+` before
    `·`. In GA this means: the vector-space operations (`add`, `sub`, `neg`, `smul`) come
    *before* the geometric product `mul` and the wedge.
@@ -109,39 +114,44 @@ Distilled from Part I, in priority order:
    first** — not hoisted into a separate "laws" collection. Commutative/associative of
    addition belong with `add`; the product's associativity/distributivity belong with
    `mul`.
-4. **Within the property group: commutative → associative → identity → inverse →
-   zero → distributive.** Distributive last, because it is the bridge between `+` and `·`
-   and needs both already on the table.
+4. **Within the property group: commutative → associative → identity → inverse → zero →
+   distributive.** Distributive last, because it is the bridge between `+` and `·` and
+   needs both already on the table.
 5. **Identity before inverse; the additive form before the multiplicative form.**
-6. **Concrete before abstract, specific before general.** Numbers before variables;
-   `G1` (1-D, commutative, the degenerate twin) reads as the warm-up for `G2`/`G3`.
-7. **Name a settled result, then reuse it by name** — do not re-derive. (Algebra 2 habit;
-   matches the project's existing box/unbox intent.)
+6. **Concrete before abstract, specific before general.** Numbers before variables; `G1`
+   (1-D, commutative, the degenerate twin) reads as the warm-up for `G2`/`G3`.
+7. **Name a settled result, then reuse it by name** — do not re-derive. (Algebra 2
+   habit; matches the project's existing box/unbox intent.)
 
 ## Part III — Where the GA Lean files stand against this
 
 **State after the 2026-10-29 reorder** (William Emerison Six <billsix@gmail.com>;
-`proofs/GacalcProofs/`): the files now **follow** this teaching order. `G1.lean`/`G2.lean`/
-`G3.lean` each read: representation scaffolding → **addition and the vector-space operations**
-(`add`/`sub`/`neg`/`smul`) → **the geometric product, the wedge, and the dot** → reverse and
-magnitude → **the algebra laws, stated with each algebra**, with `vec_anticomm_perp` placed
-beside the wedge/anticommutativity material it rests on. Since 2026-11-09 the G2/G3 laws follow
-Part II's order: addition first (`add_comm`, `add_assoc`, `add_zero`/`zero_add`, `add_neg_cancel`),
-then the product (`mul_assoc`, `one_mul`/`mul_one`, `zero_mul`, then `mul_add`/`add_mul`/`sub_mul`/
-`mul_sub`, distributivity last), then the scalar laws. `G2` gained `zero`, and `G3`'s `dot` moved
-into its product section, as in `G2`. Laws that had lived in other files moved in: `G2.sub_mul` (from
-`StandardPosition2D`), and `G3.zero_mul`/`add_zero`/`zero_add` (from `ProjectionRotation3D`).
+`proofs/GacalcProofs/`): the files now **follow** this teaching order.
+`G1.lean`/`G2.lean`/ `G3.lean` each read: representation scaffolding → **addition and
+the vector-space operations** (`add`/`sub`/`neg`/`smul`) → **the geometric product, the
+wedge, and the dot** → reverse and magnitude → **the algebra laws, stated with each
+algebra**, with `vec_anticomm_perp` placed beside the wedge/anticommutativity material
+it rests on. Since 2026-11-09 the G2/G3 laws follow Part II's order: addition first
+(`add_comm`, `add_assoc`, `add_zero`/`zero_add`, `add_neg_cancel`), then the product
+(`mul_assoc`, `one_mul`/`mul_one`, `zero_mul`, then `mul_add`/`add_mul`/`sub_mul`/
+`mul_sub`, distributivity last), then the scalar laws. `G2` gained `zero`, and `G3`'s
+`dot` moved into its product section, as in `G2`. Laws that had lived in other files
+moved in: `G2.sub_mul` (from `StandardPosition2D`), and
+`G3.zero_mul`/`add_zero`/`zero_add` (from `ProjectionRotation3D`).
 
-What changed (a pure relocation — no statement, proof, or name altered; `make lean` green before
-and after, the 232-declaration set byte-identical):
+What changed (a pure relocation — no statement, proof, or name altered; `make lean`
+green before and after, the 232-declaration set byte-identical):
 
-- **Operation order corrected.** `add`/`sub`/`neg`/`smul` now precede `mul`/`wedge`/`dot` in all
-  three files — a student meets addition before multiplication (§1.3 before §1.4).
-- **The algebra laws now live with their algebra.** The former `AlgebraLaws.lean` folded into
-  `G2.lean` and `G3.lean` (each gained an `### The algebra laws` section); `G1.lean` already kept
-  its `mul_comm`/`mul_assoc`/`one_mul`/`mul_add` inline. `AlgebraLaws.lean` is gone.
+- **Operation order corrected.** `add`/`sub`/`neg`/`smul` now precede
+  `mul`/`wedge`/`dot` in all three files — a student meets addition before
+  multiplication (§1.3 before §1.4).
+- **The algebra laws now live with their algebra.** The former `AlgebraLaws.lean` folded
+  into `G2.lean` and `G3.lean` (each gained an `### The algebra laws` section);
+  `G1.lean` already kept its `mul_comm`/`mul_assoc`/`one_mul`/`mul_add` inline.
+  `AlgebraLaws.lean` is gone.
 
-The reorder is recorded in `tasks/archive/2026/10/29/reorder-gn-lean-to-teaching-order.md`.
+The reorder is recorded in
+`tasks/archive/2026/10/29/reorder-gn-lean-to-teaching-order.md`.
 
 ### Caveats — where a deviation from the teaching order is legitimate
 
@@ -153,12 +163,13 @@ asked to hear why some things should stay separate):
   order where they conflict. Note each such reversal in a comment.
 - **Cross-algebra shared facts may justify a shared file.** A fact that genuinely needs
   machinery from a *later* module cannot move *up* into `G2.lean` without creating an
-  import cycle — that would be a real reason to leave it separate. In the event, none did:
-  the 2026-10-29 reorder's delete-and-rebuild confirmed every `G2`/`G3` law's dependencies
-  are satisfied within its own algebra, so all of `AlgebraLaws.lean` folded in with no cycle.
-  (The one suspected obstacle — `AlgebraLaws.lean`'s `import GacalcProofs.Versor2D`, with
-  `Versor2D` importing `G2` — was a **stale import** naming no `Versor2D` symbol, so it
-  blocked nothing; it vanished with the file.)
+  import cycle — that would be a real reason to leave it separate. In the event, none
+  did: the 2026-10-29 reorder's delete-and-rebuild confirmed every `G2`/`G3` law's
+  dependencies are satisfied within its own algebra, so all of `AlgebraLaws.lean` folded
+  in with no cycle. (The one suspected obstacle — `AlgebraLaws.lean`'s
+  `import GacalcProofs.Versor2D`, with `Versor2D` importing `G2` — was a **stale
+  import** naming no `Versor2D` symbol, so it blocked nothing; it vanished with the
+  file.)
 - **The representation/plumbing block** (the coordinate `structure`, `zero`/`one`, basis
   blades, `ext`) is prerequisite scaffolding with no textbook analogue; it legitimately
   comes first, before "addition," the way a chapter sets notation before teaching.
