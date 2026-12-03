@@ -350,7 +350,9 @@ check-generated: image ## (container) verify tools/gen_specialized.py is determi
 # first so the notebooks' gacalc.g2/g3 imports resolve, then runs basedpyright over
 # notebooks/.  pyrightconfig.json scopes it to notebooks/, sets pyright's "standard"
 # rule set (basedpyright's own default, "recommended", is far stricter) and turns
-# reportUnusedExpression off there (the display cells emit those deliberately);
+# two rules off there: reportUnusedExpression (the display cells emit those
+# deliberately) and reportRedeclaration (each cell re-annotates the names it binds,
+# and basedpyright reports even a same-type re-annotation);
 # basedpyright exits nonzero on ERRORS only.  Kept SEPARATE from `make test` so a
 # version bump can't redden the test gate.  (basedpyright is pinned in
 # constraints.txt, from entrypoint/image-requirements.in.)

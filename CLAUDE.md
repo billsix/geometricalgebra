@@ -499,13 +499,15 @@ containerized `make` target over a "run it on your host" instruction.
   (`make format`'s `ty` checks the notebooks too). Kept separate from `make test` so a
   version bump can't redden it; `pyrightconfig.json` scopes it to `notebooks/`, sets
   pyright's `"standard"` rule set (basedpyright's default is stricter) and turns
-  `reportUnusedExpression` off there only (a cell's last bare expression is its output,
-  and no notebook carries a per-line `pyright: ignore`). It checks every notebook, the
-  ePiX ones included: an image with ePiX installs it in compat editable mode so pyright
-  and ty can follow it to its `py.typed` and `_epix.pyi`, and the lean image installs
-  only those types (`entrypoint/install-epix-stubs.sh`). It must **not** hardcode
-  `pythonVersion` (a mismatch with the image's Python makes pyright emit spurious
-  "refers to itself" errors — let it auto-detect).
+  `reportUnusedExpression` and `reportRedeclaration` off there only (a cell's last bare
+  expression is its output; each cell re-annotates the names it binds, and basedpyright
+  reports even a same-type re-annotation; no notebook carries a per-line
+  `pyright: ignore`). It checks every notebook, the ePiX ones included: an image with
+  ePiX installs it in compat editable mode so pyright and ty can follow it to its
+  `py.typed` and `_epix.pyi`, and the lean image installs only those types
+  (`entrypoint/install-epix-stubs.sh`). It must **not** hardcode `pythonVersion` (a
+  mismatch with the image's Python makes pyright emit spurious "refers to itself" errors
+  — let it auto-detect).
 - **`make notebooks-ipynb`** — converts every `notebooks/*.py` (jupytext percent format,
   the committed source) to a gitignored `.ipynb`. **`make spyder`** opens the Spyder
   IDE; it needs an image built with `USE_SPYDER=1` (default 0) and says so if not.
