@@ -342,17 +342,18 @@ check-generated: image ## (container) verify tools/gen_specialized.py is determi
 		$(CONTAINER_NAME) \
 		-c 'set -e; source /venv/bin/activate; cd /gacalc; python tools/gen_specialized.py; mkdir -p /tmp/gen0; cp $(GENERATED) /tmp/gen0/; python tools/gen_specialized.py; for f in $(GENERATED); do cmp -s "$$f" "/tmp/gen0/$$(basename "$$f")" || { echo "ERROR: tools/gen_specialized.py is non-deterministic ($$f differs between runs)."; exit 1; }; done; echo "generator is deterministic"'
 
-# pyright type gate over notebooks/.  `ty` (via `make format`) covers src/tests
+# basedpyright type gate over notebooks/.  `ty` (via `make format`) covers src/tests
 # but NOT the notebooks, so a bad notebook annotation lands silently (exactly how
 # an earlier annotation regression slipped past until a manual container run).
-# pyright lives only in the image, so this runs in-container, mirroring `test`'s
-# minimal invocation (NOT shell-exec).  Regenerates the gitignored g*.py first so
-# the notebooks' gacalc.g2/g3 imports resolve, then runs pyright over notebooks/.
-# pyrightconfig.json scopes it to notebooks/ and downgrades reportUnusedExpression
-# to a warning (the display cells emit those deliberately); pyright exits nonzero
-# on ERRORS only, so a type regression fails the build while those warnings don't.
-# Kept SEPARATE from `make test` so a pyright-version bump can't redden the test
-# gate.  (pyright is pinned in entrypoint/01-install-base.sh; bump it there.)
+# basedpyright lives only in the image's /venv, so this runs in-container, mirroring
+# `test`'s minimal invocation (NOT shell-exec).  Regenerates the gitignored g*.py
+# first so the notebooks' gacalc.g2/g3 imports resolve, then runs basedpyright over
+# notebooks/.  pyrightconfig.json scopes it to notebooks/, sets pyright's "standard"
+# rule set (basedpyright's own default, "recommended", is far stricter) and turns
+# reportUnusedExpression off there (the display cells emit those deliberately);
+# basedpyright exits nonzero on ERRORS only.  Kept SEPARATE from `make test` so a
+# version bump can't redden the test gate.  (basedpyright is pinned in
+# constraints.txt, from entrypoint/image-requirements.in.)
 # Regenerate constraints.txt, the exact versions the image installs into /venv (from
 # pyproject.toml's dependencies + extras and entrypoint/image-requirements.in), resolved
 # for the image's own Python: installed into a clean venv (no --system-site-packages, so
@@ -373,12 +374,12 @@ update-pins: ## (container, network) re-resolve constraints.txt, the image's pin
 			  /tmp/lock/bin/pip freeze --all | grep -v "^pip=="; } > constraints.txt'
 
 .PHONY: check-notebooks
-check-notebooks: image ## (container) pyright gate over notebooks/ (type regressions fail the build)
+check-notebooks: image ## (container) basedpyright gate over notebooks/ (type regressions fail the build)
 	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm \
 		-v $(CURDIR):/gacalc:Z \
 		--entrypoint /bin/bash \
 		$(CONTAINER_NAME) \
-		-c 'set -e; source /venv/bin/activate; cd /gacalc; python tools/gen_specialized.py; pyright notebooks/'
+		-c 'set -e; source /venv/bin/activate; cd /gacalc; python tools/gen_specialized.py; basedpyright notebooks/'
 
 # Every `make` line in .github/workflows/ (checks.yml and the tag-only lean.yml),
 # run here the way CI runs it, each image built without the layer cache, then a

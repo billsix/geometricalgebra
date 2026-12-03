@@ -39,6 +39,9 @@
 
 (use-package lsp-pyright
   :after lsp-mode
+  :init
+  ;; basedpyright, pinned in the image's /venv (the check-notebooks gate uses it too).
+  (setq lsp-pyright-langserver-command "basedpyright")
   :hook (python-mode . (lambda ()
                          (require 'lsp-pyright)
                          (lsp-deferred)))  ; or just (lsp)

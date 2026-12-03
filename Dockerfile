@@ -249,7 +249,7 @@ RUN --mount=type=bind,source=constraints.txt,target=/gacalc/constraints.txt \
     export VIRTUAL_ENV_DISABLE_PROMPT=1 && source /venv/bin/activate && \
     cd /gacalc && \
     python /usr/local/bin/pyproject_requirements.py dev notebooks jupyter gl > /tmp/requirements.txt && \
-    pip install --force-reinstall -c constraints.txt -r /tmp/requirements.txt setuptools wheel && \
+    pip install --force-reinstall -c constraints.txt -r /tmp/requirements.txt setuptools wheel basedpyright && \
     rm /tmp/requirements.txt && \
     if [ "$USE_EPIX" = "1" ]; then \
       pip install --force-reinstall -c constraints.txt nanobind ; \

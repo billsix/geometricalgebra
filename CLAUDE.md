@@ -495,16 +495,17 @@ containerized `make` target over a "run it on your host" instruction.
   github.com/billsix/runClaudeInContainer `tasks/reference/ci_local.py`.
 - **`make check-generated`** — regenerates twice, asserts byte-identical (determinism
   guard; ~30s, make/CI target, not part of the default `pytest`).
-- **`make check-notebooks`** — runs `pyright notebooks/` in the container
+- **`make check-notebooks`** — runs `basedpyright notebooks/` in the container
   (`make format`'s `ty` checks the notebooks too). Kept separate from `make test` so a
-  pyright-version bump can't redden it; `pyrightconfig.json` scopes it to `notebooks/`
-  and turns `reportUnusedExpression` off there only (a cell's last bare expression is
-  its output, and no notebook carries a per-line `pyright: ignore`). It checks every
-  notebook, the ePiX ones included: an image with ePiX installs it in compat editable
-  mode so pyright and ty can follow it to its `py.typed` and `_epix.pyi`, and the lean
-  image installs only those types (`entrypoint/install-epix-stubs.sh`). It must **not**
-  hardcode `pythonVersion` (a mismatch with the image's Python makes pyright emit
-  spurious "refers to itself" errors — let it auto-detect).
+  version bump can't redden it; `pyrightconfig.json` scopes it to `notebooks/`, sets
+  pyright's `"standard"` rule set (basedpyright's default is stricter) and turns
+  `reportUnusedExpression` off there only (a cell's last bare expression is its output,
+  and no notebook carries a per-line `pyright: ignore`). It checks every notebook, the
+  ePiX ones included: an image with ePiX installs it in compat editable mode so pyright
+  and ty can follow it to its `py.typed` and `_epix.pyi`, and the lean image installs
+  only those types (`entrypoint/install-epix-stubs.sh`). It must **not** hardcode
+  `pythonVersion` (a mismatch with the image's Python makes pyright emit spurious
+  "refers to itself" errors — let it auto-detect).
 - **`make notebooks-ipynb`** — converts every `notebooks/*.py` (jupytext percent format,
   the committed source) to a gitignored `.ipynb`. **`make spyder`** opens the Spyder
   IDE; it needs an image built with `USE_SPYDER=1` (default 0) and says so if not.
@@ -517,8 +518,10 @@ containerized `make` target over a "run it on your host" instruction.
   gacalc); `pyproject.toml` stays loose for the library's consumers. The format gate's
   `ruff` and `ty` come from the `dev` extra, so they are pinned there too, never
   installed from dnf (a dnf package cannot be pinned, and CI's fresh image would get a
-  newer gate than a local one). pyright is pinned in `entrypoint/01-install-base.sh`. To
-  bump: `make update-pins` (needs the network), then `make image` and the gates.
+  newer gate than a local one). basedpyright (the Emacs language server and the
+  notebooks gate; its wheel brings Node.js, so no npm) is pinned the same way, from
+  `entrypoint/image-requirements.in`. To bump: `make update-pins` (needs the network),
+  then `make image` and the gates.
 - **`make generate`** / **`make generate-all`** (g1–g5) / **`make test-all-dims`** (the
   full-dim gate: generates g1–g5, runs `ty check --no-respect-ignore-files src` over
   them in full context, then the suite).
@@ -642,7 +645,7 @@ four check-only jobs — **`format`** (`make check-format` = `make format` then
 `git diff --exit-code`; runs the formatter in the disposable runner and fails on a diff,
 never commits), **`test`** (`make test-full`, the whole suite), **`generated`**
 (`make check-generated` then `make check-regions` — the codegen-determinism + doc-region
-gates), and **`notebooks`** (`make check-notebooks`, pyright over `notebooks/`). A
+gates), and **`notebooks`** (`make check-notebooks`, basedpyright over `notebooks/`). A
 separate **`lean.yml`** runs **`make lean MINIMAL_IMAGE=1 USE_LEAN=1`** (the
 Lean/Mathlib proofs) **on `v*` tags only** — not per-push, since a Mathlib build is
 heavy. If CI needs a step, add it as a `make` target first (runnable locally), never

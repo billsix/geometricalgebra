@@ -8,3 +8,6 @@ sphinx
 furo
 nbsphinx
 myst-nb
+# The Emacs language server (lsp-pyright) and the `make check-notebooks` gate. Its wheel
+# brings Node.js (nodejs-wheel-binaries), so there is no npm and it runs offline.
+basedpyright

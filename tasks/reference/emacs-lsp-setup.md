@@ -16,18 +16,20 @@ and the one convention that must hold. Durable; update in place. Written 2026-10
   `(remove-hook 'python-mode-hook 'eglot-ensure)` and wires `lsp-deferred`, so lsp-mode
   is the active client for Python. (The two clients coexisting in the config is
   intentional and harmless given the remove-hook; it is not the bug below.)
-- The Pyright **server** is npm-installed at image build (`npm install -g pyright` in
-  `entrypoint/01-install-base.sh`, into `/usr/local/bin`), so it runs offline. Don't use
+- The **server** is basedpyright, a pinned package of the image's `/venv`
+  (`entrypoint/image-requirements.in`, `constraints.txt`; `init.el` sets
+  `lsp-pyright-langserver-command` to `"basedpyright"`). Its wheel brings Node.js, so
+  there is no npm and it runs offline (since 2026-12-03; npm pyright before). Don't use
   the pip `pyright` package: it is only a launcher that downloads Node and the server
   the first time it runs in each fresh container, and without network it exits
   (`nodeenv failed`), leaving Emacs with no Python completion at all
-  (`tasks/archive/2026/11/04/emacs-python-lsp-investigation.md`). The same pyright
+  (`tasks/archive/2026/11/04/emacs-python-lsp-investigation.md`). The same basedpyright
   serves `make check-notebooks`. `shell.sh` activates the venv, generates the gitignored
   `g*.py`, and `pip install -e .`, so the server resolves `import gacalc` and the
   generated modules.
 - lsp-mode also starts the **ruff** add-on beside pyright. The vendored lsp-mode ships a
   `ty-ls` client too, but at priority -1 it loses to lsp-pyright's 2 whenever
-  `pyright-langserver` is on `PATH`; if pyright is missing, lsp-mode silently runs ty
+  `basedpyright-langserver` is on `PATH`; if it is missing, lsp-mode silently runs ty
   instead (github.com/billsix/multivariate-math's image did that until 2026-11-05).
   lsp-mode builds older than 20261009 register `ty-ls` as an add-on, so it runs beside
   pyright and duplicates completions; refresh elpa with `make update-emacs-packages`.
