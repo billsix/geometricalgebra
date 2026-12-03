@@ -27,6 +27,8 @@ babel==2.18.0
     # via
     #   jupyterlab-server
     #   sphinx
+basedpyright==1.40.2
+    # via -r entrypoint/image-requirements.in
 beautifulsoup4==4.15.0
     # via
     #   furo
@@ -282,6 +284,8 @@ nest-asyncio2==1.7.4
     # via ipykernel
 nh3==0.3.7
     # via readme-renderer
+nodejs-wheel-binaries==24.19.0
+    # via basedpyright
 notebook==7.6.5
     # via jupyter
 notebook-shim==0.2.4

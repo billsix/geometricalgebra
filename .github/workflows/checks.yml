@@ -51,9 +51,9 @@ jobs:
       - name: make check-regions
         run: make check-regions MINIMAL_IMAGE=1
 
-  # pyright over notebooks/. The lean image has no ePiX, but it carries epix's type stubs
-  # (entrypoint/install-epix-stubs.sh), so the notebooks that draw with it are checked too.
-  # pyright is in the base image group.
+  # basedpyright over notebooks/. The lean image has no ePiX, but it carries epix's type
+  # stubs (entrypoint/install-epix-stubs.sh), so the notebooks that draw with it are
+  # checked too. basedpyright is a pinned /venv package (constraints.txt).
   notebooks:
     runs-on: ubuntu-latest
     steps:

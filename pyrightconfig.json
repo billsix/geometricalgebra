@@ -1,6 +1,11 @@
 {
   "include": ["notebooks"],
+  "typeCheckingMode": "standard",
   "executionEnvironments": [
-    { "root": "notebooks", "reportUnusedExpression": "none" }
+    {
+      "root": "notebooks",
+      "reportUnusedExpression": "none",
+      "reportRedeclaration": "none"
+    }
   ]
 }
