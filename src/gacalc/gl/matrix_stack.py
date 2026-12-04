@@ -521,7 +521,10 @@ def ortho(
 
 
 def perspective(
-    field_of_view: float, aspect_ratio: float, near_z: float, far_z: float
+    field_of_view: float,
+    aspect_ratio: float,
+    near_z: float,
+    far_z: float,
 ) -> None:
     """perspective projection, where things further away look smaller
     by shrinking their x and y coordinates.

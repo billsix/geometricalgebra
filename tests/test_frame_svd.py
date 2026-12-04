@@ -97,7 +97,8 @@ FRAMES_3D: list[tuple[g3.Vector, g3.Vector, g3.Vector]] = [
     + [(v, (g3.e_1, g3.e_2, g3.e_3)) for v in FRAMES_3D],
 )
 def test_frame_is_rotation_after_shear_scale(
-    vectors: tuple[MultiVectorBase, ...], basis: tuple[MultiVectorBase, ...]
+    vectors: tuple[MultiVectorBase, ...],
+    basis: tuple[MultiVectorBase, ...],
 ) -> None:
     """Route 1: ``Frame.to_invertible_function() == Q ∘ R`` with Q from versors.
 
@@ -125,7 +126,8 @@ def test_frame_is_rotation_after_shear_scale(
     for e, v in zip(basis, vectors):
         assert f(e).isclose(v, abs_tol=TOLERANCE)
     x: MultiVectorBase = sum(
-        ((0.3 + i) * e for i, e in enumerate(basis)), start=type(basis[0]).zero()
+        ((0.3 + i) * e for i, e in enumerate(basis)),
+        start=type(basis[0]).zero(),
     )
     assert f(x).isclose(frame.to_invertible_function()(x), abs_tol=TOLERANCE)
 
@@ -187,7 +189,8 @@ def test_qr_algorithm_gives_the_svd_in_3d() -> None:
 
 
 def svd_2d(
-    v_1: g2.Vector, v_2: g2.Vector
+    v_1: g2.Vector,
+    v_2: g2.Vector,
 ) -> tuple[list[InvertibleFunction[MultiVectorBase]], Real, Real, g2.Vector]:
     """The closed-form 2D SVD of the frame map ``e_i ↦ v_i``.
 
@@ -239,7 +242,8 @@ def test_closed_form_2d_svd_is_exact() -> None:
     u_parts, σ_1, σ_2, w_1 = svd_2d(v_1, v_2)
     assert (σ_1, σ_2) == (5, 2)
     w: InvertibleFunction[MultiVectorBase] = versor_rotation(
-        from_vector=g2.e_1, to_vector=w_1
+        from_vector=g2.e_1,
+        to_vector=w_1,
     )
     svd: InvertibleFunction[MultiVectorBase] = compose(
         [*u_parts, scale_non_uniform(σ_1, σ_2), inverse(w)]

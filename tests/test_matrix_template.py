@@ -122,7 +122,8 @@ def test_g2_affine_translate_scale_is_bit_identical_to_to_matrix() -> None:
             ]
         )
         assert np.array_equal(
-            t.fill(tx, ty, w, h), numeric(to_matrix(direct, g2.Vector))
+            t.fill(tx, ty, w, h),
+            numeric(to_matrix(direct, g2.Vector)),
         )
 
 
@@ -150,12 +151,16 @@ def test_g2_affine_rotation_and_translation_uses_expression_entries() -> None:
             ]
         )
         assert np.allclose(
-            t.fill(tx, ty, θ), numeric(to_matrix(direct, g2.Vector)), atol=1e-5
+            t.fill(tx, ty, θ),
+            numeric(to_matrix(direct, g2.Vector)),
+            atol=1e-5,
         )
     # and the block really is a rotation: theta = pi/2 is the quarter turn
     m: np.ndarray = t.fill(0.0, 0.0, math.pi / 2)
     assert np.allclose(
-        m, numeric(to_matrix(g2.rotate_90_degrees(), g2.Vector)), atol=1e-6
+        m,
+        numeric(to_matrix(g2.rotate_90_degrees(), g2.Vector)),
+        atol=1e-6,
     )
 
 
@@ -166,14 +171,17 @@ def test_g2_affine_rotation_and_translation_uses_expression_entries() -> None:
 
 def test_g3_linear_scale_is_4x4_diagonal() -> None:
     t: MatrixTemplate = to_matrix_template(
-        scale_non_uniform(W, H, D), g3.Vector, (W, H, D)
+        scale_non_uniform(W, H, D),
+        g3.Vector,
+        (W, H, D),
     )
     assert t.shape == (4, 4)
     assert set(t.slots) == {(0, 0, 0), (1, 1, 1), (2, 2, 2)}
     m: np.ndarray = t.fill(2.0, 3.0, 4.0)
     assert np.array_equal(m, np.diag([2.0, 3.0, 4.0, 1.0]).astype(np.float32))
     assert np.array_equal(
-        m, numeric(to_matrix(scale_non_uniform(2.0, 3.0, 4.0), g3.Vector))
+        m,
+        numeric(to_matrix(scale_non_uniform(2.0, 3.0, 4.0), g3.Vector)),
     )
 
 
@@ -220,7 +228,8 @@ def test_g3_affine_sprite_model_matrix_is_bit_identical_to_to_matrix() -> None:
             ]
         )
         assert np.array_equal(
-            t.fill(tx, ty, w, h), numeric(to_matrix(direct, g3.Vector))
+            t.fill(tx, ty, w, h),
+            numeric(to_matrix(direct, g3.Vector)),
         )
 
 
@@ -253,7 +262,9 @@ def test_g3_affine_rotation_and_translation_4x4() -> None:
             ]
         )
         assert np.allclose(
-            t.fill(tx, ty, tz, θ), numeric(to_matrix(direct, g3.Vector)), atol=1e-5
+            t.fill(tx, ty, tz, θ),
+            numeric(to_matrix(direct, g3.Vector)),
+            atol=1e-5,
         )
 
 
@@ -263,7 +274,9 @@ def test_g3_uniform_scale_then_translate_composes_like_matrices() -> None:
     ) @ uniform_scale(S)
     t: MatrixTemplate = to_matrix_template(fn, g3.Vector, (TX, S))
     a: MatrixTemplate = to_matrix_template(
-        translate(b=TX * g3.Vector.e_1), g3.Vector, (TX,)
+        translate(b=TX * g3.Vector.e_1),
+        g3.Vector,
+        (TX,),
     )
     b: MatrixTemplate = to_matrix_template(uniform_scale(S), g3.Vector, (S,))
     tx: float
@@ -318,7 +331,8 @@ def test_method_form_equals_free_function() -> None:
     h: float
     for tx, ty, w, h in SAMPLES[:5]:
         assert np.array_equal(
-            via_method.fill(tx, ty, w, h), via_function.fill(tx, ty, w, h)
+            via_method.fill(tx, ty, w, h),
+            via_function.fill(tx, ty, w, h),
         )
 
 
@@ -327,10 +341,12 @@ def test_to_matrix_method_form() -> None:
         b=2 * g3.Vector.e_1 + 3 * g3.Vector.e_2 + 4 * g3.Vector.e_3
     )
     assert np.array_equal(
-        numeric(fn.to_matrix(g3.Vector)), numeric(to_matrix(fn, g3.Vector))
+        numeric(fn.to_matrix(g3.Vector)),
+        numeric(to_matrix(fn, g3.Vector)),
     )
     sym: sympy.Matrix | np.ndarray = fn.to_matrix(
-        g3.Vector, backend=MatrixBackend.SYMPY
+        g3.Vector,
+        backend=MatrixBackend.SYMPY,
     )
     assert isinstance(sym, sympy.Matrix)
     assert [sym[i, 3] for i in range(4)] == [2, 3, 4, 1]
@@ -339,7 +355,9 @@ def test_to_matrix_method_form() -> None:
 def test_to_matrix_accepts_a_plain_composable_function() -> None:
     # a hand-built linear ComposableFunction (no inverse) is still matrix-able
     double: ComposableFunction[MultiVectorBase] = ComposableFunction(
-        lambda x: 2 * x, "D", linearity=Linearity.LINEAR
+        lambda x: 2 * x,
+        "D",
+        linearity=Linearity.LINEAR,
     )
     m: np.ndarray = numeric(to_matrix(double, g2.Vector))
     assert np.array_equal(m, np.diag([2.0, 2.0, 1.0]).astype(np.float32))
@@ -372,7 +390,8 @@ def test_unused_parameter_is_ignored() -> None:
     t: MatrixTemplate = to_matrix_template(uniform_scale(S), g2.Vector, (S, THETA))
     assert t.params == (S, THETA)
     assert np.array_equal(
-        t.fill(2.0, 123.0), numeric(to_matrix(uniform_scale(2.0), g2.Vector))
+        t.fill(2.0, 123.0),
+        numeric(to_matrix(uniform_scale(2.0), g2.Vector)),
     )
 
 
@@ -414,7 +433,10 @@ def test_repeated_parameter_is_a_value_error() -> None:
 
 def test_nonlinear_is_a_value_error() -> None:
     perspective: InvertibleFunction[typing.Any] = InvertibleFunction(
-        func=lambda v: v, latex_repr="P", inverse=lambda v: v, latex_repr_inv="P^-1"
+        func=lambda v: v,
+        latex_repr="P",
+        inverse=lambda v: v,
+        latex_repr_inv="P^-1",
     )  # linearity defaults to NONLINEAR
     with pytest.raises(ValueError, match="linear/affine functions only"):
         to_matrix_template(perspective, g3.Vector, ())

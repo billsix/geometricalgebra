@@ -32,29 +32,6 @@ gate). CC0, like the other figure helpers.
 
 from __future__ import annotations
 
-import math
-import random
-from collections.abc import Generator, Mapping, Sequence
-from contextlib import contextmanager
-
-import sympy
-
-from gacalc.base import Blade, MultiVectorBase, Real, blade_latex
-from gacalc.epixscene.scene2d import (
-    BACKGROUND,
-    BLUE,
-    GREEN,
-    GRID,
-    ORIGIN,
-    PURPLE,
-    PendingFigure,
-    Point,
-    basis_vectors,
-    epix,
-    grid,
-    wedge,
-)
-
 __all__: list[str] = [
     "BLACK",
     "BLUE",
@@ -81,6 +58,30 @@ __all__: list[str] = [
     "turn_picture",
 ]
 
+
+import math
+import random
+from collections.abc import Generator, Mapping, Sequence
+from contextlib import contextmanager
+
+import sympy
+
+from gacalc.base import Blade, MultiVectorBase, Real, blade_latex
+from gacalc.epixscene.scene2d import (
+    BACKGROUND,
+    BLUE,
+    GREEN,
+    GRID,
+    ORIGIN,
+    PURPLE,
+    PendingFigure,
+    Point,
+    basis_vectors,
+    epix,
+    grid,
+    wedge,
+)
+
 type Color = epix.Color  # the colour type, for annotating a loop over colours
 BLACK: epix.Color = epix.black()
 GRAPH_UNIT_IN: float = 0.2  # inches per unit on the graph paper
@@ -94,7 +95,8 @@ _NO_SHIFT: Point = Point(x=0, y=0)
 
 @contextmanager
 def graph_paper_scene(
-    lower_left: Point, upper_right: Point
+    lower_left: Point,
+    upper_right: Point,
 ) -> Generator[PendingFigure]:
     """Graph paper with a unit grid and axes labelled ``x`` and ``y``: the high-school
     graph of ``y = m * x + b``.
@@ -109,7 +111,10 @@ def graph_paper_scene(
     size: str = f"{width * GRAPH_UNIT_IN:.2f}x{height * GRAPH_UNIT_IN:.2f}in"
     fig: PendingFigure
     with epix.figure(
-        lower_left=lower_left, upper_right=upper_right, size=size, background=BACKGROUND
+        lower_left=lower_left,
+        upper_right=upper_right,
+        size=size,
+        background=BACKGROUND,
     ) as fig:
         epix.font_size(size="small")
         grid(lower_left=lower_left, upper_right=upper_right, color=GRID, width=0.3)
@@ -160,7 +165,10 @@ def number_lines_scene(rows: int, low: float, high: float) -> Generator[PendingF
     size: str = f"{width * LINES_UNIT_IN:.2f}x{height * LINES_UNIT_IN * 2.6:.2f}in"
     fig: PendingFigure
     with epix.figure(
-        lower_left=lower_left, upper_right=upper_right, size=size, background=BACKGROUND
+        lower_left=lower_left,
+        upper_right=upper_right,
+        size=size,
+        background=BACKGROUND,
     ) as fig:
         epix.font_size(size="footnotesize")
         epix.label_color(color=epix.black())
@@ -198,7 +206,8 @@ def number_line(row: int, low: float, high: float, origin: float = 0.0) -> None:
         )
     epix.pen(color=epix.black(), width=0.9)
     epix.line(
-        tail=Point(x=origin, y=y - 2 * _TICK), head=Point(x=origin, y=y + 2 * _TICK)
+        tail=Point(x=origin, y=y - 2 * _TICK),
+        head=Point(x=origin, y=y + 2 * _TICK),
     )
 
 
@@ -217,12 +226,18 @@ def step(
     y: float = -row + lift
     epix.pen(color=color, width=1.5)
     epix.arrow(
-        tail=Point(x=origin + tail, y=y), head=Point(x=origin + head, y=y), scale=0.5
+        tail=Point(x=origin + tail, y=y),
+        head=Point(x=origin + head, y=y),
+        scale=0.5,
     )
 
 
 def tip(
-    row: int, value: float, color: epix.Color, text: str, origin: float = 0.0
+    row: int,
+    value: float,
+    color: epix.Color,
+    text: str,
+    origin: float = 0.0,
 ) -> None:
     """A dot at ``value`` on ``row``'s number line, labelled above it."""
     y: float = -row + 0.3
@@ -243,7 +258,9 @@ RELATIVE_SPACING: float = 1.4  # the height between two relative number lines
 
 @contextmanager
 def relative_lines_scene(
-    low: float, high: float, lines: int
+    low: float,
+    high: float,
+    lines: int,
 ) -> Generator[PendingFigure]:
     """A figure for ``lines`` horizontal number lines, ``RELATIVE_SPACING`` apart, the
     first at height 0, spanning the positions ``low`` to ``high``."""
@@ -254,7 +271,10 @@ def relative_lines_scene(
     size: str = f"{width * GRAPH_UNIT_IN:.2f}x{height * GRAPH_UNIT_IN * 1.6:.2f}in"
     fig: PendingFigure
     with epix.figure(
-        lower_left=lower_left, upper_right=upper_right, size=size, background=BACKGROUND
+        lower_left=lower_left,
+        upper_right=upper_right,
+        size=size,
+        background=BACKGROUND,
     ) as fig:
         epix.font_size(size="footnotesize")
         yield fig
@@ -303,7 +323,11 @@ def relative_number_line(
 
 
 def count_across(
-    top_line: int, top_at: float, bottom_line: int, bottom_at: float, color: epix.Color
+    top_line: int,
+    top_at: float,
+    bottom_line: int,
+    bottom_at: float,
+    color: epix.Color,
 ) -> None:
     """A dashed line from the position ``top_at`` on relative line ``top_line`` down to
     ``bottom_at`` on ``bottom_line``, with a dot at each end: one point, counted on two
@@ -319,7 +343,9 @@ def count_across(
 
 
 def multivector_lines(
-    value: MultiVectorBase, symbolic_reach: float = 0.8, random_seed: int = 0
+    value: MultiVectorBase,
+    symbolic_reach: float = 0.8,
+    random_seed: int = 0,
 ) -> PendingFigure:
     """``value`` drawn as one horizontal number line per blade, stacked by grade.
 
@@ -363,7 +389,10 @@ def multivector_lines(
     size: str = f"4.20x{(rows + 0.8) * 0.42:.2f}in"
     fig: PendingFigure
     with epix.figure(
-        lower_left=lower_left, upper_right=upper_right, size=size, background=BACKGROUND
+        lower_left=lower_left,
+        upper_right=upper_right,
+        size=size,
+        background=BACKGROUND,
     ) as fig:
         epix.font_size(size="small")
         epix.label_color(color=epix.black())
@@ -461,7 +490,10 @@ def plotted_table_scene(points: Sequence[Point]) -> Generator[PendingFigure]:
     )
     fig: PendingFigure
     with epix.figure(
-        lower_left=lower_left, upper_right=upper_right, size=size, background=BACKGROUND
+        lower_left=lower_left,
+        upper_right=upper_right,
+        size=size,
+        background=BACKGROUND,
     ) as fig:
         epix.font_size(size="small")
         grid(lower_left=lower_left, upper_right=upper_right, color=GRID, width=0.3)

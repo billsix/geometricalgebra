@@ -101,7 +101,8 @@ P_P: Point = point(coordinates=list(at_values(p, values)))
 P_Q: Point = point(coordinates=list(at_values(q, values)))
 fig_pair: PendingFigure
 with scene_3d(
-    lower_left=Point(x=-2.6, y=-2.2), upper_right=Point(x=5.4, y=3.6)
+    lower_left=Point(x=-2.6, y=-2.2),
+    upper_right=Point(x=5.4, y=3.6),
 ) as fig_pair:
     coordinate_grid()
     patch(corners=[ORIGIN3, P_P, P_P + P_Q, P_Q], color=PLANE_FILL)

@@ -152,7 +152,8 @@ p: sympy.Symbol
 q: sympy.Symbol
 p, q = sympy.symbols("p q", positive=True)
 rotate_scaled: InvertibleFunction[Vector] = rotation_from_to(
-    Scalar(p) * a, Scalar(q) * b
+    Scalar(p) * a,
+    Scalar(q) * b,
 )
 rotate_a_to_b(1 * e_1).simplified()
 

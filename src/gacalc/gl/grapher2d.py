@@ -324,7 +324,9 @@ def run(
             ]
         )
         return DynamicLines(
-            vao=vao, vbo=vbo, count=contiguous.size // _p.floats_per_vertex
+            vao=vao,
+            vbo=vbo,
+            count=contiguous.size // _p.floats_per_vertex,
         )
 
     def update_dynamic_lines(lines: DynamicLines, verts: np.ndarray) -> None:
@@ -459,7 +461,8 @@ def run(
                 prev_cb[0](win, x_off, y_off)
             if not imguiio.want_capture_mouse:
                 view.half_height = min(
-                    PLOT_HALF_RANGE, max(0.25, view.half_height * 0.9**y_off)
+                    PLOT_HALF_RANGE,
+                    max(0.25, view.half_height * 0.9**y_off),
                 )
 
         glfw.set_scroll_callback(window, scroll_cb)
@@ -495,21 +498,35 @@ def run(
             return
         if imgui.begin_menu("File", True):
             cayley_gl.menu_action(
-                "Quit", "Esc", lambda: glfw.set_window_should_close(window, True)
+                "Quit",
+                "Esc",
+                lambda: glfw.set_window_should_close(window, True),
             )
             imgui.end_menu()
         if imgui.begin_menu("Controls", True):
             _, view.center_x = imgui.slider_float(
-                "X center", view.center_x, -PLOT_HALF_RANGE, PLOT_HALF_RANGE
+                "X center",
+                view.center_x,
+                -PLOT_HALF_RANGE,
+                PLOT_HALF_RANGE,
             )
             _, view.center_y = imgui.slider_float(
-                "Y center", view.center_y, -PLOT_HALF_RANGE, PLOT_HALF_RANGE
+                "Y center",
+                view.center_y,
+                -PLOT_HALF_RANGE,
+                PLOT_HALF_RANGE,
             )
             _, view.half_height = imgui.slider_float(
-                "Zoom (Y half-height)", view.half_height, 0.25, PLOT_HALF_RANGE
+                "Zoom (Y half-height)",
+                view.half_height,
+                0.25,
+                PLOT_HALF_RANGE,
             )
             _, view.tick_spacing = imgui.slider_float(
-                "Tick/grid spacing", view.tick_spacing, 0.25, 10.0
+                "Tick/grid spacing",
+                view.tick_spacing,
+                0.25,
+                10.0,
             )
             cayley_gl.menu_action(
                 "Backdrop: Grid",
@@ -531,7 +548,10 @@ def run(
             )
             cayley_gl.menu_action("Reset View", "0", reset_view)
             cayley_gl.menu_action(
-                "Labels", "L", toggle_labels, selected=view.show_labels
+                "Labels",
+                "L",
+                toggle_labels,
+                selected=view.show_labels,
             )
             imgui.end_menu()
         if imgui.begin_menu("View", True):
@@ -545,7 +565,11 @@ def run(
         imgui.end_main_menu_bar()
 
     def on_key(
-        window: "GLFWWindow", key: int, scancode: int, action: int, mods: int
+        window: "GLFWWindow",
+        key: int,
+        scancode: int,
+        action: int,
+        mods: int,
     ) -> None:
         cayley_gl.common_key(window, win_state, key, action)
         if action != glfw.PRESS:

@@ -14,6 +14,9 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Added
 
+- **`gacalc.gn.BladeDictionaryEntry.reduce_grade()`**: the entry with its blade reduced
+  to the canonical sorted, repeat-free blade (eᵢeᵢ = 1, an out-of-order pair swaps with
+  a sign), the reduction `Gn`'s geometric product uses.
 - **`gacalc.epixscene.line_scene.multivector_lines(value)`**: a multivector as one
   number line per blade, a dot at each coefficient, the ePiX picture
   `nbplotutils.plot_multivector` drew. **`gacalc.epixscene.paper_scene`**: `mapping_of`

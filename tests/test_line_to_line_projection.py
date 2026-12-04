@@ -53,7 +53,9 @@ def tolerant(v: MultiVectorBase) -> bool:
 
 @pytest.mark.parametrize("from_vector, to_vector, c", LINE_PAIRS, ids=LINE_PAIR_IDS)
 def test_round_trip_on_each_line(
-    from_vector: MultiVectorBase, to_vector: MultiVectorBase, c: Real
+    from_vector: MultiVectorBase,
+    to_vector: MultiVectorBase,
+    c: Real,
 ) -> None:
     P: InvertibleFunction[MultiVectorBase] = line_to_line_projection(
         from_vector=from_vector,
@@ -74,7 +76,8 @@ def test_round_trip_on_each_line(
 
 def test_off_the_line_raises_in_each_direction() -> None:
     P: InvertibleFunction[MultiVectorBase] = line_to_line_projection(
-        from_vector=1 * g2.e_1 + 3 * g2.e_2, to_vector=1 * g2.e_2
+        from_vector=1 * g2.e_1 + 3 * g2.e_2,
+        to_vector=1 * g2.e_2,
     )
     with pytest.raises(ValueError, match="not on the line"):
         P(1 * g2.e_1)
@@ -93,7 +96,8 @@ def test_perpendicular_lines_raise() -> None:
     ids=["zero", "bivector"],
 )
 def test_bad_lines_raise(
-    from_vector: MultiVectorBase, to_vector: MultiVectorBase
+    from_vector: MultiVectorBase,
+    to_vector: MultiVectorBase,
 ) -> None:
     with pytest.raises(ValueError):
         line_to_line_projection(from_vector=from_vector, to_vector=to_vector)
@@ -136,7 +140,8 @@ def test_coordinate_along() -> None:
     ids=["gn-int", "g2-opposite", "g3-int", "g2-float", "gn-symbolic"],
 )
 def test_coordinate_along_agrees_with_division(
-    vector: MultiVectorBase, along: MultiVectorBase
+    vector: MultiVectorBase,
+    along: MultiVectorBase,
 ) -> None:
     """The projection-factor coordinate equals the quotient ``vector / along``."""
     quotient: Real = (vector / along).scalar_part()

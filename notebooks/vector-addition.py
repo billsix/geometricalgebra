@@ -163,7 +163,9 @@ with scene_around(points=[P_A, P_B, P_DIFFERENCE]) as fig_difference:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, color=BLUE, text=r"$\vec{\mathbf{b}}$", align=LabelPos.l)
     arrow(
-        head=P_DIFFERENCE, color=PURPLE, text=r"$\vec{\mathbf{a}} - \vec{\mathbf{b}}$"
+        head=P_DIFFERENCE,
+        color=PURPLE,
+        text=r"$\vec{\mathbf{a}} - \vec{\mathbf{b}}$",
     )
     dashed_arrow(tail=P_B, head=P_A, color=PURPLE)
 fig_difference
@@ -211,7 +213,8 @@ P_SHIFT: Point = point(coordinates=list(at_values(b, values)))
 
 fig_lattice: PendingFigure
 with scene_around(
-    points=[Point(x=2, y=2), Point(x=2, y=2) + P_SHIFT, P_SHIFT], ruled=False
+    points=[Point(x=2, y=2), Point(x=2, y=2) + P_SHIFT, P_SHIFT],
+    ruled=False,
 ) as fig_lattice:
     k: int
     for k in range(3):

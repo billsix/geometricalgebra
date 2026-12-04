@@ -166,10 +166,16 @@ P_A_ALIGNED: Point = point(coordinates=list(at_values(a_aligned, values)))
 fig_rotated: PendingFigure
 with scene_around(points=[P_X, P_A, P_X_ALIGNED, P_A_ALIGNED]) as fig_rotated:
     dashed_arrow(
-        tail=Point(x=0, y=0), head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$"
+        tail=Point(x=0, y=0),
+        head=P_X,
+        color=BLACK,
+        text=r"$\vec{\mathbf{x}}$",
     )
     dashed_arrow(
-        tail=Point(x=0, y=0), head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$"
+        tail=Point(x=0, y=0),
+        head=P_A,
+        color=BLACK,
+        text=r"$\vec{\mathbf{a}}$",
     )
     arrow(head=P_X_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{x}}'$")
     arrow(head=P_A_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{a}}'$", align=LabelPos.b)

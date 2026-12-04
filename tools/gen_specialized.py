@@ -826,7 +826,8 @@ def _scalar_dual_doc(role: DocRole, n: int) -> str:
 
 
 def _by_dimension(
-    text: str, examples: Mapping[int, str]
+    text: str,
+    examples: Mapping[int, str],
 ) -> Callable[[DocRole, int], str]:
     """A ``DocEntry`` for an example that depends on the dimension: ``text``
     followed by an ``Example:`` section holding, in 𝒢ₙ, the example keyed by the
@@ -3866,7 +3867,9 @@ PARALLEL_VECTORS_MSG: str = (
 
 
 def classmethod_narrowing_overloads(
-    method: str, param_names: Sequence[str], precise_ret: str
+    method: str,
+    param_names: Sequence[str],
+    precise_ret: str,
 ) -> list[ast.stmt]:
     """Precise + catch-all ``@overload`` stubs for a value-returning classmethod
     whose result is a *fixed grade*: applied to this algebra's ``Vector`` args it
@@ -4062,7 +4065,8 @@ def product_result(
         b: sympy.Symbol("b_" + blade_label(b)) for b in rhs_spec.blades
     }
     result_mv: Gn = gn_product(
-        Gn.from_blade_dict(lhs_symbols), Gn.from_blade_dict(rhs_symbols)
+        Gn.from_blade_dict(lhs_symbols),
+        Gn.from_blade_dict(rhs_symbols),
     )
     result_coeffs: Mapping[Blade, Real] = result_mv.to_blade_dict()
     support: list[Blade] = [
@@ -4180,7 +4184,8 @@ def eq_method(fields: Sequence[str]) -> ast.FunctionDef:
         the blade-dict fallback below share one implementation.
         """
         return call(
-            name_ref("_coef_eq"), [attribute("self", field), attribute("other", field)]
+            name_ref("_coef_eq"),
+            [attribute("self", field), attribute("other", field)],
         )
 
     gen: ast.GeneratorExp = ast.GeneratorExp(
@@ -4226,7 +4231,8 @@ def eq_method(fields: Sequence[str]) -> ast.FunctionDef:
                         "all",
                         [
                             ast.List(
-                                elts=[field_equal(f) for f in fields], ctx=ast.Load()
+                                elts=[field_equal(f) for f in fields],
+                                ctx=ast.Load(),
                             )
                         ],
                     )
@@ -4300,7 +4306,10 @@ def basis_constant_assignments(name: str, blades: Sequence[Blade]) -> list[ast.s
 
 
 def class_header_stmts(
-    doc: str, n: int, name: str, blades: Sequence[Blade]
+    doc: str,
+    n: int,
+    name: str,
+    blades: Sequence[Blade],
 ) -> list[ast.stmt]:
     """The common class prefix: docstring, the class variables (DIMENSION + basis
     constants), the instance-variable fields, interchange, __eq__.
@@ -4315,7 +4324,8 @@ def class_header_stmts(
         pairs_iter: ast.Tuple = ast.Tuple(
             elts=[
                 ast.Tuple(
-                    elts=[constant(b), attribute("self", field_name(b))], ctx=_LOAD
+                    elts=[constant(b), attribute("self", field_name(b))],
+                    ctx=_LOAD,
                 )
                 for b in blades
             ],
@@ -4323,14 +4333,17 @@ def class_header_stmts(
         )
         comp: ast.comprehension = ast.comprehension(
             target=ast.Tuple(
-                elts=[ast.Name("blade", _STORE), ast.Name("coef", _STORE)], ctx=_STORE
+                elts=[ast.Name("blade", _STORE), ast.Name("coef", _STORE)],
+                ctx=_STORE,
             ),
             iter=pairs_iter,
             ifs=[ne_zero(name_ref("coef"))],
             is_async=0,
         )
         dictcomp: ast.DictComp = ast.DictComp(
-            key=name_ref("blade"), value=name_ref("coef"), generators=[comp]
+            key=name_ref("blade"),
+            value=name_ref("coef"),
+            generators=[comp],
         )
         return function_def(
             "to_blade_dict",
@@ -4487,7 +4500,9 @@ def grades_method(grade_groups: Sequence[tuple[int, list[str]]]) -> ast.Function
     """
     body: list[ast.stmt] = [
         annotated_assign(
-            "present", subscript(name_ref("list"), name_ref("int")), ast.List([], _LOAD)
+            "present",
+            subscript(name_ref("list"), name_ref("int")),
+            ast.List([], _LOAD),
         )
     ]
     g: int
@@ -4502,7 +4517,9 @@ def grades_method(grade_groups: Sequence[tuple[int, list[str]]]) -> ast.Function
         )
     body.append(return_stmt(name_ref("present")))
     return function_def(
-        "grades", body, returns=subscript(name_ref("list"), name_ref("int"))
+        "grades",
+        body,
+        returns=subscript(name_ref("list"), name_ref("int")),
     )
 
 
@@ -4553,7 +4570,8 @@ def result_block_stmts(
     """
 
     def result_value(
-        expr: sympy.Expr, rename: Mapping[str, tuple[str, str]]
+        expr: sympy.Expr,
+        rename: Mapping[str, tuple[str, str]],
     ) -> ast.expr:
         """Constructor field value for the graded dispatch (mirrors result_block)."""
         e: sympy.Expr = sympy.sympify(expr)
@@ -4602,7 +4620,8 @@ def unary_stmt(
     (r_vector_part's overloaded impl), so no unsound ``Self`` cast is generated."""
 
     def unary_value(
-        expr: sympy.Expr, rename: Mapping[str, tuple[str, str]]
+        expr: sympy.Expr,
+        rename: Mapping[str, tuple[str, str]],
     ) -> ast.expr:
         """Constructor field value for unary results (mirrors unary_return)."""
         e: sympy.Expr = sympy.sympify(expr)
@@ -4647,7 +4666,10 @@ def dispatch_method(
 
     def _match_class(class_expr: ast.expr) -> ast.MatchClass:
         return ast.MatchClass(
-            cls=class_expr, patterns=[], kwd_attrs=[], kwd_patterns=[]
+            cls=class_expr,
+            patterns=[],
+            kwd_attrs=[],
+            kwd_patterns=[],
         )
 
     cases: list[ast.match_case] = []
@@ -4659,10 +4681,16 @@ def dispatch_method(
         num_spec: TypeSpec
         num_exprs: list[sympy.Expr]
         num_spec, num_exprs = product_result(
-            self_spec, scalar_spec(n), gn_product, n, full_name
+            self_spec,
+            scalar_spec(n),
+            gn_product,
+            n,
+            full_name,
         )
         num_rename: Mapping[str, tuple[str, str]] = rename_map(
-            self_spec.blades, scalar_spec(n).blades, param_name
+            self_spec.blades,
+            scalar_spec(n).blades,
+            param_name,
         )
         num_rename["b_" + blade_label(())] = (param_name, "")
         cases.append(
@@ -4690,7 +4718,11 @@ def dispatch_method(
         result_spec: TypeSpec
         out_exprs: list[sympy.Expr]
         result_spec, out_exprs = product_result(
-            self_spec, rhs_spec, gn_product, n, full_name
+            self_spec,
+            rhs_spec,
+            gn_product,
+            n,
+            full_name,
         )
         cases.append(
             ast.match_case(
@@ -4745,7 +4777,11 @@ def dispatch_method(
         st_spec: TypeSpec
         st_exprs: list[sympy.Expr]
         st_spec, st_exprs = product_result(
-            self_spec, self_spec, gn_product, n, full_name
+            self_spec,
+            self_spec,
+            gn_product,
+            n,
+            full_name,
         )
         body_stmts.append(
             ast.If(
@@ -4817,7 +4853,11 @@ def product_overload_stubs(
         # Versor).  Both fall out of ``product_result(self, Scalar)``.
         num_spec: TypeSpec
         num_spec, _ = product_result(
-            self_spec, scalar_spec(n), gn_product, n, full_name
+            self_spec,
+            scalar_spec(n),
+            gn_product,
+            n,
+            full_name,
         )
         stubs.append(stub(_number_union(), name_ref(num_spec.name)))
     rhs_spec: TypeSpec
@@ -4851,7 +4891,12 @@ def alias_dispatch(
     """
     return [
         *product_overload_stubs(
-            alias, self_spec, gn_product, n, full_name, param_name=param_name
+            alias,
+            self_spec,
+            gn_product,
+            n,
+            full_name,
+            param_name=param_name,
         ),
         function_def(
             alias,
@@ -4926,7 +4971,10 @@ def generate_scalar(n: int, name: str, full_name: str) -> list[ast.stmt]:
     dual_spec: TypeSpec
     dual_exprs: list[sympy.Expr]
     dual_spec, dual_exprs = unary_result(
-        scalar_spec(n), lambda a: a.dual(n), n, full_name
+        scalar_spec(n),
+        lambda a: a.dual(n),
+        n,
+        full_name,
     )
     dual_rename: Mapping[str, tuple[str, str]] = rename_map(scalar_spec(n).blades, ())
 
@@ -5031,7 +5079,11 @@ def generate_scalar(n: int, name: str, full_name: str) -> list[ast.stmt]:
             returns=self_ann,
         ),
         *product_overload_stubs(
-            "_geometric_product", scalar_spec(n), lambda a, b: a * b, n, full_name
+            "_geometric_product",
+            scalar_spec(n),
+            lambda a, b: a * b,
+            n,
+            full_name,
         ),
         dispatch_method(
             scalar_spec(n),
@@ -5225,7 +5277,9 @@ def generate_scalar(n: int, name: str, full_name: str) -> list[ast.stmt]:
             returns=self_ann,
         ),
         function_def(
-            "reverse", [return_stmt(scalar_const(self_scalar_field))], returns=self_ann
+            "reverse",
+            [return_stmt(scalar_const(self_scalar_field))],
+            returns=self_ann,
         ),
         function_def("scalar_part", [return_stmt(self_scalar_field)], returns=coef_ann),
         function_def(
@@ -5296,7 +5350,9 @@ def generate_scalar(n: int, name: str, full_name: str) -> list[ast.stmt]:
             returns=self_ann,
         ),
         function_def(
-            "odd_part", [return_stmt(scalar_const_coef(constant(0)))], returns=self_ann
+            "odd_part",
+            [return_stmt(scalar_const_coef(constant(0)))],
+            returns=self_ann,
         ),
         function_def(
             "r_vector_part",
@@ -5428,7 +5484,8 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
     """The full all-blades G_n class, hand-built as `ast` nodes (level C)."""
 
     def result_stmts(
-        type_name: str, pairs: Iterable[tuple[str, ast.expr]]
+        type_name: str,
+        pairs: Iterable[tuple[str, ast.expr]],
     ) -> list[ast.stmt]:
         """``return <TypeName>(...)`` as nodes.
 
@@ -5523,11 +5580,16 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
         ]
         body += result_stmts(name, pairs)
         return function_def(
-            method, body, params=[argument("self"), argument("rhs")], returns=self_ann
+            method,
+            body,
+            params=[argument("self"), argument("rhs")],
+            returns=self_ann,
         )
 
     def linear(
-        method: str, op_cls: type[ast.operator], gn_op_cls: type[ast.operator]
+        method: str,
+        op_cls: type[ast.operator],
+        gn_op_cls: type[ast.operator],
     ) -> ast.FunctionDef:
         """A full-class linear op (``__add__`` / ``__sub__``): normalize a bare
         number to the scalar part, coerce a foreign rhs through ``Gn``, else
@@ -5565,7 +5627,9 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
                         return_stmt(
                             cast_self(
                                 ast.BinOp(
-                                    name_ref("left"), gn_op_cls(), name_ref("right")
+                                    name_ref("left"),
+                                    gn_op_cls(),
+                                    name_ref("right"),
                                 )
                             )
                         )
@@ -5578,7 +5642,9 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
                         (
                             f,
                             ast.BinOp(
-                                attribute("self", f), op_cls(), attribute("rhs", f)
+                                attribute("self", f),
+                                op_cls(),
+                                attribute("rhs", f),
                             ),
                         )
                         for f in fields
@@ -5609,7 +5675,8 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
         ast.match_case(
             pattern=ast.MatchAs(pattern=None, name=None),
             body=result_stmts(
-                scalar_spec(n).name, [(field_name(()), cast_coef(constant(0)))]
+                scalar_spec(n).name,
+                [(field_name(()), cast_coef(constant(0)))],
             ),
         )
     )
@@ -5712,7 +5779,8 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
                             (
                                 field_name(b),
                                 summed_value(
-                                    sympy.sympify(dual_coeffs.get(b, 0)), rename
+                                    sympy.sympify(dual_coeffs.get(b, 0)),
+                                    rename,
                                 ),
                             )
                             for b in blades
@@ -5897,7 +5965,10 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
 
 
 def unit_pseudoscalar_squared_def(
-    type_name: str, result_name: str, n: int, full_name: str
+    type_name: str,
+    result_name: str,
+    n: int,
+    full_name: str,
 ) -> ast.FunctionDef:
     """``unit_pseudoscalar_squared`` for a graded type, returning ``result_name``.
 
@@ -6024,7 +6095,8 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                     image="rejection",
                     pre_check=zero_check.replace("{name}", name),
                     post_check=shadow_check.replace("{name}", name).replace(
-                        "{where}", "is perpendicular to the plane"
+                        "{where}",
+                        "is perpendicular to the plane",
                     ),
                     label="P",
                     latex_name=r"\operatorname{proj}",
@@ -6055,7 +6127,8 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                     image="projection",
                     pre_check=zero_check.replace("{name}", name),
                     post_check=shadow_check.replace("{name}", name).replace(
-                        "{where}", "lies in the plane"
+                        "{where}",
+                        "lies in the plane",
                     ),
                     label="R",
                     latex_name=r"\operatorname{rej}",
@@ -6467,7 +6540,9 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
         ]
 
     def scaled_stmt(
-        type_name: str, fields: Sequence[str], value_fn: Callable[[str], ast.expr]
+        type_name: str,
+        fields: Sequence[str],
+        value_fn: Callable[[str], ast.expr],
     ) -> ast.stmt:
         """``return <TypeName>(field=cast(Real, value_fn(field)), ...)``.
 
@@ -6535,7 +6610,9 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
         )
 
     def inherited_classmethod_narrowing(
-        method: str, param_names: Sequence[str], precise_ret: str
+        method: str,
+        param_names: Sequence[str],
+        precise_ret: str,
     ) -> list[ast.stmt]:
         """Narrowing override of an *inherited* base classmethod
         (``bivector_from_vectors`` / ``versor_from_vectors``): base types it
@@ -6605,7 +6682,11 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
     # ``self + a`` span the same grades ({0} plus self's), so one spec serves both.
     add_scalar_spec: TypeSpec
     add_scalar_spec, _ = product_result(
-        spec, scalar_spec(n), lambda a, b: a + b, n, full_name
+        spec,
+        scalar_spec(n),
+        lambda a, b: a + b,
+        n,
+        full_name,
     )
     radd_ann: ast.expr = name_ref(add_scalar_spec.name)
 
@@ -6629,11 +6710,16 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
         out_exprs: list[sympy.Expr]
         result_spec, out_exprs = unary_result(spec, gn_unary, n, full_name)
         return unary_stmt(
-            result_spec, out_exprs, unary_rename, owner=spec.name, cast=cast
+            result_spec,
+            out_exprs,
+            unary_rename,
+            owner=spec.name,
+            cast=cast,
         )
 
     def parity_part(
-        method: str, gn_unary: Callable[[Gn], MultiVectorBase]
+        method: str,
+        gn_unary: Callable[[Gn], MultiVectorBase],
     ) -> ast.FunctionDef:
         # even_part/odd_part have no argument to overload on, so the override
         # simply *declares* its resolved return type (e.g. Vector.even_part ->
@@ -6699,7 +6785,10 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
     for r in range(n + 1):
         rvp_spec: TypeSpec
         rvp_spec, _ = unary_result(
-            spec, lambda a, r=r: a.r_vector_part(r), n, full_name
+            spec,
+            lambda a, r=r: a.r_vector_part(r),
+            n,
+            full_name,
         )
         rvp_overload_stubs.append(
             rvp_overload_stub(
@@ -6732,7 +6821,12 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
         # Vector * Vector -> Versor) -- sound, since the impl returns exactly that
         # runtime type; the operator's old blanket -> Self was an unsound cast.
         *product_overload_stubs(
-            "__mul__", spec, lambda a, b: a * b, n, full_name, number_case=True
+            "__mul__",
+            spec,
+            lambda a, b: a * b,
+            n,
+            full_name,
+            number_case=True,
         ),
         function_def(
             "__mul__",
@@ -6744,7 +6838,9 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                             spec.name,
                             fields,
                             lambda f: ast.BinOp(
-                                attribute("self", f), ast.Mult(), name_ref("rhs")
+                                attribute("self", f),
+                                ast.Mult(),
+                                name_ref("rhs"),
                             ),
                         )
                     ],
@@ -6767,7 +6863,9 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                             spec.name,
                             fields,
                             lambda f: ast.BinOp(
-                                name_ref("lhs"), ast.Mult(), attribute("self", f)
+                                name_ref("lhs"),
+                                ast.Mult(),
+                                attribute("self", f),
                             ),
                         )
                     ],
@@ -6785,7 +6883,11 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
         # MultiVectorBase, so a direct caller gets the precise type and its arms
         # need no cast (a cast(Self, Versor(...)) would be unsound).
         *product_overload_stubs(
-            "_geometric_product", spec, lambda a, b: a * b, n, full_name
+            "_geometric_product",
+            spec,
+            lambda a, b: a * b,
+            n,
+            full_name,
         ),
         dispatch_method(
             spec,
@@ -6797,7 +6899,11 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
             return_type=mvb_ann,
         ),
         *product_overload_stubs(
-            "outer_product", spec, lambda a, b: a.outer_product(b), n, full_name
+            "outer_product",
+            spec,
+            lambda a, b: a.outer_product(b),
+            n,
+            full_name,
         ),
         dispatch_method(
             spec,
@@ -6828,7 +6934,11 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
             full_name,
         ),
         *product_overload_stubs(
-            "inner_product", spec, lambda a, b: a.inner_product(b), n, full_name
+            "inner_product",
+            spec,
+            lambda a, b: a.inner_product(b),
+            n,
+            full_name,
         ),
         dispatch_method(
             spec,
@@ -6852,7 +6962,11 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
         # they get the same precise overloads + fast dispatch as the products, and
         # the ``<`` / ``>`` operators delegate to them (as ``^`` does to wedge).
         *product_overload_stubs(
-            "left_contraction", spec, lambda a, b: a.left_contraction(b), n, full_name
+            "left_contraction",
+            spec,
+            lambda a, b: a.left_contraction(b),
+            n,
+            full_name,
         ),
         dispatch_method(
             spec,
@@ -6900,7 +7014,12 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
         # +/- also narrow by grade: scalar + bivector -> Versor, etc.  Overload them
         # too so a mixed-grade sum types precisely instead of -> Self.
         *product_overload_stubs(
-            "__add__", spec, lambda a, b: a + b, n, full_name, number_case=True
+            "__add__",
+            spec,
+            lambda a, b: a + b,
+            n,
+            full_name,
+            number_case=True,
         ),
         dispatch_method(
             spec,
@@ -6913,7 +7032,12 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
             return_type=mvb_ann,
         ),
         *product_overload_stubs(
-            "__sub__", spec, lambda a, b: a - b, n, full_name, number_case=True
+            "__sub__",
+            spec,
+            lambda a, b: a - b,
+            n,
+            full_name,
+            number_case=True,
         ),
         dispatch_method(
             spec,
@@ -6992,7 +7116,8 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                         doc_expr(one_docstring(spec.name, spec.blades[0])),
                         return_stmt(
                             construct(
-                                "Scalar", [(field_name(()), cast_coef(constant(1)))]
+                                "Scalar",
+                                [(field_name(()), cast_coef(constant(1)))],
                             )
                         ),
                     ],
@@ -7006,7 +7131,10 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
         ),
         # i^2 is a scalar the graded type cannot build from its own pseudoscalar.
         unit_pseudoscalar_squared_def(
-            spec.name, spec.name if has_scalar else "Scalar", n, full_name
+            spec.name,
+            spec.name if has_scalar else "Scalar",
+            n,
+            full_name,
         ),
         grades_method(
             [
@@ -7233,17 +7361,32 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
         ]
         extras.extend(
             transform_factory_overrides(
-                spec, onto_types, "project", "onto", "ComposableFunction", n
+                spec,
+                onto_types,
+                "project",
+                "onto",
+                "ComposableFunction",
+                n,
             )
         )
         extras.extend(
             transform_factory_overrides(
-                spec, onto_types, "reject", "away_from", "ComposableFunction", 2
+                spec,
+                onto_types,
+                "reject",
+                "away_from",
+                "ComposableFunction",
+                2,
             )
         )
         extras.extend(
             transform_factory_overrides(
-                spec, onto_types, "reflect", "across", "InvertibleFunction", 2
+                spec,
+                onto_types,
+                "reflect",
+                "across",
+                "InvertibleFunction",
+                2,
             )
         )
         # The value-returning pass-through instance methods (base delegates them to
@@ -7255,12 +7398,20 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
         )
         extras.extend(
             passthrough_method_overrides(
-                spec, onto_types, "rejected_away_from", "away_from", 2
+                spec,
+                onto_types,
+                "rejected_away_from",
+                "away_from",
+                2,
             )
         )
         extras.extend(
             passthrough_method_overrides(
-                spec, onto_types, "reflected_across", "across", 2
+                spec,
+                onto_types,
+                "reflected_across",
+                "across",
+                2,
             )
         )
         # i(a, b): the unit bivector of the plane two vectors span (classmethod).
@@ -7275,19 +7426,25 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
             # of two same-algebra vectors is that algebra's Bivector / Versor.
             extras.extend(
                 inherited_classmethod_narrowing(
-                    "bivector_from_vectors", ["a", "b"], "Bivector"
+                    "bivector_from_vectors",
+                    ["a", "b"],
+                    "Bivector",
                 )
             )
             extras.extend(
                 inherited_classmethod_narrowing(
-                    "versor_from_vectors", ["from_vector", "to_vector"], "Versor"
+                    "versor_from_vectors",
+                    ["from_vector", "to_vector"],
+                    "Versor",
                 )
             )
             # rotor_from_vectors(from, to) -> Versor too: the normalized versor is
             # still an even element of this algebra (unit, but no narrower type).
             extras.extend(
                 inherited_classmethod_narrowing(
-                    "rotor_from_vectors", ["from_vector", "to_vector"], "Versor"
+                    "rotor_from_vectors",
+                    ["from_vector", "to_vector"],
+                    "Versor",
                 )
             )
         if n == 2:
@@ -7439,7 +7596,9 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                 full_name,
             )
             cross_rename: Mapping[str, tuple[str, str]] = rename_map(
-                spec.blades, spec.blades, "other"
+                spec.blades,
+                spec.blades,
+                "other",
             )
 
             def cross_stub(param_ann: ast.expr, ret: ast.expr) -> ast.stmt:
@@ -7470,7 +7629,9 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                                 [name_ref(spec.name)],
                             ),
                             body=result_block_stmts(
-                                cross_spec, cross_exprs, cross_rename
+                                cross_spec,
+                                cross_exprs,
+                                cross_rename,
                             ),
                             orelse=[],
                         ),
@@ -7647,7 +7808,8 @@ def main() -> None:
                 stderr=subprocess.DEVNULL,
             )
             subprocess.run(
-                ["ruff", "format", "--quiet", "--line-length=88", *paths], check=True
+                ["ruff", "format", "--quiet", "--line-length=88", *paths],
+                check=True,
             )
         except FileNotFoundError:
             sys.stdout.write(
@@ -7737,7 +7899,9 @@ def main() -> None:
         def guard() -> ast.stmt:
             return ast.If(
                 ast.Compare(
-                    call("type", [name_ref("vector")]), [ast.IsNot()], [name_ref(vec)]
+                    call("type", [name_ref("vector")]),
+                    [ast.IsNot()],
+                    [name_ref(vec)],
                 ),
                 [
                     ast.Raise(
@@ -7751,7 +7915,8 @@ def main() -> None:
                                     ),
                                     ast.Add(),
                                     attribute(
-                                        call("type", [name_ref("vector")]), "__name__"
+                                        call("type", [name_ref("vector")]),
+                                        "__name__",
                                     ),
                                 )
                             ],
@@ -7765,7 +7930,10 @@ def main() -> None:
         inv_spec: TypeSpec
         inv_exprs: list[sympy.Expr]
         inv_spec, inv_exprs = unary_result(
-            vspec, lambda a: a * Gn.from_blade_dict({(1, 2): -1}), 2, name
+            vspec,
+            lambda a: a * Gn.from_blade_dict({(1, 2): -1}),
+            2,
+            name,
         )
         inv_rename: Mapping[str, tuple[str, str]] = {
             "a_" + blade_label(b): ("vector", field_name(b)) for b in vspec.blades
@@ -7796,7 +7964,9 @@ def main() -> None:
                         [
                             ast.BinOp(
                                 ast.BinOp(
-                                    name_ref("t"), ast.Mult(), attribute("math", "pi")
+                                    name_ref("t"),
+                                    ast.Mult(),
+                                    attribute("math", "pi"),
                                 ),
                                 ast.Div(),
                                 constant(2),
@@ -7833,7 +8003,8 @@ def main() -> None:
                         ),
                         ast.keyword(arg="interpolate", value=name_ref("interpolate")),
                         ast.keyword(
-                            arg="linearity", value=attribute("Linearity", "LINEAR")
+                            arg="linearity",
+                            value=attribute("Linearity", "LINEAR"),
                         ),
                     ],
                 )
@@ -7852,7 +8023,9 @@ def main() -> None:
         ]
 
     def inject_method_docstrings(
-        nodes: Sequence[ast.stmt], n: int, full_name: str
+        nodes: Sequence[ast.stmt],
+        n: int,
+        full_name: str,
     ) -> None:
         """Give every method of every generated class a docstring.
 

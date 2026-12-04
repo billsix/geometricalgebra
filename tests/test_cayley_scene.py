@@ -40,17 +40,20 @@ from gacalc.transforms import (
 
 #: rotation in the y-z plane (about the x axis)
 rotate_x: Callable[[float], InvertibleFunction[Vector]] = plane_rotation(
-    Vector.e_2, Vector.e_3
+    Vector.e_2,
+    Vector.e_3,
 )
 
 #: rotation in the z-x plane (about the y axis)
 rotate_y: Callable[[float], InvertibleFunction[Vector]] = plane_rotation(
-    Vector.e_3, Vector.e_1
+    Vector.e_3,
+    Vector.e_1,
 )
 
 #: rotation in the x-y plane (about the z axis)
 rotate_z: Callable[[float], InvertibleFunction[Vector]] = plane_rotation(
-    Vector.e_1, Vector.e_2
+    Vector.e_1,
+    Vector.e_2,
 )
 
 # demo constants (verbatim from modelviewperspectiveprojection.py)
@@ -117,10 +120,14 @@ def build_scene() -> cayleyscene.Scene:
                 dwell_before=2.0,
             ),
             cayleyscene.CoordinateFrame(
-                space="square", parent="paddle1", geometry="square"
+                space="square",
+                parent="paddle1",
+                geometry="square",
             ),
             cayleyscene.CoordinateFrame(
-                space="paddle2", parent="world", geometry="paddle2"
+                space="paddle2",
+                parent="world",
+                geometry="paddle2",
             ),
             cayleyscene.CoordinateFrame(
                 space="camera",
@@ -137,7 +144,9 @@ def build_full_scene() -> cayleyscene.Scene:
     scene: cayleyscene.Scene = build_scene()
     scene.to_ndc = [
         cayleyscene.InverseOperations(
-            from_space="world", to_space="camera", group_title="World->Camera"
+            from_space="world",
+            to_space="camera",
+            group_title="World->Camera",
         ),
         cayleyscene.NonInvertibleTransformation(
             group_title="Frustum->Rectangular Prism",
@@ -288,10 +297,14 @@ def test_camera_controls_edit_edge_steps_in_place() -> None:
 
     assert animation.timeline.slot(tstep) == slot_before  # id(step) unchanged
     assert not animation.transform("camera", 60.0)(0 * e_1 + 0 * e_2 + 0 * e_3).isclose(
-        cam_before, rel_tol=1e-5, abs_tol=1e-5
+        cam_before,
+        rel_tol=1e-5,
+        abs_tol=1e-5,
     )
     assert not animation.inverse_transform(80.0)(1 * e_1 + 1 * e_2 + 1 * e_3).isclose(
-        morph_before, rel_tol=1e-5, abs_tol=1e-5
+        morph_before,
+        rel_tol=1e-5,
+        abs_tol=1e-5,
     )
 
 
@@ -387,7 +400,9 @@ def test_morph_transform_identity_before_it_starts() -> None:
     p: Vector
     for p in SAMPLES:
         assert animation.inverse_transform(30.0)(p).isclose(
-            p, rel_tol=1e-5, abs_tol=1e-5
+            p,
+            rel_tol=1e-5,
+            abs_tol=1e-5,
         )
 
 

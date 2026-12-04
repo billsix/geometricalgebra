@@ -53,7 +53,9 @@ def tolerant(v: MultiVectorBase) -> bool:
 
 @pytest.mark.parametrize("from_vector, away_from, c", LINE_PAIRS, ids=LINE_PAIR_IDS)
 def test_round_trip_on_each_line(
-    from_vector: MultiVectorBase, away_from: MultiVectorBase, c: Real
+    from_vector: MultiVectorBase,
+    away_from: MultiVectorBase,
+    c: Real,
 ) -> None:
     R: InvertibleFunction[MultiVectorBase] = line_to_line_rejection(
         from_vector=from_vector,
@@ -75,14 +77,16 @@ def test_round_trip_on_each_line(
 def test_image_is_perpendicular_to_away_from() -> None:
     away_from: MultiVectorBase = 1 * g3.e_1 + 1 * g3.e_2
     R: InvertibleFunction[MultiVectorBase] = line_to_line_rejection(
-        from_vector=2 * g3.e_1 + 1 * g3.e_3, away_from=away_from
+        from_vector=2 * g3.e_1 + 1 * g3.e_3,
+        away_from=away_from,
     )
     assert R(2 * g3.e_1 + 1 * g3.e_3).dot(away_from).scalar_part() == 0
 
 
 def test_off_the_line_raises_in_each_direction() -> None:
     R: InvertibleFunction[MultiVectorBase] = line_to_line_rejection(
-        from_vector=1 * g2.e_1 + 3 * g2.e_2, away_from=1 * g2.e_2
+        from_vector=1 * g2.e_1 + 3 * g2.e_2,
+        away_from=1 * g2.e_2,
     )
     with pytest.raises(ValueError, match="not on the line"):
         R(1 * g2.e_2)
@@ -105,7 +109,8 @@ def test_parallel_lines_raise() -> None:
     ids=["zero-from", "zero-away", "bivector"],
 )
 def test_bad_lines_raise(
-    from_vector: MultiVectorBase, away_from: MultiVectorBase
+    from_vector: MultiVectorBase,
+    away_from: MultiVectorBase,
 ) -> None:
     with pytest.raises(ValueError):
         line_to_line_rejection(from_vector=from_vector, away_from=away_from)

@@ -9,18 +9,6 @@ CC0.
 
 from __future__ import annotations
 
-import math
-
-from gacalc.epixscene.scene2d import (
-    BLUE,
-    GREEN,
-    ORIGIN,
-    PURPLE,
-    Point,
-    epix,
-    polar,
-)
-
 __all__: list[str] = [
     "ROTATE_V",
     "ROTATE_V_ANGLE",
@@ -67,6 +55,19 @@ __all__: list[str] = [
     "GREEN",
     "PURPLE",
 ]
+
+
+import math
+
+from gacalc.epixscene.scene2d import (
+    BLUE,
+    GREEN,
+    ORIGIN,
+    PURPLE,
+    Point,
+    epix,
+    polar,
+)
 
 
 def foot_on_line(point: Point, direction: Point) -> Point:

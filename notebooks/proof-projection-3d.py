@@ -117,7 +117,8 @@ fig_given
 
 # %%
 R_xy: InvertibleFunction[g2.Vector] = rotation_from_to(
-    g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2, g2.e_1
+    g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2,
+    g2.e_1,
 )
 R_xy
 
@@ -310,7 +311,9 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_back:
     arrow(head=P_A, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
     arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
     right_angle(
-        corner=P_PROJECTION, toward_a=-1 * P_PROJECTION, toward_b=P_X - P_PROJECTION
+        corner=P_PROJECTION,
+        toward_a=-1 * P_PROJECTION,
+        toward_b=P_X - P_PROJECTION,
     )
     note(
         at=0.5 * (P_PROJECTION + P_X),

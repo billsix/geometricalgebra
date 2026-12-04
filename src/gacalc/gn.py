@@ -71,6 +71,75 @@ class BladeDictionaryEntry(NamedTuple):
         """
         return Gn(coefficient_of_blade=dict([(self.blade, self.coefficient)]))
 
+    def reduce_grade(self) -> BladeDictionaryEntry:
+        """Reduce this entry's blade to the canonical sorted, repeat-free blade.
+
+        The blade is a product of basis vectors, possibly with repeats or out of
+        order (from concatenating two blades in a geometric product). Adjacent
+        equal indices annihilate (Euclidean signature, eᵢeᵢ = 1) and an
+        adjacent out-of-order pair swaps with a sign (eₐe_c = -e_c eₐ); the
+        coefficient carries the sign.
+
+        Returns:
+            BladeDictionaryEntry: the same product, as a canonical blade and
+            its signed coefficient.
+
+        Example:
+            >>> BladeDictionaryEntry(blade=(), coefficient=5).reduce_grade()
+            BladeDictionaryEntry(blade=(), coefficient=5)
+            >>> BladeDictionaryEntry(blade=(2,), coefficient=5).reduce_grade()
+            BladeDictionaryEntry(blade=(2,), coefficient=5)
+            >>> BladeDictionaryEntry(blade=(1, 1, 2), coefficient=5).reduce_grade()
+            BladeDictionaryEntry(blade=(2,), coefficient=5)
+            >>> BladeDictionaryEntry(blade=(2, 1), coefficient=5).reduce_grade()
+            BladeDictionaryEntry(blade=(1, 2), coefficient=-5)
+            >>> BladeDictionaryEntry(blade=(1, 2, 1), coefficient=5).reduce_grade()
+            BladeDictionaryEntry(blade=(2,), coefficient=-5)
+        """
+        match self.blade:
+            case ():
+                # The empty product is the scalar 1 -- already canonical.
+                return self
+            case (_,):
+                # A single basis vector is already canonical.
+                return self
+            case (a, c, *rest) if a == c:
+                # Adjacent equal indices square to 1: drop the pair, keep the sign.
+                return BladeDictionaryEntry(
+                    blade=(*rest,),
+                    coefficient=self.coefficient,
+                ).reduce_grade()
+            case (a, c, *rest) if a > c:
+                # Adjacent out-of-order pair: swap and negate (e_a e_c = -e_c e_a).
+                return BladeDictionaryEntry(
+                    blade=(c, a, *rest),
+                    coefficient=-(self.coefficient),
+                ).reduce_grade()
+            case (a, c, *rest) if a < c:
+                # `a` already precedes `c`: canonicalize the tail, then re-insert
+                # `a` at the front -- a binary test.  If `a` belongs there (tail
+                # non-empty and `a` strictly below its head) keep the recombined
+                # blade as is (identity); otherwise `a` collided with or outranks
+                # the head, so reduce it again (recursion), handling the
+                # e_i e_i = 1 cancellation or the swap-and-negate.
+                sorted_tail: BladeDictionaryEntry = BladeDictionaryEntry(
+                    blade=(c, *rest),
+                    coefficient=self.coefficient,
+                ).reduce_grade()
+                recombined: BladeDictionaryEntry = BladeDictionaryEntry(
+                    blade=(a, *sorted_tail.blade),
+                    coefficient=sorted_tail.coefficient,
+                )
+                if sorted_tail.blade and a < sorted_tail.blade[0]:
+                    return recombined
+                return recombined.reduce_grade()
+            case _:
+                # Unreachable: a tuple is empty, a singleton, or has a head pair
+                # a/c with a == c / a > c / a < c (trichotomy).  Kept as the total
+                # default because ty does not prove the guarded match exhaustive --
+                # removing it makes ty flag an implicit `None` return (verified).
+                raise ValueError("unreachable: non-canonical blade not handled")
+
 
 @dataclasses.dataclass(slots=True)
 class Gn(MultiVectorBase):
@@ -302,10 +371,11 @@ class Gn(MultiVectorBase):
         """Reference geometric product  A * B  for ``Gn``.
 
         For each pair of blades it concatenates their index sequences and reduces
-        the result to a signed canonical blade (``decrease_grade``: adjacent equal
-        indices annihilate via eᵢeᵢ = +1, out-of-order indices swap with a sign),
-        summing coefficient products over all pairs.  Correct-by-construction and
-        slow — the oracle the specialized closed forms are checked against.
+        the result to a signed canonical blade
+        (``BladeDictionaryEntry.reduce_grade``: adjacent equal indices annihilate
+        via eᵢeᵢ = +1, out-of-order indices swap with a sign), summing
+        coefficient products over all pairs.  Correct-by-construction and slow —
+        the oracle the specialized closed forms are checked against.
 
         Args:
             rhs: the right operand (any multivector, via the blade-dict
@@ -315,81 +385,14 @@ class Gn(MultiVectorBase):
             Self: the geometric product ``self * rhs`` as a ``Gn``.
         """
 
-        def decrease_grade(
-            basis_blade: BladeDictionaryEntry,
-        ) -> BladeDictionaryEntry:
-            # Reduce a product of basis vectors (its index tuple, possibly with repeats
-            # or out of order from concatenating two blades) to the canonical sorted,
-            # repeat-free blade, carrying the sign of each adjacent swap (Euclidean
-            # signature, so e_i e_i = 1).
-            match basis_blade.blade:
-                case ():
-                    # The empty product is the scalar 1 -- already canonical.
-                    return basis_blade
-                case (_,):
-                    # A single basis vector is already canonical.
-                    return basis_blade
-                case (a, c, *rest) if a == c:
-                    # Adjacent equal indices square to 1: drop the pair, keep the sign.
-                    return decrease_grade(
-                        BladeDictionaryEntry(
-                            blade=(*rest,), coefficient=basis_blade.coefficient
-                        )
-                    )
-                case (a, c, *rest) if a > c:
-                    # Adjacent out-of-order pair: swap and negate (e_a e_c = -e_c e_a).
-                    return decrease_grade(
-                        BladeDictionaryEntry(
-                            blade=(c, a, *rest),
-                            coefficient=-(basis_blade.coefficient),
-                        )
-                    )
-                case (a, c, *rest) if a < c:
-                    # `a` already precedes `c`: canonicalize the tail, then
-                    # re-insert `a` at the front -- a binary test.  If `a`
-                    # belongs there (tail non-empty and `a` strictly below its
-                    # head) keep the recombined blade as is (identity); otherwise
-                    # `a` collided with or outranks the head, so reduce it again
-                    # (recursion), handling the e_i e_i = 1 cancellation or the
-                    # swap-and-negate.
-                    sorted_tail: BladeDictionaryEntry = decrease_grade(
-                        BladeDictionaryEntry(
-                            blade=(c, *rest),
-                            coefficient=basis_blade.coefficient,
-                        )
-                    )
-                    recombined: BladeDictionaryEntry = BladeDictionaryEntry(
-                        blade=(a, *sorted_tail.blade),
-                        coefficient=sorted_tail.coefficient,
-                    )
-                    if sorted_tail.blade and a < sorted_tail.blade[0]:
-                        return recombined
-                    return decrease_grade(recombined)
-                case _:
-                    # Unreachable: a tuple is empty, a singleton, or has a head pair
-                    # a/c with a == c / a > c / a < c (trichotomy).  Kept as the total
-                    # default because ty does not prove the guarded match exhaustive --
-                    # removing it makes ty flag an implicit `None` return (verified).
-                    raise ValueError("unreachable: non-canonical blade not handled")
-
-        def blade_dictionary_entry_to_multivector(
-            b: BladeDictionaryEntry,
-        ) -> MultiVectorBase:
-            return b.as_multivector()
-
         product: MultiVectorBase = sum(
             [
-                blade_dictionary_entry_to_multivector(
-                    decrease_grade(
-                        BladeDictionaryEntry(
-                            blade=(
-                                *blade_left,
-                                *blade_right,
-                            ),
-                            coefficient=scalar_left * scalar_right,
-                        )
-                    )
+                BladeDictionaryEntry(
+                    blade=(*blade_left, *blade_right),
+                    coefficient=scalar_left * scalar_right,
                 )
+                .reduce_grade()
+                .as_multivector()
                 for (blade_left, scalar_left), (
                     blade_right,
                     scalar_right,

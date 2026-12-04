@@ -230,7 +230,9 @@ def create_basis(
     vecs: list[MultiVectorBase]
     thickness: int
     for vecs, thickness in generategridlines(
-        graph_bounds, interval=gridline_interval, cls=cls
+        graph_bounds,
+        interval=gridline_interval,
+        cls=cls,
     ):
         plt.plot(
             [float(_coord(fn(vec), (1,))) for vec in vecs],
@@ -405,7 +407,11 @@ def _draw_labelled_triangle(
     vertices_as_np: np.ndarray = np.array(list(map(_to_xy, vertices)))
     # Plot dots at the vertices
     axes.scatter(
-        vertices_as_np[:, 0], vertices_as_np[:, 1], color="red", s=5, zorder=5
+        vertices_as_np[:, 0],
+        vertices_as_np[:, 1],
+        color="red",
+        s=5,
+        zorder=5,
     )  # zorder ensures dots are on top
 
     # Label each vertex
@@ -433,7 +439,11 @@ def draw_isoceles_triangle(
 ) -> None:
     """An isoceles triangle with vertices labelled A, B, C."""
     _draw_labelled_triangle(
-        [(0.0, 0.0), (1.0, 0.0), (0.5, 1.0)], ["A", "B", "C"], fn, color, cls
+        [(0.0, 0.0), (1.0, 0.0), (0.5, 1.0)],
+        ["A", "B", "C"],
+        fn,
+        color,
+        cls,
     )
 
 
@@ -512,7 +522,11 @@ def draw_ndc(
     vertices_as_np: np.ndarray = np.array(list(map(_to_xy, vertices)))
     # Plot dots at the vertices
     axes.scatter(
-        vertices_as_np[:, 0], vertices_as_np[:, 1], color="red", s=5, zorder=5
+        vertices_as_np[:, 0],
+        vertices_as_np[:, 1],
+        color="red",
+        s=5,
+        zorder=5,
     )  # zorder ensures dots are on top
 
     # Label each vertex
@@ -879,7 +893,11 @@ def draw_bivector(
         case _:
             axes.add_patch(
                 Polygon(
-                    corners, closed=True, alpha=0.3, facecolor=color, edgecolor=color
+                    corners,
+                    closed=True,
+                    alpha=0.3,
+                    facecolor=color,
+                    edgecolor=color,
                 )
             )
     centre: np.ndarray = (p + q) / 2

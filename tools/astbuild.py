@@ -284,7 +284,8 @@ def module_source(body: list[ast.stmt]) -> str:
                 pending = begin.group("name")
                 continue
             if pending is not None and re.match(
-                rf"^(?P<indent>\s*)class {re.escape(pending)}\b.*:\s*$", line
+                rf"^(?P<indent>\s*)class {re.escape(pending)}\b.*:\s*$",
+                line,
             ):
                 indent: str = line[: len(line) - len(line.lstrip())]
                 out_lines.append(f"{indent}    # doc-region-end {pending} declaration")
@@ -323,7 +324,9 @@ class SymbolToAttr(ast.NodeTransformer):
             ast.Name(id=obj, ctx=ast.Load())
             if not attr
             else ast.Attribute(
-                value=ast.Name(id=obj, ctx=ast.Load()), attr=attr, ctx=ast.Load()
+                value=ast.Name(id=obj, ctx=ast.Load()),
+                attr=attr,
+                ctx=ast.Load(),
             )
         )
 
@@ -477,7 +480,9 @@ def dataclass_decorator(**flags: bool) -> ast.Call:
 
 
 def annotated_assign(
-    target_name: str, annotation: ast.expr, value: ast.expr | None = None
+    target_name: str,
+    annotation: ast.expr,
+    value: ast.expr | None = None,
 ) -> ast.AnnAssign:
     return ast.AnnAssign(
         target=ast.Name(id=target_name, ctx=_STORE),

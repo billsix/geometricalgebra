@@ -252,7 +252,8 @@ class Timeline(typing.Generic[N]):
         for placement in scene.coordinate_frames:
             t += placement.dwell_before
             ((edge_obj, _fwd),) = scene.graph.path(
-                placement.space, placement.parent
+                placement.space,
+                placement.parent,
             ).route
             first: float = t
             for s in edge_obj.steps:

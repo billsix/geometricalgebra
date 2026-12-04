@@ -19,6 +19,41 @@ CC0, like the other figure helpers.
 
 from __future__ import annotations
 
+__all__ = [
+    "BLUE",
+    "CAMERA",
+    "GRAY_FILL",
+    "GRAY_EDGE",
+    "GREEN",
+    "LabelPos",
+    "ORIGIN2",
+    "ORIGIN3",
+    "PLANE_FILL",
+    "PLANE_GRID",
+    "PURPLE",
+    "PURPLE_FILL",
+    "RED",
+    "PendingFigure",
+    "Point",
+    "angle_mark",
+    "arrow",
+    "box_edges",
+    "coordinate_grid",
+    "dashed_arrow",
+    "hidden_axes",
+    "line",
+    "note",
+    "patch",
+    "plane_grid",
+    "point",
+    "product_triangle",
+    "product_triangle_corners",
+    "right_angle",
+    "scene_2d",
+    "scene_3d",
+]
+
+
 import math
 from collections.abc import Generator, Sequence
 from contextlib import contextmanager
@@ -69,40 +104,6 @@ _AXIS_HEADS_3D: tuple[Point, Point, Point] = (
     Point(x=0, y=0, z=3.0),
 )
 
-__all__ = [
-    "BLUE",
-    "CAMERA",
-    "GRAY_FILL",
-    "GRAY_EDGE",
-    "GREEN",
-    "LabelPos",
-    "ORIGIN2",
-    "ORIGIN3",
-    "PLANE_FILL",
-    "PLANE_GRID",
-    "PURPLE",
-    "PURPLE_FILL",
-    "RED",
-    "PendingFigure",
-    "Point",
-    "angle_mark",
-    "arrow",
-    "box_edges",
-    "coordinate_grid",
-    "dashed_arrow",
-    "hidden_axes",
-    "line",
-    "note",
-    "patch",
-    "plane_grid",
-    "point",
-    "product_triangle",
-    "product_triangle_corners",
-    "right_angle",
-    "scene_2d",
-    "scene_3d",
-]
-
 
 def point(coordinates: Sequence[Real]) -> Point:
     """An ePiX point from a gacalc vector's coefficients (2 or 3 of them)."""
@@ -139,7 +140,8 @@ def scene_2d(
         # widen the box to hold the whole circle
         lower_left = Point(x=min(lower_left.x1(), -1.15), y=min(lower_left.x2(), -1.15))
         upper_right = Point(
-            x=max(upper_right.x1(), 1.15), y=max(upper_right.x2(), 1.15)
+            x=max(upper_right.x1(), 1.15),
+            y=max(upper_right.x2(), 1.15),
         )
     width: float = upper_right.x1() - lower_left.x1()
     height: float = upper_right.x2() - lower_left.x2()
@@ -254,7 +256,10 @@ def dashed_arrow(
 
 
 def line(
-    tail: Point, head: Point, color: epix.Color = _BLACK, width: float = 0.8
+    tail: Point,
+    head: Point,
+    color: epix.Color = _BLACK,
+    width: float = 0.8,
 ) -> None:
     """A plain line ``tail`` -> ``head``, no arrowhead: graph-paper lines, edges."""
     epix.pen(color=color, width=width)
@@ -305,7 +310,10 @@ def plane_grid(a: Point, b: Point, extent: int = 2) -> None:
 
 
 def coordinate_grid(
-    a: Point = _E1, b: Point = _E2, low: int = -1, high: int = 3
+    a: Point = _E1,
+    b: Point = _E2,
+    low: int = -1,
+    high: int = 3,
 ) -> None:
     """The graph paper of a coordinate plane, lines only: the plane of the basis vectors
     ``a`` and ``b`` (the floor, ``e_1`` and ``e_2``, by default), a line at every whole
@@ -405,7 +413,10 @@ def _label_side(direction: Point) -> epix.LabelPos:
 
 
 def product_triangle(
-    first: Point, second: Point, dot_leg: bool = True, wedge_leg: bool = True
+    first: Point,
+    second: Point,
+    dot_leg: bool = True,
+    wedge_leg: bool = True,
 ) -> None:
     """The right triangle of the geometric product of two plane vectors, the triangle
     of ``second`` over ``first`` scaled by the length of ``first``.
@@ -475,7 +486,10 @@ def product_triangle(
 
 
 def right_angle(
-    corner: Point, toward_a: Point, toward_b: Point, size: float = 0.18
+    corner: Point,
+    toward_a: Point,
+    toward_b: Point,
+    size: float = 0.18,
 ) -> None:
     """A right-angle square at ``corner`` with legs along the directions ``toward_a``
     and ``toward_b`` (which must be perpendicular). 2D or 3D."""
@@ -487,7 +501,11 @@ def right_angle(
 
 
 def box_edges(
-    a: Point, b: Point, c: Point, color: epix.Color = _BLACK, width: float = 0.9
+    a: Point,
+    b: Point,
+    c: Point,
+    color: epix.Color = _BLACK,
+    width: float = 0.9,
 ) -> None:
     """The 12 edges of the parallelepiped spanned by ``a``, ``b`` and ``c`` (a unit
     cube when they are the basis vectors)."""

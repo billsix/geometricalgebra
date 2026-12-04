@@ -48,10 +48,12 @@ _SRC: pathlib.Path = pathlib.Path(__file__).resolve().parent.parent / "src" / "g
 # Only genuine marker COMMENTS (``# doc-region-...``); the bare string
 # ``doc-region-begin`` inside a regex/docstring must not count.
 _BEGIN: re.Pattern[str] = re.compile(
-    r"#\s*doc-region-begin (?P<name>.+?)[ \t]*$", re.MULTILINE
+    r"#\s*doc-region-begin (?P<name>.+?)[ \t]*$",
+    re.MULTILINE,
 )
 _END: re.Pattern[str] = re.compile(
-    r"#\s*doc-region-end (?P<name>.+?)[ \t]*$", re.MULTILINE
+    r"#\s*doc-region-end (?P<name>.+?)[ \t]*$",
+    re.MULTILINE,
 )
 
 

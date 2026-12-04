@@ -30,7 +30,8 @@ def main(out_path: pathlib.Path, lit: bool, surface_index: int) -> None:
     repo_root: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
     example_spec: importlib.machinery.ModuleSpec | None = (
         importlib.util.spec_from_file_location(
-            "grapher3d_example", repo_root / "examples" / "grapher3d.py"
+            "grapher3d_example",
+            repo_root / "examples" / "grapher3d.py",
         )
     )
     assert example_spec is not None and example_spec.loader is not None
@@ -63,10 +64,17 @@ def main(out_path: pathlib.Path, lit: bool, surface_index: int) -> None:
             width, height = glfw.get_framebuffer_size(window)
             GL.glPixelStorei(GL.GL_PACK_ALIGNMENT, 1)
             raw: bytes = GL.glReadPixels(
-                0, 0, width, height, GL.GL_RGB, GL.GL_UNSIGNED_BYTE
+                0,
+                0,
+                width,
+                height,
+                GL.GL_RGB,
+                GL.GL_UNSIGNED_BYTE,
             )
             image: np.ndarray = np.frombuffer(raw, dtype=np.uint8).reshape(
-                height, width, 3
+                height,
+                width,
+                3,
             )
             Image.fromarray(np.flipud(image)).save(out_path)
             lit_pixels: int = int((image.sum(axis=2) > 60).sum())

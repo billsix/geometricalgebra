@@ -20,6 +20,19 @@ gate). CC0, like the other figure helpers.
 
 from __future__ import annotations
 
+__all__: list[str] = [
+    "ISOSCELES",
+    "Mapping",
+    "PendingFigure",
+    "Point",
+    "carried_circle",
+    "carried_paper",
+    "labelled_triangle",
+    "mapping_of",
+    "paper_scene",
+]
+
+
 import math
 from collections.abc import Generator, Sequence
 from contextlib import contextmanager
@@ -38,18 +51,6 @@ from gacalc.epixscene.scene2d import (
 )
 from gacalc.functions import ComposableFunction
 
-__all__: list[str] = [
-    "ISOSCELES",
-    "Mapping",
-    "PendingFigure",
-    "Point",
-    "carried_circle",
-    "carried_paper",
-    "labelled_triangle",
-    "mapping_of",
-    "paper_scene",
-]
-
 
 class Mapping(Protocol):
     """Where the spot with standard coordinates ``(x, y)`` is carried to."""
@@ -65,13 +66,17 @@ _SHAPE: list[tuple[float, float]] = [(0.3, 0.3), (1.6, 0.3), (0.3, 1.1)]
 #: The corners of the explorations' isosceles triangle, on the paper it is drawn on.
 ISOSCELES: list[tuple[float, float]] = [(0.0, 0.0), (1.0, 0.0), (0.5, 1.0)]
 _CARRIED_GRID: epix.Color = epix.rgb(
-    r=0.55, g=0.45, b=0.25
+    r=0.55,
+    g=0.45,
+    b=0.25,
 )  # brown, unlike the gray paper
 
 
 @contextmanager
 def paper_scene(
-    lower_left: Point, upper_right: Point, caption: str
+    lower_left: Point,
+    upper_right: Point,
+    caption: str,
 ) -> Generator[PendingFigure]:
     """A figure with the standard graph paper drawn faintly, its axes, and ``caption``
     (a LaTeX string, usually the function so far) in the top left corner."""
@@ -80,7 +85,10 @@ def paper_scene(
     size: str = f"{width * _UNIT_IN:.2f}x{height * _UNIT_IN:.2f}in"
     fig: PendingFigure
     with epix.figure(
-        lower_left=lower_left, upper_right=upper_right, size=size, background=BACKGROUND
+        lower_left=lower_left,
+        upper_right=upper_right,
+        size=size,
+        background=BACKGROUND,
     ) as fig:
         epix.font_size(size="small")
         epix.pen(color=epix.black(intensity=0.2), width=0.3)
@@ -98,10 +106,12 @@ def paper_scene(
             )
         epix.pen(color=epix.black(intensity=0.45), width=0.6)
         epix.line(
-            tail=Point(x=lower_left.x1(), y=0), head=Point(x=upper_right.x1(), y=0)
+            tail=Point(x=lower_left.x1(), y=0),
+            head=Point(x=upper_right.x1(), y=0),
         )
         epix.line(
-            tail=Point(x=0, y=lower_left.x2()), head=Point(x=0, y=upper_right.x2())
+            tail=Point(x=0, y=lower_left.x2()),
+            head=Point(x=0, y=upper_right.x2()),
         )
         epix.label_color(color=epix.black())
         epix.label(
@@ -159,7 +169,9 @@ def carried_paper(
 
 
 def mapping_of[V: MultiVectorBase](
-    function: ComposableFunction[V], first: V, second: V
+    function: ComposableFunction[V],
+    first: V,
+    second: V,
 ) -> Mapping:
     """The :class:`Mapping` of a function of the plane's vectors: the spot ``(x, y)``
     is the vector ``x * first + y * second``, and the point it is carried to is the
@@ -195,7 +207,9 @@ def carried_circle(mapped: Mapping, color: epix.Color = PURPLE) -> None:
 
 
 def labelled_triangle(
-    mapped: Mapping, corners: Sequence[tuple[float, float]], labels: Sequence[str]
+    mapped: Mapping,
+    corners: Sequence[tuple[float, float]],
+    labels: Sequence[str],
 ) -> None:
     """A filled triangle with its ``corners`` (spots on the standard paper) carried by
     ``mapped``, a dot and a label at each corner."""

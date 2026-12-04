@@ -44,7 +44,8 @@ _TOL: dict[str, float] = {"rel_tol": 1e-6, "abs_tol": 1e-6}
 def _quarter_turn_e12_3d() -> MultiVectorBase:
     """The 𝒢₃ versor for a quarter turn carrying ``e_1`` to ``e_2`` (plane ``e_12``)."""
     return g3.Vector.versor_from_vectors(
-        from_vector=g3.Vector.e_1, to_vector=g3.Vector.e_2
+        from_vector=g3.Vector.e_1,
+        to_vector=g3.Vector.e_2,
     )
 
 
@@ -115,7 +116,8 @@ def test_versor_sandwich_of_itself_is_itself_3d() -> None:
 def test_versor_sandwich_fixes_pseudoscalar_2d() -> None:
     """A 𝒢₂ rotation leaves the pseudoscalar ``e_12`` invariant."""
     rotation: MultiVectorBase = g2.Vector.versor_from_vectors(
-        from_vector=g2.Vector.e_1, to_vector=g2.Vector.e_2
+        from_vector=g2.Vector.e_1,
+        to_vector=g2.Vector.e_2,
     )
     pseudoscalar: g2.Bivector = 1 * g2.Bivector.e_12
     rotated: g2.Bivector = rotation.sandwich(pseudoscalar)
@@ -139,7 +141,8 @@ def test_vector_sandwich_is_reflection_across_line_3d() -> None:
     # agrees with the canonical reflection-across-a-line (both spellings)
     assert reflected.isclose(x.reflected_across(across=mirror), **_TOL)
     assert reflected.isclose(
-        x.projected_onto(mirror) - x.rejected_away_from(mirror), **_TOL
+        x.projected_onto(mirror) - x.rejected_away_from(mirror),
+        **_TOL,
     )
 
 
@@ -222,12 +225,14 @@ def _general_operand(module: ModuleType, class_name: str) -> MultiVectorBase:
     ids=[f"{module.__name__.rsplit('.', 1)[1]}-{name}" for module, name in HIGH_CASES],
 )
 def test_versor_sandwich_higher_grades_matches_gn(
-    module: ModuleType, class_name: str
+    module: ModuleType,
+    class_name: str,
 ) -> None:
     """In 𝒢₄/𝒢₅ the quarter turn ``e_1 → e_2`` keeps each operand's grade and
     agrees with the ``Gn`` reference."""
     rotation: MultiVectorBase = module.Vector.versor_from_vectors(
-        from_vector=module.Vector.e_1, to_vector=module.Vector.e_2
+        from_vector=module.Vector.e_1,
+        to_vector=module.Vector.e_2,
     )
     operand: MultiVectorBase = _general_operand(module, class_name)
     rotated: MultiVectorBase = rotation.sandwich(operand)

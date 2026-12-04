@@ -245,6 +245,14 @@ last expression), not `print`. `display` shows the LaTeX form (`_repr_latex_`); 
 shows the plain repr. ruff's `T201` enforces it
 (`tasks/archive/2026/09/05/fix-make-format-ruff-errors.md`).
 
+## A wrapped call stacks one argument per line (2026-12-04)
+
+The shared standard's "A wrapped call stacks its arguments one per line" rule
+(github.com/billsix/runClaudeInContainer `tasks/reference/python-coding-standard.md`)
+was applied here first: 433 trailing commas in 91 files, then one `ruff format` commit
+(listed in `.git-blame-ignore-revs`). Record:
+`tasks/archive/2026/12/04/python-format-arguments-stacked-under-open-bracket.md`.
+
 ## Cross-links (gacalc)
 
 - `tasks/reference/conditional-refactoring-rules.md` — the Rules A–E worked examples.

@@ -31,7 +31,8 @@ from gacalc.transforms import InvertibleFunction, plane_rotation, translate
 
 #: rotation in the x-y plane (about the z axis)
 rotate_z: Callable[[float], InvertibleFunction[Vector]] = plane_rotation(
-    Vector.e_1, Vector.e_2
+    Vector.e_1,
+    Vector.e_2,
 )
 
 

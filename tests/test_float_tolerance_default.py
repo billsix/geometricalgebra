@@ -56,7 +56,8 @@ def test_explicit_true_is_tolerant_for_exact_input() -> None:
 def test_factory_decides_at_call_time() -> None:
     """A map built from exact vectors is tolerant when called on float input."""
     projection: InvertibleFunction[MultiVectorBase] = line_to_line_projection(
-        from_vector=1 * e_1 + 1 * e_2, to_vector=1 * e_1
+        from_vector=1 * e_1 + 1 * e_2,
+        to_vector=1 * e_1,
     )
     image: MultiVectorBase = projection(2.0 * e_1 + (2.0 + 1e-12) * e_2)
     assert image.isclose(2.0 * e_1, abs_tol=1e-9)
