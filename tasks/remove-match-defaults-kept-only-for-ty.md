@@ -26,9 +26,9 @@ stay with their reason.
   flag an implicit `None` return (verified)".
 - The defaults whose comment names ty (`git grep -n -i "ty does not prove"`):
   `src/gacalc/frame.py:345` (`[]` / `[v]` / `[v, *rest]`), `src/gacalc/frame.py:1007`
-  (`[]` / `[*earlier, last]`), `src/gacalc/gn.py:368` (the guarded trichotomy in
-  `decrease_grade`; see also
-  `tasks/blade-dictionary-entry-methods-from-geometric-product.md`).
+  (`[]` / `[*earlier, last]`), `src/gacalc/gn.py:139` (the guarded trichotomy in
+  `BladeDictionaryEntry.reduce_grade`; see also
+  `tasks/archive/2026/12/04/blade-dictionary-entry-methods-from-geometric-product.md`).
 - 41 `case _:` in tracked Python in all; most are real defaults (an unknown tag, a
   fallback). Audit each against the total-dispatch rule
   (github.com/billsix/runClaudeInContainer `entrypoint/dotfiles/.claude/CLAUDE.md`,
