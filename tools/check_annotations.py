@@ -91,7 +91,12 @@ class Finding:
     """One catalog row: where, what kind, and the name it concerns."""
 
     def __init__(
-        self, path: str, line: int, kind: str, name: str, detail: str = "",
+        self,
+        path: str,
+        line: int,
+        kind: str,
+        name: str,
+        detail: str = "",
     ) -> None:
         self.path: str = path
         self.line: int = line
@@ -161,7 +166,8 @@ def check_function(
                 Finding(rel, a.lineno, "BARE", f"{fn.name}({a.arg})", f"bare {bare}")
             )
         if isinstance(a.annotation, ast.Subscript) and isinstance(
-            a.annotation.value, ast.Name,
+            a.annotation.value,
+            ast.Name,
         ):
             if a.annotation.value.id in INVARIANT_CONTAINERS:
                 out.append(
@@ -231,7 +237,8 @@ def check_file(path: pathlib.Path) -> list[Finding]:
         node: ast.AST
         for node in ast.walk(tree):
             if not isinstance(
-                node, ast.Module | ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef,
+                node,
+                ast.Module | ast.ClassDef | ast.FunctionDef | ast.AsyncFunctionDef,
             ):
                 continue
             body_head: ast.stmt | None = node.body[0] if node.body else None
@@ -252,7 +259,8 @@ def check_file(path: pathlib.Path) -> list[Finding]:
                 statement: ast.stmt
                 for statement in statements:
                     if isinstance(statement, ast.AnnAssign) and isinstance(
-                        statement.target, ast.Name,
+                        statement.target,
+                        ast.Name,
                     ):
                         declared.add(statement.target.id)
                     elif isinstance(statement, ast.Assign):
@@ -471,7 +479,9 @@ def main() -> int:
 
     ap: argparse.ArgumentParser = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
-        "--full", action="store_true", help="print every row, not a summary",
+        "--full",
+        action="store_true",
+        help="print every row, not a summary",
     )
     ap.add_argument("--kind", help="restrict to one kind (RET, PARAM, LOCAL, ...)")
     ap.add_argument("--path", help="restrict to paths containing this substring")

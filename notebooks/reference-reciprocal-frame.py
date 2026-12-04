@@ -136,7 +136,9 @@ P_A_RECIPROCAL: Point = point(coordinates=list(at_values(a_reciprocal, values_pl
 P_B_RECIPROCAL: Point = point(coordinates=list(at_values(b_reciprocal, values_plane)))
 fig_plane: PendingFigure
 with scene_around(
-    points=[P_A, P_B, P_A_RECIPROCAL, P_B_RECIPROCAL], basis=False, unit_circle=True,
+    points=[P_A, P_B, P_A_RECIPROCAL, P_B_RECIPROCAL],
+    basis=False,
+    unit_circle=True,
 ) as fig_plane:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
@@ -225,7 +227,10 @@ P_W: Point = point(coordinates=list(at_values(w, values_space)))
 P_P_RECIPROCAL: Point = point(coordinates=list(at_values(p_reciprocal, values_space)))
 fig_space: PendingFigure
 with scene_3d(
-    lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT, scale_in=1.4, basis=False,
+    lower_left=LOWER_LEFT,
+    upper_right=UPPER_RIGHT,
+    scale_in=1.4,
+    basis=False,
 ) as fig_space:
     coordinate_grid()
     patch(corners=[Point(x=0, y=0, z=0), P_Q, P_Q + P_W, P_W])

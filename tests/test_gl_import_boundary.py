@@ -31,7 +31,8 @@ SRC: pathlib.Path = pathlib.Path(__file__).resolve().parents[1] / "src"
 
 
 @pytest.mark.parametrize(
-    "module", ["gacalc", "gacalc.g3", "gacalc.cayley.cayleyscene", "gacalc.gl"],
+    "module",
+    ["gacalc", "gacalc.g3", "gacalc.cayley.cayleyscene", "gacalc.gl"],
 )
 def test_import_loads_no_gl_module(module: str) -> None:
     probe: str = (

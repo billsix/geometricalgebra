@@ -62,7 +62,9 @@ def test_every_algebra_has_a_scalar_less_graded_type() -> None:
 
 @pytest.mark.parametrize(("module", "n", "cls"), CASES, ids=IDS)
 def test_from_real(
-    module: types.ModuleType, n: int, cls: type[MultiVectorBase],
+    module: types.ModuleType,
+    n: int,
+    cls: type[MultiVectorBase],
 ) -> None:
     """``from_real`` builds the scalar where there is a slot, else raises."""
     if holds_scalar(cls):
@@ -74,7 +76,9 @@ def test_from_real(
 
 @pytest.mark.parametrize(("module", "n", "cls"), CASES, ids=IDS)
 def test_zero_and_one_survive_from_real(
-    module: types.ModuleType, n: int, cls: type[MultiVectorBase],
+    module: types.ModuleType,
+    n: int,
+    cls: type[MultiVectorBase],
 ) -> None:
     """``zero()`` stays the type's own zero, and ``one()`` still multiplies as 1."""
     assert type(cls.zero()) is cls
@@ -85,7 +89,9 @@ def test_zero_and_one_survive_from_real(
 
 @pytest.mark.parametrize(("module", "n", "cls"), CASES, ids=IDS)
 def test_unit_pseudoscalar_squared(
-    module: types.ModuleType, n: int, cls: type[MultiVectorBase],
+    module: types.ModuleType,
+    n: int,
+    cls: type[MultiVectorBase],
 ) -> None:
     """``i²`` is the scalar ``pseudoscalar_squared_sign(n)`` on every graded type."""
     expected_type: type[MultiVectorBase] = cls if holds_scalar(cls) else module.Scalar

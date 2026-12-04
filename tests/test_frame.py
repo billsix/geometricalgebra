@@ -147,7 +147,8 @@ def test_frame_functions_share_the_require_frame_message(
     """Every frame-requiring function rejects a dependent set through
     ``require_frame``, so each message names the function the same way."""
     with pytest.raises(
-        ValueError, match=rf"^{name} \(frame\.py:\d+\) requires a frame",
+        ValueError,
+        match=rf"^{name} \(frame\.py:\d+\) requires a frame",
     ):
         frame_function([1 * e_1, 2 * e_1])
 
@@ -303,7 +304,8 @@ PREFIX_BLADE_CASES: list[tuple[list[MultiVectorBase], list[MultiVectorBase]]] = 
     ids=["gn-2d-symbolic", "gn-3d-symbolic", "g2-concrete"],
 )
 def test_prefix_blades(
-    vectors: Sequence[MultiVectorBase], expected: Sequence[MultiVectorBase],
+    vectors: Sequence[MultiVectorBase],
+    expected: Sequence[MultiVectorBase],
 ) -> None:
     """``prefix_blades`` yields ``A_0 = 1``, ``A_1 = v_1``, ``A_2 = v_1 ∧ v_2``, …:
     ``k + 1`` blades for ``k`` vectors, the running wedge, exact."""
@@ -385,7 +387,8 @@ def test_reciprocal_vectors_are_pure_vectors(frame: Sequence[MultiVectorBase]) -
     ids=["2d", "3d"],
 )
 def test_reciprocal_frame_reconstructs_a_vector_symbolic(
-    frame: Sequence[Gn], y: Gn,
+    frame: Sequence[Gn],
+    y: Gn,
 ) -> None:
     """The coordinates of ``y`` in the frame are dot products with the reciprocal
     vectors: ``y == Σ_k (a^k · y) * a_k``. Lean

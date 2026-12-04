@@ -52,7 +52,8 @@ def at_values(value: V, values: Sequence[tuple[sympy.Symbol, Real]]) -> V: ...
 @typing.overload
 def at_values(value: Real, values: Sequence[tuple[sympy.Symbol, Real]]) -> Real: ...
 def at_values(
-    value: MultiVectorBase | Real, values: Sequence[tuple[sympy.Symbol, Real]],
+    value: MultiVectorBase | Real,
+    values: Sequence[tuple[sympy.Symbol, Real]],
 ) -> MultiVectorBase | Real:
     """``value`` with each ``(symbol, number)`` pair of ``values`` substituted.
 
@@ -92,7 +93,8 @@ def at_values(
 
 
 def values_for(
-    value: MultiVectorBase, numbers: Sequence[Real],
+    value: MultiVectorBase,
+    numbers: Sequence[Real],
 ) -> list[tuple[sympy.Symbol, Real]]:
     """The ``(symbol, number)`` pairs that give each symbolic coefficient of ``value``
     its number, in blade order: the plot values of one symbolic vector, ready for
@@ -144,7 +146,8 @@ def _blade_terms(mv: MultiVectorBase) -> list[MultiVectorBase]:
     return [
         type(mv).from_blade_dict({blade: coef})
         for blade, coef in sorted(
-            mv.to_blade_dict().items(), key=lambda item: (len(item[0]), item[0]),
+            mv.to_blade_dict().items(),
+            key=lambda item: (len(item[0]), item[0]),
         )
     ]
 
@@ -194,7 +197,8 @@ def _math_body(latex: str) -> str:
 
 
 def _row_products(
-    a: MultiVectorBase, b: MultiVectorBase,
+    a: MultiVectorBase,
+    b: MultiVectorBase,
 ) -> list[tuple[MultiVectorBase, MultiVectorBase, dict[Blade, list[sympy.Expr]]]]:
     """Every (left term, right term, product) of ``a * b``, the product as its
     expanded monomials per blade."""
@@ -329,7 +333,8 @@ def product_table_markdown(a: MultiVectorBase, b: MultiVectorBase) -> str:
         terms: Sequence[sympy.Expr]
         for blade, terms in product.items():
             coefficient: list[str] = _marked_tokens(
-                terms, [labels.get((row, blade, index)) for index in range(len(terms))],
+                terms,
+                [labels.get((row, blade, index)) for index in range(len(terms))],
             )
             if blade != ():
                 coefficient[0] = "(" + coefficient[0]
@@ -402,7 +407,8 @@ def _signed_terms(coefficient: Real) -> list[sympy.Expr]:
 
 
 def _pair_labels(
-    left_terms: Sequence[sympy.Expr], right_terms: Sequence[sympy.Expr],
+    left_terms: Sequence[sympy.Expr],
+    right_terms: Sequence[sympy.Expr],
 ) -> tuple[list[int | None], list[int | None]]:
     """Number the pairs of equal terms that cancel in ``(left) - (right)``.
 
@@ -442,7 +448,8 @@ def _pair_labels(
 
 
 def _marked_tokens(
-    terms: Sequence[sympy.Expr], labels: Sequence[int | None],
+    terms: Sequence[sympy.Expr],
+    labels: Sequence[int | None],
 ) -> list[str]:
     """``terms`` as signed LaTeX pieces of one sum (``["0"]`` when empty), each
     labelled term under a numbered ``\\underbrace``.
@@ -496,7 +503,9 @@ LONGEST_CANCELLATION_LINE: int = 3000
 
 
 def _paired_line(
-    left: sympy.Expr, right: sympy.Expr, prefix: str,
+    left: sympy.Expr,
+    right: sympy.Expr,
+    prefix: str,
 ) -> tuple[str, sympy.Expr]:
     """``(left terms) - (right terms) = residual`` with the cancelling pairs
     numbered, and the residual of the expansion."""
@@ -508,7 +517,8 @@ def _paired_line(
     residual: sympy.Expr = sympy.expand(left - right)
     # the residual as its own terms, so a long one can break across rows too
     result: list[str] = _marked_tokens(
-        _signed_terms(residual), [None] * len(_signed_terms(residual)),
+        _signed_terms(residual),
+        [None] * len(_signed_terms(residual)),
     )
     result[0] = "= " + result[0]
     simplest: sympy.Expr = sympy.simplify(residual)
@@ -575,7 +585,8 @@ def _difference_latex(left: Real, right: Real, name: str) -> str:
 
 
 def cancellation_latex(
-    left: MultiVectorBase | Real, right: MultiVectorBase | Real,
+    left: MultiVectorBase | Real,
+    right: MultiVectorBase | Real,
 ) -> list[str]:
     """LaTeX lines showing ``left − right`` cancel term by term.
 
@@ -655,7 +666,8 @@ def cancellation_latex(
 
 
 def show_difference(
-    left: MultiVectorBase | Real, right: MultiVectorBase | Real,
+    left: MultiVectorBase | Real,
+    right: MultiVectorBase | Real,
 ) -> None:
     """Display (in a notebook) ``left − right`` cancelling term by term.
 

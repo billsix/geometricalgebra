@@ -56,7 +56,8 @@ def test_draw_ndc_draws_the_four_corners_of_the_square() -> None:
     ],
 )
 def test_sine_is_the_signed_sine_in_the_plane(
-    e_1: MultiVectorBase, e_2: MultiVectorBase,
+    e_1: MultiVectorBase,
+    e_2: MultiVectorBase,
 ) -> None:
     # A quarter turn counterclockwise has sine 1; the other way, -1.
     assert sine(1 * e_1, 1 * e_2) == 1

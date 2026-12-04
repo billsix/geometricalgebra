@@ -88,7 +88,9 @@ def test_division_is_multiplication_by_inverse() -> None:
     # v / v is 1 (a vector times its own inverse) -- as a g2.Versor, the
     # smallest registered type covering the geometric product's grades.
     assert (a / a).isclose(
-        g2.Versor(coeff_scalar=1.0, coeff_e_12=0.0), rel_tol=1e-5, abs_tol=1e-5,
+        g2.Versor(coeff_scalar=1.0, coeff_e_12=0.0),
+        rel_tol=1e-5,
+        abs_tol=1e-5,
     )
 
 

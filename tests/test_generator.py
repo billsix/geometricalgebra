@@ -180,14 +180,17 @@ def test_cast_coef_skips_bare_and_negated_fields() -> None:
     bare: ast.expr = astbuild.attribute("self", "coeff_e_1")
     assert astbuild.cast_coef(bare) is bare
     negated: ast.UnaryOp = ast.UnaryOp(
-        ast.USub(), astbuild.attribute("self", "coeff_e_1"),
+        ast.USub(),
+        astbuild.attribute("self", "coeff_e_1"),
     )
     assert astbuild.cast_coef(negated) is negated
 
 
 def test_cast_coef_wraps_compound_expression() -> None:
     compound: ast.BinOp = ast.BinOp(
-        astbuild.name_ref("a"), ast.Add(), astbuild.name_ref("b"),
+        astbuild.name_ref("a"),
+        ast.Add(),
+        astbuild.name_ref("b"),
     )
     wrapped: ast.expr = astbuild.cast_coef(compound)
     assert ast.unparse(wrapped) == "typing.cast(Real, a + b)"

@@ -111,7 +111,9 @@ def test_round_trip_on_each_line(
     c: Real,
 ) -> None:
     f: InvertibleFunction[MultiVectorBase] = factory(
-        from_vector, plane, float_close_to_zero=tolerant(from_vector),
+        from_vector,
+        plane,
+        float_close_to_zero=tolerant(from_vector),
     )
     shadow: MultiVectorBase = getattr(from_vector, image)(plane)
     x: MultiVectorBase = from_vector * c
@@ -136,7 +138,8 @@ def test_projection_lands_in_the_plane_and_rejection_off_it() -> None:
 
 def test_off_the_line_raises_in_each_direction() -> None:
     f: InvertibleFunction[MultiVectorBase] = line_to_plane_projection(
-        1 * g3.e_1 + 1 * g3.e_3, 1 * g3.Bivector.e_12,
+        1 * g3.e_1 + 1 * g3.e_3,
+        1 * g3.Bivector.e_12,
     )
     with pytest.raises(ValueError, match="not on the line"):
         f(1 * g3.e_2)
@@ -163,7 +166,10 @@ def test_degenerate_configurations_raise() -> None:
     ids=["zero-vector", "zero-plane", "vector-plane", "bivector-line"],
 )
 def test_bad_arguments_raise(
-    factory: Factory, image: str, from_vector: MultiVectorBase, plane: MultiVectorBase,
+    factory: Factory,
+    image: str,
+    from_vector: MultiVectorBase,
+    plane: MultiVectorBase,
 ) -> None:
     with pytest.raises(ValueError):
         factory(from_vector, plane)

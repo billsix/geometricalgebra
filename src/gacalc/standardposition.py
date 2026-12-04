@@ -58,7 +58,8 @@ from gacalc.functions import (
 
 
 def rotation_from_to(
-    from_vector: g2.Vector, to_vector: g2.Vector,
+    from_vector: g2.Vector,
+    to_vector: g2.Vector,
 ) -> InvertibleFunction[g2.Vector]:
     r"""The 2D rotation turning ``from_vector``'s direction onto ``to_vector``'s.
 
@@ -196,7 +197,8 @@ def in_plane(
 
 
 def _project_via_standard_position(
-    a: MultiVectorBase, b: MultiVectorBase,
+    a: MultiVectorBase,
+    b: MultiVectorBase,
 ) -> MultiVectorBase:
     MultiVectorBase.require_vectors([a, b])
     cls: type[MultiVectorBase] = type(b)

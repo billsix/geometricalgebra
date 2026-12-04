@@ -111,15 +111,19 @@ def test_arithmetic_through_interchange_agrees() -> None:
 
 
 @pytest.mark.parametrize(
-    ("cls", "n"), [(Gn, 3), (g2.G, 2), (g3.G, 3)], ids=["Gn", "g2.G", "g3.G"],
+    ("cls", "n"),
+    [(Gn, 3), (g2.G, 2), (g3.G, 3)],
+    ids=["Gn", "g2.G", "g3.G"],
 )
 def test_canonical_keys_are_sorted_index_tuples(
-    cls: type[MultiVectorBase], n: int,
+    cls: type[MultiVectorBase],
+    n: int,
 ) -> None:
     # every key any representation ever EMITS is a strictly increasing tuple of
     # basis-vector indices (the writer-side precondition, held by construction)
     dense: MultiVectorBase = sum(
-        ((i + 1) * b for i, b in enumerate(cls.bases(n))), start=cls.zero(),
+        ((i + 1) * b for i, b in enumerate(cls.bases(n))),
+        start=cls.zero(),
     )
     blade: Blade
     for blade in (dense * dense).to_blade_dict():
@@ -166,7 +170,9 @@ def test_graded_from_blade_dict_keeps_only_own_blades() -> None:
 
 
 @pytest.mark.parametrize(
-    "cls", [Gn, g2.G, g2.Bivector], ids=["Gn", "g2.G", "g2.Bivector"],
+    "cls",
+    [Gn, g2.G, g2.Bivector],
+    ids=["Gn", "g2.G", "g2.Bivector"],
 )
 def test_non_canonical_keys_raise(cls: type[MultiVectorBase]) -> None:
     # every representation rejects an unsorted or repeated-index key loudly;

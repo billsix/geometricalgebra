@@ -44,7 +44,8 @@ def test_agrees_with_plane_rotation_on_the_same_plane() -> None:
         math.radians(50)
     )
     by_vectors: InvertibleFunction[g3.Vector] = plane_rotation(
-        g3.Vector.e_1, g3.Vector.e_2,
+        g3.Vector.e_1,
+        g3.Vector.e_2,
     )(math.radians(50))
     v: MultiVectorBase = 3 * g3.Vector.e_1 + 4 * g3.Vector.e_2 + 5 * g3.Vector.e_3
     assert by_bivector(v).isclose(by_vectors(v), **_TOL)
@@ -56,11 +57,15 @@ def test_quarter_turn_maps_e1_to_e2_and_fixes_perpendicular() -> None:
     )
     quarter: InvertibleFunction[MultiVectorBase] = turn(math.radians(90))
     assert quarter(1 * g3.Vector.e_1).isclose(
-        1 * g3.Vector.e_2, rel_tol=1e-6, abs_tol=1e-6,
+        1 * g3.Vector.e_2,
+        rel_tol=1e-6,
+        abs_tol=1e-6,
     )
     # e_3 is perpendicular to the e_1 * e_2 plane -> left fixed.
     assert quarter(1 * g3.Vector.e_3).isclose(
-        1 * g3.Vector.e_3, rel_tol=1e-6, abs_tol=1e-6,
+        1 * g3.Vector.e_3,
+        rel_tol=1e-6,
+        abs_tol=1e-6,
     )
 
 

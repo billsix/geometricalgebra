@@ -138,7 +138,8 @@ def main() -> int:
             if module in EXEMPT_MODULES or (module == "" and name in EXEMPT_BUILTINS):
                 continue
             params: list[str] | None = names_for(
-                key, len(node.args) + len(node.keywords),
+                key,
+                len(node.args) + len(node.keywords),
             )
             if params is None:
                 params = names_for(key, len(node.args))
@@ -158,10 +159,15 @@ def main() -> int:
 
     parser: argparse.ArgumentParser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--fix", action="store_true", help="insert the keywords in place",
+        "--fix",
+        action="store_true",
+        help="insert the keywords in place",
     )
     parser.add_argument(
-        "paths", nargs="*", type=Path, help="files (default: the figures)",
+        "paths",
+        nargs="*",
+        type=Path,
+        help="files (default: the figures)",
     )
     args: argparse.Namespace = parser.parse_args()
     paths: list[Path] = args.paths or [

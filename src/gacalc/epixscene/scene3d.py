@@ -226,7 +226,10 @@ def vector3(
 
 
 def right_angle_3d(
-    corner: Point, toward_a: Point, toward_b: Point, size: float = 0.14,
+    corner: Point,
+    toward_a: Point,
+    toward_b: Point,
+    size: float = 0.14,
 ) -> None:
     """A right-angle square at ``corner``, its two (perpendicular) legs along the
     directions ``toward_a`` and ``toward_b``, scaled to ``size``."""

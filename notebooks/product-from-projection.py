@@ -141,10 +141,16 @@ fig_landed: PendingFigure
 with scene_around(points=[P_B, P_A, P_B_LANDED, P_A_LANDED]) as fig_landed:
     angle_mark(first=P_A_LANDED, second=P_B_LANDED, text=r"$\theta$", turn=True)
     dashed_arrow(
-        tail=Point(x=0, y=0), head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$",
+        tail=Point(x=0, y=0),
+        head=P_B,
+        color=BLACK,
+        text=r"$\vec{\mathbf{b}}$",
     )
     dashed_arrow(
-        tail=Point(x=0, y=0), head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$",
+        tail=Point(x=0, y=0),
+        head=P_A,
+        color=BLACK,
+        text=r"$\vec{\mathbf{a}}$",
     )
     arrow(
         head=P_A_LANDED,
@@ -397,7 +403,11 @@ fig_angle: PendingFigure
 with scene_around(points=[P_A, P_B, P_C], basis=False) as fig_angle:
     patch(corners=[P_A, P_B, P_C])
     angle_mark(
-        first=P_B - P_A, second=P_C - P_A, text=r"$\theta$", turn=True, corner=P_A,
+        first=P_B - P_A,
+        second=P_C - P_A,
+        text=r"$\theta$",
+        turn=True,
+        corner=P_A,
     )
     line(tail=P_B, head=P_C)
     arrow(

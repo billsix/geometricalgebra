@@ -261,7 +261,8 @@ def test_reflect_of_a_non_vector_raises(n: int, cls: type[MultiVectorBase]) -> N
 def test_rotate(n: int, cls: type[MultiVectorBase]) -> None:
     a: Gn = vec(n, 0)
     got: MultiVectorBase = projection_rotation(
-        from_vector=to(cls, gn.e_1), to_vector=to(cls, gn.e_2),
+        from_vector=to(cls, gn.e_1),
+        to_vector=to(cls, gn.e_2),
     )(to(cls, a))
     assert got == projection_rotation(from_vector=gn.e_1, to_vector=gn.e_2)(a)
 
@@ -410,7 +411,9 @@ def test_is_close_numeric() -> None:
     b: g2.G = g2.G.from_blade_dict({(1,): 3.0 + 1e-9, (2,): 4.0})
     assert a.isclose(b, rel_tol=1e-5, abs_tol=1e-5)
     assert not a.isclose(
-        g2.G.from_blade_dict({(1,): 3.5, (2,): 4.0}), rel_tol=1e-5, abs_tol=1e-5,
+        g2.G.from_blade_dict({(1,): 3.5, (2,): 4.0}),
+        rel_tol=1e-5,
+        abs_tol=1e-5,
     )
 
 
@@ -458,7 +461,8 @@ def test_expand_numerators_dict_for_display() -> None:
 
 @pytest.mark.parametrize("n,cls", CASES)
 def test_simplified_and_expanded_preserve_value(
-    n: int, cls: type[MultiVectorBase],
+    n: int,
+    cls: type[MultiVectorBase],
 ) -> None:
     # Same value on every representation -- only the coefficient form may change.
     a: sympy.Symbol
@@ -500,16 +504,22 @@ def test_project_vector_onto_bivector_and_trivector_3d() -> None:
     [
         pytest.param(gn.e_1 ^ gn.e_2, gn.e_1, id="bivector-onto-vector-2d"),
         pytest.param(
-            gn.e_1 ^ gn.e_3, 1 * gn.e_1 + 1 * gn.e_2, id="bivector-onto-vector-3d",
+            gn.e_1 ^ gn.e_3,
+            1 * gn.e_1 + 1 * gn.e_2,
+            id="bivector-onto-vector-3d",
         ),
         pytest.param(
-            gn.e_1 ^ gn.e_2 ^ gn.e_3, gn.e_1 ^ gn.e_2, id="trivector-onto-bivector",
+            gn.e_1 ^ gn.e_2 ^ gn.e_3,
+            gn.e_1 ^ gn.e_2,
+            id="trivector-onto-bivector",
         ),
     ],
 )
 @pytest.mark.parametrize("module", [g2, g3], ids=["g2", "g3"])
 def test_project_higher_grade_onto_lower_grade_is_zero(
-    blade: Gn, onto: Gn, module: ModuleType,
+    blade: Gn,
+    onto: Gn,
+    module: ModuleType,
 ) -> None:
     # A blade of grade r has no part inside a blade of grade s < r: P_B(A) = 0.
     # Eq. 2.9c's (A · B) * B⁻¹ is not zero there, so `project` must not use it.

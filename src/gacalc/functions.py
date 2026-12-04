@@ -157,7 +157,8 @@ class ComposableFunction(typing.Generic[V]):
     #: For composites built by :func:`compose`: the constituent functions, in
     #: application order (lets :meth:`at` / :meth:`steps` recurse).
     components: typing.Sequence["ComposableFunction[V]"] | None = dataclasses.field(
-        default=None, kw_only=True,
+        default=None,
+        kw_only=True,
     )
     #: linear / affine / non-linear classification (see :class:`Linearity`).
     linearity: Linearity = dataclasses.field(default=Linearity.NONLINEAR, kw_only=True)
@@ -555,7 +556,10 @@ def compose(
     if len(inv_fns) != len(fns):
         # some part has no inverse -> the whole composite has none
         return ComposableFunction(
-            composed_fn, tex_str, components=list(fns), linearity=linearity,
+            composed_fn,
+            tex_str,
+            components=list(fns),
+            linearity=linearity,
         )
 
     def inv_composed_fn(x: V) -> V:
@@ -581,7 +585,10 @@ def compose(
 
 
 def function_label(
-    name: str, constants: typing.Sequence[str], *, inverse: bool = False,
+    name: str,
+    constants: typing.Sequence[str],
+    *,
+    inverse: bool = False,
 ) -> str:
     r"""The LaTeX label of a function named without its input, ``name(\Box; c_1, c_2)``.
 

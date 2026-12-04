@@ -611,7 +611,9 @@ def reciprocal_frame(
     require_frame(vectors)
     # A_n⁻¹, the inverse of the wedge of every frame vector (eq 3.6).
     A_n_inverse: MultiVectorBase = functools.reduce(
-        operator.xor, vectors, type(vectors[0]).one(),
+        operator.xor,
+        vectors,
+        type(vectors[0]).one(),
     ).inverse()
     # eq 3.7: enumerate(start=1) makes the loop variable the book's k, so the sign is
     # literally (-1)^(k-1).
@@ -960,7 +962,9 @@ class Frame:
         # tasks/reference/frames-qr-and-reciprocal-frames.md, "Why one dot product
         # reads off an oblique coordinate: similar right triangles".
         def coordinate(
-            y: MultiVectorBase, v: MultiVectorBase, m: MultiVectorBase,
+            y: MultiVectorBase,
+            v: MultiVectorBase,
+            m: MultiVectorBase,
         ) -> Real:
             # y's coordinate x along the frame vector v, for an m perpendicular to every
             # frame vector but v: P_m(y) = x * P_m(v), so x is the coordinate of the one
@@ -969,7 +973,8 @@ class Frame:
             return coordinate_along(y.projected_onto(m), along=v.projected_onto(m))
 
         def backward_by_reciprocal(
-            reciprocal_vectors: tuple[MultiVectorBase, ...], y: MultiVectorBase,
+            reciprocal_vectors: tuple[MultiVectorBase, ...],
+            y: MultiVectorBase,
         ) -> MultiVectorBase:
             MultiVectorBase.require_vector(y)
             cls: type[MultiVectorBase] = type(y)
@@ -979,14 +984,16 @@ class Frame:
                 (
                     cls.basis_vector(i) * coordinate(y, v=v, m=v_upper)
                     for i, (v, v_upper) in enumerate(
-                        zip(self.vectors, reciprocal_vectors, strict=True), start=1,
+                        zip(self.vectors, reciprocal_vectors, strict=True),
+                        start=1,
                     )
                 ),
                 start=cls.zero(),
             )
 
         def backward_by_peel(
-            orthogonal_vectors: tuple[MultiVectorBase, ...], y: MultiVectorBase,
+            orthogonal_vectors: tuple[MultiVectorBase, ...],
+            y: MultiVectorBase,
         ) -> MultiVectorBase:
             def peel(
                 remaining: Sequence[tuple[MultiVectorBase, MultiVectorBase]],
@@ -1036,11 +1043,13 @@ class Frame:
         match inverse_method:
             case InverseMethod.RECIPROCAL:
                 backward = functools.partial(
-                    backward_by_reciprocal, self.reciprocal_vectors(),
+                    backward_by_reciprocal,
+                    self.reciprocal_vectors(),
                 )
             case InverseMethod.PEEL:
                 backward = functools.partial(
-                    backward_by_peel, self.orthogonal_vectors(),
+                    backward_by_peel,
+                    self.orthogonal_vectors(),
                 )
             case _:
                 raise TypeError(

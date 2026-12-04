@@ -57,7 +57,8 @@ def test_dot_product() -> None:
     assert_same((a * b).scalar_part(), a.dot(b).scalar_part())
     # The plane, two vectors: a times the projection of b onto a
     assert_same(
-        (a * b.projected_onto(a)).simplified().scalar_part(), a.dot(b).scalar_part(),
+        (a * b.projected_onto(a)).simplified().scalar_part(),
+        a.dot(b).scalar_part(),
     )
     # The plane, a vector and a bivector: a quarter turn times the number in B
     assert_same(
@@ -133,7 +134,8 @@ def test_projection_rejection() -> None:
 def test_reciprocal_frame() -> None:
     # The plane: the first reciprocal vector is b times the inverse of a ^ b
     assert_same(
-        reciprocal_frame([a, b])[0].simplified(), (b * (a ^ b).inverse()).simplified(),
+        reciprocal_frame([a, b])[0].simplified(),
+        (b * (a ^ b).inverse()).simplified(),
     )
     # Space: the first reciprocal vector is q x w over the signed volume
     assert_same(

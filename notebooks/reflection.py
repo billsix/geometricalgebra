@@ -161,7 +161,8 @@ P_A_ALIGNED: Point = point(coordinates=list(at_values(R(a), values)))
 P_FLIPPED: Point = point(coordinates=list(at_values(flipped, values)))
 fig_flip: PendingFigure
 with scene_around(
-    points=[P_X_ALIGNED, P_A_ALIGNED, P_FLIPPED], unit_circle=True,
+    points=[P_X_ALIGNED, P_A_ALIGNED, P_FLIPPED],
+    unit_circle=True,
 ) as fig_flip:
     arrow(head=P_X_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{x}}'$")
     arrow(head=P_A_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{a}}'$", align=LabelPos.b)
@@ -195,7 +196,8 @@ at_values(reflection, values)
 P_REFLECTION: Point = point(coordinates=list(at_values(reflection, values)))
 fig_back: PendingFigure
 with scene_around(
-    points=[P_X, P_A, -1 * P_A, P_REFLECTION], unit_circle=True,
+    points=[P_X, P_A, -1 * P_A, P_REFLECTION],
+    unit_circle=True,
 ) as fig_back:
     dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
     arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
@@ -237,7 +239,8 @@ rejection
 P_PROJECTION: Point = point(coordinates=list(at_values(projection, values)))
 fig_parts: PendingFigure
 with scene_around(
-    points=[P_X, P_A, -1 * P_A, P_REFLECTION], unit_circle=True,
+    points=[P_X, P_A, -1 * P_A, P_REFLECTION],
+    unit_circle=True,
 ) as fig_parts:
     dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
     arrow(head=P_PROJECTION, color=GREEN, width=2.4)

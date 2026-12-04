@@ -33,17 +33,20 @@ from gacalc.transforms import (
 
 #: rotation in the y-z plane (about the x axis)
 rotate_x: Callable[[float], InvertibleFunction[Vector]] = plane_rotation(
-    Vector.e_2, Vector.e_3,
+    Vector.e_2,
+    Vector.e_3,
 )
 
 #: rotation in the z-x plane (about the y axis)
 rotate_y: Callable[[float], InvertibleFunction[Vector]] = plane_rotation(
-    Vector.e_3, Vector.e_1,
+    Vector.e_3,
+    Vector.e_1,
 )
 
 #: rotation in the x-y plane (about the z axis)
 rotate_z: Callable[[float], InvertibleFunction[Vector]] = plane_rotation(
-    Vector.e_1, Vector.e_2,
+    Vector.e_1,
+    Vector.e_2,
 )
 
 # --- a small demo-like scene: square -> paddle1 -> world, and camera -> world -
@@ -304,7 +307,9 @@ def test_enum_node_identifiers() -> None:
     )
     f: InvertibleFunction = g.path(Space.paddle, Space.world).function()
     assert f(0.0 * e_1 + 0.0 * e_2 + 0.0 * e_3).isclose(
-        3.0 * e_1 + 0.0 * e_2 + 0.0 * e_3, rel_tol=1e-5, abs_tol=1e-5,
+        3.0 * e_1 + 0.0 * e_2 + 0.0 * e_3,
+        rel_tol=1e-5,
+        abs_tol=1e-5,
     )
     assert cayleygraph.node_label(Space.paddle) == "paddle"
     assert cayleygraph.node_label("world") == "world"  # strings still work too

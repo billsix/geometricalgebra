@@ -179,7 +179,9 @@ def build_wireframe(surface: Surface, dx: float, dy: float) -> np.ndarray:
 
 
 def build_solid(
-    surface: Surface, dx: float, dy: float,
+    surface: Surface,
+    dx: float,
+    dy: float,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Two triangles per cell (GL_TRIANGLES) plus a per-vertex colour that
     shades by height.  Returns (positions, colours).
@@ -474,7 +476,9 @@ def run(
         per_vertex_color=True,
     )
     lit_pipeline: _p.Pipeline = _p.build_pipeline(
-        "lit_surface.vert", "lit_surface.frag", shader_dir=SHADER_DIR,
+        "lit_surface.vert",
+        "lit_surface.frag",
+        shader_dir=SHADER_DIR,
     )
     u_light: int = GL.glGetUniformLocation(lit_pipeline.program, "light_direction")
     u_material: int = GL.glGetUniformLocation(lit_pipeline.program, "material_color")
@@ -498,7 +502,9 @@ def run(
         return vao, vbo, data.size // _p.floats_per_vertex
 
     def dynamic_solid(
-        positions: np.ndarray, colors: np.ndarray, normals: np.ndarray,
+        positions: np.ndarray,
+        colors: np.ndarray,
+        normals: np.ndarray,
     ) -> tuple[int, int, int, int, int, int]:
         pos: np.ndarray = np.ascontiguousarray(positions, dtype=np.float32)
         col: np.ndarray = np.ascontiguousarray(colors, dtype=np.float32)
@@ -571,7 +577,9 @@ def run(
         positions, colors = build_solid(surface, view.dx, view.dy)
         wire_vao, wire_vbo, wire_n = dynamic_lines(wire)
         solid_vao, pos_vbo, color_vbo, solid_n, lit_vao, normal_vbo = dynamic_solid(
-            positions, colors, build_normals(surface, view.dx, view.dy),
+            positions,
+            colors,
+            build_normals(surface, view.dx, view.dy),
         )
         return SurfaceMeshes(
             wire_vao=wire_vao,
@@ -630,7 +638,9 @@ def run(
         GL.glUseProgram(surface_pipeline.program)
         GL.glBindVertexArray(meshes.solid_vao)
         _p.set_uniforms(
-            surface_pipeline.u_m, surface_pipeline.u_v, surface_pipeline.u_p,
+            surface_pipeline.u_m,
+            surface_pipeline.u_v,
+            surface_pipeline.u_p,
         )
         GL.glDrawArrays(GL.GL_TRIANGLES, 0, meshes.solid_count)
 
@@ -654,7 +664,9 @@ def run(
             return
         if imgui.begin_menu("File", True):
             cayley_gl.menu_action(
-                "Quit", "Esc", lambda: glfw.set_window_should_close(window, True),
+                "Quit",
+                "Esc",
+                lambda: glfw.set_window_should_close(window, True),
             )
             imgui.end_menu()
         if imgui.begin_menu("Surface", True):
@@ -672,25 +684,43 @@ def run(
             _, view.dx = imgui.slider_float("Grid step dx", view.dx, 0.2, 2.0)
             _, view.dy = imgui.slider_float("Grid step dy", view.dy, 0.2, 2.0)
             cayley_gl.menu_action(
-                "Wireframe", "W", toggle_wire, selected=view.show_wireframe,
+                "Wireframe",
+                "W",
+                toggle_wire,
+                selected=view.show_wireframe,
             )
             cayley_gl.menu_action(
-                "Solid surface", "S", toggle_solid, selected=view.show_solid,
+                "Solid surface",
+                "S",
+                toggle_solid,
+                selected=view.show_solid,
             )
             cayley_gl.menu_action("Lighting", "T", toggle_lit, selected=view.lit)
             cayley_gl.menu_action(
-                "Labels", "L", toggle_labels, selected=view.show_labels,
+                "Labels",
+                "L",
+                toggle_labels,
+                selected=view.show_labels,
             )
             imgui.end_menu()
         if imgui.begin_menu("Light", True):
             _, view.light_azimuth = imgui.slider_float(
-                "Azimuth (deg)", view.light_azimuth, -180.0, 180.0,
+                "Azimuth (deg)",
+                view.light_azimuth,
+                -180.0,
+                180.0,
             )
             _, view.light_elevation = imgui.slider_float(
-                "Elevation (deg)", view.light_elevation, 0.0, 90.0,
+                "Elevation (deg)",
+                view.light_elevation,
+                0.0,
+                90.0,
             )
             _, view.shininess = imgui.slider_float(
-                "Shininess", view.shininess, 1.0, 256.0,
+                "Shininess",
+                view.shininess,
+                1.0,
+                256.0,
             )
             imgui.end_menu()
         if imgui.begin_menu("View", True):
@@ -704,7 +734,11 @@ def run(
         imgui.end_main_menu_bar()
 
     def on_key(
-        window: "GLFWWindow", key: int, scancode: int, action: int, mods: int,
+        window: "GLFWWindow",
+        key: int,
+        scancode: int,
+        action: int,
+        mods: int,
     ) -> None:
         cayley_gl.common_key(window, win_state, key, action)
         if action != glfw.PRESS:

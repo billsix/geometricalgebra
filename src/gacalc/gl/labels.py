@@ -86,7 +86,11 @@ class LabelRenderer:
     _prev_depth: bool
 
     def __init__(
-        self, shader_dir: str, *, dpi: int = 600, fg: str = "rgb 1 1 1",
+        self,
+        shader_dir: str,
+        *,
+        dpi: int = 600,
+        fg: str = "rgb 1 1 1",
     ) -> None:
         self.available = AVAILABLE
         self._dpi = dpi
@@ -133,7 +137,8 @@ class LabelRenderer:
 
         vs: int = gl_shaders.compileShader(read("billboard.vert"), GL.GL_VERTEX_SHADER)
         fs: int = gl_shaders.compileShader(
-            read("billboard.frag"), GL.GL_FRAGMENT_SHADER,
+            read("billboard.frag"),
+            GL.GL_FRAGMENT_SHADER,
         )
         return gl_shaders.compileProgram(vs, fs)
 
@@ -224,7 +229,8 @@ class LabelRenderer:
         self._proj = np.ascontiguousarray(proj_matrix, dtype=np.float32)
         # CPU copy (math convention, M @ column) for the behind-camera test.
         self._vp = np.asarray(proj_matrix, dtype=float) @ np.asarray(
-            view_matrix, dtype=float,
+            view_matrix,
+            dtype=float,
         )
         self._vw = float(viewport[0])
         self._vh = float(viewport[1])

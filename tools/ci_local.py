@@ -395,7 +395,8 @@ def plan_gitlab_pipeline(source: str, pipeline: Mapping[str, Any]) -> list[Job]:
         [('make check-format', None), ('echo done', 'not a make command')]
     """
     default_before: list[Any] = pipeline.get("default", {}).get(
-        "before_script", pipeline.get("before_script", []),
+        "before_script",
+        pipeline.get("before_script", []),
     )
     jobs: list[Job] = []
     job_name: str
@@ -506,7 +507,10 @@ def skip_reason(job: Job, skips: Mapping[str, str]) -> str | None:
 
 
 def run_job(
-    job: Job, root: pathlib.Path, environment: Mapping[str, str], log_dir: pathlib.Path,
+    job: Job,
+    root: pathlib.Path,
+    environment: Mapping[str, str],
+    log_dir: pathlib.Path,
 ) -> Outcome:
     """Run a job's steps in order until one fails.
 
@@ -567,7 +571,9 @@ def main() -> int:
         description=__doc__.splitlines()[0]
     )
     parser.add_argument(
-        "--list", action="store_true", help="print the plan and run nothing",
+        "--list",
+        action="store_true",
+        help="print the plan and run nothing",
     )
     parser.add_argument(
         "--cached",

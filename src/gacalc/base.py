@@ -621,7 +621,8 @@ def has_float_coefficients(values: Sequence["MultiVectorBase"]) -> bool:
 
 
 def resolve_float_tolerance(
-    float_close_to_zero: bool | None, values: Sequence["MultiVectorBase"],
+    float_close_to_zero: bool | None,
+    values: Sequence["MultiVectorBase"],
 ) -> bool:
     """The tolerance a comparison uses: the caller's explicit ``True``/``False``, or,
     for ``None`` (the default everywhere), whether the compared values hold floats.
@@ -1605,7 +1606,8 @@ class MultiVectorBase(abc.ABC):
         """
 
         def inner_product_of_homogenous_multivectors(
-            lhs: MultiVectorBase, rhs: MultiVectorBase,
+            lhs: MultiVectorBase,
+            rhs: MultiVectorBase,
         ) -> MultiVectorBase:
             # # 1.21b
             left_grade: int = lhs.max_grade()
@@ -1617,7 +1619,8 @@ class MultiVectorBase(abc.ABC):
         inner: MultiVectorBase = sum(
             [
                 inner_product_of_homogenous_multivectors(
-                    self.r_vector_part(lg), rhs.r_vector_part(rg),
+                    self.r_vector_part(lg),
+                    rhs.r_vector_part(rg),
                 )
                 for lg, rg in itertools.product(self.grades(), rhs.grades())
                 if lg > 0 and rg > 0
@@ -1699,7 +1702,8 @@ class MultiVectorBase(abc.ABC):
         """
 
         def outer_product_of_homogenous_multivectors(
-            lhs: MultiVectorBase, rhs: MultiVectorBase,
+            lhs: MultiVectorBase,
+            rhs: MultiVectorBase,
         ) -> MultiVectorBase:
             # 1.22a
             left_grade: int = lhs.max_grade()
@@ -1713,7 +1717,8 @@ class MultiVectorBase(abc.ABC):
         outer: MultiVectorBase = sum(
             [
                 outer_product_of_homogenous_multivectors(
-                    self.r_vector_part(lg), rhs.r_vector_part(rg),
+                    self.r_vector_part(lg),
+                    rhs.r_vector_part(rg),
                 )
                 for lg, rg in itertools.product(self.grades(), rhs.grades())
             ],
@@ -1859,7 +1864,8 @@ class MultiVectorBase(abc.ABC):
         """
 
         def left_contraction_of_homogenous_multivectors(
-            lhs: MultiVectorBase, rhs: MultiVectorBase,
+            lhs: MultiVectorBase,
+            rhs: MultiVectorBase,
         ) -> MultiVectorBase:
             left_grade: int = lhs.max_grade()
             right_grade: int = rhs.max_grade()
@@ -1871,7 +1877,8 @@ class MultiVectorBase(abc.ABC):
         contraction: MultiVectorBase = sum(
             [
                 left_contraction_of_homogenous_multivectors(
-                    self.r_vector_part(lg), rhs.r_vector_part(rg),
+                    self.r_vector_part(lg),
+                    rhs.r_vector_part(rg),
                 )
                 for lg, rg in itertools.product(self.grades(), rhs.grades())
             ],
@@ -1916,7 +1923,8 @@ class MultiVectorBase(abc.ABC):
         """
 
         def right_contraction_of_homogenous_multivectors(
-            lhs: MultiVectorBase, rhs: MultiVectorBase,
+            lhs: MultiVectorBase,
+            rhs: MultiVectorBase,
         ) -> MultiVectorBase:
             left_grade: int = lhs.max_grade()
             right_grade: int = rhs.max_grade()
@@ -1928,7 +1936,8 @@ class MultiVectorBase(abc.ABC):
         contraction: MultiVectorBase = sum(
             [
                 right_contraction_of_homogenous_multivectors(
-                    self.r_vector_part(lg), rhs.r_vector_part(rg),
+                    self.r_vector_part(lg),
+                    rhs.r_vector_part(rg),
                 )
                 for lg, rg in itertools.product(self.grades(), rhs.grades())
             ],
@@ -2203,7 +2212,8 @@ class MultiVectorBase(abc.ABC):
     @staticmethod
     @validation_guard
     def require_rotation_endpoints(
-        from_vector: MultiVectorBase, to_vector: MultiVectorBase,
+        from_vector: MultiVectorBase,
+        to_vector: MultiVectorBase,
     ) -> None:
         """Raise ``ValueError`` unless ``from_vector`` and ``to_vector`` can bound a
         rotation: both vectors, and either both zero or both nonzero.
@@ -2310,7 +2320,9 @@ class MultiVectorBase(abc.ABC):
         return self.is_homogeneous_of_grade_r(r=3)
 
     def is_orthogonal_to(
-        self, other: typing.Self, float_close_to_zero: bool | None = None,
+        self,
+        other: typing.Self,
+        float_close_to_zero: bool | None = None,
     ) -> bool:
         """True iff vectors A and B are orthogonal (perpendicular) — the cosine of
         the angle between them is zero.
@@ -2376,7 +2388,9 @@ class MultiVectorBase(abc.ABC):
         )
 
     def is_parallel_to(
-        self, other: typing.Self, float_close_to_zero: bool | None = None,
+        self,
+        other: typing.Self,
+        float_close_to_zero: bool | None = None,
     ) -> bool:
         """True iff vectors A and B are parallel — the sine of the angle between
         them is zero (equivalently, their outer product ``A ∧ B`` is zero: they are
@@ -2972,7 +2986,8 @@ class MultiVectorBase(abc.ABC):
         return ComposableFunction(
             fn,
             latex_repr=function_label(
-                r"\operatorname{proj}", [onto._repr_latex_().strip("$")],
+                r"\operatorname{proj}",
+                [onto._repr_latex_().strip("$")],
             ),
             linearity=Linearity.LINEAR,
         )
@@ -3056,7 +3071,8 @@ class MultiVectorBase(abc.ABC):
             return ComposableFunction(
                 r,
                 latex_repr=function_label(
-                    r"\operatorname{rej}", [blade._repr_latex_().strip("$")],
+                    r"\operatorname{rej}",
+                    [blade._repr_latex_().strip("$")],
                 ),
                 linearity=Linearity.LINEAR,
             )
@@ -3160,7 +3176,8 @@ class MultiVectorBase(abc.ABC):
                 return components_in_plane(value) - components_exterior_to_plane(value)
 
             label: str = function_label(
-                r"\operatorname{ref}", [blade._repr_latex_().strip("$")],
+                r"\operatorname{ref}",
+                [blade._repr_latex_().strip("$")],
             )
             # an involution: r is its own inverse, same label for both directions.
             return InvertibleFunction(
@@ -3192,7 +3209,8 @@ class MultiVectorBase(abc.ABC):
     # concrete vector type (grade-preserving) via @overload -- see
     # tools/gen_specialized.py ``passthrough_method_overrides``.
     def projected_onto(
-        self, onto: MultiVectorBase | Sequence[MultiVectorBase],
+        self,
+        onto: MultiVectorBase | Sequence[MultiVectorBase],
     ) -> MultiVectorBase:
         """Project this value onto the blade ``onto`` — sugar for
         ``project(onto)(self)`` (see :meth:`project`).
@@ -3220,7 +3238,8 @@ class MultiVectorBase(abc.ABC):
         return type(self).project(onto)(self)
 
     def rejected_away_from(
-        self, away_from: MultiVectorBase | Sequence[MultiVectorBase],
+        self,
+        away_from: MultiVectorBase | Sequence[MultiVectorBase],
     ) -> MultiVectorBase:
         """Reject this value from the blade ``away_from`` — sugar for
         ``reject(away_from)(self)`` (see :meth:`reject`).
@@ -3249,7 +3268,8 @@ class MultiVectorBase(abc.ABC):
         return type(self).reject(away_from)(self)
 
     def reflected_across(
-        self, across: MultiVectorBase | Sequence[MultiVectorBase],
+        self,
+        across: MultiVectorBase | Sequence[MultiVectorBase],
     ) -> MultiVectorBase:
         """Reflect this value across the blade ``across`` — sugar for
         ``reflect(across)(self)`` (see :meth:`reflect`).
@@ -3659,7 +3679,8 @@ class MultiVectorBase(abc.ABC):
             True
         """
         return cls.versor_from_vectors(
-            from_vector=from_vector, to_vector=to_vector,
+            from_vector=from_vector,
+            to_vector=to_vector,
         ).normalize()
 
     def plane_of_rotation(self) -> typing.Self:
@@ -3737,7 +3758,8 @@ class MultiVectorBase(abc.ABC):
         scalar: Real = self.scalar_part()
         bivector_magnitude: Real = self.r_vector_part(2).magnitude()
         if isinstance(scalar, sympy.Basic) or isinstance(
-            bivector_magnitude, sympy.Basic,
+            bivector_magnitude,
+            sympy.Basic,
         ):
             return sympy.atan2(bivector_magnitude, scalar)
         return math.atan2(bivector_magnitude, scalar)
@@ -4049,7 +4071,10 @@ class MultiVectorBase(abc.ABC):
         return True
 
     def isclose(
-        self, other: typing.Self, rel_tol: float = 0.0, abs_tol: float = 0.0,
+        self,
+        other: typing.Self,
+        rel_tol: float = 0.0,
+        abs_tol: float = 0.0,
     ) -> bool:
         """Approximate **floating-point** equality, blade by blade: the symmetric
         PEP 485 / ``math.isclose`` test

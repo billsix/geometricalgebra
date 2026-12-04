@@ -40,12 +40,15 @@ def test_float_versor_inverts() -> None:
 def test_float_versor_rotation_round_trips() -> None:
     """``versor_rotation`` on float 3D vectors rotates and inverts back."""
     rotation: InvertibleFunction[Vector] = versor_rotation(
-        from_vector=FROM, to_vector=TO,
+        from_vector=FROM,
+        to_vector=TO,
     )
     x: Vector = 1.0 * e_3
     assert rotation.inverse(rotation(x)).isclose(x, abs_tol=1e-12)
     assert rotation(FROM).isclose(
-        TO * (FROM.magnitude() / TO.magnitude()), rel_tol=1e-12, abs_tol=1e-12,
+        TO * (FROM.magnitude() / TO.magnitude()),
+        rel_tol=1e-12,
+        abs_tol=1e-12,
     )
 
 

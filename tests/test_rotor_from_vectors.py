@@ -72,7 +72,8 @@ GENERAL_VECTOR_PAIRS: list[tuple[MultiVectorBase, MultiVectorBase]] = [
 
 @pytest.mark.parametrize(("a", "b"), GENERAL_VECTOR_PAIRS, ids=["g2", "g3"])
 def test_versor_magnitude_squared_has_the_lagrange_closed_form_symbolic(
-    a: MultiVectorBase, b: MultiVectorBase,
+    a: MultiVectorBase,
+    b: MultiVectorBase,
 ) -> None:
     R: MultiVectorBase = type(a).versor_from_vectors(from_vector=a, to_vector=b)
     assert (
@@ -165,7 +166,8 @@ def test_rotor_from_unit_vectors_is_the_half_angle_rotor_symbolic() -> None:
     # |b| arrives as sqrt(4c²s² + (2c² − 1)²); it is 1 only once sympy knows
     # s² = 1 − c²
     assert R.symbolically_equal(
-        g2.Versor(coeff_scalar=2 * c**2, coeff_e_12=-2 * s * c), subs=pythagoras,
+        g2.Versor(coeff_scalar=2 * c**2, coeff_e_12=-2 * s * c),
+        subs=pythagoras,
     )
     r_norm_sq: sympy.Expr = sympy.sympify(R.magnitude_squared()).subs(pythagoras)
     assert sympy.simplify(r_norm_sq - 4 * c**2) == 0
@@ -180,15 +182,20 @@ def test_rotor_from_unit_vectors_matches_plane_rotation_numerically(θ: float) -
     v: g2.Vector = g2.Vector(coeff_e_1=1.0, coeff_e_2=3.0)
     b: g2.Vector = math.cos(θ) * g2.Vector.e_1 + math.sin(θ) * g2.Vector.e_2
     Rhat: MultiVectorBase = g2.Vector.rotor_from_vectors(
-        from_vector=1.0 * g2.Vector.e_1, to_vector=b,
+        from_vector=1.0 * g2.Vector.e_1,
+        to_vector=b,
     )
     expected: g2.Versor = g2.Versor(
-        coeff_scalar=math.cos(θ / 2), coeff_e_12=-math.sin(θ / 2),
+        coeff_scalar=math.cos(θ / 2),
+        coeff_e_12=-math.sin(θ / 2),
     )
     assert Rhat.isclose(expected, rel_tol=1e-9, abs_tol=1e-9)
     rotate_in_plane: InvertibleFunction[g2.Vector] = plane_rotation(
-        1.0 * g2.Vector.e_1, 1.0 * g2.Vector.e_2,
+        1.0 * g2.Vector.e_1,
+        1.0 * g2.Vector.e_2,
     )(θ)
     assert (Rhat * v * Rhat.reverse()).isclose(
-        rotate_in_plane(v), rel_tol=1e-9, abs_tol=1e-9,
+        rotate_in_plane(v),
+        rel_tol=1e-9,
+        abs_tol=1e-9,
     )

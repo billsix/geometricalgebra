@@ -126,7 +126,8 @@ fig_given
 
 # %%
 R_xy: InvertibleFunction[g2.Vector] = rotation_from_to(
-    g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2, g2.e_1,
+    g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2,
+    g2.e_1,
 )
 R_xy
 

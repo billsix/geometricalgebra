@@ -55,7 +55,10 @@ def g2_subsets_scene() -> Generator[PendingFigure]:
         epix.label(at=at, offset=Point(x=0, y=0), text=text, align=epix.LabelPos.c)
 
     def _region(
-        center: Point, radius: Point, edge: epix.Color, fill: epix.Color,
+        center: Point,
+        radius: Point,
+        edge: epix.Color,
+        fill: epix.Color,
     ) -> None:
         """A filled ellipse with a coloured edge."""
         epix.pen(color=edge, width=1.2)

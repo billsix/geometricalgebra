@@ -142,7 +142,9 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_line:
     arrow(head=P_X, tail=P_PROJECTION_A, color=BLUE)
     arrow(head=P_ACROSS_A, tail=P_PROJECTION_A, color=BLUE)
     right_angle(
-        corner=P_PROJECTION_A, toward_a=P_PROJECTION_A, toward_b=P_X - P_PROJECTION_A,
+        corner=P_PROJECTION_A,
+        toward_a=P_PROJECTION_A,
+        toward_b=P_X - P_PROJECTION_A,
     )
     arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
     arrow(head=P_A, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
@@ -210,7 +212,8 @@ P_PROJECTION_B: Point = point(
 P_IN_B: Point = point(coordinates=list(at_values(mirror, plane_values)))
 fig_plane: PendingFigure
 with scene_3d(
-    lower_left=Point(x=-3.0, y=-3.0), upper_right=Point(x=4.0, y=3.0),
+    lower_left=Point(x=-3.0, y=-3.0),
+    upper_right=Point(x=4.0, y=3.0),
 ) as fig_plane:
     patch(corners=[-1 * P_P - P_Q, P_P - P_Q, P_P + P_Q, P_Q - P_P])
     arrow(head=P_PROJECTION_B, color=GREEN, width=2.4)
@@ -301,7 +304,8 @@ P_N: Point = point(coordinates=list(at_values(n, plane_values)))
 P_ACROSS_N: Point = point(coordinates=list(at_values(across_n, plane_values)))
 fig_normal: PendingFigure
 with scene_3d(
-    lower_left=Point(x=-3.0, y=-3.0), upper_right=Point(x=4.0, y=4.6),
+    lower_left=Point(x=-3.0, y=-3.0),
+    upper_right=Point(x=4.0, y=4.6),
 ) as fig_normal:
     patch(corners=[-1 * P_P - P_Q, P_P - P_Q, P_P + P_Q, P_Q - P_P])
     arrow(head=P_N, color=BLUE, text=r"$\vec{\mathbf{n}}$", align=LabelPos.l)
