@@ -64,7 +64,7 @@ def main() -> int:
                     namespace,
                 )
                 value: object = eval(
-                    compile(ast.Expression(last.value), str(path), "eval"), namespace
+                    compile(ast.Expression(last.value), str(path), "eval"), namespace,
                 )
                 print(f"[cell {index}] {value!r}"[:300])  # noqa: T201
             else:

@@ -106,12 +106,12 @@ class BladeDictionaryEntry(NamedTuple):
             case (a, c, *rest) if a == c:
                 # Adjacent equal indices square to 1: drop the pair, keep the sign.
                 return BladeDictionaryEntry(
-                    blade=(*rest,), coefficient=self.coefficient
+                    blade=(*rest,), coefficient=self.coefficient,
                 ).reduce_grade()
             case (a, c, *rest) if a > c:
                 # Adjacent out-of-order pair: swap and negate (e_a e_c = -e_c e_a).
                 return BladeDictionaryEntry(
-                    blade=(c, a, *rest), coefficient=-(self.coefficient)
+                    blade=(c, a, *rest), coefficient=-(self.coefficient),
                 ).reduce_grade()
             case (a, c, *rest) if a < c:
                 # `a` already precedes `c`: canonicalize the tail, then re-insert
@@ -121,7 +121,7 @@ class BladeDictionaryEntry(NamedTuple):
                 # the head, so reduce it again (recursion), handling the
                 # e_i e_i = 1 cancellation or the swap-and-negate.
                 sorted_tail: BladeDictionaryEntry = BladeDictionaryEntry(
-                    blade=(c, *rest), coefficient=self.coefficient
+                    blade=(c, *rest), coefficient=self.coefficient,
                 ).reduce_grade()
                 recombined: BladeDictionaryEntry = BladeDictionaryEntry(
                     blade=(a, *sorted_tail.blade),

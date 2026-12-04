@@ -221,7 +221,7 @@ with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_plane:
         align=LabelPos.r,
     )
     right_angle(
-        corner=P_PROJECTION, toward_a=-1 * P_PROJECTION, toward_b=P_X - P_PROJECTION
+        corner=P_PROJECTION, toward_a=-1 * P_PROJECTION, toward_b=P_X - P_PROJECTION,
     )
     arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
 fig_plane

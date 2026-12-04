@@ -191,7 +191,7 @@ length_height: str = sympy.latex(
 area: str = sympy.latex(sympy.nsimplify(at_values(B.magnitude(), values_plane)))
 fig_plane: PendingFigure
 with scene_around(
-    points=[P_A, P_B, P_A + P_B, Point(x=-1.2, y=0)], basis=False, unit_circle=True
+    points=[P_A, P_B, P_A + P_B, Point(x=-1.2, y=0)], basis=False, unit_circle=True,
 ) as fig_plane:
     patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
     angle_mark(first=P_A, second=P_B, turn=True)

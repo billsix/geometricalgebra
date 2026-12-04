@@ -140,7 +140,7 @@ def test_multivector_mult() -> None:
 
 def test_multivector_mult3d() -> None:
     def planewise_wedge(
-        plane: MultiVectorBase, vec1: MultiVectorBase, vec2: MultiVectorBase
+        plane: MultiVectorBase, vec1: MultiVectorBase, vec2: MultiVectorBase,
     ) -> MultiVectorBase:
         proj: ComposableFunction[MultiVectorBase] = MultiVector.project(plane)
         return proj(vec1).wedge(proj(vec2))
@@ -175,7 +175,7 @@ def test_multivector_mult3d() -> None:
             *[
                 planewise_wedge(plane=axis_1.wedge(axis_2), vec1=u, vec2=v)
                 for axis_1, axis_2 in itertools.combinations(
-                    [1 * e_1, 1 * e_2, 1 * e_3], 2
+                    [1 * e_1, 1 * e_2, 1 * e_3], 2,
                 )
             ],
         ],
@@ -430,7 +430,7 @@ def test_numeric_equality_never_calls_simplify() -> None:
     a: g2.Vector = g2.Vector(3.0, 4.0)
     b: g2.Vector = g2.Vector(1.5, -2.0)
     with unittest.mock.patch(
-        "sympy.simplify", side_effect=AssertionError("simplify called on numerics")
+        "sympy.simplify", side_effect=AssertionError("simplify called on numerics"),
     ):
         assert a != b
         assert a == g2.Vector(3.0, 4.0)
@@ -469,7 +469,7 @@ def test_division_by_an_int_stays_exact() -> None:
 
 
 @pytest.mark.parametrize(
-    "zero", [0, 0.0, sympy.Integer(0)], ids=["int", "float", "sympy"]
+    "zero", [0, 0.0, sympy.Integer(0)], ids=["int", "float", "sympy"],
 )
 def test_division_by_zero_raises(zero: Real) -> None:
     with pytest.raises(ZeroDivisionError):

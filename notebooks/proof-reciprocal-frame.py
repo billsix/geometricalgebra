@@ -187,7 +187,7 @@ P_UPPER_1: Point = point(coordinates=list(at_values(reciprocal[0], values)))
 P_UPPER_2: Point = point(coordinates=list(at_values(reciprocal[1], values)))
 fig_frame: PendingFigure
 with scene_around(
-    points=[P_A_1, P_A_2, P_UPPER_1, P_UPPER_2], unit_circle=True
+    points=[P_A_1, P_A_2, P_UPPER_1, P_UPPER_2], unit_circle=True,
 ) as fig_frame:
     arrow(head=P_A_1, color=BLACK, text=r"$\vec{\mathbf{a}}_1$")
     arrow(head=P_A_2, color=BLACK, text=r"$\vec{\mathbf{a}}_2$", align=LabelPos.l)
@@ -324,7 +324,7 @@ with scene_around(points=[P_A_1, P_A_2, P_Y], unit_circle=True) as fig_rebuilt:
         align=LabelPos.r,
     )
     dashed_arrow(
-        tail=Point(x=0, y=0), head=P_A_2, color=BLACK, text=r"$\vec{\mathbf{a}}_2$"
+        tail=Point(x=0, y=0), head=P_A_2, color=BLACK, text=r"$\vec{\mathbf{a}}_2$",
     )
 fig_rebuilt
 
@@ -546,7 +546,7 @@ P_B: list[Point] = [point(coordinates=list(lower)) for lower in space_frame]
 P_B_UPPER: list[Point] = [point(coordinates=list(upper)) for upper in space_reciprocal]
 fig_space: PendingFigure
 with scene_3d(
-    lower_left=Point(x=-1.0, y=-1.6), upper_right=Point(x=5.4, y=3.6)
+    lower_left=Point(x=-1.0, y=-1.6), upper_right=Point(x=5.4, y=3.6),
 ) as fig_space:
     coordinate_grid()
     # The reciprocal vectors are short, so each label goes where its arrow leaves room.

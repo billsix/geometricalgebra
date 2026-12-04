@@ -197,7 +197,7 @@ fig_stack
 # %%
 fig_habit: PendingFigure
 with graph_paper_scene(
-    lower_left=Point(x=-5, y=-7), upper_right=Point(x=10, y=9)
+    lower_left=Point(x=-5, y=-7), upper_right=Point(x=10, y=9),
 ) as fig_habit:
     graph_line(
         start=Point(x=inputs[0], y=outputs[0]),
@@ -253,7 +253,7 @@ example: int = 2
 fig_relative: PendingFigure
 with relative_lines_scene(low=-7, high=9, lines=3) as fig_relative:
     relative_number_line(
-        line=0, origin=0, unit=1, low=-7, high=9, color=BLACK, text="input"
+        line=0, origin=0, unit=1, low=-7, high=9, color=BLACK, text="input",
     )
     relative_number_line(
         line=1,

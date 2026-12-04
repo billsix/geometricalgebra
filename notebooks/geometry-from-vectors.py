@@ -71,7 +71,7 @@ c_2: sympy.Symbol
 d_1: sympy.Symbol
 d_2: sympy.Symbol
 a_1, a_2, b_1, b_2, c_1, c_2, d_1, d_2 = sympy.symbols(
-    "a_1 a_2 b_1 b_2 c_1 c_2 d_1 d_2", real=True
+    "a_1 a_2 b_1 b_2 c_1 c_2 d_1 d_2", real=True,
 )
 a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
 a
@@ -439,7 +439,7 @@ P_D: Point = point(coordinates=list(at_values(d, values)))
 P_C_PARALLELOGRAM: Point = point(coordinates=list(at_values(c_parallelogram, values)))
 fig_parallelogram: PendingFigure
 with scene_around(
-    points=[P_A, P_B, P_C_PARALLELOGRAM, P_D], basis=False
+    points=[P_A, P_B, P_C_PARALLELOGRAM, P_D], basis=False,
 ) as fig_parallelogram:
     arrow(tail=P_A, head=P_B, color=GREEN)
     arrow(tail=P_D, head=P_C_PARALLELOGRAM, color=GREEN)

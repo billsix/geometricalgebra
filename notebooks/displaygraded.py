@@ -114,7 +114,7 @@ def bivector(first: MultiVectorBase, second: MultiVectorBase, label: str) -> Non
 
 
 def angle(
-    from_vector: MultiVectorBase, to_vector: MultiVectorBase, radius: float
+    from_vector: MultiVectorBase, to_vector: MultiVectorBase, radius: float,
 ) -> None:
     """The angle from one vector to the other, as a filled sector at the origin."""
     angle_mark(

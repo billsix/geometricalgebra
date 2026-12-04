@@ -29,7 +29,7 @@ from gacalc.transforms import projection_rotation, versor_rotation
 
 
 def rotate_by_rotor(
-    from_vector: MultiVectorBase, to_vector: MultiVectorBase
+    from_vector: MultiVectorBase, to_vector: MultiVectorBase,
 ) -> typing.Callable[[MultiVectorBase], MultiVectorBase]:
     """``rotor_from_vectors`` as a map, applied by the reverse sandwich."""
     R: MultiVectorBase = type(from_vector).rotor_from_vectors(from_vector, to_vector)
@@ -37,7 +37,7 @@ def rotate_by_rotor(
 
 
 def rotate_by_versor(
-    from_vector: MultiVectorBase, to_vector: MultiVectorBase
+    from_vector: MultiVectorBase, to_vector: MultiVectorBase,
 ) -> typing.Callable[[MultiVectorBase], MultiVectorBase]:
     """``versor_from_vectors`` as a map, applied by the inverse sandwich."""
     R: MultiVectorBase = type(from_vector).versor_from_vectors(from_vector, to_vector)

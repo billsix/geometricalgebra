@@ -51,7 +51,7 @@ def test_rotates_a_toward_b() -> None:
 
 def test_angle_values_match_trig() -> None:
     turn: typing.Callable[[Real], InvertibleFunction[g2.Vector]] = plane_rotation(
-        g2.e_1, g2.e_2
+        g2.e_1, g2.e_2,
     )
     deg: int
     for deg in (0, 30, 90, 120, 180, 240, -90):
@@ -103,7 +103,7 @@ def test_zero_rotates_to_zero() -> None:
 
 def test_inverse_and_composition() -> None:
     turn: typing.Callable[[Real], InvertibleFunction[g2.Vector]] = plane_rotation(
-        g2.e_1, g2.e_2
+        g2.e_1, g2.e_2,
     )
     f: InvertibleFunction[g2.Vector] = turn(0.7)
     v: g2.Vector = g2.Vector(coeff_e_1=2.0, coeff_e_2=-1.0)
@@ -115,12 +115,12 @@ def test_inverse_and_composition() -> None:
 
 def test_interpolation() -> None:
     turn: typing.Callable[[Real], InvertibleFunction[g2.Vector]] = plane_rotation(
-        g2.e_1, g2.e_2
+        g2.e_1, g2.e_2,
     )
     f: InvertibleFunction[g2.Vector] = turn(math.radians(90))
     assert f.at(0.0)(g2.e_1).isclose(g2.e_1, rel_tol=1e-5, abs_tol=1e-5)
     assert f.at(0.5)(g2.e_1).isclose(
-        turn(math.radians(45))(g2.e_1), rel_tol=1e-5, abs_tol=1e-5
+        turn(math.radians(45))(g2.e_1), rel_tol=1e-5, abs_tol=1e-5,
     )
     assert f.at(1.0)(g2.e_1).isclose(f(g2.e_1), rel_tol=1e-5, abs_tol=1e-5)
 
@@ -151,7 +151,7 @@ def test_agrees_with_from_to_versor_formulation() -> None:
     to: g2.Vector = math.cos(t) * g2.e_1 + math.sin(t) * g2.e_2
     v: g2.Vector = g2.Vector(coeff_e_1=1.0, coeff_e_2=3.0)
     assert plane_rotation(g2.e_1, g2.e_2)(t)(v).isclose(
-        versor_rotation(g2.e_1, to)(v), rel_tol=1e-5, abs_tol=1e-5
+        versor_rotation(g2.e_1, to)(v), rel_tol=1e-5, abs_tol=1e-5,
     )
 
 

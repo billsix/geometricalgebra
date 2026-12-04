@@ -206,7 +206,7 @@ with scene_around(points=[P_A, P_B, P_X, P_SANDWICH], unit_circle=True) as fig_s
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
     dashed_arrow(
-        tail=Point(x=0, y=0), head=P_H, color=PURPLE, text=r"$\hat{\mathbf{h}}$"
+        tail=Point(x=0, y=0), head=P_H, color=PURPLE, text=r"$\hat{\mathbf{h}}$",
     )
     arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
     arrow(

@@ -82,7 +82,7 @@ IDS: list[str] = [f"g{n}-{kind}" for _, n, kind in CASES]
 
 @pytest.mark.parametrize(("module", "n", "kind"), CASES, ids=IDS)
 def test_generated_agrees_with_gn_reference(
-    module: types.ModuleType, n: int, kind: str
+    module: types.ModuleType, n: int, kind: str,
 ) -> None:
     a: typing.Any = symbolic_vector(module, n, "a")
     other: typing.Any = symbolic_vector(module, n, "b")
@@ -92,13 +92,13 @@ def test_generated_agrees_with_gn_reference(
         case "projection":
             generated = a.line_to_line_projection(to_vector=other)
             reference = line_to_line_projection(
-                from_vector=as_gn(a), to_vector=as_gn(other)
+                from_vector=as_gn(a), to_vector=as_gn(other),
             )
             image_of_a: MultiVectorBase = as_gn(a).projected_onto(as_gn(other))
         case "rejection":
             generated = a.line_to_line_rejection(away_from=other)
             reference = line_to_line_rejection(
-                from_vector=as_gn(a), away_from=as_gn(other)
+                from_vector=as_gn(a), away_from=as_gn(other),
             )
             image_of_a = as_gn(a).rejected_away_from(as_gn(other))
         case _:

@@ -256,12 +256,12 @@ def test_grade_projection_narrows() -> None:
 def test_plane_of_rotation() -> None:
     # the versor that turns e1 -> e2 rotates in the e1-e2 plane
     R2: MultiVectorBase = g2.Vector.versor_from_vectors(
-        from_vector=g2.Vector.e_1, to_vector=g2.Vector.e_2
+        from_vector=g2.Vector.e_1, to_vector=g2.Vector.e_2,
     )
     assert type(R2) is g2.Versor
     assert R2.plane_of_rotation() == -(gn.e_1 ^ gn.e_2)  # the (oriented) unit plane
     R3: MultiVectorBase = g3.Vector.versor_from_vectors(
-        from_vector=g3.Vector.e_1, to_vector=g3.Vector.e_2
+        from_vector=g3.Vector.e_1, to_vector=g3.Vector.e_2,
     )
     assert type(R3) is g3.Versor
     plane: MultiVectorBase = R3.plane_of_rotation()
@@ -380,7 +380,7 @@ def test_versor_sandwich_equals_rotate_symbolic_2d() -> None:
     w1: sympy.Symbol
     w2: sympy.Symbol
     a1, a2, b1, b2, w1, w2 = sympy.symbols(
-        "a1 a2 b1 b2 w1 w2", real=True, positive=True
+        "a1 a2 b1 b2 w1 w2", real=True, positive=True,
     )
     frm: Gn = gn.Gn.from_real(a1) * gn.e_1 + gn.Gn.from_real(a2) * gn.e_2
     to: Gn = gn.Gn.from_real(b1) * gn.e_1 + gn.Gn.from_real(b2) * gn.e_2
@@ -408,20 +408,20 @@ def test_versor_rotate_across_representations() -> None:
     # vectors of a specialized type is a Versor of that algebra
     w2: g2.Vector = 2 * g2.Vector.e_1 + 1 * g2.Vector.e_2
     R2: MultiVectorBase = g2.Vector.versor_from_vectors(
-        from_vector=g2.Vector.e_1, to_vector=g2.Vector.e_2
+        from_vector=g2.Vector.e_1, to_vector=g2.Vector.e_2,
     )
     assert type(R2) is g2.Versor
     assert R2 * w2 * R2.inverse() == projection_rotation(
-        from_vector=g2.Vector.e_1, to_vector=g2.Vector.e_2
+        from_vector=g2.Vector.e_1, to_vector=g2.Vector.e_2,
     )(w2)
 
     w3: g3.Vector = 1 * g3.Vector.e_1 + 3 * g3.Vector.e_3
     R3: MultiVectorBase = g3.Vector.versor_from_vectors(
-        from_vector=g3.Vector.e_1, to_vector=g3.Vector.e_2
+        from_vector=g3.Vector.e_1, to_vector=g3.Vector.e_2,
     )
     assert type(R3) is g3.Versor
     assert R3 * w3 * R3.inverse() == projection_rotation(
-        from_vector=g3.Vector.e_1, to_vector=g3.Vector.e_2
+        from_vector=g3.Vector.e_1, to_vector=g3.Vector.e_2,
     )(w3)
 
 

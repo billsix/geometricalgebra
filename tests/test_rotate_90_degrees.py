@@ -52,7 +52,7 @@ def test_direction_is_e1_toward_e2() -> None:
     assert turn(1 * e_2) == -1 * e_1
     # the same positive sense as the general-angle rotor at theta = pi/2
     assert turn(1 * e_1).isclose(
-        plane_rotation(e_1, e_2)(math.pi / 2)(1 * e_1), rel_tol=1e-12, abs_tol=1e-12
+        plane_rotation(e_1, e_2)(math.pi / 2)(1 * e_1), rel_tol=1e-12, abs_tol=1e-12,
     )
 
 

@@ -233,7 +233,7 @@ P_X: Point = point(coordinates=list(at_values(x, values)))
 P_X_ROTATED: Point = point(coordinates=list(at_values(rotated_versor, values)))
 fig_any_length: PendingFigure
 with scene_around(
-    points=[P_A, P_B, P_X, P_X_ROTATED], unit_circle=True
+    points=[P_A, P_B, P_X, P_X_ROTATED], unit_circle=True,
 ) as fig_any_length:
     arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")

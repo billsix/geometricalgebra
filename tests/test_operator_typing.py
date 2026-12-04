@@ -73,11 +73,11 @@ def test_scalar_lhs_runtime_types_and_values() -> None:
     assert (s * v).isclose(g2.Vector(3.0, 6.0), rel_tol=1e-5, abs_tol=1e-5)
     assert type(s.inner_product(v)) is g2.Scalar  # scalar . vector == 0
     assert s.inner_product(v).isclose(
-        g2.Scalar(coeff_scalar=0.0), rel_tol=1e-5, abs_tol=1e-5
+        g2.Scalar(coeff_scalar=0.0), rel_tol=1e-5, abs_tol=1e-5,
     )
     assert type(s + 1 * g2.Bivector.e_12) is g2.Versor  # {0} + {2}
     assert (s + 1 * g2.Bivector.e_12).isclose(
-        g2.Versor(coeff_scalar=3.0, coeff_e_12=1.0), rel_tol=1e-5, abs_tol=1e-5
+        g2.Versor(coeff_scalar=3.0, coeff_e_12=1.0), rel_tol=1e-5, abs_tol=1e-5,
     )
     assert type(s + v) is g2.G  # {0} + {1} widens to the full class
 
@@ -188,7 +188,7 @@ def test_r_vector_part_narrows_by_grade() -> None:
     typing.assert_type(versor.r_vector_part(0), g2.Scalar)  # scalar part
     typing.assert_type(versor.r_vector_part(2), g2.Bivector)  # bivector part
     typing.assert_type(
-        versor.r_vector_part(1), g2.Scalar
+        versor.r_vector_part(1), g2.Scalar,
     )  # absent grade -> g2.Scalar(0)
 
 
@@ -232,7 +232,7 @@ def test_contraction_static_types() -> None:
     typing.assert_type(a.left_contraction(I2), g2.Vector)  # vector ⌋ bivector (grade 1)
     typing.assert_type(I2.left_contraction(a), g2.Scalar)  # bivector ⌋ vector -> 0
     typing.assert_type(
-        I2.right_contraction(a), g2.Vector
+        I2.right_contraction(a), g2.Vector,
     )  # bivector ⌊ vector (grade 1)
     typing.assert_type(a.right_contraction(I2), g2.Scalar)  # vector ⌊ bivector -> 0
     # the < / > operators carry the same precise overloads

@@ -500,7 +500,7 @@ MultiVector.symbolic_multivector(n=2, prefix="b")
 
 # %%
 MultiVector.symbolic_multivector(n=2, prefix="b") * MultiVector.symbolic_multivector(
-    n=2, prefix="d"
+    n=2, prefix="d",
 )
 
 # %% [markdown]
@@ -691,7 +691,7 @@ show_mult(B, B_dual_inverse)
 
 # %%
 show_difference(
-    at_values(B * B_dual_inverse, [(B_squared, B_squared_value)]), e_1 * e_2 * e_3
+    at_values(B * B_dual_inverse, [(B_squared, B_squared_value)]), e_1 * e_2 * e_3,
 )
 
 # %% [markdown]

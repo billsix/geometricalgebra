@@ -282,7 +282,7 @@ for f in compose_intermediate_fns([rotate(sympy.pi / 4), translate(b=2 * e_1)]):
         caption=f._repr_latex_(),
     ) as fig_step:
         carried_paper(
-            mapped=mapping_of(function=f, first=e_1, second=e_2), shape=ISOSCELES
+            mapped=mapping_of(function=f, first=e_1, second=e_2), shape=ISOSCELES,
         )
         carried_circle(mapped=mapping_of(function=f, first=e_1, second=e_2))
         carried_circle(
@@ -298,7 +298,7 @@ for f in compose_intermediate_fns([rotate(sympy.pi / 4), translate(b=2 * e_1)]):
 
 # %%
 for f in compose_intermediate_fns(
-    [rotate(sympy.pi / 4), translate(b=2 * e_1)], relative_basis=True
+    [rotate(sympy.pi / 4), translate(b=2 * e_1)], relative_basis=True,
 ):
     fig_step: PendingFigure
     with paper_scene(
@@ -307,7 +307,7 @@ for f in compose_intermediate_fns(
         caption=f._repr_latex_(),
     ) as fig_step:
         carried_paper(
-            mapped=mapping_of(function=f, first=e_1, second=e_2), shape=ISOSCELES
+            mapped=mapping_of(function=f, first=e_1, second=e_2), shape=ISOSCELES,
         )
         carried_circle(mapped=mapping_of(function=f, first=e_1, second=e_2))
     display(fig_step)

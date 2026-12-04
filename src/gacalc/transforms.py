@@ -84,7 +84,7 @@ V = typing.TypeVar("V", bound=MultiVectorBase)
 
 
 def compose_intermediate_fns(
-    functions: Sequence[InvertibleFunction[V]], relative_basis: bool = False
+    functions: Sequence[InvertibleFunction[V]], relative_basis: bool = False,
 ) -> typing.Iterable[InvertibleFunction[V]]:
     """Like ``compose``, but returns each of the partial compositions.
 
@@ -136,7 +136,7 @@ def compose_intermediate_fns(
 
 
 def compose_intermediate_fns_and_fn(
-    functions: Sequence[InvertibleFunction[V]], relative_basis: bool = False
+    functions: Sequence[InvertibleFunction[V]], relative_basis: bool = False,
 ) -> list[tuple[InvertibleFunction[V], InvertibleFunction[V]]]:
     """Like ``compose_intermediate_fns``, paired with the function applied at each step.
 
@@ -348,7 +348,7 @@ def require_on_line(
         ValueError: ... is not on the line of ...
     """
     if vector != type(vector).zero() and not vector.is_parallel_to(
-        along, float_close_to_zero
+        along, float_close_to_zero,
     ):
         raise ValueError(f"{describe_caller()}: {vector} is not on the line of {along}")
 
@@ -501,7 +501,7 @@ def line_to_line_projection(
 
     def backward(z: MultiVectorBase) -> MultiVectorBase:
         return from_vector * coordinate_along(
-            z, along=shadow_vector, float_close_to_zero=float_close_to_zero
+            z, along=shadow_vector, float_close_to_zero=float_close_to_zero,
         )
 
     constants: list[str] = [to_vector._repr_latex_().strip("$")]
@@ -583,7 +583,7 @@ def line_to_line_rejection(
 
     def backward(z: MultiVectorBase) -> MultiVectorBase:
         return from_vector * coordinate_along(
-            z, along=shadow_vector, float_close_to_zero=float_close_to_zero
+            z, along=shadow_vector, float_close_to_zero=float_close_to_zero,
         )
 
     constants: list[str] = [away_from._repr_latex_().strip("$")]
@@ -680,7 +680,7 @@ def line_to_plane_projection(
 
     def backward(z: MultiVectorBase) -> MultiVectorBase:
         return from_vector * coordinate_along(
-            z, along=shadow_vector, float_close_to_zero=float_close_to_zero
+            z, along=shadow_vector, float_close_to_zero=float_close_to_zero,
         )
 
     constants: list[str] = [to_plane._repr_latex_().strip("$")]
@@ -757,7 +757,7 @@ def line_from_plane_rejection(
 
     def backward(z: MultiVectorBase) -> MultiVectorBase:
         return from_vector * coordinate_along(
-            z, along=shadow_vector, float_close_to_zero=float_close_to_zero
+            z, along=shadow_vector, float_close_to_zero=float_close_to_zero,
         )
 
     constants: list[str] = [away_from_plane._repr_latex_().strip("$")]
@@ -818,7 +818,7 @@ def versor_rotation(
         True
     """
     versor: MultiVectorBase = type(from_vector).versor_from_vectors(
-        from_vector=from_vector, to_vector=to_vector
+        from_vector=from_vector, to_vector=to_vector,
     )
     versor_inv: MultiVectorBase = versor.inverse()
 
@@ -1246,7 +1246,7 @@ def scale_non_uniform(*factors: Real) -> InvertibleFunction[V]:
             latex_repr=function_label("s", [sympy.latex(m) for m in factors]),
             inverse=f_inv,
             latex_repr_inv=function_label(
-                "s", [rf"\frac{{1}}{{{sympy.latex(m)}}}" for m in factors]
+                "s", [rf"\frac{{1}}{{{sympy.latex(m)}}}" for m in factors],
             ),
             interpolate=lambda t: scale_non_uniform(
                 *[1.0 + (m - 1.0) * t for m in factors]
@@ -1359,7 +1359,7 @@ def require_distinct_params(params: typing.Sequence[sympy.Symbol]) -> None:
 
 @validation_guard
 def require_params_cover(
-    matrix: sympy.Matrix, params: typing.Sequence[sympy.Symbol]
+    matrix: sympy.Matrix, params: typing.Sequence[sympy.Symbol],
 ) -> None:
     """Raise ``ValueError`` unless every symbol in ``matrix`` is one of ``params``.
 
@@ -1577,7 +1577,7 @@ class MatrixTemplate:
         if self.evaluate_expressions is not None:
             x: float
             for (row, col), x in zip(
-                self.expression_cells, self.evaluate_expressions(*values)
+                self.expression_cells, self.evaluate_expressions(*values),
             ):
                 m[row, col] = x
         return m
@@ -1664,7 +1664,7 @@ def to_matrix_template(
     symbols: tuple[sympy.Symbol, ...] = tuple(params)
     require_distinct_params(symbols)
     matrix: sympy.Matrix | np.ndarray = to_matrix(
-        fn, cls, n, backend=MatrixBackend.SYMPY
+        fn, cls, n, backend=MatrixBackend.SYMPY,
     )
     assert isinstance(matrix, sympy.Matrix)  # the sympy backend's return
     require_params_cover(matrix, symbols)

@@ -51,7 +51,7 @@ def test_symbolic_coefficient_raises() -> None:
     # and via the Gn reference path too
     with pytest.raises(TypeError, match="floating-point only"):
         Gn.from_blade_dict({(1,): x}).isclose(
-            Gn.from_blade_dict({(1,): 1.0}), abs_tol=1e-5
+            Gn.from_blade_dict({(1,): 1.0}), abs_tol=1e-5,
         )
 
 

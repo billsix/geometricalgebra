@@ -81,11 +81,11 @@ def test_basis_vector_e2_is_unit(cls: type[MultiVectorBase]) -> None:
 
 @pytest.mark.parametrize("cls,coords", DIM_GENERAL)
 def test_dimension_general_transforms_preserve_type(
-    cls: type[MultiVectorBase], coords: tuple[int, ...]
+    cls: type[MultiVectorBase], coords: tuple[int, ...],
 ) -> None:
     v: MultiVectorBase = vec(cls, *coords)
     b: MultiVectorBase = vec(
-        cls, *coords
+        cls, *coords,
     )  # translate target must be the same representation
     # factors: (2,) / (2,3) / (2,3,4)
     factors: tuple[int, ...] = tuple(range(2, 2 + len(coords)))
@@ -106,7 +106,7 @@ def test_known_scale_values(cls: type[MultiVectorBase]) -> None:
     v: MultiVectorBase = vec(cls, 3, 4)
     # non-uniform scale: stretch e_1 by 2, e_2 by 3
     assert scale_non_uniform(2.0, 3.0)(vec(cls, 1, 1)).isclose(
-        vec(cls, 2, 3), rel_tol=1e-5, abs_tol=1e-5
+        vec(cls, 2, 3), rel_tol=1e-5, abs_tol=1e-5,
     )
     # uniform scale
     assert uniform_scale(2.0)(v).isclose(vec(cls, 6, 8), rel_tol=1e-5, abs_tol=1e-5)
@@ -161,7 +161,7 @@ def test_interpolate_translate_endpoints_and_midpoint() -> None:
     o: g3.G = g3.G.zero()
     assert t.at(0.0)(o).isclose(o, rel_tol=1e-5, abs_tol=1e-5)  # identity
     assert t.at(0.5)(o).isclose(
-        vec(g3.G, 5, -10, 2), rel_tol=1e-5, abs_tol=1e-5
+        vec(g3.G, 5, -10, 2), rel_tol=1e-5, abs_tol=1e-5,
     )  # halfway
     assert t.at(1.0)(o).isclose(b, rel_tol=1e-5, abs_tol=1e-5)  # full
 
@@ -179,10 +179,10 @@ def test_interpolate_scale_non_uniform_per_factor() -> None:
     f: InvertibleFunction[MultiVectorBase] = scale_non_uniform(3.0, 5.0, 7.0)
     v: MultiVectorBase = vec(g3.G, 1, 1, 1)
     assert f.at(0.0)(v).isclose(
-        vec(g3.G, 1, 1, 1), rel_tol=1e-5, abs_tol=1e-5
+        vec(g3.G, 1, 1, 1), rel_tol=1e-5, abs_tol=1e-5,
     )  # all *1
     assert f.at(0.5)(v).isclose(
-        vec(g3.G, 2, 3, 4), rel_tol=1e-5, abs_tol=1e-5
+        vec(g3.G, 2, 3, 4), rel_tol=1e-5, abs_tol=1e-5,
     )  # midpoints 2,3,4
     assert f.at(1.0)(v).isclose(vec(g3.G, 3, 5, 7), rel_tol=1e-5, abs_tol=1e-5)  # full
 
@@ -202,13 +202,13 @@ def test_interpolate_composite_recurses_into_components() -> None:
     p: MultiVectorBase = vec(g3.G, 1, 0, 0)
     assert c.at(0.0)(p).isclose(p, rel_tol=1e-5, abs_tol=1e-5)  # identity
     assert c.at(1.0)(p).isclose(
-        c(p), rel_tol=1e-5, abs_tol=1e-5
+        c(p), rel_tol=1e-5, abs_tol=1e-5,
     )  # full == the composite itself
 
 
 @pytest.mark.parametrize("cls,coords", DIM_GENERAL)
 def test_interpolate_preserves_representation_at_every_t(
-    cls: type[MultiVectorBase], coords: tuple[int, ...]
+    cls: type[MultiVectorBase], coords: tuple[int, ...],
 ) -> None:
     # the type round-trip must hold at every interpolation parameter, not just
     # the endpoints.
@@ -245,14 +245,14 @@ def test_against_arrow_inverse_matches_negated_param() -> None:
     t: float
     for t in (0.0, 0.3, 0.7, 1.0):
         assert inverse(translate_fn.at(t))(p).isclose(
-            translate(-b * t)(p), rel_tol=1e-5, abs_tol=1e-5
+            translate(-b * t)(p), rel_tol=1e-5, abs_tol=1e-5,
         )
 
 
 def test_at_default_is_step_for_handbuilt_function() -> None:
     # neither a law nor components -> identity until t>=1, then itself.
     f: InvertibleFunction[MultiVectorBase] = InvertibleFunction(
-        lambda v: v + g3.G.e_1, "", lambda v: v - g3.G.e_1, ""
+        lambda v: v + g3.G.e_1, "", lambda v: v - g3.G.e_1, "",
     )
     o: g3.G = g3.G.zero()
     assert f.at(0.5)(o).isclose(o, rel_tol=1e-5, abs_tol=1e-5)  # step: identity
@@ -326,7 +326,7 @@ def test_compose_linearity_is_the_join() -> None:
     assert compose([translate(b), translate(-b)]).linearity is Linearity.AFFINE
     # anything with a non-linear part -> non-linear
     raw: InvertibleFunction[MultiVectorBase] = InvertibleFunction(
-        lambda v: v, "", lambda v: v, ""
+        lambda v: v, "", lambda v: v, "",
     )  # defaults NONLINEAR
     assert compose([uniform_scale(2.0), raw]).linearity is Linearity.NONLINEAR
 
@@ -338,7 +338,7 @@ def test_inverse_copies_linearity() -> None:
 
 def test_handbuilt_defaults_to_nonlinear() -> None:
     raw: InvertibleFunction[MultiVectorBase] = InvertibleFunction(
-        lambda v: v, "", lambda v: v, ""
+        lambda v: v, "", lambda v: v, "",
     )
     assert raw.linearity is Linearity.NONLINEAR
 
@@ -359,7 +359,7 @@ def test_linearity_is_a_total_order() -> None:
 # n is None for g3.G (its DIMENSION fixes it) and explicit for Gn, which has none.
 @pytest.mark.parametrize(("cls", "n"), [(g3.G, None), (Gn, 3)], ids=["g3.G", "Gn"])
 def test_to_matrix_translate_puts_b_in_last_column(
-    cls: type[MultiVectorBase], n: int | None
+    cls: type[MultiVectorBase], n: int | None,
 ) -> None:
     m: np.ndarray | sympy.Matrix = to_matrix(translate(vec(cls, 2, 3, 4)), cls, n)
     assert m.shape == (4, 4)
@@ -403,7 +403,7 @@ def test_to_matrix_nonlinear_raises() -> None:
     # the guard is tag-driven: this hand-built fn is actually identity, but it
     # is tagged NONLINEAR (the conservative default), so to_matrix refuses.
     raw: InvertibleFunction[MultiVectorBase] = InvertibleFunction(
-        lambda v: v, "", lambda v: v, ""
+        lambda v: v, "", lambda v: v, "",
     )
     with pytest.raises(ValueError):
         to_matrix(raw, g3.G)
@@ -418,7 +418,7 @@ def test_to_matrix_gn_requires_explicit_n() -> None:
 
 def test_to_matrix_sympy_backend_is_exact() -> None:
     m: np.ndarray | sympy.Matrix = to_matrix(
-        translate(vec(g3.G, 2, 3, 4)), g3.G, backend=MatrixBackend.SYMPY
+        translate(vec(g3.G, 2, 3, 4)), g3.G, backend=MatrixBackend.SYMPY,
     )
     assert isinstance(m, sympy.Matrix)
     assert m.shape == (4, 4)
@@ -442,7 +442,7 @@ def test_sandwich_rotates_and_preserves_type_3d() -> None:
     # quarter turn in the e_2-e_3 plane: e_2 -> e_3 (use the graded g3.Vector so
     # the type round-trip can be checked)
     R: MultiVectorBase = g3.Vector.versor_from_vectors(
-        from_vector=g3.Vector.e_2, to_vector=g3.Vector.e_3
+        from_vector=g3.Vector.e_2, to_vector=g3.Vector.e_3,
     )
     out: g3.Vector = R.sandwich(g3.Vector.e_2)
     assert type(out) is g3.Vector
@@ -455,7 +455,7 @@ def test_sandwich_rotates_and_preserves_type_3d() -> None:
 
 def test_sandwich_2d_stays_vector2() -> None:
     R: MultiVectorBase = g2.Vector.versor_from_vectors(
-        from_vector=g2.Vector.e_1, to_vector=g2.Vector.e_2
+        from_vector=g2.Vector.e_1, to_vector=g2.Vector.e_2,
     )
     out: g2.Vector = R.sandwich(g2.Vector.e_1)
     assert type(out) is g2.Vector
@@ -464,7 +464,7 @@ def test_sandwich_2d_stays_vector2() -> None:
 
 def test_sandwich_of_zero_is_zero() -> None:
     R: MultiVectorBase = g3.Vector.versor_from_vectors(
-        from_vector=g3.Vector.e_2, to_vector=g3.Vector.e_3
+        from_vector=g3.Vector.e_2, to_vector=g3.Vector.e_3,
     )
     out: g3.Vector = R.sandwich(g3.Vector.zero())
     assert type(out) is g3.Vector
@@ -520,14 +520,14 @@ def _plane_e12() -> MultiVectorBase:
 
 def test_composable_function_carries_label_and_applies() -> None:
     p: ComposableFunction[MultiVectorBase] = ComposableFunction(
-        g3.Vector.project(_plane_e12()), "P_{B}", linearity=Linearity.LINEAR
+        g3.Vector.project(_plane_e12()), "P_{B}", linearity=Linearity.LINEAR,
     )
     assert p.latex_repr == "P_{B}"
     assert p._repr_latex_() == "$P_{B}$"
     assert p.linearity is Linearity.LINEAR
     # projects onto the e1-e2 plane: the e3 component is dropped
     assert p(1 * g3.Vector.e_1 + 1 * g3.Vector.e_3).isclose(
-        g3.Vector.e_1, rel_tol=1e-5, abs_tol=1e-5
+        g3.Vector.e_1, rel_tol=1e-5, abs_tol=1e-5,
     )
 
 
@@ -537,10 +537,10 @@ def test_composable_functions_compose_into_pipeline_latex() -> None:
     # (Mixing one with a concretely-typed factory like translate works at runtime
     # but not under the invariant generic -- see the composable-function task.)
     p: ComposableFunction[MultiVectorBase] = ComposableFunction(
-        g3.Vector.project(_plane_e12()), "P_{B}"
+        g3.Vector.project(_plane_e12()), "P_{B}",
     )
     m: ComposableFunction[MultiVectorBase] = ComposableFunction(
-        g3.Vector.reflect(_plane_e12()), "M_{B}"
+        g3.Vector.reflect(_plane_e12()), "M_{B}",
     )
     pipe: ComposableFunction[MultiVectorBase] = p @ m
     # the whole pipeline renders as one combined LaTeX expression
@@ -550,17 +550,17 @@ def test_composable_functions_compose_into_pipeline_latex() -> None:
     # the part the reflection flips, so P @ M equals P alone; check M's step too.
     x: MultiVectorBase = 1 * g3.Vector.e_1 + 1 * g3.Vector.e_3
     assert m(x).isclose(
-        1 * g3.Vector.e_1 + (-1) * g3.Vector.e_3, rel_tol=1e-5, abs_tol=1e-5
+        1 * g3.Vector.e_1 + (-1) * g3.Vector.e_3, rel_tol=1e-5, abs_tol=1e-5,
     )
     assert pipe(x).isclose(g3.Vector.e_1, rel_tol=1e-5, abs_tol=1e-5)
 
 
 def test_composable_function_is_not_invertible() -> None:
     p: ComposableFunction[MultiVectorBase] = ComposableFunction(
-        g3.Vector.project(_plane_e12()), "P_{B}"
+        g3.Vector.project(_plane_e12()), "P_{B}",
     )
     m: ComposableFunction[MultiVectorBase] = ComposableFunction(
-        g3.Vector.reflect(_plane_e12()), "M_{B}"
+        g3.Vector.reflect(_plane_e12()), "M_{B}",
     )
     # a ComposableFunction has no inverse capability
     assert isinstance(p, ComposableFunction) and not isinstance(p, InvertibleFunction)
@@ -610,7 +610,7 @@ def test_projection_rotation_from_a_vector_to_itself_is_the_identity() -> None:
     w: g3.Vector = 1 * g3.e_2 + 1 * g3.e_3
     assert projection_rotation(a, a)(w) == w
     assert projection_rotation(a, 3 * a)(w) == versor_rotation(
-        from_vector=a, to_vector=3 * a
+        from_vector=a, to_vector=3 * a,
     )(w)
 
 

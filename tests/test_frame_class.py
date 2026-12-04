@@ -127,10 +127,10 @@ def frame_3d_coefficients(frame_3d: Frame) -> tuple[tuple[Real, ...], ...]:
 
 
 @pytest.mark.parametrize(
-    "frame_name", ["frame_2d", pytest.param("frame_3d", marks=pytest.mark.slow)]
+    "frame_name", ["frame_2d", pytest.param("frame_3d", marks=pytest.mark.slow)],
 )
 def test_orthogonal_vectors_are_mutually_orthogonal(
-    frame_name: str, request: pytest.FixtureRequest
+    frame_name: str, request: pytest.FixtureRequest,
 ) -> None:
     frame: Frame = request.getfixturevalue(frame_name)
     w_list: tuple[MultiVectorBase, ...] = frame.orthogonal_vectors()
@@ -142,10 +142,10 @@ def test_orthogonal_vectors_are_mutually_orthogonal(
 
 
 @pytest.mark.parametrize(
-    "frame_name", ["frame_2d", pytest.param("frame_3d", marks=pytest.mark.slow)]
+    "frame_name", ["frame_2d", pytest.param("frame_3d", marks=pytest.mark.slow)],
 )
 def test_coefficients_are_triangular_with_unit_diagonal(
-    frame_name: str, request: pytest.FixtureRequest
+    frame_name: str, request: pytest.FixtureRequest,
 ) -> None:
     """``v_i`` uses only ``w_1 … w_i`` (zeros above), and exactly one ``w_i``."""
     frame: Frame = request.getfixturevalue(frame_name)
@@ -160,10 +160,10 @@ def test_coefficients_are_triangular_with_unit_diagonal(
 # frame_3d is slow alone (the 3D coefficients, about 220 s); it ran in 4 s only after
 # the triangular test above had warmed sympy's cache.
 @pytest.mark.parametrize(
-    "frame_name", ["frame_2d", pytest.param("frame_3d", marks=pytest.mark.slow)]
+    "frame_name", ["frame_2d", pytest.param("frame_3d", marks=pytest.mark.slow)],
 )
 def test_coefficients_rebuild_the_vectors(
-    frame_name: str, request: pytest.FixtureRequest
+    frame_name: str, request: pytest.FixtureRequest,
 ) -> None:
     """``v_i = Σ_j coefficients()[i][j] * w_j`` -- the coefficients are QR's ``R``."""
     frame: Frame = request.getfixturevalue(frame_name)
@@ -186,7 +186,7 @@ def test_coefficients_rebuild_the_vectors(
     [("frame_2d", [a_2d, b_2d]), ("frame_3d", [a_3d, b_3d, c_3d])],
 )
 def test_iter_yields_the_original_vectors(
-    frame_name: str, vectors: Sequence[Gn], request: pytest.FixtureRequest
+    frame_name: str, vectors: Sequence[Gn], request: pytest.FixtureRequest,
 ) -> None:
     frame: Frame = request.getfixturevalue(frame_name)
     assert list(frame) == vectors
@@ -201,7 +201,7 @@ def test_iter_yields_the_original_vectors(
     ],
 )
 def test_squared_lengths_are_ratios_of_span_volumes(
-    frame_name: str, vectors: Sequence[Gn], request: pytest.FixtureRequest
+    frame_name: str, vectors: Sequence[Gn], request: pytest.FixtureRequest,
 ) -> None:
     """``|w_i|² = |A_i|² / |A_{i-1}|²`` with ``A_i = v_1 ∧ … ∧ v_i`` (H&S eq 3.1),
     so the product of the ``|w_i|²`` is the squared volume ``|v_1 ∧ … ∧ v_k|²``."""
@@ -298,7 +298,7 @@ def test_forward_sends_basis_to_frame(
     ids=["2d-reciprocal", "2d-peel", "3d-reciprocal", "3d-peel"],
 )
 def test_composed_round_trip_is_identity_symbolic(
-    function_name: str, x: Gn, request: pytest.FixtureRequest
+    function_name: str, x: Gn, request: pytest.FixtureRequest,
 ) -> None:
     """``(f⁻¹ ∘ f)(x) == x`` and ``(f ∘ f⁻¹)(x) == x`` for a symbolic ``x`` and a
     general symbolic frame, composed with the library's ``@`` (the maintainer's
@@ -367,7 +367,7 @@ def test_round_trip_numeric_float(
 def test_matrix_columns_are_the_frame_vectors_2d(frame_2d: Frame) -> None:
     f: InvertibleFunction[MultiVectorBase] = frame_2d.to_invertible_function()
     matrix: sympy.Matrix | np.ndarray = to_matrix(
-        f, Gn, n=2, backend=MatrixBackend.SYMPY
+        f, Gn, n=2, backend=MatrixBackend.SYMPY,
     )
     assert all(
         is_zero(matrix[row, column] - v.coefficient(basis))
@@ -392,7 +392,7 @@ def is_zero_vector(value: MultiVectorBase) -> bool:
     ids=["2d", "3d"],
 )
 def test_inverse_methods_are_equivalent_symbolic(
-    reciprocal_name: str, peel_name: str, y: Gn, request: pytest.FixtureRequest
+    reciprocal_name: str, peel_name: str, y: Gn, request: pytest.FixtureRequest,
 ) -> None:
     """The reciprocal and the peel inverse give the same coordinates for a general
     symbolic frame and a general symbolic vector ``y`` (not only for images ``f(x)``):

@@ -176,7 +176,7 @@ def setup_orbit_view(camera: _p.Camera, w: int, h: int) -> None:
 
 
 def setup_ortho_2d_view(
-    w: int, h: int, half_extent: float, depth: float = 100.0
+    w: int, h: int, half_extent: float, depth: float = 100.0,
 ) -> None:
     """Flat 2D ORTHOGRAPHIC view, square-letterboxed -- NO orbit/rotation (the
     scene is 2D, viewed head-on down -z; modelview2d).  ``half_extent`` is the
@@ -342,7 +342,7 @@ class StandardObjects:
         GL.glDrawArrays(GL.GL_TRIANGLES, 0, n)
 
     def _draw_volume(
-        self, p: _p.Pipeline, time: float, thickness: float, w: int, h: int
+        self, p: _p.Pipeline, time: float, thickness: float, w: int, h: int,
     ) -> None:
         assert self.volume_geo is not None
         vao: GLHandle
@@ -535,7 +535,7 @@ def build_standard(
 
 
 def render_tree(
-    group: cayleyscene.GuiGroup, on_jump: typing.Callable[[float], None]
+    group: cayleyscene.GuiGroup, on_jump: typing.Callable[[float], None],
 ) -> None:
     """Render a :class:`cayleyscene.GuiGroup` as a nested tree of jump-buttons,
     with `` o `` (the compose operator) between successive buttons so the row
@@ -544,7 +544,7 @@ def render_tree(
     is called when a button is clicked."""
 
     def gui_button(
-        button: cayleyscene.GuiButton, on_jump: typing.Callable[[float], None]
+        button: cayleyscene.GuiButton, on_jump: typing.Callable[[float], None],
     ) -> None:
         """A highlighted (when active) jump-button for a timeline substep."""
         if button.active:
@@ -668,7 +668,7 @@ def common_key(window: "GLFWWindow", state: WindowState, key: int, action: int) 
 
 
 def begin_frame(
-    impl: "GlfwRenderer", t_prev: float, target_framerate: int = 60
+    impl: "GlfwRenderer", t_prev: float, target_framerate: int = 60,
 ) -> float:
     """Wait until ``1 / target_framerate`` seconds have passed since
     ``t_prev``, poll events, and start an ImGui frame.  Returns this frame's

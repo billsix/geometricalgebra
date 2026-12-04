@@ -144,7 +144,7 @@ def setup_window(
     imgui.create_context()
 
     window: "GLFWWindow | None" = glfw.create_window(
-        int(width), int(height), title, None, None
+        int(width), int(height), title, None, None,
     )
     if not window:
         glfw.terminate()
@@ -310,13 +310,13 @@ def build_pipeline(
             vsrc = vsrc + "\n" + _read_shader(project, shader_dir)
         vs: int = shaders.compileShader(vsrc, GL.GL_VERTEX_SHADER)
         fs: int = shaders.compileShader(
-            _read_shader(frag, shader_dir), GL.GL_FRAGMENT_SHADER
+            _read_shader(frag, shader_dir), GL.GL_FRAGMENT_SHADER,
         )
         if geom is None:
             prog: int = shaders.compileProgram(vs, fs)
         else:
             gs: int = shaders.compileShader(
-                _read_shader(geom, shader_dir), GL.GL_GEOMETRY_SHADER
+                _read_shader(geom, shader_dir), GL.GL_GEOMETRY_SHADER,
             )
             prog = shaders.compileProgram(vs, gs, fs)
         all_programs.append(prog)
@@ -326,7 +326,7 @@ def build_pipeline(
         return GL.glGetUniformLocation(prog, name) if enabled else -1
 
     prog: int = compile_program(
-        vert, frag, geom=geom, project=project, shader_dir=shader_dir
+        vert, frag, geom=geom, project=project, shader_dir=shader_dir,
     )
     return Pipeline(
         program=prog,
@@ -862,7 +862,7 @@ def set_uniforms(u_m: int, u_v: int, u_p: int) -> None:
         1,
         GL.GL_TRUE,
         np.ascontiguousarray(
-            ms.get_current_matrix(ms.MatrixStack.model), dtype=np.float32
+            ms.get_current_matrix(ms.MatrixStack.model), dtype=np.float32,
         ),
     )
     GL.glUniformMatrix4fv(
@@ -870,7 +870,7 @@ def set_uniforms(u_m: int, u_v: int, u_p: int) -> None:
         1,
         GL.GL_TRUE,
         np.ascontiguousarray(
-            ms.get_current_matrix(ms.MatrixStack.view), dtype=np.float32
+            ms.get_current_matrix(ms.MatrixStack.view), dtype=np.float32,
         ),
     )
     GL.glUniformMatrix4fv(

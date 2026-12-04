@@ -77,7 +77,7 @@ from gacalc.gn import (
 
 # %%
 rotate: typing.Callable[[Real], InvertibleFunction[MultiVector]] = plane_rotation(
-    e_1, e_2
+    e_1, e_2,
 )
 T: typing.Callable[[MultiVector], InvertibleFunction[MultiVector]] = translate
 S: typing.Callable[..., InvertibleFunction[typing.Any]] = scale_non_uniform
@@ -264,7 +264,7 @@ for f in compose_intermediate_fns([R(math.pi / 4), T(2 * e_1)]):
         caption=f._repr_latex_(),
     ) as fig_step:
         carried_paper(
-            mapped=mapping_of(function=f, first=e_1, second=e_2), shape=ISOSCELES
+            mapped=mapping_of(function=f, first=e_1, second=e_2), shape=ISOSCELES,
         )
         carried_circle(mapped=mapping_of(function=f, first=e_1, second=e_2))
         carried_circle(
@@ -297,7 +297,7 @@ for f in compose_intermediate_fns(
         caption=f._repr_latex_(),
     ) as fig_step:
         carried_paper(
-            mapped=mapping_of(function=f, first=e_1, second=e_2), shape=ISOSCELES
+            mapped=mapping_of(function=f, first=e_1, second=e_2), shape=ISOSCELES,
         )
         carried_circle(mapped=mapping_of(function=f, first=e_1, second=e_2))
     display(fig_step)

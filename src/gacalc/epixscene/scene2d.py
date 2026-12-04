@@ -102,10 +102,10 @@ def basis_vectors() -> None:
     # the right-angle square between them
     epix.pen(color=BASIS, width=0.8)
     epix.line(
-        tail=Point(x=_BASIS_SQUARE, y=0), head=Point(x=_BASIS_SQUARE, y=_BASIS_SQUARE)
+        tail=Point(x=_BASIS_SQUARE, y=0), head=Point(x=_BASIS_SQUARE, y=_BASIS_SQUARE),
     )
     epix.line(
-        tail=Point(x=_BASIS_SQUARE, y=_BASIS_SQUARE), head=Point(x=0, y=_BASIS_SQUARE)
+        tail=Point(x=_BASIS_SQUARE, y=_BASIS_SQUARE), head=Point(x=0, y=_BASIS_SQUARE),
     )
     epix.label_color(color=BASIS)
     epix.label(
@@ -215,7 +215,7 @@ def dashed_vector(
 
 
 def parallelogram(
-    corner_a: Point, corner_b: Point, color: epix.Color = PURPLE_FILL
+    corner_a: Point, corner_b: Point, color: epix.Color = PURPLE_FILL,
 ) -> None:
     """A light-filled parallelogram with corners O, ``corner_a``, ``corner_a+corner_b``,
     ``corner_b`` -- the span of two vectors from the origin."""
@@ -290,7 +290,7 @@ def right_angle_marker(angle: float, size: float = 0.12) -> None:
     corner_a: Point = polar(radius=size, angle=angle)
     corner_b: Point = polar(radius=size, angle=angle + math.pi / 2)
     corner_ab: Point = Point(
-        x=corner_a.x1() + corner_b.x1(), y=corner_a.x2() + corner_b.x2()
+        x=corner_a.x1() + corner_b.x1(), y=corner_a.x2() + corner_b.x2(),
     )
     epix.line(tail=corner_a, head=corner_ab)
     epix.line(tail=corner_ab, head=corner_b)
@@ -313,7 +313,7 @@ def right_angle_at(corner: Point, angle: float, size: float = 0.1) -> None:
 
 
 def leg(
-    tail: Point, head: Point, color: epix.Color, text: str, angle: float, offset: Point
+    tail: Point, head: Point, color: epix.Color, text: str, angle: float, offset: Point,
 ) -> None:
     """A coloured triangle leg ``tail``→``head``; label rotated by ``angle`` radians."""
     epix.pen(color=color, width=1.6)

@@ -130,7 +130,7 @@ P_AFTER_2: Point = point(coordinates=list(at_values(x.rotate(theta_2), values_v)
 P_BOTH: Point = point(coordinates=list(at_values(first_then_second, values_v)))
 fig_commute: PendingFigure
 with scene_around(
-    points=[P_X, P_AFTER_1, P_AFTER_2, P_BOTH], unit_circle=True
+    points=[P_X, P_AFTER_1, P_AFTER_2, P_BOTH], unit_circle=True,
 ) as fig_commute:
     arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
     arrow(
@@ -298,13 +298,13 @@ P_A_ON_AXIS: Point = point(coordinates=list(at_values(a_on_axis, values)))
 P_B_PRIME: Point = point(coordinates=list(at_values(b_prime, values)))
 fig_turn_1: PendingFigure
 with scene_around(
-    points=[P_A, P_B, P_A_ON_AXIS, P_B_PRIME], unit_circle=True
+    points=[P_A, P_B, P_A_ON_AXIS, P_B_PRIME], unit_circle=True,
 ) as fig_turn_1:
     dashed_arrow(
-        tail=Point(x=0, y=0), head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$"
+        tail=Point(x=0, y=0), head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$",
     )
     dashed_arrow(
-        tail=Point(x=0, y=0), head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$"
+        tail=Point(x=0, y=0), head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$",
     )
     arrow(
         head=P_A_ON_AXIS,
@@ -355,7 +355,7 @@ at_values(a_turned, values)
 P_A_TURNED: Point = point(coordinates=list(at_values(a_turned, values)))
 fig_turn_2: PendingFigure
 with scene_around(
-    points=[P_A_ON_AXIS, P_B_PRIME, P_A_TURNED], unit_circle=True
+    points=[P_A_ON_AXIS, P_B_PRIME, P_A_TURNED], unit_circle=True,
 ) as fig_turn_2:
     arrow(
         head=P_A_ON_AXIS,
@@ -388,7 +388,7 @@ fig_turn_2
 
 # %%
 three_turns: Vector = rotate_cs(
-    rotate_cs(rotate_cs(x, cos_1, sin_1), cos_2, sin_2), cos_1, -sin_1
+    rotate_cs(rotate_cs(x, cos_1, sin_1), cos_2, sin_2), cos_1, -sin_1,
 ).simplified()
 three_turns
 

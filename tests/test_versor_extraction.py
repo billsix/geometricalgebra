@@ -39,7 +39,7 @@ def test_product_of_two_vectors_yields_their_angle_scale_and_plane(
     assert math.isclose(R.angle(), θ, rel_tol=1e-12)
     assert math.isclose(R.magnitude(), 6.0, rel_tol=1e-12)
     assert R.plane_of_rotation().isclose(
-        1.0 * g2.Bivector.e_12, rel_tol=1e-12, abs_tol=1e-12
+        1.0 * g2.Bivector.e_12, rel_tol=1e-12, abs_tol=1e-12,
     )
 
 
@@ -102,7 +102,7 @@ def test_works_on_gn() -> None:
     R: Gn = u * v
     assert math.isclose(R.angle(), θ, rel_tol=1e-12)
     assert R.plane_of_rotation().isclose(
-        1.0 * (gn.e_1 ^ gn.e_2), rel_tol=1e-12, abs_tol=1e-12
+        1.0 * (gn.e_1 ^ gn.e_2), rel_tol=1e-12, abs_tol=1e-12,
     )
     assert R.conjugate() == R.r_vector_part(0) - R.r_vector_part(2)
 

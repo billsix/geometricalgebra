@@ -24,7 +24,7 @@ def main() -> int:
     ap.add_argument("--changelog", default="CHANGELOG.md")
     args: argparse.Namespace = ap.parse_args()
     m: re.Match[str] | None = re.search(
-        r'^version\s*=\s*"([^"]+)"', Path(args.pyproject).read_text(), re.M
+        r'^version\s*=\s*"([^"]+)"', Path(args.pyproject).read_text(), re.M,
     )
     if not m:
         print(f'{args.pyproject}: no `version = "..."` line found', file=sys.stderr)  # noqa: T201

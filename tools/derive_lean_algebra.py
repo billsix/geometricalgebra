@@ -53,7 +53,7 @@ def main() -> None:
         return prefix + suffix
 
     def dump(
-        title: str, value: Gn, prefix: str, all_blades: Sequence[tuple[int, ...]]
+        title: str, value: Gn, prefix: str, all_blades: Sequence[tuple[int, ...]],
     ) -> None:
         """Print each coefficient of `value` as `<prefix><blade> = <formula>`."""
         coefs: Mapping[Blade, Real] = value.to_blade_dict()
