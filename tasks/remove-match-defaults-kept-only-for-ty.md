@@ -1,6 +1,6 @@
 # Remove the `case _:` defaults that exist only because ty could not prove a match exhaustive
 
-**Status:** proposed — needs go-ahead (open questions; read question 1 first)
+**Status:** ready
 
 **Priority:** 6
 
@@ -41,11 +41,12 @@ stay with their reason.
 - Related, blocked: runClaudeInContainer
   `tasks/evaluate-ty-1-as-python-language-server.md`.
 
-## Open questions
+## Decisions
 
-1. The type gate is ty, not basedpyright. Should this task (a) wait until the gate moves
-   to basedpyright (a separate decision), (b) move the gate to basedpyright as its first
-   step, or (c) remove only the defaults both checkers accept? Recommendation: (c) now,
-   with the ty-only ones listed for when the gate changes.
-2. Where a default stays, keep the comment saying which checker needs it?
-   Recommendation: yes.
+1. The first part of this task switches the type gate entirely from ty to basedpyright
+   (`make format`'s `ty check`, `make test-all-dims`, CI); the defaults come out after
+   that, wherever basedpyright proves the match exhaustive. Moving back to ty later is
+   runClaudeInContainer `tasks/evaluate-ty-1-as-python-language-server.md` (William
+   Emerison Six <billsix@gmail.com>, 2026-12-04).
+2. A default that stays keeps a comment naming the checker that needs it (William
+   Emerison Six <billsix@gmail.com>, 2026-12-04).

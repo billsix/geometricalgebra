@@ -33,15 +33,25 @@ library, tests, notebooks and book, with a CHANGELOG entry flagged breaking.
   `scalar-product-typing-overloads.md`, `graded-scalar-constructors-silent-drop.md`, and
   `tasks/reference/scalar-vs-real-naming.md`.
 
+## Decisions
+
+1. Scope (b): the grade-0 type stays; only the way code builds a value changes (William
+   Emerison Six <billsix@gmail.com>, 2026-12-04).
+2. The general classes keep their name `G`; code writes `g2.G.from_real(x)`, not a
+   renamed `G2` (William Emerison Six <billsix@gmail.com>, 2026-12-04).
+3. A requirement: `Scalar(s_1) * e_1` is typed `Vector` today, and the new spelling must
+   keep that type. If it cannot, this task stops (William Emerison Six
+   <billsix@gmail.com>, 2026-12-04).
+
 ## Open questions
 
-1. Scope: (a) remove the grade-0 type itself, so grade-0 results become the general `G`
-   and lose their precise type, or (b) keep the type and replace only the construction
-   spelling, so code writes `G2.from_real(s_1)` where it now writes `Scalar(s_1)`?
-   Recommendation: (b), unless the type itself is what you want gone. Under (a) every
-   `-> Scalar` overload needs a new return type.
-2. The coefficient convention: `G2.from_real(s_1) * e_1` gives a general `G`, while
-   `Scalar(s_1) * e_1` gives a `Vector` under the overloads. Accept the general type
-   there, or keep `Scalar` for that one use?
-3. `G1`, `G2` in your message: the general class is named `G` in each module
-   (`g2.G.from_real`). Mean `g2.G.from_real`, or rename the classes `G1`, `G2`, …?
+1. How to keep `Vector`: `from_real` is a classmethod on `MultiVectorBase` returning
+   `Self`, so `G.from_real(s_1)` is typed `G`, and `G` has no `__mul__` overloads of its
+   own (it inherits `MultiVectorBase.__mul__ -> Self`), so `G * Vector` is `G`. The
+   graded `Scalar` class carries the overload `__mul__(Vector) -> Vector`. Options under
+   discussion with the maintainer: (a) `Scalar.from_real(s_1) * e_1`: already typed
+   `Vector`, no generator change; the spelling changes, the class name stays. (b) the
+   generator gives `G` a `from_real` override returning `Scalar` (the generator already
+   overrides `from_real` per type: graded types without a scalar part return
+   `NoReturn`); `g2.G.from_real(3)` would then be a `Scalar` at run time as well, a
+   breaking change.
