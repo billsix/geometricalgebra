@@ -1,6 +1,6 @@
 # Python formatting: arguments stacked under the open bracket, as in the C++ projects
 
-**Status:** proposed — one open question
+**Status:** ready (decided 2026-12-04)
 
 **Priority:** 5
 
@@ -137,18 +137,19 @@ gate passes.
 2. **If the ruff option is good enough: geometricalgebra first, then the other Python
    projects** (William Emerison Six <billsix@gmail.com>, 2026-12-04).
 
-## Open questions
-
-1. Which ruff option: (a) `COM812` on, so every wrapped call stacks one argument per
-   line (891 commas, 91 files, one tree-wide commit); (b) no rule, trailing commas
-   written by hand where stacking reads better; or (c) skip it, alignment under the
-   bracket being the part that mattered? The agent recommends (a).
+3. **Option (b): no rule; trailing commas by hand**, then format, commit, and archive,
+   as part of the overnight batch (William Emerison Six <billsix@gmail.com>,
+   2026-12-04). The agent's reading of where: every call, signature or literal that is
+   already wrapped and packs two or more items on one hanging line gets a trailing
+   comma, so `ruff format` stacks it one item per line; calls that fit on one line are
+   left alone. New code follows the same habit by hand; nothing enforces it.
 
 ## Plan
 
-1. On (a): add `COM812` to `[tool.ruff.lint] select`, make `format.sh` run check and
-   format until stable, reformat the tree in one commit, add it to
-   `.git-blame-ignore-revs`, and run every gate (`make format`, `make test-full`,
-   `make check-generated`, `make check-notebooks`). The generator's emitted code
-   (`tools/gen_specialized.py`) is formatted by the same step.
-2. Then a task per other Python project.
+1. Find the packed hanging lines (a scan over `ruff format` output: a line inside a
+   wrapped bracket holding two or more top-level items), add a trailing comma to each,
+   commit.
+2. `make format`, commit the reformat, list it in `.git-blame-ignore-revs`; run the
+   gates (`make format`, `make test`, `make check-generated`, `make check-notebooks`).
+3. Record the habit in `tasks/reference/python-coding-standard-gacalc.md`; archive.
+4. Then a task per other Python project (decision 2).
