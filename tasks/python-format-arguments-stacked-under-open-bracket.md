@@ -1,6 +1,6 @@
 # Python formatting: arguments stacked under the open bracket, as in the C++ projects
 
-**Status:** proposed — needs go-ahead (open questions below)
+**Status:** proposed — one open question
 
 **Priority:** 5
 
@@ -62,26 +62,60 @@ gate passes.
   under the bracket. (The agent's reading of ruff's documented settings; confirm against
   the pinned ruff before deciding.)
 
-- **yapf can align under the bracket.** A first try (yapf 0.43.0, `pep8` base,
-  `column_limit = 88`, `split_all_comma_separated_values = true`) on the example gave:
+- **yapf is out** (William Emerison Six <billsix@gmail.com>, 2026-12-04: "I'm not
+  interested in yapf"). The formatter stays ruff; the question is how close ruff gets.
 
-  ```python
-  return sum(
-      (
-          cls.basis_vector(i) * coordinate(y, v=v, m=v_upper)
-          for i, (v, v_upper) in enumerate(
-              zip(self.vectors, reciprocal_vectors, strict=True), start=1
-          )
-      ),
-      start=cls.zero(),
-  )
-  ```
+## What ruff can do (measured 2026-12-04, ruff 0.17.4, the repo's pin)
 
-  That is close but not the wanted shape. The `for` clause is broken mid-line, and the
-  `zip` call stays packed because it fits. yapf has more knobs (for example
-  `split_before_first_argument`, `split_complex_comprehension`,
-  `split_all_top_level_comma_separated_values`, `coalesce_brackets`,
-  `dedent_closing_brackets`) that the investigation should try.
+- **It cannot align under the open bracket.** Its formatter settings are line length,
+  indent width and style, quote style, line endings, the magic trailing comma, and
+  formatting code in docstrings; none moves the first argument onto the bracket's line
+  or aligns the rest under it. A wrapped call always takes the hanging indent.
+- **It can stack the arguments one per line** (clang-format's `BinPackArguments: false`
+  and `BinPackParameters: false`), by the **magic trailing comma**: a call, signature
+  or literal that ends in a trailing comma is always split one item per line, even when
+  it fits. That works two ways:
+  - **By hand, per call:** write the trailing comma where stacking reads better. The
+    example with commas added to `coordinate(...)`, `zip(...)` and `enumerate(...)`
+    formats as:
+
+    ```python
+    return sum(
+        (
+            cls.basis_vector(i)
+            * coordinate(
+                y,
+                v=v,
+                m=v_upper,
+            )
+            for i, (v, v_upper) in enumerate(
+                zip(
+                    self.vectors,
+                    reciprocal_vectors,
+                    strict=True,
+                ),
+                start=1,
+            )
+        ),
+        start=cls.zero(),
+    )
+    ```
+
+  - **Everywhere, automatically:** the lint rule `COM812` (missing trailing comma) adds
+    the comma to every call or signature that is already split across lines, so every
+    wrapped call becomes one argument per line, and one that fits stays on one line. On
+    this repo (`src`, `tests`, `tools`, `notebooks`): 891 commas added, 91 of 159 files
+    reformatted. Most of the diff is a comma after the last argument of an
+    already-stacked call; the visible change is calls like
+    `functools.reduce(operator.xor, vectors, type(vectors[0]).one())` that were packed
+    on their own indented line and now stack. ruff warns that `COM812` "may cause
+    conflicts" with its formatter; in practice it needed `check --fix` and `format` run
+    twice to settle (2 more commas on the second pass), then it was stable. `format.sh`
+    would run the pair until stable, or run format, check, format.
+- **Comprehensions:** ruff already breaks a comprehension that does not fit into the
+  element, the `for` clause and the `if` clause, each on its own line, and has no
+  setting for it. Commas do not apply there, so neither choice above changes how a
+  comprehension breaks.
 
 - **What a switch touches:** `format.sh` runs `ruff check --fix`, then `ruff format`,
   then `ty`. The linter stays ruff; only the `ruff format` step would change. Rules the
@@ -96,22 +130,25 @@ gate passes.
 - The generated `g1.py`–`g3.py` are written by `tools/gen_specialized.py` through
   `ast.unparse` and then formatted. Whatever formatter wins formats them too.
 
+## Decisions
+
+1. **ruff stays the formatter; yapf is not wanted** (William Emerison Six
+   <billsix@gmail.com>, 2026-12-04).
+2. **If the ruff option is good enough: geometricalgebra first, then the other Python
+   projects** (William Emerison Six <billsix@gmail.com>, 2026-12-04).
+
 ## Open questions
 
-1. Is yapf acceptable as the formatter if it gets close to the wanted shape, or does it
-   have to be exact? The wanted example's closing `)` alone under `start=1` is the
-   detail least likely to be matched by any tool.
-2. Scope: this repo only first (and then the rest of your Python projects if you like
-   it), or all of them in one go?
-3. Comprehensions and generator expressions, like the `for` clause in the example: is it
-   enough that call arguments stack, with the formatter choosing how a comprehension
-   breaks?
+1. Which ruff option: (a) `COM812` on, so every wrapped call stacks one argument per
+   line (891 commas, 91 files, one tree-wide commit); (b) no rule, trailing commas
+   written by hand where stacking reads better; or (c) skip it, alignment under the
+   bracket being the part that mattered? The agent recommends (a).
 
 ## Plan
 
-1. Pin yapf in a scratch venv; run candidate configurations over `src/gacalc/frame.py`,
-   `transforms.py` and one test file; show the maintainer the diffs.
-2. On his pick: replace the `ruff format` step in `format.sh`, pin yapf, check the ruff
-   rules that fight it, reformat the tree in one commit, add it to
+1. On (a): add `COM812` to `[tool.ruff.lint] select`, make `format.sh` run check and
+   format until stable, reformat the tree in one commit, add it to
    `.git-blame-ignore-revs`, and run every gate (`make format`, `make test-full`,
-   `make check-generated`, `make check-notebooks`).
+   `make check-generated`, `make check-notebooks`). The generator's emitted code
+   (`tools/gen_specialized.py`) is formatted by the same step.
+2. Then a task per other Python project.
