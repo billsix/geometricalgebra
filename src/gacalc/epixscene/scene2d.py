@@ -13,18 +13,6 @@ fresh process. CC0, like the hand-drawn SVGs these replace.
 
 from __future__ import annotations
 
-import math
-from collections.abc import Generator
-from contextlib import contextmanager
-
-import epix
-from epix import Point
-
-# What `epix.figure(...)` yields: a proxy that becomes the rendered `Figure` after the
-# `with` block (its `.eepic`/`.png`/`.save` forward to it). epix keeps the class
-# private, so the figure files type their `fig` through this alias.
-from epix.figure import _Pending as PendingFigure
-
 __all__: list[str] = [
     "ORIGIN",
     "DEFAULT_LOWER_LEFT",
@@ -55,6 +43,19 @@ __all__: list[str] = [
     "right_angle_at",
     "leg",
 ]
+
+
+import math
+from collections.abc import Generator
+from contextlib import contextmanager
+
+import epix
+from epix import Point
+
+# What `epix.figure(...)` yields: a proxy that becomes the rendered `Figure` after the
+# `with` block (its `.eepic`/`.png`/`.save` forward to it). epix keeps the class
+# private, so the figure files type their `fig` through this alias.
+from epix.figure import _Pending as PendingFigure
 
 ORIGIN: Point = Point(x=0, y=0)
 DEFAULT_LOWER_LEFT: Point = Point(x=-1.6, y=-1.3)

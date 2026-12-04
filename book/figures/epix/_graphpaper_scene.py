@@ -12,21 +12,6 @@ Every call passes its arguments by keyword (the ``check_epix_keywords`` gate).
 
 from __future__ import annotations
 
-import math
-
-from gacalc.epixscene.scene2d import (
-    BACKGROUND,
-    BLUE,
-    GREEN,
-    ORIGIN,
-    PendingFigure,
-    Point,
-    epix,
-    polar,
-    unit_circle_scene,
-    vector,
-)
-
 __all__: list[str] = [
     "ANGLE",
     "COORDS",
@@ -46,6 +31,22 @@ __all__: list[str] = [
     "draw_grid",
     "parabola_points",
 ]
+
+
+import math
+
+from gacalc.epixscene.scene2d import (
+    BACKGROUND,
+    BLUE,
+    GREEN,
+    ORIGIN,
+    PendingFigure,
+    Point,
+    epix,
+    polar,
+    unit_circle_scene,
+    vector,
+)
 
 ANGLE: float = math.radians(30)  # the demo rotation angle
 COORDS: list[int] = [0, 1, 2, 3]  # the 4x4 grid {0,1,2,3}^2

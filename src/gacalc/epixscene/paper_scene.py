@@ -20,6 +20,19 @@ gate). CC0, like the other figure helpers.
 
 from __future__ import annotations
 
+__all__: list[str] = [
+    "ISOSCELES",
+    "Mapping",
+    "PendingFigure",
+    "Point",
+    "carried_circle",
+    "carried_paper",
+    "labelled_triangle",
+    "mapping_of",
+    "paper_scene",
+]
+
+
 import math
 from collections.abc import Generator, Sequence
 from contextlib import contextmanager
@@ -37,18 +50,6 @@ from gacalc.epixscene.scene2d import (
     epix,
 )
 from gacalc.functions import ComposableFunction
-
-__all__: list[str] = [
-    "ISOSCELES",
-    "Mapping",
-    "PendingFigure",
-    "Point",
-    "carried_circle",
-    "carried_paper",
-    "labelled_triangle",
-    "mapping_of",
-    "paper_scene",
-]
 
 
 class Mapping(Protocol):

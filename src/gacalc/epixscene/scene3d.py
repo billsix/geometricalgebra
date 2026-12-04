@@ -10,16 +10,6 @@ these replace.
 
 from __future__ import annotations
 
-import math
-from collections.abc import Generator
-from contextlib import contextmanager
-
-import epix
-from epix import Point
-from epix.figure import _Pending as PendingFigure
-
-from gacalc.epixscene.scene2d import AXIS_LINE, BASIS, BLUE, GREEN
-
 __all__: list[str] = [
     "CAMERA",
     "FRAME_LOWER_LEFT",
@@ -42,6 +32,17 @@ __all__: list[str] = [
     "project_onto",
     "right_angle_3d",
 ]
+
+
+import math
+from collections.abc import Generator
+from contextlib import contextmanager
+
+import epix
+from epix import Point
+from epix.figure import _Pending as PendingFigure
+
+from gacalc.epixscene.scene2d import AXIS_LINE, BASIS, BLUE, GREEN
 
 CAMERA: Point = Point(x=9.0, y=-6.0, z=5.0)  # a +x, -y, +z view: x forward-right, z up
 FRAME_LOWER_LEFT: Point = Point(x=-1.3, y=-1.1)

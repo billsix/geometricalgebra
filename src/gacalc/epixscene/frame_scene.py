@@ -19,6 +19,41 @@ CC0, like the other figure helpers.
 
 from __future__ import annotations
 
+__all__ = [
+    "BLUE",
+    "CAMERA",
+    "GRAY_FILL",
+    "GRAY_EDGE",
+    "GREEN",
+    "LabelPos",
+    "ORIGIN2",
+    "ORIGIN3",
+    "PLANE_FILL",
+    "PLANE_GRID",
+    "PURPLE",
+    "PURPLE_FILL",
+    "RED",
+    "PendingFigure",
+    "Point",
+    "angle_mark",
+    "arrow",
+    "box_edges",
+    "coordinate_grid",
+    "dashed_arrow",
+    "hidden_axes",
+    "line",
+    "note",
+    "patch",
+    "plane_grid",
+    "point",
+    "product_triangle",
+    "product_triangle_corners",
+    "right_angle",
+    "scene_2d",
+    "scene_3d",
+]
+
+
 import math
 from collections.abc import Generator, Sequence
 from contextlib import contextmanager
@@ -68,40 +103,6 @@ _AXIS_HEADS_3D: tuple[Point, Point, Point] = (
     Point(x=0, y=3.8, z=0),
     Point(x=0, y=0, z=3.0),
 )
-
-__all__ = [
-    "BLUE",
-    "CAMERA",
-    "GRAY_FILL",
-    "GRAY_EDGE",
-    "GREEN",
-    "LabelPos",
-    "ORIGIN2",
-    "ORIGIN3",
-    "PLANE_FILL",
-    "PLANE_GRID",
-    "PURPLE",
-    "PURPLE_FILL",
-    "RED",
-    "PendingFigure",
-    "Point",
-    "angle_mark",
-    "arrow",
-    "box_edges",
-    "coordinate_grid",
-    "dashed_arrow",
-    "hidden_axes",
-    "line",
-    "note",
-    "patch",
-    "plane_grid",
-    "point",
-    "product_triangle",
-    "product_triangle_corners",
-    "right_angle",
-    "scene_2d",
-    "scene_3d",
-]
 
 
 def point(coordinates: Sequence[Real]) -> Point:

@@ -14,6 +14,25 @@ label in the colour of what it labels. CC0, like the other figure helpers.
 
 from __future__ import annotations
 
+__all__: list[str] = [
+    "BLACK",
+    "BLUE",
+    "GREEN",
+    "ORIGIN2",
+    "PURPLE",
+    "LabelPos",
+    "PendingFigure",
+    "Point",
+    "angle_mark",
+    "arrow",
+    "dashed_arrow",
+    "note",
+    "point",
+    "right_angle",
+    "scene_around",
+]
+
+
 from collections.abc import Generator, Sequence
 from contextlib import contextmanager
 
@@ -36,24 +55,6 @@ from gacalc.epixscene.frame_scene import (
 )
 from gacalc.epixscene.scene2d import BACKGROUND, COORDINATE_GRID, basis_vectors, grid
 from gacalc.epixscene.scene2d import unit_circle as draw_unit_circle
-
-__all__: list[str] = [
-    "BLACK",
-    "BLUE",
-    "GREEN",
-    "ORIGIN2",
-    "PURPLE",
-    "LabelPos",
-    "PendingFigure",
-    "Point",
-    "angle_mark",
-    "arrow",
-    "dashed_arrow",
-    "note",
-    "point",
-    "right_angle",
-    "scene_around",
-]
 
 BLACK: epix.Color = epix.black()
 _MARGIN: float = 0.18  # fraction of the larger extent left around the points

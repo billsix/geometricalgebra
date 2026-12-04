@@ -16,6 +16,9 @@ Every call passes its arguments by keyword (the
 
 from __future__ import annotations
 
+__all__: list[str] = ["BACKGROUND", "PendingFigure", "g2_subsets_scene"]
+
+
 from collections.abc import Generator
 from contextlib import contextmanager
 
@@ -28,8 +31,6 @@ from gacalc.epixscene.scene2d import (
     Point,
     epix,
 )
-
-__all__: list[str] = ["BACKGROUND", "PendingFigure", "g2_subsets_scene"]
 
 _LOWER_LEFT: Point = Point(x=0.0, y=0.0)
 _UPPER_RIGHT: Point = Point(x=10.0, y=6.4)

@@ -47,6 +47,39 @@ fields, ported from the author's *modelviewprojection* book), and adds
 :func:`to_matrix` (the homogeneous matrix of a linear/affine function).
 """
 
+__all__ = [
+    "ComposableFunction",
+    "InvertibleFunction",
+    "Linearity",
+    "MatrixBackend",
+    "NotInvertibleError",
+    "inverse",
+    "compose",
+    "function_label",
+    "ROTATION_NAME",
+    "compose_intermediate_fns",
+    "compose_intermediate_fns_and_fn",
+    "identity",
+    "translate",
+    "projection_rotation",
+    "coordinate_along",
+    "line_to_line_projection",
+    "line_to_line_rejection",
+    "line_to_plane_projection",
+    "line_from_plane_rejection",
+    "require_on_line",
+    "versor_rotation",
+    "plane_rotation",
+    "bivector_rotation",
+    "uniform_scale",
+    "scale_non_uniform",
+    "to_matrix",
+    "MatrixTemplate",
+    "to_matrix_template",
+    "MultiVectorFn",
+]
+
+
 import dataclasses
 import math
 import typing
@@ -1717,36 +1750,3 @@ def to_matrix_template(
         expressions=tuple(expressions),
         evaluate_expressions=evaluate,
     )
-
-
-__all__ = [
-    "ComposableFunction",
-    "InvertibleFunction",
-    "Linearity",
-    "MatrixBackend",
-    "NotInvertibleError",
-    "inverse",
-    "compose",
-    "function_label",
-    "ROTATION_NAME",
-    "compose_intermediate_fns",
-    "compose_intermediate_fns_and_fn",
-    "identity",
-    "translate",
-    "projection_rotation",
-    "coordinate_along",
-    "line_to_line_projection",
-    "line_to_line_rejection",
-    "line_to_plane_projection",
-    "line_from_plane_rejection",
-    "require_on_line",
-    "versor_rotation",
-    "plane_rotation",
-    "bivector_rotation",
-    "uniform_scale",
-    "scale_non_uniform",
-    "to_matrix",
-    "MatrixTemplate",
-    "to_matrix_template",
-    "MultiVectorFn",
-]

@@ -32,29 +32,6 @@ gate). CC0, like the other figure helpers.
 
 from __future__ import annotations
 
-import math
-import random
-from collections.abc import Generator, Mapping, Sequence
-from contextlib import contextmanager
-
-import sympy
-
-from gacalc.base import Blade, MultiVectorBase, Real, blade_latex
-from gacalc.epixscene.scene2d import (
-    BACKGROUND,
-    BLUE,
-    GREEN,
-    GRID,
-    ORIGIN,
-    PURPLE,
-    PendingFigure,
-    Point,
-    basis_vectors,
-    epix,
-    grid,
-    wedge,
-)
-
 __all__: list[str] = [
     "BLACK",
     "BLUE",
@@ -80,6 +57,30 @@ __all__: list[str] = [
     "tip",
     "turn_picture",
 ]
+
+
+import math
+import random
+from collections.abc import Generator, Mapping, Sequence
+from contextlib import contextmanager
+
+import sympy
+
+from gacalc.base import Blade, MultiVectorBase, Real, blade_latex
+from gacalc.epixscene.scene2d import (
+    BACKGROUND,
+    BLUE,
+    GREEN,
+    GRID,
+    ORIGIN,
+    PURPLE,
+    PendingFigure,
+    Point,
+    basis_vectors,
+    epix,
+    grid,
+    wedge,
+)
 
 type Color = epix.Color  # the colour type, for annotating a loop over colours
 BLACK: epix.Color = epix.black()

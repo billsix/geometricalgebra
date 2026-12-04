@@ -17,26 +17,6 @@ skips this ``_``-prefixed helper). CC0, like the hand-drawn SVGs these replace.
 
 from __future__ import annotations
 
-import math
-
-from gacalc.epixscene.scene2d import (
-    BACKGROUND,
-    BLUE,
-    GREEN,
-    ORIGIN,
-    PURPLE,
-    PURPLE_FILL,
-    PendingFigure,
-    Point,
-    epix,
-    leg,
-    polar,
-    right_angle_marker,
-    unit_circle_scene,
-    vector,
-    wedge,
-)
-
 __all__: list[str] = [
     "BETA",
     "THETA",
@@ -57,6 +37,27 @@ __all__: list[str] = [
     "right_angle_marker",
     "leg",
 ]
+
+
+import math
+
+from gacalc.epixscene.scene2d import (
+    BACKGROUND,
+    BLUE,
+    GREEN,
+    ORIGIN,
+    PURPLE,
+    PURPLE_FILL,
+    PendingFigure,
+    Point,
+    epix,
+    leg,
+    polar,
+    right_angle_marker,
+    unit_circle_scene,
+    vector,
+    wedge,
+)
 
 BETA: float = math.radians(66)  # the angle of a itself
 THETA: float = math.radians(66)  # the angle we rotate BY (same as the goal figure)
