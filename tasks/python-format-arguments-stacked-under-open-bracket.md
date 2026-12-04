@@ -40,37 +40,39 @@ gate passes.
 
   ```python
   return sum(
-      (cls.basis_vector(i) * coordinate(y,
-                                        v=v,
-                                        m=v_upper)
-       for i, (v, v_upper) in enumerate(zip(self.vectors,
-                                            reciprocal_vectors,
-                                            strict=True),
-                                        start=1
-                                        )),
+      (
+          cls.basis_vector(i) * coordinate(y, v=v, m=v_upper)
+          for i, (v, v_upper) in enumerate(
+              zip(self.vectors, reciprocal_vectors, strict=True), start=1
+          )
+      ),
       start=cls.zero(),
   )
   ```
 
 - **The C++ precedent:** the clang-format settings of the C coding standard
   (github.com/billsix/runClaudeInContainer `tasks/reference/c-coding-standard.md`):
-  `AlignAfterOpenBracket: Align`, `BinPackArguments: false`,
-  `BinPackParameters: false`, `AllowAllArgumentsOnNextLine: false`. A call that does
-  not fit puts one argument per line, aligned after the open bracket.
-- **ruff format has no option for this.** It follows Black's style, and its settings
-  are quote style, indent style, the magic trailing comma, line endings and the
-  formatting of code in docstrings. It always moves arguments to their own indented
-  lines, never under the bracket. (The agent's reading of ruff's documented settings;
-  confirm against the pinned ruff before deciding.)
+  `AlignAfterOpenBracket: Align`, `BinPackArguments: false`, `BinPackParameters: false`,
+  `AllowAllArgumentsOnNextLine: false`. A call that does not fit puts one argument per
+  line, aligned after the open bracket.
+
+- **ruff format has no option for this.** It follows Black's style, and its settings are
+  quote style, indent style, the magic trailing comma, line endings and the formatting
+  of code in docstrings. It always moves arguments to their own indented lines, never
+  under the bracket. (The agent's reading of ruff's documented settings; confirm against
+  the pinned ruff before deciding.)
+
 - **yapf can align under the bracket.** A first try (yapf 0.43.0, `pep8` base,
   `column_limit = 88`, `split_all_comma_separated_values = true`) on the example gave:
 
   ```python
   return sum(
-      (cls.basis_vector(i) * coordinate(y,
-                                        v=v,
-                                        m=v_upper) for i, (v, v_upper) in
-       enumerate(zip(self.vectors, reciprocal_vectors, strict=True), start=1)),
+      (
+          cls.basis_vector(i) * coordinate(y, v=v, m=v_upper)
+          for i, (v, v_upper) in enumerate(
+              zip(self.vectors, reciprocal_vectors, strict=True), start=1
+          )
+      ),
       start=cls.zero(),
   )
   ```
@@ -78,16 +80,19 @@ gate passes.
   That is close but not the wanted shape. The `for` clause is broken mid-line, and the
   `zip` call stays packed because it fits. yapf has more knobs (for example
   `split_before_first_argument`, `split_complex_comprehension`,
-  `split_all_top_level_comma_separated_values`,
-  `coalesce_brackets`, `dedent_closing_brackets`) that the investigation should try.
+  `split_all_top_level_comma_separated_values`, `coalesce_brackets`,
+  `dedent_closing_brackets`) that the investigation should try.
+
 - **What a switch touches:** `format.sh` runs `ruff check --fix`, then `ruff format`,
   then `ty`. The linter stays ruff; only the `ruff format` step would change. Rules the
   two would disagree on (E501, and the formatter-conflict rules ruff documents) need
   checking. The pins (`constraints.txt`, the `dev` extra), CI's `check-format` job and
   the Emacs setup (format on save, if any) follow the formatter.
+
 - **Every Python file gets reformatted** at the switch: one tree-wide commit, listed in
-  `.git-blame-ignore-revs` (the C++ precedent is in the
-  `cpp-build-modernization.md` reference doc of github.com/billsix/runClaudeInContainer).
+  `.git-blame-ignore-revs` (the C++ precedent is in the `cpp-build-modernization.md`
+  reference doc of github.com/billsix/runClaudeInContainer).
+
 - The generated `g1.py`–`g3.py` are written by `tools/gen_specialized.py` through
   `ast.unparse` and then formatted. Whatever formatter wins formats them too.
 
@@ -98,9 +103,9 @@ gate passes.
    detail least likely to be matched by any tool.
 2. Scope: this repo only first (and then the rest of your Python projects if you like
    it), or all of them in one go?
-3. Comprehensions and generator expressions, like the `for` clause in the example: is
-   it enough that call arguments stack, with the formatter choosing how a
-   comprehension breaks?
+3. Comprehensions and generator expressions, like the `for` clause in the example: is it
+   enough that call arguments stack, with the formatter choosing how a comprehension
+   breaks?
 
 ## Plan
 
