@@ -136,8 +136,8 @@ class BladeDictionaryEntry(NamedTuple):
             case _:
                 # Unreachable: a tuple is empty, a singleton, or has a head pair
                 # a/c with a == c / a > c / a < c (trichotomy).  Kept as the total
-                # default because ty does not prove the guarded match exhaustive --
-                # removing it makes ty flag an implicit `None` return (verified).
+                # default because neither ty nor basedpyright proves the guarded
+                # match exhaustive; without it both report a missing return.
                 raise ValueError("unreachable: non-canonical blade not handled")
 
 
