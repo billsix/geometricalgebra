@@ -1,68 +1,50 @@
-# Replace the generated `Scalar` with `G.from_real` (`G1.from_real`, `G2.from_real`, …)
+# Replace the generated `Scalar` constructor with `G.from_real`
 
-**Status:** ready
+**Done:** 2026-12-07 (branch `match-defaults-and-scalar-real`); created 2026-12-04 by
+William Emerison Six <billsix@gmail.com>, decisions of the same day
 
-**Priority:** 5
+**Related:** `tasks/reference/pyright-sympy-coefficient-typing.md` (updated),
+`tasks/reference/scalar-vs-real-naming.md`; downstream:
+github.com/billsix/Programming3DComputerGraphics
+`tasks/check-gacalc-g-from-real-returns-scalar.md` (blocked on a gacalc release)
 
-**Difficulty:** 7
+## What was asked
 
-**Created:** 2026-12-04 (William Emerison Six <billsix@gmail.com>)
+The maintainer prefers `G.from_real(x)` to the generated `Scalar(x)`. Decisions: the
+grade-0 type `Scalar` stays and only the way code builds a value changes (1); the full
+class keeps its name `G` (2); `G.from_real(s_1) * e_1` must stay typed `Vector`, or the
+task stops (3); the generator gives each `G` its own `from_real` returning that module's
+`Scalar`, a breaking change flagged in the CHANGELOG (4).
 
-## BLUF
+## What was done
 
-The maintainer prefers `Gn.from_real(x)` to the generated `Scalar(x)` and asked to
-remove `Scalar` from the generated code, writing `G1.from_real`, `G2.from_real`, and so
-on instead. `Scalar` is more than a constructor, so the first step is to settle what
-goes. Done means the agreed spelling is the only one in the generated modules, the
-library, tests, notebooks and book, with a CHANGELOG entry flagged breaking.
+- **Generator** (`tools/gen_specialized.py`, `full_from_real_def`): each `G` of g1–g5
+  gets `from_real(cls, real: Real) -> Scalar` with a docstring example, its `def` line
+  carrying `# ty: ignore[incompatible-method-override]` like the graded types'
+  `one() -> Scalar`. The full class's widening of a real `rhs` in `__add__`/`__sub__`
+  now builds `G.from_blade_dict({(): rhs})`, keeping the class.
+- **Decision 3 checked first:** basedpyright and ty both type `G.from_real(s_1) * e_1`
+  as `Vector` and `G.from_real(3)` as `Scalar`.
+- **Library sites that must keep a `G`** (`src/gacalc/base.py`): `one()`, the
+  real-operand arms of `__mul__`/`__rmul__`, the versor builder's `product + scale`, and
+  `_coerce` now call `from_blade_dict({(): x})`. A run-time probe showed `G.one()` would
+  otherwise become a `Scalar`; it stays a `G`.
+- **Sweep:** `Scalar(x)` and `Scalar.from_real(x)` (bare, `g2.`/`g3.`/`module.`
+  qualified) became `G.from_real(x)` in 355 lines of 56 files (`src`, `tests`,
+  `tools/gen_specialized.py`'s docstrings, `notebooks`; the book's `.rst` had none), by
+  `tasks/adhoc/scalar-to-from-real-in-generated-code/scalar_to_from_real.py`
+  (idempotent, second run no change; discovery `discover.sh`, snapshot
+  `data/sites-before.txt`). It added `G` to each import line of `Scalar` in a file with
+  a bare rewrite, and `ruff check --fix` dropped the `Scalar` imports left unused.
+  `Scalar(coeff_scalar=…)`, the keyword constructor and the repr, stayed.
+- **Docs:** the `CLAUDE.md` coefficient rule, the typing reference doc, the teaching
+  mentions in `high-school-geometry-objects.md`, `type-annotation-exemptions.md`,
+  `symbolic-equality.md` and `generated-docstrings.md`, and a BREAKING `[Unreleased]`
+  CHANGELOG entry.
 
-## Context
+## Verification
 
-- What `Scalar` is now: the generator's grade-0 type in every algebra
-  (`TypeSpec("Scalar", ((),), n, TypeKind.SCALAR)`, `tools/gen_specialized.py:3974`; 195
-  mentions there). Grade-0 results are typed `Scalar` (`-> Scalar` returns, overloads
-  such as `Scalar.wedge(Scalar) -> Scalar`), and the `CLAUDE.md` convention writes a
-  symbolic coefficient as `Scalar(s_1) * e_1` so pyright does not type the product as
-  `sympy.Expr` (`tasks/reference/pyright-sympy-coefficient-typing.md`).
-- `from_real` is a classmethod on `MultiVectorBase` (`src/gacalc/base.py:760`) returning
-  `Self`: `G.from_real(3)` is a general `G`, `Scalar.from_real(3)` a `Scalar`, and
-  `Gn.from_real` the general `Gn`. It raises on a graded type without a scalar part.
-- 303 `Scalar(` uses outside the generated files; 228 `.from_real(` uses.
-- History to read first: `tasks/archive/*/*/*/per-algebra-scalar-types.md`,
-  `consider-renaming-scalar-to-real.md`, `class-one-replaces-scalar-one.md`,
-  `scalar-product-typing-overloads.md`, `graded-scalar-constructors-silent-drop.md`, and
-  `tasks/reference/scalar-vs-real-naming.md`.
-
-## Decisions
-
-1. Scope (b): the grade-0 type stays; only the way code builds a value changes (William
-   Emerison Six <billsix@gmail.com>, 2026-12-04).
-2. The general classes keep their name `G`; code writes `g2.G.from_real(x)`, not a
-   renamed `G2` (William Emerison Six <billsix@gmail.com>, 2026-12-04).
-3. A requirement: `Scalar(s_1) * e_1` is typed `Vector` today, and the new spelling must
-   keep that type. If it cannot, this task stops (William Emerison Six
-   <billsix@gmail.com>, 2026-12-04).
-4. How `Vector` is kept: the generator gives each general class `G` its own `from_real`
-   returning that module's `Scalar`, so `g2.G.from_real(s_1) * e_1` is typed `Vector`
-   through `Scalar`'s `__mul__` overloads. `G.from_real(x)` then returns a `Scalar` at
-   run time too: a breaking change, flagged in the CHANGELOG (William Emerison Six
-   <billsix@gmail.com>, 2026-12-04). The other option, writing `Scalar.from_real(s_1)`
-   with no generator change, was declined.
-
-## Plan constraints
-
-- **gacalc's own code calls `cls.from_real` where `cls` may be `G`, and those calls must
-  keep producing a `G`.** Today: `MultiVectorBase.one()` (`src/gacalc/base.py`,
-  `return cls.from_real(1)`), the coercion helper that ends `return cls.from_real(x)`
-  (`base.py`, near line 4211), `product + type(product).from_real(scale)` in the versor
-  builder (near line 3589), and `type(self).from_real(n)` in `__mul__`/`__rmul__` (near
-  lines 1096 and 1130). With the override, `G.one()` would become a `Scalar` while typed
-  `Self`. Give those calls a constructor that keeps the class
-  (`cls.from_blade_dict({(): x})`, or a private `Self`-returning helper), and list
-  `git grep -n "from_real(" -- src tools` again after the change for any new one.
-- Check the override with basedpyright (the gate after
-  `tasks/remove-match-defaults-kept-only-for-ty.md` moves it): a classmethod narrowing
-  `Self` to a sibling class may be reported as an incompatible override; suppress it
-  narrowly at the site, with the reason, if so.
-- The one downstream user is github.com/billsix/Programming3DComputerGraphics; its
-  follow-up is that repo's `tasks/check-gacalc-g-from-real-returns-scalar.md`.
+In the container, 2026-12-07: `make format` clean (ruff; ty over `src` with the
+generated g1–g3, `tests`, `tools`, `notebooks`, `examples`); `pytest -m "not slow"` 1452
+passed, 3 skipped; `basedpyright notebooks/` 0 errors; `make check-regions` OK; the slow
+tests run in `make ci-local`'s `test-full` before the merge request.

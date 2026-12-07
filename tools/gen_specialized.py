@@ -536,7 +536,7 @@ def _bivector_dual_doc(role: DocRole, n: int) -> str:
             "    Scalar: the dual of the bivector (a scalar in 𝒢₂).\n"
             "\n"
             "Example:\n"
-            "    >>> (1 * Bivector.e_12).dual() == Scalar.from_real(1)\n"
+            "    >>> (1 * Bivector.e_12).dual() == G.from_real(1)\n"
             "    True"
         )
     return (
@@ -563,7 +563,7 @@ def _vector_dual_doc(role: DocRole, n: int) -> str:
             "    Scalar: the dual (a scalar in 𝒢₁).\n"
             "\n"
             "Example:\n"
-            "    >>> (1 * Vector.e_1).dual() == Scalar.from_real(1)\n"
+            "    >>> (1 * Vector.e_1).dual() == G.from_real(1)\n"
             "    True"
         )
     if n == 2:
@@ -810,7 +810,7 @@ def _scalar_dual_doc(role: DocRole, n: int) -> str:
         f"    the top-grade blade (the {kind}): the scalar times the inverse pseudoscalar.\n"
         "\n"
         "Example:\n"
-        f"    >>> Scalar.from_real(1).dual() == {top}\n"
+        f"    >>> G.from_real(1).dual() == {top}\n"
         "    True"
     )
 
@@ -952,7 +952,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the scalar unchanged.\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_real(3).reverse() == Scalar.from_real(3)\n"
+        "    >>> G.from_real(3).reverse() == G.from_real(3)\n"
         "    True"
     ),
     "vector|reverse": (
@@ -1079,7 +1079,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    a versor in general).\n"
         "\n"
         "Example:\n"
-        "    >>> (1 * Bivector.e_12) * (1 * Bivector.e_12) == Scalar.from_real(-1)\n"
+        "    >>> (1 * Bivector.e_12) * (1 * Bivector.e_12) == G.from_real(-1)\n"
         "    True"
     ),
     "bivector|_geometric_product": (
@@ -1094,7 +1094,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "\n"
         "Example:\n"
         "    >>> B: Bivector = 1 * Bivector.e_12\n"
-        "    >>> B._geometric_product(B) == Scalar.from_real(-1)\n"
+        "    >>> B._geometric_product(B) == G.from_real(-1)\n"
         "    True"
     ),
     "bivector|dot": (
@@ -1108,7 +1108,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the inner product (a scalar).\n"
         "\n"
         "Example:\n"
-        "    >>> (1 * Bivector.e_12).dot(1 * Bivector.e_12) == Scalar.from_real(-1)\n"
+        "    >>> (1 * Bivector.e_12).dot(1 * Bivector.e_12) == G.from_real(-1)\n"
         "    True"
     ),
     "bivector|inner_product": (
@@ -1123,9 +1123,9 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "\n"
         "Example:\n"
         "    >>> B: Bivector = 1 * Bivector.e_12\n"
-        "    >>> B.inner_product(B) == Scalar.from_real(-1)\n"
+        "    >>> B.inner_product(B) == G.from_real(-1)\n"
         "    True\n"
-        "    >>> (2 * B).inner_product(3 * B) == Scalar.from_real(-6)\n"
+        "    >>> (2 * B).inner_product(3 * B) == G.from_real(-6)\n"
         "    True"
     ),
     "bivector|left_contraction": (
@@ -1139,7 +1139,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the left contraction (a scalar for two bivectors).\n"
         "\n"
         "Example:\n"
-        "    >>> (1 * Bivector.e_12).left_contraction(1 * Bivector.e_12) == Scalar.from_real(-1)\n"
+        "    >>> (1 * Bivector.e_12).left_contraction(1 * Bivector.e_12) == G.from_real(-1)\n"
         "    True"
     ),
     "bivector|right_contraction": (
@@ -1362,7 +1362,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    the left contraction ``self < other``.\n"
         "\n"
         "Example:\n"
-        "    >>> ((1 * Bivector.e_12) < (1 * Bivector.e_12)) == Scalar.from_real(-1)\n"
+        "    >>> ((1 * Bivector.e_12) < (1 * Bivector.e_12)) == G.from_real(-1)\n"
         "    True"
     ),
     "bivector|__gt__": (
@@ -1419,7 +1419,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the sum.\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_real(2) + Scalar.from_real(3) == Scalar.from_real(5)\n"
+        "    >>> G.from_real(2) + G.from_real(3) == G.from_real(5)\n"
         "    True"
     ),
     "scalar|__sub__": (
@@ -1432,7 +1432,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the difference.\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_real(5) - Scalar.from_real(3) == Scalar.from_real(2)\n"
+        "    >>> G.from_real(5) - G.from_real(3) == G.from_real(2)\n"
         "    True"
     ),
     "scalar|__neg__": (
@@ -1442,7 +1442,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the negated scalar.\n"
         "\n"
         "Example:\n"
-        "    >>> -Scalar.from_real(3) == Scalar.from_real(-3)\n"
+        "    >>> -G.from_real(3) == G.from_real(-3)\n"
         "    True"
     ),
     "scalar|__mul__": (
@@ -1456,7 +1456,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    the product -- another scalar times a scalar, or the operand scaled.\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_real(2) * Scalar.from_real(3) == Scalar.from_real(6)\n"
+        "    >>> G.from_real(2) * G.from_real(3) == G.from_real(6)\n"
         "    True"
     ),
     "scalar|_geometric_product": (
@@ -1469,8 +1469,8 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    the product ``self * rhs``.\n"
         "\n"
         "Example:\n"
-        "    >>> α: Scalar = Scalar.from_real(2)\n"
-        "    >>> α._geometric_product(Scalar.from_real(3)) == Scalar.from_real(6)\n"
+        "    >>> α: Scalar = G.from_real(2)\n"
+        "    >>> α._geometric_product(G.from_real(3)) == G.from_real(6)\n"
         "    True\n"
         "    >>> α._geometric_product(1 * Vector.e_1) == 2 * Vector.e_1\n"
         "    True"
@@ -1486,7 +1486,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: 0 (the Hestenes dot excludes grade 0).\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_real(2).dot(Scalar.from_real(3)) == Scalar.zero()\n"
+        "    >>> G.from_real(2).dot(G.from_real(3)) == Scalar.zero()\n"
         "    True"
     ),
     "scalar|inner_product": (
@@ -1500,8 +1500,8 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: 0 on scalars.\n"
         "\n"
         "Example:\n"
-        "    >>> α: Scalar = Scalar.from_real(2)\n"
-        "    >>> α.inner_product(Scalar.from_real(3)) == Scalar.zero()\n"
+        "    >>> α: Scalar = G.from_real(2)\n"
+        "    >>> α.inner_product(G.from_real(3)) == Scalar.zero()\n"
         "    True"
     ),
     "scalar|outer_product": (
@@ -1515,7 +1515,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    the wedge -- a scalar adds no grade, so this scales ``rhs``.\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_real(2).wedge(Scalar.from_real(3)) == Scalar.from_real(6)\n"
+        "    >>> G.from_real(2).wedge(G.from_real(3)) == G.from_real(6)\n"
         "    True"
     ),
     "scalar|wedge": (
@@ -1529,8 +1529,8 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    the wedge (scalar multiplication).\n"
         "\n"
         "Example:\n"
-        "    >>> α: Scalar = Scalar.from_real(2)\n"
-        "    >>> α.wedge(Scalar.from_real(3)) == Scalar.from_real(6)\n"
+        "    >>> α: Scalar = G.from_real(2)\n"
+        "    >>> α.wedge(G.from_real(3)) == G.from_real(6)\n"
         "    True\n"
         "    >>> α.wedge(1 * Vector.e_1) == 2 * Vector.e_1\n"
         "    True"
@@ -1545,7 +1545,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    the outer product ``self ^ other``.\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_real(2) ^ Scalar.from_real(3) == Scalar.from_real(6)\n"
+        "    >>> G.from_real(2) ^ G.from_real(3) == G.from_real(6)\n"
         "    True"
     ),
     "scalar|left_contraction": (
@@ -1559,7 +1559,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    the operand scaled by this scalar.\n"
         "\n"
         "Example:\n"
-        "    >>> α: Scalar = Scalar.from_real(2)\n"
+        "    >>> α: Scalar = G.from_real(2)\n"
         "    >>> α.left_contraction(1 * Vector.e_1) == 2 * Vector.e_1\n"
         "    True"
     ),
@@ -1577,8 +1577,8 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "Example:\n"
         "    A scalar on the left keeps only a scalar on the right:\n"
         "\n"
-        "    >>> α: Scalar = Scalar.from_real(2)\n"
-        "    >>> α.right_contraction(Scalar.from_real(3)) == Scalar.from_real(6)\n"
+        "    >>> α: Scalar = G.from_real(2)\n"
+        "    >>> α.right_contraction(G.from_real(3)) == G.from_real(6)\n"
         "    True\n"
         "    >>> α.right_contraction(1 * Vector.e_1) == Scalar.zero()\n"
         "    True"
@@ -1591,7 +1591,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the scalar itself.\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_real(3).even_part() == Scalar.from_real(3)\n"
+        "    >>> G.from_real(3).even_part() == G.from_real(3)\n"
         "    True"
     ),
     "scalar|odd_part": (
@@ -1601,7 +1601,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: 0 (a scalar has no odd part).\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_real(3).odd_part() == Scalar.zero()\n"
+        "    >>> G.from_real(3).odd_part() == Scalar.zero()\n"
         "    True"
     ),
     "scalar|scalar_part": (
@@ -1611,7 +1611,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Real: the scalar's own value.\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_real(3).scalar_part()\n"
+        "    >>> G.from_real(3).scalar_part()\n"
         "    3"
     ),
     "scalar|r_vector_part": (
@@ -1625,7 +1625,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the grade-``r`` part (the scalar itself for r=0, else 0).\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_real(3).r_vector_part(0) == Scalar.from_real(3)\n"
+        "    >>> G.from_real(3).r_vector_part(0) == G.from_real(3)\n"
         "    True"
     ),
     "scalar|grades": (
@@ -1635,7 +1635,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    list[int]: ``[0]`` for a nonzero scalar.\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_real(3).grades()\n"
+        "    >>> G.from_real(3).grades()\n"
         "    [0]"
     ),
     "scalar|__iter__": (
@@ -1645,7 +1645,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Real: the single grade-0 component value.\n"
         "\n"
         "Example:\n"
-        "    >>> list(Scalar.from_real(3))\n"
+        "    >>> list(G.from_real(3))\n"
         "    [3]"
     ),
     "scalar|isclose": (
@@ -1663,10 +1663,10 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    ``0.1 + 0.2`` is not exactly ``0.3`` in floating point; a tolerance says\n"
         "    they are close:\n"
         "\n"
-        "    >>> α: Scalar = Scalar.from_real(0.1 + 0.2)\n"
-        "    >>> α == Scalar.from_real(0.3)\n"
+        "    >>> α: Scalar = G.from_real(0.1 + 0.2)\n"
+        "    >>> α == G.from_real(0.3)\n"
         "    False\n"
-        "    >>> α.isclose(Scalar.from_real(0.3), rel_tol=1e-9)\n"
+        "    >>> α.isclose(G.from_real(0.3), rel_tol=1e-9)\n"
         "    True"
     ),
     "scalar|from_blade_dict": (
@@ -1680,7 +1680,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: a scalar holding the grade-0 coefficient.\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_blade_dict({(): 3}) == Scalar.from_real(3)\n"
+        "    >>> Scalar.from_blade_dict({(): 3}) == G.from_real(3)\n"
         "    True"
     ),
     "scalar|to_blade_dict": (
@@ -1690,7 +1690,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Mapping[Blade, Real]: the ``{(): value}`` mapping.\n"
         "\n"
         "Example:\n"
-        "    >>> Scalar.from_real(3).to_blade_dict()\n"
+        "    >>> G.from_real(3).to_blade_dict()\n"
         "    {(): 3}"
     ),
     "scalar|__lt__": (
@@ -1703,7 +1703,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    the left contraction ``self < other``.\n"
         "\n"
         "Example:\n"
-        "    >>> (Scalar.from_real(2) < (1 * Vector.e_1)) == 2 * Vector.e_1\n"
+        "    >>> (G.from_real(2) < (1 * Vector.e_1)) == 2 * Vector.e_1\n"
         "    True"
     ),
     "scalar|__gt__": (
@@ -1716,7 +1716,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    the right contraction ``self > other``.\n"
         "\n"
         "Example:\n"
-        "    >>> (Scalar.from_real(2) > Scalar.from_real(3)) == Scalar.from_real(6)\n"
+        "    >>> (G.from_real(2) > G.from_real(3)) == G.from_real(6)\n"
         "    True"
     ),
     "scalar|__radd__": (
@@ -1729,7 +1729,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the sum ``lhs + s``.\n"
         "\n"
         "Example:\n"
-        "    >>> 1 + Scalar.from_real(2) == Scalar.from_real(3)\n"
+        "    >>> 1 + G.from_real(2) == G.from_real(3)\n"
         "    True"
     ),
     "scalar|__rmul__": (
@@ -1742,7 +1742,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the scaled scalar.\n"
         "\n"
         "Example:\n"
-        "    >>> 3 * Scalar.from_real(2) == Scalar.from_real(6)\n"
+        "    >>> 3 * G.from_real(2) == G.from_real(6)\n"
         "    True"
     ),
     # ------------------------------------------------------------------
@@ -1800,7 +1800,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    vectors; a versor in general).\n"
         "\n"
         "Example:\n"
-        "    >>> (1 * Vector.e_1) * (1 * Vector.e_1) == Scalar.from_real(1)\n"
+        "    >>> (1 * Vector.e_1) * (1 * Vector.e_1) == G.from_real(1)\n"
         "    True"
     ),
     "vector|_geometric_product": _by_dimension(
@@ -1819,7 +1819,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
                 "    lengths:\n"
                 "\n"
                 "    >>> a: Vector = 2 * Vector.e_1\n"
-                "    >>> a._geometric_product(3 * Vector.e_1) == Scalar.from_real(6)\n"
+                "    >>> a._geometric_product(3 * Vector.e_1) == G.from_real(6)\n"
                 "    True"
             ),
             2: (
@@ -1827,7 +1827,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
                 "    the wedge (a bivector):\n"
                 "\n"
                 "    >>> a: Vector = 2 * Vector.e_1\n"
-                "    >>> a._geometric_product(3 * Vector.e_1) == Scalar.from_real(6)\n"
+                "    >>> a._geometric_product(3 * Vector.e_1) == G.from_real(6)\n"
                 "    True\n"
                 "    >>> b: Vector = 1 * Vector.e_1\n"
                 "    >>> b._geometric_product(1 * Vector.e_2) == 1 * Bivector.e_12\n"
@@ -1846,7 +1846,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the dot product  a·b = |a| * |b| * cos(θ).\n"
         "\n"
         "Example:\n"
-        "    >>> (1 * Vector.e_1).dot(1 * Vector.e_1) == Scalar.from_real(1)\n"
+        "    >>> (1 * Vector.e_1).dot(1 * Vector.e_1) == G.from_real(1)\n"
         "    True"
     ),
     "vector|inner_product": _by_dimension(
@@ -1862,7 +1862,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         {
             1: (
                 "    >>> a: Vector = 2 * Vector.e_1\n"
-                "    >>> a.inner_product(3 * Vector.e_1) == Scalar.from_real(6)\n"
+                "    >>> a.inner_product(3 * Vector.e_1) == G.from_real(6)\n"
                 "    True"
             ),
             2: (
@@ -1870,7 +1870,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
                 "    give 0 (cos(θ) = 0):\n"
                 "\n"
                 "    >>> a: Vector = 2 * Vector.e_1\n"
-                "    >>> a.inner_product(3 * Vector.e_1) == Scalar.from_real(6)\n"
+                "    >>> a.inner_product(3 * Vector.e_1) == G.from_real(6)\n"
                 "    True\n"
                 "    >>> (1 * Vector.e_1).inner_product(1 * Vector.e_2) == Scalar.zero()\n"
                 "    True"
@@ -1917,7 +1917,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         {
             1: (
                 "    >>> a: Vector = 1 * Vector.e_1\n"
-                "    >>> a.left_contraction(3 * Vector.e_1) == Scalar.from_real(3)\n"
+                "    >>> a.left_contraction(3 * Vector.e_1) == G.from_real(3)\n"
                 "    True"
             ),
             2: (
@@ -1927,7 +1927,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
                 "    >>> a: Vector = 1 * Vector.e_1\n"
                 "    >>> a.left_contraction(1 * Bivector.e_12) == 1 * Vector.e_2\n"
                 "    True\n"
-                "    >>> a.left_contraction(3 * Vector.e_1) == Scalar.from_real(3)\n"
+                "    >>> a.left_contraction(3 * Vector.e_1) == G.from_real(3)\n"
                 "    True"
             ),
         },
@@ -1944,7 +1944,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "\n"
         "Example:\n"
         "    >>> a: Vector = 2 * Vector.e_1\n"
-        "    >>> a.right_contraction(3 * Vector.e_1) == Scalar.from_real(6)\n"
+        "    >>> a.right_contraction(3 * Vector.e_1) == G.from_real(6)\n"
         "    True"
     ),
     "vector|dual": _vector_dual_doc,
@@ -2102,7 +2102,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
                 "    In 𝒢₁ there is no plane to turn in, so the rotor is the identity 1:\n"
                 "\n"
                 "    >>> R: Scalar = Vector.rotor_from_vectors(Vector.e_1, 2 * Vector.e_1)\n"
-                "    >>> R == Scalar.from_real(1)\n"
+                "    >>> R == G.from_real(1)\n"
                 "    True"
             ),
             2: (
@@ -2433,7 +2433,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    the left contraction ``self < other``.\n"
         "\n"
         "Example:\n"
-        "    >>> ((1 * Vector.e_1) < (3 * Vector.e_1)) == Scalar.from_real(3)\n"
+        "    >>> ((1 * Vector.e_1) < (3 * Vector.e_1)) == G.from_real(3)\n"
         "    True"
     ),
     "vector|__gt__": (
@@ -2446,7 +2446,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    the right contraction ``self > other``.\n"
         "\n"
         "Example:\n"
-        "    >>> ((1 * Vector.e_1) > (3 * Vector.e_1)) == Scalar.from_real(3)\n"
+        "    >>> ((1 * Vector.e_1) > (3 * Vector.e_1)) == G.from_real(3)\n"
         "    True"
     ),
     "vector|__radd__": (
@@ -2531,7 +2531,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    dualized in general).\n"
         "\n"
         "Example:\n"
-        "    >>> (1 * Trivector.e_123) * (1 * Trivector.e_123) == Scalar.from_real(-1)\n"
+        "    >>> (1 * Trivector.e_123) * (1 * Trivector.e_123) == G.from_real(-1)\n"
         "    True"
     ),
     "trivector|_geometric_product": (
@@ -2548,7 +2548,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    The pseudoscalar squares to −1; times e₃ it leaves the e₁ * e₂ plane:\n"
         "\n"
         "    >>> I: Trivector = 1 * Trivector.e_123\n"
-        "    >>> I._geometric_product(I) == Scalar.from_real(-1)\n"
+        "    >>> I._geometric_product(I) == G.from_real(-1)\n"
         "    True\n"
         "    >>> I._geometric_product(1 * Vector.e_3) == 1 * Bivector.e_12\n"
         "    True"
@@ -2564,7 +2564,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the inner product (a scalar).\n"
         "\n"
         "Example:\n"
-        "    >>> (1 * Trivector.e_123).dot(1 * Trivector.e_123) == Scalar.from_real(-1)\n"
+        "    >>> (1 * Trivector.e_123).dot(1 * Trivector.e_123) == G.from_real(-1)\n"
         "    True"
     ),
     "trivector|inner_product": (
@@ -2579,7 +2579,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "\n"
         "Example:\n"
         "    >>> I: Trivector = 1 * Trivector.e_123\n"
-        "    >>> I.inner_product(I) == Scalar.from_real(-1)\n"
+        "    >>> I.inner_product(I) == G.from_real(-1)\n"
         "    True"
     ),
     "trivector|left_contraction": (
@@ -2593,7 +2593,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "\n"
         "Example:\n"
         "    >>> I: Trivector = 1 * Trivector.e_123\n"
-        "    >>> I.left_contraction(I) == Scalar.from_real(-1)\n"
+        "    >>> I.left_contraction(I) == G.from_real(-1)\n"
         "    True"
     ),
     "trivector|right_contraction": (
@@ -2640,7 +2640,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    >>> I: Trivector = 1 * Trivector.e_123\n"
         "    >>> I.wedge(1 * Vector.e_1) == Scalar.zero()\n"
         "    True\n"
-        "    >>> I.wedge(Scalar.from_real(2)) == 2 * Trivector.e_123\n"
+        "    >>> I.wedge(G.from_real(2)) == 2 * Trivector.e_123\n"
         "    True"
     ),
     "trivector|__xor__": (
@@ -2663,7 +2663,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the dual (a scalar).\n"
         "\n"
         "Example:\n"
-        "    >>> (1 * Trivector.e_123).dual() == Scalar.from_real(1)\n"
+        "    >>> (1 * Trivector.e_123).dual() == G.from_real(1)\n"
         "    True"
     ),
     "trivector|even_part": (
@@ -2794,7 +2794,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "\n"
         "Example:\n"
         "    >>> I: Trivector = 1 * Trivector.e_123\n"
-        "    >>> (I < I) == Scalar.from_real(-1)\n"
+        "    >>> (I < I) == G.from_real(-1)\n"
         "    True"
     ),
     "trivector|__gt__": (
@@ -2997,7 +2997,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    the grade-``r`` part (a scalar for r=0, a bivector for r=2).\n"
         "\n"
         "Example:\n"
-        "    >>> (1 + 1 * Versor.e_12).r_vector_part(0) == Scalar.from_real(1)\n"
+        "    >>> (1 + 1 * Versor.e_12).r_vector_part(0) == G.from_real(1)\n"
         "    True"
     ),
     "versor|magnitude_squared": (
@@ -3021,7 +3021,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the inner product (a scalar).\n"
         "\n"
         "Example:\n"
-        "    >>> (1 * Versor.e_12).dot(1 * Versor.e_12) == Scalar.from_real(-1)\n"
+        "    >>> (1 * Versor.e_12).dot(1 * Versor.e_12) == G.from_real(-1)\n"
         "    True"
     ),
     "versor|inner_product": (
@@ -3035,7 +3035,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "\n"
         "Example:\n"
         "    >>> R: Versor = 1 * Versor.e_12\n"
-        "    >>> R.inner_product(R) == Scalar.from_real(-1)\n"
+        "    >>> R.inner_product(R) == G.from_real(-1)\n"
         "    True"
     ),
     "versor|left_contraction": (
@@ -3054,7 +3054,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    >>> R: Versor = 1 * Versor.e_12\n"
         "    >>> Versor.from_real(2).left_contraction(R) == 2 * Bivector.e_12\n"
         "    True\n"
-        "    >>> R.left_contraction(R) == Scalar.from_real(-1)\n"
+        "    >>> R.left_contraction(R) == G.from_real(-1)\n"
         "    True"
     ),
     "versor|right_contraction": (
@@ -3183,7 +3183,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    the left contraction ``self < other``.\n"
         "\n"
         "Example:\n"
-        "    >>> ((1 * Versor.e_12) < (1 * Versor.e_12)) == Scalar.from_real(-1)\n"
+        "    >>> ((1 * Versor.e_12) < (1 * Versor.e_12)) == G.from_real(-1)\n"
         "    True"
     ),
     "versor|__gt__": (
@@ -3397,7 +3397,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the inner product (a scalar).\n"
         "\n"
         "Example:\n"
-        "    >>> (2 * Odd.e_1).dot(3 * Odd.e_1) == Scalar.from_real(6)\n"
+        "    >>> (2 * Odd.e_1).dot(3 * Odd.e_1) == G.from_real(6)\n"
         "    True"
     ),
     "odd|inner_product": (
@@ -3410,7 +3410,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    Scalar: the inner product (a scalar).\n"
         "\n"
         "Example:\n"
-        "    >>> (2 * Odd.e_1).inner_product(3 * Odd.e_1) == Scalar.from_real(6)\n"
+        "    >>> (2 * Odd.e_1).inner_product(3 * Odd.e_1) == G.from_real(6)\n"
         "    True"
     ),
     "odd|left_contraction": (
@@ -3497,7 +3497,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "\n"
         "    >>> (1 * Odd.e_1).dual() == -1 * Bivector.e_23\n"
         "    True\n"
-        "    >>> (1 * Odd.e_123).dual() == Scalar.from_real(1)\n"
+        "    >>> (1 * Odd.e_123).dual() == G.from_real(1)\n"
         "    True"
     ),
     "odd|__iter__": (
@@ -4934,7 +4934,7 @@ def generate_scalar(n: int, name: str, full_name: str) -> list[ast.stmt]:
 
     # @final Scalar_n: annotate the concrete class, not ``typing.Self``.  ty does
     # not reliably collapse ``Self`` to the class even under ``@final`` on a large
-    # module, so ``return Scalar(...)`` against ``-> typing.Self`` is (wrongly, but
+    # module, so ``return G.from_real(...)`` against ``-> typing.Self`` is (wrongly, but
     # unavoidably) flagged there; ``-> Scalar`` matches exactly and is a valid
     # override of base's ``-> Self`` (for the receiver, Self ≡ the class).
     self_ann: ast.expr = name_ref(name)
@@ -5465,6 +5465,49 @@ def symbolic_factory_defs(n: int) -> list[ast.stmt]:
     return [factory(spec) for spec in [scalar_spec(n), *graded_specs(n)]]
 
 
+def full_from_real_def(n: int) -> ast.FunctionDef:
+    """``G.from_real``: lifts a real number to the algebra's ``Scalar``.
+
+    The base ``from_real`` returns ``Self``, a general ``G``; this override returns
+    the grade-0 type, so ``G.from_real(s_1) * e_1`` is typed ``Vector`` through
+    ``Scalar``'s product overloads.  Library code that needs a ``G`` holding a real
+    number builds it with ``from_blade_dict`` instead.
+    """
+    scalar_name: str = scalar_spec(n).name
+    doc: str = (
+        f"The real number ``real`` as an element of 𝒢{_subscript(n)}: a ``{scalar_name}``.\n"
+        "\n"
+        "Write a symbolic coefficient through it, ``G.from_real(s_1) * e_1``, so the\n"
+        "product is typed by the multivector's overloads, not as a ``sympy.Expr``.\n"
+        "\n"
+        "Args:\n"
+        "    real: the number, a plain ``int``/``float`` or a ``sympy.Expr``.\n"
+        "\n"
+        "Returns:\n"
+        f"    {scalar_name}: the grade-0 element whose value is ``real``.\n"
+        "\n"
+        "Examples:\n"
+        f"    >>> from gacalc.g{n} import G\n"
+        "    >>> G.from_real(3)\n"
+        f"    g{n}.{scalar_name}({field_name(())}=3)\n"
+    )
+    function: ast.FunctionDef = function_def(
+        "from_real",
+        [
+            doc_expr(doc),
+            return_stmt(construct(scalar_name, [(field_name(()), name_ref("real"))])),
+        ],
+        params=[argument("cls"), argument("real", name_ref("Real"))],
+        decorators=[name_ref("classmethod")],
+        returns=name_ref(scalar_name),
+    )
+    # the base declares ``-> Self``; the full class returns the grade-0 type
+    function.decorator_list.append(
+        header_comment("ty: ignore[incompatible-method-override]")
+    )
+    return function
+
+
 def generate_class(n: int, name: str) -> list[ast.stmt]:
     """The full all-blades G_n class, hand-built as `ast` nodes (level C)."""
 
@@ -5599,7 +5642,9 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
                     [
                         assign(
                             "rhs",
-                            call(attribute(name, "from_real"), [name_ref("rhs")]),
+                            # from_blade_dict keeps the class: the full class's
+                            # from_real returns the grade-0 type
+                            parse_expr(f"{name}.from_blade_dict({{(): rhs}})"),
                         )
                     ],
                     [],
@@ -5856,6 +5901,7 @@ def generate_class(n: int, name: str) -> list[ast.stmt]:
                 decorators=[name_ref("classmethod")],
                 returns=self_ann,
             ),
+            full_from_real_def(n),
             *symbolic_factory_defs(n),
         ]
 
@@ -7495,8 +7541,8 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                         ),
                         return_stmt(
                             parse_expr(
-                                "Scalar(cos_angle) * self"
-                                " + Scalar(sin_angle) * self.rotate_90_degrees()"
+                                "G.from_real(cos_angle) * self"
+                                " + G.from_real(sin_angle) * self.rotate_90_degrees()"
                             )
                         ),
                     ],

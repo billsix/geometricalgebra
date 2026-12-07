@@ -63,14 +63,15 @@ def test_dot_product() -> None:
     # The plane, a vector and a bivector: a quarter turn times the number in B
     assert_same(
         v.dot(a ^ b).simplified(),
-        g2.Scalar(a.signed_area(b)) * v.rotate_90_degrees(),
+        g2.G.from_real(a.signed_area(b)) * v.rotate_90_degrees(),
     )
     # Space, two vectors: the plain-number part of the product
     assert_same((p * q).scalar_part(), p.dot(q).scalar_part())
     # Space, a vector and a bivector: (w . p) * q - (w . q) * p
     assert_same(
         w.dot(p ^ q).simplified(),
-        g3.Scalar(w.dot(p).scalar_part()) * q - g3.Scalar(w.dot(q).scalar_part()) * p,
+        g3.G.from_real(w.dot(p).scalar_part()) * q
+        - g3.G.from_real(w.dot(q).scalar_part()) * p,
     )
 
 
@@ -85,7 +86,7 @@ def test_exponential() -> None:
     # The plane: a vector times the rotor is the vector turned by theta
     # the page takes a positive angle, which lets the exponential simplify
     angle: sympy.Symbol = sympy.Symbol("theta", positive=True)
-    turn: g2.Versor = (g2.Scalar(angle) * g2.e_12).exp()
+    turn: g2.Versor = (g2.G.from_real(angle) * g2.e_12).exp()
     assert_same((v * turn).simplified(), v.rotate(angle))
 
 
@@ -116,12 +117,13 @@ def test_projection_rejection() -> None:
     # The plane, a vector onto a vector: one number times a
     assert_same(
         b.projected_onto(a).simplified(),
-        g2.Scalar((a_1 * b_1 + a_2 * b_2) / (a_1**2 + a_2**2)) * a,
+        g2.G.from_real((a_1 * b_1 + a_2 * b_2) / (a_1**2 + a_2**2)) * a,
     )
     # The plane, the rejection: one number times a turned a quarter turn
     assert_same(
         b.rejected_away_from(a).simplified(),
-        g2.Scalar((a_1 * b_2 - a_2 * b_1) / (a_1**2 + a_2**2)) * a.rotate_90_degrees(),
+        g2.G.from_real((a_1 * b_2 - a_2 * b_1) / (a_1**2 + a_2**2))
+        * a.rotate_90_degrees(),
     )
     # Space, a vector onto a plane: the vector minus its rejection
     plane: g3.Bivector = (p ^ q).simplified()
@@ -140,7 +142,7 @@ def test_reciprocal_frame() -> None:
     # Space: the first reciprocal vector is q x w over the signed volume
     assert_same(
         reciprocal_frame([p, q, w])[0].simplified(),
-        (g3.Scalar(1 / p.signed_volume(q, w)) * q.cross(w)).simplified(),
+        (g3.G.from_real(1 / p.signed_volume(q, w)) * q.cross(w)).simplified(),
     )
 
 
@@ -149,14 +151,14 @@ def test_reflection() -> None:
     # The plane: twice the projection minus the vector
     assert_same(
         reflection,
-        g2.Scalar(2 * (a_1 * b_1 + a_2 * b_2) / (b_1**2 + b_2**2)) * b - a,
+        g2.G.from_real(2 * (a_1 * b_1 + a_2 * b_2) / (b_1**2 + b_2**2)) * b - a,
     )
     # The plane: the product b * a * b^-1
     assert_same(reflection, (b * a * b.inverse()).simplified())
     # Space, in a line: twice the projection minus the vector
     assert_same(
         w.reflected_across(p).simplified(),
-        (g3.Scalar(2) * w.projected_onto(p) - w).simplified(),
+        (g3.G.from_real(2) * w.projected_onto(p) - w).simplified(),
     )
     # Space, in a plane: the projection onto the plane minus the rejection from it
     plane: g3.Bivector = (p ^ q).simplified()
@@ -178,7 +180,7 @@ def test_rotation() -> None:
     assert_same(v.rotate_90_degrees(), v * g2.e_12)
     # The plane, any angle: the vector times cos + sin * e_12
     turn: g2.Versor = (
-        g2.Scalar(sympy.cos(theta)) + g2.Scalar(sympy.sin(theta)) * g2.e_12
+        g2.G.from_real(sympy.cos(theta)) + g2.G.from_real(sympy.sin(theta)) * g2.e_12
     )
     assert_same(v.rotate(theta), (v * turn).simplified())
 
@@ -199,4 +201,6 @@ def test_wedge_product() -> None:
     # Space, two vectors: the grade-2 part of the product
     assert_same((p * q).r_vector_part(2), (p ^ q).simplified())
     # Space, three vectors: the signed volume times the unit of volume
-    assert_same((w ^ p ^ q).simplified(), g3.Scalar(w.signed_volume(p, q)) * g3.e_123)
+    assert_same(
+        (w ^ p ^ q).simplified(), g3.G.from_real(w.signed_volume(p, q)) * g3.e_123
+    )

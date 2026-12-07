@@ -60,7 +60,7 @@ from gacalc import g2, g3
 
 # %%
 theta: sympy.Symbol = sympy.Symbol("theta", positive=True)
-turn: g2.Versor = (g2.Scalar(theta) * g2.e_12).exp()
+turn: g2.Versor = (g2.G.from_real(theta) * g2.e_12).exp()
 turn
 
 # %% [markdown]
@@ -87,7 +87,7 @@ v: g2.Vector = g2.G.symbolic_vector(prefix="v")
 # In the plane of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$:
 
 # %%
-rotor: g3.Versor = (g3.Scalar(-theta / 2) * g3.e_12).exp()
+rotor: g3.Versor = (g3.G.from_real(-theta / 2) * g3.e_12).exp()
 rotor
 
 # %% [markdown]

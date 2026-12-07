@@ -68,12 +68,12 @@ def at_values(
         MultiVectorBase | Real: ``value`` at those numbers.
 
     >>> import sympy
-    >>> from gacalc.g2 import Scalar, e_1, e_2
+    >>> from gacalc.g2 import G, Scalar, e_1, e_2
     >>> a_1: sympy.Symbol
     >>> a_2: sympy.Symbol
     >>> a_1, a_2 = sympy.symbols("a_1 a_2", real=True)
     >>> from gacalc.g2 import Vector
-    >>> a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+    >>> a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2
     >>> at_values(a, [(a_1, 1), (a_2, 4)]) == 1 * e_1 + 4 * e_2
     True
     >>> at_values(a.magnitude(), [(a_1, 3), (a_2, 4)])
@@ -613,14 +613,14 @@ def cancellation_latex(
         ``a * b + a * c`` against ``a * c + a * b``: the terms pair up across the
         sides, and the difference is zero.
 
-        >>> from gacalc.g2 import Scalar, e_1
+        >>> from gacalc.g2 import G, Scalar, e_1
         >>> a: sympy.Symbol
         >>> b: sympy.Symbol
         >>> c: sympy.Symbol
         >>> a, b, c = sympy.symbols("a b c")
         >>> line: str
         >>> [line] = cancellation_latex(
-        ...     Scalar(a * b + a * c) * e_1, Scalar(a * c + a * b) * e_1
+        ...     G.from_real(a * b + a * c) * e_1, G.from_real(a * c + a * b) * e_1
         ... )
         >>> line.count("underbrace"), line.endswith("= 0")
         (4, True)

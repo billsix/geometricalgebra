@@ -49,7 +49,7 @@ from gacalc.epixscene.bootstrap_live import (
     point,
     scene_around,
 )
-from gacalc.g2 import G, Scalar, Vector, Versor
+from gacalc.g2 import G, Vector, Versor
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 from gacalc.standardposition import rotation_from_to
 from gacalc.transforms import projection_rotation, versor_rotation
@@ -64,7 +64,8 @@ alpha: sympy.Symbol
 beta: sympy.Symbol
 alpha, beta = sympy.symbols("alpha beta", real=True)
 a_hat: Vector = (
-    Scalar(sympy.cos(alpha)) * Vector.e_1 + Scalar(sympy.sin(alpha)) * Vector.e_2
+    G.from_real(sympy.cos(alpha)) * Vector.e_1
+    + G.from_real(sympy.sin(alpha)) * Vector.e_2
 )
 a_hat
 
@@ -73,7 +74,8 @@ a_hat
 
 # %%
 b_hat: Vector = (
-    Scalar(sympy.cos(beta)) * Vector.e_1 + Scalar(sympy.sin(beta)) * Vector.e_2
+    G.from_real(sympy.cos(beta)) * Vector.e_1
+    + G.from_real(sympy.sin(beta)) * Vector.e_2
 )
 b_hat
 
@@ -272,7 +274,7 @@ carried
 # `projRotation_carries_from_to`):
 
 # %%
-expected: Vector = (Scalar(a.magnitude() / b.magnitude()) * b).simplified()
+expected: Vector = (G.from_real(a.magnitude() / b.magnitude()) * b).simplified()
 expected
 
 # %% [markdown]

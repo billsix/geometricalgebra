@@ -57,7 +57,7 @@ from gacalc.epixscene.bootstrap_live import (
     point,
     scene_around,
 )
-from gacalc.g2 import Scalar, Vector, e_1, e_2
+from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
 
 # %% [markdown]
@@ -71,7 +71,7 @@ x_2: sympy.Symbol
 theta_1: sympy.Symbol
 theta_2: sympy.Symbol
 x_1, x_2, theta_1, theta_2 = sympy.symbols("x_1 x_2 theta_1 theta_2", real=True)
-x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+x: Vector = G.from_real(x_1) * e_1 + G.from_real(x_2) * e_2
 x
 
 # %% [markdown]
@@ -166,7 +166,7 @@ fig_commute
 # %%
 def rotate_cs(x: Vector, cos: Real, sin: Real) -> Vector:
     """*Proof: Rotate*'s rotation, given its cosine and sine, not its angle."""
-    return Scalar(cos) * x + Scalar(sin) * x.rotate_90_degrees()
+    return G.from_real(cos) * x + G.from_real(sin) * x.rotate_90_degrees()
 
 
 # %% [markdown]
@@ -206,14 +206,14 @@ a_2: sympy.Symbol
 b_1: sympy.Symbol
 b_2: sympy.Symbol
 a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2
 a
 
 # %% [markdown]
 # and $\vec{\mathbf{b}}$:
 
 # %%
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+b: Vector = G.from_real(b_1) * e_1 + G.from_real(b_2) * e_2
 b
 
 # %% [markdown]
@@ -263,13 +263,13 @@ a_on_axis
 # is $|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$:
 
 # %%
-Scalar(a.magnitude()) * e_1
+G.from_real(a.magnitude()) * e_1
 
 # %% [markdown]
 # Their difference:
 
 # %%
-show_difference(a_on_axis, Scalar(a.magnitude()) * e_1)
+show_difference(a_on_axis, G.from_real(a.magnitude()) * e_1)
 
 # %% [markdown]
 # $\vec{\mathbf{b}}$ rides along to
@@ -490,7 +490,7 @@ a_rotated
 # $(|\vec{\mathbf{a}}| / |\vec{\mathbf{b}}|) * \vec{\mathbf{b}}$:
 
 # %%
-a_length_along_b: Vector = (Scalar(a.magnitude() / b.magnitude()) * b).simplified()
+a_length_along_b: Vector = (G.from_real(a.magnitude() / b.magnitude()) * b).simplified()
 a_length_along_b
 
 # %% [markdown]

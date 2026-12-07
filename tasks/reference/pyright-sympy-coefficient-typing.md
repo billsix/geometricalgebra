@@ -51,6 +51,7 @@ complete sympy stubs.
 | Spelling | pyright | ty |
 | -- | -- | -- |
 | `s_1 * e_1` | `Expr` → error | `Any` |
+| `G.from_real(s_1) * e_1` (returns the algebra's `Scalar`) | `Vector` | `Vector` |
 | `Scalar(s_1) * e_1` (the graded scalar constructor) | `Vector` | `Vector` |
 | `Scalar.from_real(s_1) * e_1` | `Vector` | `Vector` |
 | `Gn.from_real(s_1) * gn.e_1` | `Gn` | `Gn` |
@@ -78,18 +79,24 @@ the multivector on the left.
    (`reportAssignmentType`, or pyright `typeCheckingMode` per directory). No code
    change; Emacs stays noisy or loses that check everywhere.
 
-## What the code does now (applied 2026-11-14)
+## What the code does now (applied 2026-11-14; spelling changed 2026-12-07)
 
 Option 1 was chosen (William Emerison Six <billsix@gmail.com>, 2026-11-10) and applied
 across `src/`, `tests/` and `book/docs/notebooks/` (record:
 `tasks/archive/2026/11/14/emacs-pyright-scalar-and-sympy-typing.md`):
 
 - **Teaching code** writes a symbolic or `Real`-typed coefficient through the scalar
-  constructor: `Scalar(s_1) * e_1` (or `g2.Scalar(...)`) in the graded modules,
+  constructor: `G.from_real(s_1) * e_1` (or `g2.G.from_real(...)`) in the graded
+  modules, the only spelling there since 2026-12-07
+  (`tasks/archive/2026/12/07/scalar-to-from-real-in-generated-code.md`),
   `Gn.from_real(a_1) * e_1` for `Gn` (`MultiVector.from_real` where a file imports the
   alias). That covers vector literals, versors built as
-  `Scalar(cos) + Scalar(sin) * Bivector.e_12`, and a scaled multivector such as
-  `Scalar(|a|/|b|) * b`.
+  `G.from_real(cos) + G.from_real(sin) * Bivector.e_12`, and a scaled multivector such
+  as `G.from_real(|a|/|b|) * b`. `G.from_real` returns the algebra's `Scalar` (the
+  generator overrides the base's `-> Self`, with a narrow
+  `ty: ignore[incompatible-method-override]`), so the product keeps the graded type.
+  Library code that needs a `G` holding a number builds it with
+  `cls.from_blade_dict({(): x})`.
 - **Representation-agnostic library bodies** (where the class is a parameter,
   `cls = type(x)`), in `frame.py`, `transforms.py` and `standardposition.py`, put the
   multivector on the left (`v * x.coefficient(...)`, `cls.basis_vector(i) * x_i`).

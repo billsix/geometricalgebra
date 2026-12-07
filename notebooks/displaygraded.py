@@ -366,7 +366,7 @@ display(fig_6)
 
 # %%
 named: list[tuple[str, MultiVectorBase]] = [
-    ("g2.Scalar", g2.Scalar.from_real(5)),
+    ("g2.Scalar", g2.G.from_real(5)),
     ("g2.Vector", a),
     ("g2.Bivector", I2),
     ("g2.Versor", R0),

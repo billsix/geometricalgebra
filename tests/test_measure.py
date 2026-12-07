@@ -80,16 +80,22 @@ _c3: sympy.Symbol
 _a1, _a2, _a3, _b1, _b2, _b3, _c1, _c2, _c3 = sympy.symbols(
     "a1 a2 a3 b1 b2 b3 c1 c2 c3"
 )
-_A2: g2.Vector = g2.Scalar(_a1) * g2.e_1 + g2.Scalar(_a2) * g2.e_2
-_B2: g2.Vector = g2.Scalar(_b1) * g2.e_1 + g2.Scalar(_b2) * g2.e_2
+_A2: g2.Vector = g2.G.from_real(_a1) * g2.e_1 + g2.G.from_real(_a2) * g2.e_2
+_B2: g2.Vector = g2.G.from_real(_b1) * g2.e_1 + g2.G.from_real(_b2) * g2.e_2
 _A3: g3.Vector = (
-    g3.Scalar(_a1) * g3.e_1 + g3.Scalar(_a2) * g3.e_2 + g3.Scalar(_a3) * g3.e_3
+    g3.G.from_real(_a1) * g3.e_1
+    + g3.G.from_real(_a2) * g3.e_2
+    + g3.G.from_real(_a3) * g3.e_3
 )
 _B3: g3.Vector = (
-    g3.Scalar(_b1) * g3.e_1 + g3.Scalar(_b2) * g3.e_2 + g3.Scalar(_b3) * g3.e_3
+    g3.G.from_real(_b1) * g3.e_1
+    + g3.G.from_real(_b2) * g3.e_2
+    + g3.G.from_real(_b3) * g3.e_3
 )
 _C3: g3.Vector = (
-    g3.Scalar(_c1) * g3.e_1 + g3.Scalar(_c2) * g3.e_2 + g3.Scalar(_c3) * g3.e_3
+    g3.G.from_real(_c1) * g3.e_1
+    + g3.G.from_real(_c2) * g3.e_2
+    + g3.G.from_real(_c3) * g3.e_3
 )
 
 # The 2x2 and 3x3 determinants, written out once.

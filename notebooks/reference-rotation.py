@@ -127,7 +127,9 @@ rotated
 # Proof: `vec_mul_fullAngleRotor` in `proofs/GacalcProofs/Rotation2D.lean`.
 
 # %%
-turn: g2.Versor = g2.Scalar(sympy.cos(theta)) + g2.Scalar(sympy.sin(theta)) * g2.e_12
+turn: g2.Versor = (
+    g2.G.from_real(sympy.cos(theta)) + g2.G.from_real(sympy.sin(theta)) * g2.e_12
+)
 (x * turn).simplified()
 
 # %% [markdown]
@@ -227,7 +229,8 @@ turned
 
 # %%
 rotor: g3.Versor = (
-    g3.Scalar(sympy.cos(theta / 2)) - g3.Scalar(sympy.sin(theta / 2)) * g3.e_12
+    g3.G.from_real(sympy.cos(theta / 2))
+    - g3.G.from_real(sympy.sin(theta / 2)) * g3.e_12
 )
 rotor
 

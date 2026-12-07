@@ -55,7 +55,7 @@ from gacalc.epixscene.bootstrap_live import (
     right_angle,
     scene_around,
 )
-from gacalc.g2 import G, Scalar, Vector, Versor
+from gacalc.g2 import G, Vector, Versor
 from gacalc.nbdisplay import at_values, show_difference, show_mult
 
 # %% [markdown]
@@ -66,7 +66,7 @@ theta: sympy.Symbol = sympy.Symbol("theta", real=True)
 x_1: sympy.Symbol
 x_2: sympy.Symbol
 x_1, x_2 = sympy.symbols("x_1 x_2", real=True)
-x: Vector = Scalar(x_1) * Vector.e_1 + Scalar(x_2) * Vector.e_2
+x: Vector = G.from_real(x_1) * Vector.e_1 + G.from_real(x_2) * Vector.e_2
 x
 
 # %% [markdown]
@@ -92,7 +92,7 @@ quarter_turn
 # The full-angle rotor:
 
 # %%
-R: Versor = Scalar(sympy.cos(theta)) + Scalar(sympy.sin(theta)) * (
+R: Versor = G.from_real(sympy.cos(theta)) + G.from_real(sympy.sin(theta)) * (
     Vector.e_1 * Vector.e_2
 )
 R
@@ -160,8 +160,10 @@ fig_rotor
 
 # %%
 coordinate_formula: Vector = (
-    Scalar(x_1 * sympy.cos(theta) - x_2 * sympy.sin(theta))
-) * Vector.e_1 + (Scalar(x_1 * sympy.sin(theta) + x_2 * sympy.cos(theta))) * Vector.e_2
+    G.from_real(x_1 * sympy.cos(theta) - x_2 * sympy.sin(theta))
+) * Vector.e_1 + (
+    G.from_real(x_1 * sympy.sin(theta) + x_2 * sympy.cos(theta))
+) * Vector.e_2
 coordinate_formula
 
 # %% [markdown]
@@ -225,7 +227,7 @@ b
 
 # %%
 basis_decomposition: Vector = (
-    Scalar(x_1) * (Vector.e_1 * R) + Scalar(x_2) * (Vector.e_2 * R)
+    G.from_real(x_1) * (Vector.e_1 * R) + G.from_real(x_2) * (Vector.e_2 * R)
 ).simplified()
 basis_decomposition
 

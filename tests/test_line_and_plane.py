@@ -192,18 +192,22 @@ def assert_same(value: MultiVectorBase, reference: MultiVectorBase) -> None:
 @pytest.mark.parametrize(("factory", "image"), KINDS, ids=KIND_IDS)
 def test_generated_agrees_with_gn_reference(factory: Factory, image: str) -> None:
     a: g3.Vector = (
-        g3.Scalar(a_1) * g3.e_1 + g3.Scalar(a_2) * g3.e_2 + g3.Scalar(a_3) * g3.e_3
+        g3.G.from_real(a_1) * g3.e_1
+        + g3.G.from_real(a_2) * g3.e_2
+        + g3.G.from_real(a_3) * g3.e_3
     )
     B: g3.Bivector = (
-        g3.Scalar(b_12) * g3.Bivector.e_12
-        + g3.Scalar(b_13) * g3.Bivector.e_13
-        + g3.Scalar(b_23) * g3.Bivector.e_23
+        g3.G.from_real(b_12) * g3.Bivector.e_12
+        + g3.G.from_real(b_13) * g3.Bivector.e_13
+        + g3.G.from_real(b_23) * g3.Bivector.e_23
     )
     generated: InvertibleFunction[g3.Vector] = getattr(a, GENERATED_METHOD[image])(B)
     reference: InvertibleFunction[MultiVectorBase] = factory(as_gn(a), as_gn(B))
-    x: g3.Vector = g3.Scalar(c) * a
+    x: g3.Vector = g3.G.from_real(c) * a
     image_of_a: MultiVectorBase = getattr(as_gn(a), image)(as_gn(B))
-    z: g3.Vector = g3.Scalar(d) * g3.Vector.from_blade_dict(image_of_a.to_blade_dict())
+    z: g3.Vector = g3.G.from_real(d) * g3.Vector.from_blade_dict(
+        image_of_a.to_blade_dict()
+    )
     assert type(generated(x)) is g3.Vector
     assert_same(generated(x), reference(as_gn(x)))
     assert_same(generated.inverse(z), reference.inverse(as_gn(z)))

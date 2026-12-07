@@ -63,7 +63,7 @@ from gacalc.epixscene.bootstrap_live import (
     point,
     scene_around,
 )
-from gacalc.g2 import Scalar, Vector
+from gacalc.g2 import G, Vector
 from gacalc.nbdisplay import at_values, show_difference, show_mult
 
 # %% [markdown]
@@ -75,14 +75,14 @@ a_2: sympy.Symbol
 b_1: sympy.Symbol
 b_2: sympy.Symbol
 a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: Vector = Scalar(a_1) * Vector.e_1 + Scalar(a_2) * Vector.e_2
+a: Vector = G.from_real(a_1) * Vector.e_1 + G.from_real(a_2) * Vector.e_2
 a
 
 # %% [markdown]
 # and $\vec{\mathbf{b}}$:
 
 # %%
-b: Vector = Scalar(b_1) * Vector.e_1 + Scalar(b_2) * Vector.e_2
+b: Vector = G.from_real(b_1) * Vector.e_1 + G.from_real(b_2) * Vector.e_2
 b
 
 # %% [markdown]
@@ -146,7 +146,7 @@ fig_parts
 # Rung 1, the coordinates:
 
 # %%
-dot_coordinate: g2.Scalar = g2.Scalar.from_real(a_1 * b_1 + a_2 * b_2)
+dot_coordinate: g2.Scalar = g2.G.from_real(a_1 * b_1 + a_2 * b_2)
 dot_coordinate
 
 # %% [markdown]
@@ -183,7 +183,9 @@ dot_fixed_grade - dot_coordinate_free
 # Rung 1:
 
 # %%
-wedge_coordinate: g2.Bivector = (g2.Scalar(a_1 * b_2 - a_2 * b_1)) * g2.Bivector.e_12
+wedge_coordinate: g2.Bivector = (
+    g2.G.from_real(a_1 * b_2 - a_2 * b_1)
+) * g2.Bivector.e_12
 wedge_coordinate
 
 # %% [markdown]

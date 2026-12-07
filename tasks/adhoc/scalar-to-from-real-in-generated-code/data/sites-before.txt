@@ -1,0 +1,355 @@
+notebooks/bootstrap-product.py:72:a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+notebooks/bootstrap-product.py:113:    Scalar(a.magnitude())
+notebooks/bootstrap-product.py:115:        Scalar(measured.coefficient(e_1))
+notebooks/bootstrap-product.py:116:        + Scalar(measured.coefficient(e_2)) * (e_1 * e_2)
+notebooks/bootstrap-product.py:286:show_difference(b * b, Scalar(b.magnitude_squared()))
+notebooks/bootstrap-product.py:383:a_hat: Vector = Scalar(sympy.cos(alpha)) * e_1 + Scalar(sympy.sin(alpha)) * e_2
+notebooks/bootstrap-product.py:384:b_hat: Vector = Scalar(sympy.cos(beta)) * e_1 + Scalar(sympy.sin(beta)) * e_2
+notebooks/bootstrap-product.py:392:angle_form: Versor = Scalar(sympy.cos(beta - alpha)) + Scalar(
+notebooks/bootstrap-projection-from-product.py:65:a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+notebooks/bootstrap-projection-from-product.py:126:projection: Vector = (Scalar(x_dot_a) * a_inverse).simplified()
+notebooks/bootstrap-projection-from-product.py:221:        (Scalar(v_rotated.coefficient(e_1)) * e_1).rotate(angle).simplified(),
+notebooks/bootstrap-projection-from-product.py:222:        (Scalar(v_rotated.coefficient(e_2)) * e_2).rotate(angle).simplified(),
+notebooks/bootstrap-projection-from-product.py:238:(Scalar(1 / (a_1**2 + a_2**2)) * a).simplified()
+notebooks/bootstrap-projection-from-product.py:244:show_difference(a_inverse, Scalar(1 / (a_1**2 + a_2**2)) * a)
+notebooks/bootstrap-projection-from-product.py:258:show_difference(a * a_inverse, Scalar(1))
+notebooks/bootstrap-projection.py:73:a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+notebooks/bootstrap-projection.py:80:x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+notebooks/bootstrap-projection.py:206:P_ALONG: Point = point(coordinates=list(at_values(Scalar(x_prime_1) * e_1, values)))
+notebooks/bootstrap-projection.py:238:projection: Vector = (Scalar(x_prime_1) * e_1).rotate(theta).simplified()
+notebooks/bootstrap-projection.py:245:rejection: Vector = (Scalar(x_prime_2) * e_2).rotate(theta).simplified()
+notebooks/bootstrap-projection.py:302:        (Scalar(v_rotated.coefficient(e_1)) * e_1).rotate(angle).simplified(),
+notebooks/bootstrap-projection.py:303:        (Scalar(v_rotated.coefficient(e_2)) * e_2).rotate(angle).simplified(),
+notebooks/bootstrap-projection.py:321:Scalar(x_1) * e_1
+notebooks/bootstrap-projection.py:327:show_difference(onto_e_1[0], Scalar(x_1) * e_1)
+notebooks/bootstrap-projection.py:340:Scalar(x_2) * e_2
+notebooks/bootstrap-projection.py:346:show_difference(onto_e_1[1], Scalar(x_2) * e_2)
+notebooks/bootstrap-projection.py:361:    Scalar((a_1 * x_1 + a_2 * x_2) / (a_1**2 + a_2**2)) * a
+notebooks/bootstrap-projection.py:385:    Scalar((a_1 * x_2 - a_2 * x_1) / (a_1**2 + a_2**2)) * a.rotate_90_degrees()
+notebooks/bootstrap-rotation-from-product.py:160:R: Versor = (b * a + Scalar(a.magnitude() * b.magnitude())).simplified()
+notebooks/bootstrap-rotation-from-product.py:201:h: Vector = Scalar(b.magnitude()) * a + Scalar(a.magnitude()) * b
+notebooks/bootstrap-rotation-from-product.py:240:    return (Scalar(cos) * x + Scalar(sin) * x.rotate_90_degrees()).simplified()
+notebooks/bootstrap-rotation-from-product.py:293:(Scalar(a.magnitude()) * h).simplified()
+notebooks/bootstrap-rotation-from-product.py:299:show_difference(R * a, Scalar(a.magnitude()) * h)
+notebooks/bootstrap-rotation-from-product.py:319:a_hat: Vector = Scalar(sympy.cos(alpha)) * e_1 + Scalar(sympy.sin(alpha)) * e_2
+notebooks/bootstrap-rotation-from-product.py:320:b_hat: Vector = Scalar(sympy.cos(beta)) * e_1 + Scalar(sympy.sin(beta)) * e_2
+notebooks/bootstrap-rotation-from-product.py:321:R_unit: Versor = b_hat * a_hat + Scalar(1)
+notebooks/bootstrap-rotation-from-projection.py:76:a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+notebooks/bootstrap-rotation-from-projection.py:83:b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+notebooks/bootstrap-rotation-from-projection.py:202:cos_part: Vector = Scalar(cos) * x
+notebooks/bootstrap-rotation-from-projection.py:209:sin_part: Vector = Scalar(sin) * x.rotate_90_degrees()
+notebooks/bootstrap-rotation-from-projection.py:278:    return (Scalar(cos) * x + Scalar(sin) * x.rotate_90_degrees()).simplified()
+notebooks/bootstrap-rotation-from-projection.py:416:rotated_multiple: Vector = rotation_by_projection(a, b, Scalar(k) * x)
+notebooks/bootstrap-rotation-from-projection.py:423:(Scalar(k) * rotated).simplified()
+notebooks/bootstrap-rotation-from-projection.py:437:rescaled: Vector = rotation_by_projection(Scalar(p) * a, Scalar(q) * b, x)
+notebooks/bootstrap-rotation.py:63:x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+notebooks/bootstrap-rotation.py:114:cos_part: Vector = Scalar(sympy.cos(theta)) * x
+notebooks/bootstrap-rotation.py:121:sin_part: Vector = Scalar(sympy.sin(theta)) * quarter_turn
+notebooks/bootstrap-rotation.py:216:polar: Vector = Scalar(r * sympy.cos(beta)) * e_1 + Scalar(r * sympy.sin(beta)) * e_2
+notebooks/bootstrap-rotation.py:230:    Scalar(r * sympy.cos(beta + sympy.pi / 2)) * e_1
+notebooks/bootstrap-rotation.py:231:    + Scalar(r * sympy.sin(beta + sympy.pi / 2)) * e_2
+notebooks/bootstrap-rotation.py:254:    Scalar(r * sympy.cos(beta + theta)) * e_1
+notebooks/bootstrap-rotation.py:255:    + Scalar(r * sympy.sin(beta + theta)) * e_2
+notebooks/bootstrap-rotation.py:331:w: Vector = Scalar(w_1) * e_1 + Scalar(w_2) * e_2
+notebooks/bootstrap-rotation.py:360:(Scalar(k) * x).rotate(theta).simplified()
+notebooks/bootstrap-rotation.py:366:(Scalar(k) * x.rotate(theta)).simplified()
+notebooks/bootstrap-rotation.py:372:show_difference((Scalar(k) * x).rotate(theta), Scalar(k) * x.rotate(theta))
+notebooks/defining-g2.py:123:a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+notebooks/defining-g2.py:124:b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+notebooks/defining-g2.py:297:s: Scalar = Scalar(3)
+notebooks/defining-g2.py:318:R: Versor = Scalar(sympy.cos(theta)) + Scalar(sympy.sin(theta)) * (e_1 * e_2)
+notebooks/defining-g2.py:431:P_STEP: Point = point(coordinates=list(at_values(Scalar(a_1) * e_1, plot_values)))
+notebooks/displaygraded.py:369:    ("g2.Scalar", g2.Scalar.from_real(5)),
+notebooks/displayrotations.py:296:v_exp: g2.Vector = g2.Scalar(v1) * g2.Vector.e_1 + g2.Scalar(v2) * g2.Vector.e_2
+notebooks/displayvectorcalc.py:96:sym_a: Vector = Scalar(a_1) * i + Scalar(a_2) * j + Scalar(a_3) * k
+notebooks/displayvectorcalc.py:97:sym_b: Vector = Scalar(b_1) * i + Scalar(b_2) * j + Scalar(b_3) * k
+notebooks/frame-qr-2d.py:80:v_1: Vector = Scalar(p) * e_1 + Scalar(q) * e_2
+notebooks/frame-qr-2d.py:87:v_2: Vector = Scalar(r) * e_1 + Scalar(t) * e_2
+notebooks/frame-qr-2d.py:218:rebuilt_v_2: MultiVectorBase = (Scalar(c_21) * w_1 + 1 * w_2).simplified()
+notebooks/frame-qr-2d.py:237:P_SHADOW: Point = point(coordinates=list(at_values(Scalar(c_21) * w_1, values)))
+notebooks/frame-qr-2d.py:548:a_1: Vector = Scalar(m_1) * e_1 + Scalar(m_2) * e_2
+notebooks/frame-qr-2d.py:555:a_2: Vector = Scalar(n_1) * e_1 + Scalar(n_2) * e_2
+notebooks/frame-qr-2d.py:562:y: Vector = Scalar(y_1) * e_1 + Scalar(y_2) * e_2
+notebooks/frame-qr-2d.py:751:remainder: Vector = (y - Scalar(x_2) * a_2).simplified()
+notebooks/frame-qr-2d.py:808:x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+notebooks/frame-qr-2d.py:848:    P_X1_A1: Point = point(coordinates=list(at_values(Scalar(x_1) * a_1, peel_values)))
+notebooks/frame-qr-2d.py:849:    P_X2_A2: Point = point(coordinates=list(at_values(Scalar(x_2) * a_2, peel_values)))
+notebooks/frame-qr-2d.py:899:general: Vector = Scalar(s_1) * e_1 + Scalar(s_2) * e_2
+notebooks/frame-qr-3d.py:285:y: Vector = Scalar(y_1) * e_1 + Scalar(y_2) * e_2 + Scalar(y_3) * e_3
+notebooks/frame-qr-3d.py:417:r_1: Vector = (y - Scalar(x_3) * v_3).simplified()
+notebooks/frame-qr-3d.py:475:r_2: Vector = (r_1 - Scalar(x_2) * v_2).simplified()
+notebooks/frame-qr-3d.py:556:x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2 + Scalar(x_3) * e_3
+notebooks/frame-qr-3d.py:593:P_X1_V1: Point = point(coordinates=list(at_values(Scalar(x_1) * v_1, values)))
+notebooks/frame-qr-3d.py:594:P_X2_V2: Point = point(coordinates=list(at_values(Scalar(x_2) * v_2, values)))
+notebooks/frame-qr-3d.py:632:general: Vector = Scalar(s_1) * e_1 + Scalar(s_2) * e_2 + Scalar(s_3) * e_3
+notebooks/geometric-product.py:69:x: Vector = Scalar(x_1) * Vector.e_1 + Scalar(x_2) * Vector.e_2
+notebooks/geometric-product.py:95:R: Versor = Scalar(sympy.cos(theta)) + Scalar(sympy.sin(theta)) * (
+notebooks/geometric-product.py:163:    Scalar(x_1 * sympy.cos(theta) - x_2 * sympy.sin(theta))
+notebooks/geometric-product.py:164:) * Vector.e_1 + (Scalar(x_1 * sympy.sin(theta) + x_2 * sympy.cos(theta))) * Vector.e_2
+notebooks/geometric-product.py:228:    Scalar(x_1) * (Vector.e_1 * R) + Scalar(x_2) * (Vector.e_2 * R)
+notebooks/geometry-from-vectors.py:77:a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+notebooks/geometry-from-vectors.py:84:b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+notebooks/geometry-from-vectors.py:111:segment_point: Vector = a + Scalar(t) * (b - a)
+notebooks/geometry-from-vectors.py:273:c: Vector = Scalar(c_1) * e_1 + Scalar(c_2) * e_2
+notebooks/geometry-from-vectors.py:387:d: Vector = Scalar(d_1) * e_1 + Scalar(d_2) * e_2
+notebooks/geometry-from-vectors.py:403:side_gap: Vector = Scalar(sympy.Rational(-1, 2)) * ((b - a) - (c - d))
+notebooks/levels-of-abstraction.py:78:a: Vector = Scalar(a_1) * Vector.e_1 + Scalar(a_2) * Vector.e_2
+notebooks/levels-of-abstraction.py:85:b: Vector = Scalar(b_1) * Vector.e_1 + Scalar(b_2) * Vector.e_2
+notebooks/levels-of-abstraction.py:149:dot_coordinate: g2.Scalar = g2.Scalar.from_real(a_1 * b_1 + a_2 * b_2)
+notebooks/levels-of-abstraction.py:186:wedge_coordinate: g2.Bivector = (g2.Scalar(a_1 * b_2 - a_2 * b_1)) * g2.Bivector.e_12
+notebooks/notation.py:107:f: InvertibleFunction[Vector] = translate(b=Scalar(b) * e_1) @ uniform_scale(m=m)
+notebooks/notation.py:108:f(Scalar(x) * e_1)
+notebooks/notation.py:114:show_difference(f(Scalar(x) * e_1), Scalar(y) * e_1)
+notebooks/one-dimension.py:75:x: Vector = Scalar(x_1) * e_1
+notebooks/one-dimension.py:76:b: Vector = Scalar(b_1) * e_1
+notebooks/plotting-a-table.py:77:x: Vector = Scalar(x_1) * e_1
+notebooks/plotting-a-table.py:84:b: Vector = Scalar(b_1) * e_1
+notebooks/plotting-a-table.py:233:graph_paper_point: Vector = x + Scalar(m * x_1 + b_1) * e_2
+notebooks/plotting-a-table.py:395:    return Scalar(number * number) * e_1
+notebooks/product-from-projection.py:75:b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+notebooks/product-from-projection.py:82:a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+notebooks/product-from-projection.py:139:P_ALONG: Point = point(coordinates=list(at_values(Scalar(b_prime_1) * e_1, values)))
+notebooks/product-from-projection.py:219:    Scalar(a.magnitude())
+notebooks/product-from-projection.py:220:    * (Versor.from_real(b_prime_1) + Scalar(b_prime_2) * (Vector.e_1 * Vector.e_2))
+notebooks/product-from-projection.py:278:show_difference(wedge, Scalar(a.magnitude() * b_prime_2) * (Vector.e_1 * Vector.e_2))
+notebooks/product-from-projection.py:285:(Scalar(dot) + wedge).simplified()
+notebooks/product-from-projection.py:291:show_difference(product, Scalar(dot) + wedge)
+notebooks/product-from-projection.py:339:on_bisector: Vector = (a + b) / 2 + Scalar(t) * (b - a).rotate_90_degrees()
+notebooks/proof-cross.py:76:a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2 + Scalar(a_3) * e_3
+notebooks/proof-cross.py:129:    g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2,
+notebooks/proof-cross.py:149:    g2.Scalar(a_step_1.coefficient(e_1)) * g2.e_1
+notebooks/proof-cross.py:150:    + g2.Scalar(a_step_1.coefficient(e_3)) * g2.e_2,
+notebooks/proof-cross.py:221:    g2.Scalar(b_aligned.coefficient(e_2)) * g2.e_1
+notebooks/proof-cross.py:222:    + g2.Scalar(b_aligned.coefficient(e_3)) * g2.e_2,
+notebooks/proof-cross.py:250:    Scalar(a_aligned.coefficient(e_1) * b_reduced.coefficient(e_2)) * e_3
+notebooks/proof-projection-3d.py:80:a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2 + Scalar(a_3) * e_3
+notebooks/proof-projection-3d.py:120:    g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2,
+notebooks/proof-projection-3d.py:141:    g2.Scalar(a_step_1.coefficient(e_1)) * g2.e_1
+notebooks/proof-projection-3d.py:142:    + g2.Scalar(a_step_1.coefficient(e_3)) * g2.e_2,
+notebooks/proof-projection-3d.py:212:x_part: Vector = (Scalar(x_aligned.coefficient(e_1)) * e_1).simplified()
+notebooks/proof-projection-3d.py:220:    Scalar(x_aligned.coefficient(e_2)) * e_2 + Scalar(x_aligned.coefficient(e_3)) * e_3
+notebooks/proof-projection.py:219:P_ALONG: Point = point(coordinates=list(at_values(Scalar(x_prime_1) * e_1, values)))
+notebooks/proof-projection.py:259:projection: Vector = inverse(R)(Scalar(x_prime_1) * e_1).simplified()
+notebooks/proof-projection.py:272:rejection: Vector = inverse(R)(Scalar(x_prime_2) * e_2).simplified()
+notebooks/proof-reciprocal-frame.py:85:a_1: MultiVectorBase = Scalar(p) * e_1 + Scalar(q) * e_2
+notebooks/proof-reciprocal-frame.py:92:a_2: MultiVectorBase = Scalar(r) * e_1 + Scalar(t) * e_2
+notebooks/proof-reciprocal-frame.py:100:y: MultiVectorBase = Scalar(x_1) * a_1 + Scalar(x_2) * a_2
+notebooks/proof-reciprocal-frame.py:289:        Scalar(upper.dot(y).scalar_part()) * lower
+notebooks/proof-reciprocal-frame.py:314:P_X1_A1: Point = point(coordinates=list(at_values(Scalar(x_1) * a_1, values)))
+notebooks/proof-reciprocal-frame.py:377:folded: MultiVectorBase = (Scalar(1 / height_of_a_1) * m).simplified()
+notebooks/proof-reciprocal-frame.py:409:    Scalar(1 / w_2.magnitude_squared()) * w_2
+notebooks/proof-reciprocal-frame.py:435:x: MultiVectorBase = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+notebooks/proof-reciprocal-frame.py:522:    g3.Scalar(z_1) * g3.e_1 + g3.Scalar(z_2) * g3.e_2 + g3.Scalar(z_3) * g3.e_3
+notebooks/proof-reciprocal-frame.py:620:        g3.Scalar(upper.dot(z).scalar_part()) * lower
+notebooks/proof-reciprocal-frame.py:641:    g3.Scalar(sympy.Integer(1) / n.dot(b_1).scalar_part()) * n
+notebooks/proof-reciprocal-frame.py:657:    g3.Scalar(sympy.Integer(1) / w_3.magnitude_squared()) * w_3
+notebooks/proof-rotate-from-a-to-b.py:74:x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+notebooks/proof-rotate-from-a-to-b.py:169:    return Scalar(cos) * x + Scalar(sin) * x.rotate_90_degrees()
+notebooks/proof-rotate-from-a-to-b.py:209:a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+notebooks/proof-rotate-from-a-to-b.py:216:b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+notebooks/proof-rotate-from-a-to-b.py:266:Scalar(a.magnitude()) * e_1
+notebooks/proof-rotate-from-a-to-b.py:272:show_difference(a_on_axis, Scalar(a.magnitude()) * e_1)
+notebooks/proof-rotate-from-a-to-b.py:493:a_length_along_b: Vector = (Scalar(a.magnitude() / b.magnitude()) * b).simplified()
+notebooks/reference-dual.py:107:g2.Scalar(m).dual()
+notebooks/reference-exponential.py:63:turn: g2.Versor = (g2.Scalar(theta) * g2.e_12).exp()
+notebooks/reference-exponential.py:90:rotor: g3.Versor = (g3.Scalar(-theta / 2) * g3.e_12).exp()
+notebooks/reference-projection-rejection.py:84:a: g2.Vector = g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2
+notebooks/reference-projection-rejection.py:85:x: g2.Vector = g2.Scalar(x_1) * g2.e_1 + g2.Scalar(x_2) * g2.e_2
+notebooks/reference-reflection.py:80:x: g2.Vector = g2.Scalar(x_1) * g2.e_1 + g2.Scalar(x_2) * g2.e_2
+notebooks/reference-reflection.py:81:a: g2.Vector = g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2
+notebooks/reference-rotation.py:130:turn: g2.Versor = g2.Scalar(sympy.cos(theta)) + g2.Scalar(sympy.sin(theta)) * g2.e_12
+notebooks/reference-rotation.py:230:    g3.Scalar(sympy.cos(theta / 2)) - g3.Scalar(sympy.sin(theta / 2)) * g3.e_12
+notebooks/reflection.py:152:flipped: Vector = Scalar(x_prime_1) * e_1 - Scalar(x_prime_2) * e_2
+notebooks/relative-graph-paper.py:75:x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+notebooks/rotate.py:65:a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+notebooks/rotate.py:72:b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+notebooks/rotate.py:133:a_length_along_b: Vector = (Scalar(a.magnitude() / b.magnitude()) * b).simplified()
+notebooks/rotate.py:155:    Scalar(p) * a,
+notebooks/rotate.py:156:    Scalar(q) * b,
+notebooks/rotation-from-vectors.py:67:    Scalar(sympy.cos(alpha)) * Vector.e_1 + Scalar(sympy.sin(alpha)) * Vector.e_2
+notebooks/rotation-from-vectors.py:76:    Scalar(sympy.cos(beta)) * Vector.e_1 + Scalar(sympy.sin(beta)) * Vector.e_2
+notebooks/rotation-from-vectors.py:275:expected: Vector = (Scalar(a.magnitude() / b.magnitude()) * b).simplified()
+notebooks/three-dimensions.py:65:    g3.Scalar(p_1) * g3.Vector.e_1
+notebooks/three-dimensions.py:66:    + g3.Scalar(p_2) * g3.Vector.e_2
+notebooks/three-dimensions.py:67:    + g3.Scalar(p_3) * g3.Vector.e_3
+notebooks/three-dimensions.py:76:    g3.Scalar(q_1) * g3.Vector.e_1
+notebooks/three-dimensions.py:77:    + g3.Scalar(q_2) * g3.Vector.e_2
+notebooks/three-dimensions.py:78:    + g3.Scalar(q_3) * g3.Vector.e_3
+notebooks/vectors-as-number-lines.py:72:on_line: Vector = Scalar(t) * v
+notebooks/vectors-as-number-lines.py:112:coordinate_along(Scalar(x) * e_1, along=1 * e_1)
+notebooks/vectors-as-number-lines.py:144:sympy.simplify(sympy.sympify(coordinate_along(on_line, along=Scalar(s) * v)))
+src/gacalc/base.py:777:            >>> Scalar.from_real(3).scalar_part()
+src/gacalc/base.py:779:            >>> Scalar.from_real(7).to_blade_dict() == {(): 7}  # scalar blade is ()
+src/gacalc/nbdisplay.py:76:    >>> a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+src/gacalc/nbdisplay.py:623:        ...     Scalar(a * b + a * c) * e_1, Scalar(a * c + a * b) * e_1
+src/gacalc/standardposition.py:129:        return g2.Scalar(cos) * v + g2.Scalar(sin) * v.rotate_90_degrees()
+src/gacalc/standardposition.py:132:        return g2.Scalar(cos) * v - g2.Scalar(sin) * v.rotate_90_degrees()
+src/gacalc/standardposition.py:189:    turned: g2.Vector = rotation(g2.Scalar(x) * g2.e_1 + g2.Scalar(y) * g2.e_2)
+src/gacalc/standardposition.py:221:    shadow: g2.Vector = g2.Scalar(b_x) * g2.e_1 + g2.Scalar(b_y) * g2.e_2
+src/gacalc/standardposition.py:222:    shadow_on_x_axis: g2.Vector = g2.Scalar(shadow.magnitude()) * g2.e_1
+src/gacalc/standardposition.py:223:    tilt: g2.Vector = g2.Scalar(shadow.magnitude()) * g2.e_1 + g2.Scalar(b_z) * g2.e_2
+src/gacalc/standardposition.py:224:    tilt_on_x_axis: g2.Vector = g2.Scalar(b.magnitude()) * g2.e_1
+tests/test_bivector_rotation.py:114:        g2.Scalar(sympy.cos(θ)) * g2.Vector.e_1
+tests/test_bivector_rotation.py:115:        + g2.Scalar(sympy.sin(θ)) * g2.Vector.e_2
+tests/test_frame_svd.py:215:        g2.Scalar(g_12) * g2.e_1 + g2.Scalar(λ_1 - g_11) * g2.e_2
+tests/test_frame_svd.py:234:    u_1: g2.Vector = g2.Scalar(c) * g2.e_1 + g2.Scalar(s) * g2.e_2
+tests/test_frame_svd.py:236:    v_1: g2.Vector = g2.Scalar(5 * w_cos) * u_1 - g2.Scalar(2 * w_sin) * u_2
+tests/test_frame_svd.py:237:    v_2: g2.Vector = g2.Scalar(5 * w_sin) * u_1 + g2.Scalar(2 * w_cos) * u_2
+tests/test_graded.py:286:    s5: g2.Scalar = g2.Scalar.from_real(5)
+tests/test_graded.py:323:    a: g2.Vector = g2.Scalar((x + 1) ** 2) * g2.Vector.e_1 + 1 * g2.Vector.e_2
+tests/test_graded.py:324:    b: g2.Vector = (g2.Scalar(x**2 + 2 * x + 1)) * g2.Vector.e_1 + 1 * g2.Vector.e_2
+tests/test_graded.py:361:        g2.Scalar(a1) * g2.Vector.e_1 + g2.Scalar(a2) * g2.Vector.e_2
+tests/test_graded.py:362:    ) * (g2.Scalar(b1) * g2.Vector.e_1 + g2.Scalar(b2) * g2.Vector.e_2)
+tests/test_graded.py:480:    assert list(module.Scalar.from_real(3)) == [3]
+tests/test_graded.py:481:    assert list(module.Scalar.from_real(0)) == [0]
+tests/test_graded.py:536:    assert space.r_vector_part(4) == g3.Scalar(0)
+tests/test_line_and_plane.py:195:        g3.Scalar(a_1) * g3.e_1 + g3.Scalar(a_2) * g3.e_2 + g3.Scalar(a_3) * g3.e_3
+tests/test_line_and_plane.py:198:        g3.Scalar(b_12) * g3.Bivector.e_12
+tests/test_line_and_plane.py:199:        + g3.Scalar(b_13) * g3.Bivector.e_13
+tests/test_line_and_plane.py:200:        + g3.Scalar(b_23) * g3.Bivector.e_23
+tests/test_line_and_plane.py:204:    x: g3.Vector = g3.Scalar(c) * a
+tests/test_line_and_plane.py:206:    z: g3.Vector = g3.Scalar(d) * g3.Vector.from_blade_dict(image_of_a.to_blade_dict())
+tests/test_line_to_line_generated.py:97:    x: MultiVectorBase = module.Scalar(c) * a
+tests/test_line_to_line_generated.py:98:    z: MultiVectorBase = module.Scalar(d) * module.Vector.from_blade_dict(
+tests/test_matrix_template.py:107:        b=g2.Scalar(TX) * g2.Vector.e_1 + g2.Scalar(TY) * g2.Vector.e_2
+tests/test_matrix_template.py:133:            translate(b=g2.Scalar(TX) * g2.Vector.e_1 + g2.Scalar(TY) * g2.Vector.e_2),
+tests/test_matrix_template.py:210:            translate(b=g3.Scalar(TX) * g3.Vector.e_1 + g3.Scalar(TY) * g3.Vector.e_2),
+tests/test_matrix_template.py:240:                b=g3.Scalar(TX) * g3.Vector.e_1
+tests/test_matrix_template.py:241:                + g3.Scalar(TY) * g3.Vector.e_2
+tests/test_matrix_template.py:242:                + g3.Scalar(TZ) * g3.Vector.e_3
+tests/test_matrix_template.py:273:        b=g3.Scalar(TX) * g3.Vector.e_1
+tests/test_matrix_template.py:318:            translate(b=g3.Scalar(TX) * g3.Vector.e_1 + g3.Scalar(TY) * g3.Vector.e_2),
+tests/test_matrix_template.py:423:        b=g2.Scalar(TX) * g2.Vector.e_1 + g2.Scalar(TY) * g2.Vector.e_2
+tests/test_measure.py:83:_A2: g2.Vector = g2.Scalar(_a1) * g2.e_1 + g2.Scalar(_a2) * g2.e_2
+tests/test_measure.py:84:_B2: g2.Vector = g2.Scalar(_b1) * g2.e_1 + g2.Scalar(_b2) * g2.e_2
+tests/test_measure.py:86:    g3.Scalar(_a1) * g3.e_1 + g3.Scalar(_a2) * g3.e_2 + g3.Scalar(_a3) * g3.e_3
+tests/test_measure.py:89:    g3.Scalar(_b1) * g3.e_1 + g3.Scalar(_b2) * g3.e_2 + g3.Scalar(_b3) * g3.e_3
+tests/test_measure.py:92:    g3.Scalar(_c1) * g3.e_1 + g3.Scalar(_c2) * g3.e_2 + g3.Scalar(_c3) * g3.e_3
+tests/test_operator_typing.py:189:    typing.assert_type(v.r_vector_part(0), g2.Scalar)  # absent grade -> g2.Scalar(0)
+tests/test_operator_typing.py:197:    )  # absent grade -> g2.Scalar(0)
+tests/test_operator_typing.py:262:    )  # grade -1 -> g2.Scalar(0)
+tests/test_plane_rotation.py:225:    a: g2.Vector = g2.Scalar(a_1) * g2.Vector.e_1 + g2.Scalar(a_2) * g2.Vector.e_2
+tests/test_plane_rotation.py:226:    b: g2.Vector = g2.Scalar(b_1) * g2.Vector.e_1 + g2.Scalar(b_2) * g2.Vector.e_2
+tests/test_plane_rotation.py:228:        g2.Scalar(sympy.cos(theta)) + g2.Scalar(sympy.sin(theta)) * g2.Bivector.e_12
+tests/test_plane_rotation.py:231:    basis_decomposition: g2.Vector = g2.Scalar(a_1) * (
+tests/test_plane_rotation.py:233:    ) + g2.Scalar(a_2) * (g2.Vector.e_2 * rotor)
+tests/test_reference_notebook_identities.py:66:        g2.Scalar(a.signed_area(b)) * v.rotate_90_degrees(),
+tests/test_reference_notebook_identities.py:73:        g3.Scalar(w.dot(p).scalar_part()) * q - g3.Scalar(w.dot(q).scalar_part()) * p,
+tests/test_reference_notebook_identities.py:88:    turn: g2.Versor = (g2.Scalar(angle) * g2.e_12).exp()
+tests/test_reference_notebook_identities.py:119:        g2.Scalar((a_1 * b_1 + a_2 * b_2) / (a_1**2 + a_2**2)) * a,
+tests/test_reference_notebook_identities.py:124:        g2.Scalar((a_1 * b_2 - a_2 * b_1) / (a_1**2 + a_2**2)) * a.rotate_90_degrees(),
+tests/test_reference_notebook_identities.py:143:        (g3.Scalar(1 / p.signed_volume(q, w)) * q.cross(w)).simplified(),
+tests/test_reference_notebook_identities.py:152:        g2.Scalar(2 * (a_1 * b_1 + a_2 * b_2) / (b_1**2 + b_2**2)) * b - a,
+tests/test_reference_notebook_identities.py:159:        (g3.Scalar(2) * w.projected_onto(p) - w).simplified(),
+tests/test_reference_notebook_identities.py:181:        g2.Scalar(sympy.cos(theta)) + g2.Scalar(sympy.sin(theta)) * g2.e_12
+tests/test_reference_notebook_identities.py:202:    assert_same((w ^ p ^ q).simplified(), g3.Scalar(w.signed_volume(p, q)) * g3.e_123)
+tests/test_rotate_90_degrees.py:85:        turn(g2.Scalar.from_real(2))  # ty: ignore[invalid-argument-type]
+tests/test_rotor_from_vectors.py:59:        g2.Scalar(a1) * g2.Vector.e_1 + g2.Scalar(a2) * g2.Vector.e_2,
+tests/test_rotor_from_vectors.py:60:        g2.Scalar(b1) * g2.Vector.e_1 + g2.Scalar(b2) * g2.Vector.e_2,
+tests/test_rotor_from_vectors.py:63:        g3.Scalar(a1) * g3.Vector.e_1
+tests/test_rotor_from_vectors.py:64:        + g3.Scalar(a2) * g3.Vector.e_2
+tests/test_rotor_from_vectors.py:65:        + g3.Scalar(a3) * g3.Vector.e_3,
+tests/test_rotor_from_vectors.py:66:        g3.Scalar(b1) * g3.Vector.e_1
+tests/test_rotor_from_vectors.py:67:        + g3.Scalar(b2) * g3.Vector.e_2
+tests/test_rotor_from_vectors.py:68:        + g3.Scalar(b3) * g3.Vector.e_3,
+tests/test_rotor_from_vectors.py:93:    a: g2.Vector = g2.Scalar(a1) * g2.Vector.e_1 + g2.Scalar(a2) * g2.Vector.e_2
+tests/test_rotor_from_vectors.py:94:    b: g2.Vector = g2.Scalar(b1) * g2.Vector.e_1 + g2.Scalar(b2) * g2.Vector.e_2
+tests/test_rotor_from_vectors.py:111:        g2.Scalar(syms[0]) * g2.Vector.e_1 + g2.Scalar(syms[1]) * g2.Vector.e_2
+tests/test_rotor_from_vectors.py:114:        g2.Scalar(syms[2]) * g2.Vector.e_1 + g2.Scalar(syms[3]) * g2.Vector.e_2
+tests/test_rotor_from_vectors.py:117:        g2.Scalar(syms[4]) * g2.Vector.e_1 + g2.Scalar(syms[5]) * g2.Vector.e_2
+tests/test_rotor_from_vectors.py:145:        g3.Scalar(a.magnitude() / b.magnitude()) * b
+tests/test_rotor_from_vectors.py:162:    b: g2.Vector = (g2.Scalar(2 * c**2 - 1)) * g2.Vector.e_1 + (
+tests/test_rotor_from_vectors.py:163:        g2.Scalar(2 * s * c)
+tests/test_signed_sine.py:46:    u: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+tests/test_signed_sine.py:47:    v: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+tests/test_standardposition.py:100:    assert project_sp(a, Scalar(b_3) * e_3) == 3 * e_3
+tests/test_symbolic_equality.py:29:        g2.Scalar((x + 1) ** 2) * g2.Vector.e_1
+tests/test_symbolic_equality.py:30:        + g2.Scalar(sympy.sin(x) ** 2) * g2.Vector.e_2
+tests/test_symbolic_equality.py:32:    b: g2.Vector = (g2.Scalar(x**2 + 2 * x + 1)) * g2.Vector.e_1 + (
+tests/test_symbolic_equality.py:33:        g2.Scalar(1 - sympy.cos(x) ** 2)
+tests/test_symbolic_equality.py:41:    a: g2.Vector = g2.Scalar(x) * g2.Vector.e_1
+tests/test_symbolic_equality.py:42:    assert not a.symbolically_equal((g2.Scalar(x + 1)) * g2.Vector.e_1)
+tests/test_symbolic_equality.py:44:        g2.Scalar(x) * g2.Vector.e_2
+tests/test_symbolic_equality.py:56:    specialized: g2.Vector = g2.Scalar((x + 1) ** 2) * g2.Vector.e_1
+tests/test_symbolic_equality.py:69:    a: g2.Vector = g2.Scalar(sympy.sqrt(4 * c**4 + 4 * s**2 * c**2)) * g2.Vector.e_1
+tests/test_symbolic_equality.py:70:    b: g2.Vector = (g2.Scalar(2 * c)) * g2.Vector.e_1
+tests/test_vectorcalc.py:86:    a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2 + Scalar(a_3) * e_3
+tests/test_vectorcalc.py:87:    b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2 + Scalar(b_3) * e_3
+tests/test_versor_extraction.py:52:    rebuilt: MultiVectorBase = g3.Scalar(R.magnitude()) * (
+tests/test_versor_extraction.py:66:    versor: MultiVectorBase = g2.Scalar(c) + g2.Scalar(s) * plane
+tests/test_versor_extraction.py:72:    rebuilt: MultiVectorBase = g2.Scalar(versor.magnitude()) * (
+tests/test_versor_extraction.py:73:        g2.Scalar(sympy.cos(versor.angle()))
+tests/test_versor_extraction.py:74:        + g2.Scalar(sympy.sin(versor.angle())) * versor.plane_of_rotation()
+tools/gen_specialized.py:539:            "    >>> (1 * Bivector.e_12).dual() == Scalar.from_real(1)\n"
+tools/gen_specialized.py:566:            "    >>> (1 * Vector.e_1).dual() == Scalar.from_real(1)\n"
+tools/gen_specialized.py:813:        f"    >>> Scalar.from_real(1).dual() == {top}\n"
+tools/gen_specialized.py:955:        "    >>> Scalar.from_real(3).reverse() == Scalar.from_real(3)\n"
+tools/gen_specialized.py:1082:        "    >>> (1 * Bivector.e_12) * (1 * Bivector.e_12) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:1097:        "    >>> B._geometric_product(B) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:1111:        "    >>> (1 * Bivector.e_12).dot(1 * Bivector.e_12) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:1126:        "    >>> B.inner_product(B) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:1128:        "    >>> (2 * B).inner_product(3 * B) == Scalar.from_real(-6)\n"
+tools/gen_specialized.py:1142:        "    >>> (1 * Bivector.e_12).left_contraction(1 * Bivector.e_12) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:1365:        "    >>> ((1 * Bivector.e_12) < (1 * Bivector.e_12)) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:1422:        "    >>> Scalar.from_real(2) + Scalar.from_real(3) == Scalar.from_real(5)\n"
+tools/gen_specialized.py:1435:        "    >>> Scalar.from_real(5) - Scalar.from_real(3) == Scalar.from_real(2)\n"
+tools/gen_specialized.py:1445:        "    >>> -Scalar.from_real(3) == Scalar.from_real(-3)\n"
+tools/gen_specialized.py:1459:        "    >>> Scalar.from_real(2) * Scalar.from_real(3) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:1472:        "    >>> α: Scalar = Scalar.from_real(2)\n"
+tools/gen_specialized.py:1473:        "    >>> α._geometric_product(Scalar.from_real(3)) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:1489:        "    >>> Scalar.from_real(2).dot(Scalar.from_real(3)) == Scalar.zero()\n"
+tools/gen_specialized.py:1503:        "    >>> α: Scalar = Scalar.from_real(2)\n"
+tools/gen_specialized.py:1504:        "    >>> α.inner_product(Scalar.from_real(3)) == Scalar.zero()\n"
+tools/gen_specialized.py:1518:        "    >>> Scalar.from_real(2).wedge(Scalar.from_real(3)) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:1532:        "    >>> α: Scalar = Scalar.from_real(2)\n"
+tools/gen_specialized.py:1533:        "    >>> α.wedge(Scalar.from_real(3)) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:1548:        "    >>> Scalar.from_real(2) ^ Scalar.from_real(3) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:1562:        "    >>> α: Scalar = Scalar.from_real(2)\n"
+tools/gen_specialized.py:1580:        "    >>> α: Scalar = Scalar.from_real(2)\n"
+tools/gen_specialized.py:1581:        "    >>> α.right_contraction(Scalar.from_real(3)) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:1594:        "    >>> Scalar.from_real(3).even_part() == Scalar.from_real(3)\n"
+tools/gen_specialized.py:1604:        "    >>> Scalar.from_real(3).odd_part() == Scalar.zero()\n"
+tools/gen_specialized.py:1614:        "    >>> Scalar.from_real(3).scalar_part()\n"
+tools/gen_specialized.py:1628:        "    >>> Scalar.from_real(3).r_vector_part(0) == Scalar.from_real(3)\n"
+tools/gen_specialized.py:1638:        "    >>> Scalar.from_real(3).grades()\n"
+tools/gen_specialized.py:1648:        "    >>> list(Scalar.from_real(3))\n"
+tools/gen_specialized.py:1666:        "    >>> α: Scalar = Scalar.from_real(0.1 + 0.2)\n"
+tools/gen_specialized.py:1667:        "    >>> α == Scalar.from_real(0.3)\n"
+tools/gen_specialized.py:1669:        "    >>> α.isclose(Scalar.from_real(0.3), rel_tol=1e-9)\n"
+tools/gen_specialized.py:1683:        "    >>> Scalar.from_blade_dict({(): 3}) == Scalar.from_real(3)\n"
+tools/gen_specialized.py:1693:        "    >>> Scalar.from_real(3).to_blade_dict()\n"
+tools/gen_specialized.py:1706:        "    >>> (Scalar.from_real(2) < (1 * Vector.e_1)) == 2 * Vector.e_1\n"
+tools/gen_specialized.py:1719:        "    >>> (Scalar.from_real(2) > Scalar.from_real(3)) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:1732:        "    >>> 1 + Scalar.from_real(2) == Scalar.from_real(3)\n"
+tools/gen_specialized.py:1745:        "    >>> 3 * Scalar.from_real(2) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:1803:        "    >>> (1 * Vector.e_1) * (1 * Vector.e_1) == Scalar.from_real(1)\n"
+tools/gen_specialized.py:1822:                "    >>> a._geometric_product(3 * Vector.e_1) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:1830:                "    >>> a._geometric_product(3 * Vector.e_1) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:1849:        "    >>> (1 * Vector.e_1).dot(1 * Vector.e_1) == Scalar.from_real(1)\n"
+tools/gen_specialized.py:1865:                "    >>> a.inner_product(3 * Vector.e_1) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:1873:                "    >>> a.inner_product(3 * Vector.e_1) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:1920:                "    >>> a.left_contraction(3 * Vector.e_1) == Scalar.from_real(3)\n"
+tools/gen_specialized.py:1930:                "    >>> a.left_contraction(3 * Vector.e_1) == Scalar.from_real(3)\n"
+tools/gen_specialized.py:1947:        "    >>> a.right_contraction(3 * Vector.e_1) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:2105:                "    >>> R == Scalar.from_real(1)\n"
+tools/gen_specialized.py:2436:        "    >>> ((1 * Vector.e_1) < (3 * Vector.e_1)) == Scalar.from_real(3)\n"
+tools/gen_specialized.py:2449:        "    >>> ((1 * Vector.e_1) > (3 * Vector.e_1)) == Scalar.from_real(3)\n"
+tools/gen_specialized.py:2534:        "    >>> (1 * Trivector.e_123) * (1 * Trivector.e_123) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:2551:        "    >>> I._geometric_product(I) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:2567:        "    >>> (1 * Trivector.e_123).dot(1 * Trivector.e_123) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:2582:        "    >>> I.inner_product(I) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:2596:        "    >>> I.left_contraction(I) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:2643:        "    >>> I.wedge(Scalar.from_real(2)) == 2 * Trivector.e_123\n"
+tools/gen_specialized.py:2666:        "    >>> (1 * Trivector.e_123).dual() == Scalar.from_real(1)\n"
+tools/gen_specialized.py:2797:        "    >>> (I < I) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:3000:        "    >>> (1 + 1 * Versor.e_12).r_vector_part(0) == Scalar.from_real(1)\n"
+tools/gen_specialized.py:3024:        "    >>> (1 * Versor.e_12).dot(1 * Versor.e_12) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:3038:        "    >>> R.inner_product(R) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:3057:        "    >>> R.left_contraction(R) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:3186:        "    >>> ((1 * Versor.e_12) < (1 * Versor.e_12)) == Scalar.from_real(-1)\n"
+tools/gen_specialized.py:3400:        "    >>> (2 * Odd.e_1).dot(3 * Odd.e_1) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:3413:        "    >>> (2 * Odd.e_1).inner_product(3 * Odd.e_1) == Scalar.from_real(6)\n"
+tools/gen_specialized.py:3500:        "    >>> (1 * Odd.e_123).dual() == Scalar.from_real(1)\n"
+tools/gen_specialized.py:4937:    # module, so ``return Scalar(...)`` against ``-> typing.Self`` is (wrongly, but
+tools/gen_specialized.py:7544:                                "Scalar(cos_angle) * self"
+tools/gen_specialized.py:7545:                                " + Scalar(sin_angle) * self.rotate_90_degrees()"

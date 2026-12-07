@@ -48,7 +48,7 @@ from gacalc.epixscene.bootstrap_live import (
     point,
     scene_around,
 )
-from gacalc.g2 import G, Scalar, Vector, Versor, e_1, e_2
+from gacalc.g2 import G, Vector, Versor, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 from gacalc.transforms import versor_rotation
 
@@ -157,7 +157,7 @@ fig_one_sided
 # rotation.
 
 # %%
-R: Versor = (b * a + Scalar(a.magnitude() * b.magnitude())).simplified()
+R: Versor = (b * a + G.from_real(a.magnitude() * b.magnitude())).simplified()
 R
 
 # %% [markdown]
@@ -198,7 +198,7 @@ at_values(sandwich, values)
 # Drawn at the plot values:
 
 # %%
-h: Vector = Scalar(b.magnitude()) * a + Scalar(a.magnitude()) * b
+h: Vector = G.from_real(b.magnitude()) * a + G.from_real(a.magnitude()) * b
 P_H: Point = point(coordinates=list(at_values(h.normalize(), values)))
 P_SANDWICH: Point = point(coordinates=list(at_values(sandwich, values)))
 fig_sandwich: PendingFigure
@@ -237,7 +237,9 @@ def rotation_by_projection(a: Vector, b: Vector, x: Vector) -> Vector:
     measured: Vector = b.rotate(-sympy.atan2(a.coefficient(e_2), a.coefficient(e_1)))
     cos: Real = measured.coefficient(e_1) / b.magnitude()
     sin: Real = measured.coefficient(e_2) / b.magnitude()
-    return (Scalar(cos) * x + Scalar(sin) * x.rotate_90_degrees()).simplified()
+    return (
+        G.from_real(cos) * x + G.from_real(sin) * x.rotate_90_degrees()
+    ).simplified()
 
 
 # %% [markdown]
@@ -290,13 +292,13 @@ rotation_by_projection(b, a, x)
 # $|\vec{\mathbf{a}}| * \vec{\mathbf{h}}$:
 
 # %%
-(Scalar(a.magnitude()) * h).simplified()
+(G.from_real(a.magnitude()) * h).simplified()
 
 # %% [markdown]
 # Their difference:
 
 # %%
-show_difference(R * a, Scalar(a.magnitude()) * h)
+show_difference(R * a, G.from_real(a.magnitude()) * h)
 
 # %% [markdown]
 # ### The sandwich is the one-sided form
@@ -316,9 +318,11 @@ show_difference(sandwich, one_sided)
 alpha: sympy.Symbol
 beta: sympy.Symbol
 alpha, beta = sympy.symbols("alpha beta", real=True)
-a_hat: Vector = Scalar(sympy.cos(alpha)) * e_1 + Scalar(sympy.sin(alpha)) * e_2
-b_hat: Vector = Scalar(sympy.cos(beta)) * e_1 + Scalar(sympy.sin(beta)) * e_2
-R_unit: Versor = b_hat * a_hat + Scalar(1)
+a_hat: Vector = (
+    G.from_real(sympy.cos(alpha)) * e_1 + G.from_real(sympy.sin(alpha)) * e_2
+)
+b_hat: Vector = G.from_real(sympy.cos(beta)) * e_1 + G.from_real(sympy.sin(beta)) * e_2
+R_unit: Versor = b_hat * a_hat + G.from_real(1)
 (R_unit.reverse() * R_unit.inverse()).simplified()
 
 # %% [markdown]

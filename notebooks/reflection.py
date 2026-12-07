@@ -56,7 +56,7 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.functions import InvertibleFunction, inverse
-from gacalc.g2 import G, Scalar, Vector, e_1, e_2
+from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 from gacalc.standardposition import rotation_from_to
 
@@ -149,7 +149,7 @@ x_prime_2
 # $x'_1 * \vec{\mathbf{e}}_1 - x'_2 * \vec{\mathbf{e}}_2$:
 
 # %%
-flipped: Vector = Scalar(x_prime_1) * e_1 - Scalar(x_prime_2) * e_2
+flipped: Vector = G.from_real(x_prime_1) * e_1 - G.from_real(x_prime_2) * e_2
 flipped
 
 # %% [markdown]

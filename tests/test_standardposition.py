@@ -29,7 +29,7 @@ import sympy
 import gacalc.g3 as g3
 import gacalc.gn as gn
 from gacalc.base import MultiVectorBase
-from gacalc.g3 import G, Scalar, Vector, e_1, e_2, e_3
+from gacalc.g3 import G, Vector, e_1, e_2, e_3
 from gacalc.gn import Gn
 from gacalc.standardposition import project_sp, reject_sp
 
@@ -97,7 +97,7 @@ def test_project_sp_along_e_3_matches_canonical() -> None:
 def test_project_sp_along_e_3_symbolic() -> None:
     b_3: sympy.Symbol = sympy.Symbol("b_3", positive=True)
     a: Vector = 1 * e_1 + 2 * e_2 + 3 * e_3
-    assert project_sp(a, Scalar(b_3) * e_3) == 3 * e_3
+    assert project_sp(a, G.from_real(b_3) * e_3) == 3 * e_3
 
 
 def test_project_sp_raises_for_zero_b() -> None:

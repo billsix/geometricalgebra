@@ -283,7 +283,7 @@ def test_exp_narrows_bivector_to_rotor() -> None:
 
 
 def test_scalar_type() -> None:
-    s5: g2.Scalar = g2.Scalar.from_real(5)
+    s5: g2.Scalar = g2.G.from_real(5)
     v: g2.Vector = 3 * g2.Vector.e_1 + 4 * g2.Vector.e_2
     assert type(s5 * v) is g2.Vector and s5 * v == 15 * gn.e_1 + 20 * gn.e_2
     assert type(3 * v) is g2.Vector and 3 * v == 9 * gn.e_1 + 12 * gn.e_2
@@ -320,8 +320,10 @@ def test_same_type_eq_fast_path_stays_simplify_aware() -> None:
     x: sympy.Symbol = sympy.symbols("x")
 
     # a fielded type (Vector) -- exercises the class_header_stmts eq_method path
-    a: g2.Vector = g2.Scalar((x + 1) ** 2) * g2.Vector.e_1 + 1 * g2.Vector.e_2
-    b: g2.Vector = (g2.Scalar(x**2 + 2 * x + 1)) * g2.Vector.e_1 + 1 * g2.Vector.e_2
+    a: g2.Vector = g2.G.from_real((x + 1) ** 2) * g2.Vector.e_1 + 1 * g2.Vector.e_2
+    b: g2.Vector = (
+        g2.G.from_real(x**2 + 2 * x + 1)
+    ) * g2.Vector.e_1 + 1 * g2.Vector.e_2
     assert type(a) is type(b)  # same concrete type -> the fast path fires
     assert a.coeff_e_1 != b.coeff_e_1  # stored unsimplified, structurally different
     assert a == b  # ...yet mathematically equal: the fast path must simplify per field
@@ -358,8 +360,8 @@ def test_symbolic_product_matches_gn() -> None:
     b2: sympy.Symbol
     a1, a2, b1, b2 = sympy.symbols("a1 a2 b1 b2")
     got: MultiVectorBase = (
-        g2.Scalar(a1) * g2.Vector.e_1 + g2.Scalar(a2) * g2.Vector.e_2
-    ) * (g2.Scalar(b1) * g2.Vector.e_1 + g2.Scalar(b2) * g2.Vector.e_2)
+        g2.G.from_real(a1) * g2.Vector.e_1 + g2.G.from_real(a2) * g2.Vector.e_2
+    ) * (g2.G.from_real(b1) * g2.Vector.e_1 + g2.G.from_real(b2) * g2.Vector.e_2)
     want: Gn = (gn.Gn.from_real(a1 * b1 + a2 * b2)) * gn.one + (a1 * b2 - a2 * b1) * (
         gn.e_1 ^ gn.e_2
     )
@@ -477,8 +479,8 @@ def test_project_vector_onto_bivector_trivector_subtypes() -> None:
 def test_scalar_iteration_yields_its_coefficient(module: ModuleType) -> None:
     # Iteration yields coefficient VALUES in blade order, for every type: a
     # scalar yields its one number, including 0.
-    assert list(module.Scalar.from_real(3)) == [3]
-    assert list(module.Scalar.from_real(0)) == [0]
+    assert list(module.G.from_real(3)) == [3]
+    assert list(module.G.from_real(0)) == [0]
 
 
 @pytest.mark.parametrize(
@@ -533,7 +535,7 @@ def test_full_class_grade_projections_return_the_graded_type() -> None:
     assert type(space.r_vector_part(1)) is g3.Vector
     assert type(space.r_vector_part(2)) is g3.Bivector
     assert type(space.r_vector_part(3)) is g3.Trivector
-    assert space.r_vector_part(4) == g3.Scalar(0)
+    assert space.r_vector_part(4) == g3.G.from_real(0)
     assert type(space.even_part()) is g3.Versor
     assert type(space.odd_part()) is g3.Odd
     assert space.even_part() + space.odd_part() == space

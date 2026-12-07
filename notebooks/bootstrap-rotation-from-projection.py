@@ -57,7 +57,7 @@ from gacalc.epixscene.bootstrap_live import (
     right_angle,
     scene_around,
 )
-from gacalc.g2 import G, Scalar, Vector, e_1, e_2
+from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, values_for
 from gacalc.transforms import projection_rotation
 
@@ -73,14 +73,14 @@ a_2: sympy.Symbol
 b_1: sympy.Symbol
 b_2: sympy.Symbol
 a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2
 a
 
 # %% [markdown]
 # and $\vec{\mathbf{b}}$:
 
 # %%
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+b: Vector = G.from_real(b_1) * e_1 + G.from_real(b_2) * e_2
 b
 
 # %% [markdown]
@@ -199,14 +199,14 @@ fig_first
 # over. The cosine part:
 
 # %%
-cos_part: Vector = Scalar(cos) * x
+cos_part: Vector = G.from_real(cos) * x
 cos_part
 
 # %% [markdown]
 # the sine part:
 
 # %%
-sin_part: Vector = Scalar(sin) * x.rotate_90_degrees()
+sin_part: Vector = G.from_real(sin) * x.rotate_90_degrees()
 sin_part
 
 # %% [markdown]
@@ -275,7 +275,9 @@ def rotation_by_projection(a: Vector, b: Vector, x: Vector) -> Vector:
     measured: Vector = standard_position(a, b)
     cos: Real = measured.coefficient(e_1) / b.magnitude()
     sin: Real = measured.coefficient(e_2) / b.magnitude()
-    return (Scalar(cos) * x + Scalar(sin) * x.rotate_90_degrees()).simplified()
+    return (
+        G.from_real(cos) * x + G.from_real(sin) * x.rotate_90_degrees()
+    ).simplified()
 
 
 # %% [markdown]
@@ -413,14 +415,14 @@ sum_of_rotated
 
 # %%
 k: sympy.Symbol = sympy.Symbol("k", real=True)
-rotated_multiple: Vector = rotation_by_projection(a, b, Scalar(k) * x)
+rotated_multiple: Vector = rotation_by_projection(a, b, G.from_real(k) * x)
 rotated_multiple
 
 # %% [markdown]
 # $k * \vec{\mathbf{y}}$:
 
 # %%
-(Scalar(k) * rotated).simplified()
+(G.from_real(k) * rotated).simplified()
 
 # %% [markdown]
 # The two are equal, so the rotation of a multiple is the multiple of the rotation.
@@ -434,7 +436,7 @@ rotated_multiple
 p: sympy.Symbol
 q: sympy.Symbol
 p, q = sympy.symbols("p q", positive=True)
-rescaled: Vector = rotation_by_projection(Scalar(p) * a, Scalar(q) * b, x)
+rescaled: Vector = rotation_by_projection(G.from_real(p) * a, G.from_real(q) * b, x)
 rescaled
 
 # %% [markdown]

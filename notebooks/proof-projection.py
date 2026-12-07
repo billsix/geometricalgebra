@@ -62,7 +62,7 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.functions import InvertibleFunction, inverse
-from gacalc.g2 import G, Scalar, Vector, e_1, e_2
+from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, values_for
 from gacalc.standardposition import rotation_from_to
 
@@ -216,7 +216,9 @@ at_values(x_prime_2, values)
 # Drawn at the plot values:
 
 # %%
-P_ALONG: Point = point(coordinates=list(at_values(Scalar(x_prime_1) * e_1, values)))
+P_ALONG: Point = point(
+    coordinates=list(at_values(G.from_real(x_prime_1) * e_1, values))
+)
 fig_base: PendingFigure
 with scene_around(points=[P_X_ALIGNED, P_A_ALIGNED]) as fig_base:
     arrow(head=P_X_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{x}}'$")
@@ -256,7 +258,7 @@ inverse(R)
 # $\vec{\mathbf{a}}$:
 
 # %%
-projection: Vector = inverse(R)(Scalar(x_prime_1) * e_1).simplified()
+projection: Vector = inverse(R)(G.from_real(x_prime_1) * e_1).simplified()
 projection
 
 # %% [markdown]
@@ -269,7 +271,7 @@ at_values(projection, values)
 # and $x'_2 * \vec{\mathbf{e}}_2$ to the rejection:
 
 # %%
-rejection: Vector = inverse(R)(Scalar(x_prime_2) * e_2).simplified()
+rejection: Vector = inverse(R)(G.from_real(x_prime_2) * e_2).simplified()
 rejection
 
 # %% [markdown]

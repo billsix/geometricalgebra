@@ -104,7 +104,7 @@ def test_g2_linear_quarter_turn_has_no_parameters() -> None:
 
 def test_g2_affine_translate_scale_is_bit_identical_to_to_matrix() -> None:
     fn: InvertibleFunction[g2.Vector] = translate(
-        b=g2.Scalar(TX) * g2.Vector.e_1 + g2.Scalar(TY) * g2.Vector.e_2
+        b=g2.G.from_real(TX) * g2.Vector.e_1 + g2.G.from_real(TY) * g2.Vector.e_2
     ) @ scale_non_uniform(W, H)
     t: MatrixTemplate = to_matrix_template(fn, g2.Vector, (TX, TY, W, H))
     assert t.shape == (3, 3)
@@ -130,7 +130,10 @@ def test_g2_affine_translate_scale_is_bit_identical_to_to_matrix() -> None:
 def test_g2_affine_rotation_and_translation_uses_expression_entries() -> None:
     fn: ComposableFunction[g2.Vector] = compose(
         [
-            translate(b=g2.Scalar(TX) * g2.Vector.e_1 + g2.Scalar(TY) * g2.Vector.e_2),
+            translate(
+                b=g2.G.from_real(TX) * g2.Vector.e_1
+                + g2.G.from_real(TY) * g2.Vector.e_2
+            ),
             plane_rotation(g2.e_1, g2.e_2)(THETA),
         ]
     )
@@ -207,7 +210,10 @@ def test_g3_affine_sprite_model_matrix_is_bit_identical_to_to_matrix() -> None:
     # the consumer's case: scale the unit quad to (w, h), translate to (tx, ty)
     fn: InvertibleFunction[g3.Vector] = compose(
         [
-            translate(b=g3.Scalar(TX) * g3.Vector.e_1 + g3.Scalar(TY) * g3.Vector.e_2),
+            translate(
+                b=g3.G.from_real(TX) * g3.Vector.e_1
+                + g3.G.from_real(TY) * g3.Vector.e_2
+            ),
             scale_non_uniform(W, H, 1),
         ]
     )
@@ -237,9 +243,9 @@ def test_g3_affine_rotation_and_translation_4x4() -> None:
     fn: ComposableFunction[g3.Vector] = compose(
         [
             translate(
-                b=g3.Scalar(TX) * g3.Vector.e_1
-                + g3.Scalar(TY) * g3.Vector.e_2
-                + g3.Scalar(TZ) * g3.Vector.e_3
+                b=g3.G.from_real(TX) * g3.Vector.e_1
+                + g3.G.from_real(TY) * g3.Vector.e_2
+                + g3.G.from_real(TZ) * g3.Vector.e_3
             ),
             plane_rotation(g3.e_1, g3.e_2)(THETA),
         ]
@@ -270,7 +276,7 @@ def test_g3_affine_rotation_and_translation_4x4() -> None:
 
 def test_g3_uniform_scale_then_translate_composes_like_matrices() -> None:
     fn: InvertibleFunction[g3.Vector] = translate(
-        b=g3.Scalar(TX) * g3.Vector.e_1
+        b=g3.G.from_real(TX) * g3.Vector.e_1
     ) @ uniform_scale(S)
     t: MatrixTemplate = to_matrix_template(fn, g3.Vector, (TX, S))
     a: MatrixTemplate = to_matrix_template(
@@ -315,7 +321,10 @@ def test_gn_requires_explicit_n() -> None:
 def test_method_form_equals_free_function() -> None:
     fn: InvertibleFunction[g3.Vector] = compose(
         [
-            translate(b=g3.Scalar(TX) * g3.Vector.e_1 + g3.Scalar(TY) * g3.Vector.e_2),
+            translate(
+                b=g3.G.from_real(TX) * g3.Vector.e_1
+                + g3.G.from_real(TY) * g3.Vector.e_2
+            ),
             scale_non_uniform(W, H, 1),
         ]
     )
@@ -420,7 +429,7 @@ def dataclasses_frozen_error() -> type[Exception]:
 
 def test_missing_parameter_is_a_value_error_naming_the_symbol() -> None:
     fn: InvertibleFunction[g2.Vector] = translate(
-        b=g2.Scalar(TX) * g2.Vector.e_1 + g2.Scalar(TY) * g2.Vector.e_2
+        b=g2.G.from_real(TX) * g2.Vector.e_1 + g2.G.from_real(TY) * g2.Vector.e_2
     )
     with pytest.raises(ValueError, match=r"depends on \['ty'\]"):
         to_matrix_template(fn, g2.Vector, (TX,))

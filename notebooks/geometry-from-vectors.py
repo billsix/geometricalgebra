@@ -52,7 +52,7 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.epixscene.frame_scene import line
-from gacalc.g2 import Scalar, Vector, e_1, e_2
+from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
 
 # %% [markdown]
@@ -74,14 +74,14 @@ a_1, a_2, b_1, b_2, c_1, c_2, d_1, d_2 = sympy.symbols(
     "a_1 a_2 b_1 b_2 c_1 c_2 d_1 d_2",
     real=True,
 )
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2
 a
 
 # %% [markdown]
 # and the point $\vec{\mathbf{b}}$:
 
 # %%
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+b: Vector = G.from_real(b_1) * e_1 + G.from_real(b_2) * e_2
 b
 
 # %% [markdown]
@@ -108,7 +108,7 @@ values: list[tuple[sympy.Symbol, Real]] = [
 
 # %%
 t: sympy.Symbol = sympy.Symbol("t", real=True)
-segment_point: Vector = a + Scalar(t) * (b - a)
+segment_point: Vector = a + G.from_real(t) * (b - a)
 segment_point
 
 # %% [markdown]
@@ -270,7 +270,7 @@ fig_line
 # Add a third corner $\vec{\mathbf{c}}$:
 
 # %%
-c: Vector = Scalar(c_1) * e_1 + Scalar(c_2) * e_2
+c: Vector = G.from_real(c_1) * e_1 + G.from_real(c_2) * e_2
 c
 
 # %% [markdown]
@@ -384,7 +384,7 @@ fig_triangle
 # The fourth corner $\vec{\mathbf{d}}$:
 
 # %%
-d: Vector = Scalar(d_1) * e_1 + Scalar(d_2) * e_2
+d: Vector = G.from_real(d_1) * e_1 + G.from_real(d_2) * e_2
 d
 
 # %% [markdown]
@@ -400,7 +400,7 @@ midpoint_gap
 # $-\frac{1}{2} * ((\vec{\mathbf{b}} - \vec{\mathbf{a}}) - (\vec{\mathbf{c}} - \vec{\mathbf{d}}))$:
 
 # %%
-side_gap: Vector = Scalar(sympy.Rational(-1, 2)) * ((b - a) - (c - d))
+side_gap: Vector = G.from_real(sympy.Rational(-1, 2)) * ((b - a) - (c - d))
 side_gap
 
 # %% [markdown]

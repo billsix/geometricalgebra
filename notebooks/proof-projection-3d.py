@@ -56,7 +56,7 @@ from gacalc.epixscene.frame_scene import (
     scene_3d,
 )
 from gacalc.functions import InvertibleFunction, inverse
-from gacalc.g3 import G, Scalar, Vector, e_1, e_2, e_3
+from gacalc.g3 import G, Vector, e_1, e_2, e_3
 from gacalc.nbdisplay import at_values, show_difference, values_for
 from gacalc.standardposition import in_plane, rotation_from_to
 
@@ -77,7 +77,7 @@ x
 # and $\vec{\mathbf{a}}$:
 
 # %%
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2 + Scalar(a_3) * e_3
+a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2 + G.from_real(a_3) * e_3
 a
 
 # %% [markdown]
@@ -117,7 +117,7 @@ fig_given
 
 # %%
 R_xy: InvertibleFunction[g2.Vector] = rotation_from_to(
-    g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2,
+    g2.G.from_real(a_1) * g2.e_1 + g2.G.from_real(a_2) * g2.e_2,
     g2.e_1,
 )
 R_xy
@@ -138,8 +138,8 @@ a_step_1
 
 # %%
 R_xz: InvertibleFunction[g2.Vector] = rotation_from_to(
-    g2.Scalar(a_step_1.coefficient(e_1)) * g2.e_1
-    + g2.Scalar(a_step_1.coefficient(e_3)) * g2.e_2,
+    g2.G.from_real(a_step_1.coefficient(e_1)) * g2.e_1
+    + g2.G.from_real(a_step_1.coefficient(e_3)) * g2.e_2,
     g2.e_1,
 )
 R_xz
@@ -209,7 +209,7 @@ fig_aligned
 # parts, is the rejection there:
 
 # %%
-x_part: Vector = (Scalar(x_aligned.coefficient(e_1)) * e_1).simplified()
+x_part: Vector = (G.from_real(x_aligned.coefficient(e_1)) * e_1).simplified()
 x_part
 
 # %% [markdown]
@@ -217,7 +217,8 @@ x_part
 
 # %%
 across_part: Vector = (
-    Scalar(x_aligned.coefficient(e_2)) * e_2 + Scalar(x_aligned.coefficient(e_3)) * e_3
+    G.from_real(x_aligned.coefficient(e_2)) * e_2
+    + G.from_real(x_aligned.coefficient(e_3)) * e_3
 )
 across_part
 

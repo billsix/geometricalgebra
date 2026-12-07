@@ -47,7 +47,7 @@ from gacalc.epixscene.bootstrap_live import (
     right_angle,
     scene_around,
 )
-from gacalc.g2 import Scalar, Vector, e_1, e_2
+from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
 
 # %% [markdown]
@@ -60,7 +60,7 @@ x_1: sympy.Symbol
 x_2: sympy.Symbol
 theta: sympy.Symbol
 x_1, x_2, theta = sympy.symbols("x_1 x_2 theta", real=True)
-x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+x: Vector = G.from_real(x_1) * e_1 + G.from_real(x_2) * e_2
 x
 
 # %% [markdown]
@@ -111,14 +111,14 @@ fig_quarter
 # the cosine part along $\vec{\mathbf{x}}$:
 
 # %%
-cos_part: Vector = Scalar(sympy.cos(theta)) * x
+cos_part: Vector = G.from_real(sympy.cos(theta)) * x
 cos_part
 
 # %% [markdown]
 # the sine part along its quarter turn:
 
 # %%
-sin_part: Vector = Scalar(sympy.sin(theta)) * quarter_turn
+sin_part: Vector = G.from_real(sympy.sin(theta)) * quarter_turn
 sin_part
 
 # %% [markdown]
@@ -213,7 +213,9 @@ show_difference(x.rotate(theta), rotated)
 r: sympy.Symbol
 beta: sympy.Symbol
 r, beta = sympy.symbols("r beta", real=True)
-polar: Vector = Scalar(r * sympy.cos(beta)) * e_1 + Scalar(r * sympy.sin(beta)) * e_2
+polar: Vector = (
+    G.from_real(r * sympy.cos(beta)) * e_1 + G.from_real(r * sympy.sin(beta)) * e_2
+)
 polar
 
 # %% [markdown]
@@ -227,8 +229,8 @@ polar.rotate_90_degrees()
 
 # %%
 at_quarter_further: Vector = (
-    Scalar(r * sympy.cos(beta + sympy.pi / 2)) * e_1
-    + Scalar(r * sympy.sin(beta + sympy.pi / 2)) * e_2
+    G.from_real(r * sympy.cos(beta + sympy.pi / 2)) * e_1
+    + G.from_real(r * sympy.sin(beta + sympy.pi / 2)) * e_2
 )
 at_quarter_further
 
@@ -251,8 +253,8 @@ polar.rotate(theta).simplified()
 
 # %%
 at_theta_further: Vector = (
-    Scalar(r * sympy.cos(beta + theta)) * e_1
-    + Scalar(r * sympy.sin(beta + theta)) * e_2
+    G.from_real(r * sympy.cos(beta + theta)) * e_1
+    + G.from_real(r * sympy.sin(beta + theta)) * e_2
 )
 at_theta_further
 
@@ -328,7 +330,7 @@ x.rotate(theta).rotate(-theta).simplified()
 w_1: sympy.Symbol
 w_2: sympy.Symbol
 w_1, w_2 = sympy.symbols("w_1 w_2", real=True)
-w: Vector = Scalar(w_1) * e_1 + Scalar(w_2) * e_2
+w: Vector = G.from_real(w_1) * e_1 + G.from_real(w_2) * e_2
 w
 
 # %% [markdown]
@@ -357,16 +359,16 @@ show_difference((x + w).rotate(theta), x.rotate(theta) + w.rotate(theta))
 # %%
 k: sympy.Symbol
 k = sympy.Symbol("k", real=True)
-(Scalar(k) * x).rotate(theta).simplified()
+(G.from_real(k) * x).rotate(theta).simplified()
 
 # %% [markdown]
 # $k$ times the rotated $\vec{\mathbf{x}}$:
 
 # %%
-(Scalar(k) * x.rotate(theta)).simplified()
+(G.from_real(k) * x.rotate(theta)).simplified()
 
 # %% [markdown]
 # Their difference:
 
 # %%
-show_difference((Scalar(k) * x).rotate(theta), Scalar(k) * x.rotate(theta))
+show_difference((G.from_real(k) * x).rotate(theta), G.from_real(k) * x.rotate(theta))

@@ -773,10 +773,10 @@ class MultiVectorBase(abc.ABC):
             other blade coefficient is zero.
 
         Example:
-            >>> from gacalc.g2 import Scalar
-            >>> Scalar.from_real(3).scalar_part()
+            >>> from gacalc.g2 import G, Scalar
+            >>> G.from_real(3).scalar_part()
             3
-            >>> Scalar.from_real(7).to_blade_dict() == {(): 7}  # scalar blade is ()
+            >>> G.from_real(7).to_blade_dict() == {(): 7}  # scalar blade is ()
             True
         """
         return cls.from_blade_dict({tuple(): real})
@@ -811,13 +811,13 @@ class MultiVectorBase(abc.ABC):
         Examples:
             Multiplying by one changes nothing:
 
-            >>> from gacalc.g3 import Scalar, e_1, e_2
+            >>> from gacalc.g3 import G, Scalar, e_1, e_2
             >>> Scalar.one() * (1 * e_1 + 2 * e_2) == 1 * e_1 + 2 * e_2
             True
             >>> Scalar.one().scalar_part()
             1
         """
-        return cls.from_real(1)
+        return cls.from_blade_dict({(): 1})
 
     @classmethod
     def basis_vector(cls, i: int) -> typing.Self:
@@ -1094,9 +1094,9 @@ class MultiVectorBase(abc.ABC):
         """
         match rhs:
             case int() | float() as n:
-                return self._geometric_product(type(self).from_real(n))
+                return self._geometric_product(type(self).from_blade_dict({(): n}))
             case sympy.Expr() as s:
-                return self._geometric_product(type(self).from_real(s))
+                return self._geometric_product(type(self).from_blade_dict({(): s}))
             case _:
                 return self._geometric_product(rhs)
 
@@ -1128,9 +1128,9 @@ class MultiVectorBase(abc.ABC):
         """
         match lhs:
             case int() | float() as n:
-                return self._geometric_product(type(self).from_real(n))
+                return self._geometric_product(type(self).from_blade_dict({(): n}))
             case sympy.Expr() as s:
-                return self._geometric_product(type(self).from_real(s))
+                return self._geometric_product(type(self).from_blade_dict({(): s}))
             case _:
                 # multivector*multivector is handled by __mul__; any other left
                 # operand is unsupported -- defer so Python raises a clean
@@ -3606,7 +3606,7 @@ class MultiVectorBase(abc.ABC):
         scale: Real = from_vector.magnitude() * to_vector.magnitude()
         # scalar + bivector -- the versor's grade
         product: MultiVectorBase = to_vector * from_vector
-        return product + type(product).from_real(scale)
+        return product + type(product).from_blade_dict({(): scale})
 
     @classmethod
     def rotor_from_vectors(
@@ -4233,7 +4233,7 @@ def _coerce[T: MultiVectorBase](x: MultiVectorBase | Real, cls: type[T]) -> T:
         case MultiVectorBase():
             return cls.from_blade_dict(x.to_blade_dict())
         case _:
-            return cls.from_real(x)
+            return cls.from_blade_dict({(): x})
 
 
 def _reciprocal(x: Real) -> Real:

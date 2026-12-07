@@ -45,7 +45,7 @@ import sympy
 from IPython.display import display
 
 from gacalc.base import set_blade_symbols
-from gacalc.g3 import Scalar, Vector, e_1, e_2, e_3
+from gacalc.g3 import G, Vector, e_1, e_2, e_3
 from gacalc.measure import signed_volume
 from gacalc.vectorcalc import cross
 
@@ -93,8 +93,8 @@ b_2: sympy.Symbol
 b_3: sympy.Symbol
 a_1, a_2, a_3 = sympy.symbols("a_1 a_2 a_3")
 b_1, b_2, b_3 = sympy.symbols("b_1 b_2 b_3")
-sym_a: Vector = Scalar(a_1) * i + Scalar(a_2) * j + Scalar(a_3) * k
-sym_b: Vector = Scalar(b_1) * i + Scalar(b_2) * j + Scalar(b_3) * k
+sym_a: Vector = G.from_real(a_1) * i + G.from_real(a_2) * j + G.from_real(a_3) * k
+sym_b: Vector = G.from_real(b_1) * i + G.from_real(b_2) * j + G.from_real(b_3) * k
 cross(sym_a, sym_b)
 
 # %% [markdown]

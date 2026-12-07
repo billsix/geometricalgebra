@@ -49,7 +49,7 @@ def test_versor_reconstructs_from_r_i_theta_numeric() -> None:
     u: g3.Vector = 1.0 * g3.Vector.e_1 + 2.0 * g3.Vector.e_2 + 3.0 * g3.Vector.e_3
     v: g3.Vector = 4.0 * g3.Vector.e_1 + 5.0 * g3.Vector.e_2 + 6.0 * g3.Vector.e_3
     R: MultiVectorBase = u * v
-    rebuilt: MultiVectorBase = g3.Scalar(R.magnitude()) * (
+    rebuilt: MultiVectorBase = g3.G.from_real(R.magnitude()) * (
         math.cos(R.angle()) + math.sin(R.angle()) * R.plane_of_rotation()
     )
     assert rebuilt.isclose(R, rel_tol=1e-9, abs_tol=1e-9)
@@ -63,15 +63,15 @@ def test_versor_reconstructs_from_r_i_theta_symbolic() -> None:
     s: sympy.Symbol
     c, s = sympy.symbols("c s", positive=True)
     plane: g2.Bivector = 1 * g2.Bivector.e_12
-    versor: MultiVectorBase = g2.Scalar(c) + g2.Scalar(s) * plane
+    versor: MultiVectorBase = g2.G.from_real(c) + g2.G.from_real(s) * plane
     magnitude: sympy.Expr = sympy.sympify(versor.magnitude())
     assert sympy.simplify(magnitude - sympy.sqrt(c**2 + s**2)) == 0
     assert versor.plane_of_rotation().symbolically_equal(plane)
     angle: sympy.Expr = sympy.sympify(versor.angle())
     assert sympy.simplify(angle - sympy.atan2(s, c)) == 0
-    rebuilt: MultiVectorBase = g2.Scalar(versor.magnitude()) * (
-        g2.Scalar(sympy.cos(versor.angle()))
-        + g2.Scalar(sympy.sin(versor.angle())) * versor.plane_of_rotation()
+    rebuilt: MultiVectorBase = g2.G.from_real(versor.magnitude()) * (
+        g2.G.from_real(sympy.cos(versor.angle()))
+        + g2.G.from_real(sympy.sin(versor.angle())) * versor.plane_of_rotation()
     )
     assert rebuilt.symbolically_equal(versor)
 
