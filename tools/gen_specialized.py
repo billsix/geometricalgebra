@@ -724,14 +724,9 @@ def _vector_proj_doc(role: DocRole, n: int) -> str:
         "    and scaling b by any nonzero k leaves it unchanged:\n"
         "\n"
         "    >>> import sympy\n"
-        "    >>> a_1: sympy.Symbol\n"
-        "    >>> a_2: sympy.Symbol\n"
-        "    >>> b_1: sympy.Symbol\n"
-        "    >>> b_2: sympy.Symbol\n"
-        "    >>> k: sympy.Symbol\n"
-        '    >>> a_1, a_2, b_1, b_2, k = sympy.symbols("a_1 a_2 b_1 b_2 k")\n'
-        "    >>> a: Vector = a_1 * Vector.e_1 + a_2 * Vector.e_2\n"
-        "    >>> b: Vector = b_1 * Vector.e_1 + b_2 * Vector.e_2\n"
+        '    >>> k: sympy.Symbol = sympy.Symbol("k")\n'
+        '    >>> a: Vector = G.symbolic_vector(prefix="a")\n'
+        '    >>> b: Vector = G.symbolic_vector(prefix="b")\n'
         "    >>> λ: Real = a.dot(b).scalar_part() / b.dot(b).scalar_part()\n"
         "    >>> a.projected_onto(b) == λ * b\n"
         "    True\n"
@@ -788,14 +783,9 @@ def _vector_rej_doc(role: DocRole, n: int) -> str:
         "    leaves over, and scaling b by any nonzero k leaves it unchanged:\n"
         "\n"
         "    >>> import sympy\n"
-        "    >>> a_1: sympy.Symbol\n"
-        "    >>> a_2: sympy.Symbol\n"
-        "    >>> b_1: sympy.Symbol\n"
-        "    >>> b_2: sympy.Symbol\n"
-        "    >>> k: sympy.Symbol\n"
-        '    >>> a_1, a_2, b_1, b_2, k = sympy.symbols("a_1 a_2 b_1 b_2 k")\n'
-        "    >>> a: Vector = a_1 * Vector.e_1 + a_2 * Vector.e_2\n"
-        "    >>> b: Vector = b_1 * Vector.e_1 + b_2 * Vector.e_2\n"
+        '    >>> k: sympy.Symbol = sympy.Symbol("k")\n'
+        '    >>> a: Vector = G.symbolic_vector(prefix="a")\n'
+        '    >>> b: Vector = G.symbolic_vector(prefix="b")\n'
         "    >>> a.rejected_away_from(b) == a - a.projected_onto(b)\n"
         "    True\n"
         "    >>> a.rejected_away_from(k * b) == a.rejected_away_from(b)\n"
@@ -2276,14 +2266,9 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
                 "    minus a, and scaling b by any nonzero k leaves it unchanged:\n"
                 "\n"
                 "    >>> import sympy\n"
-                "    >>> a_1: sympy.Symbol\n"
-                "    >>> a_2: sympy.Symbol\n"
-                "    >>> b_1: sympy.Symbol\n"
-                "    >>> b_2: sympy.Symbol\n"
-                "    >>> k: sympy.Symbol\n"
-                '    >>> a_1, a_2, b_1, b_2, k = sympy.symbols("a_1 a_2 b_1 b_2 k")\n'
-                "    >>> a: Vector = a_1 * Vector.e_1 + a_2 * Vector.e_2\n"
-                "    >>> b: Vector = b_1 * Vector.e_1 + b_2 * Vector.e_2\n"
+                '    >>> k: sympy.Symbol = sympy.Symbol("k")\n'
+                '    >>> a: Vector = G.symbolic_vector(prefix="a")\n'
+                '    >>> b: Vector = G.symbolic_vector(prefix="b")\n'
                 "    >>> a.reflected_across(b) == 2 * a.projected_onto(b) - a\n"
                 "    True\n"
                 "    >>> a.reflected_across(k * b) == a.reflected_across(b)\n"

@@ -324,14 +324,10 @@ def test_composed_round_trip_is_identity_symbolic(
 
 
 # Concrete oblique frames on the graded types, each with a symbolic input vector.
-x_1: sympy.Symbol
-x_2: sympy.Symbol
-x_3: sympy.Symbol
-x_1, x_2, x_3 = sympy.symbols("x_1 x_2 x_3")
 GRADED_FRAMES_AND_INPUTS: list[tuple[tuple[MultiVectorBase, ...], MultiVectorBase]] = [
     (
         (2 * g2.e_1 + 0 * g2.e_2, 1 * g2.e_1 + 3 * g2.e_2),
-        g2.Scalar(x_1) * g2.e_1 + g2.Scalar(x_2) * g2.e_2,
+        g2.G.symbolic_vector(prefix="x"),
     ),
     (
         (
@@ -339,7 +335,7 @@ GRADED_FRAMES_AND_INPUTS: list[tuple[tuple[MultiVectorBase, ...], MultiVectorBas
             1 * g3.e_1 + 3 * g3.e_2 + 0 * g3.e_3,
             1 * g3.e_1 + 1 * g3.e_2 + 4 * g3.e_3,
         ),
-        g3.Scalar(x_1) * g3.e_1 + g3.Scalar(x_2) * g3.e_2 + g3.Scalar(x_3) * g3.e_3,
+        g3.G.symbolic_vector(prefix="x"),
     ),
 ]
 
