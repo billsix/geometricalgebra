@@ -1,6 +1,6 @@
 # Remove the `case _:` defaults that exist only because ty could not prove a match exhaustive
 
-**Status:** ready
+**Status:** open — waiting on the maintainer (question 1 below)
 
 **Priority:** 6
 
@@ -50,3 +50,28 @@ stay with their reason.
    Emerison Six <billsix@gmail.com>, 2026-12-04).
 2. A default that stays keeps a comment naming the checker that needs it (William
    Emerison Six <billsix@gmail.com>, 2026-12-04).
+
+## Findings (2026-12-07)
+
+- **Neither checker proves any of the three matches exhaustive.** Probed with copies of
+  each shape, the `case _:` removed: a `list` split `[]` / `[v]` / `[v, *rest]`
+  (`frame.py:345`), a `Sequence` split `[]` / `[*earlier, last]` (`frame.py:1007`), and
+  the guarded blade trichotomy (`gn.py:139`), also with its last case unguarded.
+  basedpyright (standard mode) reports "must return value on all code paths" on all
+  four, ty `invalid-implicit-return` on all four. Sequence patterns over an unbounded
+  `list` / `Sequence` / `tuple[int, ...]` are not narrowed to `Never` by either.
+- **Cost of decision 1's gate switch:** basedpyright in standard mode over the ty gate's
+  scope (`src` with g1–g3, `tests`, `tools`, `examples`; `extraPaths: ["tools"]`)
+  reports 322 errors and 12 warnings where ty reports none. 248 are in the generated
+  `g1`–`g3`, 165 of them `reportOverlappingOverload` on the product overloads; then
+  `reportAttributeAccessIssue` 41, `reportRedeclaration` 28, `reportArgumentType` 27,
+  `reportAssignmentType` 17, `reportPrivateImportUsage` 17, `reportReturnType` 15.
+- So the switch would remove no default. The three comments are wrong only in naming ty
+  alone; under decision 2 each would name both checkers.
+
+## Open questions
+
+1. Since basedpyright proves none of the three matches exhaustive: close this task by
+   rewording the three comments to name both checkers, keeping ty as the gate
+   (recommended), rather than switching the gate to basedpyright (322 errors to fix, no
+   default removed)?
