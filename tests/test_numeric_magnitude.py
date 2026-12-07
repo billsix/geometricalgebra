@@ -56,15 +56,7 @@ def test_versor_rotation_of_float_vectors_stays_float_forward_and_inverse() -> N
 
 def test_symbolic_magnitude_stays_symbolic() -> None:
     # symbolic coefficients must still go through sympy.sqrt.
-    a_1: sympy.Symbol
-    a_2: sympy.Symbol
-    a_3: sympy.Symbol
-    a_1, a_2, a_3 = sympy.symbols("a_1 a_2 a_3")
-    v: g3.Vector = (
-        g3.Scalar(a_1) * g3.Vector.e_1
-        + g3.Scalar(a_2) * g3.Vector.e_2
-        + g3.Scalar(a_3) * g3.Vector.e_3
-    )
+    v: g3.Vector = g3.G.symbolic_vector(prefix="a")
     assert isinstance(abs(v), sympy.Expr)
 
 
@@ -81,13 +73,5 @@ def test_normalize_and_inverse_of_zero_raise_for_every_coefficient_kind() -> Non
         with pytest.raises(ZeroDivisionError):
             z.inverse()
     # regression: a non-zero symbolic vector must NOT trip the guard.
-    a_1: sympy.Symbol
-    a_2: sympy.Symbol
-    a_3: sympy.Symbol
-    a_1, a_2, a_3 = sympy.symbols("a_1 a_2 a_3")
-    symbolic: g3.Vector = (
-        g3.Scalar(a_1) * g3.Vector.e_1
-        + g3.Scalar(a_2) * g3.Vector.e_2
-        + g3.Scalar(a_3) * g3.Vector.e_3
-    )
+    symbolic: g3.Vector = g3.G.symbolic_vector(prefix="a")
     assert symbolic * symbolic.inverse() == g3.G.one()

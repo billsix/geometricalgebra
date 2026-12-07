@@ -40,22 +40,6 @@ d: sympy.Symbol
 c, d = sympy.symbols("c d", real=True)
 
 
-def symbolic_vector(module: types.ModuleType, n: int, prefix: str) -> typing.Any:
-    """A vector of ``module`` with one real symbol per coordinate.
-
-    Typed ``Any``: the module, so the concrete ``Vector`` class, is chosen at run
-    time, and the methods under test exist only on the generated ``Vector``.
-    """
-    symbols: list[sympy.Symbol] = list(sympy.symbols(f"{prefix}_1:{n + 1}", real=True))
-    return sum(
-        [
-            module.Scalar(s) * getattr(module, f"e_{i}")
-            for i, s in enumerate(symbols, start=1)
-        ],
-        start=module.Vector.zero(),
-    )
-
-
 def as_gn(value: MultiVectorBase) -> Gn:
     """``value`` in the ``Gn`` reference representation."""
     return Gn.from_blade_dict(value.to_blade_dict())
@@ -70,24 +54,27 @@ def assert_same(value: MultiVectorBase, reference: MultiVectorBase) -> None:
     )
 
 
-CASES: list[tuple[types.ModuleType, int, str]] = [
-    (g1, 1, "projection"),
-    (g2, 2, "projection"),
-    (g2, 2, "rejection"),
-    (g3, 3, "projection"),
-    (g3, 3, "rejection"),
+CASES: list[tuple[types.ModuleType, str]] = [
+    (g1, "projection"),
+    (g2, "projection"),
+    (g2, "rejection"),
+    (g3, "projection"),
+    (g3, "rejection"),
 ]
-IDS: list[str] = [f"g{n}-{kind}" for _, n, kind in CASES]
+IDS: list[str] = [
+    f"{module.__name__.removeprefix('gacalc.')}-{kind}" for module, kind in CASES
+]
 
 
-@pytest.mark.parametrize(("module", "n", "kind"), CASES, ids=IDS)
+@pytest.mark.parametrize(("module", "kind"), CASES, ids=IDS)
 def test_generated_agrees_with_gn_reference(
     module: types.ModuleType,
-    n: int,
     kind: str,
 ) -> None:
-    a: typing.Any = symbolic_vector(module, n, "a")
-    other: typing.Any = symbolic_vector(module, n, "b")
+    # Typed Any: the module, so the concrete Vector class, is chosen at run
+    # time, and the methods under test exist only on the generated Vector.
+    a: typing.Any = module.G.symbolic_vector(prefix="a")
+    other: typing.Any = module.G.symbolic_vector(prefix="b")
     generated: InvertibleFunction[MultiVectorBase]
     reference: InvertibleFunction[MultiVectorBase]
     match kind:

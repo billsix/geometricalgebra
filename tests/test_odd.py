@@ -122,26 +122,8 @@ def test_sandwich_grade_preservation_is_one_coefficient() -> None:
     form.  It holds for a GENERAL symbolic versor, not just a unit one (the versor is
     grade-preserving).
     """
-    a: sympy.Symbol
-    b: sympy.Symbol
-    c: sympy.Symbol
-    d: sympy.Symbol
-    a, b, c, d = sympy.symbols("a b c d", real=True)
-    x: sympy.Symbol
-    y: sympy.Symbol
-    z: sympy.Symbol
-    x, y, z = sympy.symbols("x y z", real=True)
-    versor: g3.Versor = (
-        g3.Scalar(a)
-        + g3.Scalar(b) * g3.Bivector.e_12
-        + g3.Scalar(c) * g3.Bivector.e_13
-        + g3.Scalar(d) * g3.Bivector.e_23
-    )
-    v: g3.Vector = (
-        g3.Scalar(x) * g3.Vector.e_1
-        + g3.Scalar(y) * g3.Vector.e_2
-        + g3.Scalar(z) * g3.Vector.e_3
-    )
+    versor: g3.Versor = g3.G.symbolic_versor(prefix="r")
+    v: g3.Vector = g3.G.symbolic_vector(prefix="x")
     conjugated: g3.Odd = versor * v * versor.inverse()
     assert type(conjugated) is g3.Odd  # a named type now, not G3
     # grade 3 vanishes, so the result is a vector

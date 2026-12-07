@@ -49,10 +49,10 @@ def content(vectors: Sequence[MultiVectorBase]) -> Real:
     """The k-dimensional **content** of the parallelotope on ``vectors`` -- the
     high-school length/area/volume generalized (Williamson & Trotter p. 308).
 
-    Computed as ``|a_1 ∧ … ∧ a_k|``, the magnitude of the wedge (``= √det(Gram)``; for k
-    = 2 that
-    is Lagrange's identity, <https://en.wikipedia.org/wiki/Lagrange%27s_identity>);
-    an **unsigned scalar**.  ``content([a]) == |a|`` (length), ``content([a, b])`` is
+    Computed as ``|a_1 ∧ … ∧ a_k|``, the magnitude of the wedge
+    (``= √det(Gram)``; for k = 2 that is Lagrange's identity,
+    <https://en.wikipedia.org/wiki/Lagrange%27s_identity>); an **unsigned
+    scalar**.  ``content([a]) == |a|`` (length), ``content([a, b])`` is
     an area, ``content([a, b, c])`` a volume.  A linearly **dependent** set spans a
     degenerate parallelotope, so its content is ``0`` (the wedge vanishes) -- unlike
     :func:`content_by_rejection`, which is defined only on a frame.
@@ -76,14 +76,11 @@ def content(vectors: Sequence[MultiVectorBase]) -> Real:
 
         General symbolic vectors show the formula — the magnitude of the determinant:
 
-        >>> import sympy
-        >>> a_1: sympy.Symbol
-        >>> a_2: sympy.Symbol
-        >>> b_1: sympy.Symbol
-        >>> b_2: sympy.Symbol
-        >>> a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2")
-        >>> content([a_1 * e_1 + a_2 * e_2, b_1 * e_1 + b_2 * e_2])
-        sqrt((a_1*b_2 - a_2*b_1)**2)
+        >>> from gacalc.g2 import G, Vector
+        >>> a: Vector = G.symbolic_vector(prefix="a")
+        >>> b: Vector = G.symbolic_vector(prefix="b")
+        >>> content([a, b])
+        Abs(a_1*b_2 - a_2*b_1)
 
     Raises:
         ValueError: on an empty sequence, or any non-vector (grade != 1) member.
@@ -160,14 +157,11 @@ def area(a: MultiVectorBase, b: MultiVectorBase) -> Real:
 
         General symbolic vectors show the formula — the magnitude of the determinant:
 
-        >>> import sympy
-        >>> a_1: sympy.Symbol
-        >>> a_2: sympy.Symbol
-        >>> b_1: sympy.Symbol
-        >>> b_2: sympy.Symbol
-        >>> a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2")
-        >>> area(a_1 * e_1 + a_2 * e_2, b_1 * e_1 + b_2 * e_2)
-        sqrt((a_1*b_2 - a_2*b_1)**2)
+        >>> from gacalc.g2 import G, Vector
+        >>> a: Vector = G.symbolic_vector(prefix="a")
+        >>> b: Vector = G.symbolic_vector(prefix="b")
+        >>> area(a, b)
+        Abs(a_1*b_2 - a_2*b_1)
     """
     return content([a, b])
 
@@ -301,13 +295,10 @@ def signed_area(a: MultiVectorBase, b: MultiVectorBase) -> Real:
 
         General symbolic vectors show it *is* the 2x2 determinant:
 
-        >>> import sympy
-        >>> a_1: sympy.Symbol
-        >>> a_2: sympy.Symbol
-        >>> b_1: sympy.Symbol
-        >>> b_2: sympy.Symbol
-        >>> a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2")
-        >>> signed_area(a_1 * e_1 + a_2 * e_2, b_1 * e_1 + b_2 * e_2)
+        >>> from gacalc.g2 import G
+        >>> a: Vector = G.symbolic_vector(prefix="a")
+        >>> b: Vector = G.symbolic_vector(prefix="b")
+        >>> signed_area(a, b)
         a_1*b_2 - a_2*b_1
     """
     return signed_content([a, b])
@@ -330,23 +321,10 @@ def signed_volume(a: MultiVectorBase, b: MultiVectorBase, c: MultiVectorBase) ->
 
         General symbolic vectors show it *is* the 3x3 determinant (cofactor expansion):
 
-        >>> import sympy
-        >>> a_1: sympy.Symbol
-        >>> a_2: sympy.Symbol
-        >>> a_3: sympy.Symbol
-        >>> a_1, a_2, a_3 = sympy.symbols("a_1 a_2 a_3")
-        >>> b_1: sympy.Symbol
-        >>> b_2: sympy.Symbol
-        >>> b_3: sympy.Symbol
-        >>> b_1, b_2, b_3 = sympy.symbols("b_1 b_2 b_3")
-        >>> c_1: sympy.Symbol
-        >>> c_2: sympy.Symbol
-        >>> c_3: sympy.Symbol
-        >>> c_1, c_2, c_3 = sympy.symbols("c_1 c_2 c_3")
-        >>> from gacalc.g3 import Vector
-        >>> a: Vector = a_1 * e_1 + a_2 * e_2 + a_3 * e_3
-        >>> b: Vector = b_1 * e_1 + b_2 * e_2 + b_3 * e_3
-        >>> c: Vector = c_1 * e_1 + c_2 * e_2 + c_3 * e_3
+        >>> from gacalc.g3 import G, Vector
+        >>> a: Vector = G.symbolic_vector(prefix="a")
+        >>> b: Vector = G.symbolic_vector(prefix="b")
+        >>> c: Vector = G.symbolic_vector(prefix="c")
         >>> signed_volume(a, b, c)
         c_1*(a_2*b_3 - a_3*b_2) - c_2*(a_1*b_3 - a_3*b_1) + c_3*(a_1*b_2 - a_2*b_1)
     """

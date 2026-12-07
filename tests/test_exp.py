@@ -115,8 +115,5 @@ def test_exp_agrees_with_plane_rotation_symbolic() -> None:
     # identical coefficient FORM, not merely simplify-equal: the follow-up
     # swap must not change what a notebook renders.
     assert R == g2.Versor.e_12 * -sympy.sin(θ / 2) + sympy.cos(θ / 2)
-    x: sympy.Symbol
-    y: sympy.Symbol
-    x, y = sympy.symbols("x y")
-    v: g2.Vector = g2.Vector.e_1 * x + g2.Vector.e_2 * y
+    v: g2.Vector = g2.G.symbolic_vector(prefix="x")
     assert R.sandwich(v) == f(v)
