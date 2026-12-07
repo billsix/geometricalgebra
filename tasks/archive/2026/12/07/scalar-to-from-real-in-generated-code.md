@@ -34,9 +34,10 @@ task stops (3); the generator gives each `G` its own `from_real` returning that 
   `tools/gen_specialized.py`'s docstrings, `notebooks`; the book's `.rst` had none), by
   `tasks/adhoc/scalar-to-from-real-in-generated-code/scalar_to_from_real.py`
   (idempotent, second run no change; discovery `discover.sh`, snapshot
-  `data/sites-before.txt`). It added `G` to each import line of `Scalar` in a file with
-  a bare rewrite, and `ruff check --fix` dropped the `Scalar` imports left unused.
-  `Scalar(coeff_scalar=…)`, the keyword constructor and the repr, stayed.
+  `data/sites-before.txt`; all three removed at archive, in git history). It added `G`
+  to each import line of `Scalar` in a file with a bare rewrite, and `ruff check --fix`
+  dropped the `Scalar` imports left unused. `Scalar(coeff_scalar=…)`, the keyword
+  constructor and the repr, stayed.
 - **Docs:** the `CLAUDE.md` coefficient rule, the typing reference doc, the teaching
   mentions in `high-school-geometry-objects.md`, `type-annotation-exemptions.md`,
   `symbolic-equality.md` and `generated-docstrings.md`, and a BREAKING `[Unreleased]`
