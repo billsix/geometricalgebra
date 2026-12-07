@@ -126,10 +126,10 @@ def rotation_from_to(
     # rotate_90_degrees swaps coordinates, (x, y) -> (-y, x); it does not multiply by
     # e_12, so neither direction uses the geometric product.
     def forward(v: g2.Vector) -> g2.Vector:
-        return g2.Scalar(cos) * v + g2.Scalar(sin) * v.rotate_90_degrees()
+        return g2.G.from_real(cos) * v + g2.G.from_real(sin) * v.rotate_90_degrees()
 
     def backward(v: g2.Vector) -> g2.Vector:
-        return g2.Scalar(cos) * v - g2.Scalar(sin) * v.rotate_90_degrees()
+        return g2.G.from_real(cos) * v - g2.G.from_real(sin) * v.rotate_90_degrees()
 
     return InvertibleFunction(
         func=forward,
@@ -186,7 +186,9 @@ def in_plane(
     """
     x: Real = v.coefficient(first)
     y: Real = v.coefficient(second)
-    turned: g2.Vector = rotation(g2.Scalar(x) * g2.e_1 + g2.Scalar(y) * g2.e_2)
+    turned: g2.Vector = rotation(
+        g2.G.from_real(x) * g2.e_1 + g2.G.from_real(y) * g2.e_2
+    )
     return (
         v
         - first * x
@@ -218,10 +220,12 @@ def _project_via_standard_position(
     b_x, b_y, b_z = coordinates(b)
     # First the xy plane: b's shadow there swings onto the x axis.  Then the xz
     # plane: the pair (|shadow|, b_z) swings onto the x axis, so align(b) = |b| * e_1.
-    shadow: g2.Vector = g2.Scalar(b_x) * g2.e_1 + g2.Scalar(b_y) * g2.e_2
-    shadow_on_x_axis: g2.Vector = g2.Scalar(shadow.magnitude()) * g2.e_1
-    tilt: g2.Vector = g2.Scalar(shadow.magnitude()) * g2.e_1 + g2.Scalar(b_z) * g2.e_2
-    tilt_on_x_axis: g2.Vector = g2.Scalar(b.magnitude()) * g2.e_1
+    shadow: g2.Vector = g2.G.from_real(b_x) * g2.e_1 + g2.G.from_real(b_y) * g2.e_2
+    shadow_on_x_axis: g2.Vector = g2.G.from_real(shadow.magnitude()) * g2.e_1
+    tilt: g2.Vector = (
+        g2.G.from_real(shadow.magnitude()) * g2.e_1 + g2.G.from_real(b_z) * g2.e_2
+    )
+    tilt_on_x_axis: g2.Vector = g2.G.from_real(b.magnitude()) * g2.e_1
 
     def align(v: MultiVectorBase) -> MultiVectorBase:
         return in_plane(

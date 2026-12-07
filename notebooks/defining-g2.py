@@ -120,8 +120,8 @@ a_2: sympy.Symbol
 b_1: sympy.Symbol
 b_2: sympy.Symbol
 a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2
+b: Vector = G.from_real(b_1) * e_1 + G.from_real(b_2) * e_2
 a
 
 # %% [markdown]
@@ -294,7 +294,7 @@ show_difference((B_1 * C) * D, B_1 * (C * D))
 # A **scalar**, grade 0:
 
 # %%
-s: Scalar = Scalar(3)
+s: Scalar = G.from_real(3)
 type(s).__name__
 
 # %% [markdown]
@@ -315,7 +315,7 @@ type(B).__name__
 
 # %%
 theta: sympy.Symbol = sympy.Symbol("theta", real=True)
-R: Versor = Scalar(sympy.cos(theta)) + Scalar(sympy.sin(theta)) * (e_1 * e_2)
+R: Versor = G.from_real(sympy.cos(theta)) + G.from_real(sympy.sin(theta)) * (e_1 * e_2)
 R
 
 # %% [markdown]
@@ -428,7 +428,7 @@ at_values(a, plot_values)
 
 # %%
 P_A: Point = point(coordinates=list(at_values(a, plot_values)))
-P_STEP: Point = point(coordinates=list(at_values(Scalar(a_1) * e_1, plot_values)))
+P_STEP: Point = point(coordinates=list(at_values(G.from_real(a_1) * e_1, plot_values)))
 P_E1: Point = point(coordinates=list(e_1))
 P_E2: Point = point(coordinates=list(e_2))
 fig_resolve: PendingFigure

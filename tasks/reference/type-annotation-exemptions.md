@@ -132,7 +132,7 @@ The demo notebooks used to leave their `a_1, a_2 = sympy.symbols(...)` names und
 pyright resolved `a_1 * e_1` through sympy's `Expr.__mul__` once `a_1` was declared
 `sympy.Symbol`. The 2026-11-18 notebook rewrite
 (`tasks/archive/2026/11/18/notebooks-like-displaymv.md`) writes the coefficient through
-the scalar constructor instead (`Scalar(a_1) * e_1`, `Gn.from_real(v1) * e_1`, as
+the scalar constructor instead (`G.from_real(a_1) * e_1`, `Gn.from_real(v1) * e_1`, as
 `CLAUDE.md` asks), so the names are declared and the rows are gone.
 
 ## What is NOT an exemption

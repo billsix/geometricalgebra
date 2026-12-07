@@ -94,8 +94,8 @@ def test_generated_agrees_with_gn_reference(
             image_of_a = as_gn(a).rejected_away_from(as_gn(other))
         case _:
             raise ValueError(kind)
-    x: MultiVectorBase = module.Scalar(c) * a
-    z: MultiVectorBase = module.Scalar(d) * module.Vector.from_blade_dict(
+    x: MultiVectorBase = module.G.from_real(c) * a
+    z: MultiVectorBase = module.G.from_real(d) * module.Vector.from_blade_dict(
         image_of_a.to_blade_dict()
     )
     assert type(generated(x)) is module.Vector

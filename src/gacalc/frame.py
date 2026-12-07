@@ -344,8 +344,9 @@ def make_orthogonal_frame(
                 ]
             case _:
                 # Unreachable: [] / [v] / [v, *rest] already cover every list.
-                # Kept as the total default because ty does not prove list-pattern
-                # exhaustiveness, so the match needs an explicit catch-all.
+                # Kept as the total default because neither ty nor basedpyright
+                # proves list-pattern exhaustiveness; without it both report a
+                # missing return.
                 return []
 
     return orthogonalize(vectors)
@@ -1013,8 +1014,9 @@ class Frame:
                         return [*peel(earlier, y - v * x_last), x_last]
                     case _:
                         # Unreachable: [] and [*earlier, last] cover every list.  Kept
-                        # as the total default because ty does not prove list-pattern
-                        # exhaustiveness, so the match needs an explicit catch-all.
+                        # as the total default because neither ty nor basedpyright
+                        # proves list-pattern exhaustiveness; without it both report a
+                        # missing return.
                         return []
 
             MultiVectorBase.require_vector(y)

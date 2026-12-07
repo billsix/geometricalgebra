@@ -59,7 +59,7 @@ from gacalc.epixscene.bootstrap_live import (
 )
 from gacalc.epixscene.frame_scene import line, patch
 from gacalc.functions import InvertibleFunction
-from gacalc.g2 import Bivector, G, Scalar, Vector, Versor, e_1, e_2
+from gacalc.g2 import Bivector, G, Vector, Versor, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 from gacalc.standardposition import rotation_from_to
 
@@ -72,14 +72,14 @@ b_2: sympy.Symbol
 a_1: sympy.Symbol
 a_2: sympy.Symbol
 b_1, b_2, a_1, a_2 = sympy.symbols("b_1 b_2 a_1 a_2", real=True)
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+b: Vector = G.from_real(b_1) * e_1 + G.from_real(b_2) * e_2
 b
 
 # %% [markdown]
 # and $\vec{\mathbf{a}}$:
 
 # %%
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2
 a
 
 # %% [markdown]
@@ -136,7 +136,9 @@ P_B: Point = point(coordinates=list(at_values(b, values)))
 P_A: Point = point(coordinates=list(at_values(a, values)))
 P_B_LANDED: Point = point(coordinates=list(at_values(b_landed, values)))
 P_A_LANDED: Point = point(coordinates=list(at_values(R(a), values)))
-P_ALONG: Point = point(coordinates=list(at_values(Scalar(b_prime_1) * e_1, values)))
+P_ALONG: Point = point(
+    coordinates=list(at_values(G.from_real(b_prime_1) * e_1, values))
+)
 fig_landed: PendingFigure
 with scene_around(points=[P_B, P_A, P_B_LANDED, P_A_LANDED]) as fig_landed:
     angle_mark(first=P_A_LANDED, second=P_B_LANDED, text=r"$\theta$", turn=True)
@@ -216,8 +218,8 @@ show_difference(a_times_y, a_1 * b_2 - a_2 * b_1)
 
 # %%
 built: Versor = (
-    Scalar(a.magnitude())
-    * (Versor.from_real(b_prime_1) + Scalar(b_prime_2) * (Vector.e_1 * Vector.e_2))
+    G.from_real(a.magnitude())
+    * (Versor.from_real(b_prime_1) + G.from_real(b_prime_2) * (Vector.e_1 * Vector.e_2))
 ).simplified()
 built
 
@@ -275,20 +277,22 @@ wedge
 # $|\vec{\mathbf{a}}| * b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$:
 
 # %%
-show_difference(wedge, Scalar(a.magnitude() * b_prime_2) * (Vector.e_1 * Vector.e_2))
+show_difference(
+    wedge, G.from_real(a.magnitude() * b_prime_2) * (Vector.e_1 * Vector.e_2)
+)
 
 # %% [markdown]
 # Together they are the product.
 # $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$:
 
 # %%
-(Scalar(dot) + wedge).simplified()
+(G.from_real(dot) + wedge).simplified()
 
 # %% [markdown]
 # Its difference from $\vec{\mathbf{a}} * \vec{\mathbf{b}}$:
 
 # %%
-show_difference(product, Scalar(dot) + wedge)
+show_difference(product, G.from_real(dot) + wedge)
 
 # %% [markdown]
 # ## Angle, area and perpendicular, from the dot and the wedge
@@ -336,7 +340,7 @@ show_difference(side_dot_turn, 0)
 
 # %%
 t: sympy.Symbol = sympy.Symbol("t", real=True)
-on_bisector: Vector = (a + b) / 2 + Scalar(t) * (b - a).rotate_90_degrees()
+on_bisector: Vector = (a + b) / 2 + G.from_real(t) * (b - a).rotate_90_degrees()
 on_bisector
 
 # %% [markdown]

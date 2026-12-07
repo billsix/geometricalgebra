@@ -50,7 +50,7 @@ from gacalc.epixscene.bootstrap_live import (
     right_angle,
     scene_around,
 )
-from gacalc.g2 import G, Scalar, Vector, e_1, e_2
+from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 
 # %% [markdown]
@@ -62,7 +62,7 @@ from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 a_1: sympy.Symbol
 a_2: sympy.Symbol
 a_1, a_2 = sympy.symbols("a_1 a_2", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2
 a
 
 # %% [markdown]
@@ -123,7 +123,7 @@ show_mult(x, a)
 
 # %%
 x_dot_a: Real = (x * a).scalar_part()
-projection: Vector = (Scalar(x_dot_a) * a_inverse).simplified()
+projection: Vector = (G.from_real(x_dot_a) * a_inverse).simplified()
 projection
 
 # %% [markdown]
@@ -218,8 +218,8 @@ def project_and_reject_by_rotation(onto: Vector, v: Vector) -> tuple[Vector, Vec
     angle: sympy.Expr = sympy.atan2(onto.coefficient(e_2), onto.coefficient(e_1))
     v_rotated: Vector = v.rotate(-angle)
     return (
-        (Scalar(v_rotated.coefficient(e_1)) * e_1).rotate(angle).simplified(),
-        (Scalar(v_rotated.coefficient(e_2)) * e_2).rotate(angle).simplified(),
+        (G.from_real(v_rotated.coefficient(e_1)) * e_1).rotate(angle).simplified(),
+        (G.from_real(v_rotated.coefficient(e_2)) * e_2).rotate(angle).simplified(),
     )
 
 
@@ -235,13 +235,13 @@ a_inverse
 # $\vec{\mathbf{a}} / |\vec{\mathbf{a}}|^2$:
 
 # %%
-(Scalar(1 / (a_1**2 + a_2**2)) * a).simplified()
+(G.from_real(1 / (a_1**2 + a_2**2)) * a).simplified()
 
 # %% [markdown]
 # Their difference:
 
 # %%
-show_difference(a_inverse, Scalar(1 / (a_1**2 + a_2**2)) * a)
+show_difference(a_inverse, G.from_real(1 / (a_1**2 + a_2**2)) * a)
 
 # %% [markdown]
 # ### $\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = 1$
@@ -255,7 +255,7 @@ show_difference(a_inverse, Scalar(1 / (a_1**2 + a_2**2)) * a)
 # Its difference from $1$:
 
 # %%
-show_difference(a * a_inverse, Scalar(1))
+show_difference(a * a_inverse, G.from_real(1))
 
 # %% [markdown]
 # ### The product's projection and rejection are Step 2's

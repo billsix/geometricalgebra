@@ -56,7 +56,7 @@ from gacalc.epixscene.bootstrap_live import (
     right_angle,
     scene_around,
 )
-from gacalc.g2 import Scalar, Vector, e_1, e_2
+from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
 
 # %% [markdown]
@@ -70,14 +70,14 @@ a_2: sympy.Symbol
 x_1: sympy.Symbol
 x_2: sympy.Symbol
 a_1, a_2, x_1, x_2 = sympy.symbols("a_1 a_2 x_1 x_2", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2
 a
 
 # %% [markdown]
 # and $\vec{\mathbf{x}}$:
 
 # %%
-x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+x: Vector = G.from_real(x_1) * e_1 + G.from_real(x_2) * e_2
 x
 
 # %% [markdown]
@@ -203,7 +203,9 @@ at_values(x_prime_2, values)
 # Drawn at the plot values:
 
 # %%
-P_ALONG: Point = point(coordinates=list(at_values(Scalar(x_prime_1) * e_1, values)))
+P_ALONG: Point = point(
+    coordinates=list(at_values(G.from_real(x_prime_1) * e_1, values))
+)
 fig_base: PendingFigure
 with scene_around(points=[P_A_ROTATED, P_X_ROTATED]) as fig_base:
     arrow(head=P_X_ROTATED, color=BLACK, text=r"$\vec{\mathbf{x}}'$")
@@ -235,14 +237,14 @@ fig_base
 # projection of $\vec{\mathbf{x}}$ onto $\vec{\mathbf{a}}$:
 
 # %%
-projection: Vector = (Scalar(x_prime_1) * e_1).rotate(theta).simplified()
+projection: Vector = (G.from_real(x_prime_1) * e_1).rotate(theta).simplified()
 projection
 
 # %% [markdown]
 # and $x'_2 * \vec{\mathbf{e}}_2$ to the rejection:
 
 # %%
-rejection: Vector = (Scalar(x_prime_2) * e_2).rotate(theta).simplified()
+rejection: Vector = (G.from_real(x_prime_2) * e_2).rotate(theta).simplified()
 rejection
 
 # %% [markdown]
@@ -299,8 +301,8 @@ def project_and_reject(onto: Vector, v: Vector) -> tuple[Vector, Vector]:
     angle: sympy.Expr = sympy.atan2(onto.coefficient(e_2), onto.coefficient(e_1))
     v_rotated: Vector = v.rotate(-angle)
     return (
-        (Scalar(v_rotated.coefficient(e_1)) * e_1).rotate(angle).simplified(),
-        (Scalar(v_rotated.coefficient(e_2)) * e_2).rotate(angle).simplified(),
+        (G.from_real(v_rotated.coefficient(e_1)) * e_1).rotate(angle).simplified(),
+        (G.from_real(v_rotated.coefficient(e_2)) * e_2).rotate(angle).simplified(),
     )
 
 
@@ -318,13 +320,13 @@ onto_e_1[0]
 # $\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_1 * \vec{\mathbf{e}}_1$:
 
 # %%
-Scalar(x_1) * e_1
+G.from_real(x_1) * e_1
 
 # %% [markdown]
 # Their difference:
 
 # %%
-show_difference(onto_e_1[0], Scalar(x_1) * e_1)
+show_difference(onto_e_1[0], G.from_real(x_1) * e_1)
 
 # %% [markdown]
 # Rejecting $\vec{\mathbf{x}}$ from $\vec{\mathbf{e}}_1$ by the construction:
@@ -337,13 +339,13 @@ onto_e_1[1]
 # $\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_2 * \vec{\mathbf{e}}_2$:
 
 # %%
-Scalar(x_2) * e_2
+G.from_real(x_2) * e_2
 
 # %% [markdown]
 # Their difference:
 
 # %%
-show_difference(onto_e_1[1], Scalar(x_2) * e_2)
+show_difference(onto_e_1[1], G.from_real(x_2) * e_2)
 
 # %% [markdown]
 # ### The projection formula
@@ -358,7 +360,7 @@ projection
 
 # %%
 projection_formula: Vector = (
-    Scalar((a_1 * x_1 + a_2 * x_2) / (a_1**2 + a_2**2)) * a
+    G.from_real((a_1 * x_1 + a_2 * x_2) / (a_1**2 + a_2**2)) * a
 ).simplified()
 projection_formula
 
@@ -382,7 +384,7 @@ rejection
 
 # %%
 rejection_formula: Vector = (
-    Scalar((a_1 * x_2 - a_2 * x_1) / (a_1**2 + a_2**2)) * a.rotate_90_degrees()
+    G.from_real((a_1 * x_2 - a_2 * x_1) / (a_1**2 + a_2**2)) * a.rotate_90_degrees()
 ).simplified()
 rejection_formula
 

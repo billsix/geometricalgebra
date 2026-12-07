@@ -62,9 +62,9 @@ q_2: sympy.Symbol
 q_3: sympy.Symbol
 p_1, p_2, p_3, q_1, q_2, q_3 = sympy.symbols("p_1 p_2 p_3 q_1 q_2 q_3", real=True)
 p: g3.Vector = (
-    g3.Scalar(p_1) * g3.Vector.e_1
-    + g3.Scalar(p_2) * g3.Vector.e_2
-    + g3.Scalar(p_3) * g3.Vector.e_3
+    g3.G.from_real(p_1) * g3.Vector.e_1
+    + g3.G.from_real(p_2) * g3.Vector.e_2
+    + g3.G.from_real(p_3) * g3.Vector.e_3
 )
 p
 
@@ -73,9 +73,9 @@ p
 
 # %%
 q: g3.Vector = (
-    g3.Scalar(q_1) * g3.Vector.e_1
-    + g3.Scalar(q_2) * g3.Vector.e_2
-    + g3.Scalar(q_3) * g3.Vector.e_3
+    g3.G.from_real(q_1) * g3.Vector.e_1
+    + g3.G.from_real(q_2) * g3.Vector.e_2
+    + g3.G.from_real(q_3) * g3.Vector.e_3
 )
 q
 

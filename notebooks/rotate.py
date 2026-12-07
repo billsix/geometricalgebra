@@ -47,7 +47,7 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.functions import InvertibleFunction
-from gacalc.g2 import G, Scalar, Vector, e_1, e_2
+from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
 from gacalc.standardposition import rotation_from_to
 
@@ -62,14 +62,14 @@ a_2: sympy.Symbol
 b_1: sympy.Symbol
 b_2: sympy.Symbol
 a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2
 a
 
 # %% [markdown]
 # and $\vec{\mathbf{b}}$:
 
 # %%
-b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2
+b: Vector = G.from_real(b_1) * e_1 + G.from_real(b_2) * e_2
 b
 
 # %% [markdown]
@@ -130,7 +130,7 @@ fig_rotated
 # $(|\vec{\mathbf{a}}| / |\vec{\mathbf{b}}|) * \vec{\mathbf{b}}$:
 
 # %%
-a_length_along_b: Vector = (Scalar(a.magnitude() / b.magnitude()) * b).simplified()
+a_length_along_b: Vector = (G.from_real(a.magnitude() / b.magnitude()) * b).simplified()
 a_length_along_b
 
 # %% [markdown]
@@ -152,8 +152,8 @@ p: sympy.Symbol
 q: sympy.Symbol
 p, q = sympy.symbols("p q", positive=True)
 rotate_scaled: InvertibleFunction[Vector] = rotation_from_to(
-    Scalar(p) * a,
-    Scalar(q) * b,
+    G.from_real(p) * a,
+    G.from_real(q) * b,
 )
 rotate_a_to_b(1 * e_1).simplified()
 

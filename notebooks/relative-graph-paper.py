@@ -57,7 +57,7 @@ from gacalc.epixscene.paper_scene import (
     paper_scene,
 )
 from gacalc.functions import InvertibleFunction, identity
-from gacalc.g2 import G, Scalar, Vector, e_1, e_2
+from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, values_for
 from gacalc.standardposition import rotation_from_to
 from gacalc.transforms import compose_intermediate_fns, translate
@@ -72,7 +72,7 @@ from gacalc.transforms import compose_intermediate_fns, translate
 x_1: sympy.Symbol
 x_2: sympy.Symbol
 x_1, x_2 = sympy.symbols("x_1 x_2", real=True)
-x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+x: Vector = G.from_real(x_1) * e_1 + G.from_real(x_2) * e_2
 x
 
 # %% [markdown]

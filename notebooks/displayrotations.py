@@ -293,5 +293,7 @@ R_exp
 
 # %%
 f: InvertibleFunction[g2.Vector] = plane_rotation(g2.Vector.e_1, g2.Vector.e_2)(φ)
-v_exp: g2.Vector = g2.Scalar(v1) * g2.Vector.e_1 + g2.Scalar(v2) * g2.Vector.e_2
+v_exp: g2.Vector = (
+    g2.G.from_real(v1) * g2.Vector.e_1 + g2.G.from_real(v2) * g2.Vector.e_2
+)
 show_difference(R_exp.sandwich(v_exp), f(v_exp))

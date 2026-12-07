@@ -56,7 +56,7 @@ from gacalc.epixscene.line_scene import (
     turn_picture,
 )
 from gacalc.functions import InvertibleFunction
-from gacalc.g2 import G, Scalar, Vector, Versor, e_1, e_2
+from gacalc.g2 import G, Vector, Versor, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
 from gacalc.transforms import translate, uniform_scale
 
@@ -74,14 +74,14 @@ m: sympy.Symbol
 b_1: sympy.Symbol
 x_1: sympy.Symbol
 m, b_1, x_1 = sympy.symbols("m b_1 x_1", real=True)
-x: Vector = Scalar(x_1) * e_1
+x: Vector = G.from_real(x_1) * e_1
 x
 
 # %% [markdown]
 # and the arrow to slide by, $\vec{\mathbf{b}} = b_1 * \vec{\mathbf{e}}_1$:
 
 # %%
-b: Vector = Scalar(b_1) * e_1
+b: Vector = G.from_real(b_1) * e_1
 b
 
 # %% [markdown]
@@ -230,7 +230,7 @@ plotted
 # against the point written out directly:
 
 # %%
-graph_paper_point: Vector = x + Scalar(m * x_1 + b_1) * e_2
+graph_paper_point: Vector = x + G.from_real(m * x_1 + b_1) * e_2
 graph_paper_point
 
 # %% [markdown]
@@ -392,7 +392,7 @@ fig_mirror
 def square(vector: Vector) -> Vector:
     """The vector whose number along ``e_1`` is the square of ``vector``'s."""
     number: Real = vector.coefficient(e_1)
-    return Scalar(number * number) * e_1
+    return G.from_real(number * number) * e_1
 
 
 square(x)

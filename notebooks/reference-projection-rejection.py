@@ -81,8 +81,8 @@ a_2: sympy.Symbol
 x_1: sympy.Symbol
 x_2: sympy.Symbol
 a_1, a_2, x_1, x_2 = sympy.symbols("a_1 a_2 x_1 x_2", real=True)
-a: g2.Vector = g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2
-x: g2.Vector = g2.Scalar(x_1) * g2.e_1 + g2.Scalar(x_2) * g2.e_2
+a: g2.Vector = g2.G.from_real(a_1) * g2.e_1 + g2.G.from_real(a_2) * g2.e_2
+x: g2.Vector = g2.G.from_real(x_1) * g2.e_1 + g2.G.from_real(x_2) * g2.e_2
 a
 
 # %% [markdown]

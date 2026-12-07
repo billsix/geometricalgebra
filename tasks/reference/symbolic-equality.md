@@ -62,9 +62,9 @@ would accept a multivector, so Python falls back to identity and the result is
 
 ```
 >>> from gacalc import g2
->>> g2.Scalar.from_real(-1) == -1          # False -- NOT lifted
+>>> g2.G.from_real(-1) == -1          # False -- NOT lifted
 False
->>> g2.Scalar.from_real(-1) == g2.Scalar.from_real(-1)   # compare typed values
+>>> g2.G.from_real(-1) == g2.G.from_real(-1)   # compare typed values
 True
 ```
 
@@ -75,7 +75,7 @@ compared to `0`/`1` with `==` is silently `False` even when it holds that value
 (`some_scalar_result == 0` misfires).
 
 Practical rule, and the one the generated **doctests** follow: compare a multivector
-result to a **correctly-typed** value — `== Scalar.from_real(-1)`, `== Vector.e_3`,
+result to a **correctly-typed** value — `== G.from_real(-1)`, `== Vector.e_3`,
 `== Versor.from_real(1)` — never to a bare number. When you want the *number*, pull it
 out first (`.scalar_part()`, `.coefficient(blade)`, `.magnitude_squared()` return a
 plain `Real`) and compare that: `mv.scalar_part() == 0` is fine, `mv == 0` is not.

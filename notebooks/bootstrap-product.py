@@ -57,7 +57,7 @@ from gacalc.epixscene.bootstrap_live import (
     right_angle,
     scene_around,
 )
-from gacalc.g2 import G, Scalar, Vector, Versor, e_1, e_2
+from gacalc.g2 import G, Vector, Versor, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 
 # %% [markdown]
@@ -69,7 +69,7 @@ from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 a_1: sympy.Symbol
 a_2: sympy.Symbol
 a_1, a_2 = sympy.symbols("a_1 a_2", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2
+a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2
 a
 
 # %% [markdown]
@@ -110,10 +110,10 @@ measured
 
 # %%
 product: Versor = (
-    Scalar(a.magnitude())
+    G.from_real(a.magnitude())
     * (
-        Scalar(measured.coefficient(e_1))
-        + Scalar(measured.coefficient(e_2)) * (e_1 * e_2)
+        G.from_real(measured.coefficient(e_1))
+        + G.from_real(measured.coefficient(e_2)) * (e_1 * e_2)
     )
 ).simplified()
 product
@@ -283,7 +283,7 @@ b.magnitude_squared()
 # Their difference:
 
 # %%
-show_difference(b * b, Scalar(b.magnitude_squared()))
+show_difference(b * b, G.from_real(b.magnitude_squared()))
 
 # %% [markdown]
 # ### The quarter turn as a product matches Step 1's
@@ -380,8 +380,10 @@ show_difference(b * a.projected_onto(b), a.dot(b))
 alpha: sympy.Symbol
 beta: sympy.Symbol
 alpha, beta = sympy.symbols("alpha beta", real=True)
-a_hat: Vector = Scalar(sympy.cos(alpha)) * e_1 + Scalar(sympy.sin(alpha)) * e_2
-b_hat: Vector = Scalar(sympy.cos(beta)) * e_1 + Scalar(sympy.sin(beta)) * e_2
+a_hat: Vector = (
+    G.from_real(sympy.cos(alpha)) * e_1 + G.from_real(sympy.sin(alpha)) * e_2
+)
+b_hat: Vector = G.from_real(sympy.cos(beta)) * e_1 + G.from_real(sympy.sin(beta)) * e_2
 (a_hat * b_hat).simplified()
 
 # %% [markdown]
@@ -389,7 +391,7 @@ b_hat: Vector = Scalar(sympy.cos(beta)) * e_1 + Scalar(sympy.sin(beta)) * e_2
 # second, $\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$:
 
 # %%
-angle_form: Versor = Scalar(sympy.cos(beta - alpha)) + Scalar(
+angle_form: Versor = G.from_real(sympy.cos(beta - alpha)) + G.from_real(
     sympy.sin(beta - alpha)
 ) * (e_1 * e_2)
 angle_form

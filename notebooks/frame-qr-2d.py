@@ -63,7 +63,7 @@ from gacalc.epixscene.frame_scene import (
 )
 from gacalc.frame import Frame
 from gacalc.functions import InvertibleFunction, MatrixBackend, inverse
-from gacalc.g2 import G, Scalar, Vector, e_1, e_2
+from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
 
 # %% [markdown]
@@ -77,14 +77,14 @@ q: sympy.Symbol
 r: sympy.Symbol
 t: sympy.Symbol
 p, q, r, t = sympy.symbols("p q r t", real=True)
-v_1: Vector = Scalar(p) * e_1 + Scalar(q) * e_2
+v_1: Vector = G.from_real(p) * e_1 + G.from_real(q) * e_2
 v_1
 
 # %% [markdown]
 # and $\vec{\mathbf{v}}_2$:
 
 # %%
-v_2: Vector = Scalar(r) * e_1 + Scalar(t) * e_2
+v_2: Vector = G.from_real(r) * e_1 + G.from_real(t) * e_2
 v_2
 
 # %% [markdown]
@@ -215,7 +215,7 @@ c_21
 # $c_{21} * \vec{\mathbf{w}}_1 + 1 * \vec{\mathbf{w}}_2$:
 
 # %%
-rebuilt_v_2: MultiVectorBase = (Scalar(c_21) * w_1 + 1 * w_2).simplified()
+rebuilt_v_2: MultiVectorBase = (G.from_real(c_21) * w_1 + 1 * w_2).simplified()
 rebuilt_v_2
 
 # %% [markdown]
@@ -234,7 +234,7 @@ at_values(c_21, values)
 # Drawn at the plot values:
 
 # %%
-P_SHADOW: Point = point(coordinates=list(at_values(Scalar(c_21) * w_1, values)))
+P_SHADOW: Point = point(coordinates=list(at_values(G.from_real(c_21) * w_1, values)))
 fig_shadow: PendingFigure
 with scene_2d(
     lower_left=Point(x=-1.2, y=-0.6),
@@ -545,21 +545,21 @@ n_2: sympy.Symbol
 y_1: sympy.Symbol
 y_2: sympy.Symbol
 m_1, m_2, n_1, n_2, y_1, y_2 = sympy.symbols("m_1 m_2 n_1 n_2 y_1 y_2", real=True)
-a_1: Vector = Scalar(m_1) * e_1 + Scalar(m_2) * e_2
+a_1: Vector = G.from_real(m_1) * e_1 + G.from_real(m_2) * e_2
 a_1
 
 # %% [markdown]
 # and $\vec{\mathbf{a}}_2$:
 
 # %%
-a_2: Vector = Scalar(n_1) * e_1 + Scalar(n_2) * e_2
+a_2: Vector = G.from_real(n_1) * e_1 + G.from_real(n_2) * e_2
 a_2
 
 # %% [markdown]
 # and $\vec{\mathbf{y}}$:
 
 # %%
-y: Vector = Scalar(y_1) * e_1 + Scalar(y_2) * e_2
+y: Vector = G.from_real(y_1) * e_1 + G.from_real(y_2) * e_2
 y
 
 # %% [markdown]
@@ -748,7 +748,7 @@ fig_step_1
 # $\vec{\mathbf{v}}_1$ alone:
 
 # %%
-remainder: Vector = (y - Scalar(x_2) * a_2).simplified()
+remainder: Vector = (y - G.from_real(x_2) * a_2).simplified()
 remainder
 
 # %% [markdown]
@@ -805,7 +805,7 @@ x_1
 # The recovered coordinates $\vec{\mathbf{x}}$:
 
 # %%
-x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+x: Vector = G.from_real(x_1) * e_1 + G.from_real(x_2) * e_2
 x
 
 # %% [markdown]
@@ -845,8 +845,12 @@ g(x).simplified()
 P_X: Point = point(coordinates=list(at_values(x, peel_values)))
 fig_step_3: PendingFigure
 with scene_2d(lower_left=PEEL_LOWER_LEFT, upper_right=PEEL_UPPER_RIGHT) as fig_step_3:
-    P_X1_A1: Point = point(coordinates=list(at_values(Scalar(x_1) * a_1, peel_values)))
-    P_X2_A2: Point = point(coordinates=list(at_values(Scalar(x_2) * a_2, peel_values)))
+    P_X1_A1: Point = point(
+        coordinates=list(at_values(G.from_real(x_1) * a_1, peel_values))
+    )
+    P_X2_A2: Point = point(
+        coordinates=list(at_values(G.from_real(x_2) * a_2, peel_values))
+    )
     arrow(
         head=P_Y,
         color=RED,
@@ -896,7 +900,7 @@ fig_step_3
 s_1: sympy.Symbol
 s_2: sympy.Symbol
 s_1, s_2 = sympy.symbols("x_1 x_2", real=True)
-general: Vector = Scalar(s_1) * e_1 + Scalar(s_2) * e_2
+general: Vector = G.from_real(s_1) * e_1 + G.from_real(s_2) * e_2
 general
 
 # %% [markdown]

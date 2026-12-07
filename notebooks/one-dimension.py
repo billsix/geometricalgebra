@@ -54,7 +54,7 @@ from gacalc.epixscene.line_scene import (
     tip,
 )
 from gacalc.functions import InvertibleFunction
-from gacalc.g1 import Scalar, Vector, e_1
+from gacalc.g1 import G, Vector, e_1
 from gacalc.nbdisplay import at_values, show_difference
 from gacalc.transforms import translate, uniform_scale
 
@@ -72,8 +72,8 @@ m: sympy.Symbol
 b_1: sympy.Symbol
 x_1: sympy.Symbol
 m, b_1, x_1 = sympy.symbols("m b_1 x_1", real=True)
-x: Vector = Scalar(x_1) * e_1
-b: Vector = Scalar(b_1) * e_1
+x: Vector = G.from_real(x_1) * e_1
+b: Vector = G.from_real(b_1) * e_1
 x
 
 # %% [markdown]

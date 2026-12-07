@@ -28,7 +28,7 @@ import sympy
 
 import gacalc.g2 as g2
 import gacalc.gn as gn
-from gacalc.g3 import G, Scalar, Vector, e_1, e_2, e_3
+from gacalc.g3 import G, Vector, e_1, e_2, e_3
 from gacalc.measure import signed_volume
 from gacalc.vectorcalc import cross
 
@@ -83,8 +83,8 @@ def test_generated_closed_form_matches_definition() -> None:
     b_2: sympy.Symbol
     b_3: sympy.Symbol
     b_1, b_2, b_3 = sympy.symbols("b_1 b_2 b_3")
-    a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2 + Scalar(a_3) * e_3
-    b: Vector = Scalar(b_1) * e_1 + Scalar(b_2) * e_2 + Scalar(b_3) * e_3
+    a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2 + G.from_real(a_3) * e_3
+    b: Vector = G.from_real(b_1) * e_1 + G.from_real(b_2) * e_2 + G.from_real(b_3) * e_3
     generated: Vector = a.cross(b)
     assert isinstance(generated, Vector)
     assert generated == cross(a, b)

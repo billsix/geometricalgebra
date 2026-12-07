@@ -104,7 +104,7 @@ B.dual()
 
 # %%
 m: sympy.Symbol = sympy.Symbol("m", real=True)
-g2.Scalar(m).dual()
+g2.G.from_real(m).dual()
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.

@@ -58,7 +58,7 @@ from gacalc.epixscene.frame_scene import (
     scene_3d,
 )
 from gacalc.functions import InvertibleFunction, inverse
-from gacalc.g3 import G, Scalar, Vector, e_1, e_2, e_3
+from gacalc.g3 import G, Vector, e_1, e_2, e_3
 from gacalc.nbdisplay import at_values, show_difference, values_for
 from gacalc.standardposition import in_plane, rotation_from_to
 from gacalc.vectorcalc import cross
@@ -73,7 +73,7 @@ a_1: sympy.Symbol
 a_2: sympy.Symbol
 a_3: sympy.Symbol
 a_1, a_2, a_3 = sympy.symbols("a_1 a_2 a_3", real=True)
-a: Vector = Scalar(a_1) * e_1 + Scalar(a_2) * e_2 + Scalar(a_3) * e_3
+a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2 + G.from_real(a_3) * e_3
 a
 
 # %% [markdown]
@@ -126,7 +126,7 @@ fig_given
 
 # %%
 R_xy: InvertibleFunction[g2.Vector] = rotation_from_to(
-    g2.Scalar(a_1) * g2.e_1 + g2.Scalar(a_2) * g2.e_2,
+    g2.G.from_real(a_1) * g2.e_1 + g2.G.from_real(a_2) * g2.e_2,
     g2.e_1,
 )
 R_xy
@@ -146,8 +146,8 @@ a_step_1
 
 # %%
 R_xz: InvertibleFunction[g2.Vector] = rotation_from_to(
-    g2.Scalar(a_step_1.coefficient(e_1)) * g2.e_1
-    + g2.Scalar(a_step_1.coefficient(e_3)) * g2.e_2,
+    g2.G.from_real(a_step_1.coefficient(e_1)) * g2.e_1
+    + g2.G.from_real(a_step_1.coefficient(e_3)) * g2.e_2,
     g2.e_1,
 )
 R_xz
@@ -218,8 +218,8 @@ fig_aligned
 
 # %%
 R_yz: InvertibleFunction[g2.Vector] = rotation_from_to(
-    g2.Scalar(b_aligned.coefficient(e_2)) * g2.e_1
-    + g2.Scalar(b_aligned.coefficient(e_3)) * g2.e_2,
+    g2.G.from_real(b_aligned.coefficient(e_2)) * g2.e_1
+    + g2.G.from_real(b_aligned.coefficient(e_3)) * g2.e_2,
     g2.e_1,
 )
 R_yz
@@ -247,7 +247,7 @@ at_values(b_reduced, values)
 
 # %%
 cross_reduced: Vector = (
-    Scalar(a_aligned.coefficient(e_1) * b_reduced.coefficient(e_2)) * e_3
+    G.from_real(a_aligned.coefficient(e_1) * b_reduced.coefficient(e_2)) * e_3
 ).simplified()
 cross_reduced
 

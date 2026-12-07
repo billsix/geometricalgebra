@@ -29,7 +29,7 @@ and `blade_dictionary_entry_to_multivector`, which only returned `b.as_multivect
   of github.com/billsix/runClaudeInContainer
   `tasks/reference/code-style-conventions.md`).
 - The `case _:` default kept only for ty stays, tracked by
-  `tasks/remove-match-defaults-kept-only-for-ty.md`.
+  `tasks/archive/2026/12/07/remove-match-defaults-kept-only-for-ty.md`.
 
 ## Verification
 

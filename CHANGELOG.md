@@ -207,6 +207,10 @@ the `git log` and `tasks/archive/` for the older history.
   raises `ValueError` (it used to hit the same `e_3` error). Each plane rotation is now
   the book's 2-D blend `cos * v + sin * v.rotate_90_degrees()` on a copied coordinate
   pair.
+- **BREAKING: `G.from_real(x)` (`g1`, `g2`, `g3`) returns the algebra's `Scalar`, not a
+  `G`,** so `G.from_real(s_1) * e_1` is typed `Vector`; it is now the spelling gacalc's
+  docs, tests and notebooks use in place of `Scalar(s_1)`. Code that needs a `G` holding
+  a number: `G.from_blade_dict({(): x})`. `G.one()` is still a `G`.
 - **Breaking: `from_real` on a graded type with no scalar slot raises `ValueError`.**
   `g2.Vector.from_real(3)` (also `Bivector`, `Trivector`, `Odd_3`) used to return the
   zero value silently; use `Scalar.from_real` or the full class `G`. `zero()` is

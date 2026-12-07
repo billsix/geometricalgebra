@@ -222,13 +222,18 @@ def test_rotation_is_distributive_over_addition_symbolic_2d() -> None:
     b_1: sympy.Symbol
     b_2: sympy.Symbol
     a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
-    a: g2.Vector = g2.Scalar(a_1) * g2.Vector.e_1 + g2.Scalar(a_2) * g2.Vector.e_2
-    b: g2.Vector = g2.Scalar(b_1) * g2.Vector.e_1 + g2.Scalar(b_2) * g2.Vector.e_2
+    a: g2.Vector = (
+        g2.G.from_real(a_1) * g2.Vector.e_1 + g2.G.from_real(a_2) * g2.Vector.e_2
+    )
+    b: g2.Vector = (
+        g2.G.from_real(b_1) * g2.Vector.e_1 + g2.G.from_real(b_2) * g2.Vector.e_2
+    )
     rotor: g2.Versor = (
-        g2.Scalar(sympy.cos(theta)) + g2.Scalar(sympy.sin(theta)) * g2.Bivector.e_12
+        g2.G.from_real(sympy.cos(theta))
+        + g2.G.from_real(sympy.sin(theta)) * g2.Bivector.e_12
     )
     assert ((a + b) * rotor).simplified() == (a * rotor + b * rotor).simplified()
-    basis_decomposition: g2.Vector = g2.Scalar(a_1) * (
+    basis_decomposition: g2.Vector = g2.G.from_real(a_1) * (
         g2.Vector.e_1 * rotor
-    ) + g2.Scalar(a_2) * (g2.Vector.e_2 * rotor)
+    ) + g2.G.from_real(a_2) * (g2.Vector.e_2 * rotor)
     assert (a * rotor).simplified() == basis_decomposition.simplified()

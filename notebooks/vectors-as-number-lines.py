@@ -49,7 +49,7 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.epixscene.line_scene import slanted_number_line
-from gacalc.g2 import G, Scalar, Vector, e_1, e_2
+from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, values_for
 from gacalc.transforms import coordinate_along
 
@@ -69,7 +69,7 @@ v
 
 # %%
 t: sympy.Symbol = sympy.Symbol("t", real=True)
-on_line: Vector = Scalar(t) * v
+on_line: Vector = G.from_real(t) * v
 on_line
 
 # %% [markdown]
@@ -109,7 +109,7 @@ sympy.simplify(sympy.sympify(coordinate_along(on_line, along=v)))
 
 # %%
 x: sympy.Symbol = sympy.Symbol("x", real=True)
-coordinate_along(Scalar(x) * e_1, along=1 * e_1)
+coordinate_along(G.from_real(x) * e_1, along=1 * e_1)
 
 # %% [markdown]
 # ## The same point, read from different lines
@@ -141,7 +141,7 @@ sympy.simplify(sympy.sympify(coordinate_along(p, along=-1 * v)))
 
 # %%
 s: sympy.Symbol = sympy.Symbol("s", real=True, nonzero=True)
-sympy.simplify(sympy.sympify(coordinate_along(on_line, along=Scalar(s) * v)))
+sympy.simplify(sympy.sympify(coordinate_along(on_line, along=G.from_real(s) * v)))
 
 # %% [markdown]
 # Drawn at the plot values: the point $3 * \vec{\mathbf{v}}$ in purple, with

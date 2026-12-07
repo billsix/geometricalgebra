@@ -63,7 +63,7 @@ from gacalc.epixscene.frame_scene import (
 )
 from gacalc.frame import Frame
 from gacalc.functions import InvertibleFunction, MatrixBackend, inverse
-from gacalc.g3 import G, Scalar, Vector, e_1, e_2, e_3
+from gacalc.g3 import G, Vector, e_1, e_2, e_3
 from gacalc.nbdisplay import at_values, show_difference
 
 # %% [markdown]
@@ -282,7 +282,7 @@ y_1: sympy.Symbol
 y_2: sympy.Symbol
 y_3: sympy.Symbol
 y_1, y_2, y_3 = sympy.symbols("y_1 y_2 y_3", real=True)
-y: Vector = Scalar(y_1) * e_1 + Scalar(y_2) * e_2 + Scalar(y_3) * e_3
+y: Vector = G.from_real(y_1) * e_1 + G.from_real(y_2) * e_2 + G.from_real(y_3) * e_3
 y
 
 # %% [markdown]
@@ -414,7 +414,7 @@ fig_step_1
 # problem in that plane:
 
 # %%
-r_1: Vector = (y - Scalar(x_3) * v_3).simplified()
+r_1: Vector = (y - G.from_real(x_3) * v_3).simplified()
 r_1
 
 # %% [markdown]
@@ -472,7 +472,7 @@ x_2
 # $\vec{\mathbf{v}}_1$'s line:
 
 # %%
-r_2: Vector = (r_1 - Scalar(x_2) * v_2).simplified()
+r_2: Vector = (r_1 - G.from_real(x_2) * v_2).simplified()
 r_2
 
 # %% [markdown]
@@ -553,7 +553,7 @@ fig_step_3
 # **The result.** The recovered coordinates $\vec{\mathbf{x}}$:
 
 # %%
-x: Vector = Scalar(x_1) * e_1 + Scalar(x_2) * e_2 + Scalar(x_3) * e_3
+x: Vector = G.from_real(x_1) * e_1 + G.from_real(x_2) * e_2 + G.from_real(x_3) * e_3
 x
 
 # %% [markdown]
@@ -590,8 +590,8 @@ at_values(x, values)
 
 # %%
 P_X: Point = point(coordinates=list(at_values(x, values)))
-P_X1_V1: Point = point(coordinates=list(at_values(Scalar(x_1) * v_1, values)))
-P_X2_V2: Point = point(coordinates=list(at_values(Scalar(x_2) * v_2, values)))
+P_X1_V1: Point = point(coordinates=list(at_values(G.from_real(x_1) * v_1, values)))
+P_X2_V2: Point = point(coordinates=list(at_values(G.from_real(x_2) * v_2, values)))
 fig_result: PendingFigure
 with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_result:
     coordinate_grid()
@@ -629,7 +629,9 @@ s_1: sympy.Symbol
 s_2: sympy.Symbol
 s_3: sympy.Symbol
 s_1, s_2, s_3 = sympy.symbols("x_1 x_2 x_3", real=True)
-general: Vector = Scalar(s_1) * e_1 + Scalar(s_2) * e_2 + Scalar(s_3) * e_3
+general: Vector = (
+    G.from_real(s_1) * e_1 + G.from_real(s_2) * e_2 + G.from_real(s_3) * e_3
+)
 general
 
 # %% [markdown]

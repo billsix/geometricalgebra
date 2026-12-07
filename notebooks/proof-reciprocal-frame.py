@@ -62,7 +62,7 @@ from gacalc.epixscene.bootstrap_live import (
 from gacalc.epixscene.frame_scene import coordinate_grid, scene_3d
 from gacalc.frame import Frame, InverseMethod, reciprocal_frame
 from gacalc.functions import InvertibleFunction
-from gacalc.g2 import Scalar, e_1, e_2
+from gacalc.g2 import G, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
 
 # %% [markdown]
@@ -82,14 +82,14 @@ t: sympy.Symbol
 x_1: sympy.Symbol
 x_2: sympy.Symbol
 p, q, r, t, x_1, x_2 = sympy.symbols("p q r t x_1 x_2", real=True)
-a_1: MultiVectorBase = Scalar(p) * e_1 + Scalar(q) * e_2
+a_1: MultiVectorBase = G.from_real(p) * e_1 + G.from_real(q) * e_2
 a_1
 
 # %% [markdown]
 # and $\vec{\mathbf{a}}_2$:
 
 # %%
-a_2: MultiVectorBase = Scalar(r) * e_1 + Scalar(t) * e_2
+a_2: MultiVectorBase = G.from_real(r) * e_1 + G.from_real(t) * e_2
 a_2
 
 # %% [markdown]
@@ -97,7 +97,7 @@ a_2
 
 # %%
 frame: list[MultiVectorBase] = [a_1, a_2]
-y: MultiVectorBase = Scalar(x_1) * a_1 + Scalar(x_2) * a_2
+y: MultiVectorBase = G.from_real(x_1) * a_1 + G.from_real(x_2) * a_2
 y
 
 # %% [markdown]
@@ -286,7 +286,7 @@ show_difference(coordinate_2, x_2)
 # %%
 rebuilt: MultiVectorBase = sum(
     [
-        Scalar(upper.dot(y).scalar_part()) * lower
+        G.from_real(upper.dot(y).scalar_part()) * lower
         for upper, lower in zip(reciprocal, frame)
     ],
     start=0 * e_1,
@@ -311,7 +311,7 @@ show_difference(rebuilt, y)
 
 # %%
 P_Y: Point = point(coordinates=list(at_values(y, values)))
-P_X1_A1: Point = point(coordinates=list(at_values(Scalar(x_1) * a_1, values)))
+P_X1_A1: Point = point(coordinates=list(at_values(G.from_real(x_1) * a_1, values)))
 fig_rebuilt: PendingFigure
 with scene_around(points=[P_A_1, P_A_2, P_Y], unit_circle=True) as fig_rebuilt:
     arrow(head=P_Y, color=PURPLE, text=r"$\vec{\mathbf{y}}$")
@@ -374,7 +374,7 @@ show_difference(height_ratio, x_1)
 # $\vec{\mathbf{m}} / (\vec{\mathbf{m}} \cdot \vec{\mathbf{a}}_1)$:
 
 # %%
-folded: MultiVectorBase = (Scalar(1 / height_of_a_1) * m).simplified()
+folded: MultiVectorBase = (G.from_real(1 / height_of_a_1) * m).simplified()
 folded
 
 # %% [markdown]
@@ -406,7 +406,7 @@ w_2.dot(a_1).simplified()
 
 # %%
 w_2_over_length: MultiVectorBase = (
-    Scalar(1 / w_2.magnitude_squared()) * w_2
+    G.from_real(1 / w_2.magnitude_squared()) * w_2
 ).simplified()
 w_2_over_length
 
@@ -432,7 +432,7 @@ by_reciprocal: InvertibleFunction[MultiVectorBase] = Frame(
 by_peel: InvertibleFunction[MultiVectorBase] = Frame(
     tuple(frame)
 ).to_invertible_function(inverse_method=InverseMethod.PEEL)
-x: MultiVectorBase = Scalar(x_1) * e_1 + Scalar(x_2) * e_2
+x: MultiVectorBase = G.from_real(x_1) * e_1 + G.from_real(x_2) * e_2
 x
 
 # %% [markdown]
@@ -519,7 +519,9 @@ b_2: MultiVectorBase = 1 * g3.e_1 + 3 * g3.e_2
 b_3: MultiVectorBase = 1 * g3.e_1 + 1 * g3.e_2 + 2 * g3.e_3
 space_frame: list[MultiVectorBase] = [b_1, b_2, b_3]
 z: MultiVectorBase = (
-    g3.Scalar(z_1) * g3.e_1 + g3.Scalar(z_2) * g3.e_2 + g3.Scalar(z_3) * g3.e_3
+    g3.G.from_real(z_1) * g3.e_1
+    + g3.G.from_real(z_2) * g3.e_2
+    + g3.G.from_real(z_3) * g3.e_3
 )
 z
 
@@ -617,7 +619,7 @@ space_delta_table - sympy.eye(3)
 # %%
 space_rebuilt: MultiVectorBase = sum(
     [
-        g3.Scalar(upper.dot(z).scalar_part()) * lower
+        g3.G.from_real(upper.dot(z).scalar_part()) * lower
         for upper, lower in zip(space_reciprocal, space_frame)
     ],
     start=0 * g3.e_1,
@@ -638,7 +640,7 @@ show_difference(space_rebuilt, z)
 # %%
 n: MultiVectorBase = (b_2 ^ b_3).dual()
 space_folded: MultiVectorBase = (
-    g3.Scalar(sympy.Integer(1) / n.dot(b_1).scalar_part()) * n
+    g3.G.from_real(sympy.Integer(1) / n.dot(b_1).scalar_part()) * n
 ).simplified()
 space_folded
 
@@ -654,7 +656,7 @@ show_difference(space_folded, space_reciprocal[0])
 # %%
 w_3: MultiVectorBase = Frame(tuple(space_frame)).orthogonal_vectors()[-1]
 w_3_over_length: MultiVectorBase = (
-    g3.Scalar(sympy.Integer(1) / w_3.magnitude_squared()) * w_3
+    g3.G.from_real(sympy.Integer(1) / w_3.magnitude_squared()) * w_3
 ).simplified()
 w_3_over_length
 

@@ -209,6 +209,14 @@ a binary `isinstance`: its branches are single `return` expressions, so it becam
 Rule-A *ternary*, not a `match` — the two-branch-leave-alone is about `match`, not about
 ternaries.)
 
+**A sequence or guarded `match` keeps its `case _:` even when it is unreachable.**
+Neither ty nor basedpyright narrows a sequence pattern over an unbounded `list`,
+`Sequence` or `tuple[int, ...]` to `Never`, and neither proves a guarded trichotomy
+exhaustive: without the default both report a missing return (probed 2026-12-07). The
+three such defaults (`src/gacalc/frame.py`'s two list splits, `src/gacalc/gn.py`'s blade
+trichotomy) say so in their comment. Record:
+`tasks/archive/2026/12/07/remove-match-defaults-kept-only-for-ty.md`.
+
 ## Rule D — make a boolean/prefix/attribute check matchable
 
 `if name.startswith("a_"): … elif name.startswith("b_"):` is **not** structural as

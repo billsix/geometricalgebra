@@ -186,7 +186,9 @@ def test_r_vector_part_narrows_by_grade() -> None:
     # a present grade -> that grade's type, an absent grade -> g2.Scalar (the zero).
     v: g2.Vector = 3 * g2.Vector.e_1 + 4 * g2.Vector.e_2
     typing.assert_type(v.r_vector_part(1), g2.Vector)  # present grade -> itself
-    typing.assert_type(v.r_vector_part(0), g2.Scalar)  # absent grade -> g2.Scalar(0)
+    typing.assert_type(
+        v.r_vector_part(0), g2.Scalar
+    )  # absent grade -> g2.G.from_real(0)
     typing.assert_type(v.r_vector_part(2), g2.Scalar)
     versor: g2.Versor = g2.Vector.e_1 * g2.Vector.e_2  # grades {0, 2}
     typing.assert_type(versor.r_vector_part(0), g2.Scalar)  # scalar part
@@ -194,7 +196,7 @@ def test_r_vector_part_narrows_by_grade() -> None:
     typing.assert_type(
         versor.r_vector_part(1),
         g2.Scalar,
-    )  # absent grade -> g2.Scalar(0)
+    )  # absent grade -> g2.G.from_real(0)
 
 
 def test_r_vector_part_runtime_types_and_values() -> None:
@@ -259,7 +261,7 @@ def test_contraction_runtime_types_and_values() -> None:
     assert g2.Vector.e_1.left_contraction(I2).coeff_e_2 == 5
     assert (
         type(I2.left_contraction(g2.Vector.e_1)) is g2.Scalar
-    )  # grade -1 -> g2.Scalar(0)
+    )  # grade -1 -> g2.G.from_real(0)
     assert (I2 > g2.Vector.e_1).coeff_e_2 == -5  # bivector ⌊ vector = -5 * e_2
 
 

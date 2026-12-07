@@ -212,7 +212,7 @@ def svd_2d(
     λ_1: Real = half_trace + root
     λ_2: Real = half_trace - root
     w_1: g2.Vector = (
-        g2.Scalar(g_12) * g2.e_1 + g2.Scalar(λ_1 - g_11) * g2.e_2
+        g2.G.from_real(g_12) * g2.e_1 + g2.G.from_real(λ_1 - g_11) * g2.e_2
     ).normalize()
     w_2: g2.Vector = w_1.rotate_90_degrees()
     σ_1: Real = sympy.sqrt(λ_1)
@@ -231,10 +231,10 @@ def test_closed_form_2d_svd_is_exact() -> None:
     # U turns by (3/5, 4/5), W by (5/13, 12/13); v_i = U Σ Wᵀ e_i
     w_cos: sympy.Rational = sympy.Rational(5, 13)
     w_sin: sympy.Rational = sympy.Rational(12, 13)
-    u_1: g2.Vector = g2.Scalar(c) * g2.e_1 + g2.Scalar(s) * g2.e_2
+    u_1: g2.Vector = g2.G.from_real(c) * g2.e_1 + g2.G.from_real(s) * g2.e_2
     u_2: g2.Vector = u_1.rotate_90_degrees()
-    v_1: g2.Vector = g2.Scalar(5 * w_cos) * u_1 - g2.Scalar(2 * w_sin) * u_2
-    v_2: g2.Vector = g2.Scalar(5 * w_sin) * u_1 + g2.Scalar(2 * w_cos) * u_2
+    v_1: g2.Vector = g2.G.from_real(5 * w_cos) * u_1 - g2.G.from_real(2 * w_sin) * u_2
+    v_2: g2.Vector = g2.G.from_real(5 * w_sin) * u_1 + g2.G.from_real(2 * w_cos) * u_2
     u_parts: list[InvertibleFunction[MultiVectorBase]]
     σ_1: Real
     σ_2: Real

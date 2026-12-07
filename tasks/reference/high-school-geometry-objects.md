@@ -59,7 +59,7 @@ perpendicular" adds the objects that need the dot and the wedge.
 
 | Object (lesson, exercises p.) | Textbook definition, paraphrased | Vector construction | gacalc |
 | -- | -- | -- | -- |
-| point (1-2, p. 16) | undefined; a location, no size | a position vector `p` | `Scalar(p_1) * e_1 + Scalar(p_2) * e_2` |
+| point (1-2, p. 16) | undefined; a location, no size | a position vector `p` | `G.from_real(p_1) * e_1 + G.from_real(p_2) * e_2` |
 | line (1-2) | undefined; a straight path of points extending without end both ways | `{a + t * (b − a) : t real}` | `a + t * (b - a)` |
 | plane (1-2) | undefined; a flat surface extending without end | 3D: `{p + s * u + t * v}`, `u ∧ v ≠ 0` | `p + s * u + t * v` (𝒢₃) |
 | collinear / coplanar points (1-2) | points that lie on one line / one plane | `c = a + t * (b − a)` for some `t`; equivalently `(b − a) ∧ (c − a) = 0` | `(b - a).is_parallel_to(c - a)` |
