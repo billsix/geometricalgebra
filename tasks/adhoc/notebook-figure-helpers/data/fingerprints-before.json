@@ -1,0 +1,295 @@
+{
+ "bootstrap-product.py": [
+  "28c933d3e3bbaf4a",
+  "9417a7e0cf4a3930"
+ ],
+ "bootstrap-projection-from-product.py": [
+  "4a6283bd579930ea"
+ ],
+ "bootstrap-projection.py": [
+  "d532c037b7037be4",
+  "f68600532d1da5dc",
+  "a164c9a47ae514ae",
+  "8b89ed5a3bf46251"
+ ],
+ "bootstrap-rotation-from-product.py": [
+  "b882708c96ea2add",
+  "7c543d092c1ff9f1"
+ ],
+ "bootstrap-rotation-from-projection.py": [
+  "7d70b1ae25f8bff9",
+  "0c848826812efc23"
+ ],
+ "bootstrap-rotation.py": [
+  "26f703fa327e5215",
+  "45cfc93569ebd1c4"
+ ],
+ "canonical-form.py": [],
+ "defining-g2.py": [
+  "fb037abd96348239",
+  "661b84ed011191a4"
+ ],
+ "displayg2.py": [],
+ "displayg2areas.py": [],
+ "displayg2transforms.py": [
+  "e0458a84dccab582",
+  "e9ee5d8b40d403ef",
+  "c2a29942393e9fb2",
+  "798c04a96493b821",
+  "dc3ac7af910ce809",
+  "2ef4b4fa7520c30d",
+  "112fd8780a7b407d",
+  "e373ac3f35eeb60f",
+  "be1aed3bec46c3ec",
+  "74b83721600356d0",
+  "65d91f0c0889b553",
+  "24324477f03c1e6d",
+  "5cff852dc31d7d71"
+ ],
+ "displayg3.py": [
+  "c7463697f15b3a5b",
+  "125aa0354d165600",
+  "3dfdc2704617248c",
+  "ad8ab5e66454d8bf"
+ ],
+ "displayg3measures.py": [],
+ "displaygraded.py": [
+  "1d390800d37dbaa5",
+  "d35a81d5032b611a",
+  "8133fbc42661d13a",
+  "6cdf808e5524f07a",
+  "81a88125295e1fe2",
+  "6f06b457edb10b51",
+  "c21cf19580602d16"
+ ],
+ "displaymv.py": [
+  "6c3463343839bd67",
+  "4df955436aa47783",
+  "59d625e1c2fa51d5",
+  "da62ada377511d99",
+  "798c04a96493b821"
+ ],
+ "displayproofs.py": [],
+ "displayrotations.py": [],
+ "displaytransforms.py": [
+  "dc3ac7af910ce809",
+  "dc3ac7af910ce809",
+  "2ef4b4fa7520c30d",
+  "ec594bf050a4cebe",
+  "e373ac3f35eeb60f",
+  "be1aed3bec46c3ec",
+  "6acb2f1e31448b80",
+  "65d91f0c0889b553",
+  "4bc1b86cddcb5d0d",
+  "33bfc64abf286f2c"
+ ],
+ "displayvectorcalc.py": [],
+ "dual-3d.py": [
+  "435429868fc7e10b"
+ ],
+ "dual.py": [
+  "67c9ac03dfff124a"
+ ],
+ "frame-qr-2d.py": [
+  "a89bd8f0e82ac466",
+  "68a6ca7f3a1c4631",
+  "e7e6fd4c2cd03df3",
+  "027941e7665d7e08",
+  "674ed302e280964e",
+  "f5e261afe23e0dde",
+  "03a0e26ac9f590b1",
+  "885683554db57ff9",
+  "2eff45eaa25799d1",
+  "6c710760e099067c",
+  "7bb246efedb8f6c4"
+ ],
+ "frame-qr-3d.py": [
+  "292777f2f612df72",
+  "147223a26f15319e",
+  "5037f7da41fc9339",
+  "26cf05d8f557bf23",
+  "bf5340e50d755c49",
+  "c94b5b0c4edbcda3",
+  "cc96d2e258319236",
+  "2f9e4061f6e4acfd",
+  "3e980055bbc033a5"
+ ],
+ "geometric-product.py": [
+  "0322057586ca06d9"
+ ],
+ "geometry-from-vectors.py": [
+  "25f96033dfeb90f5",
+  "ff12c2a0b3c340b7",
+  "1dc5dc6deda45b69",
+  "08b0bae5a5a62238"
+ ],
+ "levels-of-abstraction.py": [
+  "fa9ba5ab84c5cffd"
+ ],
+ "notation.py": [],
+ "one-dimension.py": [
+  "f63d961b5eac8425",
+  "234b5e543dbcbe13",
+  "a47221f70c4fc910",
+  "411fd9a5075f53c8",
+  "c52bcefd7f67f4b2"
+ ],
+ "orthogonal.py": [
+  "6634ea98c2455bb6",
+  "12ce3cdac5248a9d"
+ ],
+ "plotting-a-table.py": [
+  "bb6df087b2914119",
+  "51a468608b6e28bb",
+  "d6e23966cbae6036",
+  "8fab258fa83dcfdf",
+  "91c5619d6c7dc5dc",
+  "8c957d65945e4cd2"
+ ],
+ "product-from-projection.py": [
+  "35ee04f0526deb5b",
+  "56a4da06f7a5f7cb"
+ ],
+ "projection-rejection-3d.py": [
+  "26b59bef4b20926d"
+ ],
+ "projection.py": [
+  "ee8dc724be3c20c3"
+ ],
+ "proof-cross.py": [
+  "7180c7a5d6f2d5ac",
+  "fea362617f75c40a",
+  "1f155bd5a47df3d4",
+  "b4a6949f3f39d2cb"
+ ],
+ "proof-projection-3d.py": [
+  "c8ab0d7d03649bea",
+  "9633fe306399eaee",
+  "c57e8465e464d644",
+  "0caaed09364bc774"
+ ],
+ "proof-projection.py": [
+  "8ae34a5a9456c766",
+  "37ccf2122ab9daf2",
+  "0de1392c7f07bece",
+  "2ddafd67f4d3cb89"
+ ],
+ "proof-reciprocal-frame.py": [
+  "d93afa87cdf14bab",
+  "556cf4f47e2a010a",
+  "0f0991f3a6a379d8"
+ ],
+ "proof-rotate-from-a-to-b.py": [
+  "6e59931be1e162e7",
+  "f9d2ad73058cf48a",
+  "a0a6e75fe83d079c",
+  "28848a685f4ef9c0",
+  "1d8d17285537dd5f"
+ ],
+ "proof-rotate.py": [
+  "f2fd709b40674668",
+  "3021e3bcd3a62d63"
+ ],
+ "reference-angle-area-volume.py": [
+  "a835376fd0c7f804",
+  "78c8ccd537265b5b"
+ ],
+ "reference-cross-product.py": [
+  "5ce90b808758e6d1"
+ ],
+ "reference-dot-product.py": [
+  "a7f70d2540d1ccce",
+  "4c8ecc954a206c1f",
+  "ac09126bcaef93e9",
+  "365749ae808af0a3"
+ ],
+ "reference-dual.py": [
+  "3c962c420a64ce28",
+  "1a1feda6e15b6f24"
+ ],
+ "reference-even-odd-parts.py": [],
+ "reference-exponential.py": [],
+ "reference-geometric-product.py": [
+  "c68b16429869ecd3",
+  "30377daaeccb3f45"
+ ],
+ "reference-grade-projection.py": [],
+ "reference-inverse.py": [
+  "a329ad5e1cbf7be2"
+ ],
+ "reference-magnitude.py": [
+  "8235d67d29e4e25d",
+  "3b3ae274f658f4e4"
+ ],
+ "reference-projection-rejection.py": [
+  "3a5dd6e653749e19",
+  "9b357fe75c65dbc3",
+  "ab1e249cd6541db0"
+ ],
+ "reference-reciprocal-frame.py": [
+  "334656e5427e1e1c",
+  "0b5c07079248102a"
+ ],
+ "reference-reflection.py": [
+  "1a2af7f8a09b84eb",
+  "b46b3f3720f0990e"
+ ],
+ "reference-reverse.py": [
+  "59750fa421a9133d",
+  "f75ed01db5a1d947"
+ ],
+ "reference-rotation.py": [
+  "b10a1ac6650b6fc0",
+  "5f5f1fdbc0e416af"
+ ],
+ "reference-scalar-product-contractions.py": [],
+ "reference-scaling-translation.py": [
+  "8602896acca905cb"
+ ],
+ "reference-wedge-product.py": [
+  "d36b045dbd0c6a78",
+  "ecea3e43b250ef69",
+  "99acba232e437a60"
+ ],
+ "reflection-3d.py": [
+  "6aeaea714528a97d",
+  "172cfc8e22fe9a9a",
+  "89d80e4612e0e936"
+ ],
+ "reflection.py": [
+  "cf5940d67193315a",
+  "8df33029102d3a86",
+  "e905ad6dc28794b0",
+  "243262dea4f909e0"
+ ],
+ "relative-graph-paper.py": [
+  "7434c430c267f0c1",
+  "7434c430c267f0c1",
+  "169c5608df79261e",
+  "1fd1f6e7c13a69b3",
+  "7434c430c267f0c1",
+  "0df986546ba3ad90",
+  "616e1406f7b99a91",
+  "b1f1252a8d9d79c4"
+ ],
+ "rotate.py": [
+  "026b1cda87bbd862"
+ ],
+ "rotation-from-vectors.py": [
+  "ed7a68eae0501b34",
+  "66f75332bff1a71b"
+ ],
+ "three-dimensions.py": [
+  "7cff13529d8940b2"
+ ],
+ "vector-addition.py": [
+  "5e8627b9049d8c79",
+  "38b541b132cb3dee",
+  "8fe5582afcb3df29"
+ ],
+ "vectors-as-number-lines.py": [
+  "6e083747ae5a9c7f",
+  "7d59cb7c7cfefa15",
+  "fa9688512d188a43"
+ ]
+}
