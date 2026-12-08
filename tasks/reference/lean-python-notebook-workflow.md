@@ -152,7 +152,7 @@ copy in the notebook.
   not check.
 - `tasks/reference/lean-ga-proof-architecture.md`: how the Lean corpus is built.
 - `tasks/reference/book-notebook-teaching-style.md`: how a book notebook's cells teach.
-- `tasks/proof-notebooks-student-math-notation-style.md`: the proof-notebook umbrella
-  this doc came from.
+- `tasks/archive/2026/12/08/proof-notebooks-student-math-notation-style.md`: the
+  proof-notebook umbrella this doc came from.
 - `tasks/archive/2026/11/18/reference-doc-lean-workflow-and-proof-notebooks.md`: the
   task that wrote this doc.
