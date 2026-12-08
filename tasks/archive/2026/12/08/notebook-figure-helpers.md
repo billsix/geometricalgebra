@@ -34,6 +34,9 @@ own questions:
 
 ## What was done
 
+The one-shot scripts named below are in this record's work commit; the archive commit
+removed them.
+
 - Fingerprinted all 65 notebooks: 175 figures in 53 notebooks
   (`tasks/adhoc/notebook-figure-helpers/figure_fingerprints.py`; baseline in
   `data/fingerprints-before.json`).
