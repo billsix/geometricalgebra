@@ -14,6 +14,10 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Added
 
+- **`gacalc.gl.matrix_stack.rotate_around_axis(matrix_stack, axis, rads)`**: a rotation
+  about an arbitrary axis through the origin (what `glRotatef(angle, x, y, z)` does),
+  built from `rotate_z`/`rotate_y`/`rotate_x` by turning the axis onto X, rotating, and
+  turning it back.
 - **`gacalc.gn.BladeDictionaryEntry.reduce_grade()`**: the entry with its blade reduced
   to the canonical sorted, repeat-free blade (eᵢeᵢ = 1, an out-of-order pair swaps with
   a sign), the reduction `Gn`'s geometric product uses.

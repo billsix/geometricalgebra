@@ -337,6 +337,65 @@ def rotate_z(matrix_stack: MatrixStack, rads: float) -> None:
     m[3, 1] = copy_of_m[3, 0] * -s + copy_of_m[3, 1] * c
 
 
+def rotate_around_axis(
+    matrix_stack: MatrixStack,
+    axis: tuple[float, float, float],
+    rads: float,
+) -> None:
+    """Add a rotation of ``rads`` about an arbitrary axis through the origin.
+
+    The rotation is built only from rotations about X, Y and Z:
+
+    1. Turn the axis onto the positive X axis, in two steps.
+
+       - Rotate about Z by -φ, where φ = atan2(ay, ax) is the
+         angle of the axis's shadow in the XY plane.  The axis now
+         lies in the XZ plane, at (r, 0, az) with r = sqrt(ax^2 + ay^2).
+       - Rotate about Y by ψ = atan2(az, r).  Rotating (r, 0, az)
+         about Y by ψ gives (r * cos(ψ) + az * sin(ψ),
+         0, -r * sin(ψ) + az * cos(ψ)), whose z is 0 for this ψ, so
+         the axis now points along positive X.
+
+    2. Rotate about X by ``rads``.  Since the axis is the X axis now,
+       this is the rotation we want, in the aligned space.
+
+    3. Undo step 1: rotate about Y by -ψ, then about Z by φ.
+
+    As one function applied to a vector v (rightmost first):
+
+        R(v) = Rz(φ) * Ry(-ψ) * Rx(rads) * Ry(ψ) * Rz(-φ) * v
+
+    The stack post-multiplies (M = M * R), so the calls below appear in
+    the same left-to-right order as that product.  The result equals
+    Rodrigues' rotation formula, which builds the same matrix directly.
+
+    Args:
+        matrix_stack: The stack whose current matrix gets the rotation.
+        axis: The rotation axis; any non-zero length, since only its
+            direction is used.
+        rads: The angle in radians, counter-clockwise when the axis
+            points toward the viewer.
+
+    Raises:
+        ValueError: If ``axis`` is the zero vector, which has no direction.
+    """
+    ax: float
+    ay: float
+    az: float
+    ax, ay, az = axis
+    if ax == 0.0 and ay == 0.0 and az == 0.0:
+        raise ValueError("rotate_around_axis: the axis must be non-zero")
+
+    φ: float = math.atan2(ay, ax)
+    ψ: float = math.atan2(az, math.hypot(ax, ay))
+
+    rotate_z(matrix_stack, φ)
+    rotate_y(matrix_stack, -ψ)
+    rotate_x(matrix_stack, rads)
+    rotate_y(matrix_stack, ψ)
+    rotate_z(matrix_stack, -φ)
+
+
 def translate(matrix_stack: MatrixStack, x: float, y: float, z: float) -> None:
     """Using a normal linear algebra notation, which
     is row-major, 1-based indexes, the following
