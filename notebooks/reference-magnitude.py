@@ -41,21 +41,8 @@ import sympy
 
 from gacalc import g2, g3
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import BLACK, scene_around
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    GREEN,
-    LabelPos,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    note,
-    patch,
-    point,
-    right_angle,
-)
-from gacalc.nbdisplay import at_values, values_for
+from gacalc.epixscene.figures import reference_magnitude as figures
+from gacalc.nbdisplay import values_for
 
 # %% [markdown]
 # ## The plane
@@ -95,38 +82,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 # the values above.
 
 # %% tags=["remove-input"]
-P_A: Point = point(coordinates=list(at_values(a, values_plane)))
-P_CORNER: Point = Point(x=P_A.x1(), y=0)
-length_a: str = sympy.latex(sympy.nsimplify(at_values(a.magnitude(), values_plane)))
-leg_1: str = sympy.latex(sympy.nsimplify(P_A.x1()))
-leg_2: str = sympy.latex(sympy.nsimplify(P_A.x2()))
-fig_pythagoras: PendingFigure
-with scene_around(points=[P_A], basis=False, unit_circle=True) as fig_pythagoras:
-    arrow(head=P_CORNER, color=GREEN)
-    arrow(head=P_A, tail=P_CORNER, color=BLUE)
-    right_angle(corner=P_CORNER, toward_a=-1 * P_CORNER, toward_b=P_A - P_CORNER)
-    arrow(head=P_A, color=BLACK)
-    note(
-        at=0.5 * P_CORNER,
-        text=rf"$a_1 = {leg_1}$",
-        color=GREEN,
-        offset=Point(x=0, y=-8),
-        align=LabelPos.b,
-    )
-    note(
-        at=0.5 * (P_CORNER + P_A),
-        text=rf"$a_2 = {leg_2}$",
-        color=BLUE,
-        offset=Point(x=8, y=0),
-        align=LabelPos.r,
-    )
-    note(
-        at=0.5 * P_A,
-        text=rf"$|\vec{{\mathbf{{a}}}}| = {length_a}$",
-        offset=Point(x=-6, y=8),
-        align=LabelPos.tl,
-    )
-fig_pythagoras
+figures.pythagoras(a=a, length_a=a.magnitude(), values=values_plane)
 
 # %% [markdown]
 # ### A bivector
@@ -182,50 +138,16 @@ R.magnitude()
 # numbers in the figure are computed from the values above.
 
 # %% tags=["remove-input"]
-P_B: Point = point(coordinates=list(at_values(b, values_plane)))
-P_FOOT: Point = point(coordinates=list(at_values(b.projected_onto(a), values_plane)))
-length_b: str = sympy.latex(sympy.nsimplify(at_values(b.magnitude(), values_plane)))
-length_height: str = sympy.latex(
-    sympy.nsimplify(at_values(height.magnitude(), values_plane))
+figures.base_height(
+    a=a,
+    b=b,
+    foot=b.projected_onto(a),
+    length_a=a.magnitude(),
+    length_b=b.magnitude(),
+    length_height=height.magnitude(),
+    area=B.magnitude(),
+    values=values_plane,
 )
-area: str = sympy.latex(sympy.nsimplify(at_values(B.magnitude(), values_plane)))
-fig_plane: PendingFigure
-with scene_around(
-    points=[P_A, P_B, P_A + P_B, Point(x=-1.2, y=0)],
-    basis=False,
-    unit_circle=True,
-) as fig_plane:
-    patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
-    angle_mark(first=P_A, second=P_B, turn=True)
-    arrow(head=P_A, color=BLACK)
-    arrow(head=P_B, color=BLACK)
-    arrow(head=P_B, tail=P_FOOT, color=BLUE)
-    right_angle(corner=P_FOOT, toward_a=P_A - P_FOOT, toward_b=P_B - P_FOOT)
-    note(
-        # above the tip, clear of the area label inside the parallelogram
-        at=P_B,
-        text=rf"$|\operatorname{{rej}}_{{\vec{{\mathbf{{a}}}}}}(\vec{{\mathbf{{b}}}})| = {length_height}$",
-        color=BLUE,
-        offset=Point(x=0, y=10),
-        align=LabelPos.t,
-    )
-    note(
-        at=0.5 * P_A,
-        text=rf"$|\vec{{\mathbf{{a}}}}| = {length_a}$",
-        offset=Point(x=10, y=-10),
-        align=LabelPos.br,
-    )
-    note(
-        at=0.5 * P_B,
-        text=rf"$|\vec{{\mathbf{{b}}}}| = {length_b}$",
-        offset=Point(x=-8, y=0),
-        align=LabelPos.l,
-    )
-    note(
-        at=0.65 * P_A + 0.5 * P_B,
-        text=rf"$|\vec{{\mathbf{{a}}}} \wedge \vec{{\mathbf{{b}}}}| = {area}$",
-    )
-fig_plane
 
 # %% [markdown]
 # ## Space

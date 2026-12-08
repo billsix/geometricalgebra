@@ -43,23 +43,8 @@ import sympy
 
 from gacalc import g2, g3
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import BLACK, scene_around
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    GREEN,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    coordinate_grid,
-    hidden_axes,
-    note,
-    plane_grid,
-    point,
-    right_angle,
-    scene_3d,
-)
-from gacalc.nbdisplay import at_values, values_for
+from gacalc.epixscene.figures import reference_projection_rejection as figures
+from gacalc.nbdisplay import values_for
 
 # %% [markdown]
 # ## The plane
@@ -131,31 +116,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 # rejection in blue across it.
 
 # %% tags=["remove-input"]
-P_A: Point = point(coordinates=list(at_values(a, values_plane)))
-P_X: Point = point(coordinates=list(at_values(x, values_plane)))
-P_PROJECTION: Point = point(coordinates=list(at_values(projection, values_plane)))
-fig_plane: PendingFigure
-with scene_around(points=[P_A, P_X]) as fig_plane:
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_PROJECTION, color=GREEN, width=2.4)
-    note(
-        at=0.8 * P_PROJECTION,
-        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
-        color=GREEN,
-        offset=Point(x=12, y=-12),
-        align=LabelPos.br,
-    )
-    arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
-    note(
-        at=0.5 * (P_PROJECTION + P_X),
-        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
-        color=BLUE,
-        offset=Point(x=6, y=0),
-        align=LabelPos.r,
-    )
-    right_angle(corner=P_PROJECTION, toward_a=P_A, toward_b=P_X - P_PROJECTION)
-fig_plane
+figures.plane(a=a, x=x, projection=projection, values=values_plane)
 
 # %% [markdown]
 # ## Space
@@ -209,47 +170,18 @@ values_space: list[tuple[sympy.Symbol, Real]] = [
     *values_for(p, [1, 0.5, 0]),
     *values_for(x_space, [1.25, 1, 1.5]),
 ]
-LOWER_LEFT: Point = Point(x=-3.0, y=-2.4)
-UPPER_RIGHT: Point = Point(x=4.6, y=3.6)
 
 # %% [markdown]
 # Drawn at those values: the projection in green along $\vec{\mathbf{p}}$, the
 # rejection in blue across it.
 
 # %% tags=["remove-input"]
-P_P: Point = point(coordinates=list(at_values(p, values_space)))
-P_X_SPACE: Point = point(coordinates=list(at_values(x_space, values_space)))
-P_ONTO_VECTOR: Point = point(
-    coordinates=list(at_values(projection_onto_vector, values_space))
+figures.onto_vector(
+    p=p,
+    x_space=x_space,
+    projection_onto_vector=projection_onto_vector,
+    values=values_space,
 )
-fig_space_vector: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space_vector:
-    coordinate_grid()
-    arrow(head=P_ONTO_VECTOR, color=GREEN, width=2.4)
-    arrow(
-        head=P_P,
-        text=r"$\vec{\mathbf{p}}$",
-        offset=Point(x=0, y=8),
-        align=LabelPos.t,
-    )
-    arrow(head=P_X_SPACE, text=r"$\vec{\mathbf{x}}$")
-    note(
-        at=P_ONTO_VECTOR,
-        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{p}})$",
-        color=GREEN,
-        offset=Point(x=0, y=-10),
-        align=LabelPos.br,
-    )
-    arrow(head=P_X_SPACE, tail=P_ONTO_VECTOR, color=BLUE)
-    note(
-        at=0.5 * (P_ONTO_VECTOR + P_X_SPACE),
-        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{p}})$",
-        color=BLUE,
-        offset=Point(x=8, y=0),
-        align=LabelPos.r,
-    )
-    right_angle(corner=P_ONTO_VECTOR, toward_a=P_P, toward_b=P_X_SPACE - P_ONTO_VECTOR)
-fig_space_vector
 
 # %% [markdown]
 # ### A vector onto a coordinate plane
@@ -321,48 +253,13 @@ values_with_q: list[tuple[sympy.Symbol, Real]] = [
 # dashed lines are the axes seen through the plane.
 
 # %% tags=["remove-input"]
-P_Q: Point = point(coordinates=list(at_values(q, values_with_q)))
-P_ONTO_PLANE: Point = point(
-    coordinates=list(at_values(projection_onto_plane, values_with_q))
+figures.onto_plane(
+    p=p,
+    q=q,
+    x_space=x_space,
+    projection_onto_plane=projection_onto_plane,
+    values=values_with_q,
 )
-fig_space_plane: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space_plane:
-    plane_grid(a=P_P, b=P_Q)
-    hidden_axes()
-    arrow(
-        head=P_P,
-        text=r"$\vec{\mathbf{p}}$",
-        offset=Point(x=4, y=-6),
-        align=LabelPos.b,
-    )
-    arrow(
-        head=P_Q,
-        text=r"$\vec{\mathbf{q}}$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    arrow(
-        head=P_ONTO_PLANE,
-        color=GREEN,
-        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; B)$",
-        offset=Point(x=8, y=-6),
-        align=LabelPos.br,
-    )
-    arrow(head=P_X_SPACE, tail=P_ONTO_PLANE, color=BLUE)
-    note(
-        at=0.5 * (P_X_SPACE + P_ONTO_PLANE),
-        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; B)$",
-        color=BLUE,
-        offset=Point(x=8, y=0),
-        align=LabelPos.r,
-    )
-    right_angle(
-        corner=P_ONTO_PLANE,
-        toward_a=-1 * P_ONTO_PLANE,
-        toward_b=P_X_SPACE - P_ONTO_PLANE,
-    )
-    arrow(head=P_X_SPACE, text=r"$\vec{\mathbf{x}}$")
-fig_space_plane
 
 # %% [markdown]
 # ## Taught in

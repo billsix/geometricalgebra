@@ -46,24 +46,13 @@ import sympy
 from IPython.display import display
 
 from gacalc.base import Real
+from gacalc.epixscene.figures import displayg2transforms as figures
 from gacalc.epixscene.line_scene import multivector_lines
-from gacalc.epixscene.paper_scene import (
-    ISOSCELES,
-    PendingFigure,
-    Point,
-    carried_circle,
-    carried_paper,
-    labelled_triangle,
-    mapping_of,
-    paper_scene,
-)
-from gacalc.epixscene.scene2d import epix
 from gacalc.g2 import G
 from gacalc.transforms import (
     InvertibleFunction,
     compose,
     compose_intermediate_fns,
-    identity,
     inverse,
     plane_rotation,
     scale_non_uniform,
@@ -207,15 +196,7 @@ multivector_lines(value=u * v)
 
 # %%
 fn: InvertibleFunction[G] = rotate(math.radians(53.130102))
-fig: PendingFigure
-with paper_scene(
-    lower_left=Point(x=-5, y=-5),
-    upper_right=Point(x=5, y=5),
-    caption=fn._repr_latex_(),
-) as fig:
-    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-fig
+figures.rotated(function=fn)
 
 # %% [markdown]
 # Two graph papers at once
@@ -227,25 +208,7 @@ fig
 
 # %%
 fn = rotate(math.radians(53.130102))
-fig: PendingFigure
-with paper_scene(
-    lower_left=Point(x=-5, y=-5),
-    upper_right=Point(x=5, y=5),
-    caption=fn._repr_latex_(),
-) as fig:
-    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-    labelled_triangle(
-        mapped=mapping_of(function=identity(), first=e_1, second=e_2),
-        corners=[(0.0, 0.0), (3.0, 0.0), (3.0, 4.0)],
-        labels=["$(0, 0)$", "$(3, 0)$", "$(3, 4)$"],
-    )
-    labelled_triangle(
-        mapped=mapping_of(function=identity(), first=e_1, second=e_2),
-        corners=[(0.0, 0.0), (0.0, 3.0), (-4.0, 3.0)],
-        labels=["", "$(0, 3)$", "$(-4, 3)$"],
-    )
-fig
+figures.rotated_with_triangles(function=fn)
 
 # %% [markdown]
 # Graph paper from a composition
@@ -255,15 +218,7 @@ fig
 
 # %%
 fn = compose([rotate(sympy.pi / 4), translate(b=2 * e_1)])
-fig: PendingFigure
-with paper_scene(
-    lower_left=Point(x=-4, y=-3),
-    upper_right=Point(x=6, y=6),
-    caption=fn._repr_latex_(),
-) as fig:
-    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-fig
+figures.composed(function=fn)
 
 # %% [markdown]
 # Two ways to read a composition
@@ -275,22 +230,7 @@ fig
 # %%
 f: InvertibleFunction[G]
 for f in compose_intermediate_fns([rotate(sympy.pi / 4), translate(b=2 * e_1)]):
-    fig_step: PendingFigure
-    with paper_scene(
-        lower_left=Point(x=-4, y=-3),
-        upper_right=Point(x=6, y=6),
-        caption=f._repr_latex_(),
-    ) as fig_step:
-        carried_paper(
-            mapped=mapping_of(function=f, first=e_1, second=e_2),
-            shape=ISOSCELES,
-        )
-        carried_circle(mapped=mapping_of(function=f, first=e_1, second=e_2))
-        carried_circle(
-            mapped=mapping_of(function=identity(), first=e_1, second=e_2),
-            color=epix.black(intensity=0.5),
-        )
-    display(fig_step)
+    display(figures.standard_step(function=f))
 
 # %% [markdown]
 # **Top down**, each step measured against the paper the step before it made: first
@@ -302,15 +242,4 @@ for f in compose_intermediate_fns(
     [rotate(sympy.pi / 4), translate(b=2 * e_1)],
     relative_basis=True,
 ):
-    fig_step: PendingFigure
-    with paper_scene(
-        lower_left=Point(x=-4, y=-3),
-        upper_right=Point(x=6, y=6),
-        caption=f._repr_latex_(),
-    ) as fig_step:
-        carried_paper(
-            mapped=mapping_of(function=f, first=e_1, second=e_2),
-            shape=ISOSCELES,
-        )
-        carried_circle(mapped=mapping_of(function=f, first=e_1, second=e_2))
-    display(fig_step)
+    display(figures.relative_step(function=f))

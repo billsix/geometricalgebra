@@ -134,13 +134,25 @@ main docs; calculations → notebooks" (`tasks/reference/book-outline.md`). A pr
 linked from the page. Examples are `proof-projection`, `proof-cross` and
 `proof-reciprocal-frame`. There is no separate proof-notebook directory.
 
+## Every proof page has a notebook
+
+Each book proof page (`book/docs/proof-*.rst`) has a companion notebook of the same name
+in `notebooks/`, listed in the page's toctree and in `notebooks/README.md`: the unit is
+the proof page a student studies, not the Lean file (many of the Lean files are
+supporting lemmas). A new or changed proof page brings its notebook with it (William
+Emerison Six <billsix@gmail.com>, 2026-12-08). As of that date the six pages
+(`proof-cross`, `proof-projection`, `proof-projection-3d`, `proof-reciprocal-frame`,
+`proof-rotate`, `proof-rotate-from-a-to-b`) each have one. Their display helpers come
+from `gacalc.nbdisplay` (`show_difference`, `show_mult`, `show`, `at_values`), never a
+copy in the notebook.
+
 ## Cross-links
 
 - `tasks/reference/lean-for-gacalc.md`: Lean orientation, and what a proof does and does
   not check.
 - `tasks/reference/lean-ga-proof-architecture.md`: how the Lean corpus is built.
 - `tasks/reference/book-notebook-teaching-style.md`: how a book notebook's cells teach.
-- `tasks/proof-notebooks-student-math-notation-style.md`: the proof-notebook umbrella
-  this doc came from.
+- `tasks/archive/2026/12/08/proof-notebooks-student-math-notation-style.md`: the
+  proof-notebook umbrella this doc came from.
 - `tasks/archive/2026/11/18/reference-doc-lean-workflow-and-proof-notebooks.md`: the
   task that wrote this doc.

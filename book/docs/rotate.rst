@@ -65,4 +65,5 @@ as ``versor_rotation(from_vector=a, to_vector=b)``.
    proof-rotate
    proof-rotate-from-a-to-b
    notebooks/rotate
+   notebooks/proof-rotate
    notebooks/proof-rotate-from-a-to-b

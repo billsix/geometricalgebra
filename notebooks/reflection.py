@@ -40,21 +40,7 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    dashed_arrow,
-    note,
-    point,
-    right_angle,
-    scene_around,
-)
+from gacalc.epixscene.figures import reflection as figures
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
@@ -90,14 +76,7 @@ values: list[tuple[sympy.Symbol, Real]] = [
 # Drawn at the plot values:
 
 # %%
-P_X: Point = point(coordinates=list(at_values(x, values)))
-P_A: Point = point(coordinates=list(at_values(a, values)))
-fig_given: PendingFigure
-with scene_around(points=[P_X, P_A, -1 * P_A]) as fig_given:
-    dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-fig_given
+figures.given(x=x, a=a, values=values)
 
 # %% [markdown]
 # ## The easy case: reflecting across the $\vec{\mathbf{e}}_1$ axis
@@ -156,22 +135,7 @@ flipped
 # Drawn at the plot values, with the reflected vector in purple:
 
 # %%
-P_X_ALIGNED: Point = point(coordinates=list(at_values(x_aligned, values)))
-P_A_ALIGNED: Point = point(coordinates=list(at_values(R(a), values)))
-P_FLIPPED: Point = point(coordinates=list(at_values(flipped, values)))
-fig_flip: PendingFigure
-with scene_around(
-    points=[P_X_ALIGNED, P_A_ALIGNED, P_FLIPPED],
-    unit_circle=True,
-) as fig_flip:
-    arrow(head=P_X_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{x}}'$")
-    arrow(head=P_A_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{a}}'$", align=LabelPos.b)
-    arrow(
-        head=P_FLIPPED,
-        color=PURPLE,
-        text=r"$x'_1 * \vec{\mathbf{e}}_1 - x'_2 * \vec{\mathbf{e}}_2$",
-    )
-fig_flip
+figures.flip(x_aligned=x_aligned, a_aligned=R(a), flipped=flipped, values=values)
 
 # %% [markdown]
 # ## Step 3: rotate back
@@ -193,17 +157,7 @@ at_values(reflection, values)
 # Drawn at the plot values:
 
 # %%
-P_REFLECTION: Point = point(coordinates=list(at_values(reflection, values)))
-fig_back: PendingFigure
-with scene_around(
-    points=[P_X, P_A, -1 * P_A, P_REFLECTION],
-    unit_circle=True,
-) as fig_back:
-    dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(head=P_REFLECTION, color=PURPLE, text=r"reflection")
-fig_back
+figures.back(x=x, a=a, reflection=reflection, values=values)
 
 # %% [markdown]
 # ## The same reflection: projection minus rejection
@@ -236,35 +190,7 @@ rejection
 # reflection is the projection plus the rejection turned around.
 
 # %%
-P_PROJECTION: Point = point(coordinates=list(at_values(projection, values)))
-fig_parts: PendingFigure
-with scene_around(
-    points=[P_X, P_A, -1 * P_A, P_REFLECTION],
-    unit_circle=True,
-) as fig_parts:
-    dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
-    arrow(head=P_PROJECTION, color=GREEN, width=2.4)
-    # right of the projection's tip and under the mirror line, clear of the e_2 label
-    note(
-        at=P_PROJECTION,
-        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
-        color=GREEN,
-        offset=Point(x=16, y=-4),
-        align=LabelPos.br,
-    )
-    arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
-    arrow(head=P_REFLECTION, tail=P_PROJECTION, color=BLUE)
-    right_angle(corner=P_PROJECTION, toward_a=P_PROJECTION, toward_b=P_X - P_PROJECTION)
-    note(
-        at=0.5 * (P_PROJECTION + P_X),
-        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
-        color=BLUE,
-        offset=Point(x=6, y=0),
-        align=LabelPos.r,
-    )
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_REFLECTION, color=PURPLE, text=r"reflection")
-fig_parts
+figures.parts(x=x, a=a, projection=projection, reflection=reflection, values=values)
 
 # %% [markdown]
 # The projection minus the rejection:

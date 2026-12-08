@@ -44,21 +44,8 @@ import sympy
 
 from gacalc import g3
 from gacalc.base import Real
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    coordinate_grid,
-    note,
-    patch,
-    point,
-    right_angle,
-    scene_3d,
-)
-from gacalc.nbdisplay import at_values, values_for
+from gacalc.epixscene.figures import reference_cross_product as figures
+from gacalc.nbdisplay import values_for
 
 # %% [markdown]
 # ## Space
@@ -164,8 +151,6 @@ values_space: list[tuple[sympy.Symbol, Real]] = [
     *values_for(p, [1.5, 0.5, 0]),
     *values_for(q, [0, 1.5, 0.5]),
 ]
-LOWER_LEFT: Point = Point(x=-1.6, y=-1.6)
-UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 
 # %% [markdown]
 # Drawn at those values: the parallelogram $\vec{\mathbf{p}} \wedge \vec{\mathbf{q}}$
@@ -174,34 +159,7 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 # thumb points along it.
 
 # %% tags=["remove-input"]
-P_P: Point = point(coordinates=list(at_values(p, values_space)))
-P_Q: Point = point(coordinates=list(at_values(q, values_space)))
-P_CROSS: Point = point(coordinates=list(at_values(cross, values_space)))
-fig_space: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
-    coordinate_grid()
-    patch(corners=[Point(x=0, y=0, z=0), P_P, P_P + P_Q, P_Q])
-    angle_mark(first=P_P, second=P_Q, text=r"$\theta$", turn=True)
-    arrow(
-        head=P_P,
-        text=r"$\vec{\mathbf{p}}$",
-        offset=Point(x=4, y=-6),
-        align=LabelPos.b,
-    )
-    arrow(head=P_Q, text=r"$\vec{\mathbf{q}}$")
-    note(
-        at=0.5 * (P_P + P_Q),
-        text=r"$\vec{\mathbf{p}} \wedge \vec{\mathbf{q}}$",
-    )
-    arrow(
-        head=P_CROSS,
-        color=BLUE,
-        text=r"$\vec{\mathbf{p}} \times \vec{\mathbf{q}}$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    right_angle(corner=Point(x=0, y=0, z=0), toward_a=P_P, toward_b=P_CROSS)
-fig_space
+figures.space(p=p, q=q, cross=cross, values=values_space)
 
 # %% [markdown]
 # ## Taught in

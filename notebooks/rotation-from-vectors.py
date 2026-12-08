@@ -39,16 +39,7 @@
 import sympy
 
 from gacalc.base import MultiVectorBase, Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    point,
-    scene_around,
-)
+from gacalc.epixscene.figures import rotation_from_vectors as figures
 from gacalc.g2 import G, Vector, Versor
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 from gacalc.standardposition import rotation_from_to
@@ -132,19 +123,7 @@ show_difference(a_hat * R, b_hat)
 # Drawn at the plot values:
 
 # %%
-P_A_HAT: Point = point(coordinates=list(at_values(a_hat, angle_values)))
-P_B_HAT: Point = point(coordinates=list(at_values(b_hat, angle_values)))
-fig_unit: PendingFigure
-with scene_around(points=[P_A_HAT, P_B_HAT], unit_circle=True) as fig_unit:
-    arrow(head=P_A_HAT, color=BLACK, text=r"$\hat{\mathbf{a}}$")
-    arrow(
-        head=P_B_HAT,
-        color=PURPLE,
-        text=r"$\hat{\mathbf{a}} * R = \hat{\mathbf{b}}$",
-        # right of the tip: the e_2 label is on its left
-        align=LabelPos.tr,
-    )
-fig_unit
+figures.unit(a_hat=a_hat, b_hat=b_hat, values=angle_values)
 
 # %% [markdown]
 # ## Vectors of any length
@@ -229,33 +208,7 @@ at_values(rotated_versor, values)
 # Drawn at the plot values:
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
-P_X: Point = point(coordinates=list(at_values(x, values)))
-P_X_ROTATED: Point = point(coordinates=list(at_values(rotated_versor, values)))
-fig_any_length: PendingFigure
-with scene_around(
-    points=[P_A, P_B, P_X, P_X_ROTATED],
-    unit_circle=True,
-) as fig_any_length:
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
-    arrow(
-        head=P_X,
-        color=BLACK,
-        text=r"$\vec{\mathbf{x}}$",
-        # above the tip: the e_1 label is below it
-        offset=Point(x=4, y=8),
-        align=LabelPos.t,
-    )
-    arrow(
-        head=P_X_ROTATED,
-        color=PURPLE,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}})$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-fig_any_length
+figures.any_length(a=a, b=b, x=x, rotated_versor=rotated_versor, values=values)
 
 # %% [markdown]
 # ## It carries $\vec{\mathbf{a}}$ onto the direction of $\vec{\mathbf{b}}$

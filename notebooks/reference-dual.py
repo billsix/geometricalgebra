@@ -43,20 +43,9 @@ import sympy
 
 from gacalc import g2, g3
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import BLACK, scene_around
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    hidden_axes,
-    plane_grid,
-    point,
-    right_angle,
-    scene_3d,
-)
-from gacalc.nbdisplay import at_values, values_for
+from gacalc.epixscene.figures import reference_dual as figures
+from gacalc.epixscene.frame_scene import Point
+from gacalc.nbdisplay import values_for
 
 # %% [markdown]
 # ## The plane
@@ -119,14 +108,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 # clockwise from it and the same length.
 
 # %% tags=["remove-input"]
-P_A: Point = point(coordinates=list(at_values(a, values_plane)))
-P_DUAL: Point = point(coordinates=list(at_values(a.dual(), values_plane)))
-fig_plane: PendingFigure
-with scene_around(points=[P_A, P_DUAL], unit_circle=True) as fig_plane:
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_DUAL, color=BLUE, text=r"$\vec{\mathbf{a}}^{*}$")
-    right_angle(corner=Point(x=0, y=0), toward_a=P_A, toward_b=P_DUAL)
-fig_plane
+figures.plane(a=a, a_dual=a.dual(), values=values_plane)
 
 # %% [markdown]
 # ## Space
@@ -197,29 +179,14 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 # and its dual in blue, the vector standing straight out of it.
 
 # %% tags=["remove-input"]
-P_P: Point = point(coordinates=list(at_values(p, values_space)))
-P_Q: Point = point(coordinates=list(at_values(q, values_space)))
-P_NORMAL: Point = point(coordinates=list(at_values(B_space.dual(), values_space)))
-fig_space: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
-    plane_grid(a=P_P, b=P_Q, extent=1)
-    hidden_axes()
-    arrow(
-        head=P_P,
-        text=r"$\vec{\mathbf{p}}$",
-        offset=Point(x=4, y=-6),
-        align=LabelPos.b,
-    )
-    arrow(head=P_Q, text=r"$\vec{\mathbf{q}}$")
-    arrow(
-        head=P_NORMAL,
-        color=BLUE,
-        text=r"$B^{*}$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    right_angle(corner=Point(x=0, y=0, z=0), toward_a=P_P, toward_b=P_NORMAL)
-fig_space
+figures.space(
+    p=p,
+    q=q,
+    normal=B_space.dual(),
+    values=values_space,
+    lower_left=LOWER_LEFT,
+    upper_right=UPPER_RIGHT,
+)
 
 # %% [markdown]
 # ## Taught in

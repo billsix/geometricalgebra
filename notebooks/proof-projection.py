@@ -47,20 +47,7 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    dashed_arrow,
-    note,
-    point,
-    right_angle,
-    scene_around,
-)
+from gacalc.epixscene.figures import proof_projection as figures
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, values_for
@@ -96,13 +83,7 @@ values: list[tuple[sympy.Symbol, Real]] = [
 # Drawn at the plot values:
 
 # %%
-P_X: Point = point(coordinates=list(at_values(x, values)))
-P_A: Point = point(coordinates=list(at_values(a, values)))
-fig_given: PendingFigure
-with scene_around(points=[P_X, P_A]) as fig_given:
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-fig_given
+figures.given(x=x, a=a, values=values)
 
 # %% [markdown]
 # ## Step 1: rotate $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis, carrying $\vec{\mathbf{x}}$ along
@@ -161,25 +142,7 @@ at_values(x_aligned, values)
 # Drawn at the plot values:
 
 # %%
-P_X_ALIGNED: Point = point(coordinates=list(at_values(x_aligned, values)))
-P_A_ALIGNED: Point = point(coordinates=list(at_values(a_aligned, values)))
-fig_rotated: PendingFigure
-with scene_around(points=[P_X, P_A, P_X_ALIGNED, P_A_ALIGNED]) as fig_rotated:
-    dashed_arrow(
-        tail=Point(x=0, y=0),
-        head=P_X,
-        color=BLACK,
-        text=r"$\vec{\mathbf{x}}$",
-    )
-    dashed_arrow(
-        tail=Point(x=0, y=0),
-        head=P_A,
-        color=BLACK,
-        text=r"$\vec{\mathbf{a}}$",
-    )
-    arrow(head=P_X_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{x}}'$")
-    arrow(head=P_A_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{a}}'$", align=LabelPos.b)
-fig_rotated
+figures.rotated(x=x, a=a, x_aligned=x_aligned, a_aligned=a_aligned, values=values)
 
 # %% [markdown]
 # ## Step 2: on the $\vec{\mathbf{e}}_1$ axis, keep each coordinate
@@ -216,32 +179,12 @@ at_values(x_prime_2, values)
 # Drawn at the plot values:
 
 # %%
-P_ALONG: Point = point(
-    coordinates=list(at_values(G.from_real(x_prime_1) * e_1, values))
+figures.base(
+    x_aligned=x_aligned,
+    a_aligned=a_aligned,
+    along=G.from_real(x_prime_1) * e_1,
+    values=values,
 )
-fig_base: PendingFigure
-with scene_around(points=[P_X_ALIGNED, P_A_ALIGNED]) as fig_base:
-    arrow(head=P_X_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{x}}'$")
-    arrow(head=P_ALONG, color=GREEN, width=2.4)
-    arrow(head=P_A_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{a}}'$", align=LabelPos.t)
-    note(
-        at=0.5 * P_ALONG,
-        text=r"$x'_1 * \vec{\mathbf{e}}_1$",
-        color=GREEN,
-        # above the leg, inside the triangle: the e_1 label is below it
-        offset=Point(x=0, y=8),
-        align=LabelPos.t,
-    )
-    arrow(head=P_X_ALIGNED, tail=P_ALONG, color=BLUE)
-    note(
-        at=0.5 * (P_ALONG + P_X_ALIGNED),
-        text=r"$x'_2 * \vec{\mathbf{e}}_2$",
-        color=BLUE,
-        offset=Point(x=6, y=0),
-        align=LabelPos.r,
-    )
-    right_angle(corner=P_ALONG, toward_a=P_A_ALIGNED, toward_b=P_X_ALIGNED - P_ALONG)
-fig_base
 
 # %% [markdown]
 # ## Step 3: rotate back
@@ -284,29 +227,7 @@ at_values(rejection, values)
 # Drawn at the plot values:
 
 # %%
-P_PROJECTION: Point = point(coordinates=list(at_values(projection, values)))
-fig_back: PendingFigure
-with scene_around(points=[P_X, P_A]) as fig_back:
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_PROJECTION, color=GREEN, width=2.4)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.t)
-    note(
-        at=0.5 * P_PROJECTION,
-        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
-        color=GREEN,
-        offset=Point(x=6, y=-6),
-        align=LabelPos.br,
-    )
-    arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
-    note(
-        at=0.5 * (P_PROJECTION + P_X),
-        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
-        color=BLUE,
-        offset=Point(x=6, y=0),
-        align=LabelPos.r,
-    )
-    right_angle(corner=P_PROJECTION, toward_a=P_A, toward_b=P_X - P_PROJECTION)
-fig_back
+figures.back(x=x, a=a, projection=projection, values=values)
 
 # %% [markdown]
 # ## Checks, for every $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$

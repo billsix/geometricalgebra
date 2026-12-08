@@ -42,21 +42,7 @@
 import sympy
 
 from gacalc.base import MultiVectorBase, Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    LabelPos,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    dashed_arrow,
-    note,
-    point,
-    right_angle,
-    scene_around,
-)
+from gacalc.epixscene.figures import bootstrap_product as figures
 from gacalc.g2 import G, Vector, Versor, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 
@@ -128,34 +114,7 @@ at_values(product, values)
 # Drawn at the plot values:
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
-P_FOOT: Point = point(coordinates=list(at_values(b.projected_onto(a), values)))
-fig_product: PendingFigure
-with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_product:
-    angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
-    dashed_arrow(tail=P_A, head=P_A + P_B, color=BLACK)
-    dashed_arrow(tail=P_B, head=P_A + P_B, color=BLACK)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
-    arrow(head=P_FOOT, color=GREEN, width=2.4)
-    note(
-        at=0.5 * P_FOOT,
-        text=r"$b'_1$",
-        color=GREEN,
-        offset=Point(x=4, y=-6),
-        align=LabelPos.br,
-    )
-    arrow(head=P_B, tail=P_FOOT, color=BLUE)
-    note(
-        at=0.5 * (P_FOOT + P_B),
-        text=r"$b'_2$",
-        color=BLUE,
-        offset=Point(x=6, y=0),
-        align=LabelPos.r,
-    )
-    right_angle(corner=P_FOOT, toward_a=P_A, toward_b=P_B - P_FOOT)
-fig_product
+figures.product(a=a, b=b, foot=b.projected_onto(a), values=values)
 
 # %% [markdown]
 # ## The same product, term by term
@@ -198,19 +157,7 @@ at_values(quarter_turn, values)
 # Drawn at the plot values:
 
 # %%
-P_QUARTER: Point = point(coordinates=list(at_values(b.rotate_90_degrees(), values)))
-fig_quarter: PendingFigure
-with scene_around(points=[P_B, P_QUARTER], unit_circle=True) as fig_quarter:
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
-    arrow(
-        head=P_QUARTER,
-        color=BLACK,
-        text=r"$\vec{\mathbf{b}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$",
-        align=LabelPos.l,
-        offset=Point(x=-6, y=0),
-    )
-    right_angle(corner=Point(x=0, y=0), toward_a=P_B, toward_b=P_QUARTER)
-fig_quarter
+figures.quarter(b=b, quarter_turn=b.rotate_90_degrees(), values=values)
 
 # %% [markdown]
 # ## Dot and wedge through projection and rejection

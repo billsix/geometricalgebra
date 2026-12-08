@@ -41,21 +41,10 @@ import sympy
 
 from gacalc import g2, g3
 from gacalc.base import MultiVectorBase, Real
-from gacalc.epixscene.bootstrap_live import BLACK, scene_around
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    coordinate_grid,
-    patch,
-    point,
-    right_angle,
-    scene_3d,
-)
+from gacalc.epixscene.figures import reference_reciprocal_frame as figures
+from gacalc.epixscene.frame_scene import Point
 from gacalc.frame import reciprocal_frame
-from gacalc.nbdisplay import at_values, values_for
+from gacalc.nbdisplay import values_for
 
 # %% [markdown]
 # ## The plane
@@ -130,34 +119,13 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 # $\vec{\mathbf{b}}^1$ to $\vec{\mathbf{a}}$.
 
 # %% tags=["remove-input"]
-P_A: Point = point(coordinates=list(at_values(a, values_plane)))
-P_B: Point = point(coordinates=list(at_values(b, values_plane)))
-P_A_RECIPROCAL: Point = point(coordinates=list(at_values(a_reciprocal, values_plane)))
-P_B_RECIPROCAL: Point = point(coordinates=list(at_values(b_reciprocal, values_plane)))
-fig_plane: PendingFigure
-with scene_around(
-    points=[P_A, P_B, P_A_RECIPROCAL, P_B_RECIPROCAL],
-    basis=False,
-    unit_circle=True,
-) as fig_plane:
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
-    arrow(
-        head=P_A_RECIPROCAL,
-        color=BLUE,
-        text=r"$\vec{\mathbf{a}}^1$",
-        align=LabelPos.b,
-    )
-    arrow(
-        head=P_B_RECIPROCAL,
-        color=BLUE,
-        text=r"$\vec{\mathbf{b}}^1$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    right_angle(corner=Point(x=0, y=0), toward_a=P_A, toward_b=P_B_RECIPROCAL)
-    right_angle(corner=Point(x=0, y=0), toward_a=P_A_RECIPROCAL, toward_b=P_B)
-fig_plane
+figures.plane(
+    a=a,
+    b=b,
+    a_reciprocal=a_reciprocal,
+    b_reciprocal=b_reciprocal,
+    values=values_plane,
+)
 
 # %% [markdown]
 # ## Space
@@ -221,35 +189,15 @@ UPPER_RIGHT: Point = Point(x=2.6, y=2.0)
 # that parallelogram.
 
 # %% tags=["remove-input"]
-P_P: Point = point(coordinates=list(at_values(p, values_space)))
-P_Q: Point = point(coordinates=list(at_values(q, values_space)))
-P_W: Point = point(coordinates=list(at_values(w, values_space)))
-P_P_RECIPROCAL: Point = point(coordinates=list(at_values(p_reciprocal, values_space)))
-fig_space: PendingFigure
-with scene_3d(
+figures.space(
+    p=p,
+    q=q,
+    w=w,
+    p_reciprocal=p_reciprocal,
+    values=values_space,
     lower_left=LOWER_LEFT,
     upper_right=UPPER_RIGHT,
-    scale_in=1.4,
-    basis=False,
-) as fig_space:
-    coordinate_grid()
-    patch(corners=[Point(x=0, y=0, z=0), P_Q, P_Q + P_W, P_W])
-    arrow(
-        head=P_Q,
-        text=r"$\vec{\mathbf{q}}$",
-        offset=Point(x=4, y=-6),
-        align=LabelPos.b,
-    )
-    arrow(head=P_W, text=r"$\vec{\mathbf{w}}$")
-    arrow(
-        head=P_P,
-        text=r"$\vec{\mathbf{p}}$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    arrow(head=P_P_RECIPROCAL, color=BLUE, text=r"$\vec{\mathbf{p}}^1$")
-    right_angle(corner=Point(x=0, y=0, z=0), toward_a=P_Q, toward_b=P_P_RECIPROCAL)
-fig_space
+)
 
 # %% [markdown]
 # ## Taught in

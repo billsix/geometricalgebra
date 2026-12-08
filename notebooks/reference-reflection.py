@@ -42,22 +42,8 @@ import sympy
 
 from gacalc import g2, g3
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import BLACK, scene_around
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    dashed_arrow,
-    hidden_axes,
-    line,
-    plane_grid,
-    point,
-    right_angle,
-    scene_3d,
-)
-from gacalc.nbdisplay import at_values, values_for
+from gacalc.epixscene.figures import reference_reflection as figures
+from gacalc.nbdisplay import values_for
 
 # %% [markdown]
 # ## The plane
@@ -121,26 +107,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 # crosses the mirror at a right angle, at the projection of $\vec{\mathbf{x}}$.
 
 # %% tags=["remove-input"]
-P_X: Point = point(coordinates=list(at_values(x, values_plane)))
-P_A: Point = point(coordinates=list(at_values(a, values_plane)))
-P_REFLECTION: Point = point(coordinates=list(at_values(reflection, values_plane)))
-P_FOOT: Point = 0.5 * (P_X + P_REFLECTION)
-fig_plane: PendingFigure
-with scene_around(
-    points=[P_X, P_A, P_REFLECTION, -0.3 * P_A],
-    unit_circle=True,
-) as fig_plane:
-    line(tail=-0.3 * P_A, head=1.2 * P_A)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(
-        head=P_REFLECTION,
-        color=BLUE,
-        text=r"$\operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
-    )
-    dashed_arrow(tail=P_X, head=P_REFLECTION)
-    right_angle(corner=P_FOOT, toward_a=P_A, toward_b=P_X - P_FOOT)
-fig_plane
+figures.plane(x=x, a=a, reflection=reflection, values=values_plane)
 
 # %% [markdown]
 # ## Space
@@ -209,8 +176,6 @@ values_space: list[tuple[sympy.Symbol, Real]] = [
     *values_for(q, [0, 1, 0.5]),
     *values_for(x_space, [1.25, 1, 1.5]),
 ]
-LOWER_LEFT: Point = Point(x=-3.2, y=-2.2)
-UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 
 # %% [markdown]
 # Drawn at those values: the plane is the mirror, ruled with a line at every whole step
@@ -220,39 +185,13 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 # plane.
 
 # %% tags=["remove-input"]
-P_P: Point = point(coordinates=list(at_values(p, values_space)))
-P_Q: Point = point(coordinates=list(at_values(q, values_space)))
-P_X_SPACE: Point = point(coordinates=list(at_values(x_space, values_space)))
-P_MIRRORED: Point = point(
-    coordinates=list(at_values(reflection_in_plane, values_space))
+figures.space(
+    p=p,
+    q=q,
+    x_space=x_space,
+    reflection_in_plane=reflection_in_plane,
+    values=values_space,
 )
-fig_space: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
-    plane_grid(a=P_P, b=P_Q)
-    hidden_axes()
-    dashed_arrow(
-        tail=Point(x=0, y=0, z=0),
-        head=P_MIRRORED,
-        color=BLUE,
-        text=r"$\operatorname{ref}(\vec{\mathbf{x}}; B)$",
-        offset=Point(x=8, y=-6),
-        align=LabelPos.br,
-    )
-    line(tail=P_X_SPACE, head=P_MIRRORED, color=BLUE, width=0.6)
-    arrow(
-        head=P_P,
-        text=r"$\vec{\mathbf{p}}$",
-        offset=Point(x=4, y=-6),
-        align=LabelPos.b,
-    )
-    arrow(
-        head=P_Q,
-        text=r"$\vec{\mathbf{q}}$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    arrow(head=P_X_SPACE, text=r"$\vec{\mathbf{x}}$")
-fig_space
 
 # %% [markdown]
 # ## Taught in

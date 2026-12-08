@@ -25,7 +25,8 @@ the *teaching voice and cell design* inside that structure. The notation rules (
 `*`, parentheses for application, named angles) are in `CLAUDE.md` ("Math notation for
 readers"). The existing book notebooks were brought to this standard in
 `tasks/archive/2026/11/16/book-notebooks-teaching-style-sweep.md`; the backfill of a
-notebook for every proof is `tasks/proof-notebooks-student-math-notation-style.md`. The
+notebook for every proof was
+`tasks/archive/2026/12/08/proof-notebooks-student-math-notation-style.md`. The
 `show_mult` tables were added in
 `tasks/archive/2026/11/16/book-notebooks-show-mult-tables.md`.
 

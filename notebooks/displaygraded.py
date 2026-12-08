@@ -49,20 +49,9 @@ from IPython.display import Markdown, Math, display
 import gacalc.g2 as g2
 import gacalc.g3 as g3
 from gacalc.base import MultiVectorBase
-from gacalc.epixscene.bootstrap_live import scene_around
-from gacalc.epixscene.frame_scene import (
-    RED,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    note,
-    patch,
-    point,
-    scene_3d,
-)
-from gacalc.epixscene.scene2d import BLUE, GREEN, PURPLE, PURPLE_FILL, epix
+from gacalc.epixscene.figures import displaygraded as figures
 from gacalc.g2 import e_1, e_2
+from gacalc.nbdisplay import kind, show
 from gacalc.transforms import (
     ComposableFunction,
     InvertibleFunction,
@@ -71,60 +60,6 @@ from gacalc.transforms import (
     projection_rotation,
     translate,
 )
-
-BLACK: epix.Color = epix.black()
-
-
-def kind(x: MultiVectorBase) -> str:
-    """The runtime type name -- this is the star of the notebook."""
-    return type(x).__name__
-
-
-def show(*values: MultiVectorBase) -> None:
-    """Display each value as 'Type:  <latex>' -- the type is the point here."""
-    x: MultiVectorBase
-    for x in values:
-        display(Math(f"{kind(x)}:\\quad " + x._repr_latex_().strip("$")))
-
-
-def vectors(drawn: list[tuple[MultiVectorBase, str, epix.Color]]) -> None:
-    """Each vector as an arrow from the origin, labelled (LaTeX) in its own colour."""
-    value: MultiVectorBase
-    text: str
-    color: epix.Color
-    for value, text, color in drawn:
-        arrow(head=point(coordinates=list(value)), color=color, text=f"${text}$")
-
-
-def bivector(first: MultiVectorBase, second: MultiVectorBase, label: str) -> None:
-    """The parallelogram of ``first`` and ``second``, filled and labelled at its
-    centre: the picture of their wedge."""
-    origin: Point = point(coordinates=[0] * len(list(first)))
-    far: MultiVectorBase = first + second
-    patch(
-        corners=[
-            origin,
-            point(coordinates=list(first)),
-            point(coordinates=list(far)),
-            point(coordinates=list(second)),
-        ],
-        color=PURPLE_FILL,
-    )
-    note(at=point(coordinates=list(0.5 * far)), text=f"${label}$", color=PURPLE)
-
-
-def angle(
-    from_vector: MultiVectorBase,
-    to_vector: MultiVectorBase,
-    radius: float,
-) -> None:
-    """The angle from one vector to the other, as a filled sector at the origin."""
-    angle_mark(
-        first=point(coordinates=list(from_vector)),
-        second=point(coordinates=list(to_vector)),
-        radius=radius,
-    )
-
 
 # %% [markdown]
 # A vector basis
@@ -147,10 +82,7 @@ show(a)
 # Drawn as an arrow from the origin:
 
 # %%
-fig_1: PendingFigure
-with scene_around(points=[Point(x=-5, y=-5), Point(x=5, y=5)]) as fig_1:
-    vectors([(a, r"\vec{\mathbf{a}}", BLUE)])
-display(fig_1)
+display(figures.vector(a=a))
 
 # %% [markdown]
 # A scalar times a vector stretches it along its own line: `2 * b` is twice as
@@ -158,16 +90,7 @@ display(fig_1)
 
 # %%
 show(2 * b, -1 * b)
-fig_2: PendingFigure
-with scene_around(points=[Point(x=-5, y=-5), Point(x=5, y=5)]) as fig_2:
-    vectors(
-        [
-            (2 * b, r"2 * \vec{\mathbf{b}}", GREEN),
-            (b, r"\vec{\mathbf{b}}", BLUE),
-            (-1 * b, r"-1 * \vec{\mathbf{b}}", RED),
-        ]
-    )
-display(fig_2)
+display(figures.scaled(b=b))
 
 # %% [markdown]
 # The geometric product of two vectors
@@ -194,11 +117,7 @@ show(a ^ b, a.inner_product(b))
 # here, so the `e_12` coefficient is positive).
 
 # %%
-fig_3: PendingFigure
-with scene_around(points=[Point(x=-5, y=-5), Point(x=5, y=5)]) as fig_3:
-    bivector(a, b, label=r"\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}")
-    vectors([(a, r"\vec{\mathbf{a}}", BLUE), (b, r"\vec{\mathbf{b}}", GREEN)])
-display(fig_3)
+display(figures.wedge(a=a, b=b))
 
 # %% [markdown]
 # Type follows the operation, not the value
@@ -260,16 +179,7 @@ show(rotated)
 # the turn:
 
 # %%
-fig_4: PendingFigure
-with scene_around(points=[Point(x=-3, y=-3), Point(x=3, y=3)]) as fig_4:
-    angle(from_vector=e_1, to_vector=rotated, radius=0.6)
-    vectors(
-        [
-            (e_1, r"\vec{\mathbf{e}}_1", BLUE),
-            (rotated, r"\mathrm{rotated}", GREEN),
-        ]
-    )
-display(fig_4)
+display(figures.quarter_turn(rotated=rotated))
 
 # %% [markdown]
 # A versor's plane of rotation
@@ -287,11 +197,7 @@ show(quarter.plane_of_rotation())
 # $\vec{\mathbf{e}}_2$:
 
 # %%
-fig_5: PendingFigure
-with scene_around(points=[Point(x=-3, y=-3), Point(x=3, y=3)]) as fig_5:
-    bivector(e_1, e_2, label=r"\mathbf{e}_{12}")
-    vectors([(e_1, r"\vec{\mathbf{e}}_1", BLACK), (e_2, r"\vec{\mathbf{e}}_2", BLACK)])
-display(fig_5)
+display(figures.plane())
 
 # %% [markdown]
 # Two ways to rotate are the same thing
@@ -341,21 +247,13 @@ R * w * R.inverse() - projection_rotation(from_vector=frm, to_vector=to)(w)
 # exactly the arrow `projection_rotation` draws (the `==` above).
 
 # %%
-fig_6: PendingFigure
-with scene_around(points=[Point(x=-3, y=-3), Point(x=3, y=3)]) as fig_6:
-    angle(from_vector=w, to_vector=R * w * R.inverse(), radius=0.6)
-    vectors(
-        [
-            (w, r"\vec{\mathbf{w}}", BLUE),
-            (R * w * R.reverse(), r"R * \vec{\mathbf{w}} * \tilde{R}", RED),
-            (
-                R * w * R.inverse(),
-                r"R * \vec{\mathbf{w}} * R^{-1}",
-                GREEN,
-            ),
-        ]
+display(
+    figures.sandwich(
+        w=w,
+        reverse_sandwich=R * w * R.reverse(),
+        inverse_sandwich=R * w * R.inverse(),
     )
-display(fig_6)
+)
 
 # %% [markdown]
 # The grade product table, made visible
@@ -411,23 +309,7 @@ show(B, B.dual())
 # dual is the arrow perpendicular to that plane, the cross product `u × v`.
 
 # %%
-# a camera that sees the plane at a slant and its normal side-on
-fig_7: PendingFigure
-with scene_3d(
-    lower_left=Point(x=-4, y=-5),
-    upper_right=Point(x=13, y=14),
-    scale_in=0.22,
-    camera=Point(x=14, y=0, z=5),
-) as fig_7:
-    bivector(u, v, label=r"\vec{\mathbf{u}} \wedge \vec{\mathbf{v}}")
-    vectors(
-        [
-            (u, r"\vec{\mathbf{u}}", BLUE),
-            (v, r"\vec{\mathbf{v}}", GREEN),
-            (B.dual(), r"(\vec{\mathbf{u}} \wedge \vec{\mathbf{v}})^*", RED),
-        ]
-    )
-display(fig_7)
+display(figures.normal(u=u, v=v, dual=B.dual()))
 
 # %% [markdown]
 # Its coefficients are the components of $\vec{\mathbf{u}} \times

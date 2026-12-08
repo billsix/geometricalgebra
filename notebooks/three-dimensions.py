@@ -36,18 +36,7 @@ import sympy
 
 import gacalc.g3 as g3
 from gacalc.base import Real
-from gacalc.epixscene.frame_scene import (
-    ORIGIN3,
-    PLANE_FILL,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    coordinate_grid,
-    patch,
-    point,
-    scene_3d,
-)
+from gacalc.epixscene.figures import three_dimensions as figures
 from gacalc.nbdisplay import at_values, show_difference, show_mult
 
 # %% [markdown]
@@ -97,20 +86,7 @@ values: list[tuple[sympy.Symbol, Real]] = [
 # parallelogram they span, which the wedge measures.
 
 # %%
-P_P: Point = point(coordinates=list(at_values(p, values)))
-P_Q: Point = point(coordinates=list(at_values(q, values)))
-fig_pair: PendingFigure
-with scene_3d(
-    lower_left=Point(x=-2.6, y=-2.2),
-    upper_right=Point(x=5.4, y=3.6),
-) as fig_pair:
-    coordinate_grid()
-    patch(corners=[ORIGIN3, P_P, P_P + P_Q, P_Q], color=PLANE_FILL)
-    # no label on the angle: the label of e_2 sits there
-    angle_mark(first=P_P, second=P_Q, turn=True)
-    arrow(head=P_P, text=r"$\vec{\mathbf{p}}$")
-    arrow(head=P_Q, text=r"$\vec{\mathbf{q}}$")
-fig_pair
+figures.pair(p=p, q=q, values=values)
 
 # %% [markdown]
 # ## The product

@@ -42,25 +42,10 @@
 import sympy
 
 from gacalc.base import MultiVectorBase, Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    ORIGIN2,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    dashed_arrow,
-    note,
-    point,
-    right_angle,
-    scene_around,
-)
+from gacalc.epixscene.figures import orthogonal as figures
 from gacalc.frame import make_orthogonal_frame
 from gacalc.g2 import G, Vector
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import show_difference, values_for
 
 # %% [markdown]
 # ## The vectors
@@ -135,35 +120,7 @@ rejection
 # Drawn at the plot values, with the projection in blue and the rejection in purple:
 
 # %%
-P_X: Point = point(coordinates=list(at_values(x, values)))
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_PROJECTION: Point = point(coordinates=list(at_values(projection, values)))
-P_REJECTION: Point = point(coordinates=list(at_values(rejection, values)))
-fig_split: PendingFigure
-with scene_around(points=[P_X, P_A, -1 * P_A, P_PROJECTION, P_REJECTION]) as fig_split:
-    dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(head=P_PROJECTION, color=BLUE)
-    # under the far half of the projection: clear of the e_1 label near the origin
-    # and of the b label at the tip
-    note(
-        at=0.5 * P_PROJECTION,
-        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
-        color=BLUE,
-        offset=Point(x=10, y=-8),
-        align=LabelPos.br,
-    )
-    # left of its tip, clear of the e_2 label
-    arrow(
-        head=P_REJECTION,
-        color=PURPLE,
-        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    right_angle(corner=ORIGIN2, toward_a=P_A, toward_b=P_REJECTION)
-fig_split
+figures.split(x=x, a=a, projection=projection, rejection=rejection, values=values)
 
 # %% [markdown]
 # The rejection's dot product with $\vec{\mathbf{a}}$, the check that the two are
@@ -238,14 +195,7 @@ show_difference(frame_dot, 0)
 # Drawn at the plot values:
 
 # %%
-P_W_1: Point = point(coordinates=list(at_values(w_1, values)))
-P_W_2: Point = point(coordinates=list(at_values(w_2, values)))
-fig_frame: PendingFigure
-with scene_around(points=[P_W_1, P_W_2, -1 * P_W_1, -1 * P_W_2]) as fig_frame:
-    arrow(head=P_W_1, color=GREEN, text=r"$\vec{\mathbf{w}}_1$")
-    arrow(head=P_W_2, color=PURPLE, text=r"$\vec{\mathbf{w}}_2$")
-    right_angle(corner=ORIGIN2, toward_a=P_W_1, toward_b=P_W_2)
-fig_frame
+figures.frame(w_1=w_1, w_2=w_2, values=values)
 
 # %% [markdown]
 # Because the frame is orthogonal, any vector $\vec{\mathbf{x}}$ is the sum of its

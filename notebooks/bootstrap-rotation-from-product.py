@@ -37,17 +37,7 @@
 import sympy
 
 from gacalc.base import MultiVectorBase, Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    dashed_arrow,
-    point,
-    scene_around,
-)
+from gacalc.epixscene.figures import bootstrap_rotation_from_product as figures
 from gacalc.g2 import G, Vector, Versor, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 from gacalc.transforms import versor_rotation
@@ -129,23 +119,7 @@ at_values(one_sided, values)
 # Drawn at the plot values:
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
-P_X: Point = point(coordinates=list(at_values(x, values)))
-P_ROTATED: Point = point(coordinates=list(at_values(one_sided, values)))
-fig_one_sided: PendingFigure
-with scene_around(points=[P_A, P_B, P_X, P_ROTATED], unit_circle=True) as fig_one_sided:
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(
-        head=P_ROTATED,
-        color=PURPLE,
-        text=r"$\vec{\mathbf{x}} * (\hat{\mathbf{a}} * \hat{\mathbf{b}})$",
-        align=LabelPos.l,
-        offset=Point(x=-6, y=0),
-    )
-fig_one_sided
+figures.one_sided(a=a, b=b, x=x, one_sided=one_sided, values=values)
 
 # %% [markdown]
 # ## The sandwich
@@ -199,27 +173,7 @@ at_values(sandwich, values)
 
 # %%
 h: Vector = G.from_real(b.magnitude()) * a + G.from_real(a.magnitude()) * b
-P_H: Point = point(coordinates=list(at_values(h.normalize(), values)))
-P_SANDWICH: Point = point(coordinates=list(at_values(sandwich, values)))
-fig_sandwich: PendingFigure
-with scene_around(points=[P_A, P_B, P_X, P_SANDWICH], unit_circle=True) as fig_sandwich:
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
-    dashed_arrow(
-        tail=Point(x=0, y=0),
-        head=P_H,
-        color=PURPLE,
-        text=r"$\hat{\mathbf{h}}$",
-    )
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(
-        head=P_SANDWICH,
-        color=PURPLE,
-        text=r"$R * \vec{\mathbf{x}} * R^{-1}$",
-        align=LabelPos.l,
-        offset=Point(x=-6, y=0),
-    )
-fig_sandwich
+figures.sandwich(a=a, b=b, x=x, h=h, sandwich=sandwich, values=values)
 
 # %% [markdown]
 # ## Checks, for all vectors

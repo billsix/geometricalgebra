@@ -36,23 +36,7 @@ import sympy
 from IPython.display import Math, display
 
 from gacalc.base import Real
-from gacalc.epixscene.line_scene import (
-    BLACK,
-    BLUE,
-    GREEN,
-    OUTPUT_OFFSET,
-    PURPLE,
-    PendingFigure,
-    Point,
-    count_across,
-    graph_line,
-    graph_paper_scene,
-    number_line,
-    number_lines_scene,
-    relative_lines_scene,
-    relative_number_line,
-    tip,
-)
+from gacalc.epixscene.figures import one_dimension as figures
 from gacalc.functions import InvertibleFunction
 from gacalc.g1 import G, Vector, e_1
 from gacalc.nbdisplay import at_values, show_difference
@@ -135,40 +119,13 @@ display(
 
 
 # %%
-low: float = min(0.0, *outputs) - 1
-high: float = max(0.0, *outputs) + 1
-
-
-def draw_row(row: int, k: int, labelled: bool) -> None:
-    """Row ``row``: the input ``k`` on the left line and its output on the right."""
-    number_line(row=row, low=-4, high=4)
-    tip(row=row, value=k, color=BLACK, text=f"${k}$" if labelled else "")
-    number_line(row=row, low=low, high=high, origin=OUTPUT_OFFSET)
-    tip(
-        row=row,
-        value=output_at(k),
-        color=PURPLE,
-        text=f"${number(output_at(k))}$" if labelled else "",
-        origin=OUTPUT_OFFSET,
-    )
-
-
-fig_one: PendingFigure
-with number_lines_scene(rows=1, low=low, high=high) as fig_one:
-    draw_row(row=0, k=1, labelled=True)
-fig_one
+figures.one(output_at=output_at, outputs=outputs)
 
 # %% [markdown]
 # Three columns, one row each:
 
 # %%
-fig_three: PendingFigure
-with number_lines_scene(rows=3, low=low, high=high) as fig_three:
-    row: int
-    k: int
-    for row, k in enumerate([-1, 0, 1]):
-        draw_row(row=row, k=k, labelled=True)
-fig_three
+figures.three(output_at=output_at, outputs=outputs)
 
 # %% [markdown]
 # ## All the rows at once
@@ -178,11 +135,7 @@ fig_three
 # of the picture points left, what shape do the purple dots make?
 
 # %%
-fig_stack: PendingFigure
-with number_lines_scene(rows=len(inputs), low=low, high=high) as fig_stack:
-    for row, k in enumerate(inputs):
-        draw_row(row=row, k=k, labelled=False)
-fig_stack
+figures.stack(inputs=inputs, output_at=output_at, outputs=outputs)
 
 # %% [markdown]
 # Tilted, the rows run left to right from $x_1 = -3$ to $x_1 = 3$, and each purple dot
@@ -195,18 +148,7 @@ fig_stack
 # angle to the input, and the dots made the same line:
 
 # %%
-fig_habit: PendingFigure
-with graph_paper_scene(
-    lower_left=Point(x=-5, y=-7),
-    upper_right=Point(x=10, y=9),
-) as fig_habit:
-    graph_line(
-        start=Point(x=inputs[0], y=outputs[0]),
-        end=Point(x=inputs[-1], y=outputs[-1]),
-        color=PURPLE,
-        text="$y = 2 * x + 1$",
-    )
-fig_habit
+figures.habit(inputs=inputs, outputs=outputs)
 
 # %% [markdown]
 # Nothing in $f$ points up: its input and its output both point along
@@ -248,46 +190,7 @@ f
 # line.
 
 # %%
-M: float = float(values[0][1])
-B: float = float(values[1][1])
-example: int = 2
-fig_relative: PendingFigure
-with relative_lines_scene(low=-7, high=9, lines=3) as fig_relative:
-    relative_number_line(
-        line=0,
-        origin=0,
-        unit=1,
-        low=-7,
-        high=9,
-        color=BLACK,
-        text="input",
-    )
-    relative_number_line(
-        line=1,
-        origin=0,
-        unit=M,
-        low=-3,
-        high=4,
-        color=GREEN,
-        text="$s(\\Box; m)$",
-    )
-    relative_number_line(
-        line=2,
-        origin=B,
-        unit=M,
-        low=-4,
-        high=3,
-        color=BLUE,
-        text="$t(\\Box; \\vec{\\mathbf{b}}) \\circ s(\\Box; m)$",
-    )
-    count_across(
-        top_line=2,
-        top_at=output_at(example),
-        bottom_line=0,
-        bottom_at=output_at(example),
-        color=PURPLE,
-    )
-fig_relative
+figures.relative(output_at=output_at, values=values)
 
 # %% [markdown]
 # There are two ways to read it (*Relative Graph Paper* reads a whole sheet of graph

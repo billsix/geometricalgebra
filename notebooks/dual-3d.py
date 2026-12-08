@@ -46,21 +46,8 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    ORIGIN3,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    coordinate_grid,
-    patch,
-    point,
-    right_angle,
-    scene_3d,
-)
+from gacalc.epixscene.figures import dual_3d as figures
+from gacalc.epixscene.frame_scene import Point
 from gacalc.g3 import (
     Bivector,
     G,
@@ -69,7 +56,7 @@ from gacalc.g3 import (
     Versor,
     e_123,
 )
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import show_difference, values_for
 
 # %% [markdown]
 # ## The vectors, and the plane they span
@@ -196,23 +183,15 @@ UPPER_RIGHT: Point = Point(x=4.0, y=4.6)
 # the plane.
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
-P_R: Point = point(coordinates=list(at_values(r, values)))
-P_D: Point = point(coordinates=list(at_values(d, values)))
-fig_dual: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_dual:
-    coordinate_grid()
-    patch(corners=[Point(x=0, y=0, z=0), P_A, P_A + P_B, P_B])
-    angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
-    arrow(head=P_A, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(head=P_B, text=r"$\vec{\mathbf{b}}$")
-    arrow(head=P_R, color=BLUE, text=r"$\vec{\mathbf{r}}$", align=LabelPos.l)
-    arrow(head=P_D, color=PURPLE, text=r"$\vec{\mathbf{d}}$")
-    right_angle(corner=ORIGIN3, toward_a=P_A, toward_b=P_D)
-    right_angle(corner=ORIGIN3, toward_a=P_B, toward_b=P_D)
-    right_angle(corner=ORIGIN3, toward_a=P_A, toward_b=P_R)
-fig_dual
+figures.dual(
+    a=a,
+    b=b,
+    r=r,
+    d=d,
+    values=values,
+    lower_left=LOWER_LEFT,
+    upper_right=UPPER_RIGHT,
+)
 
 # %% [markdown]
 # ## The dual is perpendicular to $\vec{\mathbf{a}}$

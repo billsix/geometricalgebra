@@ -36,16 +36,7 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    point,
-    scene_around,
-)
+from gacalc.epixscene.figures import rotate as figures
 from gacalc.functions import InvertibleFunction
 from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
@@ -105,25 +96,7 @@ at_values(rotated, values)
 # Drawn at the plot values:
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
-P_ROTATED: Point = point(coordinates=list(at_values(rotated, values)))
-fig_rotated: PendingFigure
-with scene_around(points=[P_A, P_B, P_ROTATED], unit_circle=True) as fig_rotated:
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(
-        head=P_ROTATED,
-        color=PURPLE,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{b}})$",
-    )
-    arrow(
-        head=P_B,
-        color=BLACK,
-        text=r"$\vec{\mathbf{b}}$",
-        offset=Point(x=8, y=-6),
-        align=LabelPos.br,
-    )
-fig_rotated
+figures.a_to_b(a=a, b=b, rotated=rotated, values=values)
 
 # %% [markdown]
 # $\vec{\mathbf{b}}$'s direction at $\vec{\mathbf{a}}$'s length is

@@ -31,6 +31,7 @@ is not on PyPI.
 | `vector-addition.py` | Vector Addition |
 | `geometry-from-vectors.py` | Points, Segments, Lines and Polygons from Vectors |
 | `rotate.py` | Rotate |
+| `proof-rotate.py` | Proof: Rotate |
 | `proof-rotate-from-a-to-b.py` | Proof: Rotate from the Direction of a to the Direction of b |
 | `geometric-product.py` | The Geometric Product |
 | `plotting-a-table.py` | Plotting a Table |

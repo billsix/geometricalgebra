@@ -55,22 +55,8 @@ import sympy
 
 from gacalc import g2, g3
 from gacalc.base import MultiVectorBase, Real
-from gacalc.epixscene.bootstrap_live import BLACK, scene_around
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    dashed_arrow,
-    hidden_axes,
-    plane_grid,
-    point,
-    right_angle,
-    scene_3d,
-)
-from gacalc.nbdisplay import at_values, values_for
+from gacalc.epixscene.figures import reference_rotation as figures
+from gacalc.nbdisplay import values_for
 from gacalc.standardposition import in_plane, rotation_from_to
 from gacalc.transforms import plane_rotation, versor_rotation
 
@@ -183,18 +169,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 # $\theta$. The two have the same length.
 
 # %% tags=["remove-input"]
-P_X: Point = point(coordinates=list(at_values(x, values_plane)))
-P_ROTATED: Point = point(coordinates=list(at_values(rotated, values_plane)))
-fig_plane: PendingFigure
-with scene_around(points=[P_X, P_ROTATED], unit_circle=True) as fig_plane:
-    angle_mark(first=P_X, second=P_ROTATED, text=r"$\theta$", turn=True)
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(
-        head=P_ROTATED,
-        color=BLUE,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
-    )
-fig_plane
+figures.plane(x=x, rotated=rotated, values=values_plane)
 
 # %% [markdown]
 # ## Space
@@ -277,8 +252,6 @@ values_space: list[tuple[sympy.Symbol, Real]] = [
     *values_for(x_space, [1.5, 0, 1.5]),
     (theta, sympy.pi / 2),
 ]
-LOWER_LEFT: Point = Point(x=-3.2, y=-2.2)
-UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 
 # %% [markdown]
 # Drawn at those values: the plane of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$,
@@ -286,35 +259,7 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 # The dashed lines drop each one to the plane: the foot turns, the height stays.
 
 # %% tags=["remove-input"]
-P_X_SPACE: Point = point(coordinates=list(at_values(x_space, values_space)))
-P_TURNED: Point = point(coordinates=list(at_values(turned, values_space)))
-P_X_SPACE_FOOT: Point = Point(x=P_X_SPACE.x1(), y=P_X_SPACE.x2(), z=0)
-P_TURNED_FOOT: Point = Point(x=P_TURNED.x1(), y=P_TURNED.x2(), z=0)
-fig_space: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
-    plane_grid(a=Point(x=1, y=0, z=0), b=Point(x=0, y=1, z=0))
-    hidden_axes()
-    dashed_arrow(tail=P_X_SPACE, head=P_X_SPACE_FOOT)
-    dashed_arrow(tail=P_TURNED, head=P_TURNED_FOOT, color=BLUE)
-    right_angle(
-        corner=P_X_SPACE_FOOT,
-        toward_a=-1 * P_X_SPACE_FOOT,
-        toward_b=P_X_SPACE - P_X_SPACE_FOOT,
-    )
-    right_angle(
-        corner=P_TURNED_FOOT,
-        toward_a=-1 * P_TURNED_FOOT,
-        toward_b=P_TURNED - P_TURNED_FOOT,
-    )
-    arrow(head=P_X_SPACE, text=r"$\vec{\mathbf{x}}$")
-    arrow(
-        head=P_TURNED,
-        color=BLUE,
-        text=r"$\vec{\mathbf{x}}$ turned",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-fig_space
+figures.space(x_space=x_space, turned=turned, values=values_space)
 
 # %% [markdown]
 # ## Taught in

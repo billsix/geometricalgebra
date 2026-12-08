@@ -121,6 +121,39 @@ both work.
   root `conftest.py` skips its doctest collection where `epix` is missing (the lean CI
   image).
 
+## Figure modules: a figure cell is one call
+
+A notebook's live figures are drawn by its own module in
+`src/gacalc/epixscene/figures/`, named after it (`notebooks/reflection-3d.py` →
+`gacalc.epixscene.figures.reflection_3d`, imported as `figures`), so a figure cell reads
+`figures.given(x=x, a=a, values=values)` (William Emerison Six <billsix@gmail.com>,
+2026-12-08: "the user of the notebook just wants to plot stuff in pre-canned ways";
+record: `tasks/archive/2026/12/08/notebook-figure-helpers.md`).
+
+- **The math stays in the notebook; only drawing moves.** A figure function takes the
+  notebook's gacalc values and its plot `values`, all by keyword, and returns the
+  `PendingFigure`. A value the figure shows that is part of the lesson (`R(a)`,
+  `b.projected_onto(a)`, `a.dual()`) is computed in the notebook and passed in; a number
+  computed only for a label is computed in the module.
+- **What the notebook keeps:** the Markdown saying what the figure shows, the plot
+  `values` cell (so "change them and rerun" still works), and the frame bounds where
+  that cell defines them; bounds that were fixed drawing choices are module constants.
+- **Shared steps**, in the package itself: `point_at(value=, values=)` (a symbolic
+  vector at its plot values), `point_of(value=)` (a numeric vector),
+  `tex(value=, values=)` (a value at its plot values, as label LaTeX) and the
+  `SPACE_LOWER_LEFT`/`SPACE_UPPER_RIGHT` frame of the reference notebooks' 3D figures.
+  Drawing that several notebooks of one theme share is in a private module beside them:
+  `_projection` (`p_and_q_plane`), `_rotation` (`measured_legs`), `_frames`
+  (`parallelogram`, `box`) and `_basics` (the graph-paper pictures that
+  `displaytransforms` and `displayg2transforms` both draw, generic over the algebra).
+- **The modules are under `src/`, so `E501` applies:** a long LaTeX label is split into
+  implicitly concatenated strings in parentheses.
+- **Changing a figure:** edit the module, then check that no other figure moved. The
+  conversion was proved byte-identical by hashing every figure's eepic before and after
+  (175 figures in 65 notebooks, all run in one process). Compare runs made the same way:
+  `relative-graph-paper` run alone hashed differently from the same notebook in the
+  all-notebooks run, before and after alike (cause not traced).
+
 ## ePiX and the type checkers
 
 Since epix-mirror `33d0194` (its

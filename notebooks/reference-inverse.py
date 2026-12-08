@@ -43,16 +43,8 @@ import sympy
 
 from gacalc import g2, g3
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import BLACK, scene_around
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    point,
-)
-from gacalc.nbdisplay import at_values, values_for
+from gacalc.epixscene.figures import reference_inverse as figures
+from gacalc.nbdisplay import values_for
 
 # %% [markdown]
 # ## The plane
@@ -134,20 +126,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 # line. A vector longer than $1$ has an inverse shorter than $1$.
 
 # %% tags=["remove-input"]
-P_A: Point = point(coordinates=list(at_values(a, values_plane)))
-P_INVERSE: Point = point(coordinates=list(at_values(a.inverse(), values_plane)))
-fig_plane: PendingFigure
-with scene_around(points=[P_A, P_INVERSE], unit_circle=True) as fig_plane:
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(
-        head=P_INVERSE,
-        color=BLUE,
-        width=2.4,
-        text=r"$\vec{\mathbf{a}}^{-1}$",
-        offset=Point(x=-4, y=8),
-        align=LabelPos.tl,
-    )
-fig_plane
+figures.plane(a=a, inverse=a.inverse(), values=values_plane)
 
 # %% [markdown]
 # ## Space
