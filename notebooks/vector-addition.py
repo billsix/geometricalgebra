@@ -36,20 +36,7 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    dashed_arrow,
-    point,
-    scene_around,
-)
-from gacalc.epixscene.frame_scene import GRAY_EDGE, line
+from gacalc.epixscene.figures import vector_addition as figures
 from gacalc.functions import InvertibleFunction
 from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, values_for
@@ -110,17 +97,7 @@ at_values(a + b, values)
 # Drawn at the plot values:
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
-P_SUM: Point = point(coordinates=list(at_values(a + b, values)))
-fig_sum: PendingFigure
-with scene_around(points=[P_A, P_B, P_SUM]) as fig_sum:
-    arrow(head=P_SUM, color=PURPLE, text=r"$\vec{\mathbf{a}} + \vec{\mathbf{b}}$")
-    arrow(head=P_A, color=GREEN, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_SUM, tail=P_A, color=BLUE)
-    arrow(head=P_B, color=BLUE, text=r"$\vec{\mathbf{b}}$", align=LabelPos.l)
-    arrow(head=P_SUM, tail=P_B, color=GREEN)
-fig_sum
+figures.total(a=a, b=b, values=values)
 
 # %% [markdown]
 # ## Subtraction
@@ -157,18 +134,7 @@ at_values(a - b, values)
 # Drawn at the plot values:
 
 # %%
-P_DIFFERENCE: Point = point(coordinates=list(at_values(a - b, values)))
-fig_difference: PendingFigure
-with scene_around(points=[P_A, P_B, P_DIFFERENCE]) as fig_difference:
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_B, color=BLUE, text=r"$\vec{\mathbf{b}}$", align=LabelPos.l)
-    arrow(
-        head=P_DIFFERENCE,
-        color=PURPLE,
-        text=r"$\vec{\mathbf{a}} - \vec{\mathbf{b}}$",
-    )
-    dashed_arrow(tail=P_B, head=P_A, color=PURPLE)
-fig_difference
+figures.difference(a=a, b=b, values=values)
 
 # %% [markdown]
 # ## Translate: adding the same vector to everything
@@ -209,21 +175,7 @@ t(1 * e_2)
 # point.)
 
 # %%
-P_SHIFT: Point = point(coordinates=list(at_values(b, values)))
-
-fig_lattice: PendingFigure
-with scene_around(
-    points=[Point(x=2, y=2), Point(x=2, y=2) + P_SHIFT, P_SHIFT],
-    ruled=False,
-) as fig_lattice:
-    k: int
-    for k in range(3):
-        line(tail=Point(x=k, y=0), head=Point(x=k, y=2), color=GRAY_EDGE)
-        line(tail=Point(x=0, y=k), head=Point(x=2, y=k), color=GRAY_EDGE)
-        line(tail=Point(x=k, y=0) + P_SHIFT, head=Point(x=k, y=2) + P_SHIFT, color=BLUE)
-        line(tail=Point(x=0, y=k) + P_SHIFT, head=Point(x=2, y=k) + P_SHIFT, color=BLUE)
-    arrow(head=P_SHIFT, color=PURPLE, text=r"$\vec{\mathbf{b}}$", align=LabelPos.l)
-fig_lattice
+figures.lattice(b=b, values=values)
 
 # %% [markdown]
 # Its **inverse** is `translate(b=-b)`: sliding the paper back undoes the slide.

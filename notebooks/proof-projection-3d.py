@@ -40,21 +40,7 @@ import sympy
 
 from gacalc import g2
 from gacalc.base import Real
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    GREEN,
-    ORIGIN3,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    coordinate_grid,
-    dashed_arrow,
-    note,
-    point,
-    right_angle,
-    scene_3d,
-)
+from gacalc.epixscene.figures import proof_projection_3d as figures
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g3 import G, Vector, e_1, e_2, e_3
 from gacalc.nbdisplay import at_values, show_difference, values_for
@@ -90,21 +76,12 @@ values: list[tuple[sympy.Symbol, Real]] = [
     (a_2, 1),
     (a_3, 2),
 ]
-LOWER_LEFT: Point = Point(x=-2.6, y=-2.2)
-UPPER_RIGHT: Point = Point(x=5.4, y=3.6)
 
 # %% [markdown]
 # Drawn at the plot values:
 
 # %%
-P_X: Point = point(coordinates=list(at_values(x, values)))
-P_A: Point = point(coordinates=list(at_values(a, values)))
-fig_given: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_given:
-    coordinate_grid()
-    arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_A, text=r"$\vec{\mathbf{a}}$")
-fig_given
+figures.given(x=x, a=a, values=values)
 
 # %% [markdown]
 # ## Step 1: swing $\vec{\mathbf{a}}$'s shadow in the $\mathbf{e}_{12}$ plane onto the $\vec{\mathbf{e}}_1$ axis
@@ -185,21 +162,7 @@ at_values(x_aligned, values)
 # Drawn at the plot values:
 
 # %%
-P_X_ALIGNED: Point = point(coordinates=list(at_values(x_aligned, values)))
-P_A_ALIGNED: Point = point(coordinates=list(at_values(a_aligned, values)))
-fig_aligned: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_aligned:
-    coordinate_grid()
-    dashed_arrow(tail=ORIGIN3, head=P_X, text=r"$\vec{\mathbf{x}}$")
-    dashed_arrow(tail=ORIGIN3, head=P_A, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_X_ALIGNED, text=r"$\vec{\mathbf{x}}'$")
-    arrow(
-        head=P_A_ALIGNED,
-        text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
-        offset=Point(x=-4, y=-10),
-        align=LabelPos.bl,
-    )
-fig_aligned
+figures.aligned(x=x, a=a, x_aligned=x_aligned, a_aligned=a_aligned, values=values)
 
 # %% [markdown]
 # ## Step 3: on the $\vec{\mathbf{e}}_1$ axis, keep the first coordinate
@@ -238,22 +201,7 @@ at_values(across_part, values)
 # Drawn at the plot values:
 
 # %%
-P_ALONG: Point = point(coordinates=list(at_values(x_part, values)))
-fig_keep_x: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_keep_x:
-    coordinate_grid()
-    arrow(head=P_X_ALIGNED, text=r"$\vec{\mathbf{x}}'$")
-    arrow(
-        head=P_ALONG,
-        color=GREEN,
-        width=2.4,
-        text=r"$x * \vec{\mathbf{e}}_1$",
-        offset=Point(x=-4, y=-10),
-        align=LabelPos.bl,
-    )
-    arrow(head=P_X_ALIGNED, tail=P_ALONG, color=BLUE)
-    right_angle(corner=P_ALONG, toward_a=-1 * P_ALONG, toward_b=P_X_ALIGNED - P_ALONG)
-fig_keep_x
+figures.keep_x(x_aligned=x_aligned, x_part=x_part, values=values)
 
 # %% [markdown]
 # ## Step 4: rotate back
@@ -298,32 +246,7 @@ at_values(rejection, values)
 # Drawn at the plot values:
 
 # %%
-P_PROJECTION: Point = point(coordinates=list(at_values(projection, values)))
-fig_back: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_back:
-    coordinate_grid()
-    arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
-    arrow(
-        head=P_PROJECTION,
-        color=GREEN,
-        width=2.4,
-        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
-    )
-    arrow(head=P_A, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
-    right_angle(
-        corner=P_PROJECTION,
-        toward_a=-1 * P_PROJECTION,
-        toward_b=P_X - P_PROJECTION,
-    )
-    note(
-        at=0.5 * (P_PROJECTION + P_X),
-        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
-        color=BLUE,
-        offset=Point(x=6, y=0),
-        align=LabelPos.r,
-    )
-fig_back
+figures.back(x=x, a=a, projection=projection, values=values)
 
 # %% [markdown]
 # ## Checks, for every $\vec{\mathbf{x}}$ and every nonzero $\vec{\mathbf{a}}$

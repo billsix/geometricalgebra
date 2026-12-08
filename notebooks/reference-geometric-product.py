@@ -43,22 +43,7 @@ import sympy
 
 from gacalc import g2, g3
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import BLACK, scene_around
-from gacalc.epixscene.frame_scene import (
-    GREEN,
-    LabelPos,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    dashed_arrow,
-    note,
-    patch,
-    point,
-    product_triangle,
-    product_triangle_corners,
-    right_angle,
-)
+from gacalc.epixscene.figures import reference_geometric_product as figures
 from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
@@ -147,29 +132,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 at_values(a * b, values_plane)
 
 # %% tags=["remove-input"]
-P_A: Point = point(coordinates=list(at_values(a, values_plane)))
-P_B: Point = point(coordinates=list(at_values(b, values_plane)))
-P_ALONG: Point = point(coordinates=list(at_values(b.projected_onto(a), values_plane)))
-fig_plane: PendingFigure
-with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_plane:
-    patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
-    angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
-    arrow(head=P_ALONG, color=GREEN, width=3.2)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(
-        head=P_B,
-        color=BLACK,
-        text=r"$\vec{\mathbf{b}}$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    dashed_arrow(tail=P_B, head=P_ALONG)
-    right_angle(corner=P_ALONG, toward_a=-1 * P_ALONG, toward_b=P_B - P_ALONG)
-    note(
-        at=0.5 * (P_A + P_B) + Point(x=0.3, y=0.3),
-        text=r"$\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$",
-    )
-fig_plane
+figures.plane(a=a, b=b, along=b.projected_onto(a), values=values_plane)
 
 # %% [markdown]
 # ### The size of the product
@@ -210,12 +173,7 @@ parts_squared
 # {doc}`reference-wedge-product`, which is about the blue one.
 
 # %% tags=["remove-input"]
-fig_size: PendingFigure
-with scene_around(
-    points=[P_A, P_B, *product_triangle_corners(first=P_A, second=P_B)]
-) as fig_size:
-    product_triangle(first=P_A, second=P_B)
-fig_size
+figures.size(a=a, b=b, values=values_plane)
 
 # %% [markdown]
 # ## Space

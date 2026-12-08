@@ -38,20 +38,7 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    note,
-    point,
-    scene_around,
-)
-from gacalc.epixscene.frame_scene import line
+from gacalc.epixscene.figures import geometry_from_vectors as figures
 from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
 
@@ -188,22 +175,7 @@ at_values(m, values)
 # $t = \frac{1}{2}$ and $t = 1$.
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
-P_M: Point = point(coordinates=list(at_values(m, values)))
-fig_segment: PendingFigure
-with scene_around(points=[P_A, P_B]) as fig_segment:
-    line(tail=P_A, head=P_B, color=PURPLE, width=3.0)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.l)
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
-    note(
-        at=P_M,
-        text=r"$\vec{\mathbf{m}}$",
-        color=PURPLE,
-        offset=Point(x=4, y=6),
-        align=LabelPos.tr,
-    )
-fig_segment
+figures.segment(a=a, b=b, m=m, values=values)
 
 # %% [markdown]
 # ## Its length is the distance formula
@@ -250,19 +222,7 @@ at_values(segment_point, [(t, -1)])
 # opposite ray $t \le 0$ blue.
 
 # %%
-P_FORWARD: Point = point(
-    coordinates=list(at_values(at_values(segment_point, [(t, 2)]), values))
-)
-P_BACK: Point = point(
-    coordinates=list(at_values(at_values(segment_point, [(t, -1)]), values))
-)
-fig_line: PendingFigure
-with scene_around(points=[P_A, P_B, P_FORWARD, P_BACK], basis=False) as fig_line:
-    arrow(tail=P_A, head=P_FORWARD, color=GREEN, text=r"$t \ge 0$")
-    arrow(tail=P_A, head=P_BACK, color=BLUE, text=r"$t \le 0$", align=LabelPos.l)
-    note(at=P_A, text=r"$\vec{\mathbf{a}}$", align=LabelPos.tr)
-    note(at=P_B, text=r"$\vec{\mathbf{b}}$", align=LabelPos.tr)
-fig_line
+figures.whole_line(a=a, b=b, segment_point=segment_point, t=t, values=values)
 
 # %% [markdown]
 # ## A triangle is a closed trip
@@ -359,19 +319,7 @@ at_values(m_ac, values)
 # Drawn at the plot values: the sides chained tip to tail, and the midsegment.
 
 # %%
-P_C: Point = point(coordinates=list(at_values(c, values)))
-P_M_AB: Point = point(coordinates=list(at_values(m_ab, values)))
-P_M_AC: Point = point(coordinates=list(at_values(m_ac, values)))
-fig_triangle: PendingFigure
-with scene_around(points=[P_A, P_B, P_C], basis=False) as fig_triangle:
-    arrow(tail=P_A, head=P_B, color=GREEN)
-    arrow(tail=P_B, head=P_C, color=GREEN)
-    arrow(tail=P_C, head=P_A, color=GREEN)
-    line(tail=P_M_AB, head=P_M_AC, color=PURPLE, width=2.0)
-    note(at=P_A, text=r"$\vec{\mathbf{a}}$", align=LabelPos.bl)
-    note(at=P_B, text=r"$\vec{\mathbf{b}}$", align=LabelPos.br)
-    note(at=P_C, text=r"$\vec{\mathbf{c}}$", align=LabelPos.t)
-fig_triangle
+figures.triangle(a=a, b=b, c=c, m_ab=m_ab, m_ac=m_ac, values=values)
 
 # %% [markdown]
 # ## The diagonals of a parallelogram cut each other in half
@@ -436,21 +384,4 @@ at_values((b + d) / 2, values)
 # Drawn:
 
 # %%
-P_D: Point = point(coordinates=list(at_values(d, values)))
-P_C_PARALLELOGRAM: Point = point(coordinates=list(at_values(c_parallelogram, values)))
-fig_parallelogram: PendingFigure
-with scene_around(
-    points=[P_A, P_B, P_C_PARALLELOGRAM, P_D],
-    basis=False,
-) as fig_parallelogram:
-    arrow(tail=P_A, head=P_B, color=GREEN)
-    arrow(tail=P_D, head=P_C_PARALLELOGRAM, color=GREEN)
-    line(tail=P_B, head=P_C_PARALLELOGRAM)
-    line(tail=P_A, head=P_D)
-    line(tail=P_A, head=P_C_PARALLELOGRAM, color=PURPLE)
-    line(tail=P_B, head=P_D, color=PURPLE)
-    note(at=P_A, text=r"$\vec{\mathbf{a}}$", align=LabelPos.bl)
-    note(at=P_B, text=r"$\vec{\mathbf{b}}$", align=LabelPos.br)
-    note(at=P_C_PARALLELOGRAM, text=r"$\vec{\mathbf{c}}$", align=LabelPos.tr)
-    note(at=P_D, text=r"$\vec{\mathbf{d}}$", align=LabelPos.tl)
-fig_parallelogram
+figures.parallelogram(a=a, b=b, c_parallelogram=c_parallelogram, d=d, values=values)

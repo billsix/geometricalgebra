@@ -33,20 +33,7 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    note,
-    point,
-    right_angle,
-    scene_around,
-)
+from gacalc.epixscene.figures import bootstrap_rotation as figures
 from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
 
@@ -89,20 +76,7 @@ at_values(quarter_turn, values)
 # Drawn at the plot values:
 
 # %%
-P_X: Point = point(coordinates=list(at_values(x, values)))
-P_QUARTER: Point = point(coordinates=list(at_values(quarter_turn, values)))
-fig_quarter: PendingFigure
-with scene_around(points=[P_X, P_QUARTER], unit_circle=True) as fig_quarter:
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(
-        head=P_QUARTER,
-        color=BLACK,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
-        align=LabelPos.l,
-        offset=Point(x=-6, y=4),
-    )
-    right_angle(corner=Point(x=0, y=0), toward_a=P_X, toward_b=P_QUARTER)
-fig_quarter
+figures.quarter(x=x, quarter_turn=quarter_turn, values=values)
 
 # %% [markdown]
 # ## The rotation by the angle
@@ -144,41 +118,13 @@ at_values(rotated, values)
 # Drawn at the plot values:
 
 # %%
-P_COS: Point = point(coordinates=list(at_values(cos_part, values)))
-P_ROTATED: Point = point(coordinates=list(at_values(rotated, values)))
-fig_rotated: PendingFigure
-with scene_around(points=[P_X, P_QUARTER, P_ROTATED], unit_circle=True) as fig_rotated:
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(
-        head=P_QUARTER,
-        color=BLACK,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
-        align=LabelPos.l,
-        offset=Point(x=-6, y=4),
-    )
-    arrow(
-        head=P_ROTATED,
-        color=PURPLE,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
-    )
-    arrow(head=P_COS, color=GREEN, width=2.4)
-    # at the tip of the green arrow, clear of the e_1 label under its middle
-    note(
-        at=P_COS,
-        text=r"$\cos(\theta) * \vec{\mathbf{x}}$",
-        color=GREEN,
-        offset=Point(x=6, y=-10),
-        align=LabelPos.br,
-    )
-    arrow(head=P_ROTATED, tail=P_COS, color=BLUE)
-    note(
-        at=0.5 * (P_COS + P_ROTATED),
-        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
-        color=BLUE,
-        offset=Point(x=6, y=0),
-        align=LabelPos.r,
-    )
-fig_rotated
+figures.blend(
+    x=x,
+    quarter_turn=quarter_turn,
+    cos_part=cos_part,
+    rotated=rotated,
+    values=values,
+)
 
 # %% [markdown]
 # ## gacalc's rotation is this blend

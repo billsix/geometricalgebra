@@ -58,21 +58,8 @@ import sympy
 
 from gacalc import g2, g3
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import BLACK, scene_around
-from gacalc.epixscene.frame_scene import (
-    GRAY_EDGE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    box_edges,
-    coordinate_grid,
-    note,
-    patch,
-    point,
-    scene_3d,
-)
+from gacalc.epixscene.figures import reference_angle_area_volume as figures
+from gacalc.epixscene.frame_scene import Point
 from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
@@ -161,22 +148,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 at_values(a.area(b), values_plane)
 
 # %% tags=["remove-input"]
-P_A: Point = point(coordinates=list(at_values(a, values_plane)))
-P_B: Point = point(coordinates=list(at_values(b, values_plane)))
-fig_plane: PendingFigure
-with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_plane:
-    patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
-    angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(
-        head=P_B,
-        color=BLACK,
-        text=r"$\vec{\mathbf{b}}$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    note(at=0.6 * (P_A + P_B), text="area")
-fig_plane
+figures.plane(a=a, b=b, values=values_plane)
 
 # %% [markdown]
 # ## Space
@@ -284,30 +256,14 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 at_values(p.volume(q, w), values_space)
 
 # %% tags=["remove-input"]
-P_P: Point = point(coordinates=list(at_values(p, values_space)))
-P_Q: Point = point(coordinates=list(at_values(q, values_space)))
-P_W: Point = point(coordinates=list(at_values(w, values_space)))
-fig_space: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
-    coordinate_grid()
-    patch(corners=[Point(x=0, y=0, z=0), P_P, P_P + P_Q, P_Q])
-    angle_mark(first=P_P, second=P_Q, text=r"$\theta$", turn=True)
-    box_edges(a=P_P, b=P_Q, c=P_W, color=GRAY_EDGE)
-    arrow(
-        head=P_P,
-        text=r"$\vec{\mathbf{p}}$",
-        offset=Point(x=4, y=-6),
-        align=LabelPos.b,
-    )
-    arrow(head=P_Q, text=r"$\vec{\mathbf{q}}$")
-    arrow(
-        head=P_W,
-        text=r"$\vec{\mathbf{w}}$",
-        offset=Point(x=0, y=8),
-        align=LabelPos.t,
-    )
-    note(at=0.5 * (P_P + P_Q), text="area")
-fig_space
+figures.space(
+    p=p,
+    q=q,
+    w=w,
+    values=values_space,
+    lower_left=LOWER_LEFT,
+    upper_right=UPPER_RIGHT,
+)
 
 # %% [markdown]
 # ## Taught in

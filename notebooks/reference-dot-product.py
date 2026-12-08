@@ -44,25 +44,7 @@ import sympy
 
 from gacalc import g2, g3
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import BLACK, scene_around
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    GREEN,
-    LabelPos,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    dashed_arrow,
-    hidden_axes,
-    note,
-    plane_grid,
-    point,
-    product_triangle,
-    product_triangle_corners,
-    right_angle,
-    scene_3d,
-)
+from gacalc.epixscene.figures import reference_dot_product as figures
 from gacalc.nbdisplay import at_values, values_for
 
 # %% [markdown]
@@ -125,25 +107,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 at_values(a.dot(b), values_plane)
 
 # %% tags=["remove-input"]
-P_A: Point = point(coordinates=list(at_values(a, values_plane)))
-P_B: Point = point(coordinates=list(at_values(b, values_plane)))
-P_ALONG: Point = point(coordinates=list(at_values(b.projected_onto(a), values_plane)))
-fig_vectors: PendingFigure
-with scene_around(points=[P_A, P_B]) as fig_vectors:
-    angle_mark(first=P_A, second=P_B, text=r"$\theta$")
-    arrow(head=P_ALONG, color=GREEN, width=3.2)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
-    dashed_arrow(tail=P_B, head=P_ALONG)
-    note(
-        at=P_ALONG,
-        text=r"$\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
-        color=GREEN,
-        offset=Point(x=10, y=-6),
-        align=LabelPos.r,
-    )
-    right_angle(corner=P_ALONG, toward_a=P_A, toward_b=P_B - P_ALONG)
-fig_vectors
+figures.vectors(a=a, b=b, along=b.projected_onto(a), values=values_plane)
 
 # %% [markdown]
 # The dot product is one leg of a right triangle. Scale the triangle of
@@ -155,12 +119,7 @@ fig_vectors
 # ({doc}`reference-geometric-product`).
 
 # %% tags=["remove-input"]
-fig_triangle: PendingFigure
-with scene_around(
-    points=[P_A, P_B, *product_triangle_corners(first=P_A, second=P_B)]
-) as fig_triangle:
-    product_triangle(first=P_A, second=P_B, wedge_leg=False)
-fig_triangle
+figures.triangle(a=a, b=b, values=values_plane)
 
 # %% [markdown]
 # ### A vector and a bivector
@@ -218,14 +177,7 @@ values_with_v: list[tuple[sympy.Symbol, Real]] = [
 # a quarter turn from it.
 
 # %% tags=["remove-input"]
-P_V: Point = point(coordinates=list(at_values(v, values_with_v)))
-P_V_DOT_B: Point = point(coordinates=list(at_values(dot_with_bivector, values_with_v)))
-fig_bivector: PendingFigure
-with scene_around(points=[P_V, P_V_DOT_B], unit_circle=True) as fig_bivector:
-    arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$", align=LabelPos.b)
-    arrow(head=P_V_DOT_B, color=BLUE, text=r"$\vec{\mathbf{v}} \cdot B$")
-    right_angle(corner=Point(x=0, y=0), toward_a=P_V, toward_b=P_V_DOT_B)
-fig_bivector
+figures.bivector(v=v, dot_with_bivector=dot_with_bivector, values=values_with_v)
 
 # %% [markdown]
 # ## Space
@@ -306,8 +258,6 @@ values_space: list[tuple[sympy.Symbol, Real]] = [
     *values_for(q, [0, 1, 0.5]),
     *values_for(w, [1.25, 1, 1.5]),
 ]
-LOWER_LEFT: Point = Point(x=-3.2, y=-2.2)
-UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 
 # %% [markdown]
 # Drawn at those values. $\vec{\mathbf{w}} \cdot B$, in blue, lies in the plane of $B$.
@@ -316,41 +266,14 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 # out of the plane contributes nothing.
 
 # %% tags=["remove-input"]
-P_P: Point = point(coordinates=list(at_values(p, values_space)))
-P_Q: Point = point(coordinates=list(at_values(q, values_space)))
-P_W: Point = point(coordinates=list(at_values(w, values_space)))
-P_W_IN_PLANE: Point = point(
-    coordinates=list(at_values(w.projected_onto(B_space), values_space))
+figures.space(
+    p=p,
+    q=q,
+    w=w,
+    w_in_plane=w.projected_onto(B_space),
+    dot_with_plane=dot_with_plane,
+    values=values_space,
 )
-P_W_DOT_B: Point = point(coordinates=list(at_values(dot_with_plane, values_space)))
-fig_space: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_space:
-    plane_grid(a=P_P, b=P_Q)
-    hidden_axes()
-    arrow(
-        head=P_P,
-        text=r"$\vec{\mathbf{p}}$",
-        offset=Point(x=4, y=-6),
-        align=LabelPos.b,
-    )
-    arrow(
-        head=P_Q,
-        text=r"$\vec{\mathbf{q}}$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    arrow(head=P_W_IN_PLANE, color=GREEN)
-    dashed_arrow(tail=P_W, head=P_W_IN_PLANE)
-    arrow(
-        head=P_W_DOT_B,
-        color=BLUE,
-        text=r"$\vec{\mathbf{w}} \cdot B$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    right_angle(corner=Point(x=0, y=0, z=0), toward_a=P_W_IN_PLANE, toward_b=P_W_DOT_B)
-    arrow(head=P_W, text=r"$\vec{\mathbf{w}}$")
-fig_space
 
 # %% [markdown]
 # ## Taught in

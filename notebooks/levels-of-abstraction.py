@@ -50,19 +50,7 @@ import sympy
 
 import gacalc.g2 as g2
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    GREEN,
-    LabelPos,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    dashed_arrow,
-    note,
-    point,
-    scene_around,
-)
+from gacalc.epixscene.figures import levels_of_abstraction as figures
 from gacalc.g2 import G, Vector
 from gacalc.nbdisplay import at_values, show_difference, show_mult
 
@@ -119,26 +107,7 @@ product
 # the signed area of the parallelogram (dashed).
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
-P_SHADOW: Point = point(coordinates=list(at_values(b.projected_onto(a), values)))
-fig_parts: PendingFigure
-with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_parts:
-    angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
-    dashed_arrow(tail=P_A, head=P_A + P_B, color=BLACK)
-    dashed_arrow(tail=P_B, head=P_A + P_B, color=BLACK)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$", align=LabelPos.l)
-    arrow(head=P_SHADOW, color=GREEN, width=2.4)
-    note(
-        at=0.5 * P_SHADOW,
-        text=r"$\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
-        color=GREEN,
-        offset=Point(x=4, y=-6),
-        align=LabelPos.br,
-    )
-    note(at=0.5 * (P_A + P_B), text=r"$\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$")
-fig_parts
+figures.parts(a=a, b=b, shadow=b.projected_onto(a), values=values)
 
 # %% [markdown]
 # ## Dot product: the grade-0 part

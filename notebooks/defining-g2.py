@@ -37,21 +37,7 @@ import sympy
 from IPython.display import display
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    PendingFigure,
-    Point,
-    arrow,
-    dashed_arrow,
-    note,
-    point,
-    right_angle,
-    scene_around,
-)
-from gacalc.epixscene.frame_scene import patch
-from gacalc.epixscene.venn_scene import g2_subsets_scene
+from gacalc.epixscene.figures import defining_g2 as figures
 from gacalc.g2 import Bivector, G, Scalar, Vector, Versor, e_1, e_2, e_12
 from gacalc.nbdisplay import at_values, show_difference, show_mult
 
@@ -63,10 +49,7 @@ from gacalc.nbdisplay import at_values, show_difference, show_mult
 # parts, and those get names:
 
 # %%
-fig_subsets: PendingFigure
-with g2_subsets_scene() as fig_subsets:
-    pass
-fig_subsets
+figures.subsets()
 
 # %% [markdown]
 # - a **scalar** is a plain number (grade 0);
@@ -427,22 +410,7 @@ at_values(a, plot_values)
 # and $\vec{\mathbf{e}}_2$ span.
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, plot_values)))
-P_STEP: Point = point(coordinates=list(at_values(G.from_real(a_1) * e_1, plot_values)))
-P_E1: Point = point(coordinates=list(e_1))
-P_E2: Point = point(coordinates=list(e_2))
-fig_resolve: PendingFigure
-with scene_around(points=[P_A, P_E2], basis=False) as fig_resolve:
-    patch(corners=[Point(x=0, y=0), P_E1, P_E1 + P_E2, P_E2])
-    note(at=0.5 * (P_E1 + P_E2), text=r"$\mathbf{e}_{12}$", color=BLUE)
-    dashed_arrow(tail=Point(x=0, y=0), head=P_STEP, color=GREEN)
-    dashed_arrow(tail=P_STEP, head=P_A, color=GREEN)
-    right_angle(corner=P_STEP, toward_a=-1 * P_STEP, toward_b=P_A - P_STEP)
-    right_angle(corner=Point(x=0, y=0), toward_a=P_E1, toward_b=P_E2)
-    arrow(head=P_E1, color=BLACK, text=r"$\vec{\mathbf{e}}_1$", offset=Point(x=0, y=-8))
-    arrow(head=P_E2, color=BLACK, text=r"$\vec{\mathbf{e}}_2$")
-    arrow(head=P_A, color=BLACK, text=at_values(a, plot_values)._repr_latex_())
-fig_resolve
+figures.resolve(a=a, step=G.from_real(a_1) * e_1, values=plot_values)
 
 # %% [markdown]
 # The same element on tilted graph paper would use tilted arrows; the coefficients

@@ -35,21 +35,7 @@
 import sympy
 
 from gacalc.base import MultiVectorBase, Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    note,
-    point,
-    right_angle,
-    scene_around,
-)
+from gacalc.epixscene.figures import bootstrap_projection_from_product as figures
 from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 
@@ -166,42 +152,7 @@ at_values(rejection, values)
 # Drawn at the plot values:
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_X: Point = point(coordinates=list(at_values(x, values)))
-P_INVERSE: Point = point(coordinates=list(at_values(a_inverse, values)))
-P_PROJECTION: Point = point(coordinates=list(at_values(projection, values)))
-fig_product: PendingFigure
-with scene_around(points=[P_A, P_X], unit_circle=True) as fig_product:
-    # no label on the angle: the label of the inverse of a sits there
-    angle_mark(first=P_A, second=P_X, turn=True)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_PROJECTION, color=GREEN, width=2.4)
-    note(
-        at=0.75 * P_PROJECTION,
-        text=r"$(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$",
-        color=GREEN,
-        offset=Point(x=4, y=-6),
-        align=LabelPos.br,
-    )
-    arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
-    note(
-        at=0.5 * (P_PROJECTION + P_X),
-        text=r"$(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$",
-        color=BLUE,
-        offset=Point(x=6, y=0),
-        align=LabelPos.r,
-    )
-    right_angle(corner=P_PROJECTION, toward_a=P_A, toward_b=P_X - P_PROJECTION)
-    arrow(head=P_INVERSE, color=PURPLE, width=3.0)
-    note(
-        at=P_INVERSE,
-        text=r"$\vec{\mathbf{a}}^{-1}$",
-        color=PURPLE,
-        offset=Point(x=-2, y=6),
-        align=LabelPos.t,
-    )
-fig_product
+figures.product(a=a, x=x, a_inverse=a_inverse, projection=projection, values=values)
 
 # %% [markdown]
 # ## Checks, for all vectors

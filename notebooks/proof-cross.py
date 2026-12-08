@@ -44,19 +44,7 @@ import sympy
 
 from gacalc import g2
 from gacalc.base import Real
-from gacalc.epixscene.frame_scene import (
-    ORIGIN3,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    coordinate_grid,
-    dashed_arrow,
-    point,
-    right_angle,
-    scene_3d,
-)
+from gacalc.epixscene.figures import proof_cross as figures
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g3 import G, Vector, e_1, e_2, e_3
 from gacalc.nbdisplay import at_values, show_difference, values_for
@@ -93,21 +81,12 @@ values: list[tuple[sympy.Symbol, Real]] = [
     (a_3, 2),
     *values_for(b, [0, 2, 1]),
 ]
-LOWER_LEFT: Point = Point(x=-2.6, y=-2.2)
-UPPER_RIGHT: Point = Point(x=5.4, y=3.6)
 
 # %% [markdown]
 # Drawn at the plot values:
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
-fig_given: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_given:
-    coordinate_grid()
-    arrow(head=P_A, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_B, text=r"$\vec{\mathbf{b}}$")
-fig_given
+figures.given(a=a, b=b, values=values)
 
 # %% [markdown]
 # ## Rotating in a coordinate plane
@@ -193,21 +172,7 @@ at_values(b_aligned, values)
 # Drawn at the plot values:
 
 # %%
-P_A_ALIGNED: Point = point(coordinates=list(at_values(a_aligned, values)))
-P_B_ALIGNED: Point = point(coordinates=list(at_values(b_aligned, values)))
-fig_aligned: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_aligned:
-    coordinate_grid()
-    dashed_arrow(tail=ORIGIN3, head=P_A, text=r"$\vec{\mathbf{a}}$")
-    dashed_arrow(tail=ORIGIN3, head=P_B, text=r"$\vec{\mathbf{b}}$")
-    arrow(
-        head=P_A_ALIGNED,
-        text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
-        offset=Point(x=-4, y=-10),
-        align=LabelPos.bl,
-    )
-    arrow(head=P_B_ALIGNED, text=r"$\vec{\mathbf{b}}'$")
-fig_aligned
+figures.aligned(a=a, b=b, a_aligned=a_aligned, b_aligned=b_aligned, values=values)
 
 # %% [markdown]
 # ## Step 3: swing $\vec{\mathbf{b}}'$ into the $\mathbf{e}_{12}$ plane
@@ -261,27 +226,12 @@ at_values(cross_reduced, values)
 # Drawn at the plot values:
 
 # %%
-P_B_REDUCED: Point = point(coordinates=list(at_values(b_reduced, values)))
-P_CROSS_REDUCED: Point = point(coordinates=list(at_values(cross_reduced, values)))
-fig_reduced: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_reduced:
-    coordinate_grid()
-    arrow(
-        head=P_A_ALIGNED,
-        text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
-        offset=Point(x=-4, y=-10),
-        align=LabelPos.bl,
-    )
-    arrow(head=P_B_REDUCED, text=r"$\vec{\mathbf{b}}''$")
-    arrow(
-        head=P_CROSS_REDUCED,
-        color=PURPLE,
-        text=r"$|\vec{\mathbf{a}}| * b''_2 * \vec{\mathbf{e}}_3$",
-        align=LabelPos.l,
-    )
-    right_angle(corner=ORIGIN3, toward_a=P_A_ALIGNED, toward_b=P_CROSS_REDUCED)
-    right_angle(corner=ORIGIN3, toward_a=P_B_REDUCED, toward_b=P_CROSS_REDUCED)
-fig_reduced
+figures.reduced(
+    a_aligned=a_aligned,
+    b_reduced=b_reduced,
+    cross_reduced=cross_reduced,
+    values=values,
+)
 
 # %% [markdown]
 # ## Rotate back
@@ -307,21 +257,7 @@ at_values(by_standard_position, values)
 # Drawn at the plot values:
 
 # %%
-P_CROSS: Point = point(coordinates=list(at_values(by_standard_position, values)))
-fig_back: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_back:
-    coordinate_grid()
-    arrow(head=P_A, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_B, text=r"$\vec{\mathbf{b}}$")
-    arrow(
-        head=P_CROSS,
-        color=PURPLE,
-        text=r"$\vec{\mathbf{a}} \times \vec{\mathbf{b}}$",
-        align=LabelPos.l,
-    )
-    right_angle(corner=ORIGIN3, toward_a=P_A, toward_b=P_CROSS)
-    right_angle(corner=ORIGIN3, toward_a=P_B, toward_b=P_CROSS)
-fig_back
+figures.back(a=a, b=b, by_standard_position=by_standard_position, values=values)
 
 # %% [markdown]
 # ## Check, for every $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$

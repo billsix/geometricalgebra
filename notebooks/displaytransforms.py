@@ -35,17 +35,7 @@ import sympy
 from IPython.display import display
 
 from gacalc.base import Real
-from gacalc.epixscene.paper_scene import (
-    ISOSCELES,
-    PendingFigure,
-    Point,
-    carried_circle,
-    carried_paper,
-    labelled_triangle,
-    mapping_of,
-    paper_scene,
-)
-from gacalc.epixscene.scene2d import epix
+from gacalc.epixscene.figures import displaytransforms as figures
 from gacalc.gn import (
     InvertibleFunction,
     MultiVector,
@@ -54,7 +44,6 @@ from gacalc.gn import (
     e_1,
     e_2,
     e_3,
-    identity,
     inverse,
     plane_rotation,
     scale_non_uniform,
@@ -151,16 +140,7 @@ inverse(compose([R(sympy.pi / 2), T(5 * e_1 + 6 * e_2)]))
 
 # %%
 fn: InvertibleFunction[MultiVector] = R(math.radians(53.130102))
-fig: PendingFigure
-with paper_scene(
-    lower_left=Point(x=-5, y=-5),
-    upper_right=Point(x=5, y=5),
-    caption=fn._repr_latex_(),
-) as fig:
-    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-fig
-
+figures.rotated(function=fn)
 
 # %% [markdown]
 # Draw relative graph paper
@@ -173,16 +153,7 @@ fig
 
 # %%
 fn: InvertibleFunction[MultiVector] = R(math.radians(53.130102))
-fig: PendingFigure
-with paper_scene(
-    lower_left=Point(x=-5, y=-5),
-    upper_right=Point(x=5, y=5),
-    caption=fn._repr_latex_(),
-) as fig:
-    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-fig
-
+figures.rotated(function=fn)
 
 # %% [markdown]
 # Relative graph paper, with its right triangles
@@ -196,26 +167,7 @@ fig
 
 # %%
 fn: InvertibleFunction[MultiVector] = R(math.radians(53.130102))
-fig: PendingFigure
-with paper_scene(
-    lower_left=Point(x=-5, y=-5),
-    upper_right=Point(x=5, y=5),
-    caption=fn._repr_latex_(),
-) as fig:
-    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-    labelled_triangle(
-        mapped=mapping_of(function=identity(), first=e_1, second=e_2),
-        corners=[(0.0, 0.0), (3.0, 0.0), (3.0, 4.0)],
-        labels=["$(0, 0)$", "$(3, 0)$", "$(3, 4)$"],
-    )
-    labelled_triangle(
-        mapped=mapping_of(function=identity(), first=e_1, second=e_2),
-        corners=[(0.0, 0.0), (0.0, 3.0), (-4.0, 3.0)],
-        labels=["", "$(0, 3)$", "$(-4, 3)$"],
-    )
-fig
-
+figures.rotated_with_triangles(function=fn)
 
 # %% [markdown]
 # Draw relative graph paper, defined by composed functions
@@ -237,15 +189,7 @@ fn: InvertibleFunction[MultiVector] = compose(
         T(2 * e_1),
     ]
 )
-fig: PendingFigure
-with paper_scene(
-    lower_left=Point(x=-4, y=-3),
-    upper_right=Point(x=6, y=6),
-    caption=fn._repr_latex_(),
-) as fig:
-    carried_paper(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-    carried_circle(mapped=mapping_of(function=fn, first=e_1, second=e_2))
-fig
+figures.composed(function=fn)
 
 # %% [markdown]
 # Composed functions, read bottom up
@@ -258,22 +202,7 @@ fig
 # %%
 f: InvertibleFunction[MultiVector]
 for f in compose_intermediate_fns([R(math.pi / 4), T(2 * e_1)]):
-    fig_step: PendingFigure
-    with paper_scene(
-        lower_left=Point(x=-4, y=-3),
-        upper_right=Point(x=6, y=6),
-        caption=f._repr_latex_(),
-    ) as fig_step:
-        carried_paper(
-            mapped=mapping_of(function=f, first=e_1, second=e_2),
-            shape=ISOSCELES,
-        )
-        carried_circle(mapped=mapping_of(function=f, first=e_1, second=e_2))
-        carried_circle(
-            mapped=mapping_of(function=identity(), first=e_1, second=e_2),
-            color=epix.black(intensity=0.5),
-        )
-    display(fig_step)
+    display(figures.standard_step(function=f))
 
 # %% [markdown]
 # Composed functions, read top down
@@ -292,15 +221,4 @@ for f in compose_intermediate_fns(
     ],
     relative_basis=True,
 ):
-    fig_step: PendingFigure
-    with paper_scene(
-        lower_left=Point(x=-4, y=-3),
-        upper_right=Point(x=6, y=6),
-        caption=f._repr_latex_(),
-    ) as fig_step:
-        carried_paper(
-            mapped=mapping_of(function=f, first=e_1, second=e_2),
-            shape=ISOSCELES,
-        )
-        carried_circle(mapped=mapping_of(function=f, first=e_1, second=e_2))
-    display(fig_step)
+    display(figures.relative_step(function=f))

@@ -45,20 +45,9 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    point,
-    scene_around,
-)
+from gacalc.epixscene.figures import proof_rotate as figures
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import show_difference
 
 # %% [markdown]
 # ## 1. The point, its length, and its direction
@@ -131,15 +120,7 @@ show_difference(w_hat, u_hat.rotate_90_degrees())
 # right: $\hat{\mathbf{u}}$ and $\hat{\mathbf{w}}$ are the familiar axes.
 
 # %%
-P_X: Point = point(coordinates=list(at_values(x, values)))
-P_U: Point = point(coordinates=list(at_values(u_hat, values)))
-P_W: Point = point(coordinates=list(at_values(w_hat, values)))
-fig_frame: PendingFigure
-with scene_around(points=[P_X, P_U, P_W], unit_circle=True) as fig_frame:
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_U, color=GREEN, text=r"$\hat{\mathbf{u}}$", align=LabelPos.br)
-    arrow(head=P_W, color=BLUE, text=r"$\hat{\mathbf{w}}$", align=LabelPos.bl)
-fig_frame
+figures.frame(x=x, u_hat=u_hat, w_hat=w_hat, values=values)
 
 # %% [markdown]
 # ## 2. Rotate in the new frame, then scale back
@@ -180,17 +161,7 @@ show_difference(rotated.magnitude_squared(), x.magnitude_squared())
 # $\vec{\mathbf{x}}$. The rotated direction is where it crosses the unit circle.
 
 # %%
-P_ROTATED: Point = point(coordinates=list(at_values(rotated, values)))
-fig_rotated: PendingFigure
-with scene_around(points=[P_X, P_ROTATED], unit_circle=True) as fig_rotated:
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(
-        head=P_ROTATED,
-        color=PURPLE,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}};\theta)$",
-        align=LabelPos.r,
-    )
-fig_rotated
+figures.turned(x=x, rotated=rotated, values=values)
 
 # %% [markdown]
 # ## 3. The result

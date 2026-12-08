@@ -45,23 +45,9 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    GREEN,
-    ORIGIN3,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    dashed_arrow,
-    patch,
-    point,
-    right_angle,
-    scene_3d,
-)
+from gacalc.epixscene.figures import reflection_3d as figures
 from gacalc.g3 import Bivector, G, Vector
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import show_difference, values_for
 
 # %% [markdown]
 # ## The vector to reflect
@@ -123,33 +109,15 @@ values: list[tuple[sympy.Symbol, Real]] = [
     *values_for(x, [1, 0, 2]),
     *values_for(a, [2, 2, 0]),
 ]
-LOWER_LEFT: Point = Point(x=-3.0, y=-2.4)
-UPPER_RIGHT: Point = Point(x=4.0, y=3.0)
 
 # %% [markdown]
 # Drawn at the plot values: the projection in green, the rejection in blue, and the
 # reflection in purple, on the far side of the line.
 
 # %%
-P_X: Point = point(coordinates=list(at_values(x, values)))
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_PROJECTION_A: Point = point(coordinates=list(at_values(projection_a, values)))
-P_ACROSS_A: Point = point(coordinates=list(at_values(across_a, values)))
-fig_line: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_line:
-    dashed_arrow(tail=-1 * P_A, head=P_A)
-    arrow(head=P_PROJECTION_A, color=GREEN, width=2.4)
-    arrow(head=P_X, tail=P_PROJECTION_A, color=BLUE)
-    arrow(head=P_ACROSS_A, tail=P_PROJECTION_A, color=BLUE)
-    right_angle(
-        corner=P_PROJECTION_A,
-        toward_a=P_PROJECTION_A,
-        toward_b=P_X - P_PROJECTION_A,
-    )
-    arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_A, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(head=P_ACROSS_A, color=PURPLE, text=r"reflection")
-fig_line
+figures.across_line(
+    x=x, a=a, projection_a=projection_a, across_a=across_a, values=values
+)
 
 # %% [markdown]
 # ## 2. In a plane, like a mirror
@@ -204,29 +172,14 @@ plane_values: list[tuple[sympy.Symbol, Real]] = [
 # Drawn at the plot values:
 
 # %%
-P_P: Point = point(coordinates=list(at_values(p, plane_values)))
-P_Q: Point = point(coordinates=list(at_values(q, plane_values)))
-P_PROJECTION_B: Point = point(
-    coordinates=list(at_values(projection_plane, plane_values))
+figures.in_plane(
+    x=x,
+    p=p,
+    q=q,
+    projection_plane=projection_plane,
+    mirror=mirror,
+    values=plane_values,
 )
-P_IN_B: Point = point(coordinates=list(at_values(mirror, plane_values)))
-fig_plane: PendingFigure
-with scene_3d(
-    lower_left=Point(x=-3.0, y=-3.0),
-    upper_right=Point(x=4.0, y=3.0),
-) as fig_plane:
-    patch(corners=[-1 * P_P - P_Q, P_P - P_Q, P_P + P_Q, P_Q - P_P])
-    arrow(head=P_PROJECTION_B, color=GREEN, width=2.4)
-    arrow(head=P_X, tail=P_PROJECTION_B, color=BLUE)
-    arrow(head=P_IN_B, tail=P_PROJECTION_B, color=BLUE)
-    right_angle(
-        corner=P_PROJECTION_B,
-        toward_a=-1 * P_PROJECTION_B,
-        toward_b=P_X - P_PROJECTION_B,
-    )
-    arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_IN_B, color=PURPLE, text=r"mirror image")
-fig_plane
 
 # %% [markdown]
 # ## 3. The same mirror, worked from the normal
@@ -300,21 +253,9 @@ across_n
 # normal in green, pointing opposite ways.
 
 # %%
-P_N: Point = point(coordinates=list(at_values(n, plane_values)))
-P_ACROSS_N: Point = point(coordinates=list(at_values(across_n, plane_values)))
-fig_normal: PendingFigure
-with scene_3d(
-    lower_left=Point(x=-3.0, y=-3.0),
-    upper_right=Point(x=4.0, y=4.6),
-) as fig_normal:
-    patch(corners=[-1 * P_P - P_Q, P_P - P_Q, P_P + P_Q, P_Q - P_P])
-    arrow(head=P_N, color=BLUE, text=r"$\vec{\mathbf{n}}$", align=LabelPos.l)
-    right_angle(corner=ORIGIN3, toward_a=P_P, toward_b=P_N)
-    right_angle(corner=ORIGIN3, toward_a=P_Q, toward_b=P_N)
-    arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_IN_B, color=PURPLE, text=r"mirror in $B$")
-    arrow(head=P_ACROSS_N, color=GREEN, text=r"across $\vec{\mathbf{n}}$")
-fig_normal
+figures.across_normal(
+    x=x, p=p, q=q, n=n, mirror=mirror, across_n=across_n, values=plane_values
+)
 
 # %% [markdown]
 # ### With the product

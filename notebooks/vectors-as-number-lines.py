@@ -36,21 +36,9 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    PURPLE,
-    PendingFigure,
-    Point,
-    arrow,
-    point,
-    right_angle,
-    scene_around,
-)
-from gacalc.epixscene.line_scene import slanted_number_line
-from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, values_for
+from gacalc.epixscene.figures import vectors_as_number_lines as figures
+from gacalc.g2 import G, Vector, e_1
+from gacalc.nbdisplay import values_for
 from gacalc.transforms import coordinate_along
 
 # %% [markdown]
@@ -86,12 +74,7 @@ values: list[tuple[sympy.Symbol, Real]] = [
 # labelled $-1$ falls.
 
 # %%
-P_V: Point = point(coordinates=list(at_values(v, values)))
-fig_line: PendingFigure
-with scene_around(points=[-2 * P_V, 3 * P_V], ruled=False) as fig_line:
-    slanted_number_line(unit=P_V, low=-2, high=3, color=GREEN, labels=(-2, -1, 2, 3))
-    arrow(head=P_V, color=BLACK, text=r"$\vec{\mathbf{v}}$")
-fig_line
+figures.number_line(v=v, values=values)
 
 # %% [markdown]
 # ## Reading a point's number
@@ -150,31 +133,7 @@ sympy.simplify(sympy.sympify(coordinate_along(on_line, along=G.from_real(s) * v)
 # tip sits at $3$ on one and at $1.5$, halfway between $1$ and $2$, on the other.
 
 # %%
-P_P: Point = point(coordinates=list(at_values(p, values)))
-# a unit step across the line, to set the two number lines either side of it
-ACROSS: Point = (1 / P_V.norm()) * Point(x=-P_V.x2(), y=P_V.x1())
-fig_two: PendingFigure
-with scene_around(points=[-1 * P_V, 4 * P_V], ruled=False) as fig_two:
-    slanted_number_line(
-        unit=P_V,
-        low=-1,
-        high=4,
-        color=GREEN,
-        labels=(1, 2, 3),
-        side=1,
-        offset=0.3 * ACROSS,
-    )
-    slanted_number_line(
-        unit=2 * P_V,
-        low=0,
-        high=2,
-        color=BLUE,
-        labels=(1, 2),
-        side=-1,
-        offset=-0.3 * ACROSS,
-    )
-    arrow(head=P_P, color=PURPLE, text=r"$3 * \vec{\mathbf{v}}$")
-fig_two
+figures.two_lines(v=v, p=p, values=values)
 
 # %% [markdown]
 # A point has no number of its own. It has a number *relative to a vector*: which
@@ -187,20 +146,7 @@ fig_two
 # one up:
 
 # %%
-P_E1: Point = point(coordinates=list(e_1))
-P_E2: Point = point(coordinates=list(e_2))
-fig_axes: PendingFigure
-with scene_around(
-    points=[-3 * P_E1, 3 * P_E1, -3 * P_E2, 3 * P_E2],
-    basis=False,
-    ruled=False,
-) as fig_axes:
-    slanted_number_line(unit=P_E1, low=-3, high=3, color=GREEN, labels=(-2, 2), side=-1)
-    slanted_number_line(unit=P_E2, low=-3, high=3, color=BLUE, labels=(-2, 2), side=1)
-    arrow(head=P_E1, color=GREEN, text=r"$\vec{\mathbf{e}}_1$")
-    arrow(head=P_E2, color=BLUE, text=r"$\vec{\mathbf{e}}_2$")
-    right_angle(corner=Point(x=0, y=0), toward_a=P_E1, toward_b=P_E2)
-fig_axes
+figures.axes()
 
 # %% [markdown]
 # Two number lines together make graph paper: a point is so many steps along the first

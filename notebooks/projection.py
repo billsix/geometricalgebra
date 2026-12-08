@@ -43,20 +43,7 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    LabelPos,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    note,
-    point,
-    right_angle,
-    scene_around,
-)
+from gacalc.epixscene.figures import projection as figures
 from gacalc.g2 import G, Vector, Versor
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 
@@ -113,33 +100,7 @@ values: list[tuple[sympy.Symbol, Real]] = [
 # rejection in blue across it.
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
-P_PROJECTION: Point = point(coordinates=list(at_values(projection, values)))
-fig_parts: PendingFigure
-with scene_around(points=[P_A, P_B]) as fig_parts:
-    angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
-    arrow(head=P_PROJECTION, color=GREEN, width=2.4)
-    # under the tip of the projection, clear of the e_1 label
-    note(
-        at=P_PROJECTION,
-        text=r"$\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
-        color=GREEN,
-        offset=Point(x=4, y=-12),
-        align=LabelPos.br,
-    )
-    arrow(head=P_B, tail=P_PROJECTION, color=BLUE)
-    note(
-        at=0.5 * (P_PROJECTION + P_B),
-        text=r"$\operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
-        color=BLUE,
-        offset=Point(x=6, y=0),
-        align=LabelPos.r,
-    )
-    right_angle(corner=P_PROJECTION, toward_a=P_A, toward_b=P_B - P_PROJECTION)
-fig_parts
+figures.parts(a=a, b=b, projection=projection, values=values)
 
 # %% [markdown]
 # ## Multiply each part by $\vec{\mathbf{a}}$

@@ -46,20 +46,7 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    GREEN,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    hidden_axes,
-    note,
-    plane_grid,
-    point,
-    right_angle,
-    scene_3d,
-)
+from gacalc.epixscene.figures import projection_rejection_3d as figures
 from gacalc.g3 import (
     Bivector,
     G,
@@ -69,7 +56,7 @@ from gacalc.g3 import (
     e_13,
     e_23,
 )
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import show_difference, values_for
 
 # %% [markdown]
 # ## Onto a coordinate plane: keep two coordinates
@@ -174,8 +161,6 @@ values: list[tuple[sympy.Symbol, Real]] = [
     *values_for(p, [1, 0.5, 0]),
     *values_for(q, [0, 1, 0.5]),
 ]
-LOWER_LEFT: Point = Point(x=-3.2, y=-2.2)
-UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 
 
 # %% [markdown]
@@ -185,48 +170,7 @@ UPPER_RIGHT: Point = Point(x=4.6, y=3.4)
 # are the axes seen through the plane.
 
 # %%
-P_X: Point = point(coordinates=list(at_values(x, values)))
-P_P: Point = point(coordinates=list(at_values(p, values)))
-P_Q: Point = point(coordinates=list(at_values(q, values)))
-P_PROJECTION: Point = point(coordinates=list(at_values(projection_plane, values)))
-fig_plane: PendingFigure
-with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig_plane:
-    plane_grid(a=P_P, b=P_Q)
-    hidden_axes()
-    arrow(
-        head=P_P,
-        text=r"$\vec{\mathbf{p}}$",
-        offset=Point(x=4, y=-6),
-        align=LabelPos.b,
-    )
-    arrow(
-        head=P_Q,
-        text=r"$\vec{\mathbf{q}}$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    arrow(
-        head=P_PROJECTION,
-        color=GREEN,
-        text=r"$\operatorname{proj}(\vec{\mathbf{x}}; B)$",
-        offset=Point(x=6, y=-6),
-        align=LabelPos.br,
-    )
-    arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
-    note(
-        at=0.5 * (P_X + P_PROJECTION),
-        text=r"$\operatorname{rej}(\vec{\mathbf{x}}; B)$",
-        color=BLUE,
-        offset=Point(x=8, y=0),
-        align=LabelPos.r,
-    )
-    right_angle(
-        corner=P_PROJECTION,
-        toward_a=-1 * P_PROJECTION,
-        toward_b=P_X - P_PROJECTION,
-    )
-    arrow(head=P_X, text=r"$\vec{\mathbf{x}}$")
-fig_plane
+figures.onto_plane(x=x, p=p, q=q, projection_plane=projection_plane, values=values)
 
 # %% [markdown]
 # ## The product split, in space

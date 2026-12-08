@@ -43,23 +43,7 @@ import sympy
 
 import gacalc.g3 as g3
 from gacalc.base import MultiVectorBase, Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    ORIGIN2,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    dashed_arrow,
-    note,
-    point,
-    right_angle,
-    scene_around,
-)
-from gacalc.epixscene.frame_scene import coordinate_grid, scene_3d
+from gacalc.epixscene.figures import proof_reciprocal_frame as figures
 from gacalc.frame import Frame, InverseMethod, reciprocal_frame
 from gacalc.functions import InvertibleFunction
 from gacalc.g2 import G, e_1, e_2
@@ -181,29 +165,7 @@ at_values(reciprocal[1], values)
 # Drawn at the plot values:
 
 # %%
-P_A_1: Point = point(coordinates=list(at_values(a_1, values)))
-P_A_2: Point = point(coordinates=list(at_values(a_2, values)))
-P_UPPER_1: Point = point(coordinates=list(at_values(reciprocal[0], values)))
-P_UPPER_2: Point = point(coordinates=list(at_values(reciprocal[1], values)))
-fig_frame: PendingFigure
-with scene_around(
-    points=[P_A_1, P_A_2, P_UPPER_1, P_UPPER_2],
-    unit_circle=True,
-) as fig_frame:
-    arrow(head=P_A_1, color=BLACK, text=r"$\vec{\mathbf{a}}_1$")
-    arrow(head=P_A_2, color=BLACK, text=r"$\vec{\mathbf{a}}_2$", align=LabelPos.l)
-    # below its arrowhead, clear of the e_1 label
-    arrow(
-        head=P_UPPER_1,
-        color=GREEN,
-        text=r"$\vec{\mathbf{a}}^1$",
-        offset=Point(x=0, y=-8),
-        align=LabelPos.b,
-    )
-    arrow(head=P_UPPER_2, color=BLUE, text=r"$\vec{\mathbf{a}}^2$", align=LabelPos.l)
-    right_angle(corner=ORIGIN2, toward_a=P_A_2, toward_b=P_UPPER_1)
-    right_angle(corner=ORIGIN2, toward_a=P_A_1, toward_b=P_UPPER_2)
-fig_frame
+figures.frame(a_1=a_1, a_2=a_2, reciprocal=reciprocal, values=values)
 
 # %% [markdown]
 # ## Theorem 2: each reciprocal vector is a vector
@@ -310,27 +272,7 @@ show_difference(rebuilt, y)
 # (green) plus $x_2 * \vec{\mathbf{a}}_2$ (blue).
 
 # %%
-P_Y: Point = point(coordinates=list(at_values(y, values)))
-P_X1_A1: Point = point(coordinates=list(at_values(G.from_real(x_1) * a_1, values)))
-fig_rebuilt: PendingFigure
-with scene_around(points=[P_A_1, P_A_2, P_Y], unit_circle=True) as fig_rebuilt:
-    arrow(head=P_Y, color=PURPLE, text=r"$\vec{\mathbf{y}}$")
-    arrow(head=P_X1_A1, color=GREEN, text=r"$x_1 * \vec{\mathbf{a}}_1$")
-    arrow(head=P_Y, tail=P_X1_A1, color=BLUE)
-    note(
-        at=0.5 * (P_X1_A1 + P_Y),
-        text=r"$x_2 * \vec{\mathbf{a}}_2$",
-        color=BLUE,
-        offset=Point(x=6, y=0),
-        align=LabelPos.r,
-    )
-    dashed_arrow(
-        tail=Point(x=0, y=0),
-        head=P_A_2,
-        color=BLACK,
-        text=r"$\vec{\mathbf{a}}_2$",
-    )
-fig_rebuilt
+figures.rebuilt(a_1=a_1, a_2=a_2, y=y, x_1=x_1, values=values)
 
 # %% [markdown]
 # ## Theorem 5: similar right triangles
@@ -548,31 +490,7 @@ space_reciprocal[2]
 # Drawn at the plot values:
 
 # %%
-P_B: list[Point] = [point(coordinates=list(lower)) for lower in space_frame]
-P_B_UPPER: list[Point] = [point(coordinates=list(upper)) for upper in space_reciprocal]
-fig_space: PendingFigure
-with scene_3d(
-    lower_left=Point(x=-1.0, y=-1.6),
-    upper_right=Point(x=5.4, y=3.6),
-) as fig_space:
-    coordinate_grid()
-    # The reciprocal vectors are short, so each label goes where its arrow leaves room.
-    upper_labels: list[tuple[Point, LabelPos]] = [
-        (Point(x=4, y=-8), LabelPos.br),
-        (Point(x=-14, y=0), LabelPos.l),
-        (Point(x=0, y=6), LabelPos.t),
-    ]
-    index: int
-    for index in range(3):
-        arrow(head=P_B[index], color=BLACK, text=rf"$\vec{{\mathbf{{b}}}}_{index + 1}$")
-        arrow(
-            head=P_B_UPPER[index],
-            color=GREEN,
-            text=rf"$\vec{{\mathbf{{b}}}}^{index + 1}$",
-            offset=upper_labels[index][0],
-            align=upper_labels[index][1],
-        )
-fig_space
+figures.space(space_frame=space_frame, space_reciprocal=space_reciprocal)
 
 # %% [markdown]
 # Theorem 2: each is a vector. The grades present in $\vec{\mathbf{b}}^1$:

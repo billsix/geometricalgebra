@@ -44,19 +44,7 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    dashed_arrow,
-    point,
-    scene_around,
-)
+from gacalc.epixscene.figures import proof_rotate_from_a_to_b as figures
 from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
 
@@ -124,36 +112,13 @@ show_difference(first_then_second, x.rotate(theta_1 + theta_2))
 # $\theta_2$ first (blue), and both orders landing on the same vector (purple).
 
 # %%
-P_X: Point = point(coordinates=list(at_values(x, values_v)))
-P_AFTER_1: Point = point(coordinates=list(at_values(x.rotate(theta_1), values_v)))
-P_AFTER_2: Point = point(coordinates=list(at_values(x.rotate(theta_2), values_v)))
-P_BOTH: Point = point(coordinates=list(at_values(first_then_second, values_v)))
-fig_commute: PendingFigure
-with scene_around(
-    points=[P_X, P_AFTER_1, P_AFTER_2, P_BOTH],
-    unit_circle=True,
-) as fig_commute:
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(
-        head=P_BOTH,
-        color=PURPLE,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{r}}(\vec{\mathbf{x}};\theta_1);\theta_2)$",
-        align=LabelPos.l,
-    )
-    dashed_arrow(
-        tail=Point(x=0, y=0),
-        head=P_AFTER_1,
-        color=GREEN,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}};\theta_1)$",
-    )
-    dashed_arrow(
-        tail=Point(x=0, y=0),
-        head=P_AFTER_2,
-        color=BLUE,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}};\theta_2)$",
-        align=LabelPos.l,
-    )
-fig_commute
+figures.commute(
+    x=x,
+    first_only=x.rotate(theta_1),
+    second_only=x.rotate(theta_2),
+    first_then_second=first_then_second,
+    values=values_v,
+)
 
 # %% [markdown]
 # The chapter's three turns are given not by angles but by a cosine $c$ and a sine $s$
@@ -226,13 +191,7 @@ values: list[tuple[sympy.Symbol, Real]] = [(a_1, 3), (a_2, 1), (b_1, 1), (b_2, 2
 # Drawn at the plot values:
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
-fig_given: PendingFigure
-with scene_around(points=[P_A, P_B], unit_circle=True) as fig_given:
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
-fig_given
+figures.given(a=a, b=b, values=values)
 
 # %% [markdown]
 # ### Turn 1: swing $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis
@@ -295,34 +254,7 @@ at_values(b_prime, values)
 # Drawn at the plot values:
 
 # %%
-P_A_ON_AXIS: Point = point(coordinates=list(at_values(a_on_axis, values)))
-P_B_PRIME: Point = point(coordinates=list(at_values(b_prime, values)))
-fig_turn_1: PendingFigure
-with scene_around(
-    points=[P_A, P_B, P_A_ON_AXIS, P_B_PRIME],
-    unit_circle=True,
-) as fig_turn_1:
-    dashed_arrow(
-        tail=Point(x=0, y=0),
-        head=P_A,
-        color=BLACK,
-        text=r"$\vec{\mathbf{a}}$",
-    )
-    dashed_arrow(
-        tail=Point(x=0, y=0),
-        head=P_B,
-        color=BLACK,
-        text=r"$\vec{\mathbf{b}}$",
-    )
-    arrow(
-        head=P_A_ON_AXIS,
-        color=BLACK,
-        text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
-        offset=Point(x=-6, y=-8),
-        align=LabelPos.bl,
-    )
-    arrow(head=P_B_PRIME, color=BLACK, text=r"$\vec{\mathbf{b}}'$")
-fig_turn_1
+figures.turn_1(a=a, b=b, a_on_axis=a_on_axis, b_prime=b_prime, values=values)
 
 # %% [markdown]
 # ### Turn 2: in standard position, turn $\vec{\mathbf{e}}_1$ onto $\vec{\mathbf{b}}'$
@@ -360,33 +292,7 @@ at_values(a_turned, values)
 # Drawn at the plot values:
 
 # %%
-P_A_TURNED: Point = point(coordinates=list(at_values(a_turned, values)))
-fig_turn_2: PendingFigure
-with scene_around(
-    points=[P_A_ON_AXIS, P_B_PRIME, P_A_TURNED],
-    unit_circle=True,
-) as fig_turn_2:
-    arrow(
-        head=P_A_ON_AXIS,
-        color=BLACK,
-        text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
-        offset=Point(x=-6, y=-8),
-        align=LabelPos.bl,
-    )
-    arrow(
-        head=P_A_TURNED,
-        color=PURPLE,
-        text=r"$\tfrac{|\vec{\mathbf{a}}|}{|\vec{\mathbf{b}}|} * \vec{\mathbf{b}}'$",
-        align=LabelPos.l,
-    )
-    arrow(
-        head=P_B_PRIME,
-        color=BLACK,
-        text=r"$\vec{\mathbf{b}}'$",
-        offset=Point(x=8, y=-6),
-        align=LabelPos.br,
-    )
-fig_turn_2
+figures.turn_2(a_on_axis=a_on_axis, b_prime=b_prime, a_turned=a_turned, values=values)
 
 # %% [markdown]
 # ### Turn 3: undo turn 1
@@ -420,24 +326,7 @@ at_values(a_image, values)
 # Drawn at the plot values:
 
 # %%
-P_A_IMAGE: Point = point(coordinates=list(at_values(a_image, values)))
-fig_turn_3: PendingFigure
-with scene_around(points=[P_A, P_B, P_A_IMAGE], unit_circle=True) as fig_turn_3:
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(
-        head=P_A_IMAGE,
-        color=PURPLE,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{b}})$",
-        align=LabelPos.l,
-    )
-    arrow(
-        head=P_B,
-        color=BLACK,
-        text=r"$\vec{\mathbf{b}}$",
-        offset=Point(x=8, y=-6),
-        align=LabelPos.br,
-    )
-fig_turn_3
+figures.turn_3(a=a, b=b, a_image=a_image, values=values)
 
 # %% [markdown]
 # ### The collapse

@@ -40,21 +40,7 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.line_scene import (
-    BLACK,
-    OUTPUT_OFFSET,
-    PURPLE,
-    PendingFigure,
-    Point,
-    line_through,
-    number_line,
-    number_lines_scene,
-    plot_row,
-    plotted_table_scene,
-    step,
-    tip,
-    turn_picture,
-)
+from gacalc.epixscene.figures import plotting_a_table as figures
 from gacalc.functions import InvertibleFunction
 from gacalc.g2 import G, Vector, Versor, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference
@@ -130,31 +116,7 @@ table
 # on the right, in purple. Both point the same way.
 
 # %%
-low: float = min(0.0, *[float(o) for o in outputs]) - 1
-high: float = max(0.0, *[float(o) for o in outputs]) + 1
-
-
-def draw_row(row: int, k: int, labelled: bool) -> None:
-    """Row ``row``: the input ``k * e_1`` on the left, the output on the right."""
-    result: float = float(output_number(k))
-    number_line(row=row, low=-6, high=6)
-    step(row=row, tail=0, head=k, color=BLACK)
-    tip(row=row, value=k, color=BLACK, text=f"${k}$" if labelled else "")
-    number_line(row=row, low=low, high=high, origin=OUTPUT_OFFSET)
-    step(row=row, tail=0, head=result, color=PURPLE, origin=OUTPUT_OFFSET)
-    tip(
-        row=row,
-        value=result,
-        color=PURPLE,
-        text=f"${sympy.latex(sympy.nsimplify(result))}$" if labelled else "",
-        origin=OUTPUT_OFFSET,
-    )
-
-
-fig_row: PendingFigure
-with number_lines_scene(rows=1, low=low, high=high) as fig_row:
-    draw_row(row=0, k=2, labelled=True)
-fig_row
+figures.one_row(output_number=output_number, outputs=outputs)
 
 # %% [markdown]
 # ## Turn the output
@@ -202,17 +164,7 @@ turned.magnitude_squared()
 # $\vec{\mathbf{e}}_2$, a quarter turn counterclockwise.
 
 # %%
-length: float = float(output_number(2))
-fig_turn: PendingFigure
-with plotted_table_scene(
-    points=[Point(x=length, y=0), Point(x=0, y=length)]
-) as fig_turn:
-    turn_picture(
-        length=length,
-        before=rf"${sympy.latex(output_number(2))} * \vec{{\mathbf{{e}}}}_1$",
-        after=rf"${sympy.latex(output_number(2))} * \vec{{\mathbf{{e}}}}_2$",
-    )
-fig_turn
+figures.turn(output_number=output_number)
 
 # %% [markdown]
 # ## Plot the table
@@ -250,17 +202,7 @@ at_values(plotted, [*values, (x_1, 2)])
 # output in purple from its tip, and the purple dot at the point.
 
 # %%
-fig_point: PendingFigure
-with plotted_table_scene(
-    points=[Point(x=2, y=0), Point(x=2, y=float(output_number(2)))]
-) as fig_point:
-    plot_row(
-        input_value=2,
-        output_value=float(output_number(2)),
-        turn=1.0,
-        text=f"$({2}, {sympy.latex(output_number(2))})$",
-    )
-fig_point
+figures.point(output_number=output_number)
 
 # %% [markdown]
 # Now every row of the table, $x = -5$ to $x = 5$. The purple dots are the graph of
@@ -268,17 +210,7 @@ fig_point
 # No head-tilting is needed: the product did the turn.
 
 # %%
-dots: list[Point] = [
-    Point(x=k, y=float(o)) for k, o in zip(inputs, outputs, strict=True)
-]
-fig_graph: PendingFigure
-with plotted_table_scene(points=dots) as fig_graph:
-    line_through(start=dots[0], end=dots[-1])
-    k: int
-    o: sympy.Expr
-    for k, o in zip(inputs, outputs, strict=True):
-        plot_row(input_value=k, output_value=float(o), turn=1.0, text="")
-fig_graph
+figures.graph(inputs=inputs, outputs=outputs)
 
 # %% [markdown]
 # ## Why the product turns a vector 90°
@@ -369,15 +301,7 @@ plotted_left
 # Drawn for the whole table, each turned output pointing down from its input:
 
 # %%
-mirror_dots: list[Point] = [
-    Point(x=k, y=-float(o)) for k, o in zip(inputs, outputs, strict=True)
-]
-fig_mirror: PendingFigure
-with plotted_table_scene(points=mirror_dots) as fig_mirror:
-    line_through(start=mirror_dots[0], end=mirror_dots[-1])
-    for k, o in zip(inputs, outputs, strict=True):
-        plot_row(input_value=k, output_value=float(o), turn=-1.0, text="")
-fig_mirror
+figures.mirror(inputs=inputs, outputs=outputs)
 
 # %% [markdown]
 # ## A table that is not a line
@@ -409,10 +333,4 @@ parabola_point
 # $x_1 = -3$ to $x_1 = 3$, drawn:
 
 # %%
-parabola_inputs: list[int] = list(range(-3, 4))
-parabola_dots: list[Point] = [Point(x=k, y=k * k) for k in parabola_inputs]
-fig_parabola: PendingFigure
-with plotted_table_scene(points=parabola_dots) as fig_parabola:
-    for k in parabola_inputs:
-        plot_row(input_value=k, output_value=k * k, turn=1.0, text="")
-fig_parabola
+figures.parabola()

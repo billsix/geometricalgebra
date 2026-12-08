@@ -48,17 +48,10 @@ import sympy
 from IPython.display import display
 
 from gacalc.base import Real
-from gacalc.epixscene.frame_scene import point
-from gacalc.epixscene.paper_scene import (
-    Mapping,
-    PendingFigure,
-    Point,
-    carried_paper,
-    paper_scene,
-)
+from gacalc.epixscene.figures import relative_graph_paper as figures
 from gacalc.functions import InvertibleFunction, identity
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import show_difference, values_for
 from gacalc.standardposition import rotation_from_to
 from gacalc.transforms import compose_intermediate_fns, translate
 
@@ -134,41 +127,11 @@ values: list[tuple[sympy.Symbol, Real]] = [
 
 
 # %% [markdown]
-# Each figure needs to know where each spot of the sheet goes. This helper turns a
-# function into that mapping, at the plot values:
-
-
-# %%
-def draw(function: InvertibleFunction[Vector]) -> PendingFigure:
-    """The standard sheet faintly, and the sheet ``function`` carries, captioned with
-    the function."""
-
-    def mapping(function: InvertibleFunction[Vector]) -> Mapping:
-        """Where ``function`` carries the spot ``(x, y)`` of the standard sheet."""
-
-        def carried(x_coordinate: float, y_coordinate: float) -> Point:
-            """The carried spot, as an ePiX point."""
-            spot: Vector = function(x_coordinate * e_1 + y_coordinate * e_2)
-            return point(coordinates=list(at_values(spot, values)))
-
-        return carried
-
-    fig: PendingFigure
-    with paper_scene(
-        lower_left=Point(x=-4, y=-4),
-        upper_right=Point(x=9, y=7),
-        caption=function._repr_latex_(),
-    ) as fig:
-        carried_paper(mapped=mapping(function))
-    return fig
-
-
-# %% [markdown]
 # Before anything happens, the sheet is the standard one, with a purple triangle drawn
 # on it so its motion is easy to follow:
 
 # %%
-draw(identity())
+figures.sheet(function=identity(), values=values)
 
 # %% [markdown]
 # ## Reading right to left: every step on the standard sheet
@@ -184,7 +147,7 @@ standard_steps: list[InvertibleFunction[Vector]] = list(
 )
 step: InvertibleFunction[Vector]
 for step in standard_steps:
-    display(draw(step))
+    display(figures.sheet(function=step, values=values))
 
 # %% [markdown]
 # ## Reading left to right: every step on the relative sheet
@@ -200,7 +163,7 @@ relative_steps: list[InvertibleFunction[Vector]] = list(
     compose_intermediate_fns([T, R], relative_basis=True)
 )
 for step in relative_steps:
-    display(draw(step))
+    display(figures.sheet(function=step, values=values))
 
 # %% [markdown]
 # Same last picture. Before reading on, ask yourself why: the middle pictures disagree,
@@ -261,7 +224,7 @@ f_swapped(0 * e_1).simplified()
 # Drawn at the plot values: the sheet lands somewhere else.
 
 # %%
-draw(f_swapped)
+figures.sheet(function=f_swapped, values=values)
 
 # %% [markdown]
 # Read left to right, slide-then-turn says: turn the sheet about the standard origin

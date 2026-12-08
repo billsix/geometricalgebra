@@ -44,18 +44,9 @@ import sympy
 
 from gacalc import g2, g3
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import BLACK, scene_around
-from gacalc.epixscene.frame_scene import (
-    BLUE,
-    GREEN,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    point,
-)
+from gacalc.epixscene.figures import reference_scaling_translation as figures
 from gacalc.functions import InvertibleFunction
-from gacalc.nbdisplay import at_values, values_for
+from gacalc.nbdisplay import values_for
 from gacalc.transforms import inverse, scale_non_uniform, translate, uniform_scale
 
 # %% [markdown]
@@ -133,27 +124,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 # vector, which ends at $m * \vec{\mathbf{x}} + \vec{\mathbf{b}}$.
 
 # %% tags=["remove-input"]
-P_X: Point = point(coordinates=list(at_values(x, values_plane)))
-P_SCALED: Point = point(coordinates=list(at_values(scale(x), values_plane)))
-P_MOVED: Point = point(coordinates=list(at_values(scale_then_shift(x), values_plane)))
-fig_plane: PendingFigure
-with scene_around(points=[P_X, P_SCALED, P_MOVED]) as fig_plane:
-    arrow(
-        head=P_SCALED,
-        color=GREEN,
-        text=r"$m * \vec{\mathbf{x}}$",
-        offset=Point(x=8, y=-8),
-        align=LabelPos.br,
-    )
-    arrow(
-        head=P_X,
-        color=BLACK,
-        text=r"$\vec{\mathbf{x}}$",
-        offset=Point(x=-4, y=8),
-        align=LabelPos.tl,
-    )
-    arrow(head=P_MOVED, tail=P_SCALED, color=BLUE, text=r"$+ \vec{\mathbf{b}}$")
-fig_plane
+figures.plane(x=x, scaled=scale(x), moved=scale_then_shift(x), values=values_plane)
 
 # %% [markdown]
 # ## Space

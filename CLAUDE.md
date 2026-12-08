@@ -154,9 +154,12 @@ need:
   so). ePiX is built from source in the image and is not on PyPI, so they import only
   where it is installed; `import gacalc` never loads them
   (`tests/test_epixscene_import_boundary.py`), and the root `conftest.py` skips them
-  when `epix` is missing. **Every right angle in a figure gets the right-angle square**
-  (`frame_scene.right_angle`); figure rules:
-  `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
+  when `epix` is missing. **A notebook's figures live in `epixscene/figures/`, one
+  module per notebook** (`notebooks/reflection-3d.py` → `figures.reflection_3d`): a
+  figure cell is one call, `figures.given(x=x, a=a, values=values)`, the math stays in
+  the notebook (`tasks/reference/demo-and-book-notebooks.md`, "Figure modules"). **Every
+  right angle in a figure gets the right-angle square** (`frame_scene.right_angle`);
+  figure rules: `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
 - `notebooks/` — **every notebook** (jupytext percent-format `.py`;
   `notebooks/README.md` lists them), the one directory `make jupyter` opens. Three
   kinds, by role (`tasks/reference/demo-and-book-notebooks.md`,

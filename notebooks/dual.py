@@ -41,16 +41,7 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    PURPLE,
-    PendingFigure,
-    Point,
-    arrow,
-    point,
-    right_angle,
-    scene_around,
-)
+from gacalc.epixscene.figures import dual as figures
 from gacalc.functions import inverse
 from gacalc.g2 import (
     Bivector,
@@ -115,14 +106,7 @@ values: list[tuple[sympy.Symbol, Real]] = [
 # Drawn at the plot values, with the dual in purple:
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_A_DUAL: Point = point(coordinates=list(at_values(a_dual, values)))
-fig_dual: PendingFigure
-with scene_around(points=[P_A, P_A_DUAL], unit_circle=True) as fig_dual:
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_A_DUAL, color=PURPLE, text=r"$\vec{\mathbf{a}} * I^{-1}$")
-    right_angle(corner=Point(x=0, y=0), toward_a=P_A, toward_b=P_A_DUAL)
-fig_dual
+figures.dual(a=a, a_dual=a_dual, values=values)
 
 # %% [markdown]
 # It looks like a right angle. The rest of the notebook proves it is one, for every

@@ -45,18 +45,8 @@ import sympy
 
 from gacalc import g2, g3
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import BLACK, scene_around
-from gacalc.epixscene.frame_scene import (
-    LabelPos,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    note,
-    patch,
-    point,
-)
-from gacalc.nbdisplay import at_values, values_for
+from gacalc.epixscene.figures import reference_reverse as figures
+from gacalc.nbdisplay import values_for
 
 # %% [markdown]
 # ## The plane
@@ -127,25 +117,7 @@ values_plane: list[tuple[sympy.Symbol, Real]] = [
 # the second, $\vec{\mathbf{b}}$.
 
 # %% tags=["remove-input"]
-P_A: Point = point(coordinates=list(at_values(a, values_plane)))
-P_B: Point = point(coordinates=list(at_values(b, values_plane)))
-fig_product: PendingFigure
-with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_product:
-    patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
-    angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(
-        head=P_B,
-        color=BLACK,
-        text=r"$\vec{\mathbf{b}}$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    note(
-        at=0.5 * (P_A + P_B),
-        text=r"$\vec{\mathbf{a}} * \vec{\mathbf{b}}$",
-    )
-fig_product
+figures.product(a=a, b=b, values=values_plane)
 
 # %% [markdown]
 # Its reverse, $\vec{\mathbf{b}} * \vec{\mathbf{a}}$, is the same picture with the turn
@@ -154,23 +126,7 @@ fig_product
 # the turn changes, which is the sign of the bivector part.
 
 # %% tags=["remove-input"]
-fig_reverse: PendingFigure
-with scene_around(points=[P_A, P_B, P_A + P_B]) as fig_reverse:
-    patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
-    angle_mark(first=P_B, second=P_A, text=r"$\theta$", turn=True)
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
-    arrow(
-        head=P_B,
-        color=BLACK,
-        text=r"$\vec{\mathbf{b}}$",
-        offset=Point(x=-6, y=4),
-        align=LabelPos.l,
-    )
-    note(
-        at=0.5 * (P_A + P_B),
-        text=r"$\vec{\mathbf{b}} * \vec{\mathbf{a}}$",
-    )
-fig_reverse
+figures.reverse(a=a, b=b, values=values_plane)
 
 # %% [markdown]
 # ### Any multivector

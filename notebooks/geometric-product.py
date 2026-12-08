@@ -43,18 +43,7 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    point,
-    right_angle,
-    scene_around,
-)
+from gacalc.epixscene.figures import geometric_product as figures
 from gacalc.g2 import G, Vector, Versor
 from gacalc.nbdisplay import at_values, show_difference, show_mult
 
@@ -134,21 +123,12 @@ at_values(full_angle_result, values)
 # Drawn at the plot values:
 
 # %%
-P_X: Point = point(coordinates=list(at_values(x, values)))
-P_QUARTER: Point = point(coordinates=list(at_values(quarter_turn, values)))
-P_ROTATED: Point = point(coordinates=list(at_values(full_angle_result, values)))
-fig_rotor: PendingFigure
-with scene_around(points=[P_X, P_QUARTER, P_ROTATED], unit_circle=True) as fig_rotor:
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(
-        head=P_QUARTER,
-        color=BLUE,
-        text=r"$\vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$",
-        align=LabelPos.l,
-    )
-    right_angle(corner=Point(x=0, y=0), toward_a=P_X, toward_b=P_QUARTER)
-    arrow(head=P_ROTATED, color=PURPLE, text=r"$\vec{\mathbf{x}} * R$")
-fig_rotor
+figures.rotor(
+    x=x,
+    quarter_turn=quarter_turn,
+    full_angle_result=full_angle_result,
+    values=values,
+)
 
 # %% [markdown]
 # ## Checks

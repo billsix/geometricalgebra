@@ -43,20 +43,7 @@
 import sympy
 
 from gacalc.base import MultiVectorFn, Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    arrow,
-    note,
-    point,
-    right_angle,
-    scene_around,
-)
+from gacalc.epixscene.figures import bootstrap_rotation_from_projection as figures
 from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, values_for
 from gacalc.transforms import projection_rotation
@@ -161,32 +148,7 @@ at_values(sin, values)
 # Drawn at the plot values:
 
 # %%
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B: Point = point(coordinates=list(at_values(b, values)))
-P_FOOT: Point = point(coordinates=list(at_values(b.projected_onto(a), values)))
-fig_first: PendingFigure
-with scene_around(points=[P_A, P_B]) as fig_first:
-    arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
-    arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
-    arrow(head=P_FOOT, color=GREEN, width=2.4)
-    note(
-        at=0.5 * P_FOOT,
-        text=r"$b'_1$",
-        color=GREEN,
-        offset=Point(x=4, y=-6),
-        align=LabelPos.br,
-    )
-    arrow(head=P_B, tail=P_FOOT, color=BLUE)
-    note(
-        at=0.5 * (P_FOOT + P_B),
-        text=r"$b'_2$",
-        color=BLUE,
-        offset=Point(x=6, y=0),
-        align=LabelPos.r,
-    )
-    right_angle(corner=P_FOOT, toward_a=P_A, toward_b=P_B - P_FOOT)
-    note(at=0.22 * (P_A + P_B), text=r"$\theta$")
-fig_first
+figures.first(a=a, b=b, foot=b.projected_onto(a), values=values)
 
 # %% [markdown]
 # ## The second triangle: the same angle on $\vec{\mathbf{x}}$
@@ -226,40 +188,7 @@ at_values(rotated, values)
 # Drawn at the plot values:
 
 # %%
-P_X: Point = point(coordinates=list(at_values(x, values)))
-P_COS: Point = point(coordinates=list(at_values(cos_part, values)))
-P_ROTATED: Point = point(coordinates=list(at_values(rotated, values)))
-fig_second: PendingFigure
-with scene_around(points=[P_X, P_ROTATED], unit_circle=True) as fig_second:
-    arrow(head=P_ROTATED, color=PURPLE)
-    note(
-        at=0.5 * P_ROTATED,
-        text=r"$\vec{\mathbf{y}}$",
-        color=PURPLE,
-        offset=Point(x=0, y=-10),
-        align=LabelPos.b,
-    )
-    arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
-    arrow(head=P_COS, color=GREEN, width=2.4)
-    note(
-        at=0.5 * P_COS,
-        text=r"$\cos(\theta) * \vec{\mathbf{x}}$",
-        color=GREEN,
-        # lower and further right, clear of the e_2 label
-        offset=Point(x=12, y=-10),
-        align=LabelPos.br,
-    )
-    arrow(head=P_ROTATED, tail=P_COS, color=BLUE)
-    note(
-        at=0.5 * (P_COS + P_ROTATED),
-        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
-        color=BLUE,
-        offset=Point(x=-4, y=18),
-        align=LabelPos.tl,
-    )
-    right_angle(corner=P_COS, toward_a=P_X, toward_b=P_ROTATED - P_COS)
-    note(at=0.22 * (P_X + P_ROTATED), text=r"$\theta$")
-fig_second
+figures.second(x=x, cos_part=cos_part, rotated=rotated, values=values)
 
 # %% [markdown]
 # ## Checks, for all vectors

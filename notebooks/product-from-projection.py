@@ -41,23 +41,7 @@
 import sympy
 
 from gacalc.base import Real
-from gacalc.epixscene.bootstrap_live import (
-    BLACK,
-    BLUE,
-    GREEN,
-    PURPLE,
-    LabelPos,
-    PendingFigure,
-    Point,
-    angle_mark,
-    arrow,
-    dashed_arrow,
-    note,
-    point,
-    right_angle,
-    scene_around,
-)
-from gacalc.epixscene.frame_scene import line, patch
+from gacalc.epixscene.figures import product_from_projection as figures
 from gacalc.functions import InvertibleFunction
 from gacalc.g2 import Bivector, G, Vector, Versor, e_1, e_2
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
@@ -132,55 +116,14 @@ at_values(b_landed, values)
 # Drawn at the plot values:
 
 # %%
-P_B: Point = point(coordinates=list(at_values(b, values)))
-P_A: Point = point(coordinates=list(at_values(a, values)))
-P_B_LANDED: Point = point(coordinates=list(at_values(b_landed, values)))
-P_A_LANDED: Point = point(coordinates=list(at_values(R(a), values)))
-P_ALONG: Point = point(
-    coordinates=list(at_values(G.from_real(b_prime_1) * e_1, values))
+figures.landed(
+    b=b,
+    a=a,
+    b_landed=b_landed,
+    a_landed=R(a),
+    along=G.from_real(b_prime_1) * e_1,
+    values=values,
 )
-fig_landed: PendingFigure
-with scene_around(points=[P_B, P_A, P_B_LANDED, P_A_LANDED]) as fig_landed:
-    angle_mark(first=P_A_LANDED, second=P_B_LANDED, text=r"$\theta$", turn=True)
-    dashed_arrow(
-        tail=Point(x=0, y=0),
-        head=P_B,
-        color=BLACK,
-        text=r"$\vec{\mathbf{b}}$",
-    )
-    dashed_arrow(
-        tail=Point(x=0, y=0),
-        head=P_A,
-        color=BLACK,
-        text=r"$\vec{\mathbf{a}}$",
-    )
-    arrow(
-        head=P_A_LANDED,
-        color=BLACK,
-        text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
-        offset=Point(x=0, y=-10),
-        align=LabelPos.b,
-    )
-    arrow(head=P_B_LANDED, color=BLACK, text=r"$\vec{\mathbf{b}}'$")
-    arrow(head=P_ALONG, color=GREEN, width=2.4)
-    note(
-        at=0.5 * P_ALONG,
-        text=r"$b'_1$",
-        color=GREEN,
-        # above the leg: the e_1 label is below it
-        offset=Point(x=0, y=8),
-        align=LabelPos.t,
-    )
-    arrow(head=P_B_LANDED, tail=P_ALONG, color=BLUE)
-    note(
-        at=0.5 * (P_ALONG + P_B_LANDED),
-        text=r"$b'_2$",
-        color=BLUE,
-        offset=Point(x=6, y=0),
-        align=LabelPos.r,
-    )
-    right_angle(corner=P_ALONG, toward_a=P_A_LANDED, toward_b=P_B_LANDED - P_ALONG)
-fig_landed
 
 # %% [markdown]
 # ## Times $|\vec{\mathbf{a}}|$, they are the dot product and the signed area
@@ -402,37 +345,4 @@ at_values(sides_wedge.magnitude() / 2, values_with_c)
 # close, labelled with its area.
 
 # %%
-P_C: Point = point(coordinates=list(at_values(c, values_with_c)))
-fig_angle: PendingFigure
-with scene_around(points=[P_A, P_B, P_C], basis=False) as fig_angle:
-    patch(corners=[P_A, P_B, P_C])
-    angle_mark(
-        first=P_B - P_A,
-        second=P_C - P_A,
-        text=r"$\theta$",
-        turn=True,
-        corner=P_A,
-    )
-    line(tail=P_B, head=P_C)
-    arrow(
-        tail=P_A,
-        head=P_B,
-        color=GREEN,
-        text=r"$\vec{\mathbf{b}} - \vec{\mathbf{a}}$",
-        align=LabelPos.l,
-    )
-    arrow(
-        tail=P_A,
-        head=P_C,
-        color=BLUE,
-        text=r"$\vec{\mathbf{c}} - \vec{\mathbf{a}}$",
-        align=LabelPos.t,
-    )
-    note(
-        at=(1 / 3) * (P_A + P_B + P_C),
-        text="$"
-        + sympy.latex(at_values(sides_wedge.magnitude() / 2, values_with_c))
-        + "$",
-        color=PURPLE,
-    )
-fig_angle
+figures.triangle(a=a, b=b, c=c, area=sides_wedge.magnitude() / 2, values=values_with_c)
