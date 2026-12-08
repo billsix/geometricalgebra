@@ -1,9 +1,8 @@
 # Every proof gets a student-followable Python notebook that renders math notation
 
-**Status:** proposed — needs go-ahead (on the plan + the granularity question below).
-This is an
+**Status:** in progress — decisions recorded 2026-12-08.
 
-**umbrella initiative**: a convention plus a **backfill** of the existing proofs.
+This is an **umbrella initiative**: a convention plus a **backfill** of the existing proofs.
 Standing preference from William Emerison Six <billsix@gmail.com> (2026-10-29).
 
 **Priority:** 5 (valuable, not blocking)
@@ -131,16 +130,16 @@ question below must be settled before enumerating the backfill as step-tasks.
   builder), today defined inside `displaygraded.py`, into an importable place so every
   proof notebook reuses them.
 
-## Open questions
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-08)
 
-1. **Granularity — what is "a proof"?** One notebook per **book proof-chapter** (≈4, the
-   natural student unit), per **named Lean result/theorem**, or per **Lean file** (32)?
-   Recommendation: anchor notebooks to **book proof-chapters / named results a student
-   would study**, not 1:1 with every Lean lemma file — many of the 32 files are small
-   supporting lemmas. Confirm the unit so the backfill can be enumerated.
-2. **The 3 existing proof notebooks** — upgrade them in place to the new style as part
-   of the backfill, or leave them and only add missing ones? Recommendation: upgrade in
-   place (they are the exemplars students will hit first).
-3. **Shared helpers** — lift `show`/`kind`/product-table into an importable module (a
-   `notebooks/` helper or `src/gacalc/`), so notebooks import rather than re-copy them?
-   Recommendation: yes.
+1. **Granularity: one notebook per book proof page** (named results a student studies),
+   not one per Lean file. Measured 2026-12-08: the book has six proof pages
+   (`proof-cross`, `proof-projection`, `proof-projection-3d`, `proof-reciprocal-frame`,
+   `proof-rotate-from-a-to-b`, `proof-rotate`), and every one but `proof-rotate.rst` has
+   a companion notebook. The backfill is therefore `notebooks/proof-rotate.py`.
+2. **The existing proof notebooks are upgraded in place** — already done by the
+   2026-11-16 teaching-style sweep (`tasks/archive/2026/11/16/book-notebooks-teaching-style-sweep.md`).
+3. **Shared helpers are lifted into an importable module.** The product table and the
+   cancellation display already live in `gacalc.nbdisplay` (`show_mult`,
+   `show_difference`, `show_cancellation`); the two left inside
+   `notebooks/displaygraded.py`, `show` and `kind`, move there too.
