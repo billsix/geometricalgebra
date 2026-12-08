@@ -23,6 +23,9 @@ importing the plotting helpers in ``gacalc.nbplotutils``, which re-exports it.
 identity, then their difference blade by blade, with each pair of cancelling terms
 marked by the same number, so a reader watches the terms disappear.
 
+``show(*values)`` displays each value as ``Type:  <LaTeX>``, the graded type
+named next to the math (``kind(value)`` gives the name alone).
+
 ``at_values(value, values)`` substitutes numbers for the symbols in a symbolic
 result. The book's notebooks compute every step with symbolic coordinates and use
 numbers only to draw the figures, and to show a drawn step at those numbers.
@@ -368,6 +371,27 @@ def product_table_markdown(a: MultiVectorBase, b: MultiVectorBase) -> str:
         for row, (left, right, product) in enumerate(rows)
     ]
     return "\n".join([header, separator, *lines])
+
+
+def kind(value: MultiVectorBase) -> str:
+    """The name of ``value``'s runtime type, the graded type a result landed in.
+
+    >>> from gacalc.g2 import e_1, e_2
+    >>> kind(1 * e_1)
+    'Vector'
+    >>> kind((1 * e_1) * (1 * e_2))
+    'Versor'
+    >>> kind((1 * e_1) ^ (1 * e_2))
+    'Bivector'
+    """
+    return type(value).__name__
+
+
+def show(*values: MultiVectorBase) -> None:
+    """Display each value as ``Type:  <LaTeX>``, its type named before the math."""
+    value: MultiVectorBase
+    for value in values:
+        display(Math(f"{kind(value)}:\\quad " + value._repr_latex_().strip("$")))
 
 
 def show_mult(a: MultiVectorBase, b: MultiVectorBase) -> None:

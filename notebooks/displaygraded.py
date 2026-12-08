@@ -63,6 +63,7 @@ from gacalc.epixscene.frame_scene import (
 )
 from gacalc.epixscene.scene2d import BLUE, GREEN, PURPLE, PURPLE_FILL, epix
 from gacalc.g2 import e_1, e_2
+from gacalc.nbdisplay import kind, show
 from gacalc.transforms import (
     ComposableFunction,
     InvertibleFunction,
@@ -73,18 +74,6 @@ from gacalc.transforms import (
 )
 
 BLACK: epix.Color = epix.black()
-
-
-def kind(x: MultiVectorBase) -> str:
-    """The runtime type name -- this is the star of the notebook."""
-    return type(x).__name__
-
-
-def show(*values: MultiVectorBase) -> None:
-    """Display each value as 'Type:  <latex>' -- the type is the point here."""
-    x: MultiVectorBase
-    for x in values:
-        display(Math(f"{kind(x)}:\\quad " + x._repr_latex_().strip("$")))
 
 
 def vectors(drawn: list[tuple[MultiVectorBase, str, epix.Color]]) -> None:

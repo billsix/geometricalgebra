@@ -165,3 +165,6 @@ at. (The Lean proofs state the blend as ``rot_eq_blend`` in ``proofs/GacalcProof
 coordinates, ``rotPlane``, that later chapters use.) The next chapter, :doc:`geometric-product`, notices that the 90° rotation
 :math:`(-x_2, x_1)` is itself a *product* — and that observation is where
 the geometric product comes from.
+
+The companion notebook, :doc:`notebooks/proof-rotate`, runs every step above with the
+coordinates of :math:`\vec{\mathbf{x}}` and the angle :math:`\theta` left as symbols.

@@ -14,6 +14,9 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Added
 
+- **`gacalc.nbdisplay.show(*values)` and `kind(value)`**: display each value as
+  `Type:  <LaTeX>`, and the name of a value's runtime type; they were private to the
+  `displaygraded` notebook.
 - **`gacalc.gl.matrix_stack.rotate_around_axis(matrix_stack, axis, rads)`**: a rotation
   about an arbitrary axis through the origin (what `glRotatef(angle, x, y, z)` does),
   built from `rotate_z`/`rotate_y`/`rotate_x` by turning the axis onto X, rotating, and
