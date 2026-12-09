@@ -60,7 +60,8 @@ with unit_circle_scene(
         start=ROTATE_V_ANGLE,
         finish=ROTATE_V_ANGLE + ROTATE_THETA,
         text=r"$\theta$",
-        radius=0.4,
+        turn=True,
+        shorter_side=ROTATE_V.norm(),
     )
     dashed_vector(
         tail=ORIGIN,

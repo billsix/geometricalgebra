@@ -70,6 +70,7 @@ from gacalc.epixscene.scene2d import (
     PURPLE,
     PURPLE_FILL,
     UNIT_SCALE_IN,
+    arc_radius,
     basis_vectors,
     grid,
 )
@@ -356,12 +357,13 @@ def angle_mark(
 
     With ``turn=True`` the arc ends in an arrowhead at ``second``: the sense of the
     turn from the first vector to the second, which is the orientation of their wedge.
-    ``radius`` defaults to three tenths of the shorter of the two vectors;
+    ``radius`` defaults to :func:`~gacalc.epixscene.scene2d.arc_radius` of the shorter
+    of the two vectors: 1, or ``0.8 *`` the shorter one when that is less;
     ``label_at`` places the label along the bisector, as a fraction of the radius
     (more than 1 puts it outside a narrow sector)."""
 
     if radius is None:
-        radius = 0.3 * min(first.norm(), second.norm())
+        radius = arc_radius(shorter_side=min(first.norm(), second.norm()))
     along: Point = (1 / first.norm()) * first
     # how far ``second`` reaches along ``first``, and what is left of it across
     reach: float = (

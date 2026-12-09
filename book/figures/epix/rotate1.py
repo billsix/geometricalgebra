@@ -49,7 +49,8 @@ foot: Point = Point(x=unit_point.x1(), y=0)
 
 fig: PendingFigure
 with unit_circle_scene() as fig:
-    wedge(start=0, finish=BETA, text=r"$\beta$")
+    # the sides of beta are the cos(beta) leg and the unit radius; the leg is shorter
+    wedge(start=0, finish=BETA, text=r"$\beta$", turn=True, shorter_side=foot.x1())
     leg(
         tail=foot,
         head=unit_point,
