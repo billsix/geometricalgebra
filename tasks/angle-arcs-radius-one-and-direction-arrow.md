@@ -1,6 +1,6 @@
 # Angle arcs: radius 1 from the corner, and an arrowhead in the direction of the turn
 
-**Status:** proposed — needs go-ahead (two open questions)
+**Status:** open — questions answered 2026-12-09, ready to implement
 
 **Priority:** 4
 
@@ -13,8 +13,11 @@
 Check every figure that draws an angle arc, in the notebooks and in the book. Make two
 rules hold everywhere:
 
-1. The arc sits 1 unit from the angle's corner.
-2. The arc ends in an arrowhead that points in the direction of the rotation.
+1. The arc sits 1 unit from the angle's corner, or `0.8 *` the shorter side when that is
+   closer (see Decisions).
+2. Where the order of the two sides matters (a rotation, a wedge, any turn from one
+   vector to the other), the arc ends in an arrowhead that points in the direction of
+   the turn. Where order does not matter (the dot product's θ), there is no arrowhead.
 
 The maintainer noticed that the e₁ → e₂ quarter-turn figure breaks both: its arc looked
 2 or more units out, with no arrow. "Done" means three things:
@@ -78,13 +81,17 @@ Read first:
    drawing. Log its hits in `data/`. Then read each hit and record it in the table
    below: the figure, its current radius, whether it has an arrow, and the fix.
 2. Helpers.
-   - `angle_mark`: default `radius` to 1, and draw the arrowhead always (or by default;
-     see question 2).
-   - `scene2d.wedge`: give it the same arrowhead at `finish`, and default its radius to
-     1\.
+   - `angle_mark`: default `radius` to `min(1, 0.8 * shorter side)`. Keep `turn` as the
+     switch for the arrowhead, and set it at each call site by the order rule in
+     Decisions 2.
+   - `scene2d.wedge`: give it the same radius default and an arrowhead option at
+     `finish`. `turn_picture`'s quarter turn sets it, since it is a turn from e₁ to e₂.
    - Remove explicit radii that contradict the rule (`displaygraded` `0.6`,
      `turn_picture` `0.4 * length`). Exempt the rest only with a written reason in the
-     code (see question 1).
+     code.
+   - Decide each call site's arrow by reading what the figure shows, not by the helper
+     it calls. Record the reason in the table's "Fix" column (for example "order
+     matters: rotation x → r(x; θ)" or "order does not matter: dot product").
 3. Regenerate the notebook figures and the book figures. Compare fingerprints before and
    after. The changed set must equal the table's "fix" rows. Look at each changed
    figure, including in a light/dark render if the book has one.
@@ -98,16 +105,14 @@ Read first:
 | File / figure | Radius now | Arrow now | Fix |
 | -- | -- | -- | -- |
 
-## Open questions
+## Decisions
 
-1. When a side of the angle is shorter than 1 (for example a unit vector scaled down, or
-   a small plotted value), a radius-1 arc reaches past the arrow's tip. Should the
-   radius there be (a) 1 anyway, or (b) the smaller of 1 and a fraction of the shorter
-   side? Recommendation: (b) `min(1, 0.8 * shorter side)`, so the arc always stays on
-   the two arrows.
-2. Some arcs mark an unsigned angle, not a rotation. One example is θ in the dot product
-   figure (`figures/reference_dot_product.py`), where a · b = b · a. Should those get
-   the arrow too? (a) Yes, every arc gets one, as the request said. (b) No: those arcs
-   alone stay arrowless, each with a comment giving the reason. Recommendation: (a), to
-   follow the request literally. Pick (b) if an arrow on the dot product's θ would
-   suggest an order that the symmetric product does not have.
+Answered by William Emerison Six <billsix@gmail.com>, 2026-12-09.
+
+1. **Radius when a side is shorter than 1:** `min(1, 0.8 * shorter side)`, so the arc
+   always stays on the two arrows.
+2. **Arrowhead:** only where the order of the two sides matters. An arc in a context
+   where order does not matter gets no arrowhead; the dot product's θ
+   (`figures/reference_dot_product.py`, where a · b = b · a) is one example. An arc
+   whose order matters (a rotation, a wedge, a turn from one vector to another) gets an
+   arrowhead pointing in the direction of the turn.
