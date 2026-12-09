@@ -67,7 +67,7 @@ with unit_circle_scene(
         text=r"$\frac{1}{2} * |\vec{\mathbf{u}} \wedge \vec{\mathbf{v}}|$",
     )
     # the angle's measure at the vertex, with the turn from the first side to the second
-    angle_mark(first=U, second=V, text=r"$\theta$", turn=True, corner=ANG_B, radius=0.3)
+    angle_mark(first=U, second=V, text=r"$\theta$", turn=True, corner=ANG_B)
     # the two sides of the angle, from the vertex
     epix.pen(color=GREEN, width=1.8)
     epix.arrow(tail=ANG_B, head=ANG_A, scale=0.7)

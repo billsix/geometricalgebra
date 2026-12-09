@@ -133,6 +133,13 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Changed
 
+- **Breaking (default changed): `gacalc.epixscene` angle arcs sit at radius
+  `min(1, 0.8 *` the shorter side`)`**: `frame_scene.angle_mark`'s default `radius` was
+  `0.3 *` the shorter vector, and `scene2d.wedge`'s was `0.33`; both now use the new
+  `scene2d.arc_radius(shorter_side)`. `scene2d.wedge` gains `turn=` (an arrowhead at
+  `finish`, like `angle_mark`'s) and `shorter_side=` (left out, the arc sits at radius
+  1); its `radius` is now optional. A figure that relied on the old defaults draws its
+  arc farther out.
 - **Breaking (validation tightened): `transforms.to_matrix` (and
   `ComposableFunction.to_matrix`) raises `ValueError` when `fn` sends the origin or a
   basis vector to a non-vector.** The matrix reads only the grade-1 coefficients of

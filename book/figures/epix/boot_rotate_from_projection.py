@@ -65,13 +65,15 @@ with unit_circle_scene(
         start=FROM_PROJ_A_ANGLE,
         finish=FROM_PROJ_B_ANGLE,
         text=r"$\theta$",
-        radius=0.4,
+        turn=True,
+        shorter_side=min(FROM_PROJ_A.norm(), FROM_PROJ_B.norm()),
     )
     wedge(
         start=FROM_PROJ_V_ANGLE,
         finish=FROM_PROJ_V_ANGLE + FROM_PROJ_THETA,
         text=r"$\theta$",
-        radius=0.4,
+        turn=True,
+        shorter_side=FROM_PROJ_V.norm(),
     )
     vector(
         head=FROM_PROJ_A,

@@ -65,16 +65,13 @@ def bivector(first: MultiVectorBase, second: MultiVectorBase, label: str) -> Non
     note(at=point_of(value=0.5 * far), text=f"${label}$", color=PURPLE)
 
 
-def angle(
-    from_vector: MultiVectorBase,
-    to_vector: MultiVectorBase,
-    radius: float,
-) -> None:
-    """The angle from one vector to the other, as a filled sector at the origin."""
+def angle(from_vector: MultiVectorBase, to_vector: MultiVectorBase) -> None:
+    """The turn from one vector to the other, as a filled sector at the origin whose
+    arc ends in an arrowhead at ``to_vector``."""
     angle_mark(
         first=point_of(value=from_vector),
         second=point_of(value=to_vector),
-        radius=radius,
+        turn=True,
     )
 
 
@@ -113,7 +110,7 @@ def quarter_turn(rotated: g2.Vector) -> PendingFigure:
     """``e_1`` and ``rotated``, with the angle between them."""
     fig_4: PendingFigure
     with scene_around(points=[Point(x=-3, y=-3), Point(x=3, y=3)]) as fig_4:
-        angle(from_vector=e_1, to_vector=rotated, radius=0.6)
+        angle(from_vector=e_1, to_vector=rotated)
         vectors(
             drawn=[
                 (e_1, r"\vec{\mathbf{e}}_1", BLUE),
@@ -144,7 +141,7 @@ def sandwich(
     ``R * w * R^{-1}``, with the angle of the rotation."""
     fig_6: PendingFigure
     with scene_around(points=[Point(x=-3, y=-3), Point(x=3, y=3)]) as fig_6:
-        angle(from_vector=w, to_vector=inverse_sandwich, radius=0.6)
+        angle(from_vector=w, to_vector=inverse_sandwich)
         vectors(
             drawn=[
                 (w, r"\vec{\mathbf{w}}", BLUE),

@@ -308,6 +308,15 @@ Rules for every figure, prebuilt or drawn live in a notebook.
   applied this:
   `tasks/archive/2026/11/29/figures-show-angle-on-dot-and-turn-direction-on-wedge.md`.
 
+- **Arc radius `min(1, 0.8 *` the shorter side`)`; an arrowhead only where order
+  matters** (William Emerison Six <billsix@gmail.com>, 2026-12-09). An angle's arc sits
+  1 unit from its corner, or `0.8 *` the shorter of its two sides when that is closer,
+  so it crosses both (`scene2d.arc_radius`, the default of `frame_scene.angle_mark` and
+  of `scene2d.wedge(shorter_side=)`). The arc ends in an arrowhead (`turn=True`) only
+  where the order of the two sides matters (a rotation, a wedge, a turn from one vector
+  to another), never on a symmetric angle such as the dot product's θ. The sweep that
+  applied this: `tasks/archive/2026/12/09/angle-arcs-radius-one-and-direction-arrow.md`.
+
 - **Show the coordinate plane in a space figure** (William Emerison Six
   <billsix@gmail.com>, 2026-11-29). A 3D figure whose own drawing does not already rule
   a plane calls `frame_scene.coordinate_grid()` first: the graph paper of the `e_1`,

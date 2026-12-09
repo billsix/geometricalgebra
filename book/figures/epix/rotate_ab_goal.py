@@ -21,7 +21,16 @@
 # %%
 from __future__ import annotations
 
-from _rotate_ab_scene import A_ANGLE, B_ANGLE, LOWER_LEFT, UPPER_RIGHT, A, B
+from _rotate_ab_scene import (
+    A_ANGLE,
+    A_LENGTH,
+    B_ANGLE,
+    B_LENGTH,
+    LOWER_LEFT,
+    UPPER_RIGHT,
+    A,
+    B,
+)
 
 from gacalc.epixscene.scene2d import (
     PendingFigure,
@@ -35,8 +44,14 @@ from gacalc.epixscene.scene2d import (
 # %%
 fig: PendingFigure
 with unit_circle_scene(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig:
-    wedge(start=0.0, finish=A_ANGLE, text=r"$\beta$", radius=0.3)
-    wedge(start=A_ANGLE, finish=B_ANGLE, text=r"$\theta$", radius=0.55)
+    wedge(start=0.0, finish=A_ANGLE, text=r"$\beta$", turn=True, shorter_side=A_LENGTH)
+    wedge(
+        start=A_ANGLE,
+        finish=B_ANGLE,
+        text=r"$\theta$",
+        turn=True,
+        shorter_side=B_LENGTH,
+    )
     vector(
         head=A,
         text=r"$\vec{\mathbf{a}}$",

@@ -540,8 +540,8 @@ def plot_row(input_value: float, output_value: float, turn: float, text: str) ->
 def turn_picture(length: float, before: str, after: str) -> None:
     """An output of the given ``length`` along ``e_1`` (green, dashed) and the same
     output after the product ``e_1 * e_2`` has turned it a quarter turn, along ``e_2``
-    (purple), with the right-angle wedge between them. ``before`` and ``after`` label
-    the two arrows."""
+    (purple), with the quarter turn between them as a wedge whose arc ends in an
+    arrowhead. ``before`` and ``after`` label the two arrows."""
     start: Point = Point(x=length, y=0)
     end: Point = Point(x=0, y=length)
     epix.pen(color=GREEN, width=1.6)
@@ -554,7 +554,13 @@ def turn_picture(length: float, before: str, after: str) -> None:
     epix.arrow(tail=ORIGIN, head=end, scale=0.6)
     epix.label_color(color=PURPLE)
     epix.label(at=end, offset=Point(x=-5, y=0), text=after, align=epix.LabelPos.l)
-    wedge(start=0.0, finish=math.pi / 2, text=r"$90^\circ$", radius=0.4 * length)
+    wedge(
+        start=0.0,
+        finish=math.pi / 2,
+        text=r"$90^\circ$",
+        turn=True,
+        shorter_side=length,
+    )
 
 
 def line_through(start: Point, end: Point) -> None:

@@ -38,6 +38,7 @@ __all__: list[str] = [
     "dashed_vector",
     "parallelogram",
     "grid",
+    "arc_radius",
     "wedge",
     "right_angle_marker",
     "right_angle_at",
@@ -275,15 +276,43 @@ def grid(
         epix.line_style(style="-")
 
 
-def wedge(start: float, finish: float, text: str, radius: float = 0.33) -> None:
-    """A purple filled wedge at the origin from ``start`` to ``finish`` (radians)."""
-    epix.pen(color=PURPLE, width=0.8)
+def arc_radius(shorter_side: float) -> float:
+    """The radius of an angle's arc: 1, or ``0.8 *`` the shorter of the angle's two
+    sides when that is less, so the arc always crosses both sides.
+
+    >>> arc_radius(shorter_side=3.0)
+    1.0
+    >>> arc_radius(shorter_side=0.5)
+    0.4
+    """
+    return min(1.0, 0.8 * shorter_side)
+
+
+def wedge(
+    start: float,
+    finish: float,
+    text: str,
+    radius: float | None = None,
+    turn: bool = False,
+    shorter_side: float = math.inf,
+) -> None:
+    """A purple filled wedge at the origin from ``start`` to ``finish`` (radians).
+
+    ``radius`` defaults to :func:`arc_radius` of ``shorter_side``, the shorter of the
+    angle's two sides; left out, the arc sits at radius 1. With ``turn=True`` the arc
+    ends in an arrowhead at ``finish``: the sense of the turn from ``start`` to
+    ``finish``."""
+    if radius is None:
+        radius = arc_radius(shorter_side=shorter_side)
+    epix.pen(color=PURPLE, width=1.1 if turn else 0.8)
     epix.fill(color=PURPLE_FILL)
-    points: list[Point] = [ORIGIN] + [
+    arc: list[Point] = [
         polar(radius=radius, angle=start + (finish - start) * i / 24) for i in range(25)
     ]
-    epix.Path(data=points, closed=True, filled=True).draw()
+    epix.Path(data=[ORIGIN, *arc], closed=True, filled=True).draw()
     epix.nofill()
+    if turn:
+        epix.arrow(tail=arc[-4], head=arc[-1], scale=0.6)
     epix.label_color(color=PURPLE)
     epix.label(at=polar(radius=0.55 * radius, angle=(start + finish) / 2), text=text)
     epix.label_color(color=epix.black())

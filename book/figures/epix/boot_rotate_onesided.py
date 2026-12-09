@@ -52,13 +52,15 @@ with unit_circle_scene(
         start=ONESIDED_A_ANGLE,
         finish=ONESIDED_B_ANGLE,
         text=r"$\theta$",
-        radius=0.4,
+        turn=True,
+        shorter_side=min(ONESIDED_A.norm(), ONESIDED_B.norm()),
     )
     wedge(
         start=ONESIDED_V_ANGLE,
         finish=ONESIDED_V_ANGLE + ONESIDED_B_ANGLE - ONESIDED_A_ANGLE,
         text=r"$\theta$",
-        radius=0.4,
+        turn=True,
+        shorter_side=ONESIDED_V.norm(),
     )
     vector(
         head=ONESIDED_A,

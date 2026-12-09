@@ -49,17 +49,21 @@ fig: PendingFigure
 with unit_circle_scene(
     lower_left=Point(x=-0.45, y=-0.45), upper_right=Point(x=1.55, y=1.5)
 ) as fig:
+    # both halves at the radius of the shortest of a, h and b, so the two equal half
+    # turns read as equal
     wedge(
         start=SANDWICH_A_ANGLE,
         finish=SANDWICH_H_ANGLE,
         text=r"$\frac{\theta}{2}$",
-        radius=0.85,
+        turn=True,
+        shorter_side=min(SANDWICH_A.norm(), SANDWICH_H.norm(), SANDWICH_B.norm()),
     )
     wedge(
         start=SANDWICH_H_ANGLE,
         finish=SANDWICH_B_ANGLE,
         text=r"$\frac{\theta}{2}$",
-        radius=0.85,
+        turn=True,
+        shorter_side=min(SANDWICH_A.norm(), SANDWICH_H.norm(), SANDWICH_B.norm()),
     )
     dashed_vector(
         tail=ORIGIN,

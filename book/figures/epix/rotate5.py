@@ -48,7 +48,13 @@ rotated: Point = polar(radius=1, angle=BETA + THETA)
 
 fig: PendingFigure
 with unit_circle_scene() as fig:
-    wedge(start=BETA, finish=BETA + THETA, text=r"$\theta$")
+    wedge(
+        start=BETA,
+        finish=BETA + THETA,
+        text=r"$\theta$",
+        turn=True,
+        shorter_side=1.0,
+    )
     right_angle_marker(angle=BETA)
     vector(head=x_prime, text=r"$\hat{\mathbf{u}}$")
     vector(

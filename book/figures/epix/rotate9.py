@@ -71,7 +71,13 @@ fig: PendingFigure
 with unit_circle_scene(
     lower_left=Point(x=-2.7, y=-1.3), upper_right=Point(x=2.0, y=2.7)
 ) as fig:
-    wedge(start=BETA, finish=BETA + THETA, text=r"$\theta$")
+    wedge(
+        start=BETA,
+        finish=BETA + THETA,
+        text=r"$\theta$",
+        turn=True,
+        shorter_side=1.0,
+    )
     vector(head=x_prime, text=r"$\hat{\mathbf{u}}$")
     vector(
         head=y_prime,
