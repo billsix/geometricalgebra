@@ -1,8 +1,8 @@
 # Figures draw the standard graph paper and the relative graph paper a vector implies
 
-**Status:** proposed — needs go-ahead (open questions below)
+**Status:** ready — questions answered 2026-12-10; starts after `tasks/function-notation-back-to-subscript-constants.md`; needs go-ahead to implement
 
-**Priority:** 4
+**Priority:** 5
 
 **Difficulty:** 6
 
@@ -48,11 +48,34 @@ as an exception with its reason, and the book builds.
     for 3D (10 users).
   - `line_scene.graph_paper_scene`: the one school graph of `y = m * x + b` in
     `one-dimension`, which `tasks/reference/function-notation.md` rule 9 exempts.
-- **Sequencing with `tasks/function-notation-back-to-subscript-constants.md`:** both
+- **Depends on `tasks/function-notation-back-to-subscript-constants.md`:** both
   touch figure modules and labels. Doing this one after it avoids redrawing labels
-  twice (question 6).
+  twice (decision 6).
 
-## Plan (after the questions are answered)
+## Decisions
+
+All 2026-12-10, William Emerison Six <billsix@gmail.com>, who took the agent's
+recommendation on each question ("your recommendations to all").
+
+1. **"Both" is the standard `e_1`/`e_2` sheet plus the relative sheet the figure's
+   vector implies.** For `proj(x; a)` (`proj_a(x)` after the notation task): the gray
+   standard grid plus a grid in steps of `a` and of `a` turned a quarter, on which the
+   projection is read off as the first coordinate.
+2. **The relative sheet steps by the vector itself, `a`, not `â`**, as `plane_grid` and
+   `carried_paper` already do, so a coordinate on it is "so many `a`"
+   (`transforms.coordinate_along`).
+3. **Only the constant's sheet is drawn** when two vectors each imply one (`R_a^b`, `x`
+   and `a` in a reflection): the subscript vector after the notation task. A figure
+   carries at most two grids. A frame's sheet is its own vectors.
+4. **2D figures only.** 3D figures keep `coordinate_grid` on the floor, and get a
+   relative plane only where a figure already draws one.
+5. **Colours: standard sheet faint gray, relative sheet brown**, as `paper_scene` draws
+   them, defined once in `scene2d` and used everywhere.
+6. **Sequenced after `tasks/function-notation-back-to-subscript-constants.md`**, so
+   figure labels change once. Not `blocked`: the order is a priority choice within our
+   control.
+
+## Plan
 
 1. **Survey.** List every 2D figure (figure modules and `book/figures/epix/`) by
    `git grep` for the scene entry points, saved as
@@ -63,7 +86,7 @@ as an exception with its reason, and the book builds.
    look over before anything is redrawn.
 2. **Reference doc** `tasks/reference/figure-graph-paper.md`: when both sheets are
    drawn, which vector defines the relative sheet for each operation (projection and
-   rejection: the constant `a`; rotation `R_a^b`: `a` and `b`'s sheets; a frame: its
+   rejection: the constant `a`; rotation `R_a^b`: the subscript `a`; a frame: its
    own vectors), the colours and line weights, the exceptions and why. Point to it
    from "Figure conventions" in `tasks/reference/book-and-docs-pipeline.md` and from
    the `CLAUDE.md` ePiX bullet.
@@ -77,24 +100,3 @@ as an exception with its reason, and the book builds.
    the changed PNGs and PDF pages.
 6. Done-record, archive.
 
-## Open questions
-
-1. Is "both" the standard `e_1`/`e_2` sheet plus the relative sheet the figure's
-   vector implies? Recommendation: yes. For `proj(x; a)` that means the gray standard
-   grid plus a grid in steps of `a` and of `a` turned a quarter, on which the
-   projection is read off as the first coordinate.
-2. Should the relative sheet step by the vector itself (`a`), or by its unit direction
-   (`â`)? Recommendation: by `a`, as `plane_grid` and `carried_paper` already do, so a
-   coordinate on it is "so many `a`" (`transforms.coordinate_along`).
-3. When a figure has two vectors that each imply a sheet (`R_a^b`, `x` and `a` in a
-   reflection), should both relative sheets be drawn, or only the constant's?
-   Recommendation: only the constant's (the vector after the semicolon today, the
-   subscript after the notation task), so a figure carries at most two grids.
-4. Scope: 2D figures only, or 3D too? Recommendation: 2D now; 3D figures keep
-   `coordinate_grid` on the floor, and a relative plane only where a figure already
-   draws one.
-5. Colours: standard sheet faint gray, relative sheet brown, as `paper_scene` already
-   draws them? Recommendation: yes, one pair of colours everywhere, defined once in
-   `scene2d`.
-6. Do this after `tasks/function-notation-back-to-subscript-constants.md` is done?
-   Recommendation: yes, so figure labels change once.
