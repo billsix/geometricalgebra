@@ -20,15 +20,15 @@
   `paper_scene`'s carried sheet now uses that colour. `scene2d.unit_circle_scene`,
   `frame_scene.scene_2d` and `bootstrap_live.scene_around` take `relative_along` /
   `relative_across` and draw the sheet over the standard grid.
-- **Survey and redraw**: `tasks/adhoc/figures-draw-both-graph-papers/discover.sh` listed
-  66 scene calls (worklog `data/scenes.txt`); the idempotent codemod
-  `add_relative_sheet.py` gave 35 live-figure calls and 14 book figures their relative
-  sheet: projection, rejection and reflection figures on `a`; product figures on their
-  first vector; rotation figures on `x` (or on `a`, for `R_a^b`); the reciprocal-frame
-  figures on the frame's two vectors. The per-figure table and every exception with its
-  reason (vector addition, number lines, Venn diagrams, the school graph of
-  `y = m * x + b`, 3D figures, figures that already carry a sheet) are in the new
-  reference doc `tasks/reference/figure-graph-paper.md`, linked from
+- **Survey and redraw**: a one-shot `discover.sh` (removed at archive) listed 66 scene
+  calls (worklog `data/scenes.txt`); the idempotent codemod `add_relative_sheet.py`
+  (also removed) gave 35 live-figure calls and 14 book figures their relative sheet:
+  projection, rejection and reflection figures on `a`; product figures on their first
+  vector; rotation figures on `x` (or on `a`, for `R_a^b`); the reciprocal-frame figures
+  on the frame's two vectors. The per-figure table and every exception with its reason
+  (vector addition, number lines, Venn diagrams, the school graph of `y = m * x + b`, 3D
+  figures, figures that already carry a sheet) are in the new reference doc
+  `tasks/reference/figure-graph-paper.md`, linked from
   `tasks/reference/book-and-docs-pipeline.md` ("Figure conventions") and the `CLAUDE.md`
   ePiX bullet.
 
@@ -51,7 +51,8 @@ recommendation on each question ("your recommendations to all").
    relative plane only where a figure already draws one.
 5. **Colours: standard sheet faint gray, relative sheet brown**, as `paper_scene` draws
    them, defined once in `scene2d` and used everywhere.
-6. **Sequenced after `tasks/function-notation-back-to-subscript-constants.md`**, so
+6. **Sequenced after
+   `tasks/archive/2026/12/10/function-notation-back-to-subscript-constants.md`**, so
    figure labels change once. Not `blocked`: the order is a priority choice within our
    control.
 

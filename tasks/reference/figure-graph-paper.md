@@ -15,15 +15,16 @@ that got the second sheet.
 - **The standard sheet** is the whole-step grid every 2D scene rules by default
   (`scene2d.grid` in `COORDINATE_GRID`, faint gray), from `scene2d.unit_circle_scene`,
   `frame_scene.scene_2d` and `bootstrap_live.scene_around`; `ruled=False` turns it off.
-- **The relative sheet** is `scene2d.relative_grid(lower_left, upper_right, along,
-  across=None)`, in `scene2d.RELATIVE_GRID` (brown), clipped to the figure's box: a
-  line at every whole step of `along` and of `across`, the two through the origin twice
-  as heavy. `across` defaults to `along` turned a quarter, `(-y, x)`. A figure asks for
-  it through its scene: `scene_around(points=[…], relative_along=P_A)`, or
+- **The relative sheet** is
+  `scene2d.relative_grid(lower_left, upper_right, along, across=None)`, in
+  `scene2d.RELATIVE_GRID` (brown), clipped to the figure's box: a line at every whole
+  step of `along` and of `across`, the two through the origin twice as heavy. `across`
+  defaults to `along` turned a quarter, `(-y, x)`. A figure asks for it through its
+  scene: `scene_around(points=[…], relative_along=P_A)`, or
   `relative_along=P_A_1, relative_across=P_A_2` for a frame. It is drawn after the
   standard sheet and before the figure's own vectors.
-- **It steps by the vector itself, not its unit vector**, so a coordinate on it is
-  "so many `a`" (`transforms.coordinate_along`), as `frame_scene.plane_grid` and
+- **It steps by the vector itself, not its unit vector**, so a coordinate on it is "so
+  many `a`" (`transforms.coordinate_along`), as `frame_scene.plane_grid` and
   `paper_scene.carried_paper` already did.
 - `paper_scene.carried_paper` (the explorations' carried sheet) uses the same brown.
 
@@ -59,9 +60,9 @@ most two grids.
   `geometric_product.rotor`): the image lies on the relative sheet's axis, so the sheet
   shows nothing the arrow does not.
 - **Step-by-step constructions whose vectors change sheet from step to step**
-  (`rotate1`–`4`, the `rotate_ab` and `proof_rotate_from_a_to_b` turns, `sp3`–`4`,
-  the `boot_rotate*` one-sided and sandwich figures): the given figure and the result
-  carry the sheet; the intermediate turns do not, so the reader is not shown a new
-  grid at every step.
+  (`rotate1`–`4`, the `rotate_ab` and `proof_rotate_from_a_to_b` turns, `sp3`–`4`, the
+  `boot_rotate*` one-sided and sandwich figures): the given figure and the result carry
+  the sheet; the intermediate turns do not, so the reader is not shown a new grid at
+  every step.
 - **Geometry from vectors** (segment, line, triangle, parallelogram): the objects are
   built from points; no one vector's sheet is the subject.
