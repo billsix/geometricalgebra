@@ -1,52 +1,34 @@
 # Bare-bones 2D book pages: rotation → projection → rotation → product → projection → rotation
 
-**Status:** done — archive as the record of the first iteration (decision below)
+**Created:** 2026-11-14 (William Emerison Six <billsix@gmail.com>). **Closed:**
+2026-12-10, archived as the record of the first iteration (William Emerison Six
+<billsix@gmail.com>, 2026-12-10). The maintainer was content with it but called it "not
+exactly what I want"; no next changes were named, so a later iteration reopens this
+record rather than starting a new task.
 
-**Priority:** 5
-
-**Difficulty:** 6
-
-**Created:** 2026-11-14 (William Emerison Six <billsix@gmail.com>)
-
-## BLUF
+## Summary
 
 The book ends with "Part III — The 2D Bootstrap": six short pages that run the 2D arc
 end to end, with minimal prose and every proof shown. Each page has a worked-example
-notebook, ePiX figures, and its Lean theorems cited. The first iteration (2026-11-15) is
-complete, gate-green and merged. The maintainer is content with it but it is "not
-exactly what I want". The task stays open for a later iteration, whose changes the
-maintainer has not yet named.
-
-## Context
+notebook, ePiX figures, and its Lean theorems cited.
 
 - Pages: `book/docs/bootstrap-rotation.rst`, `bootstrap-projection.rst`,
   `bootstrap-rotation-from-projection.rst`, `bootstrap-product.rst`,
-  `bootstrap-projection-from-product.rst`, `bootstrap-rotation-from-product.rst`. They
-  form the captioned, numbered toctree "Part III — The 2D Bootstrap" at the end of
+  `bootstrap-projection-from-product.rst`, `bootstrap-rotation-from-product.rst`, the
+  captioned, numbered toctree "Part III — The 2D Bootstrap" at the end of
   `book/docs/index.rst`.
-- Notebooks: `notebooks/bootstrap-*.py`, same names, jupytext percent format.
-- Figures, two kinds:
-  - the pages' prebuilt figures, `book/figures/epix/_bootstrap_scene.py` and
-    `boot_*.py`, rendered to `_static/epix/boot-*`; Step 2 uses Part I's `sp2`–`sp5`;
-  - the notebooks' live figures, one module per notebook,
-    `src/gacalc/epixscene/figures/bootstrap_*.py`, drawn with
-    `src/gacalc/epixscene/bootstrap_live.py` (each figure cell is one call, since
-    2026-12-08).
+- Notebooks: `notebooks/bootstrap-*.py`, same names.
+- Figures: the pages' prebuilt `book/figures/epix/_bootstrap_scene.py` and `boot_*.py`
+  (Step 2 uses Part I's `sp2`–`sp5`), and the notebooks' live figure modules
+  `src/gacalc/epixscene/figures/bootstrap_*.py`, drawn with
+  `src/gacalc/epixscene/bootstrap_live.py`.
 - Lean: `proofs/GacalcProofs/Bootstrap2D.lean`, plus the existing theorems each page
   cites.
-- The current design rules, and the page → Lean table, are in
-  `tasks/reference/reduction-to-standard-position.md` ("The 2D bootstrap in the book").
-  This doc holds the history: what was tried, kept and dropped.
-- Gates: `make lean`, `make format`, `make docs`. Look at the PDF pages, not just the
-  build status.
-- `CLAUDE.md` rules that apply:
-  - the three forms (Lean, symbolic Python, prose + LaTeX);
-  - the notation rules (parentheses apply, `*` multiplies, every angle named);
-  - `Scalar(s) * e_1`;
-  - every binding typed;
-  - every ePiX argument by keyword.
+- The design rules and the page → Lean table live in
+  `tasks/reference/reduction-to-standard-position.md` ("The 2D bootstrap in the book");
+  this record holds the history.
 
-## The six steps as they stand
+## The six steps at closing
 
 Updated 2026-11-16 after
 `tasks/archive/2026/11/16/bootstrap-dot-wedge-from-proj-rej.md`,
@@ -267,21 +249,9 @@ Since then (2026-12-10): `make ci-local` passed on the merged tree (format, test
 generated, notebooks, lean), which covers the notebooks' types and the Lean. It does not
 run `make docs`, so the six PDF pages have not been looked at since the sweeps above.
 
-## Next iteration
+## Changes named after the first iteration
 
-The maintainer will say what to change. When work resumes, read this doc and the
-reference section above, rebuild (`make docs`), look at the six pages in the PDF, and
-ask what to change before editing.
-
-The maintainer named the first changes on 2026-11-16, done the same day: name the
+The maintainer named one round of changes on 2026-11-16, done the same day: name the
 projection and rejection `proj_a(b)` and `rej_a(b)`, and define the dot and wedge as
-`a * proj_a(b)` and `a * rej_a(b)`. That work is recorded in
-`tasks/archive/2026/11/16/bootstrap-dot-wedge-from-proj-rej.md`.
-
-## Open questions
-
-1. What should the next iteration change? If nothing is planned yet, the recommendation
-   (2026-12-10) is to archive this task as a done-record of the first iteration and
-   reopen it, rather than starting a new task, when the changes are named. **Decision
-   (William Emerison Six <billsix@gmail.com>, 2026-12-10): archive it now**, on the
-   recommendation.
+`a * proj_a(b)` and `a * rej_a(b)`
+(`tasks/archive/2026/11/16/bootstrap-dot-wedge-from-proj-rej.md`).
