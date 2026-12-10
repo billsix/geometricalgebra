@@ -27,6 +27,20 @@ from the files on that date, after the fit cleanup
   `tools/gen_specialized.py`, which generates the *Python* specialized classes). The
   multiplication-table lemmas (`e_1_sq`, anticommutation, `I_sq`) then independently
   confirm the transcription.
+- **Grade is a hypothesis, not a type** (decided 2026-10-04). A theorem takes
+  `{a : G3} (ha : IsVector a)`. A grade `match`/classifier cannot replace that: the
+  hypothesis is a precondition ("for vectors, `P`"), a `match` is dispatch that needs a
+  vacuous branch for the other grades, and over `ℝ` it is `noncomputable` anyway. A
+  per-grade type (`Vec3`, a subtype `{a : G3 // IsVector a}`, a grade-indexed algebra)
+  is not cleaner either: GA operations mix grades (`wedge u v` is a bivector, `mul u v`
+  scalar + bivector), so it puts a coercion at nearly every operator, and the flat `G3`
+  mirrors the flat Python multivector the proofs verify. The repetition this leaves is
+  in proof bodies: destructuring the hypothesis (`obtain ⟨has, ha12⟩ := ha`) and naming
+  a vector's coordinates (`obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := …`). A custom
+  tactic to collapse them was considered and declined (William Emerison Six
+  <billsix@gmail.com>, 2026-12-10): nothing depends on it, and the slow step in these
+  proofs is `field_simp`, which neither shape touches
+  (`tasks/archive/2026/12/10/grade-simp-tactic-reduce-proof-boilerplate.md`).
 
 ## The key technique: leaf vs structural (the maintainer's "magnitude-squared" insight)
 
