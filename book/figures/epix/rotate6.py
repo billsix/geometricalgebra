@@ -55,7 +55,7 @@ rotated: Point = polar(radius=1, angle=BETA + THETA)
 foot: Point = polar(radius=math.cos(THETA), angle=BETA)
 
 fig: PendingFigure
-with unit_circle_scene() as fig:
+with unit_circle_scene(relative_along=x_prime) as fig:
     wedge(
         start=BETA,
         finish=BETA + THETA,

@@ -36,7 +36,8 @@ def triangle(a: g2.Vector, b: g2.Vector, values: PlotValues) -> PendingFigure:
     P_B: Point = point_at(value=b, values=values)
     fig: PendingFigure
     with scene_around(
-        points=[P_A, P_B, *product_triangle_corners(first=P_A, second=P_B)]
+        points=[P_A, P_B, *product_triangle_corners(first=P_A, second=P_B)],
+        relative_along=P_A,
     ) as fig:
         product_triangle(first=P_A, second=P_B, dot_leg=False)
     return fig

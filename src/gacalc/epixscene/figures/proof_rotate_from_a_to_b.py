@@ -70,7 +70,7 @@ def given(a: Vector, b: Vector, values: PlotValues) -> PendingFigure:
     P_A: Point = point_at(value=a, values=values)
     P_B: Point = point_at(value=b, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A, P_B], unit_circle=True) as fig:
+    with scene_around(points=[P_A, P_B], unit_circle=True, relative_along=P_A) as fig:
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
     return fig

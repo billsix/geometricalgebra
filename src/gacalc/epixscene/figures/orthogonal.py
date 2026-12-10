@@ -38,7 +38,9 @@ def split(
     P_PROJECTION: Point = point_at(value=projection, values=values)
     P_REJECTION: Point = point_at(value=rejection, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_X, P_A, -1 * P_A, P_PROJECTION, P_REJECTION]) as fig:
+    with scene_around(
+        points=[P_X, P_A, -1 * P_A, P_PROJECTION, P_REJECTION], relative_along=P_A
+    ) as fig:
         dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)

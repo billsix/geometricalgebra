@@ -158,8 +158,10 @@ need:
   module per notebook** (`notebooks/reflection-3d.py` → `figures.reflection_3d`): a
   figure cell is one call, `figures.given(x=x, a=a, values=values)`, the math stays in
   the notebook (`tasks/reference/demo-and-book-notebooks.md`, "Figure modules"). **Every
-  right angle in a figure gets the right-angle square** (`frame_scene.right_angle`);
-  figure rules: `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
+  right angle in a figure gets the right-angle square** (`frame_scene.right_angle`); **a
+  figure about vectors draws both graph papers**, the standard sheet and, in brown, the
+  relative sheet its vector implies (`tasks/reference/figure-graph-paper.md`); figure
+  rules: `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
 - `notebooks/` — **every notebook** (jupytext percent-format `.py`;
   `notebooks/README.md` lists them), the one directory `make jupyter` opens. Three
   kinds, by role (`tasks/reference/demo-and-book-notebooks.md`,

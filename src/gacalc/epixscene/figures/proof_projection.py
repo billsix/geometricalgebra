@@ -30,7 +30,7 @@ def given(x: Vector, a: Vector, values: PlotValues) -> PendingFigure:
     P_X: Point = point_at(value=x, values=values)
     P_A: Point = point_at(value=a, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_X, P_A]) as fig:
+    with scene_around(points=[P_X, P_A], relative_along=P_A) as fig:
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
     return fig
@@ -74,7 +74,9 @@ def base(
     P_A_ALIGNED: Point = point_at(value=a_aligned, values=values)
     P_ALONG: Point = point_at(value=along, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_X_ALIGNED, P_A_ALIGNED]) as fig:
+    with scene_around(
+        points=[P_X_ALIGNED, P_A_ALIGNED], relative_along=P_A_ALIGNED
+    ) as fig:
         arrow(head=P_X_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{x}}'$")
         arrow(head=P_ALONG, color=GREEN, width=2.4)
         arrow(
@@ -108,7 +110,7 @@ def back(x: Vector, a: Vector, projection: Vector, values: PlotValues) -> Pendin
     P_A: Point = point_at(value=a, values=values)
     P_PROJECTION: Point = point_at(value=projection, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_X, P_A]) as fig:
+    with scene_around(points=[P_X, P_A], relative_along=P_A) as fig:
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(head=P_PROJECTION, color=GREEN, width=2.4)
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.t)

@@ -31,7 +31,7 @@ def product(a: Vector, b: Vector, foot: Vector, values: PlotValues) -> PendingFi
     P_B: Point = point_at(value=b, values=values)
     P_FOOT: Point = point_at(value=foot, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A, P_B, P_A + P_B]) as fig:
+    with scene_around(points=[P_A, P_B, P_A + P_B], relative_along=P_A) as fig:
         angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
         dashed_arrow(tail=P_A, head=P_A + P_B, color=BLACK)
         dashed_arrow(tail=P_B, head=P_A + P_B, color=BLACK)

@@ -44,7 +44,9 @@ from gacalc.epixscene.scene2d import (
 
 # %%
 fig: PendingFigure
-with unit_circle_scene(lower_left=SP_LOWER_LEFT, upper_right=SP_UPPER_RIGHT) as fig:
+with unit_circle_scene(
+    lower_left=SP_LOWER_LEFT, upper_right=SP_UPPER_RIGHT, relative_along=B
+) as fig:
     epix.pen(color=epix.black(intensity=0.5), width=0.8)
     epix.dashed()
     epix.line(tail=LINE_LOW, head=LINE_HIGH)

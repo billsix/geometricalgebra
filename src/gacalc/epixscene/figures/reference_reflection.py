@@ -43,6 +43,7 @@ def plane(
     with scene_around(
         points=[P_X, P_A, P_REFLECTION, -0.3 * P_A],
         unit_circle=True,
+        relative_along=P_A,
     ) as fig:
         line(tail=-0.3 * P_A, head=1.2 * P_A)
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)

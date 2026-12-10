@@ -1,58 +1,38 @@
 # Figures draw the standard graph paper and the relative graph paper a vector implies
 
-**Status:** ready — questions answered 2026-12-10; starts after `tasks/function-notation-back-to-subscript-constants.md`; needs go-ahead to implement
-
-**Priority:** 5
-
-**Difficulty:** 6
-
-**Created:** 2026-12-10 (William Emerison Six <billsix@gmail.com>)
-
-## BLUF
-
-Wherever it is reasonable in a figure about vectors, draw the grid lines of both
-coordinate systems in play: the standard graph paper of `e_1` and `e_2`, and the
-relative graph paper that the figure's vector implies (steps of `a` and of `a` turned a
-quarter). The book's idea is relative graph paper, and most figures show only one sheet
-or none. Figures where a second sheet adds nothing, such as vector addition, keep what
-they have. Done means: a reference doc states when and how both sheets are drawn, one
-shared helper draws them, every figure has been surveyed and either redrawn or listed
-as an exception with its reason, and the book builds.
+**Done:** 2026-12-10, in the overnight batch the maintainer (William Emerison Six
+<billsix@gmail.com>) authorized that day. **Priority:** 5. **Difficulty:** 6.
 
 ## The request (2026-12-10, the maintainer's words)
 
 > make a new task in geometricalgebra, that whenever reasonable with vectors, draw the
-> grid lines for the coordinate system that is implicitly there for both. perhaps make
-> a reference document for this as part of the task. This won't apply for things like
+> grid lines for the coordinate system that is implicitly there for both. perhaps make a
+> reference document for this as part of the task. This won't apply for things like
 > showing vector addition. but for many many contexts, it's good to show it for both,
 > because the whole idea is relative graph paper
 
-## Context (read first)
+## What was done
 
-- **The idea in the book:** `book/docs/relative-graph-paper.rst` (a function carries
-  the sheet of graph paper; a point keeps its coordinates on the carried sheet) and
-  `book/docs/rotation-graph-paper.rst`; companion `notebooks/relative-graph-paper.py`.
-- **Figure rules today:** `tasks/reference/book-and-docs-pipeline.md`, "Figure
-  conventions" (right-angle squares, label colour matches its line, the `#f2f2f2`
-  background, keyword arguments). Figure modules: one per notebook in
-  `src/gacalc/epixscene/figures/` (56 files); the book's prebuilt figures:
-  `book/figures/epix/*.py` (57 files).
-- **Grid helpers that exist now, each with its own look** (none is the shared rule):
-  - `scene2d.grid(lower_left, upper_right, offset=…)`: the standard grid, optionally
-    slid by `offset` (3 users).
-  - `paper_scene.paper_scene(…)`: faint gray standard paper and axes, plus
-    `paper_scene.carried_paper(mapped, …)`: the carried sheet in brown
-    (`_CARRIED_GRID`), with its two unit arrows (2 users).
-  - `frame_scene.plane_grid(a, b, extent)`: a filled parallelogram ruled in steps of
-    `a` and `b` (4 users); `frame_scene.coordinate_grid(a, b, low, high)`: lines only,
-    for 3D (10 users).
-  - `line_scene.graph_paper_scene`: the one school graph of `y = m * x + b` in
-    `one-dimension`, which `tasks/reference/function-notation.md` rule 9 exempts.
-- **Depends on `tasks/function-notation-back-to-subscript-constants.md`:** both
-  touch figure modules and labels. Doing this one after it avoids redrawing labels
-  twice (decision 6).
+- **One helper**, `scene2d.relative_grid(lower_left, upper_right, along, across=None)`:
+  the lines of the sheet stepped by `along` and `across` (by default `along` turned a
+  quarter), each clipped to the figure's box (Liang-Barsky, `scene2d._clipped`), the two
+  lines through the origin twice as heavy, in `scene2d.RELATIVE_GRID` (brown).
+  `paper_scene`'s carried sheet now uses that colour. `scene2d.unit_circle_scene`,
+  `frame_scene.scene_2d` and `bootstrap_live.scene_around` take `relative_along` /
+  `relative_across` and draw the sheet over the standard grid.
+- **Survey and redraw**: `tasks/adhoc/figures-draw-both-graph-papers/discover.sh` listed
+  66 scene calls (worklog `data/scenes.txt`); the idempotent codemod
+  `add_relative_sheet.py` gave 35 live-figure calls and 14 book figures their relative
+  sheet: projection, rejection and reflection figures on `a`; product figures on their
+  first vector; rotation figures on `x` (or on `a`, for `R_a^b`); the reciprocal-frame
+  figures on the frame's two vectors. The per-figure table and every exception with its
+  reason (vector addition, number lines, Venn diagrams, the school graph of
+  `y = m * x + b`, 3D figures, figures that already carry a sheet) are in the new
+  reference doc `tasks/reference/figure-graph-paper.md`, linked from
+  `tasks/reference/book-and-docs-pipeline.md` ("Figure conventions") and the `CLAUDE.md`
+  ePiX bullet.
 
-## Decisions
+## Decisions (the maintainer's, before the work)
 
 All 2026-12-10, William Emerison Six <billsix@gmail.com>, who took the agent's
 recommendation on each question ("your recommendations to all").
@@ -75,28 +55,26 @@ recommendation on each question ("your recommendations to all").
    figure labels change once. Not `blocked`: the order is a priority choice within our
    control.
 
-## Plan
+Taken by the agent during the work (logged for review):
 
-1. **Survey.** List every 2D figure (figure modules and `book/figures/epix/`) by
-   `git grep` for the scene entry points, saved as
-   `tasks/adhoc/figures-draw-both-graph-papers/discover.sh` with the worklog under
-   `data/`. Classify each: (a) draw both sheets, naming the vector that defines the
-   relative one; (b) exception, with the reason (vector addition, number lines, Venn
-   diagrams, …); (c) already right. Put the table in this task for the maintainer to
-   look over before anything is redrawn.
-2. **Reference doc** `tasks/reference/figure-graph-paper.md`: when both sheets are
-   drawn, which vector defines the relative sheet for each operation (projection and
-   rejection: the constant `a`; rotation `R_a^b`: the subscript `a`; a frame: its
-   own vectors), the colours and line weights, the exceptions and why. Point to it
-   from "Figure conventions" in `tasks/reference/book-and-docs-pipeline.md` and from
-   the `CLAUDE.md` ePiX bullet.
-3. **One helper** in `src/gacalc/epixscene/scene2d.py` that draws the relative sheet of
-   a vector (or of two vectors, for a frame) clipped to the figure's box; the standard
-   sheet stays `grid`. Fold `paper_scene.carried_paper`'s grid and
-   `frame_scene.plane_grid`'s lines onto it where the look is meant to be the same.
-4. **Redraw** the (a) figures, one figure module at a time; render and look at each.
-5. **Gates** via `make shell-exec`: the format steps (keyword check, prose width),
-   pyright over `notebooks/`, the tests, `make docs` with its overflow check; look at
-   the changed PNGs and PDF pages.
-6. Done-record, archive.
+- **No survey review stop.** The plan asked to show the survey table before redrawing;
+  the maintainer was away and had said to log decisions and keep going, so the figures
+  were redrawn and the table went into the reference doc instead.
+- **`frame_scene.plane_grid` was not folded onto the helper**: it is a filled
+  parallelogram (a different look on purpose, used where the figure is about the
+  parallelogram itself); only the colour of `paper_scene`'s carried sheet was unified.
+- **A rotation's sheet is `x`'s** where a figure turns `x` by an angle (`R_θ(x)` has no
+  vector constant), so the reader sees the turned point keep its place on `x`'s sheet.
+- **The relative sheet is not drawn under vector sums or under figures whose subject is
+  the standard coordinates** (the exception list in the reference doc).
 
+## Verification
+
+- `entrypoint/format.sh` (ruff, ty, the keyword and prose-width checks, mdformat) clean.
+- `pytest -m "not slow"`: 1474 passed. `make check-notebooks` (basedpyright): 0 errors.
+- Book build (the host-built full image, `make -n docs` line): exit 0; overflow check
+  passed (0 equations or tables more than 10pt too wide). The PDF log's ~93 U+007F
+  missing-glyph lines were there at the same count after the notation task, so this work
+  did not add them. Looked at: `proj1`, `sp5`, `rotate9` (book) and the live reflection
+  and reciprocal-frame figures; the brown sheet lines up with `a` (and with `a_1`,
+  `a_2`) and stays inside the box.

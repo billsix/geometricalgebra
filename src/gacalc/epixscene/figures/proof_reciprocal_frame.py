@@ -50,6 +50,8 @@ def frame(
     with scene_around(
         points=[P_A_1, P_A_2, P_UPPER_1, P_UPPER_2],
         unit_circle=True,
+        relative_along=P_A_1,
+        relative_across=P_A_2,
     ) as fig:
         arrow(head=P_A_1, color=BLACK, text=r"$\vec{\mathbf{a}}_1$")
         arrow(head=P_A_2, color=BLACK, text=r"$\vec{\mathbf{a}}_2$", align=LabelPos.l)
@@ -82,7 +84,12 @@ def rebuilt(
     P_Y: Point = point_at(value=y, values=values)
     P_X1_A1: Point = point_at(value=G.from_real(x_1) * a_1, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A_1, P_A_2, P_Y], unit_circle=True) as fig:
+    with scene_around(
+        points=[P_A_1, P_A_2, P_Y],
+        unit_circle=True,
+        relative_along=P_A_1,
+        relative_across=P_A_2,
+    ) as fig:
         arrow(head=P_Y, color=PURPLE, text=r"$\vec{\mathbf{y}}$")
         arrow(head=P_X1_A1, color=GREEN, text=r"$x_1 * \vec{\mathbf{a}}_1$")
         arrow(head=P_Y, tail=P_X1_A1, color=BLUE)

@@ -55,7 +55,9 @@ foot: Point = polar(radius=math.cos(THETA), angle=BETA)
 
 fig: PendingFigure
 with unit_circle_scene(
-    lower_left=Point(x=-2.2, y=-1.3), upper_right=Point(x=1.5, y=1.9)
+    lower_left=Point(x=-2.2, y=-1.3),
+    upper_right=Point(x=1.5, y=1.9),
+    relative_along=x_prime,
 ) as fig:
     wedge(
         start=BETA,

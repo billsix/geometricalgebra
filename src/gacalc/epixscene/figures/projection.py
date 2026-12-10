@@ -33,7 +33,7 @@ def parts(
     P_B: Point = point_at(value=b, values=values)
     P_PROJECTION: Point = point_at(value=projection, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A, P_B]) as fig:
+    with scene_around(points=[P_A, P_B], relative_along=P_A) as fig:
         angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
         arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")

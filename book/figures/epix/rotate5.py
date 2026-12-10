@@ -47,7 +47,7 @@ y_prime: Point = polar(radius=1, angle=BETA + math.pi / 2)
 rotated: Point = polar(radius=1, angle=BETA + THETA)
 
 fig: PendingFigure
-with unit_circle_scene() as fig:
+with unit_circle_scene(relative_along=x_prime) as fig:
     wedge(
         start=BETA,
         finish=BETA + THETA,

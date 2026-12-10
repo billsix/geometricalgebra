@@ -16,12 +16,12 @@ are in `tasks/reference/function-notation.md`; the reader's explanation is
   ones (`1ca928d4`, `39c63044`, `66644626`); a trial revert in a scratch worktree
   conflicted in 6, 9 and 40 files, and would also have dropped the rules kept below.
 - **Codemod (one-shot, removed at archive; in git history):**
-  `tasks/adhoc/function-notation-back-to-subscript-constants/`
-  (`discover.sh`, its worklog `data/before.txt` and `data/files.txt`, and
-  `rewrite_notation.py`, a balanced-parenthesis rewriter with doctests; idempotent, a
-  second run changed 0 files). It rewrote about 108 files: book pages, notebooks, figure
-  modules, reference docs and `CLAUDE.md`. The mappings: `t(X; b)` → `T_{b}(X)`, `s` →
-  `S_`, `proj`/`rej`/`ref` with their constant → subscript, `r(X; θ)` → `R_{θ}(X)`,
+  `tasks/adhoc/function-notation-back-to-subscript-constants/` (`discover.sh`, its
+  worklog `data/before.txt` and `data/files.txt`, and `rewrite_notation.py`, a
+  balanced-parenthesis rewriter with doctests; idempotent, a second run changed 0
+  files). It rewrote about 108 files: book pages, notebooks, figure modules, reference
+  docs and `CLAUDE.md`. The mappings: `t(X; b)` → `T_{b}(X)`, `s` → `S_`,
+  `proj`/`rej`/`ref` with their constant → subscript, `r(X; θ)` → `R_{θ}(X)`,
   `r(X; a, b)` → `R_{a}^{b}(X)` and its inverse `(R_{a}^{b})^{-1}`; a box argument drops
   its parentheses (`T_{b} \circ S_{m}`); a function that holds no constant of interest
   (`f`, `p`, the frame map) loses the semicolon part.

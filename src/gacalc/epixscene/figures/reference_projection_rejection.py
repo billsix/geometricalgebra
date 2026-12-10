@@ -39,7 +39,7 @@ def plane(
     P_X: Point = point_at(value=x, values=values)
     P_PROJECTION: Point = point_at(value=projection, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A, P_X]) as fig:
+    with scene_around(points=[P_A, P_X], relative_along=P_A) as fig:
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(head=P_PROJECTION, color=GREEN, width=2.4)

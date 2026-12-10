@@ -43,6 +43,8 @@ def plane(
         points=[P_A, P_B, P_A_RECIPROCAL, P_B_RECIPROCAL],
         basis=False,
         unit_circle=True,
+        relative_along=P_A,
+        relative_across=P_B,
     ) as fig:
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")

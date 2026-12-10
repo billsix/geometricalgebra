@@ -27,7 +27,9 @@ def a_to_b(a: Vector, b: Vector, rotated: Vector, values: PlotValues) -> Pending
     P_B: Point = point_at(value=b, values=values)
     P_ROTATED: Point = point_at(value=rotated, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A, P_B, P_ROTATED], unit_circle=True) as fig:
+    with scene_around(
+        points=[P_A, P_B, P_ROTATED], unit_circle=True, relative_along=P_A
+    ) as fig:
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         arrow(
             head=P_ROTATED,

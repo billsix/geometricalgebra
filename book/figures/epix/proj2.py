@@ -41,7 +41,10 @@ from gacalc.epixscene.scene2d import (
 # %%
 fig: PendingFigure
 with unit_circle_scene(
-    lower_left=PROJ_LOWER_LEFT, upper_right=PROJ_UPPER_RIGHT, disc=False
+    lower_left=PROJ_LOWER_LEFT,
+    upper_right=PROJ_UPPER_RIGHT,
+    disc=False,
+    relative_along=B,
 ) as fig:
     vector(
         head=A,

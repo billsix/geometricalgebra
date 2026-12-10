@@ -59,7 +59,9 @@ from gacalc.epixscene.scene2d import (
 # %%
 fig: PendingFigure
 with unit_circle_scene(
-    lower_left=Point(x=-1.45, y=-0.45), upper_right=Point(x=1.7, y=1.4)
+    lower_left=Point(x=-1.45, y=-0.45),
+    upper_right=Point(x=1.7, y=1.4),
+    relative_along=FROM_PROJ_A,
 ) as fig:
     wedge(
         start=FROM_PROJ_A_ANGLE,

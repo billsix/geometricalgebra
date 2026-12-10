@@ -37,7 +37,9 @@ def plane(x: g2.Vector, rotated: g2.Vector, values: PlotValues) -> PendingFigure
     P_X: Point = point_at(value=x, values=values)
     P_ROTATED: Point = point_at(value=rotated, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_X, P_ROTATED], unit_circle=True) as fig:
+    with scene_around(
+        points=[P_X, P_ROTATED], unit_circle=True, relative_along=P_X
+    ) as fig:
         angle_mark(first=P_X, second=P_ROTATED, text=r"$\theta$", turn=True)
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(

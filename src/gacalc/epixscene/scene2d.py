@@ -25,6 +25,7 @@ __all__: list[str] = [
     "BLUE",
     "GRID",
     "COORDINATE_GRID",
+    "RELATIVE_GRID",
     "BACKGROUND",
     "PendingFigure",
     "Point",
@@ -38,6 +39,7 @@ __all__: list[str] = [
     "dashed_vector",
     "parallelogram",
     "grid",
+    "relative_grid",
     "arc_radius",
     "wedge",
     "right_angle_marker",
@@ -71,6 +73,9 @@ BLUE: epix.Color = epix.rgb(r=0.0, g=0.0, b=0.75)
 GRID: epix.Color = epix.black(intensity=0.8)  # light gray graph-paper lines
 # the coordinate grid under a figure: fainter than GRID, which draws a figure's subject
 COORDINATE_GRID: epix.Color = epix.black(intensity=0.2)
+# The relative graph paper a figure's vector implies (relative_grid), brown so it never
+# reads as the gray standard sheet under it (tasks/reference/figure-graph-paper.md).
+RELATIVE_GRID: epix.Color = epix.rgb(r=0.55, g=0.45, b=0.25)
 # Every ePiX PNG in the book is opaque in this colour, the disc's own fill
 # (epix.white(0.95)), so a dark-mode page shows a uniform light panel instead of a
 # transparent sheet: tools/render_epix_figures.py flattens the prebuilt figures onto
@@ -139,6 +144,8 @@ def unit_circle_scene(
     disc: bool = True,
     basis: bool = True,
     ruled: bool = True,
+    relative_along: Point | None = None,
+    relative_across: Point | None = None,
 ) -> Generator[PendingFigure]:
     """``epix.figure`` with the axes, the labelled basis vectors and, by default, the
     unit disc drawn.
@@ -151,7 +158,9 @@ def unit_circle_scene(
     :math:`\\vec{\\mathbf{e}}_1` and :math:`\\vec{\\mathbf{e}}_2` itself.
 
     The box is ruled with the whole-step coordinate grid (:func:`grid`); pass
-    ``ruled=False`` for a figure whose subject is a grid of its own.
+    ``ruled=False`` for a figure whose subject is a grid of its own. Pass
+    ``relative_along`` (and ``relative_across``, for a frame) to rule the relative
+    graph paper that vector implies over it (:func:`relative_grid`).
     """
     width: float = upper_right.x1() - lower_left.x1()
     height: float = upper_right.x2() - lower_left.x2()
@@ -167,6 +176,13 @@ def unit_circle_scene(
             epix.nofill()
         if ruled:
             grid(lower_left=lower_left, upper_right=upper_right, color=COORDINATE_GRID)
+        if relative_along is not None:
+            relative_grid(
+                lower_left=lower_left,
+                upper_right=upper_right,
+                along=relative_along,
+                across=relative_across,
+            )
         # light axis lines, unlabelled: the basis vectors name the directions
         epix.pen(color=AXIS_LINE, width=0.8)
         epix.line(
@@ -274,6 +290,97 @@ def grid(
         row += spacing
     if faint:
         epix.line_style(style="-")
+
+
+def _clipped(
+    through: Point,
+    direction: Point,
+    lower_left: Point,
+    upper_right: Point,
+) -> tuple[Point, Point] | None:
+    """The part of the line through ``through`` along ``direction`` inside the box, or
+    ``None`` when the line misses it (Liang-Barsky: narrow the parameter range one
+    slab at a time)."""
+    low: float = -math.inf
+    high: float = math.inf
+    start: float
+    step: float
+    lowest: float
+    highest: float
+    for start, step, lowest, highest in (
+        (through.x1(), direction.x1(), lower_left.x1(), upper_right.x1()),
+        (through.x2(), direction.x2(), lower_left.x2(), upper_right.x2()),
+    ):
+        if step == 0.0:
+            if not lowest <= start <= highest:
+                return None
+            continue
+        first: float = (lowest - start) / step
+        second: float = (highest - start) / step
+        low = max(low, min(first, second))
+        high = min(high, max(first, second))
+    if low >= high:
+        return None
+    return through + low * direction, through + high * direction
+
+
+def relative_grid(
+    lower_left: Point,
+    upper_right: Point,
+    along: Point,
+    across: Point | None = None,
+    color: epix.Color = RELATIVE_GRID,
+    width: float = 0.5,
+) -> None:
+    """The relative graph paper of ``along``, clipped to the box: a line at every whole
+    step of ``along`` (running parallel to ``across``) and at every whole step of
+    ``across`` (running parallel to ``along``), the two through the origin heavier.
+    ``across`` is ``along`` turned a quarter by default, so a point is read off as so
+    many ``along`` plus so many of its quarter turn; pass both vectors of a frame to
+    rule the frame's own sheet. It steps by the vector itself, not its unit vector.
+    Drawn under the figure's vectors, over the standard sheet (:func:`grid`)."""
+    if across is None:
+        across = Point(x=-along.x2(), y=along.x1())
+    determinant: float = along.x1() * across.x2() - along.x2() * across.x1()
+    if determinant == 0.0:
+        return
+    corners: list[Point] = [
+        lower_left,
+        upper_right,
+        Point(x=lower_left.x1(), y=upper_right.x2()),
+        Point(x=upper_right.x1(), y=lower_left.x2()),
+    ]
+    # each corner's coordinates on the relative sheet bound the steps that cross the box
+    first_coordinates: list[float] = [
+        (corner.x1() * across.x2() - corner.x2() * across.x1()) / determinant
+        for corner in corners
+    ]
+    second_coordinates: list[float] = [
+        (along.x1() * corner.x2() - along.x2() * corner.x1()) / determinant
+        for corner in corners
+    ]
+    epix.line_style(style="-")
+    step_vector: Point
+    direction: Point
+    coordinates: list[float]
+    for step_vector, direction, coordinates in (
+        (along, across, first_coordinates),
+        (across, along, second_coordinates),
+    ):
+        step: int
+        for step in range(
+            math.floor(min(coordinates)), math.ceil(max(coordinates)) + 1
+        ):
+            segment: tuple[Point, Point] | None = _clipped(
+                through=step * step_vector,
+                direction=direction,
+                lower_left=lower_left,
+                upper_right=upper_right,
+            )
+            if segment is None:
+                continue
+            epix.pen(color=color, width=2 * width if step == 0 else width)
+            epix.line(tail=segment[0], head=segment[1])
 
 
 def arc_radius(shorter_side: float) -> float:

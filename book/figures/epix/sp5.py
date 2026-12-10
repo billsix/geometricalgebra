@@ -41,7 +41,9 @@ from gacalc.epixscene.scene2d import (
 
 # %%
 fig: PendingFigure
-with unit_circle_scene(lower_left=SP_LOWER_LEFT, upper_right=SP_UPPER_RIGHT) as fig:
+with unit_circle_scene(
+    lower_left=SP_LOWER_LEFT, upper_right=SP_UPPER_RIGHT, relative_along=B
+) as fig:
     vector(
         head=A,
         text=r"$\vec{\mathbf{x}}$",

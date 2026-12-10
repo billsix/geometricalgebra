@@ -45,6 +45,7 @@ from gacalc.epixscene.scene2d import (
     GREEN,
     PURPLE,
     PURPLE_FILL,
+    RELATIVE_GRID,
     PendingFigure,
     Point,
     epix,
@@ -65,11 +66,7 @@ _EXTENT: int = 3  # the carried paper's grid runs from -_EXTENT to _EXTENT
 _SHAPE: list[tuple[float, float]] = [(0.3, 0.3), (1.6, 0.3), (0.3, 1.1)]
 #: The corners of the explorations' isosceles triangle, on the paper it is drawn on.
 ISOSCELES: list[tuple[float, float]] = [(0.0, 0.0), (1.0, 0.0), (0.5, 1.0)]
-_CARRIED_GRID: epix.Color = epix.rgb(
-    r=0.55,
-    g=0.45,
-    b=0.25,
-)  # brown, unlike the gray paper
+_CARRIED_GRID: epix.Color = RELATIVE_GRID  # brown, unlike the gray paper
 
 
 @contextmanager

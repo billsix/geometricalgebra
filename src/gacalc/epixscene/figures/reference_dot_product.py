@@ -44,7 +44,7 @@ def vectors(
     P_B: Point = point_at(value=b, values=values)
     P_ALONG: Point = point_at(value=along, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A, P_B]) as fig:
+    with scene_around(points=[P_A, P_B], relative_along=P_A) as fig:
         angle_mark(first=P_A, second=P_B, text=r"$\theta$")
         arrow(head=P_ALONG, color=GREEN, width=3.2)
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
@@ -67,7 +67,8 @@ def triangle(a: g2.Vector, b: g2.Vector, values: PlotValues) -> PendingFigure:
     P_B: Point = point_at(value=b, values=values)
     fig: PendingFigure
     with scene_around(
-        points=[P_A, P_B, *product_triangle_corners(first=P_A, second=P_B)]
+        points=[P_A, P_B, *product_triangle_corners(first=P_A, second=P_B)],
+        relative_along=P_A,
     ) as fig:
         product_triangle(first=P_A, second=P_B, wedge_leg=False)
     return fig
