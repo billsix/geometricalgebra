@@ -1,9 +1,9 @@
 # Lean equivalents of `Frame` and its `InvertibleFunction`
 
-**Status:** parked — the maintainer said "hold off on that for now" about open question
-1 (William Emerison Six <billsix@gmail.com>, 2026-11-04)
+**Status:** open — unparked together with `tasks/lean-frame-coverage.md` (William
+Emerison Six <billsix@gmail.com>, 2026-12-10)
 
-**Priority:** 8 (parked)
+**Priority:** 6
 
 **Difficulty:** 6
 
@@ -100,4 +100,7 @@ Python docstring or test.
    the `w₃·w₂ = 0` corollary is left, which can be stated here.)* Un-park
    `tasks/lean-frame-coverage.md` together with this task, or keep that one parked? **On
    hold (William Emerison Six <billsix@gmail.com>, 2026-11-04): "hold off on that for
-   now".**
+   now".** **Decision (William Emerison Six <billsix@gmail.com>, 2026-12-10): unpark
+   both and do them together**, on the recommendation; the new theorems go in
+   `ReciprocalFrame2D.lean` / `ReciprocalFrame3D.lean` (`tasks/lean-frame-coverage.md`
+   question 2).

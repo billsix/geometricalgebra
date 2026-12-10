@@ -1,10 +1,12 @@
 # A `grade_simp` tactic to collapse the getter-native proof boilerplate (exploratory)
 
-**Status:** proposed — **EXPLORATORY; the maintainer is undecided whether to do this at
-all** (William Emerison Six <billsix@gmail.com>, 2026-10-04). **Agent: raise this
-proactively in a future session to ask whether it's wanted — and DO NOT START IT without
-the maintainer's explicit "yes, do it" at that time.** This is a hard gate: the idea is
-speculative and may be dropped.
+**Status:** declined (William Emerison Six <billsix@gmail.com>, 2026-12-10): archive it
+as declined, on the agent's recommendation (nothing depends on it, and neither
+boilerplate shape is the slow step). Previously: proposed — **EXPLORATORY; the
+maintainer is undecided whether to do this at all** (William Emerison Six
+<billsix@gmail.com>, 2026-10-04). **Agent: raise this proactively in a future session to
+ask whether it's wanted — and DO NOT START IT without the maintainer's explicit "yes, do
+it" at that time.** This is a hard gate: the idea is speculative and may be dropped.
 
 **Priority:** 9 (low — nothing depends on it; purely a cleanliness/ergonomics win)
 

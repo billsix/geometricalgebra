@@ -1,6 +1,6 @@
 # Bare-bones 2D book pages: rotation → projection → rotation → product → projection → rotation
 
-**Status:** open — first iteration merged; the maintainer will iterate on it later
+**Status:** done — archive as the record of the first iteration (decision below)
 
 **Priority:** 5
 
@@ -282,4 +282,6 @@ projection and rejection `proj_a(b)` and `rej_a(b)`, and define the dot and wedg
 
 1. What should the next iteration change? If nothing is planned yet, the recommendation
    (2026-12-10) is to archive this task as a done-record of the first iteration and
-   reopen it, rather than starting a new task, when the changes are named.
+   reopen it, rather than starting a new task, when the changes are named. **Decision
+   (William Emerison Six <billsix@gmail.com>, 2026-12-10): archive it now**, on the
+   recommendation.

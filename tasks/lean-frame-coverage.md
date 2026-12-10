@@ -1,9 +1,10 @@
 # Lean coverage of `frame.py` — linear independence, Gram–Schmidt, the Hestenes closed form
 
-**Status:** proposed — parked by the maintainer ("I'm not ready for frames yet",
-2026-10-04); do not start without a go-ahead.
+**Status:** open — unparked together with
+`tasks/lean-frame-class-invertible-function.md` (William Emerison Six
+<billsix@gmail.com>, 2026-12-10)
 
-**Priority:** 8 (parked)
+**Priority:** 6
 
 **Difficulty:** 5
 
@@ -80,6 +81,8 @@ lines above say.
 ## Open questions
 
 1. k = 2 in both grades, or 𝒢₃ only? (Recommend both; the 𝒢₂ case is a few lines.)
+   **Decision (William Emerison Six <billsix@gmail.com>, 2026-12-10): both.**
 2. A new `Frame.lean`, or extend `ReciprocalFrame2D.lean` / `ReciprocalFrame3D.lean`?
    (Recommend extending them, 2026-12-10: the rejection facts and
    `reject_plane_eq_iterated` the remaining theorems build on are already there.)
+   **Decision (William Emerison Six <billsix@gmail.com>, 2026-12-10): extend them.**
