@@ -246,8 +246,8 @@ Design rules (William Emerison Six <billsix@gmail.com>, 2026-11-15):
 - **Lean:** every page cites its theorems. New ones only where a step had none
   (`proofs/GacalcProofs/Bootstrap2D.lean`).
 
-What was tried and dropped, and what is still to iterate on:
-`tasks/bare-2d-bootstrap-pages.md`.
+What was tried and dropped: `tasks/archive/2026/12/10/bare-2d-bootstrap-pages.md`
+(closed 2026-12-10; a later iteration reopens it).
 
 ## What is proven
 
