@@ -38,7 +38,9 @@ def split(
     P_PROJECTION: Point = point_at(value=projection, values=values)
     P_REJECTION: Point = point_at(value=rejection, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_X, P_A, -1 * P_A, P_PROJECTION, P_REJECTION]) as fig:
+    with scene_around(
+        points=[P_X, P_A, -1 * P_A, P_PROJECTION, P_REJECTION], relative_along=P_A
+    ) as fig:
         dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
@@ -47,7 +49,7 @@ def split(
         # and of the b label at the tip
         note(
             at=0.5 * P_PROJECTION,
-            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             color=BLUE,
             offset=Point(x=10, y=-8),
             align=LabelPos.br,
@@ -56,7 +58,7 @@ def split(
         arrow(
             head=P_REJECTION,
             color=PURPLE,
-            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             offset=Point(x=-6, y=4),
             align=LabelPos.l,
         )

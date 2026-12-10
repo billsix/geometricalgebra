@@ -38,7 +38,7 @@ the unit circle, a rotation starting from the positive x-axis, which this book c
 
 We want to expand on that, so we can rotate **any** point :math:`\vec{\mathbf{x}}`, wherever it
 is, about the origin by some angle :math:`\theta`. Call the rotated point
-:math:`\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)`.
+:math:`R_{\theta}(\vec{\mathbf{x}})`.
 
 .. figure:: _static/epix/rotate-goal.*
    :align: center
@@ -135,7 +135,7 @@ Substitute the values of :math:`\hat{\mathbf{u}}` and :math:`\hat{\mathbf{w}}` b
 .. math::
 
    \begin{aligned}
-   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)
+   R_{\theta}(\vec{\mathbf{x}})
      &= |\vec{\mathbf{x}}| * \big(\cos(\theta) * \hat{\mathbf{u}} + \sin(\theta) * \hat{\mathbf{w}}\big) \\
      &= |\vec{\mathbf{x}}| * \Big(\cos(\theta) * \begin{bmatrix} \cos(\beta) \\ \sin(\beta) \end{bmatrix}
               + \sin(\theta) * \begin{bmatrix} \cos(\beta + \pi/2) \\ \sin(\beta + \pi/2) \end{bmatrix}\Big) \\
@@ -156,8 +156,8 @@ carrying the same number cancel. We are left with the whole point of this chapte
 .. math::
    :label: eq-rotate-formula
 
-   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2),
-   \qquad \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = \begin{bmatrix} -x_2 \\ x_1 \end{bmatrix}.
+   R_{\theta}(\vec{\mathbf{x}}) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}}),
+   \qquad R_{\pi/2}(\vec{\mathbf{x}}) = \begin{bmatrix} -x_2 \\ x_1 \end{bmatrix}.
 
 **A rotation is a blend of the point and its 90°-rotated self.** That is worth staring
 at. (The Lean proofs state the blend as ``rot_eq_blend`` in ``proofs/GacalcProofs/Rotation2D.lean``, and

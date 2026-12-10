@@ -43,6 +43,7 @@ def plane(
     with scene_around(
         points=[P_X, P_A, P_REFLECTION, -0.3 * P_A],
         unit_circle=True,
+        relative_along=P_A,
     ) as fig:
         line(tail=-0.3 * P_A, head=1.2 * P_A)
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
@@ -50,7 +51,7 @@ def plane(
         arrow(
             head=P_REFLECTION,
             color=BLUE,
-            text=r"$\operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
         )
         dashed_arrow(tail=P_X, head=P_REFLECTION)
         right_angle(corner=P_FOOT, toward_a=P_A, toward_b=P_X - P_FOOT)
@@ -77,7 +78,7 @@ def space(
             tail=Point(x=0, y=0, z=0),
             head=P_MIRRORED,
             color=BLUE,
-            text=r"$\operatorname{ref}(\vec{\mathbf{x}}; B)$",
+            text=r"$\operatorname{ref}_{B}(\vec{\mathbf{x}})$",
             offset=Point(x=8, y=-6),
             align=LabelPos.br,
         )

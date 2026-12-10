@@ -146,20 +146,18 @@ the `git log` and `tasks/archive/` for the older history.
   those images, so such a function used to give a wrong matrix silently; every linear or
   affine map of vectors is unaffected. Record:
   `tasks/archive/2026/12/01/show-the-grade-of-values-typed-multivectorbase.md`.
-- **BREAKING: the labels gacalc's functions print follow the book's `f(x; constants)`
+- **BREAKING: the labels gacalc's functions print follow the book's subscript
   notation.** `latex_repr` / `latex_repr_inv` (and so `_repr_latex_()` and composed
-  labels) now read `t(\Box; b)` for `translate` (was `T_{b}`), `s(\Box; m)` for the
-  scales (was `S_{m}`), `\vec{\mathbf{r}}(\Box; a, b)` for `rotation_from_to` and
-  `versor_rotation` (was `R_{a}^{b}`, `R`), `\vec{\mathbf{r}}(\Box; \theta)` for the
-  default label of `plane_rotation` and `bivector_rotation` (was `R_{\theta}`),
-  `\vec{\mathbf{r}}(\Box; \pi/2)` for `g2.rotate_90_degrees()`, `\operatorname{proj}`,
-  `\operatorname{rej}` and `\operatorname{ref}` for the projections, rejections and
-  reflection (was `P_{a}`, `P^{\perp}_{a}` or `R_{a}`, `\mathrm{refl}_{a}`), and
-  `f(\Box; v_1, …, v_n)` for `Frame.to_invertible_function` (was `F`). A rotation's
-  inverse is the name raised to `-1` with the same constants (`rotation_from_to` swapped
-  them). Code that compares a label string must update it; the `plane_rotation` label
-  hooks are unchanged. New helper:
-  `gacalc.functions.function_label(name, constants, inverse=False)`.
+  labels) now read `\operatorname{proj}_{a}`, `\operatorname{rej}_{a}` and
+  `\operatorname{ref}_{a}` for the projections, rejections and reflection (was `P_{a}`,
+  `P^{\perp}_{a}` or `R_{a}`, `\mathrm{refl}_{a}`), `R_{a}^{b}` for `versor_rotation`
+  (as `rotation_from_to` already did), `R_{\pi/2}` for `g2.rotate_90_degrees()`, and
+  `f_{v_1, …, v_n}` for `Frame.to_invertible_function` (was `F`). A rotation's inverse
+  is raised to `-1` with the same constants, `(R_{a}^{b})^{-1}` (`rotation_from_to`
+  swapped them, `R_{b}^{a}`). `translate`, the scales and `plane_rotation` keep `T_{b}`,
+  `S_{m}` and `R_{\theta}`. Code that compares a label string must update it; the
+  `plane_rotation` label hooks are unchanged. New helper:
+  `gacalc.functions.function_label(name, constants, superscript=None, inverse=False)`.
 - **BREAKING: `symbolic_multivector` names its symbols by blade and makes them real.**
   They were `a0, a1, …` by position with no assumptions; they are now `a_0` (the
   scalar), `a_1`, `a_2`, `a_{12}`, … with `real=True`, in `MultiVectorBase` and in the

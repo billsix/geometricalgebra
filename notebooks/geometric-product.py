@@ -162,7 +162,7 @@ show_difference(full_angle_result, coordinate_formula)
 # ### The rotation of *Proof: Rotate*
 #
 # `Vector.rotate(θ)`, the blend
-# $\cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$:
+# $\cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$:
 
 # %%
 x.rotate(theta).simplified()

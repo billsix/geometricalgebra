@@ -24,7 +24,7 @@ sandwich, which is the form that carries over to three dimensions.
 The one-sided form
 ------------------
 
-The quarter turn is a product, :math:`\vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)`
+The quarter turn is a product, :math:`\vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = R_{\pi/2}(\vec{\mathbf{x}})`
 (Step 4, :eq:`eq-bootstrap-quarter-turn-product`). Now multiply :math:`\vec{\mathbf{x}}` on the right by the product of the two unit vectors,
 :eq:`eq-bootstrap-unit-product`:
 
@@ -33,7 +33,7 @@ The quarter turn is a product, :math:`\vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \
 
    \vec{\mathbf{x}} * (\hat{\mathbf{a}} * \hat{\mathbf{b}})
      = \vec{\mathbf{x}} * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
-     = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2),
+     = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}}),
 
 with :math:`\cos(\theta)` and :math:`\sin(\theta)` those of the angle from :math:`\vec{\mathbf{a}}`
 to :math:`\vec{\mathbf{b}}`, :eq:`eq-bootstrap-from-projection-cos-sin`. That is Step 3's second
@@ -41,7 +41,7 @@ triangle, the definition :eq:`eq-bootstrap-rotation-from-to`, so
 
 .. math::
 
-   \vec{\mathbf{x}} * (\hat{\mathbf{a}} * \hat{\mathbf{b}}) = \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}})
+   \vec{\mathbf{x}} * (\hat{\mathbf{a}} * \hat{\mathbf{b}}) = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}})
 
 for every :math:`\vec{\mathbf{x}}`. **The product of two unit vectors is the rotation from the first
 to the second**: multiplying any :math:`\vec{\mathbf{x}}` by it on the right turns :math:`\vec{\mathbf{x}}`
@@ -76,7 +76,7 @@ whole turn:
 .. math::
    :label: eq-bootstrap-rotation-sandwich
 
-   \vec{\mathbf{y}} = \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}}) = R * \vec{\mathbf{x}} * R^{-1}.
+   \vec{\mathbf{y}} = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}}) = R * \vec{\mathbf{x}} * R^{-1}.
 
 .. figure:: _static/epix/boot-rotate-sandwich.*
    :align: center

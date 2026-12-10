@@ -286,6 +286,12 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
 
 Rules for every figure, prebuilt or drawn live in a notebook.
 
+- **Draw both graph papers where the second says something** (William Emerison Six
+  <billsix@gmail.com>, 2026-12-10): the standard `e_1`/`e_2` sheet every scene rules,
+  and, in brown, the relative sheet of the figure's vector (`relative_along=` on the
+  scene; `scene2d.relative_grid`). Which vector, and where it is left out:
+  `tasks/reference/figure-graph-paper.md`.
+
 - **Mark every right angle** (William Emerison Six <billsix@gmail.com>, 2026-11-29).
   Where two drawn segments meet at 90 degrees and the reader is meant to know it (a
   rejection against its projection, a normal against its plane, a cross product against

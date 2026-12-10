@@ -101,7 +101,7 @@ Step 1's base case :eq:`eq-bootstrap-quarter-turn` has a second form. Multiply o
 .. math::
    :label: eq-bootstrap-quarter-turn-product
 
-   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = \vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+   R_{\pi/2}(\vec{\mathbf{x}}) = \vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
      = (x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 = -x_2 * \vec{\mathbf{e}}_1 + x_1 * \vec{\mathbf{e}}_2.
 
 Multiplying by :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` on the right turns a vector a quarter turn. :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` is
@@ -113,33 +113,33 @@ Dot and wedge through projection and rejection
 The numbers :math:`b'_1` and :math:`b'_2` were the signed lengths of :math:`\vec{\mathbf{b}}`'s projection
 onto :math:`\vec{\mathbf{a}}` and of its rejection. So the two parts of the product are
 :math:`\vec{\mathbf{a}}` times each of those pieces. With Step 2's formula
-:eq:`eq-bootstrap-projection`, :math:`\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}}) = b'_1 * \vec{\mathbf{a}} / |\vec{\mathbf{a}}|`,
+:eq:`eq-bootstrap-projection`, :math:`\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = b'_1 * \vec{\mathbf{a}} / |\vec{\mathbf{a}}|`,
 and :math:`\vec{\mathbf{a}} * \vec{\mathbf{a}} = |\vec{\mathbf{a}}|^2`:
 
 .. math::
 
-   \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
+   \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
      = \frac{b'_1}{|\vec{\mathbf{a}}|} * \vec{\mathbf{a}} * \vec{\mathbf{a}} = |\vec{\mathbf{a}}| * b'_1.
 
 With Step 2's formula :eq:`eq-bootstrap-rejection`,
-:math:`\operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}) = b'_2 * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) / |\vec{\mathbf{a}}|`, and
-:math:`\vec{\mathbf{a}} * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) = \vec{\mathbf{a}} * \vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = |\vec{\mathbf{a}}|^2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`
+:math:`\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = b'_2 * R_{\pi/2}(\vec{\mathbf{a}}) / |\vec{\mathbf{a}}|`, and
+:math:`\vec{\mathbf{a}} * R_{\pi/2}(\vec{\mathbf{a}}) = \vec{\mathbf{a}} * \vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = |\vec{\mathbf{a}}|^2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`
 by :eq:`eq-bootstrap-quarter-turn-product`:
 
 .. math::
 
-   \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
-     = \frac{b'_2}{|\vec{\mathbf{a}}|} * \vec{\mathbf{a}} * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) = |\vec{\mathbf{a}}| * b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
+   \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+     = \frac{b'_2}{|\vec{\mathbf{a}}|} * \vec{\mathbf{a}} * R_{\pi/2}(\vec{\mathbf{a}}) = |\vec{\mathbf{a}}| * b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
 
 These are the two parts of :eq:`eq-bootstrap-product`, so
 
 .. math::
    :label: eq-bootstrap-dot-wedge-proj-rej
 
-   \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}}), \qquad
-   \vec{\mathbf{a}} \wedge \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}), \qquad
-   \vec{\mathbf{a}} * \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
-     + \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}).
+   \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}), \qquad
+   \vec{\mathbf{a}} \wedge \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}), \qquad
+   \vec{\mathbf{a}} * \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+     + \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
 
 A vector times a vector along it is a plain number; times a vector across it, a pure area.
 These are facts about the product, shown here for vectors. Projection and rejection apply to
@@ -152,8 +152,8 @@ dot part keeps its value and the wedge part changes sign, because
 .. math::
    :label: eq-bootstrap-dot-wedge-mirror
 
-   \vec{\mathbf{b}} * \operatorname{proj}(\vec{\mathbf{a}}; \vec{\mathbf{b}}) = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}}, \qquad
-   \vec{\mathbf{b}} * \operatorname{rej}(\vec{\mathbf{a}}; \vec{\mathbf{b}}) = \vec{\mathbf{b}} \wedge \vec{\mathbf{a}}
+   \vec{\mathbf{b}} * \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}}, \qquad
+   \vec{\mathbf{b}} * \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}) = \vec{\mathbf{b}} \wedge \vec{\mathbf{a}}
      = -(\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}).
 
 The companion notebook works these steps for a set of vectors and draws each one; a

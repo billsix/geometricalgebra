@@ -29,14 +29,14 @@
 # $\theta$:
 #
 # $$
-# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = R * \vec{\mathbf{x}} * \tilde{R}, \qquad
+# R_{\theta}(\vec{\mathbf{x}}) = R * \vec{\mathbf{x}} * \tilde{R}, \qquad
 # R = \cos(\theta / 2) - \sin(\theta / 2) * i
 # $$
 #
 # and from the direction of $\vec{\mathbf{a}}$ to the direction of $\vec{\mathbf{b}}$:
 #
 # $$
-# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}}) = R *
+# R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}}) = R *
 # \vec{\mathbf{x}} * R^{-1}, \qquad R = \vec{\mathbf{b}} * \vec{\mathbf{a}} +
 # |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|
 # $$
@@ -66,7 +66,7 @@ from gacalc.transforms import plane_rotation, versor_rotation
 # ### The quarter turn
 #
 # $$
-# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)
+# R_{\pi/2}(\vec{\mathbf{x}})
 #   = \vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
 # $$
 #
@@ -93,9 +93,9 @@ x * g2.e_12
 # ### By an angle
 #
 # $$
-# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)
+# R_{\theta}(\vec{\mathbf{x}})
 #   = \cos(\theta) * \vec{\mathbf{x}}
-#   + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)
+#   + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})
 #   = \vec{\mathbf{x}} * (\cos(\theta)
 #   + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
 # $$
@@ -127,9 +127,9 @@ turn: g2.Versor = (
 # \vec{\mathbf{b}}$.
 #
 # $$
-# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}})
+# R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}})
 #   = \frac{(a_1 * b_1 + a_2 * b_2) * \vec{\mathbf{x}}
-#   + (a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)}
+#   + (a_1 * b_2 - a_2 * b_1) * R_{\pi/2}(\vec{\mathbf{x}})}
 #   {|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|}
 # $$
 #

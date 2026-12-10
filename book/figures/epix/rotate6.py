@@ -18,7 +18,7 @@
 # the unit circle with legs $\cos(\theta)$ along $\hat{\mathbf{u}}$ and $\sin(\theta)$
 # along $\hat{\mathbf{w}}$. One step of the `proof-rotate.rst` sequence; the geometry
 # (β, θ, r) is shared with the other steps through `_rotation_scene.py`, so the last
-# step lands exactly on the goal figure's $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$.
+# step lands exactly on the goal figure's $R_{\theta}(\vec{\mathbf{x}})$.
 # Built with the `epix` Python package (github.com/billsix/epix-mirror) in the style of
 # its `notebooks/`.
 
@@ -55,7 +55,7 @@ rotated: Point = polar(radius=1, angle=BETA + THETA)
 foot: Point = polar(radius=math.cos(THETA), angle=BETA)
 
 fig: PendingFigure
-with unit_circle_scene() as fig:
+with unit_circle_scene(relative_along=x_prime) as fig:
     wedge(
         start=BETA,
         finish=BETA + THETA,

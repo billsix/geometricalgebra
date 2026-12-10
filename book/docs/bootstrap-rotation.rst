@@ -47,7 +47,7 @@ Turning by :math:`\pi/2` is the rotation whose formula can be read off at once. 
 .. math::
    :label: eq-bootstrap-quarter-turn
 
-   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)
+   R_{\pi/2}(\vec{\mathbf{x}})
      = |\vec{\mathbf{x}}| * \begin{bmatrix} \cos(\beta + \pi/2) \\ \sin(\beta + \pi/2) \end{bmatrix}
      = |\vec{\mathbf{x}}| * \begin{bmatrix} -\sin(\beta) \\ \cos(\beta) \end{bmatrix}
      = \begin{bmatrix} -x_2 \\ x_1 \end{bmatrix}.
@@ -63,7 +63,7 @@ Rotate by :math:`\theta`. The angle-addition identities give
 .. math::
 
    \begin{aligned}
-   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)
+   R_{\theta}(\vec{\mathbf{x}})
      &= |\vec{\mathbf{x}}| * \begin{bmatrix} \cos(\beta + \theta) \\ \sin(\beta + \theta) \end{bmatrix}
       = |\vec{\mathbf{x}}| * \begin{bmatrix} \cos(\beta) * \cos(\theta) - \sin(\beta) * \sin(\theta) \\
                             \sin(\beta) * \cos(\theta) + \cos(\beta) * \sin(\theta)
@@ -77,7 +77,7 @@ The second vector is the quarter turn :eq:`eq-bootstrap-quarter-turn`, so
 .. math::
    :label: eq-bootstrap-rotation
 
-   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2).
+   R_{\theta}(\vec{\mathbf{x}}) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}}).
 
 A rotation is a blend of the vector and its quarter turn. The formula never uses
 :math:`\beta`, only :math:`\cos(\theta)` and :math:`\sin(\theta)`, so it holds for every
@@ -92,7 +92,7 @@ What the later steps use
 
 - **Only the cosine and sine are needed, never the angle.** Any pair :math:`(c, s)` with
   :math:`c^2 + s^2 = 1` is the cosine and sine of some angle, and
-  :math:`c * \vec{\mathbf{x}} + s * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)` rotates by it.
+  :math:`c * \vec{\mathbf{x}} + s * R_{\pi/2}(\vec{\mathbf{x}})` rotates by it.
 - **A rotation keeps length:**
   :math:`(c * x_1 - s * x_2)^2 + (s * x_1 + c * x_2)^2 = (c^2 + s^2) * (x_1^2 + x_2^2)`.
 - **Rotations add their angles**, so the rotation by :math:`-\theta` (the sine negated)

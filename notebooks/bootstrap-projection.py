@@ -133,9 +133,9 @@ figures.rotated(a=a, x=x, a_rotated=a_rotated, x_rotated=x_rotated, values=value
 # %% [markdown]
 # ## The base cases, on the $\vec{\mathbf{e}}_1$ axis
 #
-# $\operatorname{proj}(\vec{\mathbf{x}}'; \vec{\mathbf{e}}_1) = x'_1 * \vec{\mathbf{e}}_1$
+# $\operatorname{proj}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}}') = x'_1 * \vec{\mathbf{e}}_1$
 # keeps $\vec{\mathbf{x}}'$'s first coordinate and
-# $\operatorname{rej}(\vec{\mathbf{x}}'; \vec{\mathbf{e}}_1) = x'_2 * \vec{\mathbf{e}}_2$
+# $\operatorname{rej}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}}') = x'_2 * \vec{\mathbf{e}}_2$
 # keeps its second coordinate. $x'_1$ and $x'_2$ are the signed lengths of
 # $\vec{\mathbf{x}}$'s projection onto $\vec{\mathbf{a}}$ and of its rejection. $x'_1$:
 
@@ -238,7 +238,7 @@ onto_e_1[0]
 
 # %% [markdown]
 # The base case
-# $\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_1 * \vec{\mathbf{e}}_1$:
+# $\operatorname{proj}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}}) = x_1 * \vec{\mathbf{e}}_1$:
 
 # %%
 G.from_real(x_1) * e_1
@@ -257,7 +257,7 @@ onto_e_1[1]
 
 # %% [markdown]
 # The base case
-# $\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_2 * \vec{\mathbf{e}}_2$:
+# $\operatorname{rej}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}}) = x_2 * \vec{\mathbf{e}}_2$:
 
 # %%
 G.from_real(x_2) * e_2
@@ -301,7 +301,7 @@ rejection
 
 # %% [markdown]
 # The formula
-# $(a_1 * x_2 - a_2 * x_1) / (a_1^2 + a_2^2) * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2)$:
+# $(a_1 * x_2 - a_2 * x_1) / (a_1^2 + a_2^2) * R_{\pi/2}(\vec{\mathbf{a}})$:
 
 # %%
 rejection_formula: Vector = (

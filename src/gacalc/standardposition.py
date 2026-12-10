@@ -79,8 +79,8 @@ def rotation_from_to(
 
     Returns:
         gacalc.functions.InvertibleFunction[g2.Vector]: the rotation, labelled
-        :math:`\vec{\mathbf{r}}(\Box; from, to)`, and its inverse, labelled
-        :math:`\vec{\mathbf{r}}^{-1}(\Box; from, to)`.
+        :math:`R_{from}^{to}`, and its inverse, labelled
+        :math:`(R_{from}^{to})^{-1}`.
 
     Raises:
         ValueError: if exactly one of ``from_vector`` and ``to_vector`` is zero.
@@ -101,16 +101,18 @@ def rotation_from_to(
         ValueError: ...cannot rotate between the zero vector and a nonzero vector...
     """
     MultiVectorBase.require_rotation_endpoints(from_vector, to_vector)
-    constants: list[str] = [
-        from_vector._repr_latex_().strip("$"),
-        to_vector._repr_latex_().strip("$"),
-    ]
+    constants: list[str] = [from_vector._repr_latex_().strip("$")]
+    superscript: str = to_vector._repr_latex_().strip("$")
     if from_vector == g2.Vector.zero():
         return InvertibleFunction(
             func=lambda v: v,
-            latex_repr=function_label(ROTATION_NAME, constants),
+            latex_repr=function_label(
+                ROTATION_NAME, constants, superscript=superscript
+            ),
             inverse=lambda v: v,
-            latex_repr_inv=function_label(ROTATION_NAME, constants, inverse=True),
+            latex_repr_inv=function_label(
+                ROTATION_NAME, constants, superscript=superscript, inverse=True
+            ),
             linearity=Linearity.LINEAR,
         )
     scale: Real = from_vector.magnitude() * to_vector.magnitude()
@@ -133,9 +135,11 @@ def rotation_from_to(
 
     return InvertibleFunction(
         func=forward,
-        latex_repr=function_label(ROTATION_NAME, constants),
+        latex_repr=function_label(ROTATION_NAME, constants, superscript=superscript),
         inverse=backward,
-        latex_repr_inv=function_label(ROTATION_NAME, constants, inverse=True),
+        latex_repr_inv=function_label(
+            ROTATION_NAME, constants, superscript=superscript, inverse=True
+        ),
         linearity=Linearity.LINEAR,
     )
 

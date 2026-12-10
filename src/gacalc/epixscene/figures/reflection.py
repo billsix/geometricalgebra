@@ -31,7 +31,7 @@ def given(x: Vector, a: Vector, values: PlotValues) -> PendingFigure:
     P_X: Point = point_at(value=x, values=values)
     P_A: Point = point_at(value=a, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_X, P_A, -1 * P_A]) as fig:
+    with scene_around(points=[P_X, P_A, -1 * P_A], relative_along=P_A) as fig:
         dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
@@ -49,6 +49,7 @@ def flip(
     with scene_around(
         points=[P_X_ALIGNED, P_A_ALIGNED, P_FLIPPED],
         unit_circle=True,
+        relative_along=P_A_ALIGNED,
     ) as fig:
         arrow(head=P_X_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{x}}'$")
         arrow(
@@ -69,8 +70,7 @@ def back(x: Vector, a: Vector, reflection: Vector, values: PlotValues) -> Pendin
     P_REFLECTION: Point = point_at(value=reflection, values=values)
     fig: PendingFigure
     with scene_around(
-        points=[P_X, P_A, -1 * P_A, P_REFLECTION],
-        unit_circle=True,
+        points=[P_X, P_A, -1 * P_A, P_REFLECTION], unit_circle=True, relative_along=P_A
     ) as fig:
         dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
@@ -90,15 +90,14 @@ def parts(
     P_PROJECTION: Point = point_at(value=projection, values=values)
     fig: PendingFigure
     with scene_around(
-        points=[P_X, P_A, -1 * P_A, P_REFLECTION],
-        unit_circle=True,
+        points=[P_X, P_A, -1 * P_A, P_REFLECTION], unit_circle=True, relative_along=P_A
     ) as fig:
         dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
         arrow(head=P_PROJECTION, color=GREEN, width=2.4)
         # right of the projection's tip, under the mirror line, clear of e_2's label
         note(
             at=P_PROJECTION,
-            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             color=GREEN,
             offset=Point(x=16, y=-4),
             align=LabelPos.br,
@@ -110,7 +109,7 @@ def parts(
         )
         note(
             at=0.5 * (P_PROJECTION + P_X),
-            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             color=BLUE,
             offset=Point(x=6, y=0),
             align=LabelPos.r,

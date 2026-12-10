@@ -142,7 +142,7 @@ figures.volume(v_1=v_1, v_2=v_2, v_3=v_3, w_3=w_3, height=height, base_area=base
 # %% [markdown]
 # ## The forward map sends the unit cube to the parallelepiped
 #
-# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2, \vec{\mathbf{v}}_3) = x_1 * \vec{\mathbf{v}}_1 + x_2 * \vec{\mathbf{v}}_2 + x_3 * \vec{\mathbf{v}}_3$
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}) = x_1 * \vec{\mathbf{v}}_1 + x_2 * \vec{\mathbf{v}}_2 + x_3 * \vec{\mathbf{v}}_3$
 # sends each $\vec{\mathbf{e}}_i$ to $\vec{\mathbf{v}}_i$, so the unit cube (gray) lands
 # on the frame's parallelepiped (blue). Its matrix has the $\vec{\mathbf{v}}_i$ as
 # columns.
@@ -162,7 +162,7 @@ figures.forward(v_1=v_1, v_2=v_2, v_3=v_3)
 # ## The inverse, one peel at a time
 #
 # Recover $\vec{\mathbf{x}}$ from
-# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2, \vec{\mathbf{v}}_3)$
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}})$
 # by peeling the frame from its last vector. The target $\vec{\mathbf{y}}$, every
 # coordinate a symbol:
 
@@ -377,7 +377,7 @@ general: Vector = (
 general
 
 # %% [markdown]
-# $f^{-1}(f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2, \vec{\mathbf{v}}_3))$:
+# $f^{-1}(f(\vec{\mathbf{x}}))$:
 
 # %%
 (inverse(f) @ f)(general).simplified()

@@ -19,7 +19,7 @@
 # the triangle, added as vectors. One step of the `proof-rotate.rst` sequence; the
 # geometry (β, θ, r) is shared with the other steps through `_rotation_scene.py`, so the
 # last step lands exactly on the goal figure's
-# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$. Built with the `epix` Python package
+# $R_{\theta}(\vec{\mathbf{x}})$. Built with the `epix` Python package
 # (github.com/billsix/epix-mirror) in the style of its `notebooks/`.
 
 # %%
@@ -55,7 +55,9 @@ foot: Point = polar(radius=math.cos(THETA), angle=BETA)
 
 fig: PendingFigure
 with unit_circle_scene(
-    lower_left=Point(x=-2.2, y=-1.3), upper_right=Point(x=1.5, y=1.9)
+    lower_left=Point(x=-2.2, y=-1.3),
+    upper_right=Point(x=1.5, y=1.9),
+    relative_along=x_prime,
 ) as fig:
     wedge(
         start=BETA,

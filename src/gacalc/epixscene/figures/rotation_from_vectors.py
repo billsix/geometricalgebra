@@ -26,7 +26,9 @@ def unit(a_hat: Vector, b_hat: Vector, values: PlotValues) -> PendingFigure:
     P_A_HAT: Point = point_at(value=a_hat, values=values)
     P_B_HAT: Point = point_at(value=b_hat, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A_HAT, P_B_HAT], unit_circle=True) as fig:
+    with scene_around(
+        points=[P_A_HAT, P_B_HAT], unit_circle=True, relative_along=P_A_HAT
+    ) as fig:
         arrow(head=P_A_HAT, color=BLACK, text=r"$\hat{\mathbf{a}}$")
         arrow(
             head=P_B_HAT,
@@ -49,8 +51,7 @@ def any_length(
     P_X_ROTATED: Point = point_at(value=rotated_versor, values=values)
     fig: PendingFigure
     with scene_around(
-        points=[P_A, P_B, P_X, P_X_ROTATED],
-        unit_circle=True,
+        points=[P_A, P_B, P_X, P_X_ROTATED], unit_circle=True, relative_along=P_A
     ) as fig:
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
@@ -65,10 +66,7 @@ def any_length(
         arrow(
             head=P_X_ROTATED,
             color=PURPLE,
-            text=(
-                r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; "
-                r"\vec{\mathbf{a}}, \vec{\mathbf{b}})$"
-            ),
+            text=r"$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}})$",
             offset=Point(x=-6, y=4),
             align=LabelPos.l,
         )

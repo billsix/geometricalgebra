@@ -41,7 +41,10 @@ from gacalc.epixscene.scene2d import (
 # %%
 fig: PendingFigure
 with unit_circle_scene(
-    lower_left=PROJ_LOWER_LEFT, upper_right=PROJ_UPPER_RIGHT, disc=False
+    lower_left=PROJ_LOWER_LEFT,
+    upper_right=PROJ_UPPER_RIGHT,
+    disc=False,
+    relative_along=B,
 ) as fig:
     vector(
         head=A,
@@ -64,7 +67,7 @@ with unit_circle_scene(
     epix.label(
         at=PROJ,
         offset=Point(x=8, y=-9),
-        text=r"$\mathrm{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+        text=r"$\mathrm{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
         align=epix.LabelPos.br,
     )
     # rejection: green, from the foot up to a (perpendicular to b)
@@ -75,7 +78,7 @@ with unit_circle_scene(
     epix.label(
         at=mid,
         offset=Point(x=8, y=0),
-        text=r"$\mathrm{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+        text=r"$\mathrm{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
         align=epix.LabelPos.r,
     )
     epix.label_color(color=epix.black())

@@ -439,7 +439,7 @@ P(1 * g3.Vector.e_1 + 1 * g3.Vector.e_3)
 
 # %%
 pipe: ComposableFunction[g3.Vector] = compose(
-    [ComposableFunction(P, r"\operatorname{proj}(\Box; B)"), translate(b=g3.Vector.e_3)]
+    [ComposableFunction(P, r"\operatorname{proj}_{B}"), translate(b=g3.Vector.e_3)]
 )
 display(Math(pipe.latex_repr))
 show(pipe(1 * g3.Vector.e_1 + 1 * g3.Vector.e_2))

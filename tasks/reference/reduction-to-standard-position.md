@@ -61,18 +61,18 @@ with its own formula.
 
 | Operation | Base case (stated directly) | General case (built on it) |
 | -- | -- | -- |
-| 2D rotation | `r(x; π/2) = (−x₂, x₁)` (`g2` `rotate_90_degrees`; Lean `rot90`); later version `r(x; π/2) = x * e₁₂` (Lean `rot90_eq_mul_e12`) | `r(x; θ) = cos(θ) * x + sin(θ) * r(x; π/2)` (`g2` `Vector.rotate`) |
-| 2D projection | `proj(x; e₁) = x₁ * e₁` | `proj(□; a) = r⁻¹(□; a, e₁) ∘ proj(□; e₁) ∘ r(□; a, e₁)` (Lean `projectSP`) |
-| 2D rejection | `rej(x; e₁) = x₂ * e₂` | `rej(□; a) = r⁻¹(□; a, e₁) ∘ rej(□; e₁) ∘ r(□; a, e₁)` (Lean `rejectSP`) |
+| 2D rotation | `R_{π/2}(x) = (−x₂, x₁)` (`g2` `rotate_90_degrees`; Lean `rot90`); later version `R_{π/2}(x) = x * e₁₂` (Lean `rot90_eq_mul_e12`) | `R_θ(x) = cos(θ) * x + sin(θ) * R_{π/2}(x)` (`g2` `Vector.rotate`) |
+| 2D projection | `proj_{e₁}(x) = x₁ * e₁` | `proj_a = (R_a^{e₁})⁻¹ ∘ proj_{e₁} ∘ R_a^{e₁}` (Lean `projectSP`) |
+| 2D rejection | `rej_{e₁}(x) = x₂ * e₂` | `rej_a = (R_a^{e₁})⁻¹ ∘ rej_{e₁} ∘ R_a^{e₁}` (Lean `rejectSP`) |
 | 3D projection / rejection | onto the `e₁` axis | rotate `a` onto `e₁` with `rotXY` / `rotXZ`, apply the base case, rotate back |
 | general rotation | the elementary plane rotations `rotXY` / `rotXZ` / `rotYZ` | `transforms.projection_rotation`, defined from project / reject |
 
 What follows from the shape:
 
 - **Same name, different argument.** In the book, the base case is the operation's own
-  name applied to the special argument (`r(x; π/2)`, `proj(x; e₁)`), never a new letter
-  such as `P` or `Q`. The rule is in `tasks/reference/book-outline.md` ("Pedagogical
-  principles").
+  name applied to the special argument (`R_{π/2}(x)`, `proj_{e₁}(x)`), never a new
+  letter such as `P` or `Q`. The rule is in `tasks/reference/book-outline.md`
+  ("Pedagogical principles").
 - **The base case is stated, not derived from the general case.** Its formula stands on
   its own ("keep the first coordinate" is `x₁ * e₁`), so the general case can cite it
   without circularity. Once both exist, checking that the general case reduces to the
@@ -125,7 +125,7 @@ modelviewprojection's `rotate_x`/`rotate_y`/`rotate_z` once built 3-D rotation f
 `standardposition.rotation_from_to(from_vector, to_vector)` reads `cos` and `sin` off
 the two vectors as in `book/docs/proof-rotate-from-a-to-b.rst`, so no angle is computed,
 and returns an `InvertibleFunction` whose inverse is the rotation back (the book's
-$\\vec{\\mathbf{r}}(\\Box; \\vec{\\mathbf{a}}, \\vec{\\mathbf{e}}\_1)$ and its inverse;
+$R\_{\\vec{\\mathbf{a}}}^{\\vec{\\mathbf{e}}\_1}$ and its inverse;
 `notebooks/proof-projection.py` uses it). The copy-rotate-write-back step is the public
 `standardposition.in_plane(rotation, first, second, v)`, which `project_sp`/`reject_sp`
 and the 3D book notebooks (`proof-cross.py`, `proof-projection-3d.py`) share. The
@@ -195,11 +195,11 @@ arc end to end in six short pages, proofs and little prose, each with a sympy no
 
 | Page | Step | Lean |
 | -- | -- | -- |
-| `bootstrap-rotation.rst` | the base case first, the quarter turn `r(x; π/2) = (−x₂, x₁)` (`eq-bootstrap-quarter-turn`); then rotation from precalculus, `cos(θ) * v + sin(θ) * r(v; π/2)` | `StandardPosition2D` `rot90`, `rotPlane_vec_eq_blend`; `Rotation2D` `rot_vec`/`rot_normSq`/`rot_add` |
-| `bootstrap-projection.rst` | base cases `proj(x; e₁) = x₁ * e₁`, `rej(x; e₁) = x₂ * e₂`; then `proj(x; a)`, `rej(x; a)` = rotate `a` to the `e₁` axis, apply the base case, rotate back | `StandardPosition2D` `proj_onto_x_axis`/`reject_onto_x_axis` (base cases), `projectSP_eq_proj`/`rejectSP_eq_reject`/`proj_rotPlane_equivariant` (stated `a` onto `b`) |
-| `bootstrap-rotation-from-projection.rst` | the rotation from `a` to `b` of **every** `v`, one triangle drawn twice: `b` measured against `a` gives `cos(θ)`, `sin(θ)`; the same triangle on `v` is `y = cos(θ) * x + sin(θ) * r(x; π/2)`; equals `r⁻¹(□; b, e₁) ∘ r(□; a, e₁)`; only directions matter | `Bootstrap2D` `rotPlane_fromTo_eq_rotateFromToProj`, `rotateFromToProj_eq_unalign_align`/`_preserves_dot`/`_smul_smul`/`_normalize`; `RotateFromTo2D` `bprime_coords`/`rotateFromTo_collapse` |
-| `bootstrap-product.rst` | `a * b = \|a\| * (b'₁ + b'₂ * e₁₂)`, with `b'` = `b` measured in `a`'s standard position (Step 2); then, as results, `a · b = a * proj(b; a)`, `a ∧ b = a * rej(b; a)`, and the mirrors `b * proj(a; b) = a · b`, `b * rej(a; b) = −(a ∧ b)` | `StandardPosition2D` `mul_eq_magnitude_smul_alignSP`; `G2` `mul_eq_dot_add_wedge`; `Bootstrap2D` `mul_proj_eq_dot`/`mul_reject_eq_wedge`/`mul_eq_mul_proj_add_mul_reject`/`mul_proj_symm`/`mul_reject_antisymm` |
-| `bootstrap-projection-from-product.rst` | second versions `proj(x; a) = (x·a) * a⁻¹`, `rej(x; a) = (x∧a) * a⁻¹`, each shown equal to Step 2's | `Bootstrap2D` `proj_eq_dot_mul_inverse` |
+| `bootstrap-rotation.rst` | the base case first, the quarter turn `R_{π/2}(x) = (−x₂, x₁)` (`eq-bootstrap-quarter-turn`); then rotation from precalculus, `cos(θ) * v + sin(θ) * R_{π/2}(v)` | `StandardPosition2D` `rot90`, `rotPlane_vec_eq_blend`; `Rotation2D` `rot_vec`/`rot_normSq`/`rot_add` |
+| `bootstrap-projection.rst` | base cases `proj_{e₁}(x) = x₁ * e₁`, `rej_{e₁}(x) = x₂ * e₂`; then `proj_a(x)`, `rej_a(x)` = rotate `a` to the `e₁` axis, apply the base case, rotate back | `StandardPosition2D` `proj_onto_x_axis`/`reject_onto_x_axis` (base cases), `projectSP_eq_proj`/`rejectSP_eq_reject`/`proj_rotPlane_equivariant` (stated `a` onto `b`) |
+| `bootstrap-rotation-from-projection.rst` | the rotation from `a` to `b` of **every** `v`, one triangle drawn twice: `b` measured against `a` gives `cos(θ)`, `sin(θ)`; the same triangle on `v` is `y = cos(θ) * x + sin(θ) * R_{π/2}(x)`; equals `(R_b^{e₁})⁻¹ ∘ R_a^{e₁}`; only directions matter | `Bootstrap2D` `rotPlane_fromTo_eq_rotateFromToProj`, `rotateFromToProj_eq_unalign_align`/`_preserves_dot`/`_smul_smul`/`_normalize`; `RotateFromTo2D` `bprime_coords`/`rotateFromTo_collapse` |
+| `bootstrap-product.rst` | `a * b = \|a\| * (b'₁ + b'₂ * e₁₂)`, with `b'` = `b` measured in `a`'s standard position (Step 2); then, as results, `a · b = a * proj_a(b)`, `a ∧ b = a * rej_a(b)`, and the mirrors `b * proj_b(a) = a · b`, `b * rej_b(a) = −(a ∧ b)` | `StandardPosition2D` `mul_eq_magnitude_smul_alignSP`; `G2` `mul_eq_dot_add_wedge`; `Bootstrap2D` `mul_proj_eq_dot`/`mul_reject_eq_wedge`/`mul_eq_mul_proj_add_mul_reject`/`mul_proj_symm`/`mul_reject_antisymm` |
+| `bootstrap-projection-from-product.rst` | second versions `proj_a(x) = (x·a) * a⁻¹`, `rej_a(x) = (x∧a) * a⁻¹`, each shown equal to Step 2's | `Bootstrap2D` `proj_eq_dot_mul_inverse` |
 | `bootstrap-rotation-from-product.rst` | `v * (â * b̂)` first (equals Step 3's map), then the sandwich `R * v * R⁻¹`, and why they agree | `Bootstrap2D` `rotPlane_fromTo_eq_vec_mul`/`rotateFromToProj_eq_vec_mul`; `ProjectionRotation2D` `projRotation_eq_sandwich` |
 
 Design rules (William Emerison Six <billsix@gmail.com>, 2026-11-15):
@@ -220,14 +220,14 @@ Design rules (William Emerison Six <billsix@gmail.com>, 2026-11-15):
   triangle drawn twice:
 
   - on `a`: `b` measured against `a` gives `cos(θ)`, `sin(θ)` without naming `θ`;
-  - on `v`: `y = cos(θ) * x + sin(θ) * r(x; π/2)`, with `θ` marked between `x` and `y`.
+  - on `v`: `y = cos(θ) * x + sin(θ) * R_{π/2}(x)`, with `θ` marked between `x` and `y`.
 
-  `b` has no part in the second triangle. The composition `r⁻¹(□; b, e₁) ∘ r(□; a, e₁)`
-  is shown as the same map. Lean's `rotateFromToProj` writes the map through `v`'s
+  `b` has no part in the second triangle. The composition `(R_b^{e₁})⁻¹ ∘ R_a^{e₁}` is
+  shown as the same map. Lean's `rotateFromToProj` writes the map through `v`'s
   coordinates in `a`'s standard position rebuilt along `b`, and
   `rotPlane_fromTo_eq_rotateFromToProj` ties it to the page.
 
-- **Names (2026-11-16):** projection and rejection are `proj(x; a)` and `rej(x; a)` in
+- **Names (2026-11-16):** projection and rejection are `proj_a(x)` and `rej_a(x)` in
   every version, never `P`. Each version is a labelled equation, and each use cites it:
   Step 2's base cases `eq-bootstrap-projection-base`, definition
   `eq-bootstrap-projection-definition`, formulas `eq-bootstrap-projection` /
@@ -305,7 +305,7 @@ notebook (a genuine 𝒢₂ `project_sp` is deferred with the rest of the 3D/cod
 
 **2D — rotate from direction `a` to direction `b`** (`RotateFromTo2D.lean`, the book's
 `proof-rotate-from-a-to-b.rst`): the same standard-position idea applied to *rotation* —
-align `a` to `e₁` with `rotPlane`, rotate to `b' = r(b; a, e₁)` in that frame (cos/sin
+align `a` to `e₁` with `rotPlane`, rotate to `b' = R_a^{e₁}(b)` in that frame (cos/sin
 read off `b'`), un-align. `rotPlane_comp` (rotPlane composition = angle addition), its
 corollary `rotPlane_comm` (plane rotations commute; angle form `Rotation2D.rot_comm`),
 and `rotPlane_conj_collapse` (conjugation by a unit `(cos, sin)` leaves the middle

@@ -37,7 +37,7 @@ def product(
     P_INVERSE: Point = point_at(value=a_inverse, values=values)
     P_PROJECTION: Point = point_at(value=projection, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A, P_X], unit_circle=True) as fig:
+    with scene_around(points=[P_A, P_X], unit_circle=True, relative_along=P_A) as fig:
         # no label on the angle: the label of the inverse of a sits there
         angle_mark(first=P_A, second=P_X, turn=True)
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")

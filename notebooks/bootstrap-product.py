@@ -141,7 +141,7 @@ show_mult(a, b)
 #
 # Multiplying by $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ on the right turns a vector a
 # quarter turn: $\vec{\mathbf{b}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$ is Step
-# 1's $\vec{\mathbf{r}}(\vec{\mathbf{b}}; \pi/2)$.
+# 1's $R_{\pi/2}(\vec{\mathbf{b}})$.
 
 # %%
 quarter_turn: MultiVectorBase = b * (e_1 * e_2)
@@ -241,7 +241,7 @@ show_difference(b * b, G.from_real(b.magnitude_squared()))
 quarter_turn
 
 # %% [markdown]
-# Step 1's $\vec{\mathbf{r}}(\vec{\mathbf{b}}; \pi/2)$:
+# Step 1's $R_{\pi/2}(\vec{\mathbf{b}})$:
 
 # %%
 b.rotate_90_degrees()
@@ -253,9 +253,9 @@ b.rotate_90_degrees()
 show_difference(quarter_turn, b.rotate_90_degrees())
 
 # %% [markdown]
-# ### $\vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$ is the dot product
+# ### $\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ is the dot product
 #
-# $\vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$ was:
+# $\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ was:
 
 # %%
 along
@@ -273,9 +273,9 @@ a.dot(b).simplified()
 show_difference(along, a.dot(b))
 
 # %% [markdown]
-# ### $\vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$ is the wedge
+# ### $\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ is the wedge
 #
-# $\vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$ was:
+# $\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ was:
 
 # %%
 across
@@ -295,7 +295,7 @@ show_difference(across, a.wedge(b))
 # %% [markdown]
 # ### Measured the other way, the dot keeps its value and the wedge changes sign
 #
-# $\vec{\mathbf{b}} * \operatorname{proj}(\vec{\mathbf{a}}; \vec{\mathbf{b}})$:
+# $\vec{\mathbf{b}} * \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$:
 
 # %%
 (b * a.projected_onto(b)).simplified()
@@ -307,7 +307,7 @@ show_difference(across, a.wedge(b))
 show_difference(b * a.projected_onto(b), a.dot(b))
 
 # %% [markdown]
-# $\vec{\mathbf{b}} * \operatorname{rej}(\vec{\mathbf{a}}; \vec{\mathbf{b}})$:
+# $\vec{\mathbf{b}} * \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$:
 
 # %%
 (b * a.rejected_away_from(b)).simplified()

@@ -33,7 +33,7 @@ def parts(
     P_B: Point = point_at(value=b, values=values)
     P_PROJECTION: Point = point_at(value=projection, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A, P_B]) as fig:
+    with scene_around(points=[P_A, P_B], relative_along=P_A) as fig:
         angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
         arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
@@ -41,7 +41,7 @@ def parts(
         # under the tip of the projection, clear of the e_1 label
         note(
             at=P_PROJECTION,
-            text=r"$\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
             color=GREEN,
             offset=Point(x=4, y=-12),
             align=LabelPos.br,
@@ -49,7 +49,7 @@ def parts(
         arrow(head=P_B, tail=P_PROJECTION, color=BLUE)
         note(
             at=0.5 * (P_PROJECTION + P_B),
-            text=r"$\operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
             color=BLUE,
             offset=Point(x=6, y=0),
             align=LabelPos.r,

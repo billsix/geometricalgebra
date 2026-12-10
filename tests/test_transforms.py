@@ -634,7 +634,7 @@ def test_invertible_function_with_real_inverse_roundtrips() -> None:
 
 def test_uniform_scale_inverse_label_is_the_reciprocal() -> None:
     # The inverse of scaling by m is scaling by 1/m, not by -m.
-    assert uniform_scale(m=2).latex_repr_inv == r"s(\Box; \frac{1}{2})"
+    assert uniform_scale(m=2).latex_repr_inv == r"S_{\frac{1}{2}}"
 
 
 def test_scale_non_uniform_leaves_axes_without_a_factor_unchanged() -> None:

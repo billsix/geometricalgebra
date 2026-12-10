@@ -90,7 +90,7 @@ perpendicular" adds the objects that need the dot and the wedge.
 | skew lines, parallel planes (3-1) | non-coplanar lines that do not meet; planes that do not meet | 3D: `(u ∧ v) ∧ (b − a) ≠ 0` with `u ∧ v ≠ 0` |  |
 | transversal, corresponding / alternate / same-side angles (3-1) | a line crossing two others, and the angle pairs it makes | angles between the transversal's direction and each line's |  |
 | perpendicular lines (3-4, p. 167) | lines that meet at right angles | `u · v = 0` (the cosine of the angle is 0) | `u.is_orthogonal_to(v)` |
-| perpendicular bisector (5-2, p. 296) | the line perpendicular to a segment at its midpoint | `(a + b) / 2 + t * r(b − a; π/2)` | `(a + b) / 2 + t * (b - a).rotate_90_degrees()` |
+| perpendicular bisector (5-2, p. 296) | the line perpendicular to a segment at its midpoint | `(a + b) / 2 + t * R_{π/2}(b − a)` | `(a + b) / 2 + t * (b - a).rotate_90_degrees()` |
 | slope, equations of lines (3-7, 3-8, pp. 194, 201) | rise over run; `y = m * x + b`, point-slope form | a line `p + t * d` with `d = 1 * e₁ + m * e₂`; parallel slopes equal, perpendicular slopes multiply to −1 (`d · d′ = 0`) |  |
 
 ### Chapters 4–7, triangles, polygons, similarity
@@ -102,7 +102,7 @@ perpendicular" adds the objects that need the dot and the wedge.
 | isosceles / equilateral / right triangle (4-5, 4-6) | two sides equal / three sides equal / one right angle | side lengths `\|b − a\|` equal; a right angle `u · v = 0` |  |
 | midsegment of a triangle (5-1, p. 288) | the segment joining the midpoints of two sides | `(a + c)/2 − (a + b)/2 = (c − b)/2`: parallel to the third side, half as long |  |
 | median (5-4, p. 312) | the segment from a vertex to the midpoint of the opposite side | from `a` to `(b + c) / 2`; the medians meet at the centroid `(a + b + c) / 3` |  |
-| altitude (5-4) | the perpendicular segment from a vertex to the line of the opposite side | `rej(a − b; c − b)`, the rejection | `(a - b).reject(c - b)` |
+| altitude (5-4) | the perpendicular segment from a vertex to the line of the opposite side | `rej_{c − b}(a − b)`, the rejection | `(a - b).reject(c - b)` |
 | angle bisector, incenter, circumcenter (5-2, 5-3) | concurrency points of the bisectors |  |  |
 | parallelogram (6-2, p. 364) | a quadrilateral with both pairs of opposite sides parallel | `b − a = c − d`; its diagonals bisect each other exactly then |  |
 | rhombus, rectangle, square (6-4, p. 379) | a parallelogram with four equal sides / four right angles / both | parallelogram plus `\|b − a\| = \|c − b\|` / `(b − a) · (c − b) = 0` / both |  |
@@ -114,17 +114,17 @@ perpendicular" adds the objects that need the dot and the wedge.
 | Object (lesson, exercises p.) | Textbook definition, paraphrased | Vector construction | gacalc |
 | -- | -- | -- | -- |
 | sine, cosine, tangent of an acute angle (8-3, p. 510) | ratios of the sides of a right triangle | `cos(θ) = u · v / (\|u\| * \|v\|)`; `sin(θ) * \|u\| * \|v\|` is the `e₁₂` part of `u ∧ v` |  |
-| translation (9-1, p. 550) | every point moved the same distance in the same direction | `t(x; b) = x + b` | `translate(b=b)` |
-| reflection (9-2, p. 557) | each point mapped to its mirror image across a line | `ref(x; n) = 2 * proj(x; n) − x` | `Vector.reflect(across=n)` |
-| rotation (9-3, p. 564) | each point turned through an angle about a center | `r(x; θ) = cos(θ) * x + sin(θ) * r(x; π/2)` | `x.rotate(θ)` |
+| translation (9-1, p. 550) | every point moved the same distance in the same direction | `T_b(x) = x + b` | `translate(b=b)` |
+| reflection (9-2, p. 557) | each point mapped to its mirror image across a line | `ref_n(x) = 2 * proj_n(x) − x` | `Vector.reflect(across=n)` |
+| rotation (9-3, p. 564) | each point turned through an angle about a center | `R_θ(x) = cos(θ) * x + sin(θ) * R_{π/2}(x)` | `x.rotate(θ)` |
 | composition of isometries, congruence transformation (9-4, 9-5) | one transformation after another; a composition that preserves size and shape | composition of functions | `@`, `compose([...])` |
-| dilation (9-6, p. 590) | each point scaled by a factor from a center | `f(x; c, k) = c + k * (x − c)` | `uniform_scale(m=k)` conjugated by `translate` |
+| dilation (9-6, p. 590) | each point scaled by a factor from a center | `f(x) = c + k * (x − c)` | `uniform_scale(m=k)` conjugated by `translate` |
 | area of a parallelogram, triangle (10-1, p. 619) | base times height; half that | `\|u ∧ v\|`, `\|u ∧ v\| / 2`; from the corners, the surveyor's formula | `measure.area(u, v)` |
-| regular polygon (10-3, p. 632) | equal sides and equal angles | vertices `c + r(p − c; 2 * π * k / n)` | `v.rotate(2 * sympy.pi * k / n)` |
-| circle, center, radius, arc, central angle (10-6, p. 654) | the set of points in a plane at one distance from a center | `{c + r(r_0; θ)}`: a radius vector `r_0` rotated by every `θ` | `c + r_0.rotate(θ)` |
+| regular polygon (10-3, p. 632) | equal sides and equal angles | vertices `c + R_{2 * π * k / n}(p − c)` | `v.rotate(2 * sympy.pi * k / n)` |
+| circle, center, radius, arc, central angle (10-6, p. 654) | the set of points in a plane at one distance from a center | `{c + R_θ(r_0)}`: a radius vector `r_0` rotated by every `θ` | `c + r_0.rotate(θ)` |
 | sector, arc length (10-7, p. 663) | the region between two radii and an arc; the arc's length | `θ * \|r_0\|` (radians) |  |
 | space figures, prism, cylinder, pyramid, cone, sphere (11-1 to 11-6) | solids bounded by polygons or curved surfaces | 3D; volume of the box on three edges `\|u ∧ v ∧ w\|` | `measure.volume(u, v, w)` |
-| tangent line, chord, inscribed angle (12-1 to 12-3, pp. 767–784) | a line meeting a circle once; a segment with both ends on it; an angle with vertex on it | tangent at `p`: direction `r(p − c; π/2)`, perpendicular to the radius |  |
+| tangent line, chord, inscribed angle (12-1 to 12-3, pp. 767–784) | a line meeting a circle once; a segment with both ends on it; an angle with vertex on it | tangent at `p`: direction `R_{π/2}(p − c)`, perpendicular to the radius |  |
 | circle in the coordinate plane (12-5, p. 801) | `(x − h)² + (y − k)² = r²` | `\|v − c\| = r` | `abs(v - c)` |
 | locus (12-6) | the set of points meeting a condition | a set of vectors satisfying an equation |  |
 

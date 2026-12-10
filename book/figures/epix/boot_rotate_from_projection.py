@@ -59,7 +59,9 @@ from gacalc.epixscene.scene2d import (
 # %%
 fig: PendingFigure
 with unit_circle_scene(
-    lower_left=Point(x=-1.45, y=-0.45), upper_right=Point(x=1.7, y=1.4)
+    lower_left=Point(x=-1.45, y=-0.45),
+    upper_right=Point(x=1.7, y=1.4),
+    relative_along=FROM_PROJ_A,
 ) as fig:
     wedge(
         start=FROM_PROJ_A_ANGLE,
@@ -124,7 +126,7 @@ with unit_circle_scene(
         tail=FROM_PROJ_V_COS_PART,
         head=FROM_PROJ_V_ROTATED,
         color=BLUE,
-        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+        text=r"$\sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$",
         offset=Point(x=-4, y=12),
         align=epix.LabelPos.tl,
     )

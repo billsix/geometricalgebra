@@ -23,14 +23,8 @@ Reflection
 A mirror keeps what lies along it and flips what sticks out of it. In the plane the mirror is
 a line, the line through a nonzero vector :math:`\vec{\mathbf{a}}`, and the reflection of
 :math:`\vec{\mathbf{x}}` keeps the part of :math:`\vec{\mathbf{x}}` along :math:`\vec{\mathbf{a}}` and
-flips the part across it:
-
-.. math::
-
-   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) \overset{\text{def}}{=} \operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}).
-
-Most mathematics books write :math:`\operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})`. This book writes
-:math:`\operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})` throughout.
+flips the part across it. The mirror's vector is held still, so it goes in the subscript:
+:math:`\operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})`.
 
 This chapter gives the same treatment as :doc:`projection`: one easy case, then every other case
 reduced to it by a rotation, then a check that the geometric product does the same job in one
@@ -44,13 +38,13 @@ Across the :math:`\vec{\mathbf{e}}_1` axis, a vector keeps its first coordinate 
 .. math::
    :label: eq-reflect-e1
 
-   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_1 * \vec{\mathbf{e}}_1 - x_2 * \vec{\mathbf{e}}_2.
+   \operatorname{ref}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}}) = x_1 * \vec{\mathbf{e}}_1 - x_2 * \vec{\mathbf{e}}_2.
 
 Any other line, by rotating to it
 ---------------------------------
 
 To reflect across the line through :math:`\vec{\mathbf{a}}`, rotate so that :math:`\vec{\mathbf{a}}` lies
-on the :math:`\vec{\mathbf{e}}_1` axis (the rotation :math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` of
+on the :math:`\vec{\mathbf{e}}_1` axis (the rotation :math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}` of
 :doc:`proof-rotate-from-a-to-b`), reflect there by :eq:`eq-reflect-e1`, and rotate back. On the
 :math:`\vec{\mathbf{e}}_1` axis, the first coordinate along :math:`\vec{\mathbf{e}}_1` is the projection and the second
 along :math:`\vec{\mathbf{e}}_2` the rejection, so "keep the first, flip the second" is the projection minus the rejection, and rotating back keeps
@@ -59,8 +53,8 @@ that true:
 .. math::
    :label: eq-reflect-vector
 
-   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
-     = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) - \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}).
+   \operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})
+     = \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) - \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}).
 
 The same reflection, as a product
 ---------------------------------
@@ -70,7 +64,7 @@ The geometric product gives the reflection with no rotation at all:
 .. math::
    :label: eq-reflect-sandwich
 
-   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+   \operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})
      = \vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}.
 
 The part of :math:`\vec{\mathbf{x}}` along :math:`\vec{\mathbf{a}}` commutes with :math:`\vec{\mathbf{a}}`, so
@@ -78,9 +72,9 @@ The part of :math:`\vec{\mathbf{x}}` along :math:`\vec{\mathbf{a}}` commutes wit
 
 .. math::
 
-   \underbrace{\vec{\mathbf{a}}}_{1} * \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) * \underbrace{\vec{\mathbf{a}}^{-1}}_{1}
-   = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) * \underbrace{\vec{\mathbf{a}}}_{1} * \underbrace{\vec{\mathbf{a}}^{-1}}_{1}
-   = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}).
+   \underbrace{\vec{\mathbf{a}}}_{1} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) * \underbrace{\vec{\mathbf{a}}^{-1}}_{1}
+   = \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) * \underbrace{\vec{\mathbf{a}}}_{1} * \underbrace{\vec{\mathbf{a}}^{-1}}_{1}
+   = \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}).
 
 The part across anticommutes with :math:`\vec{\mathbf{a}}` (swapping two perpendicular vectors flips
 the sign), so it comes out negated. Along kept, across flipped: :eq:`eq-reflect-vector` again. In the easy case

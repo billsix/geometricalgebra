@@ -588,18 +588,20 @@ def function_label(
     name: str,
     constants: typing.Sequence[str],
     *,
+    superscript: str | None = None,
     inverse: bool = False,
 ) -> str:
-    r"""The LaTeX label of a function named without its input, ``name(\Box; c_1, c_2)``.
+    r"""The LaTeX label of a function named without its input, ``name_{c_1, c_2}``.
 
-    The book writes a function as ``f(x; constants)``: what varies goes left of the
-    semicolon, what is held constant to the right. Named without its input, the input
-    is an empty box, so a composition reads ``t(\Box; b) \circ r(\Box; \theta)``. An
-    inverse is the name raised to ``-1``, with the same constants.
+    The book writes what a function holds constant as a subscript on its name, so a
+    composition reads ``T_{b} \circ R_{\theta}``. A rotation from one direction to
+    another puts its start in the subscript and its end in the superscript,
+    ``R_{a}^{b}``. An inverse is raised to ``-1``, with the same constants.
 
     Args:
-        name: the function's name in LaTeX, such as ``t`` or ``\operatorname{proj}``.
-        constants: the LaTeX of each constant, in order.
+        name: the function's name in LaTeX, such as ``T`` or ``\operatorname{proj}``.
+        constants: the LaTeX of each constant in the subscript, in order.
+        superscript: the LaTeX of the constant written as a superscript, if any.
         inverse: whether to label the function's inverse.
 
     Returns:
@@ -608,17 +610,32 @@ def function_label(
     Example:
         A translate, and the inverse of a rotation from one direction to another:
 
-        >>> function_label("t", ["b"])
-        't(\\Box; b)'
-        >>> function_label(r"\vec{\mathbf{r}}", ["a", "b"], inverse=True)
-        '\\vec{\\mathbf{r}}^{-1}(\\Box; a, b)'
+        >>> function_label("T", ["b"])
+        'T_{b}'
+        >>> function_label("R", ["a"], superscript="b", inverse=True)
+        '(R_{a}^{b})^{-1}'
+        >>> function_label("R", [r"\theta"], inverse=True)
+        'R_{\\theta}^{-1}'
     """
-    raised: str = "^{-1}" if inverse else ""
-    return name + raised + r"(\Box; " + ", ".join(constants) + ")"
+    label: str = name + "_{" + ", ".join(constants) + "}"
+    match (superscript, inverse):
+        case (None, False):
+            return label
+        case (None, True):
+            return label + "^{-1}"
+        case (str(), False):
+            return label + "^{" + superscript + "}"
+        case (str(), True):
+            return "(" + label + "^{" + superscript + "})^{-1}"
+        case _:
+            raise TypeError(
+                "function_label: superscript must be a str or None, "
+                f"not {superscript!r}"
+            )
 
 
-#: The LaTeX name of a rotation, bold with an arrow as the book writes it.
-ROTATION_NAME: typing.Final[str] = r"\vec{\mathbf{r}}"
+#: The LaTeX name of a rotation, as the book writes it.
+ROTATION_NAME: typing.Final[str] = "R"
 
 
 def identity() -> InvertibleFunction[V]:

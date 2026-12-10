@@ -38,7 +38,7 @@ A perpendicular pair in the plane
 ---------------------------------
 
 Replace :math:`\vec{\mathbf{b}}` by its rejection from :math:`\vec{\mathbf{a}}`,
-:math:`\vec{\mathbf{c}} = \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})`. The part of
+:math:`\vec{\mathbf{c}} = \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})`. The part of
 :math:`\vec{\mathbf{b}}` along :math:`\vec{\mathbf{a}}` adds no area, so
 :math:`\vec{\mathbf{a}} \wedge \vec{\mathbf{c}} = \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}`. And since
 :math:`\vec{\mathbf{a}}` and :math:`\vec{\mathbf{c}}` are perpendicular, their product has no

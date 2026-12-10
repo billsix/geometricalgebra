@@ -1058,7 +1058,7 @@ class Frame:
                     f"inverse_method must be an InverseMethod; got {inverse_method!r}"
                 )
 
-        # The label is f(□; v_1, …, v_n): the frame's vectors are its constants.
+        # The label is f_{v_1, …, v_n}: the frame's vectors are its constants.
         constants: list[str] = [v._repr_latex_().strip("$") for v in self.vectors]
         return InvertibleFunction(
             func=forward,

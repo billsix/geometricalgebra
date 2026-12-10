@@ -32,7 +32,7 @@ def parts(a: Vector, b: Vector, shadow: Vector, values: PlotValues) -> PendingFi
     P_B: Point = point_at(value=b, values=values)
     P_SHADOW: Point = point_at(value=shadow, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A, P_B, P_A + P_B]) as fig:
+    with scene_around(points=[P_A, P_B, P_A + P_B], relative_along=P_A) as fig:
         angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
         dashed_arrow(tail=P_A, head=P_A + P_B, color=BLACK)
         dashed_arrow(tail=P_B, head=P_A + P_B, color=BLACK)
@@ -41,7 +41,7 @@ def parts(a: Vector, b: Vector, shadow: Vector, values: PlotValues) -> PendingFi
         arrow(head=P_SHADOW, color=GREEN, width=2.4)
         note(
             at=0.5 * P_SHADOW,
-            text=r"$\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
             color=GREEN,
             offset=Point(x=4, y=-6),
             align=LabelPos.br,

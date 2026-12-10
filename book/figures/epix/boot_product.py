@@ -53,6 +53,7 @@ with unit_circle_scene(
     lower_left=Point(x=-0.45, y=-0.45),
     upper_right=Point(x=1.75, y=1.5),
     disc=False,
+    relative_along=PRODUCT_A,
 ) as fig:
     parallelogram(corner_a=PRODUCT_A, corner_b=PRODUCT_B)
     angle_mark(

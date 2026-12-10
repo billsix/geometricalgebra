@@ -92,6 +92,7 @@ def base_height(
         points=[P_A, P_B, P_A + P_B, Point(x=-1.2, y=0)],
         basis=False,
         unit_circle=True,
+        relative_along=P_A,
     ) as fig:
         patch(corners=[Point(x=0, y=0), P_A, P_A + P_B, P_B])
         angle_mark(first=P_A, second=P_B, turn=True)

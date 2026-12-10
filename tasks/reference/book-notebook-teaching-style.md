@@ -251,7 +251,8 @@ Set by William Emerison Six <billsix@gmail.com> while revising
 - It opens from something the student knows, and says what the notebook will show.
 - Every code cell has a Markdown lead-in; each pair states one idea and confirms it.
 - A function's input is `x`, in the prose, the Python and the figure labels, and its
-  constants follow a semicolon (`tasks/reference/function-notation.md`).
+  constants are subscripts on its name, `T_b(x)`
+  (`tasks/reference/function-notation.md`).
 - Prose math is LaTeX, following the notation rules in `CLAUDE.md`; vectors and blades
   are typeset as the output typesets them (`\vec{\mathbf{a}}`, `\vec{\mathbf{e}}_1`,
   `\mathbf{e}_{12}`).

@@ -167,7 +167,7 @@ The frame's map holds the frame still and spends each coordinate of the input on
 
 .. math::
 
-   \vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{a}}_1, \dots, \vec{\mathbf{a}}_n) = x_1 * \vec{\mathbf{a}}_1 + \dots + x_n * \vec{\mathbf{a}}_n.
+   \vec{\mathbf{y}} = f(\vec{\mathbf{x}}) = x_1 * \vec{\mathbf{a}}_1 + \dots + x_n * \vec{\mathbf{a}}_n.
 
 Let :math:`\vec{\mathbf{x}} = \vec{\mathbf{e}}_i`. Then :math:`\vec{\mathbf{y}} = \vec{\mathbf{a}}_i`. Two maps undo it:
 

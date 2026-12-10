@@ -24,73 +24,54 @@ What varies, and what you hold still
 
 You have written :math:`y = f(x) = m * x + b` many times. The letters on the right are not all alike.
 To draw one line you chose :math:`m` and :math:`b`, held them still, and let :math:`x` run along the
-axis. This book says so in the notation:
+axis. :math:`x` is the input; :math:`m` and :math:`b` are constants: chosen once, then held.
+
+This book builds that line from two simpler machines, and writes the constant of each one as a
+subscript on its name. The machine "stretch by :math:`m`" is :math:`S_m`, and the machine "slide by
+:math:`b`" is :math:`T_b` (T for *translate*):
 
 .. math::
-   :label: eq-notation-semicolon
+   :label: eq-notation-subscript
 
-   y = f(x; m, b) = m * x + b.
+   S_m(x) = m * x, \qquad T_b(x) = x + b.
 
-What is left of the semicolon varies. What is right of it is a constant: chosen once, then held.
-Other constants make another machine: :math:`f(x; 2, 1)` is the line :math:`2 * x + 1`, and
-:math:`f(x; 3, 1)` the steeper line :math:`3 * x + 1`.
+The subscript is held still; what goes in the parentheses varies. Other constants make other
+machines: :math:`S_2` doubles, :math:`S_3` triples, :math:`T_1` adds 1. A function written without
+its parentheses, :math:`S_2`, is the machine itself, before anything is put in.
 
-Most mathematics books write only :math:`f(x)` and leave :math:`m` and :math:`b` to be understood.
-When this book's way of writing something differs from the usual one, the page that introduces it
-shows both, joined by a special equals sign:
+One machine after another
+-------------------------
 
-.. math::
-
-   f(x; m, b) \overset{\text{def}}{=} f(x).
-
-The sign :math:`\overset{\text{def}}{=}` is read "is defined to be". It joins two names for one thing,
-and there is nothing to prove. A plain :math:`=` joins two things worked out to be the same, and you
-may ask why.
-
-An unnamed input
-----------------
-
-Take the machine "add 3". It adds 3 to whatever comes in, so write an empty box where the input goes:
+Feeding the output of one machine into another is **composition**. Write :math:`\circ` between
+them and read right to left: the right-hand machine goes first.
 
 .. math::
 
-   \Box + 3.
+   T_3 \circ S_2 \qquad \text{double, then add 3.}
 
-The box needs no name, because only one thing goes in. Put :math:`5` in the box and out comes
-:math:`8`. The machine "double it" is :math:`2 * \Box`. With the constants filled in and the input
-left open, :eq:`eq-notation-semicolon` is the machine :math:`f(\Box; m, b)`.
-
-Why leave the input unnamed? For **composition**, one machine after another. Write
-:math:`\circ` between them and read right to left: the right-hand machine goes first, and its output
-drops into the box of the left-hand one.
+Put :math:`5` in: :math:`S_2(5) = 10`, then :math:`T_3(10) = 13`. The other order is another machine:
 
 .. math::
 
-   (\Box + 3) \circ (2 * \Box) \qquad \text{double, then add 3.}
+   S_2 \circ T_3 \qquad \text{add 3, then double,}
 
-Put :math:`5` in: :math:`2 * 5 = 10`, then :math:`10 + 3 = 13`. The other order is another machine:
-
-.. math::
-
-   (2 * \Box) \circ (\Box + 3) \qquad \text{add 3, then double,}
-
-and :math:`5` goes to :math:`5 + 3 = 8`, then to :math:`2 * 8 = 16`. Nothing along the way needed a
+and :math:`5` goes to :math:`T_3(5) = 8`, then to :math:`S_2(8) = 16`. Nothing along the way needed a
 letter of its own. And :math:`m * x + b` is itself two machines, a stretch and then a slide:
 
 .. math::
    :label: eq-notation-composition
 
-   f(\Box; m, b) = (\Box + b) \circ (m * \Box).
+   f = T_b \circ S_m, \qquad f(x) = T_b(S_m(x)) = m * x + b.
 
-The machine that undoes another is its inverse, written with :math:`{}^{-1}` on the name: "subtract
-3" undoes "add 3", so :math:`(\Box + 3)^{-1} = \Box - 3`.
+The machine that undoes another is its inverse, written with :math:`{}^{-1}` on the name:
+"subtract 3" undoes "add 3", so :math:`T_3^{-1} = T_{-3}`, and :math:`S_2^{-1} = S_{1/2}`.
 
 One input at a time
 -------------------
 
 To work out one value, say what the input is, then write the function as always:
 
-   Let :math:`x = 4`. Then :math:`f(x; 2, 1) = 2 * 4 + 1 = 9`.
+   Let :math:`x = 4`. Then :math:`f(x) = 2 * 4 + 1 = 9`.
 
 The function keeps its general input, :math:`x`, and the sentence before it says which input you mean.
 
@@ -114,6 +95,12 @@ would mislead here: :math:`\vec{\mathbf{x}}` is the input, and it may point anyw
 Some things take two vectors on equal terms: a sum :math:`\vec{\mathbf{a}} + \vec{\mathbf{b}}`, a product
 :math:`\vec{\mathbf{a}} * \vec{\mathbf{b}}`, the two ends of a segment. Neither one is *the* input, so they keep
 their own letters.
+
+Later chapters name more machines the same way, each with its constants in the subscript (and,
+for a rotation from one direction to another, the superscript): the rotation by an angle
+:math:`R_\theta`, the rotation from :math:`\vec{\mathbf{a}}`'s direction to :math:`\vec{\mathbf{b}}`'s
+:math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}`, and the projection onto :math:`\vec{\mathbf{a}}`,
+:math:`\operatorname{proj}_{\vec{\mathbf{a}}}`.
 
 The companion notebook runs each machine on this page.
 

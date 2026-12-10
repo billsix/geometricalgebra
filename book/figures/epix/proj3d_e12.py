@@ -58,7 +58,7 @@ with frame_scene() as fig:
     epix.label(
         at=proj,
         offset=Point(x=-10, y=-11),
-        text=r"$\mathrm{proj}(\vec{\mathbf{x}}; \mathbf{e}_{12})$",
+        text=r"$\mathrm{proj}_{\mathbf{e}_{12}}(\vec{\mathbf{x}})$",
         align=epix.LabelPos.c,
     )
     # rejection: perpendicular to the plane, green
@@ -69,7 +69,7 @@ with frame_scene() as fig:
     epix.label(
         at=mid_rej,
         offset=Point(x=5, y=0),
-        text=r"$\mathrm{rej}(\vec{\mathbf{x}}; \mathbf{e}_{12})$",
+        text=r"$\mathrm{rej}_{\mathbf{e}_{12}}(\vec{\mathbf{x}})$",
         align=epix.LabelPos.r,
     )
     epix.label_color(color=epix.black())

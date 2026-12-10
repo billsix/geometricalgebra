@@ -64,9 +64,9 @@ need:
   the triangular `(w_j · v_i) / |w_j|²` table (QR with the lengths factored out) as
   projections read with `transforms.coordinate_along`;
   `to_invertible_function(inverse_method=InverseMethod.RECIPROCAL | InverseMethod.PEEL)`
-  is `y = f(x; v_1, …, v_n) = Σ x_i * v_i` and inverts it either through the reciprocal
-  frame (`reciprocal_frame`, H&S eq 3.7; the default) or by a `match` recursion that
-  peels the frame from its last vector. Both read each coordinate as
+  is `y = f(x) = Σ x_i * v_i` and inverts it either through the reciprocal frame
+  (`reciprocal_frame`, H&S eq 3.7; the default) or by a `match` recursion that peels the
+  frame from its last vector. Both read each coordinate as
   `transforms.coordinate_along(P_m(y), along=P_m(v_i))`, for a normal `m` perpendicular
   to every frame vector but `v_i`. Math, the orthonormal-vs-orthogonal measurements and
   the symbolic-cost timings: `tasks/reference/frames-qr-and-reciprocal-frames.md`.
@@ -158,8 +158,10 @@ need:
   module per notebook** (`notebooks/reflection-3d.py` → `figures.reflection_3d`): a
   figure cell is one call, `figures.given(x=x, a=a, values=values)`, the math stays in
   the notebook (`tasks/reference/demo-and-book-notebooks.md`, "Figure modules"). **Every
-  right angle in a figure gets the right-angle square** (`frame_scene.right_angle`);
-  figure rules: `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
+  right angle in a figure gets the right-angle square** (`frame_scene.right_angle`); **a
+  figure about vectors draws both graph papers**, the standard sheet and, in brown, the
+  relative sheet its vector implies (`tasks/reference/figure-graph-paper.md`); figure
+  rules: `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
 - `notebooks/` — **every notebook** (jupytext percent-format `.py`;
   `notebooks/README.md` lists them), the one directory `make jupyter` opens. Three
   kinds, by role (`tasks/reference/demo-and-book-notebooks.md`,
@@ -790,30 +792,29 @@ re-sweep skips it.
 
 <!-- notation-rule: end -->
 
-## Functions: `y = f(x; constants)`, input `x`, constants after the semicolon
+## Functions: constants as subscripts, `T_b(x)`, input `x`
 
 Wherever a reader sees math (pages, notebook prose, figure labels, reference docs, and
 the labels gacalc's functions print through `functions.function_label`; not other
-library code, docstrings or Lean), a function's input is `x` and its output `y` (bold
-with an arrow for a vector); what is held constant goes after a semicolon:
-`f(x; m, b) = m * x + b`, `r(x; θ)`, `r(x; a, b)` (from, to), `proj(x; a)`. An argument
-is one name, never a sum of basis vectors (`f(1 * e_1)` is wrong); to evaluate, write
-"Let `x = 1 * e_1`. Then …". A function named without its input has an empty box,
-`proj(□; a)`. A usual spelling that differs (`proj_a(x)`) is shown once, with `≝`, where
-the operation is introduced. Axes are the `e_1` axis and the `e_2` axis. Full rules and
-the table of functions: `tasks/reference/function-notation.md`; the reader's
-explanation: `book/docs/notation.rst`.
+library code, docstrings or Lean), what a function holds constant is a subscript on its
+name: `S_m(x)`, `T_b(x)`, `R_θ(x)`, `R_a^b(x)` (from, to), `proj_a(x)`. Compose the bare
+names with `∘`, right to left: `f = T_b ∘ S_m`. The input is `x` and the output `y`
+(bold with an arrow for a vector). An argument is one name, never a sum of basis vectors
+(`f(1 * e_1)` is wrong); to evaluate, write "Let `x = 1 * e_1`. Then …". Axes are the
+`e_1` axis and the `e_2` axis. Full rules and the table of functions:
+`tasks/reference/function-notation.md`; the reader's explanation:
+`book/docs/notation.rst`.
 
 ## Book: one name per operation, every version an equation, simple versions first
 
-In the book, an operation keeps one name across all its versions (`proj(x; a)`,
-`rej(x; a)`, never a new letter per method). Each version is a labelled equation, and
+In the book, an operation keeps one name across all its versions (`proj_a(x)`,
+`rej_a(x)`, never a new letter per method). Each version is a labelled equation, and
 every use cites the version it relies on with `` :eq:`label`  ``. Versions for vectors
 are simple cases that later chapters replace with the general (multivector, onto a
 blade) ones; they are not the definition. Results built on an operation, such as
-`a · b = a * proj(b; a)`, are stated as results, not definitions. A base case the
-general operation is built from keeps the operation's name, with the special argument
-(`r(x; π/2)` before `r(x; θ)`; `proj(x; e₁)` before `proj(x; a)`). It is stated directly
+`a · b = a * proj_a(b)`, are stated as results, not definitions. A base case the general
+operation is built from keeps the operation's name, with the special argument
+(`R_{π/2}(x)` before `R_θ(x)`; `proj_{e₁}(x)` before `proj_a(x)`). It is stated directly
 as its own equation, never derived from the general case
 (`tasks/reference/reduction-to-standard-position.md`, "Base case, then general case"). A
 page's companion notebook computes every step with symbolic coordinates, uses numbers

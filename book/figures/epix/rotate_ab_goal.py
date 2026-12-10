@@ -43,7 +43,9 @@ from gacalc.epixscene.scene2d import (
 
 # %%
 fig: PendingFigure
-with unit_circle_scene(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig:
+with unit_circle_scene(
+    lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT, relative_along=A
+) as fig:
     wedge(start=0.0, finish=A_ANGLE, text=r"$\beta$", turn=True, shorter_side=A_LENGTH)
     wedge(
         start=A_ANGLE,

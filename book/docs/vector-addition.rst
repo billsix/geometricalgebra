@@ -81,13 +81,13 @@ plane. gacalc calls it ``translate(b=b)``:
 
 .. math::
 
-   t(\vec{\mathbf{x}}; \vec{\mathbf{b}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}.
+   T_{\vec{\mathbf{b}}}(\vec{\mathbf{x}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}.
 
 Filling in one of the two blanks of a formula to turn it into a smaller function has a name:
 **partial binding**. Addition takes two arguments; bind the second to :math:`\vec{\mathbf{b}}` and one blank
 is left. (In Python the same idea is ``functools.partial(operator.add, b)``; in this book it is the
 transform ``translate(b=...)``, called by keyword because the ``b`` is the intercept of
-:math:`f(x; m, b) = m * x + b` — the ``+ b`` half of that line, in two dimensions.)
+:math:`f(x) = m * x + b` — the ``+ b`` half of that line, in two dimensions.)
 
 Here is the point worth the picture. ``translate(b=b)`` does not move one arrow — it moves **every
 point at once**. Apply it to the whole plane and the entire sheet of graph paper slides by

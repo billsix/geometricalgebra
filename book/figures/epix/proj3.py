@@ -46,8 +46,8 @@ with unit_circle_scene(
     vector(
         head=A,
         text=(
-            r"$\vec{\mathbf{x}}=\mathrm{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})"
-            r"+\mathrm{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$"
+            r"$\vec{\mathbf{x}}=\mathrm{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})"
+            r"+\mathrm{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$"
         ),
         offset=Point(x=-4, y=12),
         align=epix.LabelPos.r,

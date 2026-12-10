@@ -76,7 +76,7 @@ Rotating :math:`\vec{\mathbf{a}}` onto the :math:`\vec{\mathbf{e}}_1` axis
 
 We already built this move, in :doc:`proof-rotate-from-a-to-b` — rotating a vector onto the
 :math:`\vec{\mathbf{e}}_1` axis is its **step 1**. Applied to :math:`\vec{\mathbf{a}}`, it is the rotation
-:math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` (from :math:`\vec{\mathbf{a}}`, to :math:`\vec{\mathbf{e}}_1`), whose
+:math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}` (from :math:`\vec{\mathbf{a}}`, to :math:`\vec{\mathbf{e}}_1`), whose
 cosine and sine we read straight off :math:`\vec{\mathbf{a}}` —
 
 .. math::
@@ -88,10 +88,10 @@ cosine and sine we read straight off :math:`\vec{\mathbf{a}}` —
 
 .. math::
 
-   \vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) = |\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1.
+   R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{a}}) = |\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1.
 
 Undoing it just swaps the labels:
-:math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{a}}) = \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` rotates back, from
+:math:`R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{a}}} = (R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}` rotates back, from
 :math:`\vec{\mathbf{e}}_1` to :math:`\vec{\mathbf{a}}`.
 
 Why we are allowed to do this
@@ -103,19 +103,19 @@ We just moved the problem. Why is the answer we get back the *real* projection o
 Because a rotation does not change any length or any angle — and the projection of one
 vector onto another depends on **nothing but** their lengths and the angle between them.
 So rotating into standard position, projecting there, and rotating back is the *same map*
-as projecting in place. The machine "project onto :math:`\vec{\mathbf{a}}`" is :math:`\operatorname{proj}(\Box; \vec{\mathbf{a}})`, and,
-since projecting onto :math:`\vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) = |\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`
-is just projecting onto the :math:`\vec{\mathbf{e}}_1` axis, that middle step is :math:`\operatorname{proj}(\Box; \vec{\mathbf{e}}_1)`.
+as projecting in place. The machine "project onto :math:`\vec{\mathbf{a}}`" is :math:`\operatorname{proj}_{\vec{\mathbf{a}}}`, and,
+since projecting onto :math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{a}}) = |\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`
+is just projecting onto the :math:`\vec{\mathbf{e}}_1` axis, that middle step is :math:`\operatorname{proj}_{\vec{\mathbf{e}}_1}`.
 **Compose** the three steps rather than nesting them, and write the last rotation as the
 **inverse of the first**, so it is unmistakable that we simply undo the rotation we did:
 
 .. math::
 
-   \operatorname{proj}(\Box; \vec{\mathbf{a}}) = \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) \circ \operatorname{proj}(\Box; \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1).
+   \operatorname{proj}_{\vec{\mathbf{a}}} = (R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1} \circ \operatorname{proj}_{\vec{\mathbf{e}}_1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}.
 
 Read right to left, the way :math:`\circ` composes: rotate :math:`\vec{\mathbf{a}}` onto
 :math:`\vec{\mathbf{e}}_1`, project onto :math:`\vec{\mathbf{e}}_1` (keep the first coordinate), then run that very
-same rotation **backwards**, :math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) = \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{a}})`.
+same rotation **backwards**, :math:`(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1} = R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{a}}}`.
 The outer map is literally the inner one inverted.
 
 (That is the one fact doing the real work; it is proved once and for all in the library —
@@ -130,12 +130,12 @@ Now the algebra
 
 Stop thinking about geometry — the rest is bookkeeping. Putting the three steps together:
 
-#. **Rotate** both vectors by :math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`:
-   :math:`\vec{\mathbf{x}}' = \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`,
-   :math:`\vec{\mathbf{a}}' = \vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) = |\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`.
+#. **Rotate** both vectors by :math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}`:
+   :math:`\vec{\mathbf{x}}' = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}})`,
+   :math:`\vec{\mathbf{a}}' = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{a}}) = |\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`.
 #. **Project in standard position** — onto the :math:`\vec{\mathbf{e}}_1` axis, which is trivial: keep the
    first coordinate of :math:`\vec{\mathbf{x}}'`, drop the rest, giving :math:`x'_1 * \vec{\mathbf{e}}_1`.
-#. **Rotate back** by :math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` — the same rotation
+#. **Rotate back** by :math:`(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}` — the same rotation
    undone (through :math:`+\theta`, i.e. with the sine negated).
 
 In standard position step 2 is the whole point — the projection is simply the first coordinate,

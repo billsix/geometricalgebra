@@ -69,7 +69,9 @@ big_foot: Point = polar(radius=R * math.cos(THETA), angle=BETA)
 
 fig: PendingFigure
 with unit_circle_scene(
-    lower_left=Point(x=-2.7, y=-1.3), upper_right=Point(x=2.0, y=2.7)
+    lower_left=Point(x=-2.7, y=-1.3),
+    upper_right=Point(x=2.0, y=2.7),
+    relative_along=x_prime,
 ) as fig:
     wedge(
         start=BETA,
@@ -107,7 +109,7 @@ with unit_circle_scene(
     )
     vector(
         head=result,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
+        text=r"$R_{\theta}(\vec{\mathbf{x}})$",
         offset=Point(x=6, y=10),
     )
 

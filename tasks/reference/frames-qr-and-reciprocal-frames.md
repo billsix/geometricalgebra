@@ -72,7 +72,7 @@ Inverses in those courses go through row reduction (RREF / Gauss–Jordan) inste
 
 ## Inverting without row reduction
 
-The forward map `y = f(x; v_1, …, v_k) = Σ x_i * v_i` is multiplication by V. Given `y`:
+The forward map `y = f(x) = Σ x_i * v_i` is multiplication by V. Given `y`:
 
 1. **Dot with the orthonormal set.** `u_j · y = Σ_i c_ij x_i`. This step is `Qᵀ y`, and
    it is trivial only because the `u_j` are orthonormal. With an oblique set, dot

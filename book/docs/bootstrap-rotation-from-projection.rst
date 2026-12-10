@@ -60,8 +60,8 @@ Step 1's rotation by :math:`\theta`, and it is the definition:
 .. math::
    :label: eq-bootstrap-rotation-from-to
 
-   \vec{\mathbf{y}} = \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}})
-     = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2).
+   \vec{\mathbf{y}} = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}})
+     = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}}).
 
 The legs are :math:`|\vec{\mathbf{x}}| * \cos(\theta)` and :math:`|\vec{\mathbf{x}}| * \sin(\theta)`, the first
 triangle's legs times :math:`|\vec{\mathbf{x}}| / |\vec{\mathbf{b}}|`: the same angles, so the same triangle at
@@ -75,15 +75,15 @@ and :math:`\vec{\mathbf{y}}`.
 The same map, as two rotations
 ------------------------------
 
-Step 2's rotation :math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` turns by :math:`-\alpha`, where :math:`\alpha` is
-:math:`\vec{\mathbf{a}}`'s angle; :math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{b}}, \vec{\mathbf{e}}_1)` turns by :math:`\beta`,
+Step 2's rotation :math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}` turns by :math:`-\alpha`, where :math:`\alpha` is
+:math:`\vec{\mathbf{a}}`'s angle; :math:`(R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1})^{-1}` turns by :math:`\beta`,
 :math:`\vec{\mathbf{b}}`'s angle. Rotations add their angles (Step 1), so their composition turns by
 :math:`\beta - \alpha = \theta`:
 
 .. math::
    :label: eq-bootstrap-rotation-from-to-composition
 
-   \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{b}}) = \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{b}}, \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1).
+   R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}} = (R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1})^{-1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}.
 
 Turn :math:`\vec{\mathbf{a}}`'s frame onto the :math:`\vec{\mathbf{e}}_1` axis, then turn the :math:`\vec{\mathbf{e}}_1` axis onto :math:`\vec{\mathbf{b}}`'s
 frame.

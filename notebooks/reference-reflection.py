@@ -27,8 +27,8 @@
 # part that sticks out of it around. In every dimension:
 #
 # $$
-# \operatorname{ref}(A; B)
-#   = \operatorname{proj}(A; B) - \operatorname{rej}(A; B)
+# \operatorname{ref}_{B}(A)
+#   = \operatorname{proj}_{B}(A) - \operatorname{rej}_{B}(A)
 # $$
 #
 # In gacalc it is `A.reflected_across(B)`.
@@ -51,7 +51,7 @@ from gacalc.nbdisplay import values_for
 # ### A vector in the line of a vector
 #
 # $$
-# \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+# \operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})
 #   = \vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}
 # $$
 #
@@ -117,7 +117,7 @@ figures.plane(x=x, a=a, reflection=reflection, values=values_plane)
 # The formula is the plane's:
 #
 # $$
-# \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{p}})
+# \operatorname{ref}_{\vec{\mathbf{p}}}(\vec{\mathbf{x}})
 #   = \vec{\mathbf{p}} * \vec{\mathbf{x}} * \vec{\mathbf{p}}^{-1}
 #   = \frac{2 * (\vec{\mathbf{x}} \cdot \vec{\mathbf{p}})}{|\vec{\mathbf{p}}|^2}
 #     * \vec{\mathbf{p}} - \vec{\mathbf{x}}
@@ -144,7 +144,7 @@ x_space.reflected_across(p).simplified()
 # A plane through the origin is a bivector $B$, and reflecting in it is
 #
 # $$
-# \operatorname{ref}(\vec{\mathbf{x}}; B) = -B * \vec{\mathbf{x}} * B^{-1}
+# \operatorname{ref}_{B}(\vec{\mathbf{x}}) = -B * \vec{\mathbf{x}} * B^{-1}
 # $$
 #
 # In the plane of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, which gacalc names

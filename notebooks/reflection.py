@@ -85,7 +85,7 @@ figures.given(x=x, a=a, values=values)
 # second coordinate changes sign. For
 # $\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2$ the
 # reflection is
-# $\operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_1 * \vec{\mathbf{e}}_1 - x_2 * \vec{\mathbf{e}}_2$.
+# $\operatorname{ref}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}}) = x_1 * \vec{\mathbf{e}}_1 - x_2 * \vec{\mathbf{e}}_2$.
 # Before reading on, predict: what is the reflection of $\vec{\mathbf{e}}_2$? Of
 # $\vec{\mathbf{e}}_1$?
 
@@ -93,7 +93,7 @@ figures.given(x=x, a=a, values=values)
 # ## Step 1: rotate $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis, carrying $\vec{\mathbf{x}}$ along
 #
 # The rotation from $\vec{\mathbf{a}}$'s direction to $\vec{\mathbf{e}}_1$'s,
-# $\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$, from *Proof: Rotate
+# $R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$, from *Proof: Rotate
 # from the Direction of a to the Direction of b*:
 
 # %%
@@ -168,8 +168,8 @@ figures.back(x=x, a=a, reflection=reflection, values=values)
 # across $\vec{\mathbf{a}}$ should be
 #
 # $$
-# \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
-#   - \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}).
+# \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})
+#   - \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}).
 # $$
 #
 # The projection:

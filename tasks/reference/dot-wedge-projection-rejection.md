@@ -15,7 +15,7 @@ For two vectors `a`, `b` with `b ≠ 0`, split `a` relative to `b` into its **pr
 (the part parallel to `b`) and its **rejection** (the part perpendicular to `b`):
 
 ```
-a_∥ = proj(a; b) = (a·b) b⁻¹        a_⊥ = rej(a; b) = (a∧b) b⁻¹
+a_∥ = proj_b(a) = (a·b) b⁻¹        a_⊥ = rej_b(a) = (a∧b) b⁻¹
 ```
 
 so that `a = a_∥ + a_⊥`. Then the geometric product of each part with `b` isolates one
@@ -32,13 +32,13 @@ wedge product is the rejection's.** Adding them recovers `ab = a·b + a∧b`.
 ### The left-multiplied form (the 2D bootstrap's)
 
 The book's Part III states the same fact with the vector projected onto on the **left**,
-as `a · b = a * proj(b; a)` and `a ∧ b = a * rej(b; a)`
+as `a · b = a * proj_a(b)` and `a ∧ b = a * rej_a(b)`
 (`book/docs/bootstrap-product.rst`, `eq-bootstrap-dot-wedge-proj-rej`; Lean
 `mul_proj_eq_dot` / `mul_reject_eq_wedge` in `proofs/GacalcProofs/Bootstrap2D.lean`). It
-is the boxed theorem with the names exchanged: `proj(a; b) * b = a · b` becomes
-`proj(b; a) * a = b · a`, and a vector along `a` commutes with `a`. For the wedge the
-side matters. `a * rej(b; a) = a ∧ b`, while `rej(b; a) * a = b ∧ a`, because a vector
-across `a` anticommutes with `a`. That is also why the mirror `b * rej(a; b)` is
+is the boxed theorem with the names exchanged: `proj_b(a) * b = a · b` becomes
+`proj_a(b) * a = b · a`, and a vector along `a` commutes with `a`. For the wedge the
+side matters. `a * rej_a(b) = a ∧ b`, while `rej_a(b) * a = b ∧ a`, because a vector
+across `a` anticommutes with `a`. That is also why the mirror `b * rej_b(a)` is
 `−(a ∧ b)` (`mul_reject_antisymm`) while the dot's mirror is unchanged
 (`mul_proj_symm`).
 
@@ -65,8 +65,8 @@ Summing the two identities: `a_∥ b + a_⊥ b = (a_∥ + a_⊥) b = a b`, which
 `a·b + a∧b`. The split of `a` into parallel/perpendicular parts *is* the split of `ab`
 into scalar/bivector parts.
 
-(That `proj(a; b)` and `rej(a; b)` genuinely produce the parallel and perpendicular
-parts is the same identity read the other way:
+(That `proj_b(a)` and `rej_b(a)` genuinely produce the parallel and perpendicular parts
+is the same identity read the other way:
 `a = a b b⁻¹ = (a·b + a∧b) b⁻¹ = (a·b)b⁻¹ + (a∧b)b⁻¹`, i.e. `a = a_∥ + a_⊥`, with the
 first term a multiple of `b` and the second orthogonal to it.)
 

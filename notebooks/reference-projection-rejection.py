@@ -28,8 +28,8 @@
 # blade $B$, in every dimension:
 #
 # $$
-# \operatorname{proj}(A; B) = (A \cdot B) * B^{-1}, \qquad
-# \operatorname{rej}(A; B) = (A \wedge B) * B^{-1}
+# \operatorname{proj}_{B}(A) = (A \cdot B) * B^{-1}, \qquad
+# \operatorname{rej}_{B}(A) = (A \wedge B) * B^{-1}
 # $$
 #
 # In gacalc these are `A.projected_onto(B)` and `A.rejected_away_from(B)`.
@@ -52,9 +52,9 @@ from gacalc.nbdisplay import values_for
 # ### A vector onto a vector
 #
 # $$
-# \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+# \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})
 #   = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}, \qquad
-# \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+# \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})
 #   = (\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}
 # $$
 #
@@ -126,9 +126,9 @@ figures.plane(a=a, x=x, projection=projection, values=values_plane)
 # The formulas are the plane's, with a third coordinate:
 #
 # $$
-# \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{p}})
+# \operatorname{proj}_{\vec{\mathbf{p}}}(\vec{\mathbf{x}})
 #   = (\vec{\mathbf{x}} \cdot \vec{\mathbf{p}}) * \vec{\mathbf{p}}^{-1}, \qquad
-# \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{p}})
+# \operatorname{rej}_{\vec{\mathbf{p}}}(\vec{\mathbf{x}})
 #   = (\vec{\mathbf{x}} \wedge \vec{\mathbf{p}}) * \vec{\mathbf{p}}^{-1}
 # $$
 #
@@ -189,8 +189,8 @@ figures.onto_vector(
 # A plane through the origin is a bivector $B$:
 #
 # $$
-# \operatorname{proj}(\vec{\mathbf{x}}; B) = (\vec{\mathbf{x}} \cdot B) * B^{-1},
-# \qquad \operatorname{rej}(\vec{\mathbf{x}}; B) = (\vec{\mathbf{x}} \wedge B) * B^{-1}
+# \operatorname{proj}_{B}(\vec{\mathbf{x}}) = (\vec{\mathbf{x}} \cdot B) * B^{-1},
+# \qquad \operatorname{rej}_{B}(\vec{\mathbf{x}}) = (\vec{\mathbf{x}} \wedge B) * B^{-1}
 # $$
 #
 # When $B$ is a coordinate plane, the projection keeps two coordinates and the rejection
@@ -228,7 +228,7 @@ rejection_from_plane
 
 # %% [markdown]
 # The projection is what is left of $\vec{\mathbf{x}}$,
-# $\operatorname{proj}(\vec{\mathbf{x}}; B) = \vec{\mathbf{x}} - \operatorname{rej}(\vec{\mathbf{x}}; B)$.
+# $\operatorname{proj}_{B}(\vec{\mathbf{x}}) = \vec{\mathbf{x}} - \operatorname{rej}_{B}(\vec{\mathbf{x}})$.
 # Its coordinates are not printed here: with every coordinate a symbol they fill
 # fourteen lines. The call is `w.projected_onto(B)`. Proof: `project_eq_sub_reject` in
 # `proofs/GacalcProofs/Projection3D.lean`.

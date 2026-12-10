@@ -55,7 +55,7 @@ from gacalc.nbdisplay import at_values, values_for
 # $$
 # \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}
 #   = \langle \vec{\mathbf{a}} * \vec{\mathbf{b}} \rangle_2
-#   = \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
+#   = \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
 # $$
 #
 # The first vector, $\vec{\mathbf{a}}$:

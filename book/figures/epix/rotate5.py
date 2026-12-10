@@ -18,7 +18,7 @@
 # ordinary Cartesian frame on the unit circle. The rotation by $\theta$ starts from
 # $\hat{\mathbf{u}}$. One step of the `proof-rotate.rst` sequence; the geometry (β, θ,
 # r) is shared with the other steps through `_rotation_scene.py`, so the last step lands
-# exactly on the goal figure's $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$. Built with
+# exactly on the goal figure's $R_{\theta}(\vec{\mathbf{x}})$. Built with
 # the `epix` Python package (github.com/billsix/epix-mirror) in the style of its
 # `notebooks/`.
 
@@ -47,7 +47,7 @@ y_prime: Point = polar(radius=1, angle=BETA + math.pi / 2)
 rotated: Point = polar(radius=1, angle=BETA + THETA)
 
 fig: PendingFigure
-with unit_circle_scene() as fig:
+with unit_circle_scene(relative_along=x_prime) as fig:
     wedge(
         start=BETA,
         finish=BETA + THETA,

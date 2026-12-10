@@ -30,7 +30,7 @@ def given(a: Vector, x: Vector, values: PlotValues) -> PendingFigure:
     P_A: Point = point_at(value=a, values=values)
     P_X: Point = point_at(value=x, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A, P_X]) as fig:
+    with scene_around(points=[P_A, P_X], relative_along=P_A) as fig:
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
     return fig
@@ -74,7 +74,9 @@ def base(
     P_X_ROTATED: Point = point_at(value=x_rotated, values=values)
     P_ALONG: Point = point_at(value=along, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A_ROTATED, P_X_ROTATED]) as fig:
+    with scene_around(
+        points=[P_A_ROTATED, P_X_ROTATED], relative_along=P_A_ROTATED
+    ) as fig:
         arrow(head=P_X_ROTATED, color=BLACK, text=r"$\vec{\mathbf{x}}'$")
         arrow(head=P_ALONG, color=GREEN, width=2.4)
         arrow(
@@ -108,13 +110,13 @@ def back(a: Vector, x: Vector, projection: Vector, values: PlotValues) -> Pendin
     P_X: Point = point_at(value=x, values=values)
     P_PROJECTION: Point = point_at(value=projection, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A, P_X]) as fig:
+    with scene_around(points=[P_A, P_X], relative_along=P_A) as fig:
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(head=P_PROJECTION, color=GREEN, width=2.4)
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         note(
             at=0.5 * P_PROJECTION,
-            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             color=GREEN,
             offset=Point(x=4, y=-6),
             align=LabelPos.br,
@@ -122,7 +124,7 @@ def back(a: Vector, x: Vector, projection: Vector, values: PlotValues) -> Pendin
         arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
         note(
             at=0.5 * (P_PROJECTION + P_X),
-            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             color=BLUE,
             offset=Point(x=6, y=0),
             align=LabelPos.r,

@@ -76,7 +76,7 @@ values: list[tuple[sympy.Symbol, Real]] = [(b_1, 1), (b_2, 2), (a_1, 2), (a_2, 1
 # ## Where $\vec{\mathbf{b}}$ lands when $\vec{\mathbf{a}}$ is rotated onto the $\vec{\mathbf{e}}_1$ axis
 #
 # The rotation is the projection proof's
-# $\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$, from
+# $R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$, from
 # $\vec{\mathbf{a}}$'s direction to $\vec{\mathbf{e}}_1$'s (`rotation_from_to`):
 
 # %%
@@ -264,7 +264,7 @@ values_with_c: list[tuple[sympy.Symbol, Real]] = [
 # $\vec{\mathbf{b}}$ runs along the quarter turn of
 # $\vec{\mathbf{b}} - \vec{\mathbf{a}}$. Before running the cell, predict the dot
 # product of the side with its quarter turn.
-# $(\vec{\mathbf{b}} - \vec{\mathbf{a}}) \cdot \vec{\mathbf{r}}(\vec{\mathbf{b}} - \vec{\mathbf{a}}; \pi/2)$:
+# $(\vec{\mathbf{b}} - \vec{\mathbf{a}}) \cdot R_{\pi/2}(\vec{\mathbf{b}} - \vec{\mathbf{a}})$:
 
 # %%
 side_dot_turn: Real = (b - a).dot((b - a).rotate_90_degrees()).scalar_part()

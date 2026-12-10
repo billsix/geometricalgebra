@@ -70,7 +70,7 @@ x
 
 # %% [markdown]
 # Now slide the whole sheet by a vector $\vec{\mathbf{b}}$, with the translate
-# $t(\Box; \vec{\mathbf{b}})$:
+# $T_{\vec{\mathbf{b}}}$:
 
 # %%
 b: Vector = G.symbolic_vector(prefix="b")
@@ -110,7 +110,7 @@ R(1 * e_1)
 
 # %% [markdown]
 # Turn, then slide:
-# $f(\Box; \vec{\mathbf{b}}) = t(\Box; \vec{\mathbf{b}}) \circ \vec{\mathbf{r}}(\Box; 45°)$.
+# $f = T_{\vec{\mathbf{b}}} \circ R_{45°}$.
 # It carries the spot $(x_1, x_2)$ of the standard sheet to
 
 # %%
@@ -136,7 +136,7 @@ figures.sheet(function=identity(), values=values)
 # %% [markdown]
 # ## Reading right to left: every step on the standard sheet
 #
-# Read $t(\Box; \vec{\mathbf{b}}) \circ \vec{\mathbf{r}}(\Box; 45°)$ with the inner
+# Read $T_{\vec{\mathbf{b}}} \circ R_{45°}$ with the inner
 # function first. The sheet turns $45°$ about the standard origin; then the turned sheet
 # slides by $\vec{\mathbf{b}}$, measured with the standard arrows. After each step, the
 # next one is measured against the standard sheet, as if nothing had moved.
@@ -175,7 +175,7 @@ for step in relative_steps:
 # the slid origin, which is the same thing said from a different sheet.
 #
 # The check, at every spot: the last function of each sequence, applied to
-# $\vec{\mathbf{x}}$, against $f(\vec{\mathbf{x}}; \vec{\mathbf{b}})$.
+# $\vec{\mathbf{x}}$, against $f(\vec{\mathbf{x}})$.
 # Reading right to left, their difference:
 
 # %%
@@ -205,9 +205,9 @@ relative_steps[1](0 * e_1)
 # ## The order of the functions does matter
 #
 # Reading direction is a choice of story; the order of the functions is not. Slide first
-# and turn after, $\vec{\mathbf{r}}(\Box; 45°) \circ t(\Box; \vec{\mathbf{b}})$, and the
+# and turn after, $R_{45°} \circ T_{\vec{\mathbf{b}}}$, and the
 # slide itself gets turned: the sheet's origin lands at
-# $\vec{\mathbf{r}}(\vec{\mathbf{b}}; 45°)$ instead of $\vec{\mathbf{b}}$. Where each
+# $R_{45°}(\vec{\mathbf{b}})$ instead of $\vec{\mathbf{b}}$. Where each
 # composition carries the origin, first turn then slide:
 
 # %%

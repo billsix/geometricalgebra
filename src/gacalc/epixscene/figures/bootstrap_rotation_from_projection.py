@@ -33,7 +33,7 @@ def first(a: Vector, b: Vector, foot: Vector, values: PlotValues) -> PendingFigu
     P_B: Point = point_at(value=b, values=values)
     P_FOOT: Point = point_at(value=foot, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_A, P_B]) as fig:
+    with scene_around(points=[P_A, P_B], relative_along=P_A) as fig:
         arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         measured_legs(p_a=P_A, p_b=P_B, p_foot=P_FOOT)
@@ -50,7 +50,9 @@ def second(
     P_COS: Point = point_at(value=cos_part, values=values)
     P_ROTATED: Point = point_at(value=rotated, values=values)
     fig: PendingFigure
-    with scene_around(points=[P_X, P_ROTATED], unit_circle=True) as fig:
+    with scene_around(
+        points=[P_X, P_ROTATED], unit_circle=True, relative_along=P_X
+    ) as fig:
         arrow(head=P_ROTATED, color=PURPLE)
         note(
             at=0.5 * P_ROTATED,
@@ -72,7 +74,7 @@ def second(
         arrow(head=P_ROTATED, tail=P_COS, color=BLUE)
         note(
             at=0.5 * (P_COS + P_ROTATED),
-            text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+            text=r"$\sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$",
             color=BLUE,
             offset=Point(x=-4, y=18),
             align=LabelPos.tl,

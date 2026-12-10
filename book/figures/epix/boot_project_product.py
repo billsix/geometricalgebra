@@ -50,7 +50,9 @@ from gacalc.epixscene.scene2d import (
 # %%
 fig: PendingFigure
 with unit_circle_scene(
-    lower_left=Point(x=-0.45, y=-0.45), upper_right=Point(x=2.0, y=1.35)
+    lower_left=Point(x=-0.45, y=-0.45),
+    upper_right=Point(x=2.0, y=1.35),
+    relative_along=INVERSE_A,
 ) as fig:
     epix.pen(color=epix.black(intensity=0.5), width=0.8)
     epix.dashed()

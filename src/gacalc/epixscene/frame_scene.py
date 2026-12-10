@@ -73,6 +73,7 @@ from gacalc.epixscene.scene2d import (
     arc_radius,
     basis_vectors,
     grid,
+    relative_grid,
 )
 from gacalc.epixscene.scene2d import unit_circle as draw_unit_circle
 from gacalc.epixscene.scene3d import PendingFigure, basis_vectors3
@@ -125,6 +126,8 @@ def scene_2d(
     basis: bool = True,
     ruled: bool = True,
     unit_circle: bool = False,
+    relative_along: Point | None = None,
+    relative_across: Point | None = None,
 ) -> Generator[PendingFigure]:
     """A 2D figure with light, unlabelled axes and the labelled basis vectors, at the
     book's 2D scale.
@@ -136,7 +139,9 @@ def scene_2d(
     The box is ruled with the whole-step coordinate grid; pass ``ruled=False`` for a
     figure whose subject is a grid or number line of its own. ``unit_circle=True``
     draws the unit circle, for a figure that compares a length with 1 or turns a
-    vector."""
+    vector. Pass ``relative_along`` (and ``relative_across``, for a frame) to rule the
+    relative graph paper that vector implies over the standard one
+    (``scene2d.relative_grid``)."""
     if unit_circle:
         # widen the box to hold the whole circle
         lower_left = Point(x=min(lower_left.x1(), -1.15), y=min(lower_left.x2(), -1.15))
@@ -157,6 +162,13 @@ def scene_2d(
         epix.font_size(size="large")
         if ruled:
             grid(lower_left=lower_left, upper_right=upper_right, color=COORDINATE_GRID)
+        if relative_along is not None:
+            relative_grid(
+                lower_left=lower_left,
+                upper_right=upper_right,
+                along=relative_along,
+                across=relative_across,
+            )
         if unit_circle:
             draw_unit_circle()
         epix.pen(color=epix.black(intensity=0.5), width=0.8)
