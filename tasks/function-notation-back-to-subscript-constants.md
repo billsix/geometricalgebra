@@ -1,6 +1,6 @@
 # Write functions with subscript constants again (`T_b`, `S_m`), not `f(x; constants)`
 
-**Status:** proposed — needs go-ahead (open questions below)
+**Status:** ready — questions answered 2026-12-10; needs go-ahead to implement
 
 **Priority:** 3
 
@@ -49,61 +49,65 @@ states the subscript rules instead; the gates pass.
 - **Scale today:** 65 notebooks contain `; `-style arguments; 24 notebook lines use
   `\Box`.
 
-## What the 2026-12-01 task changed — one change or several
+## What the 2026-12-01 task changed, and what happens to each
 
-It bundled separate decisions. The maintainer's 2026-12-10 request settles only the
-first; the rest are questions below.
+It bundled separate decisions. Each row's fate was decided 2026-12-10 ("Decisions"
+below).
 
-| # | Change | Settled? |
+| # | Change | Decision |
 | -- | -- | -- |
 | A | Constants after a semicolon, `t(x; b)`, rather than subscripts, `T_b(x)` | Undo |
-| B | Lowercase names (`s`, `t`, `r`) rather than `S`, `T`, `R` | Goes with A? (q2) |
-| C | Composition with an empty box, `t(□; b) ∘ s(□; m)`, rather than `T_b ∘ S_m` | Undo, by the request |
-| D | The input is always `x`, the output `y`, bold with an arrow | q1 |
-| E | No destructured arguments (`f(1 * e_1)` banned; "Let `x = 1 * e_1`. Then …") | q1 |
-| F | Axes called "the `e_1` axis", not "the x-axis" | q1 |
-| G | Projection always goes "`x` onto `a`"; `product-from-projection` builds `a * b` | q1 |
-| H | `≝` for "two names for one thing" and the "Most books write … This book writes …" sentence | q3 |
-| I | The `notation` chapter (`book/docs/notation.rst`, `notebooks/notation.py`) | q4 |
-| J | gacalc's `latex_repr` labels | q5 |
+| B | Lowercase names (`s`, `t`, `r`) rather than `S`, `T`, `R` | Undo: uppercase |
+| C | Composition with an empty box, `t(□; b) ∘ s(□; m)`, rather than `T_b ∘ S_m` | Undo |
+| D | The input is always `x`, the output `y`, bold with an arrow | Keep |
+| E | No destructured arguments (`f(1 * e_1)` banned; "Let `x = 1 * e_1`. Then …") | Keep |
+| F | Axes called "the `e_1` axis", not "the x-axis" | Keep |
+| G | Projection always goes "`x` onto `a`"; `product-from-projection` builds `a * b` | Keep |
+| H | `≝` for "two names for one thing" and the "Most books write … This book writes …" sentence | Undo |
+| I | The `notation` chapter (`book/docs/notation.rst`, `notebooks/notation.py`) | Rewrite |
+| J | gacalc's `latex_repr` labels | Undo: subscripts |
 
-## Plan (after the questions are answered)
+## Decisions
+
+All 2026-12-10, William Emerison Six <billsix@gmail.com>, who took the agent's
+recommendation on each question ("your recommendations to all").
+
+1. **Rows D–G stay:** the input `x` and output `y`, no destructured arguments, the
+   `e_1` axis names, and projection "`x` onto `a`". They do not depend on how constants
+   are written: `T_b(x)` still has `x` as its input.
+2. **Uppercase names, as before 2026-12-01:** `S_m`, `T_b`, `R_a^b`. `proj_a`, `rej_a`,
+   `ref_a` keep their operator names.
+3. **Drop the "Most mathematics books write … This book writes …" sentence and `≝`**:
+   with subscripts the book writes the usual spelling, so there is nothing to translate.
+   If a page uses `≝` for something other than the two spellings, keep it there.
+4. **Rewrite the `notation` chapter** (`book/docs/notation.rst`,
+   `notebooks/notation.py`) to explain subscript constants: the subscript is held fixed,
+   the argument varies, `∘` reads right to left (`f = T_b ∘ S_m`), plus the kept rules
+   (input `x`, "Let `x = …`. Then …", the `e_1` axis).
+5. **gacalc's printed labels go back to subscripts:** `T_{b}`, `S_{m}`, `R_{a}^{b}`,
+   and the inverses as a reader computes them (`T_{-b}`, `S_{\frac{1}{m}}`) or with
+   `^{-1}`, matching the prose. This is a consumer-visible change, so it gets a
+   `CHANGELOG.md` entry.
+6. **Rotation by an angle is `R_θ(x)`**, matching `R_a^b`.
+
+## Plan
 
 1. Rewrite `tasks/reference/function-notation.md` to the subscript rules and the table
-   of functions (`S_m`, `T_b`, `R_θ` or `R(θ)`, `R_a^b`, `proj_a`, `rej_a`, `ref_a`,
-   frame map), keeping the rules for whatever of D–H stays; fix `CLAUDE.md` to match
-   (the "Functions: `y = f(x; constants)`" section, and the examples in "Book: one name
-   per operation", which write `proj(x; a)` and `r(x; π/2)`).
-2. Discover every semicolon argument and `\Box` with `git grep` over `book/`,
-   `notebooks/`, `figures/`, `tasks/reference/`, `CLAUDE.md`; save it as
+   of functions (`S_m`, `T_b`, `R_θ`, `R_a^b`, `proj_a`, `rej_a`, `ref_a`, the frame
+   map), keeping rules D–G and dropping the `≝` and the box rules; fix `CLAUDE.md` to
+   match (the "Functions: `y = f(x; constants)`" section, and the examples in "Book: one
+   name per operation", which write `proj(x; a)` and `r(x; π/2)`).
+2. Discover every semicolon argument, `\Box` and `≝` with `git grep` over `book/`,
+   `notebooks/`, `src/gacalc/epixscene/`, `tasks/reference/`, `CLAUDE.md`; save it as
    `tasks/adhoc/function-notation-back-to-subscript-constants/discover.sh` with its
    worklog under `data/`.
 3. Codemod the mechanical part (`t(x; b)` → `T_{b}(x)`, `t(\Box; b) \circ s(\Box; m)`
-   → `T_{b} \circ S_{m}`), idempotent and proved; hand-edit prose page by page against
-   the pre-change text.
-4. gacalc labels (if q5 says so): `function_label` prints the subscript form; update
-   its doctests and tests, and the explorations' titles; `CHANGELOG.md` entry, since
-   the printed labels are consumer-visible.
+   → `T_{b} \circ S_{m}`, `r(x; θ)` → `R_{\theta}(x)`), idempotent and proved;
+   hand-edit prose page by page against the pre-change text
+   (`git show 1ca928d4^:<path>`), and rewrite the `notation` chapter.
+4. gacalc labels: `function_label` prints the subscript form; update its doctests and
+   tests, and the explorations' titles; `CHANGELOG.md` `[Unreleased]` entry.
 5. Gates in the image via `make shell-exec`: the format steps, pyright over
    `notebooks/`, the tests, the doc-region check, a book build with no overfull
    equations; look at the changed figures and PDF pages.
 6. Done-record; harvest into `tasks/reference/function-notation.md`; archive.
-
-## Open questions
-
-1. Of the other changes the 2026-12-01 task made (rows D–G above: input always `x`, no
-   destructured arguments, `e_1` axis names, projection always "`x` onto `a`"), which
-   do you want undone along with the semicolon? Recommendation: keep all four; they
-   are independent of how constants are written (`T_b(x)` still has `x` as its input).
-2. Uppercase names again (`S_m`, `T_b`, `R_a^b`), as before 2026-12-01, rather than
-   lowercase `s_m`, `t_b`? Recommendation: uppercase, as before.
-3. Keep the "Most mathematics books write … This book writes …" sentence and `≝` (row
-   H)? With subscripts the book matches the usual spelling, so recommendation: drop the
-   sentence; keep `≝` only if another page still uses it.
-4. The `notation` chapter (row I): rewrite it to explain subscript constants and
-   composition, or remove it? Recommendation: rewrite it; a page that says "the
-   subscript is held fixed, the argument varies, `∘` reads right to left" still helps.
-5. Change gacalc's printed labels back to `T_{b}`, `S_{m}`, `R_{a}^{b}` too (row J,
-   `66644626`)? Recommendation: yes, so a notebook's output matches its prose.
-6. The rotation by an angle was `r(x; θ)`; before 2026-12-01 pages wrote `r(a; θ)` and
-   `r(v; θ)`. Write it `R_θ(x)`? Recommendation: `R_θ`, matching `R_a^b`.
