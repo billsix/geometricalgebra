@@ -500,8 +500,11 @@ is the bridge between them.
 A symbolic cross-construction check must test that `c_k − w_k` (or the scaled
 difference) is the zero multivector, not `c_k == w_k`. `Gn.__eq__` is structural, and
 two constructions of the same vector give structurally different sympy expressions.
-Subtraction simplifies to exact zero, `==` does not. There is no Lean version yet:
-frames in Lean are `tasks/lean-frame-coverage.md`, which is parked.
+Subtraction simplifies to exact zero, `==` does not. Lean proves both forms for n = 2
+and 3 (`hestenes_second`, `hestenes_third`, `hestenes_inverse_second`,
+`hestenes_inverse_third` in `proofs/GacalcProofs/ReciprocalFrame2D.lean` /
+`ReciprocalFrame3D.lean`, 2026-12-10), along with the rest of `frame.py`: see
+`tasks/reference/lean-ga-proof-architecture.md` (coverage map).
 
 ## Design facts about `frame.py` (from `tasks/archive/2026/11/18/define-frame.md`)
 
