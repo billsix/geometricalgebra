@@ -15,7 +15,8 @@ are in `tasks/reference/function-notation.md`; the reader's explanation is
 - **Why a forward rewrite, not `git revert`:** 125 commits sat on top of the 2026-12-01
   ones (`1ca928d4`, `39c63044`, `66644626`); a trial revert in a scratch worktree
   conflicted in 6, 9 and 40 files, and would also have dropped the rules kept below.
-- **Codemod:** `tasks/adhoc/function-notation-back-to-subscript-constants/`
+- **Codemod (one-shot, removed at archive; in git history):**
+  `tasks/adhoc/function-notation-back-to-subscript-constants/`
   (`discover.sh`, its worklog `data/before.txt` and `data/files.txt`, and
   `rewrite_notation.py`, a balanced-parenthesis rewriter with doctests; idempotent, a
   second run changed 0 files). It rewrote about 108 files: book pages, notebooks, figure
