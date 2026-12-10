@@ -33,7 +33,7 @@ from _helpers import random_vector
 from _pytest.mark.structures import ParameterSet
 
 from gacalc import g2, g3
-from gacalc.base import MultiVectorBase
+from gacalc.base import MultiVectorBase, Real
 from gacalc.frame import (
     all_wedged_except_the_kth,
     are_linearly_independent,
@@ -123,6 +123,33 @@ def test_non_vector_input_raises() -> None:
     """A frame is a set of *vectors*; a bivector member is a category error."""
     with pytest.raises(ValueError):
         is_frame([1 * e_1, e_1 ^ e_2])  # e_1 ∧ e_2 is a bivector
+
+
+# twin: GacalcProofs.G3.vol3_eq_zero_iff_inPlane
+# twin: GacalcProofs.G3.vol3_eq_zero_of_inPlane
+# twin: GacalcProofs.G3.inPlane_of_vol3_eq_zero
+def test_vector_in_the_plane_has_zero_volume_symbolic() -> None:
+    """Three vectors are dependent exactly when ``a ∧ b ∧ c = 0``: a vector
+    ``c = x * a + y * b`` in the plane of ``a`` and ``b`` has zero volume with them,
+    so it is not a frame, and the plane projection's coordinates
+    ``((a · c) * |b|² − (b · c) * (a · b)) / |a ∧ b|²`` and
+    ``((b · c) * |a|² − (a · c) * (a · b)) / |a ∧ b|²`` give back ``x`` and ``y``."""
+    x: sympy.Symbol
+    y: sympy.Symbol
+    x, y = sympy.symbols("x y")
+    a: g3.Vector = g3.G.symbolic_vector(prefix="a")
+    b: g3.Vector = g3.G.symbolic_vector(prefix="b")
+    c: g3.Vector = g3.G.from_real(x) * a + g3.G.from_real(y) * b
+    assert (a ^ b ^ c) == g3.G.zero()
+    assert not is_frame([a, b, c])
+    a_dot_b: Real = a.dot(b).scalar_part()
+    a_dot_c: Real = a.dot(c).scalar_part()
+    b_dot_c: Real = b.dot(c).scalar_part()
+    area_squared: Real = (a ^ b).magnitude_squared()
+    x_back: Real = (a_dot_c * b.magnitude_squared() - b_dot_c * a_dot_b) / area_squared
+    y_back: Real = (b_dot_c * a.magnitude_squared() - a_dot_c * a_dot_b) / area_squared
+    assert sympy.simplify(x_back - x) == 0
+    assert sympy.simplify(y_back - y) == 0
 
 
 # --- require_frame ---------------------------------------------------------
@@ -222,6 +249,9 @@ def test_make_orthogonal_frame_raises_on_dependent() -> None:
 # "Hestenes' orthogonalization equals rejection".
 
 
+# twin: GacalcProofs.G2.hestenes_second
+# twin: GacalcProofs.G3.hestenes_second
+# twin: GacalcProofs.G3.hestenes_third
 @pytest.mark.parametrize("frame", FRAMES_WITH_SLOW_3D_SYMBOLIC)
 def test_hestenes_parallel_to_rejection(frame: Sequence[MultiVectorBase]) -> None:
     """Hestenes' reverse-based ``c_k`` points the same way as the rejection ``w_k``
@@ -261,6 +291,9 @@ def test_hestenes_parallel_to_rejection_numeric(dim: int) -> None:
 # difference eager-simplifying to the zero vector, as the reverse tests do.
 
 
+# twin: GacalcProofs.G2.hestenes_inverse_second
+# twin: GacalcProofs.G3.hestenes_inverse_second
+# twin: GacalcProofs.G3.hestenes_inverse_third
 @pytest.mark.parametrize("frame", FRAMES_WITH_SLOW_3D_SYMBOLIC)
 def test_hestenes_inverse_equals_rejection_exactly(
     frame: Sequence[MultiVectorBase],

@@ -126,6 +126,8 @@ def frame_3d_coefficients(frame_3d: Frame) -> tuple[tuple[Real, ...], ...]:
 # --- The representation: orthogonal set + triangular coefficients ---------
 
 
+# twin: GacalcProofs.G2.dot_reject_self
+# twin: GacalcProofs.G3.dot_reject_plane_reject_line
 @pytest.mark.parametrize(
     "frame_name",
     ["frame_2d", pytest.param("frame_3d", marks=pytest.mark.slow)],
@@ -143,6 +145,8 @@ def test_orthogonal_vectors_are_mutually_orthogonal(
     )
 
 
+# twin: GacalcProofs.G2.frame_coefficients_triangular
+# twin: GacalcProofs.G3.frame_coefficients_triangular
 @pytest.mark.parametrize(
     "frame_name",
     ["frame_2d", pytest.param("frame_3d", marks=pytest.mark.slow)],
@@ -163,6 +167,9 @@ def test_coefficients_are_triangular_with_unit_diagonal(
 
 # frame_3d is slow alone (the 3D coefficients, about 220 s); it ran in 4 s only after
 # the triangular test above had warmed sympy's cache.
+# twin: GacalcProofs.G2.rebuild_second
+# twin: GacalcProofs.G3.rebuild_second
+# twin: GacalcProofs.G3.rebuild_third
 @pytest.mark.parametrize(
     "frame_name",
     ["frame_2d", pytest.param("frame_3d", marks=pytest.mark.slow)],
@@ -201,6 +208,10 @@ def test_iter_yields_the_original_vectors(
     assert len(frame) == len(vectors)
 
 
+# twin: GacalcProofs.G2.normSq_reject_mul
+# twin: GacalcProofs.G3.normSq_reject_line_mul
+# twin: GacalcProofs.G3.normSq_reject_plane_mul
+# twin: GacalcProofs.G3.prod_normSq_orthogonal
 @pytest.mark.parametrize(
     ("frame_name", "vectors"),
     [

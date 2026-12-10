@@ -15,7 +15,10 @@ import GacalcProofs.Projection2D
     * that the **last reciprocal vector is the last rejection** divided by its squared length, and that
       the rejection is perpendicular to `a₁`;
     * that **both inverses** of `Frame.to_invertible_function` (`"reciprocal"` and `"peel"`) undo the
-      forward map `f(x) = (x*e₁)*a₁ + (x*e₂)*a₂` on both sides, and agree.
+      forward map `f(x) = (x*e₁)*a₁ + (x*e₂)*a₂` on both sides, and agree;
+    * **`Frame`'s orthogonal set** `w₁ = a₁`, `w₂`: the coefficient table triangular with a unit
+      diagonal, the rebuild of `a₂`, `|w₂|²*|a₁|² = |a₁ ∧ a₂|²`, and the **Hestenes closed form**
+      `c₂ = ã₁*(a₁ ∧ a₂) = |a₁|²*w₂` (and `= w₂` with the inverse).
 
     The frame hypothesis is "the wedge of all frame vectors is nonzero", written `normSq (a₁ ∧ a₂) ≠ 0`.
     Statements take vectors with `IsVector` hypotheses; coordinates appear only inside proofs and in the
@@ -311,5 +314,72 @@ theorem invReciprocal_eq_invPeel {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVec
       = invReciprocal a1 a2 (frameMap a1 a2 (invPeel a1 a2 y)) := by
         rw [frameMap_invPeel ha1 ha2 hy hA]
     _ = invPeel a1 a2 y := invReciprocal_frameMap ha1 ha2 hpeel hA
+
+/-! ### `Frame`'s orthogonal set: the triangular table, the rebuild, the area
+
+    `Frame.orthogonal_vectors()` (`make_orthogonal_frame`) builds `w₁ = a₁`, `w₂ = reject a₁ a₂`.
+    They are perpendicular (`dot_reject_self`). -/
+
+-- twin: GacalcProofs.G2.frame_coefficients_triangular
+/-- **The coefficient table is triangular with a unit diagonal** (`Frame.coefficients()`): the
+    entry `(w₂·a₁)/|w₂|²` is zero, and the diagonal ones are `1`, because `w_i·a_i = |w_i|²`. -/
+theorem frame_coefficients_triangular {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (hA : normSq (wedge a1 a2) ≠ 0) :
+    dot (reject a1 a2) a1 = 0 ∧ dot a1 a1 = normSq a1 ∧
+      dot (reject a1 a2) a2 = normSq (reject a1 a2) :=
+  ⟨dot_reject_self ha1 ha2 hA, dot_self_vec_eq_normSq ha1, dot_reject_second ha1 ha2 hA⟩
+
+-- twin: GacalcProofs.G2.rebuild_second
+/-- **The coefficients rebuild `a₂`** (what `iter(frame)` computes):
+    `a₂ = ((w₁·a₂)/|w₁|²)*w₁ + ((w₂·a₂)/|w₂|²)*w₂`, with `w₁ = a₁`. -/
+theorem rebuild_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (hA : normSq (wedge a1 a2) ≠ 0) :
+    a2 = add (smul (dot a1 a2 / normSq a1) a1)
+      (smul (dot (reject a1 a2) a2 / normSq (reject a1 a2)) (reject a1 a2)) := by
+  obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
+  have hd := area_ne_zero_vec hA
+  have hn := sumSq_ne_zero_of_area hd
+  have hw2 : normSq (reject (vec p q) (vec r t)) ≠ 0 := by
+    rw [normSq_reject_vec hn]; exact div_ne_zero (pow_ne_zero 2 hd) hn
+  rw [dot_reject_second ha1 ha2 hA, div_self hw2, reject_vec hn, normSq_vec, dot_vec]
+  ext <;> simp only [add, smul, vec] <;> field_simp <;> ring
+
+-- twin: GacalcProofs.G2.normSq_reject_mul
+/-- **The second squared length is a ratio of areas:** `|w₂|²*|a₁|² = |a₁ ∧ a₂|²`, so
+    `|w₁|²*|w₂|² = |a₁ ∧ a₂|²`. -/
+theorem normSq_reject_mul {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha1n : normSq a1 ≠ 0) : normSq (reject a1 a2) * normSq a1 = normSq (wedge a1 a2) := by
+  obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
+  have hn : p ^ 2 + q ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
+  rw [normSq_reject_vec hn, normSq_vec, normSq_wedge_vec]
+  field_simp
+
+/-! ### The Hestenes closed form (`make_orthogonal_frame_hestenes`, H&S p. 27 eqs 3.1–3.2)
+
+    `c₂ = ã₁*(a₁ ∧ a₂)` equals `|a₁|²*w₂`; with `inverse` in place of the reverse
+    (`make_orthogonal_frame_hestenes_inverse`) it equals `w₂` exactly. -/
+
+-- twin: GacalcProofs.G2.hestenes_second
+/-- **`c₂ = ã₁*(a₁ ∧ a₂) = |a₁|²*w₂`.** -/
+theorem hestenes_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha1n : normSq a1 ≠ 0) :
+    mul (reverse a1) (wedge a1 a2) = smul (normSq a1) (reject a1 a2) := by
+  obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
+  have hn : p ^ 2 + q ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
+  rw [reject_vec hn, normSq_vec]
+  ext <;> simp only [mul, reverse, wedge, smul, vec] <;> field_simp <;> ring
+
+-- twin: GacalcProofs.G2.hestenes_inverse_second
+/-- **`a₁⁻¹*(a₁ ∧ a₂) = w₂`**, exactly. -/
+theorem hestenes_inverse_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha1n : normSq a1 ≠ 0) : mul (inverse a1) (wedge a1 a2) = reject a1 a2 := by
+  obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
+  have hn : p ^ 2 + q ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
+  rw [reject_vec hn, inverse, normSq_vec]
+  ext <;> simp only [mul, reverse, wedge, smul, vec] <;> field_simp <;> ring
 
 end GacalcProofs.G2
