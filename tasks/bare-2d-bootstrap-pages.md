@@ -25,8 +25,13 @@ maintainer has not yet named.
   form the captioned, numbered toctree "Part III — The 2D Bootstrap" at the end of
   `book/docs/index.rst`.
 - Notebooks: `notebooks/bootstrap-*.py`, same names, jupytext percent format.
-- Figures: `book/figures/epix/_bootstrap_scene.py`, `boot_*.py`. Step 2 uses
-  `sp2`–`sp5`.
+- Figures, two kinds:
+  - the pages' prebuilt figures, `book/figures/epix/_bootstrap_scene.py` and
+    `boot_*.py`, rendered to `_static/epix/boot-*`; Step 2 uses Part I's `sp2`–`sp5`;
+  - the notebooks' live figures, one module per notebook,
+    `src/gacalc/epixscene/figures/bootstrap_*.py`, drawn with
+    `src/gacalc/epixscene/bootstrap_live.py` (each figure cell is one call, since
+    2026-12-08).
 - Lean: `proofs/GacalcProofs/Bootstrap2D.lean`, plus the existing theorems each page
   cites.
 - The current design rules, and the page → Lean table, are in
@@ -46,35 +51,37 @@ maintainer has not yet named.
 Updated 2026-11-16 after
 `tasks/archive/2026/11/16/bootstrap-dot-wedge-from-proj-rej.md`,
 `quarter-turn-as-named-base-case.md` and `bootstrap-notebooks-show-derivations.md`.
+Notation updated 2026-12-10 to the subscript-constant form the pages use again
+(`tasks/archive/2026/12/10/function-notation-back-to-subscript-constants.md`).
 
 1. **Rotation, from precalculus:** the base case first, the quarter turn
-   `r(x; π/2) = (−x₂, x₁)` (`eq-bootstrap-quarter-turn`). Then
-   `r(x; θ) = cos(θ) * x + sin(θ) * r(x; π/2)` from the angle-addition identities. It
+   `R_{π/2}(x) = (−x₂, x₁)` (`eq-bootstrap-quarter-turn`). Then
+   `R_θ(x) = cos(θ) * x + sin(θ) * R_{π/2}(x)` from the angle-addition identities. It
    keeps length, angles add, and it is linear.
-2. **Projection of `x` onto `a`, from rotation:** the base cases `proj(x; e₁) = x₁ * e₁`
-   and `rej(x; e₁) = x₂ * e₂`, then
-   `proj(□; a) = r⁻¹(□; a, e₁) ∘ proj(□; e₁) ∘ r(□; a, e₁)` (and `rej(□; a)` the same
-   way). These give `x'₁ = (a₁*x₁ + a₂*x₂)/|a|`, `x'₂ = (a₁*x₂ − a₂*x₁)/|a|`,
-   `proj(x; a) = (a₁*x₁ + a₂*x₂)/(a₁² + a₂²) * a` and
-   `rej(x; a) = (a₁*x₂ − a₂*x₁)/(a₁² + a₂²) * r(a; π/2)`.
+2. **Projection of `x` onto `a`, from rotation:** the base cases
+   `proj_{e₁}(x) = x₁ * e₁` and `rej_{e₁}(x) = x₂ * e₂`, then
+   `proj_a = (R_a^{e₁})⁻¹ ∘ proj_{e₁} ∘ R_a^{e₁}` (and `rej_a` the same way). These give
+   `x'₁ = (a₁*x₁ + a₂*x₂)/|a|`, `x'₂ = (a₁*x₂ − a₂*x₁)/|a|`,
+   `proj_a(x) = (a₁*x₁ + a₂*x₂)/(a₁² + a₂²) * a` and
+   `rej_a(x) = (a₁*x₂ − a₂*x₁)/(a₁² + a₂²) * R_{π/2}(a)`.
 3. **Rotation from `a` to `b`, from projection, for every `x`:** one right triangle
    drawn twice.
    - First, `b` measured against `a`: `cos(θ) = b'₁/|b|`, `sin(θ) = b'₂/|b|`.
-   - Then the same triangle on `x`: `y = cos(θ) * x + sin(θ) * r(x; π/2)`.
+   - Then the same triangle on `x`: `y = cos(θ) * x + sin(θ) * R_{π/2}(x)`.
    - The page also shows:
-     - the composition `r⁻¹(□; b, e₁) ∘ r(□; a, e₁)`;
+     - the composition `R_a^b = (R_b^{e₁})⁻¹ ∘ R_a^{e₁}`;
      - that it is a rotation and linear;
      - that only directions matter;
      - `â ↦ b̂`.
 4. **The geometric product, from projection:** `a * b = |a| * (b'₁ + b'₂ * e₁₂)`. It
    equals the product of the multiplication rules and splits as `a · b + a ∧ b`. The
    page also shows:
-   - the quarter turn as a product, `r(x; π/2) = x * e₁₂`;
-   - `a · b = a * proj(b; a)` and `a ∧ b = a * rej(b; a)`, stated as results, with the
-     mirrors `b * proj(a; b) = a · b` and `b * rej(a; b) = −(a ∧ b)`;
+   - the quarter turn as a product, `R_{π/2}(x) = x * e₁₂`;
+   - `a · b = a * proj_a(b)` and `a ∧ b = a * rej_a(b)`, stated as results, with the
+     mirrors `b * proj_b(a) = a · b` and `b * rej_b(a) = −(a ∧ b)`;
    - `â * b̂ = cos(θ) + sin(θ) * e₁₂`.
-5. **Projection through the product:** second versions `proj(x; a) = (x · a) * a⁻¹` and
-   `rej(x; a) = (x ∧ a) * a⁻¹`, each shown equal to Step 2's.
+5. **Projection through the product:** second versions `proj_a(x) = (x · a) * a⁻¹` and
+   `rej_a(x) = (x ∧ a) * a⁻¹`, each shown equal to Step 2's.
 6. **Rotation through the product:** the one-sided `x * (â * b̂)` (2D only), then the
    sandwich `R * x * R⁻¹` with `R = b * a + |a| * |b|`, and a proof that the two agree.
 
@@ -183,13 +190,54 @@ with the "names exchanged" notes on the pages, came from the input having no fix
 The six pages, their notebooks and figures were rewritten (`r(x; θ)`, `proj(x; a)`,
 `r(x; a, b)`), and `boot_sp2` to `boot_sp5` were deleted as copies of `sp2` to `sp5`.
 
+### 2026-11-17 to 2026-12-10: book-wide sweeps that reached these pages
+
+None of these was work on this task; each changed the six pages, notebooks or figures
+along with the rest of the book. Recorded so the next iteration starts from the current
+state (each archived record names the files):
+
+- **Notation, twice.** The 2026-12-01 `f(x; constants)` notation above was reverted on
+  2026-12-10 to subscript constants: `R_{π/2}(x)`, `R_θ(x)`, `R_a^b(x)`, `proj_a(x)`,
+  composed as `(R_b^{e₁})⁻¹ ∘ R_a^{e₁}`
+  (`tasks/archive/2026/12/10/function-notation-back-to-subscript-constants.md`). The
+  pages and `tasks/reference/reduction-to-standard-position.md` use it now; the steps
+  above were updated to match.
+- **Notebooks.** Cancellations shown with numbered underbraces
+  (`tasks/archive/2026/11/20/cancellation-underbrace-everywhere.md`), the displays that
+  proved nothing dropped
+  (`tasks/archive/2026/11/22/prune-unneeded-cancellation-checks.md`), symbolic vectors
+  built with `G.symbolic_vector`
+  (`tasks/archive/2026/11/30/symbolic-constructors-sweep-the-teaching-notebooks.md`),
+  and every live figure moved into its notebook's figure module
+  (`tasks/archive/2026/12/08/notebook-figure-helpers.md`).
+- **Pages.** Unit planes written as products of basis vectors
+  (`tasks/archive/2026/11/22/spell-out-basis-blades-as-vector-products.md`), and heading
+  underlines lengthened
+  (`tasks/archive/2026/11/22/book-product-from-projection-title-underline.md`).
+- **Figures.** The angle on every dot product and the turn on every wedge
+  (`tasks/archive/2026/11/29/figures-show-angle-on-dot-and-turn-direction-on-wedge.md`),
+  the coordinate grid and unit circle
+  (`tasks/archive/2026/11/30/figures-coordinate-grid-and-unit-circle-in-the-plane.md`),
+  labels moved off each other
+  (`tasks/archive/2026/11/30/figures-fix-label-collisions-in-plane-figures.md`; one
+  label in `bootstrap-rotation-from-projection#2` still crosses a line, its record
+  says), angle arcs of radius one with a direction arrow
+  (`tasks/archive/2026/12/09/angle-arcs-radius-one-and-direction-arrow.md`), and both
+  graph papers (`tasks/archive/2026/12/10/figures-draw-both-graph-papers.md`).
+- **Lean.** The proof cleanup kept `Bootstrap2D.lean` whole: no duplicate of its
+  theorems exists in `RotateFromTo2D.lean` or `Projection2D.lean`
+  (`tasks/archive/2026/12/01/lean-proofs-fit-cleanup-leftovers.md`, item 3). Its `<;>`
+  chains were fixed for the `--wfail` gate
+  (`tasks/archive/2026/11/25/lean-proofs-remove-extras.md`).
+
 ### What was kept and what was dropped
 
 - **Kept:**
   - all six pages and notebooks;
   - the figures `boot_rotate`, `boot_rotate_from_projection` (two triangles),
     `boot_product`, `boot_project_product` (`a⁻¹`), `boot_rotate_onesided`,
-    `boot_rotate_sandwich`, `boot_sp2`–`boot_sp5`;
+    `boot_rotate_sandwich` (`boot_sp2`–`boot_sp5` were deleted on 2026-12-01, see
+    above);
   - every Lean theorem in `Bootstrap2D.lean`.
 - **Dropped:**
   - Step 2's use of Part I's `sp*` figures;
@@ -215,6 +263,10 @@ The six pages, their notebooks and figures were rewritten (`r(x; θ)`, `proj(x; 
   - The Step 3 and Step 6 PDF pages and the Step 2 figures were checked visually.
 - No `CHANGELOG.md` entry: no consumer-facing library change.
 
+Since then (2026-12-10): `make ci-local` passed on the merged tree (format, test,
+generated, notebooks, lean), which covers the notebooks' types and the Lean. It does not
+run `make docs`, so the six PDF pages have not been looked at since the sweeps above.
+
 ## Next iteration
 
 The maintainer will say what to change. When work resumes, read this doc and the
@@ -225,3 +277,9 @@ The maintainer named the first changes on 2026-11-16, done the same day: name th
 projection and rejection `proj_a(b)` and `rej_a(b)`, and define the dot and wedge as
 `a * proj_a(b)` and `a * rej_a(b)`. That work is recorded in
 `tasks/archive/2026/11/16/bootstrap-dot-wedge-from-proj-rej.md`.
+
+## Open questions
+
+1. What should the next iteration change? If nothing is planned yet, the recommendation
+   (2026-12-10) is to archive this task as a done-record of the first iteration and
+   reopen it, rather than starting a new task, when the changes are named.

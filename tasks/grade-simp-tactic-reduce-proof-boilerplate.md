@@ -63,6 +63,26 @@ whether it finishes with `ring`/`ext <;> ring` or leaves that to the caller, and
 handles the divide-by-`normSq` proofs (which also need the grouped-`^2` denominator fact
 and `field_simp [hr]` — see the recipes doc).
 
+## The corpus since 2026-10-04 (counted 2026-12-10)
+
+The proof cleanup of 2026-11-22 to 12-01
+(`tasks/archive/2026/11/23/lean-proofs-fit-cleanup.md`,
+`tasks/archive/2026/11/25/lean-proofs-remove-extras.md`,
+`tasks/archive/2026/12/01/lean-proofs-fit-cleanup-leftovers.md`) restated many theorems
+over objects. That added a second boilerplate shape next to the first:
+
+- **Destructure the grade hypothesis** (the shape this task was written for):
+  `obtain ⟨has, ha12⟩ := ha`, 169 lines across `proofs/GacalcProofs/`.
+- **Name the coordinates of a vector**:
+  `obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩`, 103
+  lines (`eq_vec_of_isVector`), mostly in the frame, projection and rotation files.
+
+A tactic that only did the first would leave the second. The second is shorter to
+collapse: a macro `vec_coords ha1 as p q` (a name made up here) would replace each line.
+No custom tactic or macro exists in the corpus yet. The 2026-12-01 speed-up
+(`tasks/archive/2026/12/01/lean-speed-up-projection-rotation-3d-proofs.md`) showed that
+the slow step in these proofs is `field_simp`, which neither shape touches.
+
 ## Relationship to the simp-component trim (`tasks/archive/2026/10/04/trim-unused-simp-components.md`)
 
 The trim (done and archived 2026-10-04) minimized each proof's `simp only` list by
