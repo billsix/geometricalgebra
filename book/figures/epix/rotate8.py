@@ -16,10 +16,10 @@
 #
 # Finally the direction is scaled back to the length $r$ we set aside:
 # $r * (\cos(\theta) * \hat{\mathbf{u}} + \sin(\theta) * \hat{\mathbf{w}})$ — the
-# rotated point $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$ of the goal figure. One
+# rotated point $R_{\theta}(\vec{\mathbf{x}})$ of the goal figure. One
 # step of the `proof-rotate.rst` sequence; the geometry (β, θ, r) is shared with the
 # other steps through `_rotation_scene.py`, so the last step lands exactly on the goal
-# figure's $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$. Built with the `epix` Python
+# figure's $R_{\theta}(\vec{\mathbf{x}})$. Built with the `epix` Python
 # package (github.com/billsix/epix-mirror) in the style of its `notebooks/`.
 
 # %%
@@ -55,7 +55,7 @@ rotated: Point = polar(radius=1, angle=BETA + THETA)
 foot: Point = polar(radius=math.cos(THETA), angle=BETA)
 result: Point = polar(
     radius=R, angle=BETA + THETA
-)  # = r(a; theta), as in the goal figure
+)  # = R_{theta}(a), as in the goal figure
 
 fig: PendingFigure
 with unit_circle_scene(

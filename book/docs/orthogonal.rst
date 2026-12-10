@@ -55,7 +55,7 @@ Projection and rejection were built to split a vector along a direction and acro
 .. math::
    :label: eq-rejection-orthogonal
 
-   \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) \cdot \vec{\mathbf{a}} = 0,
+   \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) \cdot \vec{\mathbf{a}} = 0,
 
 and so is the projection to the rejection, because the projection is a number times
 :math:`\vec{\mathbf{a}}`. Machine-checked as ``reject_perp_dot`` (and, as a statement about the
@@ -74,8 +74,8 @@ Two orthogonal parts that add up to :math:`\vec{\mathbf{x}}` are the legs of a r
    :label: eq-pythagoras
 
    |\vec{\mathbf{x}}|^2
-   = |\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})|^2
-   + |\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})|^2.
+   = |\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})|^2
+   + |\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})|^2.
 
 Orthogonal frames
 -----------------
@@ -89,8 +89,8 @@ multiples are projections, with nothing left over to correct:
    :label: eq-orthogonal-coordinates
 
    \vec{\mathbf{x}}
-   = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{w}}_1)
-   + \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{w}}_2).
+   = \operatorname{proj}_{\vec{\mathbf{w}}_1}(\vec{\mathbf{x}})
+   + \operatorname{proj}_{\vec{\mathbf{w}}_2}(\vec{\mathbf{x}}).
 
 Each projection is found by itself, from :math:`\vec{\mathbf{x}}` and one frame vector, the way
 :doc:`projection` found it, so a frame that is orthogonal turns a vector into coordinates one
@@ -103,11 +103,11 @@ second by its rejection from the first.
 
    \vec{\mathbf{w}}_1 = \vec{\mathbf{a}},
    \qquad
-   \vec{\mathbf{w}}_2 = \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}).
+   \vec{\mathbf{w}}_2 = \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
 
 By :eq:`eq-rejection-orthogonal` they are orthogonal, and they span the same plane as
 :math:`\vec{\mathbf{a}}` and :math:`\vec{\mathbf{b}}`, because :math:`\vec{\mathbf{b}}` is
-:math:`\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})` plus :math:`\vec{\mathbf{w}}_2`. In
+:math:`\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})` plus :math:`\vec{\mathbf{w}}_2`. In
 gacalc this is ``make_orthogonal_frame``. In space the same step is taken once for each vector, rejecting
 every earlier vector: that is :doc:`frames-qr`.
 

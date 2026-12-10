@@ -55,7 +55,7 @@ from gacalc.gn import (
 # =================
 #
 # A function from points to points is a *transform*. You know two from algebra:
-# $t(x; b) = x + b$ slides every point by $b$, and $s(x; m) = m * x$ stretches it.
+# $T_b(x) = x + b$ slides every point by $b$, and $S_m(x) = m * x$ stretches it.
 # gacalc names them `translate` and `scale_non_uniform`, and adds rotations. Each one is
 # an *invertible function*: it carries its own inverse, and it prints as math. The
 # pictures after them draw a transform as a sheet of graph paper moved by it.

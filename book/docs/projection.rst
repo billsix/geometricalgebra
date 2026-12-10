@@ -24,29 +24,16 @@ Projection
 
 The projection of :math:`\vec{\mathbf{x}}` onto :math:`\vec{\mathbf{a}}` is the part of :math:`\vec{\mathbf{x}}` that
 points along :math:`\vec{\mathbf{a}}` — its shadow on the line through :math:`\vec{\mathbf{a}}`. Here
-:math:`\vec{\mathbf{x}}` is the input and :math:`\vec{\mathbf{a}}` is held still, so it is written
-
-.. math::
-
-   \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) \overset{\text{def}}{=} \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}).
-
-Most mathematics books write :math:`\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})`. This book writes
-:math:`\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})` throughout, with the constant after the semicolon, where
-:doc:`notation` puts every constant.
+:math:`\vec{\mathbf{x}}` is the input and :math:`\vec{\mathbf{a}}` is held still, so :math:`\vec{\mathbf{a}}`
+goes in the subscript, where :doc:`notation` puts every constant:
+:math:`\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})`.
 
 .. figure:: _static/epix/proj1.*
    :align: center
    :alt: x and a, the line through a, and the foot of the perpendicular from x
 
 The projection runs along :math:`\vec{\mathbf{a}}`; the **rejection** is what is left over,
-perpendicular to :math:`\vec{\mathbf{a}}`:
-
-.. math::
-
-   \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) \overset{\text{def}}{=} \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}).
-
-Most mathematics books write :math:`\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})`, and this book writes
-:math:`\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})`.
+perpendicular to :math:`\vec{\mathbf{a}}`, written :math:`\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})`.
 
 .. figure:: _static/epix/proj2.*
    :align: center
@@ -70,8 +57,8 @@ is a pure piece of plane, a multiple of :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf
 .. math::
 
    \vec{\mathbf{a}} * \vec{\mathbf{b}}
-     = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
-     + \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}).
+     = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+     + \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
 
 The next chapter, :doc:`product-from-projection`, names the two pieces. The companion notebook
 computes each one with symbolic coordinates; the Lean proofs are ``mul_proj_eq_dot`` and

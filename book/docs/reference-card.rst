@@ -72,21 +72,21 @@ The names used in the middle column:
        :math:`\text{area} = |\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|`
      - ``a.cosine(b)``, ``a.area(b)``
    * - :doc:`Projection and rejection <notebooks/reference-projection-rejection>`
-     - :math:`\operatorname{proj}(A; B) = (A \cdot B) * B^{-1}`,
-       :math:`\operatorname{rej}(A; B) = (A \wedge B) * B^{-1}`
+     - :math:`\operatorname{proj}_{B}(A) = (A \cdot B) * B^{-1}`,
+       :math:`\operatorname{rej}_{B}(A) = (A \wedge B) * B^{-1}`
      - ``A.projected_onto(B)``, ``A.rejected_away_from(B)``
    * - :doc:`Reflection <notebooks/reference-reflection>`
-     - :math:`\operatorname{ref}(A; B) = \operatorname{proj}(A; B) - \operatorname{rej}(A; B)`
+     - :math:`\operatorname{ref}_{B}(A) = \operatorname{proj}_{B}(A) - \operatorname{rej}_{B}(A)`
      - ``A.reflected_across(B)``
    * - :doc:`Rotation <notebooks/reference-rotation>`
-     - :math:`\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = R * \vec{\mathbf{x}} * \tilde{R}`,
+     - :math:`R_{\theta}(\vec{\mathbf{x}}) = R * \vec{\mathbf{x}} * \tilde{R}`,
        :math:`R = \cos(\theta / 2) - \sin(\theta / 2) * i`
      - ``plane_rotation(a, b)(θ)``
    * - :doc:`The dual <notebooks/reference-dual>`
      - :math:`A^{*} = A * I^{-1}`
      - ``A.dual()``
    * - :doc:`Scaling and translation <notebooks/reference-scaling-translation>`
-     - :math:`s(\vec{\mathbf{x}}; m) = m * \vec{\mathbf{x}}`, :math:`t(\vec{\mathbf{x}}; \vec{\mathbf{b}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}`
+     - :math:`S_{m}(\vec{\mathbf{x}}) = m * \vec{\mathbf{x}}`, :math:`T_{\vec{\mathbf{b}}}(\vec{\mathbf{x}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}`
      - ``uniform_scale(m=m)``, ``translate(b=b)``
    * - :doc:`The reciprocal frame <notebooks/reference-reciprocal-frame>`
      - :math:`\vec{\mathbf{a}}^1 \cdot \vec{\mathbf{a}} = 1`, :math:`\vec{\mathbf{a}}^1 \cdot \vec{\mathbf{b}} = 0`

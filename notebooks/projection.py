@@ -65,7 +65,7 @@ b
 
 # %% [markdown]
 # The projection of $\vec{\mathbf{b}}$ onto $\vec{\mathbf{a}}$,
-# $\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$, is a multiple of
+# $\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$, is a multiple of
 # $\vec{\mathbf{a}}$:
 
 # %%
@@ -73,7 +73,7 @@ projection: Vector = b.projected_onto(a).simplified()
 projection
 
 # %% [markdown]
-# and the rejection, $\operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$, is what
+# and the rejection, $\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$, is what
 # is left:
 
 # %%
@@ -109,8 +109,8 @@ figures.parts(a=a, b=b, projection=projection, values=values)
 #
 # $$
 # \vec{\mathbf{a}} * \vec{\mathbf{b}}
-#   = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
-#   + \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}).
+#   = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+#   + \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
 # $$
 #
 # What does each piece look like? Predict before running: the projection points the same

@@ -221,22 +221,22 @@ b
 # $\vec{\mathbf{a}} \times \vec{\mathbf{b}}$ **divided by $|\vec{\mathbf{a}}|$**.
 
 # %%
-# label convention: r(□; from, to), and the undo of a step is its inverse
+# label convention: R_{from}^{to}, and the undo of a step is its inverse
 align: ComposableFunction[MultiVectorBase] = ComposableFunction(
     projection_rotation(from_vector=a, to_vector=e_1),
-    r"\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)",
+    r"R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}",
 )
 perp: ComposableFunction[MultiVectorBase] = ComposableFunction(
     Gn.project(e_2 ^ e_3),
-    r"\operatorname{proj}(\Box; \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3)",
+    r"\operatorname{proj}_{\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3}",
 )
 turn: ComposableFunction[MultiVectorBase] = ComposableFunction(
     projection_rotation(from_vector=e_2, to_vector=e_3),
-    r"\vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_2, \vec{\mathbf{e}}_3)",
+    r"R_{\vec{\mathbf{e}}_2}^{\vec{\mathbf{e}}_3}",
 )
 unalign: ComposableFunction[MultiVectorBase] = ComposableFunction(
     projection_rotation(from_vector=e_1, to_vector=a),
-    r"\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)",
+    r"(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}",
 )
 
 cross_over_norm_a: ComposableFunction[MultiVectorBase] = unalign @ turn @ perp @ align

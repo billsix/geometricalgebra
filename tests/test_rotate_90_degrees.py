@@ -73,8 +73,8 @@ def test_interpolation_law() -> None:
 def test_metadata() -> None:
     turn: InvertibleFunction[Vector] = rotate_90_degrees()
     assert turn.linearity is Linearity.LINEAR
-    assert turn.latex_repr == r"\vec{\mathbf{r}}(\Box; \pi/2)"
-    assert turn.latex_repr_inv == r"\vec{\mathbf{r}}^{-1}(\Box; \pi/2)"
+    assert turn.latex_repr == r"R_{\pi/2}"
+    assert turn.latex_repr_inv == r"R_{\pi/2}^{-1}"
 
 
 def test_rejects_anything_but_a_g2_vector() -> None:

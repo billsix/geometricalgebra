@@ -260,7 +260,7 @@ projection
 
 # %% [markdown]
 # The projection
-# $\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$
+# $\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$
 # is:
 
 # %%

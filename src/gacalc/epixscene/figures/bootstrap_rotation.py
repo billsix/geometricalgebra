@@ -35,7 +35,7 @@ def quarter(x: Vector, quarter_turn: Vector, values: PlotValues) -> PendingFigur
         arrow(
             head=P_QUARTER,
             color=BLACK,
-            text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+            text=r"$R_{\pi/2}(\vec{\mathbf{x}})$",
             align=LabelPos.l,
             offset=Point(x=-6, y=4),
         )
@@ -62,14 +62,14 @@ def blend(
         arrow(
             head=P_QUARTER,
             color=BLACK,
-            text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+            text=r"$R_{\pi/2}(\vec{\mathbf{x}})$",
             align=LabelPos.l,
             offset=Point(x=-6, y=4),
         )
         arrow(
             head=P_ROTATED,
             color=PURPLE,
-            text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
+            text=r"$R_{\theta}(\vec{\mathbf{x}})$",
         )
         arrow(head=P_COS, color=GREEN, width=2.4)
         # at the tip of the green arrow, clear of the e_1 label under its middle
@@ -83,7 +83,7 @@ def blend(
         arrow(head=P_ROTATED, tail=P_COS, color=BLUE)
         note(
             at=0.5 * (P_COS + P_ROTATED),
-            text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+            text=r"$\sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$",
             color=BLUE,
             offset=Point(x=6, y=0),
             align=LabelPos.r,

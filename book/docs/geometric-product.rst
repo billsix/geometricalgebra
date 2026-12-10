@@ -21,8 +21,8 @@ In :doc:`proof-rotate` we derived, from high-school trigonometry, that rotating 
 
 .. math::
 
-   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2),
-   \qquad \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = \begin{bmatrix} -x_2 \\ x_1 \end{bmatrix}.
+   R_{\theta}(\vec{\mathbf{x}}) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}}),
+   \qquad R_{\pi/2}(\vec{\mathbf{x}}) = \begin{bmatrix} -x_2 \\ x_1 \end{bmatrix}.
 
 The 90° rotation :math:`(-x_2, x_1)` is the key. **It is a product.** Write
 the two basis directions as :math:`\vec{\mathbf{e}}_1` and :math:`\vec{\mathbf{e}}_2`, and define their *geometric
@@ -45,7 +45,7 @@ So the whole rotation is a single multiplication:
 
 .. math::
 
-   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) &= \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * (\vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)) \\
+   R_{\theta}(\vec{\mathbf{x}}) &= \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * (\vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)) \\
                                               &= \vec{\mathbf{x}} * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2).
 
 Check it in coordinates. Multiply the right-hand side out, component by component, and compare
@@ -59,7 +59,7 @@ with the formula we started from:
      &= (x_1 * \cos(\theta) - x_2 * \sin(\theta)) * \vec{\mathbf{e}}_1 \\
      &\quad + (x_1 * \sin(\theta) + x_2 * \cos(\theta)) * \vec{\mathbf{e}}_2,
 
-exactly the two coordinates of :math:`\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)` in :doc:`proof-rotate`,
+exactly the two coordinates of :math:`R_{\theta}(\vec{\mathbf{x}})` in :doc:`proof-rotate`,
 equation :eq:`eq-rotate-formula`. (The Lean
 proofs state this as ``vec_mul_fullAngleRotor`` in ``proofs/GacalcProofs/Rotation2D.lean``.)
 

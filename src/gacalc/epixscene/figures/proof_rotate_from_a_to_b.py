@@ -46,23 +46,20 @@ def commute(
         arrow(
             head=P_BOTH,
             color=PURPLE,
-            text=(
-                r"$\vec{\mathbf{r}}(\vec{\mathbf{r}}(\vec{\mathbf{x}};\theta_1);"
-                r"\theta_2)$"
-            ),
+            text=r"$R_{\theta_2}(R_{\theta_1}(\vec{\mathbf{x}}))$",
             align=LabelPos.l,
         )
         dashed_arrow(
             tail=Point(x=0, y=0),
             head=P_AFTER_1,
             color=GREEN,
-            text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}};\theta_1)$",
+            text=r"$R_{\theta_1}(\vec{\mathbf{x}})$",
         )
         dashed_arrow(
             tail=Point(x=0, y=0),
             head=P_AFTER_2,
             color=BLUE,
-            text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}};\theta_2)$",
+            text=r"$R_{\theta_2}(\vec{\mathbf{x}})$",
             align=LabelPos.l,
         )
     return fig
@@ -164,10 +161,7 @@ def turn_3(a: Vector, b: Vector, a_image: Vector, values: PlotValues) -> Pending
         arrow(
             head=P_A_IMAGE,
             color=PURPLE,
-            text=(
-                r"$\vec{\mathbf{r}}(\vec{\mathbf{a}}; "
-                r"\vec{\mathbf{a}}, \vec{\mathbf{b}})$"
-            ),
+            text=r"$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
             align=LabelPos.l,
         )
         arrow(

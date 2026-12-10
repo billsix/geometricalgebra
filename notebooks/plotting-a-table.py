@@ -26,7 +26,7 @@
 # Companion to *Plotting a Table*. As a child you plotted a function by filling in a
 # table of inputs and outputs and marking the points. *One Dimension* drew each row of
 # that table on one line: the input $\vec{\mathbf{x}}$ and the output
-# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}})$. This notebook takes the
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}})$. This notebook takes the
 # next step. Multiplying the output by $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ turns
 # it a quarter turn, so it points along $\vec{\mathbf{e}}_2$, and the input plus the
 # turned output is the point $(x_1, y_1)$ you used to mark on graph paper. The notebook
@@ -50,7 +50,7 @@ from gacalc.transforms import translate, uniform_scale
 # ## The function and its table
 #
 # The function of *One Dimension*,
-# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}}$:
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}}$:
 # scale by $m$, then translate by $\vec{\mathbf{b}}$. This time the vectors live in the
 # plane, because the output is about to be turned. The input is
 # $\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1$:
@@ -170,7 +170,7 @@ figures.turn(output_number=output_number)
 # ## Plot the table
 #
 # Put the turned output at the tip of its input, with vector addition. The point
-# $p(\vec{\mathbf{x}}; m, \vec{\mathbf{b}})$:
+# $p(\vec{\mathbf{x}})$:
 
 # %%
 plotted: Vector = x + f(x) * i
@@ -264,7 +264,7 @@ x_general.dot(turned_x).scalar_part()
 
 # %% [markdown]
 # The turn is counterclockwise: $\vec{\mathbf{e}}_1$ goes to $\vec{\mathbf{e}}_2$. This
-# is the quarter turn $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$ of *The Geometric
+# is the quarter turn $R_{\pi/2}(\vec{\mathbf{x}})$ of *The Geometric
 # Product*, one operation with one name.
 #
 # **Third,** doing it twice gives $-\vec{\mathbf{x}}$: two quarter turns are a half

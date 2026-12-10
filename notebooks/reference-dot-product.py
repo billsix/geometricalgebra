@@ -55,7 +55,7 @@ from gacalc.nbdisplay import at_values, values_for
 # $$
 # \vec{\mathbf{a}} \cdot \vec{\mathbf{b}}
 #   = \langle \vec{\mathbf{a}} * \vec{\mathbf{b}} \rangle_0
-#   = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
+#   = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
 # $$
 #
 # The first vector, $\vec{\mathbf{a}}$:
@@ -85,7 +85,7 @@ a.dot(b)
 # %% [markdown]
 # It is also $\vec{\mathbf{a}}$ times the projection of $\vec{\mathbf{b}}$ onto
 # $\vec{\mathbf{a}}$:
-# $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$.
+# $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$.
 # Proof: `mul_proj_eq_dot` in `proofs/GacalcProofs/Bootstrap2D.lean`.
 
 # %% [markdown]

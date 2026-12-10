@@ -52,7 +52,7 @@ def vectors(
         dashed_arrow(tail=P_B, head=P_ALONG)
         note(
             at=P_ALONG,
-            text=r"$\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
             color=GREEN,
             offset=Point(x=10, y=-6),
             align=LabelPos.r,

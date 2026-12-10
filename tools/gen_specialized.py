@@ -8025,12 +8025,12 @@ def main() -> None:
                         ast.keyword(arg="func", value=name_ref("forward")),
                         ast.keyword(
                             arg="latex_repr",
-                            value=constant(r"\vec{\mathbf{r}}(\Box; \pi/2)"),
+                            value=constant(r"R_{\pi/2}"),
                         ),
                         ast.keyword(arg="inverse", value=name_ref("backward")),
                         ast.keyword(
                             arg="latex_repr_inv",
-                            value=constant(r"\vec{\mathbf{r}}^{-1}(\Box; \pi/2)"),
+                            value=constant(r"R_{\pi/2}^{-1}"),
                         ),
                         ast.keyword(arg="interpolate", value=name_ref("interpolate")),
                         ast.keyword(

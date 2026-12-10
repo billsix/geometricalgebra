@@ -41,7 +41,7 @@ def parts(a: Vector, b: Vector, shadow: Vector, values: PlotValues) -> PendingFi
         arrow(head=P_SHADOW, color=GREEN, width=2.4)
         note(
             at=0.5 * P_SHADOW,
-            text=r"$\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
             color=GREEN,
             offset=Point(x=4, y=-6),
             align=LabelPos.br,

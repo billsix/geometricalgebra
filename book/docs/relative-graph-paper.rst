@@ -27,8 +27,8 @@ A function of the plane carries every point somewhere, so it carries the whole s
 paper too: its grid lines, its origin and its two unit arrows. The carried sheet is graph paper
 again. A point keeps its coordinates *on the carried sheet*, so many steps of the carried first
 arrow and so many of the second, from the carried origin, while its coordinates on the standard
-sheet change. The translate :math:`t(\Box; \vec{\mathbf{b}})` of :doc:`vector-addition` slides the sheet so
-that its origin lands on :math:`\vec{\mathbf{b}}`; a rotation :math:`\vec{\mathbf{r}}(\Box; \theta)` from :doc:`rotate`
+sheet change. The translate :math:`T_{\vec{\mathbf{b}}}` of :doc:`vector-addition` slides the sheet so
+that its origin lands on :math:`\vec{\mathbf{b}}`; a rotation :math:`R_{\theta}` from :doc:`rotate`
 turns it about the origin. A ruler works the same way: a length means nothing until you say what it is laid against.
 
 ..
@@ -38,7 +38,7 @@ turns it about the origin. A ruler works the same way: a length means nothing un
 Two ways to read a composition
 ------------------------------
 
-Compose them: :math:`t(\Box; \vec{\mathbf{b}}) \circ \vec{\mathbf{r}}(\Box; \theta)`, turn then slide. There are two ways to watch it.
+Compose them: :math:`T_{\vec{\mathbf{b}}} \circ R_{\theta}`, turn then slide. There are two ways to watch it.
 
 - **Right to left**, the inner function first, the way you evaluate :math:`\sin(\cos(x))`. The
   sheet turns about the standard origin, then slides by :math:`\vec{\mathbf{b}}` measured with the
@@ -49,8 +49,8 @@ Compose them: :math:`t(\Box; \vec{\mathbf{b}}) \circ \vec{\mathbf{r}}(\Box; \the
 
 The middle pictures differ, but both readings end on the same sheet, because they describe the
 same function. Reading direction is a choice of story. The order of the functions is not:
-:math:`\vec{\mathbf{r}}(\Box; \theta) \circ t(\Box; \vec{\mathbf{b}})` turns the slide too, and puts the sheet's
-origin at :math:`\vec{\mathbf{r}}(\vec{\mathbf{b}}; \theta)` instead. This is how *Model View Projection* (github.com/billsix/modelviewprojection) reads its
+:math:`R_{\theta} \circ T_{\vec{\mathbf{b}}}` turns the slide too, and puts the sheet's
+origin at :math:`R_{\theta}(\vec{\mathbf{b}})` instead. This is how *Model View Projection* (github.com/billsix/modelviewprojection) reads its
 sequences of transformations, top to bottom or bottom to top, and how it places a paddle: turn it
 about its own center, then move it into place.
 

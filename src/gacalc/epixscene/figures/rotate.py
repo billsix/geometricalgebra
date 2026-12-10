@@ -32,10 +32,7 @@ def a_to_b(a: Vector, b: Vector, rotated: Vector, values: PlotValues) -> Pending
         arrow(
             head=P_ROTATED,
             color=PURPLE,
-            text=(
-                r"$\vec{\mathbf{r}}(\vec{\mathbf{a}}; "
-                r"\vec{\mathbf{a}}, \vec{\mathbf{b}})$"
-            ),
+            text=r"$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$",
         )
         arrow(
             head=P_B,

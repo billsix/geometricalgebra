@@ -45,8 +45,8 @@ order they are applied — **right to left**, the way a composition reads —
 
 .. math::
 
-   \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{b}}) = \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)
-     \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}') \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1).
+   R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}} = (R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}
+     \circ R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}.
 
 Read it right to left: swing :math:`\vec{\mathbf{a}}` onto :math:`\vec{\mathbf{e}}_1`, rotate up to :math:`\vec{\mathbf{b}}'` there,
 then undo the first swing.
@@ -63,8 +63,8 @@ sine are read straight off :math:`\vec{\mathbf{a}}`, so — as in that chapter �
 To swing :math:`\vec{\mathbf{a}}` down onto the axis we rotate by :math:`-\beta`, and since cosine is even while
 sine is odd that rotation uses :math:`\cos(-\beta) = a_1/|\vec{\mathbf{a}}|`,
 :math:`\sin(-\beta) = -a_2/|\vec{\mathbf{a}}|`.
-Substitute those into :math:`\vec{\mathbf{r}}(\Box; \theta)` and call the result
-:math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`: the constants after the semicolon say where the turn starts and
+Substitute those into :math:`R_{\theta}` and call the result
+:math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}`: the subscript and superscript say where the turn starts and
 where it ends, "from :math:`\vec{\mathbf{a}}`, to :math:`\vec{\mathbf{e}}_1`". Applied to
 :math:`\vec{\mathbf{a}}` itself, the two terms of its second coordinate carry the same number and
 cancel, and its first coordinate becomes :math:`(a_1^2 + a_2^2)/|\vec{\mathbf{a}}| = |\vec{\mathbf{a}}|`:
@@ -72,7 +72,7 @@ cancel, and its first coordinate becomes :math:`(a_1^2 + a_2^2)/|\vec{\mathbf{a}
 .. math::
 
    \begin{aligned}
-   \vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)
+   R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{a}})
      &= \frac{a_1}{|\vec{\mathbf{a}}|} * \begin{bmatrix} a_1 \\ a_2 \end{bmatrix}
         - \frac{a_2}{|\vec{\mathbf{a}}|} * \begin{bmatrix} -a_2 \\ a_1 \end{bmatrix}
       = \frac{1}{|\vec{\mathbf{a}}|} * \begin{bmatrix} a_1 * a_1 + a_2 * a_2 \\
@@ -80,7 +80,7 @@ cancel, and its first coordinate becomes :math:`(a_1^2 + a_2^2)/|\vec{\mathbf{a}
      &= |\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1.
    \end{aligned}
 
-And it carries :math:`\vec{\mathbf{b}}` along to a new vector :math:`\vec{\mathbf{b}}' = \vec{\mathbf{r}}(\vec{\mathbf{b}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`.
+And it carries :math:`\vec{\mathbf{b}}` along to a new vector :math:`\vec{\mathbf{b}}' = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}})`.
 
 .. figure:: _static/epix/rotate-ab-step1.*
    :align: center
@@ -90,13 +90,13 @@ And it carries :math:`\vec{\mathbf{b}}` along to a new vector :math:`\vec{\mathb
 easy: swing the :math:`\vec{\mathbf{e}}_1` axis up onto :math:`\vec{\mathbf{b}}'` by the angle :math:`\theta` between them — and, again,
 we read its cosine and sine straight off :math:`\vec{\mathbf{b}}'`'s coordinates
 (:math:`\cos(\theta) = b'_1/|\vec{\mathbf{b}}'|`, :math:`\sin(\theta) = b'_2/|\vec{\mathbf{b}}'|`). Call it
-:math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}')`.
+:math:`R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'}`.
 
 .. figure:: _static/epix/rotate-ab-step2.*
    :align: center
    :alt: in standard position, rotate e1 onto b-prime by theta
 
-**Step 3 — undo step 1.** Rotate back by :math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`, the same
+**Step 3 — undo step 1.** Rotate back by :math:`(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}`, the same
 rotation as step 1 run backwards. Whatever was on the :math:`\vec{\mathbf{e}}_1` axis swings up to where :math:`\vec{\mathbf{a}}`
 started, carrying our standard-position answer with it — so the image of :math:`\vec{\mathbf{a}}` lands exactly
 on :math:`\vec{\mathbf{b}}`'s direction, with :math:`\vec{\mathbf{a}}`'s own length: :math:`(|\vec{\mathbf{a}}|/|\vec{\mathbf{b}}|) * \vec{\mathbf{b}}`.
@@ -116,7 +116,7 @@ either order. That is easy to believe, and we can *check it in coordinates* with
 .. math::
 
    \begin{aligned}
-   \vec{\mathbf{r}}\big(\vec{\mathbf{r}}(\vec{\mathbf{x}};\theta_1);\theta_2\big)
+   R_{\theta_2}\big(R_{\theta_1}(\vec{\mathbf{x}})\big)
      &= \begin{bmatrix}
           \cos(\theta_2) * (x_1 * \cos(\theta_1) - x_2 * \sin(\theta_1))
             - \sin(\theta_2) * (x_1 * \sin(\theta_1) + x_2 * \cos(\theta_1)) \\
@@ -133,7 +133,7 @@ either order. That is easy to believe, and we can *check it in coordinates* with
           x_1 * \cos(\theta_1 + \theta_2) - x_2 * \sin(\theta_1 + \theta_2) \\
           x_1 * \sin(\theta_1 + \theta_2) + x_2 * \cos(\theta_1 + \theta_2)
         \end{bmatrix}
-      = \vec{\mathbf{r}}(\vec{\mathbf{x}};\ \theta_1 + \theta_2),
+      = R_{\ \theta_1 + \theta_2}(\vec{\mathbf{x}}),
    \end{aligned}
 
 by the angle-addition identities. The last line is the single rotation by :math:`\theta_1 + \theta_2`
@@ -144,20 +144,20 @@ the same check with symbolic coordinates, and the Lean proofs state it twice: ``
 ``proofs/GacalcProofs/RotateFromTo2D.lean`` for the cosine-and-sine form the three turns above are
 written in.)
 
-So in :math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}') \circ
-\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`, the outer rotation and the inner rotation — step 3 and step 1, which are
+So in :math:`(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1} \circ R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'} \circ
+R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}`, the outer rotation and the inner rotation — step 3 and step 1, which are
 inverses — slide past the middle one and **cancel**; the two carrying the same number below are
 that pair. The whole sandwich collapses to its middle turn:
 
 .. math::
 
    \begin{aligned}
-   \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{b}})
-   &= \underbrace{\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)}_{1} \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}') \circ
-     \underbrace{\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)}_{1} \\
-   &= \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}') \circ \underbrace{\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)}_{1} \circ
-     \underbrace{\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)}_{1} \\
-   &= \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}')
+   R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}
+   &= \underbrace{(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}}_{1} \circ R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'} \circ
+     \underbrace{R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}}_{1} \\
+   &= R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'} \circ \underbrace{(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}}_{1} \circ
+     \underbrace{R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}}_{1} \\
+   &= R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'}
    \quad\text{— a single rotation, by the angle from } \vec{\mathbf{a}} \text{ to } \vec{\mathbf{b}}.
    \end{aligned}
 
@@ -176,7 +176,7 @@ So the rotation that carries :math:`\vec{\mathbf{a}}`'s direction to :math:`\vec
 
 .. math::
 
-   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}}) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}};\ \pi/2).
+   R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}}) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\ \pi/2}(\vec{\mathbf{x}}).
 
 (Both facts are machine-checked in ``proofs/GacalcProofs/RotateFromTo2D.lean``: the sandwich collapses
 to the middle rotation — ``rotateFromTo_collapse``, built on ``rotPlane_conj_collapse`` (the fact

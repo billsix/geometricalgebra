@@ -42,14 +42,14 @@ def onto_plane(
         arrow(
             head=P_PROJECTION,
             color=GREEN,
-            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; B)$",
+            text=r"$\operatorname{proj}_{B}(\vec{\mathbf{x}})$",
             offset=Point(x=6, y=-6),
             align=LabelPos.br,
         )
         arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
         note(
             at=0.5 * (P_X + P_PROJECTION),
-            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; B)$",
+            text=r"$\operatorname{rej}_{B}(\vec{\mathbf{x}})$",
             color=BLUE,
             offset=Point(x=8, y=0),
             align=LabelPos.r,

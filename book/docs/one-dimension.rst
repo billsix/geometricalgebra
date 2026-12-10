@@ -30,7 +30,7 @@ function is
 
 .. math::
 
-   \vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}},
+   \vec{\mathbf{y}} = f(\vec{\mathbf{x}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}},
 
 with the intercept an arrow on the same line, :math:`\vec{\mathbf{b}} = b_1 * \vec{\mathbf{e}}_1`. Pick
 :math:`m = 2` and :math:`\vec{\mathbf{b}} = 1 * \vec{\mathbf{e}}_1` and fill in the table the way a child does:
@@ -77,18 +77,18 @@ Two steps, counted on relative number lines
 Now take the function apart. Two functions act on the input:
 
 - The **uniform scale** stretches it by the factor :math:`m`:
-  :math:`s(\vec{\mathbf{x}}; m) = m * \vec{\mathbf{x}}`. A negative :math:`m` also flips it.
+  :math:`S_{m}(\vec{\mathbf{x}}) = m * \vec{\mathbf{x}}`. A negative :math:`m` also flips it.
 - The **translate** slides it along the line by :math:`\vec{\mathbf{b}}`:
-  :math:`t(\vec{\mathbf{x}}; \vec{\mathbf{b}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}`.
+  :math:`T_{\vec{\mathbf{b}}}(\vec{\mathbf{x}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}`.
 
 Scale first, then translate:
 
 .. math::
    :label: eq-mx-plus-b
 
-   f(\Box; m, \vec{\mathbf{b}}) = t(\Box; \vec{\mathbf{b}}) \circ s(\Box; m),
+   f = T_{\vec{\mathbf{b}}} \circ S_{m},
    \qquad
-   \vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}}.
+   \vec{\mathbf{y}} = f(\vec{\mathbf{x}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}}.
 
 In coordinates that is :math:`(m * x_1 + b_1) * \vec{\mathbf{e}}_1`.
 

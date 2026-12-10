@@ -98,7 +98,7 @@ B.magnitude()
 # Take $\vec{\mathbf{a}}$ as the base. The height is the rejection of $\vec{\mathbf{b}}$
 # from $\vec{\mathbf{a}}$, the part of $\vec{\mathbf{b}}$ at a right angle to
 # $\vec{\mathbf{a}}$, and $\vec{\mathbf{a}}$ times it is the wedge:
-# $\vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}) = \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.
+# $\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.
 # Proof: `mul_reject_eq_wedge` in `proofs/GacalcProofs/Bootstrap2D.lean`.
 
 # %%
@@ -110,8 +110,8 @@ height
 #
 # $$
 # |\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|
-#   = |\vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})|
-#   = |\vec{\mathbf{a}}| * |\operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})|
+#   = |\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})|
+#   = |\vec{\mathbf{a}}| * |\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})|
 # $$
 
 # %% [markdown]

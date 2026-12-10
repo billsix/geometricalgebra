@@ -37,7 +37,7 @@ Let :math:`\theta` be the angle of :math:`\vec{\mathbf{a}}` from the :math:`\vec
 
    \cos(-\theta) = \frac{a_1}{|\vec{\mathbf{a}}|}, \qquad \sin(-\theta) = -\frac{a_2}{|\vec{\mathbf{a}}|}.
 
-Call that rotation :math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`, from :math:`\vec{\mathbf{a}}`, to :math:`\vec{\mathbf{e}}_1`. By
+Call that rotation :math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}`, from :math:`\vec{\mathbf{a}}`, to :math:`\vec{\mathbf{e}}_1`. By
 :eq:`eq-bootstrap-rotation` it sends :math:`\vec{\mathbf{a}}` to :math:`|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`, and its
 inverse, the same rotation with the sine negated, sends it back.
 
@@ -54,8 +54,8 @@ second coordinate:
 .. math::
    :label: eq-bootstrap-projection-base
 
-   \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_1 * \vec{\mathbf{e}}_1, \qquad
-   \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_2 * \vec{\mathbf{e}}_2.
+   \operatorname{proj}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}}) = x_1 * \vec{\mathbf{e}}_1, \qquad
+   \operatorname{rej}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}}) = x_2 * \vec{\mathbf{e}}_2.
 
 These are the base cases: the general projection below is built from them, the way Step 1
 builds the rotation by :math:`\theta` from the quarter turn.
@@ -71,10 +71,10 @@ The projection of :math:`\vec{\mathbf{x}}` onto :math:`\vec{\mathbf{a}}` and its
    :label: eq-bootstrap-projection-definition
 
    \begin{aligned}
-   \operatorname{proj}(\Box; \vec{\mathbf{a}})
-     &= \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) \circ \operatorname{proj}(\Box; \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1), \\
-   \operatorname{rej}(\Box; \vec{\mathbf{a}})
-     &= \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) \circ \operatorname{rej}(\Box; \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1).
+   \operatorname{proj}_{\vec{\mathbf{a}}}
+     &= (R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1} \circ \operatorname{proj}_{\vec{\mathbf{e}}_1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}, \\
+   \operatorname{rej}_{\vec{\mathbf{a}}}
+     &= (R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1} \circ \operatorname{rej}_{\vec{\mathbf{e}}_1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}.
    \end{aligned}
 
 This is a fair definition because a rotation keeps lengths and angles (Step 1), and the part
@@ -90,7 +90,7 @@ The formula
 -----------
 
 Apply :eq:`eq-bootstrap-rotation` to :math:`\vec{\mathbf{x}}` with the cosine and sine above. The
-rotated input, :math:`\vec{\mathbf{x}}' = \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`, has coordinates
+rotated input, :math:`\vec{\mathbf{x}}' = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}})`, has coordinates
 
 .. math::
    :label: eq-bootstrap-projection-coordinates
@@ -100,27 +100,27 @@ rotated input, :math:`\vec{\mathbf{x}}' = \vec{\mathbf{r}}(\vec{\mathbf{x}}; \ve
 
 :math:`\vec{\mathbf{x}}`'s coordinates in :math:`\vec{\mathbf{a}}`'s standard position, the signed lengths of
 its projection onto :math:`\vec{\mathbf{a}}` and of its rejection. Keep :math:`x'_1 * \vec{\mathbf{e}}_1` and rotate
-back. :math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` sends :math:`\vec{\mathbf{e}}_1` to the unit vector
+back. :math:`(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}` sends :math:`\vec{\mathbf{e}}_1` to the unit vector
 :math:`\vec{\mathbf{a}} / |\vec{\mathbf{a}}|`, so
 
 .. math::
    :label: eq-bootstrap-projection
 
-   \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = x'_1 * \frac{\vec{\mathbf{a}}}{|\vec{\mathbf{a}}|}
+   \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) = x'_1 * \frac{\vec{\mathbf{a}}}{|\vec{\mathbf{a}}|}
      = \frac{a_1 * x_1 + a_2 * x_2}{a_1^2 + a_2^2} * \vec{\mathbf{a}}.
 
 The rejection keeps :math:`x'_2 * \vec{\mathbf{e}}_2` and rotates it back.
-:math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` sends :math:`\vec{\mathbf{e}}_2` to the unit vector
-:math:`\vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) / |\vec{\mathbf{a}}|`, so
+:math:`(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}` sends :math:`\vec{\mathbf{e}}_2` to the unit vector
+:math:`R_{\pi/2}(\vec{\mathbf{a}}) / |\vec{\mathbf{a}}|`, so
 
 .. math::
    :label: eq-bootstrap-rejection
 
-   \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = x'_2 * \frac{\vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2)}{|\vec{\mathbf{a}}|}
-     = \frac{a_1 * x_2 - a_2 * x_1}{a_1^2 + a_2^2} * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2).
+   \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) = x'_2 * \frac{R_{\pi/2}(\vec{\mathbf{a}})}{|\vec{\mathbf{a}}|}
+     = \frac{a_1 * x_2 - a_2 * x_1}{a_1^2 + a_2^2} * R_{\pi/2}(\vec{\mathbf{a}}).
 
 The two add back to :math:`\vec{\mathbf{x}}`,
-:math:`\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) + \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = \vec{\mathbf{x}}`,
+:math:`\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) + \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) = \vec{\mathbf{x}}`,
 because :math:`x'_1 * \vec{\mathbf{e}}_1 + x'_2 * \vec{\mathbf{e}}_2` was the whole rotated :math:`\vec{\mathbf{x}}`.
 
 .. figure:: _static/epix/sp5.*

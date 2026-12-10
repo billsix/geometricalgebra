@@ -113,7 +113,7 @@ def colored_segment(
 
 
 # Step 1, the precalculus rotation: x, its quarter turn, and the blend
-# cos(theta) * x + sin(theta) * r(x; pi/2).
+# cos(theta) * x + sin(theta) * R_{pi/2}(x).
 ROTATE_V_ANGLE: float = math.radians(15)
 ROTATE_THETA: float = math.radians(55)
 ROTATE_V: Point = polar(radius=1.2, angle=ROTATE_V_ANGLE)
@@ -126,7 +126,7 @@ ROTATE_RESULT: Point = polar(radius=1.2, angle=ROTATE_V_ANGLE + ROTATE_THETA)
 # Step 3, the rotation from a to b, from projection: two copies of one triangle. The
 # first is b measured against a: x along a, y across, hypotenuse |b|, angle theta at the
 # origin. The second is the same triangle on x, outside the angle from a to b: legs
-# cos(theta) * x along x and sin(theta) * r(x; pi/2) across, hypotenuse the rotated x.
+# cos(theta) * x along x and sin(theta) * R_{pi/2}(x) across, hypotenuse the rotated x.
 FROM_PROJ_A_ANGLE: float = math.radians(12)
 FROM_PROJ_B_ANGLE: float = math.radians(57)
 FROM_PROJ_THETA: float = FROM_PROJ_B_ANGLE - FROM_PROJ_A_ANGLE

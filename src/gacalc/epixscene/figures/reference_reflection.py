@@ -50,7 +50,7 @@ def plane(
         arrow(
             head=P_REFLECTION,
             color=BLUE,
-            text=r"$\operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
         )
         dashed_arrow(tail=P_X, head=P_REFLECTION)
         right_angle(corner=P_FOOT, toward_a=P_A, toward_b=P_X - P_FOOT)
@@ -77,7 +77,7 @@ def space(
             tail=Point(x=0, y=0, z=0),
             head=P_MIRRORED,
             color=BLUE,
-            text=r"$\operatorname{ref}(\vec{\mathbf{x}}; B)$",
+            text=r"$\operatorname{ref}_{B}(\vec{\mathbf{x}})$",
             offset=Point(x=8, y=-6),
             align=LabelPos.br,
         )

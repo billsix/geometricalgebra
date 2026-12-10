@@ -47,9 +47,9 @@ from gacalc.transforms import translate, uniform_scale
 #
 # The input is an arrow on a number line, $\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1$:
 # $x_1$ steps along the line's direction $\vec{\mathbf{e}}_1$. The function is
-# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = m * \vec{\mathbf{x}} +
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}) = m * \vec{\mathbf{x}} +
 # \vec{\mathbf{b}}$, with the constants $m$ and $\vec{\mathbf{b}} = b_1 *
-# \vec{\mathbf{e}}_1$ after the semicolon.
+# \vec{\mathbf{e}}_1$ held fixed.
 
 # %%
 m: sympy.Symbol
@@ -159,13 +159,13 @@ figures.habit(inputs=inputs, outputs=outputs)
 #
 # Now take the function apart. It is two simpler functions, one after the other.
 #
-# **Uniform scale**, $s(\vec{\mathbf{x}}; m)$, stretches the input by the factor $m$:
+# **Uniform scale**, $S_{m}(\vec{\mathbf{x}})$, stretches the input by the factor $m$:
 
 # %%
 uniform_scale(m=m)(x)
 
 # %% [markdown]
-# **Translate**, $t(\vec{\mathbf{x}}; \vec{\mathbf{b}})$, slides it by
+# **Translate**, $T_{\vec{\mathbf{b}}}(\vec{\mathbf{x}})$, slides it by
 # $\vec{\mathbf{b}}$:
 
 # %%

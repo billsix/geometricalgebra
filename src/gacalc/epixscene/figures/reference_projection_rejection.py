@@ -45,7 +45,7 @@ def plane(
         arrow(head=P_PROJECTION, color=GREEN, width=2.4)
         note(
             at=0.8 * P_PROJECTION,
-            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             color=GREEN,
             offset=Point(x=12, y=-12),
             align=LabelPos.br,
@@ -53,7 +53,7 @@ def plane(
         arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
         note(
             at=0.5 * (P_PROJECTION + P_X),
-            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             color=BLUE,
             offset=Point(x=6, y=0),
             align=LabelPos.r,
@@ -85,7 +85,7 @@ def onto_vector(
         arrow(head=P_X_SPACE, text=r"$\vec{\mathbf{x}}$")
         note(
             at=P_ONTO_VECTOR,
-            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{p}})$",
+            text=r"$\operatorname{proj}_{\vec{\mathbf{p}}}(\vec{\mathbf{x}})$",
             color=GREEN,
             offset=Point(x=0, y=-10),
             align=LabelPos.br,
@@ -93,7 +93,7 @@ def onto_vector(
         arrow(head=P_X_SPACE, tail=P_ONTO_VECTOR, color=BLUE)
         note(
             at=0.5 * (P_ONTO_VECTOR + P_X_SPACE),
-            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{p}})$",
+            text=r"$\operatorname{rej}_{\vec{\mathbf{p}}}(\vec{\mathbf{x}})$",
             color=BLUE,
             offset=Point(x=8, y=0),
             align=LabelPos.r,
@@ -121,14 +121,14 @@ def onto_plane(
         arrow(
             head=P_ONTO_PLANE,
             color=GREEN,
-            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; B)$",
+            text=r"$\operatorname{proj}_{B}(\vec{\mathbf{x}})$",
             offset=Point(x=8, y=-6),
             align=LabelPos.br,
         )
         arrow(head=P_X_SPACE, tail=P_ONTO_PLANE, color=BLUE)
         note(
             at=0.5 * (P_X_SPACE + P_ONTO_PLANE),
-            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; B)$",
+            text=r"$\operatorname{rej}_{B}(\vec{\mathbf{x}})$",
             color=BLUE,
             offset=Point(x=8, y=0),
             align=LabelPos.r,

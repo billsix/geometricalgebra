@@ -114,7 +114,7 @@ def back(a: Vector, x: Vector, projection: Vector, values: PlotValues) -> Pendin
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         note(
             at=0.5 * P_PROJECTION,
-            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             color=GREEN,
             offset=Point(x=4, y=-6),
             align=LabelPos.br,
@@ -122,7 +122,7 @@ def back(a: Vector, x: Vector, projection: Vector, values: PlotValues) -> Pendin
         arrow(head=P_X, tail=P_PROJECTION, color=BLUE)
         note(
             at=0.5 * (P_PROJECTION + P_X),
-            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             color=BLUE,
             offset=Point(x=6, y=0),
             align=LabelPos.r,

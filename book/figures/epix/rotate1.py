@@ -18,7 +18,7 @@
 # sine of its angle $\beta$: the right triangle on the unit circle, scaled by $r$. One
 # step of the `proof-rotate.rst` sequence; the geometry (β, θ, r) is shared with the
 # other steps through `_rotation_scene.py`, so the last step lands exactly on the goal
-# figure's $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$. Built with the `epix` Python
+# figure's $R_{\theta}(\vec{\mathbf{x}})$. Built with the `epix` Python
 # package (github.com/billsix/epix-mirror) in the style of its `notebooks/`.
 
 # %%

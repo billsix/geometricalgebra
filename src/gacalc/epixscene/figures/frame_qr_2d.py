@@ -495,7 +495,7 @@ def step_3(
             color=RED,
             text=(
                 r"$\vec{\mathbf{y}} = "
-                r"f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2)$"
+                r"f(\vec{\mathbf{x}})$"
             ),
         )
         arrow(

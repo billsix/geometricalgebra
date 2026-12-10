@@ -28,7 +28,7 @@ Where :math:`\vec{\mathbf{b}}` lands
 
 In :doc:`proof-projection` we rotated the whole picture until :math:`\vec{\mathbf{a}}` lay flat on the
 :math:`\vec{\mathbf{e}}_1` axis, and :math:`\vec{\mathbf{x}}` rode along to a new spot, :math:`\vec{\mathbf{x}}'`. Let :math:`\vec{\mathbf{x}} = \vec{\mathbf{b}}`. The
-new spot is then :math:`\vec{\mathbf{b}}' = \vec{\mathbf{r}}(\vec{\mathbf{b}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`, with coordinates
+new spot is then :math:`\vec{\mathbf{b}}' = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}})`, with coordinates
 :math:`(b'_1, b'_2)`.
 
 .. figure:: _static/epix/sp4.*
@@ -175,7 +175,7 @@ is the line through its midpoint :eq:`eq-midpoint` along the quarter turn of the
 
 .. math::
 
-   \tfrac{1}{2} * (\vec{\mathbf{a}} + \vec{\mathbf{b}}) + t * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2), \qquad \vec{\mathbf{x}} = \vec{\mathbf{b}} - \vec{\mathbf{a}}.
+   \tfrac{1}{2} * (\vec{\mathbf{a}} + \vec{\mathbf{b}}) + t * R_{\pi/2}(\vec{\mathbf{x}}), \qquad \vec{\mathbf{x}} = \vec{\mathbf{b}} - \vec{\mathbf{a}}.
 
 **Parallel** lines (lesson 3-1) point the same way or opposite ways: :math:`\sin(\theta) = 0`, which
 is :math:`\vec{\mathbf{u}} \wedge \vec{\mathbf{v}} = 0`. That happens exactly when one direction is

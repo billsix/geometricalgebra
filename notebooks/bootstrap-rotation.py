@@ -59,7 +59,7 @@ values: list[tuple[sympy.Symbol, Real]] = [(x_1, 2), (x_2, 1), (theta, sympy.pi 
 # %% [markdown]
 # ## The base case: the quarter turn
 #
-# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = (-x_2, x_1)$: swap the coordinates and
+# $R_{\pi/2}(\vec{\mathbf{x}}) = (-x_2, x_1)$: swap the coordinates and
 # change the sign of the new first one.
 
 # %%
@@ -81,7 +81,7 @@ figures.quarter(x=x, quarter_turn=quarter_turn, values=values)
 # %% [markdown]
 # ## The rotation by the angle
 #
-# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$:
+# $R_{\theta}(\vec{\mathbf{x}}) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$:
 # the cosine part along $\vec{\mathbf{x}}$:
 
 # %%

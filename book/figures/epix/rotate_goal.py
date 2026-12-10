@@ -16,7 +16,7 @@
 #
 # The goal picture of `rotate.rst` / `proof-rotate.rst`: a point $\vec{\mathbf{x}}$ in
 # the plane (drawn as a vector from the origin), its rotation
-# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$ by the angle $\theta$, the angle marked
+# $R_{\theta}(\vec{\mathbf{x}})$ by the angle $\theta$, the angle marked
 # as a wedge, and the unit circle for scale. Built with the `epix` Python package
 # (github.com/billsix/epix-mirror) in the style of its `notebooks/`;
 # `tools/render_epix_figures.py` runs this file and writes
@@ -56,7 +56,7 @@ rotated_a: Point = polar(radius=A_LENGTH, angle=A_ANGLE + THETA)
 # %%
 fig: PendingFigure
 with epix.figure(
-    lower_left=Point(x=-1.6, y=-1.3),  # room for the r(a;theta) label at left
+    lower_left=Point(x=-1.6, y=-1.3),  # room for the R_{theta}(a) label at left
     upper_right=Point(x=1.5, y=1.4),
     size="3.72x3.24in",  # 1.2 in per unit on both axes
 ) as fig:
@@ -108,7 +108,7 @@ with epix.figure(
     epix.label(
         at=rotated_a,
         offset=Point(x=-7, y=2),
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
+        text=r"$R_{\theta}(\vec{\mathbf{x}})$",
         align=epix.LabelPos.l,
     )
 

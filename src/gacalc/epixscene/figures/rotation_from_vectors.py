@@ -65,10 +65,7 @@ def any_length(
         arrow(
             head=P_X_ROTATED,
             color=PURPLE,
-            text=(
-                r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; "
-                r"\vec{\mathbf{a}}, \vec{\mathbf{b}})$"
-            ),
+            text=r"$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}})$",
             offset=Point(x=-6, y=4),
             align=LabelPos.l,
         )

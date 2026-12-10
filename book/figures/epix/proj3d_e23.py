@@ -57,7 +57,7 @@ with frame_scene() as fig:
     epix.label(
         at=proj,
         offset=Point(x=-18, y=9),
-        text=r"$\mathrm{proj}(\vec{\mathbf{x}}; \mathbf{e}_{23})$",
+        text=r"$\mathrm{proj}_{\mathbf{e}_{23}}(\vec{\mathbf{x}})$",
         align=epix.LabelPos.r,
     )
     epix.pen(color=GREEN, width=2.0)
@@ -67,7 +67,7 @@ with frame_scene() as fig:
     epix.label(
         at=mid_rej,
         offset=Point(x=7, y=-11),
-        text=r"$\mathrm{rej}(\vec{\mathbf{x}}; \mathbf{e}_{23})$",
+        text=r"$\mathrm{rej}_{\mathbf{e}_{23}}(\vec{\mathbf{x}})$",
         align=epix.LabelPos.l,
     )
     epix.label_color(color=epix.black())

@@ -75,7 +75,7 @@ values_v: list[tuple[sympy.Symbol, Real]] = [
 
 # %% [markdown]
 # The rotation of *Proof: Rotate* is `Vector.rotate`,
-# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$.
+# $R_{\theta}(\vec{\mathbf{x}}) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$.
 # Rotate by $\theta_1$, then by $\theta_2$:
 
 # %%
@@ -196,7 +196,7 @@ figures.given(a=a, b=b, values=values)
 # %% [markdown]
 # ### Turn 1: swing $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis
 #
-# The cosine and sine of $\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$
+# The cosine and sine of $R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$
 # are read off $\vec{\mathbf{a}}$, with $\beta$ the angle of $\vec{\mathbf{a}}$. The
 # cosine, $\cos(-\beta) = a_1 / |\vec{\mathbf{a}}|$:
 
@@ -212,7 +212,7 @@ sin_1: Real = -a_2 / a.magnitude()
 sin_1
 
 # %% [markdown]
-# $\vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$:
+# $R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{a}})$:
 
 # %%
 a_on_axis: Vector = rotate_cs(a, cos_1, sin_1).simplified()
@@ -232,7 +232,7 @@ show_difference(a_on_axis, G.from_real(a.magnitude()) * e_1)
 
 # %% [markdown]
 # $\vec{\mathbf{b}}$ rides along to
-# $\vec{\mathbf{b}}' = \vec{\mathbf{r}}(\vec{\mathbf{b}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$:
+# $\vec{\mathbf{b}}' = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}})$:
 
 # %%
 b_prime: Vector = rotate_cs(b, cos_1, sin_1).simplified()
@@ -259,7 +259,7 @@ figures.turn_1(a=a, b=b, a_on_axis=a_on_axis, b_prime=b_prime, values=values)
 # %% [markdown]
 # ### Turn 2: in standard position, turn $\vec{\mathbf{e}}_1$ onto $\vec{\mathbf{b}}'$
 #
-# The cosine and sine of $\vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}')$
+# The cosine and sine of $R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'}$
 # are read off $\vec{\mathbf{b}}'$. Rotations keep lengths, so
 # $|\vec{\mathbf{b}}'| = |\vec{\mathbf{b}}|$. The cosine:
 
@@ -297,7 +297,7 @@ figures.turn_2(a_on_axis=a_on_axis, b_prime=b_prime, a_turned=a_turned, values=v
 # %% [markdown]
 # ### Turn 3: undo turn 1
 #
-# $\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$ has the same
+# $(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}$ has the same
 # cosine and the sine negated. The three turns, applied to the general
 # $\vec{\mathbf{x}}$:
 

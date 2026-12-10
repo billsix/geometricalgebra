@@ -43,7 +43,7 @@ def plane(x: g2.Vector, rotated: g2.Vector, values: PlotValues) -> PendingFigure
         arrow(
             head=P_ROTATED,
             color=BLUE,
-            text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
+            text=r"$R_{\theta}(\vec{\mathbf{x}})$",
         )
     return fig
 

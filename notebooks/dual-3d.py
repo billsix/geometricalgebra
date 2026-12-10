@@ -81,8 +81,8 @@ b
 # (chapter *Projection*):
 #
 # $$
-# \vec{\mathbf{r}} = \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
-#   = \vec{\mathbf{b}} - \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}}).
+# \vec{\mathbf{r}} = \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
+#   = \vec{\mathbf{b}} - \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
 # $$
 
 # %%

@@ -1,0 +1,526 @@
+CHANGELOG.md:149:- **BREAKING: the labels gacalc's functions print follow the book's `f(x; constants)`
+CHANGELOG.md:151:  labels) now read `t(\Box; b)` for `translate` (was `T_{b}`), `s(\Box; m)` for the
+CHANGELOG.md:152:  scales (was `S_{m}`), `\vec{\mathbf{r}}(\Box; a, b)` for `rotation_from_to` and
+CHANGELOG.md:153:  `versor_rotation` (was `R_{a}^{b}`, `R`), `\vec{\mathbf{r}}(\Box; \theta)` for the
+CHANGELOG.md:155:  `\vec{\mathbf{r}}(\Box; \pi/2)` for `g2.rotate_90_degrees()`, `\operatorname{proj}`,
+CHANGELOG.md:158:  `f(\Box; v_1, …, v_n)` for `Frame.to_invertible_function` (was `F`). A rotation's
+CHANGELOG.md:510:  unaffected (no division; a degenerate measure of 0 is meaningful). Mirrors the Lean
+CHANGELOG.md:630:- **`rotate_90_degrees` — the 𝒢₂ quarter turn, in two forms** (additive; a PATCH bump).
+CHANGELOG.md:638:  `g2.py` now imports `gacalc.transforms` (for the interpolation law; acyclic). Design
+CHANGELOG.md:641:  `MatrixTemplate`** (`gacalc.transforms`; additive). Compiles a linear/affine function
+CLAUDE.md:67:  is `y = f(x; v_1, …, v_n) = Σ x_i * v_i` and inverts it either through the reciprocal
+CLAUDE.md:68:  frame (`reciprocal_frame`, H&S eq 3.7; the default) or by a `match` recursion that
+CLAUDE.md:107:  (`{1,3}`; `{1,3,5}` in 𝒢₅)). Each `Vector` carries coordinate versions of the
+CLAUDE.md:113:  is set by **`GACALC_DIMS`** (default `1,2,3`; `make dist`/`release` set `1,2,3,4,5`).
+CLAUDE.md:289:  (`describe_caller`; no context string). A new guard is marked `@validation_guard` so a
+CLAUDE.md:435:  a scalar (`θ`, `α`, `λ`; Latin fallback where Greek hurts), **lowercase Latin** for a
+CLAUDE.md:500:  PASS/FAIL line per job (~72 min; `CACHED=1` reuses the cache). Run it before asking to
+CLAUDE.md:651:locally (`CONTAINER_CMD` auto-detects podman→docker; runners are `ubuntu-latest`). Every
+CLAUDE.md:668:`gacalc:latest` and dies (`Error 125`; the bug that broke the first `test` run). It's
+CLAUDE.md:793:## Functions: `y = f(x; constants)`, input `x`, constants after the semicolon
+CLAUDE.md:799:`f(x; m, b) = m * x + b`, `r(x; θ)`, `r(x; a, b)` (from, to), `proj(x; a)`. An argument
+CLAUDE.md:802:`proj(□; a)`. A usual spelling that differs (`proj_a(x)`) is shown once, with `≝`, where
+CLAUDE.md:809:In the book, an operation keeps one name across all its versions (`proj(x; a)`,
+CLAUDE.md:810:`rej(x; a)`, never a new letter per method). Each version is a labelled equation, and
+CLAUDE.md:814:`a · b = a * proj(b; a)`, are stated as results, not definitions. A base case the
+CLAUDE.md:816:(`r(x; π/2)` before `r(x; θ)`; `proj(x; e₁)` before `proj(x; a)`). It is stated directly
+CLAUDE.md:917:Open issues (genuinely open; resolution history lives in git + archived task docs):
+README.md:39:**Plotting with OpenGL** (needs a display; `make shell` passes X11 and Wayland through):
+book/docs/bootstrap-product.rst:104:   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = \vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+book/docs/bootstrap-product.rst:116::eq:`eq-bootstrap-projection`, :math:`\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}}) = b'_1 * \vec{\mathbf{a}} / |\vec{\mathbf{a}}|`,
+book/docs/bootstrap-product.rst:121:   \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
+book/docs/bootstrap-product.rst:125::math:`\operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}) = b'_2 * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) / |\vec{\mathbf{a}}|`, and
+book/docs/bootstrap-product.rst:126::math:`\vec{\mathbf{a}} * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) = \vec{\mathbf{a}} * \vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = |\vec{\mathbf{a}}|^2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`
+book/docs/bootstrap-product.rst:131:   \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
+book/docs/bootstrap-product.rst:132:     = \frac{b'_2}{|\vec{\mathbf{a}}|} * \vec{\mathbf{a}} * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) = |\vec{\mathbf{a}}| * b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
+book/docs/bootstrap-product.rst:139:   \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}}), \qquad
+book/docs/bootstrap-product.rst:140:   \vec{\mathbf{a}} \wedge \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}), \qquad
+book/docs/bootstrap-product.rst:141:   \vec{\mathbf{a}} * \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
+book/docs/bootstrap-product.rst:142:     + \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}).
+book/docs/bootstrap-product.rst:155:   \vec{\mathbf{b}} * \operatorname{proj}(\vec{\mathbf{a}}; \vec{\mathbf{b}}) = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}}, \qquad
+book/docs/bootstrap-product.rst:156:   \vec{\mathbf{b}} * \operatorname{rej}(\vec{\mathbf{a}}; \vec{\mathbf{b}}) = \vec{\mathbf{b}} \wedge \vec{\mathbf{a}}
+book/docs/bootstrap-projection-from-product.rst:45:   \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}.
+book/docs/bootstrap-projection-from-product.rst:72:   \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = (\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}.
+book/docs/bootstrap-projection-from-product.rst:75::math:`(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * \vec{\mathbf{a}} = -\vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = -\vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2)` (the quarter turn as a
+book/docs/bootstrap-projection-from-product.rst:81:     = \frac{a_1 * x_2 - a_2 * x_1}{|\vec{\mathbf{a}}|^2} * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2),
+book/docs/bootstrap-projection.rst:40:Call that rotation :math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`, from :math:`\vec{\mathbf{a}}`, to :math:`\vec{\mathbf{e}}_1`. By
+book/docs/bootstrap-projection.rst:57:   \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_1 * \vec{\mathbf{e}}_1, \qquad
+book/docs/bootstrap-projection.rst:58:   \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_2 * \vec{\mathbf{e}}_2.
+book/docs/bootstrap-projection.rst:74:   \operatorname{proj}(\Box; \vec{\mathbf{a}})
+book/docs/bootstrap-projection.rst:75:     &= \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) \circ \operatorname{proj}(\Box; \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1), \\
+book/docs/bootstrap-projection.rst:76:   \operatorname{rej}(\Box; \vec{\mathbf{a}})
+book/docs/bootstrap-projection.rst:77:     &= \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) \circ \operatorname{rej}(\Box; \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1).
+book/docs/bootstrap-projection.rst:93:rotated input, :math:`\vec{\mathbf{x}}' = \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`, has coordinates
+book/docs/bootstrap-projection.rst:103:back. :math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` sends :math:`\vec{\mathbf{e}}_1` to the unit vector
+book/docs/bootstrap-projection.rst:109:   \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = x'_1 * \frac{\vec{\mathbf{a}}}{|\vec{\mathbf{a}}|}
+book/docs/bootstrap-projection.rst:113::math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` sends :math:`\vec{\mathbf{e}}_2` to the unit vector
+book/docs/bootstrap-projection.rst:114::math:`\vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2) / |\vec{\mathbf{a}}|`, so
+book/docs/bootstrap-projection.rst:119:   \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = x'_2 * \frac{\vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2)}{|\vec{\mathbf{a}}|}
+book/docs/bootstrap-projection.rst:120:     = \frac{a_1 * x_2 - a_2 * x_1}{a_1^2 + a_2^2} * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2).
+book/docs/bootstrap-projection.rst:123::math:`\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) + \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = \vec{\mathbf{x}}`,
+book/docs/bootstrap-rotation-from-product.rst:27:The quarter turn is a product, :math:`\vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)`
+book/docs/bootstrap-rotation-from-product.rst:36:     = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2),
+book/docs/bootstrap-rotation-from-product.rst:44:   \vec{\mathbf{x}} * (\hat{\mathbf{a}} * \hat{\mathbf{b}}) = \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}})
+book/docs/bootstrap-rotation-from-product.rst:79:   \vec{\mathbf{y}} = \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}}) = R * \vec{\mathbf{x}} * R^{-1}.
+book/docs/bootstrap-rotation-from-projection.rst:63:   \vec{\mathbf{y}} = \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}})
+book/docs/bootstrap-rotation-from-projection.rst:64:     = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2).
+book/docs/bootstrap-rotation-from-projection.rst:78:Step 2's rotation :math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` turns by :math:`-\alpha`, where :math:`\alpha` is
+book/docs/bootstrap-rotation-from-projection.rst:79::math:`\vec{\mathbf{a}}`'s angle; :math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{b}}, \vec{\mathbf{e}}_1)` turns by :math:`\beta`,
+book/docs/bootstrap-rotation-from-projection.rst:86:   \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{b}}) = \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{b}}, \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1).
+book/docs/bootstrap-rotation.rst:50:   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)
+book/docs/bootstrap-rotation.rst:66:   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)
+book/docs/bootstrap-rotation.rst:80:   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2).
+book/docs/bootstrap-rotation.rst:95:  :math:`c * \vec{\mathbf{x}} + s * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)` rotates by it.
+book/docs/bootstrap-rotation.rst:108:``proofs/GacalcProofs/StandardPosition2D.lean``; ``rot_polar`` (write a vector by length and angle; rotating adds the angle), ``rot_normSq`` (length), ``rot_add`` (angles add) and
+book/docs/dual-3d.rst:41::math:`\vec{\mathbf{c}} = \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})`. The part of
+book/docs/geometric-product.rst:24:   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2),
+book/docs/geometric-product.rst:25:   \qquad \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = \begin{bmatrix} -x_2 \\ x_1 \end{bmatrix}.
+book/docs/geometric-product.rst:48:   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) &= \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * (\vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)) \\
+book/docs/geometric-product.rst:62:exactly the two coordinates of :math:`\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)` in :doc:`proof-rotate`,
+book/docs/notation.rst:32:   y = f(x; m, b) = m * x + b.
+book/docs/notation.rst:35:Other constants make another machine: :math:`f(x; 2, 1)` is the line :math:`2 * x + 1`, and
+book/docs/notation.rst:36::math:`f(x; 3, 1)` the steeper line :math:`3 * x + 1`.
+book/docs/notation.rst:44:   f(x; m, b) \overset{\text{def}}{=} f(x).
+book/docs/notation.rst:46:The sign :math:`\overset{\text{def}}{=}` is read "is defined to be". It joins two names for one thing,
+book/docs/notation.rst:57:   \Box + 3.
+book/docs/notation.rst:60::math:`8`. The machine "double it" is :math:`2 * \Box`. With the constants filled in and the input
+book/docs/notation.rst:61:left open, :eq:`eq-notation-semicolon` is the machine :math:`f(\Box; m, b)`.
+book/docs/notation.rst:69:   (\Box + 3) \circ (2 * \Box) \qquad \text{double, then add 3.}
+book/docs/notation.rst:75:   (2 * \Box) \circ (\Box + 3) \qquad \text{add 3, then double,}
+book/docs/notation.rst:83:   f(\Box; m, b) = (\Box + b) \circ (m * \Box).
+book/docs/notation.rst:86:3" undoes "add 3", so :math:`(\Box + 3)^{-1} = \Box - 3`.
+book/docs/notation.rst:93:   Let :math:`x = 4`. Then :math:`f(x; 2, 1) = 2 * 4 + 1 = 9`.
+book/docs/one-dimension.rst:33:   \vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}},
+book/docs/one-dimension.rst:80:  :math:`s(\vec{\mathbf{x}}; m) = m * \vec{\mathbf{x}}`. A negative :math:`m` also flips it.
+book/docs/one-dimension.rst:82:  :math:`t(\vec{\mathbf{x}}; \vec{\mathbf{b}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}`.
+book/docs/one-dimension.rst:89:   f(\Box; m, \vec{\mathbf{b}}) = t(\Box; \vec{\mathbf{b}}) \circ s(\Box; m),
+book/docs/one-dimension.rst:91:   \vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}}.
+book/docs/orthogonal.rst:58:   \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) \cdot \vec{\mathbf{a}} = 0,
+book/docs/orthogonal.rst:77:   = |\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})|^2
+book/docs/orthogonal.rst:78:   + |\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})|^2.
+book/docs/orthogonal.rst:92:   = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{w}}_1)
+book/docs/orthogonal.rst:93:   + \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{w}}_2).
+book/docs/orthogonal.rst:106:   \vec{\mathbf{w}}_2 = \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}).
+book/docs/orthogonal.rst:110::math:`\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})` plus :math:`\vec{\mathbf{w}}_2`. In
+book/docs/plotting-a-table.rst:29:Take :math:`\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}}`, the function of :doc:`one-dimension`, with
+book/docs/plotting-a-table.rst:84:   p(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = \vec{\mathbf{x}} + f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+book/docs/plotting-a-table.rst:116::math:`\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)` of :doc:`geometric-product`, the same operation
+book/docs/product-from-projection.rst:31:new spot is then :math:`\vec{\mathbf{b}}' = \vec{\mathbf{r}}(\vec{\mathbf{b}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`, with coordinates
+book/docs/product-from-projection.rst:178:   \tfrac{1}{2} * (\vec{\mathbf{a}} + \vec{\mathbf{b}}) + t * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2), \qquad \vec{\mathbf{x}} = \vec{\mathbf{b}} - \vec{\mathbf{a}}.
+book/docs/projection-rejection-3d.rst:59:to space unchanged: :math:`\vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})`
+book/docs/projection-rejection-3d.rst:61::math:`\vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})` is the wedge
+book/docs/projection.rst:31:   \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) \overset{\text{def}}{=} \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}).
+book/docs/projection.rst:34::math:`\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})` throughout, with the constant after the semicolon, where
+book/docs/projection.rst:46:   \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) \overset{\text{def}}{=} \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}).
+book/docs/projection.rst:49::math:`\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})`.
+book/docs/projection.rst:73:     = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
+book/docs/projection.rst:74:     + \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}).
+book/docs/proof-cross.rst:81:analogue of the projection capstone :math:`\operatorname{proj}(\Box; \vec{\mathbf{a}}) = \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) \circ \operatorname{proj}(\Box; \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`.
+book/docs/proof-dependencies.dot:15:        quarter [label="Quarter turn r(x; π/2)\nproof-rotate"];
+book/docs/proof-dependencies.dot:16:        rotation_by_angle [label="Rotation by an angle r(x; θ)\nproof-rotate"];
+book/docs/proof-dependencies.dot:20:        projection [label="Projection proj(x; a)\nproof-projection"];
+book/docs/proof-dependencies.dot:21:        rejection [label="Rejection rej(x; a)\nproof-projection"];
+book/docs/proof-dependencies.dot:23:        plotted_table [label="A table plotted in the plane,\nx + f(x; m, b) * (e₁ * e₂)\nplotting-a-table"];
+book/docs/proof-projection.rst:79::math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` (from :math:`\vec{\mathbf{a}}`, to :math:`\vec{\mathbf{e}}_1`), whose
+book/docs/proof-projection.rst:91:   \vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) = |\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1.
+book/docs/proof-projection.rst:94::math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{a}}) = \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` rotates back, from
+book/docs/proof-projection.rst:106:as projecting in place. The machine "project onto :math:`\vec{\mathbf{a}}`" is :math:`\operatorname{proj}(\Box; \vec{\mathbf{a}})`, and,
+book/docs/proof-projection.rst:107:since projecting onto :math:`\vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) = |\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`
+book/docs/proof-projection.rst:108:is just projecting onto the :math:`\vec{\mathbf{e}}_1` axis, that middle step is :math:`\operatorname{proj}(\Box; \vec{\mathbf{e}}_1)`.
+book/docs/proof-projection.rst:114:   \operatorname{proj}(\Box; \vec{\mathbf{a}}) = \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) \circ \operatorname{proj}(\Box; \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1).
+book/docs/proof-projection.rst:118:same rotation **backwards**, :math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) = \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{a}})`.
+book/docs/proof-projection.rst:133:#. **Rotate** both vectors by :math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`:
+book/docs/proof-projection.rst:134:   :math:`\vec{\mathbf{x}}' = \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`,
+book/docs/proof-projection.rst:135:   :math:`\vec{\mathbf{a}}' = \vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) = |\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`.
+book/docs/proof-projection.rst:138:#. **Rotate back** by :math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` — the same rotation
+book/docs/proof-reciprocal-frame.rst:170:   \vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{a}}_1, \dots, \vec{\mathbf{a}}_n) = x_1 * \vec{\mathbf{a}}_1 + \dots + x_n * \vec{\mathbf{a}}_n.
+book/docs/proof-reciprocal-frame.rst:184:``frameMap_invPeel`` (plane and space; in space the peel is proved through ``invPeel_comb``).
+book/docs/proof-rotate-from-a-to-b.rst:48:   \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{b}}) = \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)
+book/docs/proof-rotate-from-a-to-b.rst:49:     \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}') \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1).
+book/docs/proof-rotate-from-a-to-b.rst:66:Substitute those into :math:`\vec{\mathbf{r}}(\Box; \theta)` and call the result
+book/docs/proof-rotate-from-a-to-b.rst:67::math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`: the constants after the semicolon say where the turn starts and
+book/docs/proof-rotate-from-a-to-b.rst:75:   \vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)
+book/docs/proof-rotate-from-a-to-b.rst:83:And it carries :math:`\vec{\mathbf{b}}` along to a new vector :math:`\vec{\mathbf{b}}' = \vec{\mathbf{r}}(\vec{\mathbf{b}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`.
+book/docs/proof-rotate-from-a-to-b.rst:93::math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}')`.
+book/docs/proof-rotate-from-a-to-b.rst:99:**Step 3 — undo step 1.** Rotate back by :math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`, the same
+book/docs/proof-rotate-from-a-to-b.rst:147:So in :math:`\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}') \circ
+book/docs/proof-rotate-from-a-to-b.rst:148:\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`, the outer rotation and the inner rotation — step 3 and step 1, which are
+book/docs/proof-rotate-from-a-to-b.rst:155:   \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{b}})
+book/docs/proof-rotate-from-a-to-b.rst:156:   &= \underbrace{\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)}_{1} \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}') \circ
+book/docs/proof-rotate-from-a-to-b.rst:157:     \underbrace{\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)}_{1} \\
+book/docs/proof-rotate-from-a-to-b.rst:158:   &= \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}') \circ \underbrace{\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)}_{1} \circ
+book/docs/proof-rotate-from-a-to-b.rst:159:     \underbrace{\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)}_{1} \\
+book/docs/proof-rotate-from-a-to-b.rst:160:   &= \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}')
+book/docs/proof-rotate-from-a-to-b.rst:179:   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}}) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}};\ \pi/2).
+book/docs/proof-rotate.rst:41::math:`\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)`.
+book/docs/proof-rotate.rst:138:   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)
+book/docs/proof-rotate.rst:159:   \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2),
+book/docs/proof-rotate.rst:160:   \qquad \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = \begin{bmatrix} -x_2 \\ x_1 \end{bmatrix}.
+book/docs/reference-card.rst:75:     - :math:`\operatorname{proj}(A; B) = (A \cdot B) * B^{-1}`,
+book/docs/reference-card.rst:76:       :math:`\operatorname{rej}(A; B) = (A \wedge B) * B^{-1}`
+book/docs/reference-card.rst:79:     - :math:`\operatorname{ref}(A; B) = \operatorname{proj}(A; B) - \operatorname{rej}(A; B)`
+book/docs/reference-card.rst:82:     - :math:`\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = R * \vec{\mathbf{x}} * \tilde{R}`,
+book/docs/reference-card.rst:89:     - :math:`s(\vec{\mathbf{x}}; m) = m * \vec{\mathbf{x}}`, :math:`t(\vec{\mathbf{x}}; \vec{\mathbf{b}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}`
+book/docs/reflection-3d.rst:25:   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+book/docs/reflection-3d.rst:26:     = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) - \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+book/docs/reflection-3d.rst:41:   \operatorname{ref}(\vec{\mathbf{x}}; B)
+book/docs/reflection-3d.rst:42:     = \operatorname{proj}(\vec{\mathbf{x}}; B) - \operatorname{rej}(\vec{\mathbf{x}}; B).
+book/docs/reflection-3d.rst:50::math:`\operatorname{rej}(\vec{\mathbf{x}}; B) = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{n}})` and
+book/docs/reflection-3d.rst:51::math:`\operatorname{proj}(\vec{\mathbf{x}}; B) = \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{n}})`. So
+book/docs/reflection-3d.rst:56:   \operatorname{ref}(\vec{\mathbf{x}}; B)
+book/docs/reflection-3d.rst:57:     = \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{n}}) - \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{n}})
+book/docs/reflection-3d.rst:58:     = -\operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{n}}).
+book/docs/reflection.rst:30:   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) \overset{\text{def}}{=} \operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}).
+book/docs/reflection.rst:33::math:`\operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})` throughout.
+book/docs/reflection.rst:47:   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_1 * \vec{\mathbf{e}}_1 - x_2 * \vec{\mathbf{e}}_2.
+book/docs/reflection.rst:53:on the :math:`\vec{\mathbf{e}}_1` axis (the rotation :math:`\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)` of
+book/docs/reflection.rst:62:   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+book/docs/reflection.rst:63:     = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) - \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}).
+book/docs/reflection.rst:73:   \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+book/docs/reflection.rst:81:   \underbrace{\vec{\mathbf{a}}}_{1} * \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) * \underbrace{\vec{\mathbf{a}}^{-1}}_{1}
+book/docs/reflection.rst:82:   = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) * \underbrace{\vec{\mathbf{a}}}_{1} * \underbrace{\vec{\mathbf{a}}^{-1}}_{1}
+book/docs/reflection.rst:83:   = \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}).
+book/docs/relative-graph-paper.rst:30:sheet change. The translate :math:`t(\Box; \vec{\mathbf{b}})` of :doc:`vector-addition` slides the sheet so
+book/docs/relative-graph-paper.rst:31:that its origin lands on :math:`\vec{\mathbf{b}}`; a rotation :math:`\vec{\mathbf{r}}(\Box; \theta)` from :doc:`rotate`
+book/docs/relative-graph-paper.rst:41:Compose them: :math:`t(\Box; \vec{\mathbf{b}}) \circ \vec{\mathbf{r}}(\Box; \theta)`, turn then slide. There are two ways to watch it.
+book/docs/relative-graph-paper.rst:52::math:`\vec{\mathbf{r}}(\Box; \theta) \circ t(\Box; \vec{\mathbf{b}})` turns the slide too, and puts the sheet's
+book/docs/relative-graph-paper.rst:53:origin at :math:`\vec{\mathbf{r}}(\vec{\mathbf{b}}; \theta)` instead. This is how *Model View Projection* (github.com/billsix/modelviewprojection) reads its
+book/docs/vector-addition.rst:77:vary over every point of the plane. What used to be a two-input operation, :math:`\Box + \Box`, is
+book/docs/vector-addition.rst:78:now a **one-input machine**, :math:`\Box + \vec{\mathbf{b}}` — feed it any point :math:`\vec{\mathbf{x}}` and it hands
+book/docs/vector-addition.rst:84:   t(\vec{\mathbf{x}}; \vec{\mathbf{b}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}.
+book/docs/vector-addition.rst:90::math:`f(x; m, b) = m * x + b` — the ``+ b`` half of that line, in two dimensions.)
+book/figures/epix/_bootstrap_scene.py:116:# cos(theta) * x + sin(theta) * r(x; pi/2).
+book/figures/epix/_bootstrap_scene.py:129:# cos(theta) * x along x and sin(theta) * r(x; pi/2) across, hypotenuse the rotated x.
+book/figures/epix/boot_project_product.py:18:# $\vec{\mathbf{a}}$ (purple; shorter, since $|\vec{\mathbf{a}}| > 1$). Scaling it by
+book/figures/epix/boot_rotate.py:19:# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$ (green), and land on the rotated vector
+book/figures/epix/boot_rotate.py:69:        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+book/figures/epix/boot_rotate.py:91:        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+book/figures/epix/boot_rotate.py:98:        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
+book/figures/epix/boot_rotate_from_projection.py:127:        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+book/figures/epix/proj2.py:67:        text=r"$\mathrm{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+book/figures/epix/proj2.py:78:        text=r"$\mathrm{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+book/figures/epix/proj3.py:49:            r"$\vec{\mathbf{x}}=\mathrm{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})"
+book/figures/epix/proj3.py:50:            r"+\mathrm{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$"
+book/figures/epix/proj3d_e12.py:61:        text=r"$\mathrm{proj}(\vec{\mathbf{x}}; \mathbf{e}_{12})$",
+book/figures/epix/proj3d_e12.py:72:        text=r"$\mathrm{rej}(\vec{\mathbf{x}}; \mathbf{e}_{12})$",
+book/figures/epix/proj3d_e23.py:60:        text=r"$\mathrm{proj}(\vec{\mathbf{x}}; \mathbf{e}_{23})$",
+book/figures/epix/proj3d_e23.py:70:        text=r"$\mathrm{rej}(\vec{\mathbf{x}}; \mathbf{e}_{23})$",
+book/figures/epix/proj3d_e31.py:63:        text=r"$\mathrm{proj}(\vec{\mathbf{x}}; \mathbf{e}_{31})$",
+book/figures/epix/proj3d_e31.py:73:        text=r"$\mathrm{rej}(\vec{\mathbf{x}}; \mathbf{e}_{31})$",
+book/figures/epix/rotate1.py:21:# figure's $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$. Built with the `epix` Python
+book/figures/epix/rotate2.py:21:# figure's $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$. Built with the `epix` Python
+book/figures/epix/rotate3.py:22:# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$. Built with the `epix` Python package
+book/figures/epix/rotate4.py:21:# the goal figure's $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$. Built with the `epix`
+book/figures/epix/rotate5.py:21:# exactly on the goal figure's $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$. Built with
+book/figures/epix/rotate6.py:21:# step lands exactly on the goal figure's $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$.
+book/figures/epix/rotate7.py:22:# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$. Built with the `epix` Python package
+book/figures/epix/rotate8.py:19:# rotated point $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$ of the goal figure. One
+book/figures/epix/rotate8.py:22:# figure's $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$. Built with the `epix` Python
+book/figures/epix/rotate8.py:58:)  # = r(a; theta), as in the goal figure
+book/figures/epix/rotate9.py:110:        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
+book/figures/epix/rotate_goal.py:19:# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$ by the angle $\theta$, the angle marked
+book/figures/epix/rotate_goal.py:111:        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
+book/figures/epix/sp5.py:66:        text=r"$\mathrm{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+notebooks/bootstrap-product.py:144:# 1's $\vec{\mathbf{r}}(\vec{\mathbf{b}}; \pi/2)$.
+notebooks/bootstrap-product.py:244:# Step 1's $\vec{\mathbf{r}}(\vec{\mathbf{b}}; \pi/2)$:
+notebooks/bootstrap-product.py:256:# ### $\vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$ is the dot product
+notebooks/bootstrap-product.py:258:# $\vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$ was:
+notebooks/bootstrap-product.py:276:# ### $\vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$ is the wedge
+notebooks/bootstrap-product.py:278:# $\vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$ was:
+notebooks/bootstrap-product.py:298:# $\vec{\mathbf{b}} * \operatorname{proj}(\vec{\mathbf{a}}; \vec{\mathbf{b}})$:
+notebooks/bootstrap-product.py:310:# $\vec{\mathbf{b}} * \operatorname{rej}(\vec{\mathbf{a}}; \vec{\mathbf{b}})$:
+notebooks/bootstrap-projection-from-product.py:91:# $\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$,
+notebooks/bootstrap-projection-from-product.py:124:# $\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = (\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$.
+notebooks/bootstrap-projection.py:136:# $\operatorname{proj}(\vec{\mathbf{x}}'; \vec{\mathbf{e}}_1) = x'_1 * \vec{\mathbf{e}}_1$
+notebooks/bootstrap-projection.py:138:# $\operatorname{rej}(\vec{\mathbf{x}}'; \vec{\mathbf{e}}_1) = x'_2 * \vec{\mathbf{e}}_2$
+notebooks/bootstrap-projection.py:241:# $\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_1 * \vec{\mathbf{e}}_1$:
+notebooks/bootstrap-projection.py:260:# $\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_2 * \vec{\mathbf{e}}_2$:
+notebooks/bootstrap-projection.py:304:# $(a_1 * x_2 - a_2 * x_1) / (a_1^2 + a_2^2) * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2)$:
+notebooks/bootstrap-rotation-from-projection.py:156:# $\vec{\mathbf{y}} = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$:
+notebooks/bootstrap-rotation-from-projection.py:275:# ### It is the composition $\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{b}}, \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$
+notebooks/bootstrap-rotation.py:62:# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = (-x_2, x_1)$: swap the coordinates and
+notebooks/bootstrap-rotation.py:84:# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$:
+notebooks/defining-g2.py:178:# *(A little more formal; skip it if you like.)* The whole product is fixed by two
+notebooks/displayg3.py:338:# (its projection, $\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$) and the
+notebooks/displayg3.py:340:# $\operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$). Multiplied by
+notebooks/displayg3.py:343:# $$\vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}}) =
+notebooks/displayg3.py:345:# \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}) = \vec{\mathbf{a}} \wedge
+notebooks/displaygraded.py:442:    [ComposableFunction(P, r"\operatorname{proj}(\Box; B)"), translate(b=g3.Vector.e_3)]
+notebooks/displayrotations.py:224:# label convention: r(□; from, to), and the undo of a step is its inverse
+notebooks/displayrotations.py:227:    r"\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)",
+notebooks/displayrotations.py:231:    r"\operatorname{proj}(\Box; \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3)",
+notebooks/displayrotations.py:235:    r"\vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_2, \vec{\mathbf{e}}_3)",
+notebooks/displayrotations.py:239:    r"\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)",
+notebooks/displayrotations.py:248:# $(a_2 b_3 - a_3 b_2,\; a_3 b_1 - a_1 b_3,\; a_1 b_2 - a_2 b_1)$ — each divided by
+notebooks/displaytransforms.py:58:# $t(x; b) = x + b$ slides every point by $b$, and $s(x; m) = m * x$ stretches it.
+notebooks/dual-3d.py:84:# \vec{\mathbf{r}} = \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
+notebooks/dual-3d.py:85:#   = \vec{\mathbf{b}} - \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}}).
+notebooks/frame-qr-2d.py:243:# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2) = x_1 * \vec{\mathbf{v}}_1 + x_2 * \vec{\mathbf{v}}_2$:
+notebooks/frame-qr-2d.py:354:# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2)$ by
+notebooks/frame-qr-2d.py:579:# $f^{-1}(f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2))$, for the first
+notebooks/frame-qr-3d.py:145:# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2, \vec{\mathbf{v}}_3) = x_1 * \vec{\mathbf{v}}_1 + x_2 * \vec{\mathbf{v}}_2 + x_3 * \vec{\mathbf{v}}_3$
+notebooks/frame-qr-3d.py:165:# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2, \vec{\mathbf{v}}_3)$
+notebooks/frame-qr-3d.py:380:# $f^{-1}(f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2, \vec{\mathbf{v}}_3))$:
+notebooks/geometric-product.py:165:# $\cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$:
+notebooks/notation.py:41:# $y = f(x; m, b) = m * x + b$. The input and the two constants, as symbols:
+notebooks/notation.py:52:# Choose the constants, and one line is left. $f(x; 2, 1)$:
+notebooks/notation.py:59:# Other constants make another line. $f(x; 3, 1)$:
+notebooks/notation.py:65:# Let $x = 4$. Predict $f(x; 2, 1)$ before running the cell.
+notebooks/notation.py:73:# "Add 3" is $\Box + 3$, and "double it" is $2 * \Box$. In code a machine with an
+notebooks/notation.py:86:# $(\Box + 3) \circ (2 * \Box)$ doubles, then adds 3. Read it right to left. Let the
+notebooks/notation.py:94:# The other order, $(2 * \Box) \circ (\Box + 3)$, adds 3, then doubles. Predict it
+notebooks/notation.py:103:# $f(\Box; m, b) = (\Box + b) \circ (m * \Box)$. For any input on the line,
+notebooks/notation.py:119:# "Subtract 3" undoes "add 3": $(\Box + 3)^{-1} = \Box - 3$.
+notebooks/one-dimension.py:50:# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = m * \vec{\mathbf{x}} +
+notebooks/one-dimension.py:162:# **Uniform scale**, $s(\vec{\mathbf{x}}; m)$, stretches the input by the factor $m$:
+notebooks/one-dimension.py:168:# **Translate**, $t(\vec{\mathbf{x}}; \vec{\mathbf{b}})$, slides it by
+notebooks/plotting-a-table.py:29:# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}})$. This notebook takes the
+notebooks/plotting-a-table.py:53:# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}}$:
+notebooks/plotting-a-table.py:173:# $p(\vec{\mathbf{x}}; m, \vec{\mathbf{b}})$:
+notebooks/plotting-a-table.py:267:# is the quarter turn $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$ of *The Geometric
+notebooks/product-from-projection.py:79:# $\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$, from
+notebooks/product-from-projection.py:267:# $(\vec{\mathbf{b}} - \vec{\mathbf{a}}) \cdot \vec{\mathbf{r}}(\vec{\mathbf{b}} - \vec{\mathbf{a}}; \pi/2)$:
+notebooks/projection-rejection-3d.py:32:# $\vec{\mathbf{x}} * \operatorname{proj}(\Box; \vec{\mathbf{x}}) (\vec{\mathbf{b}})$ is
+notebooks/projection-rejection-3d.py:34:# $\vec{\mathbf{x}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{x}})$ is the
+notebooks/projection.py:68:# $\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$, is a multiple of
+notebooks/projection.py:76:# and the rejection, $\operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$, is what
+notebooks/projection.py:112:#   = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
+notebooks/projection.py:113:#   + \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}).
+notebooks/proof-projection-3d.py:263:# $\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$
+notebooks/proof-projection.py:93:# $\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$ from
+notebooks/proof-projection.py:103:# angle computed: $\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$ sends
+notebooks/proof-projection.py:150:# $\operatorname{proj}(\vec{\mathbf{x}}'; \vec{\mathbf{e}}_1) = x'_1 * \vec{\mathbf{e}}_1$
+notebooks/proof-projection.py:152:# $\operatorname{rej}(\vec{\mathbf{x}}'; \vec{\mathbf{e}}_1) = x'_2 * \vec{\mathbf{e}}_2$
+notebooks/proof-projection.py:193:# $\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) = \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{a}})$,
+notebooks/proof-reciprocal-frame.py:286:# $\vec{\mathbf{r}}(\vec{\mathbf{a}}_2; \pi/2)$, is such an $\vec{\mathbf{m}}$:
+notebooks/proof-reciprocal-frame.py:365:# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{a}}_1, \dots, \vec{\mathbf{a}}_n) = \sum_k x_k * \vec{\mathbf{a}}_k$.
+notebooks/proof-rotate-from-a-to-b.py:78:# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$.
+notebooks/proof-rotate-from-a-to-b.py:199:# The cosine and sine of $\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$
+notebooks/proof-rotate-from-a-to-b.py:215:# $\vec{\mathbf{r}}(\vec{\mathbf{a}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$:
+notebooks/proof-rotate-from-a-to-b.py:235:# $\vec{\mathbf{b}}' = \vec{\mathbf{r}}(\vec{\mathbf{b}}; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$:
+notebooks/proof-rotate-from-a-to-b.py:262:# The cosine and sine of $\vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{b}}')$
+notebooks/proof-rotate-from-a-to-b.py:300:# $\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$ has the same
+notebooks/proof-rotate.py:38:#    $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$.
+notebooks/proof-rotate.py:110:# That is the quarter turn $\vec{\mathbf{r}}(\hat{\mathbf{u}}; \pi/2) = (-u_2, u_1)$,
+notebooks/proof-rotate.py:170:# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$,
+notebooks/proof-rotate.py:171:# with $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = (-x_2, x_1)$:
+notebooks/reference-dot-product.py:58:#   = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
+notebooks/reference-dot-product.py:88:# $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$.
+notebooks/reference-magnitude.py:101:# $\vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}}) = \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.
+notebooks/reference-magnitude.py:113:#   = |\vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})|
+notebooks/reference-magnitude.py:114:#   = |\vec{\mathbf{a}}| * |\operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})|
+notebooks/reference-projection-rejection.py:31:# \operatorname{proj}(A; B) = (A \cdot B) * B^{-1}, \qquad
+notebooks/reference-projection-rejection.py:32:# \operatorname{rej}(A; B) = (A \wedge B) * B^{-1}
+notebooks/reference-projection-rejection.py:55:# \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+notebooks/reference-projection-rejection.py:57:# \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+notebooks/reference-projection-rejection.py:129:# \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{p}})
+notebooks/reference-projection-rejection.py:131:# \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{p}})
+notebooks/reference-projection-rejection.py:192:# \operatorname{proj}(\vec{\mathbf{x}}; B) = (\vec{\mathbf{x}} \cdot B) * B^{-1},
+notebooks/reference-projection-rejection.py:193:# \qquad \operatorname{rej}(\vec{\mathbf{x}}; B) = (\vec{\mathbf{x}} \wedge B) * B^{-1}
+notebooks/reference-projection-rejection.py:231:# $\operatorname{proj}(\vec{\mathbf{x}}; B) = \vec{\mathbf{x}} - \operatorname{rej}(\vec{\mathbf{x}}; B)$.
+notebooks/reference-reflection.py:30:# \operatorname{ref}(A; B)
+notebooks/reference-reflection.py:31:#   = \operatorname{proj}(A; B) - \operatorname{rej}(A; B)
+notebooks/reference-reflection.py:54:# \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+notebooks/reference-reflection.py:120:# \operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{p}})
+notebooks/reference-reflection.py:147:# \operatorname{ref}(\vec{\mathbf{x}}; B) = -B * \vec{\mathbf{x}} * B^{-1}
+notebooks/reference-rotation.py:32:# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = R * \vec{\mathbf{x}} * \tilde{R}, \qquad
+notebooks/reference-rotation.py:39:# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}}) = R *
+notebooks/reference-rotation.py:69:# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)
+notebooks/reference-rotation.py:96:# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)
+notebooks/reference-rotation.py:98:#   + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)
+notebooks/reference-rotation.py:130:# \vec{\mathbf{r}}(\vec{\mathbf{x}}; \vec{\mathbf{a}}, \vec{\mathbf{b}})
+notebooks/reference-rotation.py:132:#   + (a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)}
+notebooks/reference-scaling-translation.py:30:# s(\vec{\mathbf{x}}; m) = m * \vec{\mathbf{x}}, \qquad
+notebooks/reference-scaling-translation.py:31:# t(\vec{\mathbf{x}}; \vec{\mathbf{b}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}
+notebooks/reference-wedge-product.py:58:#   = \vec{\mathbf{a}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})
+notebooks/reflection-3d.py:72:# $\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) -
+notebooks/reflection-3d.py:73:# \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$. The projection:
+notebooks/reflection-3d.py:199:# \operatorname{rej}(\vec{\mathbf{x}}; B) =
+notebooks/reflection-3d.py:200:# \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{n}}), \qquad
+notebooks/reflection-3d.py:201:# \operatorname{proj}(\vec{\mathbf{x}}; B) =
+notebooks/reflection-3d.py:202:# \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{n}}).
+notebooks/reflection-3d.py:222:# \begin{aligned} \text{mirror in } B &= \operatorname{proj}(\vec{\mathbf{x}}; B) -
+notebooks/reflection-3d.py:223:# \operatorname{rej}(\vec{\mathbf{x}}; B) && \text{— keep in-plane, flip out-of-plane}
+notebooks/reflection-3d.py:224:# \\ &= \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{n}})
+notebooks/reflection-3d.py:225:#      - \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{n}})
+notebooks/reflection-3d.py:227:#   &= -\left(\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{n}})
+notebooks/reflection-3d.py:228:#      - \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{n}})\right)
+notebooks/reflection.py:88:# $\operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{e}}_1) = x_1 * \vec{\mathbf{e}}_1 - x_2 * \vec{\mathbf{e}}_2$.
+notebooks/reflection.py:96:# $\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$, from *Proof: Rotate
+notebooks/reflection.py:171:# \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})
+notebooks/reflection.py:172:#   - \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}).
+notebooks/relative-graph-paper.py:73:# $t(\Box; \vec{\mathbf{b}})$:
+notebooks/relative-graph-paper.py:113:# $f(\Box; \vec{\mathbf{b}}) = t(\Box; \vec{\mathbf{b}}) \circ \vec{\mathbf{r}}(\Box; 45°)$.
+notebooks/relative-graph-paper.py:139:# Read $t(\Box; \vec{\mathbf{b}}) \circ \vec{\mathbf{r}}(\Box; 45°)$ with the inner
+notebooks/relative-graph-paper.py:178:# $\vec{\mathbf{x}}$, against $f(\vec{\mathbf{x}}; \vec{\mathbf{b}})$.
+notebooks/relative-graph-paper.py:208:# and turn after, $\vec{\mathbf{r}}(\Box; 45°) \circ t(\Box; \vec{\mathbf{b}})$, and the
+notebooks/relative-graph-paper.py:210:# $\vec{\mathbf{r}}(\vec{\mathbf{b}}; 45°)$ instead of $\vec{\mathbf{b}}$. Where each
+src/gacalc/base.py:448:        str: the LaTeX string (``$...$``; ``$0$`` for an empty dict).
+src/gacalc/base.py:3299:    # -- named measures (pass-through sugar for gacalc.measure; see that module) ----
+src/gacalc/base.py:3368:        :func:`gacalc.measure.signed_area` (the 2-D determinant; needs 2-D vectors).
+src/gacalc/base.py:3401:        of :func:`gacalc.measure.signed_volume` (3-D determinant; needs 3-D vectors).
+src/gacalc/base.py:3913:        * A² < 0  (a bivector; the 𝒢₃ pseudoscalar) →  ``cos(|A|) + sin(|A|) * Â``
+src/gacalc/epixscene/figures/bootstrap_projection.py:117:            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/bootstrap_projection.py:125:            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/bootstrap_rotation.py:38:            text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+src/gacalc/epixscene/figures/bootstrap_rotation.py:65:            text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+src/gacalc/epixscene/figures/bootstrap_rotation.py:72:            text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
+src/gacalc/epixscene/figures/bootstrap_rotation.py:86:            text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+src/gacalc/epixscene/figures/bootstrap_rotation_from_projection.py:75:            text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+src/gacalc/epixscene/figures/frame_qr_2d.py:498:                r"f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2)$"
+src/gacalc/epixscene/figures/levels_of_abstraction.py:44:            text=r"$\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/one_dimension.py:152:            text="$s(\\Box; m)$",
+src/gacalc/epixscene/figures/one_dimension.py:161:            text="$t(\\Box; \\vec{\\mathbf{b}}) \\circ s(\\Box; m)$",
+src/gacalc/epixscene/figures/orthogonal.py:50:            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/orthogonal.py:59:            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/projection.py:44:            text=r"$\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/projection.py:52:            text=r"$\operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/projection_rejection_3d.py:45:            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; B)$",
+src/gacalc/epixscene/figures/projection_rejection_3d.py:52:            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; B)$",
+src/gacalc/epixscene/figures/proof_projection.py:117:            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/proof_projection.py:125:            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/proof_projection_3d.py:105:            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/proof_projection_3d.py:116:            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/reference_dot_product.py:55:            text=r"$\operatorname{proj}(\vec{\mathbf{b}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/reference_projection_rejection.py:48:            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/reference_projection_rejection.py:56:            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/reference_projection_rejection.py:88:            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{p}})$",
+src/gacalc/epixscene/figures/reference_projection_rejection.py:96:            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{p}})$",
+src/gacalc/epixscene/figures/reference_projection_rejection.py:124:            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; B)$",
+src/gacalc/epixscene/figures/reference_projection_rejection.py:131:            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; B)$",
+src/gacalc/epixscene/figures/reference_reflection.py:53:            text=r"$\operatorname{ref}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/reference_reflection.py:80:            text=r"$\operatorname{ref}(\vec{\mathbf{x}}; B)$",
+src/gacalc/epixscene/figures/reference_rotation.py:46:            text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
+src/gacalc/epixscene/figures/reflection.py:101:            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+src/gacalc/epixscene/figures/reflection.py:113:            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+src/gacalc/frame.py:299:    (``c_k == |A_{k-1}|² * w_k``; proved by ``tests/test_frame.py``). Neither is
+src/gacalc/frame.py:895:                ``InverseMethod.RECIPROCAL`` (default; read through each ``vⁱ``) or
+src/gacalc/frame.py:1061:        # The label is f(□; v_1, …, v_n): the frame's vectors are its constants.
+src/gacalc/functions.py:49:the value (compose it; invert it), where "endomorphism" / "automorphism" would
+src/gacalc/functions.py:593:    r"""The LaTeX label of a function named without its input, ``name(\Box; c_1, c_2)``.
+src/gacalc/functions.py:595:    The book writes a function as ``f(x; constants)``: what varies goes left of the
+src/gacalc/functions.py:597:    is an empty box, so a composition reads ``t(\Box; b) \circ r(\Box; \theta)``. An
+src/gacalc/functions.py:612:        't(\\Box; b)'
+src/gacalc/functions.py:614:        '\\vec{\\mathbf{r}}^{-1}(\\Box; a, b)'
+src/gacalc/functions.py:617:    return name + raised + r"(\Box; " + ", ".join(constants) + ")"
+src/gacalc/gn.py:410:# (Gn is the canonical name; MultiVectorBase is the shared base type.)
+src/gacalc/standardposition.py:82:        :math:`\vec{\mathbf{r}}(\Box; from, to)`, and its inverse, labelled
+src/gacalc/standardposition.py:83:        :math:`\vec{\mathbf{r}}^{-1}(\Box; from, to)`.
+src/gacalc/transforms.py:1085:    e.g. mvp's ``RX_{<theta>}``); the default is ``\vec{\mathbf{r}}(\Box; theta)``, and
+src/gacalc/transforms.py:1086:    ``\vec{\mathbf{r}}^{-1}(\Box; theta)`` for the inverse.
+src/gacalc/transforms.py:1559:            raise TypeError(f"backend must be a MatrixBackend; got {backend!r}")
+tasks/reference/algebra-teaching-order.md:57:3. Use the **Properties of Zero** (multiplication by zero; division of/by zero)
+tasks/reference/book-and-docs-pipeline.md:535:   list). (Earlier notes said "~7 residual"; a converged build measures **0**.)
+tasks/reference/book-and-docs-pipeline.md:577:(base/gn/functions/transforms/ measure/vectorcalc/frame are; g1/g2/g3 are NOT). Prefer
+tasks/reference/book-outline.md:29:- **Reference card** (before Part I; not a lesson): `book/docs/reference-card.rst`, one
+tasks/reference/book-outline.md:33:- **Appendix — Reference notebooks** (last; not lessons): eighteen notebooks,
+tasks/reference/book-outline.md:130:    `\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})` (projection of `x` onto
+tasks/reference/book-outline.md:132:    `\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})`, whatever method produced
+tasks/reference/book-outline.md:147:    comes before rotation by `θ`: `r(x; θ) = cos(θ) * x + sin(θ) * r(x; π/2)`.
+tasks/reference/book-outline.md:149:    `proj(□; a) = r⁻¹(□; a, e₁) ∘ proj(□; e₁) ∘ r(□; a, e₁)`. The base case is the same
+tasks/reference/book-outline.md:150:    operation with a particular argument, so it takes the same name (`r(x; π/2)`,
+tasks/reference/book-outline.md:151:    `proj(x; e₁)`, `rej(x; e₁)`), never a new letter. Its formula is stated directly
+tasks/reference/book-outline.md:152:    (`proj(x; e₁) = x₁ * e₁`), as a labelled equation the general case cites. The
+tasks/reference/book-outline.md:157:    example, `a · b = a * proj(b; a)`, `a ∧ b = a * rej(b; a)`, and the mirror forms
+tasks/reference/book-outline.md:158:    `b * proj(a; b) = a · b` and `b * rej(a; b) = −(a ∧ b)` are identities stated about
+tasks/reference/book-outline.md:232:  standard-position rotation as `r(x; −θ)` using the chapter-ending formula of
+tasks/reference/book-outline.md:238:  `r(x; a, b)` is the rotation from `a`'s direction to `b`'s, the from/to labelling of
+tasks/reference/book-outline.md:244:  `proj(□; a) = r⁻¹(□; a, e_1) ∘ proj(□; e_1) ∘ r(□; a, e_1)`. **Write the undo-step as
+tasks/reference/book-outline.md:245:  the explicit inverse of the step it undoes** (`r⁻¹(□; a, e_1)`, not `r(□; e_1, a)`,
+tasks/reference/book-outline.md:420:  The same discipline (keep things exact; order the multiplications so they resolve)
+tasks/reference/code-generator-architecture.md:6:updated 2026-11-25 (the header date is hand-maintained; `git log` is authoritative).
+tasks/reference/composable-function-algebraic-identity.md:39:the working names say what a student can *do* with the value (compose it; invert it),
+tasks/reference/conditional-refactoring-rules.md:227:**Applied (`term_grade_key`'s operand-symbol dispatch; both arms recomputed `blade`):**
+tasks/reference/demo-and-book-notebooks.md:32:  (`{doc}`../page`` , `{eq}`label ``; the paths are relative to `book/docs/notebooks/`).
+tasks/reference/demo-and-book-notebooks.md:95:  (measured 2026-11-19; `displaytransforms.py` is the slowest at 31 s). None opens a
+tasks/reference/design-decisions.md:188:  (same-type binary ops dominate; soccer's magnitude chain ≈1.7M of 3.9M calls). Hard
+tasks/reference/design-decisions.md:578:  `2026/07/29/plane-rotation-via-exp.md` (dropped; investigation record)
+tasks/reference/design-decisions.md:696:  (for `k < n` the orientation is a blade, not a scalar ±; `Gn` has no `DIMENSION`). For
+tasks/reference/dot-wedge-projection-rejection.md:18:a_∥ = proj(a; b) = (a·b) b⁻¹        a_⊥ = rej(a; b) = (a∧b) b⁻¹
+tasks/reference/dot-wedge-projection-rejection.md:35:as `a · b = a * proj(b; a)` and `a ∧ b = a * rej(b; a)`
+tasks/reference/dot-wedge-projection-rejection.md:38:is the boxed theorem with the names exchanged: `proj(a; b) * b = a · b` becomes
+tasks/reference/dot-wedge-projection-rejection.md:39:`proj(b; a) * a = b · a`, and a vector along `a` commutes with `a`. For the wedge the
+tasks/reference/dot-wedge-projection-rejection.md:40:side matters. `a * rej(b; a) = a ∧ b`, while `rej(b; a) * a = b ∧ a`, because a vector
+tasks/reference/dot-wedge-projection-rejection.md:41:across `a` anticommutes with `a`. That is also why the mirror `b * rej(a; b)` is
+tasks/reference/dot-wedge-projection-rejection.md:68:(That `proj(a; b)` and `rej(a; b)` genuinely produce the parallel and perpendicular
+tasks/reference/emacs-lsp-setup.md:22:  there is no npm and it runs offline (since 2026-12-03; npm pyright before). Don't use
+tasks/reference/frames-qr-and-reciprocal-frames.md:75:The forward map `y = f(x; v_1, …, v_k) = Σ x_i * v_i` is multiplication by V. Given `y`:
+tasks/reference/function-notation.md:1:# How the book writes functions: `y = f(x; constants)`
+tasks/reference/function-notation.md:16:    `y = f(x; m, b) = m * x + b`. The same formula may vary something else: `r(x; θ)`
+tasks/reference/function-notation.md:17:    turns every vector by one angle, `r(θ; x)` would trace a circle.
+tasks/reference/function-notation.md:20:    input, `proj(b; a)`, and nesting, `f(g(x))`, are fine. A basis vector may be a
+tasks/reference/function-notation.md:21:    constant: `proj(x; e_1)`.
+tasks/reference/function-notation.md:23:    `f(x; m, b) = …`", never `f(e_1; …)`.
+tasks/reference/function-notation.md:25:    `r(x; a, b)` is the rotation from `a`'s direction to `b`'s. In one dimension `x` and
+tasks/reference/function-notation.md:27:06. **A function named without its input has an empty box** (`\Box`): `proj(□; a)`.
+tasks/reference/function-notation.md:29:    it undoes: `proj(□; a) = r⁻¹(□; a, e_1) ∘ proj(□; e_1) ∘ r(□; a, e_1)`. Never a
+tasks/reference/function-notation.md:33:    throughout." `proj(x; a) ≝ proj_a(x)` and `rej` in `projection`,
+tasks/reference/function-notation.md:34:    `ref(x; a) ≝ ref_a(x)` in `reflection`, `f(x; m, b) ≝ f(x)` in `notation`.
+tasks/reference/function-notation.md:36:08. **`≝` (`\overset{\text{def}}{=}`) joins two names for one thing; `=` is a result.**
+tasks/reference/function-notation.md:49:| `s(x; m)` | `m * x` | `uniform_scale(m=m)` |
+tasks/reference/function-notation.md:50:| `t(x; b)` | `x + b` | `translate(b=b)` |
+tasks/reference/function-notation.md:51:| `f(x; m, b)` | `m * x + b`, `f(□; m, b) = t(□; b) ∘ s(□; m)` | `translate(b=b) @ uniform_scale(m=m)` |
+tasks/reference/function-notation.md:52:| `r(x; θ)` | `cos(θ) * x + sin(θ) * r(x; π/2)` | `Vector.rotate(θ)` |
+tasks/reference/function-notation.md:53:| `r(x; a, b)` | the rotation from `a`'s direction to `b`'s | `rotation_from_to(a, b)` |
+tasks/reference/function-notation.md:54:| `proj(x; a)`, `rej(x; a)` | base case `proj(x; e_1) = x_1 * e_1` | `x.projected_onto(a)` |
+tasks/reference/function-notation.md:55:| `ref(x; a)`, `ref(x; B)` | `proj − rej`; base case `ref(x; e_1) = x_1 * e_1 − x_2 * e_2` | `x.reflected_across(a)` |
+tasks/reference/function-notation.md:56:| `f(x; a_1, …, a_n)` | `x_1 * a_1 + … + x_n * a_n`, the frame's map | `Frame.to_invertible_function()` |
+tasks/reference/function-notation.md:57:| `p(x; m, b)` | `x + f(x; m, b) * (e_1 * e_2)`, a plotted point |  |
+tasks/reference/function-notation.md:76:`t(\Box; b)`, `s(\Box; m)`, `\vec{\mathbf{r}}(\Box; a, b)` (`functions.ROTATION_NAME`),
+tasks/reference/function-notation.md:78:`f(\Box; v_1, …, v_n)` for a frame. A constant prints as its value, since gacalc does
+tasks/reference/function-notation.md:81:the scales print the inverse a reader computes, `t(\Box; -b)` and
+tasks/reference/function-notation.md:82:`s(\Box; \frac{1}{m})`. `plane_rotation`'s label hooks let a caller print its own.
+tasks/reference/galgebra-comparison.md:186:  (galgebra offers 8 dual-mode conventions; gacalc's `dual` is one fixed convention).
+tasks/reference/generated-product-typing.md:260:  2D+3D). Origin: the maintainer noticing `proj(x; a)` of a vector is a `Vector`, not
+tasks/reference/generated-product-typing.md:323:  (impl is never called directly; overloads keep the precise type).
+tasks/reference/geometric-product-associativity.md:113:  (re-verified 2026-08-25; also `notebooks/displaymv.py` has a 𝒢₂ instance cell).
+tasks/reference/gn-graded-typing-feasibility.md:41:## What the investigation established (empirically; spikes under the archived task's adhoc dir)
+tasks/reference/hestenes-variable-notation.md:5:typographic convention (Hestenes & Sobczyk; MacDonald), applied to Python identifiers.
+tasks/reference/high-school-geometry-objects.md:93:| perpendicular bisector (5-2, p. 296) | the line perpendicular to a segment at its midpoint | `(a + b) / 2 + t * r(b − a; π/2)` | `(a + b) / 2 + t * (b - a).rotate_90_degrees()` |
+tasks/reference/high-school-geometry-objects.md:100:| polygon, triangle, quadrilateral (1-8; 6-1, p. 356) | a closed plane figure of three or more segments meeting only at their endpoints | vertices `a, b, c, …`; sides `b − a, c − b, …`, which sum to zero going around |  |
+tasks/reference/high-school-geometry-objects.md:105:| altitude (5-4) | the perpendicular segment from a vertex to the line of the opposite side | `rej(a − b; c − b)`, the rejection | `(a - b).reject(c - b)` |
+tasks/reference/high-school-geometry-objects.md:117:| translation (9-1, p. 550) | every point moved the same distance in the same direction | `t(x; b) = x + b` | `translate(b=b)` |
+tasks/reference/high-school-geometry-objects.md:118:| reflection (9-2, p. 557) | each point mapped to its mirror image across a line | `ref(x; n) = 2 * proj(x; n) − x` | `Vector.reflect(across=n)` |
+tasks/reference/high-school-geometry-objects.md:119:| rotation (9-3, p. 564) | each point turned through an angle about a center | `r(x; θ) = cos(θ) * x + sin(θ) * r(x; π/2)` | `x.rotate(θ)` |
+tasks/reference/high-school-geometry-objects.md:121:| dilation (9-6, p. 590) | each point scaled by a factor from a center | `f(x; c, k) = c + k * (x − c)` | `uniform_scale(m=k)` conjugated by `translate` |
+tasks/reference/high-school-geometry-objects.md:123:| regular polygon (10-3, p. 632) | equal sides and equal angles | vertices `c + r(p − c; 2 * π * k / n)` | `v.rotate(2 * sympy.pi * k / n)` |
+tasks/reference/high-school-geometry-objects.md:124:| circle, center, radius, arc, central angle (10-6, p. 654) | the set of points in a plane at one distance from a center | `{c + r(r_0; θ)}`: a radius vector `r_0` rotated by every `θ` | `c + r_0.rotate(θ)` |
+tasks/reference/high-school-geometry-objects.md:127:| tangent line, chord, inscribed angle (12-1 to 12-3, pp. 767–784) | a line meeting a circle once; a segment with both ends on it; an angle with vertex on it | tangent at `p`: direction `r(p − c; π/2)`, perpendicular to the radius |  |
+tasks/reference/lean-for-gacalc.md:144:   (`status=0; cmd || status=1`), not a pipe tail.
+tasks/reference/lean-for-gacalc.md:265:  (names each slow theorem; plain `-Dprofiler=true` gives only totals). The tag-only CI
+tasks/reference/lean-ga-proof-architecture.md:102:  a vector coordinate (lift only the vector args, if any; keep the scalar). A
+tasks/reference/lean-ga-proof-architecture.md:383:**Note (versor-hypothesis convention, 2026-09-29; object-form update 2026-10-03):**
+tasks/reference/lean-ga-proof-architecture.md:608:  (top-grade reads; `Measures`/`Cross` gained `import GacalcProofs.GradeProjection`).
+tasks/reference/lean-ga-proof-architecture.md:630:gacalc's `project`/`reject` (base.py; Hestenes & Sobczyk p.18 eqs 2.9) are two formulas,
+tasks/reference/lean-ga-proof-architecture.md:647:contraction," a later, slightly different notion (Lounesto; Dorst–Fontijne–Mann); the
+tasks/reference/lean-ga-proof-architecture.md:897:  `dot_recip_kronecker` (eq 3.5), `reconstruct` (eq 3.4; 3D also `reconstruct_dual`),
+tasks/reference/lean-ga-proof-architecture.md:952:| `inverse` | PARTIAL | blade/versor cases: `mul_vec_inverse_self` (G2, G3), `mul_biv_inverse_self`, `mul_triv_inverse_self`, `mul_inverse_self_of_isEvenVersor` (the from-vectors versor is even: `isEvenVersor_versorFromVectors`), `inverse_mul`; general mixed-grade 𝒢₂/𝒢₃ in `GeneralInverse.lean` (`mul_generalInverse`, `generalInverse_mul`; Python does not implement it) |
+tasks/reference/lean-ga-proof-architecture.md:1000:| `frame.py`, the rest (`make_orthogonal_frame*`, `prefix_blades`, `Frame.coefficients`) | PARTIAL | rejection orthogonality for n = 2, 3 (`G2.dot_reject_self`; `G3.reject_line_facts`/`reject_plane_facts`/`reject_plane_perp`: each `w_k` ⟂ the vectors before it), the iterated rejection equal to the plane rejection (`reject_plane_eq_iterated`) and the peel's `(w·y)/(w·v)` coordinates (`peel*_eq_coordinate`), in `ReciprocalFrame2D/3D.lean`; not stated: `w₃·w₂ = 0`, the Hestenes closed form, `prefix_blades`, the coefficient table — `tasks/lean-frame-coverage.md` (parked); `tasks/lean-frame-class-invertible-function.md` theorems 2–4 (on hold) |
+tasks/reference/lean-ga-proof-architecture.md:1012:| **Plane rotation from `(cos, sin)`** `rotPlane c s` (`StandardPosition2D.lean`; 𝒢₃ `rotXY`/`rotXZ`/`rotYZ` in `StandardPosition.lean`, `CrossStandardPosition.lean`) | `rotPlane_vec_eq_blend`, `rotPlane_preserves_dot`, `rotPlane_comp`/`_comm`/`_conj_collapse` and `rotateFromTo_collapse`/`_carries` (`RotateFromTo2D.lean`); `projectSP_eq_proj`, `rejectSP_eq_rotate_keep_rest` | `proof-rotate-from-a-to-b.rst`, `bootstrap-rotation-from-projection.rst`, `proof-projection.rst`, `proof-cross.rst` | `standardposition.rotation_from_to`, `in_plane`, `project_sp`, `reject_sp` |
+tasks/reference/lean-ga-proof-architecture.md:1122:  (full incremental gate ≈ 2–5 min; `Sandwich` alone ≈ 70 s).
+tasks/reference/openstax-math-pedagogy.md:259:*Writing Exercises* (verbalize the concept; answers "Answers will vary") → *Self Check*
+tasks/reference/openstax-math-pedagogy.md:483:### 9. Where the GA book stood on 2026-08-03 (from the code survey; a snapshot)
+tasks/reference/pyright-sympy-coefficient-typing.md:82:## What the code does now (applied 2026-11-14; spelling changed 2026-12-07)
+tasks/reference/python-coding-standard-gacalc.md:226:## Symbolic tests write their vectors inline (2026-08-25; scope settled 2026-11-09)
+tasks/reference/reduction-to-standard-position.md:64:| 2D rotation | `r(x; π/2) = (−x₂, x₁)` (`g2` `rotate_90_degrees`; Lean `rot90`); later version `r(x; π/2) = x * e₁₂` (Lean `rot90_eq_mul_e12`) | `r(x; θ) = cos(θ) * x + sin(θ) * r(x; π/2)` (`g2` `Vector.rotate`) |
+tasks/reference/reduction-to-standard-position.md:65:| 2D projection | `proj(x; e₁) = x₁ * e₁` | `proj(□; a) = r⁻¹(□; a, e₁) ∘ proj(□; e₁) ∘ r(□; a, e₁)` (Lean `projectSP`) |
+tasks/reference/reduction-to-standard-position.md:66:| 2D rejection | `rej(x; e₁) = x₂ * e₂` | `rej(□; a) = r⁻¹(□; a, e₁) ∘ rej(□; e₁) ∘ r(□; a, e₁)` (Lean `rejectSP`) |
+tasks/reference/reduction-to-standard-position.md:73:  name applied to the special argument (`r(x; π/2)`, `proj(x; e₁)`), never a new letter
+tasks/reference/reduction-to-standard-position.md:128:$\\vec{\\mathbf{r}}(\\Box; \\vec{\\mathbf{a}}, \\vec{\\mathbf{e}}\_1)$ and its inverse;
+tasks/reference/reduction-to-standard-position.md:198:| `bootstrap-rotation.rst` | the base case first, the quarter turn `r(x; π/2) = (−x₂, x₁)` (`eq-bootstrap-quarter-turn`); then rotation from precalculus, `cos(θ) * v + sin(θ) * r(v; π/2)` | `StandardPosition2D` `rot90`, `rotPlane_vec_eq_blend`; `Rotation2D` `rot_vec`/`rot_normSq`/`rot_add` |
+tasks/reference/reduction-to-standard-position.md:199:| `bootstrap-projection.rst` | base cases `proj(x; e₁) = x₁ * e₁`, `rej(x; e₁) = x₂ * e₂`; then `proj(x; a)`, `rej(x; a)` = rotate `a` to the `e₁` axis, apply the base case, rotate back | `StandardPosition2D` `proj_onto_x_axis`/`reject_onto_x_axis` (base cases), `projectSP_eq_proj`/`rejectSP_eq_reject`/`proj_rotPlane_equivariant` (stated `a` onto `b`) |
+tasks/reference/reduction-to-standard-position.md:200:| `bootstrap-rotation-from-projection.rst` | the rotation from `a` to `b` of **every** `v`, one triangle drawn twice: `b` measured against `a` gives `cos(θ)`, `sin(θ)`; the same triangle on `v` is `y = cos(θ) * x + sin(θ) * r(x; π/2)`; equals `r⁻¹(□; b, e₁) ∘ r(□; a, e₁)`; only directions matter | `Bootstrap2D` `rotPlane_fromTo_eq_rotateFromToProj`, `rotateFromToProj_eq_unalign_align`/`_preserves_dot`/`_smul_smul`/`_normalize`; `RotateFromTo2D` `bprime_coords`/`rotateFromTo_collapse` |
+tasks/reference/reduction-to-standard-position.md:201:| `bootstrap-product.rst` | `a * b = \|a\| * (b'₁ + b'₂ * e₁₂)`, with `b'` = `b` measured in `a`'s standard position (Step 2); then, as results, `a · b = a * proj(b; a)`, `a ∧ b = a * rej(b; a)`, and the mirrors `b * proj(a; b) = a · b`, `b * rej(a; b) = −(a ∧ b)` | `StandardPosition2D` `mul_eq_magnitude_smul_alignSP`; `G2` `mul_eq_dot_add_wedge`; `Bootstrap2D` `mul_proj_eq_dot`/`mul_reject_eq_wedge`/`mul_eq_mul_proj_add_mul_reject`/`mul_proj_symm`/`mul_reject_antisymm` |
+tasks/reference/reduction-to-standard-position.md:202:| `bootstrap-projection-from-product.rst` | second versions `proj(x; a) = (x·a) * a⁻¹`, `rej(x; a) = (x∧a) * a⁻¹`, each shown equal to Step 2's | `Bootstrap2D` `proj_eq_dot_mul_inverse` |
+tasks/reference/reduction-to-standard-position.md:223:  - on `v`: `y = cos(θ) * x + sin(θ) * r(x; π/2)`, with `θ` marked between `x` and `y`.
+tasks/reference/reduction-to-standard-position.md:225:  `b` has no part in the second triangle. The composition `r⁻¹(□; b, e₁) ∘ r(□; a, e₁)`
+tasks/reference/reduction-to-standard-position.md:230:- **Names (2026-11-16):** projection and rejection are `proj(x; a)` and `rej(x; a)` in
+tasks/reference/reduction-to-standard-position.md:299:**`projectSP_eq_proj`** (`= proj b a`, for a nonzero vector `b`; `a` any multivector),
+tasks/reference/reduction-to-standard-position.md:308:align `a` to `e₁` with `rotPlane`, rotate to `b' = r(b; a, e₁)` in that frame (cos/sin
+tasks/reference/reduction-to-standard-position.md:310:corollary `rotPlane_comm` (plane rotations commute; angle form `Rotation2D.rot_comm`),
+tasks/reference/teaching-order-and-dependencies.md:52:- **Part I, the plane:** `notation` (how a function is written; numbers only) → …
+tasks/reference/transform-and-composable-function-layer.md:61:  `v * e_12` in closed form (exact; no rotor), wrapped as an
+tasks/reference/transform-and-composable-function-layer.md:88:### `to_matrix_template` / `MatrixTemplate` (`transforms.py`, right after `to_matrix`; 2026-09-06)
+tasks/reference/type-annotation-exemptions.md:149:  discipline (never churn what is already clear; protect what matters).
+tasks/reference/unit-bivector-and-rotors.md:35:   (Same formula: `r = 1` vectors → `+|A|²`; the 𝒢₃ pseudoscalar `r = 3` → `−|A|²`.)
+tasks/reference/unit-bivector-and-rotors.md:246:### Suggested Lean statements (the sandwich / composition story — written; status 2026-10-05)

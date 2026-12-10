@@ -24,8 +24,8 @@
 # # How this book writes functions — calculations
 #
 # Companion to *How This Book Writes Functions*. A function is a machine: the input
-# $x$ goes in, the output $y$ comes out. What is left of the semicolon varies, and what
-# is right of it is held still. This notebook runs the machines of that page.
+# $x$ goes in, the output $y$ comes out. A constant is written as a subscript on the
+# machine's name and held still. This notebook runs the machines of that page.
 
 # %%
 import sympy
@@ -38,7 +38,7 @@ from gacalc.transforms import translate, uniform_scale
 # %% [markdown]
 # ## What varies, and what is held still?
 #
-# $y = f(x; m, b) = m * x + b$. The input and the two constants, as symbols:
+# $y = f(x) = m * x + b$. The input and the two constants, as symbols:
 
 # %%
 x: sympy.Symbol
@@ -49,29 +49,29 @@ y: sympy.Expr = m * x + b
 y
 
 # %% [markdown]
-# Choose the constants, and one line is left. $f(x; 2, 1)$:
+# Choose the constants, $m = 2$ and $b = 1$, and one line is left:
 
 # %%
 line: sympy.Expr = y.subs({m: 2, b: 1})
 line
 
 # %% [markdown]
-# Other constants make another line. $f(x; 3, 1)$:
+# Other constants, $m = 3$ and $b = 1$, make another line:
 
 # %%
 y.subs({m: 3, b: 1})
 
 # %% [markdown]
-# Let $x = 4$. Predict $f(x; 2, 1)$ before running the cell.
+# Let $x = 4$. Predict $f(x)$ before running the cell.
 
 # %%
 line.subs(x, 4)
 
 # %% [markdown]
-# ## An empty box
+# ## Machines with their constants in the subscript
 #
-# "Add 3" is $\Box + 3$, and "double it" is $2 * \Box$. In code a machine with an
-# unnamed input is one of gacalc's functions. The numbers here are arrows on a number
+# "Add 3" is $T_3$, and "double it" is $S_2$. In code each machine is one of gacalc's
+# functions, with its constant passed by name. The numbers here are arrows on a number
 # line, so "add 3" slides by three steps:
 
 # %%
@@ -83,16 +83,15 @@ add_3(five)
 # %% [markdown]
 # ## One machine after another
 #
-# $(\Box + 3) \circ (2 * \Box)$ doubles, then adds 3. Read it right to left. Let the
-# input be $5$ steps:
+# $T_3 \circ S_2$ doubles, then adds 3. Read it right to left. Let the input be $5$
+# steps:
 
 # %%
 double_then_add: InvertibleFunction[Vector] = add_3 @ double
 double_then_add(five)
 
 # %% [markdown]
-# The other order, $(2 * \Box) \circ (\Box + 3)$, adds 3, then doubles. Predict it
-# first:
+# The other order, $S_2 \circ T_3$, adds 3, then doubles. Predict it first:
 
 # %%
 add_then_double: InvertibleFunction[Vector] = double @ add_3
@@ -100,7 +99,7 @@ add_then_double(five)
 
 # %% [markdown]
 # The order matters. And $m * x + b$ is itself two machines,
-# $f(\Box; m, b) = (\Box + b) \circ (m * \Box)$. For any input on the line,
+# $f = T_b \circ S_m$. For any input on the line,
 # $\vec{\mathbf{x}} = x * \vec{\mathbf{e}}_1$, the composition gives
 
 # %%
@@ -116,7 +115,7 @@ show_difference(f(G.from_real(x) * e_1), G.from_real(y) * e_1)
 # %% [markdown]
 # ## Undoing
 #
-# "Subtract 3" undoes "add 3": $(\Box + 3)^{-1} = \Box - 3$.
+# "Subtract 3" undoes "add 3": $T_3^{-1} = T_{-3}$.
 
 # %%
 inverse(add_3)(add_3(five))

@@ -47,7 +47,7 @@ def split(
         # and of the b label at the tip
         note(
             at=0.5 * P_PROJECTION,
-            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             color=BLUE,
             offset=Point(x=10, y=-8),
             align=LabelPos.br,
@@ -56,7 +56,7 @@ def split(
         arrow(
             head=P_REJECTION,
             color=PURPLE,
-            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             offset=Point(x=-6, y=4),
             align=LabelPos.l,
         )

@@ -257,7 +257,7 @@ where a concrete one is statically knowable. Full analysis + rationale in
   via `type(value).from_blade_dict(rejected.r_vector_part(1)…)`, mirroring `project` and
   matching the CLAUDE.md Architecture claim ("project/reject are grade-preserving").
   Guarded by `assert_type` (`Vector`/`Vector.project`/`reject`/`reflect → Vector_n`,
-  2D+3D). Origin: the maintainer noticing `proj(x; a)` of a vector is a `Vector`, not
+  2D+3D). Origin: the maintainer noticing `proj_a(x)` of a vector is a `Vector`, not
   `MultiVectorBase`.
 - **The project/reject/reflect *pass-through* instance methods (2026-08-26)** —
   `projected_onto(onto)` / `rejected_away_from(away_from)` / `reflected_across(across)`

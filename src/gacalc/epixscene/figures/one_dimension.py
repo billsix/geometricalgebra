@@ -149,7 +149,7 @@ def relative(output_at: OutputAt, values: PlotValues) -> PendingFigure:
             low=-3,
             high=4,
             color=GREEN,
-            text="$s(\\Box; m)$",
+            text="$S_{m}$",
         )
         relative_number_line(
             line=2,
@@ -158,7 +158,7 @@ def relative(output_at: OutputAt, values: PlotValues) -> PendingFigure:
             low=-4,
             high=3,
             color=BLUE,
-            text="$t(\\Box; \\vec{\\mathbf{b}}) \\circ s(\\Box; m)$",
+            text="$T_{\\vec{\\mathbf{b}}} \\circ S_{m}$",
         )
         count_across(
             top_line=2,

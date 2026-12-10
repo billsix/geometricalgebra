@@ -88,7 +88,7 @@ at_values(a_inverse, values)
 # %% [markdown]
 # ## The projection through the product
 #
-# $\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$,
+# $\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$,
 # where $\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}$ is the plain-number part of
 # $\vec{\mathbf{x}} * \vec{\mathbf{a}}$. $\vec{\mathbf{x}} * \vec{\mathbf{a}}$ term by
 # term; its plain-number part, the sum of the $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1$
@@ -121,7 +121,7 @@ at_values(projection, values)
 # %% [markdown]
 # ## The rejection, the same way
 #
-# $\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = (\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$.
+# $\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) = (\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$.
 # Term by term: $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ times each term of
 # $\vec{\mathbf{a}}^{-1}$ is a quarter turn of that term, so the result is a vector
 # again. First at the plot values:

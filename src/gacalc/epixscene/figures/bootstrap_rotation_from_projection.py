@@ -72,7 +72,7 @@ def second(
         arrow(head=P_ROTATED, tail=P_COS, color=BLUE)
         note(
             at=0.5 * (P_COS + P_ROTATED),
-            text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+            text=r"$\sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$",
             color=BLUE,
             offset=Point(x=-4, y=18),
             align=LabelPos.tl,

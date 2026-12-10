@@ -78,7 +78,7 @@ crossing in the rotated frame and rotating back is the **same map** as crossing 
      = \mathcal{R}^{-1}\!\big(\, \mathcal{R}(\vec{\mathbf{a}}) \times \mathcal{R}(\vec{\mathbf{b}}) \,\big),
 
 read right to left: reduce both vectors, cross in standard position, rotate back. This is the cross
-analogue of the projection capstone :math:`\operatorname{proj}(\Box; \vec{\mathbf{a}}) = \vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) \circ \operatorname{proj}(\Box; \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)`.
+analogue of the projection capstone :math:`\operatorname{proj}_{\vec{\mathbf{a}}} = (R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1} \circ \operatorname{proj}_{\vec{\mathbf{e}}_1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}`.
 
 This is all machine-checked in ``proofs/GacalcProofs/CrossStandardPosition.lean``. The equivariance
 engine is ``cross_reduceToPlane_equivariant`` (the three elementary equivariances

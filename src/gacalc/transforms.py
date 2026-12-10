@@ -249,9 +249,9 @@ def translate(b: V) -> InvertibleFunction[V]:
 
     return InvertibleFunction(
         func=f,
-        latex_repr=function_label("t", [b._repr_latex_()[1:-1]]),
+        latex_repr=function_label("T", [b._repr_latex_()[1:-1]]),
         inverse=f_inv,
-        latex_repr_inv=function_label("t", [(-b)._repr_latex_()[1:-1]]),
+        latex_repr_inv=function_label("T", [(-b)._repr_latex_()[1:-1]]),
         interpolate=lambda t: translate(b * t),
         linearity=Linearity.AFFINE,
     )
@@ -873,15 +873,15 @@ def versor_rotation(
     def backward(v: V) -> V:
         return versor_inv.sandwich(v)
 
-    constants: list[str] = [
-        from_vector._repr_latex_().strip("$"),
-        to_vector._repr_latex_().strip("$"),
-    ]
+    constants: list[str] = [from_vector._repr_latex_().strip("$")]
+    superscript: str = to_vector._repr_latex_().strip("$")
     return InvertibleFunction(
         func=forward,
-        latex_repr=function_label(ROTATION_NAME, constants),
+        latex_repr=function_label(ROTATION_NAME, constants, superscript=superscript),
         inverse=backward,
-        latex_repr_inv=function_label(ROTATION_NAME, constants, inverse=True),
+        latex_repr_inv=function_label(
+            ROTATION_NAME, constants, superscript=superscript, inverse=True
+        ),
         interpolate=interpolate,
         linearity=Linearity.LINEAR,
     )
@@ -1082,8 +1082,8 @@ def plane_rotation(
     symbolic; a ``float`` theta stays numeric (see the coercion note in the
     body).  ``latex_repr`` / ``latex_repr_inv`` optionally map ``theta`` to
     the label of the returned function (a facade can brand its rotations,
-    e.g. mvp's ``RX_{<theta>}``); the default is ``\vec{\mathbf{r}}(\Box; theta)``, and
-    ``\vec{\mathbf{r}}^{-1}(\Box; theta)`` for the inverse.
+    e.g. mvp's ``RX_{<theta>}``); the default is ``R_{theta}``, and
+    ``R_{theta}^{-1}`` for the inverse.
 
     Example:
         A quarter turn in the plane of ``e_1`` and ``e_2`` sends ``e_1`` to ``e_2``
@@ -1219,9 +1219,9 @@ def uniform_scale(m: Real) -> InvertibleFunction[V]:
         InvertibleFunction[V],
         InvertibleFunction(
             func=f,
-            latex_repr=function_label("s", [sympy.latex(m)]),
+            latex_repr=function_label("S", [sympy.latex(m)]),
             inverse=f_inv,
-            latex_repr_inv=function_label("s", [rf"\frac{{1}}{{{sympy.latex(m)}}}"]),
+            latex_repr_inv=function_label("S", [rf"\frac{{1}}{{{sympy.latex(m)}}}"]),
             interpolate=lambda t: uniform_scale(1.0 + (m - 1.0) * t),
             linearity=Linearity.LINEAR,
         ),
@@ -1288,10 +1288,10 @@ def scale_non_uniform(*factors: Real) -> InvertibleFunction[V]:
         InvertibleFunction[V],
         InvertibleFunction(
             func=f,
-            latex_repr=function_label("s", [sympy.latex(m) for m in factors]),
+            latex_repr=function_label("S", [sympy.latex(m) for m in factors]),
             inverse=f_inv,
             latex_repr_inv=function_label(
-                "s",
+                "S",
                 [rf"\frac{{1}}{{{sympy.latex(m)}}}" for m in factors],
             ),
             interpolate=lambda t: scale_non_uniform(

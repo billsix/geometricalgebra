@@ -153,7 +153,7 @@ figures.first(a=a, b=b, foot=b.projected_onto(a), values=values)
 # %% [markdown]
 # ## The second triangle: the same angle on $\vec{\mathbf{x}}$
 #
-# $\vec{\mathbf{y}} = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$:
+# $\vec{\mathbf{y}} = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$:
 # the cosine part along $\vec{\mathbf{x}}$, the sine part across it. This step builds
 # the rotation out of the cosine and sine the first triangle measured, without computing
 # $\theta$, so it writes the blend out rather than calling `Vector.rotate`, which takes
@@ -272,7 +272,7 @@ show_difference(cos**2 + sin**2, 1)
 sympy.simplify(sympy.sympify(cos_part.dot(sin_part).scalar_part()))
 
 # %% [markdown]
-# ### It is the composition $\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{b}}, \vec{\mathbf{e}}_1) \circ \vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$
+# ### It is the composition $(R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1})^{-1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$
 #
 # Into $\vec{\mathbf{a}}$'s standard position, then back out of $\vec{\mathbf{b}}$'s:
 # Step 1's rotation by $+\theta_{\vec{\mathbf{b}}}$, with $\theta_{\vec{\mathbf{b}}}$

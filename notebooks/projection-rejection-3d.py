@@ -29,9 +29,9 @@
 # out of it. This notebook starts with the three coordinate planes, where the answer can
 # be read off the coordinates, goes on to any plane, and ends with the 3D version of the
 # product split from *Projection*:
-# $\vec{\mathbf{x}} * \operatorname{proj}(\Box; \vec{\mathbf{x}}) (\vec{\mathbf{b}})$ is
+# $\vec{\mathbf{x}} * \operatorname{proj}_{\vec{\mathbf{x}}} (\vec{\mathbf{b}})$ is
 # the dot product and
-# $\vec{\mathbf{x}} * \operatorname{rej}(\vec{\mathbf{b}}; \vec{\mathbf{x}})$ is the
+# $\vec{\mathbf{x}} * \operatorname{rej}_{\vec{\mathbf{x}}}(\vec{\mathbf{b}})$ is the
 # wedge.
 #
 # Every coordinate is a symbol; numbers appear only to draw the figures. The Lean

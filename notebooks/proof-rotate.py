@@ -35,7 +35,7 @@
 #    $\cos(\theta) * \hat{\mathbf{u}} + \sin(\theta) * \hat{\mathbf{w}}$, scaled back to
 #    the length of $\vec{\mathbf{x}}$; and
 # 3. **the result**,
-#    $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$.
+#    $R_{\theta}(\vec{\mathbf{x}}) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$.
 #
 # The angle $\beta$ of $\vec{\mathbf{x}}$ is never computed: only its cosine and sine
 # appear, and those come from the coordinates. Numbers appear only to draw the figures.
@@ -107,7 +107,7 @@ w_hat: Vector = G.from_real(-x_2 / length) * e_1 + G.from_real(x_1 / length) * e
 w_hat
 
 # %% [markdown]
-# That is the quarter turn $\vec{\mathbf{r}}(\hat{\mathbf{u}}; \pi/2) = (-u_2, u_1)$,
+# That is the quarter turn $R_{\pi/2}(\hat{\mathbf{u}}) = (-u_2, u_1)$,
 # `Vector.rotate_90_degrees`:
 
 # %%
@@ -167,8 +167,8 @@ figures.turned(x=x, rotated=rotated, values=values)
 # ## 3. The result
 #
 # The chapter's formula blends $\vec{\mathbf{x}}$ with its quarter turn,
-# $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$,
-# with $\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2) = (-x_2, x_1)$:
+# $R_{\theta}(\vec{\mathbf{x}}) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$,
+# with $R_{\pi/2}(\vec{\mathbf{x}}) = (-x_2, x_1)$:
 
 # %%
 quarter_turn: Vector = G.from_real(-x_2) * e_1 + G.from_real(x_1) * e_2

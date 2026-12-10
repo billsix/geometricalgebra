@@ -98,7 +98,7 @@ def parts(
         # right of the projection's tip, under the mirror line, clear of e_2's label
         note(
             at=P_PROJECTION,
-            text=r"$\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             color=GREEN,
             offset=Point(x=16, y=-4),
             align=LabelPos.br,
@@ -110,7 +110,7 @@ def parts(
         )
         note(
             at=0.5 * (P_PROJECTION + P_X),
-            text=r"$\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$",
+            text=r"$\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
             color=BLUE,
             offset=Point(x=6, y=0),
             align=LabelPos.r,

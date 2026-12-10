@@ -69,8 +69,8 @@ a
 
 # %% [markdown]
 # Keep the part along $\vec{\mathbf{a}}$, flip the part across:
-# $\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) -
-# \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})$. The projection:
+# $\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) -
+# \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$. The projection:
 
 # %%
 projection_a: Vector = x.projected_onto(a).simplified()
@@ -196,10 +196,10 @@ n
 # plane* is the part *across the normal*:
 #
 # $$
-# \operatorname{rej}(\vec{\mathbf{x}}; B) =
-# \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{n}}), \qquad
-# \operatorname{proj}(\vec{\mathbf{x}}; B) =
-# \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{n}}).
+# \operatorname{rej}_{B}(\vec{\mathbf{x}}) =
+# \operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{x}}), \qquad
+# \operatorname{proj}_{B}(\vec{\mathbf{x}}) =
+# \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{x}}).
 # $$
 #
 # The first: the rejection from the plane minus the projection onto the normal is
@@ -219,13 +219,13 @@ n
 # mirror. Before reading on, predict: how are the two reflections related?
 #
 # $$
-# \begin{aligned} \text{mirror in } B &= \operatorname{proj}(\vec{\mathbf{x}}; B) -
-# \operatorname{rej}(\vec{\mathbf{x}}; B) && \text{— keep in-plane, flip out-of-plane}
-# \\ &= \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{n}})
-#      - \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{n}})
+# \begin{aligned} \text{mirror in } B &= \operatorname{proj}_{B}(\vec{\mathbf{x}}) -
+# \operatorname{rej}_{B}(\vec{\mathbf{x}}) && \text{— keep in-plane, flip out-of-plane}
+# \\ &= \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{x}})
+#      - \operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{x}})
 #     && \text{— the roles swap} \\
-#   &= -\left(\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{n}})
-#      - \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{n}})\right)
+#   &= -\left(\operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{x}})
+#      - \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{x}})\right)
 #     && \text{— factor out } -1 \\
 #   &= -(\text{reflection across } \vec{\mathbf{n}})
 # \end{aligned}

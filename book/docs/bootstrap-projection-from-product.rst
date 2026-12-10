@@ -42,7 +42,7 @@ The dot product :math:`\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}` is the plain-num
 .. math::
    :label: eq-bootstrap-projection-product
 
-   \operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}.
+   \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}.
 
 .. figure:: _static/epix/boot-project-product.*
    :align: center
@@ -69,16 +69,16 @@ Replace the dot product by the wedge:
 .. math::
    :label: eq-bootstrap-rejection-product
 
-   \operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}}) = (\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}.
+   \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) = (\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}.
 
 With :math:`\vec{\mathbf{x}} \wedge \vec{\mathbf{a}} = (x_1 * a_2 - x_2 * a_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` and
-:math:`(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * \vec{\mathbf{a}} = -\vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = -\vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2)` (the quarter turn as a
+:math:`(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * \vec{\mathbf{a}} = -\vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = -R_{\pi/2}(\vec{\mathbf{a}})` (the quarter turn as a
 product, :eq:`eq-bootstrap-quarter-turn-product`),
 
 .. math::
 
    (\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}
-     = \frac{a_1 * x_2 - a_2 * x_1}{|\vec{\mathbf{a}}|^2} * \vec{\mathbf{r}}(\vec{\mathbf{a}}; \pi/2),
+     = \frac{a_1 * x_2 - a_2 * x_1}{|\vec{\mathbf{a}}|^2} * R_{\pi/2}(\vec{\mathbf{a}}),
 
 which is Step 2's formula :eq:`eq-bootstrap-rejection`. Adding
 :eq:`eq-bootstrap-projection-product` and :eq:`eq-bootstrap-rejection-product` gives back

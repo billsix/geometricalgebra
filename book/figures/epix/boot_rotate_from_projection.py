@@ -124,7 +124,7 @@ with unit_circle_scene(
         tail=FROM_PROJ_V_COS_PART,
         head=FROM_PROJ_V_ROTATED,
         color=BLUE,
-        text=r"$\sin(\theta) * \vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)$",
+        text=r"$\sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$",
         offset=Point(x=-4, y=12),
         align=epix.LabelPos.tl,
     )

@@ -107,7 +107,7 @@ with unit_circle_scene(
     )
     vector(
         head=result,
-        text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}}; \theta)$",
+        text=r"$R_{\theta}(\vec{\mathbf{x}})$",
         offset=Point(x=6, y=10),
     )
 

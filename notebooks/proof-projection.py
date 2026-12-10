@@ -90,7 +90,7 @@ figures.given(x=x, a=a, values=values)
 #
 # The rotation is the one built in *Proof: Rotate from the Direction of a to the
 # Direction of b*: the rotation
-# $\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$ from
+# $R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$ from
 # $\vec{\mathbf{a}}$'s direction to $\vec{\mathbf{e}}_1$'s. In gacalc it is
 # `rotation_from_to`:
 
@@ -100,7 +100,7 @@ R
 
 # %% [markdown]
 # Its cosine and sine are read straight off $\vec{\mathbf{a}}$'s coordinates, with no
-# angle computed: $\vec{\mathbf{r}}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1)$ sends
+# angle computed: $R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$ sends
 # $\vec{\mathbf{e}}_1$ to
 # $\cos(-\theta) * \vec{\mathbf{e}}_1 + \sin(-\theta) * \vec{\mathbf{e}}_2$, with
 # $\theta$ the angle of $\vec{\mathbf{a}}$:
@@ -147,9 +147,9 @@ figures.rotated(x=x, a=a, x_aligned=x_aligned, a_aligned=a_aligned, values=value
 # %% [markdown]
 # ## Step 2: on the $\vec{\mathbf{e}}_1$ axis, keep each coordinate
 #
-# $\operatorname{proj}(\vec{\mathbf{x}}'; \vec{\mathbf{e}}_1) = x'_1 * \vec{\mathbf{e}}_1$
+# $\operatorname{proj}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}}') = x'_1 * \vec{\mathbf{e}}_1$
 # keeps $\vec{\mathbf{x}}'$'s first coordinate and
-# $\operatorname{rej}(\vec{\mathbf{x}}'; \vec{\mathbf{e}}_1) = x'_2 * \vec{\mathbf{e}}_2$
+# $\operatorname{rej}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}}') = x'_2 * \vec{\mathbf{e}}_2$
 # keeps its second coordinate:
 
 # %%
@@ -190,7 +190,7 @@ figures.base(
 # ## Step 3: rotate back
 #
 # The rotation back is the inverse,
-# $\vec{\mathbf{r}}^{-1}(\Box; \vec{\mathbf{a}}, \vec{\mathbf{e}}_1) = \vec{\mathbf{r}}(\Box; \vec{\mathbf{e}}_1, \vec{\mathbf{a}})$,
+# $(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1} = R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{a}}}$,
 # from $\vec{\mathbf{e}}_1$'s direction to $\vec{\mathbf{a}}$'s:
 
 # %%

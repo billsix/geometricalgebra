@@ -26,7 +26,7 @@ to see the graph. This chapter replaces the tilt with a multiplication.
 The table
 ---------
 
-Take :math:`\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}}`, the function of :doc:`one-dimension`, with
+Take :math:`\vec{\mathbf{y}} = f(\vec{\mathbf{x}}) = m * \vec{\mathbf{x}} + \vec{\mathbf{b}}`, the function of :doc:`one-dimension`, with
 :math:`m = 1` and :math:`\vec{\mathbf{b}} = 2 * \vec{\mathbf{e}}_1`. The table a child fills in holds the coordinates along
 :math:`\vec{\mathbf{e}}_1`, for :math:`x_1 = -5, \ldots, 5`:
 
@@ -81,7 +81,7 @@ input:
 .. math::
    :label: eq-plotted-point
 
-   p(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) = \vec{\mathbf{x}} + f(\vec{\mathbf{x}}; m, \vec{\mathbf{b}}) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+   p(\vec{\mathbf{x}}) = \vec{\mathbf{x}} + f(\vec{\mathbf{x}}) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
         = x_1 * \vec{\mathbf{e}}_1 + y_1 * \vec{\mathbf{e}}_2.
 
 That is the point you marked on graph paper: :math:`x_1` steps along :math:`\vec{\mathbf{e}}_1`,
@@ -113,7 +113,7 @@ So every arrow :math:`\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\
 :math:`-x_2 * \vec{\mathbf{e}}_1 + x_1 * \vec{\mathbf{e}}_2`. It has the same length, and it is
 perpendicular to the arrow it came from, because their dot product,
 :math:`x_1 * (-x_2) + x_2 * x_1`, is :math:`0`. This is the quarter turn
-:math:`\vec{\mathbf{r}}(\vec{\mathbf{x}}; \pi/2)` of :doc:`geometric-product`, the same operation
+:math:`R_{\pi/2}(\vec{\mathbf{x}})` of :doc:`geometric-product`, the same operation
 under the same name.
 
 **Doing it twice gives** :math:`-\vec{\mathbf{x}}`. Two quarter turns are a half turn, which is why

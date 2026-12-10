@@ -47,7 +47,7 @@ def turned(x: Vector, rotated: Vector, values: PlotValues) -> PendingFigure:
         arrow(
             head=P_ROTATED,
             color=PURPLE,
-            text=r"$\vec{\mathbf{r}}(\vec{\mathbf{x}};\theta)$",
+            text=r"$R_{\theta}(\vec{\mathbf{x}})$",
             align=LabelPos.r,
         )
     return fig

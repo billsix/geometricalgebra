@@ -240,7 +240,7 @@ figures.base_height(
 # ## The forward map sends $\vec{\mathbf{e}}_i$ to $\vec{\mathbf{v}}_i$
 #
 # `to_invertible_function()` is the linear map
-# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2) = x_1 * \vec{\mathbf{v}}_1 + x_2 * \vec{\mathbf{v}}_2$:
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}) = x_1 * \vec{\mathbf{v}}_1 + x_2 * \vec{\mathbf{v}}_2$:
 # it sends $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{v}}_1$ and $\vec{\mathbf{e}}_2$ to
 # $\vec{\mathbf{v}}_2$, so the unit square (gray) lands on the frame's parallelogram
 # (purple). Its matrix has the $\vec{\mathbf{v}}_i$ as columns:
@@ -351,7 +351,7 @@ figures.qr(
 # ## The inverse, one peel at a time
 #
 # `f.inverse` recovers the coordinates $\vec{\mathbf{x}}$ from
-# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2)$ by
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}})$ by
 # peeling the frame from its last vector. The steps below use a second frame
 # $\vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2$ and a target $\vec{\mathbf{y}}$, every
 # coordinate a symbol:
@@ -576,7 +576,7 @@ general: Vector = G.from_real(s_1) * e_1 + G.from_real(s_2) * e_2
 general
 
 # %% [markdown]
-# $f^{-1}(f(\vec{\mathbf{x}}; \vec{\mathbf{v}}_1, \vec{\mathbf{v}}_2))$, for the first
+# $f^{-1}(f(\vec{\mathbf{x}}))$, for the first
 # frame:
 
 # %%

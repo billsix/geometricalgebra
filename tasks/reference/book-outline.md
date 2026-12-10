@@ -127,9 +127,9 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
 - **An operation keeps one name; the book gives simple versions first and replaces them
   with general ones later** (William Emerison Six <billsix@gmail.com>, 2026-11-16).
   - **One name per operation.** Every formula that gives a projection is written
-    `\operatorname{proj}(\vec{\mathbf{x}}; \vec{\mathbf{a}})` (projection of `x` onto
+    `\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})` (projection of `x` onto
     `a`), and every one that gives a rejection
-    `\operatorname{rej}(\vec{\mathbf{x}}; \vec{\mathbf{a}})`, whatever method produced
+    `\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})`, whatever method produced
     it. Don't introduce a new letter for a new method of computing the same thing.
   - **Several versions, each a labelled equation.** The book will have several versions
     of one operation: rotating to standard position, coordinates, `(b · a) * a⁻¹`, and
@@ -144,18 +144,18 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
     bivector) says which equation it replaces and cites it.
   - **A base case keeps the operation's name.** A general operation is often built from
     a special case of itself, as recursion builds on a base case. Rotation by `π/2`
-    comes before rotation by `θ`: `r(x; θ) = cos(θ) * x + sin(θ) * r(x; π/2)`.
+    comes before rotation by `θ`: `R_θ(x) = cos(θ) * x + sin(θ) * R_{π/2}(x)`.
     Projection onto `e₁` ("keep the first coordinate") comes before projection onto `a`:
-    `proj(□; a) = r⁻¹(□; a, e₁) ∘ proj(□; e₁) ∘ r(□; a, e₁)`. The base case is the same
-    operation with a particular argument, so it takes the same name (`r(x; π/2)`,
-    `proj(x; e₁)`, `rej(x; e₁)`), never a new letter. Its formula is stated directly
-    (`proj(x; e₁) = x₁ * e₁`), as a labelled equation the general case cites. The
+    `proj_a = (R_a^{e₁})⁻¹ ∘ proj_{e₁} ∘ R_a^{e₁}`. The base case is the same operation
+    with a particular argument, so it takes the same name (`R_{π/2}(x)`, `proj_{e₁}(x)`,
+    `rej_{e₁}(x)`), never a new letter. Its formula is stated directly
+    (`proj_{e₁}(x) = x₁ * e₁`), as a labelled equation the general case cites. The
     pattern and its instances across the book are in
     `tasks/reference/reduction-to-standard-position.md` ("Base case, then general
     case").
   - **Results built on a named operation are named as results, not definitions.** For
-    example, `a · b = a * proj(b; a)`, `a ∧ b = a * rej(b; a)`, and the mirror forms
-    `b * proj(a; b) = a · b` and `b * rej(a; b) = −(a ∧ b)` are identities stated about
+    example, `a · b = a * proj_a(b)`, `a ∧ b = a * rej_a(b)`, and the mirror forms
+    `b * proj_b(a) = a · b` and `b * rej_b(a) = −(a ∧ b)` are identities stated about
     the product. They are not new definitions of dot and wedge.
 - **Canonical form over decimals.** `1 + √2` is the answer. Decimal approximation is
   outside scope — a waste of attention that focuses on the wrong thing; if one is ever
@@ -229,22 +229,22 @@ These came out of reworking `proof-projection.rst`; apply them to every proof pa
   *re-state that function and substitute into it* so the reader sees where the formula
   comes from. Do **not** introduce a bare matrix / closed form "out of nowhere" and
   assert it is the rotation. Worked instance: `proof-projection.rst` writes the
-  standard-position rotation as `r(x; −θ)` using the chapter-ending formula of
+  standard-position rotation as `R_{−θ}(x)` using the chapter-ending formula of
   `proof-rotate.rst`, then plugs in `cos(−θ)=b_1/|b|`, `sin(−θ)=−b_2/|b|` — reusing even
   the "we never need the angle itself, only its cosine and sine" trick that chapter
   established.
 
-- **Name a transform by what it does, from → to, as constants after the semicolon:**
-  `r(x; a, b)` is the rotation from `a`'s direction to `b`'s, the from/to labelling of
+- **Name a transform by what it does, from → to, as subscript and superscript:**
+  `R_a^b(x)` is the rotation from `a`'s direction to `b`'s, the from/to labelling of
   *Model View Projection* (`ch02.rst`). All function notation is in
   `tasks/reference/function-notation.md`.
 
 - **Chain transforms with function composition (`∘`, read right-to-left), not nested
   parentheses — "compose, don't nest."** Write
-  `proj(□; a) = r⁻¹(□; a, e_1) ∘ proj(□; e_1) ∘ r(□; a, e_1)`. **Write the undo-step as
-  the explicit inverse of the step it undoes** (`r⁻¹(□; a, e_1)`, not `r(□; e_1, a)`,
-  even though they are equal): the reader must see at a glance that the last map applied
-  is the first map inverted. This mirrors the library's own `compose([...])` / `@`
+  `proj_a = (R_a^{e_1})⁻¹ ∘ proj_{e_1} ∘ R_a^{e_1}`. **Write the undo-step as the
+  explicit inverse of the step it undoes** (`(R_a^{e_1})⁻¹`, not `R_{e_1}^a`, even
+  though they are equal): the reader must see at a glance that the last map applied is
+  the first map inverted. This mirrors the library's own `compose([...])` / `@`
   (`compose([f, g])` is `f ∘ g`, last applied first — `src/gacalc/functions.py`).
 
 - **Match the algebra's symbols to the diagram beside it.** When prose or algebra sits

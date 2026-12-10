@@ -27,8 +27,8 @@
 # they are the $m * x + b$ of a line, for vectors. In every dimension:
 #
 # $$
-# s(\vec{\mathbf{x}}; m) = m * \vec{\mathbf{x}}, \qquad
-# t(\vec{\mathbf{x}}; \vec{\mathbf{b}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}
+# S_{m}(\vec{\mathbf{x}}) = m * \vec{\mathbf{x}}, \qquad
+# T_{\vec{\mathbf{b}}}(\vec{\mathbf{x}}) = \vec{\mathbf{x}} + \vec{\mathbf{b}}
 # $$
 #
 # In gacalc these are functions built by `uniform_scale(m=m)`,
