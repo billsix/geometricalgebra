@@ -310,7 +310,7 @@ def term_grade_key(
     (e.g. a ``cse`` temporary, which the products never produce) raises
     ``ValueError``.
     """
-    sentinel: tuple[int, Blade] = (99, ())
+    missing_operand: tuple[int, Blade] = (99, ())
     left: tuple[int, Blade] | None = None
     right: tuple[int, Blade] | None = None
     sym: sympy.Basic
@@ -328,8 +328,8 @@ def term_grade_key(
                 right = (len(blade), blade)
             case _:
                 raise ValueError(f"unexpected operand symbol {sym.name!r}")
-    left = left if left is not None else sentinel
-    right = right if right is not None else sentinel
+    left = left if left is not None else missing_operand
+    right = right if right is not None else missing_operand
     return (left[0], left[1], right[0], right[1])
 
 
