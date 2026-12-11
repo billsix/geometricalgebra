@@ -72,6 +72,13 @@ def are_linearly_independent(
     the list is a category error, not "a dependent frame."  An empty sequence is not
     a frame (returns ``False``).
 
+    Machine-checked for three vectors in 𝒢₃
+    (``proofs/GacalcProofs/ReciprocalFrame3D.lean``): when ``a_1 ∧ a_2 ≠ 0``,
+    ``a_1 ∧ a_2 ∧ a_3 = 0`` exactly when ``a_3 = x * a_1 + y * a_2``
+    (``vol3_eq_zero_iff_inPlane``); for two vectors, ``a ∧ b = 0`` exactly when
+    ``b = k * a`` (``wedge_eq_zero_iff_parallel`` in ``Predicates2D.lean`` /
+    ``Predicates3D.lean``).
+
     Examples:
         Two basis vectors are independent; a vector and a multiple of it are not:
 
@@ -299,6 +306,13 @@ def make_orthogonal_frame(
     (``c_k == |A_{k-1}|² * w_k``; proved by ``tests/test_frame.py``). Neither is
     "better", so both stay.
 
+    Machine-checked for ``n = 2`` and ``3``
+    (``proofs/GacalcProofs/ReciprocalFrame2D.lean`` / ``ReciprocalFrame3D.lean``): the
+    ``w_k`` are pairwise orthogonal (``dot_reject_self``, ``reject_plane_facts``,
+    ``dot_reject_plane_reject_line``), and rejecting ``v_3`` from ``w_1`` and ``w_2``
+    in turn equals rejecting it from the plane ``v_1 ∧ v_2``
+    (``reject_plane_eq_iterated``).
+
     Raises:
         ValueError: if ``vectors`` is not a frame (linearly dependent -- a later
             vector would reject to zero and the result could not be a frame).
@@ -379,6 +393,11 @@ def make_orthogonal_frame_hestenes(
     reads as the geometric idea, the blade product reads as a closed formula -- so both
     stay.
 
+    Machine-checked for ``n = 2`` and ``3``
+    (``proofs/GacalcProofs/ReciprocalFrame2D.lean`` / ``ReciprocalFrame3D.lean``):
+    ``c_2 = |v_1|² * w_2`` (``hestenes_second``) and ``c_3 = |v_1 ∧ v_2|² * w_3``
+    (``hestenes_third``).
+
     Raises:
         ValueError: if ``vectors`` is not a frame (linearly dependent -- some
             ``A_k = 0``, making ``c_k`` degenerate).
@@ -436,6 +455,11 @@ def make_orthogonal_frame_hestenes_inverse(
     not merely up to a positive scalar -- verified in ``tests/test_frame.py``.
     ``A_0 = 1`` and ``inverse(1) = 1``, so ``c_1 = v_1`` (the first vector
     unchanged), as in both siblings.
+
+    Machine-checked for ``n = 2`` and ``3``
+    (``proofs/GacalcProofs/ReciprocalFrame2D.lean`` / ``ReciprocalFrame3D.lean``):
+    ``c_2 = w_2`` (``hestenes_inverse_second``) and ``c_3 = w_3``
+    (``hestenes_inverse_third``).
 
     Raises:
         ValueError: if ``vectors`` is not a frame (linearly dependent -- some
@@ -742,6 +766,15 @@ class Frame:
         ``coefficients()[i][j]`` is how many copies of ``w_j`` the projection of
         ``v_i`` onto ``w_j`` is (in coordinates ``(w_j · v_i) / |w_j|²``), so that
         ``v_i = Σ_j coefficients()[i][j] * w_j``.  Zero above the diagonal, one on it.
+
+        Machine-checked for ``n = 2`` and ``3``
+        (``proofs/GacalcProofs/ReciprocalFrame2D.lean`` / ``ReciprocalFrame3D.lean``):
+        the table is triangular with a unit diagonal
+        (``frame_coefficients_triangular``), it rebuilds each ``v_i``
+        (``rebuild_second``, ``rebuild_third``), and ``|w_i|² * |A_{i-1}|² = |A_i|²``
+        with ``A_i = v_1 ∧ … ∧ v_i``, so the ``|w_i|²`` multiply to the squared volume
+        (``normSq_reject_mul``, ``normSq_reject_line_mul``,
+        ``normSq_reject_plane_mul``, ``prod_normSq_orthogonal``).
 
         Returns:
             tuple[tuple[Real, ...], ...]: one row per original vector, one entry per

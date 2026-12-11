@@ -16,7 +16,12 @@ import GacalcProofs.Projection3D
       with `w₃` the rejection of `a₃` from the plane `a₁ ∧ a₂`;
     * **both inverses** of `Frame.to_invertible_function` undo `f(x) = Σ (x*e_i)*a_i` on both sides and
       agree. The peel is proved structurally: on `y = x₁*a₁ + x₂*a₂ + x₃*a₃` it reads back `x₃`, `x₂`,
-      `x₁` in turn, because each rejection is perpendicular to the frame vectors before it.
+      `x₁` in turn, because each rejection is perpendicular to the frame vectors before it;
+    * **`Frame`'s orthogonal set** `w₁ = a₁`, `w₂`, `w₃`: pairwise orthogonal, the coefficient table
+      triangular with a unit diagonal, the rebuild of `a₂`, `a₃`, and `|w_i|²*|A_{i−1}|² = |A_i|²`;
+    * the **Hestenes closed form** `c_k = Ã_{k−1}*A_k = |A_{k−1}|²*w_k` (and `= w_k` with the inverse);
+    * **three-vector independence:** for a nondegenerate plane, `a₁ ∧ a₂ ∧ a₃ = 0` exactly when `a₃`
+      is in it.
 
     The frame hypothesis is `normSq (a₁ ∧ a₂ ∧ a₃) ≠ 0`. Coordinates appear only inside proofs and in the
     `_vec` leaves; `det3` (the signed volume) and `crossSq` (`|a₁ × a₂|²`) name the two scalars those
@@ -504,5 +509,224 @@ theorem invReciprocal_eq_invPeel {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : Is
     (ha3 : IsVector a3) (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
     invReciprocal a1 a2 a3 y = invPeel a1 a2 a3 y := by
   rw [invPeel_eq_reciprocal_coords ha1 ha2 ha3 hy hA, invReciprocal]
+
+/-! ### `Frame`'s orthogonal set: orthogonality, the triangular table, the rebuild, the volumes
+
+    `Frame.orthogonal_vectors()` (`make_orthogonal_frame`) builds `w₁ = a₁`, `w₂ = reject a₁ a₂` and
+    `w₃` by rejecting `a₃` from `w₁` and `w₂` in turn, which `reject_plane_eq_iterated` shows is the
+    rejection from the plane `a₁ ∧ a₂` used below. -/
+
+-- twin: GacalcProofs.G3.dot_reject_plane_reject_line
+/-- **The last two orthogonal vectors are perpendicular:** `w₃·w₂ = 0`. With `w₃·w₁ = 0` and
+    `w₂·w₁ = 0` (`reject_plane_perp`, `reject_line_facts`) the set `w₁, w₂, w₃` is pairwise
+    orthogonal. `w₃` is a multiple of `a₁ × a₂` and `w₂` lies in the plane of `a₁, a₂`. -/
+theorem dot_reject_plane_reject_line {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) :
+    dot (reject (wedge a1 a2) a3) (reject a1 a2) = 0 := by
+  obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
+  obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
+  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
+  have hn := sumSq_ne_zero_of_crossSq hC
+  rw [reject_plane_vec hC, reject_line_vec hn, dot_vec]
+  field_simp
+  ring
+
+-- twin: GacalcProofs.G3.frame_coefficients_triangular
+/-- **The coefficient table is triangular with a unit diagonal** (`Frame.coefficients()`): the
+    entries `(w_j·a_i)/|w_j|²` with `j > i` are zero, and the diagonal ones are `1`, because
+    `w_i·a_i = |w_i|²`. -/
+theorem frame_coefficients_triangular {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    dot (reject a1 a2) a1 = 0 ∧ dot (reject (wedge a1 a2) a3) a1 = 0 ∧
+      dot (reject (wedge a1 a2) a3) a2 = 0 ∧ dot a1 a1 = normSq a1 ∧
+      dot (reject a1 a2) a2 = normSq (reject a1 a2) ∧
+      dot (reject (wedge a1 a2) a3) a3 = normSq (reject (wedge a1 a2) a3) := by
+  obtain ⟨h21, h22, _⟩ := reject_line_facts ha1 ha2 ha3 hA
+  obtain ⟨h31, h32, h33, _⟩ := reject_plane_facts ha1 ha2 ha3 hA
+  exact ⟨h21, h31, h32, dot_self_vec_eq_normSq ha1, h22, h33⟩
+
+-- twin: GacalcProofs.G3.rebuild_second
+/-- **The coefficients rebuild `a₂`** (what `iter(frame)` computes):
+    `a₂ = ((w₁·a₂)/|w₁|²)*w₁ + ((w₂·a₂)/|w₂|²)*w₂`, with `w₁ = a₁`. The `w₃` term has coefficient
+    `0` (`frame_coefficients_triangular`). -/
+theorem rebuild_second {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    a2 = add (smul (dot a1 a2 / normSq a1) a1)
+      (smul (dot (reject a1 a2) a2 / normSq (reject a1 a2)) (reject a1 a2)) := by
+  obtain ⟨_, h22, hw2⟩ := reject_line_facts ha1 ha2 ha3 hA
+  rw [h22, div_self hw2]
+  obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
+  obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
+  have hn := sumSq_ne_zero_of_crossSq (crossSq_ne_zero_of_det3 (det3_ne_zero_vec hA))
+  rw [reject_line_vec hn, normSq_vec, dot_vec]
+  ext <;> simp only [add, smul, vec] <;> field_simp <;> ring
+
+-- twin: GacalcProofs.G3.rebuild_third
+/-- **The coefficients rebuild `a₃`:**
+    `a₃ = ((w₁·a₃)/|w₁|²)*w₁ + ((w₂·a₃)/|w₂|²)*w₂ + ((w₃·a₃)/|w₃|²)*w₃`. This is
+    `reject_plane_eq_iterated` solved for `a₃`, with the last coefficient `1`. -/
+theorem rebuild_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    a3 = add (add (smul (dot a1 a3 / normSq a1) a1)
+        (smul (dot (reject a1 a2) a3 / normSq (reject a1 a2)) (reject a1 a2)))
+      (smul (dot (reject (wedge a1 a2) a3) a3 / normSq (reject (wedge a1 a2) a3))
+        (reject (wedge a1 a2) a3)) := by
+  obtain ⟨_, _, h33, hw3⟩ := reject_plane_facts ha1 ha2 ha3 hA
+  have hw2v : IsVector (reject a1 a2) := by
+    obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
+    obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
+    obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
+    have hn := sumSq_ne_zero_of_crossSq (crossSq_ne_zero_of_det3 (det3_ne_zero_vec hA))
+    rw [reject_line_vec hn]; exact isVector_vec _ _ _
+  rw [h33, div_self hw3, reject_plane_eq_iterated ha1 ha2 ha3 hA,
+    ← dot_self_vec_eq_normSq ha1, ← dot_self_vec_eq_normSq hw2v, dot_comm a1 a3,
+    dot_comm (reject a1 a2) a3]
+  ext <;> simp only [add, sub, smul, proj] <;> ring
+
+-- twin: GacalcProofs.G3.normSq_reject_line_mul
+/-- **The second squared length is a ratio of areas:** `|w₂|²*|a₁|² = |a₁ ∧ a₂|²`. -/
+theorem normSq_reject_line_mul {a1 a2 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha1n : normSq a1 ≠ 0) : normSq (reject a1 a2) * normSq a1 = normSq (wedge a1 a2) := by
+  obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
+  have hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
+  rw [normSq_reject_line_vec hn, normSq_vec, normSq_wedge_vec3]
+  field_simp
+
+-- twin: GacalcProofs.G3.normSq_reject_plane_mul
+/-- **The third squared length is a ratio of volume to area:**
+    `|w₃|²*|a₁ ∧ a₂|² = |a₁ ∧ a₂ ∧ a₃|²`. -/
+theorem normSq_reject_plane_mul {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) :
+    normSq (reject (wedge a1 a2) a3) * normSq (wedge a1 a2) = normSq (vol3 a1 a2 a3) := by
+  obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
+  obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
+  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
+  rw [normSq_reject_plane_vec hC, normSq_wedge_vec3, normSq_vol3_vec]
+  field_simp
+
+-- twin: GacalcProofs.G3.prod_normSq_orthogonal
+/-- **The squared lengths multiply to the squared volume:** `|w₁|²*|w₂|²*|w₃|² = |a₁ ∧ a₂ ∧ a₃|²`. -/
+theorem prod_normSq_orthogonal {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    normSq a1 * normSq (reject a1 a2) * normSq (reject (wedge a1 a2) a3)
+      = normSq (vol3 a1 a2 a3) := by
+  obtain ⟨hP, h1⟩ := frame_nonzero ha1 ha2 ha3 hA
+  rw [← normSq_reject_plane_mul ha1 ha2 ha3 hP, ← normSq_reject_line_mul ha1 ha2 h1]
+  ring
+
+/-! ### The Hestenes closed form (`make_orthogonal_frame_hestenes`, H&S p. 27 eqs 3.1–3.2)
+
+    `c_k = Ã_{k−1}*A_k` with `A_0 = 1`, `A_k = a₁ ∧ … ∧ a_k`. It equals the rejection `w_k` times
+    `|A_{k−1}|²`; with `inverse` in place of the reverse (`make_orthogonal_frame_hestenes_inverse`)
+    the scalar cancels and it equals `w_k` exactly. `c₁ = a₁` needs no theorem. -/
+
+-- twin: GacalcProofs.G3.hestenes_second
+/-- **`c₂ = ã₁*(a₁ ∧ a₂) = |a₁|²*w₂`.** -/
+theorem hestenes_second {a1 a2 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha1n : normSq a1 ≠ 0) :
+    mul (reverse a1) (wedge a1 a2) = smul (normSq a1) (reject a1 a2) := by
+  obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
+  have hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
+  rw [reject_line_vec hn, normSq_vec]
+  ext <;> simp only [mul, reverse, wedge, smul, vec] <;> field_simp <;> ring
+
+-- twin: GacalcProofs.G3.hestenes_inverse_second
+/-- **`a₁⁻¹*(a₁ ∧ a₂) = w₂`**, exactly. -/
+theorem hestenes_inverse_second {a1 a2 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha1n : normSq a1 ≠ 0) : mul (inverse a1) (wedge a1 a2) = reject a1 a2 := by
+  obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
+  have hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
+  rw [reject_line_vec hn, inverse, normSq_vec]
+  ext <;> simp only [mul, reverse, wedge, smul, vec] <;> field_simp <;> ring
+
+-- twin: GacalcProofs.G3.hestenes_third
+/-- **`c₃ = (a₁ ∧ a₂)˜*(a₁ ∧ a₂ ∧ a₃) = |a₁ ∧ a₂|²*w₃`.** -/
+theorem hestenes_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) :
+    mul (reverse (wedge a1 a2)) (vol3 a1 a2 a3)
+      = smul (normSq (wedge a1 a2)) (reject (wedge a1 a2) a3) := by
+  obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
+  obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
+  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
+  rw [reject_plane_vec hC, normSq_wedge_vec3]
+  ext <;> simp only [vol3, mul, reverse, wedge, smul, vec] <;> field_simp <;>
+    (try simp only [det3, crossSq]) <;> ring
+
+-- twin: GacalcProofs.G3.hestenes_inverse_third
+/-- **`(a₁ ∧ a₂)⁻¹*(a₁ ∧ a₂ ∧ a₃) = w₃`**, exactly. -/
+theorem hestenes_inverse_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) :
+    mul (inverse (wedge a1 a2)) (vol3 a1 a2 a3) = reject (wedge a1 a2) a3 := by
+  obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
+  obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
+  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
+  rw [reject_plane_vec hC, inverse, normSq_wedge_vec3]
+  ext <;> simp only [vol3, mul, reverse, wedge, smul, vec] <;> field_simp <;>
+    (try simp only [det3, crossSq]) <;> ring
+
+/-! ### Linear independence of three vectors (`are_linearly_independent`, `is_frame`) -/
+
+/-- The volume trivector of three coordinate vectors is the signed volume times `e₁₂₃`. -/
+theorem vol3_c123_vec (p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ) :
+    (vol3 (vec p1 p2 p3) (vec r1 r2 r3) (vec t1 t2 t3)).c123 = det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 := by
+  simp only [vol3, wedge, vec, det3]; ring
+
+-- twin: GacalcProofs.G3.vol3_eq_zero_of_inPlane
+/-- **A vector in the plane of `a₁, a₂` has zero volume with them:**
+    `a₁ ∧ a₂ ∧ (x*a₁ + y*a₂) = 0`. -/
+theorem vol3_eq_zero_of_inPlane {a1 a2 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (x y : ℝ) :
+    vol3 a1 a2 (add (smul x a1) (smul y a2)) = zero := by
+  obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
+  ext <;> simp only [vol3, wedge, add, smul, vec, zero] <;> ring
+
+-- twin: GacalcProofs.G3.inPlane_of_vol3_eq_zero
+/-- **Zero volume puts `a₃` in the plane** (the converse, for a nondegenerate plane): if
+    `a₁ ∧ a₂ ≠ 0` and `a₁ ∧ a₂ ∧ a₃ = 0`, then `a₃ = x*a₁ + y*a₂`. The witnesses are the plane
+    projection's coordinates, `x = ((a₁·a₃)*|a₂|² − (a₂·a₃)*(a₁·a₂))/|a₁ ∧ a₂|²` and
+    `y = ((a₂·a₃)*|a₁|² − (a₁·a₃)*(a₁·a₂))/|a₁ ∧ a₂|²`; what is left over is the rejection, a
+    multiple of the signed volume, which is zero. -/
+theorem inPlane_of_vol3_eq_zero {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) (h : vol3 a1 a2 a3 = zero) :
+    ∃ x y : ℝ, a3 = add (smul x a1) (smul y a2) := by
+  obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
+  obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
+  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
+  have hd : det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 = 0 := by
+    rw [← vol3_c123_vec, h]; rfl
+  refine ⟨((p1 * t1 + p2 * t2 + p3 * t3) * (r1 ^ 2 + r2 ^ 2 + r3 ^ 2)
+        - (r1 * t1 + r2 * t2 + r3 * t3) * (p1 * r1 + p2 * r2 + p3 * r3)) / crossSq p1 p2 p3 r1 r2 r3,
+      ((r1 * t1 + r2 * t2 + r3 * t3) * (p1 ^ 2 + p2 ^ 2 + p3 ^ 2)
+        - (p1 * t1 + p2 * t2 + p3 * t3) * (p1 * r1 + p2 * r2 + p3 * r3)) / crossSq p1 p2 p3 r1 r2 r3,
+      ?_⟩
+  ext
+  · simp only [add, smul, vec]; try ring
+  · simp only [add, smul, vec]; field_simp; simp only [det3, crossSq] at hd ⊢
+    linear_combination (p2 * r3 - p3 * r2) * hd
+  · simp only [add, smul, vec]; field_simp; simp only [det3, crossSq] at hd ⊢
+    linear_combination (p3 * r1 - p1 * r3) * hd
+  · simp only [add, smul, vec]; field_simp; simp only [det3, crossSq] at hd ⊢
+    linear_combination (p1 * r2 - p2 * r1) * hd
+  all_goals (simp only [add, smul, vec]; try ring)
+
+-- twin: GacalcProofs.G3.vol3_eq_zero_iff_inPlane
+/-- **Three vectors are dependent exactly when their volume is zero** (`is_frame`'s test
+    `a₁ ∧ a₂ ∧ a₃ ≠ 0`), for a nondegenerate plane `a₁ ∧ a₂`. The two-vector case is
+    `wedge_eq_zero_iff_parallel`. -/
+theorem vol3_eq_zero_iff_inPlane {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) :
+    vol3 a1 a2 a3 = zero ↔ ∃ x y : ℝ, a3 = add (smul x a1) (smul y a2) := by
+  refine ⟨inPlane_of_vol3_eq_zero ha1 ha2 ha3 hP, ?_⟩
+  rintro ⟨x, y, rfl⟩
+  exact vol3_eq_zero_of_inPlane ha1 ha2 x y
 
 end GacalcProofs.G3

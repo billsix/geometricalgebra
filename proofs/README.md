@@ -102,17 +102,18 @@ implementation.
     `Orientation.rotation θ` on ℂ (`toC` reads a 𝒢₂ vector's `c1`/`c2`). The basis
     blades are modelled as algebra *elements* (as in Mathlib `CliffordAlgebra` / pygae
     lean-ga), not real fields — see `tasks/reference/lean-for-gacalc.md`. What each
-    Python method maps to, and what is NOT covered (general grades, general n, most of
-    `frame.py`, the transform factories), is in
-    `tasks/reference/lean-ga-proof-architecture.md` (the coverage map). The reciprocal
-    frame is covered (`ReciprocalFrame2D.lean`/`ReciprocalFrame3D.lean`). The 2026-10-04
-    corpus review is the dated record
+    Python method maps to, and what is NOT covered (general grades, general n,
+    `prefix_blades`, the transform factories), is in
+    `tasks/reference/lean-ga-proof-architecture.md` (the coverage map). `frame.py` is
+    covered for n = 2 and 3 (`ReciprocalFrame2D.lean`/`ReciprocalFrame3D.lean`): the
+    reciprocal frame, `Frame`'s two inverses, the rejection orthogonalization and its
+    coefficient table, the Hestenes closed form, and three-vector independence. The
+    2026-10-04 corpus review is the dated record
     `tasks/review/2026/10/04/lean-proof-corpus-review.md`.
 
 - **What's planned:** a dimension-general algebra, with the general pseudoscalar sign
   and Hestenes dot/wedge (`tasks/lean-general-gn-product-and-hestenes-dot-wedge.md`,
-  deferred); the general multivector inverse; the rest of the frame coverage
-  (`tasks/lean-frame-coverage.md`, parked); the Lean→notebook pipeline. The original
+  deferred); the general multivector inverse; the Lean→notebook pipeline. The original
   program (`tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`) is complete.
 
 Beginner orientation to Lean and how proofs/reuse work:

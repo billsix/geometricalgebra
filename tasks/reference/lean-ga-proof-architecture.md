@@ -27,6 +27,20 @@ from the files on that date, after the fit cleanup
   `tools/gen_specialized.py`, which generates the *Python* specialized classes). The
   multiplication-table lemmas (`e_1_sq`, anticommutation, `I_sq`) then independently
   confirm the transcription.
+- **Grade is a hypothesis, not a type** (decided 2026-10-04). A theorem takes
+  `{a : G3} (ha : IsVector a)`. A grade `match`/classifier cannot replace that: the
+  hypothesis is a precondition ("for vectors, `P`"), a `match` is dispatch that needs a
+  vacuous branch for the other grades, and over `ℝ` it is `noncomputable` anyway. A
+  per-grade type (`Vec3`, a subtype `{a : G3 // IsVector a}`, a grade-indexed algebra)
+  is not cleaner either: GA operations mix grades (`wedge u v` is a bivector, `mul u v`
+  scalar + bivector), so it puts a coercion at nearly every operator, and the flat `G3`
+  mirrors the flat Python multivector the proofs verify. The repetition this leaves is
+  in proof bodies: destructuring the hypothesis (`obtain ⟨has, ha12⟩ := ha`) and naming
+  a vector's coordinates (`obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := …`). A custom
+  tactic to collapse them was considered and declined (William Emerison Six
+  <billsix@gmail.com>, 2026-12-10): nothing depends on it, and the slow step in these
+  proofs is `field_simp`, which neither shape touches
+  (`tasks/archive/2026/12/10/grade-simp-tactic-reduce-proof-boilerplate.md`).
 
 ## The key technique: leaf vs structural (the maintainer's "magnitude-squared" insight)
 
@@ -904,7 +918,15 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   `invReciprocal_eq_invPeel`. The peel divides by `|w|²`; `peelLast_eq_coordinate` (and
   `peelMid_`, `peelFirst_`) show that is `frame.py`'s `(w·y)/(w·v)`, and 3D
   `reject_plane_eq_iterated` that the plane rejection is the iterated vector rejection
-  Python computes. 2D is coordinate throughout; 3D proves the peel structurally
+  Python computes. `Frame`'s orthogonal set (2026-12-10): `w₃·w₂ = 0`
+  (`dot_reject_plane_reject_line`), the triangular coefficient table
+  (`frame_coefficients_triangular`), the rebuild (`rebuild_second`, `rebuild_third`),
+  the squared lengths as ratios of span volumes (`normSq_reject_mul`,
+  `normSq_reject_line_mul`, `normSq_reject_plane_mul`, `prod_normSq_orthogonal`), the
+  Hestenes closed form `c_k = Ã_{k−1}*A_k = |A_{k−1}|²*w_k` and its inverse form
+  (`hestenes_second`, `hestenes_third`, `hestenes_inverse_*`), and three-vector
+  independence (`vol3_eq_zero_iff_inPlane`, the first existential over two
+  coefficients). 2D is coordinate throughout; 3D proves the peel structurally
   (`invPeel_comb`), with coordinates only in the `_vec` leaves and the atoms `det3` and
   `crossSq`.
 
@@ -919,10 +941,10 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 Remaining (the umbrella is archived,
 `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`): the general-n algebra
 with the general pseudoscalar sign and Hestenes dot/wedge (deferred), the general
-multivector inverse, the `Frame` class's orthogonalization and invertible-function
-facts, and the Lean→notebook pipeline — each its own task. Landed: the 3D rotor angle
-theorem (2026-10-05, `PlaneRotation3D.lean`) and the reciprocal frame (2026-11-07,
-`ReciprocalFrame2D/3D.lean`).
+multivector inverse and the Lean→notebook pipeline — each its own task. Landed: the 3D
+rotor angle theorem (2026-10-05, `PlaneRotation3D.lean`) and the reciprocal frame
+(2026-11-07, `ReciprocalFrame2D/3D.lean`), and the rest of `frame.py` (2026-12-10, the
+same files).
 
 ## Coverage map (public method → Lean coverage)
 
@@ -997,7 +1019,11 @@ and `gn` waits on a general-n algebra.
 | `g1.py` (𝒢₁) | HAS | `G1.lean`: `mul`/`wedge` (oracle-transcribed), `I_sq` (= **+1**), `I_sq_eq_sign`, `mul_comm`, `mul_assoc`, the addition laws, `vec_mul` (pure scalar), `wedge_vec` (= 0: all 1D vectors parallel), `dot_vec`, `normSq_vec`, `magnitude_vec` (\`= |
 | `frame.reciprocal_frame`, `all_wedged_except_the_kth`, `kronecker_delta`, `Frame.reciprocal_vectors` | HAS | `recip*` (eq 3.7), `isVector_recip*`, `dot_recip_kronecker` (eq 3.5), `reconstruct` (ReciprocalFrame2D/3D) |
 | `Frame.to_invertible_function` (both `inverse_method`s) | HAS | `invReciprocal_frameMap`, `frameMap_invReciprocal`, `invPeel_frameMap`, `frameMap_invPeel`, `invReciprocal_eq_invPeel`; the peel's step: `recip*_eq_reject_div`, `invPeel_comb` (ReciprocalFrame2D/3D) |
-| `frame.py`, the rest (`make_orthogonal_frame*`, `prefix_blades`, `Frame.coefficients`) | PARTIAL | rejection orthogonality for n = 2, 3 (`G2.dot_reject_self`; `G3.reject_line_facts`/`reject_plane_facts`/`reject_plane_perp`: each `w_k` ⟂ the vectors before it), the iterated rejection equal to the plane rejection (`reject_plane_eq_iterated`) and the peel's `(w·y)/(w·v)` coordinates (`peel*_eq_coordinate`), in `ReciprocalFrame2D/3D.lean`; not stated: `w₃·w₂ = 0`, the Hestenes closed form, `prefix_blades`, the coefficient table — `tasks/lean-frame-coverage.md` (parked); `tasks/lean-frame-class-invertible-function.md` theorems 2–4 (on hold) |
+| `make_orthogonal_frame`, `Frame.orthogonal_vectors` | HAS | n = 2, 3: pairwise orthogonality (`G2.dot_reject_self`; `G3.reject_line_facts`, `reject_plane_facts`, `dot_reject_plane_reject_line`), the iterated rejection equal to the plane rejection (`reject_plane_eq_iterated`) (ReciprocalFrame2D/3D) |
+| `make_orthogonal_frame_hestenes`, `make_orthogonal_frame_hestenes_inverse` | HAS | n = 2, 3: `hestenes_second`, `hestenes_third` (\`c_k = |
+| `Frame.coefficients`, `iter(frame)` | HAS | n = 2, 3: `frame_coefficients_triangular`, `rebuild_second`, `rebuild_third`; the squared lengths `normSq_reject_mul`, `normSq_reject_line_mul`, `normSq_reject_plane_mul`, `prod_normSq_orthogonal`; the peel's `(w·y)/(w·v)` coordinates `peel*_eq_coordinate` (ReciprocalFrame2D/3D) |
+| `are_linearly_independent`, `is_frame` | HAS | two vectors: `wedge_eq_zero_iff_parallel` (Predicates2D/3D); three in 𝒢₃, for a nondegenerate plane: `vol3_eq_zero_iff_inPlane` (ReciprocalFrame3D) |
+| `prefix_blades` | plumbing — no theorem | the prefix wedges `a₁`, `a₁ ∧ a₂`, `vol3` appear inside the theorems above |
 | `gn.py` | NONE | `tasks/lean-general-gn-product-and-hestenes-dot-wedge.md` (deferred) |
 
 ### Which rotation development backs which book page and Python function
