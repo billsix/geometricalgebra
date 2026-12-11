@@ -7,7 +7,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = "Geometry 2"
-copyright = "2026, William Emerison Six"
+copyright = "2026, William Emerison Six"  # noqa: A001 (Sphinx reads this name)
 author = "William Emerison Six"
 
 version = "0.0.1"
