@@ -12,6 +12,10 @@
 re-verified (the book still has no parallelogram narrative); line-number anchor replaced
 by section names.
 
+**Related:** `tasks/right-triangle-transformations-notebook.md` (2026-12-15), a notebook
+the maintainer asked for that moves and stretches a right triangle; its Open question 6
+proposes it as this task's notebook demo.
+
 **Blocked on:** maintainer answers the Open questions below (book-narrative vs
 code/notebook deliverable; which primitives).
 
@@ -56,8 +60,10 @@ parallelogram.
 
 ## Open questions
 
-1. **Deliverable** — is this a **book-narrative** thesis (goes in
-   `content-area-volume.md` / `book-outline.md`), or a **code/notebook** deliverable (a
-   demo drawing primitives as linear transforms of a base parallelogram), or both?
+1. **Deliverable** (see also `tasks/right-triangle-transformations-notebook.md` Open
+   question 6, which would make that notebook the demo half) — is this a
+   **book-narrative** thesis (goes in `content-area-volume.md` / `book-outline.md`), or
+   a **code/notebook** deliverable (a demo drawing primitives as linear transforms of a
+   base parallelogram), or both?
 2. **"Other primitives drawn on top after a linear transformation"** — which primitives
    (triangle, circle, ellipse)?
