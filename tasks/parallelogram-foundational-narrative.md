@@ -12,12 +12,14 @@
 re-verified (the book still has no parallelogram narrative); line-number anchor replaced
 by section names.
 
-**Related:** `tasks/right-triangle-transformations-notebook.md` (2026-12-15), a notebook
-the maintainer asked for that moves and stretches a right triangle; its Open question 6
-proposes it as this task's notebook demo.
+**Related:** `tasks/archive/2026/12/15/right-triangle-transformations-notebook.md` (done
+2026-12-15): the preview notebook `notebooks/preview-moving-a-triangle.py`, which draws
+every step of a right triangle on its own graph paper with the parallelogram cell
+shaded.
 
 **Decided (William Emerison Six <billsix@gmail.com>, 2026-12-15):** the notebook half of
-Open question 1 is `tasks/right-triangle-transformations-notebook.md`, in the
+Open question 1 is
+`tasks/archive/2026/12/15/right-triangle-transformations-notebook.md`, in the
 maintainer's words "the parallelogram is the relative graph paper! By showing graph
 paper embedded in graph paper, it should be very clear why the parallelogram is so
 important!" This task keeps the book-prose half.
@@ -66,10 +68,9 @@ parallelogram.
 
 ## Open questions
 
-1. **Deliverable** (see also `tasks/right-triangle-transformations-notebook.md` Open
-   question 6, which would make that notebook the demo half) — is this a
-   **book-narrative** thesis (goes in `content-area-volume.md` / `book-outline.md`), or
-   a **code/notebook** deliverable (a demo drawing primitives as linear transforms of a
-   base parallelogram), or both?
+1. **Deliverable** (the notebook half is answered and done: see **Decided** above) — is
+   this a **book-narrative** thesis (goes in `content-area-volume.md` /
+   `book-outline.md`), or a **code/notebook** deliverable (a demo drawing primitives as
+   linear transforms of a base parallelogram), or both?
 2. **"Other primitives drawn on top after a linear transformation"** — which primitives
    (triangle, circle, ellipse)?
