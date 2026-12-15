@@ -1,275 +1,146 @@
-# A notebook that moves, turns and stretches a right triangle
+# A preview notebook that slides, turns and stretches a right triangle
 
-**Status:** in progress (decisions recorded 2026-12-15)
+**Done:** 2026-12-15 (William Emerison Six <billsix@gmail.com>; agent-built on branch
+`right-triangle-transformations-notebook`)
 
-**Priority:** 4
+**Related:** `tasks/parallelogram-foundational-narrative.md`, whose notebook half this
+is; its book-prose half stays open there.
 
-**Difficulty:** 5
+## What was asked
 
-**Started:** 2026-12-15 (William Emerison Six <billsix@gmail.com>)
+The maintainer, verbatim (2026-12-15): *"I want a notebook, where it discusess that this
+book is about relative number lines and relative graph paper. I want you do draw a right
+triangle. I want you to do things like show sequences of tranformations to it, starting
+with just translate. And then rotate. and then scale. and then non uniform scale. I want
+it do discuss distance after transformations, area after transformations, etc. I want to
+show that the right triangle can be deformed using non-uniform scale, and others, to
+make a isoceles triangle."* The plan was to come from reading the whole of this book,
+the whole of Programming3DComputerGraphics, and the high-school geometry material in
+impo.
 
-**Related:** `tasks/parallelogram-foundational-narrative.md` (blocked; this notebook can
-be its demo, Open question 6).
+## What the reading found (2026-12-15)
 
-## BLUF
-
-The maintainer asked for a notebook that opens by saying the book is about relative
-number lines and relative graph paper. It then draws a right triangle and applies longer
-and longer chains of transformations to it: a translate alone, then a rotate, then a
-uniform scale, then a non-uniform scale. After each chain it measures the side lengths,
-the angles and the area, and says which ones the chain kept. It ends by showing that a
-non-uniform scale (and the other transformations around it) can deform the right
-triangle into an isosceles triangle. Done means:
-
-- the notebook and its book page exist;
-- the notebook has a figure module;
-- `make format`, `make check-notebooks` and `make docs` pass;
-- the maintainer has read it.
-
-The maintainer's request, verbatim (2026-12-15): *"I want a notebook, where it discusess
-that this book is about relative number lines and relative graph paper. I want you do
-draw a right triangle. I want you to do things like show sequences of tranformations to
-it, starting with just translate. And then rotate. and then scale. and then non uniform
-scale. I want it do discuss distance after transformations, area after transformations,
-etc. I want to show that the right triangle can be deformed using non-uniform scale, and
-others, to make a isoceles triangle."* They asked that the plan be made after reading
-the whole of this book, the whole of Programming3DComputerGraphics, and the high-school
-geometry material in impo, so that it reads the way a high-school student learns this.
-
-## Context (read first)
-
-### What this book already has, and what it lacks
-
-Read on 2026-12-15. Part I was read in full; Parts II and III were searched by keyword.
-
-- **The thesis is stated in pieces, never on one page.**
-  - `book/docs/one-dimension.rst` ("Two steps, counted on relative number lines") moves
-    the number line, and reads `f = T_b ∘ S_m` both ways.
-  - `book/docs/vectors-as-number-lines.rst` defines a vector as a relative number line:
-    "a point's number depends on the line you read it from"; two number lines make graph
-    paper.
-  - `book/docs/vector-addition.rst` ("Translate…") says translating slides the whole
-    sheet.
-  - `book/docs/rotation-graph-paper.rst` says a rotation turns the plane, not the
-    vector. It has no companion notebook.
-  - `book/docs/relative-graph-paper.rst` reads `T_b ∘ R_θ` right to left, on the
-    standard sheet, and left to right, on the relative sheet ("Reading direction is a
-    choice of story. The order of the functions is not").
-  - The thesis itself is written only in `tasks/reference/book-outline.md` §D and
-    `tasks/reference/figure-graph-paper.md`.
-  - **This notebook's opening is the first place a reader sees it said in one go.**
-- **The measures arrive late.**
-  - Distance `|b − a|` is in `book/docs/geometry-from-vectors.rst` (eq-distance).
-  - Angle (eq-angle-measure, the cosine from the dot product, the right angle as
-    `cos(θ) = 0`), triangle area (eq-triangle-area: half of `|u ∧ v|`) and the
-    surveyor's formula are in `book/docs/product-from-projection.rst`, "Angle, area and
-    perpendicular". That page's section "What has to wait" in `geometry-from-vectors`
-    says so.
-  - "A reflection keeps every length": `book/docs/reflection.rst`.
-- **Never stated anywhere in the book:**
-  - that a translation keeps distance;
-  - what a scale does to length, angle or area: `m²`, or `m_1 * m_2`;
-  - the word "determinant" on a page (it appears only in `notebooks/displayg2areas.py`);
-  - any isosceles prose;
-  - the non-uniform scale anywhere in Part I. It appears only in
-    `notebooks/reference-scaling-translation.py` ("Scale each axis"),
-    `notebooks/displaytransforms.py` and `notebooks/displayg2transforms.py`.
-- **The code already has the pieces.**
-  - The factories are in `src/gacalc/transforms.py`: `translate(b=)`,
-    `uniform_scale(m=)`, `scale_non_uniform(m_1, m_2)` (it prints `S_{m_1,m_2}` and has
-    an inverse) and `compose_intermediate_fns(fns, relative_basis=)`, the steps the
-    `relative-graph-paper` notebook draws both ways.
-  - The rotations are the taught ones: `Vector.rotate(θ)` and
-    `standardposition.rotation_from_to(a, b)`.
-  - The measures are `magnitude()`, `a.cosine(b)`, `a.area(b)` and `measure.area`.
-  - In `src/gacalc/epixscene/paper_scene.py`:
-    - `carried_paper(…, shape=…)` draws a shape on the carried sheet;
-    - its default `_SHAPE`, `[(0.3, 0.3), (1.6, 0.3), (0.3, 1.1)]`, is already a right
-      triangle (the purple one `relative-graph-paper` draws);
-    - `ISOSCELES = [(0, 0), (1, 0), (0.5, 1)]` is drawn by
-      `src/gacalc/epixscene/figures/_basics.py`;
-    - `labelled_triangle` and `carried_circle` are also there. Under a non-uniform scale
-      the circle becomes an ellipse.
-- **Lean.**
-  - Rotations keeping the dot product (lengths and angles) are proved:
-    `rotPlane_preserves_dot`, `rotorSandwich_preserves_dot` (`Rotor.lean`) and
-    `rotateFromToProj_preserves_dot` (`Bootstrap2D.lean`).
-  - The wedge is linear in each argument: `wedge_smul_left` and `wedge_smul_right`
-    (`G2.lean`).
-  - Not proved: a translation keeps `|b − a|`, a non-uniform scale multiplies a wedge by
-    `m_1 * m_2`, and a uniform scale multiplies it by `m²`.
-
-### What Programming3DComputerGraphics already does (github.com/billsix/Programming3DComputerGraphics)
-
-Read in full on 2026-12-15.
-
-- **This is where the notebook's pictures come from.**
-  - `src/programming3dcomputergraphics/notebooksrc/plot2d.py` already says "Draw two
-    relative number lines, making a relative graph paper".
-  - It draws a 3-4-5 right triangle with corners (0, 0), (3, 0), (3, 4) (and a second
-    one), using `util/nbplotutils.py` `draw_right_triangle`.
-  - It turns that triangle by 53.13°, which is `atan(4/3)`.
-  - It draws an isosceles triangle under every intermediate step of a composition, read
-    bottom up and top down (`compose_intermediate_fns`, `relative_basis=` both ways).
-- **The order it teaches:**
-  - translate (`ch04.rst`, `ch05.rst`);
-  - `m * x + b` as `T_b ∘ S_m` (`mathhomework1.rst`);
-  - uniform scale, then non-uniform scale (×2 wide, ×3 tall), in `ch06.rst` "Scaling";
-  - rotate (`ch07.rst`);
-  - rotation about a point: wrong (`ch07.rst`), sloppy (`ch08.rst`), then right
-    (`ch09.rst`, "Reading transformations top-down / bottom-up");
-  - inverses (`ch10.rst`).
-  - That is the order the maintainer asked for, except that rotate comes before scale
-    here.
-- **It never says what a transformation keeps.**
-  - The glossary says a rotation leaves "size and shape unchanged" and a uniform scale
-    keeps the shape.
-  - Its one picture of distortion is `ch03.rst`'s stretched paddles ("Yuck") when the
-    window is resized.
-  - There is no area, no determinant and no deformation of one triangle into another.
-  - So the measures are this notebook's own material, and the pictures and the two
-    readings echo the sister book.
-- **Its moves worth reusing:**
-  - **Three frames per step instead of an animation:** the shape on its own sheet, that
-    sheet laid on the world sheet, then the world sheet reset (`ch06.rst`).
-  - **A table of corner coordinates per step.**
-  - **The wrong order first:** rotate then translate against translate then rotate.
-  - **The formula as the figure's caption.**
-
-### How a high-school student meets this
-
-Read on 2026-12-15 from:
-
-- impo's geometry study guide and literacy test (github.com/billsix/impo
-  `study/cliffnotes/geometry.toml`, `study/bank/geometry.toml`; Common Core high-school
-  geometry);
-- `tasks/sources/pearson-geo.toml` and `tasks/sources/im-geo.toml`;
-- `tasks/reference/high-school-geometry-objects.md`.
-
-What the sources teach:
-
-- **Rigid motions keep lengths and angles.**
-  - The study guide's "Transformations and Congruence (G-CO.1-8)" gives the coordinate
-    rules: `(x, y) ↦ (x + a, y + b)` and the 90° turn `(−y, x)`.
-  - Its worked example applies two steps in order ("rotate 180° then translate").
-  - Congruent figures are ones a chain of rigid motions maps onto each other.
-- **A dilation multiplies lengths by `k`, keeps angles, makes a similar figure, and
-  multiplies area by `k²`.**
-  - The study guide's dilation example ("similar, not congruent") and its Similarity
-    chapter.
-  - Bank question `ge-tr-4` is nearly this notebook: the right triangle (0, 0), (4, 0),
-    (0, 3) is dilated by 2, so the area goes from 6 to 24. One wrong choice is 12 (`k`
-    times instead of `k²`). It is then reflected, and the area does not change.
-- **Equal sides are proved with the distance formula.** Bank `ge-co-b` (a rhombus from
-  four lengths) and the "Coordinate Geometry (G-GPE.4-7)" chapter.
-  - Isosceles base angles are equal: "Lines, Angles and Triangles", bank `ge-ang-3`.
-  - The 45-45-90 triangle is the isosceles right triangle: Pearson
-    `right-triangles/special`, IM 4.2 "Half a Square".
-- **No source has a non-uniform stretch.**
-  - Common Core G-CO.2 contrasts transformations that keep distance and angle with ones
-    that do not, such as a horizontal stretch. This is the reader's own knowledge of the
-    standard, not read in any source.
-  - The study guide and the bank cite G-CO.2 but have no stretch question.
-  - So the stretch is the notebook's one step past high school, and the step a student
-    will mistake most.
-- **Mistakes to expect, each to be answered in a cell:**
-  - Area scales by `k`, not `k²`.
-  - "Stretching keeps angles". The isosceles demo invites this, because a stretch along
-    the legs keeps the right angle. Show the acute angles changing, and show a tilted
-    stretch losing the right angle.
-  - Calling a stretch a dilation or a similarity.
-  - The order of composed steps, which the book reads right to left.
-  - Scaling and rotating about the origin even after the triangle has been translated
-    away from it.
-  - The vertex names: use A, A′, A″ for successive images, as bank `ge-tr-3` does.
-  - Checking two equal sides but forgetting to check the triangle is still right (the
-    converse of Pythagoras).
-
-### Conventions this must follow
-
-- **Notebook rules:**
-  - `tasks/reference/book-notebook-teaching-style.md` (its checklist, and "Symbolic
-    notebooks");
-  - `tasks/reference/demo-and-book-notebooks.md` (figure modules, imports, gates);
-  - `tasks/reference/book-outline.md` "Structural conventions".
-- **Notation:** `tasks/reference/function-notation.md` (`S_m`, `T_b`, `R_θ`, input `x`,
-  `∘` read right to left), and CLAUDE.md "Math notation for readers" (an explicit `*`,
-  parentheses for application, every angle named).
-- **Teaching order:** `tasks/reference/teaching-order-and-dependencies.md`. Every
-  construction uses only earlier pages, which is what decides where this page goes (Open
-  question 1).
-- **Figures:**
-  - `tasks/reference/figure-graph-paper.md` (both sheets; the right-angle square on
-    every right angle, from `frame_scene.right_angle`);
-  - `tasks/reference/book-and-docs-pipeline.md` "Figure conventions".
-- **Citing the sources:** `tasks/reference/high-school-geometry-objects.md`, and the
-  `covers: <key>/<entry id>` comment above the passage that covers each entry. Rules:
-  the external-source-outlines.md reference doc of
-  github.com/billsix/runClaudeInContainer.
+- **This book.**
+  - The thesis was spread across five pages, from `one-dimension` to
+    `relative-graph-paper`. It was written in one place only in the reference docs
+    `book-outline.md` §D and `figure-graph-paper.md`.
+  - No page said what a scale does to length, angle or area.
+  - Part I never introduced the non-uniform scale.
+  - There was no isosceles prose.
+  - Angle and area arrive only in `product-from-projection`.
+- **Programming3DComputerGraphics (github.com/billsix/Programming3DComputerGraphics).**
+  - Its `src/programming3dcomputergraphics/notebooksrc/plot2d.py` already draws relative
+    graph paper, a 3-4-5 right triangle and an isosceles triangle, step by step and read
+    both ways.
+  - It measures nothing: there is no area, no determinant and no deformation of one
+    triangle into another.
+  - It teaches in this order: translate, `m * x + b`, uniform then non-uniform scale,
+    rotate, rotation about a point, inverses.
+  - Possible bug, not confirmed and not changed: in `book/docs/ch06.rst`, the table
+    "Modelspace of Paddle 1 Superimposed on Worldspace after the translation" adds
+    (9,3), but its results imply (−9,2).
+- **High school** (github.com/billsix/impo `study/cliffnotes/geometry.toml` and
+  `study/bank/geometry.toml`; `tasks/sources/pearson-geo.toml`,
+  `tasks/sources/im-geo.toml`).
+  - Rigid motions keep lengths and angles. A dilation by `k` keeps angles, makes a
+    similar figure, and multiplies area by `k²`.
+  - Bank question `ge-tr-4` is nearly this page: the right triangle (0, 0), (4, 0), (0,
+    3\) is dilated by 2, so the area goes from 6 to 24, not 12.
+  - Equal sides are proved with the distance formula.
+  - No source has a non-uniform stretch. It is the page's one step past high school.
 
 ## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-15)
 
-The maintainer answered the eight questions; each answer is quoted, then what it means.
+1. **An intro near the start of the book, "so that the students can get motivation for
+   what they will learn, with no explanations of how, and be written as such."**
+   - The notebook is a Part I page by itself, right after `hook`.
+   - Every code cell is `remove-input`.
+   - It may show results taught later and adds no node to the dependency graph.
+2. **Not a companion.** It uses numbers throughout and makes no symbolic checks.
+3. **`S_{m_1, m_2}(x)`** is the notation for the non-uniform scale, with
+   `S_m = S_{m, m}`.
+4. **A shear** is one of the ways to make the triangle isosceles, written as a function
+   inside the notebook: `H_k(x) = x + k * x_2 * e_1`.
+5. **"Volume change", not "determinant":** *"We will introduce "determinant" later,
+   which I don't like the word of, as thinking about it as a verb and a function makes
+   more sense to the new reader, not "if the determinant is 0 we can determine linear
+   dependence"."*
+6. **The parallelogram is the cell of relative graph paper:** *"the parallelogram is the
+   relative graph paper! By showing graph paper embedded in graph paper, it should be
+   very clear why the parallelogram is so important!"* Every figure draws the triangle's
+   own sheet, ruled by its legs, with one cell shaded.
+7. **Lean twins**, each with a Python twin test.
+8. **Plot values:** legs 4 and 3 on the axes. The prose names the sister book's 3-4-5
+   triangle.
 
-1. **Placement — "it should go near the beginning of the book, set as an intro so that
-   the students can get motivation for what they will learn, with no explanations of
-   how, and be written as such."** The notebook is a page of Part I right after `hook`
-   (itself the placeholder "Preview" page), before `canonical-form` and `notation`. It
-   shows results and pictures and says what later pages will explain; it derives
-   nothing. Every code cell is tagged `remove-input`, so the book page shows prose,
-   figures and tables, and the notebook still holds the code for a reader who runs it.
-   Because it explains nothing, it may show results taught later (the rotation from one
-   direction to another, area): `tasks/reference/teaching-order-and-dependencies.md`
-   gets that exception. It adds no node to `book/docs/proof-dependencies.dot`.
-2. **Not a companion ("no, per the answer to 1").** Numbers throughout, no symbolic
-   checks, no `show_difference`. It has no `.rst` page: the notebook is the page.
-3. **`S_{m_1, m_2}(x)` — "yes".** A row in `tasks/reference/function-notation.md` and a
-   line on `book/docs/notation.rst`. The preview's prose uses plain words (slide, turn,
-   stretch) and shows the functions only in figure captions, since it comes before
-   `notation`.
-4. **A shear — "yes".** A notebook-local function, `x ↦ x + k * x_2 * e_1`, that slides
-   the top corner parallel to the base until it sits over the base's midpoint: an
-   isosceles triangle with the same area.
-5. **No "determinant" — "no, volume change. We will introduce "determinant" later, which
-   I don't like the word of, as thinking about it as a verb and a function makes more
-   sense to the new reader, not "if the determinant is 0 we can determine linear
-   dependence"".** The factor an area is multiplied by is called the **volume change**
-   (in the plane, volume is area). The word "determinant" does not appear. The book's
-   later introduction of it treats it as a function that measures volume change, not as
-   a test; recorded in `tasks/reference/book-outline.md`.
-6. **The parallelogram — "yes, absolutely! the parallelogram is the relative graph
-   paper! By showing graph paper embedded in graph paper, it should be very clear why
-   the parallelogram is so important!"** Every figure draws the standard sheet and, on
-   it, the triangle's own sheet, ruled in steps of its two legs, so each cell of that
-   sheet is the parallelogram the legs make and the triangle is half a cell. After each
-   step the cell is still a parallelogram, and its area changes by the volume change.
-   This is the demo half of `tasks/parallelogram-foundational-narrative.md`.
-7. **Lean twins — "sure".** The non-uniform scale multiplies a wedge by `m_1 * m_2`, the
-   uniform case by `m * m`, and a translation keeps a side vector; each with a Python
-   twin test.
-8. **Plot values — "sure".** Legs 4 and 3 on the axes, right angle at the origin (impo's
-   bank question `ge-tr-4`); the prose names the 3-4-5 triangle of
-   Programming3DComputerGraphics.
+## What was built
 
-## Plan
+- **`notebooks/preview-moving-a-triangle.py`**, "Preview: Sliding, Turning and
+  Stretching a Triangle". It is listed in `book/docs/index.rst` (Part I, after `hook`)
+  and `notebooks/README.md`.
+  - **Opening:** relative number lines and relative graph paper; the parallelogram is a
+    cell of it; the page shows and does not explain.
+  - **The steps:**
+    - the triangle on its own sheet;
+    - a slide;
+    - turn then slide, with the two stories (`compose_intermediate_fns`, both readings)
+      and the swapped order;
+    - an even stretch by 2, where the area goes from 6 to 24 and the "volume change" is
+      named;
+    - a stretch of one axis, `S_{2, 1}`: the circle becomes an ellipse, and a tilted
+      triangle loses its right angle;
+    - the isosceles right triangle by `S_{3/4, 1}`, also from a turned position by
+      squeezing on the triangle's own sheet, `R ∘ S ∘ R⁻¹`;
+    - the shear `H_{2/3}`: an isosceles triangle with the area kept.
+  - After each step, a table gives the side lengths, the angles (exact when whole), the
+    area, the parallelogram's area and the volume change.
+  - The closing table says what each step kept, and points to the pages that explain
+    each step.
+  - `covers:` tags for ten outline entries: `pearson-geo` `transformations/congruence`,
+    `…/dilations`, `…/similarity`, `area/similar-figures`,
+    `congruent-triangles/isosceles-equilateral` and `right-triangles/special`; `im-geo`
+    `constructions/rigid-transformations`, `similarity/measuring-dilations`,
+    `solids/scaling-area` and `coordinate/types-transformations`.
+- **`src/gacalc/epixscene/figures/preview_moving_a_triangle.py`**, `triangle_sheet`.
+  - It draws the standard sheet, then the triangle's sheet carried by a function, with
+    the cell shaded, an optional circle, and the corners labelled with primes.
+  - A corner gets the right-angle square only while its angle is still right.
+- **Lean `proofs/GacalcProofs/VolumeChange2D.lean`:**
+  - `slide_keeps_side`;
+  - `wedge_scaleNonUniform`, with its own `scaleNonUniform`;
+  - `wedge_smul_smul`.
+  - The Python twins are in `tests/test_volume_change.py`.
+- **Notation:**
+  - an `S_{m_1, m_2}` paragraph on `book/docs/notation.rst`;
+  - `S_{m_1, m_2}` and `H_k` rows in `tasks/reference/function-notation.md`.
+- **Reference docs:**
+  - `book-outline.md`: the preview, the parallelogram and the volume-change wording;
+  - `teaching-order-and-dependencies.md`: rule 6, a preview may show anything;
+  - `demo-and-book-notebooks.md`: the preview kind;
+  - `figure-graph-paper.md`;
+  - `high-school-geometry-objects.md`;
+  - `lean-ga-proof-architecture.md`;
+  - `proofs/README.md`;
+  - `CLAUDE.md`: the notebook kinds are now four.
 
-Notebook `notebooks/preview-moving-a-triangle.py`, title "Preview: Sliding, Turning and
-Stretching a Triangle"; figures in
-`src/gacalc/epixscene/figures/preview_moving_a_triangle.py`.
+## Verification
 
-- [ ] Opening: the book is about relative number lines and relative graph paper; the
-  parallelogram is a cell of relative graph paper; this page shows, later pages explain.
-- [ ] The triangle `A = 0`, `B = 4 * e_1`, `C = 3 * e_2` on its own sheet, with a table
-  of side lengths, angles, area and the parallelogram's area.
-- [ ] Slide; turn then slide (both readings, the order matters); stretch evenly; stretch
-  each axis (the circle becomes an ellipse; a tilted stretch loses the right angle); the
-  triangle becomes isosceles (stretch along its legs, also from a tilted position, and
-  the shear). A table after each step.
-- [ ] Closing table: what each step keeps, with its volume change; where the book
-  explains each.
-- [ ] Figure module; `book/docs/index.rst`; `notebooks/README.md`; `covers:` tags.
-- [ ] `S_{m_1, m_2}` in `function-notation.md` and `notation.rst`; the teaching-order
-  exception; the volume-change wording in `book-outline.md`.
-- [ ] Lean `proofs/GacalcProofs/VolumeChange2D.lean` and `tests/test_volume_change.py`.
-- [ ] Gates: `make format`, `make check-notebooks`, `make test`, `make lean`,
-  `make docs`, `make ci-local`.
+- The tables were read at every step: 4, 5, 3, a 90° angle and an area of 6; doubled,
+  24; widened, √73 and an area of 12; squeezed, 3, 3√2, 3 with 45° angles; sheared, 4,
+  √13, √13 with the area still 6.
+- The figures were rendered and looked at.
+- Gates, in the `localhost/gacalc` image:
+  - `entrypoint/format.sh` passes;
+  - `tools/check_annotations.py` reports no row for the new files;
+  - `basedpyright notebooks/`: 0 errors;
+  - `pytest -m "not slow"`: 1479 passed;
+  - `proofs/check.sh`: the build and the axioms gate pass, 1148 declarations;
+  - the book build (`entrypoint/docs.sh`) executes the page.
+- A deliberately wrong volume change (`m_1 + m_2`) compares unequal.
+- `/source-coverage` lists all ten tagged entries as covered by the notebook.
+
+## Left open
+
+- The parallelogram thesis as book prose:
+  `tasks/parallelogram-foundational-narrative.md`.
+- `book/docs/hook.rst`, the page before this one, is still a placeholder.

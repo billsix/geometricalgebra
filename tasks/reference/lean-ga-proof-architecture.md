@@ -747,6 +747,12 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   a quadrilateral is a parallelogram iff its diagonals share a midpoint, and the
   surveyor's area formula (the one result that uses the wedge).
 
+- `VolumeChange2D.lean` — the volume change of a step of the plane, shown with numbers
+  by the preview `notebooks/preview-moving-a-triangle.py`: a slide keeps every side
+  vector (`slide_keeps_side`), a stretch of the axes multiplies a wedge by `m₁ * m₂`
+  (`wedge_scaleNonUniform`, with its own `scaleNonUniform`), an even stretch by `m * m`
+  (`wedge_smul_smul`). Python twins: `tests/test_volume_change.py`.
+
 - `Projection3D.lean` / `Projection2D.lean` — Hestenes `proj`/`reject`/`project_onto`,
   `project_add_reject`, `proj_plane = project_onto`, `proj_eq_dot_mul_inverse`
   (`proj_a b = (b·a)*a⁻¹`, 3D here, 2D in `Bootstrap2D`), and the 2D cases.

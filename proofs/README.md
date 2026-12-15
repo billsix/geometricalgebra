@@ -94,6 +94,10 @@ implementation.
     parallelogram iff its diagonals share a midpoint; the surveyor's area formula
     `(b − a) ∧ (c − a) = a∧b + b∧c + c∧a` — the book page
     `book/docs/geometry-from-vectors.rst`).
+  - *Volume change:* `VolumeChange2D.lean` (a slide keeps a side vector; a stretch of
+    the axes `S_{m₁, m₂}` multiplies a wedge by `m₁ * m₂`, an even stretch by `m * m` —
+    the results `notebooks/preview-moving-a-triangle.py` shows with numbers; twins in
+    `tests/test_volume_change.py`).
   - *Bridges to Mathlib:* `MathlibBridge.lean` — the from-scratch objects ARE the
     standard ones: `dot` is `inner` on `EuclideanSpace` (so `real_inner_comm` and
     Cauchy–Schwarz apply: `abs_dot_le_magnitude_mul`), the wedge is the `2×2`

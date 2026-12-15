@@ -24,6 +24,7 @@ is not on PyPI.
 
 | Notebook | Book page |
 | -- | -- |
+| `preview-moving-a-triangle.py` | Preview: Sliding, Turning and Stretching a Triangle (a page of its own: shows, explains nothing) |
 | `canonical-form.py` | Exact Answers, Not Decimals |
 | `notation.py` | How This Book Writes Functions |
 | `one-dimension.py` | One Dimension: m·x + b |

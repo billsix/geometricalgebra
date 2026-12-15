@@ -92,17 +92,41 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
 
 ## Pedagogical principles (the through-line — these govern every section)
 
+- **Open with a preview that shows and does not explain** (William Emerison Six
+  <billsix@gmail.com>, 2026-12-15: "set as an intro so that the students can get
+  motivation for what they will learn, with no explanations of how").
+  `notebooks/preview-moving-a-triangle.py`, right after `hook`, slides, turns and
+  stretches a right triangle drawn on the graph paper its legs rule, and measures what
+  each step keeps. Its code cells are hidden on the page.
+
+- **The parallelogram is the cell of relative graph paper** (William Emerison Six
+  <billsix@gmail.com>, 2026-12-15: "the parallelogram is the relative graph paper! By
+  showing graph paper embedded in graph paper, it should be very clear why the
+  parallelogram is so important!"). Figures that move a shape draw the shape's own sheet
+  over the standard one, with one cell shaded.
+
+- **"Volume change", not "determinant"** (William Emerison Six <billsix@gmail.com>,
+  2026-12-15). The number a linear step multiplies every area (in space, every volume)
+  by is called the **volume change**. When the book later gives it the name
+  "determinant", it presents it as a function that measures volume change, read as a
+  verb ("how much does this step change volume?"), not as a test ("if the determinant is
+  0, the vectors are dependent"), which the maintainer finds the less useful first
+  reading.
+
 - **Grab attention first, then keep them engaged.** Open with something exciting; order
   topics to *sustain* excitement, not to be logically tidy. Engagement drives the
   sequence — this is the top priority for the whole book.
+
 - **Relate everything to what they already know** — geometry, Algebra 2, precalculus.
   Reference OpenStax proofs/definitions. New objects are introduced as *names for things
   they have already seen implicitly*.
+
 - **Coordinate-free is the destination; coordinates are scaffolding.** The goal is
   students *using* coordinate-free representations. But **for teaching and proofs we
   reduce to coordinates.** Structurally: main documents highlight the coordinate-free
   *uses*; *proofs* live in separate `.rst` documents; *coordinate calculations* live in
   notebooks.
+
   - **Early on, a coordinate-free statement alone is not enough — put the coordinate
     form next to it** (William Emerison Six <billsix@gmail.com>, 2026-10-08, verbatim):
     *"Especially early on in the book, proofs via coordinates are desirable, rather than
@@ -124,8 +148,10 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
     `proof-rotate-from-a-to-b.rst` + `notebooks/proof-rotate-from-a-to-b.py` (rotations
     commute, by hand and by sympy, citing `rotPlane_comm`/`rot_comm`) and
     `proof-projection.rst` + `notebooks/proof-projection.py`.
+
 - **An operation keeps one name; the book gives simple versions first and replaces them
   with general ones later** (William Emerison Six <billsix@gmail.com>, 2026-11-16).
+
   - **One name per operation.** Every formula that gives a projection is written
     `\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})` (projection of `x` onto
     `a`), and every one that gives a rejection
@@ -157,10 +183,12 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
     example, `a · b = a * proj_a(b)`, `a ∧ b = a * rej_a(b)`, and the mirror forms
     `b * proj_b(a) = a · b` and `b * rej_b(a) = −(a ∧ b)` are identities stated about
     the product. They are not new definitions of dot and wedge.
+
 - **Canonical form over decimals.** `1 + √2` is the answer. Decimal approximation is
   outside scope — a waste of attention that focuses on the wrong thing; if one is ever
   needed, let the computer/calculator produce it. Say this early (a candidate for an
   early linked `.rst`).
+
 - **θ is a property, not an unknown to solve for.** We *show* θ but rarely compute it;
   there's little iteration here, unlike plotting. Emphasize we're describing structure,
   not crunching numbers.

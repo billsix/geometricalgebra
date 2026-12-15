@@ -18,6 +18,15 @@ directories (`book/docs/notebooks/` and `notebooks/`) until
 | Figures | live ePiX, through `gacalc.epixscene` | matplotlib, through `gacalc.nbplotutils` |
 | Classes | the graded `g2`/`g3` types | the full `G` classes, with bare-name aliases (the `CLAUDE.md` carve-out) |
 
+A **preview notebook** (`preview-<subject>.py`, today only
+`preview-moving-a-triangle.py`) is a page of Part I by itself, with no `.rst`: it shows
+results with numbers, pictures and tables before the pages that explain them, and
+explains nothing (William Emerison Six <billsix@gmail.com>, 2026-12-15). Every code cell
+is tagged `remove-input`, so the page reads as prose, figures and tables; the notebook
+keeps the code for a reader who runs it. Its own rules are the opposite of a
+companion's: numbers, not symbols, and no checks. It may use results taught later
+(`teaching-order-and-dependencies.md`, rule 6).
+
 A third kind, the **reference notebook** (`reference-<operation>.py`), is a lookup page,
 not a lesson (2026-11-29,
 `tasks/archive/2026/11/29/reference-notebooks-per-operation-replace-cheat-sheets.md`):

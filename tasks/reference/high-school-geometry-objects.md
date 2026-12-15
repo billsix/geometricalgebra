@@ -148,4 +148,7 @@ midpoint as the segment at `t = 1/2` and as two equal halves, a triangle's sides
 to zero, the parallelogram iff its diagonals bisect each other, the midsegment, and the
 surveyor's area formula. Each carries a `twin:` tag matching the cell of
 `notebooks/geometry-from-vectors.py` or `notebooks/product-from-projection.py` that
-checks it.
+checks it. What a slide, a turn and a stretch do to a triangle's lengths, angles and
+area (congruent, similar, neither; the volume change) is shown with numbers in the
+preview `notebooks/preview-moving-a-triangle.py` and proved in
+`proofs/GacalcProofs/VolumeChange2D.lean`.
