@@ -16,6 +16,12 @@ by section names.
 the maintainer asked for that moves and stretches a right triangle; its Open question 6
 proposes it as this task's notebook demo.
 
+**Decided (William Emerison Six <billsix@gmail.com>, 2026-12-15):** the notebook half of
+Open question 1 is `tasks/right-triangle-transformations-notebook.md`, in the
+maintainer's words "the parallelogram is the relative graph paper! By showing graph
+paper embedded in graph paper, it should be very clear why the parallelogram is so
+important!" This task keeps the book-prose half.
+
 **Blocked on:** maintainer answers the Open questions below (book-narrative vs
 code/notebook deliverable; which primitives).
 

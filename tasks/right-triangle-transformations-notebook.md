@@ -1,6 +1,6 @@
 # A notebook that moves, turns and stretches a right triangle
 
-**Status:** proposed — needs go-ahead (the Open questions below block it)
+**Status:** in progress (decisions recorded 2026-12-15)
 
 **Priority:** 4
 
@@ -207,161 +207,69 @@ What the sources teach:
   the external-source-outlines.md reference doc of
   github.com/billsix/runClaudeInContainer.
 
-## Plan (draft; the Open questions may change it)
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-15)
 
-Working name: `book/docs/transforming-a-triangle.rst` and
-`notebooks/transforming-a-triangle.py` (title: "Moving, Turning and Stretching a
-Triangle"). Figures go in `src/gacalc/epixscene/figures/transforming_a_triangle.py`.
+The maintainer answered the eight questions; each answer is quoted, then what it means.
 
-The notebook would be a companion: symbolic throughout, numbers only in the plot-values
-cell and the figures (Open question 2).
+1. **Placement — "it should go near the beginning of the book, set as an intro so that
+   the students can get motivation for what they will learn, with no explanations of
+   how, and be written as such."** The notebook is a page of Part I right after `hook`
+   (itself the placeholder "Preview" page), before `canonical-form` and `notation`. It
+   shows results and pictures and says what later pages will explain; it derives
+   nothing. Every code cell is tagged `remove-input`, so the book page shows prose,
+   figures and tables, and the notebook still holds the code for a reader who runs it.
+   Because it explains nothing, it may show results taught later (the rotation from one
+   direction to another, area): `tasks/reference/teaching-order-and-dependencies.md`
+   gets that exception. It adds no node to `book/docs/proof-dependencies.dot`.
+2. **Not a companion ("no, per the answer to 1").** Numbers throughout, no symbolic
+   checks, no `show_difference`. It has no `.rst` page: the notebook is the page.
+3. **`S_{m_1, m_2}(x)` — "yes".** A row in `tasks/reference/function-notation.md` and a
+   line on `book/docs/notation.rst`. The preview's prose uses plain words (slide, turn,
+   stretch) and shows the functions only in figure captions, since it comes before
+   `notation`.
+4. **A shear — "yes".** A notebook-local function, `x ↦ x + k * x_2 * e_1`, that slides
+   the top corner parallel to the base until it sits over the base's midpoint: an
+   isosceles triangle with the same area.
+5. **No "determinant" — "no, volume change. We will introduce "determinant" later, which
+   I don't like the word of, as thinking about it as a verb and a function makes more
+   sense to the new reader, not "if the determinant is 0 we can determine linear
+   dependence"".** The factor an area is multiplied by is called the **volume change**
+   (in the plane, volume is area). The word "determinant" does not appear. The book's
+   later introduction of it treats it as a function that measures volume change, not as
+   a test; recorded in `tasks/reference/book-outline.md`.
+6. **The parallelogram — "yes, absolutely! the parallelogram is the relative graph
+   paper! By showing graph paper embedded in graph paper, it should be very clear why
+   the parallelogram is so important!"** Every figure draws the standard sheet and, on
+   it, the triangle's own sheet, ruled in steps of its two legs, so each cell of that
+   sheet is the parallelogram the legs make and the triangle is half a cell. After each
+   step the cell is still a parallelogram, and its area changes by the volume change.
+   This is the demo half of `tasks/parallelogram-foundational-narrative.md`.
+7. **Lean twins — "sure".** The non-uniform scale multiplies a wedge by `m_1 * m_2`, the
+   uniform case by `m * m`, and a translation keeps a side vector; each with a Python
+   twin test.
+8. **Plot values — "sure".** Legs 4 and 3 on the axes, right angle at the origin (impo's
+   bank question `ge-tr-4`); the prose names the 3-4-5 triangle of
+   Programming3DComputerGraphics.
 
-The triangle has its right angle at the origin, `A = 0`, `B = p * e_1` and
-`C = q * e_2`, with the symbols `p, q > 0`. The plot values are `p = 4`, `q = 3`, the
-impo bank's triangle; its area is 6 and its hypotenuse 5.
+## Plan
 
-01. **Opening: the book is about relative number lines and relative graph paper.**
-    - Recall, in a few sentences with links, the one-dimension relative number line, the
-      vector as a relative number line, the sheet `vector-addition` slides and the two
-      readings of `relative-graph-paper`.
-    - Then say what this notebook adds: on a moving sheet, what stays the same?
-02. **The triangle and its measures.**
-    - Draw it with the right-angle square.
-    - Compute three side lengths with the distance formula (`(b − a).magnitude()`), and
-      check the right angle (the cosine at `A` is 0).
-    - Compute the area twice: ½ · base · height, as a student knows it, and `½ |u ∧ v|`
-      (eq-triangle-area). Show the two agree with `show_difference`.
-    - Close with a small table: sides, the angles' cosines, the area. Every later
-      section ends with the same table, so a student compares rows.
-03. **Translate only, `T_b`.**
-    - Draw it on both readings (`compose_intermediate_fns`), with the image named A′.
-    - Each side `(B + b) − (A + b)` is the same vector, so every length, angle and the
-      area are unchanged. Prove it symbolically with `show_difference` on one side; one
-      cell is the proof for every `b`.
-    - Prediction prompt first: "Did anything change?"
-04. **Rotate, then translate: `T_b ∘ R_θ`.**
-    - Both readings, as `relative-graph-paper` does.
-    - Lengths, the right angle and the area are kept. Name the result: a rigid motion
-      makes a congruent triangle.
-    - The rotation keeping length was already shown on `rotate`; state it in a sentence,
-      not a repeat check (teaching-style item 14). The area check is new: show it.
-    - Show the order matters (`R_θ ∘ T_b` against `T_b ∘ R_θ`): the triangle ends in a
-      different place, and has the same measures.
-05. **Add a uniform scale: `T_b ∘ R_θ ∘ S_m`.**
-    - Every length is multiplied by `|m|`, every angle is kept, and the area is
-      multiplied by `m²`. Show the `m²` symbolically, with the `k` mistake named. Echo
-      `ge-tr-4`: at the plot values, `m = 2` turns area 6 into 24, not 12.
-    - Name it: a similar triangle, not a congruent one.
-    - A negative `m` flips through the origin (as `one-dimension` says). A one-line
-      aside: the area is still positive.
-    - Note that scaling after a translate also moves the triangle (scaling is about the
-      origin), and draw it.
-06. **Swap in a non-uniform scale: `T_b ∘ R_θ ∘ S_{m_1, m_2}`.**
-    - Define `S_{m_1, m_2}(x) = m_1 * x_1 * e_1 + m_2 * x_2 * e_2` (Open question 3).
-    - Before the chain, the unit circle becomes an ellipse (`carried_circle`).
-    - Lengths change by different factors, so the triangle is neither congruent nor
-      similar, and the area is multiplied by `m_1 * m_2`. Show it symbolically. The
-      uniform case is `m_1 = m_2 = m`, which gives back `m²`.
-    - The acute angles change. Show the cosines before and after.
-    - The right angle at `A` survives only because the legs lie on the axes. A
-      prediction prompt, then a tilted triangle (rotate first, then stretch: `S ∘ R_θ`)
-      that loses its right angle. Drop the right-angle square in that figure; its
-      absence is the point.
-07. **The right triangle becomes isosceles.**
-    - With the legs on the axes, `S_{q/p, 1}` makes both legs `q`. Check it three ways a
-      student would:
-      - two equal sides, by the distance formula;
-      - equal base angles, by their cosines;
-      - still a right triangle, by Pythagoras' converse.
-    - Name it: the 45-45-90 triangle.
-    - Then a right triangle in any position, legs not on the axes. Turn it so a leg lies
-      on the `e_1` axis (`rotation_from_to`), stretch, and turn back:
-      `R⁻¹ ∘ S_{q/p, 1} ∘ R`.
-    - Read left to right, this is the relative-graph-paper idea itself: the stretch is
-      done on the triangle's own sheet, the one its legs rule. Draw that sheet in brown.
-    - If Open question 4 says yes, a shear does the same job with the area kept.
-08. **What each step kept: a closing table.**
-    - Rows: translate, rotate, uniform scale, non-uniform scale (and shear if added).
-    - Columns: lengths, angles, area factor.
-    - One optional, labelled paragraph says that "area factor" is the name of a
-      determinant, and points to `notebooks/displayg2areas.py` (Open question 5).
-09. **The book page, `transforming-a-triangle.rst`.**
-    - It states each result with its LaTeX derivation, so the PDF reads alone. Each
-      derivation is short: the side vectors, and the wedge's linearity.
-    - It goes into `book/docs/index.rst` where Open question 1 places it, and into
-      `notebooks/README.md`.
-    - It carries the `covers:` comments for:
-      - `pearson-geo/transformations/dilations`, `…/congruence`, `…/similarity`;
-      - `pearson-geo/congruent-triangles/isosceles-equilateral`,
-        `pearson-geo/right-triangles/special`, `pearson-geo/area/similar-figures`;
-      - `im-geo/constructions/rigid-transformations`,
-        `im-geo/coordinate/types-transformations`,
-        `im-geo/similarity/measuring-dilations`, `im-geo/solids/scaling-area`.
-    - Before tagging, confirm each id in the `.toml` files, and run `/source-coverage`
-      afterwards.
-10. **Notation and graph.**
-    - Add the `S_{m_1, m_2}` row to `tasks/reference/function-notation.md`'s table, and
-      to `book/docs/notation.rst` if Open question 3 says so.
-    - Add any new construction to `book/docs/proof-dependencies.dot`.
-11. **Lean twins (Open question 7).** Possible theorems:
-    - a translation keeps `b − a`;
-    - `wedge (S u) (S v) = m_1 * m_2 * wedge u v` for the non-uniform scale on `G2`;
-    - the uniform case.
-    - They would be in the house style of CLAUDE.md "Coordinates only when needed", each
-      `twin:`-tagged with its notebook cell.
-12. **Gates:**
-    - `make format`, `make check-notebooks`, `make docs`. The last runs the notebook in
-      myst-nb and checks for math running past the margin.
-    - `PYTHONPATH=src python tools/run_notebook_cells.py` on the notebook, for reading
-      the check cells.
-    - `make lean` if there are twins.
-    - `make ci-local` before asking to merge.
+Notebook `notebooks/preview-moving-a-triangle.py`, title "Preview: Sliding, Turning and
+Stretching a Triangle"; figures in
+`src/gacalc/epixscene/figures/preview_moving_a_triangle.py`.
 
-## Open questions
-
-1. **Where does the page go?**
-   - It needs angle and area, which arrive in `product-from-projection` ("Angle, area
-     and perpendicular"). So the earliest it can sit without forward references is after
-     that page.
-   - Recommended: right after `reflection`, so the closing table can add a reflection
-     row (keeps lengths and area, flips the order of the corners) using taught material.
-   - The other choice is right after `relative-graph-paper`, where the thesis lives. The
-     area would then be ½ · base · height only for the axis-aligned triangle, and
-     forward links would stand in for the rest.
-2. **Companion or exploration?**
-   - Recommended: a companion with its own page, symbolic throughout, so every
-     kept-or-changed claim is a proof for every triangle.
-   - An exploration (Part IV, numbers first, no page) is lighter, but its checks would
-     be examples only.
-3. **How is the non-uniform scale written?**
-   - Recommended: `S_{m_1, m_2}(x)`, matching what gacalc already prints, with
-     `S_m = S_{m, m}`.
-   - It needs a row in `function-notation.md`. Should it also get a line on `notation`?
-4. **Should a shear be added as one of the "others" that make the triangle isosceles?**
-   - Slide `C` parallel to the base until it sits over the base's midpoint: the triangle
-     becomes isosceles and the area is kept. That is base × height, and the
-     parallelogram idea of `tasks/parallelogram-foundational-narrative.md`.
-   - gacalc has no shear factory. It would be a notebook-local function, or a
-     `Frame((1 * e_1, k * e_1 + 1 * e_2))` map, but frames come in Part II.
-   - Recommended: yes, as a notebook-local function, with a one-line note that frames
-     come later.
-5. **Should the word "determinant" appear?**
-   - Recommended: say "area factor" in the lesson, and give the word once in an
-     optional, labelled paragraph.
-6. **Should this notebook carry the parallelogram thesis?** That task's Open question 1
-   asks whether the thesis is book prose, a notebook, or both.
-   - The triangle is half the parallelogram of its two legs, and each linear step maps
-     that parallelogram to another one with the same area factor. So this notebook can
-     be the parallelogram task's demo: one section, drawing the parallelogram behind the
-     triangle at each step.
-   - Recommended: yes. The parallelogram task then keeps only the prose half.
-7. **Should the three-forms rule apply, with Lean twins for the translate, uniform-scale
-   and non-uniform-scale area results (Plan step 11)?**
-   - Recommended: yes for the non-uniform-scale wedge theorem, the page's main result.
-     The uniform case follows from it.
-   - The translate one is one line, `(b + t) − (a + t) = b − a`, and earns a theorem
-     only if you want the set complete.
-8. **Should the plot values be the impo bank's triangle (legs 4 and 3, area 6) or the
-   sister book's 3-4-5 at (0, 0), (3, 0), (3, 4)?**
-   - Recommended: legs 4 and 3 with the right angle at the origin, so the legs lie on
-     the axes, which step 7 needs. Name the 3-4-5 link in the prose.
+- [ ] Opening: the book is about relative number lines and relative graph paper; the
+  parallelogram is a cell of relative graph paper; this page shows, later pages explain.
+- [ ] The triangle `A = 0`, `B = 4 * e_1`, `C = 3 * e_2` on its own sheet, with a table
+  of side lengths, angles, area and the parallelogram's area.
+- [ ] Slide; turn then slide (both readings, the order matters); stretch evenly; stretch
+  each axis (the circle becomes an ellipse; a tilted stretch loses the right angle); the
+  triangle becomes isosceles (stretch along its legs, also from a tilted position, and
+  the shear). A table after each step.
+- [ ] Closing table: what each step keeps, with its volume change; where the book
+  explains each.
+- [ ] Figure module; `book/docs/index.rst`; `notebooks/README.md`; `covers:` tags.
+- [ ] `S_{m_1, m_2}` in `function-notation.md` and `notation.rst`; the teaching-order
+  exception; the volume-change wording in `book-outline.md`.
+- [ ] Lean `proofs/GacalcProofs/VolumeChange2D.lean` and `tests/test_volume_change.py`.
+- [ ] Gates: `make format`, `make check-notebooks`, `make test`, `make lean`,
+  `make docs`, `make ci-local`.
