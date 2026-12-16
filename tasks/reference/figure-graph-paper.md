@@ -53,7 +53,8 @@ most two grids.
 - **Venn diagrams and subset pictures** (`defining_g2.subsets`, `g2subsets`).
 - **Figures already about a carried or relative sheet** (`relative_graph_paper`,
   `displaytransforms`, `displayg2transforms`, `_basics`, `graphpaper1`–`5`,
-  `frame_qr_2d`'s ruled parallelograms): they draw it already.
+  `frame_qr_2d`'s ruled parallelograms, `preview_moving_a_triangle`'s sheet ruled by the
+  triangle's legs): they draw it already.
 - **3D figures**: the floor keeps `frame_scene.coordinate_grid`; a relative plane
   appears only where a figure already draws one (`frame_scene.plane_grid`).
 - **One vector and its image a quarter turn away** (dual, inverse, the quarter turn,

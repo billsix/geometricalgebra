@@ -51,6 +51,8 @@ subscripts).
 | -- | -- | -- |
 | `S_m(x)` | `m * x` | `uniform_scale(m=m)` |
 | `T_b(x)` | `x + b` | `translate(b=b)` |
+| `S_{m_1, m_2}(x)` | `m_1 * x_1 * e_1 + m_2 * x_2 * e_2`; `S_m = S_{m, m}` | `scale_non_uniform(m_1, m_2)` |
+| `H_k(x)` | `x + k * x_2 * e_1`, a shear | none: the preview notebook's own `shear(k)` |
 | `f(x)` | `m * x + b`, `f = T_b ∘ S_m` | `translate(b=b) @ uniform_scale(m=m)` |
 | `R_θ(x)` | `cos(θ) * x + sin(θ) * R_{π/2}(x)` | `Vector.rotate(θ)` |
 | `R_a^b(x)` | the rotation from `a`'s direction to `b`'s | `rotation_from_to(a, b)` |

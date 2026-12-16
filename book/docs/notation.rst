@@ -39,6 +39,10 @@ The subscript is held still; what goes in the parentheses varies. Other constant
 machines: :math:`S_2` doubles, :math:`S_3` triples, :math:`T_1` adds 1. A function written without
 its parentheses, :math:`S_2`, is the machine itself, before anything is put in.
 
+In the plane a stretch can hold one constant for each axis: :math:`S_{m_1, m_2}` multiplies the first
+coordinate by :math:`m_1` and the second by :math:`m_2`, so :math:`S_m` is :math:`S_{m, m}`. The
+preview's sheet stretched to twice its width was :math:`S_{2, 1}`.
+
 One machine after another
 -------------------------
 

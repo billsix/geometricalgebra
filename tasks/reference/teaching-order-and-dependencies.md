@@ -44,6 +44,13 @@ instead of using the rotation the book had just built.
    `rotation_from_to`.
 5. **A comparison may use anything** ("gacalc's projection agrees") as long as the
    construction being checked does not. In the graph that is a dashed arrow.
+6. **A preview may show anything, because it explains nothing.** The preview pages at
+   the start of Part I (`hook`, `notebooks/preview-moving-a-triangle.py`) show results
+   that later pages derive (a turn from one direction to another, area, the volume
+   change) so a student sees where the book is going. They prove and construct nothing,
+   so they add no node to the graph, and no later page may cite them as the source of a
+   result (William Emerison Six <billsix@gmail.com>, 2026-12-15; record:
+   `tasks/archive/2026/12/15/right-triangle-transformations-notebook.md`).
 
 ## The teaching order
 

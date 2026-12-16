@@ -52,6 +52,7 @@ first. Part III rebuilds the plane from scratch, so it is its own chain.
    :caption: Part I — The plane
 
    hook
+   notebooks/preview-moving-a-triangle
    canonical-form
    notation
    one-dimension
