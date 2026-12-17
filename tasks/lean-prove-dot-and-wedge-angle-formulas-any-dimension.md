@@ -1,7 +1,11 @@
 # Prove `a · b = |a| * |b| * cos(θ)` and `|a ∧ b| = |a| * |b| * sin(θ)`, in any dimension
 
-**Status:** proposed — do not start; the maintainer said "make a task for it, but don't
-start it yet" (William Emerison Six <billsix@gmail.com>, 2026-11-22)
+**Status:** prototyped, and the design approved (William Emerison Six
+<billsix@gmail.com>, 2026-12-17). The formulas are proved for every `n` in
+`tasks/adhoc/lean-general-gn/GnPrototype.lean`, section 6, as part of
+`tasks/lean-general-gn-product-and-hestenes-dot-wedge.md`; the work continues under that
+task's plan, and its "Decisions" section records the right-triangle definition of the
+angle.
 
 **Priority:** 7
 
@@ -165,7 +169,7 @@ changes is that a theorem says they are the cosine and sine of the triangle's an
 
 ## History
 
-All on 2026-11-22 (William Emerison Six <billsix@gmail.com>).
+On 2026-11-22 (William Emerison Six <billsix@gmail.com>).
 
 1. The maintainer asked whether a task existed for 𝒢ₙ proofs of the two angle formulas,
    and how a vector of any dimension would be represented. The answer: the deferred
@@ -173,3 +177,12 @@ All on 2026-11-22 (William Emerison Six <billsix@gmail.com>).
 2. The maintainer said the definitions follow Hestenes, that a proof is wanted if one
    can be had, and to write the task without starting it. The two open questions are for
    when it starts.
+
+On 2026-12-17 the maintainer asked for the formulas in arbitrary dimension and a
+prototype to review. The prototype covers items 1 to 6 of the list above, except that
+"`θ = 0` or `π` exactly when the vectors are parallel" and "`θ = π/2` exactly when
+`a · b = 0`" are not stated. It uses option (a) of both open questions below the risks:
+the right triangle, and perpendicular as the Pythagorean condition. It is built on the
+full 𝒢ₙ instead of the smaller `Fin n → ℝ` model described here, because the general
+product turned out to be short. Item 7 (the bridge to `Trig.lean`) and phases 5 to 7
+remain, and are in that task's plan.
