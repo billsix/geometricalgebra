@@ -1,6 +1,7 @@
 # Lean proofs that teach the book: better proofs first, a very short drop list
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress — go-ahead given 2026-12-17 (William Emerison Six
+<billsix@gmail.com>)
 
 **Priority:** 3
 
@@ -185,11 +186,13 @@ With every change:
 
 When done, `git rm` the trial file: its proofs will be in the library.
 
-## Open questions
+## Decisions
 
-1. Is the part 3 drop list right, or should the two `rVectorPart` bridges stay as a
-   record of Hestenes' definitions? Recommendation: drop them; the reference doc already
-   explains the point.
-2. May part 1 change the book's pages (one citation line each, no prose), or only list
-   the citations for the maintainer's voice pass? Recommendation: add the citation
-   lines.
+William Emerison Six <billsix@gmail.com>, 2026-12-17, each on the agent's
+recommendation:
+
+1. **The two `rVectorPart` bridges of part 3 are dropped.** The reference doc already
+   explains the link to Hestenes' grade projections.
+2. **Part 1 may add a one-line Lean citation to a book page**, and no other change to
+   the prose.
+3. **Start now**, with the sine, cosine and area theorems.
