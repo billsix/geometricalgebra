@@ -22,8 +22,9 @@ theorem dual_perp_dot {v : G2} (hv : IsVector v) : dot (dual v) v = 0 := by
     anti-parallel `k < 0` case. The 2D twin of `G3.wedge_parallel_smul`. -/
 theorem wedge_parallel_smul {a : G2} (ha : IsVector a) (k : ℝ) :
     wedge a (smul k a) = (⟨0, 0, 0, 0⟩ : G2) := by
-  obtain ⟨has, ha12⟩ := ha
-  ext <;> simp only [wedge, smul, has, ha12] <;> ring
+  -- `a ∧ (k*a) = k*(a ∧ a)`, and `a ∧ a = 0`
+  rw [wedge_smul_right, wedge_self_vec ha]
+  ext <;> simp only [smul, mul_zero]
 
 /-- **Wedge zero ⟹ parallel** (2D): for vectors `a`, `b` with `a ≠ 0`, if `a ∧ b = 0` (that is,
     `a₁*b₂ = a₂*b₁`) then `b = k*a` for some real `k`. The 2D twin of `G3.parallel_of_wedge_eq_zero`. -/

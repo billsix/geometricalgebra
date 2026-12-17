@@ -25,7 +25,8 @@ import GacalcProofs.Projection2D
     We prove the plane rotation is linear and **preserves the dot product** (when `c² + s² = 1`), hence
     **projection and rejection are equivariant** under it, so "rotate `b` onto the x-axis, read off the
     x-component, rotate back" IS the Hestenes projection: `projectSP a b = proj b a`
-    (`projectSP_eq_proj`) and `rejectSP a b = reject b a` (`rejectSP_eq_reject`). See
+    (`projectSP_eq_proj`) and `rejectSP a b = reject b a` (`rejectSP_eq_reject`). Pythagoras for the
+    two parts (`normSq_eq_proj_add_reject`) is here too. See
     `tasks/reference/reduction-to-standard-position.md`. -/
 namespace GacalcProofs.G2
 
@@ -280,6 +281,27 @@ theorem reject_vec_eq {a b : G2} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha
     rwa [hn] at ha
   have h := reject_vec_eq_coord a.c1 a.c2 b.c1 b.c2 ha'
   rwa [← eq_vec_of_isVector ha_isv, ← eq_vec_of_isVector hb_isv] at h
+
+/-- **The projection and the rejection meet at a right angle** (𝒢₂): `proj_a b · reject_a b = 0`, for
+    vectors with `|a|² ≠ 0`. The projection is a number times `a`, and the rejection is ⊥ `a`. -/
+theorem proj_perp_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
+    dot (proj a b) (reject a b) = 0 := by
+  have hdaa : dot a a ≠ 0 := by rw [dot_self_vec_eq_normSq ha]; exact han
+  rw [reject_vec_eq ha hb han, dot_comm]
+  show dot (sub b (proj a b)) (smul _ a) = 0
+  rw [dot_smul_right, reject_perp_dot a b hdaa, MulZeroClass.mul_zero]
+
+-- twin: GacalcProofs.G2.normSq_eq_proj_add_reject
+/-- **Pythagoras for the two parts of a vector** (𝒢₂; the book's `eq-pythagoras`):
+    `|b|² = |proj_a b|² + |reject_a b|²`, for vectors with `|a|² ≠ 0`. The two parts are the legs of a
+    right triangle (`proj_perp_reject`) and `b` is their sum. -/
+theorem normSq_eq_proj_add_reject {a b : G2} (ha : IsVector a) (hb : IsVector b)
+    (han : normSq a ≠ 0) : normSq b = normSq (proj a b) + normSq (reject a b) := by
+  have hp : IsVector (proj a b) := isVector_proj ha b
+  have hr : IsVector (reject a b) := by rw [reject_vec_eq ha hb han]; exact hb.sub hp
+  have hsum : add (proj a b) (reject a b) = b := by
+    rw [reject_vec_eq ha hb han]; ext <;> simp only [add, sub] <;> ring
+  rw [← normSq_add_of_perp hp hr (proj_perp_reject ha hb han), hsum]
 
 /-- **`reject_sp = reject`:** the standard-position rejection is the vector rejection `a − proj b a`
     (`vecReject b a`), hence the Hestenes `reject b a` for vectors. -/

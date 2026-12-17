@@ -345,6 +345,10 @@ category (2D `G2` + 3D `G3` unless noted):
 - **Outer product `∧`:** **full bilinearity** — `wedge_add`/`wedge_sub`/`wedge_smul` in
   both `_left` and `_right` forms; `wedge_antisymm` (`a∧b = −(b∧a)`), `wedge_self_vec`
   (`a∧a = 0`), `wedge_vec_eq_biv` (`a∧b` = the plane-bivector literal in coordinates).
+- **Signs and parts:** `neg_mul`/`mul_neg`/`neg_neg`; `normSq_add_of_perp` /
+  `normSq_sub_of_perp` (Pythagoras for two perpendicular vectors, G2 + G3);
+  `isVector_proj`; in 𝒢₃ `mul_wedge_self` (`a (a∧b) = |a|²*b − (a·b)*a`),
+  `mul_biv_eq_inner_add_wedge` (`a B = a·B + a∧B`), `dual_mul_I`, `wedge_assoc`.
 - **The split:** `mul_eq_dot_add_wedge` (`ab = a·b + a∧b`, over the `IsVector` grade-1
   predicate; 𝒢₃'s coordinate-literal twin `vec_mul_eq_dot_add_wedge` is gone, 𝒢₁ keeps
   its own, with `eq_vec_of_isVector` the bridge to a literal); the orthogonal corollary
@@ -616,10 +620,12 @@ IS the definition" and mirror Python, disturbing no existing proof. **Added
 - `GradeProjection.G2`/`G3`
   `wedge_eq_rVectorPart_two {a b} (IsVector a) (IsVector b) : wedge a b = rVectorPart 2 (mul a b)`
   (vectors → the grade-2 part).
-- `Measures.G2.signedArea_eq_rVectorPart_two : signedArea … = (rVectorPart 2 (mul (vec …) (vec …))).c12`
-  and
-  `Cross.G3.signedVolume_eq_rVectorPart_three : signedVolume … = (rVectorPart 3 (wedge (wedge …) …)).c123`
-  (top-grade reads; `Measures`/`Cross` gained `import GacalcProofs.GradeProjection`).
+
+The two top-grade reads, `Measures.signedArea` and `Cross.signedVolume`, had bridges of
+their own until 2026-12-17. They were removed because each only unfolded a definition,
+nothing used them, and no page could teach from them; `wedge_eq_rVectorPart_two` says
+the same about the wedge (record:
+`tasks/archive/2026/12/17/lean-proofs-that-teach-the-book.md`).
 
 The coordinate definitions themselves are unchanged (they stay the primary, fast forms);
 these lemmas are the machine-checked record that they equal the Python-style grade
@@ -744,8 +750,9 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 - `GeometryObjects2D.lean` — the high-school objects of
   `book/docs/geometry-from-vectors.rst` in 𝒢₂: the midpoint is the segment at `t = ½`
   and cuts it in halves, a triangle's sides sum to zero, the midsegment is `½*(c − b)`,
-  a quadrilateral is a parallelogram iff its diagonals share a midpoint, and the
-  surveyor's area formula (the one result that uses the wedge).
+  a quadrilateral is a parallelogram iff its diagonals share a midpoint, the surveyor's
+  area formula, and the perpendicular bisector as the set of points equally far from
+  both ends (`equidistant_iff_perp_bisector`).
 
 - `VolumeChange2D.lean` — the volume change of a step of the plane, shown with numbers
   by the preview `notebooks/preview-moving-a-triangle.py`: a slide keeps every side
@@ -833,7 +840,8 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   the 2D bootstrap) that had no theorem:
 
   - `proj_eq_dot_mul_inverse` (`proj a b = (b·a)*a⁻¹`, projection of `b` onto `a`
-    through the product, for vectors with `normSq a ≠ 0`).
+    through the product, for a vector `a`; no nonzero hypothesis, since both sides
+    divide by `|a|²`).
   - Step 3's rotation from `a` to `b` of every vector, `rotateFromToProj a b v`: `v`'s
     coordinates in `a`'s standard position (`alignSP a v`) rebuilt along `b̂` and
     `rot90 b̂`. Its theorems:
@@ -860,8 +868,9 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 - `Cross.lean` — the 𝒢₃ `cross a b = (a∧b) I₃⁻¹`: `cross_vec` (coordinate formula),
   `isVector_cross`, `cross_anticomm`, `cross_perp_left_dot`/`_right_dot`, `dual_vec` (3D
   vector dual = ⊥ bivector), and `dot_cross_eq_signedVolume` (scalar triple = signed
-  volume = `det[a,b,c]`). The sandwich of a vector by an even versor stays a vector:
-  `Sandwich.sandwich_evenVersor_vec_isVector`.
+  volume = `det[a,b,c]`). The two perpendicularity facts cite `Projection3D`'s
+  `dual_wedge_perp_left_dot`/`_right_dot`. The sandwich of a vector by an even versor
+  stays a vector: `Sandwich.sandwich_evenVersor_vec_isVector`.
 
 - `Contractions.lean` (𝒢₃) — Taylor's `leftContraction`/`rightContraction` as
   `rVectorPart (m−k)`/`(k−m)` of the product (grade 0 included), **zero when the
@@ -889,10 +898,19 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 
 - `Reflect.lean` — reflection across a vector, 𝒢₃ and 𝒢₂:
   `reflectVec d v = proj − reject = 2 * proj − v` (`reflectVec_eq`), the product form
-  `d * v * d⁻¹` (`reflectVec_eq_sandwich`), an isometry (`normSq_reflectVec`), and an
-  involution (`reflectVec_twice`); in 𝒢₃ also the plane mirror `reflectPlane`, minus the
-  reflection across the plane's normal (`reflectPlane_eq_neg_reflectVec_dual`), and an
-  isometry (`normSq_reflectPlane`).
+  `d * v * d⁻¹` (`reflectVec_eq_sandwich`: the part along `d` commutes, the part across
+  anticommutes), an isometry (`normSq_reflectVec`: Pythagoras, one leg flipped), and an
+  involution (`reflectVec_twice`); in 𝒢₂ also rotate, flip, rotate back
+  (`reflectVec_eq_align_flip`); in 𝒢₃ also the plane mirror `reflectPlane`, minus the
+  reflection across the plane's normal (`reflectPlane_eq_neg_reflectVec_dual`), an
+  isometry (`normSq_reflectPlane`), and `B * x * B⁻¹ = n * x * n⁻¹` for the normal
+  `n = dual B` (`biv_sandwich_eq_normal_sandwich`, from `B = n * I`).
+
+- `RightTriangle.lean` — the numbers `Trig.lean` defines as cosine and sine are the
+  right triangle's (𝒢₂ and 𝒢₃): `proj_eq_magnitude_mul_cos`,
+  `sin_between_eq_reject_div`, `area_eq_base_mul_height`, `cos_between_bisector`; in 𝒢₃
+  `volume_eq_base_mul_height`; in 𝒢₂ `eq_add_proj_of_perp` (orthogonal coordinates).
+  Python twins: `tests/test_right_triangle.py` and `notebooks/orthogonal.py`.
 
 - `Trig.lean` — `cos_between`/`sin_between`, `lagrange_property` (proved from
   `Lagrange.lean`'s `lagrange_2d`/`lagrange_3d`), `cos_sq_add_sin_sq`, both preserved by
@@ -981,18 +999,18 @@ and `10/02/`.) The modules outside this table are in the subsection that follows
 | `dual` | HAS | G2 `dual_vec`, `isVector_dual`, `normSq_dual_of_isVector`, `dual_perp_dot` (Predicates2D); G3 `dual`, `dual_vec` (Cross.lean), `dual_wedge_perp_left`/`_right` (cosine forms in StudentTrigForms), `dual_wedge_perp_left_dot`/`_right_dot` (Projection3D) |
 | `even_part` | HAS | `evenPart`, `even_add_odd` (GradeProjection.lean) |
 | `odd_part` | HAS | `oddPart`, `even_add_odd` (GradeProjection.lean) |
-| `cosine` | HAS | `cos_between`, `cos_sq_add_sin_sq`, `sandwich_preserves_cos`, `cos_between_uvec` (TrigEquiv) |
-| `abs_sin` | HAS | `sin_between`, `sin_between_eq_abs_signed_vec`, `signed_sin_between`(`_uvec`) (TrigEquiv), `sandwich_preserves_sin` |
+| `cosine` | HAS | `cos_between`, `proj_eq_magnitude_mul_cos` (the adjacent leg), `cos_between_bisector` (RightTriangle.lean), `cos_sq_add_sin_sq`, `sandwich_preserves_cos`, `cos_between_uvec` (TrigEquiv) |
+| `abs_sin` | HAS | `sin_between`, `sin_between_eq_reject_div` (opposite over hypotenuse, RightTriangle.lean), `sin_between_eq_abs_signed_vec`, `signed_sin_between`(`_uvec`) (TrigEquiv), `sandwich_preserves_sin` |
 | `project` / `projected_onto` | HAS | `proj`, `project_onto`, `project_add_reject`, `proj_plane_eq_project_onto` (Projection2D/Projection3D) |
-| `reject` / `rejected_away_from` | HAS | `reject`, `reject_perp`, `reject_vec_eq`, `project_add_reject` |
-| `reflect` / `reflected_across` | HAS | `reflectVec` (= proj − reject), `reflectVec_eq`, `reflectVec_eq_sandwich` (`d * v * d⁻¹`), `normSq_reflectVec` (isometry), `reflectVec_twice`, in 𝒢₂ and 𝒢₃; the plane: `reflectPlane`, `reflectPlane_eq_neg_reflectVec_dual`, `normSq_reflectPlane` (Reflect.lean) |
+| `reject` / `rejected_away_from` | HAS | `reject`, `reject_perp`, `reject_vec_eq`, `project_add_reject`, `proj_perp_reject`, `normSq_eq_proj_add_reject` (Pythagoras; G2 in StandardPosition2D, G3 in Projection3D) |
+| `reflect` / `reflected_across` | HAS | `reflectVec` (= proj − reject), `reflectVec_eq`, `reflectVec_eq_sandwich` (`d * v * d⁻¹`), `normSq_reflectVec` (isometry), `reflectVec_twice`, in 𝒢₂ and 𝒢₃; 𝒢₂ `reflectVec_eq_align_flip` (rotate, flip, rotate back); the plane: `biv_sandwich_eq_normal_sandwich`, `reflectPlane`, `reflectPlane_eq_neg_reflectVec_dual`, `normSq_reflectPlane` (Reflect.lean) |
 | `versor_from_vectors` | HAS | `versorFromVectors`, `isEvenVersor_versorFromVectors` (then the general even-versor lemmas `mul_reverse_self_of_isEvenVersor`/`mul_inverse_self_of_isEvenVersor`), `sandwich_carries_from_to`, `bisector` (Rotation3D/Sandwich); `normSq_versorFromVectors` (Lagrange closed form), `rotorFromVectors` = its normalization, `isRotor_rotorFromVectors`, `rotorSandwich_rotorFromVectors(_eq_projRotation/_carries_from_to)`, 2D `rotorFromVectors_uvec = rotor (β−α)` (Rotor.lean) |
 | `bivector_from_vectors` | HAS | the raw wedge `a∧b`: `wedge`, `wedge_vec_eq_biv` |
 | `sandwich` | HAS | `sandwich`, `sandwich_preserves_dot`/`_normSq`/`_wedge`/`_cos`/`_sin` (any `u`, `v`), `sandwich_comp`, `sandwich_inverse_sandwich` (Sandwich); the 2D rotor sandwich = `Orientation.rotation`: `rotor_sandwich_eq_rotation` (MathlibBridge); `IsRotor` (unit versor): `inverse_eq_reverse_of_isRotor`, `sandwich_eq_reverse_sandwich_of_isRotor` (`R * v * R⁻¹ = R * v * R̃`), `Rotation2D.sandwich_rotor_eq_rot`; the reverse sandwich as an operation: `Rotor.rotorSandwich`, bridge `rotorSandwich_normalize` (`(R/\|R\|) v (R/\|R\|)~ = R * v * R⁻¹`), `rotorSandwich_preserves_dot/normSq/magnitude` |
 | `exp` | HAS | `expBivector`/`expBivectorGeneral` (= `cos\|B\|+sin\|B\| * B̂`), `normSq_expBivectorGeneral` = 1, `isRotor_expBivector*` (`IsRotor`), and the half-angle rotor as an exponential: `rotor_eq_expBivector`, `planeRotor_eq_expBivectorGeneral` (Exp.lean) |
 | `vectorcalc.cross` | HAS | `cross`, `cross_vec`, `isVector_cross`, `cross_anticomm`, `cross_perp_left_dot`/`_right_dot` (Cross), `cross_perp_left`/`_right` (StudentTrigForms); = Mathlib's `crossProduct`: `toF_cross` (MathlibBridge) |
-| `measure.area` | HAS | `G3.area` (= `magnitude (a∧b)`), `normSq_wedge_vec`, `lagrange_property`; 2D `G2.area`, `area_sq_vec` (= `signedArea²`) (Measures.lean, Trig.lean) |
-| `measure.volume` | HAS | `volume_sq_vec` (= `signedVolume²`) (Measures.lean) |
+| `measure.area` | HAS | `G3.area` (= `magnitude (a∧b)`), `area_eq_base_mul_height` (G2 + G3, RightTriangle.lean), `normSq_wedge_vec`, `lagrange_property`; 2D `G2.area`, `area_sq_vec` (= `signedArea²`) (Measures.lean, Trig.lean) |
+| `measure.volume` | HAS | `volume_sq_vec` (= `signedVolume²`) (Measures.lean), `volume_eq_base_mul_height` (RightTriangle.lean) |
 | `measure.signed_area` | HAS | `G2.signedArea` (= `(a∧b).c12`), `signedArea_eq` (= a₁ * b₂−a₂ * b₁), `normSq_wedge_eq_signedArea_sq` (Measures.lean) |
 | `measure.signed_volume` | HAS | `dot_cross_eq_signedVolume` (Cross); = `Matrix.det`: `signedVolume_eq_det` (MathlibBridge) |
 | `measure.content` (general `n`) | NONE | deferred — needs the general-`Gn` layer (`lean-general-gn-product-and-hestenes-dot-wedge`); k=2,3 are the proven `area`/`volume` |

@@ -1,12 +1,14 @@
 import GacalcProofs.Projection3D
 import GacalcProofs.Projection2D
+import GacalcProofs.StandardPosition2D
 
-/-! # Reflection across a vector (𝒢₃)
+/-! # Reflection across a vector (𝒢₂ and 𝒢₃), and in a plane (𝒢₃)
 
     gacalc's `reflect(across=d)` is "the projection minus the rejection" (base.py),
     `reflect_d v = proj_d v − reject_d v`. Since `proj + reject = v` (here via `reject_vec_eq`), this
-    equals `2*proj_d v − v` — the defining characterization proved below, reusing the already-proven
-    `proj`/`reject`. From the coverage-map gap audit
+    equals `2*proj_d v − v`. The proofs follow the book's pages: the product form `d*v*d⁻¹` splits `v`
+    into its parts along and across `d`, the length is Pythagoras with one leg flipped, and in 𝒢₂ the
+    reflection is also "rotate `d` onto the x-axis, flip, rotate back". From the coverage-map gap audit
     (`tasks/archive/2026/10/01/lean-coverage-gap-audit.md`). -/
 namespace GacalcProofs.G3
 
@@ -24,17 +26,14 @@ theorem reflectVec_eq {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd
   ext <;> simp only [sub, smul] <;> ring
 
 /-- **Reflection preserves length** (it is an isometry): `|reflect_d v|² = |v|²`, for a nonzero vector `d`
-    and a vector `v`. From `reflect = 2*proj − v` with `proj = (v·d / d·d)·d`; the `(d·d)` denominator
-    cancels and the coordinate identity closes by `ring`. -/
+    and a vector `v`. The projection and the rejection are the legs of a right triangle with hypotenuse
+    `v`; reflecting flips one leg, and by Pythagoras the hypotenuse keeps its length. -/
 theorem normSq_reflectVec {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd : normSq d ≠ 0) :
     normSq (reflectVec d v) = normSq v := by
-  have hdd : d.c1 ^ 2 + d.c2 ^ 2 + d.c3 ^ 2 ≠ 0 := by
-    rw [← normSq_vec, ← eq_vec_of_isVector hd_isv]; exact hd
-  rw [reflectVec_eq hd_isv hv_isv hd, proj]
-  obtain ⟨hds, hd12, hd13, hd23, hd123⟩ := hd_isv
-  simp only [normSq, dot, smul, sub, mul, reverse, hds, hd12, hd13, hd23, hd123]
-  field_simp [hdd]
-  ring
+  have hr : IsVector (reject d v) := by
+    rw [reject_vec_eq hd_isv hv_isv hd]; exact hv_isv.sub (isVector_proj hd_isv v)
+  rw [reflectVec, normSq_sub_of_perp (isVector_proj hd_isv v) hr (proj_perp_reject hd_isv hv_isv hd)]
+  exact (normSq_eq_proj_add_reject hd_isv hv_isv hd).symm
 
 -- twin: GacalcProofs.G3.reflectVec_eq_sandwich
 /-- **The reflection as a product:** `reflect_d v = d * v * d⁻¹` (the book's `eq-reflect-sandwich`), for a
@@ -42,15 +41,24 @@ theorem normSq_reflectVec {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
     across anticommutes and is negated. -/
 theorem reflectVec_eq_sandwich {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) : reflectVec d v = mul (mul d v) (inverse d) := by
-  obtain ⟨d1, d2, d3, rfl⟩ : ∃ x y z, d = vec x y z := ⟨_, _, _, eq_vec_of_isVector hd_isv⟩
-  obtain ⟨v1, v2, v3, rfl⟩ : ∃ x y z, v = vec x y z := ⟨_, _, _, eq_vec_of_isVector hv_isv⟩
-  rw [normSq_vec] at hd
-  rw [reflectVec_eq hd_isv hv_isv (by rw [normSq_vec]; exact hd), proj]
-  have hc : (d1 ^ 2 + d2 ^ 2 + d3 ^ 2) * (d1 ^ 2 + d2 ^ 2 + d3 ^ 2)⁻¹ = 1 := mul_inv_cancel₀ hd
-  simp only [inverse, normSq_vec]
-  simp only [dot, mul, smul, sub, reverse, vec]
-  ext <;> simp only <;>
-    first | ring1 | linear_combination v1 * hc | linear_combination v2 * hc | linear_combination v3 * hc
+  -- `v` is its part along `d` plus its part across
+  have hdd : dot d d ≠ 0 := by rw [dot_self_vec_eq_normSq hd_isv]; exact hd
+  have hrv : IsVector (sub v (proj d v)) := hv_isv.sub (isVector_proj hd_isv v)
+  have hsum : v = add (proj d v) (sub v (proj d v)) := by
+    ext <;> simp only [add, sub] <;> ring
+  -- the part along commutes with `d`; the part across anticommutes
+  have along : mul d (proj d v) = mul (proj d v) d := by
+    rw [proj, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul]
+  have across : mul d (sub v (proj d v)) = neg (mul (sub v (proj d v)) d) :=
+    vec_anticomm_perp hd_isv hrv (by rw [dot_comm]; exact reject_perp_dot d v hdd)
+  -- so `d` moves past both, the across part picks up a sign, and `d * d⁻¹ = 1`
+  have key : mul (mul d (add (proj d v) (sub v (proj d v)))) (inverse d)
+      = sub (proj d v) (sub v (proj d v)) := by
+    rw [GacalcProofs.G3.mul_add, GacalcProofs.G3.add_mul, along, across, GacalcProofs.G3.neg_mul,
+      GacalcProofs.G3.mul_assoc, GacalcProofs.G3.mul_assoc, mul_vec_inverse_self hd_isv hd,
+      GacalcProofs.G3.mul_one, GacalcProofs.G3.mul_one]
+    ext <;> simp only [add, neg, sub] <;> ring
+  rw [reflectVec, reject_vec_eq hd_isv hv_isv hd, ← key, ← hsum]
 
 /-- A reflection of a vector is a vector. -/
 theorem isVector_reflectVec {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
@@ -122,6 +130,29 @@ theorem normSq_reflectPlane {B v : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0
   simp only [normSq, neg, mul, reverse]
   ring
 
+/-- **A plane is its normal times `I`**: `B = (dual B) * I`, since `dual B = B * I⁻¹`. -/
+theorem dual_mul_I (B : G3) : mul (dual B) I = B := by
+  rw [dual, GacalcProofs.G3.mul_assoc, ← I_mul_comm I_inv, I_mul_I_inv, GacalcProofs.G3.mul_one]
+
+/-- `I * B⁻¹ = n⁻¹` for a plane `B` and its normal `n = dual B`: both are `n / |B|²`. -/
+theorem I_mul_inverse_biv {B : G3} (hB : IsBivector B) :
+    mul I (inverse B) = inverse (dual B) := by
+  have hrev : mul I (reverse B) = dual B := by
+    obtain ⟨hs, h1, h2, h3, h123⟩ := hB
+    ext <;> simp only [mul, I, e_123, reverse, dual, I_inv, hs, h1, h2, h3, h123] <;> ring
+  rw [inverse, inverse, normSq_dual_of_isBivector hB, reverse_of_isVector (isVector_dual_of_isBivector hB),
+    GacalcProofs.G3.mul_smul, hrev]
+
+-- twin: GacalcProofs.G3.biv_sandwich_eq_normal_sandwich
+/-- **The plane and its normal give the same sandwich** (the book's `reflection-3d.rst`):
+    `B * x * B⁻¹ = n * x * n⁻¹` for a plane `B` with normal `n = dual B`. Write `B = n * I`; `I` commutes
+    with everything, so it slides past `x`, and `I * B⁻¹ = n⁻¹`. -/
+theorem biv_sandwich_eq_normal_sandwich {B : G3} (hB : IsBivector B) (x : G3) :
+    mul (mul B x) (inverse B) = mul (mul (dual B) x) (inverse (dual B)) := by
+  conv_lhs => rw [← dual_mul_I B]
+  rw [GacalcProofs.G3.mul_assoc (dual B) I x, I_mul_comm x, ← GacalcProofs.G3.mul_assoc (dual B) x I,
+    GacalcProofs.G3.mul_assoc _ I, dual_mul_I, I_mul_inverse_biv hB]
+
 end GacalcProofs.G3
 
 namespace GacalcProofs.G2
@@ -132,39 +163,42 @@ noncomputable def reflectVec (d v : G2) : G2 := sub (proj d v) (reject d v)
 /-- **Reflection is twice the projection minus the vector** (𝒢₂): `reflect_d v = 2*proj_d v − v`. -/
 theorem reflectVec_eq {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd : normSq d ≠ 0) :
     reflectVec d v = sub (smul 2 (proj d v)) v := by
-  obtain ⟨d1, d2, rfl⟩ : ∃ x y, d = vec x y := ⟨_, _, eq_vec_of_isVector hd_isv⟩
-  obtain ⟨v1, v2, rfl⟩ : ∃ x y, v = vec x y := ⟨_, _, eq_vec_of_isVector hv_isv⟩
-  rw [normSq_vec] at hd
-  have hc : (d1 ^ 2 + d2 ^ 2) * (d1 ^ 2 + d2 ^ 2)⁻¹ = 1 := mul_inv_cancel₀ hd
-  simp only [reflectVec, reject, proj, inverse, normSq_vec]
-  simp only [dot, mul, smul, sub, wedge, reverse, vec]
-  ext <;> simp only <;> first | ring1 | linear_combination (-v1) * hc | linear_combination (-v2) * hc
+  rw [reflectVec, reject_vec_eq hd_isv hv_isv hd]
+  ext <;> simp only [sub, smul] <;> ring
 
 -- twin: GacalcProofs.G2.reflectVec_eq_sandwich
 /-- **The reflection as a product, 𝒢₂:** `reflect_d v = d * v * d⁻¹` for a nonzero vector `d` and a vector
-    `v`. The easy case `d = e₁` multiplies out to `(x, y) ↦ (x, −y)`. -/
+    `v`: the part along `d` commutes with `d` and stays, the part across anticommutes and is negated.
+    The easy case `d = e₁` multiplies out to `(x, y) ↦ (x, −y)`. -/
 theorem reflectVec_eq_sandwich {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) : reflectVec d v = mul (mul d v) (inverse d) := by
-  rw [reflectVec_eq hd_isv hv_isv hd]
-  obtain ⟨d1, d2, rfl⟩ : ∃ x y, d = vec x y := ⟨_, _, eq_vec_of_isVector hd_isv⟩
-  obtain ⟨v1, v2, rfl⟩ : ∃ x y, v = vec x y := ⟨_, _, eq_vec_of_isVector hv_isv⟩
-  rw [normSq_vec] at hd
-  have hc : (d1 ^ 2 + d2 ^ 2) * (d1 ^ 2 + d2 ^ 2)⁻¹ = 1 := mul_inv_cancel₀ hd
-  simp only [proj, inverse, normSq_vec]
-  simp only [dot, mul, smul, sub, reverse, vec]
-  ext <;> simp only <;> first | ring1 | linear_combination v1 * hc | linear_combination v2 * hc
+  -- `v` is its part along `d` plus its part across
+  have hdd : dot d d ≠ 0 := by rw [dot_self_vec_eq_normSq hd_isv]; exact hd
+  have hrv : IsVector (sub v (proj d v)) := hv_isv.sub (isVector_proj hd_isv v)
+  have hsum : v = add (proj d v) (sub v (proj d v)) := by
+    ext <;> simp only [add, sub] <;> ring
+  -- the part along commutes with `d`; the part across anticommutes
+  have along : mul d (proj d v) = mul (proj d v) d := by
+    rw [proj, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_mul]
+  have across : mul d (sub v (proj d v)) = neg (mul (sub v (proj d v)) d) :=
+    vec_anticomm_perp hd_isv hrv (by rw [dot_comm]; exact reject_perp_dot d v hdd)
+  -- so `d` moves past both, the across part picks up a sign, and `d * d⁻¹ = 1`
+  have key : mul (mul d (add (proj d v) (sub v (proj d v)))) (inverse d)
+      = sub (proj d v) (sub v (proj d v)) := by
+    rw [GacalcProofs.G2.mul_add, GacalcProofs.G2.add_mul, along, across, GacalcProofs.G2.neg_mul,
+      GacalcProofs.G2.mul_assoc, GacalcProofs.G2.mul_assoc, mul_vec_inverse_self hd_isv hd,
+      GacalcProofs.G2.mul_one, GacalcProofs.G2.mul_one]
+    ext <;> simp only [add, neg, sub] <;> ring
+  rw [reflectVec, reject_vec_eq hd_isv hv_isv hd, ← key, ← hsum]
 
-/-- **A reflection keeps every length** (𝒢₂): `|reflect_d v|² = |v|²`. -/
+/-- **A reflection keeps every length** (𝒢₂): `|reflect_d v|² = |v|²`. Flipping one leg of a right
+    triangle keeps the hypotenuse's length (Pythagoras), as in 𝒢₃. -/
 theorem normSq_reflectVec {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) : normSq (reflectVec d v) = normSq v := by
-  rw [reflectVec_eq hd_isv hv_isv hd]
-  obtain ⟨d1, d2, rfl⟩ : ∃ x y, d = vec x y := ⟨_, _, eq_vec_of_isVector hd_isv⟩
-  obtain ⟨v1, v2, rfl⟩ : ∃ x y, v = vec x y := ⟨_, _, eq_vec_of_isVector hv_isv⟩
-  rw [normSq_vec] at hd
-  have hc : (d1 ^ 2 + d2 ^ 2) * (d1 ^ 2 + d2 ^ 2)⁻¹ = 1 := mul_inv_cancel₀ hd
-  simp only [proj, normSq_vec]
-  simp only [normSq, dot, mul, smul, sub, reverse, vec]
-  linear_combination 4 * (v1 * d1 + v2 * d2) ^ 2 * (d1 ^ 2 + d2 ^ 2)⁻¹ * hc
+  have hr : IsVector (reject d v) := by
+    rw [reject_vec_eq hd_isv hv_isv hd]; exact hv_isv.sub (isVector_proj hd_isv v)
+  rw [reflectVec, normSq_sub_of_perp (isVector_proj hd_isv v) hr (proj_perp_reject hd_isv hv_isv hd)]
+  exact (normSq_eq_proj_add_reject hd_isv hv_isv hd).symm
 
 /-- A reflection of a vector is a vector (𝒢₂). -/
 theorem isVector_reflectVec {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
@@ -189,5 +223,23 @@ theorem reflectVec_twice {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
   rw [reflectVec_eq hd_isv (isVector_reflectVec hd_isv hv_isv hd) hd, reflectVec_eq hd_isv hv_isv hd,
     hproj]
   ext <;> simp only [sub, smul] <;> ring
+
+-- twin: GacalcProofs.G2.reflectVec_eq_align_flip
+/-- **Reflection by standard position** (the book's `eq-reflect-vector`): rotate `d` onto the x-axis,
+    flip the second coordinate, rotate back, and the result is `proj_d v − reject_d v`. In standard
+    position the first coordinate is the projection and the second the rejection, so the flipped vector
+    is one minus the other, and rotating back is linear (`unalignSP_sub`). -/
+theorem reflectVec_eq_align_flip {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
+    (hd : normSq d ≠ 0) :
+    unalignSP d (vec (alignSP d v).c1 (-(alignSP d v).c2)) = reflectVec d v := by
+  have hm : magnitude d ≠ 0 := magnitude_ne_zero_of_normSq_ne_zero hd
+  have hflip : vec (alignSP d v).c1 (-(alignSP d v).c2)
+      = sub (vec (alignSP d v).c1 0) (sub (alignSP d v) (vec (alignSP d v).c1 0)) := by
+    obtain ⟨hvs, hv12⟩ := hv_isv
+    ext <;> simp only [vec, sub, alignSP, rotPlane, hvs, hv12] <;> ring
+  rw [hflip, unalignSP_sub]
+  show sub (projectSP v d) (rejectSPByRotation v d) = _
+  rw [← rejectSP_eq_rotate_keep_rest hd_isv hm, projectSP_eq_proj hd_isv hm,
+    rejectSP_eq_reject hv_isv hd_isv hm hd, reflectVec]
 
 end GacalcProofs.G2

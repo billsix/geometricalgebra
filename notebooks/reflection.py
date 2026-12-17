@@ -37,6 +37,8 @@
 # figures.
 
 # %%
+# twin: GacalcProofs.G2.reflectVec_eq_align_flip
+# twin: GacalcProofs.G2.reflectVec_eq_sandwich
 import sympy
 
 from gacalc.base import Real

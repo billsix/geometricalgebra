@@ -2,7 +2,6 @@ import GacalcProofs.G2
 import GacalcProofs.G3
 import GacalcProofs.Trig
 import GacalcProofs.Cross
-import GacalcProofs.GradeProjection
 
 /-! # Measures: area, volume, signed area (Williamson & Trotter 1979)
 
@@ -62,12 +61,6 @@ theorem signedArea_eq {a b : G2} (ha : IsVector a) (hb : IsVector b) :
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
   simp only [signedArea, wedge, has, ha12, hbs, hb12]; ring
-
-/-- **The signed area is the grade-2 (pseudoscalar) part** of `a ∧ b` — Python reads the top-grade
-    coefficient; this records `signedArea = ⟨a∧b⟩₂`'s `e₁₂` component. -/
-theorem signedArea_eq_rVectorPart_two (a b : G2) :
-    signedArea a b = (rVectorPart 2 (wedge a b)).c12 := by
-  simp only [signedArea, rVectorPart, smul, e_12]; ring
 
 /-- The bivector `a∧b` carries only the `e₁₂` coefficient, so `|a∧b|² = signedArea²` (the 2D twin of
     `G3.normSq_wedge3_eq_signedVolume_sq`). -/

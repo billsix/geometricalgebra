@@ -19,6 +19,9 @@ namespace GacalcProofs.G2
     (`normSq` uses the reverse). Do NOT tighten the denominator to `normSq a`. (Same call as 3D `proj`.) -/
 noncomputable def proj (a b : G2) : G2 := smul (dot b a / dot a a) a
 
+/-- The projection onto a vector is a vector: a number times `a`. -/
+theorem isVector_proj {a : G2} (ha : IsVector a) (b : G2) : IsVector (proj a b) := ha.smul _
+
 /-- Hestenes rejection `reject_B A = (A ∧ B) B⁻¹`. -/
 noncomputable def reject (awayFrom a : G2) : G2 := mul (wedge a awayFrom) (inverse awayFrom)
 

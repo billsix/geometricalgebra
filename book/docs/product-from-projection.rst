@@ -163,6 +163,9 @@ cosine and sine of :doc:`proof-rotate-from-a-to-b`:
    \qquad
    \vec{\mathbf{u}} \wedge \vec{\mathbf{v}} = |\vec{\mathbf{u}}| * |\vec{\mathbf{v}}| * \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
 
+(Lean: ``proj_eq_magnitude_mul_cos`` and ``sin_between_eq_reject_div`` in
+``proofs/GacalcProofs/RightTriangle.lean``.)
+
 The textbook's kinds of angle are read off the cosine: an **acute** angle has
 :math:`\cos(\theta) > 0`, a **right** angle :math:`\cos(\theta) = 0`, an **obtuse** angle
 :math:`\cos(\theta) < 0`, and a **straight** angle :math:`\cos(\theta) = -1`.
@@ -176,6 +179,9 @@ is the line through its midpoint :eq:`eq-midpoint` along the quarter turn of the
 .. math::
 
    \tfrac{1}{2} * (\vec{\mathbf{a}} + \vec{\mathbf{b}}) + t * R_{\pi/2}(\vec{\mathbf{x}}), \qquad \vec{\mathbf{x}} = \vec{\mathbf{b}} - \vec{\mathbf{a}}.
+
+(Lean: ``equidistant_iff_perp_bisector``, its points are exactly those equally far from both ends, in
+``proofs/GacalcProofs/GeometryObjects2D.lean``.)
 
 **Parallel** lines (lesson 3-1) point the same way or opposite ways: :math:`\sin(\theta) = 0`, which
 is :math:`\vec{\mathbf{u}} \wedge \vec{\mathbf{v}} = 0`. That happens exactly when one direction is
@@ -192,6 +198,8 @@ the wedge, and a triangle is half of it:
    \text{area of the parallelogram} = |\vec{\mathbf{u}} \wedge \vec{\mathbf{v}}|,
    \qquad
    \text{area of the triangle} = \tfrac{1}{2} * |\vec{\mathbf{u}} \wedge \vec{\mathbf{v}}|.
+
+(Lean: ``area_eq_base_mul_height`` in ``proofs/GacalcProofs/RightTriangle.lean``.)
 
 From the corners themselves, the sides from :math:`\vec{\mathbf{a}}` give the surveyor's formula,
 each corner wedged with the next:

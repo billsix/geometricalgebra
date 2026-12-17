@@ -12,8 +12,10 @@ import GacalcProofs.Sandwich
       * The dual of `a ∧ b` (the plane normal, gacalc's `cross`) is ⊥ both spanning
         vectors (`dual_wedge_perp_left_dot`/`_right`).
 
-    Still to come: projection onto the plane `= (c·B)B⁻¹` (the Hestenes formula), then the
-    3D sandwich as a corollary of the G2 `sandwich_rotor`. -/
+      * The two parts of `b` meet at a right angle and satisfy Pythagoras
+        (`normSq_eq_proj_add_reject`).
+      * Projection onto a plane is `(c·B)B⁻¹` (`project_onto`), and it and the rejection add back up
+        to `c` (`project_add_reject`). -/
 namespace GacalcProofs.G3
 
 /-- Vector projection of `b` onto `a`: `proj_a b = (b·a / a·a)*a`. Lies along `a`.
@@ -23,6 +25,9 @@ namespace GacalcProofs.G3
     (they have opposite signs on grade ≥ 2, since `normSq` uses the reverse: `normSq a = ⟨a ã⟩`).
     Rewriting the denominator to `normSq a` would narrow the def incorrectly — so it stays `dot a a`. -/
 noncomputable def proj (a b : G3) : G3 := smul (dot b a / dot a a) a
+
+/-- The projection onto a vector is a vector: a number times `a`. -/
+theorem isVector_proj {a : G3} (ha : IsVector a) (b : G3) : IsVector (proj a b) := ha.smul _
 
 /-- **Projection through the product** (3D twin of `Bootstrap2D.proj_eq_dot_mul_inverse`): for a vector
     `a`, `proj_a b = (b·a)*a⁻¹`: the scalar `b·a` times the inverse of `a`, where `a⁻¹ = ã/|a|²` and `ã = a`
@@ -51,25 +56,38 @@ theorem wedge_reject {a : G3} (ha : IsVector a) (b : G3) :
   rw [wedge_sub_right, proj, wedge_smul_right, wedge_self_vec ha]
   simp only [smul, zero, sub]; ext <;> ring
 
+/-- **A vector times a plane that contains it stays in the plane**: `a (a∧b) = |a|²*b − (a·b)*a`, for
+    vectors. Since `a∧b = a b − a·b`, multiplying by `a` on the left gives `(a a) b − (a·b) a`. -/
+theorem mul_wedge_self {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    mul a (wedge a b) = sub (smul (normSq a) b) (smul (dot a b) a) := by
+  have hw : wedge a b = sub (mul a b) (scalar (dot a b)) := by
+    rw [mul_eq_dot_add_wedge ha hb]; ext <;> simp only [sub, add, scalar, zero] <;> ring
+  have hs : mul a (scalar (dot a b)) = smul (dot a b) a := by
+    ext <;> simp only [mul, scalar, zero, smul] <;> ring
+  rw [hw, mul_sub, ← mul_assoc, mul_vec_self ha, scalar_mul, hs]
+
+/-- **A vector times `I⁻¹` has no plain-number part** (it is a plane, the vector's dual). -/
+theorem dual_s_of_isVector {v : G3} (hv : IsVector v) : (dual v).s = 0 := by
+  simp only [dual, mul, I_inv, hv.1, hv.2.2.2.2]; ring
+
 -- twin: GacalcProofs.G3.dual_wedge_perp_left_dot
 /-- **The dual of `a ∧ b` (the plane normal) is ⊥ `a`** — for vectors `a`, `b`. The dual of
-    the wedge is `cross a b` (gacalc), and `(a × b) · a = 0`. -/
+    the wedge is `cross a b` (gacalc), and `(a × b) · a = 0`. The book's argument (`dual-3d.rst`):
+    regroup `a ((a∧b) I⁻¹)` as `(a (a∧b)) I⁻¹`; the bracket is a vector (`mul_wedge_self`, which is
+    `|a|²*rej_a(b)`), and a vector times `I⁻¹` has no plain-number part. -/
 theorem dual_wedge_perp_left_dot {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     dot (dual (wedge a b)) a = 0 := by
-  obtain ⟨has, _, _, _, _⟩ := ha
-  obtain ⟨hbs, _, _, _, _⟩ := hb
-  simp only [dot, dual, I_inv, wedge, mul,
-    has, hbs]
-  ring
+  rw [dot_comm, dot, dual, ← mul_assoc, mul_wedge_self ha hb]
+  exact dual_s_of_isVector ((hb.smul _).sub (ha.smul _))
 
 -- twin: GacalcProofs.G3.dual_wedge_perp_right_dot
-/-- …and ⊥ `b`. -/
-theorem dual_wedge_perp_right_dot {a b : G3} (hb : IsVector b) :
+/-- …and ⊥ `b`: swapping the factors only flips the normal's sign, so this is the case above. -/
+theorem dual_wedge_perp_right_dot {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     dot (dual (wedge a b)) b = 0 := by
-  obtain ⟨hbs, hb12, hb13, hb23, _⟩ := hb
-  simp only [dot, dual, I_inv, wedge, mul,
-    hbs, hb12, hb13, hb23]
-  ring
+  have h := dual_wedge_perp_left_dot hb ha
+  have hneg : dot (dual (neg (wedge b a))) b = -dot (dual (wedge b a)) b := by
+    simp only [dot, dual, GacalcProofs.G3.neg_mul]; rfl
+  rw [wedge_antisymm ha hb, hneg, h, _root_.neg_zero]
 
 /-- **The rotation plane is `a (b − proj_a b)`**: for a vector `a` with `a·a ≠ 0`,
     `a (b − proj_a b) = a ∧ b`. The rejection `r = b − proj_a b` is ⊥ `a`, so the geometric
@@ -121,6 +139,27 @@ theorem reject_vec_eq {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha
   congr 1
   rw [dot_self_vec_eq_normSq ha_isv]; ring
 
+/-- **The projection and the rejection meet at a right angle**: `proj_a b · reject_a b = 0`, for vectors
+    with `|a|² ≠ 0`. The projection is a number times `a`, and the rejection is ⊥ `a`. -/
+theorem proj_perp_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
+    dot (proj a b) (reject a b) = 0 := by
+  have hdaa : dot a a ≠ 0 := by rw [dot_self_vec_eq_normSq ha]; exact han
+  rw [reject_vec_eq ha hb han, dot_comm]
+  show dot (sub b (proj a b)) (smul _ a) = 0
+  rw [dot_smul_right, reject_perp_dot a b hdaa, MulZeroClass.mul_zero]
+
+-- twin: GacalcProofs.G3.normSq_eq_proj_add_reject
+/-- **Pythagoras for the two parts of a vector** (𝒢₃; the book's `eq-pythagoras`):
+    `|b|² = |proj_a b|² + |reject_a b|²`, for vectors with `|a|² ≠ 0`. The two parts are the legs of a
+    right triangle (`proj_perp_reject`) and `b` is their sum. -/
+theorem normSq_eq_proj_add_reject {a b : G3} (ha : IsVector a) (hb : IsVector b)
+    (han : normSq a ≠ 0) : normSq b = normSq (proj a b) + normSq (reject a b) := by
+  have hp : IsVector (proj a b) := isVector_proj ha b
+  have hr : IsVector (reject a b) := by rw [reject_vec_eq ha hb han]; exact hb.sub hp
+  have hsum : add (proj a b) (reject a b) = b := by
+    rw [reject_vec_eq ha hb han]; ext <;> simp only [add, sub] <;> ring
+  rw [← normSq_add_of_perp hp hr (proj_perp_reject ha hb han), hsum]
+
 /-- **Projection of `c` ONTO the `a∧b` plane** (the book's construction): project `c` away
     from the plane's normal `n = dual(a∧b)` (a vector projection) and subtract — what's
     left lies in the plane. -/
@@ -148,20 +187,24 @@ noncomputable def inner_vb (a b : G3) : G3 := vec (mul a b).c1 (mul a b).c2 (mul
     product `inner_vb` and the blade inverse. The bivector counterpart of `proj` (onto a vector). -/
 noncomputable def project_onto (onto a : G3) : G3 := mul (inner_vb a onto) (inverse onto)
 
+/-- **A vector times a plane splits into two parts**, `a B = (a·B) + a∧B`: the vector `inner_vb a B`
+    inside the plane and the volume `a ∧ B` sticking out of it. The plane companion of
+    `mul_eq_dot_add_wedge`. -/
+theorem mul_biv_eq_inner_add_wedge {a B : G3} (ha : IsVector a) (hB : IsBivector B) :
+    mul a B = add (inner_vb a B) (wedge a B) := by
+  obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
+  obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
+  ext <;> simp only [mul, inner_vb, vec, wedge, add, has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3,
+    hB123] <;> ring
+
 -- twin: GacalcProofs.G3.project_add_reject
 /-- **Projection + rejection = identity** (object form): for a vector `a` and a plane bivector `B`
-    (`|B|² ≠ 0`), `(A·B)B⁻¹ + (A∧B)B⁻¹ = A`. -/
+    (`|B|² ≠ 0`), `(A·B)B⁻¹ + (A∧B)B⁻¹ = A`. Put the two parts of `A B` back together and cancel the
+    plane: `(A B) B⁻¹ = A (B B⁻¹) = A`. -/
 theorem project_add_reject {B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0) {a : G3} (ha : IsVector a) :
     add (project_onto B a) (reject B a) = a := by
-  have hd : normSq B = B.c12 ^ 2 + B.c13 ^ 2 + B.c23 ^ 2 := by
-    rw [← normSq_biv, ← eq_bivector_of_isBivector hB]
-  obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
-  obtain ⟨_, ha12, ha13, ha23, _⟩ := ha
-  rw [hd] at hBn
-  simp only [project_onto, reject, inner_vb, inverse, hd]
-  simp only [wedge, mul, reverse, smul, add, vec, hBs, hB1, hB2, hB3, hB123,
-             ha12, ha13, ha23]
-  ext <;> simp only [ha12, ha13, ha23] <;> field_simp [hBn] <;> ring
+  rw [project_onto, reject, ← GacalcProofs.G3.add_mul, ← mul_biv_eq_inner_add_wedge ha hB,
+    GacalcProofs.G3.mul_assoc, mul_biv_inverse_self hB hBn, GacalcProofs.G3.mul_one]
 
 /-- `add X Y = Z → X = Z − Y` (componentwise cancellation). -/
 theorem add_eq_left_sub (x y z : G3) (h : add x y = z) : x = sub z y := by

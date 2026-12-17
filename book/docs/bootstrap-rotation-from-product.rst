@@ -129,6 +129,8 @@ from projection, equals :math:`\vec{\mathbf{x}} * (\hat{\mathbf{a}} * \hat{\math
 (:math:`\vec{\mathbf{x}} * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)` is the rotation by :math:`\theta`)
 in ``proofs/GacalcProofs/Rotation2D.lean``; ``versor_mul_from_eq_bisector``
 (:math:`R * \vec{\mathbf{a}} = |\vec{\mathbf{a}}| * \vec{\mathbf{h}}`) in ``proofs/GacalcProofs/Versor2D.lean``;
+``cos_between_bisector`` (:math:`\vec{\mathbf{h}}` makes equal angles with :math:`\vec{\mathbf{a}}` and
+:math:`\vec{\mathbf{b}}`) in ``proofs/GacalcProofs/RightTriangle.lean``;
 ``projRotation_eq_vec_mul``, ``versorFromVectors_mul_vec_eq`` (fact 2),
 ``fhat_that_eq_reverse_mul_inverse`` (:math:`\hat{\mathbf{a}} * \hat{\mathbf{b}} = \tilde{R} * R^{-1}`) and
 ``projRotation_eq_sandwich`` (the two forms agree) in
