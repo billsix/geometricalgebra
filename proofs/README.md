@@ -20,7 +20,7 @@ implementation.
   `lake-manifest.json` (the exact Mathlib revision). `.lake/` is build output + the
   fetched Mathlib — gitignored, never committed.
 
-- **What's here** (35 modules under `GacalcProofs/`, grouped; every file is 𝒢₂+𝒢₃ unless
+- **What's here** (37 modules under `GacalcProofs/`, grouped; every file is 𝒢₂+𝒢₃ unless
   noted):
 
   - *Algebras:* `G1.lean` (𝒢₁ for teaching: `I² = +1`, commutative, every vector pair
@@ -40,7 +40,11 @@ implementation.
     form and to gacalc's inverse sandwich); `Trig.lean` (`cos_between`/`sin_between`,
     `cos² + sin² = 1`, both preserved by the sandwich); `TrigEquiv.lean` (angle-form
     equivalences, signed sine in 2D); `StudentTrigForms.lean` (the student-facing
-    cosine/sine corollaries of the dot/wedge facts).
+    cosine/sine corollaries of the dot/wedge facts); `RightTriangle.lean` (the defined
+    cosine and sine are the right triangle's: `proj_a b` reaches `|b|*cos(θ)`,
+    `sin(θ) = |reject_a b|/|b|`, area is base times height and volume base area times
+    height, the bisector makes equal angles, and in an orthogonal frame the coordinates
+    are projections).
   - *Versors and rotation:* `Versor2D.lean` / `Rotation3D.lean` (angle-free versor from
     two vectors: bisector `h`, `R = b * a + |a| * |b|`, `R * a = |a| * h`);
     `Sandwich.lean` (`inverse`, `sandwich`, `IsEvenVersor` (even, any magnitude) and
@@ -68,8 +72,11 @@ implementation.
   - *Projection, rejection, reflection:* `Projection2D.lean` / `Projection3D.lean`
     (Hestenes `proj`/`reject`/`project_onto` of a vector onto a vector or (3D) a
     bivector; rejection ⊥; the wedge sees only the rejection; `project + reject = id`;
-    `proj_plane = project_onto`); `Reflect.lean` (`reflectVec = 2·proj − v`, an isometry
-    — 𝒢₃, across a vector).
+    `proj_plane = project_onto`; Pythagoras for the two parts, 𝒢₂'s in
+    `StandardPosition2D.lean`); `Reflect.lean` (across a vector: `reflectVec` =
+    projection minus rejection `= d*v*d⁻¹`, in 𝒢₂ also rotate, flip, rotate back; in a
+    plane: minus the reflection across its normal, and `B*x*B⁻¹ = n*x*n⁻¹`; all
+    isometries).
   - *Standard position (the non-circular bootstrap):* `StandardPosition.lean`
     (elementary plane rotations `rotXY`/`rotXZ`, NOT versors; preserve dot; proj/reject
     equivariant; align `b` to `e₁`; the product from projection; `projectSP`/`rejectSP`
@@ -92,7 +99,8 @@ implementation.
     is the segment `a + t*(b − a)` at `t = ½` and cuts it into equal halves; a
     triangle's sides sum to zero; the midsegment is `½*(c − b)`; a quadrilateral is a
     parallelogram iff its diagonals share a midpoint; the surveyor's area formula
-    `(b − a) ∧ (c − a) = a∧b + b∧c + c∧a` — the book page
+    `(b − a) ∧ (c − a) = a∧b + b∧c + c∧a`; the perpendicular bisector is the set of
+    points equally far from both ends — the book page
     `book/docs/geometry-from-vectors.rst`).
   - *Volume change:* `VolumeChange2D.lean` (a slide keeps a side vector; a stretch of
     the axes `S_{m₁, m₂}` multiplies a wedge by `m₁ * m₂`, an even stretch by `m * m` —

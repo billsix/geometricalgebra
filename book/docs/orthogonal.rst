@@ -39,6 +39,9 @@ their dot product being zero:
    \quad\Longleftrightarrow\quad
    \vec{\mathbf{u}} \cdot \vec{\mathbf{v}} = 0.
 
+(Lean: ``cos_perp_iff_mul_eq_wedge``, for nonzero vectors in space the angle is right exactly when
+the product is all wedge, in ``proofs/GacalcProofs/StudentTrigForms.lean``.)
+
 The test needs no angle and no square root, and it also covers the zero vector, which is orthogonal to
 every vector. The quarter turn of :doc:`plotting-a-table` is the first example: the vector
 :math:`\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2` and its quarter turn
@@ -77,6 +80,8 @@ Two orthogonal parts that add up to :math:`\vec{\mathbf{x}}` are the legs of a r
    = |\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})|^2
    + |\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})|^2.
 
+(Lean: ``normSq_eq_proj_add_reject`` in ``proofs/GacalcProofs/StandardPosition2D.lean``.)
+
 Orthogonal frames
 -----------------
 
@@ -94,7 +99,7 @@ multiples are projections, with nothing left over to correct:
 
 Each projection is found by itself, from :math:`\vec{\mathbf{x}}` and one frame vector, the way
 :doc:`projection` found it, so a frame that is orthogonal turns a vector into coordinates one
-coordinate at a time.
+coordinate at a time (Lean: ``eq_add_proj_of_perp`` in ``proofs/GacalcProofs/RightTriangle.lean``).
 
 Any two vectors that are not parallel can be made into such a frame: keep the first, and replace the
 second by its rejection from the first.

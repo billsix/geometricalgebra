@@ -9,9 +9,10 @@ import GacalcProofs.G2
     object of a high-school textbook with its vector form is
     `tasks/reference/high-school-geometry-objects.md`.
 
-    The vector-space results come first (they use only `add`, `sub`, `smul`), then the one
-    result that uses the wedge, in the order `tasks/reference/algebra-teaching-order.md`
-    asks for. Every statement takes and returns objects; the proofs drop to coefficients. -/
+    The vector-space results come first (they use only `add`, `sub`, `smul`), then the two
+    that use the product's parts (the surveyor's formula with the wedge, the perpendicular bisector
+    with the dot), in the order `tasks/reference/algebra-teaching-order.md`
+    asks for. Every statement takes and returns objects. -/
 namespace GacalcProofs.G2
 
 /-- The midpoint of the segment from `a` to `b`: `(a + b)/2`, written `½*(a + b)`. -/
@@ -76,9 +77,30 @@ theorem midsegment_eq_half_side (a b c : G2) :
 theorem wedge_sides_eq_surveyor {a b c : G2} (ha : IsVector a) (hb : IsVector b)
     (hc : IsVector c) :
     wedge (sub b a) (sub c a) = add (add (wedge a b) (wedge b c)) (wedge c a) := by
-  obtain ⟨has, ha12⟩ := ha
-  obtain ⟨hbs, hb12⟩ := hb
-  obtain ⟨hcs, hc12⟩ := hc
-  ext <;> simp only [wedge, sub, add, has, ha12, hbs, hb12, hcs, hc12] <;> ring
+  -- the wedge distributes, `a ∧ a = 0`, and swapping two factors flips the sign
+  rw [wedge_sub_left, wedge_sub_right, wedge_sub_right, wedge_self_vec ha, wedge_antisymm hb ha,
+    wedge_antisymm ha hc]
+  ext <;> simp only [add, sub, neg] <;> ring
+
+-- twin: GacalcProofs.G2.equidistant_iff_perp_bisector
+/-- **The perpendicular bisector is the set of points equally far from both ends**: for vectors
+    `a`, `b`, `p`, `|p − a|² = |p − b|²` exactly when the trip from the midpoint of `ab` to `p` is
+    perpendicular to the segment, `(p − m)·(b − a) = 0`. Write `q = p − m` and `h = ½*(b − a)`: the two
+    trips are `q + h` and `q − h`, whose squared lengths differ by `4*(q·h) = 2*(q·(b − a))`. -/
+theorem equidistant_iff_perp_bisector {a b p : G2} (ha : IsVector a) (hb : IsVector b)
+    (hp : IsVector p) :
+    normSq (sub p a) = normSq (sub p b) ↔ dot (sub p (segmentMidpoint a b)) (sub b a) = 0 := by
+  have ea : sub p a = add (sub p (segmentMidpoint a b)) (smul (1 / 2) (sub b a)) := by
+    ext <;> simp only [sub, add, smul, segmentMidpoint] <;> ring
+  have eb : sub p b = sub (sub p (segmentMidpoint a b)) (smul (1 / 2) (sub b a)) := by
+    ext <;> simp only [sub, add, smul, segmentMidpoint] <;> ring
+  have hdiff : normSq (sub p a) - normSq (sub p b)
+      = 2 * dot (sub p (segmentMidpoint a b)) (sub b a) := by
+    rw [← dot_self_vec_eq_normSq (hp.sub ha), ← dot_self_vec_eq_normSq (hp.sub hb), ea, eb]
+    simp only [dot_add_left, dot_add_right, dot_sub_left (sub p (segmentMidpoint a b)) (smul _ _),
+      dot_sub_right _ (sub p (segmentMidpoint a b)) (smul _ _), dot_smul_left, dot_smul_right]
+    rw [dot_comm (sub b a) (sub p (segmentMidpoint a b))]
+    ring
+  constructor <;> intro h <;> linarith
 
 end GacalcProofs.G2

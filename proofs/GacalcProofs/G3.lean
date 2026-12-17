@@ -203,6 +203,18 @@ theorem sub_mul (a b c : G3) : mul (sub a b) c = sub (mul a c) (mul b c) := by
 theorem mul_sub (a b c : G3) : mul a (sub b c) = sub (mul a b) (mul a c) := by
   simp only [mul, sub]; ext <;> ring
 
+/-- A minus sign pulls out of the **left** factor. -/
+theorem neg_mul (a b : G3) : mul (neg a) b = neg (mul a b) := by
+  simp only [mul, neg]; ext <;> ring
+
+/-- A minus sign pulls out of the **right** factor. -/
+theorem mul_neg (a b : G3) : mul a (neg b) = neg (mul a b) := by
+  simp only [mul, neg]; ext <;> ring
+
+/-- Two minus signs cancel: `−(−a) = a`. -/
+theorem neg_neg (a : G3) : neg (neg a) = a := by
+  simp only [neg]; ext <;> ring
+
 /-- A scalar pulls out of the **left** factor. -/
 theorem smul_mul (k : ℝ) (a b : G3) : mul (smul k a) b = smul k (mul a b) := by
   simp only [mul, smul]; ext <;> ring
@@ -267,6 +279,14 @@ theorem e_2_mul_e_3 : mul e_2 e_3 = e_23 := by simp only [mul, e_2, e_3, e_23]; 
 theorem e_2_mul_e_1 : mul e_2 e_1 = neg e_12 := by
   simp only [mul, e_2, e_1, e_12, neg]; ext <;> ring
 
+/-- e₃*e₁ = −e₁₃. -/
+theorem e_3_mul_e_1 : mul e_3 e_1 = neg e_13 := by
+  simp only [mul, e_3, e_1, e_13, neg]; ext <;> ring
+
+/-- e₃*e₂ = −e₂₃. -/
+theorem e_3_mul_e_2 : mul e_3 e_2 = neg e_23 := by
+  simp only [mul, e_3, e_2, e_23, neg]; ext <;> ring
+
 /-- e₁*e₂*e₃ = e₁₂₃ (the pseudoscalar is the product of the three basis vectors). -/
 theorem e_12_mul_e_3 : mul e_12 e_3 = e_123 := by
   simp only [mul, e_12, e_3, e_123]; ext <;> ring
@@ -277,13 +297,30 @@ theorem e_12_mul_e_3 : mul e_12 e_3 = e_123 := by
 theorem I_mul_comm (a : G3) : mul I a = mul a I := by
   simp only [mul, I, e_123]; ext <;> ring
 
-/-- **The pseudoscalar squares to −1:** I₃² = −1 = (−1)^(3*2/2). -/
-theorem I_sq : mul I I = neg one := by simp only [mul, I, e_123, neg, one]; ext <;> ring
+/-- **The pseudoscalar squares to −1:** I₃² = −1 = (−1)^(3*2/2), by the book's flips
+    (`blade-square-sign.rst`): slide `e₁` left past `e₃` and `e₂` (two flips), cancel it, then slide
+    `e₂` past `e₃` (one flip) and cancel the rest. Three flips, so the sign is `(−1)³`. -/
+theorem I_sq : mul I I = neg one := by
+  have hI : I = mul e_1 (mul e_2 e_3) := by rw [← mul_assoc, e_1_mul_e_2, e_12_mul_e_3]; rfl
+  -- one flip each: a basis vector moves left past its neighbour and the sign changes
+  have f31 (x : G3) : mul e_3 (mul e_1 x) = neg (mul e_1 (mul e_3 x)) := by
+    rw [← mul_assoc, e_3_mul_e_1, ← e_1_mul_e_3, neg_mul, mul_assoc]
+  have f21 (x : G3) : mul e_2 (mul e_1 x) = neg (mul e_1 (mul e_2 x)) := by
+    rw [← mul_assoc, e_2_mul_e_1, ← e_1_mul_e_2, neg_mul, mul_assoc]
+  have f32 (x : G3) : mul e_3 (mul e_2 x) = neg (mul e_2 (mul e_3 x)) := by
+    rw [← mul_assoc, e_3_mul_e_2, ← e_2_mul_e_3, neg_mul, mul_assoc]
+  calc mul I I
+      = mul e_1 (mul e_2 (mul e_3 (mul e_1 (mul e_2 e_3)))) := by rw [hI]; simp only [mul_assoc]
+    _ = mul e_1 (mul e_1 (mul e_2 (mul e_3 (mul e_2 e_3)))) := by
+        rw [f31, mul_neg, f21, neg_neg]                             -- two flips
+    _ = mul e_2 (mul e_3 (mul e_2 e_3)) := by rw [← mul_assoc, e_1_sq, one_mul]
+    _ = neg (mul e_2 (mul e_2 (mul e_3 e_3))) := by rw [f32, mul_neg]   -- the third flip
+    _ = neg one := by rw [e_3_sq, mul_one, e_2_sq]
 
 /-- `I₃² = (−1)^(r*(r−1)/2)` with `r = 3`: the 3D case of the general sign formula
     (`tasks/reference/pseudoscalar-square-sign.md`), read off `I_sq`. -/
 theorem I_sq_eq_sign : (mul I I).s = (-1 : ℝ) ^ (3 * (3 - 1) / 2) := by
-  simp only [mul, I, e_123]; norm_num
+  rw [I_sq]; norm_num [neg, one]
 
 /-- Reverse is an involution. -/
 theorem reverse_reverse (a : G3) : reverse (reverse a) = a := by
@@ -402,6 +439,13 @@ theorem IsVector.smul {a : G3} (ha : IsVector a) (k : ℝ) : IsVector (GacalcPro
   obtain ⟨hs, h12, h13, h23, h123⟩ := ha
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [GacalcProofs.G3.smul, hs, h12, h13, h23, h123]
 
+/-- Grade-1 is closed under addition. -/
+theorem IsVector.add {a b : G3} (ha : IsVector a) (hb : IsVector b) : IsVector (GacalcProofs.G3.add a b) := by
+  obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
+  obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp [GacalcProofs.G3.add, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]
+
 /-- Grade-1 is closed under subtraction. -/
 theorem IsVector.sub {a b : G3} (ha : IsVector a) (hb : IsVector b) : IsVector (GacalcProofs.G3.sub a b) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
@@ -485,23 +529,36 @@ theorem mul_vec_self {a : G3} (ha : IsVector a) : mul a a = scalar (normSq a) :=
   simp only [normSq, mul, reverse, scalar, zero, has, ha12, ha13, ha23, ha123]
   ext <;> ring
 
+/-- **Pythagoras for vectors**: if `u·v = 0` then `|u + v|² = |u|² + |v|²`. Multiply out
+    `(u + v)·(u + v)`; the two cross terms are `u·v = 0`. -/
+theorem normSq_add_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : dot u v = 0) :
+    normSq (add u v) = normSq u + normSq v := by
+  rw [← dot_self_vec_eq_normSq (hu.add hv), dot_add_left, dot_add_right, dot_add_right, dot_comm v u,
+    h, dot_self_vec_eq_normSq hu, dot_self_vec_eq_normSq hv]
+  ring
+
+/-- **Pythagoras with one leg flipped**: if `u·v = 0` then `|u − v|² = |u|² + |v|²` too. Turning a leg
+    around does not change the hypotenuse. -/
+theorem normSq_sub_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : dot u v = 0) :
+    normSq (sub u v) = normSq u + normSq v := by
+  rw [← dot_self_vec_eq_normSq (hu.sub hv), dot_sub_left, dot_sub_right, dot_sub_right, dot_comm v u,
+    h, dot_self_vec_eq_normSq hu, dot_self_vec_eq_normSq hv]
+  ring
+
 /-- **The dot product is the symmetric part of the geometric product** (3D): `½(ab + ba) = (a·b)*1`
-    for vectors — the 3D twin of `G2.dot_is_sym_part`, in object form. -/
+    for vectors. Split both products: the dot is the same in either order and the wedge changes sign,
+    so adding them keeps the dot twice and cancels the wedge. -/
 theorem dot_is_sym_part {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     smul (1 / 2) (add (mul a b) (mul b a)) = scalar (dot a b) := by
-  obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
-  obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [smul, scalar, zero, add, mul, dot, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]
-  ext <;> ring
+  rw [mul_eq_dot_add_wedge ha hb, mul_eq_dot_add_wedge hb ha, dot_comm b a, wedge_antisymm hb ha]
+  ext <;> simp only [smul, add, neg, scalar, zero] <;> ring
 
 /-- **The wedge product is the antisymmetric part of the geometric product** (3D): `½(ab − ba) = a∧b`
-    for vectors — the 3D twin of `G2.wedge_is_antisym_part`, in object form. -/
+    for vectors. The same split: subtracting cancels the dot and keeps the wedge twice. -/
 theorem wedge_is_antisym_part {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     smul (1 / 2) (sub (mul a b) (mul b a)) = wedge a b := by
-  obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
-  obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [smul, sub, mul, wedge, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]
-  ext <;> ring
+  rw [mul_eq_dot_add_wedge ha hb, mul_eq_dot_add_wedge hb ha, dot_comm b a, wedge_antisymm hb ha]
+  ext <;> simp only [smul, sub, add, neg, scalar, zero] <;> ring
 
 end G3
 

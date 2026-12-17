@@ -50,7 +50,8 @@ theorem norm_toE {a : G2} (ha : IsVector a) : ‖toE a‖ = magnitude a := by
   congr 1
   simp [toE, Fin.sum_univ_two, normSq, mul, reverse, has, ha12]; ring
 
-/-- Symmetry of the dot, proved by citing Mathlib's `real_inner_comm` through the bridge. -/
+/-- Symmetry of the dot, proved by citing Mathlib's `real_inner_comm` through the bridge. It repeats
+    `dot_comm` on purpose: the same fact reached through Mathlib's inner product. -/
 theorem dot_comm_of_inner {a b : G2} (ha : IsVector a) (hb : IsVector b) : dot a b = dot b a := by
   rw [dot_eq_inner ha hb, dot_eq_inner hb ha, real_inner_comm]
 

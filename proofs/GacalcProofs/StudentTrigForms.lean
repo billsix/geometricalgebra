@@ -106,7 +106,8 @@ theorem parallel_smul {a : G3} (ha : IsVector a) (_ha0 : normSq a ≠ 0) (k : �
   simp only [sin_between, hm, zero_div]
 
 /-- **Area = |a|*|b|*sin(θ)** — the student's area-of-a-parallelogram formula, from `area = |a∧b|`
-    and `sin_between = |a∧b| / (|a|*|b|)` (for nonzero `a`, `b`). -/
+    and `sin_between = |a∧b| / (|a|*|b|)` (for nonzero `a`, `b`). That the defined sine is the right
+    triangle's, height over hypotenuse, is `sin_between_eq_reject_div` in `RightTriangle.lean`. -/
 theorem area_eq_mag_mul_sin (a b : G3) (ha : magnitude a ≠ 0) (hb : magnitude b ≠ 0) :
     area a b = magnitude a * magnitude b * sin_between a b := by
   simp only [area, sin_between]
@@ -120,10 +121,10 @@ theorem dual_wedge_perp_left {a b : G3} (ha : IsVector a) (hb : IsVector b)
   simp only [cos_between, dual_wedge_perp_left_dot ha hb, zero_div]
 
 /-- …and to the right spanning vector (cosine 0) — for vectors that span a plane (`|a∧b|² ≠ 0`). -/
-theorem dual_wedge_perp_right {a b : G3} (hb : IsVector b)
+theorem dual_wedge_perp_right {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (_hab : normSq (wedge a b) ≠ 0) :
     cos_between (dual (wedge a b)) b = 0 := by
-  simp only [cos_between, dual_wedge_perp_right_dot hb, zero_div]
+  simp only [cos_between, dual_wedge_perp_right_dot ha hb, zero_div]
 
 /-- **A projection onto a plane is perpendicular to that plane's normal** (cosine 0). -/
 theorem proj_plane_perp_normal (a b c : G3)

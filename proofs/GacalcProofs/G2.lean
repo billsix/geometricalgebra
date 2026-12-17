@@ -194,6 +194,18 @@ theorem sub_mul (a b c : G2) : mul (sub a b) c = sub (mul a c) (mul b c) := by
 theorem mul_sub (a b c : G2) : mul a (sub b c) = sub (mul a b) (mul a c) := by
   simp only [mul, sub]; ext <;> ring
 
+/-- A minus sign pulls out of the **left** factor. -/
+theorem neg_mul (a b : G2) : mul (neg a) b = neg (mul a b) := by
+  simp only [mul, neg]; ext <;> ring
+
+/-- A minus sign pulls out of the **right** factor. -/
+theorem mul_neg (a b : G2) : mul a (neg b) = neg (mul a b) := by
+  simp only [mul, neg]; ext <;> ring
+
+/-- Two minus signs cancel: `−(−a) = a`. -/
+theorem neg_neg (a : G2) : neg (neg a) = a := by
+  simp only [neg]; ext <;> ring
+
 /-- A scalar pulls out of the **left** factor. -/
 theorem smul_mul (k : ℝ) (a b : G2) : mul (smul k a) b = smul k (mul a b) := by
   simp only [mul, smul]; ext <;> ring
@@ -268,8 +280,15 @@ theorem e_1_mul_e_12 : mul e_1 e_12 = e_2 := by simp only [mul, e_1, e_12, e_2];
 /-- e₂*e₁₂ = −e₁ (the second basis vector times the plane: a quarter turn, `e₂ ↦ −e₁`). -/
 theorem e_2_mul_e_12 : mul e_2 e_12 = neg e_1 := by simp only [mul, e_2, e_12, e_1, neg]; ext <;> ring
 
-/-- (e₁*e₂)² = −1. -/
-theorem e_12_sq : mul e_12 e_12 = neg one := by simp only [mul, e_12, neg, one]; ext <;> ring
+/-- **(e₁*e₂)² = −1**, by the book's flip (`blade-square-sign.rst`): slide the second `e₁` past `e₂`,
+    which costs one sign, and both pairs cancel to `1`. -/
+theorem e_12_sq : mul e_12 e_12 = neg one := by
+  calc mul e_12 e_12
+      = mul e_1 (mul (mul e_2 e_1) e_2) := by rw [← e_1_mul_e_2]; simp only [mul_assoc]
+    _ = neg (mul e_1 (mul (mul e_1 e_2) e_2)) := by
+        rw [e_2_mul_e_1, ← e_1_mul_e_2, neg_mul, mul_neg]          -- one flip
+    _ = neg (mul (mul e_1 e_1) (mul e_2 e_2)) := by simp only [mul_assoc]
+    _ = neg one := by rw [e_1_sq, e_2_sq, one_mul]                  -- both pairs cancel
 
 /-! ### Dot and wedge as the parts of the geometric product -/
 
@@ -285,6 +304,23 @@ theorem eq_vec_of_isVector {a : G2} (ha : IsVector a) : a = vec a.c1 a.c2 := by
 /-- A coordinate vector `vec x y` is a vector (grade 1) — lets a caller discharge the `IsVector`
     hypothesis of an object-level theorem when it holds a concrete `vec`. -/
 theorem isVector_vec (x y : ℝ) : IsVector (vec x y) := ⟨rfl, rfl⟩
+
+/-- Grade-1 is closed under scalar multiplication (2D). -/
+theorem IsVector.smul {a : G2} (ha : IsVector a) (k : ℝ) : IsVector (GacalcProofs.G2.smul k a) := by
+  obtain ⟨hs, h12⟩ := ha
+  refine ⟨?_, ?_⟩ <;> simp [GacalcProofs.G2.smul, hs, h12]
+
+/-- Grade-1 is closed under addition (2D). -/
+theorem IsVector.add {a b : G2} (ha : IsVector a) (hb : IsVector b) : IsVector (GacalcProofs.G2.add a b) := by
+  obtain ⟨has, ha12⟩ := ha
+  obtain ⟨hbs, hb12⟩ := hb
+  refine ⟨?_, ?_⟩ <;> simp [GacalcProofs.G2.add, has, ha12, hbs, hb12]
+
+/-- Grade-1 is closed under subtraction (2D). -/
+theorem IsVector.sub {a b : G2} (ha : IsVector a) (hb : IsVector b) : IsVector (GacalcProofs.G2.sub a b) := by
+  obtain ⟨has, ha12⟩ := ha
+  obtain ⟨hbs, hb12⟩ := hb
+  refine ⟨?_, ?_⟩ <;> simp [GacalcProofs.G2.sub, has, ha12, hbs, hb12]
 
 /-- A multivector is a **bivector** (grade 2 — the pseudoscalar's grade in 2D) exactly when its scalar
     and vector parts vanish — the 𝒢₂ mirror of Python's `is_bivector`. `zero` qualifies. -/
@@ -326,25 +362,6 @@ theorem dot_smul_right (k : ℝ) (u v : G2) : dot u (smul k v) = k * dot u v := 
 /-- **Leaf:** the dot product on coordinate vectors is `a₁*b₁ + a₂*b₂` (2D). -/
 theorem dot_vec (a1 a2 b1 b2 : ℝ) : dot (vec a1 a2) (vec b1 b2) = a1 * b1 + a2 * b2 := by
   simp only [dot, mul, vec]; ring
-
-/-- **The dot product is the symmetric part of the geometric product** (2D): `½(ab + ba) = (a·b)*1`
-    for vectors — the 2D twin of `G3.dot_is_sym_part`, in object form (the conclusion names the object
-    `(a·b)*1`, not a coordinate sum; only the proof drops to coordinates). -/
-theorem dot_is_sym_part {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    smul (1 / 2) (add (mul a b) (mul b a)) = scalar (dot a b) := by
-  obtain ⟨has, ha12⟩ := ha
-  obtain ⟨hbs, hb12⟩ := hb
-  simp only [smul, scalar, add, mul, dot, has, ha12, hbs, hb12]
-  ext <;> ring
-
-/-- **The wedge product is the antisymmetric part of the geometric product** (2D): `½(ab − ba) = a∧b`
-    for vectors — the 2D twin of `G3.wedge_is_antisym_part`, in object form. -/
-theorem wedge_is_antisym_part {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    smul (1 / 2) (sub (mul a b) (mul b a)) = wedge a b := by
-  obtain ⟨has, ha12⟩ := ha
-  obtain ⟨hbs, hb12⟩ := hb
-  simp only [smul, sub, mul, wedge, has, ha12, hbs, hb12]
-  ext <;> ring
 
 /-- The wedge distributes over subtraction on the right (2D). -/
 theorem wedge_sub_right (a u w : G2) : wedge a (sub u w) = sub (wedge a u) (wedge a w) := by
@@ -405,6 +422,21 @@ theorem vec_anticomm_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : do
   have hvu : dot v u = 0 := by rw [dot_comm v u]; exact h
   rw [mul_eq_wedge_of_perp hu hv h, mul_eq_wedge_of_perp hv hu hvu, wedge_antisymm hu hv]
 
+/-- **The dot product is the symmetric part of the geometric product** (2D): `½(ab + ba) = (a·b)*1`
+    for vectors. Split both products: the dot is the same in either order and the wedge changes sign,
+    so adding them keeps the dot twice and cancels the wedge. -/
+theorem dot_is_sym_part {a b : G2} (ha : IsVector a) (hb : IsVector b) :
+    smul (1 / 2) (add (mul a b) (mul b a)) = scalar (dot a b) := by
+  rw [mul_eq_dot_add_wedge ha hb, mul_eq_dot_add_wedge hb ha, dot_comm b a, wedge_antisymm hb ha]
+  ext <;> simp only [smul, add, neg, scalar] <;> ring
+
+/-- **The wedge product is the antisymmetric part of the geometric product** (2D): `½(ab − ba) = a∧b`
+    for vectors. The same split: subtracting cancels the dot and keeps the wedge twice. -/
+theorem wedge_is_antisym_part {a b : G2} (ha : IsVector a) (hb : IsVector b) :
+    smul (1 / 2) (sub (mul a b) (mul b a)) = wedge a b := by
+  rw [mul_eq_dot_add_wedge ha hb, mul_eq_dot_add_wedge hb ha, dot_comm b a, wedge_antisymm hb ha]
+  ext <;> simp only [smul, sub, add, neg, scalar] <;> ring
+
 /-- **A vector wedged with a bivector is zero in 𝒢₂**: grade 1 + 2 = 3 exceeds the dimension, so a
     vector has no component outside the pseudoscalar plane — object form over `IsVector`/`IsBivector`. -/
 theorem wedge_isVector_isBivector_eq_zero {a B : G2} (ha : IsVector a) (hB : IsBivector B) :
@@ -416,14 +448,13 @@ theorem wedge_isVector_isBivector_eq_zero {a B : G2} (ha : IsVector a) (hB : IsB
 /-! ### Duals and the pseudoscalar -/
 
 /-- The unit pseudoscalar squares to −1 (a scalar): `I² = −1`. Object form (`neg one`, not the
-    coordinate literal `⟨-1,0,0,0⟩`), matching `G3.I_sq`. -/
-theorem I_sq : mul I I = neg one := by
-  simp only [mul, I, e_12, neg, one]; ext <;> ring
+    coordinate literal `⟨-1,0,0,0⟩`), matching `G3.I_sq`. `I` is `e₁*e₂`, so this is `e_12_sq`. -/
+theorem I_sq : mul I I = neg one := e_12_sq
 
 /-- I² = (−1)^(r*(r−1)/2) with r = 2 — the special case of the general
     pseudoscalar-square sign (`tasks/reference/pseudoscalar-square-sign.md`). -/
 theorem I_sq_eq_sign : (mul I I).s = (-1 : ℝ) ^ (2 * (2 - 1) / 2) := by
-  simp only [mul, I, e_12]; norm_num
+  rw [I_sq]; norm_num [neg, one]
 
 /-! ### The dual, and: the dual of a vector is perpendicular to it (2D) -/
 
@@ -487,6 +518,22 @@ theorem mul_vec_self {a : G2} (ha : IsVector a) :
   obtain ⟨has, ha12⟩ := ha
   simp only [mul, normSq, reverse, scalar, has, ha12]
   ext <;> ring
+
+/-- **Pythagoras for vectors**: if `u·v = 0` then `|u + v|² = |u|² + |v|²`. Multiply out
+    `(u + v)·(u + v)`; the two cross terms are `u·v = 0`. -/
+theorem normSq_add_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : dot u v = 0) :
+    normSq (add u v) = normSq u + normSq v := by
+  rw [← dot_self_vec_eq_normSq (hu.add hv), dot_add_left, dot_add_right, dot_add_right, dot_comm v u,
+    h, dot_self_vec_eq_normSq hu, dot_self_vec_eq_normSq hv]
+  ring
+
+/-- **Pythagoras with one leg flipped**: if `u·v = 0` then `|u − v|² = |u|² + |v|²` too. Turning a leg
+    around does not change the hypotenuse. -/
+theorem normSq_sub_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : dot u v = 0) :
+    normSq (sub u v) = normSq u + normSq v := by
+  rw [← dot_self_vec_eq_normSq (hu.sub hv), dot_sub_left, dot_sub_right, dot_sub_right, dot_comm v u,
+    h, dot_self_vec_eq_normSq hu, dot_self_vec_eq_normSq hv]
+  ring
 
 end G2
 

@@ -34,8 +34,9 @@ theorem perp_iff_mul_eq_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     case. See the module note on the Python `is_parallel_to`'s narrower `cosine == 1`. -/
 theorem wedge_parallel_smul {a : G3} (ha : IsVector a) (k : ℝ) :
     wedge a (smul k a) = zero := by
-  obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
-  ext <;> simp only [wedge, smul, zero, has, ha12, ha13, ha23, ha123] <;> ring
+  -- `a ∧ (k*a) = k*(a ∧ a)`, and `a ∧ a = 0`
+  rw [wedge_smul_right, wedge_self_vec ha]
+  ext <;> simp only [smul, zero, mul_zero]
 
 /-- **Wedge zero ⟹ parallel** (the converse of `wedge_parallel_smul`): for vectors `a`, `b` with
     `a ≠ 0`, if `a ∧ b = 0` then `b = k*a` for some real `k`. The three bivector components of
