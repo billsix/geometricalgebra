@@ -125,8 +125,10 @@ implementation.
 
 - **What's planned:** a dimension-general algebra, with the general pseudoscalar sign
   and Hestenes dot/wedge (`tasks/lean-general-gn-product-and-hestenes-dot-wedge.md`,
-  deferred); the general multivector inverse; the Lean→notebook pipeline. The original
-  program (`tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`) is complete.
+  approved 2026-12-17; a prototype is in `tasks/adhoc/lean-general-gn/GnPrototype.lean`,
+  not yet in the library); the general multivector inverse; the Lean→notebook pipeline.
+  The original program (`tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`) is
+  complete.
 
 Beginner orientation to Lean and how proofs/reuse work:
 `tasks/reference/lean-for-gacalc.md`.

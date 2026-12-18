@@ -964,11 +964,12 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 
 Remaining (the umbrella is archived,
 `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`): the general-n algebra
-with the general pseudoscalar sign and Hestenes dot/wedge (deferred), the general
-multivector inverse and the Lean→notebook pipeline — each its own task. Landed: the 3D
-rotor angle theorem (2026-10-05, `PlaneRotation3D.lean`) and the reciprocal frame
-(2026-11-07, `ReciprocalFrame2D/3D.lean`), and the rest of `frame.py` (2026-12-10, the
-same files).
+with the general pseudoscalar sign and Hestenes dot/wedge (approved 2026-12-17; a
+prototype is in `tasks/adhoc/lean-general-gn/GnPrototype.lean`, not yet in the library;
+`tasks/lean-general-gn-product-and-hestenes-dot-wedge.md`), the general multivector
+inverse and the Lean→notebook pipeline — each its own task. Landed: the 3D rotor angle
+theorem (2026-10-05, `PlaneRotation3D.lean`) and the reciprocal frame (2026-11-07,
+`ReciprocalFrame2D/3D.lean`), and the rest of `frame.py` (2026-12-10, the same files).
 
 ## Coverage map (public method → Lean coverage)
 
@@ -1013,13 +1014,14 @@ and `10/02/`.) The modules outside this table are in the subsection that follows
 | `measure.volume` | HAS | `volume_sq_vec` (= `signedVolume²`) (Measures.lean), `volume_eq_base_mul_height` (RightTriangle.lean) |
 | `measure.signed_area` | HAS | `G2.signedArea` (= `(a∧b).c12`), `signedArea_eq` (= a₁ * b₂−a₂ * b₁), `normSq_wedge_eq_signedArea_sq` (Measures.lean) |
 | `measure.signed_volume` | HAS | `dot_cross_eq_signedVolume` (Cross); = `Matrix.det`: `signedVolume_eq_det` (MathlibBridge) |
-| `measure.content` (general `n`) | NONE | deferred — needs the general-`Gn` layer (`lean-general-gn-product-and-hestenes-dot-wedge`); k=2,3 are the proven `area`/`volume` |
+| `measure.content` (general `n`) | NONE | needs the general-`Gn` layer (`lean-general-gn-product-and-hestenes-dot-wedge`, approved 2026-12-17); k=2,3 are the proven `area`/`volume` |
 
 Still owned by open tasks: the general graded `inner_product` and general `content`
-(`lean-general-gn-product-and-hestenes-dot-wedge`, deferred). The general mixed-grade
-`inverse` is proven for 𝒢₂/𝒢₃ in Lean only (`GeneralInverse.lean`, 2026-11-18).
-Everything else in the table is proven; the from-rotation derivations and the Mathlib
-bridges are recorded in the archived step tasks under `tasks/archive/2026/10/04/`.
+(`lean-general-gn-product-and-hestenes-dot-wedge`, approved 2026-12-17, prototype only).
+The general mixed-grade `inverse` is proven for 𝒢₂/𝒢₃ in Lean only
+(`GeneralInverse.lean`, 2026-11-18). Everything else in the table is proven; the
+from-rotation derivations and the Mathlib bridges are recorded in the archived step
+tasks under `tasks/archive/2026/10/04/`.
 
 ### The modules outside the original audit — `standardposition`, `functions`, `transforms`, `g1`
 
@@ -1027,7 +1029,7 @@ The table above covers `base`/`vectorcalc`/`measure`. Six further modules were b
 into scope on 2026-10-04
 (`tasks/archive/2026/10/04/lean-coverage-extend-transforms-frame-gn.md`); frames are
 their own task, the 3D rotor angle theorem landed 2026-10-05 (`PlaneRotation3D.lean`),
-and `gn` waits on a general-n algebra.
+and `gn` waits on the general-n algebra (approved 2026-12-17, prototype only).
 
 | Python | Status | Lean |
 | -- | -- | -- |
@@ -1048,7 +1050,7 @@ and `gn` waits on a general-n algebra.
 | `Frame.coefficients`, `iter(frame)` | HAS | n = 2, 3: `frame_coefficients_triangular`, `rebuild_second`, `rebuild_third`; the squared lengths `normSq_reject_mul`, `normSq_reject_line_mul`, `normSq_reject_plane_mul`, `prod_normSq_orthogonal`; the peel's `(w·y)/(w·v)` coordinates `peel*_eq_coordinate` (ReciprocalFrame2D/3D) |
 | `are_linearly_independent`, `is_frame` | HAS | two vectors: `wedge_eq_zero_iff_parallel` (Predicates2D/3D); three in 𝒢₃, for a nondegenerate plane: `vol3_eq_zero_iff_inPlane` (ReciprocalFrame3D) |
 | `prefix_blades` | plumbing — no theorem | the prefix wedges `a₁`, `a₁ ∧ a₂`, `vol3` appear inside the theorems above |
-| `gn.py` | NONE | `tasks/lean-general-gn-product-and-hestenes-dot-wedge.md` (deferred) |
+| `gn.py` | NONE | `tasks/lean-general-gn-product-and-hestenes-dot-wedge.md` (approved 2026-12-17; prototype only) |
 
 ### Which rotation development backs which book page and Python function
 

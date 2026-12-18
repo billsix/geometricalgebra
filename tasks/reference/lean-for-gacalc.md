@@ -315,8 +315,10 @@ Mathlib version resolution is lake's own, not hand-picked):
   `proofs/GacalcProofs/MathlibBridge.lean` (dot ↦ `inner`, wedge ↦ `det`/
   `crossProduct`, rotation ↦ `Orientation.rotation`), and the pseudoscalar sign is
   proved for n = 1, 2, 3. Still open, as their own tasks: the general-n algebra (and the
-  general pseudoscalar sign with it), the general multivector inverse, the Lean→notebook
-  pipeline, frames.
+  general pseudoscalar sign with it; approved 2026-12-17; a prototype is in
+  `tasks/adhoc/lean-general-gn/GnPrototype.lean`, not yet in the library, see
+  `tasks/lean-general-gn-product-and-hestenes-dot-wedge.md`), the general multivector
+  inverse, the Lean→notebook pipeline, frames.
 
 ## Reading a theorem's hypotheses, and spotting what is extra
 
