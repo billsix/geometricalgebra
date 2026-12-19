@@ -1,0 +1,567 @@
+import Mathlib
+
+/-! # 𝒢ₙ, the geometric algebra of every dimension `n`
+
+    A multivector of 𝒢ₙ is a table of `2ⁿ` real coefficients, one for each set of basis-vector
+    indices: the same data as gacalc's `Gn` blade dictionary (`src/gacalc/gn.py`), with the missing
+    keys stored as zeros. Everything follows from one rule for blades, `e_S * e_T = ± e_{S ∆ T}`: an
+    index in both sets cancels (`eᵢ*eᵢ = 1`), and the sign counts the pairs that are out of order.
+
+    `G2.lean` and `G3.lean` write their algebras out coefficient by coefficient and stay as they
+    are; `GnG2G3.lean` proves they are this algebra at `n = 2` and `n = 3`. Unlike them, `Gn n` is a
+    ring, so these files write `+`, `*` and `•`, and `noncomm_ring`, `abel` and `module` work.
+
+    1. The data structure and the product (`Gn`, `sign`, `mul_apply`).
+    2. The sign is multiplicative (`sign_symmDiff_left`/`_right`), so the product is associative
+       (`Gn.mul_assoc`), and 𝒢ₙ is a ring.
+    3. `I² = (−1)^(n*(n−1)/2)` (`I_sq`); reversing a product reverses its factors; the grade
+       involution.
+    4. `|A|² = ⟨A~*A⟩₀` is the sum of the squared coefficients.
+    5. Grades, vectors, and Hestenes' dot and wedge (`inner`, `outer`); `a*b = a·b + a∧b`;
+       Lagrange's identity and Cauchy–Schwarz.
+    6. Vectors from coordinates (`vec`).
+
+    The angle between two vectors is in `GnAngle.lean`, the wedge of `k` vectors in
+    `GnWedgeList.lean`, and the map from Mathlib's `CliffordAlgebra` in `GnMathlibBridge.lean`. -/
+
+open Finset
+open scoped symmDiff
+
+namespace GacalcProofs
+
+/-! ## 1. The data structure -/
+
+/-- A basis blade of 𝒢ₙ: the set of its basis vectors' indices. `{0, 2}` is `e₁*e₃`. -/
+abbrev Gn.Blade (n : ℕ) : Type := Finset (Fin n)
+
+/-- A multivector of 𝒢ₙ: one real coefficient for each of the `2ⁿ` basis blades. -/
+def Gn (n : ℕ) : Type := Gn.Blade n → ℝ
+
+namespace Gn
+
+variable {n : ℕ}
+
+noncomputable instance : AddCommGroup (Gn n) := inferInstanceAs (AddCommGroup (Blade n → ℝ))
+noncomputable instance : Module ℝ (Gn n) := inferInstanceAs (Module ℝ (Blade n → ℝ))
+
+@[ext] protected theorem ext {A B : Gn n} (h : ∀ S, A S = B S) : A = B := funext h
+
+@[simp] theorem add_apply (A B : Gn n) (S : Blade n) : (A + B) S = A S + B S := rfl
+@[simp] theorem sub_apply (A B : Gn n) (S : Blade n) : (A - B) S = A S - B S := rfl
+@[simp] theorem neg_apply (A : Gn n) (S : Blade n) : (-A) S = -A S := rfl
+@[simp] theorem zero_apply (S : Blade n) : (0 : Gn n) S = 0 := rfl
+@[simp] theorem smul_apply (k : ℝ) (A : Gn n) (S : Blade n) : (k • A) S = k * A S := rfl
+
+/-- Moving `e_j` left past `e_i`: a sign if they are out of order, none otherwise. -/
+def swapSign (i j : Fin n) : ℤ := if j < i then -1 else 1
+
+/-- The sign of `e_S * e_T`: one flip for each pair that is out of order. -/
+def sign (S T : Blade n) : ℤ := ∏ i ∈ S, ∏ j ∈ T, swapSign i j
+
+/-- The **geometric product**: `e_S * e_T = ± e_{S ∆ T}`, extended to sums. The coefficient on `C`
+    collects the pairs of blades whose product is `C`: any `S`, with `S ∆ C`. -/
+noncomputable instance : Mul (Gn n) where
+  mul A B := fun C => ∑ S, (sign S (S ∆ C) : ℝ) * A S * B (S ∆ C)
+
+theorem mul_apply (A B : Gn n) (C : Blade n) :
+    (A * B) C = ∑ S, (sign S (S ∆ C) : ℝ) * A S * B (S ∆ C) := rfl
+
+/-- The basis blade `e_S`. -/
+noncomputable def e (S : Blade n) : Gn n := fun T => if T = S then 1 else 0
+
+noncomputable instance : One (Gn n) := ⟨e ∅⟩
+
+theorem one_apply (S : Blade n) : (1 : Gn n) S = if S = ∅ then 1 else 0 := rfl
+
+/-! ## 2. The sign rule, and why the product is associative -/
+
+theorem swapSign_mul_self (i j : Fin n) : swapSign i j * swapSign i j = 1 := by
+  unfold swapSign; split <;> norm_num
+
+/-- A product of signs over `S ∆ T` is the product over `S` times the product over `T`: an index in
+    both is counted twice, and its sign squares to `1`. -/
+theorem prod_symmDiff (f : Fin n → ℤ) (hf : ∀ i, f i * f i = 1) (S T : Blade n) :
+    ∏ i ∈ S ∆ T, f i = (∏ i ∈ S, f i) * ∏ i ∈ T, f i := by
+  have hd : Disjoint (S \ T) (T \ S) := disjoint_sdiff_sdiff
+  have hS := Finset.prod_inter_mul_prod_sdiff S T f
+  have hT := Finset.prod_inter_mul_prod_sdiff T S f
+  have hI : (∏ i ∈ S ∩ T, f i) * ∏ i ∈ S ∩ T, f i = 1 := by
+    rw [← Finset.prod_mul_distrib]; exact Finset.prod_eq_one fun i _ => hf i
+  rw [Finset.inter_comm T S] at hT
+  rw [symmDiff_def, Finset.sup_eq_union, Finset.prod_union hd, ← hS, ← hT]
+  linear_combination (-(∏ i ∈ S \ T, f i) * ∏ i ∈ T \ S, f i) * hI
+
+theorem rowSign_mul_self (i : Fin n) (T : Blade n) :
+    (∏ j ∈ T, swapSign i j) * ∏ j ∈ T, swapSign i j = 1 := by
+  rw [← Finset.prod_mul_distrib]; exact Finset.prod_eq_one fun j _ => swapSign_mul_self i j
+
+theorem sign_mul_self (S T : Blade n) : sign S T * sign S T = 1 := by
+  rw [sign, ← Finset.prod_mul_distrib]; exact Finset.prod_eq_one fun i _ => rowSign_mul_self i T
+
+/-- The sign is multiplicative on the left … -/
+theorem sign_symmDiff_left (S T U : Blade n) : sign (S ∆ T) U = sign S U * sign T U :=
+  prod_symmDiff _ (fun i => rowSign_mul_self i U) S T
+
+/-- … and on the right. -/
+theorem sign_symmDiff_right (S T U : Blade n) : sign S (T ∆ U) = sign S T * sign S U := by
+  simp only [sign, ← Finset.prod_mul_distrib]
+  exact Finset.prod_congr rfl fun i _ => prod_symmDiff _ (swapSign_mul_self i) T U
+
+@[simp] theorem sign_empty_left (S : Blade n) : sign ∅ S = 1 := by simp [sign]
+@[simp] theorem sign_empty_right (S : Blade n) : sign S ∅ = 1 := by simp [sign]
+
+/-- `S ↦ T ∆ S` is its own inverse, so it only reorders a sum over blades. -/
+theorem sum_symmDiff (T : Blade n) (f : Blade n → ℝ) : ∑ S, f (T ∆ S) = ∑ S, f S :=
+  Equiv.sum_comp (Function.Involutive.toPerm (T ∆ ·) fun S => symmDiff_symmDiff_cancel_left T S) f
+
+/-- **The geometric product is associative**, in every dimension. -/
+protected theorem mul_assoc (A B C : Gn n) : A * B * C = A * (B * C) := by
+  ext W
+  simp only [mul_apply, Finset.mul_sum, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun S _ => ?_
+  rw [← sum_symmDiff S]
+  refine Finset.sum_congr rfl fun T _ => ?_
+  have h1 : S ∆ (S ∆ T) = T := symmDiff_symmDiff_cancel_left S T
+  have h2 : T ∆ (S ∆ W) = S ∆ T ∆ W := by rw [← symmDiff_assoc, symmDiff_comm T S]
+  have h3 : S ∆ W = T ∆ (S ∆ T ∆ W) := by rw [← h2, symmDiff_symmDiff_cancel_left]
+  have hs : sign (S ∆ T) (S ∆ T ∆ W) * sign S T = sign S (S ∆ W) * sign T (S ∆ T ∆ W) := by
+    have h4 : sign S (S ∆ W) = sign S T * sign S (S ∆ T ∆ W) := by rw [← sign_symmDiff_right, ← h3]
+    rw [sign_symmDiff_left S T, h4]; ring
+  rw [h1, h2]
+  have hs' : (sign (S ∆ T) (S ∆ T ∆ W) : ℝ) * sign S T = sign S (S ∆ W) * sign T (S ∆ T ∆ W) := by
+    exact_mod_cast hs
+  linear_combination (A S * B T * C (S ∆ T ∆ W)) * hs'
+
+protected theorem one_mul (A : Gn n) : 1 * A = A := by
+  ext C
+  have hC : ∅ ∆ C = C := bot_symmDiff C
+  rw [mul_apply, Finset.sum_eq_single ∅]
+  · simp [one_apply, hC]
+  · intro S _ hS; simp [one_apply, hS]
+  · simp
+
+protected theorem mul_one (A : Gn n) : A * 1 = A := by
+  ext C
+  rw [mul_apply, Finset.sum_eq_single C]
+  · simp [one_apply]
+  · intro S _ hS
+    have : S ∆ C ≠ ∅ := fun h => hS (symmDiff_eq_bot.mp h)
+    simp [one_apply, this]
+  · simp
+
+/-- 𝒢ₙ is a ring, so `noncomm_ring` and `abel` work on multivectors. -/
+noncomputable instance : Ring (Gn n) where
+  __ := (inferInstance : AddCommGroup (Gn n))
+  mul := (· * ·)
+  one := 1
+  mul_assoc := Gn.mul_assoc
+  one_mul := Gn.one_mul
+  mul_one := Gn.mul_one
+  zero_mul A := by ext C; simp [mul_apply]
+  mul_zero A := by ext C; simp [mul_apply]
+  left_distrib A B C := by
+    ext W; simp only [mul_apply, add_apply, mul_add, Finset.sum_add_distrib]
+  right_distrib A B C := by
+    ext W; simp only [mul_apply, add_apply, mul_add, add_mul, Finset.sum_add_distrib]
+
+/-- … and an algebra over the reals: numbers pull out of products. -/
+noncomputable instance : Algebra ℝ (Gn n) :=
+  Algebra.ofModule
+    (fun k A B => by
+      ext C; simp only [mul_apply, smul_apply, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun _ _ => by ring)
+    (fun k A B => by
+      ext C; simp only [mul_apply, smul_apply, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun _ _ => by ring)
+
+/-- The blade rule itself: `e_S * e_T = ± e_{S ∆ T}`. -/
+theorem e_mul_e (S T : Blade n) : e S * e T = (sign S T : ℝ) • e (S ∆ T) := by
+  ext C
+  rw [mul_apply, Finset.sum_eq_single S]
+  · by_cases h : C = S ∆ T
+    · subst h; simp [e]
+    · have : S ∆ C ≠ T := fun h' => h (by rw [← h', symmDiff_symmDiff_cancel_left])
+      simp [e, h, this]
+  · intro U _ hU; simp [e, hU]
+  · simp
+
+/-! ## 3. The pseudoscalar's square in every dimension, the reverse and the grade involution -/
+
+/-- **`e_S * e_S = (−1)^(r*(r−1)/2)`** for a blade of `r` basis vectors (`r choose 2`): the last one
+    passes the other `r − 1`, then the same for what is left. -/
+theorem sign_self (S : Blade n) : sign S S = (-1) ^ S.card.choose 2 := by
+  induction S using Finset.induction_on_max with
+  | empty => simp
+  | insert m s hm ih =>
+    have hms : m ∉ s := fun h => lt_irrefl _ (hm m h)
+    have hrow : ∏ j ∈ insert m s, swapSign m j = (-1) ^ s.card := by
+      rw [Finset.prod_insert hms, swapSign, ite_eq_right (lt_irrefl _), one_mul]
+      rw [Finset.prod_congr rfl fun j hj => show swapSign m j = -1 from ite_eq_left (hm j hj),
+        Finset.prod_const]
+    have hrest : ∏ i ∈ s, ∏ j ∈ insert m s, swapSign i j = sign s s := by
+      refine Finset.prod_congr rfl fun i hi => ?_
+      rw [Finset.prod_insert hms, swapSign, ite_eq_right (not_lt_of_gt (hm i hi)), one_mul]
+    rw [sign, Finset.prod_insert hms, hrow, hrest, ih, Finset.card_insert_of_notMem hms, ← pow_add]
+    congr 1
+    rw [Nat.choose_succ_succ' s.card 1, Nat.choose_one_right]
+
+/-- The unit pseudoscalar `e₁*…*eₙ`. -/
+noncomputable def I : Gn n := e univ
+
+/-- **`I² = (−1)^(n*(n−1)/2)` in every dimension.** -/
+theorem I_sq : (I : Gn n) * I = ((-1 : ℝ) ^ n.choose 2) • 1 := by
+  rw [I, e_mul_e, sign_self, symmDiff_self, Finset.card_univ, Fintype.card_fin]
+  push_cast; rfl
+
+/-- The **reverse**: each blade's factors in the opposite order, `(−1)^(r*(r−1)/2)` on grade `r`
+    (`sign_self`). -/
+noncomputable def reverse (A : Gn n) : Gn n := fun S => (sign S S : ℝ) * A S
+
+/-- **Reversing a product reverses the factors**: `(A*B)~ = B~ * A~`. -/
+theorem reverse_mul (A B : Gn n) : reverse (A * B) = reverse B * reverse A := by
+  ext C
+  simp only [reverse, mul_apply, Finset.mul_sum]
+  rw [← sum_symmDiff C]
+  refine Finset.sum_congr rfl fun S _ => ?_
+  have h1 : C ∆ S ∆ C = S := by rw [symmDiff_comm C S, symmDiff_symmDiff_cancel_right]
+  have h2 : C ∆ S = S ∆ C := symmDiff_comm C S
+  rw [h1, h2]
+  have hC : C = S ∆ (S ∆ C) := (symmDiff_symmDiff_cancel_left S C).symm
+  have hs : sign C C * sign (S ∆ C) S = sign S (S ∆ C) * sign S S * sign (S ∆ C) (S ∆ C) := by
+    generalize hT : S ∆ C = T at *
+    rw [hC, sign_symmDiff_left, sign_symmDiff_right, sign_symmDiff_right]
+    linear_combination (sign S S * sign S T * sign T T) * sign_mul_self T S
+  have hs' : (sign C C : ℝ) * sign (S ∆ C) S
+      = sign S (S ∆ C) * sign S S * sign (S ∆ C) (S ∆ C) := by exact_mod_cast hs
+  linear_combination (A (S ∆ C) * B S) * hs'
+
+theorem reverse_sub (A B : Gn n) : reverse (A - B) = reverse A - reverse B := by
+  ext S; simp only [reverse, sub_apply]; ring
+
+theorem reverse_smul (k : ℝ) (A : Gn n) : reverse (k • A) = k • reverse A := by
+  ext S; simp only [reverse, smul_apply]; ring
+
+theorem reverse_one : reverse (1 : Gn n) = 1 := by
+  ext S; by_cases h : S = ∅ <;> simp [reverse, one_apply, h]
+
+/-- The **grade involution** `A^`: a sign on every odd grade. -/
+noncomputable def involute (A : Gn n) : Gn n := fun S => (-1) ^ S.card * A S
+
+theorem neg_one_pow_symmDiff (S T : Blade n) :
+    (-1 : ℤ) ^ (S ∆ T).card = (-1) ^ S.card * (-1) ^ T.card := by
+  simpa using prod_symmDiff (fun _ : Fin n => (-1 : ℤ)) (fun _ => by norm_num) S T
+
+theorem involute_mul (A B : Gn n) : involute (A * B) = involute A * involute B := by
+  ext C
+  simp only [involute, mul_apply, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun S _ => ?_
+  have h := neg_one_pow_symmDiff S (S ∆ C)
+  rw [symmDiff_symmDiff_cancel_left] at h
+  have h' : (-1 : ℝ) ^ C.card = (-1) ^ S.card * (-1) ^ (S ∆ C).card := by exact_mod_cast h
+  rw [h']; ring
+
+theorem involute_add (A B : Gn n) : involute (A + B) = involute A + involute B := by
+  ext S; simp only [involute, add_apply]; ring
+theorem involute_smul (k : ℝ) (A : Gn n) : involute (k • A) = k • involute A := by
+  ext S; simp only [involute, smul_apply]; ring
+theorem involute_one : involute (1 : Gn n) = 1 := by
+  ext S; by_cases h : S = ∅ <;> simp [involute, one_apply, h]
+theorem involute_involute (A : Gn n) : involute (involute A) = A := by
+  ext S; simp only [involute, ← mul_assoc, ← pow_add, ← two_mul]; simp
+
+/-! ## 4. Magnitude -/
+
+/-- `|A|²`, the plain-number part of `A~ * A`, as in Hestenes. -/
+noncomputable def normSq (A : Gn n) : ℝ := (reverse A * A) ∅
+
+/-- `|A|²` is the sum of the squared coefficients. -/
+theorem normSq_eq_sum (A : Gn n) : normSq A = ∑ S, A S ^ 2 := by
+  rw [normSq, mul_apply]
+  refine Finset.sum_congr rfl fun S _ => ?_
+  have h : (sign S S : ℝ) * sign S S = 1 := by exact_mod_cast sign_mul_self S S
+  have hS : S ∆ ∅ = S := symmDiff_bot S
+  rw [hS, reverse]; linear_combination (A S ^ 2) * h
+
+theorem normSq_nonneg (A : Gn n) : 0 ≤ normSq A := by
+  rw [normSq_eq_sum]; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+theorem normSq_eq_zero {A : Gn n} : normSq A = 0 ↔ A = 0 := by
+  have h0 : ∀ S ∈ (univ : Finset (Blade n)), 0 ≤ A S ^ 2 := fun _ _ => sq_nonneg _
+  rw [normSq_eq_sum, Finset.sum_eq_zero_iff_of_nonneg h0]
+  constructor
+  · intro h; ext S; simpa using h S (Finset.mem_univ S)
+  · rintro rfl S _; simp
+
+/-- The magnitude `|A|`. -/
+noncomputable def magnitude (A : Gn n) : ℝ := √(normSq A)
+
+theorem magnitude_sq (A : Gn n) : magnitude A ^ 2 = normSq A := Real.sq_sqrt (normSq_nonneg A)
+
+theorem magnitude_nonneg (A : Gn n) : 0 ≤ magnitude A := Real.sqrt_nonneg _
+
+theorem magnitude_pos {A : Gn n} (h : A ≠ 0) : 0 < magnitude A :=
+  Real.sqrt_pos.mpr ((normSq_nonneg A).lt_of_ne fun h0 => h (normSq_eq_zero.mp h0.symm))
+
+/-- The plain-number part does not care about the order of two factors. -/
+theorem scalar_mul_comm (A B : Gn n) : (A * B) ∅ = (B * A) ∅ := by
+  simp only [mul_apply]
+  refine Finset.sum_congr rfl fun S _ => ?_
+  have h : S ∆ ∅ = S := symmDiff_bot S
+  rw [h]; ring
+
+/-! ## 5. Grades, and Hestenes' dot and wedge -/
+
+/-- `⟨A⟩_r`, the grade-`r` part: the coefficients on blades of `r` basis vectors. -/
+noncomputable def gradePart (r : ℕ) (A : Gn n) : Gn n := fun S => if S.card = r then A S else 0
+
+@[simp] theorem gradePart_zero (r : ℕ) : gradePart r (0 : Gn n) = 0 := by
+  ext S; simp [gradePart]
+
+/-- A multivector is the sum of its grades. -/
+theorem sum_gradePart (A : Gn n) : ∑ r ∈ range (n + 1), gradePart r A = A := by
+  ext S
+  have happ : (∑ r ∈ range (n + 1), gradePart r A) S = ∑ r ∈ range (n + 1), gradePart r A S :=
+    Finset.sum_apply S _ _
+  have hS : S.card < n + 1 := Nat.lt_succ_of_le (by simpa using Finset.card_le_univ S)
+  rw [happ]; simp [gradePart, hS]
+
+/-- A vector: only grade 1. -/
+def IsVector (a : Gn n) : Prop := ∀ S, S.card ≠ 1 → a S = 0
+
+theorem IsVector.add {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : IsVector (a + b) :=
+  fun S hS => by simp [ha S hS, hb S hS]
+theorem IsVector.sub {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : IsVector (a - b) :=
+  fun S hS => by simp [ha S hS, hb S hS]
+theorem IsVector.smul {a : Gn n} (ha : IsVector a) (k : ℝ) : IsVector (k • a) :=
+  fun S hS => by simp [ha S hS]
+
+/-- Hestenes' **inner product** of multivectors (H&S eq. 1.21): `⟨⟨A⟩_r ⟨B⟩_s⟩_{|r−s|}` summed over the
+    grades, with `0` when either is a plain number. -/
+noncomputable def inner (A B : Gn n) : Gn n :=
+  ∑ r ∈ range (n + 1), ∑ s ∈ range (n + 1),
+    if r = 0 ∨ s = 0 then 0 else gradePart (max r s - min r s) (gradePart r A * gradePart s B)
+
+/-- Hestenes' **outer product** (H&S eq. 1.22): `⟨⟨A⟩_r ⟨B⟩_s⟩_{r+s}` summed over the grades. -/
+noncomputable def outer (A B : Gn n) : Gn n :=
+  ∑ r ∈ range (n + 1), ∑ s ∈ range (n + 1), gradePart (r + s) (gradePart r A * gradePart s B)
+
+/-- The dot product of two vectors, as a number: the plain-number part of `a*b`. -/
+noncomputable def dot (a b : Gn n) : ℝ := (a * b) ∅
+
+/-- The wedge of two vectors: the grade-2 part of `a*b`. -/
+noncomputable def wedge (a b : Gn n) : Gn n := gradePart 2 (a * b)
+
+/-- The product of two vectors has only grades 0 and 2: two singletons differ in 0 or 2 places. -/
+theorem mul_vec_grades {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (C : Blade n)
+    (h0 : C ≠ ∅) (h2 : C.card ≠ 2) : (a * b) C = 0 := by
+  rw [mul_apply]
+  refine Finset.sum_eq_zero fun S _ => ?_
+  by_cases hS : S.card = 1
+  · by_cases hT : (S ∆ C).card = 1
+    · exfalso
+      obtain ⟨i, rfl⟩ := Finset.card_eq_one.mp hS
+      obtain ⟨j, hj⟩ := Finset.card_eq_one.mp hT
+      have hC : C = {i} ∆ {j} := by rw [← hj, symmDiff_symmDiff_cancel_left]
+      by_cases hij : i = j
+      · subst hij; exact h0 (by rw [hC, symmDiff_self]; rfl)
+      · apply h2
+        have hd : Disjoint ({i} : Blade n) {j} := by simpa using hij
+        rw [hC, hd.symmDiff_eq_sup, Finset.sup_eq_union, Finset.card_union_of_disjoint hd]
+        simp
+    · rw [hb _ hT, mul_zero]
+  · rw [ha S hS, mul_zero, zero_mul]
+
+/-- **The fundamental identity `a*b = a·b + a∧b`**, for vectors in every dimension. -/
+theorem mul_eq_dot_add_wedge {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
+    a * b = dot a b • 1 + wedge a b := by
+  ext C
+  by_cases h0 : C = ∅
+  · subst h0; simp [dot, wedge, gradePart, one_apply]
+  · by_cases h2 : C.card = 2
+    · simp [wedge, gradePart, one_apply, h0, h2]
+    · simp [wedge, gradePart, one_apply, h0, h2, mul_vec_grades ha hb C h0 h2]
+
+/-- Reversing does nothing to a vector. -/
+theorem reverse_vec {a : Gn n} (ha : IsVector a) : reverse a = a := by
+  ext S
+  by_cases hS : S.card = 1
+  · simp [reverse, sign_self, hS]
+  · simp [reverse, ha S hS]
+
+theorem involute_vec {v : Gn n} (hv : IsVector v) : involute v = -v := by
+  ext S; by_cases hS : S.card = 1 <;> simp [involute, hS, hv S]
+
+theorem reverse_mul_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
+    reverse (a * b) = b * a := by
+  rw [reverse_mul, reverse_vec ha, reverse_vec hb]
+
+theorem dot_comm {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : dot a b = dot b a := by
+  rw [dot, dot, ← reverse_mul_vec ha hb]; simp [reverse]
+
+/-- The wedge changes sign when the vectors swap. -/
+theorem wedge_antisymm {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
+    wedge b a = -wedge a b := by
+  ext C
+  rw [wedge, wedge, ← reverse_mul_vec ha hb]
+  by_cases h2 : C.card = 2 <;> simp [gradePart, reverse, h2, sign_self]
+
+/-- **`a·b = ½(ab + ba)`** (H&S). -/
+theorem dot_is_sym_part {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
+    (1 / 2 : ℝ) • (a * b + b * a) = dot a b • (1 : Gn n) := by
+  rw [mul_eq_dot_add_wedge ha hb, mul_eq_dot_add_wedge hb ha, wedge_antisymm ha hb, dot_comm hb ha]
+  module
+
+/-- **`a∧b = ½(ab − ba)`** (H&S). -/
+theorem wedge_is_antisym_part {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
+    (1 / 2 : ℝ) • (a * b - b * a) = wedge a b := by
+  rw [mul_eq_dot_add_wedge ha hb, mul_eq_dot_add_wedge hb ha, wedge_antisymm ha hb, dot_comm hb ha]
+  module
+
+theorem gradePart_vec {a : Gn n} (ha : IsVector a) (r : ℕ) :
+    gradePart r a = if r = 1 then a else 0 := by
+  ext S
+  by_cases hr : r = 1
+  · subst hr; by_cases hS : S.card = 1 <;> simp [gradePart, hS, ha S]
+  · by_cases hS : S.card = r
+    · simp [gradePart, hS, hr, ha S (by omega)]
+    · simp [gradePart, hS, hr]
+
+/-- `dot` and `wedge` ARE Hestenes' general products, on vectors. -/
+theorem outer_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : outer a b = wedge a b := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · have ha0 : a = 0 := by ext S; exact ha S (by simp [Subsingleton.elim S ∅])
+    subst ha0
+    ext S; simp [outer, wedge, gradePart, mul_apply]
+  · rw [outer, Finset.sum_eq_single 1, Finset.sum_eq_single 1]
+    · simp [gradePart_vec ha, gradePart_vec hb, wedge]
+    · intro s _ hs; simp [gradePart_vec hb, hs]
+    · intro h; simp at h; omega
+    · intro r _ hr; simp [gradePart_vec ha, hr]
+    · intro h; simp at h; omega
+
+theorem inner_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : inner a b = dot a b • 1 := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · have ha0 : a = 0 := by ext S; exact ha S (by simp [Subsingleton.elim S ∅])
+    subst ha0
+    ext S; simp [inner, dot, mul_apply]
+  · rw [inner, Finset.sum_eq_single 1, Finset.sum_eq_single 1]
+    · simp only [gradePart_vec ha, gradePart_vec hb]
+      ext S; by_cases hS : S = ∅ <;> simp [gradePart, dot, one_apply, hS]
+    · intro s _ hs; simp [gradePart_vec hb, hs]
+    · intro h; simp at h; omega
+    · intro r _ hr; simp [gradePart_vec ha, hr]
+    · intro h; simp at h; omega
+
+/-- **`a*a = |a|²`**: a vector times itself is a plain number, since `a∧a = −(a∧a)`. -/
+theorem vec_mul_self {a : Gn n} (ha : IsVector a) : a * a = normSq a • 1 := by
+  have hw : wedge a a = 0 := by
+    have h := wedge_antisymm ha ha
+    have h2 : (2 : ℝ) • wedge a a = 0 := by rw [two_smul]; nth_rewrite 1 [h]; simp
+    exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
+  rw [mul_eq_dot_add_wedge ha ha, hw, add_zero, normSq, reverse_vec ha, dot]
+
+theorem dot_self {a : Gn n} (ha : IsVector a) : dot a a = normSq a := by
+  rw [normSq, reverse_vec ha, dot]
+
+theorem dot_add_left (a b c : Gn n) : dot (a + b) c = dot a c + dot b c := by
+  simp only [dot, add_mul, add_apply]
+theorem dot_sub_left (a b c : Gn n) : dot (a - b) c = dot a c - dot b c := by
+  simp only [dot, sub_mul, sub_apply]
+theorem dot_smul_left (k : ℝ) (a b : Gn n) : dot (k • a) b = k * dot a b := by
+  simp only [dot, smul_mul_assoc, smul_apply]
+theorem dot_add_right (a b c : Gn n) : dot a (b + c) = dot a b + dot a c := by
+  simp only [dot, mul_add, add_apply]
+theorem dot_sub_right (a b c : Gn n) : dot a (b - c) = dot a b - dot a c := by
+  simp only [dot, mul_sub, sub_apply]
+theorem dot_smul_right (k : ℝ) (a b : Gn n) : dot a (k • b) = k * dot a b := by
+  simp only [dot, mul_smul_comm, smul_apply]
+
+/-- Multiplying ANY multivector by a vector scales `|·|²` by the vector's: `(A*r)~ * (A*r)` is
+    `r * (A~ * A) * r`, the plain-number part does not care about the order of two factors, and
+    `r*r = |r|²`. -/
+theorem normSq_mul_vec (A : Gn n) {r : Gn n} (hr : IsVector r) :
+    normSq (A * r) = normSq A * normSq r := by
+  calc normSq (A * r) = (r * (reverse A * A * r)) ∅ := by
+        rw [normSq, reverse_mul, reverse_vec hr]; simp only [mul_assoc]
+    _ = (reverse A * A * (r * r)) ∅ := by rw [scalar_mul_comm]; simp only [mul_assoc]
+    _ = normSq A * normSq r := by rw [vec_mul_self hr]; simp [normSq, mul_comm]
+
+/-- … and so multiplies the magnitudes. -/
+theorem magnitude_mul_vec (A : Gn n) {r : Gn n} (hr : IsVector r) :
+    magnitude (A * r) = magnitude A * magnitude r := by
+  rw [magnitude, normSq_mul_vec A hr, Real.sqrt_mul (normSq_nonneg A)]; rfl
+
+/-- **Lagrange's identity in every dimension**: `(a·b)² + |a∧b|² = |a|²*|b|²`. The two grades of `a*b`
+    split its squared length. -/
+theorem lagrange {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
+    dot a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
+  rw [← normSq_mul_vec a hb, mul_eq_dot_add_wedge ha hb, normSq_eq_sum, normSq_eq_sum,
+    ← Finset.add_sum_erase _ _ (Finset.mem_univ ∅),
+    ← Finset.add_sum_erase _ (fun S => (dot a b • (1 : Gn n) + wedge a b) S ^ 2)
+      (Finset.mem_univ ∅)]
+  have h0 : wedge a b ∅ = 0 := by simp [wedge, gradePart]
+  have hr : ∀ S ∈ univ.erase (∅ : Blade n),
+      (dot a b • (1 : Gn n) + wedge a b) S ^ 2 = wedge a b S ^ 2 := by
+    intro S hS; simp [one_apply, Finset.ne_of_mem_erase hS]
+  rw [Finset.sum_congr rfl hr]
+  simp [one_apply, h0]
+
+/-- Cauchy–Schwarz, from Lagrange: a squared length is not negative. -/
+theorem abs_dot_le {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
+    |dot a b| ≤ magnitude a * magnitude b := by
+  apply abs_le_of_sq_le_sq _ (mul_nonneg (magnitude_nonneg a) (magnitude_nonneg b))
+  rw [mul_pow, magnitude_sq, magnitude_sq, ← lagrange ha hb]
+  linarith [normSq_nonneg (wedge a b)]
+
+theorem wedge_add_right (a b c : Gn n) : wedge a (b + c) = wedge a b + wedge a c := by
+  ext S; by_cases h : S.card = 2 <;> simp [wedge, gradePart, mul_add, h]
+theorem wedge_smul_right (k : ℝ) (a b : Gn n) : wedge a (k • b) = k • wedge a b := by
+  ext S; simp [wedge, gradePart]
+theorem wedge_self {a : Gn n} (ha : IsVector a) : wedge a a = 0 := by
+  ext S
+  by_cases h : S.card = 2
+  · have : S ≠ ∅ := by rintro rfl; simp at h
+    simp [wedge, gradePart, vec_mul_self ha, one_apply, this]
+  · simp [wedge, gradePart, h]
+
+theorem mul_add_mul_swap {u v : Gn n} (hu : IsVector u) (hv : IsVector v) :
+    u * v + v * u = (2 * dot u v) • 1 := by
+  have h := dot_is_sym_part hu hv
+  rw [mul_smul, ← h, smul_smul]; norm_num
+
+/-! ## 6. Vectors from coordinates -/
+
+/-- The vector with coordinates `x`. -/
+noncomputable def vec (x : Fin n → ℝ) : Gn n := fun S => ∑ i, if S = {i} then x i else 0
+
+theorem isVector_vec (x : Fin n → ℝ) : IsVector (vec x) := fun S hS =>
+  Finset.sum_eq_zero fun i _ => by
+    rw [ite_eq_right]; rintro rfl; simp at hS
+
+@[simp] theorem vec_singleton (x : Fin n → ℝ) (i : Fin n) : vec x {i} = x i := by
+  simp [vec, Finset.singleton_inj]
+
+/-- A sum over blades that is zero off the singletons is a sum over the axes. -/
+theorem sum_singletons (f : Blade n → ℝ) (hf : ∀ S, S.card ≠ 1 → f S = 0) :
+    ∑ S, f S = ∑ i, f {i} := by
+  rw [← Finset.sum_image (s := univ) (g := fun i : Fin n => ({i} : Blade n))
+    (fun i _ j _ h => Finset.singleton_injective h)]
+  refine (Finset.sum_subset (Finset.subset_univ _) fun S _ hS => hf S fun h => hS ?_).symm
+  obtain ⟨i, rfl⟩ := Finset.card_eq_one.mp h
+  exact Finset.mem_image_of_mem _ (Finset.mem_univ i)
+
+/-- The dot product in coordinates, `x₁*y₁ + … + xₙ*yₙ`. -/
+theorem dot_vec (x y : Fin n → ℝ) : dot (vec x) (vec y) = ∑ i, x i * y i := by
+  rw [dot, mul_apply, sum_singletons _ fun S hS => by rw [isVector_vec x S hS]; ring]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have h : ({i} : Blade n) ∆ ∅ = {i} := symmDiff_bot _
+  rw [h]; simp [sign_self]
+
+/-- The squared length in coordinates. -/
+theorem normSq_vec (x : Fin n → ℝ) : normSq (vec x) = ∑ i, x i ^ 2 := by
+  rw [← dot_self (isVector_vec x), dot_vec]; exact Finset.sum_congr rfl fun i _ => by ring
+
+end Gn
+
+end GacalcProofs

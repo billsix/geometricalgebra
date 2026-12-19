@@ -38,10 +38,9 @@ theorem volume_sq_vec {a b c : G3} (ha : IsVector a) (hb : IsVector b) (hc : IsV
   rw [Real.sq_sqrt (by rw [normSq_wedge3_eq_signedVolume_sq ha hb hc]; exact sq_nonneg _)]
   exact normSq_wedge3_eq_signedVolume_sq ha hb hc
 
--- TODO (deferred): the GENERAL `content |a₁∧…∧aₖ|` for arbitrary grade `k` needs a dimension-general
--- `Gn` Lean representation, which does not exist here (these proofs use the concrete G2/G3 structs).
--- Building it is the prerequisite task `tasks/lean-general-gn-product-and-hestenes-dot-wedge.md`
--- (deliberately deferred). `area` (k=2) and `volume` (k=3) above are its concrete instances.
+-- The general `content |a₁∧…∧aₖ|`, for any number of vectors in any dimension, is
+-- `Gn.wedgeList` in `GnWedgeList.lean` (`magnitude_wedgeList_cons`: base times height).
+-- `area` (k=2) and `volume` (k=3) above are its concrete instances.
 
 end G3
 

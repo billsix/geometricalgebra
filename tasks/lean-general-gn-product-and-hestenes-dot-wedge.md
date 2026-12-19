@@ -1,34 +1,15 @@
 # Lean — 𝒢ₙ for every dimension, and the angle formulas for dot and wedge
 
-**Relates to:** `tasks/lean-prove-dot-and-wedge-angle-formulas-any-dimension.md` (the
-angle formulas; the prototype here proves them too), the Lean-proofs program (its
-umbrella is done: `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`; the live
-map is `tasks/reference/lean-ga-proof-architecture.md`) and the per-component algebras
-`proofs/GacalcProofs/G2.lean`, `G3.lean`.
+**Done:** 2026-12-19 (William Emerison Six <billsix@gmail.com>). Created 2026-09-28,
+deferred, then approved 2026-12-17 after a prototype. Done together with
+`tasks/lean-prove-dot-and-wedge-angle-formulas-any-dimension.md`, which asked for the
+two angle formulas.
 
-**Status:** approved; the three design questions are decided (see "Decisions"), and the
-plan below is ready to start. Nothing is in the library yet (William Emerison Six
-<billsix@gmail.com>, 2026-12-17)
+**Owed until the work is committed:** move both task docs to `tasks/archive/` with
+`git mv`, and `git rm tasks/adhoc/lean-general-gn/GnPrototype.lean` in that same commit
+(the prototype is a one-shot; the library files replaced it).
 
-**Priority:** 4
-
-**Difficulty:** 6
-
-**Created:** 2026-09-28 **Updated:** 2026-12-17 (William Emerison Six
-<billsix@gmail.com>)
-
-## BLUF
-
-Yes, it is feasible, and the prototype does it. One Lean type `Gn n` represents 𝒢ₙ for
-every `n` the way gacalc's `Gn` does, and `a · b = |a| * |b| * cos(θ)` and
-`|a ∧ b| = |a| * |b| * sin(θ)` are theorems in every dimension, with `θ` defined by a
-right triangle and no mention of the dot or the wedge. The prototype is
-`tasks/adhoc/lean-general-gn/GnPrototype.lean`: it compiles with no warning and no
-`sorry`, on the three standard axioms. The maintainer approved the design on 2026-12-17.
-Done = it is in `proofs/GacalcProofs/` beside `G2` and `G3`, with its Python checks and
-a book page.
-
-## The request (2026-12-17, the maintainer's words)
+## What was asked (2026-12-17, the maintainer's words)
 
 > is it feasible to make a lean data structure to represent an arbitrary dimension
 > algebra like in hestenes? can we prove the dot product is equal to the magnitude of
@@ -36,185 +17,78 @@ a book page.
 > for wedge, for arbitrary number of dimensions? if so, I'd like to be able to do that,
 > perhaps make a prototype after researching and updating the task, for me to review
 
-This replaces the 2026-09-28 decision to defer. The reason given then still shapes the
-plan: the written-out `G2` and `G3` are easier to learn from, so 𝒢ₙ goes beside them and
-does not replace them.
+## What was built
 
-## How to review the prototype
+One Lean type, `Gn n`, for the geometric algebra of every dimension, beside the
+hand-written `G2` and `G3`, with the angle between two vectors defined by a right
+triangle and both formulas proved from that definition. The design, the reasons, the
+limits and the prior work are in `tasks/reference/lean-ga-proof-architecture.md`, "The
+general algebra `Gn n` (every dimension)"; each file's theorems are in that document's
+Inventory.
 
-From the repository root, in a full image (`make shell`):
-
-```
-cd proofs && lake env lean ../tasks/adhoc/lean-general-gn/GnPrototype.lean
-```
-
-It prints only the axioms of seven main theorems. Read it in this order:
-
-1. **Section 1, the data structure.** A blade is a set of basis-vector indices
-   (`Finset (Fin n)`), and a multivector is one real coefficient for each of the `2ⁿ`
-   blades. That is gacalc's blade dictionary with the missing keys stored as zeros.
-2. **Section 2, `mul_assoc'`.** Why the product is associative.
-3. **Section 6, `IsAngleBetween`** and the two formulas. This definition is the one most
-   worth reading closely (decision 1).
-4. Sections 3, 5, 7 to 10 as you like.
-
-| What is proved, for every `n` | Theorem |
+| File | Holds |
 | -- | -- |
-| `e_S * e_T = ± e_{S ∆ T}` | `e_mul_e` |
-| The product is associative | `mul_assoc'` |
-| `I² = (−1)^(n(n−1)/2)` | `I_sq` |
-| `\|A\|²` is the sum of the squared coefficients | `normSq_eq_sum` |
-| `a * b = a · b + a ∧ b`, and the two halves `½(ab ± ba)` | `mul_eq_dot_add_wedge`, `dot_is_sym_part`, `wedge_is_antisym_part` |
-| Hestenes' inner and outer products by grade agree with them on vectors | `inner_vec`, `outer_vec` |
-| `(a · b)² + \|a ∧ b\|² = \|a\|² * \|b\|²` | `lagrange` |
-| Two nonzero vectors have exactly one angle | `existsUnique_angle` |
-| `a · b = \|a\| * \|b\| * cos(θ)` | `dot_eq_magnitude_mul_cos` |
-| `\|a ∧ b\| = \|a\| * \|b\| * sin(θ)` | `magnitude_wedge_eq_magnitude_mul_sin` |
-| `\|a₁ ∧ … ∧ aₖ ∧ b\| = \|a₁ ∧ … ∧ aₖ\| * \|r\|`, base times height for any number of vectors | `magnitude_wedgeList_cons` |
+| `proofs/GacalcProofs/Gn.lean` | the algebra: product, ring, `I_sq`, reverse, grade parts, dot and wedge of vectors |
+| `proofs/GacalcProofs/GnAngle.lean` | `IsAngleBetween`, `dot_eq_magnitude_mul_cos`, `magnitude_wedge_eq_magnitude_mul_sin`, `existsUnique_angle` |
+| `proofs/GacalcProofs/GnWedgeList.lean` | the wedge of `k` vectors, base times height, and that the height exists |
+| `proofs/GacalcProofs/GnG2G3.lean` | at `n = 2, 3` it is `G2`/`G3`; `Trig.lean`'s cosine and sine are the triangle angle's |
+| `proofs/GacalcProofs/GnMathlibBridge.lean` | the angle is Mathlib's; `Gn n` is Mathlib's `CliffordAlgebra` |
+| `tests/test_angle_any_dimension.py` | the triangle and both formulas with gacalc's `Gn`, symbolic, at `n = 4, 5` |
+| `notebooks/angle-in-any-dimension.py` | the same, shown step by step |
+| `book/docs/angle-in-any-dimension.rst` | the page: the definition and both proofs |
 
-And three checks that this is the right algebra:
+## Decisions (2026-12-17, William Emerison Six <billsix@gmail.com>)
 
-- At `n = 2` and `3` the product is the one written out in `G2.lean` and `G3.lean`
-  (`toG2_mul`, `toG3_mul`).
-- 𝒢ₙ is Mathlib's `CliffordAlgebra` of `ℝⁿ` (`ofClifford_bijective`).
-- The triangle's angle is Mathlib's angle (`isAngleBetween_iff_angle`).
+1. The angle is defined by the right triangle, the book's own picture.
+2. 𝒢ₙ goes into the library beside `G2` and `G3`, which stay as they are.
+3. The 𝒢ₙ files use `+`, `*` and `•`, where the rest of the proofs write `add`, `mul`
+   and `smul`.
 
-The blade rule was also compared with gacalc's `Gn` on every pair of blades for `n = 4`
-and `5` (256 and 1,024 pairs); all agree.
+## What happened, in order (2026-12-19)
 
-## What made it work
+1. The prototype's 1,061 lines were split into the five modules. The primed
+   `mul_assoc'`, `one_mul'` and `mul_one'` became `Gn.mul_assoc`, `Gn.one_mul` and
+   `Gn.mul_one`. `normSq_mul_vec` was restated for any multivector times a vector, which
+   the wedge of a list needed anyway.
+2. The bridges to `G2` and `G3`, which covered the product only, gained the sum, the
+   reverse, the squared length, and the dot and wedge of vectors; then
+   `cos_between_toG2`, `sin_between_toG2` and the two for `G3`. The inverse maps `ofG2`
+   and `ofG3` were added so that a statement about `G2` vectors can be carried up.
+3. The split `b = p + r` that `magnitude_wedgeList_cons` takes as a hypothesis was
+   proved to exist for any list of vectors (`exists_span_add_perp`), by induction on the
+   list, taking away the part along each new vector. A zero vector in the list needs no
+   special case, since Lean's `x / 0 = 0` makes its step do nothing.
+4. The test: the two cases at `n = 5` that square a rejection take 45 s and 108 s, and
+   the triangle at `n = 4` takes 25 s, so those are marked `slow`.
+5. The page went at the end of Part II, after `frames-qr`, whose construction the last
+   section points at. Its position was the agent's choice.
 
-**The sign is easier than it looked.** This task used to call the sign-per-transposition
-rule "the hard part". It is the product, over each index of `S` and each index of `T`,
-of `−1` when the two are out of order. Written that way it is multiplicative:
-`sign(S ∆ T, U) = sign(S, U) * sign(T, U)`, because an index in both sets is counted
-twice and its sign squares to `1`. The same holds on the right. Associativity, the
-reverse of a product and the sign of `I²` all follow in a few lines, with no
-permutations and no sorting.
+## Gates (2026-12-19)
 
-**The type is a ring**, so `+`, `*` and `noncomm_ring` work on multivectors, which the
-hand-written `G2` and `G3` do not have.
+Each ran in the project container through `make shell-exec`, on the final tree.
 
-**The angle has its own definition.** `IsAngleBetween θ a b` says `0 ≤ θ ≤ π` and
+- `proofs/check.sh`: exit 0. The build with `--wfail`, no `sorry` or `admit`, and the
+  axioms gate (1396 declarations on only `propext`, `Classical.choice`, `Quot.sound`).
+- `entrypoint/format.sh` after `tools/gen_specialized.py`: exit 0. An earlier run had
+  `ty` reject the projection results typed as `Gn`; the methods return
+  `MultiVectorBase`.
+- `pytest tests/test_angle_any_dimension.py`: exit 0 (its 5D cases are marked `slow`).
+- `pytest -m "not slow"`, the command of `make test`: 1494 passed, 3 skipped, 15
+  deselected.
+- `entrypoint/docs.sh`: exit 0, with 0 equations more than 10pt too wide. The first
+  build failed that check on three outputs of the notebook, which were sympy numbers
+  970, 634 and 546pt wide. They are scalar multivectors now (a vector times itself is
+  its squared length), which gacalc prints in rows.
+- `basedpyright notebooks`, the command of `make check-notebooks`: 0 errors.
 
-```
-b = (|b| * cos(θ)) * a / |a| + r,    |r| = |b| * sin(θ),    r perpendicular to a
-```
+Not run: `make test-full` (the 27-minute suite) and `make ci-local`.
 
-where "perpendicular" means Pythagoras holds, `|a + r|² = |a|² + |r|²`. Then:
+## Not done
 
-- the dot formula: dot both sides with `a`, and `r` contributes nothing;
-- the wedge formula: `a ∧ b = a ∧ r`, because the wedge ignores the part along `a`;
-  `a ∧ r = a * r`, because they are perpendicular; and `|a * r| = |a| * |r|`.
-
-Both are the arguments `book/docs/product-from-projection.rst` makes in the plane.
-
-## Limits of the prototype
-
-- **Euclidean only**, as gacalc is: `eᵢ * eᵢ = 1`.
-- **Coefficients are real numbers**, so nothing is computed by running it; `sign` is an
-  integer and can be evaluated.
-- **`magnitude_wedgeList_cons` is given the split `b = p + r`** with `p` in the span of
-  the `aᵢ`. That such a split always exists is not proved here for `k > 1` (for one
-  vector, `existsUnique_angle` proves it). No angle between a vector and a
-  `k`-dimensional subspace is defined.
-- **The two bridges to `G2` and `G3` are generated text**, long and mechanical (an 8 by
-  8 table for `G3`). They cover the product; the sum, reverse and wedge are not bridged.
-- **No associativity for the general `outer`**, and no proof that the wedge of a list is
-  `outer` applied again and again beyond one step (`wedgeVec_eq_outer`).
-
-## What others have done
-
-- **John Harrison's HOL Light** has the same construction: coefficients indexed by
-  subsets of `1..N`, the product by symmetric difference, the sign by counting
-  out-of-order pairs. The file is
-  <https://github.com/jrh13/hol-light/blob/master/Multivariate/clifford.ml> (1998–2008;
-  `geom_mul`, `GEOM_ASSOC`). Read for this task. His inner product, like Hestenes', is
-  zero when a factor is a plain number.
-- **Wieser and Song, "Formalizing Geometric Algebra in Lean"**
-  (<https://arxiv.org/abs/2110.03551>, 2021) take the other route: the algebra is a
-  quotient of the tensor algebra, with no basis. That became Mathlib's
-  `CliffordAlgebra`. It is the better foundation for general theory and the worse one
-  for a student, since a multivector has no coefficients to look at. Their project, Lean
-  3, was last pushed in October 2023 (<https://github.com/pygae/lean-ga>).
-- **Mathlib** has an angle for every inner product space, defined as
-  `arccos(⟨x, y⟩ / (‖x‖ * ‖y‖))`. The dot formula is true by definition there, the
-  situation `Trig.lean` is in now. Mathlib has no wedge formula for the Clifford algebra
-  that this search found.
-- **"Clifford Analysis in Lean"** (<https://zenodo.org/records/25070339>, version 0.5.0,
-  2026-12-11) describes a large Lean 4 library with a monomial basis and multiplication
-  table. Only its description was read, not its code.
-
-## Plan
-
-1. Split the prototype into modules under `proofs/GacalcProofs/`: the algebra (sections
-   1 to 5), the angle (6), the wedge of `k` vectors (10), and the bridges to `G2`/`G3`
-   and Mathlib (7 to 9). Build with `lake build --wfail`; run `make lean`.
-2. Show that `Trig.lean`'s `cos_between` and `sin_between` are the cosine and sine of
-   this angle at `n = 2, 3`, and bridge the sum, reverse and wedge.
-3. Prove that the split `b = p + r` always exists, so base times height needs no
-   hypothesis.
-4. Symbolic Python: both angle formulas with gacalc's `Gn` at `n = 4` and `5`, in a
-   notebook and a test, each with its `twin:` comment.
-5. A book page stating the triangle definition and the two formulas.
-6. The inventory, coverage map and program decisions in
-   `tasks/reference/lean-ga-proof-architecture.md`, and `proofs/README.md`. Then archive
-   this task and the angle task together.
-
-## Added scope (2026-10-04): the general-n pseudoscalar sign
-
-`tasks/archive/2026/10/04/lean-proof-pseudoscalar-square-sign.md` (archived) covers n =
-1, 2, 3; the general statement `Iₙ² = (−1)^(n(n−1)/2)` belongs here, once a
-dimension-general blade model exists. What is already known:
-
-- The Python closed form `base.pseudoscalar_squared_sign(r)` replaced a body that
-  squared the unit pseudoscalar through the `Gn` oracle (commits `45dcdc9` → `3a98012`);
-  `tests/test_pseudoscalar_square_sign.py` gates the two equal for a range of `r`, and
-  `tests/test_conformance.py` checks each generated algebra's
-  `unit_pseudoscalar_squared` against `Gn`. So a *computed* general-n check exists in
-  Python.
-- The *written* general proof is `tasks/reference/pseudoscalar-square-sign.md`: count
-  the adjacent swaps needed to reverse `e₁…eₙ` (the triangular number `n(n−1)/2`), or
-  the one-liner via `reverse`.
-- In Lean the natural statement is on the blade model this task picks: a basis blade is
-  a sorted index list (or `Finset (Fin n)`), the product of blades is the merged list
-  with the sign of the sorting permutation, and `Iₙ² ` is the sign of reversing
-  `[0, …, n−1]`, i.e. `(−1)^(n(n−1)/2)` by induction on `n` (`Iₙ₊₁ = Iₙ eₙ`, and moving
-  `eₙ` through `Iₙ` costs `n` swaps). Mathlib's `CliffordAlgebra` is the reference for
-  the general statement but is not the standalone route this corpus uses.
-
-## Added scope (2026-10-04): the `gn.py` coverage phase
-
-The archived coverage task
-`tasks/archive/2026/10/04/lean-coverage-extend-transforms-frame-gn.md` brought
-`transforms`, `standardposition`, `functions` and `g1` into the Lean coverage map; its
-last phase — `gn.py` (`Gn`, `bases(n)`, `basis_vector`, `unit_pseudoscalar(n)`,
-`dual(n)` for `n ∉ {2,3}`, `symbolic_multivector`) — needs the dimension-general
-representation this task would build, so it lives here. Once the general `Gn` exists,
-that phase reduces to open question 3 below: prove `G1`/`G2`/`G3` ≃ the `n = 1, 2, 3`
-instances.
-
-**Both added scopes (2026-12-17):** the sign is proved in the prototype (`I_sq`). For
-`gn.py`, `G2` and `G3` are tied to `n = 2, 3` by their products; `G1`, and the methods
-`bases(n)`, `unit_pseudoscalar(n)` and `dual(n)`, remain.
-
-## Decisions
-
-All three on 2026-12-17 (William Emerison Six <billsix@gmail.com>), each a "yes" to the
-recommendation.
-
-1. **The angle is defined by the right triangle**, `IsAngleBetween` above, the book's
-   own picture. Not chosen: rotating to standard position, which needs a chain of
-   `n`-dimensional rotations, and the law of cosines, which follows from this one.
-2. **𝒢ₙ goes into the library beside `G2` and `G3`**, by the plan above. `G2` and `G3`
-   stay as they are.
-3. **The 𝒢ₙ files use `+`, `*` and `•`**, where the rest of the proofs write `add`,
-   `mul` and `smul`. It keeps the proofs short and reads like the book.
-
-The three questions this task asked on 2026-09-28 are settled by the prototype. The
-representation is a function on `Finset (Fin n)`. The proofs are short finite-sum
-arguments, not `ext <;> ring`. The bridge to `G2` and `G3` is proved for the product.
-
-## Open questions
-
-None.
+- The general `outer` is bridged to `G3.wedge` for vectors only, and has no
+  associativity theorem.
+- From the 2026-10-04 `gn.py` coverage scope: `dual(n)` for general `n`, `bases(n)` and
+  a bridge to `G1` have no theorem.
+- From the angle task's list: "`θ = 0` or `π` exactly when the vectors are parallel" and
+  "`θ = π/2` exactly when `a · b = 0`" are not stated as theorems, and the triangle
+  angle is not tied to the turning angle `|β − α|` of `Rotation2D.lean`'s `uvec`.

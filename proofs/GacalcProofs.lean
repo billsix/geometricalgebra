@@ -36,3 +36,8 @@ import GacalcProofs.ReciprocalFrame2D
 import GacalcProofs.ReciprocalFrame3D
 import GacalcProofs.GeneralInverse
 import GacalcProofs.RightTriangle
+import GacalcProofs.Gn
+import GacalcProofs.GnAngle
+import GacalcProofs.GnWedgeList
+import GacalcProofs.GnG2G3
+import GacalcProofs.GnMathlibBridge

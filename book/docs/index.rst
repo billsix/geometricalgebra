@@ -87,6 +87,7 @@ first. Part III rebuilds the plane from scratch, so it is its own chain.
    dual-3d
    reflection-3d
    frames-qr
+   angle-in-any-dimension
 
 .. toctree::
    :maxdepth: 2
