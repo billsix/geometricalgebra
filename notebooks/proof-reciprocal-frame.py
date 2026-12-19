@@ -452,19 +452,11 @@ show_difference(by_reciprocal.inverse(y), by_peel.inverse(y))
 # $\vec{\mathbf{b}}_1$ and $\vec{\mathbf{b}}_2$.
 
 # %%
-z_1: sympy.Symbol
-z_2: sympy.Symbol
-z_3: sympy.Symbol
-z_1, z_2, z_3 = sympy.symbols("z_1 z_2 z_3", real=True)
 b_1: MultiVectorBase = 2 * g3.e_1
 b_2: MultiVectorBase = 1 * g3.e_1 + 3 * g3.e_2
 b_3: MultiVectorBase = 1 * g3.e_1 + 1 * g3.e_2 + 2 * g3.e_3
 space_frame: list[MultiVectorBase] = [b_1, b_2, b_3]
-z: MultiVectorBase = (
-    g3.G.from_real(z_1) * g3.e_1
-    + g3.G.from_real(z_2) * g3.e_2
-    + g3.G.from_real(z_3) * g3.e_3
-)
+z: MultiVectorBase = g3.G.symbolic_vector(prefix="z")
 z
 
 # %% [markdown]

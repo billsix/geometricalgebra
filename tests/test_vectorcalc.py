@@ -75,29 +75,13 @@ def test_generated_closed_form_matches_definition() -> None:
     widened ``G``/``Gn``); the ``generated: Vector`` annotation is verified
     statically by the ``ty`` gate over tests, checking the ``Vector -> Vector``
     overload resolution."""
-    a_1: sympy.Symbol
-    a_2: sympy.Symbol
-    a_3: sympy.Symbol
-    a_1, a_2, a_3 = sympy.symbols("a_1 a_2 a_3")
-    b_1: sympy.Symbol
-    b_2: sympy.Symbol
-    b_3: sympy.Symbol
-    b_1, b_2, b_3 = sympy.symbols("b_1 b_2 b_3")
-    a: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2 + G.from_real(a_3) * e_3
-    b: Vector = G.from_real(b_1) * e_1 + G.from_real(b_2) * e_2 + G.from_real(b_3) * e_3
+    a: Vector = G.symbolic_vector(prefix="a")
+    b: Vector = G.symbolic_vector(prefix="b")
     generated: Vector = a.cross(b)
     assert isinstance(generated, Vector)
     assert generated == cross(a, b)
-    gn_a: gn.Gn = (
-        gn.Gn.from_real(a_1) * gn.e_1
-        + gn.Gn.from_real(a_2) * gn.e_2
-        + gn.Gn.from_real(a_3) * gn.e_3
-    )
-    gn_b: gn.Gn = (
-        gn.Gn.from_real(b_1) * gn.e_1
-        + gn.Gn.from_real(b_2) * gn.e_2
-        + gn.Gn.from_real(b_3) * gn.e_3
-    )
+    gn_a: gn.Gn = gn.Gn.symbolic_multivector(n=3, prefix="a").r_vector_part(1)
+    gn_b: gn.Gn = gn.Gn.symbolic_multivector(n=3, prefix="b").r_vector_part(1)
     assert generated == cross(gn_a, gn_b)
     # the defining cyclic identities, through the closed form itself
     assert (1 * e_1).cross(1 * e_2) == 1 * e_3

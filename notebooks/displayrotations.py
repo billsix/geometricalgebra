@@ -84,10 +84,7 @@ b: Gn = e_1 * sympy.cos(θ) + e_2 * sympy.sin(θ)
 # $\vec{\mathbf{v}} = v_1 * \vec{\mathbf{e}}_1 + v_2 * \vec{\mathbf{e}}_2$.
 
 # %%
-v1: sympy.Symbol
-v2: sympy.Symbol
-v1, v2 = sympy.symbols("v1 v2", real=True)
-v_2d: Gn = Gn.from_real(v1) * e_1 + Gn.from_real(v2) * e_2
+v_2d: Gn = Gn.symbolic_multivector(n=2, prefix="v").r_vector_part(1)
 R: MultiVectorBase = Gn.versor_from_vectors(from_vector=a, to_vector=b)
 
 # %% [markdown]
@@ -122,9 +119,7 @@ show_difference(sandwich_2d, projection_2d)
 # correct rotation must leave it untouched -- both formulas do.
 
 # %%
-v3: sympy.Symbol
-v1, v2, v3 = sympy.symbols("v1 v2 v3", real=True)
-v_3d: Gn = Gn.from_real(v1) * e_1 + Gn.from_real(v2) * e_2 + Gn.from_real(v3) * e_3
+v_3d: Gn = Gn.symbolic_multivector(n=3, prefix="v").r_vector_part(1)
 R3: MultiVectorBase = Gn.versor_from_vectors(from_vector=a, to_vector=b)
 
 # %% [markdown]
@@ -293,7 +288,5 @@ R_exp
 
 # %%
 f: InvertibleFunction[g2.Vector] = plane_rotation(g2.Vector.e_1, g2.Vector.e_2)(φ)
-v_exp: g2.Vector = (
-    g2.G.from_real(v1) * g2.Vector.e_1 + g2.G.from_real(v2) * g2.Vector.e_2
-)
+v_exp: g2.Vector = g2.G.symbolic_vector(prefix="v")
 show_difference(R_exp.sandwich(v_exp), f(v_exp))

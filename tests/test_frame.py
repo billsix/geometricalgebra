@@ -59,14 +59,7 @@ from gacalc.gn import (
 
 # A third fully general 3D vector, so the symbolic 3D tests exercise a complete
 # 3-vector frame (gn only ships ``sym_vec2_*`` / ``sym_vec3_1`` / ``sym_vec3_2``).
-# Same ``symbol * basis`` form as gn's symbolic vectors.
-c_1: sympy.Symbol
-c_2: sympy.Symbol
-c_3: sympy.Symbol
-c_1, c_2, c_3 = sympy.symbols("c_1 c_2 c_3")
-sym_vec3_3: Gn = (
-    Gn.from_real(c_1) * e_1 + Gn.from_real(c_2) * e_2 + Gn.from_real(c_3) * e_3
-)
+sym_vec3_3: Gn = Gn.symbolic_multivector(n=3, prefix="c").r_vector_part(1)
 
 # The frames the orthogonalization and reciprocal-frame tests run on, with one id each:
 # general symbolic frames (every component its own symbol, so a passing test is a
@@ -368,12 +361,8 @@ def test_prefix_blades_empty_raises() -> None:
 # --- reciprocal_frame (H&S p. 28, eqs 3.5-3.7) -----------------------------
 
 # A general symbolic vector to take coordinates of, in 2D and 3D.
-y_1: sympy.Symbol
-y_2: sympy.Symbol
-y_3: sympy.Symbol
-y_1, y_2, y_3 = sympy.symbols("y_1 y_2 y_3")
-sym_y2: Gn = Gn.from_real(y_1) * e_1 + Gn.from_real(y_2) * e_2
-sym_y3: Gn = Gn.from_real(y_1) * e_1 + Gn.from_real(y_2) * e_2 + Gn.from_real(y_3) * e_3
+sym_y2: Gn = Gn.symbolic_multivector(n=2, prefix="y").r_vector_part(1)
+sym_y3: Gn = Gn.symbolic_multivector(n=3, prefix="y").r_vector_part(1)
 
 
 def is_zero(value: object) -> bool:

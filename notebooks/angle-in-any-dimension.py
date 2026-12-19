@@ -44,7 +44,7 @@
 import sympy
 
 from gacalc.base import MultiVectorBase, Real
-from gacalc.gn import Gn, e_1, e_2, e_3, e_4, e_5
+from gacalc.gn import Gn
 from gacalc.nbdisplay import show_difference
 from gacalc.transforms import coordinate_along
 
@@ -54,34 +54,14 @@ from gacalc.transforms import coordinate_along
 # gacalc's `Gn` works with any number of basis vectors. $\vec{\mathbf{a}}$:
 
 # %%
-a_1: sympy.Symbol
-a_2: sympy.Symbol
-a_3: sympy.Symbol
-a_4: sympy.Symbol
-a_1, a_2, a_3, a_4 = sympy.symbols("a_1 a_2 a_3 a_4", real=True)
-a: Gn = (
-    Gn.from_real(a_1) * e_1
-    + Gn.from_real(a_2) * e_2
-    + Gn.from_real(a_3) * e_3
-    + Gn.from_real(a_4) * e_4
-)
+a: Gn = Gn.symbolic_multivector(n=4, prefix="a").r_vector_part(1)
 a
 
 # %% [markdown]
 # and $\vec{\mathbf{b}}$:
 
 # %%
-b_1: sympy.Symbol
-b_2: sympy.Symbol
-b_3: sympy.Symbol
-b_4: sympy.Symbol
-b_1, b_2, b_3, b_4 = sympy.symbols("b_1 b_2 b_3 b_4", real=True)
-b: Gn = (
-    Gn.from_real(b_1) * e_1
-    + Gn.from_real(b_2) * e_2
-    + Gn.from_real(b_3) * e_3
-    + Gn.from_real(b_4) * e_4
-)
+b: Gn = Gn.symbolic_multivector(n=4, prefix="b").r_vector_part(1)
 b
 
 # %% [markdown]
@@ -196,17 +176,14 @@ show_difference(Gn.from_real(wedge_squared), base_times_height_squared)
 # Nothing above used the number four. Give each vector a fifth coordinate:
 
 # %%
-a_5: sympy.Symbol
-b_5: sympy.Symbol
-a_5, b_5 = sympy.symbols("a_5 b_5", real=True)
-a_in_5: Gn = a + Gn.from_real(a_5) * e_5
+a_in_5: Gn = Gn.symbolic_multivector(n=5, prefix="a").r_vector_part(1)
 a_in_5
 
 # %% [markdown]
 # and $\vec{\mathbf{b}}$:
 
 # %%
-b_in_5: Gn = b + Gn.from_real(b_5) * e_5
+b_in_5: Gn = Gn.symbolic_multivector(n=5, prefix="b").r_vector_part(1)
 b_in_5
 
 # %% [markdown]

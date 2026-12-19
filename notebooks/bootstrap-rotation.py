@@ -273,10 +273,7 @@ x.rotate(theta).rotate(-theta).simplified()
 # A second vector $\vec{\mathbf{w}}$:
 
 # %%
-w_1: sympy.Symbol
-w_2: sympy.Symbol
-w_1, w_2 = sympy.symbols("w_1 w_2", real=True)
-w: Vector = G.from_real(w_1) * e_1 + G.from_real(w_2) * e_2
+w: Vector = G.symbolic_vector(prefix="w")
 w
 
 # %% [markdown]

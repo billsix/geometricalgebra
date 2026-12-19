@@ -219,15 +219,11 @@ def test_rotation_is_distributive_over_addition_symbolic_2d() -> None:
     theta: sympy.Symbol = sympy.Symbol("theta", real=True)
     a_1: sympy.Symbol
     a_2: sympy.Symbol
-    b_1: sympy.Symbol
-    b_2: sympy.Symbol
-    a_1, a_2, b_1, b_2 = sympy.symbols("a_1 a_2 b_1 b_2", real=True)
+    a_1, a_2 = sympy.symbols("a_1 a_2", real=True)
     a: g2.Vector = (
         g2.G.from_real(a_1) * g2.Vector.e_1 + g2.G.from_real(a_2) * g2.Vector.e_2
     )
-    b: g2.Vector = (
-        g2.G.from_real(b_1) * g2.Vector.e_1 + g2.G.from_real(b_2) * g2.Vector.e_2
-    )
+    b: g2.Vector = g2.G.symbolic_vector(prefix="b")
     rotor: g2.Versor = (
         g2.G.from_real(sympy.cos(theta))
         + g2.G.from_real(sympy.sin(theta)) * g2.Bivector.e_12

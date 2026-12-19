@@ -24,11 +24,9 @@ Lengths are compared by their squares, since both sides are positive square root
 import pytest
 import sympy
 
-import gacalc.gn as gn
 from gacalc.base import MultiVectorBase, Real
 from gacalc.gn import Gn
 
-BASIS: tuple[Gn, ...] = (gn.e_1, gn.e_2, gn.e_3, gn.e_4, gn.e_5)
 in_four_and_five_dimensions: pytest.MarkDecorator = pytest.mark.parametrize(
     "n",
     [4, 5],
@@ -43,13 +41,7 @@ in_four_and_slowly_five_dimensions: pytest.MarkDecorator = pytest.mark.parametri
 
 def symbolic_vector(prefix: str, n: int) -> Gn:
     """``prefix_1 * e_1 + … + prefix_n * e_n``, a symbol for every coordinate."""
-    return sum(
-        (
-            Gn.from_real(sympy.Symbol(f"{prefix}_{i}")) * e
-            for i, e in enumerate(BASIS[:n], start=1)
-        ),
-        start=gn.zero,
-    )
+    return Gn.symbolic_multivector(n=n, prefix=prefix).r_vector_part(1)
 
 
 def is_zero(value: Real) -> bool:

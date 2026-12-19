@@ -367,13 +367,7 @@ figures.result(v_1=v_1, v_2=v_2, y=y, x=x, x_1=x_1, x_2=x_2, values=values)
 # general $\vec{\mathbf{x}}$:
 
 # %%
-s_1: sympy.Symbol
-s_2: sympy.Symbol
-s_3: sympy.Symbol
-s_1, s_2, s_3 = sympy.symbols("x_1 x_2 x_3", real=True)
-general: Vector = (
-    G.from_real(s_1) * e_1 + G.from_real(s_2) * e_2 + G.from_real(s_3) * e_3
-)
+general: Vector = G.symbolic_vector(prefix="x")
 general
 
 # %% [markdown]
