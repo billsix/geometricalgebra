@@ -506,11 +506,19 @@ containerized `make` target over a "run it on your host" instruction.
   vendored Emacs tree is excluded via `extend-exclude` in `pyproject.toml [tool.ruff]`,
   **not** a CLI flag (`ruff format` rejects `--extend-exclude`) — don't "fix"
   `format.sh` to pass it.
-- **`make ci-local`** (local only) — runs every `make` line in `.github/workflows/`
+- **`make ci-local`** (local only) — runs the `make` lines in `.github/workflows/`
   (`checks.yml` and `lean.yml`) with images built without the layer cache, then a
-  PASS/FAIL line per job (~72 min; `CACHED=1` reuses the cache). Run it before asking to
-  merge. The tool is `tools/ci_local.py`, vendored from
-  github.com/billsix/runClaudeInContainer `tasks/reference/ci_local.py`.
+  PASS/FAIL line per job (`CACHED=1` reuses the cache). Run it before asking to merge.
+  **One job is swapped: `make test` runs in place of the `test` job's `make test-full`**
+  (about 2 min against about 32; roughly 45 min in all against 75), since the gate is
+  for meeting a fresh image and every job's own command, and GitHub runs the full suite
+  on every push. The full suite runs locally with `make ci-local FULL=1`, and by itself
+  when the branch or the working tree changes a file in `CI_LOCAL_SLOW_PATHS` (in the
+  `Makefile`: the code the slow tests exercise, and those tests) against `CI_LOCAL_BASE`
+  (`master`). The output says which ran; a merge request repeats it. The tool is
+  `tools/ci_local.py`, vendored from github.com/billsix/runClaudeInContainer
+  `tasks/reference/ci_local.py`. Record:
+  `tasks/archive/2026/12/19/ci-local-runs-the-fast-suite.md`.
 - **`make check-generated`** — regenerates twice, asserts byte-identical (determinism
   guard; ~30s, make/CI target, not part of the default `pytest`).
 - **`make check-notebooks`** — runs `basedpyright notebooks/` in the container

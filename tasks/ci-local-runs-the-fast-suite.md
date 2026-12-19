@@ -32,3 +32,38 @@ exercise changed, says in its output which it ran, and `CLAUDE.md` describes it.
   `.github/workflows/checks.yml` runs, unchanged by this task.
 - Measured 2026-12-19: `make test` 1,494 tests in 106 s; `test-full` 1,508 tests in
   1,903 s.
+
+## What was done (2026-12-19)
+
+- `Makefile`, `ci-local`: the target passes `--skip checks.yml:test=...` to
+  `tools/ci_local.py` and then runs `make test MINIMAL_IMAGE=1` itself, with the same
+  `BUILDAH_LAYERS` setting the tool uses, and prints its own PASS or FAIL line. The tool
+  is unchanged (it stays byte-identical to the canonical copy).
+- The full suite runs instead when `FULL=1` is given, when `git diff` against
+  `CI_LOCAL_BASE` (default `master`) or the working tree touches a file in
+  `CI_LOCAL_SLOW_PATHS`, or when that comparison fails (no such ref).
+- `CLAUDE.md`: the `make ci-local` entry describes the swap.
+
+## Decisions (the agent's, under the maintainer's "use your discretion")
+
+- **The switch is in the Makefile, not only in `CLAUDE.md`**, so the maintainer's own
+  `make ci-local` gets the short run too, and no one has to remember a rule.
+- **`CI_LOCAL_SLOW_PATHS`** is the four test files that hold a `slow` mark, the library
+  modules they exercise (`base.py`, `frame.py`, `functions.py`, `gn.py`,
+  `transforms.py`), the generator, and `pytest.ini` and `conftest.py`. A new `slow` test
+  in another file must be added to the list; nothing checks that.
+- **The Lean job still runs every time.** Leaving it out when `proofs/` is unchanged is
+  option F of the source task and was not asked for.
+- **An unreadable base means the full suite**, the safe side.
+
+## Checked
+
+Each branch of the recipe was run with stand-ins for `python3` and `$(MAKE)`: clean
+branch (skip passed, fast suite, exit 0), `FULL=1`, `CACHED=1` (`--cached` passed), an
+edited `src/gacalc/frame.py` (full suite), a missing base ref (full suite), and a
+failing fast suite (FAIL line, nonzero exit). `python3 tools/ci_local.py --list` with
+the skip shows `checks.yml:test` as SKIPPED and the other four jobs planned. `mdformat`
+was run on the two Markdown files; the format gate was not run in the container, since
+the change is a Makefile recipe and prose.
+
+**Owed:** one real `make ci-local` with the new target, for its time and summary.

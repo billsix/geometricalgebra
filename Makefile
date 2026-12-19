@@ -385,9 +385,39 @@ check-notebooks: image ## (container) basedpyright gate over notebooks/ (type re
 # the workflow files each run, so a new CI job needs no change here. Run it before
 # asking to merge; CACHED=1 reuses the layer cache for a quick rerun. Rule:
 # github.com/billsix/runClaudeInContainer tasks/reference/git-workflow-conventions.md.
+#
+# One job is swapped: in place of checks.yml:test (`make test-full`, about 32 min,
+# 30 of them the 15 tests marked slow) it runs `make test` (about 2 min), built the
+# same way. GitHub runs the full suite on every push. The full suite runs here too
+# when FULL=1 is given, or when the branch or the working tree changes a file in
+# CI_LOCAL_SLOW_PATHS (the code the slow tests exercise, and those tests) against
+# CI_LOCAL_BASE.
+CI_LOCAL_BASE ?= master
+CI_LOCAL_SLOW_PATHS = src/gacalc/base.py src/gacalc/frame.py src/gacalc/functions.py \
+	src/gacalc/gn.py src/gacalc/transforms.py tools/gen_specialized.py \
+	tests/test_angle_any_dimension.py tests/test_frame.py tests/test_frame_class.py \
+	tests/test_line_and_plane.py pytest.ini conftest.py
+CI_LOCAL_FLAGS = $(if $(filter 1,$(CACHED)),--cached)
 .PHONY: ci-local
-ci-local: ## (local only) Run every CI job's make commands, images built fresh (CACHED=1 reuses the cache)
-	python3 tools/ci_local.py $(if $(filter 1,$(CACHED)),--cached)
+ci-local: ## (local only) Run every CI job's make commands, images built fresh; the fast suite stands in for test-full (FULL=1 runs it; CACHED=1 reuses the cache)
+	@changed=$$( { git diff --name-only $(CI_LOCAL_BASE)...HEAD -- $(CI_LOCAL_SLOW_PATHS) \
+	              && git diff --name-only HEAD -- $(CI_LOCAL_SLOW_PATHS); } 2>/dev/null ) \
+	  || changed="(could not compare with $(CI_LOCAL_BASE))"; \
+	if [ "$(FULL)" = 1 ] || [ -n "$$changed" ]; then \
+	  echo "ci-local: the full suite runs (FULL=1, or these changed:" $$changed ")"; \
+	  python3 tools/ci_local.py $(CI_LOCAL_FLAGS); \
+	else \
+	  status=0; \
+	  python3 tools/ci_local.py $(CI_LOCAL_FLAGS) \
+	    --skip "checks.yml:test=make test stands in for it below; FULL=1 runs it" || status=1; \
+	  echo "== make test MINIMAL_IMAGE=1, in place of checks.yml:test"; \
+	  if BUILDAH_LAYERS=$(if $(filter 1,$(CACHED)),true,false) $(MAKE) test MINIMAL_IMAGE=1; then \
+	    echo "PASS  make test (the fast suite; the full suite was NOT run here)"; \
+	  else \
+	    echo "FAIL  make test (the fast suite)"; status=1; \
+	  fi; \
+	  exit $$status; \
+	fi
 
 # Run the suite INSIDE the container (the image's pinned toolchain), like `dist`.
 # The generated g*.py are gitignored, so regenerate them first (into the
