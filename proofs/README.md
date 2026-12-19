@@ -20,7 +20,7 @@ implementation.
   `lake-manifest.json` (the exact Mathlib revision). `.lake/` is build output + the
   fetched Mathlib — gitignored, never committed.
 
-- **What's here** (37 modules under `GacalcProofs/`, grouped; every file is 𝒢₂+𝒢₃ unless
+- **What's here** (42 modules under `GacalcProofs/`, grouped; every file is 𝒢₂+𝒢₃ unless
   noted):
 
   - *Algebras:* `G1.lean` (𝒢₁ for teaching: `I² = +1`, commutative, every vector pair
@@ -106,6 +106,17 @@ implementation.
     the axes `S_{m₁, m₂}` multiplies a wedge by `m₁ * m₂`, an even stretch by `m * m` —
     the results `notebooks/preview-moving-a-triangle.py` shows with numbers; twins in
     `tests/test_volume_change.py`).
+  - *Every dimension:* `Gn.lean` (𝒢ₙ for any `n`: a multivector is its coefficients on
+    the sets of indices, the product is by symmetric difference with a sign; a ring,
+    `I² = (−1)^(n choose 2)`, reverse, grade parts, and for vectors the dot and wedge
+    with `a*b = a·b + a∧b`); `GnAngle.lean` (the angle between two vectors defined by a
+    right triangle, then `a·b = |a|*|b|*cos(θ)` and `|a∧b| = |a|*|b|*sin(θ)` as
+    theorems, and exactly one such angle exists — the book page
+    `book/docs/angle-in-any-dimension.rst`); `GnWedgeList.lean` (the wedge of `k`
+    vectors: base times height, and the height always exists); `GnG2G3.lean` (at
+    `n = 2, 3` it is `G2`/`G3`, and `Trig.lean`'s cosine and sine are the triangle
+    angle's); `GnMathlibBridge.lean` (the triangle angle is Mathlib's `angle`, and 𝒢ₙ is
+    Mathlib's `CliffordAlgebra`).
   - *Bridges to Mathlib:* `MathlibBridge.lean` — the from-scratch objects ARE the
     standard ones: `dot` is `inner` on `EuclideanSpace` (so `real_inner_comm` and
     Cauchy–Schwarz apply: `abs_dot_le_magnitude_mul`), the wedge is the `2×2`
@@ -114,19 +125,17 @@ implementation.
     `Orientation.rotation θ` on ℂ (`toC` reads a 𝒢₂ vector's `c1`/`c2`). The basis
     blades are modelled as algebra *elements* (as in Mathlib `CliffordAlgebra` / pygae
     lean-ga), not real fields — see `tasks/reference/lean-for-gacalc.md`. What each
-    Python method maps to, and what is NOT covered (general grades, general n,
-    `prefix_blades`, the transform factories), is in
-    `tasks/reference/lean-ga-proof-architecture.md` (the coverage map). `frame.py` is
-    covered for n = 2 and 3 (`ReciprocalFrame2D.lean`/`ReciprocalFrame3D.lean`): the
-    reciprocal frame, `Frame`'s two inverses, the rejection orthogonalization and its
-    coefficient table, the Hestenes closed form, and three-vector independence. The
-    2026-10-04 corpus review is the dated record
-    `tasks/review/2026/10/04/lean-proof-corpus-review.md`.
+    Python method maps to, and what is NOT covered (general grades, `prefix_blades`, the
+    transform factories), is in `tasks/reference/lean-ga-proof-architecture.md` (the
+    coverage map). `frame.py` is covered for n = 2 and 3
+    (`ReciprocalFrame2D.lean`/`ReciprocalFrame3D.lean`): the reciprocal frame, `Frame`'s
+    two inverses, the rejection orthogonalization and its coefficient table, the
+    Hestenes closed form, and three-vector independence. The 2026-10-04 corpus review is
+    the dated record `tasks/review/2026/10/04/lean-proof-corpus-review.md`.
 
-- **What's planned:** a dimension-general algebra, with the general pseudoscalar sign
-  and Hestenes dot/wedge (`tasks/lean-general-gn-product-and-hestenes-dot-wedge.md`,
-  deferred); the general multivector inverse; the Lean→notebook pipeline. The original
-  program (`tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`) is complete.
+- **What's planned:** the general multivector inverse in Python; the Lean→notebook
+  pipeline. The original program
+  (`tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`) is complete.
 
 Beginner orientation to Lean and how proofs/reuse work:
 `tasks/reference/lean-for-gacalc.md`.

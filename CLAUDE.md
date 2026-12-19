@@ -259,6 +259,13 @@ docs):**
   body that needs a `G` holding a number writes `cls.from_blade_dict({(): x})`, since
   `G.from_real` returns a `Scalar`.
   `tasks/reference/pyright-sympy-coefficient-typing.md`.
+- **A symbolic vector comes from a constructor** — `G.symbolic_vector(prefix="p")`
+  (`g2`, `g3`), `Gn.symbolic_multivector(n=4, prefix="a").r_vector_part(1)` (`Gn`) — in
+  notebooks, tests and docstring examples alike, never a `sympy.symbols` line and a
+  hand-assembled `p_1 * e_1 + …`, unless the code uses a coordinate by name.
+  `python3 tools/find_hand_built_symbolic.py` lists the hand-built ones and exits 1 on
+  one with no reason; run it after writing a notebook or a symbolic test. Rule and
+  exceptions: `tasks/reference/demo-and-book-notebooks.md`.
 - **Use the predefined basis constant** (`e_1`, `g3.e_3`, `Vector.e_1`, `gn.e_2`) in
   tests/examples/notebooks/docs — never `cls.basis_vector(i)` when a constant exists
   (`basis_vector` is for representation-agnostic library code where `cls` is a

@@ -42,6 +42,61 @@ from the files on that date, after the fit cleanup
   proofs is `field_simp`, which neither shape touches
   (`tasks/archive/2026/12/10/grade-simp-tactic-reduce-proof-boilerplate.md`).
 
+## The general algebra `Gn n` (every dimension)
+
+`proofs/GacalcProofs/Gn.lean` and the four `Gn*.lean` files beside it hold one type for
+every dimension, next to the hand-written `G1`/`G2`/`G3` (which stay as they are; the
+maintainer's decisions, William Emerison Six <billsix@gmail.com>, 2026-12-17).
+
+- **Representation.** A basis blade is a set of indices, `Gn.Blade n = Finset (Fin n)`,
+  and a multivector is its coefficient function, `Gn n = Gn.Blade n → ℝ`. The product of
+  two blades is their symmetric difference with a sign. Euclidean only, as gacalc is
+  (`eᵢ*eᵢ = 1`), and the coefficients are real numbers, so nothing is computed by
+  running it (`sign` is an integer and can be evaluated).
+- **The sign is multiplicative.** `sign S T` is the product, over each index of `S` and
+  each index of `T`, of `−1` when the two are out of order. Written that way
+  `sign (S ∆ T) U = sign S U * sign T U`, because an index in both sets is counted twice
+  and its sign squares to `1`; the same holds on the right. Associativity, the reverse
+  of a product and the sign of `I²` follow in a few lines, with no permutations and no
+  sorting.
+- **The type is a ring** (and an `ℝ`-algebra), so these files write `+`, `*` and `•`,
+  and `noncomm_ring` works on multivectors. The rest of the corpus writes `add`, `mul`
+  and `smul` on the coordinate structs. The proofs are short finite-sum arguments, not
+  `ext <;> ring`.
+- **The angle has its own definition**, the right triangle of
+  `book/docs/angle-in-any-dimension.rst`: `IsAngleBetween θ a b` says `0 ≤ θ ≤ π` and
+  `b = (|b|*cos(θ)/|a|)*a + r` with `|r| = |b|*sin(θ)` and `r` perpendicular to `a`,
+  where perpendicular (`Perp`) means Pythagoras holds, `|a + r|² = |a|² + |r|²`. Neither
+  uses the dot or the wedge, so the two formulas are theorems. Not chosen: rotating to
+  standard position, which needs a chain of `n`-dimensional rotations, and the law of
+  cosines, which follows from this definition.
+- **Bridges.** `toG2`/`toG3` (and back, `ofG2`/`ofG3`) carry the sum, the product, the
+  reverse, the squared length and, for vectors, the dot and the wedge to the
+  hand-written structs, and show that `Trig.lean`'s `cos_between`/`sin_between` are the
+  cosine and sine of the triangle angle. The product tables in `GnG2G3.lean` are long
+  and mechanical (an 8 by 8 table for `G3`); they were written out once and have no
+  generator. `GnMathlibBridge.lean` shows the triangle angle is Mathlib's
+  `InnerProductGeometry.angle` and that `Gn n` is Mathlib's `CliffordAlgebra` of the sum
+  of squares.
+- **Not proved.** The general `outer` is bridged to `G3.wedge` for vectors only; `outer`
+  has no associativity theorem, and the wedge of a list is `outer` applied again for one
+  step only (`wedgeVec_eq_outer`). The Hestenes `inner` and `outer` are defined for all
+  grades and have theorems for vectors only. No angle between a vector and a
+  `k`-dimensional subspace is defined (its height is:
+  `exists_height_magnitude_wedgeList`). `G1` has no bridge.
+- **Prior work.** John Harrison's HOL Light has the same construction: coefficients
+  indexed by subsets of `1..N`, the product by symmetric difference, the sign by
+  counting out-of-order pairs
+  (<https://github.com/jrh13/hol-light/blob/master/Multivariate/clifford.ml>, 1998–2008;
+  `geom_mul`, `GEOM_ASSOC`). Wieser and Song, "Formalizing Geometric Algebra in Lean"
+  (<https://arxiv.org/abs/2110.03551>, 2021), take the other route, a quotient of the
+  tensor algebra with no basis, which became Mathlib's `CliffordAlgebra`: the better
+  foundation for general theory and the worse one for a student, since a multivector has
+  no coefficients to look at. Mathlib's angle is `arccos(⟨x, y⟩ / (‖x‖ * ‖y‖))`, so the
+  dot formula is true by definition there. "Clifford Analysis in Lean"
+  (<https://zenodo.org/records/25070339>, version 0.5.0, 2026-12-11) describes a Lean 4
+  library with a monomial basis and multiplication table; only its description was read.
+
 ## The key technique: leaf vs structural (the maintainer's "magnitude-squared" insight)
 
 The proofs split into two layers, and keeping the split clean is what makes them short:
@@ -247,7 +302,9 @@ with). **Paired** concepts are both suffixed — `Projection2D`/`Projection3D`,
 `Predicates2D`/`Predicates3D`. Solo-dimension files stay bare (`Cross`, `Reflect`,
 `StandardPosition`, … are 3D-only; `TrigEquiv`, `Versor2D` are 2D-only). The root
 `GacalcProofs.lean` imports every topic file; renaming one means updating that import
-list, any sibling `import`, **and any prose pointer in these reference docs**.
+list, any sibling `import`, **and any prose pointer in these reference docs**. The
+general algebra's files all start with `Gn` (`Gn`, `GnAngle`, `GnWedgeList`, `GnG2G3`,
+`GnMathlibBridge`) and their declarations are in the namespace `GacalcProofs.Gn`.
 
 **G2 `dot`/`wedge`/perpendicularity (relocated into `G2.lean`, 2026-10-28):** `G2.dot`,
 `G2.wedge`, their bilinearity algebra, the split
@@ -962,30 +1019,64 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   `toC_rot`, `rotor_sandwich_eq_rotation` (`rot θ` and the 2D rotor sandwich =
   `Complex.orientation.rotation θ`).
 
+- `Gn.lean` — 𝒢ₙ for every `n`: `Gn.Blade`, `Gn`, the product through `sign` (built from
+  `swapSign`), the ring and algebra instances (`mul_assoc`, `one_mul`, `mul_one`),
+  `e_mul_e`, the pseudoscalar `I` with `I_sq` (`I² = (−1)^(n choose 2)`), `reverse`
+  (`reverse_mul`) and `involute` (`involute_mul`), `normSq`/`magnitude`, `gradePart`
+  (`sum_gradePart`), `IsVector`, Hestenes' `inner` and `outer`, and for vectors `dot`
+  and `wedge`: `mul_eq_dot_add_wedge`, `dot_comm`, `wedge_antisymm`, `dot_is_sym_part`,
+  `wedge_is_antisym_part`, bilinearity, `normSq_mul_vec`/`magnitude_mul_vec`
+  (multiplying by a vector multiplies lengths), `lagrange`, `abs_dot_le`
+  (Cauchy–Schwarz); vectors from coordinates (`vec`, `dot_vec`, `normSq_vec`).
+
+- `GnAngle.lean` — the angle from the right triangle: `Perp`, `perp_iff_dot_eq_zero`,
+  `IsAngleBetween`, `dot_eq_magnitude_mul_cos` (`a·b = |a|*|b|*cos(θ)`),
+  `magnitude_wedge_eq_magnitude_mul_sin` (`|a∧b| = |a|*|b|*sin(θ)`),
+  `existsUnique_angle` (two nonzero vectors have exactly one such angle). Book page
+  `book/docs/angle-in-any-dimension.rst`; twins in `tests/test_angle_any_dimension.py`
+  and `notebooks/angle-in-any-dimension.py`.
+
+- `GnWedgeList.lean` — the wedge of `k` vectors, `wedgeList`, built one vector at a time
+  with `wedgeVec` (`wedgeVec_eq_outer`, `wedgeVec_swap`, `wedgeVec_twice`); base times
+  height, `magnitude_wedgeList_cons`; and that the height always exists, by taking away
+  the part along each vector in turn (`exists_span_add_perp`,
+  `exists_height_magnitude_wedgeList`).
+
+- `GnG2G3.lean` — 𝒢ₙ at `n = 2, 3` is the hand-written algebra: `toG2`/`toG3` carry the
+  product (`toG2_mul`, `toG3_mul`), the sum, `toG2_reverse`, `toG2_normSq`, and for
+  vectors `toG2_dot` and `toG2_wedge` (the same names for `G3`); `ofG2`/`ofG3` are the
+  inverses (`toG2_ofG2`, `ofG2_toG2`); and `Trig.lean`'s numbers are the triangle
+  angle's: `cos_between_toG2`, `sin_between_toG2`, `cos_between_toG3`,
+  `sin_between_toG3`.
+
+- `GnMathlibBridge.lean` — `isAngleBetween_iff_angle` (the triangle angle is Mathlib's
+  `InnerProductGeometry.angle`), and `ofClifford` with `ofClifford_bijective` (`Gn n` is
+  Mathlib's `CliffordAlgebra` of the quadratic form `Q`, the sum of squares).
+
 Remaining (the umbrella is archived,
-`tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`): the general-n algebra
-with the general pseudoscalar sign and Hestenes dot/wedge (deferred), the general
-multivector inverse and the Lean→notebook pipeline — each its own task. Landed: the 3D
-rotor angle theorem (2026-10-05, `PlaneRotation3D.lean`) and the reciprocal frame
-(2026-11-07, `ReciprocalFrame2D/3D.lean`), and the rest of `frame.py` (2026-12-10, the
-same files).
+`tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`): the general multivector
+inverse in Python and the Lean→notebook pipeline — each its own task. Landed: the
+general-n algebra with the general pseudoscalar sign and the two angle formulas
+(2026-12-19, the `Gn*.lean` files), the 3D rotor angle theorem (2026-10-05,
+`PlaneRotation3D.lean`) and the reciprocal frame (2026-11-07,
+`ReciprocalFrame2D/3D.lean`), and the rest of `frame.py` (2026-12-10, the same files).
 
 ## Coverage map (public method → Lean coverage)
 
 Every public math method in `src/gacalc/{base,vectorcalc,measure}.py` against the
 theorems in `proofs/GacalcProofs/*.lean`, read from the actual theorem statements. HAS =
 a theorem states the operation's defining property; PARTIAL = only a special case or an
-adjacent fact; NONE = no theorem. Counts: **29 HAS, 2 PARTIAL, 1 NONE** of 32 methods —
-for vector operands in n ∈ {2, 3}; the general-grade and general-n forms are the
-PARTIAL/NONE rows and belong to the deferred Gn task. (The audit that produced this
-table and the seven gap tasks it filed are archived under `tasks/archive/2026/10/01/`
-and `10/02/`.) The modules outside this table are in the subsection that follows it.
+adjacent fact; NONE = no theorem. Counts: **30 HAS, 2 PARTIAL, 0 NONE** of 32 methods —
+for vector operands in n ∈ {2, 3} unless a row says every `n`; the general-grade forms
+are the PARTIAL rows. (The audit that produced this table and the seven gap tasks it
+filed are archived under `tasks/archive/2026/10/01/` and `10/02/`.) The modules outside
+this table are in the subsection that follows it.
 
 | Method (`base.py` unless noted) | Coverage | Theorem(s) / file — or task |
 | -- | -- | -- |
 | `magnitude` / `magnitude_squared` | HAS | `magnitude`, `normSq`, `normSq_vec`, `magnitude_sq_vec`, `normSq_wedge_vec`, `normSq_mul`, `magnitude_sandwich` (G2/G3, Sandwich); = Mathlib's norm: `norm_toE` (MathlibBridge) |
 | `normalize` | HAS | `normalizeVec` (the definition, in `ProjectionRotation2D`/`ProjectionRotation3D`); unit length for any multivector: `Rotor.normalize`, `normSq_normalize`, `isRotor_normalize` |
-| `inner_product` (general graded) | PARTIAL | only vector·bivector `inner_vb` (Projection3D.lean); general `⟨AB⟩_{\|r−s\|}` owned by existing `lean-general-gn-product-and-hestenes-dot-wedge` |
+| `inner_product` (general graded) | PARTIAL | only vector·bivector `inner_vb` (Projection3D.lean); the general `⟨AB⟩_{\|r−s\|}` is defined for every `n` (`Gn.inner`, Gn.lean) with theorems for vectors only (`inner_vec`) |
 | `dot` | HAS | `dot`/`dot_vec`/`dot_comm` + bilinearity, `dot_is_sym_part` (object form in both G2 and G3); = Mathlib's `inner`: `dot_eq_inner`, with `dot_comm_of_inner` and Cauchy–Schwarz `abs_dot_le_magnitude_mul` by citation (MathlibBridge) |
 | `outer_product` / `wedge` | HAS | `wedge`, `wedge_vec_eq_biv`, `wedge_antisymm`, full bilinearity, `wedge_is_antisym_part` (G2/G3); = determinant / minors: `wedge_eq_det`, `wedge_c12/c13/c23_eq_det` (MathlibBridge) |
 | `scalar_product` | HAS | the scalar part `⟨AB⟩₀`; vector case via `dot` / `dot_is_sym_part` |
@@ -999,8 +1090,8 @@ and `10/02/`.) The modules outside this table are in the subsection that follows
 | `dual` | HAS | G2 `dual_vec`, `isVector_dual`, `normSq_dual_of_isVector`, `dual_perp_dot` (Predicates2D); G3 `dual`, `dual_vec` (Cross.lean), `dual_wedge_perp_left`/`_right` (cosine forms in StudentTrigForms), `dual_wedge_perp_left_dot`/`_right_dot` (Projection3D) |
 | `even_part` | HAS | `evenPart`, `even_add_odd` (GradeProjection.lean) |
 | `odd_part` | HAS | `oddPart`, `even_add_odd` (GradeProjection.lean) |
-| `cosine` | HAS | `cos_between`, `proj_eq_magnitude_mul_cos` (the adjacent leg), `cos_between_bisector` (RightTriangle.lean), `cos_sq_add_sin_sq`, `sandwich_preserves_cos`, `cos_between_uvec` (TrigEquiv) |
-| `abs_sin` | HAS | `sin_between`, `sin_between_eq_reject_div` (opposite over hypotenuse, RightTriangle.lean), `sin_between_eq_abs_signed_vec`, `signed_sin_between`(`_uvec`) (TrigEquiv), `sandwich_preserves_sin` |
+| `cosine` | HAS | `cos_between`, `proj_eq_magnitude_mul_cos` (the adjacent leg), `cos_between_bisector` (RightTriangle.lean), `cos_sq_add_sin_sq`, `sandwich_preserves_cos`, `cos_between_uvec` (TrigEquiv); every `n`: the cosine of the right-triangle angle, `dot_eq_magnitude_mul_cos` (GnAngle), equal to `cos_between` at n = 2, 3 (`cos_between_toG2`, `cos_between_toG3`, GnG2G3) |
+| `abs_sin` | HAS | `sin_between`, `sin_between_eq_reject_div` (opposite over hypotenuse, RightTriangle.lean), `sin_between_eq_abs_signed_vec`, `signed_sin_between`(`_uvec`) (TrigEquiv), `sandwich_preserves_sin`; every `n`: `magnitude_wedge_eq_magnitude_mul_sin` (GnAngle), equal to `sin_between` at n = 2, 3 (`sin_between_toG2`, `sin_between_toG3`, GnG2G3) |
 | `project` / `projected_onto` | HAS | `proj`, `project_onto`, `project_add_reject`, `proj_plane_eq_project_onto` (Projection2D/Projection3D) |
 | `reject` / `rejected_away_from` | HAS | `reject`, `reject_perp`, `reject_vec_eq`, `project_add_reject`, `proj_perp_reject`, `normSq_eq_proj_add_reject` (Pythagoras; G2 in StandardPosition2D, G3 in Projection3D) |
 | `reflect` / `reflected_across` | HAS | `reflectVec` (= proj − reject), `reflectVec_eq`, `reflectVec_eq_sandwich` (`d * v * d⁻¹`), `normSq_reflectVec` (isometry), `reflectVec_twice`, in 𝒢₂ and 𝒢₃; 𝒢₂ `reflectVec_eq_align_flip` (rotate, flip, rotate back); the plane: `biv_sandwich_eq_normal_sandwich`, `reflectPlane`, `reflectPlane_eq_neg_reflectVec_dual`, `normSq_reflectPlane` (Reflect.lean) |
@@ -1013,10 +1104,10 @@ and `10/02/`.) The modules outside this table are in the subsection that follows
 | `measure.volume` | HAS | `volume_sq_vec` (= `signedVolume²`) (Measures.lean), `volume_eq_base_mul_height` (RightTriangle.lean) |
 | `measure.signed_area` | HAS | `G2.signedArea` (= `(a∧b).c12`), `signedArea_eq` (= a₁ * b₂−a₂ * b₁), `normSq_wedge_eq_signedArea_sq` (Measures.lean) |
 | `measure.signed_volume` | HAS | `dot_cross_eq_signedVolume` (Cross); = `Matrix.det`: `signedVolume_eq_det` (MathlibBridge) |
-| `measure.content` (general `n`) | NONE | deferred — needs the general-`Gn` layer (`lean-general-gn-product-and-hestenes-dot-wedge`); k=2,3 are the proven `area`/`volume` |
+| `measure.content` (general `n`) | HAS | `wedgeList`, base times height `magnitude_wedgeList_cons`, and the height always exists, `exists_height_magnitude_wedgeList` (GnWedgeList), which is `content_by_rejection`'s recursion; k=2,3 are also the proven `area`/`volume` |
 
-Still owned by open tasks: the general graded `inner_product` and general `content`
-(`lean-general-gn-product-and-hestenes-dot-wedge`, deferred). The general mixed-grade
+No open task owns the two PARTIAL rows: the general graded `inner_product` is defined
+for every `n` (`Gn.inner`) and has theorems for vectors only. The general mixed-grade
 `inverse` is proven for 𝒢₂/𝒢₃ in Lean only (`GeneralInverse.lean`, 2026-11-18).
 Everything else in the table is proven; the from-rotation derivations and the Mathlib
 bridges are recorded in the archived step tasks under `tasks/archive/2026/10/04/`.
@@ -1027,7 +1118,7 @@ The table above covers `base`/`vectorcalc`/`measure`. Six further modules were b
 into scope on 2026-10-04
 (`tasks/archive/2026/10/04/lean-coverage-extend-transforms-frame-gn.md`); frames are
 their own task, the 3D rotor angle theorem landed 2026-10-05 (`PlaneRotation3D.lean`),
-and `gn` waits on a general-n algebra.
+and `gn` waits on the general-n algebra (approved 2026-12-17, prototype only).
 
 | Python | Status | Lean |
 | -- | -- | -- |
@@ -1048,7 +1139,7 @@ and `gn` waits on a general-n algebra.
 | `Frame.coefficients`, `iter(frame)` | HAS | n = 2, 3: `frame_coefficients_triangular`, `rebuild_second`, `rebuild_third`; the squared lengths `normSq_reject_mul`, `normSq_reject_line_mul`, `normSq_reject_plane_mul`, `prod_normSq_orthogonal`; the peel's `(w·y)/(w·v)` coordinates `peel*_eq_coordinate` (ReciprocalFrame2D/3D) |
 | `are_linearly_independent`, `is_frame` | HAS | two vectors: `wedge_eq_zero_iff_parallel` (Predicates2D/3D); three in 𝒢₃, for a nondegenerate plane: `vol3_eq_zero_iff_inPlane` (ReciprocalFrame3D) |
 | `prefix_blades` | plumbing — no theorem | the prefix wedges `a₁`, `a₁ ∧ a₂`, `vol3` appear inside the theorems above |
-| `gn.py` | NONE | `tasks/lean-general-gn-product-and-hestenes-dot-wedge.md` (deferred) |
+| `gn.py` | PARTIAL | the algebra itself, for every `n`: the product, `e` (`basis_vector` and every blade), `I` with `I_sq` (`unit_pseudoscalar(n)` and its square), `reverse`, `gradePart` (Gn.lean), equal to `G2`/`G3` at n = 2, 3 (GnG2G3). No theorem: `dual(n)` for general `n`, `bases(n)`, the bridge to `G1`; `symbolic_multivector` is plumbing |
 
 ### Which rotation development backs which book page and Python function
 
@@ -1210,13 +1301,14 @@ The Lean effort's standing decisions, so a reader does not need the archived umb
 4. **From scratch, with an equivalence bridge.** Every result is proved on the
    coordinate structs `G1`/`G2`/`G3` (basis blades as genuine elements), never by citing
    Mathlib's general theorem as the proof; Mathlib is the ambient library and is mapped
-   in only in `MathlibBridge.lean`, which shows the from-scratch objects ARE the
-   standard ones — dot ↦ `inner` on `EuclideanSpace` (so symmetry and Cauchy–Schwarz
-   apply), wedge ↦ determinant / minors / `crossProduct` / `det` for the signed volume,
-   rotation ↦ `Orientation.rotation` on ℂ. "Derived from rotation" for dot/wedge is
-   discharged by `Rotation2D.uvec_mul_uvec` + `uvec_dot`/`uvec_wedge`.
+   in only in `MathlibBridge.lean` (and `GnMathlibBridge.lean` for the general algebra),
+   which shows the from-scratch objects ARE the standard ones — dot ↦ `inner` on
+   `EuclideanSpace` (so symmetry and Cauchy–Schwarz apply), wedge ↦ determinant / minors
+   / `crossProduct` / `det` for the signed volume, rotation ↦ `Orientation.rotation` on
+   ℂ. "Derived from rotation" for dot/wedge is discharged by `Rotation2D.uvec_mul_uvec`
+   \+ `uvec_dot`/`uvec_wedge`.
 5. **Pseudoscalar statement** `Iᵣ² = (−1)^(r(r−1)/2)` only, proved for n = 1, 2, 3
-   against each algebra's own `I²`; general n with the Gn task.
+   against each algebra's own `I²`, and for every `n` as `Gn.I_sq`.
 6. **Rotor vs versor:** gacalc rotates with the scale-invariant inverse sandwich
    `R * v * R⁻¹` of an un-normalized even *versor*; "rotor" is reserved for the unit
    case (`rename-rotor-to-versor`, 2026-09-28).

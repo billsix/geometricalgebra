@@ -34,6 +34,7 @@ digraph proof_dependencies {
         reflection_plane [label="Mirror in a plane is minus\nthe reflection across its normal\nreflection-3d"];
         dual_of_plane [label="The dual of a ∧ b is\nperpendicular to a and b\ndual-3d"];
         angle_area [label="Angle, perpendicular, parallel,\narea from the dot and wedge\nproduct-from-projection"];
+        angle_any_dimension [label="The angle from a right triangle;\na · b and |a ∧ b| in any dimension\nangle-in-any-dimension"];
 
         segment -> polygon;
         quarter -> rotation_by_angle;
@@ -75,6 +76,10 @@ digraph proof_dependencies {
         rejection -> reflection;
         reflection -> reflection_plane;
         dual_of_plane -> reflection_plane;
+        projection -> angle_any_dimension;
+        rejection -> angle_any_dimension;
+        dot_and_wedge -> angle_any_dimension;
+        angle_area -> angle_any_dimension [style=dashed];
         segment -> angle_area;
         polygon -> angle_area;
         quarter -> angle_area;

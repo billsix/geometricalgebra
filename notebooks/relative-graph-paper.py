@@ -62,10 +62,7 @@ from gacalc.transforms import compose_intermediate_fns, translate
 # $\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2$:
 
 # %%
-x_1: sympy.Symbol
-x_2: sympy.Symbol
-x_1, x_2 = sympy.symbols("x_1 x_2", real=True)
-x: Vector = G.from_real(x_1) * e_1 + G.from_real(x_2) * e_2
+x: Vector = G.symbolic_vector(prefix="x")
 x
 
 # %% [markdown]

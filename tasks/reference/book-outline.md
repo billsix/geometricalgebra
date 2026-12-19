@@ -61,7 +61,7 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
   orthogonal, dual, defining-g2, levels-of-abstraction, interactive-calculator.
 - **Part II — Space:** three-dimensions, blade-square-sign, projection-rejection-3d
   (`proof-projection-3d`, `proof-cross`), dual-3d, reflection-3d, frames-qr
-  (`proof-reciprocal-frame`).
+  (`proof-reciprocal-frame`), angle-in-any-dimension.
 - **Part III — The 2D Bootstrap:** the six `bootstrap-*` pages (see "Part III" below).
 - **Part IV — Explorations:** the eleven `notebooks/display*.py`.
 - **Reference:** api.
@@ -353,8 +353,9 @@ notebook `notebooks/rotation-from-vectors.py`.
   geometry-from-vectors, rotate, geometric-product, plotting-a-table, projection,
   product-from-projection, reflection, orthogonal, dual, defining-g2,
   levels-of-abstraction, three-dimensions, projection-rejection-3d, frames-qr
-  (`frame-qr-2d`, `frame-qr-3d`), and the proof pages `proof-rotate-from-a-to-b`,
-  `proof-projection`, `proof-projection-3d`, `proof-cross`, `rotation-from-vectors`.
+  (`frame-qr-2d`, `frame-qr-3d`), angle-in-any-dimension, and the proof pages
+  `proof-rotate-from-a-to-b`, `proof-projection`, `proof-projection-3d`, `proof-cross`,
+  `rotation-from-vectors`.
 - **Prose only** (for now): multiplication, trigonometry, sets, interactive-calculator,
   blade-square-sign, and the proof page `proof-rotate`.
 - **Prose + ePiX figures, no companion notebook** (a conceptual page, not a notebook
@@ -490,7 +491,9 @@ reading order".*
   dot/wedge split in 𝒢₃), then the general-n sign of a blade's square
   (`blade-square-sign`), then **projection and rejection** in 3D
   (`projection-rejection-3d`, with `proof-projection-3d` and the cross product by
-  reduction, `proof-cross`), then frames and QR (`frames-qr`).
+  reduction, `proof-cross`), then frames and QR (`frames-qr`), then the angle between
+  two vectors of any dimension, defined by a right triangle, with the dot and wedge
+  formulas proved from it (`angle-in-any-dimension`).
 
 ## Part III — The 2D Bootstrap (end of the book)
 

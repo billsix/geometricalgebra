@@ -78,7 +78,9 @@ From the toctrees in `book/docs/index.rst` and each page's own toctree:
   `projection-rejection-3d` (its proofs `proof-projection-3d`, `proof-cross`) →
   `dual-3d` (the dual of a plane, after `dual`) → `reflection-3d` (across a vector and
   in a plane, after `reflection` and `dual-3d`) → `frames-qr` (its proof
-  `proof-reciprocal-frame`).
+  `proof-reciprocal-frame`) → `angle-in-any-dimension` (after `projection` and
+  `product-from-projection`, whose dot and wedge it reads as cosine and sine in any
+  dimension; its last section points back at `frames-qr`).
 - **Part III, the 2D bootstrap:** Step 1 rotation → Step 2 projection from rotation →
   Step 3 rotation from one vector to another, from projection → Step 4 product from
   projection → Step 5 projection through the product → Step 6 rotation through the

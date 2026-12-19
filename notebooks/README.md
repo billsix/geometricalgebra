@@ -59,6 +59,7 @@ is not on PyPI.
 | `reflection-3d.py` | Reflection in Space |
 | `frame-qr-2d.py`, `frame-qr-3d.py` | Frames and QR |
 | `proof-reciprocal-frame.py` | Proof: The Reciprocal Frame |
+| `angle-in-any-dimension.py` | The Angle Between Two Vectors, in Any Number of Dimensions |
 
 ## Part III — The 2D bootstrap
 
