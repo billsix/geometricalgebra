@@ -1,9 +1,9 @@
 # Prove `a · b = |a| * |b| * cos(θ)` and `|a ∧ b| = |a| * |b| * sin(θ)`, in any dimension
 
 **Done:** 2026-12-19 (William Emerison Six <billsix@gmail.com>). Created 2026-11-22.
-Done as part of `tasks/lean-general-gn-product-and-hestenes-dot-wedge.md`, whose record
-lists the files, the gates and what was left out; the archive move of both is owed until
-the work is committed.
+Done as part of
+`tasks/archive/2026/12/19/lean-general-gn-product-and-hestenes-dot-wedge.md`, whose
+record lists the files, the gates and what was left out.
 
 ## What was asked (2026-11-22, the maintainer's words)
 

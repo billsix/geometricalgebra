@@ -2,12 +2,11 @@
 
 **Done:** 2026-12-19 (William Emerison Six <billsix@gmail.com>). Created 2026-09-28,
 deferred, then approved 2026-12-17 after a prototype. Done together with
-`tasks/lean-prove-dot-and-wedge-angle-formulas-any-dimension.md`, which asked for the
-two angle formulas.
+`tasks/archive/2026/12/19/lean-prove-dot-and-wedge-angle-formulas-any-dimension.md`,
+which asked for the two angle formulas.
 
-**Owed until the work is committed:** move both task docs to `tasks/archive/` with
-`git mv`, and `git rm tasks/adhoc/lean-general-gn/GnPrototype.lean` in that same commit
-(the prototype is a one-shot; the library files replaced it).
+The prototype `tasks/adhoc/lean-general-gn/GnPrototype.lean` was removed with this
+record's archive; the library files replaced it.
 
 ## What was asked (2026-12-17, the maintainer's words)
 
