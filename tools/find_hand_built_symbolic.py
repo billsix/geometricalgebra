@@ -22,26 +22,32 @@ nowhere but in such sums: ``G.symbolic_vector(prefix="a")``, or for ``Gn``
 The rule is in ``tasks/reference/demo-and-book-notebooks.md``.
 
 Run from the repository root; the exit status is 1 when a clear hit is not in
-``KEPT``:
+``KEPT``, and those hits are what it prints.  ``entrypoint/format.sh`` runs it as a
+gate step.  ``--all`` prints every hand-built sum with the reason it stays:
 
-    python3 tools/find_hand_built_symbolic.py
+    python3 tools/find_hand_built_symbolic.py [--all]
 """
 
+import argparse
 import ast
 import dataclasses
 import doctest
 import pathlib
 import re
-import subprocess
 import sys
 import warnings
 
 BASIS_NAME: re.Pattern[str] = re.compile(r"^e_(\d+)$")
-GENERATED: frozenset[str] = frozenset(
+# The directories that hold Python a person wrote.
+ROOTS: tuple[str, ...] = ("src", "tests", "tools", "notebooks", "examples", "book")
+# The generated algebras, src/gacalc/g1.py and up.
+GENERATED: re.Pattern[str] = re.compile(r"^src/gacalc/g\d+\.py$")
+# Directory names that hold build output or caches, never source.
+SKIPPED_DIRECTORIES: frozenset[str] = frozenset(
     {
-        "src/gacalc/g1.py",
-        "src/gacalc/g2.py",
-        "src/gacalc/g3.py",
+        "__pycache__",
+        "_build",
+        ".ipynb_checkpoints",
     },
 )
 # Clear hits that stay hand-built, by file and assigned name, each with its reason.
@@ -312,22 +318,36 @@ def docstring_hits(source: str, path: str) -> list[Hit]:
     return hits
 
 
+def source_files() -> list[str]:
+    """List the hand-written Python files under ``ROOTS``.
+
+    Returns:
+        Their paths relative to the repository root, sorted.
+    """
+    return sorted(
+        file.as_posix()
+        for root in ROOTS
+        for file in pathlib.Path(root).rglob("*.py")
+        if not SKIPPED_DIRECTORIES.intersection(file.parts)
+        and not GENERATED.match(file.as_posix())
+    )
+
+
 def main() -> int:
-    """Print every hit, the clear ones last.
+    """Print the hits that must be converted, or with ``--all`` every hit.
 
     Returns:
         The process exit status: 1 when a clear hit is not in ``KEPT``, else 0.
     """
-    listed: str = subprocess.run(
-        ["git", "ls-files", "*.py"],
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout
+    parser: argparse.ArgumentParser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="print every hand-built sum, with the reason it stays",
+    )
+    show_all: bool = parser.parse_args().all
     hits: list[Hit] = []
-    for path in listed.split():
-        if path in GENERATED or path.startswith("tasks/"):
-            continue
+    for path in source_files():
         source: str = pathlib.Path(path).read_text()
         hits.extend(hits_in(source, path, 0))
         hits.extend(docstring_hits(source, path))
@@ -340,15 +360,19 @@ def main() -> int:
             reason: str | None = KEPT.get((hit.where, hit.target))
             if reason is None:
                 to_convert += 1
+                verdict = "CONVERT: a symbolic constructor builds this"
             else:
                 verdict = f"KEPT ({reason})"
+        if show_all or verdict.startswith("CONVERT"):
+            print(  # noqa: T201 -- the report is the tool's output
+                f"{verdict:8} {hit.where}:{hit.line} {hit.target} = {bases}",
+            )
+    if show_all or to_convert:
         print(  # noqa: T201 -- the report is the tool's output
-            f"{verdict:8} {hit.where}:{hit.line} {hit.target} = {bases}",
+            f"{len(hits)} hand-built sums, {to_convert} to convert to a constructor "
+            "(tasks/reference/demo-and-book-notebooks.md)",
+            file=sys.stderr,
         )
-    print(  # noqa: T201 -- the report is the tool's output
-        f"{len(hits)} hand-built sums, {to_convert} to convert to a constructor",
-        file=sys.stderr,
-    )
     return 1 if to_convert else 0
 
 

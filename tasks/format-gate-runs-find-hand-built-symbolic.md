@@ -1,40 +1,35 @@
 # `make format` fails on a hand-built symbolic vector that has no reason to stay
 
-**Status:** in progress
+**Done:** 2026-12-19 (William Emerison Six <billsix@gmail.com>). Created the same day;
+the maintainer asked for it after
+`tasks/archive/2026/12/19/symbolic-constructors-everywhere.md` left the tool unwired.
 
-**Priority:** 2
+## What was done
 
-**Difficulty:** 1
+- `entrypoint/format.sh` runs `python tools/find_hand_built_symbolic.py` as a check
+  step, after the prose-width check. `make format` and CI's `make check-format` now fail
+  when a symbolic vector is assembled by hand from declared sympy symbols, could come
+  from a constructor, and is not in the tool's `KEPT` table.
+- The tool finds its files by walking `src`, `tests`, `tools`, `notebooks`, `examples`
+  and `book` (skipping caches, build output and the generated `src/gacalc/g<n>.py`); it
+  no longer calls `git`.
+- By default the tool prints only the vectors to convert, so a passing gate adds no
+  lines to the log. `--all` prints every hand-built sum with the reason it stays.
+- `CLAUDE.md` (the convention and the `format.sh` entry) and
+  `tasks/reference/demo-and-book-notebooks.md` say the gate runs it.
 
-**Created:** 2026-12-19 (William Emerison Six <billsix@gmail.com>)
+## Decisions
 
-## BLUF
+- **Walk directories, not `git ls-files`** (the agent's choice): the gate must not
+  depend on `git` being in the image, and the sibling checkers read the tree the same
+  way. An untracked `.py` file under those directories is checked too.
+- **The step sits in `format.sh`, not in pytest:** the other house-rule checkers
+  (`tools/check_epix_keywords.py`, `tools/check_notebook_prose_width.py`) are there, and
+  CI's `format` job runs it.
 
-`tools/find_hand_built_symbolic.py` lists the symbolic vectors assembled by hand from
-declared sympy symbols and exits 1 when one of them could come from a constructor and is
-not in the tool's `KEPT` table. Nothing runs it. Done means `entrypoint/format.sh` runs
-it as one of its check steps, so `make format` and CI's `make check-format` fail on such
-a vector, and the docs say so.
+## Gates
 
-## Context
-
-- The rule and the tool: `tasks/reference/demo-and-book-notebooks.md` ("Symbolic vectors
-  come from the constructors"); the record of the sweep that made the tool:
-  `tasks/archive/2026/12/19/symbolic-constructors-everywhere.md`.
-- `entrypoint/format.sh` runs every step and exits nonzero if any failed
-  (`cmd || status=1`); the neighbouring steps are `tools/check_epix_keywords.py` and
-  `tools/check_notebook_prose_width.py`.
-- The tool lists files with `git ls-files`; the image has no `git` (`CLAUDE.md`,
-  "Continuous integration"), so the tool must find its files another way before the gate
-  can run it in the container.
-- The maintainer asked for this on 2026-12-19 ("sure, make a task for that").
-
-## Plan
-
-1. Make the tool walk `src`, `tests`, `tools`, `notebooks`, `examples` and `book`
-   itself, without `git`.
-2. In the gate the tool prints only what fails; the full list stays available with a
-   flag.
-3. Add the step to `entrypoint/format.sh`; update the reference doc and `CLAUDE.md`.
-4. Prove both directions in the container: the gate passes on the tree, and fails when a
-   clear hand-built vector is added to a notebook.
+In the full image, through `make shell-exec`: `entrypoint/format.sh` exit 0 with the new
+step; with a clear hand-built vector appended to `notebooks/relative-graph-paper.py` the
+tool printed that vector and exited 1, and the notebook was restored. `make ci-local`
+was run on the branch before the merge request; its result is in that request.

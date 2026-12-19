@@ -61,10 +61,11 @@ not a lesson (2026-11-29,
     `frame-qr-2d`), or the page teaches how the sum is assembled (`defining-g2`). "Most
     of this notebook names coordinates" is not a reason for a vector in it whose
     coordinates are never named.
-  - **`python3 tools/find_hand_built_symbolic.py` lists every hand-built sum** in code
-    and in doctest examples, with its reason, and exits 1 when one has none; run it
-    after writing a notebook or a symbolic test. A clear case kept on purpose goes in
-    the tool's `KEPT` table with its reason. Records:
+  - **`make format` fails on a hand-built sum with no reason to stay.** Its step
+    `python3 tools/find_hand_built_symbolic.py` reads code and doctest examples, prints
+    the sums to convert and exits 1 if there are any; `--all` lists every hand-built sum
+    with its reason. A clear case kept on purpose goes in the tool's `KEPT` table with
+    its reason. Records:
     `tasks/archive/2026/11/30/symbolic-constructors-sweep-the-teaching-notebooks.md`,
     `tasks/archive/2026/12/19/symbolic-constructors-everywhere.md`.
 - **A reference page states; it does not demonstrate** (William Emerison Six

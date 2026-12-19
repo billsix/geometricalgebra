@@ -263,9 +263,9 @@ docs):**
   (`g2`, `g3`), `Gn.symbolic_multivector(n=4, prefix="a").r_vector_part(1)` (`Gn`) — in
   notebooks, tests and docstring examples alike, never a `sympy.symbols` line and a
   hand-assembled `p_1 * e_1 + …`, unless the code uses a coordinate by name.
-  `python3 tools/find_hand_built_symbolic.py` lists the hand-built ones and exits 1 on
-  one with no reason; run it after writing a notebook or a symbolic test. Rule and
-  exceptions: `tasks/reference/demo-and-book-notebooks.md`.
+  `make format` fails on a hand-built one with no reason to stay
+  (`tools/find_hand_built_symbolic.py`; `--all` lists every one). Rule and exceptions:
+  `tasks/reference/demo-and-book-notebooks.md`.
 - **Use the predefined basis constant** (`e_1`, `g3.e_3`, `Vector.e_1`, `gn.e_2`) in
   tests/examples/notebooks/docs — never `cls.basis_vector(i)` when a constant exists
   (`basis_vector` is for representation-agnostic library code where `cls` is a
@@ -500,8 +500,9 @@ containerized `make` target over a "run it on your host" instruction.
   run: `python -m pytest -q -m "not slow"` after `make generate`.
 - **`entrypoint/format.sh`** (via `make format`, the real gate) — `ruff check --fix`,
   `ruff format`, `ty check` (`src` including the generated g1–g3,
-  `tests`/`tools`/`notebooks`, all clean), and `tools/check_changelog.py` (the
-  version↔changelog guard), then mdformat over the Markdown (88 columns, the root
+  `tests`/`tools`/`notebooks`, all clean), `tools/check_changelog.py` (the
+  version↔changelog guard), and `tools/find_hand_built_symbolic.py` (a symbolic vector
+  comes from a constructor), then mdformat over the Markdown (88 columns, the root
   `.mdformat.toml`). `make check-changelog` runs that guard alone on the host. The
   vendored Emacs tree is excluded via `extend-exclude` in `pyproject.toml [tool.ruff]`,
   **not** a CLI flag (`ruff format` rejects `--extend-exclude`) — don't "fix"
