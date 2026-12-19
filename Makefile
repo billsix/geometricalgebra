@@ -392,7 +392,7 @@ check-notebooks: image ## (container) basedpyright gate over notebooks/ (type re
 #   slow): `make test` (about 2 min) runs in its place, built the same way, unless a
 #   file in CI_LOCAL_SLOW_PATHS changed (the code the slow tests exercise, and
 #   those tests). GitHub runs the full suite on every push.
-# - lean.yml:lean (about 15 min; GitHub runs it on v* tags only): left out unless
+# - lean.yml:lean (15 to 28 min; GitHub runs it on v* tags only): left out unless
 #   a file in CI_LOCAL_LEAN_PATHS changed (the proofs and what the image is built
 #   from).
 CI_LOCAL_BASE ?= master

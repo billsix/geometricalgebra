@@ -518,14 +518,14 @@ containerized `make` target over a "run it on your host" instruction.
     against about 32) unless a file in `CI_LOCAL_SLOW_PATHS` changed (the code the slow
     tests exercise, and those tests). GitHub runs the full suite on every push. A new
     `slow` test in another file must be added to that list.
-  - **The Lean job is left out** (about 15 min; GitHub runs it on `v*` tags only) unless
+  - **The Lean job is left out** (15 to 28 min; GitHub runs it on `v*` tags only) unless
     a file in `CI_LOCAL_LEAN_PATHS` changed (`proofs/` and what the image is built
     from).
 
-  `make ci-local FULL=1` runs everything. An ordinary branch takes about 30 min against
-  75\. The output says what ran and what was left out; a merge request repeats it. The
-  tool is `tools/ci_local.py`, vendored from github.com/billsix/runClaudeInContainer
-  `tasks/reference/ci_local.py`. Record:
+  `make ci-local FULL=1` runs everything. An ordinary branch took 26 min against 97 for
+  a full run (2026-12-19). The output says what ran and what was left out; a merge
+  request repeats it. The tool is `tools/ci_local.py`, vendored from
+  github.com/billsix/runClaudeInContainer `tasks/reference/ci_local.py`. Record:
   `tasks/archive/2026/12/19/ci-local-runs-the-fast-suite.md`.
 
 - **`make check-generated`** — regenerates twice, asserts byte-identical (determinism
