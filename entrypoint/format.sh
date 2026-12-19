@@ -38,6 +38,10 @@ python tools/check_epix_keywords.py || status=1
 # The book's notebooks and figure scripts are exempt from E501 (an inline math span can't
 # be broken), so this checks their Markdown prose paragraphs instead (`--fix` rewraps).
 python tools/check_notebook_prose_width.py || status=1
+# A symbolic vector comes from a constructor (`G.symbolic_vector`), not from declared
+# sympy symbols summed by hand, unless a coordinate is used by name (CLAUDE.md,
+# "Conventions the agent must obey"); the checker exits 1 on one with no reason to stay.
+python tools/find_hand_built_symbolic.py || status=1
 # The repo's Markdown (mdformat, configured by the root .mdformat.toml).
 bash entrypoint/format-markdown.sh || status=1
 exit $status
