@@ -52,18 +52,30 @@ exercise changed, says in its output which it ran, and `CLAUDE.md` describes it.
   modules they exercise (`base.py`, `frame.py`, `functions.py`, `gn.py`,
   `transforms.py`), the generator, and `pytest.ini` and `conftest.py`. A new `slow` test
   in another file must be added to the list; nothing checks that.
-- **The Lean job still runs every time.** Leaving it out when `proofs/` is unchanged is
-  option F of the source task and was not asked for.
+- **`CI_LOCAL_LEAN_PATHS`** is `proofs`, `Dockerfile`, `.dockerignore`, `entrypoint`,
+  `constraints.txt`, `pyproject.toml`, `setup.py` and `.github/workflows/lean.yml`. The
+  `Makefile` is not in it, though it passes the build arguments: nearly every branch
+  touches it for some other target.
 - **An unreadable base means the full suite**, the safe side.
+
+## The Lean job runs only when proofs or the image changed (added 2026-12-19)
+
+The maintainer (William Emerison Six <billsix@gmail.com>, 2026-12-19): "yes, skip the
+Lean job when proofs and the image are unchanged" (option F of the source task). The
+target now builds its `--skip` arguments from two comparisons: `checks.yml:test` as
+above, and `lean.yml:lean` unless a file in `CI_LOCAL_LEAN_PATHS` changed. `FULL=1` and
+an unreadable base run both. The tool reports the left-out job as SKIPPED with its
+reason.
 
 ## Checked
 
 Each branch of the recipe was run with stand-ins for `python3` and `$(MAKE)`: clean
-branch (skip passed, fast suite, exit 0), `FULL=1`, `CACHED=1` (`--cached` passed), an
-edited `src/gacalc/frame.py` (full suite), a missing base ref (full suite), and a
-failing fast suite (FAIL line, nonzero exit). `python3 tools/ci_local.py --list` with
-the skip shows `checks.yml:test` as SKIPPED and the other four jobs planned. `mdformat`
-was run on the two Markdown files; the format gate was not run in the container, since
-the change is a Makefile recipe and prose.
+branch (both skips passed, fast suite, exit 0), `FULL=1` (no skips), an edited
+`proofs/GacalcProofs.lean` with `CACHED=1` (`--cached`, Lean job kept, fast suite), an
+edited `src/gacalc/gn.py` (full suite, Lean job skipped), a missing base ref (no skips),
+and a failing fast suite (FAIL line, nonzero exit). `python3 tools/ci_local.py --list`
+with the skip shows `checks.yml:test` as SKIPPED and the other four jobs planned.
+`mdformat` was run on the two Markdown files; the format gate was not run in the
+container, since the change is a Makefile recipe and prose.
 
 **Owed:** one real `make ci-local` with the new target, for its time and summary.

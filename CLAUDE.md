@@ -498,6 +498,7 @@ containerized `make` target over a "run it on your host" instruction.
   `pytest.param(..., marks=pytest.mark.slow)`), timed in `make test`'s own run, not the
   full one, where sympy's cache can make a test look fast after a slow one. Quick host
   run: `python -m pytest -q -m "not slow"` after `make generate`.
+
 - **`entrypoint/format.sh`** (via `make format`, the real gate) — `ruff check --fix`,
   `ruff format`, `ty check` (`src` including the generated g1–g3,
   `tests`/`tools`/`notebooks`, all clean), and `tools/check_changelog.py` (the
@@ -506,21 +507,30 @@ containerized `make` target over a "run it on your host" instruction.
   vendored Emacs tree is excluded via `extend-exclude` in `pyproject.toml [tool.ruff]`,
   **not** a CLI flag (`ruff format` rejects `--extend-exclude`) — don't "fix"
   `format.sh` to pass it.
+
 - **`make ci-local`** (local only) — runs the `make` lines in `.github/workflows/`
   (`checks.yml` and `lean.yml`) with images built without the layer cache, then a
   PASS/FAIL line per job (`CACHED=1` reuses the cache). Run it before asking to merge.
-  **One job is swapped: `make test` runs in place of the `test` job's `make test-full`**
-  (about 2 min against about 32; roughly 45 min in all against 75), since the gate is
-  for meeting a fresh image and every job's own command, and GitHub runs the full suite
-  on every push. The full suite runs locally with `make ci-local FULL=1`, and by itself
-  when the branch or the working tree changes a file in `CI_LOCAL_SLOW_PATHS` (in the
-  `Makefile`: the code the slow tests exercise, and those tests) against `CI_LOCAL_BASE`
-  (`master`). The output says which ran; a merge request repeats it. The tool is
-  `tools/ci_local.py`, vendored from github.com/billsix/runClaudeInContainer
+  Two jobs depend on what the branch (and the working tree) changes against
+  `CI_LOCAL_BASE` (`master`); the path lists are in the `Makefile`:
+
+  - **`make test` runs in place of the `test` job's `make test-full`** (about 2 min
+    against about 32) unless a file in `CI_LOCAL_SLOW_PATHS` changed (the code the slow
+    tests exercise, and those tests). GitHub runs the full suite on every push. A new
+    `slow` test in another file must be added to that list.
+  - **The Lean job is left out** (about 15 min; GitHub runs it on `v*` tags only) unless
+    a file in `CI_LOCAL_LEAN_PATHS` changed (`proofs/` and what the image is built
+    from).
+
+  `make ci-local FULL=1` runs everything. An ordinary branch takes about 30 min against
+  75\. The output says what ran and what was left out; a merge request repeats it. The
+  tool is `tools/ci_local.py`, vendored from github.com/billsix/runClaudeInContainer
   `tasks/reference/ci_local.py`. Record:
   `tasks/archive/2026/12/19/ci-local-runs-the-fast-suite.md`.
+
 - **`make check-generated`** — regenerates twice, asserts byte-identical (determinism
   guard; ~30s, make/CI target, not part of the default `pytest`).
+
 - **`make check-notebooks`** — runs `basedpyright notebooks/` in the container
   (`make format`'s `ty` checks the notebooks too). Kept separate from `make test` so a
   version bump can't redden it; `pyrightconfig.json` scopes it to `notebooks/`, sets
@@ -534,9 +544,11 @@ containerized `make` target over a "run it on your host" instruction.
   (`entrypoint/install-epix-stubs.sh`). It must **not** hardcode `pythonVersion` (a
   mismatch with the image's Python makes pyright emit spurious "refers to itself" errors
   — let it auto-detect).
+
 - **`make notebooks-ipynb`** — converts every `notebooks/*.py` (jupytext percent format,
   the committed source) to a gitignored `.ipynb`. **`make spyder`** opens the Spyder
   IDE; it needs an image built with `USE_SPYDER=1` (default 0) and says so if not.
+
 - **Pinned image dependencies** — the image installs every Python package at the exact
   version in `constraints.txt` (a `pip freeze` of a clean venv holding
   `pyproject.toml`'s dependencies + extras and `entrypoint/image-requirements.in`,
@@ -550,9 +562,11 @@ containerized `make` target over a "run it on your host" instruction.
   notebooks gate; its wheel brings Node.js, so no npm) is pinned the same way, from
   `entrypoint/image-requirements.in`. To bump: `make update-pins` (needs the network),
   then `make image` and the gates.
+
 - **`make generate`** / **`make generate-all`** (g1–g5) / **`make test-all-dims`** (the
   full-dim gate: generates g1–g5, runs `ty check --no-respect-ignore-files src` over
   them in full context, then the suite).
+
 - **`make lean`** — build + verify the Lean 4 / Mathlib proofs in `proofs/`
   (machine-checked math behind the GA derivations; an independent oracle, NOT a check of
   the Python). Runs `proofs/check.sh` (`lake build --wfail`, a `sorry`/`admit` source
@@ -568,9 +582,11 @@ containerized `make` target over a "run it on your host" instruction.
   (`add`/`sub`/`neg`/`smul`) before the product (`mul`/`wedge`/`dot`), and each
   algebra's laws stated with it (no shared `AlgebraLaws` file); keep new declarations in
   that order (`tasks/reference/algebra-teaching-order.md`).
+
 - **`make image`** then **`make shell`** — containerized dev; Jupyter on port 8888.
   **`make update-emacs-packages`** — refresh the vendored Emacs packages
   (maintainer-only, rarely).
+
 - **`make image MINIMAL_IMAGE=1`** — a **lean image** (~3.4 GB vs the full ~17.1 GB,
   measured 2026-11-20) that still runs the full `make test` gate. `MINIMAL_IMAGE=1`
   flips the six optional-feature flags off
@@ -589,6 +605,7 @@ containerized `make` target over a "run it on your host" instruction.
   (`USE_TEX_LABELS=1`), or an in-container Emacs (`USE_EMACS=1`) — pass the specific
   flag to add one back (e.g. `make image MINIMAL_IMAGE=1 BUILD_DOCS=1`). Convention:
   runClaudeInContainer `tasks/reference/minimal-nested-images.md`.
+
 - **ePiX in the image (`USE_EPIX=1`, the default):** the maintainer's mirror
   github.com/billsix/epix-mirror, built from source at the commit pinned by the
   Dockerfile's `EPIX_COMMIT` ARG (bump that one ARG to move it) and installed in
@@ -629,6 +646,7 @@ containerized `make` target over a "run it on your host" instruction.
   it, and the live scene helpers pass it as `epix.figure(background=…)` (`EPIX_COMMIT`
   `797b944…` or later). Details: `tasks/reference/book-and-docs-pipeline.md` ("ePiX
   figures").
+
 - **`make docs`** — builds the Sphinx book ("Geometry 2", `book/docs/`) to HTML + PDF
   into `output/gacalc/` (needs an image built with `BUILD_DOCS=1`, the default). It ends
   by running `tools/check_math_overflow.py`, and **fails** if an equation or table runs
@@ -636,10 +654,12 @@ containerized `make` target over a "run it on your host" instruction.
   and the LaTeX log, `output/gacalc/geometry2.log`). Long computed math breaks itself
   into rows (`base.LATEX_LINE_WIDTH`); a hand-written `.. math::` block needs `\\` at
   each line break (`tasks/reference/book-and-docs-pipeline.md`).
+
 - **`make dist`** (build sdist+wheel, `GACALC_DIMS=1,2,3,4,5`) → **`make upload`** /
   **`make upload-test`** (interactive `twine`) → **`make release`** (build + upload +
   host `git tag`). Bump `version` in `pyproject.toml` first — PyPI/TestPyPI permanently
   reject a re-used version, and `release` refuses if a `v<version>` tag exists.
+
 - Packaging: `pyproject.toml` (setuptools, `src/` layout); runtime deps are **only**
   `numpy` + `sympy`; extras `notebooks`/`jupyter`/`dev`/`gl` (`gl` = glfw, PyOpenGL,
   imgui-bundle, Pillow for `gacalc.gl`; the image always installs it, plus its system
@@ -647,6 +667,7 @@ containerized `make` target over a "run it on your host" instruction.
   `gacalc.gl`); there is **no `requirements.txt`**. The package ships the PEP 561
   `py.typed` marker (package data), so a consumer's mypy/pyright reads gacalc's
   annotations. License LGPL-2.1-only.
+
 - \*\*License headers: every `.py` file (source, tests, tools, notebooks) starts with
   the project's LGPL-2.1-only header — copy it verbatim from
   `tests/test_rotate_90_degrees.py` — with
