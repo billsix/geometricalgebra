@@ -868,7 +868,8 @@ an earlier check, and a property restated for each new way of writing the same r
 are stated in a sentence instead (`tasks/reference/book-notebook-teaching-style.md`,
 item 14). Every construction uses only results taught before it, and rotations come from
 the ones the book built (`Vector.rotate`, `standardposition.rotation_from_to`): the
-rule, the teaching order and the dependency graph on the book's first page are in
+rule, the teaching order and the dependency graph (`book/docs/proof-dependencies.dot`,
+checked by `python tools/check_proof_graph.py`) are in
 `tasks/reference/teaching-order-and-dependencies.md`. Detail:
 `tasks/reference/book-outline.md` ("Pedagogical principles"). How a notebook's cells
 teach (the guided-lab style modelled on `notebooks/displaymv.py`'s opening sections):
