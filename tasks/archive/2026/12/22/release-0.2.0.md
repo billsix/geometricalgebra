@@ -20,8 +20,8 @@ unchanged, at the maintainer's request.
   `float_close_to_zero` default, tightened validation); before 1.0, breaking means
   `0.Y.0`.
 - **The changelog was reconciled against the public surface since 0.1.1** with a
-  one-shot script (`tasks/adhoc/release-0.2.0/removed_public_names.py`, removed at
-  archive) that compared the public top-level and method names of every tracked
+  one-shot script (`removed_public_names.py`, run from a scratch directory and not
+  committed) that compared the public top-level and method names of every tracked
   `src/gacalc` module at `591b7938` (the 0.1.1 release commit) with the tree. It found
   four names the changelog did not mention: the 2026-11-25 naming-and-scope sweep
   (`552ce368`) had nested `gacalc.gl.cayley_gl.gui_button` and
