@@ -12,6 +12,15 @@ the `git log` and `tasks/archive/` for the older history.
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-22
+
+Breaking, so a minor bump before 1.0. The changes a caller is most likely to hit:
+`G.from_real` returns the algebra's `Scalar`; `symbolic_multivector` names its symbols
+by blade (`a_{12}`) and makes them real; `g3.Odd_3` is renamed `Odd`; float input to the
+orthogonality, parallel and frame checks is compared with a tolerance by default; and
+the labels functions print use the book's notation. Each is under **Changed** below,
+with what to write instead.
+
 ### Added
 
 - **`gacalc.epixscene.figures`**: each notebook's live figures, one module per notebook
@@ -247,6 +256,13 @@ the `git log` and `tasks/archive/` for the older history.
   `draw_*`, `plot_multivector`, `sine`, …). No notebook in the repository uses it now;
   the explorations draw with ePiX. It will be removed in a later version; its display
   helpers live on in `gacalc.nbdisplay`.
+
+### Removed
+
+- **Breaking: four helpers are no longer importable.** Each is now nested inside the one
+  function that calls it: `gacalc.gl.cayley_gl.gui_button` and
+  `rectangular_prism_lines`, `gacalc.gl.grapher2d.build_basis_shaft`, and the deprecated
+  `gacalc.nbplotutils.generategridlines`. Code that imported one must keep its own copy.
 
 ### Fixed
 
