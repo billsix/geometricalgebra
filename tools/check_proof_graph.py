@@ -33,7 +33,7 @@ With no option the tool checks the graph and exits 1 on a problem:
 runs it before Sphinx): ``proof-dependencies-pages.dot``, one box per page titled as
 the page is, with only the solid edges between pages left after a transitive reduction
 (an edge that a longer path already implies is dropped), and
-``proof-dependencies-table.inc``, a table of every result in teaching order with what
+``proof-dependencies-needs.inc``, a list of every result in teaching order with what
 it is built from, what it is checked against, and its Lean theorems. Writing does not
 run the check.
 
@@ -546,53 +546,36 @@ def rst_escape(text: str) -> str:
     return re.sub(r"([\\*_|`])", r"\\\1", text)
 
 
-def table_view(graph: Graph, order: Sequence[str]) -> str:
-    r"""The what-each-result-needs table as reStructuredText.
+def needs_list(graph: Graph, order: Sequence[str]) -> str:
+    r"""What each result needs, as a reStructuredText bullet list.
 
-    One row per result, in teaching order (file order within a page): the result, its
+    One item per result, in teaching order (file order within a page): the result, its
     page, the results it is built from, the results it is checked against, and its
-    Lean theorems.
+    Lean theorems. A list rather than a table, so that a long Lean name wraps to the
+    next line in the PDF instead of running into the next column.
 
     Example:
         >>> graph: Graph = parse_graph(
-        ...     'a [label="A\\nlate", lean="thm_a"];\n'
+        ...     'a [label="A\\nlate", lean="thm_a, thm_b (G3)"];\n'
         ...     'b [label="B\\nearly"];\n'
         ...     'c [label="C\\nearly"];\n'
         ...     "b -> a;\n"
         ...     "c -> a [style=dashed];\n",
         ... )
-        >>> print(table_view(graph, ["early", "late"]))
-        .. list-table::
-           :header-rows: 1
-           :widths: 28 18 28 26
-           :class: longtable
-        <BLANKLINE>
-           * - Result
-             - Page
-             - Built from (checked against)
-             - Lean
-           * - B
-             - :doc:`early`
-             - (none)
-             - (none)
-           * - C
-             - :doc:`early`
-             - (none)
-             - (none)
-           * - A
-             - :doc:`late`
-             - B (checked against C)
-             - ``thm_a``
-    """
+        >>> print(needs_list(graph, ["early", "late"]))
+        - **B** (:doc:`early`). Built from nothing earlier. No Lean theorem.
+        - **C** (:doc:`early`). Built from nothing earlier. No Lean theorem.
+        - **A** (:doc:`late`). Built from: B. Checked against: C. Lean: ``thm_a``, ``thm_b`` (G3).
+    """  # noqa: E501
     position: dict[str, int] = {page: index for index, page in enumerate(order)}
     file_order: dict[str, int] = {name: index for index, name in enumerate(graph.nodes)}
 
-    def lean_cell(lean: str) -> str:
+    def lean_name(lean: str) -> str:
         # The Lean name as code, then its remark, such as "(G3)", as text.
         name: str = LEAN_REMARK.sub("", lean)
         return " ".join([f"``{name}``", lean[len(name) :].strip()]).strip()
 
-    def needs(node: Node) -> str:
+    def item(node: Node) -> str:
         built_from: list[str] = [
             rst_escape(graph.nodes[edge.tail].result)
             for edge in graph.edges
@@ -605,17 +588,27 @@ def table_view(graph: Graph, order: Sequence[str]) -> str:
         ]
         return " ".join(
             [
-                "; ".join(built_from) or "(none)",
+                f"- **{rst_escape(node.result)}** (:doc:`{node.page}`).",
+                (
+                    f"Built from: {'; '.join(built_from)}."
+                    if built_from
+                    else "Built from nothing earlier."
+                ),
                 *(
-                    [f"(checked against {'; '.join(checked_against)})"]
+                    [f"Checked against: {'; '.join(checked_against)}."]
                     if checked_against
                     else []
+                ),
+                (
+                    f"Lean: {', '.join(lean_name(lean) for lean in node.lean)}."
+                    if node.lean
+                    else "No Lean theorem."
                 ),
             ],
         )
 
-    rows: list[str] = [
-        line
+    return "\n".join(
+        item(node)
         for node in sorted(
             graph.nodes.values(),
             key=lambda node: (
@@ -623,26 +616,6 @@ def table_view(graph: Graph, order: Sequence[str]) -> str:
                 file_order[node.name],
             ),
         )
-        for line in [
-            f"   * - {rst_escape(node.result)}",
-            f"     - :doc:`{node.page}`",
-            f"     - {needs(node)}",
-            "     - " + (", ".join(lean_cell(lean) for lean in node.lean) or "(none)"),
-        ]
-    ]
-    return "\n".join(
-        [
-            ".. list-table::",
-            "   :header-rows: 1",
-            "   :widths: 28 18 28 26",
-            "   :class: longtable",
-            "",
-            "   * - Result",
-            "     - Page",
-            "     - Built from (checked against)",
-            "     - Lean",
-            *rows,
-        ],
     )
 
 
@@ -655,7 +628,7 @@ def main() -> int:
         "--write-views",
         type=pathlib.Path,
         metavar="DIR",
-        help="write the by-page graph and the table into DIR instead of checking",
+        help="write the by-page graph and the list of needs into DIR, not check",
     )
     arguments: argparse.Namespace = parser.parse_args()
     graph: Graph = parse_graph(GRAPH.read_text(encoding="utf-8"))
@@ -673,8 +646,8 @@ def main() -> int:
             + "\n",
             encoding="utf-8",
         )
-        (arguments.write_views / "proof-dependencies-table.inc").write_text(
-            table_view(graph, order) + "\n",
+        (arguments.write_views / "proof-dependencies-needs.inc").write_text(
+            needs_list(graph, order) + "\n",
             encoding="utf-8",
         )
         return 0

@@ -54,7 +54,7 @@ extensions = [
     "sphinx.ext.viewcode",  # add a "[source]" link beside documented code
     "sphinx.ext.mathjax",  # draw the math in the HTML using MathJax
     "sphinx.ext.imgconverter",  # convert SVG pictures so the PDF can use them
-    "sphinx.ext.graphviz",  # draw .dot graphs (the proof dependencies on the first page)
+    "sphinx.ext.graphviz",  # draw .dot graphs (the proof dependencies)
     "nbsphinx",  # let Jupyter notebooks become book pages
     "myst_nb",  # kept exactly as modelviewprojection has it
 ]

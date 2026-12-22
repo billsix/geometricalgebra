@@ -37,6 +37,11 @@ done
 # for HTML. Needs the image's ePiX (USE_EPIX=1, the default); fails loudly otherwise.
 python tools/render_epix_figures.py
 
+# Draw the views of book/docs/proof-dependencies.dot the book shows: the one-box-per-page
+# graph on the first page and the table on the proof-dependencies page, into
+# book/docs/_generated/. Writing them does not run the graph's consistency check.
+python tools/check_proof_graph.py --write-views book/docs/_generated
+
 # Build the two formats. `make html` / `make latexpdf` use book/docs/Makefile,
 # which just calls sphinx-build. The PDF goes through LuaLaTeX (set in conf.py).
 cd book/docs
