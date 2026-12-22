@@ -1,7 +1,7 @@
 # Re-check the proof dependency graph against the pages and the Lean proofs
 
-**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2026-12-22,
-overnight batch)
+**Completed:** 2026-12-22 (William Emerison Six <billsix@gmail.com>, overnight batch;
+the maintainer asked the agent to answer the questions itself)
 
 **Priority:** 4
 
@@ -9,77 +9,112 @@ overnight batch)
 
 **Created:** 2026-12-22 (William Emerison Six <billsix@gmail.com>)
 
-## BLUF
+The maintainer found `book/docs/proof-dependencies.dot`, the graph on the book's first
+page, much more complicated than he expected, and asked whether it was still accurate
+after the Lean work since 2026-11-17 and what is needed when. Every arrow was checked
+against the page and notebook that build the result; the graph was corrected; the first
+page now shows a simpler graph derived from it, one box per page; the full graph moved
+to its own page with a list of what each result needs; and a check tool keeps the graph
+consistent. Durable rules and findings:
+`tasks/reference/teaching-order-and-dependencies.md`.
 
-`book/docs/proof-dependencies.dot`, the graph on the book's first page of which result
-builds on which, was drawn 2026-11-17 and patched by hand since; 25 commits have changed
-`proofs/` since then (42 Lean files). The maintainer finds the graph much more
-complicated than he expected. Done means: every edge is checked against what the page's
-construction (notebook, and the Lean proof that mirrors it) actually calls; wrong and
-missing edges are fixed; the first page shows a graph a reader can follow; and a
-per-result "what it needs, and when it is first available" table exists.
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-22; answered by the agent at the maintainer's request)
 
-## Context
+1. **Accuracy is checked against the page's construction** (the page text and its
+   notebook's calls), with the Lean proofs as corroboration. Where Lean takes another
+   route, the graph follows the page and the difference is recorded (in the reference
+   doc, "Where the Lean route differs"), not drawn.
+2. **The first page gets a simpler graph, derived from the one hand-kept file.** As
+   built: one box per page, titled as the page is, with only the solid arrows between
+   pages after a transitive reduction. The full graph, dashed checks included, moved to
+   a new page, `book/docs/proof-dependencies.rst`, linked from the first page. Grouping
+   by page (instead of marking a headline result per page) needed no extra attribute and
+   gives each box the title a reader sees in the table of contents.
+3. **"What's needed when"** is on that page, generated from the graph: one item per
+   result in teaching order, its page, what it is built from, what it is checked
+   against, and its Lean theorems (from a new `lean=` node attribute). It was a
+   `list-table` first; the PDF ran long Lean names up to 30 pt into the next column, so
+   it became a bullet list, which wraps.
+4. **A check, advisory:** `tools/check_proof_graph.py`. Wiring it into a gate is the
+   proposed `tasks/wire-proof-graph-check-into-make-docs.md`.
+5. **Lean-only results get no node;** the new page lists them by Lean file.
 
-- The rules the graph encodes, its update procedure and the teaching order:
-  `tasks/reference/teaching-order-and-dependencies.md`. A solid arrow `X -> Y`: `Y`'s
-  construction uses `X`; dashed: `Y` is only checked against `X`.
-- The graph is drawn by `.. graphviz:: proof-dependencies.dot` in `book/docs/index.rst`
-  (`sphinx.ext.graphviz`, SVG; `book/docs/conf.py`).
-- The Lean side: `proofs/GacalcProofs/*.lean` and its reference docs
-  `tasks/reference/lean-ga-proof-architecture.md`, `lean-for-gacalc.md`,
-  `lean-python-notebook-workflow.md`. The Lean `import` graph and each theorem's used
-  lemmas are mechanical evidence of what builds on what (they can also differ from the
-  book's order on purpose: Lean proves some things by a different route).
-- Commits since the graph was drawn that changed proofs or book order include `46f058f1`
-  ("prove by the reason the book gives"), `66f33533`, `46c5822c`, `2a5881aa` ("theorems
-  the book needs, and proofs that follow its pages"), `64499bb0` (`Gn`, the angle
-  formulas in any dimension).
+## What was done
 
-## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-22; the maintainer asked the agent to answer these itself and log the reasons)
+- **Inventory.** For each node: the page's text and its cross-references (every `:doc:`
+  and `:eq:` that points at another page, extracted mechanically), the notebook's gacalc
+  calls, and the Lean file's imports and cited theorems.
+- **Edges changed** (full graph; each is a direct use the page makes):
+  - Rotation by an angle → Rotation is a product: dashed → solid (`geometric-product`
+    derives `x * R` from `eq-rotate-formula`).
+  - Rejection → The dual of a plane: removed, replaced by Projection and rejection in
+    space → The dual of a plane (the rejection there is in space).
+  - Added: Projection in space → Cross product (`proof-cross` reuses
+    `proof-projection-3d`'s two rotations); → Mirror in a plane (proj and rej onto a
+    plane and along the normal); → Frames (`frame-qr-3d` orthogonalizes in space).
+  - Added: Dot and wedge ⇢ Reflection, dashed (the page calls its product form "a
+    check"); Dot and wedge → Frames (the coefficients are dot products).
+  - Added: Rotation is a product → The dual (`I * I = −1` and the basis products); Angle
+    and area → The dual (`cos(θ) = 0` from `eq-angle-measure`); Rotation is a product →
+    Product in space (the multiplication rules, term by term).
+  - Added: Dual of a plane → Reciprocal frame (theorem 2: a face's dual is perpendicular
+    to it); Product in space → Angle in any dimension (the product splits into dot and
+    wedge there); Frames → Angle in any dimension (its last section takes the height
+    from `frames-qr`).
+  - Part III: added Step 1 → Step 4 (the quarter turn as a product) and Step 3 → Step 4
+    (`eq-bootstrap-from-projection-cos-sin`). Step 3 ⇢ Step 6 stayed dashed: Step 6
+    shows its product equals Step 3's definition.
+- **Nodes added:** `orthogonal` (u · v = 0, rej ⊥ a, Pythagoras, an orthogonal frame;
+  built from Angle and area, projection, rejection; feeds Frames) and
+  `blade-square-sign` (built from Rotation is a product; feeds The dual of a plane).
+  Relabelled: Rotation is a product (adds `e₁₂ * e₁₂ = −1`), the base cases and
+  projection in space (both name rejection too), Dot and wedge (one page,
+  `product-from-projection`). No node for `notation` (no result) or the preview pages
+  (rule 6).
+- **Counts.** Before: 31 nodes, 57 edges (48 solid, 9 dashed). Full graph after: 33
+  nodes, 76 edges (67 solid, 9 dashed). First page after: 27 boxes, 36 edges, all solid;
+  Part III became a plain chain.
+- **Tool.** `tools/check_proof_graph.py` (doctests for every function) checks pages,
+  teaching order (including file order within a page) and that every `lean=` name is a
+  declaration in `proofs/GacalcProofs/`; `--write-views DIR` writes
+  `proof-dependencies-pages.dot` and `proof-dependencies-needs.inc`.
+  `entrypoint/docs.sh` runs the write mode into the gitignored `book/docs/_generated/`.
+  `pyproject.toml` lets the tool print (T201).
+- **Book.** `book/docs/index.rst` draws the by-page view, with a new paragraph saying
+  what an arrow means and linking the new page; `proof-dependencies` joined the
+  "Reference" toctree.
+- **Docs.** The reference doc gained the tool, the generated views, the node rules,
+  "Where the Lean route differs" and "Known gaps in the teaching order"; `CLAUDE.md`,
+  `tasks/reference/book-outline.md` and the `conf.py` comment were updated.
 
-1. **What "accurate" is checked against:** the construction each page teaches (its
-   notebook's calls and the page text), with the Lean proofs as corroborating evidence.
-   Reason: the graph describes the book's teaching order (rule 1 of the reference doc),
-   and a Lean proof may take a different route than the page; where the Lean route
-   differs, the graph follows the page and the difference is recorded in the
-   done-record, not drawn.
-2. **The first page gets a simpler graph; the full one moves to its own page.** The
-   first page shows only solid edges after transitive reduction (an arrow implied by a
-   longer path is dropped; Graphviz's `tred` does this) and only the results a chapter
-   is named for. The full graph, dashed checks included, goes on a reference page linked
-   from the first one. Reason: the maintainer's complaint is readability; a transitive
-   reduction removes edges without removing any dependency, and the checks (dashed) are
-   detail a first-time reader does not need. If one hand-kept `.dot` can serve both (the
-   simpler view derived from it during the docs build), keep one source: two hand-kept
-   graphs would drift.
-3. **"What's needed when":** a table on the full graph's page (or in the reference doc):
-   one row per result, its page, its direct prerequisites, and whether a Lean theorem
-   proves it (by name). Reason: answers the maintainer's question in a form that can be
-   checked row by row.
-4. **A check, not only a redraw:** `tools/check_proof_graph.py` verifies that every
-   node's page exists and that the teaching order (the toctrees in
-   `book/docs/index.rst`) is a topological order of the solid edges (no result used
-   before its page). It is advisory: run it in this task and document it; wiring it into
-   `make docs` is a follow-on task (proposed — needs go-ahead). Reason: house rule, a
-   promoted tool is proposed for a gate, not wired in silently.
-5. **Lean-only results** (proved in Lean but not taught as a named result on a page) get
-   no node. Reason: the graph is the book's; the table in decision 3 lists them
-   separately so nothing is hidden.
+## Found and not fixed
 
-## Plan
+- Part II uses the angle between vectors in space (`dual-3d`'s cosines, `proof-cross`'s
+  `|a| * |b| * sin(θ)`) before `angle-in-any-dimension` defines it. Proposed:
+  `tasks/angle-in-space-used-before-its-page.md`.
+- `three-dimensions` and `frames-qr` are placeholder pages; their nodes rest on their
+  notebooks.
+- `tools/check_math_overflow.py` did not report the first build's table overflow (up to
+  30 pt): it classifies a box by the `.tex` lines it spans, and a cell's lines inside a
+  `longtable` hold `varwidth`, not the word `longtable`, so the boxes counted as text,
+  which never fails the build. A table elsewhere could overflow the same way unseen. Not
+  fixed here (outside this task's scope); recorded in
+  `tasks/reference/book-and-docs-pipeline.md`.
 
-1. Inventory: for each node, read its page and notebook (`notebooks/*.py`) and list what
-   the construction calls; for each Lean file, its imports and which book result its
-   theorems state.
-2. Compare with the graph; fix edges; add missing nodes for named results added since
-   2026-11-17 (e.g. the `notation` chapter, `angle-in-any-dimension`, the preview page's
-   rule 6 says previews add none).
-3. Write the check; run it.
-4. The simpler first-page view and the full page; build the book (`make docs`) and check
-   both render.
-5. Update `tasks/reference/teaching-order-and-dependencies.md`.
+## Verification
 
-## Open questions
-
-None (answered above).
+- `python tools/check_proof_graph.py`: 33 results, 67 solid and 9 dashed edges,
+  consistent. Its doctests (9) pass under `pytest --doctest-modules`; `ruff check`,
+  `ruff format --check` and `ty check` are clean on it, run by name in the container
+  (`make shell-exec`; the worktree's `.git` is outside the mount, so `make format`'s
+  `git ls-files` steps would skip files). `tools/check_annotations.py` reports only loop
+  targets for it (exempt). Markdown was formatted by name with mdformat.
+- The book was built with `make shell-exec SCRIPT=entrypoint/docs.sh` on the existing
+  full image (the Dockerfile is unchanged), not `make docs`: the shared build lock was
+  held by another agent's `make ci-local FULL=1`. It passed, with the overflow check: 0
+  equations or tables more than 10 pt too wide, 0 boxes too tall; no overfull box in the
+  new chapter; no warning from `index.rst` or `proof-dependencies.rst`. The 48 "Missing
+  character U+007F" lines in the LaTeX log are on pages before 360, earlier than the new
+  chapter (page 557).
+- The rendered first-page SVG (converted to PNG and looked at) has 27 boxes and 36
+  arrows; the full graph's SVG has 76 arrows.
