@@ -1,46 +1,50 @@
 # Prepare the gacalc 0.2.0 release
 
-**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2026-12-22,
-overnight batch)
-
-**Priority:** 3
-
-**Difficulty:** 2
+**Completed:** 2026-12-22 (William Emerison Six <billsix@gmail.com>; prepared overnight,
+not tagged or published)
 
 **Created:** 2026-12-22 (William Emerison Six <billsix@gmail.com>)
 
-## BLUF
+## What was done
 
-Stage the next gacalc release for the maintainer to tag and publish: bump
-`pyproject.toml` to 0.2.0 and promote `[Unreleased]` to `## [0.2.0] — 2026-12-22`. Done
-means the release commit exists on branch `release-0.2.0`, the changelog covers every
-public name removed since 0.1.1, and `make ci-local FULL=1` (which includes the Lean job
-GitHub runs on `v*` tags) passes. Tagging and publishing (`make release`) stay the
-maintainer's.
+The release commit (`Release 0.2.0: version bump and changelog`) bumped `pyproject.toml`
+from 0.1.1 to 0.2.0 and promoted `[Unreleased]` to `## [0.2.0] — 2026-12-22`, with a
+summary paragraph naming the changes a caller is most likely to hit. It was made for
+github.com/billsix/Programming3DComputerGraphics
+`tasks/check-gacalc-g-from-real-returns-scalar.md`, which is blocked on a gacalc release
+carrying `G.from_real` returning `Scalar` (commit `7d17ff3f`); that project was left
+unchanged, at the maintainer's request.
 
-## Context
+- **0.2.0, not 0.1.2:** the release carries breaking changes (`G.from_real`'s return
+  type, `symbolic_multivector`'s symbol names, `Odd_3` renamed `Odd`, the
+  `float_close_to_zero` default, tightened validation); before 1.0, breaking means
+  `0.Y.0`.
+- **The changelog was reconciled against the public surface since 0.1.1** with a
+  one-shot script (`tasks/adhoc/release-0.2.0/removed_public_names.py`, removed at
+  archive) that compared the public top-level and method names of every tracked
+  `src/gacalc` module at `591b7938` (the 0.1.1 release commit) with the tree. It found
+  four names the changelog did not mention: the 2026-11-25 naming-and-scope sweep
+  (`552ce368`) had nested `gacalc.gl.cayley_gl.gui_button` and
+  `rectangular_prism_lines`, `gacalc.gl.grapher2d.build_basis_shaft` and the deprecated
+  `gacalc.nbplotutils.generategridlines` into their one caller. A `### Removed` entry
+  records them as breaking. No project of the maintainer's imports them
+  (Programming3DComputerGraphics keeps its own `generategridlines`). Names under
+  `gacalc.gl._pipeline` are private and were left out. The script did not compare
+  signatures or the generated modules; their changes are the generator's, already in the
+  changelog.
 
-- Why now: github.com/billsix/Programming3DComputerGraphics
-  `tasks/check-gacalc-g-from-real-returns-scalar.md` is blocked on a gacalc release
-  carrying `G.from_real` returning `Scalar` (commit `7d17ff3f`, archived task
-  `tasks/archive/2026/12/04/scalar-to-from-real-in-generated-code.md`). PyPI's newest is
-  0.1.1, the version that project pins.
-- Why 0.2.0, not 0.1.2: `[Unreleased]` holds breaking changes (`G.from_real`'s return
-  type, the `symbolic_multivector` symbol names, `Odd_3` renamed `Odd`, the
-  `float_close_to_zero` default, tightened validation); pre-1.0, breaking means `0.Y.0`.
-- The procedure the 0.1.1 release followed: commit `591b7938` (bump + promote, a
-  one-paragraph summary under the version heading); `CLAUDE.md` "make dist → make
-  upload-test → make release"; `tools/check_changelog.py` checks the version has a
-  heading.
+## Verification
 
-## Plan
+- `tools/check_changelog.py` passes; `CHANGELOG.md` is mdformat-clean (only the new
+  lines were rewrapped).
+- `make ci-local FULL=1` on the release commit: PASS `checks.yml:format`, `test`,
+  `generated`, `notebooks`, and `lean.yml:lean`, the job GitHub runs on `v*` tags.
+  Caveat: in a git worktree the container's Markdown format step cannot run git, so the
+  changed Markdown was checked with mdformat by name.
 
-1. Reconcile the changelog against the public surface since 0.1.1:
-   `tasks/adhoc/release-0.2.0/removed_public_names.py 591b7938` lists public names gone
-   from the tracked modules.
-2. The release commit: version bump, promote `[Unreleased]`, a summary paragraph.
-3. `make ci-local FULL=1`.
+## Owed to the maintainer
 
-## Open questions
-
-None (the maintainer asked for this release to be made ready, 2026-12-22).
+Merge `release-0.2.0`, then on the host: `make dist`, optionally `make upload-test`,
+then `make release` (build, upload, tag `v0.2.0`), and push the tag on its own
+(`git push github v0.2.0`; a push of more than three tags starts no workflow). After
+0.2.0 is on PyPI, Programming3DComputerGraphics's blocked task can be rechecked.
