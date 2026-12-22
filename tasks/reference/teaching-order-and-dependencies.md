@@ -2,11 +2,12 @@
 
 **Reference document.** States what is true of the book's teaching order and the rule
 that every construction uses only results taught before it. Updated in place. The graph
-of which result builds on which is `book/docs/proof-dependencies.dot`, drawn on the
-book's first page (`book/docs/index.rst`, "How the results build on each other"). The
-rule was set by William Emerison Six <billsix@gmail.com>, 2026-11-17, after
-`notebooks/proof-projection.py` defined its own rotation from a cosine and a sine
-instead of using the rotation the book had just built.
+of which result builds on which is `book/docs/proof-dependencies.dot`. The book draws it
+twice: one box per page on its first page (`book/docs/index.rst`, "How the results build
+on each other"), and every result, with a list of what each needs, on its own page
+(`book/docs/proof-dependencies.rst`). The rule was set by William Emerison Six
+<billsix@gmail.com>, 2026-11-17, after `notebooks/proof-projection.py` defined its own
+rotation from a cosine and a sine instead of using the rotation the book had just built.
 
 ## The rule
 
@@ -89,13 +90,62 @@ From the toctrees in `book/docs/index.rst` and each page's own toctree:
 ## Keeping the graph true
 
 - `book/docs/proof-dependencies.dot` has one node per named result (projection and
-  rejection separately), the second label line naming the page that proves it. A solid
-  arrow `X -> Y` means `Y`'s construction uses `X`; a dashed arrow means `Y` is only
-  checked against `X`.
+  rejection separately). The last label line names the page that proves the result; the
+  `lean` attribute names the Lean theorems that state it (Graphviz ignores it). A solid
+  arrow `X -> Y` means `Y`'s construction uses `X`, read from the page and its notebook;
+  a dashed arrow means `Y` is only checked against `X`. Every direct use is drawn, even
+  one a longer path implies: the full graph is the record, the first page's view is the
+  summary.
+- A named result gets a node when a page teaches it. A result proved only in Lean gets
+  none; `book/docs/proof-dependencies.rst` lists those by file. A preview adds none
+  (rule 6), and neither does a page that teaches a notation and no result (`notation`).
+- Where a Lean proof takes a different route than the page, the graph follows the page
+  (see "Where the Lean route differs" below).
 - When a page or notebook adds, removes or changes what a construction calls, update the
-  graph in the same change. Hand-written on purpose: it is small enough to read and
-  review (decision 3 of
-  `tasks/archive/2026/11/17/book-notebooks-symbolic-proof-style.md`).
-- Render it locally with `dot -Tpng book/docs/proof-dependencies.dot -o graph.png`; the
-  book build draws it with `sphinx.ext.graphviz` (`book/docs/conf.py`), which needs the
-  `graphviz` package from `entrypoint/04-install-docs.sh`.
+  graph in the same change, then run `python tools/check_proof_graph.py`. It checks that
+  every node's page exists and is in a toctree, that every solid arrow runs forward in
+  the teaching order (the toctrees of `book/docs/index.rst`, each page followed by its
+  own toctree's pages, then the results of one page in file order), and that every
+  `lean` name is declared in `proofs/GacalcProofs/`. It exits 1 on a problem. It is not
+  a gate yet: `tasks/wire-proof-graph-check-into-make-docs.md` proposes one.
+- The graph file is the only hand-kept source. `make docs` runs
+  `tools/check_proof_graph.py --write-views book/docs/_generated` (in
+  `entrypoint/docs.sh`), which writes the first page's view (one box per page, titled as
+  the page is, solid arrows between pages only, after a transitive reduction) and the
+  list on the `proof-dependencies` page (one item per result in teaching order: built
+  from, checked against, Lean theorems). Both are gitignored. A list, not a table: a
+  Lean name cannot break inside a PDF table column, and the first build ran names up to
+  30 pt into the next column, which `tools/check_math_overflow.py` did not report.
+- Render the graph locally with
+  `dot -Tpng book/docs/proof-dependencies.dot -o graph.png` and the first page's view by
+  writing the views to a scratch directory first; the book build draws both with
+  `sphinx.ext.graphviz` (`book/docs/conf.py`), which needs the `graphviz` package from
+  `entrypoint/04-install-docs.sh`.
+
+## Where the Lean route differs
+
+The Lean proofs start from the algebra (`G2.lean`, `G3.lean` define the product by its
+table) and prove the book's constructions equal to it, so their `import` graph is not
+the book's order. As of the 2026-12-22 review:
+
+- Projection: `Projection2D.lean` defines it algebraically; `StandardPosition2D.lean`
+  proves the book's rotate, keep, rotate back route equal to it (`projectSP_eq_proj`).
+- Rotation as a product: `Rotation2D.lean` builds on `StandardPosition2D.lean` and
+  `Sandwich.lean`; the book derives `x * R` from the rotation formula alone.
+- Reflection: `Reflect.lean` proves the plane and space cases together on top of
+  `Projection3D.lean`; the book does the plane first.
+- The angle, area and perpendicular results the book teaches in
+  `product-from-projection` live in `RightTriangle.lean`, which imports the bootstrap,
+  the 3D projection rotation and both reciprocal frames.
+- The angle in any dimension (`GnAngle.lean`) imports only `Gn.lean`; the existence of
+  the height that the page takes from `frames-qr` is `GnWedgeList.lean`.
+
+## Known gaps in the teaching order
+
+- The cosine of the angle between two vectors in space is used before the page that
+  defines it: `dual-3d` ("both cosines are zero") and `proof-cross` (the length
+  `|a| * |b| * sin(θ)`) come before `angle-in-any-dimension`, the last page of Part II.
+  The graph does not show it, since no node stands for "the angle in space" before that
+  page. Proposed fix: `tasks/angle-in-space-used-before-its-page.md`.
+- `three-dimensions` and `frames-qr` are placeholder pages; their nodes stand on what
+  their notebooks compute.

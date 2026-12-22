@@ -228,8 +228,8 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
   - **Build only on what came before:** every construction uses results taught earlier,
     and rotations come from the ones the book built (`Vector.rotate`,
     `rotation_from_to`). `tasks/reference/teaching-order-and-dependencies.md` has the
-    rule, the teaching order and the graph (`book/docs/proof-dependencies.dot`, drawn on
-    the first page).
+    rule, the teaching order and the graph (`book/docs/proof-dependencies.dot`: one box
+    per page on the first page, every result on the `proof-dependencies` page).
   - The page keeps its own LaTeX derivation, so the PDF reads on its own. The notebook
     repeats the steps with numbers and pictures.
   - **The teaching voice inside that structure** (one idea per cell, start from known

@@ -34,11 +34,13 @@ notebook with its page.
 
 .. rubric:: How the results build on each other
 
-Each result is built only from results before it. A solid arrow from one box to another means
-the second is built from the first; a dashed arrow means the second is checked against the
-first. Part III rebuilds the plane from scratch, so it is its own chain.
+Each page builds only on pages before it. In the graph below each box is a page that proves
+something, and an arrow from one box to another means the second page builds on the first. An
+arrow is left out when a longer path already shows it, so a page builds on everything that leads
+to it. Part III rebuilds the plane from scratch, so it is its own chain. :doc:`proof-dependencies`
+draws every result separately, with the comparisons as well, and lists what each one needs.
 
-.. graphviz:: proof-dependencies.dot
+.. graphviz:: _generated/proof-dependencies-pages.dot
 
 .. toctree::
    :maxdepth: 1
@@ -122,6 +124,7 @@ first. Part III rebuilds the plane from scratch, so it is its own chain.
    :maxdepth: 1
    :caption: Reference
 
+   proof-dependencies
    api
 
 .. Everything after this line is an appendix in the PDF: each reference notebook is a lettered
