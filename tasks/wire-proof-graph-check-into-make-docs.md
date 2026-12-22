@@ -21,8 +21,8 @@ step.
 - The tool, what it checks, and how the book uses its `--write-views` mode:
   `tasks/reference/teaching-order-and-dependencies.md` ("Keeping the graph true").
 - It was written advisory on purpose (decision 4 of
-  `tasks/proof-dependency-graph-review.md`): a promoted tool is proposed for a gate, not
-  wired in silently.
+  `tasks/archive/2026/12/22/proof-dependency-graph-review.md`): a promoted tool is
+  proposed for a gate, not wired in silently.
 - `entrypoint/docs.sh` already runs the tool to write the views, and ends with
   `tools/check_math_overflow.py`, whose failure fails `make docs` after the output is
   copied. The `make format` script is `entrypoint/format.sh`; CI's jobs are in
