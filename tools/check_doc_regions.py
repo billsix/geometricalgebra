@@ -51,6 +51,7 @@ _BEGIN: re.Pattern[str] = re.compile(
     r"#\s*doc-region-begin (?P<name>.+?)[ \t]*$",
     re.MULTILINE,
 )
+# The closing twin of _BEGIN: a "# doc-region-end NAME" comment.
 _END: re.Pattern[str] = re.compile(
     r"#\s*doc-region-end (?P<name>.+?)[ \t]*$",
     re.MULTILINE,

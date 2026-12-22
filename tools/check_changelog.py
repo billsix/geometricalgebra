@@ -23,6 +23,7 @@ def main() -> int:
     ap.add_argument("--pyproject", default="pyproject.toml")
     ap.add_argument("--changelog", default="CHANGELOG.md")
     args: argparse.Namespace = ap.parse_args()
+    # The pyproject line 'version = "1.2.3"': group 1 is the version.
     m: re.Match[str] | None = re.search(
         r'^version\s*=\s*"([^"]+)"',
         Path(args.pyproject).read_text(),
@@ -33,6 +34,7 @@ def main() -> int:
         return 1
     version: str = m.group(1)
     text: str = Path(args.changelog).read_text()
+    # The changelog has a "## [1.2.3]" heading for that version (escaped, so literal).
     if re.search(rf"^## \[{re.escape(version)}\]", text, re.M):
         return 0
     print(  # noqa: T201 -- the diagnostic is the tool's output

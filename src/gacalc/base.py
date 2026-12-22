@@ -297,6 +297,11 @@ def latex_visible_length(latex: str) -> int:
     """
     start: int = latex.find("\\frac{")
     if start < 0:
+        # Inner pattern: a "\begin{...}" or "\end{...}" (group 1 empty, so it is
+        # dropped) or any other "\name" command (group 1 the name), replaced by the
+        # glyphs it draws. Outer pattern: what draws nothing is deleted: braces,
+        # "_", "^", "&", whitespace and the spacing commands "\,", "\;", "\:",
+        # "\!", "\\" and "\ ".
         return len(
             re.sub(
                 r"[{}_^&\s]|\\[,;:!\\ ]",

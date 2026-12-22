@@ -44,11 +44,15 @@ import sys
 from collections.abc import Sequence
 
 ROOT: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
+# An overfull-box warning from the TeX log, e.g. "Overfull \hbox (3.2pt too wide)
+# in paragraph at lines 10--12" or "... detected at line 40": groups "width",
+# "first" and "last", or "at".
 OVERFULL: re.Pattern[str] = re.compile(
     r"Overfull \\hbox \((?P<width>[\d.]+)pt too wide\) "
     r"(?:in paragraph at lines (?P<first>\d+)--(?P<last>\d+)"
     r"|detected at line (?P<at>\d+))"
 )
+# An "Overfull \vbox (12.0pt too high)" warning: group "height" is the overflow.
 TOO_HIGH: re.Pattern[str] = re.compile(
     r"Overfull \\vbox \((?P<height>[\d.]+)pt too high\)"
 )
