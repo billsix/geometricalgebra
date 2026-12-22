@@ -39,6 +39,9 @@ DEFAULT_GLOBS: tuple[str, ...] = (
 LIMIT: int = 88
 # Stands in for a space inside an unbreakable span while textwrap runs.
 GLUE: str = "\x00"
+# ITEM: a comment line that is a list item, "# - " or "# 1. " (group 1 the
+# indent after "# ", group 2 the bullet or number).
+# UNBREAKABLE: a $math$ or `code` span, never split across lines.
 ITEM: re.Pattern[str] = re.compile(r"# (\s*)(- |\d+\. )")
 UNBREAKABLE: re.Pattern[str] = re.compile(r"\$[^$]+\$|`[^`]+`")
 

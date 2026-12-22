@@ -22,11 +22,17 @@ REPO: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
 DOC: pathlib.Path = REPO / "tasks" / "reference" / "lean-ga-proof-architecture.md"
 PROOFS: pathlib.Path = REPO / "proofs" / "GacalcProofs"
 
+# A Lean declaration, e.g. "  @[simp] private noncomputable theorem foo :": optional
+# attribute and modifiers, the keyword, then group 1 the declared name (up to a
+# space, "(", "{", ":" or "[").
 DECL: re.Pattern[str] = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+)?(?:noncomputable\s+)?"
     r"(?:theorem|lemma|def|abbrev|instance|structure|inductive)\s+([^\s({:\[]+)",
     re.MULTILINE,
 )
+# TICKED: a `backticked` span on one line (group 1 is the text inside).
+# IDENT: a whole Lean identifier, e.g. "Gacalc.wedge_comm" or "e₁": a letter or
+# "_", then letters, digits, "_", ".", "'" or subscript digits.
 TICKED: re.Pattern[str] = re.compile(r"`([^`\n]+)`")
 IDENT: re.Pattern[str] = re.compile(r"^[A-Za-z_][A-Za-z0-9_.'₀-₉]*$")
 
@@ -72,6 +78,7 @@ def main() -> None:
     token: str
     for token in TICKED.findall(section(DOC.read_text())):
         piece: str
+        # Split the span at whitespace and the separators , ; ( ) /.
         for piece in re.split(r"[\s,;()/]+", token):
             word: str = piece.strip("*.:")
             if not word or not IDENT.match(word):

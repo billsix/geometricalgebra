@@ -45,6 +45,9 @@ READER_FACING: list[str] = [
     "proofs/scripts",
     "CLAUDE.md",
 ]
+# A Lean declaration line, e.g. "@[simp] private theorem foo_bar :": optional
+# attribute and modifiers, then group 1 the keyword (theorem, lemma, def, abbrev,
+# structure, instance) and group 2 the declared name.
 DECLARATION: re.Pattern[str] = re.compile(
     r"^(?:@\[[^\]]*\]\s*)?(?:private |protected |noncomputable )*"
     r"(theorem|lemma|def|abbrev|structure|instance)\s+([A-Za-z_][\w.']*)"
@@ -64,9 +67,11 @@ def declarations(text: str) -> list[tuple[str, str, str]]:
     namespaces: list[str] = []
     line: str
     for line in text.splitlines():
+        # A "namespace NAME" line opens a namespace: group 1 is NAME.
         opened: re.Match[str] | None = re.match(r"namespace\s+(\S+)", line)
         if opened:
             namespaces.append(opened.group(1))
+        # An "end NAME" line closes one: group 1 is NAME.
         closed: re.Match[str] | None = re.match(r"end\s+(\S+)", line)
         if closed and namespaces and namespaces[-1] == closed.group(1):
             namespaces.pop()
@@ -86,6 +91,8 @@ def mentions(short_name: str, text: str) -> int:
     Returns:
         The count, a qualified use (``G2.name``) included.
     """
+    # The short name as a whole identifier, optionally qualified ("G2.name"): not
+    # preceded by a word character or ".", not followed by a word character or "'".
     whole: re.Pattern[str] = re.compile(
         r"(?<![\w.])(?:\w+\.)*" + re.escape(short_name) + r"(?![\w'])"
     )

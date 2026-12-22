@@ -37,6 +37,7 @@ import re
 import sys
 import warnings
 
+# A basis-vector name such as "e_12": group 1 is the index digits.
 BASIS_NAME: re.Pattern[str] = re.compile(r"^e_(\d+)$")
 # The directories that hold Python a person wrote.
 ROOTS: tuple[str, ...] = ("src", "tests", "tools", "notebooks", "examples", "book")

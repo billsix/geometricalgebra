@@ -273,6 +273,8 @@ def module_source(body: list[ast.stmt]) -> str:
         lines: list[str] = src.split("\n")
         out_lines: list[str] = []
         pending: str | None = None  # class name whose `class` line we're waiting for
+        # A "# doc-region-begin NAME declaration" comment line: group "name" is the
+        # class whose declaration region it opens.
         begin_re: typing.Final = re.compile(
             r"^\s*# doc-region-begin (?P<name>\S+) declaration$"
         )
@@ -283,6 +285,8 @@ def module_source(body: list[ast.stmt]) -> str:
             if begin is not None:
                 pending = begin.group("name")
                 continue
+            # The pending class's own "class NAME...:" line (group "indent"
+            # holds the leading whitespace).
             if pending is not None and re.match(
                 rf"^(?P<indent>\s*)class {re.escape(pending)}\b.*:\s*$",
                 line,
