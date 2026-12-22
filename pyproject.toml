@@ -92,6 +92,8 @@ ignore = ["N806"]
 "tools/ci_local.py" = ["T201"]
 "tools/check_math_overflow.py" = ["T201"]
 "tools/check_lean_arch_doc_names.py" = ["T201"]
+# tools/check_proof_graph.py is a check: its problem list and summary are its output.
+"tools/check_proof_graph.py" = ["T201"]
 # book/docs/conf.py's only long line is inside the r\"\"\"...\"\"\" LaTeX preamble
 # (the \directlua luaotfload-fallback line, 89 cols) -- un-reflowable LaTeX/lua
 # string content, and an inline `# noqa` is impossible there (it would inject
