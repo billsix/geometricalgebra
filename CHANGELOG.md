@@ -511,9 +511,10 @@ numpy and sympy.
   trivector/pseudoscalar) or a **versor** (a product of vectors, e.g. a rotor). For a
   mixed-grade `A` the formula previously returned a silently *wrong* result; it now
   raises `RuntimeError` (the general multivector inverse is not implemented — tracked in
-  `tasks/lean-general-multivector-inverse.md`). Only affects inputs that were already
-  getting a wrong answer — blades and versors are unchanged. `A A⁻¹ = 1` for the vector,
-  versor, bivector and trivector cases is machine-checked in `proofs/GacalcProofs/`.
+  `tasks/archive/2026/11/18/lean-general-multivector-inverse.md`). Only affects inputs
+  that were already getting a wrong answer — blades and versors are unchanged.
+  `A A⁻¹ = 1` for the vector, versor, bivector and trivector cases is machine-checked in
+  `proofs/GacalcProofs/`.
 
 - **Angle-based methods now raise `ValueError` on a zero-vector operand** (breaking).
   `cosine`, `abs_sin`, `is_orthogonal_to`, `is_parallel_to` (`MultiVectorBase`), the 𝒢₂
