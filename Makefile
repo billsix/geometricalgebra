@@ -80,11 +80,17 @@ X_FLAGS_FOR_CONTAINER = -e DISPLAY=$(DISPLAY) \
 # imgui_bundle binds the same library, and GLFW picks Wayland at run time from
 # WAYLAND_DISPLAY. The glfw package's own Wayland-only library would leave
 # imgui_bundle without its X11 symbol (modelviewprojection hit this first).
-WAYLAND_FLAGS_FOR_CONTAINER = -e "XDG_SESSION_TYPE=wayland" \
-                              -e "WAYLAND_DISPLAY=${WAYLAND_DISPLAY}" \
-                              -e "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}" \
-                              -e "PYGLFW_LIBRARY=/usr/lib64/libglfw.so.3" \
-                              -v "${XDG_RUNTIME_DIR}:${XDG_RUNTIME_DIR}"
+#
+# The host's Wayland socket, by itself, in a runtime directory of the container's own.  Never
+# the host's whole XDG_RUNTIME_DIR: it also holds the ssh and gpg agents' sockets.  realpath
+# follows WSL's link into /mnt/wslg, and is empty when there is no socket; programs then use X11.
+CONTAINER_RUNTIME_DIR := /run/user/0
+host_socket = $(if $(and $(XDG_RUNTIME_DIR),$(1)),$(realpath $(XDG_RUNTIME_DIR)/$(1)))
+WAYLAND_SOCKET := $(call host_socket,$(WAYLAND_DISPLAY))
+WAYLAND_FLAGS_FOR_CONTAINER = -e XDG_RUNTIME_DIR=$(CONTAINER_RUNTIME_DIR) \
+	--tmpfs $(CONTAINER_RUNTIME_DIR):rw,mode=0700 \
+	-e PYGLFW_LIBRARY=/usr/lib64/libglfw.so.3 \
+	$(if $(WAYLAND_SOCKET),-e XDG_SESSION_TYPE=wayland -e WAYLAND_DISPLAY=wayland-0 -v $(WAYLAND_SOCKET):$(CONTAINER_RUNTIME_DIR)/wayland-0)
 
 
 # USE_EMACS=1 (the default) bind-mounts the vendored host elpa tree into the
