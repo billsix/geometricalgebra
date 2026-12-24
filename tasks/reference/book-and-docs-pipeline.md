@@ -78,6 +78,13 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
   `book/docs/_static/epix/<name>.pdf` (`elaps --pdf` over the figure's eepic text, for
   the LuaLaTeX build) and `<name>.png` (the `Figure`'s lazily rasterized PNG, for HTML).
   Both are gitignored build artifacts. `<name>` is the file stem with `_` → `-`.
+- **Ghostscript's files stay under `/tmp`, and a missing PDF is an error.** Ubuntu 26.04
+  has an AppArmor rule for `/usr/bin/gs` that allows files under `/home`, `/mnt`,
+  `/media` and `/tmp` only. The host's kernel applies it inside a container too,
+  GitHub's runners included. So `elaps` writes each PDF in a temporary directory and
+  `render_epix_figures.py` moves it to `_static/epix/`. `elaps` exits with 0 even when
+  it wrote nothing, so the script checks that the file is there; without that, Sphinx
+  quietly puts the PNG in the PDF book.
 - **Live-rendered notebooks (the second path):** a book notebook can also draw its own
   figures in its cells, inline, with no prebuilt image. Each cell builds a scene in
   `epix.figure()` and ends with the figure, which Jupyter displays through `_repr_png_`;
