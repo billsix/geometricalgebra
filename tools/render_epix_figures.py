@@ -87,20 +87,31 @@ def main() -> int:
             )
 
         def eepic_to_pdf(eepic: Path, pdf: Path) -> None:
-            """``elaps --pdf`` in a scratch dir.
+            """``elaps --pdf`` in a scratch dir, then move the PDF to its place.
 
-            elaps litters its cwd with TeX transcripts.
+            elaps litters its cwd with TeX transcripts, and its Ghostscript may write
+            only under /tmp on an Ubuntu host, whose AppArmor rule for /usr/bin/gs
+            applies in a container too. elaps exits with 0 even when it wrote nothing.
             """
             with tempfile.TemporaryDirectory() as d:
                 scratch: Path = Path(d) / eepic.name
                 shutil.copy(eepic, scratch)
-                subprocess.run(
-                    ["elaps", "--pdf", "-o", str(pdf), scratch.name],
+                written: Path = Path(d) / pdf.name
+                run: subprocess.CompletedProcess[str] = subprocess.run(
+                    ["elaps", "--pdf", "-o", written.name, scratch.name],
                     cwd=d,
                     check=True,
                     capture_output=True,
                     text=True,
                 )
+                if not written.exists() or written.stat().st_size == 0:
+                    raise subprocess.CalledProcessError(
+                        returncode=run.returncode,
+                        cmd=run.args,
+                        output=run.stdout,
+                        stderr=f"elaps wrote no PDF:\n{run.stdout}{run.stderr}",
+                    )
+                shutil.move(written, pdf)
 
         name: str = src.stem.replace("_", "-")
         pdf: Path = OUT / f"{name}.pdf"
