@@ -12,6 +12,13 @@ the `git log` and `tasks/archive/` for the older history.
 
 ## [Unreleased]
 
+### Changed
+
+- **`gacalc.gl.cayley_gl.StandardObjects.draw_mesh` projects meshes with the scene's own
+  `Frustum`.** It always used a 45 degree field of view and an aspect ratio of 1, so
+  meshes did not match the frustum outline drawn around them. A scene whose `Frustum`
+  has other values, the default 16/9 aspect ratio included, is drawn differently.
+
 ## [0.2.0] — 2026-12-22
 
 Breaking, so a minor bump before 1.0. The changes a caller is most likely to hit:

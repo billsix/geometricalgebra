@@ -72,8 +72,8 @@ if typing.TYPE_CHECKING:
 
     GLFWWindow: typing.TypeAlias = _GLFWwindowPointerT
 
-# The paddle/square + axis squash shaders use these fixed pipeline values (the
-# frustum outline uses the real frustum aspect instead).
+# The field of view and aspect ratio sent to the squash shaders of a scene that
+# has no perspective frustum, and so none of its own.
 PIPELINE_FOV: float = 45.0
 PIPELINE_ASPECT: float = 1.0
 
@@ -249,8 +249,14 @@ class StandardObjects:
 
     def _anim(self, p: _p.Pipeline, time: float | None = None) -> None:
         if p.u_fov != -1:  # perspective squash reads fov/aspect/near/far
-            GL.glUniform1f(p.u_fov, PIPELINE_FOV)
-            GL.glUniform1f(p.u_aspect, PIPELINE_ASPECT)
+            GL.glUniform1f(
+                p.u_fov,
+                PIPELINE_FOV if self.frustum is None else self.frustum.field_of_view,
+            )
+            GL.glUniform1f(
+                p.u_aspect,
+                PIPELINE_ASPECT if self.frustum is None else self.frustum.aspect_ratio,
+            )
             volume: Frustum | RectangularPrism | None = (
                 self.frustum if self.frustum is not None else self.rect_prism
             )
