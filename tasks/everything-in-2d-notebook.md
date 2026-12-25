@@ -1,8 +1,8 @@
 # One notebook with everything taught in 2D
 
-**Status:** the third pass, the book's function interface and the equal-angle marks are
-built and committed. The maintainer is reading the notebook. Then the last part, the
-done record and the archive move.
+**Status:** the third pass, the book's function interface, the equal-angle marks and the
+ties to gacalc's own operations are built and committed. Next: the maintainer's read,
+then the last part, the done record and the archive move.
 
 **Priority:** 2
 
@@ -253,12 +253,14 @@ counterclockwise. Here `Q` is always the rotation and the sign stays in `R`'s co
     below).
 09. The maintainer reads it.
 10. Mark the equal angles in the figures ("Equal angles, marked" below).
-11. Evaluate which plotting code in the notebook should move out of it, into
+11. Tie each rederived operation to gacalc's own ("Each operation tied to gacalc's own"
+    below).
+12. Evaluate which plotting code in the notebook should move out of it, into
     `src/gacalc/epixscene/figures/everything_in_2d.py` or a shared helper module, as
     most plotting code already has (William Emerison Six <billsix@gmail.com>,
     2026-12-25). See "Last part" below. An evaluation: report the list and wait before
     moving anything.
-12. Then the done record and the archive move.
+13. Then the done record and the archive move.
 
 ## The book's function interface (William Emerison Six <billsix@gmail.com>, 2026-12-25)
 
@@ -371,6 +373,58 @@ notebooks that draw with a changed module ran start to finish (`bootstrap-projec
 `pytest -m "not slow"`: 2048 passed; `basedpyright notebooks/`: 0 errors. Not done:
 looking at the eight book notebooks' own renderings of the changed figures, and
 `make docs`.
+
+## Each operation tied to gacalc's own (William Emerison Six <billsix@gmail.com>, 2026-12-25)
+
+The maintainer asked whether the notebook "ever shows the actual api and the actual math
+values, after rederiving it. For instance, project and reject have gacalc
+implementations, defined like (a dot b) * b^-1."
+
+What was found: after rederiving an operation the notebook checks it against the formula
+written with `*`, `^`, `.dot` and `.inverse()`, and never calls gacalc's named
+operation. None of these appear in its code: `Vector.project`, `Vector.reject`,
+`Vector.reflect`, `projected_onto`, `rejected_away_from`, `reflected_across`, `rotate`,
+the method `rotate_90_degrees`, `standardposition.rotation_from_to`, `signed_area`,
+`Frame`, `make_orthogonal_frame`, `dual`, `reciprocal_frame`. Connected already: the
+product `*`, `dot`, `^`, `magnitude`, `inverse`, `coefficient`, `coordinate_along`. No
+formula is named as gacalc's definition, and `x * I` as the quarter turn is drawn but
+not checked.
+
+Decisions (the maintainer took the agent's recommendation on each of five questions,
+"what you recommend for each", 2026-12-25):
+
+1. Each rederived operation ends with a cell that calls gacalc's own operation and
+   checks it against the derived one, with a sentence naming the call.
+2. The check uses the factory form (`Vector.project(onto=a)(x)`); the sentence names the
+   method form too (`x.projected_onto(a)`).
+3. Where a formula is gacalc's definition, the text says so, in one clause.
+4. Each frame section ends with a short block that builds `Frame((a, b))` and checks its
+   results against the ones derived by hand.
+5. The quarter turn gets a check against `x * I`, not only a figure.
+
+Built 2026-12-25: 21 checks against gacalc's own operations, each after a sentence that
+starts "In gacalc" and names the call. By section: the projection and rejection onto
+`e_1` (`Vector.project`, `Vector.reject`); the quarter turn (`x.rotate_90_degrees()`),
+and `x * I` against it where `I` is introduced; rotation by an angle
+(`x.rotate(theta)`); rotation from `a` to `b` (`standardposition.rotation_from_to`, and
+in the products section `versor_rotation` and `projection_rotation`); projection and
+rejection onto `a`; reflection (`Vector.reflect`); the signed area (`a.signed_area(b)`);
+and for frames `Frame((a, b))` with `orthogonal_vectors()`, `orthonormal_vectors()`,
+`coefficients()`, `to_invertible_function()` forward and inverse by both methods, and
+`reciprocal_vectors()`; the dual (`a.dual()`).
+
+Named as gacalc's definition: `(x . a) * a^-1` for `project`, `(x ^ a) * a^-1` for
+`reject`, projection minus rejection for `reflect`, the blend for `rotate`, `x * I` for
+`rotate_90_degrees`, and `a * I^-1` for `dual`.
+
+One comparison is partial by necessity: gacalc's second unit vector follows the
+rejection, so for a clockwise frame it is the negative of this notebook's `u_2` (the
+quarter turn of `u_1`). The text says so, and only the first unit vector is checked.
+
+Checks: the three value sets (exit 0, 65 checks ending `= 0`, was 44; 60 figures);
+`bash entrypoint/format.sh` exited 0; `pytest -m "not slow"`: 2048 passed;
+`basedpyright notebooks/`: 0 errors; `tools/check_annotations.py`: no rows for the
+notebook. The notebook is 2,162 lines.
 
 ## Last part: what plotting code should leave the notebook
 

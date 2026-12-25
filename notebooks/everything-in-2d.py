@@ -70,6 +70,7 @@
 # twin: GacalcProofs.G2.dual_perp_dot
 import sympy
 
+from gacalc import standardposition
 from gacalc.base import Real
 from gacalc.epixscene.figures import bootstrap_product as product_figures
 from gacalc.epixscene.figures import bootstrap_projection as projection_figures
@@ -94,6 +95,7 @@ from gacalc.epixscene.figures import reference_reciprocal_frame as reciprocal_fi
 from gacalc.epixscene.figures import reference_rotation as angle_figures
 from gacalc.epixscene.figures import reflection as reflection_figures
 from gacalc.epixscene.figures import vector_addition as addition_figures
+from gacalc.frame import Frame, InverseMethod
 from gacalc.functions import (
     ROTATION_NAME,
     ComposableFunction,
@@ -104,7 +106,11 @@ from gacalc.functions import (
 )
 from gacalc.g2 import Bivector, G, Vector, Versor, e_1, e_2, e_12
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
-from gacalc.transforms import coordinate_along
+from gacalc.transforms import (
+    coordinate_along,
+    projection_rotation,
+    versor_rotation,
+)
 
 # %% [markdown]
 # ## Vectors
@@ -316,6 +322,22 @@ show_perpendicular(project_onto_e_1(x), reject_from_e_1(x))
 project_onto_e_1(project_onto_e_1(x))
 
 # %% [markdown]
+# **In gacalc** the projection is `Vector.project(onto=e_1)(x)`, or as a method
+# `x.projected_onto(e_1)`, and the rejection is `Vector.reject(away_from=e_1)(x)`,
+# `x.rejected_away_from(e_1)`.
+#
+# **Check:** gacalc's projection minus the one above.
+
+# %%
+show_difference(Vector.project(onto=e_1)(x), project_onto_e_1(x))
+
+# %% [markdown]
+# **Check:** gacalc's rejection minus the one above.
+
+# %%
+show_difference(Vector.reject(away_from=e_1)(x), reject_from_e_1(x))
+
+# %% [markdown]
 # ## The quarter turn
 #
 # **A projection is a number times the vector it lies along. That number is the
@@ -394,6 +416,15 @@ show_perpendicular(x, rotate_90_degrees()(x))
 
 # %%
 rotate_90_degrees()(rotate_90_degrees()(x))
+
+# %% [markdown]
+# **In gacalc** the quarter turn is the method `x.rotate_90_degrees()`, and as a
+# function `gacalc.g2.rotate_90_degrees()`, the name used here.
+#
+# **Check:** gacalc's quarter turn minus the one above.
+
+# %%
+show_difference(x.rotate_90_degrees(), rotate_90_degrees()(x))
 
 # %% [markdown]
 # ## Rotate from $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$
@@ -662,6 +693,15 @@ show_difference(
 )
 
 # %% [markdown]
+# **In gacalc** the rotation by an angle is `x.rotate(theta)`, and the blend is how
+# gacalc defines it: `cos(theta) * x + sin(theta) * x.rotate_90_degrees()`.
+#
+# **Check:** gacalc's rotation minus $R_\theta(\vec{\mathbf{x}})$.
+
+# %%
+show_difference(x.rotate(theta), rotation_by(theta)(x))
+
+# %% [markdown]
 # ## Rotate from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$
 #
 # **$\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$, then $\vec{\mathbf{e}}_1$ to
@@ -751,6 +791,19 @@ show_difference(rotated.magnitude_squared(), x.magnitude_squared())
 
 # %%
 show_difference(rotation_from_to(from_vector=b, to_vector=a)(rotated), x)
+
+# %% [markdown]
+# **In gacalc** this rotation is
+# `standardposition.rotation_from_to(from_vector=a, to_vector=b)`, with the same two
+# keywords as the function above. gacalc writes it as a blend, with the cosine and the
+# sine read from the coordinates of $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$.
+#
+# **Check:** gacalc's rotation minus the one above.
+
+# %%
+show_difference(
+    standardposition.rotation_from_to(from_vector=a, to_vector=b)(x), rotated
+)
 
 # %% [markdown]
 # ## Project onto $\vec{\mathbf{a}}$, reject from $\vec{\mathbf{a}}$
@@ -868,6 +921,23 @@ show_difference(project(onto=a)(project(onto=a)(x)), project(onto=a)(x))
 # $\vec{\mathbf{a}}$ whose first turned coordinate is $0$, which is zero.
 
 # %% [markdown]
+# **In gacalc** the projection is `Vector.project(onto=a)(x)`, or as a method
+# `x.projected_onto(a)`, and the rejection is `Vector.reject(away_from=a)(x)`,
+# `x.rejected_away_from(a)`. gacalc does not turn anything: it computes both with the
+# geometric product, by the formulas in "The same operations, as products" below.
+#
+# **Check:** gacalc's projection minus the one above.
+
+# %%
+show_difference(Vector.project(onto=a)(x), project(onto=a)(x))
+
+# %% [markdown]
+# **Check:** gacalc's rejection minus the one above.
+
+# %%
+show_difference(Vector.reject(away_from=a)(x), reject(away_from=a)(x))
+
+# %% [markdown]
 # ## Reflect across $\vec{\mathbf{a}}$
 #
 # **Keep the projection, flip the rejection:**
@@ -949,6 +1019,16 @@ show_difference(reflect(across=a)(x).magnitude_squared(), x.magnitude_squared())
 
 # %%
 show_difference(reflect(across=a)(reflect(across=a)(x)), x)
+
+# %% [markdown]
+# **In gacalc** the reflection is `Vector.reflect(across=a)(x)`, or as a method
+# `x.reflected_across(a)`, and gacalc defines it as it is defined here: the projection
+# minus the rejection.
+#
+# **Check:** gacalc's reflection minus the one above.
+
+# %%
+show_difference(Vector.reflect(across=a)(x), reflect(across=a)(x))
 
 # %% [markdown]
 # ## The geometric product
@@ -1138,6 +1218,15 @@ show_difference(
 )
 
 # %% [markdown]
+# **In gacalc** the product is `a * b`, the dot is `a.dot(b)` and the wedge is `a ^ b`,
+# as written above. The signed area, the number in the wedge, is `a.signed_area(b)`.
+#
+# **Check:** gacalc's signed area minus the wedge's coefficient.
+
+# %%
+show_difference(a.signed_area(b), (a ^ b).coefficient(e_12))
+
+# %% [markdown]
 # ## The rules for $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$
 #
 # Put $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$ into that definition. **A unit
@@ -1253,6 +1342,14 @@ show_difference((x * a) * b, x * (a * b))
 x * (e_1 * e_2)
 
 # %% [markdown]
+# This is how gacalc defines its quarter turn, `x.rotate_90_degrees()`.
+#
+# **Check:** $\vec{\mathbf{x}} * I$ minus the quarter turn built from coordinates.
+
+# %%
+show_difference(x * (e_1 * e_2), rotate_90_degrees()(x))
+
+# %% [markdown]
 # **On the left it is the quarter turn the other way,**
 # $I * \vec{\mathbf{x}} = -(\vec{\mathbf{x}} * I)$:
 
@@ -1329,7 +1426,7 @@ projection_product_figures.product(
 )
 
 # %% [markdown]
-# **Check:**
+# **Check.** This formula is gacalc's definition of `project`.
 
 # %%
 show_difference(projection, project(onto=a)(x))
@@ -1339,7 +1436,7 @@ rejection: Vector = ((x ^ a) * a.inverse()).simplified()
 rejection
 
 # %% [markdown]
-# **Check:**
+# **Check.** This formula is gacalc's definition of `reject`.
 
 # %%
 show_difference(rejection, reject(away_from=a)(x))
@@ -1476,6 +1573,22 @@ rotor_figures.sandwich(
 show_difference(sandwich, rotation)
 
 # %% [markdown]
+# **In gacalc** the rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$ as a
+# sandwich is `versor_rotation(from_vector=a, to_vector=b)`, and the one built from
+# projections is `projection_rotation(from_vector=a, to_vector=b)`.
+#
+# **Check:** gacalc's sandwich minus the rotation above.
+
+# %%
+show_difference(versor_rotation(from_vector=a, to_vector=b)(x), rotation)
+
+# %% [markdown]
+# **Check:** gacalc's rotation from projections minus the rotation above.
+
+# %%
+show_difference(projection_rotation(from_vector=a, to_vector=b)(x), rotation)
+
+# %% [markdown]
 # ## A frame
 #
 # **Two vectors that are not parallel,
@@ -1602,6 +1715,21 @@ figures.sheared(a=a, b=b, rejection=by_subtracting, values=values)
 show_difference(a ^ by_subtracting, a ^ b)
 
 # %% [markdown]
+# **In gacalc** a frame is `Frame((a, b))`, and `orthogonal_vectors()` gives
+# $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$'s rejection from it (the function underneath
+# is `frame.make_orthogonal_frame`).
+
+# %%
+frame: Frame = Frame((a, b))
+frame.orthogonal_vectors()[1].simplified()
+
+# %% [markdown]
+# **Check:** gacalc's second perpendicular vector minus the rejection.
+
+# %%
+show_difference(frame.orthogonal_vectors()[1], by_subtracting)
+
+# %% [markdown]
 # ## QR
 #
 # **The frame's map sends $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$ and
@@ -1712,6 +1840,31 @@ show_difference(
 )
 
 # %% [markdown]
+# **In gacalc** `frame.orthonormal_vectors()` gives $Q$'s columns as the perpendicular
+# pair at length $1$, so its second one follows the rejection and is
+# $-\hat{\mathbf{u}}_2$ for a clockwise frame. `frame.coefficients()` is $R$ with the
+# lengths divided out: row $i$ holds how many of each perpendicular vector make up the
+# frame's vector $i$.
+
+# %%
+sympy.Matrix(frame.coefficients())
+
+# %% [markdown]
+# **Check:** gacalc's first unit vector minus $\hat{\mathbf{u}}_1$.
+
+# %%
+show_difference(frame.orthonormal_vectors()[0], u_1)
+
+# %% [markdown]
+# **Check:** the entry below the diagonal, minus $R$'s corner entry over
+# $|\vec{\mathbf{a}}|$.
+
+# %%
+show_difference(
+    frame.coefficients()[1][0], coordinate_1(b_turned) / coordinate_1(a_turned)
+)
+
+# %% [markdown]
 # ## Coordinates in a frame
 #
 # **Every $\vec{\mathbf{x}}$ is $s * \vec{\mathbf{a}} + t * \vec{\mathbf{b}}$ for
@@ -1800,6 +1953,37 @@ show_difference(G.from_real(s) * a + G.from_real(t) * b, x)
 show_difference(t, coordinate_2(x_turned) / coordinate_2(b_turned))
 
 # %% [markdown]
+# **In gacalc** `frame.to_invertible_function()` is the frame's map, and its inverse
+# returns the coordinates as a vector,
+# $s * \vec{\mathbf{e}}_1 + t * \vec{\mathbf{e}}_2$. gacalc finds them two ways: through
+# the reciprocal frame of the last section (the default), and by peeling off the last
+# frame vector first, as done here (`InverseMethod.PEEL`).
+#
+# **Check:** gacalc's map minus the frame's map above.
+
+# %%
+show_difference(frame.to_invertible_function()(x), frame_map(a, b)(x))
+
+# %% [markdown]
+# **Check:** gacalc's coordinates, by peeling, minus
+# $s * \vec{\mathbf{e}}_1 + t * \vec{\mathbf{e}}_2$.
+
+# %%
+show_difference(
+    inverse(frame.to_invertible_function(inverse_method=InverseMethod.PEEL))(x),
+    G.from_real(s) * e_1 + G.from_real(t) * e_2,
+)
+
+# %% [markdown]
+# **Check:** the same by the reciprocal frame.
+
+# %%
+show_difference(
+    inverse(frame.to_invertible_function())(x),
+    G.from_real(s) * e_1 + G.from_real(t) * e_2,
+)
+
+# %% [markdown]
 # ## The dual
 #
 # $I = \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ is the unit of area, and **the dual of
@@ -1868,6 +2052,15 @@ cos_theta
 
 # %%
 dual_figures.dual(a=a, a_dual=a_dual, values=values)
+
+# %% [markdown]
+# **In gacalc** the dual is `a.dual()`, defined by the same product,
+# $\vec{\mathbf{a}} * I^{-1}$.
+#
+# **Check:** gacalc's dual minus the one above.
+
+# %%
+show_difference(a.dual(), a_dual)
 
 # %% [markdown]
 # ## The reciprocal frame
@@ -1952,3 +2145,18 @@ show_difference(
     b_reciprocal,
     G.from_real(1 / by_subtracting.magnitude_squared()) * by_subtracting,
 )
+
+# %% [markdown]
+# **In gacalc** the reciprocal vectors are `frame.reciprocal_vectors()` (the function
+# underneath is `frame.reciprocal_frame`).
+#
+# **Check:** gacalc's $\vec{\mathbf{a}}^1$ minus the one above.
+
+# %%
+show_difference(frame.reciprocal_vectors()[0], a_reciprocal)
+
+# %% [markdown]
+# **Check:** gacalc's $\vec{\mathbf{b}}^1$ minus the one above.
+
+# %%
+show_difference(frame.reciprocal_vectors()[1], b_reciprocal)
