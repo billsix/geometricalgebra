@@ -241,9 +241,12 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
     marks a turn by a signed angle, and `equal_turns(pairs, text)` draws one such mark
     per pair of directions under one label: a figure of a rotation marks the angle
     between its two given directions and the angle from the input to its image, so the
-    reader sees they are equal. Colours by role: frame `v_i` blue, orthogonal `w_i`
-    green, unit `u_i` purple, target `y` and remainders red. It re-exports `LabelPos`,
-    so the notebooks never `import epix` themselves.
+    reader sees they are equal. `epix.label_mask(color=…)` sets one mask colour for the
+    whole figure, read when the figure is written: a figure that masks one label
+    (`epix.masklabel`) puts that box behind every masked label, and resetting it at the
+    end of a helper makes them all white. Colours by role: frame `v_i` blue, orthogonal
+    `w_i` green, unit `u_i` purple, target `y` and remainders red. It re-exports
+    `LabelPos`, so the notebooks never `import epix` themselves.
   - Three live helpers serve single notebooks (added 2026-11-19,
     `tasks/archive/2026/11/19/fill-placeholder-book-notebooks.md`).
     `gacalc.epixscene.venn_scene` `g2_subsets_scene()` draws the 𝒢₂ subsets diagram

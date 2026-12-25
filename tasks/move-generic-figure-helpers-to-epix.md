@@ -30,8 +30,8 @@ figure the book and the notebooks draw is unchanged.
   `right_angle`, `arc_arrow`, `masklabel`, `label_mask`, `font_size` and the mark types
   (`python/epix/figure.py`, `python/epix/_epix.pyi`). A helper that only repeats one of
   these is replaced by a call, not moved.
-- This task came out of `tasks/everything-in-2d-notebook.md` (the 2D notebook), whose
-  last part asked which plotting code should leave the notebook.
+- This task came out of `tasks/archive/2026/12/25/everything-in-2d-notebook.md` (the 2D
+  notebook), whose last part asked which plotting code should leave the notebook.
 
 ## Candidates
 

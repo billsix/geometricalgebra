@@ -34,10 +34,17 @@ line with its figure, then **Why** (a derivation of one to four lines) and **Che
 `show_difference`); a claim true by definition gets neither. It reads a coefficient
 once, to project onto `e_1`; every later number comes from a projection, and every
 derivation uses only what came before. Perpendicular is defined by Pythagoras
-(`show_perpendicular`) until the dot product exists. Its figures come from its own
-module and, where the labels fit, from the reference notebooks' modules. Its first code
-cell carries `twin:` tags only for Lean theorems that already have one (William Emerison
-Six <billsix@gmail.com>, 2026-12-25).
+(`show_perpendicular`) until the dot product exists. An operation is defined by its
+geometric or precalculus meaning, and linearity is read off the derived formula
+(`tasks/reference/book-notebook-teaching-style.md`, "A property comes out of the
+derivation"). Its functions take the book's form (`project(onto=a)(x)`, a labelled
+function object), and after an operation is rederived a sentence starting "In gacalc"
+names the library's call and a check subtracts the two. Its figures come from its own
+module and, where the labels fit, from the book notebooks' modules; where the book
+derives with a sequence of figures, it draws the same sequence. Its first code cell
+carries a `twin:` tag for each check that has a Lean theorem (William Emerison Six
+<billsix@gmail.com>, 2026-12-25; record:
+`tasks/archive/2026/12/25/everything-in-2d-notebook.md`).
 
 A third kind, the **reference notebook** (`reference-<operation>.py`), is a lookup page,
 not a lesson (2026-11-29,
