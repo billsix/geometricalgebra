@@ -48,9 +48,9 @@
 # 11. The same operations, as products
 # 12. A frame, and making it perpendicular
 # 13. QR
-# 14. Coordinates in a frame
-# 15. The dual
-# 16. The reciprocal frame
+# 14. The dual
+# 15. The reciprocal frame
+# 16. The frame's inverse, four ways
 # 17. The algebra, in one place: its rules, its laws, and its kinds of element
 #
 # The code names the kind of each value it binds: `Vector`, `Bivector`, `Versor`. The
@@ -62,6 +62,17 @@
 
 # %%
 # twin: GacalcProofs.rot_eq_blend
+# twin: GacalcProofs.G2.coord1_of_perp
+# twin: GacalcProofs.G2.coord2_of_perp
+# twin: GacalcProofs.G2.recip1_eq_normal_div
+# twin: GacalcProofs.G2.recip2_eq_normal_div
+# twin: GacalcProofs.G2.peelLast_eq_coordinate
+# twin: GacalcProofs.G2.peelFirst_eq_coordinate
+# twin: GacalcProofs.G2.invReciprocal_frameMap
+# twin: GacalcProofs.G2.frameMap_invReciprocal
+# twin: GacalcProofs.G2.invPeel_frameMap
+# twin: GacalcProofs.G2.frameMap_invPeel
+# twin: GacalcProofs.G2.invReciprocal_eq_invPeel
 # twin: GacalcProofs.G2.projectSP_eq_proj
 # twin: GacalcProofs.G2.normSq_eq_proj_add_reject
 # twin: GacalcProofs.G2.reflectVec_twice
@@ -72,6 +83,8 @@
 # twin: GacalcProofs.G2.hestenes_second
 # twin: GacalcProofs.G2.normSq_dual_of_isVector
 # twin: GacalcProofs.G2.dual_perp_dot
+from collections.abc import Callable
+
 import sympy
 
 from gacalc import standardposition
@@ -1875,125 +1888,6 @@ show_difference(
 )
 
 # %% [markdown]
-# ## Coordinates in a frame
-#
-# **Every $\vec{\mathbf{x}}$ is $s * \vec{\mathbf{a}} + t * \vec{\mathbf{b}}$ for
-# exactly one $s$ and one $t$.**
-#
-# **Why:** wedge both sides with $\vec{\mathbf{a}}$, and
-# $\vec{\mathbf{a}} \wedge \vec{\mathbf{a}} = 0$ leaves
-# $\vec{\mathbf{a}} \wedge \vec{\mathbf{x}} = t * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})$.
-# So $t$ can only be one area divided by another:
-
-
-# %%
-figures.peel_setup(a=a, b=b, x=x, rejection=by_subtracting, values=values)
-
-
-# %%
-def ratio(numerator: Bivector, denominator: Bivector) -> Real:
-    return sympy.simplify(
-        sympy.sympify((numerator * denominator.inverse()).scalar_part())
-    )
-
-
-t: Real = ratio(a ^ x, a ^ b)
-t
-
-# %% [markdown]
-# The two areas stand on the same base $\vec{\mathbf{a}}$, so $t$ is one height over the
-# other:
-
-# %%
-figures.peel_heights(
-    a=a,
-    b=b,
-    x=x,
-    b_foot=project(onto=a)(b),
-    x_foot=project(onto=a)(x),
-    values=values,
-)
-
-# %% [markdown]
-# Take $t * \vec{\mathbf{b}}$ away. What is left has wedge $0$ with $\vec{\mathbf{a}}$,
-# so it lies along $\vec{\mathbf{a}}$:
-
-# %%
-along_a: Vector = (x - G.from_real(t) * b).simplified()
-along_a
-
-# %%
-(a ^ along_a).simplified()
-
-# %%
-figures.peel_slide(a=a, b=b, x=x, along_a=along_a, values=values)
-
-# %% [markdown]
-# so $s$ is that divided by $\vec{\mathbf{a}}$:
-
-# %%
-s: Real = sympy.simplify(sympy.sympify(coordinate_along(along_a, along=a)))
-s
-
-# %%
-figures.coordinates(a=a, b=b, x=x, along_a=along_a, values=values)
-
-# %% [markdown]
-# At the plot values, $s$ and $t$:
-
-# %%
-at_values(s, values)
-
-# %%
-at_values(t, values)
-
-# %% [markdown]
-# **Check:** rebuilt from them, minus $\vec{\mathbf{x}}$.
-
-# %%
-show_difference(G.from_real(s) * a + G.from_real(t) * b, x)
-
-# %% [markdown]
-# **This is the triangle $R$ undone from its last row:** $t = x'_2 / b'_2$, both heights
-# over the same base.
-#
-# **Check:**
-
-# %%
-show_difference(t, coordinate_2(x_turned) / coordinate_2(b_turned))
-
-# %% [markdown]
-# **In gacalc** `frame.to_invertible_function()` is the frame's map, and its inverse
-# returns the coordinates as a vector,
-# $s * \vec{\mathbf{e}}_1 + t * \vec{\mathbf{e}}_2$. gacalc finds them two ways: through
-# the reciprocal frame of the last section (the default), and by peeling off the last
-# frame vector first, as done here (`InverseMethod.PEEL`).
-#
-# **Check:** gacalc's map minus the frame's map above.
-
-# %%
-show_difference(frame.to_invertible_function()(x), frame_map(a, b)(x))
-
-# %% [markdown]
-# **Check:** gacalc's coordinates, by peeling, minus
-# $s * \vec{\mathbf{e}}_1 + t * \vec{\mathbf{e}}_2$.
-
-# %%
-show_difference(
-    inverse(frame.to_invertible_function(inverse_method=InverseMethod.PEEL))(x),
-    G.from_real(s) * e_1 + G.from_real(t) * e_2,
-)
-
-# %% [markdown]
-# **Check:** the same by the reciprocal frame.
-
-# %%
-show_difference(
-    inverse(frame.to_invertible_function())(x),
-    G.from_real(s) * e_1 + G.from_real(t) * e_2,
-)
-
-# %% [markdown]
 # ## The dual
 #
 # $I = \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ is the unit of area, and **the dual of
@@ -2129,18 +2023,6 @@ sympy.Matrix(
 )
 
 # %% [markdown]
-# **Check:** $\vec{\mathbf{a}}^1 \cdot \vec{\mathbf{x}}$ minus $s$.
-
-# %%
-show_difference(a_reciprocal.dot(x).scalar_part(), s)
-
-# %% [markdown]
-# **Check:** $\vec{\mathbf{b}}^1 \cdot \vec{\mathbf{x}}$ minus $t$.
-
-# %%
-show_difference(b_reciprocal.dot(x).scalar_part(), t)
-
-# %% [markdown]
 # **$\vec{\mathbf{b}}^1$ is $\vec{\mathbf{b}}$'s rejection from $\vec{\mathbf{a}}$, over
 # its length squared.**
 #
@@ -2170,6 +2052,374 @@ show_difference(frame.reciprocal_vectors()[0], a_reciprocal)
 
 # %%
 show_difference(frame.reciprocal_vectors()[1], b_reciprocal)
+
+# %% [markdown]
+# ## The frame's inverse
+#
+# The frame's map $f$ sends $s * \vec{\mathbf{e}}_1 + t * \vec{\mathbf{e}}_2$ to
+# $s * \vec{\mathbf{a}} + t * \vec{\mathbf{b}}$. **Every $\vec{\mathbf{x}}$ is
+# $s * \vec{\mathbf{a}} + t * \vec{\mathbf{b}}$ for exactly one $s$ and one $t$,** so
+# $f$ has an inverse: the function that finds them. Here it is found four ways.
+#
+# ### The rule for reading one coordinate
+#
+# **If $\vec{\mathbf{n}}$ is perpendicular to $\vec{\mathbf{b}}$ and not to
+# $\vec{\mathbf{a}}$, then
+# $s = (\vec{\mathbf{n}} \cdot \vec{\mathbf{x}}) / (\vec{\mathbf{n}} \cdot \vec{\mathbf{a}})$.**
+# The same with $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ exchanged reads $t$.
+#
+# **Why:** dot both sides of
+# $\vec{\mathbf{x}} = s * \vec{\mathbf{a}} + t * \vec{\mathbf{b}}$ with
+# $\vec{\mathbf{n}}$. The dot is linear, and
+# $\vec{\mathbf{n}} \cdot \vec{\mathbf{b}} = 0$, so
+# $\vec{\mathbf{n}} \cdot \vec{\mathbf{x}} = s * (\vec{\mathbf{n}} \cdot \vec{\mathbf{a}})$.
+# In a picture: project $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$ onto
+# $\vec{\mathbf{n}}$, and $s$ is one shadow over the other. Three of the four ways below
+# are this rule with a different $\vec{\mathbf{n}}$.
+
+
+# %%
+def read_coordinate(x: Vector, along: Vector, normal: Vector) -> Real:
+    return sympy.simplify(
+        sympy.sympify(normal.dot(x).scalar_part() / normal.dot(along).scalar_part())
+    )
+
+
+# %% [markdown]
+# **Check:** build a point from two numbers $\sigma$ and $\tau$, take any vector
+# perpendicular to $\vec{\mathbf{b}}$ (a number $k$ times $\vec{\mathbf{b}}$'s dual),
+# and read $\sigma$ back.
+
+# %%
+sigma: sympy.Symbol = sympy.Symbol("sigma", real=True)
+tau: sympy.Symbol = sympy.Symbol("tau", real=True)
+built: Vector = G.from_real(sigma) * a + G.from_real(tau) * b
+show_difference(
+    read_coordinate(built, along=a, normal=G.from_real(k) * (b * I_inverse)), sigma
+)
+
+# %% [markdown]
+# **Check:** the same for $\tau$, with a vector perpendicular to $\vec{\mathbf{a}}$.
+
+# %%
+show_difference(read_coordinate(built, along=b, normal=G.from_real(k) * a_dual), tau)
+
+# %% [markdown]
+# ### By peeling, from the last vector
+#
+# **$t$ is read first, with $\vec{\mathbf{n}}$ the rejection of $\vec{\mathbf{b}}$ from
+# $\vec{\mathbf{a}}$,** which "Making the frame perpendicular" built perpendicular to
+# $\vec{\mathbf{a}}$:
+
+# %%
+figures.peel_setup(a=a, b=b, x=x, rejection=by_subtracting, values=values)
+
+# %%
+t: Real = read_coordinate(x, along=b, normal=by_subtracting)
+t
+
+# %% [markdown]
+# $\vec{\mathbf{x}}$ and $\vec{\mathbf{b}}$ both stand on $\vec{\mathbf{a}}$'s line, and
+# the rejection measures height above it, so $t$ is one height over the other:
+
+# %%
+figures.peel_heights(
+    a=a,
+    b=b,
+    x=x,
+    b_foot=project(onto=a)(b),
+    x_foot=project(onto=a)(x),
+    values=values,
+)
+
+# %% [markdown]
+# **Take $t * \vec{\mathbf{b}}$ away.** What is left is $s * \vec{\mathbf{a}}$, a
+# one-vector frame:
+
+# %%
+along_a: Vector = (x - G.from_real(t) * b).simplified()
+along_a
+
+# %%
+figures.peel_slide(a=a, b=b, x=x, along_a=along_a, values=values)
+
+# %% [markdown]
+# **Then $s$ is read with $\vec{\mathbf{n}} = \vec{\mathbf{a}}$,** since no other frame
+# vector is left to be perpendicular to:
+
+# %%
+s: Real = read_coordinate(along_a, along=a, normal=a)
+s
+
+# %%
+figures.coordinates(a=a, b=b, x=x, along_a=along_a, values=values)
+
+# %% [markdown]
+# At the plot values, $s$ and $t$:
+
+# %%
+at_values(s, values)
+
+# %%
+at_values(t, values)
+
+# %% [markdown]
+# **The order is forced.** Of the perpendicular pair, only the rejection is
+# perpendicular to a frame vector; $\vec{\mathbf{a}}$ is not perpendicular to
+# $\vec{\mathbf{b}}$, so $s$ cannot be read from $\vec{\mathbf{x}}$ first.
+#
+# **Check:** rebuilt from them, minus $\vec{\mathbf{x}}$.
+
+# %%
+show_difference(G.from_real(s) * a + G.from_real(t) * b, x)
+
+# %% [markdown]
+# ### By the reciprocal frame
+#
+# **$\vec{\mathbf{n}} = \vec{\mathbf{a}}^1$ reads $s$ and
+# $\vec{\mathbf{n}} = \vec{\mathbf{b}}^1$ reads $t$, each with one dot product.**
+#
+# **Why:** $\vec{\mathbf{a}}^1$ is perpendicular to $\vec{\mathbf{b}}$, so the rule
+# applies, and $\vec{\mathbf{a}}^1 \cdot \vec{\mathbf{a}} = 1$, so there is nothing to
+# divide by. Neither reading needs the other, so there is no order.
+#
+# **Check:** $\vec{\mathbf{a}}^1 \cdot \vec{\mathbf{x}}$ minus $s$.
+
+# %%
+show_difference(a_reciprocal.dot(x).scalar_part(), s)
+
+# %% [markdown]
+# **Check:** $\vec{\mathbf{b}}^1 \cdot \vec{\mathbf{x}}$ minus $t$.
+
+# %%
+show_difference(b_reciprocal.dot(x).scalar_part(), t)
+
+# %% [markdown]
+# ### By ratios of areas
+#
+# **$s = (\vec{\mathbf{x}} \wedge \vec{\mathbf{b}}) / (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})$
+# and
+# $t = (\vec{\mathbf{a}} \wedge \vec{\mathbf{x}}) / (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})$.**
+#
+# **Why:** wedge both sides of
+# $\vec{\mathbf{x}} = s * \vec{\mathbf{a}} + t * \vec{\mathbf{b}}$ with
+# $\vec{\mathbf{a}}$ on the left. $\vec{\mathbf{a}} \wedge \vec{\mathbf{a}} = 0$ leaves
+# $\vec{\mathbf{a}} \wedge \vec{\mathbf{x}} = t * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})$.
+# Wedge with $\vec{\mathbf{b}}$ on the right for $s$. Both areas in a ratio stand on the
+# same base, so each ratio is again one height over another.
+
+
+# %%
+def ratio(numerator: Bivector, denominator: Bivector) -> Real:
+    return sympy.simplify(
+        sympy.sympify((numerator * denominator.inverse()).scalar_part())
+    )
+
+
+# %% [markdown]
+# **Check:** the ratio for $s$, minus $s$.
+
+# %%
+show_difference(ratio(x ^ b, a ^ b), s)
+
+# %% [markdown]
+# **Check:** the ratio for $t$, minus $t$.
+
+# %%
+show_difference(ratio(a ^ x, a ^ b), t)
+
+# %% [markdown]
+# ### By $Q$ and $R$
+#
+# **Turn $\vec{\mathbf{x}}$ back by $Q$, then solve the triangle $R$ from its last
+# row.** The frame's map is $Q \circ R$, so its inverse is $R^{-1} \circ Q^{-1}$. Turned
+# back, $\vec{\mathbf{a}}'$ lies along $\vec{\mathbf{e}}_1$, so only $\vec{\mathbf{b}}'$
+# has a height: $t = x'_2 / b'_2$, and then $s = (x'_1 - t * b'_1) / a'_1$.
+
+# %%
+figures.turned_frame(a=a, b=b, a_turned=a_turned, b_turned=b_turned, values=values)
+
+# %% [markdown]
+# **Check:** the last row's $t$, minus $t$.
+
+# %%
+t_from_triangle: Real = coordinate_2(x_turned) / coordinate_2(b_turned)
+show_difference(t_from_triangle, t)
+
+# %% [markdown]
+# **Check:** the first row's $s$, minus $s$.
+
+# %%
+show_difference(
+    (coordinate_1(x_turned) - t_from_triangle * coordinate_1(b_turned))
+    / coordinate_1(a_turned),
+    s,
+)
+
+# %% [markdown]
+# This is the peel in $Q$'s coordinates: $\vec{\mathbf{e}}_2$ is where $Q^{-1}$ puts the
+# rejection's direction.
+#
+# ### The inverse, as a function
+#
+# Each way gives a function from $\vec{\mathbf{x}}$ to
+# $s * \vec{\mathbf{e}}_1 + t * \vec{\mathbf{e}}_2$:
+
+
+# %%
+def by_peeling(a: Vector, b: Vector) -> Callable[[Vector], Vector]:
+    w: Vector = (b - project(onto=a)(b)).simplified()
+
+    def coordinates(x: Vector) -> Vector:
+        t: Real = read_coordinate(x, along=b, normal=w)
+        s: Real = read_coordinate(x - G.from_real(t) * b, along=a, normal=a)
+        return G.from_real(s) * e_1 + G.from_real(t) * e_2
+
+    return coordinates
+
+
+def by_reciprocal_frame(a: Vector, b: Vector) -> Callable[[Vector], Vector]:
+    A_inverse: Bivector = (a ^ b).inverse()
+    a_1: Vector = b * A_inverse
+    b_1: Vector = -1 * (a * A_inverse)
+    return lambda x: (
+        G.from_real(a_1.dot(x).scalar_part()) * e_1
+        + G.from_real(b_1.dot(x).scalar_part()) * e_2
+    )
+
+
+def by_areas(a: Vector, b: Vector) -> Callable[[Vector], Vector]:
+    return lambda x: (
+        G.from_real(ratio(x ^ b, a ^ b)) * e_1 + G.from_real(ratio(a ^ x, a ^ b)) * e_2
+    )
+
+
+def by_triangle(a: Vector, b: Vector) -> Callable[[Vector], Vector]:
+    Q_inverse: InvertibleFunction[Vector] = inverse(rotation_from_e_1(a))
+    a_turned: Vector = Q_inverse(a)
+    b_turned: Vector = Q_inverse(b)
+
+    def coordinates(x: Vector) -> Vector:
+        x_turned: Vector = Q_inverse(x)
+        t: Real = coordinate_2(x_turned) / coordinate_2(b_turned)
+        s: Real = (coordinate_1(x_turned) - t * coordinate_1(b_turned)) / coordinate_1(
+            a_turned
+        )
+        return G.from_real(s) * e_1 + G.from_real(t) * e_2
+
+    return coordinates
+
+
+def invertible_frame_map(
+    a: Vector,
+    b: Vector,
+    method: Callable[[Vector, Vector], Callable[[Vector], Vector]],
+) -> InvertibleFunction[Vector]:
+    return InvertibleFunction(
+        func=frame_map(a, b),
+        latex_repr="f",
+        inverse=method(a, b),
+        latex_repr_inv="f^{-1}",
+        linearity=Linearity.LINEAR,
+    )
+
+
+# %%
+f_peel: InvertibleFunction[Vector] = invertible_frame_map(a, b, method=by_peeling)
+inverse(f_peel)(x).simplified()
+
+# %% [markdown]
+# **Each one undoes $f$, on both sides.**
+#
+# **Why:** $f^{-1}(f(\vec{\mathbf{x}})) = \vec{\mathbf{x}}$ because the coordinates are
+# unique: $f(\vec{\mathbf{x}})$ is built from $\vec{\mathbf{x}}$'s two numbers, and each
+# way reads those two numbers back. $f(f^{-1}(\vec{\mathbf{x}})) = \vec{\mathbf{x}}$ is
+# the rebuilding checked above.
+#
+# **Check,** by peeling: $f^{-1}(f(\vec{\mathbf{x}}))$ minus $\vec{\mathbf{x}}$, then
+# $f(f^{-1}(\vec{\mathbf{x}}))$ minus $\vec{\mathbf{x}}$.
+
+# %%
+show_difference(inverse(f_peel)(f_peel(x)), x)
+
+# %%
+show_difference(f_peel(inverse(f_peel)(x)), x)
+
+# %% [markdown]
+# **Check,** by the reciprocal frame:
+
+# %%
+f_reciprocal: InvertibleFunction[Vector] = invertible_frame_map(
+    a, b, method=by_reciprocal_frame
+)
+show_difference(inverse(f_reciprocal)(f_reciprocal(x)), x)
+
+# %%
+show_difference(f_reciprocal(inverse(f_reciprocal)(x)), x)
+
+# %% [markdown]
+# **Check,** by ratios of areas:
+
+# %%
+f_areas: InvertibleFunction[Vector] = invertible_frame_map(a, b, method=by_areas)
+show_difference(inverse(f_areas)(f_areas(x)), x)
+
+# %%
+show_difference(f_areas(inverse(f_areas)(x)), x)
+
+# %% [markdown]
+# **Check,** by $Q$ and $R$:
+
+# %%
+f_triangle: InvertibleFunction[Vector] = invertible_frame_map(a, b, method=by_triangle)
+show_difference(inverse(f_triangle)(f_triangle(x)), x)
+
+# %%
+show_difference(f_triangle(inverse(f_triangle)(x)), x)
+
+# %% [markdown]
+# **The four are the same function.**
+#
+# **Why:** each undoes $f$, and a function has at most one inverse:
+# $g(\vec{\mathbf{x}}) = g(f(h(\vec{\mathbf{x}}))) = h(\vec{\mathbf{x}})$ for any two of
+# them, $g$ and $h$.
+#
+# **Check:** each of the other three, minus the peel.
+
+# %%
+show_difference(inverse(f_reciprocal)(x), inverse(f_peel)(x))
+
+# %%
+show_difference(inverse(f_areas)(x), inverse(f_peel)(x))
+
+# %%
+show_difference(inverse(f_triangle)(x), inverse(f_peel)(x))
+
+# %% [markdown]
+# **In gacalc** `frame.to_invertible_function()` is the frame's map with its inverse.
+# gacalc has the first two ways: the reciprocal frame (the default) and the peel
+# (`InverseMethod.PEEL`). Both use the reading rule, written as one shadow over the
+# other: `coordinate_along(P_n(x), along=P_n(a))`.
+#
+# **Check:** gacalc's map minus the frame's map above.
+
+# %%
+show_difference(frame.to_invertible_function()(x), frame_map(a, b)(x))
+
+# %% [markdown]
+# **Check:** gacalc's inverse by peeling, minus the peel above.
+
+# %%
+show_difference(
+    inverse(frame.to_invertible_function(inverse_method=InverseMethod.PEEL))(x),
+    inverse(f_peel)(x),
+)
+
+# %% [markdown]
+# **Check:** gacalc's inverse by the reciprocal frame, minus the one above.
+
+# %%
+show_difference(inverse(frame.to_invertible_function())(x), inverse(f_reciprocal)(x))
 
 # %% [markdown]
 # ## The algebra, in one place

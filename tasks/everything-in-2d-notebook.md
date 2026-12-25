@@ -1,8 +1,9 @@
 # One notebook with everything taught in 2D
 
 **Status:** built and committed: the third pass, the book's function interface, the
-equal-angle marks, the ties to gacalc and the closing section. Next: the maintainer's
-read, then the last part, the done record and the archive move.
+equal-angle marks, the ties to gacalc, the closing section and the frame's inverse four
+ways. Next: the maintainer's read, then the last part, the done record and the archive
+move.
 
 **Priority:** 2
 
@@ -256,12 +257,13 @@ counterclockwise. Here `Q` is always the rotation and the sign stays in `R`'s co
 11. Tie each rederived operation to gacalc's own ("Each operation tied to gacalc's own"
     below).
 12. Add the closing section ("The algebra, gathered at the end" below).
-13. Evaluate which plotting code in the notebook should move out of it, into
+13. Rework the coordinates section ("The frame's inverse, four ways" below).
+14. Evaluate which plotting code in the notebook should move out of it, into
     `src/gacalc/epixscene/figures/everything_in_2d.py` or a shared helper module, as
     most plotting code already has (William Emerison Six <billsix@gmail.com>,
     2026-12-25). See "Last part" below. An evaluation: report the list and wait before
     moving anything.
-14. Then the done record and the archive move.
+15. Then the done record and the archive move.
 
 ## The book's function interface (William Emerison Six <billsix@gmail.com>, 2026-12-25)
 
@@ -471,6 +473,76 @@ Checks: the three value sets (exit 0, 70 checks ending `= 0`, was 65; 60 figures
 `bash entrypoint/format.sh` exited 0; `pytest -m "not slow"`: 2048 passed;
 `basedpyright notebooks/`: 0 errors; `tools/check_annotations.py`: no rows for the
 notebook. The notebook is 2,317 lines.
+
+## The frame's inverse, four ways (William Emerison Six <billsix@gmail.com>, 2026-12-25)
+
+The maintainer asked whether the notebook derives the frame's inverse by more than one
+method, "the way I've done in the python code, and you probably did with lean".
+
+What was found. The notebook had one derivation, in "Coordinates in a frame": `t` as a
+ratio of two wedges, `x` slid back along `b`, `s` read from what was left. It had two
+cross-checks (against the triangle `R`, and `a^1 . x`, `b^1 . x` in the reciprocal
+section) and gacalc's two inverses called and checked. It lacked:
+
+- the rule both of gacalc's methods share (`Frame.to_invertible_function` in
+  `src/gacalc/frame.py`): a coordinate is read by projecting onto a vector `n`
+  perpendicular to the other frame vector, `x_i = (n . y) / (n . v_i)` (Lean
+  `coord1_of_perp`, `coord2_of_perp` in `proofs/GacalcProofs/ReciprocalFrame2D.lean`);
+- the peel in that form, `n` being `b`'s rejection from `a` and then `a`
+  (`peelLast_eq_coordinate`, `peelFirst_eq_coordinate`);
+- the reciprocal method in that form, `n = a^1` and `n = b^1` (`recip1_eq_normal_div`,
+  `recip2_eq_normal_div`);
+- an inverse as a function, with both round trips for each method and the methods
+  agreeing (`invPeel_frameMap`, `frameMap_invPeel`, `invReciprocal_frameMap`,
+  `frameMap_invReciprocal`, `invReciprocal_eq_invPeel`);
+- back-substitution through `Q` and `R`, which the docstring names as what the peel is.
+
+Decisions (the maintainer took the agent's recommendation on each, "go with your
+recommendations for all"):
+
+1. All four methods go in: peel, reciprocal frame, wedge ratios, QR.
+2. The section moves to after "The reciprocal frame", since the reciprocal method needs
+   the dual. The dual and the reciprocal frame keep their order.
+3. The Lean inverse theorems get `twin:` tags, so the notebook's checks can cite them.
+   It is a comment line per theorem and changes no proof, but it edits `proofs/`, so
+   `make ci-local` runs the Lean job.
+
+The section, in order: the reading rule; by peeling; by the reciprocal frame; by wedge
+ratios; by QR; then `frame_map(a, b)` as an `InvertibleFunction` for each method, with
+both round trips and the methods checked against each other.
+
+Built 2026-12-25. "Coordinates in a frame" is gone, and "The frame's inverse" is section
+16, after the dual and the reciprocal frame. Its parts:
+
+- **The rule for reading one coordinate**, with `read_coordinate(x, along, normal)` and
+  two checks that build a point from `sigma` and `tau` and read each back through any
+  vector perpendicular to the other frame vector (`k` times a dual).
+- **By peeling:** `t` read with the rejection, `t * b` taken away, `s` read with `a`;
+  the four peel figures; why the order is forced.
+- **By the reciprocal frame:** `a^1 . x` and `b^1 . x`. These two checks moved here from
+  "The reciprocal frame", which no longer uses `s` and `t`.
+- **By ratios of areas:** both wedge ratios (`s` is new).
+- **By `Q` and `R`:** turned back, then the triangle solved from its last row.
+- **The inverse as a function:** `by_peeling`, `by_reciprocal_frame`, `by_areas`,
+  `by_triangle`, and `invertible_frame_map(a, b, method=...)`, an `InvertibleFunction`;
+  both round trips for each (8 checks) and each of the other three against the peel.
+- gacalc's two inverses, each checked against the notebook's function of the same
+  method.
+
+The values `s` and `t` are now the peel's, read by the rule; before they came from a
+wedge ratio and `coordinate_along`.
+
+Eleven theorems in `proofs/GacalcProofs/ReciprocalFrame2D.lean` got a `twin:` comment
+(the list is in the notebook's twin cell); no statement or proof changed.
+
+Checks: the three value sets (exit 0, 69 `show_difference` calls, every one ending
+`= 0`; 61 figures, the turned frame being drawn a second time);
+`bash entrypoint/format.sh` exited 0; `pytest -m "not slow"`: 2048 passed;
+`basedpyright notebooks/`: 0 errors; `tools/check_annotations.py`: no rows for the
+notebook. The notebook is 2,567 lines.
+
+Lean: `bash proofs/check.sh` in the full image passed (the build with warnings as
+errors, no `sorry`, and the axioms gate over 1,396 declarations).
 
 ## Last part: what plotting code should leave the notebook
 
