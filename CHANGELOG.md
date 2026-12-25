@@ -12,7 +12,7 @@ the `git log` and `tasks/archive/` for the older history.
 
 ## [Unreleased]
 
-## [0.3.0] — not yet released
+## [0.3.0] — 2026-12-25
 
 Breaking, so a minor bump before 1.0: a scene drawn with `gacalc.gl.cayley_gl` and a
 perspective `Frustum` can look different. Nothing outside `gacalc.gl` changed.

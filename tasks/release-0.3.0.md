@@ -30,8 +30,8 @@ An agent can do 1 to 3. The maintainer does the rest, on the host.
 1. If `master` moved since 2026-12-24, merge it into `release-0.3.0`. Move anything new
    under `[Unreleased]` in `CHANGELOG.md` into the `[0.3.0]` section, and check that
    section against `git diff bf8ed639 -- src` (the source published as 0.2.0).
-2. Replace "not yet released" in the `[0.3.0]` heading with the release date
-   (`YYYY-MM-DD`). No check catches it if it is left.
+2. The `[0.3.0]` heading in `CHANGELOG.md` is dated 2026-12-25. If `make release` runs
+   on another day, correct the date first; no check compares them.
 3. Run `make ci-local FULL=1`, which includes the slow tests and the Lean job. GitHub
    runs the Lean job on the tag.
 4. Merge `release-0.3.0` into `master`, and push `master`.
