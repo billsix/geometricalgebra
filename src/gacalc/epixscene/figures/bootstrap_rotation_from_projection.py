@@ -23,6 +23,7 @@ from gacalc.epixscene.bootstrap_live import (
 )
 from gacalc.epixscene.figures import PlotValues, point_at
 from gacalc.epixscene.figures._rotation import measured_legs
+from gacalc.epixscene.frame_scene import equal_turns
 from gacalc.g2 import Vector
 
 
@@ -34,10 +35,10 @@ def first(a: Vector, b: Vector, foot: Vector, values: PlotValues) -> PendingFigu
     P_FOOT: Point = point_at(value=foot, values=values)
     fig: PendingFigure
     with scene_around(points=[P_A, P_B], relative_along=P_A) as fig:
+        equal_turns(pairs=[(P_A, P_B)], text=r"$\theta$")
         arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         measured_legs(p_a=P_A, p_b=P_B, p_foot=P_FOOT)
-        note(at=0.22 * (P_A + P_B), text=r"$\theta$")
     return fig
 
 

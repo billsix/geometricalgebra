@@ -5,7 +5,7 @@ again, the way you would use a graphing calculator. Start JupyterLab from the re
 root with `make jupyter` (it opens here, at http://127.0.0.1:8888); the files are
 percent-format `.py` notebooks, which JupyterLab opens as notebooks.
 
-There are three kinds:
+There are three kinds, and one notebook that stands alone:
 
 - **Companions.** Each one goes with a page of the book, *Geometry 2*, and computes what
   the page derives, with every coordinate a symbol. Numbers appear only to draw the
@@ -16,6 +16,11 @@ There are three kinds:
   the gacalc call, the coordinates that call computes, and a figure, for the plane and
   for space. They make up the book's appendix, and the book's one-page reference card
   links to each.
+- **`everything-in-2d.py`** is not in the book. It is the whole 2D story in one
+  notebook, for a reader who knows the material: projection, rejection, rotation,
+  reflection, the geometric product, frames, QR, the dual and the reciprocal frame, each
+  built from the ones before it. Every claim has a picture, a short derivation and a
+  symbolic check.
 
 The notebooks that draw figures use ePiX, which the project's container image builds; it
 is not on PyPI.

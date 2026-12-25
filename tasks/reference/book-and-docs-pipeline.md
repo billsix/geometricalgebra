@@ -237,9 +237,13 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
     as a plane), `point(coordinates=list(v))` (a gacalc vector's coefficients to an ePiX
     `Point`; the module takes coordinates, never gacalc objects), `arrow` /
     `dashed_arrow` / `note` (labels in their element's colour), `patch`, `box_edges` (a
-    parallelepiped's 12 edges) and `right_angle` (2D or 3D). Colours by role: frame
-    `v_i` blue, orthogonal `w_i` green, unit `u_i` purple, target `y` and remainders
-    red. It re-exports `LabelPos`, so the notebooks never `import epix` themselves.
+    parallelepiped's 12 edges) and `right_angle` (2D or 3D). `turn_mark(start, angle)`
+    marks a turn by a signed angle, and `equal_turns(pairs, text)` draws one such mark
+    per pair of directions under one label: a figure of a rotation marks the angle
+    between its two given directions and the angle from the input to its image, so the
+    reader sees they are equal. Colours by role: frame `v_i` blue, orthogonal `w_i`
+    green, unit `u_i` purple, target `y` and remainders red. It re-exports `LabelPos`,
+    so the notebooks never `import epix` themselves.
   - Three live helpers serve single notebooks (added 2026-11-19,
     `tasks/archive/2026/11/19/fill-placeholder-book-notebooks.md`).
     `gacalc.epixscene.venn_scene` `g2_subsets_scene()` draws the 𝒢₂ subsets diagram

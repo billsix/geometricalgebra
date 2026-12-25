@@ -142,6 +142,7 @@ theorem reconstruct {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2) (hy :
 
 /-! ### Similar triangles -/
 
+-- twin: GacalcProofs.G2.coord1_of_perp
 /-- **One dot product reads off an oblique coordinate.** If `m` is perpendicular to `a₂` and not to
     `a₁`, then the coordinate of `y = x₁*a₁ + x₂*a₂` on `a₁` is `x₁ = (m·y)/(m·a₁)`: the height of `y`
     above `a₂`'s line, in units of `a₁`'s height. Structural (bilinearity of `dot`). -/
@@ -151,6 +152,7 @@ theorem coord1_of_perp {a1 a2 m : G2} (x1 x2 : ℝ) (hm2 : dot m a2 = 0) (hm1 : 
   field_simp
   ring
 
+-- twin: GacalcProofs.G2.coord2_of_perp
 /-- The same for the coordinate on `a₂`, with `m` perpendicular to `a₁`. -/
 theorem coord2_of_perp {a1 a2 m : G2} (x1 x2 : ℝ) (hm1 : dot m a1 = 0) (hm2 : dot m a2 ≠ 0) :
     dot m (add (smul x1 a1) (smul x2 a2)) / dot m a2 = x2 := by
@@ -158,6 +160,7 @@ theorem coord2_of_perp {a1 a2 m : G2} (x1 x2 : ℝ) (hm1 : dot m a1 = 0) (hm2 : 
   field_simp
   ring
 
+-- twin: GacalcProofs.G2.recip1_eq_normal_div
 /-- **The reciprocal vector is that normal, folded with its height:** for any vector `m` perpendicular
     to `a₂` with `m·a₁ ≠ 0`, `a¹ = m/(m·a₁)`. So eq 3.7 builds exactly the similar-triangles ratio. -/
 theorem recip1_eq_normal_div {a1 a2 m : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
@@ -177,6 +180,7 @@ theorem recip1_eq_normal_div {a1 a2 m : G2} (ha1 : IsVector a1) (ha2 : IsVector 
     | linear_combination q * hm2 | linear_combination (-q) * hm2
     | linear_combination p * hm2 | linear_combination (-p) * hm2
 
+-- twin: GacalcProofs.G2.recip2_eq_normal_div
 theorem recip2_eq_normal_div {a1 a2 m : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (hm : IsVector m) (hA : normSq (wedge a1 a2) ≠ 0) (hm1 : dot m a1 = 0)
     (hm2 : dot m a2 ≠ 0) :
@@ -220,6 +224,7 @@ theorem dot_reject_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
   field_simp
   ring
 
+-- twin: GacalcProofs.G2.peelLast_eq_coordinate
 /-- **The peel reads each coordinate the way `frame.py` does.** `peel` computes `x_last` as
     `coordinate(y, v=a₂, m=w₂) = (w₂·y)/(w₂·a₂)`, dividing by the dot with the frame vector; the proofs'
     `peelLast` divides by `|w₂|²`. The two agree because `w₂·a₂ = |w₂|²` (`dot_reject_second`). -/
@@ -228,6 +233,7 @@ theorem peelLast_eq_coordinate {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector 
     peelLast a1 a2 y = dot (reject a1 a2) y / dot (reject a1 a2) a2 := by
   rw [peelLast, dot_reject_second ha1 ha2 hA]
 
+-- twin: GacalcProofs.G2.peelFirst_eq_coordinate
 /-- The same for the first coordinate: `x₁ = (a₁·r)/(a₁·a₁)`, `w₁ = a₁`. -/
 theorem peelFirst_eq_coordinate {a1 a2 : G2} (ha1 : IsVector a1) (y : G2) :
     peelFirst a1 a2 y
@@ -250,6 +256,7 @@ theorem recip2_eq_reject_div {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2
 
 /-! ### Both inverses undo the forward map, and agree -/
 
+-- twin: GacalcProofs.G2.invReciprocal_frameMap
 theorem invReciprocal_frameMap {a1 a2 x : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (hx : IsVector x) (hA : normSq (wedge a1 a2) ≠ 0) :
     invReciprocal a1 a2 (frameMap a1 a2 x) = x := by
@@ -261,6 +268,7 @@ theorem invReciprocal_frameMap {a1 a2 x : G2} (ha1 : IsVector a1) (ha2 : IsVecto
   generalize hdd : p * t - q * r = d at hd ⊢
   ext <;> simp only [add, smul, dot, mul, vec, e_1, e_2] <;> field_simp <;> subst hdd <;> ring
 
+-- twin: GacalcProofs.G2.frameMap_invReciprocal
 theorem frameMap_invReciprocal {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (hy : IsVector y) (hA : normSq (wedge a1 a2) ≠ 0) :
     frameMap a1 a2 (invReciprocal a1 a2 y) = y := by
@@ -272,6 +280,7 @@ theorem frameMap_invReciprocal {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVecto
   generalize hdd : p * t - q * r = d at hd ⊢
   ext <;> simp only [add, smul, dot, mul, vec, e_1, e_2] <;> field_simp <;> subst hdd <;> ring
 
+-- twin: GacalcProofs.G2.invPeel_frameMap
 theorem invPeel_frameMap {a1 a2 x : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (hx : IsVector x) (hA : normSq (wedge a1 a2) ≠ 0) :
     invPeel a1 a2 (frameMap a1 a2 x) = x := by
@@ -287,6 +296,7 @@ theorem invPeel_frameMap {a1 a2 x : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
   ext <;> simp only [add, sub, smul, dot, mul, vec, e_1, e_2] <;> field_simp <;>
     (subst hdd; subst hnn; ring)
 
+-- twin: GacalcProofs.G2.frameMap_invPeel
 theorem frameMap_invPeel {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (hy : IsVector y) (hA : normSq (wedge a1 a2) ≠ 0) :
     frameMap a1 a2 (invPeel a1 a2 y) = y := by
@@ -302,6 +312,7 @@ theorem frameMap_invPeel {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
   ext <;> simp only [add, sub, smul, dot, mul, vec, e_1, e_2] <;> field_simp <;>
     (subst hdd; subst hnn; ring)
 
+-- twin: GacalcProofs.G2.invReciprocal_eq_invPeel
 /-- **The two inverses agree** on every vector: both recover the unique coordinates. A corollary of
     the round trips: `g_reciprocal y = g_reciprocal (f (g_peel y)) = g_peel y`. -/
 theorem invReciprocal_eq_invPeel {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)

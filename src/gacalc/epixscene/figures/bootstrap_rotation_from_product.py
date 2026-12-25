@@ -20,6 +20,7 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.epixscene.figures import PlotValues, point_at
+from gacalc.epixscene.frame_scene import equal_turns
 from gacalc.g2 import Vector
 
 
@@ -33,6 +34,7 @@ def one_sided(
     P_ROTATED: Point = point_at(value=one_sided, values=values)
     fig: PendingFigure
     with scene_around(points=[P_A, P_B, P_X, P_ROTATED], unit_circle=True) as fig:
+        equal_turns(pairs=[(P_A, P_B), (P_X, P_ROTATED)], text=r"$\theta$")
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
@@ -63,6 +65,9 @@ def sandwich(
     P_SANDWICH: Point = point_at(value=sandwich, values=values)
     fig: PendingFigure
     with scene_around(points=[P_A, P_B, P_X, P_SANDWICH], unit_circle=True) as fig:
+        equal_turns(pairs=[(P_A, P_B), (P_X, P_SANDWICH)], text=r"$\theta$")
+        # the bisector's two halves, inside the mark from a to b
+        equal_turns(pairs=[(P_A, P_H), (P_H, P_B)], radius=0.4, step=0)
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
         dashed_arrow(

@@ -20,6 +20,7 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.epixscene.figures import PlotValues, point_at
+from gacalc.epixscene.frame_scene import ORIGIN2, right_angle
 from gacalc.g2 import Vector
 
 
@@ -36,6 +37,7 @@ def frame(x: Vector, u_hat: Vector, w_hat: Vector, values: PlotValues) -> Pendin
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(head=P_U, color=GREEN, text=r"$\hat{\mathbf{u}}$", align=LabelPos.br)
         arrow(head=P_W, color=BLUE, text=r"$\hat{\mathbf{w}}$", align=LabelPos.bl)
+        right_angle(corner=ORIGIN2, toward_a=P_U, toward_b=P_W, size=0.08)
     return fig
 
 

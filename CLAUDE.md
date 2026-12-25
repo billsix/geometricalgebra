@@ -163,8 +163,9 @@ need:
   relative sheet its vector implies (`tasks/reference/figure-graph-paper.md`); figure
   rules: `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
 - `notebooks/` — **every notebook** (jupytext percent-format `.py`;
-  `notebooks/README.md` lists them), the one directory `make jupyter` opens. Four kinds,
-  by role (`tasks/reference/demo-and-book-notebooks.md`,
+  `notebooks/README.md` lists them), the one directory `make jupyter` opens. Four kinds
+  and one standalone reference, `everything-in-2d.py`, which is not in the book. The
+  kinds, by role (`tasks/reference/demo-and-book-notebooks.md`,
   `book-notebook-teaching-style.md`): the book's **companions**, one per page and named
   after it; the **reference notebooks** (`reference-<operation>.py`, one operation each,
   the book's appendix, linked from the one-page `book/docs/reference-card.rst`); the
@@ -871,9 +872,13 @@ the ones the book built (`Vector.rotate`, `standardposition.rotation_from_to`): 
 rule, the teaching order and the dependency graph (`book/docs/proof-dependencies.dot`,
 checked by `python tools/check_proof_graph.py`) are in
 `tasks/reference/teaching-order-and-dependencies.md`. Detail:
-`tasks/reference/book-outline.md` ("Pedagogical principles"). How a notebook's cells
-teach (the guided-lab style modelled on `notebooks/displaymv.py`'s opening sections):
-`tasks/reference/book-notebook-teaching-style.md`.
+`tasks/reference/book-outline.md` ("Pedagogical principles"). **A property comes out of
+the derivation:** derive an operation's formula from what the reader already has, and
+state linearity, kept lengths and right angles as results read off it, never as part of
+the definition (William Emerison Six <billsix@gmail.com>, 2026-12-25;
+`tasks/reference/book-notebook-teaching-style.md`, the section of that name). How a
+notebook's cells teach (the guided-lab style modelled on `notebooks/displaymv.py`'s
+opening sections): `tasks/reference/book-notebook-teaching-style.md`.
 
 ## Coordinates only when needed
 

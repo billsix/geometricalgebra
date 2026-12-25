@@ -23,6 +23,7 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.epixscene.figures import PlotValues, point_at
+from gacalc.epixscene.frame_scene import equal_turns
 from gacalc.g2 import Vector
 
 
@@ -51,6 +52,9 @@ def flip(
         unit_circle=True,
         relative_along=P_A_ALIGNED,
     ) as fig:
+        equal_turns(
+            pairs=[(P_X_ALIGNED, P_A_ALIGNED), (P_A_ALIGNED, P_FLIPPED)], step=0
+        )
         arrow(head=P_X_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{x}}'$")
         arrow(
             head=P_A_ALIGNED, color=BLACK, text=r"$\vec{\mathbf{a}}'$", align=LabelPos.b
@@ -72,6 +76,7 @@ def back(x: Vector, a: Vector, reflection: Vector, values: PlotValues) -> Pendin
     with scene_around(
         points=[P_X, P_A, -1 * P_A, P_REFLECTION], unit_circle=True, relative_along=P_A
     ) as fig:
+        equal_turns(pairs=[(P_X, P_A), (P_A, P_REFLECTION)], step=0)
         dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
@@ -92,6 +97,7 @@ def parts(
     with scene_around(
         points=[P_X, P_A, -1 * P_A, P_REFLECTION], unit_circle=True, relative_along=P_A
     ) as fig:
+        equal_turns(pairs=[(P_X, P_A), (P_A, P_REFLECTION)], step=0)
         dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
         arrow(head=P_PROJECTION, color=GREEN, width=2.4)
         # right of the projection's tip, under the mirror line, clear of e_2's label
