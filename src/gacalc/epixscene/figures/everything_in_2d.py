@@ -39,6 +39,8 @@ __all__: list[str] = [
     "turn_in_frame",
     "turned_frame",
     "turns",
+    "half_turns",
+    "half_vector",
     "two_mirrors",
     "unit_square_to",
     "unit_triangle",
@@ -564,6 +566,104 @@ def two_mirrors(
             text=r"$R_{2 * \theta}(\vec{\mathbf{x}})$",
             offset=Point(x=-6, y=4),
             align=LabelPos.l,
+        )
+    return fig
+
+
+def half_vector(
+    a: Vector,
+    b: Vector,
+    a_scaled: Vector,
+    b_scaled: Vector,
+    h: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """``a`` and ``b``, each scaled by the other's length (green, blue), and their sum
+    ``h`` (purple): the diagonal of a rhombus, half the angle from each."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_A_SCALED: Point = point_at(value=a_scaled, values=values)
+    P_B_SCALED: Point = point_at(value=b_scaled, values=values)
+    P_H: Point = point_at(value=h, values=values)
+    fig: PendingFigure
+    with scene_around(points=[P_A_SCALED, P_B_SCALED, P_H]) as fig:
+        equal_turns(
+            pairs=[(P_A_SCALED, P_H), (P_H, P_B_SCALED)],
+            text=r"$\theta / 2$",
+            radius=0.45 * P_H.norm(),
+            step=0,
+        )
+        # the rhombus's two far sides
+        line(tail=P_A_SCALED, head=P_H, color=BLUE)
+        line(tail=P_B_SCALED, head=P_H, color=GREEN)
+        arrow(
+            head=P_A_SCALED,
+            color=GREEN,
+            text=r"$|\vec{\mathbf{b}}| * \vec{\mathbf{a}}$",
+            offset=Point(x=8, y=-10),
+        )
+        arrow(
+            head=P_B_SCALED,
+            color=BLUE,
+            text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{b}}$",
+            align=LabelPos.l,
+            offset=Point(x=-6, y=0),
+        )
+        arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+        arrow(
+            head=P_B,
+            color=BLACK,
+            text=r"$\vec{\mathbf{b}}$",
+            align=LabelPos.l,
+            offset=Point(x=-6, y=0),
+        )
+        arrow(head=P_H, color=PURPLE, text=r"$\vec{\mathbf{h}}$")
+    return fig
+
+
+def half_turns(
+    a: Vector,
+    b: Vector,
+    h: Vector,
+    x: Vector,
+    half: Vector,
+    whole: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """``x`` turned by half the angle from ``a`` to ``b`` (blue), and by that again
+    (purple), beside ``a``, the bisector's direction (dashed) and ``b``."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_H: Point = point_at(value=h, values=values)
+    P_H_HAT: Point = (1 / P_H.norm()) * P_H
+    P_X: Point = point_at(value=x, values=values)
+    P_HALF: Point = point_at(value=half, values=values)
+    P_WHOLE: Point = point_at(value=whole, values=values)
+    fig: PendingFigure
+    with scene_around(points=[P_A, P_B, P_X, P_HALF, P_WHOLE], unit_circle=True) as fig:
+        equal_turns(pairs=[(P_A, P_H_HAT), (P_H_HAT, P_B)], radius=0.5, step=0)
+        equal_turns(
+            pairs=[(P_X, P_HALF), (P_HALF, P_WHOLE)],
+            text=r"$\theta / 2$",
+            radius=1.0,
+            step=0.6,
+        )
+        arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+        arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
+        dashed_arrow(
+            tail=Point(x=0, y=0),
+            head=P_H_HAT,
+            color=PURPLE,
+            text=r"$\hat{\mathbf{h}}$",
+        )
+        arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
+        arrow(head=P_HALF, color=BLUE, text=r"half turn")
+        arrow(
+            head=P_WHOLE,
+            color=PURPLE,
+            text=r"$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}})$",
+            align=LabelPos.l,
+            offset=Point(x=-6, y=0),
         )
     return fig
 

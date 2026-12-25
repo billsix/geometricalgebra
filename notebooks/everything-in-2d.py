@@ -1745,17 +1745,161 @@ show_difference(
 )
 
 # %% [markdown]
-# **With the second mirror on the bisector of $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$,
-# the turn is by $\theta$ itself:** the rotation from $\vec{\mathbf{a}}$ to
-# $\vec{\mathbf{b}}$ as a sandwich, each mirror half the angle from the next.
+# **The half vector.** Scale each of $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ by the
+# other's length and add:
 #
-# **Why:**
-# $|\vec{\mathbf{b}}| * \vec{\mathbf{a}} + |\vec{\mathbf{a}}| * \vec{\mathbf{b}}$ is the
-# diagonal of a rhombus, so it halves the angle, and twice half of $\theta$ is $\theta$.
+# $$\vec{\mathbf{h}} = |\vec{\mathbf{b}}| * \vec{\mathbf{a}} + |\vec{\mathbf{a}}| * \vec{\mathbf{b}}$$
+#
+# **It bisects the angle from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$.**
+#
+# **Why:** $|\vec{\mathbf{b}}| * \vec{\mathbf{a}}$ and
+# $|\vec{\mathbf{a}}| * \vec{\mathbf{b}}$ both have the length
+# $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$, so with their sum they make a rhombus, and
+# $\vec{\mathbf{h}}$ is its diagonal. The two triangles on either side of the diagonal
+# have the same three sides, so they have the same angles: the angle from
+# $\vec{\mathbf{a}}$ to $\vec{\mathbf{h}}$ is the angle from $\vec{\mathbf{h}}$ to
+# $\vec{\mathbf{b}}$, half of $\theta$. Nothing here measures an angle. (If
+# $\vec{\mathbf{b}}$ points opposite to $\vec{\mathbf{a}}$, then $\vec{\mathbf{h}}$ is
+# zero and a half turn has no bisector; that case is left out.)
 
 # %%
 h: Vector = G.from_real(b.magnitude()) * a + G.from_real(a.magnitude()) * b
-sandwich: Vector = (h * reflection * h.inverse()).simplified()
+h
+
+# %%
+figures.half_vector(
+    a=a,
+    b=b,
+    a_scaled=G.from_real(b.magnitude()) * a,
+    b_scaled=G.from_real(a.magnitude()) * b,
+    h=h,
+    values=values,
+)
+
+# %% [markdown]
+# **Check:** $\vec{\mathbf{h}}$'s shadow on the unit vector along $\vec{\mathbf{a}}$,
+# minus its shadow on the unit vector along $\vec{\mathbf{b}}$. Equal shadows of one
+# vector mean equal cosines.
+
+# %%
+show_difference(
+    h.dot(a).scalar_part() / a.magnitude(),
+    h.dot(b).scalar_part() / b.magnitude(),
+)
+
+# %% [markdown]
+# **The half turn.** The rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{h}}$ is the
+# rotation above with $\vec{\mathbf{h}}$ in place of $\vec{\mathbf{b}}$:
+#
+# $$\vec{\mathbf{x}} * \vec{\mathbf{a}} * \vec{\mathbf{h}} / (|\vec{\mathbf{a}}| * |\vec{\mathbf{h}}|)$$
+#
+# **Applied twice, it is the rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$.**
+#
+# **Why:** it turns by the angle from $\vec{\mathbf{a}}$ to $\vec{\mathbf{h}}$, which is
+# also the angle from $\vec{\mathbf{h}}$ to $\vec{\mathbf{b}}$, and two turns add their
+# angles.
+
+# %%
+half_turned: Vector = (
+    G.from_real(1 / (a.magnitude() * h.magnitude())) * (x * (a * h))
+).simplified()
+half_turned
+
+# %%
+figures.half_turns(
+    a=a,
+    b=b,
+    h=h,
+    x=x,
+    half=half_turned,
+    whole=rotation,
+    values=values,
+)
+
+# %% [markdown]
+# **Check:** the half turn applied twice, minus the rotation.
+
+# %%
+show_difference(
+    G.from_real(1 / (a.magnitude_squared() * h.magnitude_squared()))
+    * (x * (a * h) * (a * h)),
+    rotation,
+)
+
+# %% [markdown]
+# **The half-angle versor.** Multiply $\vec{\mathbf{h}} * \vec{\mathbf{a}}$ out, using
+# $\vec{\mathbf{a}} * \vec{\mathbf{a}} = |\vec{\mathbf{a}}|^2$:
+#
+# $$\vec{\mathbf{h}} * \vec{\mathbf{a}} = |\vec{\mathbf{b}}| * |\vec{\mathbf{a}}|^2 + |\vec{\mathbf{a}}| * (\vec{\mathbf{b}} * \vec{\mathbf{a}}) = |\vec{\mathbf{a}}| * (\vec{\mathbf{b}} * \vec{\mathbf{a}} + |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)$$
+#
+# **So $\vec{\mathbf{h}} * \vec{\mathbf{a}} = |\vec{\mathbf{a}}| * R$, with**
+#
+# $$R = \vec{\mathbf{b}} * \vec{\mathbf{a}} + |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$$
+#
+# a number plus an area. In the other order,
+# $\vec{\mathbf{a}} * \vec{\mathbf{h}} = |\vec{\mathbf{a}}| * (\vec{\mathbf{a}} * \vec{\mathbf{b}} + |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)$:
+# the same number, and the area with its sign flipped, since
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}}$ and $\vec{\mathbf{b}} * \vec{\mathbf{a}}$ differ
+# only in the sign of the wedge. That is $R$'s **reverse**, written $\tilde{R}$. The
+# half turn above is $\vec{\mathbf{x}} * \tilde{R} / |\vec{\mathbf{h}}|$.
+
+# %%
+R: Versor = b * a + G.from_real(a.magnitude() * b.magnitude())
+R
+
+# %% [markdown]
+# **Check:** $R * \vec{\mathbf{a}}$ minus $|\vec{\mathbf{a}}| * \vec{\mathbf{h}}$.
+
+# %%
+show_difference(R * a, G.from_real(a.magnitude()) * h)
+
+# %% [markdown]
+# **Check:** $\vec{\mathbf{b}} * R$ minus $|\vec{\mathbf{b}}| * \vec{\mathbf{h}}$. So
+# $R$ takes $\vec{\mathbf{a}}$ to the bisector, and the bisector on to
+# $\vec{\mathbf{b}}$: half the turn each time.
+
+# %%
+show_difference(b * R, G.from_real(b.magnitude()) * h)
+
+# %% [markdown]
+# **Check:** $\vec{\mathbf{a}} * \vec{\mathbf{h}}$ minus
+# $|\vec{\mathbf{a}}| * \tilde{R}$.
+
+# %%
+show_difference(a * h, G.from_real(a.magnitude()) * R.reverse())
+
+# %% [markdown]
+# **$R * \tilde{R} = |\vec{\mathbf{h}}|^2$, a number, so
+# $R^{-1} = \tilde{R} / |\vec{\mathbf{h}}|^2$.**
+#
+# **Why:**
+# $(\vec{\mathbf{b}} * \vec{\mathbf{a}}) * (\vec{\mathbf{a}} * \vec{\mathbf{b}}) = |\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2$,
+# and the two areas cancel in the cross terms. Divide by the number and $R$ times the
+# result is $1$.
+
+# %%
+show_difference(R * R.reverse(), h.magnitude_squared())
+
+# %% [markdown]
+# **The sandwich.** The two half turns are
+# $\vec{\mathbf{x}} * \tilde{R} * \tilde{R} / |\vec{\mathbf{h}}|^2$. Move one
+# $\tilde{R}$ to the left of $\vec{\mathbf{x}}$: a number plus an area passes a vector
+# with the area's sign flipped, so
+# $\vec{\mathbf{x}} * \tilde{R} = R * \vec{\mathbf{x}}$. What is left on the right is
+# $\tilde{R} / |\vec{\mathbf{h}}|^2$, which is $R^{-1}$:
+#
+# $$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}}) = R * \vec{\mathbf{x}} * R^{-1}$$
+#
+# **One half of the turn is on each side of $\vec{\mathbf{x}}$, and the half on the
+# right is inverted** because passing $\vec{\mathbf{x}}$ flipped its area.
+#
+# **Check:** passing the vector.
+
+# %%
+show_difference(x * R.reverse(), R * x)
+
+# %%
+sandwich: Vector = (R * x * R.inverse()).simplified()
 sandwich
 
 # %%
@@ -1774,6 +1918,44 @@ rotor_figures.sandwich(
 
 # %%
 show_difference(sandwich, rotation)
+
+# %% [markdown]
+# **The inverse, and not the reverse, goes on the right.** $R$ does not have length $1$,
+# so with the reverse the result is also $|\vec{\mathbf{h}}|^2$ times longer. The
+# inverse divides that out.
+#
+# **Check:** $R * \vec{\mathbf{x}} * \tilde{R}$ minus $|\vec{\mathbf{h}}|^2$ times the
+# rotation.
+
+# %%
+show_difference(
+    R * x * R.reverse(),
+    G.from_real(h.magnitude_squared()) * rotation,
+)
+
+# %% [markdown]
+# **No angle was computed to build $R$:** two lengths, a sum and a product of the two
+# given vectors.
+#
+# **Two mirrors again.** Reflect across $\vec{\mathbf{a}}$ and then across
+# $\vec{\mathbf{h}}$, the mirrors half of $\theta$ apart:
+# $\vec{\mathbf{h}} * (\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}) * \vec{\mathbf{h}}^{-1} = (\vec{\mathbf{h}} * \vec{\mathbf{a}}) * \vec{\mathbf{x}} * (\vec{\mathbf{h}} * \vec{\mathbf{a}})^{-1}$,
+# and $\vec{\mathbf{h}} * \vec{\mathbf{a}}$ is $|\vec{\mathbf{a}}| * R$, whose length
+# cancels against its inverse. So the two reflections are this sandwich.
+#
+# **Check:** the two reflections minus the sandwich.
+
+# %%
+show_difference((h * reflection * h.inverse()).simplified(), sandwich)
+
+# %% [markdown]
+# **In gacalc** $R$ is `G.versor_from_vectors(from_vector=a, to_vector=b)`. The
+# docstring of `versor_from_vectors` in `gacalc/base.py` has this derivation.
+#
+# **Check:** gacalc's versor minus $R$.
+
+# %%
+show_difference(G.versor_from_vectors(from_vector=a, to_vector=b), R)
 
 # %% [markdown]
 # **In gacalc** the rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$ as a
