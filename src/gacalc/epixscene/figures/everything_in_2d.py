@@ -23,6 +23,7 @@ __all__: list[str] = [
     "length_and_angle",
     "orthogonal_sets",
     "orthogonal_to_a",
+    "parallel_and_perpendicular",
     "peel_heights",
     "peel_setup",
     "peel_slide",
@@ -665,6 +666,40 @@ def half_turns(
             align=LabelPos.l,
             offset=Point(x=-6, y=0),
         )
+    return fig
+
+
+def parallel_and_perpendicular(
+    a: Vector,
+    along: Vector,
+    across: Vector,
+    b: Vector,
+    projection: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """``a``; a vector parallel to it (green), all projection; one perpendicular to it
+    (blue), all rejection; and a general ``b`` with both parts (dashed)."""
+    P_A: Point = point_at(value=a, values=values)
+    P_ALONG: Point = point_at(value=along, values=values)
+    P_ACROSS: Point = point_at(value=across, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_FOOT: Point = point_at(value=projection, values=values)
+    fig: PendingFigure
+    with scene_around(points=[P_ALONG, P_ACROSS, P_B]) as fig:
+        right_angle(corner=Point(x=0, y=0), toward_a=P_A, toward_b=P_ACROSS)
+        right_angle(corner=P_FOOT, toward_a=(-1) * P_FOOT, toward_b=P_B - P_FOOT)
+        arrow(head=P_ALONG, color=GREEN, text=r"parallel")
+        arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+        arrow(
+            head=P_ACROSS,
+            color=BLUE,
+            text=r"perpendicular",
+            align=LabelPos.l,
+            offset=Point(x=-6, y=0),
+        )
+        dashed_arrow(tail=Point(x=0, y=0), head=P_FOOT, color=GREEN)
+        dashed_arrow(tail=P_FOOT, head=P_B, color=BLUE)
+        arrow(head=P_B, color=PURPLE, text=r"$\vec{\mathbf{b}}$")
     return fig
 
 

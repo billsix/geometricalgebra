@@ -258,6 +258,14 @@ def show_perpendicular(u: Vector, v: Vector) -> None:
 
 
 # %% [markdown]
+# **A test for each comes three times.** A test is a computation that is zero exactly
+# when the two vectors are parallel, or exactly when they are perpendicular. The first
+# is on the $\vec{\mathbf{e}}_1$ axis, in the next section; the second uses the
+# projection and the rejection, in "Project onto $\vec{\mathbf{a}}$, reject from
+# $\vec{\mathbf{a}}$"; the third is one number, in "The geometric product". The zero
+# vector passes both tests against every vector.
+
+# %% [markdown]
 # ## Project onto $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, reject from them
 #
 # **The projection of $\vec{\mathbf{x}}$ onto $\vec{\mathbf{e}}_1$ is its shadow on the
@@ -376,6 +384,37 @@ show_difference(
     reject_from_e_1(G.from_real(k) * a + b),
     G.from_real(k) * reject_from_e_1(a) + reject_from_e_1(b),
 )
+
+# %% [markdown]
+# **The two tests, on the $\vec{\mathbf{e}}_1$ axis. $\vec{\mathbf{b}}$ is parallel to
+# $\vec{\mathbf{e}}_1$ exactly when its rejection from $\vec{\mathbf{e}}_1$ is zero, and
+# perpendicular to $\vec{\mathbf{e}}_1$ exactly when its projection onto
+# $\vec{\mathbf{e}}_1$ is zero.**
+#
+# **Why:** $\vec{\mathbf{b}} = b_1 * \vec{\mathbf{e}}_1 + b_2 * \vec{\mathbf{e}}_2$ is
+# $k * \vec{\mathbf{e}}_1$ only with $b_2 = 0$, and the rejection is
+# $b_2 * \vec{\mathbf{e}}_2$. For perpendicular, expand the squares of the coordinates:
+# $|\vec{\mathbf{b}} + \vec{\mathbf{e}}_1|^2 = |\vec{\mathbf{b}}|^2 + 1 + 2 * b_1$, so
+# Pythagoras holds only with $b_1 = 0$, and the projection is
+# $b_1 * \vec{\mathbf{e}}_1$.
+#
+# **Check:** the rejection of a multiple of $\vec{\mathbf{e}}_1$.
+
+# %%
+reject_from_e_1(G.from_real(k) * e_1)
+
+# %% [markdown]
+# **Check:** the projection of a multiple of $\vec{\mathbf{e}}_2$.
+
+# %%
+project_onto_e_1(G.from_real(k) * e_2)
+
+# %% [markdown]
+# **Check:** what $|\vec{\mathbf{b}} + \vec{\mathbf{e}}_1|^2$ has beyond
+# $|\vec{\mathbf{b}}|^2 + 1$.
+
+# %%
+sympy.expand((b + 1 * e_1).magnitude_squared() - b.magnitude_squared() - 1)
 
 # %% [markdown]
 # **In gacalc** the projection is `Vector.project(onto=e_1)(x)`, or as a method
@@ -1108,17 +1147,103 @@ show_perpendicular(project(onto=a)(x), reject(away_from=a)(x))
 show_difference(project(onto=a)(project(onto=a)(x)), project(onto=a)(x))
 
 # %% [markdown]
-# **Everything perpendicular to $\vec{\mathbf{a}}$ is a multiple of
-# $R_{\pi/2}(\vec{\mathbf{a}})$. So $\vec{\mathbf{x}}$ splits into a part along
+# **The two tests, for any $\vec{\mathbf{a}}$. $\vec{\mathbf{b}}$ is parallel to
+# $\vec{\mathbf{a}}$ exactly when
+# $\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = 0$, and perpendicular to
+# $\vec{\mathbf{a}}$ exactly when
+# $\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = 0$.**
+#
+# **Why:** turn $\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$. The turn is linear, so
+# $k * \vec{\mathbf{a}}$ goes to a multiple of $\vec{\mathbf{e}}_1$ and back, and it
+# keeps right angles. So $\vec{\mathbf{b}}$ is parallel or perpendicular to
+# $\vec{\mathbf{a}}$ exactly when the turned $\vec{\mathbf{b}}'$ is to
+# $\vec{\mathbf{e}}_1$, which the tests on the $\vec{\mathbf{e}}_1$ axis decide: the
+# rejection of $\vec{\mathbf{b}}'$ is zero, or its projection is. Turned back, those two
+# parts are $\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ and
+# $\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$, and a turn takes only the
+# zero vector to zero.
+
+# %%
+figures.parallel_and_perpendicular(
+    a=a,
+    along=G.from_real(sympy.Rational(3, 2)) * a,
+    across=rotate_90_degrees()(a),
+    b=b,
+    projection=project(onto=a)(b),
+    values=values,
+)
+
+# %% [markdown]
+# **Check:** the rejection of a multiple of $\vec{\mathbf{a}}$.
+
+# %%
+reject(away_from=a)(G.from_real(k) * a).simplified()
+
+# %% [markdown]
+# **Check:** the projection of a multiple of $\vec{\mathbf{a}}$'s quarter turn.
+
+# %%
+project(onto=a)(G.from_real(k) * rotate_90_degrees()(a)).simplified()
+
+# %% [markdown]
+# **Each test comes down to one number.** The rejection lies on the line of
+# $R_{\pi/2}(\vec{\mathbf{a}})$; this is how many of $R_{\pi/2}(\vec{\mathbf{a}})$ it
+# is:
+
+# %%
+sympy.factor(coordinate_along(reject(away_from=a)(b), along=rotate_90_degrees()(a)))
+
+# %% [markdown]
+# and the projection lies on $\vec{\mathbf{a}}$'s line; this is how many of
+# $\vec{\mathbf{a}}$ it is:
+
+# %%
+sympy.factor(coordinate_along(project(onto=a)(b), along=a))
+
+# %% [markdown]
+# With $\vec{\mathbf{a}}$ not zero, **$\vec{\mathbf{b}}$ is parallel to
+# $\vec{\mathbf{a}}$ exactly when $a_1 * b_2 - a_2 * b_1 = 0$, and perpendicular exactly
+# when $a_1 * b_1 + a_2 * b_2 = 0$.** The two numbers come back in "The geometric
+# product", with names.
+#
+# **As functions that answer yes or no:**
+
+
+# %%
+def is_parallel(a: Vector, b: Vector) -> bool:
+    return reject(away_from=a)(b).simplified() == Vector.zero()
+
+
+def is_perpendicular(a: Vector, b: Vector) -> bool:
+    return project(onto=a)(b).simplified() == Vector.zero()
+
+
+is_parallel(a, G.from_real(k) * a)
+
+# %%
+is_perpendicular(a, G.from_real(k) * rotate_90_degrees()(a))
+
+# %% [markdown]
+# For $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ with symbols for coordinates the answer
+# depends on the coordinates, so a yes or no cannot give it: the two numbers above do.
+# With the plot values:
+
+# %%
+is_parallel(at_values(a, values), at_values(b, values))
+
+# %%
+is_perpendicular(at_values(a, values), at_values(b, values))
+
+# %% [markdown]
+# **So everything perpendicular to $\vec{\mathbf{a}}$ is a multiple of
+# $R_{\pi/2}(\vec{\mathbf{a}})$, and $\vec{\mathbf{x}}$ splits into a part along
 # $\vec{\mathbf{a}}$ and a part across in only one way.**
 #
-# **Why:** turn $\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$. A vector $\vec{\mathbf{v}}'$
-# with $|\vec{\mathbf{v}}' + \vec{\mathbf{e}}_1|^2 = |\vec{\mathbf{v}}'|^2 + 1$ has
-# first coordinate $0$, since the left side is $|\vec{\mathbf{v}}'|^2 + 1 + 2 * v'_1$.
-# So $\vec{\mathbf{v}}'$ is on the $\vec{\mathbf{e}}_2$ axis, and turned back, on the
-# line of $R_{\pi/2}(\vec{\mathbf{a}})$. Then the difference of two splits of
-# $\vec{\mathbf{x}}$ is along $\vec{\mathbf{a}}$ and across it at once: a multiple of
-# $\vec{\mathbf{a}}$ whose first turned coordinate is $0$, which is zero.
+# **Why:** a vector perpendicular to $\vec{\mathbf{a}}$ has no projection, so it is all
+# rejection, and the rejection lies on the line of $R_{\pi/2}(\vec{\mathbf{a}})$. Then
+# the difference of two splits of $\vec{\mathbf{x}}$ is parallel to $\vec{\mathbf{a}}$
+# and perpendicular to it at once: its rejection and its projection are both zero, and
+# it is their sum.
 
 # %% [markdown]
 # **In gacalc** the projection is `Vector.project(onto=a)(x)`, or as a method
@@ -1313,7 +1438,9 @@ dot_figures.vectors(a=a, b=b, along=project(onto=a)(b), values=values)
 # %% [markdown]
 # **It is $0$ exactly when the two are perpendicular.**
 #
-# **Why:**
+# **Why:** it is $|\vec{\mathbf{a}}|$ times the signed length of the projection, and
+# $\vec{\mathbf{b}}$ is perpendicular to $\vec{\mathbf{a}}$ exactly when that projection
+# is zero. Pythagoras says the same:
 # $|\vec{\mathbf{a}} + \vec{\mathbf{b}}|^2 = |\vec{\mathbf{a}}|^2 + |\vec{\mathbf{b}}|^2 + 2 * (\vec{\mathbf{a}} \cdot \vec{\mathbf{b}})$,
 # by expanding the squares of the coordinates.
 #
@@ -1377,8 +1504,9 @@ figures.area(
 # **It is $0$ exactly when the two are parallel.** So
 # $\vec{\mathbf{a}} \wedge \vec{\mathbf{a}} = 0$.
 #
-# **Why:** $b'_2 = 0$ says $\vec{\mathbf{b}}'$ is on the $\vec{\mathbf{e}}_1$ axis, and
-# turned back, on $\vec{\mathbf{a}}$'s line.
+# **Why:** its number is $|\vec{\mathbf{a}}|$ times $b'_2$, the signed length of the
+# rejection, and $\vec{\mathbf{b}}$ is parallel to $\vec{\mathbf{a}}$ exactly when that
+# rejection is zero.
 
 # %%
 a ^ a
@@ -1402,6 +1530,80 @@ show_difference(G.from_real(sympy.Rational(1, 2)) * (a * b + b * a), a.dot(b))
 
 # %%
 show_difference(G.from_real(sympy.Rational(1, 2)) * (a * b - b * a), a ^ b)
+
+# %% [markdown]
+# **The two tests, as products.** The dot and the wedge are the two numbers of the
+# second test, each times $|\vec{\mathbf{a}}|^2$:
+#
+# - **parallel** exactly when $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}} = 0$, which is
+#   $\sin(\theta) = 0$;
+# - **perpendicular** exactly when $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = 0$, which
+#   is $\cos(\theta) = 0$.
+#
+# **Check:** the dot, minus $|\vec{\mathbf{a}}|^2$ times how many of $\vec{\mathbf{a}}$
+# the projection is.
+
+# %%
+show_difference(
+    a.dot(b).scalar_part(),
+    a.magnitude_squared() * coordinate_along(project(onto=a)(b), along=a),
+)
+
+# %% [markdown]
+# **Check:** the wedge's number, minus $|\vec{\mathbf{a}}|^2$ times how many of
+# $R_{\pi/2}(\vec{\mathbf{a}})$ the rejection is.
+
+# %%
+show_difference(
+    (a ^ b).coefficient(e_12),
+    a.magnitude_squared()
+    * coordinate_along(reject(away_from=a)(b), along=rotate_90_degrees()(a)),
+)
+
+# %% [markdown]
+# **Read on the product itself: parallel vectors commute, and perpendicular vectors
+# change sign when swapped.**
+#
+# **Why:** for parallel vectors the wedge is $0$, so
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}}$ is the dot alone, the same in either order. For
+# perpendicular vectors the dot is $0$, so $\vec{\mathbf{a}} * \vec{\mathbf{b}}$ is the
+# wedge alone, which flips. And each is a test, by the half sum and half difference
+# above:
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}} - \vec{\mathbf{b}} * \vec{\mathbf{a}} = 2 * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})$
+# and
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}} + \vec{\mathbf{b}} * \vec{\mathbf{a}} = 2 * (\vec{\mathbf{a}} \cdot \vec{\mathbf{b}})$.
+#
+# **Check:** $\vec{\mathbf{a}}$ times a multiple of itself, minus the two swapped.
+
+# %%
+show_difference(a * (G.from_real(k) * a), (G.from_real(k) * a) * a)
+
+# %% [markdown]
+# **Check:** $\vec{\mathbf{a}}$ times a multiple of its quarter turn, plus the two
+# swapped.
+
+# %%
+show_difference(
+    a * (G.from_real(k) * rotate_90_degrees()(a)),
+    -1 * ((G.from_real(k) * rotate_90_degrees()(a)) * a),
+)
+
+# %% [markdown]
+# **In gacalc** the two tests are `a.is_parallel_to(b)`, which asks whether the wedge
+# is zero, and `a.is_orthogonal_to(b)`, which asks whether the dot is. They answer as
+# `is_parallel` and `is_perpendicular` above do.
+
+# %%
+a.is_parallel_to(G.from_real(k) * a)
+
+# %%
+a.is_orthogonal_to(G.from_real(k) * rotate_90_degrees()(a))
+
+# %%
+at_values(a, values).is_parallel_to(at_values(b, values))
+
+# %%
+at_values(a, values).is_orthogonal_to(at_values(b, values))
 
 # %% [markdown]
 # **The dot squared plus the area squared is
@@ -1976,8 +2178,8 @@ show_difference(projection_rotation(from_vector=a, to_vector=b)(x), rotation)
 # %% [markdown]
 # ## A frame
 #
-# **Two vectors that are not parallel,
-# $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}} \neq 0$, rule their own graph paper:**
+# **Two vectors that are not parallel, $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}} \neq 0$
+# by the test for parallel, rule their own graph paper:**
 
 # %%
 figures.frame(a=a, b=b, values=values)
@@ -2899,10 +3101,8 @@ show_difference(R * (a + b), R * a + R * b)
 show_difference((a * R) * A, a * (R * A))
 
 # %% [markdown]
-# **Two perpendicular vectors change sign when swapped** (from "The geometric product":
-# the product is the dot plus the wedge, the dot of perpendicular vectors is $0$, and
-# the wedge flips). Every vector perpendicular to $\vec{\mathbf{a}}$ is a number times
-# its quarter turn.
+# **Two perpendicular vectors change sign when swapped,** which is the test for
+# perpendicular read on the product (in "The geometric product").
 #
 # **Check:** $\vec{\mathbf{a}}$ times such a vector, plus the two swapped.
 
@@ -2911,8 +3111,8 @@ a_perpendicular: Vector = G.from_real(k) * rotate_90_degrees()(a)
 show_difference(a * a_perpendicular, -1 * (a_perpendicular * a))
 
 # %% [markdown]
-# **Two parallel vectors do not: they commute.** The wedge of parallel vectors is $0$,
-# and the dot is the same in either order.
+# **Two parallel vectors do not: they commute,** which is the test for parallel read
+# on the product.
 #
 # **Check:**
 
