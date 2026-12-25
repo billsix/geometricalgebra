@@ -163,8 +163,9 @@ need:
   relative sheet its vector implies (`tasks/reference/figure-graph-paper.md`); figure
   rules: `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
 - `notebooks/` — **every notebook** (jupytext percent-format `.py`;
-  `notebooks/README.md` lists them), the one directory `make jupyter` opens. Four kinds,
-  by role (`tasks/reference/demo-and-book-notebooks.md`,
+  `notebooks/README.md` lists them), the one directory `make jupyter` opens. Four kinds
+  and one standalone reference, `everything-in-2d.py`, which is not in the book. The
+  kinds, by role (`tasks/reference/demo-and-book-notebooks.md`,
   `book-notebook-teaching-style.md`): the book's **companions**, one per page and named
   after it; the **reference notebooks** (`reference-<operation>.py`, one operation each,
   the book's appendix, linked from the one-page `book/docs/reference-card.rst`); the
