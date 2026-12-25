@@ -12,6 +12,14 @@ the `git log` and `tasks/archive/` for the older history.
 
 ## [Unreleased]
 
+### Added
+
+- **`gacalc.epixscene.frame_scene.turn_mark(start, angle, text="", radius=0.7, label_at=0.6)`**
+  and **`equal_turns(pairs, text="", radius=0.7, step=0.35)`**: a signed turn drawn as a
+  filled sector with an arrowhead, and several equal turns at stepped radii, each with
+  the same label. The book notebooks' figures use them to mark the angles a rotation
+  keeps equal.
+
 ## [0.3.0] — 2026-12-25
 
 Breaking, so a minor bump before 1.0: a scene drawn with `gacalc.gl.cayley_gl` and a
