@@ -1,8 +1,9 @@
 # One notebook with everything taught in 2D
 
-**Status:** every part asked for is built and committed. Next: the maintainer's read,
-`make ci-local` before a merge request, the squash to one commit per piece of work, then
-the done record and the archive move.
+**Status:** every part asked for is built and committed; the history after the merge
+commit was squashed to one commit per piece of work before the quarter-turn work. Next:
+the maintainer's read, `make ci-local` before a merge request, the done record and the
+archive move.
 
 **Priority:** 2
 
@@ -640,6 +641,108 @@ is one setting per figure in ePiX, so the basis vectors' labels are masked in th
 background colour too. Checks: the three value sets run (exit 0) and both figures were
 viewed at each; the format gate, `pytest -m "not slow"` and `basedpyright notebooks/` as
 recorded in the commit.
+
+## The quarter turn, from precalculus (William Emerison Six <billsix@gmail.com>, 2026-12-25)
+
+The maintainer: "the rotate 90 degrees in the notebook doesn't show any of the pre-calc
+derivation, I want that all in there, with plots."
+
+What was found. The notebook's section says the turn takes `e_1` to `e_2` and `e_2` to
+`-e_1`, builds the function from the coordinates, and goes to the properties. The book's
+derivation is in `book/docs/bootstrap-rotation.rst` ("The base case: the quarter turn"):
+
+1. a vector by its length and angle, `x_1 = |x| * cos(beta)`, `x_2 = |x| * sin(beta)`;
+   rotating adds to `beta` and keeps `|x|`;
+2. `cos(beta + pi/2) = -sin(beta)` and `sin(beta + pi/2) = cos(beta)`;
+3. so `R_{pi/2}(x) = |x| * (-sin(beta), cos(beta)) = (-x_2, x_1)`.
+
+`notebooks/bootstrap-rotation.py` has one figure for it (`figures.quarter`: `x` and its
+quarter turn at a right angle) and one check (a vector of length `r` at angle `beta`,
+quarter-turned, minus the vector at `beta + pi/2`). `book/docs/plotting-a-table.rst`
+("Why it turns 90°") gives the three properties the notebook already has, with no
+figure. The book states the two shifted-angle identities and draws nothing for them.
+
+The section proposed, with five figures, two of them new:
+
+1. `x` by its length and angle `beta` (the existing `length_and_angle` figure);
+2. the unit triangle at `beta`, legs `cos(beta)` and `sin(beta)` (new);
+3. the same triangle a quarter turn on, standing on its other leg, with both triangles
+   and the equal angles marked: the picture of the two identities (new);
+4. scaled by `|x|`: the legs are `x_2` and `x_1`, which gives `(-x_2, x_1)`;
+5. the book notebook's check;
+6. then what the section has now, as results.
+
+### Questions asked
+
+1. Should the quarter turn be defined as "add `pi/2` to the angle", with the `e_1` and
+   `e_2` statement as a result? Recommended: yes, the book's order.
+2. Should the two identities get the new two-triangle figure, or be stated as known?
+   Recommended: the figure.
+3. For step 4, the book's `quarter` figure, or a new one with the legs `x_1` and `x_2`
+   labelled on both triangles? Recommended: the new one, since the book's shows the
+   right angle but not where `-x_2` and `x_1` come from.
+4. Should the length-and-angle figure also stay as step 1 of "Rotate by an angle"?
+   Recommended: yes, so that sequence reads from its start.
+
+### Decisions
+
+The maintainer took the recommendation on all four ("go with your recommendations"):
+
+1. The quarter turn is defined as "add `pi/2` to the angle". That it takes `e_1` to
+   `e_2` and `e_2` to `-e_1`, and that it is linear, become results read off the
+   formula.
+2. The two identities get the new two-triangle figure.
+3. Step 4 gets a new figure with the legs `x_1` and `x_2` labelled on both triangles.
+4. The length-and-angle figure also stays as step 1 of "Rotate by an angle".
+
+On decision 1 the maintainer added that linearity coming out of the derivation is what
+he wants more of. It is recorded as a rule in
+`tasks/reference/book-notebook-teaching-style.md` ("A property comes out of the
+derivation") and in `CLAUDE.md`. When building, look for the same shape elsewhere in the
+notebook: the projections onto `e_1` and `e_2`, and `rotation_from_e_1`, each say "it is
+linear" of something defined through coordinates.
+
+### Built (2026-12-25)
+
+The section now runs: `x` by its length and angle (`length_and_angle`); the triangle of
+the cosine and sine (`angle_triangle`, new); the vector of length `r` at angle `beta` in
+symbols; the same triangle a quarter turn on, standing on the `e_2` axis
+(`angle_triangles`, new), with the two identities and why it is the same triangle; the
+vector at `beta + pi/2`; the formula `-x_2 * e_1 + x_1 * e_2` and the function; the two
+triangles at `x`'s own length with legs `x_1` and `x_2` (`quarter_turn_legs`, new); the
+check of the formula against the vector at `beta + pi/2`. Then, as results read off the
+formula: `e_1` to `e_2` and `e_2` to `-e_1` (computed), linearity (a reason and a new
+check, `R(k * a + b)`), and what was there before (length, right angle, twice, gacalc).
+
+`u_hat` is defined here now, and "Rotate by an angle" uses it and still draws the
+length-and-angle figure as its step 1. The three new figures find the point a quarter
+turn further on from the angle itself (`math.atan2`), not from the formula being
+derived.
+
+The two other places that asserted linearity were then changed the same way (asked for
+by the maintainer, 2026-12-25):
+
+- **The projection onto `e_1`** is introduced as the shadow of `x` on the axis, the
+  point straight under its tip, and `x_1 * e_1` follows because the second leg of `x` is
+  perpendicular to the axis. Linearity is stated after, with its reason (vectors add and
+  scale one coordinate at a time) and a check each for the projection and the rejection.
+- **The rotation from `e_1` to `a`** is defined as adding `a`'s angle `alpha` to every
+  angle and keeping lengths. Where `e_1`, `e_2` and their multiples go follows, with the
+  quarter turn's new definition giving the second. That `x` keeps its coordinates on the
+  turned axes is argued from the triangle `0`, `x_1 * e_1`, `x` (two sides and the angle
+  between them are kept). A check compares the formula with the vector at
+  `beta + alpha`, sympy expanding the sum's cosine and sine. Linearity is a result, with
+  a reason and a check.
+
+"Taken as known" at the top gained: two triangles with the same two sides and the same
+angle between them have the same angles. The rotation's argument needs it.
+
+A limit of the new figures: when `x` is steep or past the `e_2` axis (the second and
+third value sets), a leg is short and its label crowds the angle mark. They are clear at
+the default values.
+
+Checks: the three value sets (exit 0, every `show_difference` ending `= 0`, 65 figures,
+was 61); the new figures viewed at all three; the gates as in the commit.
 
 ## The squash, planned (William Emerison Six <billsix@gmail.com>, 2026-12-25)
 

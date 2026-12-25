@@ -17,6 +17,9 @@ __all__: list[str] = [
     "frame",
     "half_area",
     "keep_either",
+    "angle_triangle",
+    "angle_triangles",
+    "quarter_turn_legs",
     "length_and_angle",
     "orthogonal_sets",
     "orthogonal_to_a",
@@ -660,6 +663,165 @@ def length_and_angle(x: Vector, u_hat: Vector, values: PlotValues) -> PendingFig
             text=r"$|\vec{\mathbf{x}}|$",
             offset=Point(x=-8, y=6),
             align=LabelPos.tl,
+        )
+    return fig
+
+
+def _triangle_on(
+    base_tip: Point,
+    tip: Point,
+    base_text: str,
+    height_text: str,
+    base_offset: Point,
+    height_offset: Point,
+) -> None:
+    """The right triangle from the origin along its base to ``base_tip`` (green), then
+    up its other leg to ``tip`` (blue), each leg labelled, with the right-angle square
+    at ``base_tip``. Scene already open."""
+    arrow(head=base_tip, color=GREEN, width=3.2)
+    note(at=0.6 * base_tip, text=base_text, color=GREEN, offset=base_offset)
+    arrow(tail=base_tip, head=tip, color=BLUE, width=3.2)
+    note(at=0.5 * (base_tip + tip), text=height_text, color=BLUE, offset=height_offset)
+    if base_tip.norm() > 0 and (tip - base_tip).norm() > 0:
+        right_angle(
+            corner=base_tip,
+            toward_a=-1 * base_tip,
+            toward_b=tip - base_tip,
+            size=0.08 * max(1.0, tip.norm()),
+        )
+
+
+def _quarter_further(tip: Point) -> Point:
+    """The point at ``tip``'s distance from the origin and at its angle plus a quarter
+    turn, found from the angle itself."""
+    angle: float = math.atan2(tip.x2(), tip.x1()) + math.pi / 2
+    return tip.norm() * Point(x=math.cos(angle), y=math.sin(angle))
+
+
+def _side(positive: bool) -> int:
+    """``1`` when ``positive`` and ``-1`` otherwise: which side a label goes on."""
+    return 1 if positive else -1
+
+
+def _triangle_at_angle(tip: Point, base_text: str, height_text: str) -> None:
+    """The triangle of the point ``tip``, standing on the ``e_1`` axis: base
+    ``base_text`` along the axis, height ``height_text`` up to ``tip``."""
+    _triangle_on(
+        base_tip=Point(x=tip.x1(), y=0),
+        tip=tip,
+        base_text=base_text,
+        height_text=height_text,
+        # under the axis, unless the triangle a quarter turn on is there
+        base_offset=Point(x=0, y=-12 * _side(positive=tip.x1() >= 0)),
+        height_offset=Point(x=22 * _side(positive=tip.x1() >= 0), y=0),
+    )
+
+
+def _triangle_a_quarter_on(tip: Point, base_text: str, height_text: str) -> None:
+    """The same triangle a quarter turn on, standing on the ``e_2`` axis: its base
+    along that axis and its other leg across to ``tip``."""
+    _triangle_on(
+        base_tip=Point(x=0, y=tip.x2()),
+        tip=tip,
+        base_text=base_text,
+        height_text=height_text,
+        # beside the axis, on the side the first triangle is not on
+        base_offset=Point(
+            x=22
+            * _side(
+                positive=(
+                    tip.x2() < 0 if (tip.x2() >= 0) != (tip.x1() >= 0) else tip.x1() < 0
+                )
+            ),
+            y=0,
+        ),
+        height_offset=Point(x=0, y=12 * _side(positive=tip.x2() >= 0)),
+    )
+
+
+def angle_triangle(u_hat: Vector, values: PlotValues) -> PendingFigure:
+    """The direction ``u_hat`` on the unit circle at its angle ``beta``, with the
+    triangle that defines the cosine (green, along ``e_1``) and the sine (blue)."""
+    P_U: Point = point_at(value=u_hat, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_U, -1 * P_U, _quarter_further(tip=P_U)], unit_circle=True
+    ) as fig:
+        angle_mark(
+            first=Point(x=1, y=0), second=P_U, text=r"$\beta$", radius=0.35, turn=True
+        )
+        _triangle_at_angle(
+            tip=P_U, base_text=r"$\cos(\beta)$", height_text=r"$\sin(\beta)$"
+        )
+        arrow(head=P_U, color=BLACK, text=r"$\hat{\mathbf{u}}$")
+    return fig
+
+
+def angle_triangles(u_hat: Vector, values: PlotValues) -> PendingFigure:
+    """The triangle of ``u_hat`` at the angle ``beta``, and the triangle of the point a
+    quarter turn further round the unit circle: the same triangle, standing on the
+    ``e_2`` axis. Its cosine leg (green) points along ``e_2`` and its sine leg (blue)
+    points back along ``e_1``, which is the two shifted-angle identities."""
+    P_U: Point = point_at(value=u_hat, values=values)
+    P_W: Point = _quarter_further(tip=P_U)
+    fig: PendingFigure
+    with scene_around(points=[P_U, -1 * P_U, P_W], unit_circle=True) as fig:
+        angle_mark(
+            first=Point(x=1, y=0), second=P_U, text=r"$\beta$", radius=0.35, turn=True
+        )
+        angle_mark(
+            first=Point(x=0, y=1), second=P_W, text=r"$\beta$", radius=0.35, turn=True
+        )
+        _triangle_at_angle(
+            tip=P_U, base_text=r"$\cos(\beta)$", height_text=r"$\sin(\beta)$"
+        )
+        _triangle_a_quarter_on(
+            tip=P_W, base_text=r"$\cos(\beta)$", height_text=r"$\sin(\beta)$"
+        )
+        arrow(head=P_U, color=BLACK, text=r"$\hat{\mathbf{u}}$")
+        arrow(
+            head=P_W,
+            color=BLACK,
+            text=r"$\beta + \pi/2$",
+            offset=Point(x=-6, y=6),
+            align=LabelPos.l,
+        )
+        right_angle(corner=ORIGIN2, toward_a=P_U, toward_b=P_W, size=0.08)
+    return fig
+
+
+def quarter_turn_legs(
+    x: Vector, quarter_turn: Vector, values: PlotValues
+) -> PendingFigure:
+    """The two triangles at ``x``'s length: ``x`` with legs ``x_1`` and ``x_2``, and its
+    quarter turn with the same two legs, ``x_1`` now along ``e_2`` and ``x_2`` pointing
+    back along ``e_1``."""
+    P_X: Point = point_at(value=x, values=values)
+    P_QUARTER: Point = point_at(value=quarter_turn, values=values)
+    fig: PendingFigure
+    with scene_around(points=[P_X, P_QUARTER], basis=False) as fig:
+        angle_mark(
+            first=Point(x=1, y=0), second=P_X, text=r"$\beta$", radius=0.5, turn=True
+        )
+        angle_mark(
+            first=Point(x=0, y=1),
+            second=P_QUARTER,
+            text=r"$\beta$",
+            radius=0.5,
+            turn=True,
+        )
+        _triangle_at_angle(tip=P_X, base_text=r"$x_1$", height_text=r"$x_2$")
+        _triangle_a_quarter_on(tip=P_QUARTER, base_text=r"$x_1$", height_text=r"$x_2$")
+        arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
+        arrow(
+            head=P_QUARTER,
+            color=BLACK,
+            text=r"$R_{\pi/2}(\vec{\mathbf{x}})$",
+            offset=Point(x=-6, y=6),
+            align=LabelPos.l,
+        )
+        right_angle(
+            corner=ORIGIN2, toward_a=P_X, toward_b=P_QUARTER, size=0.08 * P_X.norm()
         )
     return fig
 

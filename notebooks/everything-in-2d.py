@@ -58,7 +58,8 @@
 #
 # **Taken as known:** arithmetic; Pythagoras and its converse; the sine and cosine of
 # any angle, read from a circle; and that two triangles with the same three side lengths
-# have the same angles.
+# have the same angles, and so do two with the same two sides and the same angle
+# between them.
 
 # %%
 # twin: GacalcProofs.rot_eq_blend
@@ -259,7 +260,15 @@ def show_perpendicular(u: Vector, v: Vector) -> None:
 # %% [markdown]
 # ## Project onto $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, reject from them
 #
-# **The projection onto $\vec{\mathbf{e}}_1$ keeps the first coordinate:**
+# **The projection of $\vec{\mathbf{x}}$ onto $\vec{\mathbf{e}}_1$ is its shadow on the
+# $\vec{\mathbf{e}}_1$ axis:** the point of the axis straight under $\vec{\mathbf{x}}$'s
+# tip, where a line from the tip meets the axis at a right angle.
+#
+# **It keeps the first coordinate, $x_1 * \vec{\mathbf{e}}_1$.**
+#
+# **Why:** $\vec{\mathbf{x}}$ is $x_1$ steps along $\vec{\mathbf{e}}_1$ and then $x_2$
+# steps along $\vec{\mathbf{e}}_2$. The second leg is perpendicular to the axis, so the
+# first leg ends straight under the tip.
 
 
 # %%
@@ -326,12 +335,10 @@ figures.split(
 )
 
 # %% [markdown]
-# **The two parts are perpendicular, and projecting twice changes nothing. Each is
-# linear:** the part of a sum is the sum of the parts, and the part of
-# $k * \vec{\mathbf{x}}$ is $k$ times the part.
+# **The two parts are perpendicular, and projecting twice changes nothing.**
 #
-# **Why:** the axes of the graph paper are perpendicular; the projection's first
-# coordinate is already all of it; and reading a coordinate is linear.
+# **Why:** the axes of the graph paper are perpendicular, and the projection's first
+# coordinate is already all of it.
 #
 # **Check:** perpendicular.
 
@@ -343,6 +350,32 @@ show_perpendicular(project_onto_e_1(x), reject_from_e_1(x))
 
 # %%
 project_onto_e_1(project_onto_e_1(x))
+
+# %% [markdown]
+# **Each is linear:** the part of a sum is the sum of the parts, and the part of
+# $k * \vec{\mathbf{x}}$ is $k$ times the part.
+#
+# **Why:** vectors add and scale one coordinate at a time, so the first coordinate of
+# $k * \vec{\mathbf{a}} + \vec{\mathbf{b}}$ is $k * a_1 + b_1$, and the projection keeps
+# exactly that coordinate. The rejection is $\vec{\mathbf{x}}$ minus its projection, and
+# a difference of two things that pass through sums and numbers does too.
+#
+# **Check:** the projection.
+
+# %%
+show_difference(
+    project_onto_e_1(G.from_real(k) * a + b),
+    G.from_real(k) * project_onto_e_1(a) + project_onto_e_1(b),
+)
+
+# %% [markdown]
+# **Check:** the rejection.
+
+# %%
+show_difference(
+    reject_from_e_1(G.from_real(k) * a + b),
+    G.from_real(k) * reject_from_e_1(a) + reject_from_e_1(b),
+)
 
 # %% [markdown]
 # **In gacalc** the projection is `Vector.project(onto=e_1)(x)`, or as a method
@@ -384,9 +417,66 @@ def coordinate_2(x: Vector) -> Real:
 coordinate_2(x)
 
 # %% [markdown]
-# **$R_{\pi/2}$ takes $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{e}}_2$, and
-# $\vec{\mathbf{e}}_2$ to $-\vec{\mathbf{e}}_1$, so each projection turns onto the other
-# axis.** It is linear, because it is built from the coordinates.
+# **A rotation adds to a vector's angle and keeps its length.** So write
+# $\vec{\mathbf{x}}$ by its length $|\vec{\mathbf{x}}|$ and its angle $\beta$ from the
+# $\vec{\mathbf{e}}_1$ axis. Its direction $\hat{\mathbf{u}}$ is the point of the unit
+# circle at that angle:
+
+# %%
+u_hat: Vector = G.from_real(1 / x.magnitude()) * x
+u_hat
+
+# %%
+figures.length_and_angle(x=x, u_hat=u_hat, values=values)
+
+# %% [markdown]
+# **The cosine and the sine of $\beta$ are the two coordinates of that point,** the legs
+# of its triangle. So $x_1 = |\vec{\mathbf{x}}| * \cos(\beta)$ and
+# $x_2 = |\vec{\mathbf{x}}| * \sin(\beta)$:
+
+# %%
+figures.angle_triangle(u_hat=u_hat, values=values)
+
+# %%
+r: sympy.Symbol = sympy.Symbol("r", positive=True)
+beta: sympy.Symbol = sympy.Symbol("beta", real=True)
+at_angle: Vector = (
+    G.from_real(r * sympy.cos(beta)) * e_1 + G.from_real(r * sympy.sin(beta)) * e_2
+)
+at_angle
+
+# %% [markdown]
+# **The quarter turn, $R_{\pi/2}$, adds $\pi/2$ to the angle.** The point of the unit
+# circle at $\beta + \pi/2$ has the same triangle, turned with it: it stands on the
+# $\vec{\mathbf{e}}_2$ axis. Its cosine leg now runs along $\vec{\mathbf{e}}_2$, and its
+# sine leg runs back along $\vec{\mathbf{e}}_1$:
+#
+# $$\cos(\beta + \pi/2) = -\sin(\beta), \quad \sin(\beta + \pi/2) = \cos(\beta)$$
+#
+# **Why** it is the same triangle: the two long sides are radii, at a right angle to
+# each other, and each short angle at the centre is $\beta$, one measured from
+# $\vec{\mathbf{e}}_1$ and one from $\vec{\mathbf{e}}_2$.
+
+# %%
+figures.angle_triangles(u_hat=u_hat, values=values)
+
+# %% [markdown]
+# The vector of length $r$ at the angle $\beta + \pi/2$:
+
+# %%
+at_quarter_further: Vector = (
+    G.from_real(r * sympy.cos(beta + sympy.pi / 2)) * e_1
+    + G.from_real(r * sympy.sin(beta + sympy.pi / 2)) * e_2
+)
+at_quarter_further
+
+# %% [markdown]
+# **So the quarter turn swaps the two coordinates and changes the sign of the new first
+# one:** $r * \sin(\beta)$ is $x_2$ and $r * \cos(\beta)$ is $x_1$, which makes it
+#
+# $$R_{\pi/2}(\vec{\mathbf{x}}) = -x_2 * \vec{\mathbf{e}}_1 + x_1 * \vec{\mathbf{e}}_2$$
+#
+# with no angle, no length and no square root left in it.
 
 
 # %%
@@ -405,6 +495,51 @@ def rotate_90_degrees() -> InvertibleFunction[Vector]:
 
 
 rotate_90_degrees()(x)
+
+# %% [markdown]
+# The two triangles at $\vec{\mathbf{x}}$'s own length, with legs $x_1$ and $x_2$:
+
+# %%
+figures.quarter_turn_legs(x=x, quarter_turn=rotate_90_degrees()(x), values=values)
+
+# %% [markdown]
+# **Check:** the formula applied to the vector at the angle $\beta$, minus the vector at
+# $\beta + \pi/2$.
+
+# %%
+show_difference(rotate_90_degrees()(at_angle), at_quarter_further)
+
+# %% [markdown]
+# Everything else about the quarter turn is read off that formula.
+#
+# **It takes $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{e}}_2$, and $\vec{\mathbf{e}}_2$ to
+# $-\vec{\mathbf{e}}_1$:**
+
+# %%
+rotate_90_degrees()(1 * e_1)
+
+# %%
+rotate_90_degrees()(1 * e_2)
+
+# %% [markdown]
+# **It is linear:** the turn of a sum is the sum of the turns, and a number passes
+# through,
+# $R_{\pi/2}(k * \vec{\mathbf{a}} + \vec{\mathbf{b}}) = k * R_{\pi/2}(\vec{\mathbf{a}}) + R_{\pi/2}(\vec{\mathbf{b}})$.
+#
+# **Why:** each coordinate of the result is one coordinate of the input, with a sign.
+# Adding and scaling work one coordinate at a time, so they pass through.
+#
+# **Check:**
+
+# %%
+show_difference(
+    rotate_90_degrees()(G.from_real(k) * a + b),
+    G.from_real(k) * rotate_90_degrees()(a) + rotate_90_degrees()(b),
+)
+
+# %% [markdown]
+# So each part of $\vec{\mathbf{x}}$ turns onto the other axis, and the turned parts add
+# up to the turned vector. Twice is a half turn:
 
 # %%
 figures.turns(
@@ -452,10 +587,32 @@ show_difference(x.rotate_90_degrees(), rotate_90_degrees()(x))
 # %% [markdown]
 # ## Rotate from $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$
 #
-# **$\vec{\mathbf{e}}_1$ goes to $\vec{\mathbf{a}} / |\vec{\mathbf{a}}|$,
-# $\vec{\mathbf{e}}_2$ goes to that vector's quarter turn, and $\vec{\mathbf{x}}$ keeps
-# its coordinates on the turned axes.** It is linear, for the same reason as the quarter
-# turn. To turn back, use $\vec{\mathbf{a}}$ with its second coordinate negated.
+# **The rotation from $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$ adds
+# $\vec{\mathbf{a}}$'s angle $\alpha$ to every vector's angle and keeps its length.**
+# So:
+#
+# - $\vec{\mathbf{e}}_1$, at the angle $0$, goes to the unit vector at $\alpha$, which
+#   is $\vec{\mathbf{a}} / |\vec{\mathbf{a}}|$;
+# - $\vec{\mathbf{e}}_2$, at the angle $\pi/2$, goes to the unit vector at
+#   $\alpha + \pi/2$, which is the quarter turn of
+#   $\vec{\mathbf{a}} / |\vec{\mathbf{a}}|$;
+# - $x_1 * \vec{\mathbf{e}}_1$ and $x_2 * \vec{\mathbf{e}}_2$ go to the same multiples
+#   of those two, because each lies along its axis and keeps its length.
+#
+# **$\vec{\mathbf{x}}$ keeps its coordinates on the turned axes:**
+#
+# $$R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) = x_1 * \frac{\vec{\mathbf{a}}}{|\vec{\mathbf{a}}|} + x_2 * R_{\pi/2}\left(\frac{\vec{\mathbf{a}}}{|\vec{\mathbf{a}}|}\right)$$
+#
+# **Why:** look at the triangle with corners $0$, $x_1 * \vec{\mathbf{e}}_1$ and
+# $\vec{\mathbf{x}}$. Each corner keeps its distance from the origin, and the angle
+# between the two that are not the origin is kept too, since both angles grew by the
+# same $\alpha$. Two sides and the angle between them fix a triangle, so the turned
+# triangle is the same one: its right angle is still at the end of the first leg, and
+# its second leg still has length $x_2$, now along the turned $\vec{\mathbf{e}}_2$.
+#
+# To turn back, subtract $\alpha$: use $\vec{\mathbf{a}}$'s mirror image in the
+# $\vec{\mathbf{e}}_1$ axis, which is $\vec{\mathbf{a}}$ with its second coordinate
+# negated.
 
 
 # %%
@@ -484,6 +641,39 @@ rotation_from_e_1(a)(x)
 
 # %%
 figures.rotation_from_e_1(a=a, x=x, y=rotation_from_e_1(a)(x), values=values)
+
+# %% [markdown]
+# **Check:** the formula applied to the vector of length $r$ at the angle $\beta$, with
+# $\vec{\mathbf{a}}$ of length $\rho$ at the angle $\alpha$, minus the vector of length
+# $r$ at $\beta + \alpha$. sympy expands the cosine and sine of the sum.
+
+# %%
+rho: sympy.Symbol = sympy.Symbol("rho", positive=True)
+alpha: sympy.Symbol = sympy.Symbol("alpha", real=True)
+at_alpha: Vector = (
+    G.from_real(rho * sympy.cos(alpha)) * e_1
+    + G.from_real(rho * sympy.sin(alpha)) * e_2
+)
+show_difference(
+    rotation_from_e_1(at_alpha)(at_angle),
+    G.from_real(sympy.expand_trig(r * sympy.cos(beta + alpha))) * e_1
+    + G.from_real(sympy.expand_trig(r * sympy.sin(beta + alpha))) * e_2,
+)
+
+# %% [markdown]
+# **It is linear.**
+#
+# **Why:** read it off the formula. $\vec{\mathbf{x}}$ enters only through its two
+# coordinates, each multiplying a vector that does not depend on $\vec{\mathbf{x}}$, and
+# coordinates add and scale one at a time.
+#
+# **Check:**
+
+# %%
+show_difference(
+    rotation_from_e_1(a)(G.from_real(k) * x + b),
+    G.from_real(k) * rotation_from_e_1(a)(x) + rotation_from_e_1(a)(b),
+)
 
 # %% [markdown]
 # **The whole sheet turns, and every point rides with it.** Sixteen grid points (rings),
@@ -587,10 +777,6 @@ angle_figures.plane(x=x, rotated=rotation_by(theta)(x), values=values)
 # **Why,** in five pictures. **1.** $\vec{\mathbf{x}}$ is its length times its direction
 # $\hat{\mathbf{u}}$, the point of the unit circle at $\vec{\mathbf{x}}$'s own angle
 # $\beta$:
-
-# %%
-u_hat: Vector = G.from_real(1 / x.magnitude()) * x
-u_hat
 
 # %%
 figures.length_and_angle(x=x, u_hat=u_hat, values=values)

@@ -125,6 +125,31 @@ Emerison Six <billsix@gmail.com>;
     sight, short cells, mostly one expression. A cell's bare last expression needs no
     comment: `pyrightconfig.json` turns `reportUnusedExpression` off for `notebooks/`.
 
+## A property comes out of the derivation (William Emerison Six <billsix@gmail.com>, 2026-12-25)
+
+When a page or notebook introduces an operation, derive its formula from what the reader
+already has, and let the operation's properties be read off that formula as results. Do
+not build a property into the definition and then report it.
+
+The case that set the rule is the quarter turn. Defined as "the linear map that takes
+`e_1` to `e_2` and `e_2` to `-e_1`", linearity is an assumption the reader must accept.
+Defined from precalculus (a vector by its length and angle; add `pi/2` to the angle; the
+two shifted-angle identities), the formula `R_{pi/2}(x) = (-x_2, x_1)` falls out, and
+linearity, `e_1 -> e_2`, `e_2 -> -e_1`, the kept length and the right angle are all
+results of it. The maintainer on this: the linearity coming from the derivation "is a
+good thing ... that's what I want more of ... it's something very important to me."
+
+How to apply it:
+
+- Start from the geometric or precalculus meaning of the operation ("turn by this
+  angle", "the shadow on this line"), not from its effect on the basis.
+- State linearity, length-preservation, orthogonality and the like after the formula,
+  each as a claim with its reason and its check.
+- "It is linear because it is built from the coordinates" is a sign the definition
+  assumed it. Ask what the reader was given before the coordinates.
+- This is about how a result is taught. It does not change which version of an operation
+  the library treats as canonical.
+
 ## What to avoid
 
 Each of these was in `notebooks/displaymv.py` before 2026-11-16 and should not be

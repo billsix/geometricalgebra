@@ -872,9 +872,13 @@ the ones the book built (`Vector.rotate`, `standardposition.rotation_from_to`): 
 rule, the teaching order and the dependency graph (`book/docs/proof-dependencies.dot`,
 checked by `python tools/check_proof_graph.py`) are in
 `tasks/reference/teaching-order-and-dependencies.md`. Detail:
-`tasks/reference/book-outline.md` ("Pedagogical principles"). How a notebook's cells
-teach (the guided-lab style modelled on `notebooks/displaymv.py`'s opening sections):
-`tasks/reference/book-notebook-teaching-style.md`.
+`tasks/reference/book-outline.md` ("Pedagogical principles"). **A property comes out of
+the derivation:** derive an operation's formula from what the reader already has, and
+state linearity, kept lengths and right angles as results read off it, never as part of
+the definition (William Emerison Six <billsix@gmail.com>, 2026-12-25;
+`tasks/reference/book-notebook-teaching-style.md`, the section of that name). How a
+notebook's cells teach (the guided-lab style modelled on `notebooks/displaymv.py`'s
+opening sections): `tasks/reference/book-notebook-teaching-style.md`.
 
 ## Coordinates only when needed
 
