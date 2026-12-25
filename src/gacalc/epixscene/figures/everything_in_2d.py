@@ -1,6 +1,7 @@
 """The live figures of ``notebooks/everything-in-2d.py`` that no other notebook draws:
-adding, splitting along a vector, the rotations, a frame, its orthogonal sets, and a
-point's coordinates in it.
+adding, scaling, splitting along a vector, the turns and rotations, areas in either
+order, projections adding, two mirrors, a frame, its orthogonal sets, the cell made a
+rectangle, the frame turned to ``e_1``, and a point's coordinates in the frame.
 
 CC0, like the other figure helpers.
 """
@@ -8,14 +9,21 @@ CC0, like the other figure helpers.
 from __future__ import annotations
 
 __all__: list[str] = [
+    "area",
     "coordinates",
     "frame",
     "keep_either",
     "orthogonal_to_a",
     "rotation_from_a_to_b",
     "rotation_from_e_1",
+    "scaled",
+    "shadows",
+    "sheared",
     "split",
     "tip_to_tail",
+    "turned_frame",
+    "turns",
+    "two_mirrors",
 ]
 
 from gacalc.epixscene.bootstrap_live import (
@@ -34,7 +42,7 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.epixscene.figures import PlotValues, point_at
-from gacalc.epixscene.frame_scene import PURPLE_FILL, RED, patch
+from gacalc.epixscene.frame_scene import PURPLE_FILL, RED, angle_mark, line, patch
 from gacalc.g2 import Vector
 
 
@@ -292,5 +300,295 @@ def coordinates(
             color=BLUE,
             offset=Point(x=6, y=-4),
             align=LabelPos.r,
+        )
+    return fig
+
+
+def scaled(
+    a: Vector,
+    doubled: Vector,
+    halved: Vector,
+    negated: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """``a`` and three multiples of it, all on one line: twice (purple), half (green)
+    and minus one times (blue)."""
+    P_A: Point = point_at(value=a, values=values)
+    P_DOUBLED: Point = point_at(value=doubled, values=values)
+    P_HALVED: Point = point_at(value=halved, values=values)
+    P_NEGATED: Point = point_at(value=negated, values=values)
+    fig: PendingFigure
+    with scene_around(points=[P_A, P_DOUBLED, P_HALVED, P_NEGATED]) as fig:
+        # the longest first, so the shorter ones on the same line sit on top
+        arrow(
+            head=P_DOUBLED,
+            color=PURPLE,
+            width=1.2,
+            text=r"$2 * \vec{\mathbf{a}}$",
+        )
+        arrow(head=P_A, color=BLACK, width=2.0)
+        note(
+            at=P_A,
+            text=r"$\vec{\mathbf{a}}$",
+            offset=Point(x=0, y=-8),
+            align=LabelPos.b,
+        )
+        arrow(head=P_HALVED, color=GREEN, width=2.8)
+        note(
+            at=P_HALVED,
+            text=r"$\frac{1}{2} * \vec{\mathbf{a}}$",
+            color=GREEN,
+            offset=Point(x=-2, y=8),
+            align=LabelPos.t,
+        )
+        arrow(
+            head=P_NEGATED,
+            color=BLUE,
+            text=r"$-1 * \vec{\mathbf{a}}$",
+            offset=Point(x=-6, y=0),
+            align=LabelPos.l,
+        )
+    return fig
+
+
+def turns(
+    x: Vector,
+    quarter_turn: Vector,
+    half_turn: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """``x``, its quarter turn (blue) at a right angle to it, and its half turn
+    (purple)."""
+    P_X: Point = point_at(value=x, values=values)
+    P_QUARTER: Point = point_at(value=quarter_turn, values=values)
+    P_HALF: Point = point_at(value=half_turn, values=values)
+    fig: PendingFigure
+    with scene_around(points=[P_X, P_QUARTER, P_HALF], unit_circle=True) as fig:
+        arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
+        arrow(
+            head=P_QUARTER,
+            color=BLUE,
+            text=r"$R_{\pi/2}(\vec{\mathbf{x}})$",
+            offset=Point(x=-6, y=4),
+            align=LabelPos.l,
+        )
+        arrow(
+            head=P_HALF,
+            color=PURPLE,
+            text=r"$R_{\pi/2}(R_{\pi/2}(\vec{\mathbf{x}}))$",
+            offset=Point(x=-6, y=-4),
+            align=LabelPos.l,
+        )
+        right_angle(corner=ORIGIN2, toward_a=P_X, toward_b=P_QUARTER)
+        right_angle(corner=ORIGIN2, toward_a=P_QUARTER, toward_b=P_HALF)
+    return fig
+
+
+def area(
+    first: Vector,
+    second: Vector,
+    first_name: str,
+    second_name: str,
+    values: PlotValues,
+) -> PendingFigure:
+    """The parallelogram of ``first`` (green) and ``second`` (blue), with the turn from
+    the first to the second marked. The two names are the vectors' LaTeX names."""
+    P_FIRST: Point = point_at(value=first, values=values)
+    P_SECOND: Point = point_at(value=second, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_FIRST, P_SECOND, P_FIRST + P_SECOND], basis=False
+    ) as fig:
+        patch(corners=[ORIGIN2, P_FIRST, P_FIRST + P_SECOND, P_SECOND])
+        angle_mark(first=P_FIRST, second=P_SECOND, turn=True)
+        arrow(head=P_FIRST, color=GREEN, text=rf"${first_name}$")
+        arrow(head=P_SECOND, color=BLUE, text=rf"${second_name}$")
+        note(
+            at=0.5 * (P_FIRST + P_SECOND),
+            text=rf"${first_name} \wedge {second_name}$",
+        )
+    return fig
+
+
+def shadows(
+    a: Vector,
+    b: Vector,
+    x: Vector,
+    b_projection: Vector,
+    sum_projection: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """``b``, then ``x`` from its tip, and their sum (purple), each dropped onto
+    ``a``'s line: the projection of ``b`` (green) and then that of ``x`` (blue) reach
+    the projection of the sum."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_SUM: Point = point_at(value=b + x, values=values)
+    P_B_PROJECTION: Point = point_at(value=b_projection, values=values)
+    P_SUM_PROJECTION: Point = point_at(value=sum_projection, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_A, P_B, P_SUM, P_B_PROJECTION, P_SUM_PROJECTION],
+        relative_along=P_A,
+    ) as fig:
+        arrow(tail=P_B_PROJECTION, head=P_SUM_PROJECTION, color=BLUE, width=3.6)
+        arrow(head=P_B_PROJECTION, color=GREEN, width=3.6)
+        arrow(head=P_A, color=BLACK, width=1.2)
+        note(
+            at=P_A,
+            text=r"$\vec{\mathbf{a}}$",
+            offset=Point(x=4, y=-10),
+            align=LabelPos.b,
+        )
+        arrow(
+            head=P_B,
+            color=GREEN,
+            text=r"$\vec{\mathbf{b}}$",
+            offset=Point(x=-6, y=4),
+            align=LabelPos.l,
+        )
+        arrow(tail=P_B, head=P_SUM, color=BLUE)
+        note(
+            at=0.5 * (P_B + P_SUM),
+            text=r"$\vec{\mathbf{x}}$",
+            color=BLUE,
+            offset=Point(x=-6, y=6),
+            align=LabelPos.tl,
+        )
+        arrow(
+            head=P_SUM,
+            color=PURPLE,
+            text=r"$\vec{\mathbf{b}} + \vec{\mathbf{x}}$",
+        )
+        dashed_arrow(tail=P_B, head=P_B_PROJECTION, color=GREEN)
+        dashed_arrow(tail=P_SUM, head=P_SUM_PROJECTION, color=PURPLE)
+        right_angle(
+            corner=P_B_PROJECTION,
+            toward_a=-1 * P_B_PROJECTION,
+            toward_b=P_B - P_B_PROJECTION,
+        )
+        right_angle(
+            corner=P_SUM_PROJECTION,
+            toward_a=-1 * P_SUM_PROJECTION,
+            toward_b=P_SUM - P_SUM_PROJECTION,
+        )
+    return fig
+
+
+def two_mirrors(
+    a: Vector,
+    b: Vector,
+    x: Vector,
+    once: Vector,
+    twice: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """``x`` reflected across ``a``'s line (green), and that reflected across ``b``'s
+    line (blue), which lands on ``x`` turned by twice the angle from ``a`` to ``b``
+    (purple)."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_X: Point = point_at(value=x, values=values)
+    P_ONCE: Point = point_at(value=once, values=values)
+    P_TWICE: Point = point_at(value=twice, values=values)
+    reach: float = P_X.norm()
+    fig: PendingFigure
+    with scene_around(points=[P_A, P_B, P_X, P_ONCE, P_TWICE]) as fig:
+        line(
+            tail=(-0.5 / P_A.norm()) * P_A,
+            head=(reach / P_A.norm()) * P_A,
+            color=GREEN,
+        )
+        line(
+            tail=(-0.5 / P_B.norm()) * P_B,
+            head=(reach / P_B.norm()) * P_B,
+            color=BLUE,
+        )
+        angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
+        arrow(head=P_A, color=GREEN, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+        arrow(head=P_B, color=BLUE, text=r"$\vec{\mathbf{b}}$")
+        arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
+        dashed_arrow(tail=P_X, head=P_ONCE, color=GREEN)
+        arrow(head=P_ONCE, color=GREEN, width=1.2)
+        dashed_arrow(tail=P_ONCE, head=P_TWICE, color=BLUE)
+        arrow(
+            head=P_TWICE,
+            color=PURPLE,
+            text=r"$R_{2 * \theta}(\vec{\mathbf{x}})$",
+            offset=Point(x=-6, y=4),
+            align=LabelPos.l,
+        )
+    return fig
+
+
+def sheared(
+    a: Vector,
+    b: Vector,
+    rejection: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """The cell of ``a`` and ``b`` (purple) and the rectangle of ``a`` and ``b``'s
+    rejection (blue outline): the same base and the same height."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_REJECTION: Point = point_at(value=rejection, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_A, P_B, P_A + P_B, P_REJECTION, P_A + P_REJECTION],
+        relative_along=P_A,
+    ) as fig:
+        patch(corners=[ORIGIN2, P_A, P_A + P_B, P_B], color=PURPLE_FILL)
+        # the top edge's line, along which the cell slides
+        line(tail=P_REJECTION - 0.25 * P_A, head=P_B + 1.25 * P_A)
+        line(tail=P_REJECTION, head=P_A + P_REJECTION, color=BLUE, width=1.6)
+        line(tail=P_A, head=P_A + P_REJECTION, color=BLUE, width=1.6)
+        arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+        arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
+        arrow(
+            head=P_REJECTION,
+            color=BLUE,
+            text=r"$\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
+            offset=Point(x=-6, y=0),
+            align=LabelPos.l,
+        )
+        right_angle(corner=ORIGIN2, toward_a=P_A, toward_b=P_REJECTION)
+    return fig
+
+
+def turned_frame(
+    a: Vector,
+    b: Vector,
+    a_turned: Vector,
+    b_turned: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """The frame ``a``, ``b`` (dashed) and the same frame turned until ``a`` lies on
+    the ``e_1`` axis (blue): the two columns of the triangle ``R``."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_A_TURNED: Point = point_at(value=a_turned, values=values)
+    P_B_TURNED: Point = point_at(value=b_turned, values=values)
+    P_FOOT: Point = Point(x=P_B_TURNED.x1(), y=0)
+    fig: PendingFigure
+    with scene_around(points=[P_A, P_B, P_A_TURNED, P_B_TURNED]) as fig:
+        dashed_arrow(tail=ORIGIN2, head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
+        dashed_arrow(tail=ORIGIN2, head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
+        arrow(
+            head=P_A_TURNED,
+            color=BLUE,
+            text=r"$R(\vec{\mathbf{e}}_1) = \vec{\mathbf{a}}'$",
+            offset=Point(x=0, y=-8),
+            align=LabelPos.b,
+        )
+        arrow(
+            head=P_B_TURNED,
+            color=BLUE,
+            text=r"$R(\vec{\mathbf{e}}_2) = \vec{\mathbf{b}}'$",
+        )
+        dashed_arrow(tail=P_B_TURNED, head=P_FOOT, color=BLUE)
+        right_angle(
+            corner=P_FOOT,
+            toward_a=Point(x=-1 if P_FOOT.x1() > 0 else 1, y=0),
+            toward_b=P_B_TURNED - P_FOOT,
         )
     return fig

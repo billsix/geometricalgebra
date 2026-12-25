@@ -29,20 +29,59 @@
 # %% [markdown]
 # # Everything in 2D
 #
-# Vectors, projection, rejection, rotation, reflection, the geometric product, frames,
-# in that order, each built from the ones before it. Every coordinate is a symbol. To
-# see other pictures, change the plot values and rerun.
+# Every step of 2D, each built from the ones before it. A claim is in bold. Under it are
+# its picture, **Why** it holds, and a **Check**: the two sides subtracted, with symbols
+# for the coordinates, every term cancelling. To see other pictures, change the plot
+# values and rerun.
+#
+# 1. Vectors: add, subtract, scale, length
+# 2. Project onto $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, and reject from them
+# 3. The quarter turn
+# 4. Rotate from $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$
+# 5. Rotate by an angle
+# 6. Rotate from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$
+# 7. Project onto $\vec{\mathbf{a}}$, reject from $\vec{\mathbf{a}}$
+# 8. Reflect across $\vec{\mathbf{a}}$
+# 9. The geometric product, its dot and its wedge
+# 10. The rules for $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, and more than two
+#     factors
+# 11. The same operations, as products
+# 12. A frame, and making it perpendicular
+# 13. QR
+# 14. Coordinates in a frame
+# 15. The dual
+# 16. The reciprocal frame
+#
+# **Taken as known:** arithmetic; Pythagoras and its converse; the sine and cosine of
+# any angle, read from a circle; and that two triangles with the same three side lengths
+# have the same angles.
 
 # %%
+# twin: GacalcProofs.rot_eq_blend
+# twin: GacalcProofs.G2.projectSP_eq_proj
+# twin: GacalcProofs.G2.normSq_eq_proj_add_reject
+# twin: GacalcProofs.G2.reflectVec_twice
+# twin: GacalcProofs.G2.mul_add
+# twin: GacalcProofs.G2.mul_assoc
+# twin: GacalcProofs.G2.reflectVec_eq_sandwich
+# twin: GacalcProofs.G2.hestenes_inverse_second
+# twin: GacalcProofs.G2.hestenes_second
+# twin: GacalcProofs.G2.normSq_dual_of_isVector
+# twin: GacalcProofs.G2.dual_perp_dot
 import sympy
 
 from gacalc.base import Real
 from gacalc.epixscene.figures import bootstrap_product as product_figures
 from gacalc.epixscene.figures import bootstrap_projection as projection_figures
-from gacalc.epixscene.figures import bootstrap_rotation as rotation_figures
 from gacalc.epixscene.figures import dual as dual_figures
 from gacalc.epixscene.figures import everything_in_2d as figures
+from gacalc.epixscene.figures import reference_dot_product as dot_figures
+from gacalc.epixscene.figures import reference_inverse as inverse_figures
+from gacalc.epixscene.figures import reference_magnitude as length_figures
+from gacalc.epixscene.figures import reference_reciprocal_frame as reciprocal_figures
+from gacalc.epixscene.figures import reference_rotation as angle_figures
 from gacalc.epixscene.figures import reflection as reflection_figures
+from gacalc.epixscene.figures import vector_addition as addition_figures
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g2 import Bivector, G, Vector, Versor, e_1, e_2, e_12
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
@@ -66,18 +105,29 @@ x: Vector = G.symbolic_vector(prefix="x")
 x
 
 # %% [markdown]
-# **The plot values.** Change them and rerun; keep any two of
-# $\vec{\mathbf{a}}$, $\vec{\mathbf{b}}$ and $\vec{\mathbf{x}}$ off one line.
+# A number $k$ and an angle $\theta$, for the steps that need one:
+
+# %%
+k: sympy.Symbol = sympy.Symbol("k", real=True)
+theta: sympy.Symbol = sympy.Symbol("theta", real=True)
+
+# %% [markdown]
+# **The plot values.** Change them and rerun; keep any two of $\vec{\mathbf{a}}$,
+# $\vec{\mathbf{b}}$ and $\vec{\mathbf{x}}$ off one line. Wherever a step divides by a
+# length or names a direction, $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ are not zero.
 
 # %%
 values: list[tuple[sympy.Symbol, Real]] = [
     *values_for(a, [2, 1]),
     *values_for(b, [1, 2]),
     *values_for(x, [2, 3]),
+    (theta, sympy.pi / 3),
 ]
 
 # %% [markdown]
-# Add coordinate by coordinate, tip to tail:
+# **Add coordinate by coordinate, tip to tail.**
+#
+# **Why** the order and the grouping do not matter: they do not for each coordinate.
 
 # %%
 a + b
@@ -86,21 +136,82 @@ a + b
 figures.tip_to_tail(a=a, b=b, values=values)
 
 # %% [markdown]
-# Scale every coordinate:
+# **Subtract coordinate by coordinate.** $\vec{\mathbf{a}} - \vec{\mathbf{b}}$ is what
+# added to $\vec{\mathbf{b}}$ gives $\vec{\mathbf{a}}$: the arrow from
+# $\vec{\mathbf{b}}$'s tip to $\vec{\mathbf{a}}$'s tip. Its length is the distance
+# between the two tips.
 
 # %%
-2 * a
+a - b
+
+# %%
+addition_figures.difference(a=a, b=b, values=values)
 
 # %% [markdown]
-# Length, by Pythagoras:
+# **Check:** added back to $\vec{\mathbf{b}}$.
+
+# %%
+(a - b) + b
+
+# %% [markdown]
+# **Scale every coordinate.** $\vec{\mathbf{b}}$ is **parallel** to $\vec{\mathbf{a}}$
+# when $\vec{\mathbf{b}} = k * \vec{\mathbf{a}}$ for some number $k$.
+
+# %%
+G.from_real(k) * a
+
+# %%
+figures.scaled(
+    a=a,
+    doubled=2 * a,
+    halved=G.from_real(sympy.Rational(1, 2)) * a,
+    negated=-1 * a,
+    values=values,
+)
+
+# %% [markdown]
+# **Scaling by $k$ multiplies the length by $|k|$, and
+# $k * (\vec{\mathbf{a}} + \vec{\mathbf{b}}) = k * \vec{\mathbf{a}} + k * \vec{\mathbf{b}}$.**
+#
+# **Why:** $k^2$ factors out under the square root; the second is true of each
+# coordinate.
+#
+# **Check:** the two lengths, squared.
+
+# %%
+show_difference((G.from_real(k) * a).magnitude_squared(), k**2 * a.magnitude_squared())
+
+# %% [markdown]
+# **Length, by Pythagoras** on the two steps. So $\vec{\mathbf{a}} / |\vec{\mathbf{a}}|$
+# has length $1$.
 
 # %%
 a.magnitude()
 
+# %%
+length_figures.pythagoras(a=a, length_a=a.magnitude(), values=values)
+
 # %% [markdown]
-# ## Project onto $\vec{\mathbf{e}}_1$, reject from $\vec{\mathbf{e}}_1$
+# **Perpendicular.** $\vec{\mathbf{u}}$ and $\vec{\mathbf{v}}$ are perpendicular when
+# the triangle of $\vec{\mathbf{u}}$, then $\vec{\mathbf{v}}$, has a right angle, which
+# by Pythagoras and its converse is
 #
-# Keep the first coordinate:
+# $$|\vec{\mathbf{u}} + \vec{\mathbf{v}}|^2 = |\vec{\mathbf{u}}|^2 + |\vec{\mathbf{v}}|^2$$
+#
+# The check used from here on subtracts those two sides:
+
+
+# %%
+def show_perpendicular(u: Vector, v: Vector) -> None:
+    show_difference(
+        (u + v).magnitude_squared(), u.magnitude_squared() + v.magnitude_squared()
+    )
+
+
+# %% [markdown]
+# ## Project onto $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, reject from them
+#
+# **The projection onto $\vec{\mathbf{e}}_1$ keeps the first coordinate:**
 
 
 # %%
@@ -111,7 +222,8 @@ def project_onto_e_1(x: Vector) -> Vector:
 project_onto_e_1(x)
 
 # %% [markdown]
-# Take the projection away, and keep the rest:
+# **The rejection is the rest.** The two add back to $\vec{\mathbf{x}}$ by this
+# definition.
 
 
 # %%
@@ -131,9 +243,7 @@ figures.split(
 )
 
 # %% [markdown]
-# ## Project onto $\vec{\mathbf{e}}_2$, reject from $\vec{\mathbf{e}}_2$
-#
-# The same two parts, with the names exchanged. The projection:
+# **For $\vec{\mathbf{e}}_2$ the same two parts exchange names.** The projection:
 
 
 # %%
@@ -164,16 +274,30 @@ figures.split(
 )
 
 # %% [markdown]
-# The two parts always add back to $\vec{\mathbf{x}}$:
+# **The two parts are perpendicular, and projecting twice changes nothing. Each is
+# linear:** the part of a sum is the sum of the parts, and the part of
+# $k * \vec{\mathbf{x}}$ is $k$ times the part.
+#
+# **Why:** the axes of the graph paper are perpendicular; the projection's first
+# coordinate is already all of it; and reading a coordinate is linear.
+#
+# **Check:** perpendicular.
 
 # %%
-project_onto_e_2(x) + reject_from_e_2(x)
+show_perpendicular(project_onto_e_1(x), reject_from_e_1(x))
+
+# %% [markdown]
+# **Check:** twice.
+
+# %%
+project_onto_e_1(project_onto_e_1(x))
 
 # %% [markdown]
 # ## The quarter turn
 #
-# A projection is a number times the vector it lies along. That number is the
-# coordinate:
+# **A projection is a number times the vector it lies along. That number is the
+# coordinate,** so
+# $\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2$.
 
 
 # %%
@@ -192,9 +316,9 @@ def coordinate_2(x: Vector) -> Real:
 coordinate_2(x)
 
 # %% [markdown]
-# $R_{\pi/2}$ takes $\vec{\mathbf{e}}_1$ to
-# $\vec{\mathbf{e}}_2$, and $\vec{\mathbf{e}}_2$ to $-\vec{\mathbf{e}}_1$, so each
-# projection turns onto the other axis:
+# **$R_{\pi/2}$ takes $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{e}}_2$, and
+# $\vec{\mathbf{e}}_2$ to $-\vec{\mathbf{e}}_1$, so each projection turns onto the other
+# axis.** It is linear, because it is built from the coordinates.
 
 
 # %%
@@ -205,10 +329,35 @@ def quarter_turn(x: Vector) -> Vector:
 quarter_turn(x)
 
 # %%
-rotation_figures.quarter(x=x, quarter_turn=quarter_turn(x), values=values)
+figures.turns(
+    x=x,
+    quarter_turn=quarter_turn(x),
+    half_turn=quarter_turn(quarter_turn(x)),
+    values=values,
+)
 
 # %% [markdown]
-# Twice is a half turn:
+# **It keeps the length, and $R_{\pi/2}(\vec{\mathbf{x}})$ is perpendicular to
+# $\vec{\mathbf{x}}$.**
+#
+# **Why:** the two coordinates trade places and one changes sign, so the sum of their
+# squares is the same. And $|\vec{\mathbf{x}} + R_{\pi/2}(\vec{\mathbf{x}})|^2 = (x_1 -
+# x_2)^2 + (x_2 + x_1)^2 = 2 *
+# |\vec{\mathbf{x}}|^2$.
+#
+# **Check:** the length, squared.
+
+# %%
+show_difference(quarter_turn(x).magnitude_squared(), x.magnitude_squared())
+
+# %% [markdown]
+# **Check:** perpendicular.
+
+# %%
+show_perpendicular(x, quarter_turn(x))
+
+# %% [markdown]
+# **Twice is a half turn, $-\vec{\mathbf{x}}$.** So three more quarter turns undo one.
 
 # %%
 quarter_turn(quarter_turn(x))
@@ -216,10 +365,10 @@ quarter_turn(quarter_turn(x))
 # %% [markdown]
 # ## Rotate from $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$
 #
-# $\vec{\mathbf{e}}_1$ goes to $\vec{\mathbf{a}} /
-# |\vec{\mathbf{a}}|$, $\vec{\mathbf{e}}_2$ goes to that vector's quarter turn, and
-# $\vec{\mathbf{x}}$ keeps its coordinates on the turned axes. To turn back, use
-# $\vec{\mathbf{a}}$ with its second coordinate negated.
+# **$\vec{\mathbf{e}}_1$ goes to $\vec{\mathbf{a}} / |\vec{\mathbf{a}}|$,
+# $\vec{\mathbf{e}}_2$ goes to that vector's quarter turn, and $\vec{\mathbf{x}}$ keeps
+# its coordinates on the turned axes.** It is linear, for the same reason as the quarter
+# turn. To turn back, use $\vec{\mathbf{a}}$ with its second coordinate negated.
 
 
 # %%
@@ -245,17 +394,125 @@ rotation_from_e_1(a)(x)
 figures.rotation_from_e_1(a=a, x=x, y=rotation_from_e_1(a)(x), values=values)
 
 # %% [markdown]
-# Turning back lays $\vec{\mathbf{a}}$ on the $\vec{\mathbf{e}}_1$ axis, at its own
-# length:
+# **It keeps lengths.**
+#
+# **Why:** the turned axes are perpendicular and of length $1$, so by Pythagoras the
+# length squared of $x_1$ of one plus $x_2$ of the other is $x_1^2 + x_2^2$.
+#
+# **Check:**
 
 # %%
-inverse(rotation_from_e_1(a))(a)
+show_difference(rotation_from_e_1(a)(x).magnitude_squared(), x.magnitude_squared())
+
+# %% [markdown]
+# **So it keeps distances, every angle, and every right angle.**
+#
+# **Why:** it is linear, so the distance between two turned tips is the length of the
+# turned difference,
+# $|R(\vec{\mathbf{x}}) - R(\vec{\mathbf{y}})| = |R(\vec{\mathbf{x}} - \vec{\mathbf{y}})| = |\vec{\mathbf{x}} - \vec{\mathbf{y}}|$.
+# A triangle and its turned copy then have the same three sides, so the same angles.
+#
+# **The turn back undoes it.**
+#
+# **Why:** with $\vec{\mathbf{a}}$'s second coordinate negated, the turn sends
+# $\vec{\mathbf{a}} / |\vec{\mathbf{a}}|$ to
+# $(a_1 * a_1 + a_2 * a_2) / |\vec{\mathbf{a}}|^2 * \vec{\mathbf{e}}_1 = \vec{\mathbf{e}}_1$,
+# and its quarter turn to $\vec{\mathbf{e}}_2$. Both maps are linear, so undoing the two
+# axes undoes every $\vec{\mathbf{x}}$.
+#
+# **Check:** there and back.
+
+# %%
+show_difference(inverse(rotation_from_e_1(a))(rotation_from_e_1(a)(x)), x)
+
+# %% [markdown]
+# **Check:** back and there.
+
+# %%
+show_difference(rotation_from_e_1(a)(inverse(rotation_from_e_1(a))(x)), x)
+
+# %% [markdown]
+# **Turning back lays $\vec{\mathbf{a}}$ on the $\vec{\mathbf{e}}_1$ axis, at its own
+# length.** Call the turned vectors $\vec{\mathbf{a}}'$ and $\vec{\mathbf{x}}'$:
+
+# %%
+a_turned: Vector = inverse(rotation_from_e_1(a))(a)
+a_turned
+
+# %%
+x_turned: Vector = inverse(rotation_from_e_1(a))(x)
+x_turned
+
+# %%
+projection_figures.rotated(
+    a=a,
+    x=x,
+    a_rotated=a_turned,
+    x_rotated=x_turned,
+    values=values,
+)
+
+# %% [markdown]
+# ## Rotate by an angle
+#
+# **$R_\theta$ is the rotation from $\vec{\mathbf{e}}_1$ to
+# $\cos(\theta) * \vec{\mathbf{e}}_1 + \sin(\theta) * \vec{\mathbf{e}}_2$,** the point
+# of the unit circle at the angle $\theta$.
+
+
+# %%
+def rotation_by(theta: Real) -> InvertibleFunction[Vector]:
+    return rotation_from_e_1(
+        G.from_real(sympy.cos(theta)) * e_1 + G.from_real(sympy.sin(theta)) * e_2
+    )
+
+
+rotation_by(theta)(x)
+
+# %%
+angle_figures.plane(x=x, rotated=rotation_by(theta)(x), values=values)
+
+# %% [markdown]
+# **It blends $\vec{\mathbf{x}}$ with its quarter turn:**
+#
+# $$R_\theta(\vec{\mathbf{x}}) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$$
+#
+# **Why:** put the unit vector into the definition and collect the $\cos(\theta)$ terms
+# and the $\sin(\theta)$ terms: they are
+# $x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2$ and
+# $x_1 * \vec{\mathbf{e}}_2 - x_2 * \vec{\mathbf{e}}_1$. Every rotation from
+# $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$ is this one, for the angle with
+# $\cos(\theta) = a_1 / |\vec{\mathbf{a}}|$ and
+# $\sin(\theta) = a_2 / |\vec{\mathbf{a}}|$.
+#
+# **Check:**
+
+# %%
+blend: Vector = G.from_real(sympy.cos(theta)) * x + G.from_real(
+    sympy.sin(theta)
+) * quarter_turn(x)
+show_difference(rotation_by(theta)(x), blend)
+
+# %% [markdown]
+# **A rotation commutes with the quarter turn. So it is fixed by where it sends one
+# vector.**
+#
+# **Why:** the quarter turn is linear and passes through both terms of the blend. Then
+# if two rotations agree on $\vec{\mathbf{v}}$ they agree on
+# $R_{\pi/2}(\vec{\mathbf{v}})$, and those two are axes, so they agree everywhere.
+#
+# **Check:**
+
+# %%
+show_difference(
+    quarter_turn(rotation_from_e_1(a)(x)), rotation_from_e_1(a)(quarter_turn(x))
+)
 
 # %% [markdown]
 # ## Rotate from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$
 #
-# $\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$, then
-# $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{b}}$:
+# **$\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$, then $\vec{\mathbf{e}}_1$ to
+# $\vec{\mathbf{b}}$:**
 #
 # $$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}} = R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}} \circ (R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{a}}})^{-1}$$
 
@@ -272,36 +529,41 @@ rotated
 figures.rotation_from_a_to_b(a=a, b=b, x=x, y=rotated, values=values)
 
 # %% [markdown]
-# $\vec{\mathbf{a}}$ lands on $\vec{\mathbf{b}}$'s direction and keeps its own length:
+# **$\vec{\mathbf{a}}$ lands on $\vec{\mathbf{b}}$'s direction and keeps its own
+# length:**
 
 # %%
 rotation_from_to(a, b)(a).simplified()
 
 # %% [markdown]
-# ## Project onto $\vec{\mathbf{a}}$, reject from $\vec{\mathbf{a}}$
+# **It keeps lengths and angles, it is $R_\theta$ for the angle $\theta$ from
+# $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$, and the rotation from $\vec{\mathbf{b}}$ to
+# $\vec{\mathbf{a}}$ undoes it.**
 #
-# Turn $\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$, project there, turn back.
-# $\vec{\mathbf{x}}$ in the turned picture is $\vec{\mathbf{x}}'$:
+# **Why:** it is two maps that keep lengths and angles. It commutes with the quarter
+# turn, as both of its steps do, and it sends $\vec{\mathbf{a}}$ where $R_\theta$ does,
+# so it is $R_\theta$. Its inverse is the two steps undone in the other order.
+#
+# **Check:** the length, squared.
 
 # %%
-x_turned: Vector = inverse(rotation_from_e_1(a))(x)
-x_turned
-
-# %%
-projection_figures.rotated(
-    a=a,
-    x=x,
-    a_rotated=inverse(rotation_from_e_1(a))(a),
-    x_rotated=x_turned,
-    values=values,
-)
+show_difference(rotated.magnitude_squared(), x.magnitude_squared())
 
 # %% [markdown]
-# Project onto $\vec{\mathbf{e}}_1$ there:
+# **Check:** there and back.
+
+# %%
+show_difference(rotation_from_to(b, a)(rotated), x)
+
+# %% [markdown]
+# ## Project onto $\vec{\mathbf{a}}$, reject from $\vec{\mathbf{a}}$
+#
+# **Turn $\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$, project there, turn back.** In the
+# turned picture:
 
 # %%
 projection_figures.base(
-    a_rotated=inverse(rotation_from_e_1(a))(a),
+    a_rotated=a_turned,
     x_rotated=x_turned,
     along=project_onto_e_1(x_turned),
     values=values,
@@ -341,15 +603,48 @@ figures.split(
 )
 
 # %% [markdown]
-# They add back to $\vec{\mathbf{x}}$:
+# **They add back to $\vec{\mathbf{x}}$. The projection is along $\vec{\mathbf{a}}$, and
+# the rejection is perpendicular to it. Projecting twice changes nothing.**
+#
+# **Why:** the two parts of $\vec{\mathbf{x}}'$ add to $\vec{\mathbf{x}}'$, and the turn
+# back is linear. It carries the $\vec{\mathbf{e}}_1$ axis to $\vec{\mathbf{a}}$'s line
+# and keeps the right angle. A projection, turned to $\vec{\mathbf{e}}_1$, is already on
+# the axis.
+#
+# **Check:** the sum.
 
 # %%
 (project(onto=a, x=x) + reject(away_from=a, x=x)).simplified()
 
 # %% [markdown]
+# **Check:** perpendicular.
+
+# %%
+show_perpendicular(project(onto=a, x=x), reject(away_from=a, x=x))
+
+# %% [markdown]
+# **Check:** twice.
+
+# %%
+show_difference(project(onto=a, x=project(onto=a, x=x)), project(onto=a, x=x))
+
+# %% [markdown]
+# **Everything perpendicular to $\vec{\mathbf{a}}$ is a multiple of
+# $R_{\pi/2}(\vec{\mathbf{a}})$. So $\vec{\mathbf{x}}$ splits into a part along
+# $\vec{\mathbf{a}}$ and a part across in only one way.**
+#
+# **Why:** turn $\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$. A vector $\vec{\mathbf{v}}'$
+# with $|\vec{\mathbf{v}}' + \vec{\mathbf{e}}_1|^2 = |\vec{\mathbf{v}}'|^2 + 1$ has
+# first coordinate $0$, since the left side is $|\vec{\mathbf{v}}'|^2 + 1 + 2 * v'_1$.
+# So $\vec{\mathbf{v}}'$ is on the $\vec{\mathbf{e}}_2$ axis, and turned back, on the
+# line of $R_{\pi/2}(\vec{\mathbf{a}})$. Then the difference of two splits of
+# $\vec{\mathbf{x}}$ is along $\vec{\mathbf{a}}$ and across it at once: a multiple of
+# $\vec{\mathbf{a}}$ whose first turned coordinate is $0$, which is zero.
+
+# %% [markdown]
 # ## Reflect across $\vec{\mathbf{a}}$
 #
-# Keep the projection, flip the rejection:
+# **Keep the projection, flip the rejection:**
 
 
 # %%
@@ -369,9 +664,28 @@ reflection_figures.parts(
 )
 
 # %% [markdown]
+# **It keeps lengths, and twice changes nothing.**
+#
+# **Why:** $\vec{\mathbf{x}}$ and its reflection are the hypotenuses of two right
+# triangles with the same legs. The reflection's part along $\vec{\mathbf{a}}$ is the
+# same projection and its part across is the flipped rejection, so flipping again gives
+# $\vec{\mathbf{x}}$.
+#
+# **Check:** the length, squared.
+
+# %%
+show_difference(reflect(across=a, x=x).magnitude_squared(), x.magnitude_squared())
+
+# %% [markdown]
+# **Check:** twice.
+
+# %%
+show_difference(reflect(across=a, x=reflect(across=a, x=x)), x)
+
+# %% [markdown]
 # ## The geometric product
 #
-# Measure $\vec{\mathbf{b}}$ against $\vec{\mathbf{a}}$: turned with
+# **Measure $\vec{\mathbf{b}}$ against $\vec{\mathbf{a}}$:** turned with
 # $\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$, it reaches $b'_1$ along $\vec{\mathbf{a}}$
 # and $b'_2$ across.
 
@@ -383,9 +697,8 @@ b_turned
 product_figures.product(a=a, b=b, foot=project(onto=a, x=b), values=values)
 
 # %% [markdown]
-# Keep both numbers, times
-# $|\vec{\mathbf{a}}|$, and mark the one across with $\vec{\mathbf{e}}_1 *
-# \vec{\mathbf{e}}_2$:
+# **Keep both numbers, times $|\vec{\mathbf{a}}|$, and mark the one across with
+# $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$:**
 #
 # $$\vec{\mathbf{a}} * \vec{\mathbf{b}} = |\vec{\mathbf{a}}| * (b'_1 + b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$$
 
@@ -400,24 +713,148 @@ product: Versor = (
 product
 
 # %% [markdown]
-# The plain number is the **dot**, $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}$. It is $0$
-# when the two are perpendicular:
+# **Read with coordinates,** the turn back gives $b'_1 = (a_1 * b_1 + a_2 * b_2) /
+# |\vec{\mathbf{a}}|$ and $b'_2 = (a_1 * b_2 - a_2 * b_1) / |\vec{\mathbf{a}}|$, so
+#
+# $$\vec{\mathbf{a}} * \vec{\mathbf{b}} = (a_1 * b_1 + a_2 * b_2) + (a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$$
+#
+# which also says what the product is when $\vec{\mathbf{a}}$ is zero.
+#
+# **Read with the angle $\theta$ from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$,** the
+# turn keeps $\vec{\mathbf{b}}$'s length and that angle, so
+# $\vec{\mathbf{b}}' = |\vec{\mathbf{b}}| * (\cos(\theta) * \vec{\mathbf{e}}_1 + \sin(\theta) * \vec{\mathbf{e}}_2)$
+# and
+#
+# $$\vec{\mathbf{a}} * \vec{\mathbf{b}} = |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$$
+#
+# **Check** of the second reading, with $R_\theta(\vec{\mathbf{a}})$ as the vector at
+# the angle $\theta$ from $\vec{\mathbf{a}}$:
+
+# %%
+show_difference(
+    a * rotation_by(theta)(a),
+    G.from_real(a.magnitude_squared())
+    * (G.from_real(sympy.cos(theta)) + G.from_real(sympy.sin(theta)) * (e_1 * e_2)),
+)
+
+# %% [markdown]
+# **The plain number is the dot,
+# $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \cos(\theta)$:**
+# $|\vec{\mathbf{a}}|$ times the signed length of $\vec{\mathbf{b}}$'s projection onto
+# $\vec{\mathbf{a}}$. It is the same in either order.
 
 # %%
 a.dot(b)
 
+# %%
+dot_figures.vectors(a=a, b=b, along=project(onto=a, x=b), values=values)
+
 # %% [markdown]
-# The rest is the **wedge**, $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$, the signed
-# area. It is $0$ when the two are parallel:
+# **It is $0$ exactly when the two are perpendicular.**
+#
+# **Why:**
+# $|\vec{\mathbf{a}} + \vec{\mathbf{b}}|^2 = |\vec{\mathbf{a}}|^2 + |\vec{\mathbf{b}}|^2 + 2 * (\vec{\mathbf{a}} \cdot \vec{\mathbf{b}})$,
+# by expanding the squares of the coordinates.
+#
+# **Check:**
+
+# %%
+show_difference(
+    (a + b).magnitude_squared(),
+    a.magnitude_squared() + b.magnitude_squared() + 2 * a.dot(b).scalar_part(),
+)
+
+# %% [markdown]
+# **The rest is the wedge,
+# $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}} = |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$:**
+# base $|\vec{\mathbf{a}}|$ times height $|\vec{\mathbf{b}}| * \sin(\theta)$, the area
+# of the parallelogram, with a sign for which way round $\vec{\mathbf{a}}$ turns to
+# $\vec{\mathbf{b}}$.
 
 # %%
 a ^ b
 
+# %%
+figures.area(
+    first=a,
+    second=b,
+    first_name=r"\vec{\mathbf{a}}",
+    second_name=r"\vec{\mathbf{b}}",
+    values=values,
+)
+
+# %% [markdown]
+# **Swapping the two flips its sign.**
+#
+# **Why:** the angle from $\vec{\mathbf{b}}$ to $\vec{\mathbf{a}}$ is $-\theta$.
+
+# %%
+b ^ a
+
+# %%
+figures.area(
+    first=b,
+    second=a,
+    first_name=r"\vec{\mathbf{b}}",
+    second_name=r"\vec{\mathbf{a}}",
+    values=values,
+)
+
+# %% [markdown]
+# **Check:** the two orders, added.
+
+# %%
+(a ^ b) + (b ^ a)
+
+# %% [markdown]
+# **It is $0$ exactly when the two are parallel.** So
+# $\vec{\mathbf{a}} \wedge \vec{\mathbf{a}} = 0$.
+#
+# **Why:** $b'_2 = 0$ says $\vec{\mathbf{b}}'$ is on the $\vec{\mathbf{e}}_1$ axis, and
+# turned back, on $\vec{\mathbf{a}}$'s line.
+
+# %%
+a ^ a
+
+# %% [markdown]
+# **In the other order the product is
+# $\vec{\mathbf{b}} * \vec{\mathbf{a}} = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} - \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.**
+# So the dot is half the sum of the two orders, and the wedge half the difference.
+
+# %%
+b * a
+
+# %% [markdown]
+# **Check:** half the sum, minus the dot.
+
+# %%
+show_difference(G.from_real(sympy.Rational(1, 2)) * (a * b + b * a), a.dot(b))
+
+# %% [markdown]
+# **Check:** half the difference, minus the wedge.
+
+# %%
+show_difference(G.from_real(sympy.Rational(1, 2)) * (a * b - b * a), a ^ b)
+
+# %% [markdown]
+# **The dot squared plus the area squared is
+# $|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2$.**
+#
+# **Why:** $\cos(\theta)^2 + \sin(\theta)^2 = 1$.
+#
+# **Check:**
+
+# %%
+show_difference(
+    a.dot(b).scalar_part() ** 2 + (a ^ b).magnitude_squared(),
+    a.magnitude_squared() * b.magnitude_squared(),
+)
+
 # %% [markdown]
 # ## The rules for $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$
 #
-# Put $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$ into that definition. A unit vector
-# times itself is $1$:
+# Put $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$ into that definition. **A unit
+# vector times itself is $1$:**
 
 # %%
 e_1 * e_1
@@ -426,16 +863,58 @@ e_1 * e_1
 e_2 * e_2
 
 # %% [markdown]
-# Along $\vec{\mathbf{e}}_2$, $\vec{\mathbf{e}}_1$ reaches
-# $0$; across, measured along $\vec{\mathbf{e}}_2$'s quarter turn
-# $-\vec{\mathbf{e}}_1$, it reaches $-1$. So swapping flips the sign:
+# **Swapping the two flips the sign.** Along $\vec{\mathbf{e}}_2$, $\vec{\mathbf{e}}_1$
+# reaches $0$; across, measured along $\vec{\mathbf{e}}_2$'s quarter turn
+# $-\vec{\mathbf{e}}_1$, it reaches $-1$:
 
 # %%
 e_2 * e_1
 
+# %%
+figures.area(
+    first=1 * e_1,
+    second=1 * e_2,
+    first_name=r"\vec{\mathbf{e}}_1",
+    second_name=r"\vec{\mathbf{e}}_2",
+    values=values,
+)
+
+# %%
+figures.area(
+    first=1 * e_2,
+    second=1 * e_1,
+    first_name=r"\vec{\mathbf{e}}_2",
+    second_name=r"\vec{\mathbf{e}}_1",
+    values=values,
+)
+
 # %% [markdown]
-# Multiply every term by every term, and those rules give the same product. At the plot
-# values:
+# **The product distributes over a sum,**
+# $\vec{\mathbf{a}} * (\vec{\mathbf{b}} + \vec{\mathbf{x}}) = \vec{\mathbf{a}} * \vec{\mathbf{b}} + \vec{\mathbf{a}} * \vec{\mathbf{x}}$,
+# and the same on the other side.
+#
+# **Why:** in the coordinate reading, every term has one coordinate of each vector. In
+# the picture, projections add.
+
+# %%
+figures.shadows(
+    a=a,
+    b=b,
+    x=x,
+    b_projection=project(onto=a, x=b),
+    sum_projection=project(onto=a, x=b + x),
+    values=values,
+)
+
+# %% [markdown]
+# **Check:**
+
+# %%
+show_difference(a * (b + x), a * b + a * x)
+
+# %% [markdown]
+# **So multiplying every term by every term, with those rules, gives the same product.**
+# At the plot values:
 
 # %%
 show_mult(at_values(a, values), at_values(b, values))
@@ -447,86 +926,161 @@ show_mult(at_values(a, values), at_values(b, values))
 show_mult(a, b)
 
 # %% [markdown]
-# Its difference from the product built above:
+# **Check:** minus the product built above.
 
 # %%
 show_difference(product, a * b)
 
 # %% [markdown]
-# Distributing also says how to multiply more than two vectors, and grouping does not
-# matter:
+# ## More than two factors
+#
+# **This is a definition.** A product of two vectors is a number plus an area, so a
+# third factor needs products of those. Call $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$
+# by the name $I$. The four pieces $1$, $\vec{\mathbf{e}}_1$, $\vec{\mathbf{e}}_2$ and
+# $I$ multiply by the three rules above, a row times a column:
+#
+# | | $1$ | $\vec{\mathbf{e}}_1$ | $\vec{\mathbf{e}}_2$ | $I$ |
+# | -- | -- | -- | -- | -- |
+# | $1$ | $1$ | $\vec{\mathbf{e}}_1$ | $\vec{\mathbf{e}}_2$ | $I$ |
+# | $\vec{\mathbf{e}}_1$ | $\vec{\mathbf{e}}_1$ | $1$ | $I$ | $\vec{\mathbf{e}}_2$ |
+# | $\vec{\mathbf{e}}_2$ | $\vec{\mathbf{e}}_2$ | $-I$ | $1$ | $-\vec{\mathbf{e}}_1$ |
+# | $I$ | $I$ | $-\vec{\mathbf{e}}_2$ | $\vec{\mathbf{e}}_1$ | $-1$ |
+#
+# and sums multiply by distributing.
+#
+# **Grouping does not matter.**
+#
+# **Why:** the product is linear in each factor, so it is enough that grouping does not
+# matter for the four pieces, and that is a finite list read off the table. The check
+# runs all of it at once.
+#
+# **Check:**
 
 # %%
 show_difference((x * a) * b, x * (a * b))
 
 # %% [markdown]
-# $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ on the right is the quarter turn:
+# **$I$ on the right is the quarter turn,** by distributing and the table:
 
 # %%
 x * (e_1 * e_2)
 
 # %% [markdown]
-# so it squares to $-1$:
+# **On the left it is the quarter turn the other way,**
+# $I * \vec{\mathbf{x}} = -(\vec{\mathbf{x}} * I)$:
+
+# %%
+(e_1 * e_2) * x + x * (e_1 * e_2)
+
+# %% [markdown]
+# **It squares to $-1$,** the half turn:
 
 # %%
 (e_1 * e_2) * (e_1 * e_2)
 
 # %% [markdown]
-# A vector times itself is its length squared:
+# **A vector times itself is its length squared.**
+#
+# **Why:** straight from the definition. $\vec{\mathbf{a}}$ measured against itself
+# reaches $|\vec{\mathbf{a}}|$ along and $0$ across.
 
 # %%
 a * a
 
 # %% [markdown]
-# so a vector has an inverse, $\vec{\mathbf{a}} / |\vec{\mathbf{a}}|^2$:
+# **So a vector has an inverse, $\vec{\mathbf{a}} / |\vec{\mathbf{a}}|^2$:**
 
 # %%
 a.inverse()
 
+# %%
+inverse_figures.plane(a=a, inverse=a.inverse(), values=values)
+
+# %% [markdown]
+# **Check:**
+
+# %%
+(a * a.inverse()).simplified()
+
+# %% [markdown]
+# **An area has one too:** $I * I = -1$, so $I^{-1} = -I$.
+
+# %%
+e_12.inverse()
+
+# %% [markdown]
+# **The inverse of a product is the inverses in the other order,** since
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}} * \vec{\mathbf{b}}^{-1} * \vec{\mathbf{a}}^{-1} = 1$.
+#
+# **Check:**
+
+# %%
+show_difference((a * b).inverse(), b.inverse() * a.inverse())
+
 # %% [markdown]
 # ## The same operations, as products
 #
-# Projection, $(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$:
+# Each is the operation already drawn, so there is no new picture, and each check
+# subtracts the one built by rotating.
+#
+# **Projection, $(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$, and
+# rejection, $(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$.**
+#
+# **Why:**
+# $\vec{\mathbf{x}} = \vec{\mathbf{x}} * \vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1} + (\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$.
+# The first part is a number times $\vec{\mathbf{a}}$. The second is a number times
+# $I * \vec{\mathbf{a}}$, a quarter turn of $\vec{\mathbf{a}}$, so it is across. There
+# is only one such split.
 
 # %%
 projection: Vector = (x.dot(a) * a.inverse()).simplified()
 projection
 
 # %% [markdown]
-# minus the one from rotating:
+# **Check:**
 
 # %%
 show_difference(projection, project(onto=a, x=x))
-
-# %% [markdown]
-# Rejection, $(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$:
 
 # %%
 rejection: Vector = ((x ^ a) * a.inverse()).simplified()
 rejection
 
 # %% [markdown]
-# minus the one from rotating:
+# **Check:**
 
 # %%
 show_difference(rejection, reject(away_from=a, x=x))
 
 # %% [markdown]
-# Reflection, $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$:
+# **Reflection, $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$.**
+#
+# **Why:** write $\vec{\mathbf{x}} = \vec{\mathbf{p}} + \vec{\mathbf{r}}$, along and
+# across. $\vec{\mathbf{a}} * \vec{\mathbf{p}} = \vec{\mathbf{p}} * \vec{\mathbf{a}}$,
+# both orders being the same dot. $\vec{\mathbf{a}} \cdot \vec{\mathbf{r}} = 0$, so
+# $\vec{\mathbf{a}} * \vec{\mathbf{r}} = \vec{\mathbf{a}} \wedge \vec{\mathbf{r}} = -(\vec{\mathbf{r}} * \vec{\mathbf{a}})$.
+# Then
+# $\vec{\mathbf{a}} * (\vec{\mathbf{p}} + \vec{\mathbf{r}}) * \vec{\mathbf{a}}^{-1} = (\vec{\mathbf{p}} - \vec{\mathbf{r}}) * \vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = \vec{\mathbf{p}} - \vec{\mathbf{r}}$.
 
 # %%
 reflection: Vector = (a * x * a.inverse()).simplified()
 reflection
 
 # %% [markdown]
-# minus the one from rotating:
+# **Check:**
 
 # %%
 show_difference(reflection, reflect(across=a, x=x))
 
 # %% [markdown]
-# Rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$,
-# $\vec{\mathbf{x}} * \vec{\mathbf{a}} * \vec{\mathbf{b}} / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)$:
+# **Rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$,
+# $\vec{\mathbf{x}} * \vec{\mathbf{a}} * \vec{\mathbf{b}} / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)$.**
+#
+# **Why:**
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}} / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|) = \cos(\theta) + \sin(\theta) * I$,
+# and $\vec{\mathbf{x}}$ times that is
+# $\cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$, the
+# blend $R_\theta(\vec{\mathbf{x}})$.
 
 # %%
 rotation: Vector = (
@@ -535,16 +1089,59 @@ rotation: Vector = (
 rotation
 
 # %% [markdown]
-# minus the one through $\vec{\mathbf{e}}_1$:
+# **Check:**
 
 # %%
 show_difference(rotation, rotated)
 
 # %% [markdown]
+# **Two reflections, across $\vec{\mathbf{a}}$ and then across $\vec{\mathbf{b}}$, turn
+# by twice the angle from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$:**
+#
+# $$\vec{\mathbf{b}} * (\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}) * \vec{\mathbf{b}}^{-1} = \vec{\mathbf{x}} * (\vec{\mathbf{a}} * \vec{\mathbf{b}}) * (\vec{\mathbf{a}} * \vec{\mathbf{b}}) / (|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2)$$
+#
+# **Why:** a number plus an area passes a vector with the area's sign flipped, because
+# $I * \vec{\mathbf{x}} = -(\vec{\mathbf{x}} * I)$. So
+# $(\vec{\mathbf{b}} * \vec{\mathbf{a}}) * \vec{\mathbf{x}} = \vec{\mathbf{x}} * (\vec{\mathbf{a}} * \vec{\mathbf{b}})$.
+# And
+# $\vec{\mathbf{a}}^{-1} * \vec{\mathbf{b}}^{-1} = \vec{\mathbf{a}} * \vec{\mathbf{b}} / (|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2)$.
+# The right side is the rotation above, applied twice.
+
+# %%
+reflected_twice: Vector = (b * reflection * b.inverse()).simplified()
+reflected_twice
+
+# %%
+figures.two_mirrors(
+    a=a,
+    b=b,
+    x=x,
+    once=reflection,
+    twice=reflected_twice,
+    values=values,
+)
+
+# %% [markdown]
+# **Check:** passing the vector.
+
+# %%
+show_difference((b * a) * x, x * (a * b))
+
+# %% [markdown]
+# **Check:** the two reflections, minus the right side.
+
+# %%
+show_difference(
+    reflected_twice,
+    G.from_real(1 / (a.magnitude_squared() * b.magnitude_squared()))
+    * (x * (a * b) * (a * b)),
+)
+
+# %% [markdown]
 # ## A frame
 #
-# Two vectors that are not parallel, $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}} \neq 0$,
-# rule their own graph paper:
+# **Two vectors that are not parallel,
+# $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}} \neq 0$, rule their own graph paper:**
 
 # %%
 figures.frame(a=a, b=b, values=values)
@@ -572,37 +1169,54 @@ by_rotating: Vector = reject(away_from=a, x=b)
 by_rotating
 
 # %% [markdown]
-# The same vector:
+# **Why** they are the same: both are the rejection, whose sum with the projection is
+# $\vec{\mathbf{b}}$.
+#
+# **Check:**
 
 # %%
 show_difference(by_subtracting, by_rotating)
 
 # %% [markdown]
-# **Divide the area by $\vec{\mathbf{a}}$**, $\vec{\mathbf{a}}^{-1} * (\vec{\mathbf{a}}
-# \wedge \vec{\mathbf{b}})$:
+# **Divide the area by $\vec{\mathbf{a}}$**,
+# $\vec{\mathbf{a}}^{-1} * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})$:
 
 # %%
 by_dividing: Vector = (a.inverse() * (a ^ b)).simplified()
 by_dividing
 
 # %% [markdown]
-# The same vector:
+# **Why** it is the same:
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}} = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$,
+# so
+# $\vec{\mathbf{b}} = \vec{\mathbf{a}}^{-1} * (\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}) + \vec{\mathbf{a}}^{-1} * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})$.
+# The first part is the projection, so the second is the rejection.
+#
+# **Check:**
 
 # %%
 show_difference(by_subtracting, by_dividing)
 
 # %% [markdown]
-# **Multiply the area by $\vec{\mathbf{a}}$** (Hestenes), $\vec{\mathbf{a}} *
-# (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})$: no division, and $|\vec{\mathbf{a}}|^2$
-# times longer:
+# **Multiply the area by $\vec{\mathbf{a}}$** (Hestenes),
+# $\vec{\mathbf{a}} * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})$: no division, and
+# $|\vec{\mathbf{a}}|^2$ times longer.
+#
+# **Why:** $\vec{\mathbf{a}} = |\vec{\mathbf{a}}|^2 * \vec{\mathbf{a}}^{-1}$.
 
 # %%
 by_multiplying: Vector = (a * (a ^ b)).simplified()
 by_multiplying
 
 # %% [markdown]
-# **Quarter turn $\vec{\mathbf{a}}$:** the same line, but $\vec{\mathbf{b}}$'s side and
-# length are lost:
+# **Check:**
+
+# %%
+show_difference(by_multiplying, G.from_real(a.magnitude_squared()) * by_subtracting)
+
+# %% [markdown]
+# **Quarter turn $\vec{\mathbf{a}}$:** the same line, since everything perpendicular to
+# $\vec{\mathbf{a}}$ is on it, but $\vec{\mathbf{b}}$'s side and length are lost:
 
 # %%
 quarter_turn(a)
@@ -633,17 +1247,88 @@ figures.keep_either(
 )
 
 # %% [markdown]
-# Either way the area is unchanged, now base times height:
+# **Either way the area is unchanged, now base times height.**
+#
+# **Why:** the rejection is $\vec{\mathbf{b}} - k * \vec{\mathbf{a}}$, and
+# $\vec{\mathbf{a}} \wedge (\vec{\mathbf{b}} - k * \vec{\mathbf{a}}) = \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$
+# because $\vec{\mathbf{a}} \wedge \vec{\mathbf{a}} = 0$: the cell slides along its
+# base.
+
+# %%
+figures.sheared(a=a, b=b, rejection=by_subtracting, values=values)
+
+# %% [markdown]
+# **Check:**
 
 # %%
 show_difference(a ^ by_subtracting, a ^ b)
 
 # %% [markdown]
+# ## QR
+#
+# **The frame's map sends $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$ and
+# $\vec{\mathbf{e}}_2$ to $\vec{\mathbf{b}}$:**
+# $f(\vec{\mathbf{x}}) = x_1 * \vec{\mathbf{a}} + x_2 * \vec{\mathbf{b}}$.
+
+
+# %%
+def frame_map(a: Vector, b: Vector, x: Vector) -> Vector:
+    return G.from_real(coordinate_1(x)) * a + G.from_real(coordinate_2(x)) * b
+
+
+frame_map(a, b, x)
+
+# %% [markdown]
+# **It is a triangle and then a rotation, $f = Q \circ R$.** $Q$ is the rotation from
+# $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$. $R$ is the frame's map of the turned
+# frame, $\vec{\mathbf{a}}'$ and $\vec{\mathbf{b}}'$, both already computed:
+
+# %%
+R_matrix: sympy.Matrix = sympy.Matrix(
+    [
+        [coordinate_1(a_turned), coordinate_1(b_turned)],
+        [coordinate_2(a_turned), coordinate_2(b_turned)],
+    ]
+)
+R_matrix
+
+# %%
+figures.turned_frame(a=a, b=b, a_turned=a_turned, b_turned=b_turned, values=values)
+
+# %% [markdown]
+# **Why:** $Q^{-1}$ is linear, so
+# $Q^{-1}(f(\vec{\mathbf{x}})) = x_1 * \vec{\mathbf{a}}' + x_2 * \vec{\mathbf{b}}'$.
+# $\vec{\mathbf{a}}'$ lies on the $\vec{\mathbf{e}}_1$ axis, which is the $0$ in the
+# corner. The entries are $|\vec{\mathbf{a}}|$, the dot over $|\vec{\mathbf{a}}|$, and
+# the signed area over $|\vec{\mathbf{a}}|$, which is the cell's signed height.
+#
+# **Check:** $Q(R(\vec{\mathbf{x}}))$ minus $f(\vec{\mathbf{x}})$.
+
+# %%
+show_difference(
+    rotation_from_e_1(a)(frame_map(a_turned, b_turned, x)), frame_map(a, b, x)
+)
+
+# %% [markdown]
+# **The diagonal multiplies to the signed area,** base times height.
+#
+# **Check:**
+
+# %%
+show_difference(
+    coordinate_1(a_turned) * coordinate_2(b_turned), (a ^ b).coefficient(e_12)
+)
+
+# %% [markdown]
 # ## Coordinates in a frame
 #
-# Find $s$ and $t$ in $\vec{\mathbf{x}} = s * \vec{\mathbf{a}} + t * \vec{\mathbf{b}}$.
-# Wedge both sides with $\vec{\mathbf{a}}$, and $\vec{\mathbf{a}} \wedge
-# \vec{\mathbf{a}} = 0$ leaves only $t$, one area divided by another:
+# **Every $\vec{\mathbf{x}}$ is $s * \vec{\mathbf{a}} + t * \vec{\mathbf{b}}$ for
+# exactly one $s$ and one $t$.**
+#
+# **Why:** wedge both sides with $\vec{\mathbf{a}}$, and
+# $\vec{\mathbf{a}} \wedge \vec{\mathbf{a}} = 0$ leaves
+# $\vec{\mathbf{a}} \wedge \vec{\mathbf{x}} = t * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})$.
+# So $t$ can only be one area divided by another:
 
 
 # %%
@@ -657,11 +1342,15 @@ t: Real = ratio(a ^ x, a ^ b)
 t
 
 # %% [markdown]
-# Take $t * \vec{\mathbf{b}}$ away, and what is left lies along $\vec{\mathbf{a}}$:
+# Take $t * \vec{\mathbf{b}}$ away. What is left has wedge $0$ with $\vec{\mathbf{a}}$,
+# so it lies along $\vec{\mathbf{a}}$:
 
 # %%
 along_a: Vector = (x - G.from_real(t) * b).simplified()
 along_a
+
+# %%
+(a ^ along_a).simplified()
 
 # %% [markdown]
 # so $s$ is that divided by $\vec{\mathbf{a}}$:
@@ -683,21 +1372,41 @@ at_values(s, values)
 at_values(t, values)
 
 # %% [markdown]
-# Rebuilt from them, minus $\vec{\mathbf{x}}$:
+# **Check:** rebuilt from them, minus $\vec{\mathbf{x}}$.
 
 # %%
 show_difference(G.from_real(s) * a + G.from_real(t) * b, x)
 
 # %% [markdown]
+# **This is the triangle $R$ undone from its last row:** $t = x'_2 / b'_2$, both heights
+# over the same base.
+#
+# **Check:**
+
+# %%
+show_difference(t, coordinate_2(x_turned) / coordinate_2(b_turned))
+
+# %% [markdown]
 # ## The dual
 #
-# $I = \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ is the unit of area, and the dual of
-# $\vec{\mathbf{a}}$ is $\vec{\mathbf{a}} * I^{-1}$:
+# $I = \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ is the unit of area, and **the dual of
+# $\vec{\mathbf{a}}$ is $\vec{\mathbf{a}} * I^{-1}$:**
 
 # %%
 I_inverse: Bivector = e_12.inverse()
 a_dual: Vector = a * I_inverse
 a_dual
+
+# %% [markdown]
+# **It is $\vec{\mathbf{a}}$'s quarter turn the other way, so it has
+# $\vec{\mathbf{a}}$'s length.**
+#
+# **Why:** $I^{-1} = -I$, and $I$ on the right is the quarter turn.
+#
+# **Check:** the dual plus the quarter turn.
+
+# %%
+a_dual + quarter_turn(a)
 
 # %% [markdown]
 # **It is perpendicular to $\vec{\mathbf{a}}$.** The cosine of the angle between them is
@@ -722,7 +1431,7 @@ a_dual
 (G.from_real(a.magnitude_squared()) * I_inverse).simplified()
 
 # %% [markdown]
-# Their difference:
+# **Check:**
 
 # %%
 show_difference(a * a_dual, G.from_real(a.magnitude_squared()) * I_inverse)
@@ -734,8 +1443,8 @@ show_difference(a * a_dual, G.from_real(a.magnitude_squared()) * I_inverse)
 (a * a_dual).r_vector_part(0)
 
 # %% [markdown]
-# The top of the fraction is $0$ and the bottom, $|\vec{\mathbf{a}}| *
-# |\vec{\mathbf{a}}|$, is not:
+# The top of the fraction is $0$ and the bottom,
+# $|\vec{\mathbf{a}}| * |\vec{\mathbf{a}}|$, is not:
 
 # %%
 cos_theta: Real = a.dot(a_dual).scalar_part() / (a.magnitude() * a_dual.magnitude())
@@ -746,3 +1455,87 @@ cos_theta
 
 # %%
 dual_figures.dual(a=a, a_dual=a_dual, values=values)
+
+# %% [markdown]
+# ## The reciprocal frame
+#
+# **Wanted: a vector $\vec{\mathbf{a}}^1$ that reads $s$ with one dot product,**
+# $\vec{\mathbf{a}}^1 \cdot \vec{\mathbf{x}} = s$ for
+# $\vec{\mathbf{x}} = s * \vec{\mathbf{a}} + t * \vec{\mathbf{b}}$, and
+# $\vec{\mathbf{b}}^1$ that reads $t$. Dotting is linear, so that asks for
+#
+# $$\vec{\mathbf{a}}^1 \cdot \vec{\mathbf{a}} = 1, \quad \vec{\mathbf{a}}^1 \cdot \vec{\mathbf{b}} = 0, \quad \vec{\mathbf{b}}^1 \cdot \vec{\mathbf{a}} = 0, \quad \vec{\mathbf{b}}^1 \cdot \vec{\mathbf{b}} = 1$$
+#
+# **They are
+# $\vec{\mathbf{a}}^1 = \vec{\mathbf{b}} * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})^{-1}$
+# and
+# $\vec{\mathbf{b}}^1 = -\vec{\mathbf{a}} * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})^{-1}$.**
+#
+# **Why:** $\vec{\mathbf{a}}^1$ is perpendicular to $\vec{\mathbf{b}}$, so it is a
+# multiple of $\vec{\mathbf{b}}$'s dual. That dual's dot with $\vec{\mathbf{a}}$ is the
+# grade 0 part of
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}} * I^{-1} = (\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}) * I^{-1}$,
+# which is the signed area, the number in $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.
+# Divide the dual by it. For $\vec{\mathbf{b}}^1$ exchange the two, and the area changes
+# sign.
+
+# %%
+area_inverse: Bivector = (a ^ b).inverse()
+a_reciprocal: Vector = (b * area_inverse).simplified()
+a_reciprocal
+
+# %%
+b_reciprocal: Vector = (-1 * (a * area_inverse)).simplified()
+b_reciprocal
+
+# %%
+reciprocal_figures.plane(
+    a=a,
+    b=b,
+    a_reciprocal=a_reciprocal,
+    b_reciprocal=b_reciprocal,
+    values=values,
+)
+
+# %% [markdown]
+# **Check:** the four dot products, $\vec{\mathbf{a}}^1$ in the first row and
+# $\vec{\mathbf{b}}^1$ in the second.
+
+# %%
+sympy.Matrix(
+    [
+        [
+            sympy.simplify(sympy.sympify(reciprocal.dot(vector).scalar_part()))
+            for vector in (a, b)
+        ]
+        for reciprocal in (a_reciprocal, b_reciprocal)
+    ]
+)
+
+# %% [markdown]
+# **Check:** $\vec{\mathbf{a}}^1 \cdot \vec{\mathbf{x}}$ minus $s$.
+
+# %%
+show_difference(a_reciprocal.dot(x).scalar_part(), s)
+
+# %% [markdown]
+# **Check:** $\vec{\mathbf{b}}^1 \cdot \vec{\mathbf{x}}$ minus $t$.
+
+# %%
+show_difference(b_reciprocal.dot(x).scalar_part(), t)
+
+# %% [markdown]
+# **$\vec{\mathbf{b}}^1$ is $\vec{\mathbf{b}}$'s rejection from $\vec{\mathbf{a}}$, over
+# its length squared.**
+#
+# **Why:** the rejection is perpendicular to $\vec{\mathbf{a}}$, and its dot with
+# $\vec{\mathbf{b}}$ is its own length squared, because $\vec{\mathbf{b}}$ is the
+# rejection plus a part along $\vec{\mathbf{a}}$.
+#
+# **Check:**
+
+# %%
+show_difference(
+    b_reciprocal,
+    G.from_real(1 / by_subtracting.magnitude_squared()) * by_subtracting,
+)

@@ -1,19 +1,21 @@
 # One notebook with everything taught in 2D
 
-**Status:** reopened 2026-12-25. The first version is done; the second pass below is not
-started and waits for `tasks/evaluate-everything-in-2d-plan.md`.
+**Status:** the second pass is built (2026-12-25) and waits for the maintainer to read
+the notebook. The plan it was built from was evaluated first
+(`tasks/archive/2026/12/25/evaluate-everything-in-2d-plan.md`).
 
 **Priority:** 2
 
-**Difficulty:** 6
+**Difficulty:** 7
 
 ## BLUF
 
 `notebooks/everything-in-2d.py` tells the whole 2D story with few words. The second pass
 makes it the CliffsNotes version: someone who already knows the material finds in it
-everything they need to understand 2D, with a plot for most things and a quick proof of
-every claim. Done means every row of "What each step has and needs" is settled, the
-notebook runs at two sets of plot values, and the maintainer has read it and agrees.
+everything they need to understand 2D, with a plot for most things, and for every claim
+a derivation and a symbolic check. QR and the reciprocal frame are added. Done means
+every row of "What each step has and needs" is settled, the notebook runs at three sets
+of plot values, and the maintainer has read it and agrees.
 
 ## What the maintainer asked for (William Emerison Six <billsix@gmail.com>, 2026-12-25)
 
@@ -22,15 +24,27 @@ notebook runs at two sets of plot values, and the maintainer has read it and agr
 > notebook for 2d to be the cliffs notes version - if a person already knows the
 > material, that it has everything a person needs to understand, and every proof.
 
+Later the same day, after reading what the evaluation would cover:
+
+> I want qr and reciprical frame in there too. think about it as put derivations as well
+> as symbolic checks.
+
 - **Plots for most things**, scaling a vector first.
-- **A quick proof of everything.** This replaces the first version's rule of no proofs.
+- **A derivation and a symbolic check of every claim.** The derivation says why, in one
+  to four lines of math. The check (`show_difference`) confirms it for all values. This
+  replaces the first version's rule of no proofs.
+- **QR and the reciprocal frame are in.** This replaces the first version's decision to
+  leave them out.
 - **The reader already knows the material** and is reviewing it.
 
 ## Context
 
 Read first: the notebook; its figures in
 `src/gacalc/epixscene/figures/everything_in_2d.py`; `notebooks/README.md`; and
-`tasks/reference/demo-and-book-notebooks.md`.
+`tasks/reference/demo-and-book-notebooks.md`. For QR and the reciprocal frame:
+`notebooks/frame-qr-2d.py`, `notebooks/reference-reciprocal-frame.py`,
+`notebooks/proof-reciprocal-frame.py` and
+`tasks/reference/frames-qr-and-reciprocal-frames.md`.
 
 The first version is on the branch `everything-in-2d`. It is the maintainer's own
 reference and stands alone: `book/docs/conf.py` leaves it out of the book.
@@ -41,98 +55,234 @@ reference and stands alone: `book/docs/conf.py` leaves it out of the book.
   turn; rotate `e_1` to `a`; rotate `a` to `b`; project, reject and reflect for any `a`;
   the geometric product, its dot and wedge, and the rules for `e_1` and `e_2`; the same
   operations again as products, rejection included; frames; orthogonalizing; a point's
-  coordinates in a frame; the dual. It starts from precalculus.
-- **Few words of explanation.** The first version kept to about one short sentence per
-  cell. A proof adds lines of math, not paragraphs.
-- **Coordinates in a frame** use one method, the last coordinate first. QR and the
-  reciprocal frame stay out.
+  coordinates in a frame; the dual. It starts from precalculus. The second pass inserts
+  steps and moves none.
+- **Few words of explanation.** About one short sentence per cell. A derivation adds
+  lines of math, not paragraphs.
+- **Coordinates in a frame** are found the last coordinate first. The reciprocal frame
+  then reads each coordinate with one dot product, as a second method.
 - **Symbolic throughout,** with one cell of plot values that the reader changes. No two
   of `a`, `b` and `x` may lie on one line: a figure then has no right angle to draw and
   raises `ZeroDivisionError`.
 - **Each step builds on the last.** Only the projection onto `e_1` reads a coefficient.
   The rejection is `x` minus that projection, and later numbers come from the
-  projections through `transforms.coordinate_along`. Proofs should build the same way:
-  use only what the notebook has already shown.
+  projections through `transforms.coordinate_along`. Derivations build the same way:
+  each uses only what the notebook has already shown.
 - **The dual is given by its formula,** `a * I^-1`, then proved perpendicular to `a` by
   associativity and the grade-0 part.
 
+### Decisions of the evaluation (Claude Fable 5.2, 2026-12-25; the maintainer left the plan's three questions to it)
+
+- **A symbolic check is not a derivation, and each claim gets both** (the maintainer's
+  answer, above). Each step is laid out the same way: the claim in bold, its figure,
+  **Why** (the derivation), **Check** (the difference that cancels). A reader in a hurry
+  reads the bold lines and the figures. A claim that is true by definition gets a
+  sentence and no check.
+- **What a derivation may assume:** the arithmetic of real numbers; Pythagoras and its
+  converse; sine and cosine of any angle, read from a circle; and that two triangles
+  with the same three side lengths have the same angles. The first version of this plan
+  left out the converse and the triangles, and without them "a rotation keeps right
+  angles" has nothing to rest on.
+- **Perpendicular is defined before the dot product exists:** `u` and `v` are
+  perpendicular when `abs(u + v)^2 = abs(u)^2 + abs(v)^2`. The dot row then shows that
+  this is `u . v = 0`.
+- **No Lean theorem is named in the prose.** A check cell whose claim has a Lean theorem
+  carries the repository's `twin: <qualified Lean name>` comment, so `git grep` finds
+  both. No Lean is written in this task; the done record lists the claims that have no
+  Lean theorem.
+- **`a = 0` is handled once.** The vectors section says that `a` and `b` are not zero
+  wherever the notebook divides by a length or names a direction. The product's
+  coordinate formula also covers zero.
+- **Left out, with the reason:** `exp(theta * I)`, since it is a second name for
+  `cos(theta) + sin(theta) * I` and its series is not precalculus; translation and
+  scaling as functions and the relative graph paper, since no later step uses them.
+
 ## What each step has and needs
 
-"Checked" means gacalc subtracts the two sides with symbols and every term cancels
-(`show_difference`). That holds for all values, but does not say why. The proof ideas
-are proposals, not yet reviewed.
+"Has" is the first version. Under "Plot", "reuse" names a figure function that exists in
+`src/gacalc/epixscene/figures/`; whether its labels fit is checked when building, and a
+figure that does not fit is written in `everything_in_2d.py`. "New" is a figure to
+write. `quarter(x)` is the quarter turn, `x'` is `x` turned with `a` to `e_1`, and `I`
+is `e_1 * e_2`.
 
-| Step | Plot now | Proof now | To add: plot | To add: proof idea |
+### Vectors
+
+| Step | Has | Plot | Why (derivation) | Check |
 | -- | -- | -- | -- | -- |
-| Add | yes | none | none | order and grouping do not matter: true of each coordinate |
-| Scale | none | none | `a`, `2 * a`, a fraction and a negative multiple on one line | `abs(k * a) = abs(k) * abs(a)`, and scaling distributes over adding |
-| Length | none | "by Pythagoras" | the right triangle on `a`'s two steps | Pythagoras, assumed or proved (question 2) |
-| Project onto and reject from `e_1`, `e_2` | yes | sum only | none | projecting twice changes nothing; the parts are perpendicular |
-| Quarter turn | yes | twice is a half turn, computed | the half turn | keeps lengths, and is linear |
-| Rotate `e_1` to `a` | yes | turning back computed for `a` only | the turn back | keeps lengths, by Pythagoras; the inverse undoes it for every `x` |
-| Rotate `a` to `b` | yes | where `a` lands, computed | none | keeps lengths and angles, as a composition of two that do |
-| Project onto and reject from `a` | yes | sum only | none | the parts are perpendicular, because rotation keeps the right angle |
-| Reflect across `a` | yes | none | none | keeps lengths; twice changes nothing |
-| Product, definition | yes | none | none | expand it to `(a_1 b_1 + a_2 b_2) + (a_1 b_2 - a_2 b_1) e_1 * e_2` by hand |
-| Dot | none | none | the right angle case, and the projection it measures | `a . b = abs(a) * abs(b) * cos(theta)`; zero exactly when perpendicular |
-| Wedge | none | none | the parallelogram, in both orders | base times height, `abs(a) * abs(b) * sin(theta)`; zero exactly when parallel; swapping flips the sign |
-| Rules for `e_1` and `e_2` | none | computed | the unit square, each way round | put the unit vectors in the definition |
-| Distributing | none | checked at the end | optional | the expanded definition is linear in each vector |
-| Grouping | none | checked | none | check it on `e_1` and `e_2`, then distribute |
-| `x * (e_1 * e_2)` | none | computed | `x` and its quarter turn | distribute, then the rules |
-| Inverse | none | none | `a`, its inverse and the unit circle | `a * a = abs(a)^2`, so divide |
-| Projection as a product | none | checked | optional, same picture as before | `x = x * a * a^-1`, split into dot and wedge |
-| Rejection as a product | none | checked | optional | the wedge half of the same line |
-| Reflection as a product | none | checked | optional | `a` commutes with the part along it and changes sign past the part across |
-| Rotation as a product | none | checked | the turn by `cos(theta) + sin(theta) * e_1 * e_2` | `a * b` is `abs(a) * abs(b)` times that, and `x` times it turns `x` by `theta` |
-| Frame | yes | none | none | `a ^ b != 0` gives every `x` exactly one `s` and `t` |
-| Orthogonalizing | yes | checked, two ways of three | none | `a ^ b` equals `a` times the rejection, so multiply by `a^-1`, or by `a` for Hestenes' |
-| Area unchanged | none | checked | the slanted cell sheared to the rectangle | `a ^ a = 0` removes the part along `a` |
-| Coordinates in a frame | yes | rebuilt, checked | none | already derived step by step |
-| Dual | yes | proved | none | none, but it uses `cos(theta)`, so the dot row must come first |
+| Add | plot | has | order and grouping do not matter: true of each coordinate | none, by definition |
+| Negate, subtract | nothing, yet used from the first rejection on | reuse `vector_addition.difference` | `a - b` is what added to `b` gives `a`; `abs(a - b)` is the distance between the tips | `(a - b) + b` |
+| Scale | value only | new: `a`, `2 * a`, a fraction and a negative multiple on one line | `abs(k * a) = abs(k) * abs(a)` from the square root; `k * (a + b) = k * a + k * b` by coordinate. Defines parallel: `b = k * a` | the length |
+| Length | value only | reuse `reference_magnitude.pythagoras` | Pythagoras on the two steps; `a / abs(a)` has length 1 by the scale rule | none |
 
-**A gap to close first:** the dual's proof uses the cosine formula, which the notebook
-never states or proves before that point. The dot row fixes it.
+### Projection, turning, reflection
+
+| Step | Has | Plot | Why (derivation) | Check |
+| -- | -- | -- | -- | -- |
+| Project onto and reject from `e_1`, `e_2` | plots; the sum | has | the sum is the definition; projecting twice changes nothing; the parts are perpendicular because the axes are, so `abs(x)^2` is the sum of their squares; each is linear, since it reads a coordinate | Pythagoras for the parts |
+| Coordinates | values | none: the same picture | `x = x_1 * e_1 + x_2 * e_2`, the two projections added | none |
+| Quarter turn | plot; twice computed | has; add the half turn to it | linear by construction; keeps lengths (the coordinates swap); `quarter(x)` is perpendicular to `x` by the converse of Pythagoras, `abs(x + quarter(x))^2 = 2 * abs(x)^2`; twice is `-x`, so three more turns undo it | the two lengths; twice |
+| Rotate `e_1` to `a` | plot; turning back computed for `a` only | has; new: the turn back | linear; keeps lengths, because the turned axes are perpendicular unit vectors (Pythagoras); so keeps distances, `abs(R(x) - R(y)) = abs(R(x - y))`, so keeps every angle (triangles) and every right angle; the inverse is the same rotation built on `a_1 * e_1 - a_2 * e_2`: apply it to the two turned axes and get `e_1` and `e_2` | length of `R(x)`; the round trip on `x`, both orders |
+| Rotate by an angle (new step) | nothing, yet three later derivations need it | reuse `reference_rotation.plane` | with `a / abs(a) = cos(theta) * e_1 + sin(theta) * e_2` the definition reads `R_theta(x) = cos(theta) * x + sin(theta) * quarter(x)`; so every rotation commutes with the quarter turn; so a rotation is fixed by where it sends one vector, since `v` and `quarter(v)` are axes | the blend against `rotation_from_e_1` |
+| Rotate `a` to `b` | plot; where `a` lands | has | keeps lengths and angles, as two maps that do; it sends `a` along `b`, so it is `R_theta` for the angle from `a` to `b`; its inverse is the rotation from `b` to `a` | where `a` lands; the round trip |
+| Project onto and reject from `a` | plots; the sum | has | the sum, by linearity of the turn back; the projection is along `a` and the rejection perpendicular to it, because the turn keeps lines through the origin and right angles; everything perpendicular to `a` is a multiple of `quarter(a)`; so the split into along and across is the only one (the difference of two splits is both, hence zero) | Pythagoras for the parts; projecting twice |
+| Reflect across `a` | plot | has | keeps lengths, by Pythagoras on the same two parts; twice changes nothing, since the projection keeps the part along and drops the part across | the length; twice |
+
+### The geometric product
+
+| Step | Has | Plot | Why (derivation) | Check |
+| -- | -- | -- | -- | -- |
+| Product, definition | plot; value | has | two readings of the one definition. Coordinates: `b'_1 = (a_1 * b_1 + a_2 * b_2) / abs(a)` and `b'_2 = (a_1 * b_2 - a_2 * b_1) / abs(a)`, from the inverse rotation. Angle: `b' = abs(b) * (cos(theta) * e_1 + sin(theta) * e_2)`, since the turn keeps length and angle. So `a * b = abs(a) * abs(b) * (cos(theta) + sin(theta) * I)` | has, against `show_mult` |
+| Dot | value | reuse `reference_dot_product.vectors` | `a . b = abs(a) * abs(b) * cos(theta)`, which is `abs(a)` times the signed length of `b`'s projection; the same in either order; `abs(a + b)^2 = abs(a)^2 + abs(b)^2 + 2 * (a . b)`, so it is 0 exactly when the two are perpendicular | the expansion of `abs(a + b)^2` |
+| Wedge | value | reuse `reference_wedge_product.plane`, in both orders | `abs(a) * abs(b) * sin(theta)` is base times height, the parallelogram's area; the sign is the way round; swapping flips it; 0 exactly when `b'` lies on the `e_1` axis, which is `b` parallel to `a`; so `a ^ a = 0` | `(a ^ b) + (b ^ a)` |
+| Swapping the factors (new row) | only for `e_1` and `e_2` | none: the wedge's two figures | `b * a = a . b - a ^ b`; so the dot is half the sum of the two orders and the wedge half the difference; `(a . b)^2` plus the area squared is `abs(a)^2 * abs(b)^2`, from `cos^2 + sin^2 = 1` | the half sum and half difference |
+| Rules for `e_1` and `e_2` | computed | the wedge figure at `e_1`, `e_2`, each way round | put the unit vectors in the definition | none |
+| Distributing | checked late | new: the shadows of `b`, `c` and `b + c` on `a` | the coordinate formula is linear in each vector | `a * (b + c)` |
+| More than two factors (corrected row) | "distributing says how", which is not a derivation | none: the table of the four products | this is a definition. The elements are a number, a vector and an area added; `1`, `e_1`, `e_2` and `I` multiply by the three rules, and sums by distributing. Grouping does not matter for sums once it holds for those four, by linearity; for those four it is a finite list, and the check runs it | has: `(x * a) * b` against `x * (a * b)` |
+| `x * I` | computed | none: the quarter turn's figure | distribute, then the rules; `I * x = -(x * I)`; `I * I = -1`, the half turn | `I * x + x * I` |
+| Inverse | value | reuse `reference_inverse.plane` | `a * a = abs(a)^2` straight from the definition (`a'` is `abs(a) * e_1`), so divide; `I^-1 = -I`, so an area has an inverse too; `(a * b)^-1 = b^-1 * a^-1` | `a * a^-1` |
+
+### The same operations, as products
+
+No new figures here: each is the picture already drawn for the same operation, and the
+check says so.
+
+| Step | Has | Why (derivation) | Check |
+| -- | -- | -- | -- |
+| Projection and rejection | checked | `x = x * a * a^-1 = (x . a) * a^-1 + (x ^ a) * a^-1`. The first part is along `a`. The second is a number times `I * a`, a quarter turn of `a`, so it is across. The split is the only one, so these are the projection and the rejection | has |
+| Reflection | checked | `a` commutes with the part along it and changes sign past the part across (`a . r = 0`, so `a * r = a ^ r = -(r * a)`); so `a * (p + r) * a^-1 = p - r` | has |
+| Rotation | checked | `a * b / (abs(a) * abs(b)) = cos(theta) + sin(theta) * I`, and `x` times that is `cos(theta) * x + sin(theta) * quarter(x)`, which is `R_theta(x)` | has |
+| Two reflections (new step) | nothing | new figure: two mirrors and the turned vector. `b * (a * x * a^-1) * b^-1 = x * (a * b)^2 / (abs(a) * abs(b))^2`, because a number plus an area moves past a vector with the area's sign flipped: the turn by twice the angle between the mirrors | the sandwich against the rotation applied twice |
+
+### Frames
+
+| Step | Has | Plot | Why (derivation) | Check |
+| -- | -- | -- | -- | -- |
+| Frame | plot; area value | has | a definition, `a ^ b != 0`. The claim that every `x` has exactly one `s` and `t` moves to the coordinates row, where it is derived | none |
+| Orthogonalizing | plots; two of three checked | has | subtracting the projection and rotating are the rejection by its definition; `a * b = a . b + a ^ b`, so `b = a^-1 * (a . b) + a^-1 * (a ^ b)`, the first part is the projection, so the second is the rejection; Hestenes' `a * (a ^ b)` is that times `abs(a)^2`, since `a = abs(a)^2 * a^-1`; `quarter(a)` is across but ignores `b` | has; add Hestenes' against `abs(a)^2` times the rejection |
+| Area unchanged | checked | reuse `frame_qr_2d.base_height` | `a ^ (b - k * a) = a ^ b`, since `a ^ a = 0`: sliding along the base keeps base times height | has |
+| QR (new) | nothing | reuse `frame_qr_2d.forward`, `r_map`, `qr` | `f(x) = x_1 * a + x_2 * b` sends `e_1` to `a` and `e_2` to `b`. `Q` is the rotation from `e_1` to `a`, already built. `R = Q^-1 . f` sends `e_1` to `a' = abs(a) * e_1` and `e_2` to `b'`, both already computed: the triangle's entries are `abs(a)`, `(a . b) / abs(a)` and the signed height `(a ^ b) / abs(a)`. The diagonal's product is the area | `Q(R(x))` against `f(x)` |
+| Coordinates in a frame | plot; rebuilt, checked | has | wedging with `a` shows `t` can only be `(a ^ x) / (a ^ b)`; then `x - t * b` has wedge 0 with `a`, so it is `s * a`: exactly one `s` and `t`. This is `R` undone from its last row | has |
+| Dual | plot; proved | has | his proof stays. The dot row now supplies the cosine formula it uses. Add: `a * I^-1 = -(a * I)`, the quarter turn the other way, so `abs(a * I^-1) = abs(a)`, which the bottom of the fraction uses | has; add the length |
+| Reciprocal frame (new) | nothing | reuse `reference_reciprocal_frame.plane`, `proof_reciprocal_frame.rebuilt` | wanted: `a^1` with `a^1 . a = 1` and `a^1 . b = 0`, and `b^1` likewise, so that dotting `x = s * a + t * b` with `a^1` leaves `s`. `a^1` is perpendicular to `b`, so a multiple of `b`'s dual; `a . (b * I^-1)` is the grade-0 part of `(a . b + a ^ b) * I^-1`, the signed area; so `a^1 = b * (a ^ b)^-1` and `b^1 = -a * (a ^ b)^-1`. `b^1` is also the rejection of `b` over its length squared | the four dot products; `s` and `t` against the coordinates row |
+
+## What the evaluation found (2026-12-25)
+
+The plan's order and most of its proof ideas were sound. These were the gaps, all
+corrected in the table above:
+
+- **Nothing defined perpendicular or angle before the dot product,** yet four rows
+  proved "keeps the right angle". Perpendicular is now defined by Pythagoras, and the
+  triangle assumption carries angles.
+- **Rotation by an angle was missing.** The dot's cosine, the wedge's sine and the
+  rotation as a product all need `R_theta(x) = cos(theta) * x + sin(theta) * quarter(x)`
+  and the fact that a rotation is fixed by where one vector goes.
+- **The split into along and across was never shown to be the only one.** Without that,
+  "the product formula is the projection" does not follow from "it is along `a`".
+- **"Distributing also says how to multiply more than two vectors" is a definition, not
+  a consequence,** and "check grouping on `e_1` and `e_2`" was too little: the four
+  basis elements are what must be checked.
+- **Claims made in passing with no row:** subtraction; the inverse rotation's recipe;
+  `b * a`; the inverse of an area and of `I`; `abs(a * I^-1) = abs(a)`; "what is left
+  lies along `a`"; "the same line" for `quarter(a)`.
+- **The frame's "exactly one `s` and `t`" was claimed two sections before it was
+  derived.**
+- **QR costs little here:** its `R` is the frame turned to `e_1`, whose two columns the
+  notebook has already computed for the turn back and for the product.
+- **Plots:** the "optional" figures for the operations as products are dropped (the same
+  pictures again). Distributing gets one. About 19 figures are added to the 16 the
+  notebook has, 4 of them new (scaling, the turn back, the shadows, the two mirrors) and
+  the rest reused.
+- **Length:** about 750 lines grow to about 1,500, and 16 figures to about 35. It stays
+  a review only through the fixed layout (bold claim, figure, Why, Check) and a list of
+  the sections at the top. The two `e_1` and `e_2` projection sections merge into one.
+
+One thing outside this notebook, not verified by a run: `notebooks/frame-qr-2d.py` calls
+`Q` a rotation, and with `u_2 = w_2 / abs(w_2)` that holds only when the frame is
+counterclockwise. For a clockwise frame that `Q` also flips. Its plot values are
+counterclockwise. Here `Q` is always the rotation and the sign stays in `R`'s corner.
 
 ## What can be reused
 
-- **Figures** in `src/gacalc/epixscene/figures/`: `reference_magnitude.pythagoras`,
-  `reference_dot_product.vectors`, `reference_wedge_product.plane`,
-  `reference_inverse.plane`, `reference_rotation.plane`, `bootstrap_product.quarter`,
-  `geometric_product.rotor` and `vector_addition.difference`. Look at
-  `reference_scaling_translation.plane` for scaling; it also draws a translation, so
-  scaling probably needs its own figure.
+- **Figures** in `src/gacalc/epixscene/figures/`: those named in the tables, and
+  `bootstrap_product.quarter`, `geometric_product.rotor`, `frame_qr_2d.orthogonal`,
+  `shadow`, `step_0` to `step_3` and `reciprocal`. Scaling needs its own figure
+  (`reference_scaling_translation.plane` also draws a translation).
 - **Proofs written out for readers:** `notebooks/proof-rotate.py`,
   `notebooks/proof-rotate-from-a-to-b.py`, `notebooks/proof-projection.py`,
-  `notebooks/bootstrap-product.py`, `notebooks/bootstrap-projection-from-product.py` and
+  `notebooks/proof-reciprocal-frame.py`, `notebooks/bootstrap-product.py`,
+  `notebooks/bootstrap-projection-from-product.py` and
   `notebooks/bootstrap-rotation-from-product.py`.
-- **Lean proofs** in `proofs/GacalcProofs/`, for the shape of an argument:
-  `Bootstrap2D.lean` (`mul_proj_eq_dot`, `mul_reject_eq_wedge`),
-  `StandardPosition2D.lean` (`rotPlane_preserves_dot`, `mul_eq_magnitude_smul_alignSP`),
-  `RightTriangle.lean` (`proj_eq_magnitude_mul_cos`, `area_eq_base_mul_height`),
-  `Predicates2D.lean` (`wedge_eq_zero_iff_parallel`, `dual_perp_dot`),
-  `ReciprocalFrame2D.lean` (`hestenes_second`, `hestenes_inverse_second`),
-  `Versor2D.lean` and `Reflect.lean`.
+- **Lean proofs** in `proofs/GacalcProofs/`, for the shape of an argument and the `twin`
+  comments: `G2.lean` (`mul_assoc`, `dot_is_sym_part`, `wedge_is_antisym_part`,
+  `vec_anticomm_perp`, `normSq_add_of_perp`), `Rotation2D.lean` (`rot_eq_blend`,
+  `rot_comm`, `rot_normSq`, `sandwich_rotor_eq_rot`), `StandardPosition2D.lean`
+  (`rotPlane_preserves_dot`, `rotPlane_inv`, `proj_perp_reject`,
+  `mul_eq_magnitude_smul_alignSP`), `Bootstrap2D.lean` (`mul_proj_eq_dot`,
+  `mul_reject_eq_wedge`), `RightTriangle.lean` (`proj_eq_magnitude_mul_cos`,
+  `area_eq_base_mul_height`), `Predicates2D.lean` (`wedge_eq_zero_iff_parallel`,
+  `dual_perp_dot`), `Reflect.lean` (`reflectVec_eq_sandwich`, `reflectVec_twice`,
+  `normSq_reflectVec`), `ReciprocalFrame2D.lean` (`dot_recip_kronecker`, `reconstruct`,
+  `recip2_eq_reject_div`, `invReciprocal_eq_invPeel`, `hestenes_second`,
+  `hestenes_inverse_second`), `VolumeChange2D.lean` (`slide_keeps_side`) and `Trig.lean`
+  (`lagrange_property`).
 - **Displays** in `src/gacalc/nbdisplay.py`: `show_mult`, `show_difference`,
   `show_cancellation`.
 
-## Open questions
+## Answers to the open questions (William Emerison Six <billsix@gmail.com>, 2026-12-25)
 
-1. Does a symbolic check count as a proof? Proposed: no. Each claim gets one to four
-   lines saying why, and the check may follow it.
-2. What may a proof assume? Proposed: arithmetic, Pythagoras, and sine and cosine from a
-   right triangle. Everything else is proved in the notebook.
-3. Should a proof name its Lean theorem? Proposed: no, as in the first version.
+"Go with your recommendations", to all four that the evaluation asked:
+
+1. The order of the last sections is frames; orthogonalizing; QR; coordinates; the dual;
+   the reciprocal frame.
+2. A step "Rotate by an angle" goes in after "Rotate `e_1` to `a`".
+3. "Two reflections make a rotation by twice the angle" goes in after the rotation as a
+   product.
+4. Points, segments, lines and midpoints stay out.
 
 ## Plan
 
-1. `tasks/evaluate-everything-in-2d-plan.md`: a fresh reader checks this plan. The
-   maintainer answers what it raises.
-2. Figures, then proofs, in the notebook's order, a commit per group of steps.
-3. Run the notebook from start to finish at two sets of plot values and look at every
-   figure. It needs the full image, the one with ePiX.
-4. `make format`, `make test`, `make check-notebooks`, then `make ci-local`.
-5. The maintainer reads it. Then the done record and the archive move.
+1. Done: the plan evaluated by a fresh reader.
+2. Done: the maintainer answered the open questions.
+3. Done: figures, derivations and checks (record below).
+4. Done: the notebook run at three sets of plot values.
+5. Done: the format gate, `make test`'s suite, the notebook type check; then
+   `make ci-local`.
+6. The maintainer reads it. Then the done record and the archive move.
+
+## Record of the second pass (2026-12-25)
+
+- **Built in one commit,** not one per group of steps: the notebook was written whole
+  from the table and then run.
+- **The notebook** grew from 748 lines to 1,541, and from 16 figure cells to 31. Seven
+  figures are new in `src/gacalc/epixscene/figures/everything_in_2d.py`: `scaled`,
+  `turns`, `area`, `shadows`, `two_mirrors`, `sheared` and `turned_frame`. Six come from
+  other notebooks' modules, where the labels already read `a`, `b` and `x`:
+  `vector_addition.difference`, `reference_magnitude.pythagoras`,
+  `reference_rotation.plane`, `reference_dot_product.vectors`, `reference_inverse.plane`
+  and `reference_reciprocal_frame.plane`. The QR figures of `frame_qr_2d` label their
+  vectors `v`, `w` and `u`, so QR and the cell made a rectangle got figures of their
+  own.
+- **Differences from the table:** the turn back is drawn with
+  `bootstrap_projection.rotated`, which the first version already called later; the two
+  wedge figures and the two unit squares are one function, `area`; the reciprocal frame
+  has one figure, not two; "everything perpendicular to `a` is a multiple of its quarter
+  turn" has a derivation and no check.
+- **Three runs, start to finish, about 16 seconds each:** `a`, `b`, `x` at `(2, 1)`,
+  `(1, 2)`, `(2, 3)`; at `(3, 1)`, `(-1, 2)`, `(1, 3)`; and at `(1, 2)`, `(3, 1)`,
+  `(-1, 2)`, a clockwise frame. No cell raised, every difference shown cancels, and
+  every figure was looked at. The geometry is right in all of them. At the second and
+  third sets some labels crowd each other, in figures the first version already had (the
+  product, the dot, the reciprocal frame).
+- **Twin tags:** the first code cell carries the eleven `twin:` tags whose Lean theorems
+  already had one. No Lean file was edited. Claims checked here with no tagged Lean
+  theorem: the inverse rotation's round trip, a rotation commuting with the quarter
+  turn, the half sum and half difference, the inverse of a product, the two reflections,
+  `Q(R(x)) = f(x)` and the diagonal's product, and the reciprocal frame's four dot
+  products (`dot_recip_kronecker` and `reconstruct` exist in
+  `proofs/GacalcProofs/ReciprocalFrame2D.lean` without a tag).
+- **Gates, in the full image:** `entrypoint/format.sh` clean; `pytest -m "not slow"`,
+  2,048 passed; `basedpyright notebooks/`, 0 errors; `tools/check_annotations.py` lists
+  nothing for the notebook or its figure module.
 
 ## Record of the first version (2026-12-25)
 

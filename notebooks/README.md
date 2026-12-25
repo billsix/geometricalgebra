@@ -17,8 +17,10 @@ There are three kinds, and one notebook that stands alone:
   for space. They make up the book's appendix, and the book's one-page reference card
   links to each.
 - **`everything-in-2d.py`** is not in the book. It is the whole 2D story in one
-  notebook, with few words: projection, rejection, rotation, reflection, the geometric
-  product, frames and the dual, each built from the ones before it.
+  notebook, for a reader who knows the material: projection, rejection, rotation,
+  reflection, the geometric product, frames, QR, the dual and the reciprocal frame, each
+  built from the ones before it. Every claim has a picture, a short derivation and a
+  symbolic check.
 
 The notebooks that draw figures use ePiX, which the project's container image builds; it
 is not on PyPI.

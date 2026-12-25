@@ -28,10 +28,16 @@ companion's: numbers, not symbols, and no checks. It may use results taught late
 (`teaching-order-and-dependencies.md`, rule 6).
 
 The **standalone notebook** `everything-in-2d.py` is the maintainer's own reference, not
-a page of the book (`conf.py` excludes it): everything taught in 2D, in order, one short
-sentence per step, symbolic with one plot-values cell. It reads a coefficient once, to
-project onto `e_1`; every later number comes from a projection, so each step uses only
-what came before (William Emerison Six <billsix@gmail.com>, 2026-12-25).
+a page of the book (`conf.py` excludes it): everything taught in 2D, in order, for a
+reader who already knows it, symbolic with one plot-values cell. Each claim is a bold
+line with its figure, then **Why** (a derivation of one to four lines) and **Check** (a
+`show_difference`); a claim true by definition gets neither. It reads a coefficient
+once, to project onto `e_1`; every later number comes from a projection, and every
+derivation uses only what came before. Perpendicular is defined by Pythagoras
+(`show_perpendicular`) until the dot product exists. Its figures come from its own
+module and, where the labels fit, from the reference notebooks' modules. Its first code
+cell carries `twin:` tags only for Lean theorems that already have one (William Emerison
+Six <billsix@gmail.com>, 2026-12-25).
 
 A third kind, the **reference notebook** (`reference-<operation>.py`), is a lookup page,
 not a lesson (2026-11-29,
