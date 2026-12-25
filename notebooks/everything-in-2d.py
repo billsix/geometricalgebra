@@ -51,6 +51,10 @@
 # 14. Coordinates in a frame
 # 15. The dual
 # 16. The reciprocal frame
+# 17. The algebra, in one place: its rules, its laws, and its kinds of element
+#
+# The code names the kind of each value it binds: `Vector`, `Bivector`, `Versor`. The
+# last section says what each kind is.
 #
 # **Taken as known:** arithmetic; Pythagoras and its converse; the sine and cosine of
 # any angle, read from a circle; and that two triangles with the same three side lengths
@@ -105,7 +109,13 @@ from gacalc.functions import (
     inverse,
 )
 from gacalc.g2 import Bivector, G, Vector, Versor, e_1, e_2, e_12
-from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
+from gacalc.nbdisplay import (
+    at_values,
+    show,
+    show_difference,
+    show_mult,
+    values_for,
+)
 from gacalc.transforms import (
     coordinate_along,
     projection_rotation,
@@ -2160,3 +2170,148 @@ show_difference(frame.reciprocal_vectors()[0], a_reciprocal)
 
 # %%
 show_difference(frame.reciprocal_vectors()[1], b_reciprocal)
+
+# %% [markdown]
+# ## The algebra, in one place
+#
+# Nothing here is new. It gathers what the sections above built: the rules, the laws,
+# and the kinds of element. This is $\mathcal{G}_2$, the geometric algebra of the plane.
+#
+# **Every element is a sum of four pieces:** a number, a multiple of
+# $\vec{\mathbf{e}}_1$, a multiple of $\vec{\mathbf{e}}_2$, and a multiple of
+# $I = \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$.
+#
+# **Two rules say how $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$ multiply** (from
+# "The rules for $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$"). Each times itself is
+# $1$:
+
+# %%
+show(e_1 * e_1, e_2 * e_2)
+
+# %% [markdown]
+# and swapping the two flips the sign:
+
+# %%
+show(e_1 * e_2, e_2 * e_1)
+
+# %% [markdown]
+# **The table follows from the two rules,** a row times a column (from "More than two
+# factors"):
+#
+# | | $1$ | $\vec{\mathbf{e}}_1$ | $\vec{\mathbf{e}}_2$ | $I$ |
+# | -- | -- | -- | -- | -- |
+# | $1$ | $1$ | $\vec{\mathbf{e}}_1$ | $\vec{\mathbf{e}}_2$ | $I$ |
+# | $\vec{\mathbf{e}}_1$ | $\vec{\mathbf{e}}_1$ | $1$ | $I$ | $\vec{\mathbf{e}}_2$ |
+# | $\vec{\mathbf{e}}_2$ | $\vec{\mathbf{e}}_2$ | $-I$ | $1$ | $-\vec{\mathbf{e}}_1$ |
+# | $I$ | $I$ | $-\vec{\mathbf{e}}_2$ | $\vec{\mathbf{e}}_1$ | $-1$ |
+#
+# ### The kinds of element
+#
+# The **grade** of a piece is how many of $\vec{\mathbf{e}}_1$, $\vec{\mathbf{e}}_2$ it
+# multiplies together: $0$ for a number, $1$ for $\vec{\mathbf{e}}_1$ and
+# $\vec{\mathbf{e}}_2$, $2$ for $I$. gacalc has a type for each kind of element, named
+# by the grades it holds:
+#
+# | Kind | Grades | Pieces | What it is |
+# | -- | -- | -- | -- |
+# | `Scalar` | $0$ | $1$ | a number |
+# | `Vector` | $1$ | $\vec{\mathbf{e}}_1$, $\vec{\mathbf{e}}_2$ | an arrow |
+# | `Bivector` | $2$ | $I$ | a signed area |
+# | `Versor` | $0$ and $2$ | $1$, $I$ | a number plus an area: a product of two vectors, which scales and turns |
+# | `G` | all | $1$, $\vec{\mathbf{e}}_1$, $\vec{\mathbf{e}}_2$, $I$ | any element |
+#
+# One of each, built from $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$. The kind is printed
+# before the value, as it was for the four products above: a product of two vectors is a
+# `Versor` even when one of its two parts is $0$.
+
+# %%
+A: Bivector = a ^ b
+R: Versor = a * b
+show(G.from_real(k), a, A, R, a + R)
+
+# %% [markdown]
+# ### Grades grow and shrink
+#
+# **A vector times a vector is a number plus an area.** The dot part lowers the grade,
+# $1 + 1$ down to $0$; the wedge part raises it, up to $2$:
+
+# %%
+show(a * b)
+
+# %% [markdown]
+# **A vector times an area is a vector again,** in either order. The grade can only
+# come down, $2 - 1 = 1$, because the plane has no grade $3$:
+
+# %%
+show(a * A, A * a)
+
+# %% [markdown]
+# **An area times an area is a number,** because $I * I = -1$:
+
+# %%
+show(A * A)
+
+# %% [markdown]
+# **A versor times a vector is a vector,** and **a versor times a versor is a versor.**
+# That is why rotations, which are versors, send vectors to vectors and compose into
+# rotations:
+
+# %%
+show(R * a, R * R)
+
+# %% [markdown]
+# **Adding keeps a kind only when both are that kind.** A vector plus a vector is a
+# vector, and a vector plus a versor is a general element:
+
+# %%
+show(a + b, a + R)
+
+# %% [markdown]
+# ### The three laws
+#
+# **The product distributes over a sum** (from "The rules for $\vec{\mathbf{e}}_1$ and
+# $\vec{\mathbf{e}}_2$", where projections add). It holds for every kind of element.
+#
+# **Check,** with a versor times a sum of vectors:
+
+# %%
+show_difference(R * (a + b), R * a + R * b)
+
+# %% [markdown]
+# **Grouping does not matter** (from "More than two factors": a finite list read off
+# the table).
+#
+# **Check,** with a vector, a versor and an area:
+
+# %%
+show_difference((a * R) * A, a * (R * A))
+
+# %% [markdown]
+# **Two perpendicular vectors change sign when swapped** (from "The geometric product":
+# the product is the dot plus the wedge, the dot of perpendicular vectors is $0$, and
+# the wedge flips). Every vector perpendicular to $\vec{\mathbf{a}}$ is a number times
+# its quarter turn.
+#
+# **Check:** $\vec{\mathbf{a}}$ times such a vector, plus the two swapped.
+
+# %%
+a_perpendicular: Vector = G.from_real(k) * rotate_90_degrees()(a)
+show_difference(a * a_perpendicular, -1 * (a_perpendicular * a))
+
+# %% [markdown]
+# **Two parallel vectors do not: they commute.** The wedge of parallel vectors is $0$,
+# and the dot is the same in either order.
+#
+# **Check:**
+
+# %%
+show_difference(a * (G.from_real(k) * a), (G.from_real(k) * a) * a)
+
+# %% [markdown]
+# **Any two vectors are in between:** swapping keeps the dot and flips the wedge,
+# $\vec{\mathbf{b}} * \vec{\mathbf{a}} = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} - \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.
+#
+# **Check:**
+
+# %%
+show_difference(b * a, a.dot(b) - (a ^ b))

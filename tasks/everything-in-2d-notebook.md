@@ -1,8 +1,8 @@
 # One notebook with everything taught in 2D
 
-**Status:** the third pass, the book's function interface, the equal-angle marks and the
-ties to gacalc's own operations are built and committed. Next: the maintainer's read,
-then the last part, the done record and the archive move.
+**Status:** built and committed: the third pass, the book's function interface, the
+equal-angle marks, the ties to gacalc and the closing section. Next: the maintainer's
+read, then the last part, the done record and the archive move.
 
 **Priority:** 2
 
@@ -255,12 +255,13 @@ counterclockwise. Here `Q` is always the rotation and the sign stays in `R`'s co
 10. Mark the equal angles in the figures ("Equal angles, marked" below).
 11. Tie each rederived operation to gacalc's own ("Each operation tied to gacalc's own"
     below).
-12. Evaluate which plotting code in the notebook should move out of it, into
+12. Add the closing section ("The algebra, gathered at the end" below).
+13. Evaluate which plotting code in the notebook should move out of it, into
     `src/gacalc/epixscene/figures/everything_in_2d.py` or a shared helper module, as
     most plotting code already has (William Emerison Six <billsix@gmail.com>,
     2026-12-25). See "Last part" below. An evaluation: report the list and wait before
     moving anything.
-13. Then the done record and the archive move.
+14. Then the done record and the archive move.
 
 ## The book's function interface (William Emerison Six <billsix@gmail.com>, 2026-12-25)
 
@@ -425,6 +426,51 @@ Checks: the three value sets (exit 0, 65 checks ending `= 0`, was 44; 60 figures
 `bash entrypoint/format.sh` exited 0; `pytest -m "not slow"`: 2048 passed;
 `basedpyright notebooks/`: 0 errors; `tools/check_annotations.py`: no rows for the
 notebook. The notebook is 2,162 lines.
+
+## The algebra, gathered at the end (William Emerison Six <billsix@gmail.com>, 2026-12-25)
+
+The maintainer asked about defining the algebra in this notebook the way it is defined
+elsewhere: how two `e_n`'s interact, examples of the grades growing and shrinking,
+associativity, anti-commutativity and distributivity, and the subsets of the algebra
+(vector, bivector, versor). He first proposed it for the beginning, "knowing that it
+won't make sense at first", then asked whether the end would be simpler.
+
+Decided: it goes at the end, as the notebook's last section. Why the end: by then the
+product and its rules are derived, so the section is a summary of results and the
+product keeps one definition; nothing that exists moves or is reworded; and
+anti-commutativity can be stated for any two perpendicular vectors, since the dot
+product exists by then. At the beginning the rules would have been a second definition
+of the product, with the geometric one either rewritten as a result or the opening
+marked as a preview.
+
+What the section holds, with no figures:
+
+- the rules for `e_1` and `e_2`, and the 4 by 4 table, restated (they stay where they
+  are derived as well);
+- the three laws, each with a pointer to the section that showed it and its check;
+- the grades growing and shrinking: what times what gives what;
+- the subsets of the algebra: scalar, vector, bivector, versor and the full `G`.
+
+Decisions on the two questions asked ("go with your recommendations"):
+
+1. The subsets part shows gacalc's type for each product with the `kind` / `show`
+   helpers of `src/gacalc/nbdisplay.py`, as the exploration notebooks do.
+2. A sentence at the top of the notebook says that `Vector`, `Bivector` and `Versor` are
+   explained in the last section, since the code uses them from the first cell.
+
+Built 2026-12-25 as section 17, "The algebra, in one place", with three parts: the kinds
+of element (a table of `Scalar`, `Vector`, `Bivector`, `Versor` and `G`, and one of each
+shown with `show`), grades growing and shrinking (six products and two sums, each
+printed with its kind), and the three laws. The laws' checks use mixed kinds, which the
+earlier sections' checks do not: distributing with a versor times a sum, grouping with a
+vector, a versor and an area. Swapping is stated three ways, each with a check:
+perpendicular vectors change sign, parallel vectors commute, and any two keep the dot
+and flip the wedge. The opening list gained item 17 and the sentence about the kinds.
+
+Checks: the three value sets (exit 0, 70 checks ending `= 0`, was 65; 60 figures);
+`bash entrypoint/format.sh` exited 0; `pytest -m "not slow"`: 2048 passed;
+`basedpyright notebooks/`: 0 errors; `tools/check_annotations.py`: no rows for the
+notebook. The notebook is 2,317 lines.
 
 ## Last part: what plotting code should leave the notebook
 
