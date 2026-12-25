@@ -1,7 +1,9 @@
-"""The live figures of ``notebooks/everything-in-2d.py`` that no other notebook draws:
-adding, scaling, splitting along a vector, the turns and rotations, areas in either
-order, projections adding, two mirrors, a frame, its orthogonal sets, the cell made a
-rectangle, the frame turned to ``e_1``, and a point's coordinates in the frame.
+"""The live figures of ``notebooks/everything-in-2d.py`` that no other notebook draws
+with its labels: adding, scaling, splitting along a vector, the turns and rotations
+and the steps that derive them, grid points turned with their graph paper, areas in
+either order, projections adding, two mirrors, a frame, its orthogonal sets, the cell
+made a rectangle, the steps of QR, and the steps that read a point's coordinates in
+the frame.
 
 CC0, like the other figure helpers.
 """
@@ -10,21 +12,38 @@ from __future__ import annotations
 
 __all__: list[str] = [
     "area",
+    "cell_turned",
     "coordinates",
     "frame",
+    "half_area",
     "keep_either",
+    "length_and_angle",
+    "orthogonal_sets",
     "orthogonal_to_a",
+    "peel_heights",
+    "peel_setup",
+    "peel_slide",
+    "points_turned",
     "rotation_from_a_to_b",
     "rotation_from_e_1",
     "scaled",
+    "second_turn",
     "shadows",
     "sheared",
+    "sheet_turned",
     "split",
     "tip_to_tail",
+    "turn_in_frame",
     "turned_frame",
     "turns",
     "two_mirrors",
+    "unit_square_to",
+    "unit_triangle",
 ]
+
+from collections.abc import Sequence
+
+import epix
 
 from gacalc.epixscene.bootstrap_live import (
     BLACK,
@@ -42,7 +61,14 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.epixscene.figures import PlotValues, point_at
-from gacalc.epixscene.frame_scene import PURPLE_FILL, RED, angle_mark, line, patch
+from gacalc.epixscene.frame_scene import (
+    GRAY_FILL,
+    PURPLE_FILL,
+    RED,
+    angle_mark,
+    line,
+    patch,
+)
 from gacalc.g2 import Vector
 
 
@@ -590,5 +616,483 @@ def turned_frame(
             corner=P_FOOT,
             toward_a=Point(x=-1 if P_FOOT.x1() > 0 else 1, y=0),
             toward_b=P_B_TURNED - P_FOOT,
+        )
+    return fig
+
+
+def length_and_angle(x: Vector, u_hat: Vector, values: PlotValues) -> PendingFigure:
+    """``x`` by its length and its angle ``beta`` from the ``e_1`` axis, and its
+    direction ``u_hat`` (green) on the unit circle."""
+    P_X: Point = point_at(value=x, values=values)
+    P_U: Point = point_at(value=u_hat, values=values)
+    fig: PendingFigure
+    with scene_around(points=[P_X], unit_circle=True) as fig:
+        angle_mark(first=Point(x=1, y=0), second=P_X, text=r"$\beta$", turn=True)
+        arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
+        arrow(
+            head=P_U,
+            color=GREEN,
+            width=2.8,
+            text=r"$\hat{\mathbf{u}}$",
+            offset=Point(x=8, y=-4),
+        )
+        note(
+            at=0.7 * P_X,
+            text=r"$|\vec{\mathbf{x}}|$",
+            offset=Point(x=-8, y=6),
+            align=LabelPos.tl,
+        )
+    return fig
+
+
+def _tilted_frame(toward_u: Point, toward_w: Point, toward_turned: Point) -> None:
+    """The directions ``u_hat`` (green) and ``w_hat`` (blue), and ``u_hat`` turned by
+    ``theta`` (purple), inside a scene that is already open."""
+    angle_mark(first=toward_u, second=toward_turned, text=r"$\theta$", turn=True)
+    arrow(head=toward_u, color=GREEN, text=r"$\hat{\mathbf{u}}$")
+    arrow(
+        head=toward_w,
+        color=BLUE,
+        text=r"$\hat{\mathbf{w}}$",
+        offset=Point(x=-6, y=4),
+        align=LabelPos.l,
+    )
+    arrow(head=toward_turned, color=PURPLE, width=2.4)
+
+
+def turn_in_frame(
+    u_hat: Vector,
+    w_hat: Vector,
+    turned: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """The graph paper of ``u_hat`` and ``w_hat``, and ``u_hat`` turned by ``theta``
+    on it (purple): the unit circle read on tilted axes."""
+    P_U: Point = point_at(value=u_hat, values=values)
+    P_W: Point = point_at(value=w_hat, values=values)
+    P_TURNED: Point = point_at(value=turned, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_U, P_W, P_TURNED, -1 * P_U, -1 * P_W],
+        basis=False,
+        unit_circle=True,
+        relative_along=P_U,
+    ) as fig:
+        _tilted_frame(toward_u=P_U, toward_w=P_W, toward_turned=P_TURNED)
+    return fig
+
+
+def unit_triangle(
+    u_hat: Vector,
+    w_hat: Vector,
+    cos_part: Vector,
+    turned: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """The turned direction (purple) as its leg along ``u_hat`` (green) plus its leg
+    along ``w_hat`` (blue)."""
+    P_U: Point = point_at(value=u_hat, values=values)
+    P_W: Point = point_at(value=w_hat, values=values)
+    P_COS: Point = point_at(value=cos_part, values=values)
+    P_TURNED: Point = point_at(value=turned, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_U, P_W, P_TURNED, -1 * P_U, -1 * P_W],
+        basis=False,
+        unit_circle=True,
+        relative_along=P_U,
+    ) as fig:
+        _tilted_frame(toward_u=P_U, toward_w=P_W, toward_turned=P_TURNED)
+        arrow(head=P_COS, color=GREEN, width=3.6)
+        note(
+            at=0.5 * P_COS,
+            text=r"$\cos(\theta) * \hat{\mathbf{u}}$",
+            color=GREEN,
+            offset=Point(x=10, y=-8),
+            align=LabelPos.br,
+        )
+        arrow(tail=P_COS, head=P_TURNED, color=BLUE, width=3.6)
+        note(
+            at=P_TURNED,
+            text=r"$\sin(\theta) * \hat{\mathbf{w}}$",
+            color=BLUE,
+            offset=Point(x=-8, y=8),
+            align=LabelPos.tl,
+        )
+        right_angle(
+            corner=P_COS, toward_a=-1 * P_COS, toward_b=P_TURNED - P_COS, size=0.08
+        )
+    return fig
+
+
+def _marks(points: Sequence[Point], hollow: bool) -> None:
+    """A mark at each of ``points``: a ring when ``hollow``, a dot otherwise."""
+    epix.pen(color=BLACK, width=1.0)
+    at: Point
+    for at in points:
+        if hollow:
+            epix.circ(at=at)
+        else:
+            epix.dot(at=at)
+
+
+def points_turned(
+    points: Sequence[Vector],
+    turned: Sequence[Vector],
+    moved: Sequence[tuple[Vector, Vector]],
+    values: PlotValues,
+) -> PendingFigure:
+    """Grid points (rings) and where the rotation sends each (dots), with an arrow for
+    each pair of ``moved``: the points turned one at a time."""
+    P_POINTS: list[Point] = [point_at(value=v, values=values) for v in points]
+    P_TURNED: list[Point] = [point_at(value=v, values=values) for v in turned]
+    fig: PendingFigure
+    with scene_around(points=[*P_POINTS, *P_TURNED]) as fig:
+        _marks(points=P_POINTS, hollow=True)
+        _marks(points=P_TURNED, hollow=False)
+        start: Vector
+        end: Vector
+        for start, end in moved:
+            dashed_arrow(
+                tail=point_at(value=start, values=values),
+                head=point_at(value=end, values=values),
+                color=BLUE,
+            )
+    return fig
+
+
+def sheet_turned(
+    points: Sequence[Vector],
+    turned: Sequence[Vector],
+    along: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """The same points (rings) and turned points (dots), with the graph paper turned
+    too, so that ``along`` is where ``e_1`` went: every point rode with its sheet."""
+    P_POINTS: list[Point] = [point_at(value=v, values=values) for v in points]
+    P_TURNED: list[Point] = [point_at(value=v, values=values) for v in turned]
+    P_ALONG: Point = point_at(value=along, values=values)
+    fig: PendingFigure
+    with scene_around(points=[*P_POINTS, *P_TURNED], relative_along=P_ALONG) as fig:
+        _marks(points=P_POINTS, hollow=True)
+        _marks(points=P_TURNED, hollow=False)
+        arrow(
+            head=P_ALONG,
+            color=BLUE,
+            width=2.4,
+            text=r"$R(\vec{\mathbf{e}}_1)$",
+            offset=Point(x=8, y=4),
+        )
+    return fig
+
+
+def second_turn(
+    b: Vector,
+    x_turned: Vector,
+    rotated: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """The second turn of the rotation from ``a`` to ``b``: the graph paper turned
+    from ``e_1`` to ``b``, carrying ``x'`` (dashed) to the result (purple)."""
+    P_B: Point = point_at(value=b, values=values)
+    P_X_TURNED: Point = point_at(value=x_turned, values=values)
+    P_ROTATED: Point = point_at(value=rotated, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_B, P_X_TURNED, P_ROTATED],
+        unit_circle=True,
+        relative_along=(1 / P_B.norm()) * P_B,
+    ) as fig:
+        dashed_arrow(
+            tail=ORIGIN2,
+            head=P_X_TURNED,
+            color=BLACK,
+            text=r"$\vec{\mathbf{x}}'$",
+        )
+        arrow(head=P_B, color=BLUE, text=r"$\vec{\mathbf{b}}$")
+        arrow(
+            head=P_ROTATED,
+            color=PURPLE,
+            text=r"$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}})$",
+            offset=Point(x=-6, y=4),
+            align=LabelPos.l,
+        )
+    return fig
+
+
+def half_area(a: Vector, b: Vector, values: PlotValues) -> PendingFigure:
+    """The parallelogram of ``a`` and ``b`` cut by the segment between their tips:
+    the triangle of the two vectors (purple) is half of it."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    fig: PendingFigure
+    with scene_around(points=[P_A, P_B, P_A + P_B], basis=False) as fig:
+        patch(corners=[ORIGIN2, P_A, P_A + P_B, P_B])
+        patch(corners=[ORIGIN2, P_A, P_B], color=PURPLE_FILL)
+        line(tail=P_A, head=P_B)
+        arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+        arrow(
+            head=P_B,
+            color=BLACK,
+            text=r"$\vec{\mathbf{b}}$",
+            offset=Point(x=-6, y=4),
+            align=LabelPos.l,
+        )
+        note(
+            at=(1 / 3) * (P_A + P_B),
+            text=r"$\frac{1}{2} * |\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|$",
+        )
+    return fig
+
+
+def unit_square_to(
+    first: Vector,
+    second: Vector,
+    first_name: str,
+    second_name: str,
+    values: PlotValues,
+) -> PendingFigure:
+    """The unit square (gray) and the cell of ``first`` and ``second`` (purple) that a
+    frame's map carries it to. The two names are the vectors' LaTeX names."""
+    P_FIRST: Point = point_at(value=first, values=values)
+    P_SECOND: Point = point_at(value=second, values=values)
+    P_E1: Point = Point(x=1, y=0)
+    P_E2: Point = Point(x=0, y=1)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_FIRST, P_SECOND, P_FIRST + P_SECOND, P_E1 + P_E2], basis=False
+    ) as fig:
+        patch(
+            corners=[ORIGIN2, P_FIRST, P_FIRST + P_SECOND, P_SECOND], color=PURPLE_FILL
+        )
+        patch(corners=[ORIGIN2, P_E1, P_E1 + P_E2, P_E2], color=GRAY_FILL)
+        arrow(
+            head=P_E1,
+            text=r"$\vec{\mathbf{e}}_1$",
+            offset=Point(x=0, y=-8),
+            align=LabelPos.b,
+        )
+        arrow(
+            head=P_E2,
+            text=r"$\vec{\mathbf{e}}_2$",
+            offset=Point(x=-6, y=0),
+            align=LabelPos.l,
+        )
+        arrow(head=P_FIRST, color=BLUE, text=rf"${first_name}$")
+        arrow(head=P_SECOND, color=BLUE, text=rf"${second_name}$")
+    return fig
+
+
+def cell_turned(
+    a: Vector,
+    b: Vector,
+    a_turned: Vector,
+    b_turned: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """The cell of the turned frame (gray), which is ``R``'s, turned by ``Q`` onto the
+    cell of ``a`` and ``b`` (purple)."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_A_TURNED: Point = point_at(value=a_turned, values=values)
+    P_B_TURNED: Point = point_at(value=b_turned, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[
+            P_A,
+            P_B,
+            P_A + P_B,
+            P_A_TURNED,
+            P_B_TURNED,
+            P_A_TURNED + P_B_TURNED,
+        ],
+        basis=False,
+    ) as fig:
+        patch(
+            corners=[ORIGIN2, P_A_TURNED, P_A_TURNED + P_B_TURNED, P_B_TURNED],
+            color=GRAY_FILL,
+        )
+        patch(corners=[ORIGIN2, P_A, P_A + P_B, P_B], color=PURPLE_FILL)
+        angle_mark(first=P_A_TURNED, second=P_A, text=r"$Q$", turn=True)
+        arrow(
+            head=P_A_TURNED,
+            color=BLACK,
+            text=r"$\vec{\mathbf{a}}'$",
+            offset=Point(x=0, y=-8),
+            align=LabelPos.b,
+        )
+        arrow(head=P_B_TURNED, color=BLACK, text=r"$\vec{\mathbf{b}}'$")
+        arrow(
+            head=P_A,
+            color=BLUE,
+            text=r"$Q(\vec{\mathbf{a}}') = \vec{\mathbf{a}}$",
+        )
+        arrow(
+            head=P_B,
+            color=BLUE,
+            text=r"$Q(\vec{\mathbf{b}}') = \vec{\mathbf{b}}$",
+            offset=Point(x=0, y=8),
+            align=LabelPos.t,
+        )
+    return fig
+
+
+def orthogonal_sets(
+    a: Vector,
+    b: Vector,
+    rejection: Vector,
+    u_1: Vector,
+    u_2: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """The frame (black), its perpendicular pair ``a`` and ``b``'s rejection (green),
+    and that pair at length 1 (purple)."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_REJECTION: Point = point_at(value=rejection, values=values)
+    P_U1: Point = point_at(value=u_1, values=values)
+    P_U2: Point = point_at(value=u_2, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_A, P_B, P_REJECTION, P_U1, P_U2], unit_circle=True
+    ) as fig:
+        arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
+        arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
+        arrow(
+            head=P_REJECTION,
+            color=GREEN,
+            text=r"$\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
+            offset=Point(x=-6, y=0),
+            align=LabelPos.l,
+        )
+        dashed_arrow(tail=P_B, head=P_B - P_REJECTION, color=GREEN)
+        right_angle(corner=ORIGIN2, toward_a=P_A, toward_b=P_REJECTION)
+        # the unit vectors last, so they sit on top of the longer ones they lie along
+        arrow(
+            head=P_U1,
+            color=PURPLE,
+            width=3.0,
+            text=r"$\hat{\mathbf{u}}_1$",
+            offset=Point(x=4, y=-10),
+        )
+        arrow(
+            head=P_U2,
+            color=PURPLE,
+            width=3.0,
+            text=r"$\hat{\mathbf{u}}_2$",
+            offset=Point(x=-8, y=-8),
+            align=LabelPos.bl,
+        )
+    return fig
+
+
+def peel_setup(
+    a: Vector,
+    b: Vector,
+    x: Vector,
+    rejection: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """The frame and its cell, ``x`` (red), and ``b``'s rejection from ``a`` (green),
+    the direction heights above ``a``'s line are measured along."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_X: Point = point_at(value=x, values=values)
+    P_REJECTION: Point = point_at(value=rejection, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_A, P_B, P_A + P_B, P_X, P_REJECTION],
+        relative_along=P_A,
+        relative_across=P_B,
+    ) as fig:
+        patch(corners=[ORIGIN2, P_A, P_A + P_B, P_B], color=PURPLE_FILL)
+        arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+        arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
+        arrow(
+            head=P_REJECTION,
+            color=GREEN,
+            width=2.2,
+            text=r"$\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$",
+            offset=Point(x=-6, y=0),
+            align=LabelPos.l,
+        )
+        right_angle(corner=ORIGIN2, toward_a=P_A, toward_b=P_REJECTION)
+        arrow(head=P_X, color=RED, text=r"$\vec{\mathbf{x}}$")
+    return fig
+
+
+def peel_heights(
+    a: Vector,
+    b: Vector,
+    x: Vector,
+    b_foot: Vector,
+    x_foot: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """Reading ``t``: the height of ``x`` above ``a``'s line (red, dashed) over the
+    height of ``b`` above it (blue, dashed)."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_X: Point = point_at(value=x, values=values)
+    P_B_FOOT: Point = point_at(value=b_foot, values=values)
+    P_X_FOOT: Point = point_at(value=x_foot, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_A, P_B, P_X, P_B_FOOT, P_X_FOOT], relative_along=P_A
+    ) as fig:
+        line(tail=P_B_FOOT, head=P_X_FOOT)
+        arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+        arrow(head=P_B, color=BLUE, text=r"$\vec{\mathbf{b}}$")
+        arrow(head=P_X, color=RED, text=r"$\vec{\mathbf{x}}$")
+        dashed_arrow(tail=P_B, head=P_B_FOOT, color=BLUE)
+        dashed_arrow(tail=P_X, head=P_X_FOOT, color=RED)
+        right_angle(corner=P_B_FOOT, toward_a=P_A, toward_b=P_B - P_B_FOOT, size=0.12)
+        right_angle(corner=P_X_FOOT, toward_a=P_A, toward_b=P_X - P_X_FOOT, size=0.12)
+    return fig
+
+
+def peel_slide(
+    a: Vector,
+    b: Vector,
+    x: Vector,
+    along_a: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """``x`` (red) slid back along ``b`` (dashed, blue) onto ``a``'s line: what is
+    left (green) is a multiple of ``a``."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_X: Point = point_at(value=x, values=values)
+    P_ALONG_A: Point = point_at(value=along_a, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_A, P_B, P_X, P_ALONG_A],
+        relative_along=P_A,
+        relative_across=P_B,
+    ) as fig:
+        arrow(head=P_A, color=BLACK, width=1.2)
+        note(
+            at=P_A,
+            text=r"$\vec{\mathbf{a}}$",
+            offset=Point(x=4, y=-10),
+            align=LabelPos.b,
+        )
+        arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
+        arrow(head=P_X, color=RED, text=r"$\vec{\mathbf{x}}$")
+        dashed_arrow(tail=P_X, head=P_ALONG_A, color=BLUE)
+        note(
+            at=0.5 * (P_X + P_ALONG_A),
+            text=r"$-t * \vec{\mathbf{b}}$",
+            color=BLUE,
+            offset=Point(x=8, y=0),
+            align=LabelPos.r,
+        )
+        arrow(head=P_ALONG_A, color=GREEN, width=2.8)
+        note(
+            at=P_ALONG_A,
+            text=r"$\vec{\mathbf{x}} - t * \vec{\mathbf{b}}$",
+            color=GREEN,
+            offset=Point(x=6, y=-12),
+            align=LabelPos.br,
         )
     return fig

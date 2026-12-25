@@ -1,8 +1,7 @@
 # One notebook with everything taught in 2D
 
-**Status:** the second pass is built (2026-12-25) and waits for the maintainer to read
-the notebook. The plan it was built from was evaluated first
-(`tasks/archive/2026/12/25/evaluate-everything-in-2d-plan.md`).
+**Status:** the third pass is built and committed. Next: the maintainer reads the
+notebook; then the done record and the archive move.
 
 **Priority:** 2
 
@@ -241,13 +240,147 @@ counterclockwise. Here `Q` is always the rotation and the sign stays in `R`'s co
 
 ## Plan
 
-1. Done: the plan evaluated by a fresh reader.
-2. Done: the maintainer answered the open questions.
-3. Done: figures, derivations and checks (record below).
-4. Done: the notebook run at three sets of plot values.
-5. Done: the format gate, `make test`'s suite, the notebook type check; then
-   `make ci-local`.
-6. The maintainer reads it. Then the done record and the archive move.
+01. Done: the plan evaluated by a fresh reader.
+02. Done: the maintainer answered the open questions.
+03. Done: figures, derivations and checks (record below).
+04. Done: the notebook run at three sets of plot values.
+05. Done: the format gate, `make test`'s suite, the notebook type check; then
+    `make ci-local`.
+06. Done: the maintainer read the second pass, and asked for the third.
+07. The third pass, then the same runs and gates. Done.
+08. The maintainer reads it.
+09. Evaluate which plotting code in the notebook should move out of it, into
+    `src/gacalc/epixscene/figures/everything_in_2d.py` or a shared helper module, as
+    most plotting code already has (William Emerison Six <billsix@gmail.com>,
+    2026-12-25). See "Last part" below. An evaluation: report the list and wait before
+    moving anything.
+10. Then the done record and the archive move.
+
+## Last part: what plotting code should leave the notebook
+
+Asked for by the maintainer (William Emerison Six <billsix@gmail.com>, 2026-12-25):
+"evaluate what plotting code in the notebook should be pushed out of the notebook and
+into a helper module, like a lot of plotting code is."
+
+The rule it is measured against is "Figure modules" in
+`tasks/reference/demo-and-book-notebooks.md`: a figure cell is one keyword call, and the
+math stays in the notebook.
+
+What to look at in `notebooks/everything-in-2d.py`:
+
+- Cells that build values only a figure uses, such as the sixteen grid points and their
+  images, the three moves drawn among them, and the names passed as LaTeX strings to
+  `figures.unit_square_to`.
+- Figure calls whose arguments are computed in the call, such as
+  `G.from_real(sympy.cos(theta)) * u_hat` and `G.from_real(1 / h.magnitude()) * h`.
+- The plot values (`values`, `values_for`) and the twelve figure-module imports at the
+  top.
+- Helpers in the figure module that repeat one another or a book notebook's module, such
+  as the unit square and cell drawn by both `unit_square_to` and `frame_qr_2d.forward`.
+
+For each: whether it is math the reader should see (it stays), plotting detail (it
+moves), and where it would go. Output: a list with a recommendation per item, then the
+maintainer's answer, then the moves, the three-value-set run and the gates.
+
+## Third pass: the book's figure sequences (William Emerison Six <billsix@gmail.com>, 2026-12-25)
+
+After reading the second pass:
+
+> so it's looking really good, however, take a look at detail of the plots in the book
+> and notebooks for the book for all the 2d rotate proofs. some of those have really
+> good plots that are missing here - the new notebook summarizes too much on those.
+> furthermore, anything in the book that has a sequence of plots to show the derivation
+> of something in the book should have equivalent sequence of plots here.
+
+The second pass kept one figure per step, usually the last frame of the book's sequence,
+and drew nothing for the operations as products. Where the book derives something with a
+sequence of figures, the notebook now draws the same sequence, and the sequence replaces
+Why prose where it says the same thing.
+
+### What goes in
+
+| Derivation | The book's sequence | Had | Add |
+| -- | -- | -- | -- |
+| Rotate by an angle | `book/docs/proof-rotate.rst`, 10 figures | `x` and `R_theta(x)` | five steps: `x` by its length and angle; its direction and that direction's quarter turn, a tilted frame; the turn by `theta` read in that frame; the triangle, `cos(theta)` along and `sin(theta)` across; the same triangle at `x`'s length |
+| Turning the graph paper | `book/docs/rotation-graph-paper.rst`, 5 figures | the turned sheet | grid points turned one at a time; then the whole sheet |
+| Rotate `a` to `b` | `notebooks/proof-rotate-from-a-to-b.py`, 5 figures | the result | given; `a` swung onto `e_1` with `x` riding along; `e_1` turned to `b`; two turns in either order, with "a rotation commutes" |
+| Project onto `a` | `notebooks/proof-projection.py`, 4 figures | turned, split, back, the turned one moved to another section | all four together: given, turned, split on the axis, turned back |
+| Reflect | `notebooks/reflection.py`, 4 figures | the parts | given; the flip in the turned picture; turned back; the parts |
+| The product | `notebooks/product-from-projection.py` | the parallelogram | `b` turned with `a` to `e_1`, `b'_1` and `b'_2` marked, before it; the triangle whose area is half the wedge |
+| `x * I` | `notebooks/geometric-product.py` | nothing | `x`, `x * I` and `x` times a rotor |
+| Projection as a product | `notebooks/bootstrap-projection-from-product.py` | nothing | the dot part and the wedge part, each times `a^-1` |
+| Rotation as a product | `notebooks/bootstrap-rotation-from-projection.py`, `bootstrap-rotation-from-product.py` | nothing | `b` measured against `a` as a triangle; the same triangle on `x`; the one-sided product; the sandwich with the bisector, beside the two mirrors |
+| QR | `notebooks/frame-qr-2d.py`, 6 figures | the turned frame | the orthogonal and unit sets; the shadow; base times height; the unit square to the frame's cell; the unit square under `R`; `R`'s cell turned by `Q` |
+| Coordinates in a frame | `notebooks/frame-qr-2d.py`, the peel, 4 figures | the rebuilt point | setup; the last coordinate as a ratio of heights; slid back along `b`; rebuilt |
+
+### Decisions ("go with your recommendations", to the four questions asked)
+
+1. In: every rotation sequence, projection, reflection, the product, QR and the peel.
+   Left out as optional: adding in either order and `a + (-b)`; the reciprocal frame's
+   rebuilt vector and its last vector beside the rejection.
+2. Rotation by an angle gets five steps, not the book's eight.
+3. A figure function whose labels say `v`, `w`, `u` gets label arguments that default to
+   those labels, so the book's notebook and this one draw with the same code. It is not
+   copied into this notebook's module.
+4. A prebuilt book figure with no live version gets a live function in
+   `src/gacalc/epixscene/figures/everything_in_2d.py`. The book's own figures stay.
+
+Still out: the number-line pages, points and lines, the translated graph paper.
+
+## Record of the third pass (2026-12-25)
+
+The notebook went from 1,541 lines and 31 figures to 1,874 lines and 60 figures.
+Thirteen figure functions were added to
+`src/gacalc/epixscene/figures/everything_in_2d.py`; the other new figures are calls to
+the book notebooks' modules.
+
+What each derivation got:
+
+- **Rotate by an angle:** five figures replace the two lines of prose:
+  `length_and_angle`, `proof_rotate.frame`, `turn_in_frame`, `unit_triangle`,
+  `bootstrap_rotation.blend`.
+- **The graph paper:** `points_turned` (sixteen grid points as rings, their images as
+  dots, three moves drawn) and `sheet_turned`, after the first rotation figure.
+- **Two rotations in either order:** a new claim with `proof_rotate_from_a_to_b.commute`
+  and a check, before the rotation from `a` to `b`.
+- **Rotate `a` to `b`:** given, the first turn, the second turn (`second_turn`), the two
+  together.
+- **Project, reflect:** the four figures of each, in order.
+- **The product:** `product_from_projection.landed` before the parallelogram, and
+  `half_area` for the triangle.
+- **The operations as products:** the projection's two parts times `a^-1`; for the
+  rotation, the triangle on `b`, `x * I` beside `x` times the rotor, the one-sided
+  product, and the sandwich with the bisector, as a new claim with a check.
+- **QR:** the unit square to the frame's cell, the perpendicular and unit pairs, the
+  unit square under `R`, and `R`'s cell turned by `Q`.
+- **Coordinates:** the setup, the two heights, and the slide back along `b`, before the
+  rebuilt point.
+
+Where the build departs from the decisions above:
+
+- **Decision 3 was not followed.** The functions of
+  `src/gacalc/epixscene/figures/frame_qr_2d.py` have fixed scene corners and notes that
+  print that notebook's formulas in `w` and `v`, so a label argument could not make them
+  this notebook's. The five QR and peel figures are functions of this notebook's own
+  module (`unit_square_to`, `cell_turned`, `orthogonal_sets`, `peel_setup`,
+  `peel_heights`, `peel_slide`), and `frame_qr_2d.py` is unchanged.
+- **Left out:** QR's shadow and base-times-height figures (the notebook's `split` and
+  `sheared` already draw them), and `bootstrap_rotation_from_projection.second` (it
+  repeats the blend with a `y` label and crowded text).
+
+Checks: the notebook ran start to finish at the three value sets of the second pass
+(exit 0, about 30 s each, no cell errors, every `show_difference` ending `= 0`), and
+every figure was looked at on contact sheets. `bash entrypoint/format.sh` exited 0;
+`python -m pytest -q -m "not slow"`: 2048 passed, 2 skipped, 15 deselected;
+`basedpyright notebooks/`: 0 errors; `tools/check_annotations.py`: no rows for the two
+files.
+
+`make ci-local` on the second pass's commit (`f54abec4`): `generated` and `notebooks`
+passed, the fast suite passed, and `format` failed only at `git diff --exit-code`, on
+the notebook header's kernel name, which a Jupyter save in the working tree had changed
+to `Python 3 (ipykernel)`. The third pass writes `Python 3` back. That run tagged the
+lean image over the full one in the nested store; the lean copies were removed
+afterwards.
 
 ## Record of the second pass (2026-12-25)
 

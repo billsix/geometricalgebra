@@ -73,8 +73,20 @@ import sympy
 from gacalc.base import Real
 from gacalc.epixscene.figures import bootstrap_product as product_figures
 from gacalc.epixscene.figures import bootstrap_projection as projection_figures
+from gacalc.epixscene.figures import (
+    bootstrap_projection_from_product as projection_product_figures,
+)
+from gacalc.epixscene.figures import bootstrap_rotation as blend_figures
+from gacalc.epixscene.figures import bootstrap_rotation_from_product as rotor_figures
+from gacalc.epixscene.figures import (
+    bootstrap_rotation_from_projection as triangle_figures,
+)
 from gacalc.epixscene.figures import dual as dual_figures
 from gacalc.epixscene.figures import everything_in_2d as figures
+from gacalc.epixscene.figures import geometric_product as rotor_product_figures
+from gacalc.epixscene.figures import product_from_projection as landed_figures
+from gacalc.epixscene.figures import proof_rotate as direction_figures
+from gacalc.epixscene.figures import proof_rotate_from_a_to_b as from_to_figures
 from gacalc.epixscene.figures import reference_dot_product as dot_figures
 from gacalc.epixscene.figures import reference_inverse as inverse_figures
 from gacalc.epixscene.figures import reference_magnitude as length_figures
@@ -394,6 +406,36 @@ rotation_from_e_1(a)(x)
 figures.rotation_from_e_1(a=a, x=x, y=rotation_from_e_1(a)(x), values=values)
 
 # %% [markdown]
+# **The whole sheet turns, and every point rides with it.** Sixteen grid points (rings),
+# and where the turn sends each (dots), with three of the moves drawn:
+
+
+# %%
+grid: list[Vector] = [i * e_1 + j * e_2 for i in range(4) for j in range(4)]
+grid_turned: list[Vector] = [rotation_from_e_1(a)(point) for point in grid]
+figures.points_turned(
+    points=grid,
+    turned=grid_turned,
+    moved=[
+        (corner, rotation_from_e_1(a)(corner))
+        for corner in (3 * e_1 + 0 * e_2, 0 * e_1 + 3 * e_2, 2 * e_1 + 2 * e_2)
+    ],
+    values=values,
+)
+
+# %% [markdown]
+# All sixteen, with the lines of the graph paper turned too. No point moved by itself:
+# each kept its two coordinates, read on the turned sheet.
+
+# %%
+figures.sheet_turned(
+    points=grid,
+    turned=grid_turned,
+    along=rotation_from_e_1(a)(1 * e_1),
+    values=values,
+)
+
+# %% [markdown]
 # **It keeps lengths.**
 #
 # **Why:** the turned axes are perpendicular and of length $1$, so by Pythagoras the
@@ -443,15 +485,6 @@ a_turned
 x_turned: Vector = inverse(rotation_from_e_1(a))(x)
 x_turned
 
-# %%
-projection_figures.rotated(
-    a=a,
-    x=x,
-    a_rotated=a_turned,
-    x_rotated=x_turned,
-    values=values,
-)
-
 # %% [markdown]
 # ## Rotate by an angle
 #
@@ -477,20 +510,79 @@ angle_figures.plane(x=x, rotated=rotation_by(theta)(x), values=values)
 #
 # $$R_\theta(\vec{\mathbf{x}}) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$$
 #
-# **Why:** put the unit vector into the definition and collect the $\cos(\theta)$ terms
-# and the $\sin(\theta)$ terms: they are
-# $x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2$ and
-# $x_1 * \vec{\mathbf{e}}_2 - x_2 * \vec{\mathbf{e}}_1$. Every rotation from
-# $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$ is this one, for the angle with
-# $\cos(\theta) = a_1 / |\vec{\mathbf{a}}|$ and
-# $\sin(\theta) = a_2 / |\vec{\mathbf{a}}|$.
-#
-# **Check:**
+# **Why,** in five pictures. **1.** $\vec{\mathbf{x}}$ is its length times its direction
+# $\hat{\mathbf{u}}$, the point of the unit circle at $\vec{\mathbf{x}}$'s own angle
+# $\beta$:
+
+# %%
+u_hat: Vector = G.from_real(1 / x.magnitude()) * x
+u_hat
+
+# %%
+figures.length_and_angle(x=x, u_hat=u_hat, values=values)
+
+# %% [markdown]
+# **2.** Turn that direction a quarter, and call the result $\hat{\mathbf{w}}$:
+
+# %%
+w_hat: Vector = quarter_turn(u_hat)
+w_hat
+
+# %%
+direction_figures.frame(x=x, u_hat=u_hat, w_hat=w_hat, values=values)
+
+# %% [markdown]
+# **3.** $\hat{\mathbf{u}}$ and $\hat{\mathbf{w}}$ are $\vec{\mathbf{e}}_1$ and
+# $\vec{\mathbf{e}}_2$ turned by the rotation from $\vec{\mathbf{e}}_1$ to
+# $\vec{\mathbf{x}}$, which keeps lengths and angles. So they are axes of a turned sheet
+# of graph paper, and the unit circle reads on them as it does on $\vec{\mathbf{e}}_1$
+# and $\vec{\mathbf{e}}_2$. Turn $\hat{\mathbf{u}}$ by $\theta$ on that sheet:
+
+# %%
+turned_direction: Vector = (
+    G.from_real(sympy.cos(theta)) * u_hat + G.from_real(sympy.sin(theta)) * w_hat
+)
+figures.turn_in_frame(u_hat=u_hat, w_hat=w_hat, turned=turned_direction, values=values)
+
+# %% [markdown]
+# **4.** Its legs are $\cos(\theta)$ along $\hat{\mathbf{u}}$ and $\sin(\theta)$ along
+# $\hat{\mathbf{w}}$:
+
+# %%
+figures.unit_triangle(
+    u_hat=u_hat,
+    w_hat=w_hat,
+    cos_part=G.from_real(sympy.cos(theta)) * u_hat,
+    turned=turned_direction,
+    values=values,
+)
+
+# %% [markdown]
+# **5.** Scale back by $|\vec{\mathbf{x}}|$. The triangle keeps its angles and every
+# side grows by $|\vec{\mathbf{x}}|$, and
+# $|\vec{\mathbf{x}}| * \hat{\mathbf{u}} = \vec{\mathbf{x}}$,
+# $|\vec{\mathbf{x}}| * \hat{\mathbf{w}} = R_{\pi/2}(\vec{\mathbf{x}})$:
 
 # %%
 blend: Vector = G.from_real(sympy.cos(theta)) * x + G.from_real(
     sympy.sin(theta)
 ) * quarter_turn(x)
+blend_figures.blend(
+    x=x,
+    quarter_turn=quarter_turn(x),
+    cos_part=G.from_real(sympy.cos(theta)) * x,
+    rotated=blend,
+    values=values,
+)
+
+# %% [markdown]
+# Every rotation from $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$ is this one, for the
+# angle with $\cos(\theta) = a_1 / |\vec{\mathbf{a}}|$ and
+# $\sin(\theta) = a_2 / |\vec{\mathbf{a}}|$.
+#
+# **Check:** the rotation built from the definition, minus the blend.
+
+# %%
 show_difference(rotation_by(theta)(x), blend)
 
 # %% [markdown]
@@ -509,6 +601,31 @@ show_difference(
 )
 
 # %% [markdown]
+# **Two rotations give the same result in either order.** Here $\theta_1$ is $\theta$
+# and $\theta_2$ is $\vec{\mathbf{a}}$'s angle.
+#
+# **Why:** each is a blend of the vector and its quarter turn, and the quarter turn
+# passes through a blend.
+
+# %%
+from_to_figures.commute(
+    x=x,
+    first_only=rotation_by(theta)(x),
+    second_only=rotation_from_e_1(a)(x),
+    first_then_second=rotation_from_e_1(a)(rotation_by(theta)(x)),
+    values=values,
+)
+
+# %% [markdown]
+# **Check:**
+
+# %%
+show_difference(
+    rotation_from_e_1(a)(rotation_by(theta)(x)),
+    rotation_by(theta)(rotation_from_e_1(a)(x)),
+)
+
+# %% [markdown]
 # ## Rotate from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$
 #
 # **$\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$, then $\vec{\mathbf{e}}_1$ to
@@ -524,6 +641,35 @@ def rotation_from_to(a: Vector, b: Vector) -> InvertibleFunction[Vector]:
 
 rotated: Vector = rotation_from_to(a, b)(x).simplified()
 rotated
+
+# %% [markdown]
+# The two given directions:
+
+# %%
+from_to_figures.given(a=a, b=b, values=values)
+
+# %% [markdown]
+# **The first turn** swings $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis, and
+# $\vec{\mathbf{x}}$ rides along to $\vec{\mathbf{x}}'$:
+
+# %%
+projection_figures.rotated(
+    a=a,
+    x=x,
+    a_rotated=a_turned,
+    x_rotated=x_turned,
+    values=values,
+)
+
+# %% [markdown]
+# **The second turn** takes $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{b}}$'s direction, and
+# $\vec{\mathbf{x}}'$ rides along:
+
+# %%
+figures.second_turn(b=b, x_turned=x_turned, rotated=rotated, values=values)
+
+# %% [markdown]
+# The two together:
 
 # %%
 figures.rotation_from_a_to_b(a=a, b=b, x=x, y=rotated, values=values)
@@ -558,8 +704,25 @@ show_difference(rotation_from_to(b, a)(rotated), x)
 # %% [markdown]
 # ## Project onto $\vec{\mathbf{a}}$, reject from $\vec{\mathbf{a}}$
 #
-# **Turn $\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$, project there, turn back.** In the
-# turned picture:
+# **Turn $\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$, project there, turn back.** Given:
+
+# %%
+projection_figures.given(a=a, x=x, values=values)
+
+# %% [markdown]
+# Turned, so that $\vec{\mathbf{a}}$ lies on the $\vec{\mathbf{e}}_1$ axis:
+
+# %%
+projection_figures.rotated(
+    a=a,
+    x=x,
+    a_rotated=a_turned,
+    x_rotated=x_turned,
+    values=values,
+)
+
+# %% [markdown]
+# Split there, where it is reading two coordinates:
 
 # %%
 projection_figures.base(
@@ -654,6 +817,35 @@ def reflect(across: Vector, x: Vector) -> Vector:
 
 reflect(across=a, x=x)
 
+# %% [markdown]
+# The same three steps as the projection. Given $\vec{\mathbf{x}}$ and the mirror line
+# through $\vec{\mathbf{a}}$:
+
+# %%
+reflection_figures.given(x=x, a=a, values=values)
+
+# %% [markdown]
+# Turned so that $\vec{\mathbf{a}}$ lies on the $\vec{\mathbf{e}}_1$ axis, the flip
+# negates the second coordinate:
+
+# %%
+x_flipped: Vector = project_onto_e_1(x_turned) - reject_from_e_1(x_turned)
+x_flipped
+
+# %%
+reflection_figures.flip(
+    x_aligned=x_turned, a_aligned=a_turned, flipped=x_flipped, values=values
+)
+
+# %% [markdown]
+# Turned back:
+
+# %%
+reflection_figures.back(x=x, a=a, reflection=reflect(across=a, x=x), values=values)
+
+# %% [markdown]
+# As the projection plus the rejection turned around:
+
 # %%
 reflection_figures.parts(
     x=x,
@@ -692,6 +884,19 @@ show_difference(reflect(across=a, x=reflect(across=a, x=x)), x)
 # %%
 b_turned: Vector = inverse(rotation_from_e_1(a))(b)
 b_turned
+
+# %%
+landed_figures.landed(
+    b=b,
+    a=a,
+    b_landed=b_turned,
+    a_landed=a_turned,
+    along=project_onto_e_1(b_turned),
+    values=values,
+)
+
+# %% [markdown]
+# The same two numbers, read where $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ are:
 
 # %%
 product_figures.product(a=a, b=b, foot=project(onto=a, x=b), values=values)
@@ -782,6 +987,12 @@ figures.area(
     second_name=r"\vec{\mathbf{b}}",
     values=values,
 )
+
+# %% [markdown]
+# **The triangle of the two vectors is half of it.**
+
+# %%
+figures.half_area(a=a, b=b, values=values)
 
 # %% [markdown]
 # **Swapping the two flips its sign.**
@@ -1036,6 +1247,11 @@ show_difference((a * b).inverse(), b.inverse() * a.inverse())
 projection: Vector = (x.dot(a) * a.inverse()).simplified()
 projection
 
+# %%
+projection_product_figures.product(
+    a=a, x=x, a_inverse=a.inverse(), projection=projection, values=values
+)
+
 # %% [markdown]
 # **Check:**
 
@@ -1076,17 +1292,35 @@ show_difference(reflection, reflect(across=a, x=x))
 # **Rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$,
 # $\vec{\mathbf{x}} * \vec{\mathbf{a}} * \vec{\mathbf{b}} / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)$.**
 #
-# **Why:**
-# $\vec{\mathbf{a}} * \vec{\mathbf{b}} / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|) = \cos(\theta) + \sin(\theta) * I$,
-# and $\vec{\mathbf{x}}$ times that is
-# $\cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$, the
-# blend $R_\theta(\vec{\mathbf{x}})$.
+# **Why,** in pictures. $\vec{\mathbf{b}}$ measured against $\vec{\mathbf{a}}$ is a
+# right triangle with the angle $\theta$, and
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}} / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|) = \cos(\theta) + \sin(\theta) * I$
+# holds its two legs at length $1$:
+
+# %%
+triangle_figures.first(a=a, b=b, foot=project(onto=a, x=b), values=values)
 
 # %%
 rotation: Vector = (
     G.from_real(1 / (a.magnitude() * b.magnitude())) * (x * (a * b))
 ).simplified()
 rotation
+
+# %% [markdown]
+# $\vec{\mathbf{x}}$ times that lays the same triangle on $\vec{\mathbf{x}}$:
+# $\cos(\theta)$ of $\vec{\mathbf{x}}$, plus $\sin(\theta)$ of $\vec{\mathbf{x}} * I$,
+# its quarter turn. That is the blend $R_\theta(\vec{\mathbf{x}})$:
+
+# %%
+rotor_product_figures.rotor(
+    x=x,
+    quarter_turn=x * (e_1 * e_2),
+    full_angle_result=rotation,
+    values=values,
+)
+
+# %%
+rotor_figures.one_sided(a=a, b=b, x=x, one_sided=rotation, values=values)
 
 # %% [markdown]
 # **Check:**
@@ -1136,6 +1370,34 @@ show_difference(
     G.from_real(1 / (a.magnitude_squared() * b.magnitude_squared()))
     * (x * (a * b) * (a * b)),
 )
+
+# %% [markdown]
+# **With the second mirror on the bisector of $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$,
+# the turn is by $\theta$ itself:** the rotation from $\vec{\mathbf{a}}$ to
+# $\vec{\mathbf{b}}$ as a sandwich, each mirror half the angle from the next.
+#
+# **Why:**
+# $|\vec{\mathbf{b}}| * \vec{\mathbf{a}} + |\vec{\mathbf{a}}| * \vec{\mathbf{b}}$ is the
+# diagonal of a rhombus, so it halves the angle, and twice half of $\theta$ is $\theta$.
+
+# %%
+h: Vector = G.from_real(b.magnitude()) * a + G.from_real(a.magnitude()) * b
+sandwich: Vector = (h * reflection * h.inverse()).simplified()
+rotor_figures.sandwich(
+    a=a,
+    b=b,
+    x=x,
+    h=G.from_real(1 / h.magnitude()) * h,
+    sandwich=sandwich,
+    values=values,
+)
+
+# %% [markdown]
+# **Check:** the sandwich minus the rotation from $\vec{\mathbf{a}}$ to
+# $\vec{\mathbf{b}}$.
+
+# %%
+show_difference(sandwich, rotation)
 
 # %% [markdown]
 # ## A frame
@@ -1278,10 +1540,42 @@ def frame_map(a: Vector, b: Vector, x: Vector) -> Vector:
 
 frame_map(a, b, x)
 
+# %%
+figures.unit_square_to(
+    first=a,
+    second=b,
+    first_name=r"\vec{\mathbf{a}}",
+    second_name=r"\vec{\mathbf{b}}",
+    values=values,
+)
+
 # %% [markdown]
 # **It is a triangle and then a rotation, $f = Q \circ R$.** $Q$ is the rotation from
 # $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$. $R$ is the frame's map of the turned
 # frame, $\vec{\mathbf{a}}'$ and $\vec{\mathbf{b}}'$, both already computed:
+
+# %%
+u_1: Vector = rotation_from_e_1(a)(1 * e_1)
+u_1
+
+# %%
+u_2: Vector = rotation_from_e_1(a)(1 * e_2)
+u_2
+
+# %% [markdown]
+# Those are $Q$'s two columns,
+# $\hat{\mathbf{u}}_1 = \vec{\mathbf{a}} / |\vec{\mathbf{a}}|$ and $\hat{\mathbf{u}}_2$
+# its quarter turn: the perpendicular pair of the last section, at length $1$.
+# ($\hat{\mathbf{u}}_2$ points the other way from the rejection when the frame is
+# clockwise.)
+
+# %%
+figures.orthogonal_sets(
+    a=a, b=b, rejection=by_subtracting, u_1=u_1, u_2=u_2, values=values
+)
+
+# %% [markdown]
+# $R$'s two columns:
 
 # %%
 R_matrix: sympy.Matrix = sympy.Matrix(
@@ -1294,6 +1588,24 @@ R_matrix
 
 # %%
 figures.turned_frame(a=a, b=b, a_turned=a_turned, b_turned=b_turned, values=values)
+
+# %% [markdown]
+# $R$ carries the unit square to the turned frame's cell:
+
+# %%
+figures.unit_square_to(
+    first=a_turned,
+    second=b_turned,
+    first_name=r"\vec{\mathbf{a}}'",
+    second_name=r"\vec{\mathbf{b}}'",
+    values=values,
+)
+
+# %% [markdown]
+# and $Q$ turns that cell onto the frame's:
+
+# %%
+figures.cell_turned(a=a, b=b, a_turned=a_turned, b_turned=b_turned, values=values)
 
 # %% [markdown]
 # **Why:** $Q^{-1}$ is linear, so
@@ -1332,6 +1644,10 @@ show_difference(
 
 
 # %%
+figures.peel_setup(a=a, b=b, x=x, rejection=by_subtracting, values=values)
+
+
+# %%
 def ratio(numerator: Bivector, denominator: Bivector) -> Real:
     return sympy.simplify(
         sympy.sympify((numerator * denominator.inverse()).scalar_part())
@@ -1340,6 +1656,20 @@ def ratio(numerator: Bivector, denominator: Bivector) -> Real:
 
 t: Real = ratio(a ^ x, a ^ b)
 t
+
+# %% [markdown]
+# The two areas stand on the same base $\vec{\mathbf{a}}$, so $t$ is one height over the
+# other:
+
+# %%
+figures.peel_heights(
+    a=a,
+    b=b,
+    x=x,
+    b_foot=project(onto=a, x=b),
+    x_foot=project(onto=a, x=x),
+    values=values,
+)
 
 # %% [markdown]
 # Take $t * \vec{\mathbf{b}}$ away. What is left has wedge $0$ with $\vec{\mathbf{a}}$,
@@ -1351,6 +1681,9 @@ along_a
 
 # %%
 (a ^ along_a).simplified()
+
+# %%
+figures.peel_slide(a=a, b=b, x=x, along_a=along_a, values=values)
 
 # %% [markdown]
 # so $s$ is that divided by $\vec{\mathbf{a}}$:
