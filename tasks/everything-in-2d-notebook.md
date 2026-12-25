@@ -1,7 +1,8 @@
 # One notebook with everything taught in 2D
 
-**Status:** the third pass is built and committed. Next: the maintainer reads the
-notebook; then the done record and the archive move.
+**Status:** the third pass and the book's function interface are built and committed.
+Next: the maintainer reads the notebook, then the last part, then the done record and
+the archive move.
 
 **Priority:** 2
 
@@ -248,13 +249,53 @@ counterclockwise. Here `Q` is always the rotation and the sign stays in `R`'s co
     `make ci-local`.
 06. Done: the maintainer read the second pass, and asked for the third.
 07. The third pass, then the same runs and gates. Done.
-08. The maintainer reads it.
-09. Evaluate which plotting code in the notebook should move out of it, into
+08. The notebook's functions take the book's form ("The book's function interface"
+    below).
+09. The maintainer reads it.
+10. Evaluate which plotting code in the notebook should move out of it, into
     `src/gacalc/epixscene/figures/everything_in_2d.py` or a shared helper module, as
     most plotting code already has (William Emerison Six <billsix@gmail.com>,
     2026-12-25). See "Last part" below. An evaluation: report the list and wait before
     moving anything.
-10. Then the done record and the archive move.
+11. Then the done record and the archive move.
+
+## The book's function interface (William Emerison Six <billsix@gmail.com>, 2026-12-25)
+
+The maintainer: "anywhere in the notebook where you define a general project or reject,
+I want it to be like project and reject in the main book, with returning a lambda", and
+the same for anything else whose interface differs from the rest of the book.
+
+The book's form puts what a function holds constant in first and gets a function back,
+as the notation `proj_a(x)` reads: `Vector.project(onto=a)(x)`,
+`Vector.reject(away_from=a)(x)`, `Vector.reflect(across=a)(x)` (`src/gacalc/base.py`).
+The first two return a `ComposableFunction`; `reflect` returns an `InvertibleFunction`
+that is its own inverse. Each carries a LaTeX label built by
+`gacalc.functions.function_label` from the constant's own LaTeX.
+
+What the notebook had, and what it becomes (the maintainer took the agent's
+recommendation on each of six questions, "go with your recommendations"):
+
+| Was | Becomes |
+| -- | -- |
+| `project(onto, x)`, `reject(away_from, x)` | `project(onto=a)(x)`, `reject(away_from=a)(x)`: a `ComposableFunction` wrapping a lambda, labelled `proj_a`, `rej_a` |
+| `reflect(across, x)` | `reflect(across=a)(x)`: an `InvertibleFunction`, its own inverse, labelled `ref_a` |
+| `frame_map(a, b, x)` | `frame_map(a, b)(x)`: a `ComposableFunction` (its inverse is what the later sections derive) |
+| `project_onto_e_1(x)`, `reject_from_e_1(x)` and the `e_2` pair, as `def`s | the same names, as labelled function objects that print `proj_{e_1}`, `rej_{e_1}`. The names stay because Python cannot hold the base case and the general case under one name, and the notebook teaches the base case first |
+| `quarter_turn(x)` | `rotate_90_degrees()(x)`, the library's name and factory form, an `InvertibleFunction` labelled `R_{pi/2}` |
+| `rotation_by(theta)`, printing as `R_{e_1}^{a}` | the same name (the library's `rotate` is a method on a vector, not a factory), labelled `R_theta` |
+| `rotation_from_e_1(a)`, its label saying `a` for any argument | the label built from the argument |
+| `rotation_from_to(a, b)` | `rotation_from_to(from_vector=a, to_vector=b)`, the library's keywords, labelled `R_a^b` |
+
+Built 2026-12-25. The notebook ran start to finish at the three value sets with the same
+44 checks ending `= 0` and the same 60 figures; `bash entrypoint/format.sh` exited 0;
+`python -m pytest -q -m "not slow"`: 2048 passed, 2 skipped; `basedpyright notebooks/`:
+0 errors; `tools/check_annotations.py`: no rows for the notebook. `make ci-local` on the
+third pass's commit (`49ec6ba6`) had passed before this change: `format`, `generated`,
+`notebooks` and the fast suite (2047 passed in the lean image); the full suite and the
+Lean job were left out by its rules.
+
+Not changed: `coordinate_1`, `coordinate_2`, `show_perpendicular`, and `ratio` (a helper
+with no counterpart in the book; the maintainer was told and did not ask for a change).
 
 ## Last part: what plotting code should leave the notebook
 

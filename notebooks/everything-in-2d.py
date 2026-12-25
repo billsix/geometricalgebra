@@ -7,7 +7,7 @@
 #       format_version: '1.3'
 #       jupytext_version: 1.19.6
 #   kernelspec:
-#     display_name: Python 3
+#     display_name: Python 3 (ipykernel)
 #     language: python
 #     name: python3
 # ---
@@ -94,7 +94,14 @@ from gacalc.epixscene.figures import reference_reciprocal_frame as reciprocal_fi
 from gacalc.epixscene.figures import reference_rotation as angle_figures
 from gacalc.epixscene.figures import reflection as reflection_figures
 from gacalc.epixscene.figures import vector_addition as addition_figures
-from gacalc.functions import InvertibleFunction, inverse
+from gacalc.functions import (
+    ROTATION_NAME,
+    ComposableFunction,
+    InvertibleFunction,
+    Linearity,
+    function_label,
+    inverse,
+)
 from gacalc.g2 import Bivector, G, Vector, Versor, e_1, e_2, e_12
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
 from gacalc.transforms import coordinate_along
@@ -227,10 +234,11 @@ def show_perpendicular(u: Vector, v: Vector) -> None:
 
 
 # %%
-def project_onto_e_1(x: Vector) -> Vector:
-    return G.from_real(x.coefficient(e_1)) * e_1
-
-
+project_onto_e_1: ComposableFunction[Vector] = ComposableFunction(
+    lambda x: G.from_real(x.coefficient(e_1)) * e_1,
+    latex_repr=function_label(r"\operatorname{proj}", [r"\vec{\mathbf{e}}_1"]),
+    linearity=Linearity.LINEAR,
+)
 project_onto_e_1(x)
 
 # %% [markdown]
@@ -239,10 +247,11 @@ project_onto_e_1(x)
 
 
 # %%
-def reject_from_e_1(x: Vector) -> Vector:
-    return x - project_onto_e_1(x)
-
-
+reject_from_e_1: ComposableFunction[Vector] = ComposableFunction(
+    lambda x: x - project_onto_e_1(x),
+    latex_repr=function_label(r"\operatorname{rej}", [r"\vec{\mathbf{e}}_1"]),
+    linearity=Linearity.LINEAR,
+)
 reject_from_e_1(x)
 
 # %%
@@ -259,10 +268,11 @@ figures.split(
 
 
 # %%
-def project_onto_e_2(x: Vector) -> Vector:
-    return reject_from_e_1(x)
-
-
+project_onto_e_2: ComposableFunction[Vector] = ComposableFunction(
+    lambda x: reject_from_e_1(x),
+    latex_repr=function_label(r"\operatorname{proj}", [r"\vec{\mathbf{e}}_2"]),
+    linearity=Linearity.LINEAR,
+)
 project_onto_e_2(x)
 
 # %% [markdown]
@@ -270,10 +280,11 @@ project_onto_e_2(x)
 
 
 # %%
-def reject_from_e_2(x: Vector) -> Vector:
-    return project_onto_e_1(x)
-
-
+reject_from_e_2: ComposableFunction[Vector] = ComposableFunction(
+    lambda x: project_onto_e_1(x),
+    latex_repr=function_label(r"\operatorname{rej}", [r"\vec{\mathbf{e}}_2"]),
+    linearity=Linearity.LINEAR,
+)
 reject_from_e_2(x)
 
 # %%
@@ -334,17 +345,27 @@ coordinate_2(x)
 
 
 # %%
-def quarter_turn(x: Vector) -> Vector:
-    return G.from_real(coordinate_1(x)) * e_2 - G.from_real(coordinate_2(x)) * e_1
+def rotate_90_degrees() -> InvertibleFunction[Vector]:
+    return InvertibleFunction(
+        func=lambda x: (
+            G.from_real(coordinate_1(x)) * e_2 - G.from_real(coordinate_2(x)) * e_1
+        ),
+        latex_repr=function_label(ROTATION_NAME, [r"\pi/2"]),
+        inverse=lambda x: (
+            G.from_real(coordinate_2(x)) * e_1 - G.from_real(coordinate_1(x)) * e_2
+        ),
+        latex_repr_inv=function_label(ROTATION_NAME, [r"\pi/2"], inverse=True),
+        linearity=Linearity.LINEAR,
+    )
 
 
-quarter_turn(x)
+rotate_90_degrees()(x)
 
 # %%
 figures.turns(
     x=x,
-    quarter_turn=quarter_turn(x),
-    half_turn=quarter_turn(quarter_turn(x)),
+    quarter_turn=rotate_90_degrees()(x),
+    half_turn=rotate_90_degrees()(rotate_90_degrees()(x)),
     values=values,
 )
 
@@ -360,19 +381,19 @@ figures.turns(
 # **Check:** the length, squared.
 
 # %%
-show_difference(quarter_turn(x).magnitude_squared(), x.magnitude_squared())
+show_difference(rotate_90_degrees()(x).magnitude_squared(), x.magnitude_squared())
 
 # %% [markdown]
 # **Check:** perpendicular.
 
 # %%
-show_perpendicular(x, quarter_turn(x))
+show_perpendicular(x, rotate_90_degrees()(x))
 
 # %% [markdown]
 # **Twice is a half turn, $-\vec{\mathbf{x}}$.** So three more quarter turns undo one.
 
 # %%
-quarter_turn(quarter_turn(x))
+rotate_90_degrees()(rotate_90_degrees()(x))
 
 # %% [markdown]
 # ## Rotate from $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$
@@ -388,15 +409,20 @@ def rotation_from_e_1(a: Vector) -> InvertibleFunction[Vector]:
     def turn(to: Vector, x: Vector) -> Vector:
         return (
             G.from_real(coordinate_1(x) / to.magnitude()) * to
-            + G.from_real(coordinate_2(x) / to.magnitude()) * quarter_turn(to)
+            + G.from_real(coordinate_2(x) / to.magnitude()) * rotate_90_degrees()(to)
         ).simplified()
 
     a_negated: Vector = project_onto_e_1(a) - reject_from_e_1(a)
+    constants: list[str] = [r"\vec{\mathbf{e}}_1"]
+    superscript: str = a._repr_latex_().strip("$")
     return InvertibleFunction(
         func=lambda x: turn(to=a, x=x),
-        latex_repr=r"R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{a}}}",
+        latex_repr=function_label(ROTATION_NAME, constants, superscript=superscript),
         inverse=lambda x: turn(to=a_negated, x=x),
-        latex_repr_inv=r"(R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{a}}})^{-1}",
+        latex_repr_inv=function_label(
+            ROTATION_NAME, constants, superscript=superscript, inverse=True
+        ),
+        linearity=Linearity.LINEAR,
     )
 
 
@@ -495,8 +521,17 @@ x_turned
 
 # %%
 def rotation_by(theta: Real) -> InvertibleFunction[Vector]:
-    return rotation_from_e_1(
+    R: InvertibleFunction[Vector] = rotation_from_e_1(
         G.from_real(sympy.cos(theta)) * e_1 + G.from_real(sympy.sin(theta)) * e_2
+    )
+    return InvertibleFunction(
+        func=lambda x: R(x),
+        latex_repr=function_label(ROTATION_NAME, [sympy.latex(theta)]),
+        inverse=lambda x: inverse(R)(x),
+        latex_repr_inv=function_label(
+            ROTATION_NAME, [sympy.latex(theta)], inverse=True
+        ),
+        linearity=Linearity.LINEAR,
     )
 
 
@@ -525,7 +560,7 @@ figures.length_and_angle(x=x, u_hat=u_hat, values=values)
 # **2.** Turn that direction a quarter, and call the result $\hat{\mathbf{w}}$:
 
 # %%
-w_hat: Vector = quarter_turn(u_hat)
+w_hat: Vector = rotate_90_degrees()(u_hat)
 w_hat
 
 # %%
@@ -566,10 +601,10 @@ figures.unit_triangle(
 # %%
 blend: Vector = G.from_real(sympy.cos(theta)) * x + G.from_real(
     sympy.sin(theta)
-) * quarter_turn(x)
+) * rotate_90_degrees()(x)
 blend_figures.blend(
     x=x,
-    quarter_turn=quarter_turn(x),
+    quarter_turn=rotate_90_degrees()(x),
     cos_part=G.from_real(sympy.cos(theta)) * x,
     rotated=blend,
     values=values,
@@ -597,7 +632,8 @@ show_difference(rotation_by(theta)(x), blend)
 
 # %%
 show_difference(
-    quarter_turn(rotation_from_e_1(a)(x)), rotation_from_e_1(a)(quarter_turn(x))
+    rotate_90_degrees()(rotation_from_e_1(a)(x)),
+    rotation_from_e_1(a)(rotate_90_degrees()(x)),
 )
 
 # %% [markdown]
@@ -635,11 +671,26 @@ show_difference(
 
 
 # %%
-def rotation_from_to(a: Vector, b: Vector) -> InvertibleFunction[Vector]:
-    return rotation_from_e_1(b) @ inverse(rotation_from_e_1(a))
+def rotation_from_to(
+    from_vector: Vector, to_vector: Vector
+) -> InvertibleFunction[Vector]:
+    R: InvertibleFunction[Vector] = rotation_from_e_1(to_vector) @ inverse(
+        rotation_from_e_1(from_vector)
+    )
+    constants: list[str] = [from_vector._repr_latex_().strip("$")]
+    superscript: str = to_vector._repr_latex_().strip("$")
+    return InvertibleFunction(
+        func=lambda x: R(x),
+        latex_repr=function_label(ROTATION_NAME, constants, superscript=superscript),
+        inverse=lambda x: inverse(R)(x),
+        latex_repr_inv=function_label(
+            ROTATION_NAME, constants, superscript=superscript, inverse=True
+        ),
+        linearity=Linearity.LINEAR,
+    )
 
 
-rotated: Vector = rotation_from_to(a, b)(x).simplified()
+rotated: Vector = rotation_from_to(from_vector=a, to_vector=b)(x).simplified()
 rotated
 
 # %% [markdown]
@@ -679,7 +730,7 @@ figures.rotation_from_a_to_b(a=a, b=b, x=x, y=rotated, values=values)
 # length:**
 
 # %%
-rotation_from_to(a, b)(a).simplified()
+rotation_from_to(from_vector=a, to_vector=b)(a).simplified()
 
 # %% [markdown]
 # **It keeps lengths and angles, it is $R_\theta$ for the angle $\theta$ from
@@ -699,7 +750,7 @@ show_difference(rotated.magnitude_squared(), x.magnitude_squared())
 # **Check:** there and back.
 
 # %%
-show_difference(rotation_from_to(b, a)(rotated), x)
+show_difference(rotation_from_to(from_vector=b, to_vector=a)(rotated), x)
 
 # %% [markdown]
 # ## Project onto $\vec{\mathbf{a}}$, reject from $\vec{\mathbf{a}}$
@@ -737,30 +788,42 @@ projection_figures.base(
 
 
 # %%
-def project(onto: Vector, x: Vector) -> Vector:
+def project(onto: Vector) -> ComposableFunction[Vector]:
     R: InvertibleFunction[Vector] = rotation_from_e_1(onto)
-    return R(project_onto_e_1(inverse(R)(x)))
+    return ComposableFunction(
+        lambda x: R(project_onto_e_1(inverse(R)(x))),
+        latex_repr=function_label(
+            r"\operatorname{proj}", [onto._repr_latex_().strip("$")]
+        ),
+        linearity=Linearity.LINEAR,
+    )
 
 
-project(onto=a, x=x)
+project(onto=a)(x)
 
 # %% [markdown]
 # and the rejection:
 
 
 # %%
-def reject(away_from: Vector, x: Vector) -> Vector:
+def reject(away_from: Vector) -> ComposableFunction[Vector]:
     R: InvertibleFunction[Vector] = rotation_from_e_1(away_from)
-    return R(reject_from_e_1(inverse(R)(x)))
+    return ComposableFunction(
+        lambda x: R(reject_from_e_1(inverse(R)(x))),
+        latex_repr=function_label(
+            r"\operatorname{rej}", [away_from._repr_latex_().strip("$")]
+        ),
+        linearity=Linearity.LINEAR,
+    )
 
 
-reject(away_from=a, x=x)
+reject(away_from=a)(x)
 
 # %%
 figures.split(
     x=x,
     onto=a,
-    projection=project(onto=a, x=x),
+    projection=project(onto=a)(x),
     name=r"\vec{\mathbf{a}}",
     values=values,
 )
@@ -777,19 +840,19 @@ figures.split(
 # **Check:** the sum.
 
 # %%
-(project(onto=a, x=x) + reject(away_from=a, x=x)).simplified()
+(project(onto=a)(x) + reject(away_from=a)(x)).simplified()
 
 # %% [markdown]
 # **Check:** perpendicular.
 
 # %%
-show_perpendicular(project(onto=a, x=x), reject(away_from=a, x=x))
+show_perpendicular(project(onto=a)(x), reject(away_from=a)(x))
 
 # %% [markdown]
 # **Check:** twice.
 
 # %%
-show_difference(project(onto=a, x=project(onto=a, x=x)), project(onto=a, x=x))
+show_difference(project(onto=a)(project(onto=a)(x)), project(onto=a)(x))
 
 # %% [markdown]
 # **Everything perpendicular to $\vec{\mathbf{a}}$ is a multiple of
@@ -811,11 +874,24 @@ show_difference(project(onto=a, x=project(onto=a, x=x)), project(onto=a, x=x))
 
 
 # %%
-def reflect(across: Vector, x: Vector) -> Vector:
-    return (project(onto=across, x=x) - reject(away_from=across, x=x)).simplified()
+def reflect(across: Vector) -> InvertibleFunction[Vector]:
+    label: str = function_label(
+        r"\operatorname{ref}", [across._repr_latex_().strip("$")]
+    )
+    return InvertibleFunction(
+        func=lambda x: (
+            project(onto=across)(x) - reject(away_from=across)(x)
+        ).simplified(),
+        latex_repr=label,
+        inverse=lambda x: (
+            project(onto=across)(x) - reject(away_from=across)(x)
+        ).simplified(),
+        latex_repr_inv=label,
+        linearity=Linearity.LINEAR,
+    )
 
 
-reflect(across=a, x=x)
+reflect(across=a)(x)
 
 # %% [markdown]
 # The same three steps as the projection. Given $\vec{\mathbf{x}}$ and the mirror line
@@ -841,7 +917,7 @@ reflection_figures.flip(
 # Turned back:
 
 # %%
-reflection_figures.back(x=x, a=a, reflection=reflect(across=a, x=x), values=values)
+reflection_figures.back(x=x, a=a, reflection=reflect(across=a)(x), values=values)
 
 # %% [markdown]
 # As the projection plus the rejection turned around:
@@ -850,8 +926,8 @@ reflection_figures.back(x=x, a=a, reflection=reflect(across=a, x=x), values=valu
 reflection_figures.parts(
     x=x,
     a=a,
-    projection=project(onto=a, x=x),
-    reflection=reflect(across=a, x=x),
+    projection=project(onto=a)(x),
+    reflection=reflect(across=a)(x),
     values=values,
 )
 
@@ -866,13 +942,13 @@ reflection_figures.parts(
 # **Check:** the length, squared.
 
 # %%
-show_difference(reflect(across=a, x=x).magnitude_squared(), x.magnitude_squared())
+show_difference(reflect(across=a)(x).magnitude_squared(), x.magnitude_squared())
 
 # %% [markdown]
 # **Check:** twice.
 
 # %%
-show_difference(reflect(across=a, x=reflect(across=a, x=x)), x)
+show_difference(reflect(across=a)(reflect(across=a)(x)), x)
 
 # %% [markdown]
 # ## The geometric product
@@ -899,7 +975,7 @@ landed_figures.landed(
 # The same two numbers, read where $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ are:
 
 # %%
-product_figures.product(a=a, b=b, foot=project(onto=a, x=b), values=values)
+product_figures.product(a=a, b=b, foot=project(onto=a)(b), values=values)
 
 # %% [markdown]
 # **Keep both numbers, times $|\vec{\mathbf{a}}|$, and mark the one across with
@@ -952,7 +1028,7 @@ show_difference(
 a.dot(b)
 
 # %%
-dot_figures.vectors(a=a, b=b, along=project(onto=a, x=b), values=values)
+dot_figures.vectors(a=a, b=b, along=project(onto=a)(b), values=values)
 
 # %% [markdown]
 # **It is $0$ exactly when the two are perpendicular.**
@@ -1112,8 +1188,8 @@ figures.shadows(
     a=a,
     b=b,
     x=x,
-    b_projection=project(onto=a, x=b),
-    sum_projection=project(onto=a, x=b + x),
+    b_projection=project(onto=a)(b),
+    sum_projection=project(onto=a)(b + x),
     values=values,
 )
 
@@ -1256,7 +1332,7 @@ projection_product_figures.product(
 # **Check:**
 
 # %%
-show_difference(projection, project(onto=a, x=x))
+show_difference(projection, project(onto=a)(x))
 
 # %%
 rejection: Vector = ((x ^ a) * a.inverse()).simplified()
@@ -1266,7 +1342,7 @@ rejection
 # **Check:**
 
 # %%
-show_difference(rejection, reject(away_from=a, x=x))
+show_difference(rejection, reject(away_from=a)(x))
 
 # %% [markdown]
 # **Reflection, $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$.**
@@ -1286,7 +1362,7 @@ reflection
 # **Check:**
 
 # %%
-show_difference(reflection, reflect(across=a, x=x))
+show_difference(reflection, reflect(across=a)(x))
 
 # %% [markdown]
 # **Rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$,
@@ -1298,7 +1374,7 @@ show_difference(reflection, reflect(across=a, x=x))
 # holds its two legs at length $1$:
 
 # %%
-triangle_figures.first(a=a, b=b, foot=project(onto=a, x=b), values=values)
+triangle_figures.first(a=a, b=b, foot=project(onto=a)(b), values=values)
 
 # %%
 rotation: Vector = (
@@ -1420,14 +1496,14 @@ at_values(a ^ b, values)
 # Keep $\vec{\mathbf{a}}$ and replace $\vec{\mathbf{b}}$. **Subtract the projection:**
 
 # %%
-by_subtracting: Vector = (b - project(onto=a, x=b)).simplified()
+by_subtracting: Vector = (b - project(onto=a)(b)).simplified()
 by_subtracting
 
 # %% [markdown]
 # **Rotate to $\vec{\mathbf{e}}_1$, drop the first coordinate, rotate back:**
 
 # %%
-by_rotating: Vector = reject(away_from=a, x=b)
+by_rotating: Vector = reject(away_from=a)(b)
 by_rotating
 
 # %% [markdown]
@@ -1481,7 +1557,7 @@ show_difference(by_multiplying, G.from_real(a.magnitude_squared()) * by_subtract
 # $\vec{\mathbf{a}}$ is on it, but $\vec{\mathbf{b}}$'s side and length are lost:
 
 # %%
-quarter_turn(a)
+rotate_90_degrees()(a)
 
 # %% [markdown]
 # All of them on one line:
@@ -1492,7 +1568,7 @@ figures.orthogonal_to_a(
     b=b,
     rejection=by_subtracting,
     scaled=by_multiplying,
-    quarter_turn=quarter_turn(a),
+    quarter_turn=rotate_90_degrees()(a),
     values=values,
 )
 
@@ -1504,7 +1580,7 @@ figures.keep_either(
     a=a,
     b=b,
     b_rejection=by_subtracting,
-    a_rejection=reject(away_from=b, x=a),
+    a_rejection=reject(away_from=b)(a),
     values=values,
 )
 
@@ -1534,11 +1610,15 @@ show_difference(a ^ by_subtracting, a ^ b)
 
 
 # %%
-def frame_map(a: Vector, b: Vector, x: Vector) -> Vector:
-    return G.from_real(coordinate_1(x)) * a + G.from_real(coordinate_2(x)) * b
+def frame_map(a: Vector, b: Vector) -> ComposableFunction[Vector]:
+    return ComposableFunction(
+        lambda x: G.from_real(coordinate_1(x)) * a + G.from_real(coordinate_2(x)) * b,
+        latex_repr="f",
+        linearity=Linearity.LINEAR,
+    )
 
 
-frame_map(a, b, x)
+frame_map(a, b)(x)
 
 # %%
 figures.unit_square_to(
@@ -1618,7 +1698,7 @@ figures.cell_turned(a=a, b=b, a_turned=a_turned, b_turned=b_turned, values=value
 
 # %%
 show_difference(
-    rotation_from_e_1(a)(frame_map(a_turned, b_turned, x)), frame_map(a, b, x)
+    rotation_from_e_1(a)(frame_map(a_turned, b_turned)(x)), frame_map(a, b)(x)
 )
 
 # %% [markdown]
@@ -1666,8 +1746,8 @@ figures.peel_heights(
     a=a,
     b=b,
     x=x,
-    b_foot=project(onto=a, x=b),
-    x_foot=project(onto=a, x=x),
+    b_foot=project(onto=a)(b),
+    x_foot=project(onto=a)(x),
     values=values,
 )
 
@@ -1739,7 +1819,7 @@ a_dual
 # **Check:** the dual plus the quarter turn.
 
 # %%
-a_dual + quarter_turn(a)
+a_dual + rotate_90_degrees()(a)
 
 # %% [markdown]
 # **It is perpendicular to $\vec{\mathbf{a}}$.** The cosine of the angle between them is
