@@ -42,9 +42,11 @@ function object), and after an operation is rederived a sentence starting "In ga
 names the library's call and a check subtracts the two. Its figures come from its own
 module and, where the labels fit, from the book notebooks' modules; where the book
 derives with a sequence of figures, it draws the same sequence. Its first code cell
-carries a `twin:` tag for each check that has a Lean theorem (William Emerison Six
-<billsix@gmail.com>, 2026-12-25; record:
-`tasks/archive/2026/12/25/everything-in-2d-notebook.md`).
+carries a `twin:` tag for each check whose Lean theorem already has one; it adds none to
+a Lean file without being asked (William Emerison Six <billsix@gmail.com>, 2026-12-25;
+records: `tasks/archive/2026/12/25/everything-in-2d-notebook.md`,
+`everything-in-2d-half-angle-versor.md` and
+`everything-in-2d-parallel-and-perpendicular-tests.md` beside it).
 
 A third kind, the **reference notebook** (`reference-<operation>.py`), is a lookup page,
 not a lesson (2026-11-29,

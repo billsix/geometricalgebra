@@ -18,10 +18,11 @@ There are three kinds, and one notebook that stands alone:
   links to each.
 - **`everything-in-2d.py`** is not in the book. It is the whole 2D story in one
   notebook, for a reader who knows the material: projection, rejection, rotation,
-  reflection, the geometric product, frames, QR, the dual, the reciprocal frame and the
-  frame's inverse, each built from the ones before it, with the algebra's rules and
-  kinds of element gathered at the end. Every claim has a picture, a short derivation
-  and a symbolic check, and each rederived operation is checked against gacalc's own.
+  reflection, tests for parallel and perpendicular, the geometric product, the
+  half-angle versor, frames, QR, the dual, the reciprocal frame and the frame's inverse,
+  each built from the ones before it, with the algebra's rules and kinds of element
+  gathered at the end. Every claim has a picture, a short derivation and a symbolic
+  check, and each rederived operation is checked against gacalc's own.
 
 The notebooks that draw figures use ePiX, which the project's container image builds; it
 is not on PyPI.
