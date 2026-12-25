@@ -36,6 +36,8 @@ __all__ = [
     "PendingFigure",
     "Point",
     "angle_mark",
+    "equal_turns",
+    "turn_mark",
     "arrow",
     "box_edges",
     "coordinate_grid",
@@ -406,6 +408,77 @@ def angle_mark(
             + (label_at * radius * math.sin(angle / 2)) * across,
             text=text,
             color=PURPLE,
+        )
+
+
+def turn_mark(
+    start: Point,
+    angle: float,
+    text: str = "",
+    radius: float = 0.7,
+    label_at: float = 0.6,
+) -> None:
+    """The turn by ``angle`` radians (counterclockwise when positive) that starts at
+    the direction ``start``, as a purple filled sector at the origin whose arc ends in
+    an arrowhead, labelled ``text``. 2D. Unlike :func:`angle_mark` it follows the
+    sense of the turn and can pass a half turn. A turn by no angle draws nothing."""
+    if abs(angle) < 1e-9:
+        return
+    start_angle: float = math.atan2(start.x2(), start.x1())
+    steps: int = 24
+    arc: list[Point] = [
+        Point(
+            x=radius * math.cos(start_angle + angle * i / steps),
+            y=radius * math.sin(start_angle + angle * i / steps),
+        )
+        for i in range(steps + 1)
+    ]
+    epix.fill(color=PURPLE_FILL)
+    epix.pen(color=PURPLE_FILL, width=0.3)
+    epix.Path(data=[ORIGIN2, *arc], closed=True, filled=True).draw()
+    epix.nofill()
+    epix.pen(color=PURPLE, width=1.1)
+    epix.Path(data=arc, closed=False, filled=False).draw()
+    epix.arrow(tail=arc[-4], head=arc[-1], scale=0.6)
+    if text:
+        note(
+            at=Point(
+                x=label_at * radius * math.cos(start_angle + angle / 2),
+                y=label_at * radius * math.sin(start_angle + angle / 2),
+            ),
+            text=text,
+            color=PURPLE,
+        )
+
+
+def equal_turns(
+    pairs: Sequence[tuple[Point, Point]],
+    text: str = "",
+    radius: float = 0.7,
+    step: float = 0.35,
+) -> None:
+    """One :func:`turn_mark` per pair, from the pair's first direction to its second,
+    all labelled ``text``: the figure's way of saying that the turns are by the same
+    angle. Each mark is ``step`` larger than the one before, so that two that overlap
+    are both seen; pass ``step=0`` for marks that sit side by side. 2D."""
+    index: int
+    for index in range(len(pairs) - 1, -1, -1):
+        first: Point = pairs[index][0]
+        second: Point = pairs[index][1]
+        turn_mark(
+            start=first,
+            angle=math.atan2(
+                first.x1() * second.x2() - first.x2() * second.x1(),
+                first.x1() * second.x1() + first.x2() * second.x2(),
+            ),
+            text=text,
+            radius=radius + step * index,
+            # a larger mark's label goes in the ring outside the mark before it
+            label_at=(
+                1 - step / (2 * (radius + step * index))
+                if index > 0 and step > 0
+                else 0.6
+            ),
         )
 
 

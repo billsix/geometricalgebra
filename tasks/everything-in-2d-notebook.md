@@ -1,8 +1,8 @@
 # One notebook with everything taught in 2D
 
-**Status:** the third pass and the book's function interface are built and committed.
-Next: the maintainer reads the notebook, then the last part, then the done record and
-the archive move.
+**Status:** the third pass, the book's function interface and the equal-angle marks are
+built and committed. The maintainer is reading the notebook. Then the last part, the
+done record and the archive move.
 
 **Priority:** 2
 
@@ -252,12 +252,13 @@ counterclockwise. Here `Q` is always the rotation and the sign stays in `R`'s co
 08. The notebook's functions take the book's form ("The book's function interface"
     below).
 09. The maintainer reads it.
-10. Evaluate which plotting code in the notebook should move out of it, into
+10. Mark the equal angles in the figures ("Equal angles, marked" below).
+11. Evaluate which plotting code in the notebook should move out of it, into
     `src/gacalc/epixscene/figures/everything_in_2d.py` or a shared helper module, as
     most plotting code already has (William Emerison Six <billsix@gmail.com>,
     2026-12-25). See "Last part" below. An evaluation: report the list and wait before
     moving anything.
-11. Then the done record and the archive move.
+12. Then the done record and the archive move.
 
 ## The book's function interface (William Emerison Six <billsix@gmail.com>, 2026-12-25)
 
@@ -296,6 +297,80 @@ Lean job were left out by its rules.
 
 Not changed: `coordinate_1`, `coordinate_2`, `show_perpendicular`, and `ratio` (a helper
 with no counterpart in the book; the maintainer was told and did not ask for a change).
+
+## Equal angles, marked (William Emerison Six <billsix@gmail.com>, 2026-12-25)
+
+The maintainer, on the figure of the rotation from `e_1` to `a`: "it should show the
+theta angles being the same". It draws `e_1`, `a`, `x` and the turned `x` with no angle
+marked, so nothing in the picture says that the angle from `e_1` to `a` is the angle
+from `x` to its image. He asked for every other figure like it to be found.
+
+Found by looking at all 60 figures of the run at the default plot values. The helper is
+`frame_scene.angle_mark(first=..., second=..., text=..., turn=True)`.
+
+In this notebook's own module, `src/gacalc/epixscene/figures/everything_in_2d.py`:
+
+| Figure | Function | Angles that are equal and unmarked |
+| -- | -- | -- |
+| Rotate `e_1` to `a` | `rotation_from_e_1` | `e_1` to `a`, and `x` to its image |
+| The whole sheet turns | `sheet_turned`, `points_turned` | `e_1` to its image, and each drawn point to its image (the moves are straight dashed arrows, not arcs) |
+| The second turn | `second_turn` | `e_1` to `b`, and `x'` to the result |
+| Rotate `a` to `b`, the two together | `rotation_from_a_to_b` | `a` to `b`, and `x` to the result |
+| Two mirrors | `two_mirrors` | `theta` between the mirrors is marked; `2 * theta` from `x` to the result is not |
+| The turned frame, and `R`'s cell turned by `Q` | `turned_frame`, `cell_turned` | `a'` to `a` (marked `Q` in the second only), and `b'` to `b` |
+
+In the book notebooks' modules, which this notebook calls and the book draws with too:
+
+| Figure | Function | Angles that are equal and unmarked |
+| -- | -- | -- |
+| Two rotations in either order | `proof_rotate_from_a_to_b.commute` | `theta_1` twice (from `x`, and from `x` turned by `theta_2`), and `theta_2` twice |
+| The two given directions | `proof_rotate_from_a_to_b.given` | the angle from `a` to `b`, the one the rotation turns by |
+| The first turn, in three sections | `bootstrap_projection.rotated` | `a` to `a'`, and `x` to `x'` |
+| The blend at `x`'s length | `bootstrap_rotation.blend` | `theta` from `x` to its image, the angle the unit triangle before it marks |
+| The flip | `reflection.flip` | `x'` above the axis and its image below it |
+| The reflection, turned back and as parts | `reflection.back`, `reflection.parts` | `x` to the mirror line, and the mirror line to the reflection |
+| The one-sided product | `bootstrap_rotation_from_product.one_sided` | `a` to `b`, and `x` to the product |
+| The sandwich | `bootstrap_rotation_from_product.sandwich` | `a` to the bisector and the bisector to `b`; and `a` to `b` against `x` to the result |
+| `b` against `a` as a triangle | `bootstrap_rotation_from_projection.first` | `theta` is printed with no arc under it |
+
+Two right angles with no square, against the rule that every right angle gets one:
+`u_hat` to `w_hat` in `proof_rotate.frame` and in this module's `turn_in_frame` and
+`unit_triangle`.
+
+Not judged from a rendering: the same figures at the other two value sets, where a mark
+may collide with a label.
+
+Decisions (the maintainer took the agent's recommendation on each, "go with your
+recommendations", 2026-12-25):
+
+1. The equal angles are marked in this notebook's own module.
+2. They are marked in the book notebooks' modules too, so the book's figures change with
+   them and one set of code draws both.
+3. Both angles of a pair carry the same letter (`theta` twice). No tick-mark helper.
+
+Built 2026-12-25. Two helpers were added to `src/gacalc/epixscene/frame_scene.py`:
+`turn_mark(start, angle)`, a sector for a turn by a signed angle (it follows the sense
+of the turn, passes a half turn, and draws nothing for no angle, so parallel vectors are
+safe), and `equal_turns(pairs, text)`, one such mark per pair, each larger than the last
+so that overlapping ones are both seen. Every figure in the two tables has its marks,
+and the three right angles have their squares.
+
+Where the build departs from decision 3: three pairs carry no letter, because no name
+for the angle is right in every notebook that draws the figure. They are the first turn
+(`bootstrap_projection.rotated`), the turned frame (`turned_frame`) and the reflection's
+two equal angles (`reflection.flip`, `back`, `parts`). `cell_turned` labels both of its
+marks `Q`. The rotation figures say `theta` twice, and the commute figure says `theta_1`
+and `theta_2` twice each.
+
+Checks: this notebook at the three value sets (exit 0, the same 44 checks ending `= 0`,
+60 figures, each looked at on contact sheets at the default values); the eight book
+notebooks that draw with a changed module ran start to finish (`bootstrap-projection`,
+`bootstrap-rotation`, `bootstrap-rotation-from-product`,
+`bootstrap-rotation-from-projection`, `proof-rotate`, `proof-rotate-from-a-to-b`,
+`reflection`, `reference-reflection`); `bash entrypoint/format.sh` exited 0;
+`pytest -m "not slow"`: 2048 passed; `basedpyright notebooks/`: 0 errors. Not done:
+looking at the eight book notebooks' own renderings of the changed figures, and
+`make docs`.
 
 ## Last part: what plotting code should leave the notebook
 

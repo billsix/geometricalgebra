@@ -6,6 +6,8 @@ CC0, like the other figure helpers.
 
 from __future__ import annotations
 
+import math
+
 __all__: list[str] = ["commute", "given", "turn_1", "turn_2", "turn_3"]
 
 from gacalc.epixscene.bootstrap_live import (
@@ -21,6 +23,7 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.epixscene.figures import PlotValues, point_at
+from gacalc.epixscene.frame_scene import equal_turns, turn_mark
 from gacalc.g2 import Vector
 
 
@@ -42,6 +45,25 @@ def commute(
         points=[P_X, P_AFTER_1, P_AFTER_2, P_BOTH],
         unit_circle=True,
     ) as fig:
+        # each angle twice, once from x and once from x turned by the other angle;
+        # the largest mark first, so that the smaller ones lie on top of it
+        turn: tuple[Point, Point, str, float]
+        for turn in (
+            (P_AFTER_1, P_BOTH, r"$\theta_2$", 1.8),
+            (P_AFTER_2, P_BOTH, r"$\theta_1$", 1.4),
+            (P_X, P_AFTER_2, r"$\theta_2$", 1.0),
+            (P_X, P_AFTER_1, r"$\theta_1$", 0.6),
+        ):
+            turn_mark(
+                start=turn[0],
+                angle=math.atan2(
+                    turn[0].x1() * turn[1].x2() - turn[0].x2() * turn[1].x1(),
+                    turn[0].x1() * turn[1].x1() + turn[0].x2() * turn[1].x2(),
+                ),
+                text=turn[2],
+                radius=turn[3],
+                label_at=0.86,
+            )
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(
             head=P_BOTH,
@@ -71,6 +93,7 @@ def given(a: Vector, b: Vector, values: PlotValues) -> PendingFigure:
     P_B: Point = point_at(value=b, values=values)
     fig: PendingFigure
     with scene_around(points=[P_A, P_B], unit_circle=True, relative_along=P_A) as fig:
+        equal_turns(pairs=[(P_A, P_B)], text=r"$\theta$")
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
     return fig

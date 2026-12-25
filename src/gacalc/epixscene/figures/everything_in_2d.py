@@ -41,6 +41,7 @@ __all__: list[str] = [
     "unit_triangle",
 ]
 
+import math
 from collections.abc import Sequence
 
 import epix
@@ -66,8 +67,10 @@ from gacalc.epixscene.frame_scene import (
     PURPLE_FILL,
     RED,
     angle_mark,
+    equal_turns,
     line,
     patch,
+    turn_mark,
 )
 from gacalc.g2 import Vector
 
@@ -149,6 +152,7 @@ def rotation_from_e_1(
         unit_circle=True,
         relative_along=(1 / P_A.norm()) * P_A,
     ) as fig:
+        equal_turns(pairs=[(Point(x=1, y=0), P_A), (P_X, P_Y)], text=r"$\theta$")
         dashed_arrow(tail=ORIGIN2, head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         arrow(
@@ -176,6 +180,7 @@ def rotation_from_a_to_b(
     with scene_around(
         points=[P_A, P_B, P_X, P_Y], unit_circle=True, relative_along=P_B
     ) as fig:
+        equal_turns(pairs=[(P_A, P_B), (P_X, P_Y)], text=r"$\theta$")
         dashed_arrow(tail=ORIGIN2, head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(head=P_A, color=GREEN, text=r"$\vec{\mathbf{a}}$")
         arrow(head=P_B, color=BLUE, text=r"$\vec{\mathbf{b}}$")
@@ -530,6 +535,18 @@ def two_mirrors(
             head=(reach / P_B.norm()) * P_B,
             color=BLUE,
         )
+        # twice the signed angle from a to b, from x: it can pass a half turn
+        turn_mark(
+            start=P_X,
+            angle=2
+            * math.atan2(
+                P_A.x1() * P_B.x2() - P_A.x2() * P_B.x1(),
+                P_A.x1() * P_B.x1() + P_A.x2() * P_B.x2(),
+            ),
+            text=r"$2 * \theta$",
+            radius=1.3,
+            label_at=0.85,
+        )
         angle_mark(first=P_A, second=P_B, text=r"$\theta$", turn=True)
         arrow(head=P_A, color=GREEN, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
         arrow(head=P_B, color=BLUE, text=r"$\vec{\mathbf{b}}$")
@@ -597,6 +614,7 @@ def turned_frame(
     P_FOOT: Point = Point(x=P_B_TURNED.x1(), y=0)
     fig: PendingFigure
     with scene_around(points=[P_A, P_B, P_A_TURNED, P_B_TURNED]) as fig:
+        equal_turns(pairs=[(P_A, P_A_TURNED), (P_B, P_B_TURNED)])
         dashed_arrow(tail=ORIGIN2, head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
         dashed_arrow(tail=ORIGIN2, head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$")
         arrow(
@@ -658,6 +676,7 @@ def _tilted_frame(toward_u: Point, toward_w: Point, toward_turned: Point) -> Non
         align=LabelPos.l,
     )
     arrow(head=toward_turned, color=PURPLE, width=2.4)
+    right_angle(corner=ORIGIN2, toward_a=toward_u, toward_b=toward_w, size=0.08)
 
 
 def turn_in_frame(
@@ -748,6 +767,16 @@ def points_turned(
     P_TURNED: list[Point] = [point_at(value=v, values=values) for v in turned]
     fig: PendingFigure
     with scene_around(points=[*P_POINTS, *P_TURNED]) as fig:
+        equal_turns(
+            pairs=[
+                (
+                    point_at(value=start, values=values),
+                    point_at(value=end, values=values),
+                )
+                for start, end in moved
+            ],
+            text=r"$\theta$",
+        )
         _marks(points=P_POINTS, hollow=True)
         _marks(points=P_TURNED, hollow=False)
         start: Vector
@@ -774,6 +803,7 @@ def sheet_turned(
     P_ALONG: Point = point_at(value=along, values=values)
     fig: PendingFigure
     with scene_around(points=[*P_POINTS, *P_TURNED], relative_along=P_ALONG) as fig:
+        equal_turns(pairs=[(Point(x=1, y=0), P_ALONG)], text=r"$\theta$", radius=1.6)
         _marks(points=P_POINTS, hollow=True)
         _marks(points=P_TURNED, hollow=False)
         arrow(
@@ -803,6 +833,7 @@ def second_turn(
         unit_circle=True,
         relative_along=(1 / P_B.norm()) * P_B,
     ) as fig:
+        equal_turns(pairs=[(Point(x=1, y=0), P_B), (P_X_TURNED, P_ROTATED)])
         dashed_arrow(
             tail=ORIGIN2,
             head=P_X_TURNED,
@@ -913,7 +944,9 @@ def cell_turned(
             color=GRAY_FILL,
         )
         patch(corners=[ORIGIN2, P_A, P_A + P_B, P_B], color=PURPLE_FILL)
-        angle_mark(first=P_A_TURNED, second=P_A, text=r"$Q$", turn=True)
+        equal_turns(
+            pairs=[(P_A_TURNED, P_A), (P_B_TURNED, P_B)], text=r"$Q$", radius=1.0
+        )
         arrow(
             head=P_A_TURNED,
             color=BLACK,

@@ -22,6 +22,7 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.epixscene.figures import PlotValues, point_at
+from gacalc.epixscene.frame_scene import equal_turns
 from gacalc.g2 import Vector
 
 
@@ -60,6 +61,7 @@ def blend(
     with scene_around(
         points=[P_X, P_QUARTER, P_ROTATED], unit_circle=True, relative_along=P_X
     ) as fig:
+        equal_turns(pairs=[(P_X, P_ROTATED)], text=r"$\theta$")
         arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
         arrow(
             head=P_QUARTER,

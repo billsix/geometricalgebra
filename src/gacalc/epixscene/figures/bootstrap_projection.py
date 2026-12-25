@@ -22,6 +22,7 @@ from gacalc.epixscene.bootstrap_live import (
     scene_around,
 )
 from gacalc.epixscene.figures import PlotValues, point_at
+from gacalc.epixscene.frame_scene import equal_turns
 from gacalc.g2 import Vector
 
 
@@ -46,6 +47,7 @@ def rotated(
     P_X_ROTATED: Point = point_at(value=x_rotated, values=values)
     fig: PendingFigure
     with scene_around(points=[P_A, P_X, P_A_ROTATED, P_X_ROTATED]) as fig:
+        equal_turns(pairs=[(P_A, P_A_ROTATED), (P_X, P_X_ROTATED)])
         dashed_arrow(
             tail=Point(x=0, y=0),
             head=P_A,
