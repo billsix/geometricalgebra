@@ -42,7 +42,7 @@ __all__: list[str] = [
 ]
 
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
 import epix
 
@@ -72,7 +72,8 @@ from gacalc.epixscene.frame_scene import (
     patch,
     turn_mark,
 )
-from gacalc.g2 import Vector
+from gacalc.epixscene.scene2d import RELATIVE_GRID
+from gacalc.g2 import Vector, e_1, e_2
 
 
 def tip_to_tail(a: Vector, b: Vector, values: PlotValues) -> PendingFigure:
@@ -755,52 +756,84 @@ def _marks(points: Sequence[Point], hollow: bool) -> None:
             epix.dot(at=at)
 
 
+def _grid() -> list[Vector]:
+    """The sixteen grid points with coordinates 0 to 3, the sample the sheet figures
+    turn."""
+    return [i * e_1 + j * e_2 for i in range(4) for j in range(4)]
+
+
+def _addresses(
+    pairs: Sequence[tuple[int, int]],
+    at: Sequence[Point],
+    color: epix.Color,
+    below: bool,
+) -> None:
+    """Each point of ``at`` labelled with its coordinate pair from ``pairs``, under the
+    point when ``below`` and over it otherwise. The labels are small and masked, so
+    the grid lines under them do not cross the digits. The mask colour stays set: ePiX
+    applies one mask colour to the whole figure, and its default is white."""
+    epix.font_size(size="footnotesize")
+    # 0.949 is 242 / 255: the figures' background, scene2d.BACKGROUND, as a colour
+    epix.label_mask(color=epix.rgb(r=0.949, g=0.949, b=0.949))
+    epix.label_color(color=color)
+    pair: tuple[int, int]
+    point: Point
+    for pair, point in zip(pairs, at, strict=True):
+        epix.masklabel(
+            at=point,
+            offset=Point(x=0, y=-7 if below else 7),
+            text=f"$({pair[0]}, {pair[1]})$",
+            align=LabelPos.b if below else LabelPos.t,
+        )
+    epix.label_color(color=BLACK)
+    epix.font_size(size="nsz")
+
+
 def points_turned(
-    points: Sequence[Vector],
-    turned: Sequence[Vector],
-    moved: Sequence[tuple[Vector, Vector]],
+    turn: Callable[[Vector], Vector],
     values: PlotValues,
 ) -> PendingFigure:
-    """Grid points (rings) and where the rotation sends each (dots), with an arrow for
-    each pair of ``moved``: the points turned one at a time."""
-    P_POINTS: list[Point] = [point_at(value=v, values=values) for v in points]
-    P_TURNED: list[Point] = [point_at(value=v, values=values) for v in turned]
+    """Sixteen grid points (rings) and where ``turn`` sends each (dots), with an arrow
+    for three of them: the points turned one at a time. Those three carry their
+    coordinate pair at both ends, black at the ring and blue at the dot."""
+    P_POINTS: list[Point] = [point_at(value=v, values=values) for v in _grid()]
+    P_TURNED: list[Point] = [point_at(value=turn(v), values=values) for v in _grid()]
+    LABELLED: list[tuple[int, int]] = [(3, 0), (0, 3), (2, 2)]
+    MOVES: list[tuple[Point, Point]] = [
+        (point_at(value=v, values=values), point_at(value=turn(v), values=values))
+        for v in (i * e_1 + j * e_2 for i, j in LABELLED)
+    ]
     fig: PendingFigure
     with scene_around(points=[*P_POINTS, *P_TURNED]) as fig:
-        equal_turns(
-            pairs=[
-                (
-                    point_at(value=start, values=values),
-                    point_at(value=end, values=values),
-                )
-                for start, end in moved
-            ],
-            text=r"$\theta$",
-        )
+        equal_turns(pairs=MOVES, text=r"$\theta$")
         _marks(points=P_POINTS, hollow=True)
         _marks(points=P_TURNED, hollow=False)
-        start: Vector
-        end: Vector
-        for start, end in moved:
-            dashed_arrow(
-                tail=point_at(value=start, values=values),
-                head=point_at(value=end, values=values),
-                color=BLUE,
-            )
+        start: Point
+        end: Point
+        for start, end in MOVES:
+            dashed_arrow(tail=start, head=end, color=BLUE)
+        _addresses(
+            pairs=LABELLED, at=[start for start, _ in MOVES], color=BLACK, below=True
+        )
+        _addresses(
+            pairs=LABELLED, at=[end for _, end in MOVES], color=BLUE, below=False
+        )
     return fig
 
 
 def sheet_turned(
-    points: Sequence[Vector],
-    turned: Sequence[Vector],
-    along: Vector,
+    turn: Callable[[Vector], Vector],
     values: PlotValues,
 ) -> PendingFigure:
-    """The same points (rings) and turned points (dots), with the graph paper turned
-    too, so that ``along`` is where ``e_1`` went: every point rode with its sheet."""
-    P_POINTS: list[Point] = [point_at(value=v, values=values) for v in points]
-    P_TURNED: list[Point] = [point_at(value=v, values=values) for v in turned]
-    P_ALONG: Point = point_at(value=along, values=values)
+    """The same points (rings) and where ``turn`` sends them (dots), with the graph
+    paper turned too, along where ``turn`` sends ``e_1``: every point rode with its
+    sheet. Three points carry their coordinate pair at both ends, black at the ring and
+    in the turned sheet's brown at the dot: the same pair, read on each sheet."""
+    P_POINTS: list[Point] = [point_at(value=v, values=values) for v in _grid()]
+    P_TURNED: list[Point] = [point_at(value=turn(v), values=values) for v in _grid()]
+    P_ALONG: Point = point_at(value=turn(1 * e_1), values=values)
+    LABELLED: list[tuple[int, int]] = [(3, 0), (0, 3), (2, 2)]
+    LABELLED_VECTORS: list[Vector] = [i * e_1 + j * e_2 for i, j in LABELLED]
     fig: PendingFigure
     with scene_around(points=[*P_POINTS, *P_TURNED], relative_along=P_ALONG) as fig:
         equal_turns(pairs=[(Point(x=1, y=0), P_ALONG)], text=r"$\theta$", radius=1.6)
@@ -812,6 +845,18 @@ def sheet_turned(
             width=2.4,
             text=r"$R(\vec{\mathbf{e}}_1)$",
             offset=Point(x=8, y=4),
+        )
+        _addresses(
+            pairs=LABELLED,
+            at=[point_at(value=v, values=values) for v in LABELLED_VECTORS],
+            color=BLACK,
+            below=True,
+        )
+        _addresses(
+            pairs=LABELLED,
+            at=[point_at(value=turn(v), values=values) for v in LABELLED_VECTORS],
+            color=RELATIVE_GRID,
+            below=False,
         )
     return fig
 

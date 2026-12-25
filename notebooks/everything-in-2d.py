@@ -491,29 +491,14 @@ figures.rotation_from_e_1(a=a, x=x, y=rotation_from_e_1(a)(x), values=values)
 
 
 # %%
-grid: list[Vector] = [i * e_1 + j * e_2 for i in range(4) for j in range(4)]
-grid_turned: list[Vector] = [rotation_from_e_1(a)(point) for point in grid]
-figures.points_turned(
-    points=grid,
-    turned=grid_turned,
-    moved=[
-        (corner, rotation_from_e_1(a)(corner))
-        for corner in (3 * e_1 + 0 * e_2, 0 * e_1 + 3 * e_2, 2 * e_1 + 2 * e_2)
-    ],
-    values=values,
-)
+figures.points_turned(turn=rotation_from_e_1(a), values=values)
 
 # %% [markdown]
 # All sixteen, with the lines of the graph paper turned too. No point moved by itself:
 # each kept its two coordinates, read on the turned sheet.
 
 # %%
-figures.sheet_turned(
-    points=grid,
-    turned=grid_turned,
-    along=rotation_from_e_1(a)(1 * e_1),
-    values=values,
-)
+figures.sheet_turned(turn=rotation_from_e_1(a), values=values)
 
 # %% [markdown]
 # **It keeps lengths.**
@@ -631,6 +616,9 @@ direction_figures.frame(x=x, u_hat=u_hat, w_hat=w_hat, values=values)
 turned_direction: Vector = (
     G.from_real(sympy.cos(theta)) * u_hat + G.from_real(sympy.sin(theta)) * w_hat
 )
+turned_direction
+
+# %%
 figures.turn_in_frame(u_hat=u_hat, w_hat=w_hat, turned=turned_direction, values=values)
 
 # %% [markdown]
@@ -656,6 +644,9 @@ figures.unit_triangle(
 blend: Vector = G.from_real(sympy.cos(theta)) * x + G.from_real(
     sympy.sin(theta)
 ) * rotate_90_degrees()(x)
+blend
+
+# %%
 blend_figures.blend(
     x=x,
     quarter_turn=rotate_90_degrees()(x),
@@ -1579,6 +1570,9 @@ show_difference(
 # %%
 h: Vector = G.from_real(b.magnitude()) * a + G.from_real(a.magnitude()) * b
 sandwich: Vector = (h * reflection * h.inverse()).simplified()
+sandwich
+
+# %%
 rotor_figures.sandwich(
     a=a,
     b=b,

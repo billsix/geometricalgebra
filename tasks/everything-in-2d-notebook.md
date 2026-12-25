@@ -1,9 +1,8 @@
 # One notebook with everything taught in 2D
 
-**Status:** built and committed: the third pass, the book's function interface, the
-equal-angle marks, the ties to gacalc, the closing section and the frame's inverse four
-ways. Next: the maintainer's read, then the last part, the done record and the archive
-move.
+**Status:** every part asked for is built and committed. Next: the maintainer's read,
+`make ci-local` before a merge request, the squash to one commit per piece of work, then
+the done record and the archive move.
 
 **Priority:** 2
 
@@ -296,7 +295,7 @@ Built 2026-12-25. The notebook ran start to finish at the three value sets with 
 44 checks ending `= 0` and the same 60 figures; `bash entrypoint/format.sh` exited 0;
 `python -m pytest -q -m "not slow"`: 2048 passed, 2 skipped; `basedpyright notebooks/`:
 0 errors; `tools/check_annotations.py`: no rows for the notebook. `make ci-local` on the
-third pass's commit (`49ec6ba6`) had passed before this change: `format`, `generated`,
+third pass's commit (`8fd603bd`) had passed before this change: `format`, `generated`,
 `notebooks` and the fast suite (2047 passed in the lean image); the full suite and the
 Lean job were left out by its rules.
 
@@ -570,6 +569,104 @@ For each: whether it is math the reader should see (it stays), plotting detail (
 moves), and where it would go. Output: a list with a recommendation per item, then the
 maintainer's answer, then the moves, the three-value-set run and the gates.
 
+### The evaluation and the decision (2026-12-25)
+
+The maintainer then said to go ahead and move the plotting code to the library, without
+a report first. The evaluation, made by reading every figure cell (61 calls):
+
+Moves to `src/gacalc/epixscene/figures/everything_in_2d.py`:
+
+- **The grid.** The sixteen grid points, their images and the three moves drawn among
+  them were built in a notebook cell and passed in. Which points sample the sheet is
+  plotting detail. `points_turned` and `sheet_turned` take the rotation itself,
+  `turn=rotation_from_e_1(a)`, and build the points; the vector along the turned sheet
+  is `turn(1 * e_1)`.
+
+Changes in place, so that a figure cell is one call:
+
+- Three cells bound a value and drew it in the same cell (`turned_direction`, `blend`,
+  and `h` with `sandwich`). Each is split: the value in its own cell, shown, then the
+  figure cell.
+
+Stays in the notebook, with the reason:
+
+- **Arguments computed in a figure call** (41 of them, such as `project(onto=a)(b)`,
+  `G.from_real(sympy.cos(theta)) * u_hat`, `a.inverse()`): each is a result of the
+  notebook's own functions, which is the math the figure draws. The module cannot
+  compute them without importing the notebook's definitions.
+- **`G.from_real(1 / h.magnitude()) * h`**: the bisector at length 1 for
+  `bootstrap_rotation_from_product.sandwich`, a function the book's notebook shares;
+  scaling inside it would change the book's figure.
+- **The plot values**: the reader is told to change them and rerun.
+- **The figure-module imports** (20 lines): each alias names the book notebook a
+  borrowed figure comes from. One module re-exporting all of them would need new names
+  for nine functions that collide (`plane` three times, `given` three times, `product`
+  twice, `frame`).
+- **The LaTeX names passed to `unit_square_to`**: the two calls differ only in them, and
+  they are what the figure labels.
+- **`unit_square_to` beside `frame_qr_2d.forward`**: kept apart, as recorded in the
+  third pass (fixed scene corners and `w`, `v` labels there).
+- **`show_perpendicular`, `ratio`, `read_coordinate`, `coordinate_1`, `coordinate_2`**:
+  math helpers, not plotting.
+
+Built 2026-12-25. Checks: the three value sets (exit 0, 69 checks all ending `= 0`, 61
+figures; the two grid figures viewed at the default values and unchanged);
+`bash entrypoint/format.sh` exited 0; `pytest -m "not slow"`: 2048 passed;
+`basedpyright notebooks/`: 0 errors; `tools/check_annotations.py`: no rows for either
+file.
+
+### Labels on the rotation grid (William Emerison Six <billsix@gmail.com>, 2026-12-25)
+
+The maintainer asked whether the two graph-paper figures (`points_turned`,
+`sheet_turned`) could label some or all of the input and output points. Nothing but the
+three arrows said which dot came from which ring. Decisions (the agent's
+recommendations, taken):
+
+1. Some, not all: three pairs in the first figure, the ones with arrows (`(3, 0)`,
+   `(0, 3)`, `(2, 2)`), and those plus `(1, 0)` in the second. All sixteen would be 32
+   labels among points that land a third of a unit apart, and which ones collide changes
+   with the plot values.
+2. The labels are coordinate pairs, the same pair on a ring and on its dot, because the
+   claim is that each point keeps its two coordinates, read on the turned sheet.
+3. The image carries the bare pair in the turned colour (blue beside the arrows, the
+   turned sheet's brown in the second figure), not `R(3, 0)`: a function's argument is
+   one name in this book.
+
+Built 2026-12-25. The labels are `footnotesize` and masked in the figure's background
+colour, a ring's pair under it and a dot's pair over it. One departure from decision 1:
+`(1, 0)` is not labelled in the second figure, because its ring's label fell on the
+`e_1` label and its dot's on `R(e_1)`, which already names that point. The mask colour
+is one setting per figure in ePiX, so the basis vectors' labels are masked in the
+background colour too. Checks: the three value sets run (exit 0) and both figures were
+viewed at each; the format gate, `pytest -m "not slow"` and `basedpyright notebooks/` as
+recorded in the commit.
+
+## The squash, planned (William Emerison Six <billsix@gmail.com>, 2026-12-25)
+
+The maintainer wants a history that can be inspected later, and judged that one work
+commit would not be enough for this much work. Decided: the commits after the merge
+commit `b39b47ff` ("Merge branch 'archive-release-0.3.0' into everything-in-2d") are
+squashed to one per piece of work, each `tasks:` commit folded into the work it
+describes. The merge commit and everything before it stay as they are. The agent does
+the squash when the maintainer asks, after his read.
+
+1. The second pass: a derivation and a check per claim (with the plan's evaluation, its
+   archive and the answers).
+2. The third pass: the book's figure sequences.
+3. Functions in the book's form.
+4. Equal angles marked.
+5. Each operation checked against gacalc's own.
+6. The closing section on the algebra.
+7. The frame's inverse four ways.
+8. Plotting code moved out, and the grid labels.
+
+Then the done record and the archive move, a commit each. The backup is the branch
+`backup-everything-in-2d-2026-12-25`; the rebuilt tree must equal it byte for byte
+before the branch moves.
+
+A proposed follow-on, on its own branch `move-generic-figure-helpers-to-epix` off
+master: `tasks/move-generic-figure-helpers-to-epix.md`.
+
 ## Third pass: the book's figure sequences (William Emerison Six <billsix@gmail.com>, 2026-12-25)
 
 After reading the second pass:
@@ -663,7 +760,7 @@ every figure was looked at on contact sheets. `bash entrypoint/format.sh` exited
 `basedpyright notebooks/`: 0 errors; `tools/check_annotations.py`: no rows for the two
 files.
 
-`make ci-local` on the second pass's commit (`f54abec4`): `generated` and `notebooks`
+`make ci-local` on the second pass's commit (`04602815`): `generated` and `notebooks`
 passed, the fast suite passed, and `format` failed only at `git diff --exit-code`, on
 the notebook header's kernel name, which a Jupyter save in the working tree had changed
 to `Python 3 (ipykernel)`. The third pass writes `Python 3` back. That run tagged the
