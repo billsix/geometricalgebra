@@ -19,7 +19,13 @@ release = "0.0.1"
 extensions = []
 
 templates_path = ["_templates"]
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+exclude_patterns = [
+    "_build",
+    "Thumbs.db",
+    ".DS_Store",
+    # stands alone: the 2D story in one notebook, not a page of the book
+    "notebooks/everything-in-2d.ipynb",
+]
 
 language = "en"
 

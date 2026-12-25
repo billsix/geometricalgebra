@@ -27,6 +27,12 @@ keeps the code for a reader who runs it. Its own rules are the opposite of a
 companion's: numbers, not symbols, and no checks. It may use results taught later
 (`teaching-order-and-dependencies.md`, rule 6).
 
+The **standalone notebook** `everything-in-2d.py` is the maintainer's own reference, not
+a page of the book (`conf.py` excludes it): everything taught in 2D, in order, one short
+sentence per step, symbolic with one plot-values cell. It reads a coefficient once, to
+project onto `e_1`; every later number comes from a projection, so each step uses only
+what came before (William Emerison Six <billsix@gmail.com>, 2026-12-25).
+
 A third kind, the **reference notebook** (`reference-<operation>.py`), is a lookup page,
 not a lesson (2026-11-29,
 `tasks/archive/2026/11/29/reference-notebooks-per-operation-replace-cheat-sheets.md`):
