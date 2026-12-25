@@ -17,8 +17,7 @@ builds `Q` so that it is always a rotation.
 ## Context
 
 - Found 2026-12-25 while writing the QR section of `notebooks/everything-in-2d.py`
-  (record: `tasks/everything-in-2d-notebook.md`, to be archived under
-  `tasks/archive/2026/12/25/`).
+  (record: `tasks/archive/2026/12/25/everything-in-2d-notebook.md`).
 - `frame-qr-2d.py` takes `Q`'s columns as the unit vectors of the orthogonal set,
   `u_2 = w_2 / |w_2|`, where `w_2` is the rejection of the second frame vector from the
   first. For a clockwise frame the rejection points clockwise of `u_1`, so the pair

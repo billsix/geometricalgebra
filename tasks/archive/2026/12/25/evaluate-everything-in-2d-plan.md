@@ -3,12 +3,12 @@
 Done 2026-12-25, by Claude Fable 5.2, which wrote neither the notebook's first version
 nor its plan.
 
-The maintainer asked for a fresh reading of `tasks/everything-in-2d-notebook.md` (the
-plan for the second pass of `notebooks/everything-in-2d.py`) against his request: a plot
-for most things and a proof of everything, for a reader who already knows the material.
-Before the reading started he added two things (William Emerison Six
-<billsix@gmail.com>, 2026-12-25): QR and the reciprocal frame go in, and each claim gets
-a derivation as well as a symbolic check.
+The maintainer asked for a fresh reading of
+`tasks/archive/2026/12/25/everything-in-2d-notebook.md` (the plan for the second pass of
+`notebooks/everything-in-2d.py`) against his request: a plot for most things and a proof
+of everything, for a reader who already knows the material. Before the reading started
+he added two things (William Emerison Six <billsix@gmail.com>, 2026-12-25): QR and the
+reciprocal frame go in, and each claim gets a derivation as well as a symbolic check.
 
 ## What was done
 
