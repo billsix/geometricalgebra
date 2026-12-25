@@ -30,18 +30,30 @@ figure has been looked at, and the format and notebook gates pass.
 ## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-25)
 
 1. The order below, with the additions marked (+).
+
 2. Standalone, for the maintainer's reference.
+
 3. Coordinates in a frame by one method, the last coordinate first. No QR, no reciprocal
    frame.
+
 4. Reflection stays, and so does rejection wherever projection appears; the products
    section covers projection **and rejection**.
+
 5. Symbolic throughout. One cell of plot values that the reader changes, bound as in the
    other notebooks (`values_for`, `at_values`).
+
 6. About one short sentence per cell. No proofs, no Lean names.
 
-Agent's choices, easy to reverse: the dual was not mentioned in the answers, so it is
-one short section at the end; the notebook is left out of the book (`exclude_patterns`
-in `book/docs/conf.py`) and listed in `notebooks/README.md`.
+7. The dual is included, given just by its formula, `a * I^-1`, then shown to be
+   orthogonal to `a` with associativity, the grade-0 part of the product, and the
+   cosine: all come to 0.
+
+8. Build on what the student has learned: the quarter turn and later steps take their
+   numbers from the base projections, not from reading coefficients. Only the projection
+   onto `e_1` reads one; the rejection is `x` minus that projection.
+
+Agent's choice, easy to reverse: the notebook is left out of the book
+(`exclude_patterns` in `book/docs/conf.py`) and listed in `notebooks/README.md`.
 
 ## The flow
 
@@ -57,7 +69,7 @@ in `book/docs/conf.py`) and listed in `notebooks/README.md`.
 09. Frame: two vectors with `a ^ b` not zero.
 10. Orthogonalizing several ways, on one plot.
 11. (+) A point's coordinates in a frame.
-12. The dual.
+12. The dual, and why it is orthogonal.
 
 ## Formulas confirmed symbolically before writing (gacalc, 2026-12-25)
 
