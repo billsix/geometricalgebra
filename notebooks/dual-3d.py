@@ -134,8 +134,8 @@ show_equal(a ^ r, plane)
 # %%
 show_equal(
     r"\vec{\mathbf{a}} * \vec{\mathbf{r}}",
-    a * r,
-    a ^ r,
+    (a * r).simplified(),
+    (a ^ r).simplified(),
     r"\vec{\mathbf{a}} \wedge \vec{\mathbf{r}}",
 )
 
@@ -146,8 +146,8 @@ show_equal(
 # %%
 show_equal(
     r"\vec{\mathbf{r}} * \vec{\mathbf{a}}",
-    r * a,
-    -(a * r),
+    (r * a).simplified(),
+    (-(a * r)).simplified(),
     r"-\vec{\mathbf{a}} * \vec{\mathbf{r}}",
 )
 
