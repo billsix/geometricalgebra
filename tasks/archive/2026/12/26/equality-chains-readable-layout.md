@@ -89,9 +89,8 @@ doc describes each and why E was chosen.
 - **Names (decision 3):** `equality_chain_latex` raises `ValueError` when the first and
   the last value print alike and neither end of the chain is a name. One name is enough
   for the function; the 47 calls each got a name on both sides, written from the
-  sentence above the call, by
-  `tasks/adhoc/equality-chains-readable-layout/name_alike_ends.py` (run twice; the
-  second run changed nothing).
+  sentence above the call, by `name_alike_ends.py` (run twice; the second run changed
+  nothing).
 - **The six calls that display nothing** still display nothing:
   `tasks/show-equal-displays-nothing.md`.
 - **Docs:** `tasks/reference/equality-chain-layout.md` (new), pointers in `CLAUDE.md`
@@ -113,3 +112,7 @@ The scripts ran in the project's container (`make shell-exec EXPOSE_PORT= CMD=..
 Three sandbox tools the image does not have were used on their output:
 `chromium-browser --headless` for the MathJax screenshots, `pdftoppm` and `magick` for
 page images.
+
+The one-shot scripts (`collect_chains.py`, `layouts.py`, `render_chains.py`,
+`name_alike_ends.py`) were deleted with this archive move;
+`git show 929085d8:tasks/adhoc/equality-chains-readable-layout/<name>` brings one back.

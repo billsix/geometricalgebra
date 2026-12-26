@@ -11,9 +11,8 @@ general latex math formatting advice to add, it would make sense to add it to
 runClaudeInContainer and mirror it to runCrushInContainer, so this works cross projects
 for me."
 
-**Source:** `tasks/equality-chains-readable-layout.md` (once archived,
-`tasks/archive/2026/12/26/equality-chains-readable-layout.md`) and, when that task has
-written it, `tasks/reference/equality-chain-layout.md`.
+**Source:** `tasks/archive/2026/12/26/equality-chains-readable-layout.md` and
+`tasks/reference/equality-chain-layout.md`.
 
 ## BLUF
 

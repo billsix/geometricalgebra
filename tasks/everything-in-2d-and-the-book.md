@@ -1,7 +1,8 @@
 # The 2D notebook: take in the other notebooks, then compare it with the book
 
-**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-26); starts
-after `tasks/equality-chains-readable-layout.md`
+**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-26); the chains
+task it waited for is done
+(`tasks/archive/2026/12/26/equality-chains-readable-layout.md`)
 
 **Priority:** 3
 
@@ -30,9 +31,9 @@ commits, and the book changed only as far as the maintainer agreed.
   `tasks/reference/book-outline.md`.
 - Its plot values: `x` starts in the upper right and is rebound at two section heads
   (`tasks/archive/2026/12/26/everything-in-2d-x-per-section.md`).
-- `tasks/equality-chains-readable-layout.md` changes how equalities look. It comes first
-  (decided 2026-12-26, below): this notebook holds 109 of the 258 chains, and a passage
-  added here is then written and rendered once, in the chosen layout.
+- `tasks/archive/2026/12/26/equality-chains-readable-layout.md` changed how equalities
+  look, and came first (decided 2026-12-26, below). A `show_equal` whose two ends print
+  alike now needs a name on a side (`tasks/reference/equality-chain-layout.md`).
 
 ## Plan
 

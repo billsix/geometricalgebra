@@ -9,9 +9,8 @@
 **Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-26 ("make a follow
 up task for those ... don't start the work").
 
-**Source:** `tasks/equality-chains-readable-layout.md` (or, once archived,
-`tasks/archive/2026/12/26/equality-chains-readable-layout.md`), "Other things the
-renders showed", item 1.
+**Source:** `tasks/archive/2026/12/26/equality-chains-readable-layout.md`, "What was
+found".
 
 ## BLUF
 
@@ -34,16 +33,20 @@ the sentence above promised an equality. Decide what such a call should show, ma
     `show_equal(hypotenuse_squared, legs_squared)` (eight symbols, four dimensions);
   - `notebooks/defining-g2.py` 273;
   - `notebooks/displayg3.py` 210;
-  - `notebooks/everything-in-2d.py` 2663 and 2681;
+  - `notebooks/everything-in-2d.py` 2705 and 2723;
   - `notebooks/reflection-3d.py` 279.
 
-  Line numbers are as of commit `7052347c`; find a call again by its arguments.
+  Line numbers are as of commit `929085d8`; find a call again by its arguments.
 
 - To list them again: the source task's `collect_chains.py` recorded each call's
-  display, and an empty one has `"latex": [""]`. That script is deleted when its task is
-  archived;
-  `git show 7052347c:tasks/adhoc/equality-chains-readable-layout/collect_chains.py`
+  display, and an empty one has `"latex": [""]`. That script was deleted when its task
+  was archived;
+  `git show 929085d8:tasks/adhoc/equality-chains-readable-layout/collect_chains.py`
   brings it back.
+
+- `equality_chain_latex` already raises when the two ends print alike and neither end is
+  a name (`tasks/reference/equality-chain-layout.md`, "Names"). That check does not
+  reach these six: a value too wide to print is never compared by its text.
 
 - The rule for what a chain shows: `CLAUDE.md`, "Book: one name per operation", and
   `tasks/reference/book-notebook-teaching-style.md`, item 14.
