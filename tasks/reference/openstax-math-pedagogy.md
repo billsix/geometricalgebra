@@ -555,12 +555,12 @@ is exactly what stops a student from drowning in the manipulation.
 
 **(5) Fill the print-and-draw gap that every OpenStax book leaves.** The book's title is
 a promise: ship **blank and relative graph paper, blank number lines, un-annotated
-vectors, and blank bivector/oriented-area templates** as printable pages. Your
-`nbplotutils.py` already draws graph paper, relative graph paper, labeled triangles, and
-per-blade number lines — add a "blank / draw-it-yourself" mode that emits the grid and
-axes *without* the answer, as the worksheet counterpart to each figure. Bake "draw and
-label the vectors" into the solution method as literal Step 1, the way OpenStax bakes in
-"draw the figure."
+vectors, and blank bivector/oriented-area templates** as printable pages. The figure
+helpers (`gacalc.epixscene`) already draw graph paper, relative graph paper, labeled
+triangles, and per-blade number lines — add a "blank / draw-it-yourself" mode that emits
+the grid and axes *without* the answer, as the worksheet counterpart to each figure.
+Bake "draw and label the vectors" into the solution method as literal Step 1, the way
+OpenStax bakes in "draw the figure."
 
 **(6) Lead every chapter with a hook, define second — and lean into engagement-first
 ordering.** This matches `tasks/reference/book-outline.md` principle 1 and the Algebra 1

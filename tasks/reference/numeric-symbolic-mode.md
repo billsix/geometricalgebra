@@ -61,12 +61,10 @@ archived.
    `to_matrix_template` and has 32 uses, including two book notebooks (`frame-qr-2d.py`,
    `frame-qr-3d.py`). The choice is what to build, not how to compare.
 
-There are also two module-level states, both display-only:
+There is also one module-level state, display-only:
 
 - `base._blade_display_symbols`, a module global set by `set_blade_symbols`, which
-  exists because Jupyter calls `_repr_latex_()` with no arguments;
-- `nbplotutils._axes`, a `ContextVar` for the axes of the enclosing
-  `with create_graphs():` block.
+  exists because Jupyter calls `_repr_latex_()` with no arguments.
 
 ## The options, and what other libraries do
 

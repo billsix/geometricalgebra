@@ -49,7 +49,7 @@ never the bare class); use the function's declared return type
 deciding whether a row is an exemption needs a human (the maintainer's decision, William
 Emerison Six <billsix@gmail.com>, 2026-11-09).
 
-**Count (2026-12-26):** the auditor reports **104 rows in 25 files**.
+**Count (2026-12-26):** the auditor reports **95 rows in 25 files**.
 
 - **51 are classified-out**: 16 type aliases and 35 enum members, which the auditor
   prints but does not treat as a gap (most are from the GL and Cayley modules moved in
@@ -57,8 +57,8 @@ Emerison Six <billsix@gmail.com>, 2026-11-09).
 - **19 are in two tools vendored byte-identical** from
   github.com/billsix/runClaudeInContainer (`tools/ci_local.py`,
   `tools/check_sphinx_regions.py`); they are corrected there, not here.
-- **18 are the listed exemptions below** (9 `Any` §1, 2 returns §2, 1 param §3, 3
-  invariant params §4, 3 locals and loop targets §5), last reconciled 2026-11-18.
+- **9 are the listed exemptions below** (2 returns §2, 1 param §3, 3 invariant params
+  §4, 3 locals and loop targets §5), last reconciled 2026-11-18.
 - **16 are gaps nobody has classified**: 14 loop targets and container parameters in
   `tools/find_hand_built_symbolic.py` (11) and `tools/check_proof_graph.py` (5), and one
   each in `src/gacalc/epixscene/figures/displaygraded.py` and
@@ -76,18 +76,14 @@ symbol unpacks of §6, now declared).
 
 ## The exemptions
 
-### 1. `InvertibleFunction[Any]` on the plotting entry points (9 sites)
-
-`src/gacalc/nbplotutils.py` — `create_basis`, `create_unit_circle`, `create_x_and_y`,
-`_draw_labelled_triangle`, `draw_isoceles_triangle`, `draw_second_right_triangle`,
-`draw_right_triangle`, `draw_ndc`, `draw_screen` all take `fn: InvertibleFunction[Any]`.
+### 1. `Any` in a polymorphic transform parameter
 
 The shared standard blesses `[Any]` for **a polymorphic parameter that accepts any
-transform and applies it internally**. These functions plot whatever representation the
-caller hands them; the transform generic is *invariant*, so any concrete parameter would
-reject a caller passing a different representation. Note this is a *parameterized*
-`Any`, not a bare generic — a bare `InvertibleFunction` would degrade the parameter to
-implicit `Any` silently, which is the thing the rule is against.
+transform and applies it internally**: the transform generic is *invariant*, so any
+concrete parameter would reject a caller passing a different representation. It is a
+*parameterized* `Any`, not a bare generic (a bare `InvertibleFunction` would degrade the
+parameter to implicit `Any` silently, which is the thing the rule is against). The nine
+plotting entry points that used it went with `gacalc.nbplotutils`.
 
 The same reasoning covers `notebooks/displaymv.py`'s `S` alias for `scale_non_uniform`,
 which is additionally **variadic** (`*factors: float`), hence `Callable[..., ...]`.

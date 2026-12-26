@@ -66,8 +66,3 @@ API Reference
 .. automodule:: gacalc.nbdisplay
    :members:
 
-``gacalc.nbplotutils``
-----------------------
-
-.. automodule:: gacalc.nbplotutils
-   :members:

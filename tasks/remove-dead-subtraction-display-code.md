@@ -1,52 +1,49 @@
-# Remove the dead subtraction-display code and `gacalc.nbplotutils`
+# The subtraction display and `gacalc.nbplotutils` removed
 
-**Status:** approved 2026-12-26; not started
-
-**Priority:** 6
-
-**Difficulty:** 2
-
-**Created:** 2026-12-26
+**Done:** 2026-12-26, on branch `review-2026-12-26-follow-up-tasks`. Approved by William
+Emerison Six <billsix@gmail.com>, 2026-12-26, who also decided that `nbplotutils` goes
+in the next release, which is already a breaking one.
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §4.2, §4.3, §9.2 F15
 
-## BLUF
+## Removed
 
-`src/gacalc/nbdisplay.py` still holds `show_cancellation`, `show_difference` and four
-helpers that no notebook calls and that draw the display the chain rule retired;
-`gacalc.nbplotutils` has been deprecated for two releases with no notebook using it.
-Done means both are gone, the module docstring describes `show_equal`, and the changelog
-says so.
+- **From `src/gacalc/nbdisplay.py`:** `show_cancellation`, `show_difference`,
+  `cancellation_latex` and the three helpers only they used (`_common_denominator`,
+  `_paired_line`, `_difference_latex`), with `LONGEST_CANCELLATION_LINE`. A call graph
+  of the module chose them: everything not reachable from the functions that stay. No
+  file under `src`, `tests`, `notebooks`, `book`, `examples` or `tools` named any of
+  them. The module docstring describes `show_equal`.
+- **`src/gacalc/nbplotutils.py` and `tests/test_nbplotutils.py`**, and the module's
+  entry in `book/docs/api.rst`.
+- **From the `notebooks` extra:** matplotlib, matplotlib-inline and pandas. Nothing else
+  imports them; the extra is IPython and jupytext.
 
-## Context
+`CHANGELOG.md` `[Unreleased]` has both removals under "Removed", marked breaking.
 
-- The findings were re-checked on 2026-12-26: no file under `src/`, `tools/`, `tests/`,
-  `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
-  (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
-  Source line first, and find each site by its text, since line numbers move.
-- Confirm no caller:
-  `git grep -n "show_cancellation\|show_difference\|nbplotutils" -- src tests notebooks book examples tools`.
-- `nbplotutils` is deprecated in its docstring only (no `DeprecationWarning`); it is in
-  `book/docs/api.rst` and has tests (12 of 22 names covered).
-- The maintainer decided on 2026-12-26 that this task removes `nbplotutils` in the next
-  release, which is already a breaking one (`CHANGELOG.md` `[Unreleased]`).
-- Docs that mention them: `tasks/reference/demo-and-book-notebooks.md`,
-  `book-notebook-teaching-style.md`, `book-and-docs-pipeline.md`, `CLAUDE.md`'s module
-  layout, `README.md`.
+## Docs brought in line
 
-## Plan
+`CLAUDE.md` (module layout), and in `tasks/reference/`: `book-and-docs-pipeline.md`,
+`design-decisions.md` (the `savefig` lesson went with the code it was about),
+`blade-dict-interchange.md`, `numeric-symbolic-mode.md`, `openstax-math-pedagogy.md`,
+`lean-python-notebook-workflow.md`, `python-coding-standard-gacalc.md` and
+`type-annotation-exemptions.md` (its nine `Any` rows are gone; the count is 95 rows in
+25 files). One docstring in `base.py` pointed at `nbplotutils.sine` and now names
+`gacalc.g2.Vector.sine`.
 
-1. Delete the dead functions and rewrite the `nbdisplay` module docstring.
-2. Delete `src/gacalc/nbplotutils.py`, its tests and its `api.rst` entry; drop
-   matplotlib from the dependencies if nothing else imports it
-   (`git grep -n matplotlib`).
-3. `CHANGELOG.md` `[Unreleased]`: Removed, breaking.
-4. Update the docs that name them.
+## Left as it is
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
+- `constraints.txt` still pins matplotlib and what only it needs. The file is written by
+  `make update-pins`, which also moves every other pin; a pin for a package nobody asks
+  for installs nothing. The next `make update-pins` drops the lines.
+- `entrypoint/01-install-base.sh` still installs `python3-pandas` from dnf. Nothing
+  imports pandas; taking it out changes what the image ships, which is the maintainer's
+  decision.
 
-## Decisions
+## Checked
 
-- Go-ahead given, with "go with your recommendations" (William Emerison Six
-  <billsix@gmail.com>, 2026-12-26).
+In the container: `ruff check` clean, `pytest -m "not slow"` 2137 passed and 2 skipped
+(eight fewer than before, the removed file's tests), `basedpyright notebooks/` 0 errors,
+the format gate passed. `make docs` was not run here (one `api.rst` entry removed); the
+image used still had matplotlib installed, so the first proof that nothing needs it is
+the fresh image `make ci-local` builds.

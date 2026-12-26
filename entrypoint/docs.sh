@@ -60,7 +60,7 @@ mkdir -p /output/gacalc
 rm -rf /output/gacalc/html
 cp -r _build/html /output/gacalc/html
 # Only the book itself: _build/latex/ also holds every figure the PDF includes (the
-# ePiX figures, the notebooks' matplotlib figures, the Graphviz graph).
+# ePiX figures, the notebooks' figures, the Graphviz graph).
 cp _build/latex/geometry2.pdf /output/gacalc/
 cp _build/latex/geometry2.log /output/gacalc/
 touch /output/gacalc/.nojekyll

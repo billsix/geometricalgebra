@@ -11,10 +11,9 @@ decisions/gotchas behind it. Stood up 2026-08-02 as an empty-but- building skele
   `_static/custom.css`, and the stock quickstart `Makefile`. The **outline skeleton is
   scaffolded** (2026-08-03): one `.rst` prose page per section + `api.rst` (autodoc over
   `gacalc.base`/`gn`/`functions`/`transforms`/`measure`/`vectorcalc`/`frame`/
-  `naturalbasis`/`nbdisplay`/`nbplotutils`, not the generated `g1`–`g5`), and
-  **percent-format notebooks** under `notebooks/*.py` (listed by kind in
-  `notebooks/README.md`). Structure and the prose-vs-notebook split live in
-  `book-outline.md`.
+  `naturalbasis`/`nbdisplay`, not the generated `g1`–`g5`), and **percent-format
+  notebooks** under `notebooks/*.py` (listed by kind in `notebooks/README.md`).
+  Structure and the prose-vs-notebook split live in `book-outline.md`.
 - Builds to **HTML and PDF** (no EPUB).
 - **Licensing:** the book *prose* is **GFDL-1.3** (GNU Free Documentation License,
   Version 1.3 — matching mvp's book), declared in a header on each ported `.rst`
@@ -281,11 +280,11 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
 - **Why Python, not `.xp`:** the maintainer's choice (2026-10-07) — one language across
   the book's notebooks and figures, and the figure source is itself a runnable notebook.
 - **ePiX draws every figure** (William Emerison Six <billsix@gmail.com>, 2026-12-01). It
-  replaced the decision of 2026-10-06 that matplotlib (`nbplotutils.py`) stay beside
-  ePiX for the interactive notebooks: the five explorations that still used it were
-  ported (`tasks/archive/2026/12/01/port-explorations-to-epix.md`), and `nbplotutils` is
-  deprecated. The first ported figure (2026-10-06) was `rotate-goal` (`rotate.rst`,
-  `proof-rotate.rst`), replacing a hand-drawn CC0 SVG.
+  replaced the decision of 2026-10-06 that matplotlib stay beside ePiX for the
+  interactive notebooks: the five explorations that still used it were ported
+  (`tasks/archive/2026/12/01/port-explorations-to-epix.md`), and the matplotlib helpers
+  (`gacalc.nbplotutils`) are removed. The first ported figure (2026-10-06) was
+  `rotate-goal` (`rotate.rst`, `proof-rotate.rst`), replacing a hand-drawn CC0 SVG.
 - **A `scene_2d` box larger than about 3 units each side does not render:** `scene_2d`
   draws at `UNIT_SCALE_IN` (1.2 in per unit), and Ghostscript fails
   (`figure not rendered: elaps`) on a page that large. A bigger picture uses
@@ -455,9 +454,9 @@ the PDF build dies with `LaTeX Error: Unknown graphics extension: .svg`. Note: a
   `text/latex`, `text/markdown`, `text/plain`
   (`myst_nb.core.render.base_render_priority()["latex"]`). An output with nothing better
   than SVG prints its `text/plain`: that is how 47 `<Figure size … with 1 Axes>` lines
-  got into the PDF. `nbplotutils` therefore emits each matplotlib figure as SVG (HTML,
-  Jupyter) and PDF (LaTeX)
-  (`tasks/archive/2026/11/20/pdf-matplotlib-figure-repr-text.md`).
+  got into the PDF, when the notebooks drew with matplotlib
+  (`tasks/archive/2026/11/20/pdf-matplotlib-figure-repr-text.md`). A figure's output
+  therefore has to carry a PDF or PNG form for LaTeX.
 - **Display math does not wrap in LaTeX.** A computed value is one `text/latex` line, so
   a long one ran past the margin. `base.blade_dict_latex` (hence `_repr_latex_`), the
   `nbdisplay` cancellation lines and product-table cells break themselves into `aligned`

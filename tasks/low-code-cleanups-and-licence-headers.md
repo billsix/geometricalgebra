@@ -44,8 +44,8 @@ the gates pass.
 - Unannotated locals: `tools/check_annotations.py` (93 rows) and
   `tasks/reference/type-annotation-exemptions.md`, whose floor is stale.
 
-- `nbplotutils` and the dead display code are
-  `tasks/remove-dead-subtraction-display-code.md`.
+- `nbplotutils` and the dead display code are removed
+  (`tasks/archive/2026/12/26/remove-dead-subtraction-display-code.md`).
 
 - Standard: `tasks/reference/python-coding-standard-gacalc.md`.
 

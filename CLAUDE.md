@@ -135,9 +135,6 @@ need:
   live in `examples/` (outside pytest's `testpaths`, so a test run never opens a window;
   `format.sh` type-checks them). Import order, Wayland's `PYGLFW_LIBRARY`, headless runs
   and the GL conventions: `tasks/reference/gl-toolkit.md`.
-- `src/gacalc/nbplotutils.py` — the matplotlib plotting helpers, **deprecated**
-  (2026-12-01): no notebook uses them now (every figure is ePiX), and they stay only for
-  outside code until a later version removes them.
 - `src/gacalc/nbdisplay.py` — display-only notebook helpers (sympy + IPython, no
   matplotlib): `show_mult(a, b)`, the term-by-term product table and its sum;
   `show_equal(*steps)`, a chain `left = … = right` as a written proof has it (each step
@@ -435,7 +432,7 @@ judgment-calls split, naming grammar, expressions/CQS, `sum`/`math.prod` folds, 
 idioms checklist, type-annotation policy, generics parameterization, inline-once, the
 extraction rules, comments, the conditional Rules A–E, and the modern-Python list.
 **gacalc's own worked examples and type-layer specifics (the `base.reject` extraction,
-the `nbplotutils` dedup, `ComposableFunction`/ `InvertibleFunction` invariance, the
+the plotting-helper dedup, `ComposableFunction`/ `InvertibleFunction` invariance, the
 annotation-sweep exemptions) are in `tasks/reference/python-coding-standard-gacalc.md`**
 — read both. Read before reshaping Python. A green `make format` is authority for
 everything ruff checks.
@@ -670,8 +667,7 @@ containerized `make` target over a "run it on your host" instruction.
 
 Rationale (why the dev gate skips the generated code + how to actually type-check it in
 full context, the PyPI-403 catalogue + credential resolution order, the JupyterLab
-bakes, the savefig-inside-`with` verification lesson):
-`tasks/reference/design-decisions.md` › "Packaging & dev workflow" and
+bakes): `tasks/reference/design-decisions.md` › "Packaging & dev workflow" and
 `generated-product-typing.md` › "High-dimension ty findings". The book build's
 lualatex/no-EPUB/`texlive-luahbtex` details and content guide:
 `tasks/reference/book-and-docs-pipeline.md`, `book-outline.md`.

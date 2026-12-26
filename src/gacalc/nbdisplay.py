@@ -11,24 +11,25 @@
 # Lesser General Public License (the LICENSE file in this repository)
 # for more details.
 
-"""Notebook helpers for the book: show a product term by term, and plot symbolic values.
+"""Notebook helpers for the book: display only (sympy and IPython, no plotting).
 
 ``show_mult(a, b)`` shows the distribution of ``a * b`` the way a student
 multiplies ``(x + 2) * (x + 3)`` by hand: every term of ``a`` times every term of
-``b``, one table row per pair, then the sum. It needs only sympy and IPython, so
-the book's notebooks (which draw with ePiX, not matplotlib) can use it without
-importing the plotting helpers in ``gacalc.nbplotutils``, which re-exports it.
+``b``, one table row per pair, then the sum.
 
-``show_cancellation(left, right, left_name, right_name)`` shows both sides of an
-identity, then their difference blade by blade, with each pair of cancelling terms
-marked by the same number, so a reader watches the terms disappear.
+``show_equal(left_name, left, right, right_name)`` shows that values are equal as a
+written proof does, a chain ``left = ... = right``: each step is a LaTeX string or
+a value, the values are checked equal, and terms that cancel carry the same number
+under a brace. A chain too long for one line is one block, every ``=`` in one
+column and a row for each blade (``equality_chain_latex`` gives the LaTeX alone).
 
 ``show(*values)`` displays each value as ``Type:  <LaTeX>``, the graded type
 named next to the math (``kind(value)`` gives the name alone).
 
 ``at_values(value, values)`` substitutes numbers for the symbols in a symbolic
-result. The book's notebooks compute every step with symbolic coordinates and use
-numbers only to draw the figures, and to show a drawn step at those numbers.
+result (``values_for`` makes the pairs for a symbolic vector). The book's notebooks
+compute every step with symbolic coordinates and use numbers only to draw the
+figures, and to show a drawn step at those numbers.
 """
 
 import re
@@ -500,198 +501,6 @@ def _marked_tokens(
         part(position, term, label)
         for position, (term, label) in enumerate(zip(terms, labels, strict=True))
     ] or ["0"]
-
-
-def _common_denominator(left: Real, right: Real) -> sympy.Expr:
-    """The least common multiple of the denominators of the expanded terms of
-    ``left`` and ``right``.
-
-    >>> a: sympy.Symbol
-    >>> b: sympy.Symbol
-    >>> a, b = sympy.symbols("a b", positive=True)
-    >>> _common_denominator(a / b, 1 / (a * b))
-    a*b
-    >>> _common_denominator(a / (a + b) + b / (a + b), 1)
-    a + b
-    >>> _common_denominator(a, b)
-    1
-    """
-    return sympy.lcm(
-        [
-            sympy.fraction(term)[1]
-            for term in [*_signed_terms(left), *_signed_terms(right)]
-        ]
-        or [sympy.Integer(1)]
-    )
-
-
-#: The longest cancellation line, in LaTeX characters, worth showing term by term.
-#: A longer one (sides that cancel only through a square-root or trigonometric
-#: identity, expanded into hundreds of terms) is shown by its residual alone.
-LONGEST_CANCELLATION_LINE: int = 3000
-
-
-def _paired_line(
-    left: sympy.Expr,
-    right: sympy.Expr,
-    prefix: str,
-) -> tuple[str, sympy.Expr]:
-    """``(left terms) - (right terms) = residual`` with the cancelling pairs
-    numbered, and the residual of the expansion."""
-    left_terms: list[sympy.Expr] = _signed_terms(left)
-    right_terms: list[sympy.Expr] = _signed_terms(right)
-    left_labels: list[int | None]
-    right_labels: list[int | None]
-    left_labels, right_labels = _pair_labels(left_terms, right_terms)
-    residual: sympy.Expr = sympy.expand(left - right)
-    # the residual as its own terms, so a long one can break across rows too
-    result: list[str] = _marked_tokens(
-        _signed_terms(residual),
-        [None] * len(_signed_terms(residual)),
-    )
-    result[0] = "= " + result[0]
-    simplest: sympy.Expr = sympy.simplify(residual)
-    if simplest != residual:
-        result.append("= " + sympy.latex(simplest))
-    tokens: list[str] = _marked_tokens(left_terms, left_labels)
-    if right_terms:
-        right_tokens: list[str] = _marked_tokens(right_terms, right_labels)
-        tokens[0] = "(" + tokens[0]
-        tokens[-1] = tokens[-1] + ")"
-        right_tokens[0] = "- (" + right_tokens[0]
-        right_tokens[-1] = right_tokens[-1] + ")"
-        tokens.extend(right_tokens)
-    tokens.extend(result)
-    tokens[0] = prefix + tokens[0]
-    return latex_broken(tokens), residual
-
-
-def _difference_latex(left: Real, right: Real, name: str) -> str:
-    """One LaTeX line showing the number ``left - right`` cancel term by term.
-
-    Each side is simplified, then both are expanded into monomials and the
-    cancelling pairs numbered (``_pair_labels``). If the terms do not cancel as
-    written because the sides are fractions, both sides are first multiplied by
-    their common denominator ``D``, and the line says so. Whatever is left is the
-    residual; when it is not visibly ``0``, the line also shows what it simplifies
-    to. A line longer than ``LONGEST_CANCELLATION_LINE`` shows only the residual and
-    what it simplifies to. ``name`` (the blade, or empty for a number) starts the
-    line.
-    """
-    # each side in its simplest form first: a computed side (a round trip through
-    # a frame, say) can be a large unsimplified expression whose expansion is slow
-    left = sympy.simplify(sympy.sympify(left))
-    right = sympy.simplify(sympy.sympify(right))
-    prefix: str = name + ":\\quad " if name else ""
-    line: str
-    residual: sympy.Expr
-    line, residual = _paired_line(left, right, prefix)
-    if residual != 0:
-        denominator: sympy.Expr = _common_denominator(left, right)
-        if denominator != 1:
-            factor: str = sympy.latex(denominator)
-            if denominator.is_Add:
-                factor = f"({factor})"
-            scaled_prefix: str = (
-                ",\\ ".join(
-                    [*([name] if name else []), f"\\text{{both sides}} * {factor}"]
-                )
-                + ":\\quad "
-            )
-            scaled_line: str
-            scaled_residual: sympy.Expr
-            scaled_line, scaled_residual = _paired_line(
-                sympy.cancel(left * denominator),
-                sympy.cancel(right * denominator),
-                scaled_prefix,
-            )
-            if scaled_residual == 0:
-                line = scaled_line
-    if len(line) > LONGEST_CANCELLATION_LINE:
-        difference: sympy.Expr = sympy.simplify(left - right)
-        line = f"{prefix}\\text{{left}} - \\text{{right}} = {sympy.latex(difference)}"
-    return line
-
-
-def cancellation_latex(
-    left: MultiVectorBase | Real,
-    right: MultiVectorBase | Real,
-) -> list[str]:
-    """LaTeX lines showing ``left − right`` cancel term by term.
-
-    Each coefficient is expanded into monomials. A monomial of ``left`` that also
-    appears in ``right`` is a cancelling pair: both copies are marked
-    ``\\underbrace{…}_{k}`` with the same number ``k``, so a reader can match them
-    (and, on paper, cross them off). Whatever does not cancel is left unmarked, and
-    the line ends with the residual, ``0`` for an identity. Each side is simplified
-    first, and sides that are fractions may be multiplied by their common
-    denominator (``_difference_latex``).
-
-    Either side may be a multivector or a number. Two numbers give one line; a
-    multivector gives one line per blade, named by the blade.
-
-    Args:
-        left: the left side of the claimed identity.
-        right: the right side.
-
-    Returns:
-        list[str]: one line per blade present on either side, grade then blade
-        order: ``<blade>: (left terms) - (right terms) = residual``.
-
-    Example:
-        ``a * b + a * c`` against ``a * c + a * b``: the terms pair up across the
-        sides, and the difference is zero.
-
-        >>> from gacalc.g2 import G, Scalar, e_1
-        >>> a: sympy.Symbol
-        >>> b: sympy.Symbol
-        >>> c: sympy.Symbol
-        >>> a, b, c = sympy.symbols("a b c")
-        >>> line: str
-        >>> [line] = cancellation_latex(
-        ...     G.from_real(a * b + a * c) * e_1, G.from_real(a * c + a * b) * e_1
-        ... )
-        >>> line.count("underbrace"), line.endswith("= 0")
-        (4, True)
-
-        Two numbers: each side is simplified first, so a sum of fractions that is
-        ``1`` shows as ``1``.
-
-        >>> cancellation_latex(a / (a + b) + b / (a + b), 1)
-        ['(\\\\underbrace{1}_{1}) - (\\\\underbrace{1}_{1}) = 0']
-    """
-
-    def _coefficients(value: MultiVectorBase | Real) -> Mapping[Blade, Real]:
-        """``value``'s blade dict; a number is a scalar-blade dict (empty for ``0``)."""
-        match value:
-            case MultiVectorBase():
-                return value.to_blade_dict()
-            case _:
-                return {} if sympy.sympify(value) == 0 else {(): value}
-
-    if not isinstance(left, MultiVectorBase) and not isinstance(right, MultiVectorBase):
-        return [_difference_latex(left, right, "")]
-    left_coefficients: Mapping[Blade, Real] = _coefficients(left)
-    right_coefficients: Mapping[Blade, Real] = _coefficients(right)
-    # a blade whose coefficient is 0 on both sides (stored, but simplifying to 0)
-    # has nothing to show
-    blades: list[Blade] = [
-        blade
-        for blade in sorted(
-            set(left_coefficients) | set(right_coefficients),
-            key=lambda blade: (len(blade), blade),
-        )
-        if sympy.simplify(sympy.sympify(left_coefficients.get(blade, 0))) != 0
-        or sympy.simplify(sympy.sympify(right_coefficients.get(blade, 0))) != 0
-    ]
-    return [
-        _difference_latex(
-            left_coefficients.get(blade, 0),
-            right_coefficients.get(blade, 0),
-            "\\text{scalar}" if blade == () else blade_latex(blade),
-        )
-        for blade in blades
-    ] or ["0 - 0 = 0"]
 
 
 def _value_dict(value: MultiVectorBase | Real) -> Mapping[Blade, Real]:
@@ -1228,73 +1037,3 @@ def show_equal(
                 ),
             ),
         )
-
-
-def show_difference(
-    left: MultiVectorBase | Real,
-    right: MultiVectorBase | Real,
-) -> None:
-    """Display (in a notebook) ``left − right`` cancelling term by term.
-
-    For a check whose two sides the notebook has just shown: one line per blade
-    (a single line for numbers) from ``cancellation_latex``, where matching terms
-    carry the same number under an ``\\underbrace``, so the reader watches the
-    terms disappear instead of being handed a bare ``0``.
-
-    Args:
-        left: the left side, already computed.
-        right: the right side.
-    """
-    display(Markdown("Terms with the same number cancel:"))
-    text: str
-    for text in cancellation_latex(left, right):
-        display(Math(text))
-
-
-def show_cancellation(
-    left: MultiVectorBase | Real,
-    right: MultiVectorBase | Real,
-    left_name: str,
-    right_name: str,
-) -> None:
-    """Display (in a notebook) both sides of an identity, then their difference
-    cancelling term by term.
-
-    Shows ``left`` and ``right`` expanded, then one line per blade from
-    ``cancellation_latex``, where matching terms carry the same number under an
-    ``\\underbrace``, so the reader watches the terms disappear instead of being
-    handed a bare ``0``. Either side may be a multivector or a number.
-
-    Args:
-        left: the left side, already computed.
-        right: the right side, already computed.
-        left_name: LaTeX for how the left side was built, e.g. ``a * (b + c)``.
-        right_name: LaTeX for the right side.
-    """
-
-    def _side_latex(value: MultiVectorBase | Real) -> str:
-        """``value`` as LaTeX without delimiters: a multivector through ``_latex``, a
-        number with each numerator expanded."""
-        match value:
-            case MultiVectorBase():
-                return _math_body(_latex(value))
-            case _:
-                numerator: sympy.Expr
-                denominator: sympy.Expr
-                numerator, denominator = sympy.fraction(
-                    sympy.together(sympy.sympify(value))
-                )
-                return sympy.latex(sympy.expand(numerator) / denominator)
-
-    display(Markdown("**The left side**"))
-    display(Math(f"{left_name} = " + _side_latex(left)))
-    display(Markdown("**The right side**"))
-    display(Math(f"{right_name} = " + _side_latex(right)))
-    display(
-        Markdown(
-            "**Their difference, blade by blade.** Terms with the same number cancel:"
-        )
-    )
-    text: str
-    for text in cancellation_latex(left, right):
-        display(Math(text))

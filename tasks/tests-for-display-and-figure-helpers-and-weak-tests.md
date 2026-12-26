@@ -43,8 +43,8 @@ heavy cases carry the `slow` mark.
 - Doctests are the default for a plain value assert
   (github.com/billsix/runClaudeInContainer `tasks/reference/doctests-by-default.md`);
   slow marks and `CI_LOCAL_SLOW_PATHS` are described in `CLAUDE.md`.
-- `nbplotutils` gets no new tests: `tasks/remove-dead-subtraction-display-code.md`
-  removes it.
+- `nbplotutils` is removed
+  (`tasks/archive/2026/12/26/remove-dead-subtraction-display-code.md`).
 
 ## Plan
 

@@ -3027,7 +3027,7 @@ class MultiVectorBase(abc.ABC):
         symbolic stay exact (via :meth:`magnitude`).
 
         The *signed* (oriented) sine exists only in 𝒢₂, where two vectors have a
-        single turn direction; see the plotting helper ``nbplotutils.sine``.
+        single turn direction; see ``gacalc.g2.Vector.sine``.
 
         Args:
             other: the other multivector.

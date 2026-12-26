@@ -761,7 +761,7 @@ ______________________________________________________________________
   `2026/06/12/graded-bivector-dual-simplify.md`
 
 - **To force a display *form* that survives `Gn`, transform the blade dict directly —
-  never rebuild the multivector.** `nbplotutils._expand_numerators_dict` expands
+  never rebuild the multivector.** `nbdisplay._expand_numerators_dict` expands
   numerators but keeps denominators factored, working *without* `from_blade_dict`. An
   ABC `expanded_numerators()` was built first and *removed as dead*: rebuilding via
   `from_blade_dict` re-runs `Gn.__post_init__`'s eager `sympy.simplify`, which
@@ -793,9 +793,8 @@ ______________________________________________________________________
   the parameter and bypass the global). **Rename-only, canonical keys validated** (a
   display map can't express a signed rename like quaternion `j = e₃₁ = −e₁₃` — that
   reading was dropped: i/j/k label the basis *vectors*), display/LaTeX only — `__repr__`
-  and the blade-dict interchange never change. Deduping the two renderers moved
-  `nbplotutils._blade_latex` into `base.blade_latex` (subscripts now braced; plot labels
-  lost their `\,` join — both cosmetic). —
+  and the blade-dict interchange never change. The one renderer is `base.blade_latex`
+  (subscripts now braced; plot labels lost their `\,` join — both cosmetic). —
   `tasks/archive/2026/08/31/custom-symbols-and-vector-calc.md`
 
 ## Correctness fixes worth remembering
@@ -965,12 +964,3 @@ ______________________________________________________________________
   first successful upload *creates* the project — you don't make it on the website). Add
   `VERBOSE=1` (e.g. `make upload-test VERBOSE=1`) for twine's exact reason. — harvested
   from CLAUDE.md "Dev workflow"
-
-- **Verifying a notebook/plot change is behaviour-preserving: call `savefig` INSIDE the
-  `with create_graphs(...) as ax:` block (harvested from CLAUDE.md, 2026-09-13).**
-  `create_graphs` (`nbplotutils.py`) is a context manager that `display(fig)`s and then
-  `plt.close()`s on exit, so saving *after* the block captures a **blank** canvas — and
-  blank-vs-blank compares equal, making a "pixel-identical" claim vacuous. Sanity-check
-  the baseline is non-blank first, and reconstruct the "before" via
-  `git stash`/`git show`, never a hand-edited copy (the cross-project "derive the before
-  mechanically" rule). — `2026/07/19/dedup-draw-ndc-plot-helper.md`

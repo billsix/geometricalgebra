@@ -52,7 +52,8 @@ Detail: `tasks/reference/transform-and-composable-function-layer.md`,
 
 Illustrating the shared "What earns an extraction: duplication, or naming a phase" rule.
 
-**Module-level, because more than one caller needs it.** `nbplotutils._to_xy` replaced
+**Module-level, because more than one caller needs it.** In the matplotlib helpers
+(`gacalc.nbplotutils`, removed since; the counts stand as the example) `_to_xy` replaced
 the same 79-char lambda written out **9 times across 5 functions**;
 `_draw_labelled_triangle` replaced three 58-line, 91–93%-identical `draw_*_triangle`
 helpers with one function plus three ~10-line callers (**net −75 lines**, all rendered

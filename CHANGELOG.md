@@ -45,6 +45,15 @@ the `git log` and `tasks/archive/` for the older history.
   `fractions.Fraction(1, 2) * v` used to return a `G` holding `Fraction` coefficients;
   write `sympy.Rational(1, 2) * v`.
 
+### Removed
+
+- **Breaking:** `gacalc.nbplotutils`, the matplotlib plotting helpers, deprecated since
+  2026-12-01. Every figure is drawn with ePiX (`gacalc.epixscene`). The `notebooks`
+  extra no longer installs matplotlib, matplotlib-inline or pandas.
+- **Breaking:** `nbdisplay.show_cancellation`, `show_difference` and
+  `cancellation_latex`, which showed two sides equal by subtracting them. Use
+  `show_equal(left_name, left, right, right_name)`.
+
 ### Fixed
 
 - `versor_from_vectors`, `rotor_from_vectors` and `versor_rotation` raise `ValueError`
