@@ -60,7 +60,7 @@ count, nine, was wrong, because its pattern also matched names such as
 `reject_vec_eq_coord` (`NaturalBasis2D.lean`) and `sin_between_eq_abs_signed_vec_coord`
 (`TrigEquiv.lean`). The `ProjectionRotation3D` ones that the work records below list as
 remaining no longer exist; what that file still computes in coordinates is in
-`tasks/lean-proofs-fit-cleanup-leftovers.md`, item 1.
+`tasks/archive/2026/12/01/lean-proofs-fit-cleanup-leftovers.md`, item 1.
 
 ## BLUF
 
@@ -257,6 +257,6 @@ green):**
 `_coord`s; the `G3` `vec`-literal leaves kept by Decision 1. Regenerate the live list
 with the command in the sections above. The three proofs in `ProjectionRotation3D.lean`
 take 40-150 s each to elaborate
-(`tasks/lean-speed-up-projection-rotation-3d-proofs.md`), so converting that file is
-slow to iterate on; do `lean-speed-up-projection-rotation-3d-proofs` first if it is to
-be tackled.
+(`tasks/archive/2026/12/01/lean-speed-up-projection-rotation-3d-proofs.md`), so
+converting that file is slow to iterate on; do
+`lean-speed-up-projection-rotation-3d-proofs` first if it is to be tackled.

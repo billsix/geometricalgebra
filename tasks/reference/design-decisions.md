@@ -773,6 +773,11 @@ ______________________________________________________________________
   need was met by extracting `base.blade_dict_latex(d)`. —
   `2026/06/12/show-mult-improvements.md`
 
+- **Basis names (2026-12-26).** `set_basis_names("time", "distance")` fills the same map
+  with a product of names for every blade, and `basis_label` / `with_basis_names` give
+  those names to figure and grapher axis labels. One setting for the session, by the
+  maintainer's choice: a value stores no names. — `tasks/named-basis-vectors.md`
+
 - **Custom blade display symbols are a module-global map over a pure parameter — global
   BECAUSE `_repr_latex_()` takes no arguments (2026-08-31).**
   `set_blade_symbols({(1,): r"\mathbf{i}", …})` (notebook setup cell) makes every later

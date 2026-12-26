@@ -252,6 +252,10 @@ method form of `to_matrix`.
 renders every later LaTeX display with i/j/k instead of e₁/e₂/e₃ (display only — values
 and `repr` unchanged; pass `{}` to reset). Demo: `notebooks/displayvectorcalc.py`.
 
+**Named basis vectors:** `set_basis_names("time", "distance")` prints `e_1` and `e_2`
+under those names, their products as `time * distance`, and labels figure and grapher
+axes with them; call it with no names to reset.
+
 Because the specialized/graded classes don't eagerly simplify, a symbolic result can
 carry un-reduced coefficients (e.g. terms that should cancel). `v.simplified()` /
 `v.expanded()` return the same value with each coefficient `sympy.simplify`'d /
