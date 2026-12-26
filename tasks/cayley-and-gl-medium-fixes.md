@@ -1,57 +1,62 @@
-# Cayley graph and `gl` toolkit: accepted bad input and silent no-ops
+# Cayley graph, scene and GL: five quiet failures made loud or handled
 
-**Status:** approved 2026-12-26; not started
-
-**Priority:** 6
-
-**Difficulty:** 4
-
-**Created:** 2026-12-26
+**Done:** 2026-12-26, on branch `review-2026-12-26-follow-up-tasks`. Approved by William
+Emerison Six <billsix@gmail.com>, 2026-12-26, who decided that `CayleyGraph` rejects any
+second route between two spaces, matching its docstring's "unique morphism".
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §4.2 F15
 
-## BLUF
+## What changed
 
-Five faults in `src/gacalc/cayleygraph.py`, `cayleyscene.py` and `src/gacalc/gl/` let a
-wrong picture or a crash through without a message. Done means each raises or is
-handled, with a test where no display is needed.
+- **`CayleyGraph` allows one route between two spaces.** Construction rejected only a
+  directed cycle; it now also rejects a diamond, a shortcut beside a longer route, the
+  same edge twice and an edge from a space to itself, with `ValueError` ("has two routes
+  between …"). `_assert_one_route` joins the two ends of each edge into one group and
+  raises when they are already in one.
+- **`cayleyscene.Timeline`:** a `CoordinateFrame` whose parent is more than one edge
+  away raises a `ValueError` that names the two spaces; it was a tuple-unpacking error.
+- **`Animation.ndc_tree`** lists the steps of every edge of an `InverseOperations` path
+  (it listed the first edge's), the last edge walked first, and marks a step `^{-1}`
+  only when its edge is walked against its arrow.
+- **`gacalc.gl.matrix_stack`:** `rotate_x`, `rotate_y`, `rotate_z`, `translate`,
+  `scale`, `multiply` and `planar_shadow` raise for `MatrixStack.modelview` and
+  `modelviewprojection` (`_stored_top`). They used to change a temporary product and
+  return.
+- **`grapher2d`:** `value_or_nan` gives NaN where the plotted function has no value
+  (`ArithmeticError`, `ValueError`, or a value too large for a 32-bit float);
+  `sample_curve` uses it, so the curve has a gap there, and the caption is skipped when
+  its anchor has no value. Another exception is a bug in the function and still stops
+  the grapher.
+- **`grapher3d.surface_gradient`** falls back to the central difference for
+  `AttributeError` and `SympifyError` from a function that does not accept symbols, and
+  for any `ArithmeticError` at a point.
+- **Zero framebuffer height:** `cayley_gl.setup_orbit_view` uses aspect 1, and `labels`
+  draws nothing, when the height or width is 0. Not reproduced (it needs a minimized
+  window).
 
-## Context
+The first two matrix-stack and graph changes are breaking and are in `CHANGELOG.md`
+`[Unreleased]` as such; the rest are under "Fixed". `tasks/reference/gl-toolkit.md` and
+`CLAUDE.md`'s module layout say the same.
 
-- The findings were re-checked on 2026-12-26: no file under `src/`, `tools/`, `tests/`,
-  `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
-  (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
-  Source line first, and find each site by its text, since line numbers move.
-- `CayleyGraph` rejects only directed cycles: a diamond is accepted and `path(a, d)`
-  returns the first route found, though the docstring says "the unique morphism".
-- `cayleyscene.ndc_tree` shows only the first edge of a multi-edge inverse path; a
-  placement spanning two edges dies unpacking.
-- `matrix_stack` mutators called on a derived stack do nothing, silently, the case
-  `_not_a_stack` exists for.
-- A plotted function that raises kills the grapher (`src/gacalc/gl/grapher2d.py`,
-  `grapher3d.py`, which catches three exception types and lets `AttributeError` and
-  `OverflowError` through).
-- LEAD, needs a real window: a zero framebuffer height divides by zero (`cayley_gl.py`,
-  `labels.py`). Not reproduced here; guard it anyway.
-- Read first: `tasks/reference/gl-toolkit.md`. Related open tasks:
-  `tasks/imgui-ids-for-labels-from-data.md`,
-  `tasks/named-basis-vectors-step-3-graphers.md`.
+## A change from the plan
 
-## Plan
+The plan was to show the error text in the grapher in place of the curve. A gap is what
+a graphing calculator shows at a pole, needs no new interface, and could be checked
+here; an error line in the window was not built.
 
-1. Tests for the graph, the tree and the stack (no display needed).
-2. Reject an undirected cycle in `CayleyGraph`, or drop "unique" from the docstring
-   (question 1).
-3. Raise from the derived-stack mutators; show the error text in the grapher in place of
-   the curve; guard the zero height.
-4. The maintainer checks the two graphers on a display.
+## Checked
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
+- Sixteen new tests: the four rejected graphs and one accepted tree
+  (`tests/test_cayley_graph.py`), the two scene cases (`tests/test_cayley_scene.py`),
+  the seven mutators on both derived stacks (`tests/test_matrix_stack.py`), and doctests
+  on `value_or_nan`, `sample_curve` and `_stored_top`.
+- The 2D grapher ran under Xvfb for 12 seconds plotting `1 / x`, `sqrt(x)` and
+  `exp(100 x)` (exit 137 from the timeout, no traceback, no warning). That run found the
+  caption's own call to the function, which the review had not listed.
+- `pytest -m "not slow"`: 2160 passed, 2 skipped. `ruff check` and `ty check` clean; the
+  format gate passed.
 
-## Decisions
+## Owed by the maintainer
 
-- Go-ahead given, with "go with your recommendations" (William Emerison Six
-  <billsix@gmail.com>, 2026-12-26).
-- `CayleyGraph` rejects any second route between two nodes, matching its docstring's
-  "unique morphism".
+Look at the two graphers on a real display: a curve with a gap (llvmpipe under Xvfb
+captures black, so how a NaN vertex draws was not seen), and a minimized window.

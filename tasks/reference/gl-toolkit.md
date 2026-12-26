@@ -72,6 +72,10 @@ imports them, so `import gacalc` stays numpy + sympy only.
 
 - **Matrices are row-major, `M @ column_vector`.** The transpose happens exactly at the
   `glUniformMatrix4fv` boundary (`GL_TRUE`). Do not "fix" that flag.
+- **A derived matrix stack cannot be changed.** `MatrixStack.modelview` and
+  `modelviewprojection` are products computed on demand; `rotate_*`, `translate`,
+  `scale`, `multiply`, `planar_shadow`, `set_current_matrix` and `push_matrix` raise
+  `ValueError` for them (`matrix_stack._stored_top`, `_not_a_stack`).
 - **Winding is counter-clockwise everywhere.** Outward normals depend on it, so a new
   geometry builder documents its winding.
 - **`-1` means "uniform/attribute not present".** Justify each check on its own: gating
@@ -128,6 +132,10 @@ imports them, so `import gacalc` stays numpy + sympy only.
   symbols (so an authored `fn` must not cast to `float`), and central differences stand
   in for a `fn` that cannot take symbols and for a point where the derivative is
   undefined (a cone's tip).
+- **A plotted function without a value at a sample** (a pole, a square root of a
+  negative number, an overflow: `ArithmeticError` or `ValueError`) gives a NaN vertex in
+  `grapher2d.sample_curve`, a gap in the curve. Any other exception is a bug in the
+  function and still stops the grapher with its traceback.
 - **Rendering the 3D solid headless:**
   `python tools/grapher3d_render_probe.py OUT.png [lit|unlit] [SURFACE_INDEX]` runs the
   real `run` under Xvfb with the solid on, reads the framebuffer with `glReadPixels` and

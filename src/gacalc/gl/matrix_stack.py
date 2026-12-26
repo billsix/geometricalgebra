@@ -127,6 +127,28 @@ def _not_a_stack(operation: str, matrix_stack: MatrixStack) -> ValueError:
     )
 
 
+def _stored_top(operation: str, matrix_stack: MatrixStack) -> np.ndarray:
+    """The stored top of ``matrix_stack``, for ``operation`` to change in place.
+
+    A derived stack has no stored top: ``get_current_matrix`` returns a fresh
+    product for it, and a change to that is lost without a word, so it raises.
+
+    >>> _stored_top("translate", MatrixStack.modelview)  # doctest: +ELLIPSIS
+    Traceback (most recent call last):
+        ...
+    ValueError: translate: modelview is a product derived from the model ...
+    """
+    match matrix_stack:
+        case MatrixStack.model | MatrixStack.view | MatrixStack.projection:
+            return get_current_matrix(matrix_stack)
+        case MatrixStack.modelview | MatrixStack.modelviewprojection:
+            raise _not_a_stack(operation, matrix_stack)
+        case _:
+            raise ValueError(
+                f"{operation}: unhandled MatrixStack member {matrix_stack!r}"
+            )
+
+
 def set_current_matrix(matrix_stack: MatrixStack, m: np.ndarray) -> None:
     match matrix_stack:
         case MatrixStack.model:
@@ -244,7 +266,7 @@ def rotate_x(matrix_stack: MatrixStack, rads: float) -> None:
     M(4,1)  M(4,2)*cos+M(4,3)*sin  M(4,2)*-sin+M(4,3)*cos  M(4,4)
     """
 
-    m: np.ndarray = get_current_matrix(matrix_stack)
+    m: np.ndarray = _stored_top("rotate_x", matrix_stack)
     copy_of_m: np.ndarray = np.copy(m)
 
     c: float = math.cos(rads)
@@ -282,7 +304,7 @@ def rotate_y(matrix_stack: MatrixStack, rads: float) -> None:
     M(3,1)*cos+M(3,3)*-sin    M(3,2)     M(3,1)*sin+M(3,3)*cos     M(3,4)
     M(4,1)*cos+M(4,3)*-sin    M(4,2)     M(4,1)*sin+M(4,3)*cos     M(4,4)
     """
-    m: np.ndarray = get_current_matrix(matrix_stack)
+    m: np.ndarray = _stored_top("rotate_y", matrix_stack)
     copy_of_m: np.ndarray = np.copy(m)
 
     c: float = math.cos(rads)
@@ -320,7 +342,7 @@ def rotate_z(matrix_stack: MatrixStack, rads: float) -> None:
     M(3,1)*cos+M(3,2)*sin    M(3,1)*-sin+M(3,2)*cos M(3,3) M(3,4)
     M(4,1)*cos+M(4,2)*sin    M(4,1)*-sin+M(4,2)*cos M(4,3) M(4,4)
     """
-    m: np.ndarray = get_current_matrix(matrix_stack)
+    m: np.ndarray = _stored_top("rotate_z", matrix_stack)
     copy_of_m: np.ndarray = np.copy(m)
 
     c: float = math.cos(rads)
@@ -417,7 +439,7 @@ def translate(matrix_stack: MatrixStack, x: float, y: float, z: float) -> None:
     M(3,1) M(3,2) M(3,3) (M(3,1)*x + M(3,2)*y + M(3,3)*z + M(3,4)*w)
     M(4,1) M(4,2) M(4,3) (M(4,1)*x + M(4,2)*y + M(4,3)*z + M(4,4)*w)
     """
-    m: np.ndarray = get_current_matrix(matrix_stack)
+    m: np.ndarray = _stored_top("translate", matrix_stack)
 
     m[0, 3] = m[0, 0] * x + m[0, 1] * y + m[0, 2] * z + m[0, 3]
     m[1, 3] = m[1, 0] * x + m[1, 1] * y + m[1, 2] * z + m[1, 3]
@@ -446,7 +468,7 @@ def scale(matrix_stack: MatrixStack, x: float, y: float, z: float) -> None:
     M(3,1)*x  M(3,2)*y  M(3,3)*z  M(3,4)
     M(4,1)*x  M(4,2)*y  M(4,3)*z  M(4,4)
     """
-    m: np.ndarray = get_current_matrix(matrix_stack)
+    m: np.ndarray = _stored_top("scale", matrix_stack)
 
     m[0, 0] = m[0, 0] * x
     m[1, 0] = m[1, 0] * x
@@ -466,7 +488,7 @@ def scale(matrix_stack: MatrixStack, x: float, y: float, z: float) -> None:
 
 def multiply(matrix_stack: MatrixStack, rhs: np.ndarray) -> None:
     """Matrix multiply"""
-    m: np.ndarray = get_current_matrix(matrix_stack)
+    m: np.ndarray = _stored_top("multiply", matrix_stack)
     m[0:4, 0:4] = np.matmul(m.copy(), rhs)
 
 
@@ -540,7 +562,7 @@ def planar_shadow(
     )
     # fmt: on
 
-    m: np.ndarray = get_current_matrix(matrix_stack)
+    m: np.ndarray = _stored_top("planar_shadow", matrix_stack)
     m[0:4, 0:4] = np.matmul(m.copy(), shadow)
 
 

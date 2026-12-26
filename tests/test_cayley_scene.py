@@ -25,6 +25,7 @@ import math
 from collections.abc import Callable
 
 import numpy as np
+import pytest
 
 from gacalc.base import MultiVectorBase
 from gacalc.cayley import cayleygraph, cayleyscene
@@ -456,3 +457,49 @@ def test_ndc_tree_structure_and_reverse_order() -> None:
     # GPU groups also reverse-time order
     assert [b.label for b in groups[1].buttons] == ["Squash Y", "Squash X"]
     assert [b.label for b in groups[2].buttons] == ["Scale", "T - Center"]
+
+
+def _unit_edge(src: str, dst: str, label: str) -> cayleygraph.Edge:
+    """An edge with one step, a unit translation along ``e_1``."""
+    return cayleygraph.Edge(
+        src=src,
+        dst=dst,
+        steps=[(label, translate(b=1 * e_1 + 0 * e_2 + 0 * e_3))],
+    )
+
+
+def test_a_placement_two_edges_from_its_parent_says_so() -> None:
+    graph: cayleygraph.CayleyGraph = cayleygraph.CayleyGraph(
+        [_unit_edge("leaf", "middle", "A"), _unit_edge("middle", "world", "B")],
+    )
+    scene: cayleyscene.Scene = cayleyscene.Scene(
+        graph=graph,
+        root="world",
+        coordinate_frames=[cayleyscene.CoordinateFrame(space="leaf", parent="world")],
+        to_ndc=[],
+    )
+    with pytest.raises(ValueError, match="must be one edge away"):
+        cayleyscene.Animation(scene)
+
+
+def test_ndc_tree_lists_every_edge_of_an_inverse_path() -> None:
+    # world -> camera is two edges, both walked against their arrows
+    graph: cayleygraph.CayleyGraph = cayleygraph.CayleyGraph(
+        [_unit_edge("camera", "rig", "A"), _unit_edge("rig", "world", "B")],
+    )
+    scene: cayleyscene.Scene = cayleyscene.Scene(
+        graph=graph,
+        root="world",
+        coordinate_frames=[],
+        to_ndc=[
+            cayleyscene.InverseOperations(
+                from_space="world",
+                to_space="camera",
+                group_title="World->Camera",
+            ),
+        ],
+    )
+    groups: list[cayleyscene.GuiGroup] = cayleyscene.Animation(scene).ndc_tree(0.0)
+    assert [g.title for g in groups] == ["World->Camera"]
+    # the last edge walked is the outermost, so it is listed first
+    assert [b.label for b in groups[0].buttons] == ["A^{-1}", "B^{-1}"]

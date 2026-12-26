@@ -117,9 +117,9 @@ need:
   See `tasks/reference/code-generator-architecture.md`,
   `graded-subspaces-vs-subalgebras.md`, `generated-algebra-generation-cost.md`.
 - `src/gacalc/cayley/` — **coordinate frames joined by invertible functions** (moved
-  from modelviewprojection; GL-free): `cayleygraph.py` (the immutable acyclic
-  `CayleyGraph`, whose `path(a, b)` composes edges and inverts any walked against its
-  arrow) and `cayleyscene.py` (a graph
+  from modelviewprojection; GL-free): `cayleygraph.py` (the immutable `CayleyGraph`,
+  which allows one route only between two spaces and whose `path(a, b)` composes that
+  route's edges, inverting any walked against its arrow) and `cayleyscene.py` (a graph
   - declarative `Scene` → a timed `Animation`; `to_matrix` for GL's 4×4). The name, and
     the frame-graph vs blade-table trap:
     `tasks/reference/composable-function-algebraic-identity.md`.

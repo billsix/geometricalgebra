@@ -21,12 +21,20 @@ The reference implementation is the fixed-function
 so the faithfulness test transposes the reference before comparing.
 """
 
+from collections.abc import Callable
+
 import numpy as np
+import pytest
 
 from gacalc.gl.matrix_stack import (
     MatrixStack,
     get_current_matrix,
+    multiply,
     planar_shadow,
+    rotate_x,
+    rotate_y,
+    rotate_z,
+    scale,
     set_to_identity_matrix,
     translate,
 )
@@ -143,3 +151,29 @@ def test_post_multiplies_current_matrix() -> None:
     planar_shadow(MatrixStack.model, plane_eq, light_pos)
     got: np.ndarray = get_current_matrix(MatrixStack.model).astype(np.float64)
     assert np.allclose(got, current @ shadow_only, atol=1e-5)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda stack: rotate_x(stack, 0.5),
+        lambda stack: rotate_y(stack, 0.5),
+        lambda stack: rotate_z(stack, 0.5),
+        lambda stack: translate(stack, 1.0, 2.0, 3.0),
+        lambda stack: scale(stack, 2.0, 2.0, 2.0),
+        lambda stack: multiply(stack, np.identity(4, dtype=np.float32)),
+        lambda stack: planar_shadow(stack, (0.0, 1.0, 0.0, 0.0), (0.0, 5.0, 0.0)),
+    ],
+)
+@pytest.mark.parametrize(
+    "derived",
+    [MatrixStack.modelview, MatrixStack.modelviewprojection],
+)
+def test_changing_a_derived_stack_raises(
+    change: Callable[[MatrixStack], None],
+    derived: MatrixStack,
+) -> None:
+    # a derived stack is a product computed on demand, so a change to it would
+    # be lost without a word
+    with pytest.raises(ValueError, match="not a stack of its own"):
+        change(derived)

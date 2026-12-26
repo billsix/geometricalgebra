@@ -45,6 +45,15 @@ the `git log` and `tasks/archive/` for the older history.
   `fractions.Fraction(1, 2) * v` used to return a `G` holding `Fraction` coefficients;
   write `sympy.Rational(1, 2) * v`.
 
+- **Breaking:** `CayleyGraph` rejects a second route between two spaces (a diamond, a
+  shortcut beside a longer route, the same edge twice), with `ValueError`. It used to
+  accept one and `path` returned whichever route its search met first.
+
+- **Breaking:** `gacalc.gl.matrix_stack`'s `rotate_x`, `rotate_y`, `rotate_z`,
+  `translate`, `scale`, `multiply` and `planar_shadow` raise `ValueError` for
+  `MatrixStack.modelview` and `modelviewprojection`. Those are products computed on
+  demand, and the call used to do nothing.
+
 ### Removed
 
 - **Breaking:** `gacalc.nbplotutils`, the matplotlib plotting helpers, deprecated since
@@ -77,6 +86,18 @@ the `git log` and `tasks/archive/` for the older history.
   full class `G`), and a zero versor raises
   `ZeroDivisionError("cannot invert a zero magnitude")` where the message was a bare
   "division by zero".
+
+- A `cayleyscene.Animation` whose `InverseOperations` path has several edges lists every
+  edge's steps in `ndc_tree` (it listed the first edge's only), and a `CoordinateFrame`
+  whose parent is more than one edge away raises a `ValueError` that says so (it was an
+  unpacking error).
+
+- `gacalc.gl.grapher2d` leaves a gap in a curve where the plotted function has no value
+  (a pole, a square root of a negative number, an overflow); the exception used to close
+  the window. `grapher3d`'s lighting falls back to a central difference for any
+  arithmetic error and for a function that does not accept symbols.
+
+- The graphers' label and Cayley views no longer divide by a zero window height.
 
 ### Added
 
