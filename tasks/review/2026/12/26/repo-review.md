@@ -1093,55 +1093,61 @@ check exists.
 Required means a wrong answer, a false statement in front of a reader, or a gate that
 does not do what the docs say.
 
-- [F1] Required: fix the graded-with-higher-dimension mixing in the generator and add a
-  test. §5.1
-- [F2] Required: fix `project` on mixed-grade values, and validate `onto`. §4.1, §4.2
-- [F3] Required: make the float predicates relative to the operands' lengths. §4.1
-- [F4] Required: stop `show_equal(match_terms=True)` printing a truncated side. §4.1
-- [F5] Required: pin `pytest`, and regenerate `constraints.txt` with `make update-pins`.
-  §8.1
-- [F6] Required: run the full-dimension gate before `make dist`, or assert the expected
-  dimensions in a test. §6.1
-- [F7] Required: correct the false statements on reader pages and the mislabelled
-  chains. §3.3
-- [F8] Required: make `tools/check_epix_keywords.py` scan the figure modules, then fix
-  what it reports. §5.2
-- [F9] Required: tag 0.2.0 (and decide on `0.1.1`), or correct the changelog's sentence.
-  Matters at the next release, which `lean.yml` keys on. §8.3
-- [F10] Recommended: rewrite the reference docs that still teach the subtraction check,
-  matplotlib and `decrease_grade`, and fix the Lean names they cite. §1.1, §2.1
-- [F11] Recommended: cover the five untested reference notebooks and the unasserted
-  forms, or narrow the claim in `CLAUDE.md`; move the eight cancellation cells into
-  tests. §6.1, §3.5
-- [F12] Recommended: convert the 48 subtraction cells to chains (the rule is dated
-  today, so this is the sweep it implies). §3.5
-- [F13] Recommended: state the missing conditions on the proof pages and notebooks. §3.4
-- [F14] Recommended: fix the teaching-order breaks (the dot product in
-  `plotting-a-table`, the product-based projection in bootstrap steps 3 and 4). §3.2
-- [F15] Recommended: the medium library fixes (`Gn.__eq__`, `__rmatmul__`, the
-  `naturalbasis` guard, hidden zeros, the anti-parallel rotation errors, `CayleyGraph`
-  cycles, figure helpers on degenerate values). §4.2
-- [F16] Recommended: the generator's medium items and its untested functions. §5.3
-- [F17] Recommended: make the remaining vacuous gates fail (proof graph, overflow
-  patterns, hand-built symbolic, `set_option`, the generator's ruff step). §5.2, §5.3
-- [F18] Recommended: refresh `lean-ga-proof-architecture.md`, `book-outline.md`,
-  `galgebra-comparison.md` and the stale status text; trim `CLAUDE.md`. §1.1, §1.2, §2.2
-- [F19] Recommended: update the stale open tasks, and open tasks for the untracked
-  leftovers. §9.2
-- [F20] Recommended: correct proposal 2 in `tasks/everything-in-2d-and-the-book.md`
-  before it is acted on. §3.2
-- [F21] Recommended: `.dockerignore`, the fetch scripts' credential prompts, the
-  `ci_local.py` copy. §8.2, §5.3
-- [F22] Optional: the notation sweep of the notebooks, figure labels and Lean comments.
-  Matters when the voice pass reaches those pages. §3.6, §7.2
-- [F23] Optional: remove developer text from reader pages. §3.7
-- [F24] Optional: Lean cleanups (twin tags, dead declarations, scalar-argument theorems,
-  unused hypotheses). §7.1
-- [F25] Optional: archive hygiene (superseded notes, stale pointers, the two unreachable
-  SHAs, done-record rewrites). Matters before the next history squash. §10
-- [F26] Optional: low code cleanups, licence headers on the tools, test helper
-  duplication. §4.3, §5.4, §6.3
-- [F27] Optional: tests for the display helpers and the figure helpers. §6.2
+- **Required:**
+
+  - [F1] Fix the graded-with-higher-dimension mixing in the generator and add a test.
+    §5.1
+  - [F2] Fix `project` on mixed-grade values, and validate `onto`. §4.1, §4.2
+  - [F3] Make the float predicates relative to the operands' lengths. §4.1
+  - [F4] Stop `show_equal(match_terms=True)` printing a truncated side. §4.1
+  - [F5] Pin `pytest`, and regenerate `constraints.txt` with `make update-pins`. §8.1
+  - [F6] Run the full-dimension gate before `make dist`, or assert the expected
+    dimensions in a test. §6.1
+  - [F7] Correct the false statements on reader pages and the mislabelled chains. §3.3
+  - [F8] Make `tools/check_epix_keywords.py` scan the figure modules, then fix what it
+    reports. §5.2
+  - [F9] Tag 0.2.0 (and decide on `0.1.1`), or correct the changelog's sentence. Matters
+    at the next release, which `lean.yml` keys on. §8.3
+
+- **Recommended:**
+
+  - [F10] Rewrite the reference docs that still teach the subtraction check, matplotlib
+    and `decrease_grade`, and fix the Lean names they cite. §1.1, §2.1
+  - [F11] Cover the five untested reference notebooks and the unasserted forms, or
+    narrow the claim in `CLAUDE.md`; move the eight cancellation cells into tests. §6.1,
+    §3.5
+  - [F12] Convert the 48 subtraction cells to chains (the rule is dated today, so this
+    is the sweep it implies). §3.5
+  - [F13] State the missing conditions on the proof pages and notebooks. §3.4
+  - [F14] Fix the teaching-order breaks (the dot product in `plotting-a-table`, the
+    product-based projection in bootstrap steps 3 and 4). §3.2
+  - [F15] The medium library fixes (`Gn.__eq__`, `__rmatmul__`, the `naturalbasis`
+    guard, hidden zeros, the anti-parallel rotation errors, `CayleyGraph` cycles, figure
+    helpers on degenerate values). §4.2
+  - [F16] The generator's medium items and its untested functions. §5.3
+  - [F17] Make the remaining vacuous gates fail (proof graph, overflow patterns,
+    hand-built symbolic, `set_option`, the generator's ruff step). §5.2, §5.3
+  - [F18] Refresh `lean-ga-proof-architecture.md`, `book-outline.md`,
+    `galgebra-comparison.md` and the stale status text; trim `CLAUDE.md`. §1.1, §1.2,
+    §2.2
+  - [F19] Update the stale open tasks, and open tasks for the untracked leftovers. §9.2
+  - [F20] Correct proposal 2 in `tasks/everything-in-2d-and-the-book.md` before it is
+    acted on. §3.2
+  - [F21] `.dockerignore`, the fetch scripts' credential prompts, the `ci_local.py`
+    copy. §8.2, §5.3
+
+- **Optional:**
+
+  - [F22] The notation sweep of the notebooks, figure labels and Lean comments. Matters
+    when the voice pass reaches those pages. §3.6, §7.2
+  - [F23] Remove developer text from reader pages. §3.7
+  - [F24] Lean cleanups (twin tags, dead declarations, scalar-argument theorems, unused
+    hypotheses). §7.1
+  - [F25] Archive hygiene (superseded notes, stale pointers, the two unreachable SHAs,
+    done-record rewrites). Matters before the next history squash. §10
+  - [F26] Low code cleanups, licence headers on the tools, test helper duplication.
+    §4.3, §5.4, §6.3
+  - [F27] Tests for the display helpers and the figure helpers. §6.2
 
 ## Open questions for the maintainer
 
