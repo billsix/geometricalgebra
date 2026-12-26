@@ -8,7 +8,7 @@
 
 **Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-26.
 
-**Source:** `tasks/review/2026/12/26/repo-review.md` §5.1
+**Source:** `tasks/review/2026/12/26/repo-review.md` §5.1 F1
 
 ## BLUF
 

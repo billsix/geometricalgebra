@@ -9,7 +9,7 @@
 **Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-26.
 
 **Source:** `tasks/archive/2026/12/26/everything-in-2d-and-the-book.md`, "Unit 2",
-proposals 2, 4, 7 and 8; `tasks/review/2026/12/26/repo-review.md` §3.2
+proposals 2, 4, 7 and 8; `tasks/review/2026/12/26/repo-review.md` §3.2 F20
 
 ## BLUF
 
