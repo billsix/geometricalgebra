@@ -295,6 +295,47 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
   renderer exits 2 with a message naming the flag, and `make docs` stops there — the
   book needs the full image anyway (`BUILD_DOCS=1`).
 
+## ePiX in the image
+
+With `USE_EPIX=1` (the default) the image holds the maintainer's mirror
+github.com/billsix/epix-mirror, built from source at the commit pinned by the
+Dockerfile's `EPIX_COMMIT` ARG (bump that one ARG to move it) and installed in
+`/usr/local` — `epix` (`.xp` → eepic), `elaps` (→ eps/pdf), `flix` (animations), `laps`,
+plus `libepix.a` + headers; the source stays at `/opt/epix-src` (its `samples/README`
+and `notebooks/` are the figure-writing reference; it is fetched to `/epix` only while
+epix-mirror's `build_py.sh` builds the extension, then moved — a bare `epix` directory
+in `/` would shadow the package as a namespace package when the cwd is `/`). Scripts:
+`entrypoint/06-install-epix.sh` (packages: git, meson/g++ — g++ is a *runtime* need, the
+drivers compile each figure — ghostscript, ImageMagick, the TeX set) and
+`entrypoint/install-epix.sh` (shallow git fetch of the pin, `meson install`). ePiX draws
+**every figure**, the book's and the notebooks' (the explorations moved off matplotlib
+on 2026-12-01, replacing the 2026-10-06 decision that the two coexist): the book's
+LaTeX-native figure source is written in **Python** with the `epix` package (installed
+editable in `/venv`, nanobind extension built at image build): `book/figures/epix/*.py`,
+rendered by `make docs` via `tools/render_epix_figures.py` to
+`_static/epix/<name>.{pdf,png}` and referenced as `_static/epix/<name>.*`. **Every
+argument in a figure file is passed by keyword** — `polar(radius=1, angle=BETA)`,
+`epix.pen(color=..., width=...)`, `epix.black(intensity=0.45)` — so a figure reads as a
+scene description; the only exceptions are positional-only builtins (`math.cos(x)`).
+Checked and fixed by `python tools/check_epix_keywords.py [--fix]` (which also checks
+the known epix calls in the book notebooks that mention `epix`), a `make format` gate
+step (the maintainer's rule, 2026-10-07). The prose width of the notebooks (the book's
+and `notebooks/`) and figure scripts is checked by
+`python tools/check_notebook_prose_width.py [--fix]`, also a `make format` step, since
+E501 skips them. Every binding in a figure file is typed, as everywhere else
+(`fig: PendingFigure` declared above the `with`; `PendingFigure` is
+`gacalc.epixscene.scene2d`'s alias for what `epix.figure()` yields). **A label's colour
+matches the line/vector it labels** (the maintainer's rule, 2026-10-09) so a reader sees
+at a glance which label is which; `leg()`/`vector()` do it automatically, an explicit
+`epix.label()` on a coloured element sets `epix.label_color(color=…)` first. A book
+notebook may also draw ePiX figures **live** in its cells (`notebooks/frame-qr-*.py`,
+via `src/gacalc/epixscene/frame_scene.py`), which relies on `epix.figure()` resetting
+ePiX's global state per figure (`EPIX_COMMIT` `275adef…` or later). **Every ePiX figure,
+prebuilt or live, has the opaque `#f2f2f2` background** (`scene2d.BACKGROUND`): the
+render tool flattens the prebuilt PNGs onto it, and the live scene helpers pass it as
+`epix.figure(background=…)` (`EPIX_COMMIT` `797b944…` or later). Details:
+`tasks/reference/book-and-docs-pipeline.md` ("ePiX figures").
+
 ## Figure conventions
 
 Rules for every figure, prebuilt or drawn live in a notebook.

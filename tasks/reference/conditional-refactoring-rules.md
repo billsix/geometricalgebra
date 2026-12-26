@@ -1,10 +1,11 @@
 # Conditional refactoring — when to reach for `match`, a ternary, a merge, or a phase-extraction
 
 **Reference doc** — the worked-example backing for the five conditional-refactoring
-rules (A–E) that live, lean, in `CLAUDE.md` › "Coding standard (Python)" › "(b) Judgment
-calls". Read the `CLAUDE.md` bullets for the rules themselves; read this for the *why*,
-the real before/after code from the `tools/gen_specialized.py` pilot, and the judgment
-calls (especially the leave-alones). Written 2026-09-05 (William Emerison Six
+rules (A–E) of the shared `python-coding-standard.md` of
+github.com/billsix/runClaudeInContainer (`tasks/reference/`), "Refactoring a
+conditional". Read that section for the rules themselves; read this for the *why*, the
+real before/after code from the `tools/gen_specialized.py` pilot, and the judgment calls
+(especially the leave-alones). Written 2026-09-05 (William Emerison Six
 <billsix@gmail.com>). Origin task (archived):
 `tasks/archive/2026/09/05/refactor-conditionals-match-and-ternary-returns.md`.
 
@@ -43,7 +44,7 @@ error/None/continue.
 **Length is not a criterion.** `make format` wraps a long ternary into the parenthesized
 multi-line form, so a would-be one-liner exceeding 88 cols is never a reason to leave a
 conditional un-refactored — only *readability* and *outcome shape* decide (see
-`CLAUDE.md` › "(a)" › "Line length is the formatter's job").
+`CLAUDE.md` › "Coding standard (Python)", "Line length is the formatter's job").
 
 **Applied (blade naming + its inverse):**
 

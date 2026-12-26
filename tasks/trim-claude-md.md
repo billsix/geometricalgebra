@@ -1,57 +1,57 @@
-# Trim `CLAUDE.md` and correct what it says
+# Trimmed `CLAUDE.md` and corrected the claims the tree contradicted
 
-**Status:** approved 2026-12-26; not started
-
-**Priority:** 5
-
-**Difficulty:** 3
-
-**Created:** 2026-12-26
+**Done:** 2026-12-26, on branch `review-2026-12-26-follow-up-tasks`. Approved by William
+Emerison Six <billsix@gmail.com>, 2026-12-26.
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §1.2, §2.2 F18
 
-## BLUF
+`CLAUDE.md` is read every session. It repeated three reference docs, kept resolved items
+and held several claims the tree contradicted. It went from 1,005 lines to 917; the
+three sections that moved lost about 150 lines between them, and the module layout
+gained a few.
 
-The project `CLAUDE.md` is 1,001 lines, read every session; it repeats three reference
-docs, keeps resolved items, and has several claims the tree contradicts. Done means it
-holds rules and pointers only, each claim below is corrected, and nothing a session
-needs is lost (moved, not deleted).
+## Moved, not deleted
 
-## Context
+- **ePiX in the image.** The bullet under "Dev workflow" is now the rules for a figure
+  file and a pointer. Its full text is the new section "ePiX in the image" of
+  `tasks/reference/book-and-docs-pipeline.md`.
+- **Math notation for readers.** `CLAUDE.md` keeps each rule in a line or two. The full
+  text, with the reasons and worked cases, is the new
+  `tasks/reference/math-notation-for-readers.md`.
+- **Coordinates only when needed.** `CLAUDE.md` keeps the rule in three paragraphs. The
+  full statement is "Coordinates only when needed: the rule in full" in
+  `tasks/reference/lean-ga-proof-architecture.md`.
 
-- The findings were re-checked on 2026-12-26: no file under `src/`, `tools/`, `tests/`,
-  `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
-  (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
-  Source line first, and find each site by its text, since line numbers move.
-- Repeats reference docs: the ePiX section (near 620-659), notation (773-842),
-  coordinates (894-937).
-- A resolved item under known issues (near 983); a "Future directions" bullet marked
-  built (991); a malformed bold (682).
-- Wrong: "~1,600 tests" twice (2,077 passed for `make test` on 2026-12-26); "a 7 GB
-  image" beside "17.1 GB"; "~27 min" beside "about 32"; "every `book/docs/proof-*.rst`
-  has a companion notebook" (`proof-dependencies.rst` has none); "the base image has no
-  git" (`entrypoint/install-mdformat.sh` installs `git-core`); "float-in, float-out" for
-  `magnitude` with no `Gn` exception; the module layout omits names in `functions.py`
-  and `frame.py`.
-- `README.md` calls `CLAUDE.md` the canonical coding standard; the standard is
-  `tasks/reference/python-coding-standard-gacalc.md`. `type-annotation-exemptions.md`
-  and `conditional-refactoring-rules.md` cite `CLAUDE.md` subsections that no longer
-  exist.
-- A previous trim: `tasks/archive/2026/09/14/trim-claude-md.md`. The open issues rule:
-  resolved items are removed, not annotated.
+## Corrected
 
-## Plan
+- "~1,600 tests", twice: the number is gone (2,111 passed in `make test` today, and it
+  will keep moving).
+- "~27 min" for `make test-full` is "about 32 min", as the `ci-local` paragraph says.
+- "a 7 GB image" is "the full image" (17.1 GB is stated beside it).
+- Every proof page has a companion notebook, except `proof-dependencies.rst`.
+- "git is absent from the base image": `entrypoint/install-mdformat.sh` installs
+  `git-core`. The sentence now says no gate inside the image runs `git`.
+- The module layout names `MatrixBackend`, `function_label` and `ROTATION_NAME` in
+  `functions.py`, and `require_spanning_frame`, `kronecker_delta`,
+  `all_wedged_except_the_kth` and `InverseMethod` in `frame.py`.
+- Known issue 2 lost its resolved parenthetical about `is_parallel_to` and points at
+  `tasks/general-inverse-in-python-decision.md`. The "Future directions" bullet marked
+  built is gone. The malformed bold on "License headers" is fixed.
+- `magnitude`'s "float-in, float-out" needed no exception: `Gn` conforms since
+  `tasks/archive/2026/12/26/gn-equality-floats-and-frozen-constants.md`.
 
-1. Move each repeated section's unique content into its reference doc; leave the rule
-   and a pointer.
-2. Correct the claims; prefer a pointer to a number that will drift.
-3. Fix the three docs that cite sections by name.
-4. Read the result top to bottom once as a new session would.
+## Docs that cited `CLAUDE.md` sections
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
+`README.md` called `CLAUDE.md` the canonical coding standard, and
+`tasks/reference/conditional-refactoring-rules.md` and `type-annotation-exemptions.md`
+cited its "(a)" and "(b) Judgment calls" subsections, which no longer exist. All three
+now name the shared `python-coding-standard.md` of
+github.com/billsix/runClaudeInContainer and
+`tasks/reference/python-coding-standard-gacalc.md`.
 
-## Decisions
+## Not done
 
-- Go-ahead given, with "go with your recommendations" (William Emerison Six
-  <billsix@gmail.com>, 2026-12-26).
+`CLAUDE.md` is still long. The module layout (about 190 lines) and "Dev workflow" (about
+200\) are the bulk, and both are what a session needs before it touches code, so they
+were corrected and left in place (the agent's judgment). The stale row count in
+`type-annotation-exemptions.md` belongs to `tasks/refresh-stale-reference-docs.md`.

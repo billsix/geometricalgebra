@@ -7,11 +7,12 @@ brought `src/`, `tools/`, `tests/` and `notebooks/` to the point where **every**
 unannotated site is one of these.
 
 **Why it exists:** without this list, each exemption looks like an oversight, and the
-next sweep re-derives the same four dead ends. The governing rule is `CLAUDE.md` ›
-"Coding standard (Python)" › "(b) Judgment calls" › **"Type annotations — annotate
-generously"**, including its escape hatch: *don't fight the checker* — a locally-correct
-annotation that forces edits to unrelated logic, or breaks flow-narrowing, is not worth
-it.
+next sweep re-derives the same four dead ends. The governing rule is the type-annotation
+section of the shared `python-coding-standard.md` of
+github.com/billsix/runClaudeInContainer (`tasks/reference/`) and gacalc's additions in
+`tasks/reference/python-coding-standard-gacalc.md`, including its escape hatch: *don't
+fight the checker* — a locally-correct annotation that forces edits to unrelated logic,
+or breaks flow-narrowing, is not worth it.
 
 ## How to see the current state
 
@@ -71,12 +72,12 @@ symbol unpacks of §6, now declared).
 `_draw_labelled_triangle`, `draw_isoceles_triangle`, `draw_second_right_triangle`,
 `draw_right_triangle`, `draw_ndc`, `draw_screen` all take `fn: InvertibleFunction[Any]`.
 
-`CLAUDE.md` blesses `[Any]` for **a polymorphic parameter that accepts any transform and
-applies it internally**. These functions plot whatever representation the caller hands
-them; the transform generic is *invariant*, so any concrete parameter would reject a
-caller passing a different representation. Note this is a *parameterized* `Any`, not a
-bare generic — a bare `InvertibleFunction` would degrade the parameter to implicit `Any`
-silently, which is the thing the rule is against.
+The shared standard blesses `[Any]` for **a polymorphic parameter that accepts any
+transform and applies it internally**. These functions plot whatever representation the
+caller hands them; the transform generic is *invariant*, so any concrete parameter would
+reject a caller passing a different representation. Note this is a *parameterized*
+`Any`, not a bare generic — a bare `InvertibleFunction` would degrade the parameter to
+implicit `Any` silently, which is the thing the rule is against.
 
 The same reasoning covers `notebooks/displaymv.py`'s `S` alias for `scale_non_uniform`,
 which is additionally **variadic** (`*factors: float`), hence `Callable[..., ...]`.
@@ -144,7 +145,9 @@ exempted from it.
 
 ## Cross-links
 
-- `CLAUDE.md` › "Coding standard (Python)" › "(b) Judgment calls" — the governing rule.
+- The shared `python-coding-standard.md` of github.com/billsix/runClaudeInContainer
+  (`tasks/reference/`), and `tasks/reference/python-coding-standard-gacalc.md`: the
+  governing rule.
 - `tasks/reference/conditional-refactoring-rules.md` — the sibling discretionary-sweep
   discipline (never churn what is already clear; protect what matters).
 - `tasks/reference/generated-product-typing.md` — why the generated types are shaped as

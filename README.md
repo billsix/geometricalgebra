@@ -373,10 +373,14 @@ bypasses the Makefile produces the lean image; the Makefile passes the real valu
 ## Contributing
 
 Coding standards (naming, idioms, the mutate-vs-return rule, type-annotation policy,
-function shape) live in **`CLAUDE.md` › "Coding standard (Python)"** — the canonical
-source. Most of PEP 8 is enforced mechanically by `ruff` (see `pyproject.toml`); that
-section covers the judgment calls ruff can't. Run `make format` (ruff + ty) and
-`make test` before sending a change (CI runs `make test-full`).
+function shape) live in the shared `python-coding-standard.md` of
+[runClaudeInContainer](https://github.com/billsix/runClaudeInContainer)
+(`tasks/reference/`), with gacalc's additions in
+`tasks/reference/python-coding-standard-gacalc.md`; `CLAUDE.md` › "Coding standard
+(Python)" lists the rules specific to this repository. Most of PEP 8 is enforced
+mechanically by `ruff` (see `pyproject.toml`); the standard covers the judgment calls
+ruff can't. Run `make format` (ruff + ty) and `make test` before sending a change (CI
+runs `make test-full`).
 
 GitHub Actions runs the same gates on every push and PR (`.github/workflows/checks.yml`,
 four check-only jobs on the lean image: `make check-format`, `make test-full`,
