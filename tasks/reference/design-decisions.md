@@ -2,7 +2,7 @@
 
 **Reference document** — a distilled index of the durable design decisions and their
 rationale, pulled from the archived task docs so they're not lost in the don't-trawl
-archive. Not a task; update in place. Last updated 2026-09-06.
+archive. Not a task; update in place.
 
 Each entry: **what** was decided · *why* (the surprising/re-litigable part) · the
 archived task where it was decided. CLAUDE.md is the "what is true now"; this is the
@@ -347,11 +347,10 @@ ______________________________________________________________________
   callers); `__iter__` is left *unannotated on purpose* (typing it `Generator[Real]`
   makes `case [*sequence]:` in project/reject/reflect falsely match a lone multivector);
   reused-name locals (`sa`/`sb` bound to two types) stay inferred;
-  polymorphic-over-`cls` locals are typed `MultiVectorBase`; generated-method *params*
-  are deliberately not annotated (polymorphic operands — a missing annotation is
-  `Unknown`, not an error). The generator's `cse` temporaries are unannotated to avoid
-  stamping `: numbers.Real` on every arithmetic line. —
-  `2026/07/18/annotate-local-variable-types.md`, `2026/06/06/add-python-types.md`,
+  polymorphic-over-`cls` locals are typed `MultiVectorBase`. The generator annotates
+  what it emits: method parameters, and each `cse` temporary as `Real`
+  (`tools/gen_specialized.py`, where it builds the temporaries with `annotated_assign`).
+  — `2026/07/18/annotate-local-variable-types.md`, `2026/06/06/add-python-types.md`,
   `2026/06/27/add-types-signatures-and-tools.md`
 
 ## API & conventions
@@ -377,8 +376,12 @@ ______________________________________________________________________
   `cos(θ) * v + sin(θ) * v.rotate_90_degrees()`.** It restores, 𝒢₂-only, the planar
   `transforms.rotate(angle)` removed in `2081e18` (which turned e₃ into a trivector
   outside 𝒢₂). A method, not a factory, because `plane_rotation(e_1, e_2)(θ)` is already
-  the composable form. Record: `tasks/archive/2026/11/10/g2-rotate-by-angle-restore.md`
-  (William Emerison Six <billsix@gmail.com>, 2026-11-10).
+  the composable form. Two helpers removed with the old `rotate` are deliberately not
+  restored: `rotate_around` (it is `compose([translate(b=c), rotate, translate(b=-c)])`,
+  and no caller wants it) and `is_clockwise` / `is_counter_clockwise` (unused when
+  removed; `g2.Vector.sine` gives the signed turn direction). Record:
+  `tasks/archive/2026/11/10/g2-rotate-by-angle-restore.md` (William Emerison Six
+  <billsix@gmail.com>, 2026-11-10).
 
 - **Compile-once matrix templates live in the library:
   `to_matrix_template(fn, cls, params)` → `MatrixTemplate` (constants + slots +
@@ -631,9 +634,10 @@ ______________________________________________________________________
 - **`match` is the house favourite, but genuine candidates are few — don't convert every
   conditional.** The code already uses `match` at every structural-dispatch site;
   remaining `if/elif` chains are predicate guards where `match` is churn, not clarity.
-  Adopting `requires-python = ">=3.13"` (floor forced by `typing.TypeIs`) surfaced a
-  latent bug: a string forward-ref `|`'d with a real type in project/reject/reflect that
-  only worked by luck under old semantics. — `2026/06/05/use-match-and-modern-python.md`
+  Adopting `requires-python = ">=3.13"` (the floor `typing.TypeIs` forced then; it is
+  `>=3.15` today) surfaced a latent bug: a string forward-ref `|`'d with a real type in
+  project/reject/reflect that only worked by luck under old semantics. —
+  `2026/06/05/use-match-and-modern-python.md`
 
 - **The Python coding standard splits enforced-by-ruff from judgment-calls, and prose is
   spent only on the latter.** Don't re-prose PEP 8 layout / Pyflakes / import sorting /
@@ -712,11 +716,11 @@ ______________________________________________________________________
   free function over `MultiVectorBase` + an inherited `MultiVectorBase.cross(other)`
   pass-through (deferred import) — **not** generated per-algebra, EXCEPT one narrowing
   override: 𝒢₃'s generated `Vector.cross` (see
-  `tasks/reference/generated-product-typing.md`). Dot is `scalar_product` and the scalar
-  triple product IS `measure.signed_volume` (`a · (b × c) = det` — identity gated by
-  test), so no synonyms were added; grad/div/curl parked (need multivector fields). A
-  "vector-calculus subclass" was the original idea and is **impossible** — the generated
-  types are `@typing.final`. —
+  `tasks/reference/generated-product-typing.md`). The dot of two vectors is
+  `a.dot(b).scalar_part()` and the scalar triple product IS `measure.signed_volume`
+  (`a · (b × c) = det` — identity gated by test), so no synonyms were added;
+  grad/div/curl parked (need multivector fields). A "vector-calculus subclass" was the
+  original idea and is **impossible** — the generated types are `@typing.final`. —
   `tasks/archive/2026/08/31/custom-symbols-and-vector-calc.md`,
   `tasks/archive/2026/08/31/generated-vector-cross.md`
 
@@ -840,6 +844,10 @@ ______________________________________________________________________
 
 ## Packaging & dev workflow
 
+- **Push a release tag on its own**: `git push github v<version>`. GitHub starts no
+  workflow for a push that carries more than three tags, so a tag pushed with others can
+  skip `lean.yml`. Record: `tasks/archive/2026/12/22/release-0.2.0.md`.
+
 - **The changelog entry is part of a finished unit, and `tools/check_changelog.py`
   guards the release.** 0.0.19 shipped with an empty `[Unreleased]` (2026-09-05; the
   entry was written retroactively the next day), so the cross-project convention now
@@ -875,7 +883,8 @@ ______________________________________________________________________
   `VIRTUAL_ENV`. — `2026/06/14/venv-consistency-with-mvp.md`
 
 - **License is `LGPL-2.1-only`, chosen to match mvp's `pgzero_gl`.** mvp's LGPL-2.1-only
-  `pgzero_gl` shim subclasses `gacalc.g2.Vector`, so an LGPL gacalc makes the coupling
+  `pgzero_gl` shim builds on `gacalc.g2.Vector` (it subclassed it when the licence was
+  chosen; the generated types are final now), so an LGPL gacalc makes the coupling
   license-clean. Unilaterally valid (single author across all 239 commits).
   Already-published PyPI ≤0.0.5 keep their prior GPL grant; the relicense applies from
   the next release — bump version first. — `2026/07/08/relicense-to-lgpl.md`

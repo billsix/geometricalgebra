@@ -132,8 +132,8 @@ implementation.
     Hestenes closed form, and three-vector independence. The 2026-10-04 corpus review is
     the dated record `tasks/review/2026/10/04/lean-proof-corpus-review.md`.
 
-- **What's planned:** the general multivector inverse in Python; the Lean→notebook
-  pipeline. The original program
+- **What's open:** whether Python adopts the general multivector inverse
+  (`tasks/general-inverse-in-python-decision.md`). The original program
   (`tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`) is complete.
 
 Beginner orientation to Lean and how proofs/reuse work:

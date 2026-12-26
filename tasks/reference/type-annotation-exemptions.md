@@ -49,16 +49,26 @@ never the bare class); use the function's declared return type
 deciding whether a row is an exemption needs a human (the maintainer's decision, William
 Emerison Six <billsix@gmail.com>, 2026-11-09).
 
-**Floor (re-baselined 2026-11-18):** the auditor reports **63 rows in 19 files** — every
-one either a listed exemption below or a *classified-out* row (a type alias or an `Enum`
-member, which the auditor prints but does not treat as a gap). The split: **45
-classified-out** (14 type aliases, 31 enum members, most of them from the GL and Cayley
-modules moved in from modelviewprojection) and **18 listed exemptions** (9 `Any` §1, 2
-returns §2, 1 param §3, 3 invariant params §4, 3 locals and loop targets §5). Anything
-*not* on this list is a genuine gap: annotate it, or add it here with its reason.
-Records: `tasks/archive/2026/10/09/re-baseline-annotation-auditor.md` (the earlier
-32-row floor), `tasks/archive/2026/11/09/annotation-auditor-floor-drift.md` (the
-per-scope and unpacking detection, and the 66 gaps it found and fixed),
+**Count (2026-12-26):** the auditor reports **104 rows in 25 files**.
+
+- **51 are classified-out**: 16 type aliases and 35 enum members, which the auditor
+  prints but does not treat as a gap (most are from the GL and Cayley modules moved in
+  from modelviewprojection).
+- **19 are in two tools vendored byte-identical** from
+  github.com/billsix/runClaudeInContainer (`tools/ci_local.py`,
+  `tools/check_sphinx_regions.py`); they are corrected there, not here.
+- **18 are the listed exemptions below** (9 `Any` §1, 2 returns §2, 1 param §3, 3
+  invariant params §4, 3 locals and loop targets §5), last reconciled 2026-11-18.
+- **16 are gaps nobody has classified**: 14 loop targets and container parameters in
+  `tools/find_hand_built_symbolic.py` (11) and `tools/check_proof_graph.py` (5), and one
+  each in `src/gacalc/epixscene/figures/displaygraded.py` and
+  `tests/test_draw_mesh_frustum.py`. Annotate each, or list it here with its reason
+  (`tasks/low-code-cleanups-and-licence-headers.md`).
+
+Anything not in one of the first three groups is a genuine gap. Records:
+`tasks/archive/2026/10/09/re-baseline-annotation-auditor.md` (the earlier 32-row floor),
+`tasks/archive/2026/11/09/annotation-auditor-floor-drift.md` (the per-scope and
+unpacking detection, and the 66 gaps it found and fixed),
 `tasks/archive/2026/11/18/re-baseline-annotation-auditor-after-gl-move.md` (the moved-in
 GL and Cayley modules, 97 rows, annotated; one generator parameter widened to
 `Mapping`), and `tasks/archive/2026/11/18/notebooks-like-displaymv.md` (the 6 notebook

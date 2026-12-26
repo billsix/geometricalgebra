@@ -45,10 +45,10 @@ as running code:
 The whole generator is three files under `tools/`:
 
 - `tools/gen_specialized.py` — the domain layer: GA knowledge, the type registry, the
-  symbolic→AST bridge, and one builder per emitted construct. ~2300 lines.
+  symbolic→AST bridge, and one builder per emitted construct. About 8,200 lines.
 - `tools/astbuild.py` — the domain-agnostic node-builder DSL + the doc-region machinery.
   Knows nothing about geometric algebra; only the conventions of the code this generator
-  emits (`cast_self`/`cast_coef`, marker sentinels). ~470 lines.
+  emits (`cast_self`/`cast_coef`, marker sentinels). About 560 lines.
 - `tools/check_doc_regions.py` — a standalone verifier (`make check-regions`) over the
   emitted markers.
 
@@ -152,8 +152,8 @@ nodes; the GA layer never touches `ast.*` constructors for the common cases.
   `argument(name, annotation)` → `ast.arg`.
 - `annotated_assign(target, annotation, value)` → `ast.AnnAssign` (used for typed fields
   and typed locals); `assign(target, value)` → plain `ast.Assign`.
-- `dataclass_decorator(**flags)` → `@dataclasses.dataclass(eq=False, slots=True)` (the
-  flags passed by the callers).
+- `dataclass_decorator(**flags)` → the decorator with the flags its callers pass:
+  `@dataclasses.dataclass(eq=False, slots=True, frozen=True, repr=False)`.
 
 **Construction helpers** (the subclass story lives here — see the finality note below):
 
@@ -271,8 +271,9 @@ grade support** — never from runtime float values. This is what makes
   (`Vector`, `Bivector`, `Trivector`, `FourVector`, `FiveVector`, … up to the
   pseudoscalar — the number-word `<N>Vector` scheme, fallback `KVector{k}`), plus the
   even-subalgebra `Versor` (n≥2; for n==1 the even part is just the scalar, so no
-  Versor). (Generalized from the old hand-listed Vector/Bivector/ Trivector 2026-08-22,
-  so 𝒢₄ gets `FourVector`, 𝒢₅ `FiveVector`, etc.)
+  Versor) and, for n≥3, the odd part `Odd` (grades 1 and 3, and 5 in 𝒢₅). (Generalized
+  from the old hand-listed Vector/Bivector/ Trivector 2026-08-22, so 𝒢₄ gets
+  `FourVector`, 𝒢₅ `FiveVector`, etc.)
 - `full_spec(n, full_name)` — the all-blades `G_n`.
 - `registry_for_dim(n, full_name)` = `[SCALAR, *graded_specs(n), full_spec(...)]`.
 

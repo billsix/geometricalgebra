@@ -18,6 +18,8 @@ the fault, never a bare ``ZeroDivisionError``, a ``RecursionError``, a silent wr
 value or a ``nan``.
 """
 
+import typing
+
 import pytest
 import sympy
 
@@ -26,6 +28,9 @@ from gacalc.base import MultiVectorBase
 from gacalc.functions import ComposableFunction, identity
 from gacalc.naturalbasis import project_nb, reject_nb
 from gacalc.transforms import projection_rotation, scale_non_uniform, versor_rotation
+
+#: ``project_nb`` or ``reject_nb``: (the vector split, the vector split against).
+Split = typing.Callable[[MultiVectorBase, MultiVectorBase], MultiVectorBase]
 
 OPPOSITE_PAIRS: list[tuple[MultiVectorBase, MultiVectorBase]] = [
     (1 * g3.e_1, -1 * g3.e_1),
@@ -84,7 +89,7 @@ def test_a_number_composed_with_a_function_is_a_type_error() -> None:
 
 
 @pytest.mark.parametrize("split", [project_nb, reject_nb])
-def test_natural_basis_split_rejects_a_fourth_dimension(split) -> None:  # noqa: ANN001
+def test_natural_basis_split_rejects_a_fourth_dimension(split: Split) -> None:
     in_three: MultiVectorBase = 1 * gn.e_1 + 1 * gn.e_2
     in_four: MultiVectorBase = 1 * gn.e_1 + 1 * gn.e_4
     with pytest.raises(ValueError, match="three dimensions"):
@@ -94,7 +99,7 @@ def test_natural_basis_split_rejects_a_fourth_dimension(split) -> None:  # noqa:
 
 
 @pytest.mark.parametrize("split", [project_nb, reject_nb])
-def test_natural_basis_split_rejects_a_plane_only_type(split) -> None:  # noqa: ANN001
+def test_natural_basis_split_rejects_a_plane_only_type(split: Split) -> None:
     with pytest.raises(ValueError, match="three dimensions"):
         split(1 * g2.e_1 + 1 * g2.e_2, 1 * g2.e_1)
 

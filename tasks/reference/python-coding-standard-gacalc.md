@@ -42,8 +42,8 @@ not import `base`. So:
   takes `[Any]` — invariance makes a fixed base-parameter reject concrete-typed
   arguments, and a bound TypeVar reject the internal base-application, so `Any` is the
   only thing compatible both ways;
-- the notebooks aren't in the `ty` gate — verify their generics with `pyright` in the
-  container, where the host `ty` can't reach.
+- the notebooks are in both type gates: `make format` runs `ty check notebooks`, and
+  `make check-notebooks` runs basedpyright over them.
 
 Detail: `tasks/reference/transform-and-composable-function-layer.md`,
 `tasks/reference/generated-product-typing.md`.

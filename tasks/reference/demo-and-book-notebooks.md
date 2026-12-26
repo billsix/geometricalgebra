@@ -127,6 +127,10 @@ and put its notebooks beside its `.rst` pages.
 
 ## What every notebook shares
 
+- **No widgets.** Running a cell again with other plot values is the interactivity
+  (William Emerison Six <billsix@gmail.com>, 2026-12-01;
+  `tasks/archive/2026/12/01/port-explorations-to-epix.md`).
+
 - **Header:** a new notebook starts with exactly the header JupyterLab writes when it
   saves one, so that running and saving it leaves no diff. The license cell follows
   after one blank line:

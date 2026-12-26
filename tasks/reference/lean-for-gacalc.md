@@ -21,11 +21,11 @@ to the axioms; there is no "probably right."
 
 What a Lean proof does **not** do: it says nothing about whether gacalc's **Python**
 code implements that mathematics. Lean checks the *idea* (e.g. "the wedge magnitude
-squared equals ‖a‖²‖b‖² − (a·b)²"); the Python tests (`Gn` vs the generated `G`, ~800 of
-them) check the *code*. For gacalc, Lean is a **second, independent source of truth for
-the derivations** — a way for the author to check his own math on paper — sitting
-alongside, not replacing, the test suite. Verifying that the Python matches the Lean is
-a much larger, separate effort and is out of scope.
+squared equals ‖a‖²‖b‖² − (a·b)²"); the Python tests (`Gn` against the generated `G`)
+check the *code*. For gacalc, Lean is a **second, independent source of truth for the
+derivations** — a way for the author to check his own math on paper — sitting alongside,
+not replacing, the test suite. Verifying that the Python matches the Lean is a much
+larger, separate effort and is out of scope.
 
 ## The pieces of the toolchain (and how they nest)
 
@@ -96,16 +96,13 @@ This is the crux for "run it in the build so a bad proof fails like a unit test.
   `Classical.choice`, `Quot.sound` — or a subset. If the output includes **`sorryAx`**
   (or a user-declared `axiom`), the proof is **incomplete** (or is assuming something
   unproved). This is the reliable, version-stable signal.
-- **The two gate mechanisms** (either or both — the spike verifies the exact spelling):
-  1. Build with warnings-as-errors so a `sorry` warning fails the build (e.g.
-     `lake build -DwarningAsError=true`, or `set_option warningAsError true` in-file).
-  2. A `#print axioms` check that fails if any target theorem's axiom set contains
-     `sorryAx` or an unexpected axiom. `lean4checker` is an extra kernel re-check for
-     the paranoid.
-- In gacalc this becomes a **`make lean`** target (with `: image` as a prerequisite,
-  like `make test`) that returns non-zero on any hole, wired into CI **on a `v*` release
-  tag** (not every push, to keep the fast `format`/`test`/`generated` checks quick). See
-  the task doc for the CI wiring decision.
+- **gacalc's gate uses both mechanisms.** `proofs/check.sh` builds with
+  `lake build --wfail`, so a `sorry` warning fails the build, and then runs
+  `proofs/scripts/CheckAxioms.lean`, which fails if any theorem's axiom set holds
+  `sorryAx` or an axiom outside the three above.
+- **`make lean`** runs that script in the container (with `: image` as a prerequisite,
+  like `make test`) and returns non-zero on any hole. CI runs it **on a `v*` release
+  tag**, not on every push, to keep the `format`/`test`/`generated` checks quick.
 
 ### What the spike actually showed *(spike-confirmed, 2026-09-27, Lean 4.34.1 / Lake 5.0.0)*
 
@@ -133,9 +130,8 @@ Three gotchas the spike surfaced (all folded into the plan):
    Lean *executable* the lean image would need a full C toolchain (`gcc`/`binutils`)
    added — not needed for proofs.
 2. **`-DwarningAsError=true` is not valid in Lake 5.0.0**
-   (`error: unknown short option '-D'`). Set warning-as-error via `leanOptions` in the
-   lakefile if wanted; but prefer the `#print axioms` gate above, which is what actually
-   worked.
+   (`error: unknown short option '-D'`). The gate uses `lake build --wfail` and the
+   `#print axioms` check.
 3. **Don't pipe the build through `tail` when you need its exit status** — the pipe
    reports `tail`'s exit (0), masking a real `lake`/`lean` failure. This is the repo's
    own "a multi-step check script must propagate every step's failure" rule
@@ -240,7 +236,7 @@ Mathlib version resolution is lake's own, not hand-picked):
 - **Gate:** `make lean` (from the repo root) runs `proofs/check.sh` in the container. It
   runs three steps:
 
-  - `lake build`;
+  - `lake build --wfail`;
   - a quick source grep for `sorry`/`admit`;
   - the axioms gate, `lake env lean scripts/CheckAxioms.lean`. That script walks every
     declaration from a `GacalcProofs.*` module and fails if any rests on an axiom other
@@ -303,8 +299,8 @@ Mathlib version resolution is lake's own, not hand-picked):
   because a bind-mount would shadow a baked `proofs/.lake`.
 
 - **Nested sandbox gotcha:** `make lean` depends on `image`, which nested re-runs the
-  whole 16 GB `podman build`; run `check.sh` directly against the existing image instead
-  (recipe in `lean-ga-proof-architecture.md`, "Build discipline").
+  whole `podman build` of the full image; run `check.sh` directly against the existing
+  image instead (recipe in `lean-ga-proof-architecture.md`, "Build discipline").
 
 - **CI:** `.github/workflows/lean.yml` runs `make lean` on `v*` tags only (heavy Mathlib
   build kept off the per-push checks).
@@ -315,13 +311,15 @@ Mathlib version resolution is lake's own, not hand-picked):
   `proofs/GacalcProofs/MathlibBridge.lean` (dot ↦ `inner`, wedge ↦ `det`/
   `crossProduct`, rotation ↦ `Orientation.rotation`), and the pseudoscalar sign is
   proved for n = 1, 2, 3, and for every n in the general algebra
-  (`proofs/GacalcProofs/Gn.lean`, `I_sq`; 2026-12-19). Still open, as their own tasks:
-  the general multivector inverse, the Lean→notebook pipeline, frames.
+  (`proofs/GacalcProofs/Gn.lean`, `I_sq`; 2026-12-19). Frames landed 2026-12-10
+  (`ReciprocalFrame2D/3D.lean`) and the Lean→notebook method is
+  `tasks/reference/lean-python-notebook-workflow.md`. Still open: whether Python adopts
+  the general multivector inverse (`tasks/general-inverse-in-python-decision.md`).
 
 ## Reading a theorem's hypotheses, and spotting what is extra
 
 *(Written 2026-11-05 after a corpus audit with Lean v4.34.1: extra linters plus a
-`clear`-test over all 32 (now 34) files and 571 theorems in `proofs/GacalcProofs/`. The
+`clear`-test over the 32 files and 571 theorems `proofs/GacalcProofs/` held then. The
 fixes it found are tracked in `tasks/archive/2026/11/25/lean-proofs-remove-extras.md`.)*
 
 **What `ha`, `hab`, `hr` are.** A theorem reads
@@ -399,6 +397,3 @@ how to classify a failed delete-and-rebuild) is the "Hypotheses" section of
   needed; the fastest way to feel what a proof *is*.
 - **Mathlib4 docs** (searchable) — to find the name of a theorem you want to reuse.
 - **The Lean Zulip chat** — where beginner questions get answered quickly.
-
-(Add exact URLs after verifying them; per repo convention, don't cite a link you haven't
-opened.)

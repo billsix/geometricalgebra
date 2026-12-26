@@ -23,24 +23,37 @@ the gates pass.
   `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
   (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
   Source line first, and find each site by its text, since line numbers move.
+
 - Licence header missing on nine tools and `entrypoint/pyproject_requirements.py`
   (`CLAUDE.md` requires it on every `.py`); `tools/ci_local.py` is vendored and keeps
   its upstream's header.
+
 - Dead code: `MultiVectorBase.identity`, `gn.sym_vec_plane`,
   `_project_via_natural_basis`; in the generator, `ROTATE_90_METHOD_DOC` and
   `ROTATE_METHOD_DOC` text, always-identity `cast` parameters,
   `astbuild.return_construct`'s cast branch. Some `gl` builders have no in-repo caller
   (LEAD: another project may use them; ask before removing).
+
 - `grades()` returns an unordered list while docstrings show sorted ones.
+
 - Docstrings that misstate the code, history in comments, doctests that write a bare
   symbolic coefficient (the gate misses them because the symbols are imported), bare
   `assert` for narrowing, `typing.List` and bare generics in cayley and `gl`,
   duplication between the two graphers: the lists in §4.3.
+
 - Unannotated locals: `tools/check_annotations.py` (93 rows) and
   `tasks/reference/type-annotation-exemptions.md`, whose floor is stale.
+
 - `nbplotutils` and the dead display code are
   `tasks/remove-dead-subtraction-display-code.md`.
+
 - Standard: `tasks/reference/python-coding-standard-gacalc.md`.
+
+- Added 2026-12-26 while refreshing `tasks/reference/type-annotation-exemptions.md`:
+  `python tools/check_annotations.py --full` lists 16 rows nobody has classified, 11 in
+  `tools/find_hand_built_symbolic.py`, 5 in `tools/check_proof_graph.py`, and one each
+  in `src/gacalc/epixscene/figures/displaygraded.py` and
+  `tests/test_draw_mesh_frustum.py`. Annotate them and update that doc's count.
 
 ## Plan
 

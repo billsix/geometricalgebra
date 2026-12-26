@@ -19,7 +19,7 @@ code.
 - `cayley_gl` — the toolkit that draws `gacalc.cayley` scenes;
 - `labels` — TeX billboard labels.
 
-Eleven GLSL shaders ship next to them as package data. The modules need the optional
+Thirteen GLSL shaders ship next to them as package data. The modules need the optional
 `gl` extra (glfw, PyOpenGL, imgui-bundle, Pillow), and nothing outside `gacalc.gl`
 imports them, so `import gacalc` stays numpy + sympy only.
 `tests/test_gl_import_boundary.py` enforces that.

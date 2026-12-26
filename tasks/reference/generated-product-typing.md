@@ -2,8 +2,8 @@
 
 **Reference document** — the design and *rationale* for the precise `@typing.overload`
 typing on the generated graded types' products/sums (so `v2 * v2 : Versor`, not
-`Vector`). Not a task; update in place if the generator's product typing changes. Last
-updated 2026-08-22. Origin: the type-precise products/sums work —
+`Vector`). Not a task; update in place if the generator's product typing changes.
+Origin: the type-precise products/sums work —
 `tasks/archive/2026/07/21/typed-product-helper-functions.md`.
 
 ## The design
@@ -167,7 +167,7 @@ replacing an unsound `typing.cast(typing.Self, Versor(...))`.
   one-coefficient grade-preservation proof** for the plain-product sandwich
   `R * v * R⁻¹` (types as `Odd`, so "it's a vector" == `simplify(coeff_e_123) == 0` —
   see `design-decisions.md` › the sandwich note, and `tests/test_odd.py`). Wiring: one
-  gated block in `graded_specs` (`gen_specialized.py`, `n == 3`) + a name-prefixed
+  gated block in `graded_specs` (`gen_specialized.py`, `n >= 3`) + a name-prefixed
   `to_vector`/`to_trivector` injection. Work:
   `tasks/archive/2026/09/05/model-odd-graded-type.md`; subspace rationale:
   `tasks/reference/graded-subspaces-vs-subalgebras.md`.

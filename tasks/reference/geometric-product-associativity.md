@@ -13,8 +13,9 @@ verified 2026-08-25** against `src/gacalc/gn.py`; the computational check
 
 A **blade** is an index sequence `α = (a₁,…,a_p)` meaning `e_{a₁}···e_{a_p}`. Write
 `dg(·)` for `reduce_grade` (a method of `BladeDictionaryEntry`, `gn.py`, which
-`Gn._geometric_product` calls) and `α ++ β` for sequence concatenation. On blades the
-geometric product is, by definition,
+`Gn._geometric_product` calls; why a named record carries each term:
+`tasks/reference/gn-product-structure-options.md`) and `α ++ β` for sequence
+concatenation. On blades the geometric product is, by definition,
 
 > `e_α · e_β  =  dg(α ++ β)` (a signed canonical blade),
 

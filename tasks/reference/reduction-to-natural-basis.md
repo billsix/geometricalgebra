@@ -371,10 +371,9 @@ route-equivalence).
 
 **Cross-product capstone — done** (2026-10-22, `cross_via_reduction` in
 `proofs/GacalcProofs/CrossNaturalBasis.lean`, all three forms: Lean + symbolic-Python
-notebook + book page). **Not yet done:** the maintainer's voice pass on the drafted book
-pages + notebooks (`tasks/proof-projection-book-voice-pass.md`, which also holds the
-remaining book/notebook ideas; the new `proof-cross` page/notebook join that voice-pass
-queue).
+notebook + book page). The maintainer's voice pass on the drafted book pages and
+notebooks, `proof-cross` included, is the open task
+`tasks/proof-projection-book-voice-pass.md`.
 
 ## Where it belongs
 

@@ -9,10 +9,10 @@ sequencing the from-scratch geometric-algebra Lean files `G1.lean`/`G2.lean`/`G3
 It answers "what order would a student expect to meet these ideas in?" so the proof
 files can mirror it.
 
-**Companion:** \[[openstax-math-pedagogy]\] (how the same OpenStax books *teach* —
-prose, worked examples, the box/unbox grammar — for the GA *book*). This doc is about
-*concept ordering for the proof files*; that one is about *teaching style for the book*.
-Read both when touching either.
+**Companion:** `tasks/reference/openstax-math-pedagogy.md` (how the same OpenStax books
+*teach* — prose, worked examples, the box/unbox grammar — for the GA *book*). This doc
+is about *concept ordering for the proof files*; that one is about *teaching style for
+the book*. Read both when touching either.
 
 **Drove:** the reorder `tasks/archive/2026/10/29/reorder-gn-lean-to-teaching-order.md`
 (completed 2026-10-29 — reordered the Lean files to this sequence with no change to any
@@ -28,9 +28,10 @@ Two sources, agreeing:
    **addition before multiplication**, and **commutative/associative before
    identity/inverse before distributive**.
 2. **The in-house pedagogy anchor** — the maintainer's OpenStax ports in **impo**
-   (https://github.com/billsix/impo), the same source \[[openstax-math-pedagogy]\] draws
-   on. OpenStax *Elementary Algebra 2e* is authoritative here because the GA project
-   already treats these books as its curriculum baseline.
+   (https://github.com/billsix/impo), the same source
+   `tasks/reference/openstax-math-pedagogy.md` draws on. OpenStax *Elementary Algebra
+   2e* is authoritative here because the GA project already treats these books as its
+   curriculum baseline.
 
 OpenStax *Elementary Algebra 2e*, Chapter 1 "Foundations", section order (verbatim):
 
@@ -99,7 +100,7 @@ quadratic, polynomial, radical, rational), then exponential/logarithmic, then
 sequences/series and (often) trig and complex numbers. The relevant lesson for file
 ordering is Algebra 1's Foundations unit above; Algebra 2's contribution is the habit of
 **stating a settled property once and thereafter invoking it by name** — the same
-black-box move \[[openstax-math-pedagogy]\] §6 describes.
+black-box move `tasks/reference/openstax-math-pedagogy.md` §6 describes.
 
 ## Part II — The ordering principles (what to apply to the Lean files)
 

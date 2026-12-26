@@ -43,9 +43,18 @@ late-bind the basis from `type(vector).basis_vector(i)` (module docstring
 
 - **`projection_rotation`** (`transforms.py`), **`versor_rotation`**,
   **`plane_rotation`**, **`bivector_rotation`** — different *specifications* of a
-  rotation, all funnelling through the shared **`_unit_bivector_rotor_factory`** (the
-  default `rotor_for` of `plane_rotation` and `bivector_rotation`). (The naming
-  distinguishes the rotation *spec* from its rotor *formulation*.)
+  rotation. `plane_rotation` and `bivector_rotation` build their rotor with the shared
+  **`_unit_bivector_rotor_factory`**; `projection_rotation` uses the projection formula
+  and `versor_rotation` the sandwich of `versor_from_vectors`. (The naming distinguishes
+  the rotation *spec* from its rotor *formulation*.)
+
+- **The line-to-line maps** (`transforms.py`):
+  `line_to_line_projection(from_vector, to_vector)` and
+  `line_to_line_rejection(from_vector, away_from)` are projection and rejection
+  restricted to one line, so each is an `InvertibleFunction`; the guard
+  `require_on_line` checks the input. `line_to_plane_projection` and
+  `line_from_plane_rejection` are the plane versions, and
+  `coordinate_along(vector, along)` reads the number `vector` is of `along`.
 
 - **The zero-vector rule** (2026-11-10) — every from/to factory (`projection_rotation`,
   `versor_rotation`, `MultiVectorBase.versor_from_vectors`, `rotor_from_vectors`) treats

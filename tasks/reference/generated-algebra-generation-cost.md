@@ -32,8 +32,8 @@ in dimension multiplies both the number of simplifications and the cost of each.
 compounding shows in the measured **×prev** column: the step is **12.6× for 𝒢₃→𝒢₄, then
 17.8× for 𝒢₄→𝒢₅** — the growth factor is itself *rising*, not constant, each for a 4×
 term-pair increase. Extrapolating, 𝒢₆ would be many hours. Generated source size roughly
-doubles per step (g4 ≈ 259 KB, g5 ≈ 529 KB). The generated *code* stays fast; this is a
-one-time *generation* cost.
+doubles per step (g4 ≈ 740 KB, g5 ≈ 1.4 MB, measured 2026-12-26). The generated *code*
+stays fast; this is a one-time *generation* cost.
 
 ## Grade/dimension assumptions that block n ≥ 4 (fix before adding an algebra)
 
@@ -72,15 +72,15 @@ The generated `gN.py` are **gitignored and regenerated unconditionally on every
    the sdist/wheel.
 2. **`setup.py`'s if-missing `GENERATED` list stays `[g1,g2,g3]`** — a git-checkout
    build must not silently pay the ~1.5 hr; the shipped sdist already contains all dims.
-3. **A CI / opt-in full-dim gate is REQUIRED** (`GACALC_DIMS=1,2,3,4,5 make test` +
-   lint) — because dev never generates g4/g5, an n≥4 generator bug would otherwise first
-   surface at release — two have been caught exactly this way: the `AXIS_NAMES` crash
-   above, and the 2026-10-23 `Versor.sandwich` generic-even-`inverse()` bug (the
-   specialized sandwich closed form `R * x * R.inverse()` inverts a generic even
-   element, only versor-invertible through 𝒢₃; fixed by gating the specialized sandwich
-   to dims ≤3 so 𝒢₄/𝒢₅ inherit the base `sandwich`). This is the one real cost of
-   release-only: g4/g5 aren't exercised in the normal dev loop, so a separate slow gate
-   must exercise them.
+3. **A CI / opt-in full-dim gate is REQUIRED** (`make test-all-dims`: it generates
+   g1–g5, type-checks them and runs the suite) — because dev never generates g4/g5, an
+   n≥4 generator bug would otherwise first surface at release — two have been caught
+   exactly this way: the `AXIS_NAMES` crash above, and the 2026-10-23 `Versor.sandwich`
+   generic-even-`inverse()` bug (the specialized sandwich closed form
+   `R * x * R.inverse()` inverts a generic even element, only versor-invertible through
+   𝒢₃; fixed by gating the specialized sandwich to dims ≤3 so 𝒢₄/𝒢₅ inherit the base
+   `sandwich`). This is the one real cost of release-only: g4/g5 aren't exercised in the
+   normal dev loop, so a separate slow gate must exercise them.
 4. **`make check-generated` uses the dev dimensions** (g1–g3, the generator's default
    `GACALC_DIMS`), so it regenerates twice in about a minute; g4/g5 determinism is not
    gated.

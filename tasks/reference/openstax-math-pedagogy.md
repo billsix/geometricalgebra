@@ -1,17 +1,18 @@
 # OpenStax math pedagogy — a survey for "Geometry 2"
 
-**Created:** 2026-08-03 (work record: \[[openstax-math-pedagogy-survey]\])
+**Created:** 2026-08-03 (work record:
+`tasks/archive/2026/08/03/openstax-math-pedagogy-survey.md`)
 
 **What this is:** how four OpenStax math books actually teach — explanation, worked
 examples, exercises, repetition, and how they signal "this result is settled, use it as
 a tool" — read from their LaTeX source, plus recommendations for applying it to the GA
 book.
 
-**Companion:** \[[book-outline]\] (the book's own plan and five principles) is the
-intended reader of this doc's Part II. See also \[[algebra-teaching-order]\] — the
-sibling doc on the *concept-ordering* (operations and properties) that drives the
-`G1`/`G2`/`G3` Lean-file sequence; this doc is about teaching *style* for the book, that
-one about *order* for the proofs.
+**Companion:** `tasks/reference/book-outline.md` (the book's own plan and five
+principles) is the intended reader of this doc's Part II. See also
+`tasks/reference/algebra-teaching-order.md` — the sibling doc on the *concept-ordering*
+(operations and properties) that drives the `G1`/`G2`/`G3` Lean-file sequence; this doc
+is about teaching *style* for the book, that one about *order* for the proofs.
 
 ## How this was produced (and how to re-run it)
 
@@ -111,10 +112,10 @@ ready for more?") → Self Check → Cool Down → Practice → Lesson Summary +
 
 Both spines are worth stealing from, and they are not mutually exclusive — Algebra 1
 runs *both* in every lesson (discover in the Activity, drill in Additional Resources).
-The GA book's own \[[book-outline]\] principle ("grab attention first; order for
-engagement, not logical tidiness") is closer to the activity-first spine, so Algebra 1
-is the most relevant structural model even though Precalculus is the closest reading
-level.
+The GA book's own `tasks/reference/book-outline.md` principle ("grab attention first;
+order for engagement, not logical tidiness") is closer to the activity-first spine, so
+Algebra 1 is the most relevant structural model even though Precalculus is the closest
+reading level.
 
 ______________________________________________________________________
 
@@ -499,8 +500,9 @@ ______________________________________________________________________
   move — you already do it once.
 - **There are no exercises or worksheets anywhere.** This is greenfield.
 - `associativity` is already flagged in `displaymv.py` as a result that "we should prove
-  … not just take on faith" (deferred to \[[prove-associativity-of-multiplication]\]) —
-  the right instinct, matching Calculus's "state what to prove out loud."
+  … not just take on faith" (deferred to
+  `tasks/archive/2026/08/25/prove-associativity-of-multiplication.md`) — the right
+  instinct, matching Calculus's "state what to prove out loud."
 
 ### 10. Recommendations, in priority order
 
@@ -528,8 +530,8 @@ This is the answer to your dot-product worry. For every GA operator:
   mechanics: the mechanics are visibly *optional* and *below* the boxed result they
   feed.
 
-**(3) Make \[[dot-wedge-projection-rejection]\] the worked archetype of the climb.**
-(Proved and verified 2026-08-03; the work record is archived at
+**(3) Make `tasks/reference/dot-wedge-projection-rejection.md` the worked archetype of
+the climb.** (Proved and verified 2026-08-03; the work record is archived at
 `tasks/archive/2026/08/03/verify-dot-wedge-as-projection-rejection-products.md`.) That
 result — split `a` relative to `b`, and the geometric product of the projection is the
 dot product while the geometric product of the rejection is the wedge — is the perfect
@@ -561,10 +563,11 @@ label the vectors" into the solution method as literal Step 1, the way OpenStax 
 "draw the figure."
 
 **(6) Lead every chapter with a hook, define second — and lean into engagement-first
-ordering.** This matches \[[book-outline]\] principle 1 and the Algebra 1 spine: open
-with the picture/stake (a rotation, a reflection, a real measurement), let the reader
-*do* something, and box the definition afterward. Reserve definition-first for topics
-built directly on an earlier one (as Precalculus does for right-triangle trig).
+ordering.** This matches `tasks/reference/book-outline.md` principle 1 and the Algebra 1
+spine: open with the picture/stake (a rotation, a reflection, a real measurement), let
+the reader *do* something, and box the definition afterward. Reserve definition-first
+for topics built directly on an earlier one (as Precalculus does for right-triangle
+trig).
 
 **(7) Repeat at the four scales and bookend each chapter.** Open with objectives and a
 "Be Prepared!" readiness check whose items are the exact prerequisites the chapter
@@ -595,9 +598,10 @@ you named as the trap:
 2. **Concept-first statement, boxed:** *Definition — the dot product `a·b` is the scalar
    part of the geometric product; geometrically, it is the signed length of the
    projection of `a` onto `b`, times `|b|`.* Stated in words and symbols.
-3. **The climb, boxed as a theorem** (this is \[[dot-wedge-projection-rejection]\]):
-   *`a·b` is the geometric product of `a`'s projection onto `b` with `b`; `a∧b` is the
-   geometric product of `a`'s rejection with `b`.*
+3. **The climb, boxed as a theorem** (this is
+   `tasks/reference/dot-wedge-projection-rejection.md`): *`a·b` is the geometric product
+   of `a`'s projection onto `b` with `b`; `a∧b` is the geometric product of `a`'s
+   rejection with `b`.*
 4. **Unboxed, skippable proof:** the two-line parallel/perpendicular argument, plus a
    gacalc cell that verifies it symbolically. A sentence gives permission: "If you just
    want to use the dot product, skip to the examples — this box is settled."
@@ -619,7 +623,8 @@ ______________________________________________________________________
 Read from the pinned CNXML (fetched with each book's `fetch.sh` into its gitignored
 `openstax/osbooks-*/checkout/` in impo, https://github.com/billsix/impo) for
 `tasks/archive/2026/10/09/coordinate-subscripts-indices-not-xyz.md`, which set the
-book's `a_1`/`a_2` convention (\[[book-outline]\] › "Notation & prose conventions"):
+book's `a_1`/`a_2` convention (`tasks/reference/book-outline.md` › "Notation & prose
+conventions"):
 
 - **Algebra 1** (HS), Unit 1 "Preparing for Success / Linear Equations", lesson "Find
   Coordinates: Mini-Lesson Review" (module `m00040`): "every point is represented by an
@@ -649,5 +654,5 @@ naming the axis, which is what keeps working at three axes and at `n`.
   solution (`m49366.tex`, `m53492.tex`); Prealgebra's readiness gate and per-section
   quartet (`m81326.tex`).
 - GA book current state: `book/docs/` (Sphinx skeleton), `notebooks/display*.py` (mature
-  prose), `src/gacalc/base.py` (mechanics-first docstrings), \[[book-outline]\] (the
-  plan).
+  prose), `src/gacalc/base.py` (mechanics-first docstrings),
+  `tasks/reference/book-outline.md` (the plan).

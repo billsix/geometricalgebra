@@ -232,8 +232,8 @@ module, shares one `coefficients()` computation per frame (about 68 s for the 3D
 through module-scoped fixtures, and runs in about 3.5 minutes. With the peel inverse,
 the 3D symbolic round-trip test takes about 60 s, against about 50 s for the coefficient
 back-substitution. The maintainer prefers correctness to runtime (2026-11-04), so the
-fully symbolic 3D tests stay in the default suite rather than being replaced by numeric
-spot checks.
+fully symbolic 3D tests are kept rather than replaced by numeric spot checks; they are
+marked `slow`, so `make test` skips them and `make test-full` and CI run them.
 
 **Why rejection rather than a Hestenes closed form.** When `Frame` was built, both
 Hestenes forms returned zeros on the graded `g2`/`g3` types (`prefix_blades` seeded

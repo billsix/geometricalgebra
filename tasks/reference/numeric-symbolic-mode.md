@@ -159,8 +159,7 @@ itself, so it does the right thing at build time and at call time with no rule t
 ## Recommendation
 
 1. **Tolerance: decide from the values (d), and keep the keyword only as an override.**
-   - Change `float_close_to_zero: bool = False` to
-     `float_close_to_zero: bool | None = None`.
+   - The keyword is `float_close_to_zero: bool | None = None` (it was `bool = False`).
    - `None` means: tolerant when any coefficient involved is a Python `float`, exact
      otherwise. This is `frame.py`'s existing `_has_float`, moved to `base.py` so every
      comparison shares it.

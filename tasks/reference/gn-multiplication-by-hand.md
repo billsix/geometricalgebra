@@ -5,12 +5,12 @@ product works in Euclidean 𝒢ₙ: write the two factors side by side, slide ea
 left past its neighbours one swap at a time (each a sign flip), annihilate equal
 neighbours (`eᵢeᵢ = +1`), and read off the canonical blade and its sign. Written for a
 high-school / early-college reader, in the same count-every-move voice as
-\[[pseudoscalar-square-sign]\] (`tasks/reference/pseudoscalar-square-sign.md`), which
-does the special case `I_r²`. Durable domain + design notes; **update in place**, not
-archived. Last updated 2026-10-09 (William Emerison Six <billsix@gmail.com>). This is
-the general/reference form; the book's `book/docs/blade-square-sign.rst` presents the
-blade-squaring slice of the same mechanism, and the mechanism itself is `gn.py`'s
-`reduce_grade`. Every product below was checked against a `Gn` REPL.
+`tasks/reference/pseudoscalar-square-sign.md`, which does the special case `I_r²`.
+Durable domain + design notes; **update in place**, not archived. Last updated
+2026-10-09 (William Emerison Six <billsix@gmail.com>). This is the general/reference
+form; the book's `book/docs/blade-square-sign.rst` presents the blade-squaring slice of
+the same mechanism, and the mechanism itself is `gn.py`'s `reduce_grade`. Every product
+below was checked against a `Gn` REPL.
 
 ## The only three rules we need
 
@@ -77,7 +77,7 @@ No swaps needed — the equal indices are already neighbours.
 **`(e_1 e_3)(e_3 e_1) = +1`.** (The three ways to parenthesize this —
 `((e_1 e_3) e_3) e_1`, `e_1 ((e_3 e_3) e_1)`, `e_1 (e_3 (e_3 e_1))` — all give `+1`;
 that products do not care about grouping is exactly *associativity*, proved the same way
-in \[[geometric-product-associativity]\]
+in `tasks/reference/geometric-product-associativity.md`
 (`tasks/reference/geometric-product-associativity.md`).)
 
 ### Coefficients come along for the ride — `(2 e_1)(3 e_3)(4 e_3)(5 e_1)`
@@ -149,10 +149,10 @@ comprehension at the bottom of `Gn._geometric_product`.
 Two proofs reuse exactly this slide-flip-annihilate machinery, and reading them after
 this is the natural next step:
 
-- \[[pseudoscalar-square-sign]\] (`tasks/reference/pseudoscalar-square-sign.md`) — the
-  special case `I_r² = (−1)^(r(r−1)/2)`, counting the swaps it takes to canonicalize
-  `I_r` against itself.
-- \[[geometric-product-associativity]\]
+- `tasks/reference/pseudoscalar-square-sign.md` — the special case
+  `I_r² = (−1)^(r(r−1)/2)`, counting the swaps it takes to canonicalize `I_r` against
+  itself.
+- `tasks/reference/geometric-product-associativity.md`
   (`tasks/reference/geometric-product-associativity.md`) — why the grouping never
   matters (the parenthesization aside under `(e_1 e_3)(e_3 e_1)` above, in general).
 

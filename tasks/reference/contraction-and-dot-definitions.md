@@ -4,7 +4,7 @@
 left/right contraction, scalar product) and how the sources differ on **grade 0**.
 Consult before touching or extending gacalc's inner products. Not a task. Created
 2026-07-22 (from reading Taylor 2021 p. 103, Hestenes & Sobczyk, and galgebra 0.6.0
-source). Related: `galgebra-comparison.md` (Finding 2A),
+source). Related: `tasks/reference/galgebra-comparison.md` (the contraction row),
 `tasks/archive/2026/07/22/add-left-right-contraction.md`,
 `tasks/archive/2026/07/22/investigate-dot-product-grade-0.md`.
 
@@ -16,7 +16,7 @@ grade of the geometric product `A_k B_m` and sums bilinearly over all homogeneou
 | operation | grade kept | zero when | grade 0 in the loop? |
 | -- | -- | -- | -- |
 | outer / wedge `∧` | `k + m` | `k + m > n` | **yes** (`base.outer_product`) |
-| Hestenes inner / dot `·` | \` | k − m | \` |
+| Hestenes inner / dot `·` | the absolute value of `k − m` | never | **no**: excluded (`base.inner_product`, `if lg > 0 and rg > 0`) |
 | **left contraction `⌋`** | `m − k` | `m − k < 0` | **yes** |
 | **right contraction `⌊`** | `k − m` | `k − m < 0` | **yes** |
 | scalar product `∗` | `0` | `k ≠ m` | (grade-0 result by definition) |

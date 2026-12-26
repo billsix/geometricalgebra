@@ -203,7 +203,8 @@ need:
   `.emacs.d/elpa/` tree**. **The vendored Emacs tree is intentional and off-limits.** It
   is committed on purpose so the author has a reproducible Emacs environment; do **not**
   read, edit, reformat, gitignore, or factor it into any analysis. Tooling that walks
-  the repo (e.g. `format.sh`) is scoped away from it (see Dev workflow).
+  the repo (e.g. `format.sh`) is scoped away from it (see Dev workflow). How the
+  in-container Emacs gets Python LSP: `tasks/reference/emacs-lsp-setup.md`.
 - **Search with `git grep`, never `grep -r` from the repo root.** A recursive grep walks
   `proofs/.lake` (the fetched Mathlib, 7.7 GB, gitignored) and the vendored Emacs tree,
   and runs for minutes; `git grep` reads tracked files only.

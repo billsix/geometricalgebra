@@ -1,13 +1,13 @@
 # Dot and wedge are the parallel/perpendicular faces of the geometric product
 
 **Created:** 2026-08-03 (work record:
-\[[verify-dot-wedge-as-projection-rejection-products]\])
+`tasks/archive/2026/08/03/verify-dot-wedge-as-projection-rejection-products.md`)
 
 **What this is:** a settled, book-ready result with its proof and its computational
 verification. This is the **archetype "box/unbox" result** the pedagogy survey names
-(see \[[openstax-math-pedagogy]\] §10 rec. 3 and §11): prove it once, box it, then treat
-`ab = a·b + a∧b` as the settled decomposition and build projection/reflection/versors on
-top without reopening it.
+(see `tasks/reference/openstax-math-pedagogy.md` §10 rec. 3 and §11): prove it once, box
+it, then treat `ab = a·b + a∧b` as the settled decomposition and build
+projection/reflection/versors on top without reopening it.
 
 ## The result (boxed theorem)
 
@@ -89,11 +89,11 @@ Run: `PYTHONPATH=src python -m pytest tests/test_dot_wedge_projection_split.py -
 
 ## How the book should use this
 
-Per \[[openstax-math-pedagogy]\] §11: box the theorem above, put the proof in skippable
-"Proof" text ending in ∎, and from then on invoke `ab = a·b + a∧b` **by name** — never
-re-derive the component grind. This is the levels-of-abstraction lesson delivered by the
-box/unbox grammar: the dot product is one proven face of the geometric product, and the
-reader may use it without looking inside.
+Per `tasks/reference/openstax-math-pedagogy.md` §11: box the theorem above, put the
+proof in skippable "Proof" text ending in ∎, and from then on invoke `ab = a·b + a∧b`
+**by name** — never re-derive the component grind. This is the levels-of-abstraction
+lesson delivered by the box/unbox grammar: the dot product is one proven face of the
+geometric product, and the reader may use it without looking inside.
 
 **Read in the bootstrap direction, this is the link that builds the product.** This doc
 proves the identity product-first (`a∥ b = a·b`, `a⊥ b = a∧b`, assuming the product).

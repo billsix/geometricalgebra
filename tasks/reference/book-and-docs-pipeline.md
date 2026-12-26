@@ -10,11 +10,11 @@ decisions/gotchas behind it. Stood up 2026-08-02 as an empty-but- building skele
 - **`book/docs/`** — the Sphinx source: `conf.py`, `index.rst`, `api.rst`,
   `_static/custom.css`, and the stock quickstart `Makefile`. The **outline skeleton is
   scaffolded** (2026-08-03): one `.rst` prose page per section + `api.rst` (autodoc over
-  `gacalc.base`/`gn`/`functions`/`transforms`/`measure`/`vectorcalc`/`frame` — not
-  `naturalbasis` or `nbplotutils`, nor the generated `g1`–`g5`), and **percent-format
-  notebooks** under `notebooks/*.py` (stubs at first; which ones have content is tracked
-  in `book-outline.md` › "File layout"). Structure and the prose-vs-notebook split live
-  in `book-outline.md`.
+  `gacalc.base`/`gn`/`functions`/`transforms`/`measure`/`vectorcalc`/`frame`/
+  `naturalbasis`/`nbdisplay`/`nbplotutils`, not the generated `g1`–`g5`), and
+  **percent-format notebooks** under `notebooks/*.py` (listed by kind in
+  `notebooks/README.md`). Structure and the prose-vs-notebook split live in
+  `book-outline.md`.
 - Builds to **HTML and PDF** (no EPUB).
 - **Licensing:** the book *prose* is **GFDL-1.3** (GNU Free Documentation License,
   Version 1.3 — matching mvp's book), declared in a header on each ported `.rst`
@@ -163,9 +163,9 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
   a `USE_EPIX=0` image installs only its stubs (`entrypoint/install-epix-stubs.sh`).
   Each module keeps its CC0 dedication. The helpers that hold one prebuilt figure set's
   constants (`_rotation_scene`, `_addition_scene`, `_projection_scene`,
-  `_graphpaper_scene`, `_bootstrap_scene`, `_rotate_ab_scene`) stay beside their figures
-  in `book/figures/epix/`, `_`-prefixed so the renderer skips them. The renderer runs
-  each figure from that directory, so they import as siblings.
+  `_graphpaper_scene`, `_bootstrap_scene`, `_rotate_ab_scene`, `_geometry_scene`) stay
+  beside their figures in `book/figures/epix/`, `_`-prefixed so the renderer skips them.
+  The renderer runs each figure from that directory, so they import as siblings.
   - `src/gacalc/epixscene/scene2d.py` is the **generic** 2D stage and primitives every
     figure builds from: colours, `polar`, `unit_circle_scene` (the disc-and-axes stage,
     with a `disc: bool = True` toggle so a figure that doesn't need the circle still
@@ -461,7 +461,7 @@ the PDF build dies with `LaTeX Error: Unknown graphics extension: .svg`. Note: a
 - **Display math does not wrap in LaTeX.** A computed value is one `text/latex` line, so
   a long one ran past the margin. `base.blade_dict_latex` (hence `_repr_latex_`), the
   `nbdisplay` cancellation lines and product-table cells break themselves into `aligned`
-  rows past `LATEX_LINE_WIDTH` / `TABLE_CELL_WIDTH` visible characters
+  rows past `base.LATEX_LINE_WIDTH` / `nbdisplay.TABLE_CELL_WIDTH` visible characters
   (`base.latex_visible_length`). A hand-written `.. math::` block needs `\\` (and `&`)
   at each line break: source newlines alone set it on one line.
 - **Line breaks cannot split a single term.** A term wider than its space (a fraction
@@ -587,11 +587,11 @@ The follow-ups that were open here are fixed (work record: the archived
 `docstrings-for-sphinx` task; the cross-project recipe in the shared
 `sphinx-book-conventions.md`):
 
-1. **`|A|`-style RST warnings** — there were far fewer than the ~12 predicted (most
-   `|A|` are already inside ` `
-   ``  code-spans or `::` literal blocks, which RST doesn't parse). The genuinely-bare `|`/ ``
-   ``` `` tokens (in ```magnitude`/`magnitude_squared`/`inverse`/`cosine`/`exp`/ `normalize`, one `versor_from_vectors``` prose line, a stray `` ``Rational``s ``, and ```measure.py``` ) were wrapped in the `` `` `` code-role.  ```make
-   docs\` → **0** substitution warnings.
+1. **A bare vertical bar in a docstring is an RST substitution.** A docstring that
+   writes a magnitude with bars outside a code span or a literal block draws a
+   "substitution" warning. The docstrings of `magnitude`, `magnitude_squared`,
+   `inverse`, `cosine`, `exp`, `normalize` and `measure.py` put such text in
+   double-backtick code spans; `make docs` reports **0** substitution warnings.
 2. **`ₙ` (U+2099) missing from FreeSerif** — a luaotfload fallback to DejaVu Sans (by
    file) supplies it, FreeSerif kept as main (it has 𝒢). **0** `Missing character`.
 3. **Undefined hyperrefs 169 → 0** — `autodoc_typehints = "none"` + `api.rst`

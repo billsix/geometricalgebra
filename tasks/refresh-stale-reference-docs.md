@@ -1,63 +1,89 @@
-# Refresh the reference docs that have fallen behind the code
+# Reference docs corrected against the code
 
-**Status:** approved 2026-12-26; not started
-
-**Priority:** 5
-
-**Difficulty:** 5
-
-**Created:** 2026-12-26
+**Done:** 2026-12-26, on branch `review-2026-12-26-follow-up-tasks`. Approved by William
+Emerison Six <billsix@gmail.com>, 2026-12-26.
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §1.1, §1.2, §2.2 F18
 
-## BLUF
+The review listed about forty places where a reference doc was stale or said something
+the code contradicts. Each was read beside the code and corrected. One part was not done
+and has its own task (last section).
 
-Three reference docs are stale as a whole and a dozen more carry status text or claims
-the code contradicts. Done means each states what is true today, in the present tense,
-and the listed claims match the code.
+## Rewritten
 
-## Context
+- **`tasks/reference/galgebra-comparison.md`** went from 406 lines to a capability table
+  of 23 rows and a link to github.com/pygae/galgebra, as decided. gacalc's column was
+  read from `src/gacalc/` and galgebra's from its 0.6 source; three of the old doc's
+  claims about galgebra were wrong and are corrected in the table (it has no grade
+  involution or Clifford conjugate, and its `inv` handles only a multivector whose
+  square or product with its reverse is a scalar). The research it replaces is in the
+  file's git history. Three docs that cited it by row number cite rows by name.
+- **`tasks/reference/lean-ga-proof-architecture.md`**: 42 modules; 𝒢₂'s product split is
+  in `G2.lean`; frames and the general-n algebra are recorded as covered in every place;
+  the coverage count is 29 HAS and 2 PARTIAL of 31 rows; two table cells cut at a `|`
+  were restored (one from git history, one from the theorems).
+- **`tasks/reference/book-outline.md`**: `proof-rotate` has a companion notebook, no
+  notebook is a stub, the preview is in Part I's list, and a paragraph mdformat had
+  mangled is rewritten.
 
-- The findings were re-checked on 2026-12-26: no file under `src/`, `tools/`, `tests/`,
-  `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
-  (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
-  Source line first, and find each site by its text, since line numbers move.
-- `tasks/reference/lean-ga-proof-architecture.md`: says 35 modules (42 exist); puts 𝒢₂'s
-  product split in `Projection2D.lean` (it is in `G2.lean`; unfixed since the 2026-11-08
-  review); contradicts itself on whether frames and `gn` are covered; a row count that
-  does not match its rows; two table cells cut by a `|` inside backticks.
-- `tasks/reference/book-outline.md`: says `proof-rotate` has no notebook and most
-  companions are stubs; omits `preview-moving-a-triangle`.
-- `tasks/reference/galgebra-comparison.md`: stale throughout (no `exp`, no reciprocal
-  frames, Python 3.13, about 246 tests).
-- Status text no longer true, and history narration: the list in §1.2.
-- Claims the code contradicts: the list in §2.2 (generator line counts and flags, `Odd`
-  gated on `n == 3`, the exception `i(a, b)` raises, `reject` used as an instance
-  method, the eleven shaders, the annotation floor, timings and test counts).
-- Orphans: nothing names `emacs-lsp-setup.md` or `gn-product-structure-options.md`.
-  `[[slug]]` links without paths in five docs. mdformat-damaged text in five docs.
-- Decisions in force that no reference doc holds (LEAD, phrase greps only): the
-  four-part test for keeping a Lean theorem, "push the tag on its own", "no widgets", "a
-  label prints its constants' values", the book-wide colour rule.
-- The retired-rule passages are `tasks/reference-docs-still-teach-retired-rules.md`;
-  `CLAUDE.md` is `tasks/trim-claude-md.md`.
+## Corrected claims
 
-## Plan
+- `lean-for-gacalc.md`: the gate is described as it runs (`lake build --wfail`, the
+  axioms check), not as planned; no test count; the "add URLs" note is gone.
+- `proofs/README.md` and the two Lean docs name the one open item, the general inverse
+  in Python (`tasks/general-inverse-in-python-decision.md`).
+- `code-generator-architecture.md`: file sizes, the dataclass flags, `Odd` in the
+  registry. `generated-product-typing.md` and `graded-subspaces-vs-subalgebras.md`:
+  `Odd` is emitted for every `n >= 3`.
+- `design-decisions.md`: the generator annotates parameters and `cse` temporaries; the
+  dot of two vectors is `a.dot(b).scalar_part()`; the Python floor is 3.15; the
+  `pgzero_gl` sentence no longer says a final type is subclassed.
+- `transform-and-composable-function-layer.md`: two factories use the shared rotor
+  factory, not four; the line-to-line maps are listed.
+- `book-and-docs-pipeline.md`: `api.rst`'s modules, seven scene helpers, where
+  `TABLE_CELL_WIDTH` lives. `frames-qr-and-reciprocal-frames.md`: the 3D symbolic tests
+  are marked `slow`. `generated-algebra-generation-cost.md`: the gate is
+  `make test-all-dims`; module sizes. `gl-toolkit.md`: thirteen shaders.
+  `python-coding-standard-gacalc.md` and a `Makefile` comment: the notebooks are in the
+  `ty` gate. `pyright-sympy-coefficient-typing.md`: basedpyright is the pinned checker.
+  `high-school-geometry-objects.md`: `rejected_away_from`.
+- Status lines: `pseudoscalar-square-sign.md`, `scalar-vs-real-naming.md`,
+  `symbolic-equality.md`, `numeric-symbolic-mode.md`, `reduction-to-natural-basis.md`,
+  `unit-bivector-and-rotors.md`, and the "Last updated" headers of `design-decisions.md`
+  and `generated-product-typing.md`.
+- `type-annotation-exemptions.md`: the count is 104 rows in 25 files, split into
+  classified-out, vendored, listed and 16 unclassified rows. The 16 are named in
+  `tasks/low-code-cleanups-and-licence-headers.md`.
 
-1. Rewrite the architecture doc's counts and tables from the tree
-   (`ls proofs/GacalcProofs`, `python tools/check_lean_arch_doc_names.py`).
-2. Rewrite the outline's status from `notebooks/README.md` and the toctree.
-3. `galgebra-comparison.md` as question 1 decides.
-4. Work through §1.2 and §2.2 item by item, reading the code for each.
-5. Harvest the five decisions into the docs that own their topics, after confirming each
-   in its archived task.
+## Links and damage
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
+- 21 `[[slug]]` links in five docs are repo-root paths.
+- The two orphans are linked: `emacs-lsp-setup.md` from `CLAUDE.md`,
+  `gn-product-structure-options.md` from `geometric-product-associativity.md`.
+- mdformat damage repaired in `contraction-and-dot-definitions.md`,
+  `equality-chain-layout.md`, `book-outline.md` and `book-and-docs-pipeline.md`.
 
-## Decisions
+## Decisions harvested
 
-- Go-ahead given, with "go with your recommendations" (William Emerison Six
-  <billsix@gmail.com>, 2026-12-26).
-- `tasks/reference/galgebra-comparison.md` is cut down to a short capability table and a
-  link to github.com/pygae/galgebra.
+Each was confirmed in its archived task first: the four-part test for keeping a Lean
+theorem (`lean-ga-proof-architecture.md`, "Program decisions"); push a release tag on
+its own and the two rotation helpers deliberately not restored (`design-decisions.md`);
+no widgets (`demo-and-book-notebooks.md`). "A label prints its constants' values" was
+already in `function-notation.md`.
+
+## Already fixed by earlier tasks of this batch
+
+The retired-rule passages (§1.1), `CLAUDE.md` (§1.2, §2.2), `Gn` equality, the exception
+`i(a, b)` raises, and the coding-standard citations.
+
+## Not done
+
+The six passages that narrate history in present-state docs (§1.2) are longer rewrites
+and are `tasks/reference-docs-history-narration.md`, proposed. It also holds the
+colour-rule lead, which no archived task records as a decision.
+
+## Checked
+
+`python tools/check_lean_arch_doc_names.py` ran; each Lean name written into the doc
+exists in `proofs/GacalcProofs/`. The format gate passed. One test file gained two
+annotations (`tests/test_degenerate_input.py`).

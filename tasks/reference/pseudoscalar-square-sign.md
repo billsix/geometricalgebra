@@ -198,12 +198,11 @@ serves both `reverse()` and the square of the pseudoscalar with one function.
 
 ## In the code
 
-- **`base.pseudoscalar_squared_sign(r)`** returns this `±1`. As of Phase 1 it computes
-  it the slow, obviously-correct way — it *actually squares* the r-dimensional unit
-  pseudoscalar (`Gn.unit_pseudoscalar_squared(r).scalar_part()`) — deliberately, so the
-  code matched a fact before we optimized. The Phase-2 change (see the task) swaps in
-  the proven closed form `(-1) ** ((r * (r - 1)) // 2)`, keeping the slow line as a
-  comment so a reader sees they're the same calculation.
+- **`base.pseudoscalar_squared_sign(r)`** returns this `±1` by the proven closed form
+  `(-1) ** ((r * (r - 1)) // 2)`. A comment beside it keeps the slow, obviously correct
+  way, squaring the r-dimensional unit pseudoscalar
+  (`Gn.unit_pseudoscalar_squared(r).scalar_part()`), so a reader sees the two are the
+  same calculation.
 - **Callers:** `Gn.reverse()` and `exp()` call it per use; the generator evaluates it at
   code-gen time and bakes a constant `±1` into each generated `reverse()`, so the
   specialized classes pay nothing at runtime either way.
@@ -226,10 +225,9 @@ decision.)
 
 ## Related
 
-- \[[gn-multiplication-by-hand]\] (`tasks/reference/gn-multiplication-by-hand.md`) — the
-  **general** slide-flip-annihilate account of the geometric product; this doc is its
-  special case `I_r²`. Read that first for the mechanism, this for the pseudoscalar
-  sign.
+- `tasks/reference/gn-multiplication-by-hand.md` — the **general** slide-flip-annihilate
+  account of the geometric product; this doc is its special case `I_r²`. Read that first
+  for the mechanism, this for the pseudoscalar sign.
 - `tasks/archive/2026/08/16/prove-blade-square-sign-equals-pseudoscalar-squared.md` —
   the task this doc proves (Phase 2).
 - The associativity write-up in
