@@ -26,7 +26,12 @@ the `git log` and `tasks/archive/` for the older history.
 
 - `gacalc.nbdisplay.show_equal(*steps, match_terms=False)` and `equality_chain_latex`: a
   chain of equalities for a notebook, with the values checked equal and cancelling or
-  matching terms numbered.
+  matching terms numbered. A long chain is one block with every `=` in one column and a
+  row for each blade. When the two ends print alike, one of them must be given a name,
+  or it raises `ValueError`.
+
+- `gacalc.base.blade_term_groups` and the `TermGroup` alias: each blade's term of a
+  value, in pieces a row can break between.
 
 - **`gacalc.base.set_basis_names("time", "distance")`** names the basis vectors in
   printed LaTeX, in the `epixscene` figures, on the deprecated 3D plot's axes and on the

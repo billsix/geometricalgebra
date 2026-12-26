@@ -218,10 +218,12 @@ show_equal(
 # %%
 r_in_5: MultiVectorBase = b_in_5.rejected_away_from(a_in_5)
 show_equal(
+    r"|\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|^2",
     a_in_5.wedge(b_in_5).magnitude_squared(),
     sympy.simplify(
         sympy.sympify(a_in_5.magnitude_squared() * r_in_5.magnitude_squared())
     ),
+    r"|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{r}}|^2",
 )
 
 # %% [markdown]

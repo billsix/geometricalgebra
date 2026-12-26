@@ -236,10 +236,20 @@ across
 # and it is the wedge:
 
 # %%
-show_equal(across, a ^ b)
+show_equal(
+    r"\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})",
+    across,
+    a ^ b,
+    r"\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+)
 
 # %% [markdown]
 # Together they are the whole product $\vec{\mathbf{a}} * \vec{\mathbf{b}}$:
 
 # %%
-show_equal(a * b - along, across)
+show_equal(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{b}} - \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})",
+    a * b - along,
+    across,
+    r"\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})",
+)

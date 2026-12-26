@@ -1,22 +1,13 @@
 # Lay out long equality chains so a student can tell the sides apart
 
-**Status:** in progress (go-ahead from William Emerison Six <billsix@gmail.com>,
-2026-12-26, on branch `readable-equality-chains-and-2d-notebook`)
+**Done 2026-12-26**, on branch `readable-equality-chains-and-2d-notebook`. Asked for and
+decided by William Emerison Six <billsix@gmail.com>, 2026-12-26; done by Fable.
 
-**Priority:** 2
-
-**Difficulty:** 6
-
-**Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-26. To be done by
-Fable.
-
-## BLUF
-
-`show_equal` is liked, but a long chain is hard to read: a side runs over several lines
-and the reader cannot tell which lines belong to which side of the `=`. Research better
-layouts, render every chain and look at it, show the maintainer the candidates on the
-worst cases, and apply the one chosen. Done means a student can see at a glance where
-each side starts and ends, in Jupyter, in the book's HTML and in its PDF.
+A long `show_equal` chain could not be read: a side ran over several rows and nothing
+showed which rows belonged to which side of the `=`. All 260 chains in `notebooks/` were
+typeset and read, five layouts were drawn on the eight worst, the maintainer chose one,
+and `equality_chain_latex` now prints it. What the layout is, why, the layouts not
+chosen and the sources: **`tasks/reference/equality-chain-layout.md`**.
 
 ## The maintainer's words
 
@@ -28,71 +19,15 @@ off of the main procedure, if warranted. obviously, if there is commonality, use
 but, these equations aren't going to change daily, and even if they were, the highest
 goal is understandability for the student."
 
-## Context
+## What was found
 
-- The code: `src/gacalc/nbdisplay.py` (`equality_chain_latex`, `show_equal`, `_fits`,
-  `_matched_bodies`, `_cancelling_body`, `_LONGEST_NAME`, `_LONGEST_STEP`) and, for how
-  one value breaks into rows, `src/gacalc/base.py` (`LATEX_LINE_WIDTH`,
-  `latex_visible_length`, `latex_rows`, `latex_broken`). Tests:
-  `tests/test_equality_chain.py` and the doctests.
-- 258 `show_equal` calls in 41 notebooks, 109 of them in `everything-in-2d.py`.
-- The rule in force: a chain `left = … = right`, never `left − right = 0`, with numbered
-  `\underbrace` on terms that cancel or match (`CLAUDE.md`, "Book: one name per
-  operation"). `match_terms=True` already shows a law's two sides as separate displays.
-- How it was built:
-  `tasks/archive/2026/12/26/equality-chains-instead-of-show-difference.md`.
-- A layout has to work in MathJax (Jupyter, HTML) and in lualatex (PDF). `make docs`
-  fails on an equation past the margin or taller than the page
-  (`tools/check_math_overflow.py`).
-- `make ci-local` leaves a lean image tagged `gacalc:latest`, with no ePiX; check
-  `podman images` before rendering.
-
-## Plan
-
-1. **Render every chain** from the notebooks as they are, and look at each. Keep the
-   images in a gitignored folder under `output/`. Sort the unreadable ones by what makes
-   them so (long side, fraction, braces, many blades, long name). Also count the rows of
-   each step from its LaTeX, so the worst cases are picked by measurement as well as by
-   eye.
-2. **Research online** how long equalities are typeset for readers: the `amsmath`
-   manual's alignment environments, style guides on breaking equations, and textbook
-   practice. Cite what is used. Check what MathJax supports before relying on a package.
-3. **Study the code** named above.
-4. **Draw at least three strategies** on the same handful of worst cases. Starting
-   points, none tried yet:
-   - every `=` in one column, the continuation rows of a side indented past it, and more
-     space between sides than between the rows of one side;
-   - each side displayed by itself under a label (left side, right side), then a short
-     line saying they are equal;
-   - a short chain of names and small forms, with each long expansion set out below it;
-   - a multivector set out one blade per row, so the two sides are compared blade by
-     blade;
-   - a bracket or rule that encloses each side.
-5. **Show the maintainer** the strategies side by side, with a recommendation. Change no
-   notebook's output before the choice.
-6. **Apply** the choice. Separate functions for separate shapes of equality are welcome
-   where one layout does not serve them all; share what they have in common.
-7. Render every chain again and look at each; run the format gate, the tests,
-   `make check-notebooks` and `make docs`.
-
-## Steps 1 to 4: what was found (2026-12-26)
-
-Scripts: `tasks/adhoc/equality-chains-readable-layout/` (`collect_chains.py` runs every
-notebook and records what each `show_equal` call displays; `layouts.py` measures the
-records and sets chosen ones out in each candidate layout; `render_chains.py` typesets a
-set of records with lualatex and writes the same set as a MathJax page). Their output is
-in the gitignored `output/equality-chains/`. The scripts ran in the project's container
-(`make shell-exec EXPOSE_PORT= CMD=...`, the port left out so two can run at once); the
-MathJax page was screenshot with the sandbox's `chromium-browser --headless`, which the
-image does not have, and `pdftoppm` made the page images.
-
-### The count
+### The count (before the change)
 
 260 calls run (a few are in loops, so more than the 258 in the source). 122 display one
 line. 138 display an `aligned` block, and in 64 of those some side has several rows. All
 260 were typeset and looked at, the 138 at reading size.
 
-### Why a long chain cannot be read
+### Why a long chain could not be read
 
 `equality_chain_latex` joins the steps as `&S0 \\ &\quad = S1 \\ &\quad = S2`, and a
 step too long for a line is itself an `aligned` block (`latex_broken`). TeX and MathJax
@@ -110,75 +45,15 @@ Worst cases, one of each kind: `everything-in-2d.py` line 3677 (five steps, brac
 `angle-in-any-dimension.py` 184 (no blades), `reflection-3d.py` 111 and `dual-3d.py` 176
 (three dimensions). `layouts.py` holds this list as `CASES`.
 
-### What is written about breaking equations
+Four more defects showed in the renders: six calls displayed nothing (both values too
+wide to print, no names); 47 chains showed the same text at both ends, `X = X` (22) or
+`X = Y = X` (25), with no names; 36 chains had a fraction inside half-height
+parentheses, because `\left(` was swapped for `(` so that a side could break across
+rows; and `+ -` was printed where a negative term followed a plus.
 
-- Donald Knuth, *The TeXbook*, chapter 19, "Displayed Equations": a displayed formula
-  breaks **before** a binary operation or a relation, and a continuation row starts at
-  least two quads to the right of where the broken subformula began. The rule as quoted
-  online: https://docs.aspose.com/tex/java/latex-math-displayed-equations
-- American Mathematical Society, *User's Guide for the amsmath Package* (`amsldoc`),
-  "Displayed equations": `split` and `aligned` put the relation symbols in one column; a
-  row that continues a side is indented by hand past that column (`&\qquad`).
-  https://www.math.uni-bielefeld.de/~rost/amslatex/doc/amsldoc.pdf
-- Michael Downes, "Breaking equations", *TUGboat* 18(3), 1997 (the `breqn` package): a
-  break falls before a `+` or `−`, and the rows of a right-hand side hang to the right
-  of the relation. https://tug.org/TUGboat/tb18-3/tb56down.pdf
-- MathJax 3.2's `ams` extension supports `aligned`, `alignedat`, `array` (with `[t]` and
-  a `|` column rule) and `\\[1.5ex]`
-  (https://docs.mathjax.org/en/v3.2/input/tex/extensions/ams.html); `multlined` needs
-  the `mathtools` extension
-  (https://docs.mathjax.org/en/v3.2/input/tex/extensions/mathtools.html), which Jupyter
-  does not load. Every candidate below was rendered in MathJax 3 and in lualatex, and
-  uses only `aligned`, `array`, `\phantom`, `\qquad` and `\\[...]`.
-- Ellen Swanson, *Mathematics into Type* (the AMS copy-editing rules) could not be read:
-  the AMS site refused the download
-  (https://community.ams.org/arc/styleguide/mit-2.pdf). Nothing here rests on it.
-
-### The candidates
-
-Each is drawn on the eight worst cases, beside the layout as it is now:
-`output/equality-chains/candidates.pdf` (lualatex, 37 pages) and
-`output/equality-chains/candidates.html` (MathJax; open it in a browser).
-
-- **A, hanging.** One flat block. Every `=` is in one column at the left, at the first
-  row of the side it starts; a side's later rows are indented two quads past it; a gap
-  of 1.5ex separates sides and there is none inside a side. A short name stays left of
-  the first `=`, on the first row.
-- **B, ruled.** A, and a side of several rows has a vertical rule down its left. The
-  rule needs an `array`, which sets its fractions in the small text size.
-- **C, labelled sides.** Each side by itself after `(1)`, `(2)`, …, then a last line
-  `(1) = (2) = (3)`.
-- **D, summary first.** `(1) = (2) = x_1 * e_1 + x_2 * e_2` on one line, then "where"
-  and each numbered side written out.
-- **E, a row per blade.** A, and a side of several rows starts a new row at each blade:
-  the rows of one blade's coefficient are indented, the next blade's `+ (` is not. In
-  `layouts.py` this is cut from the rows as they are; built for real, each blade's
-  coefficient would be broken into rows by itself.
-
-**Recommended: E**, for every chain that does not fit one line. It keeps the chain a
-written proof would have (the rule in `CLAUDE.md`), answers "where does this side start"
-with the `=` and "which rows belong together" with the indent and the gap, and lets two
-sides be compared blade against blade because each blade starts a row. A is the same
-without the blade rows and is the fallback for a side that has no blades (a number). C
-and D make the reader look up numbers, and D puts the sentence before what it is about;
-B adds ink without adding information once the gap is there.
-
-### Other things the renders showed
-
-None is layout; each needs the maintainer's word before it is changed.
-
-1. **Six calls display nothing**: both values are too wide to print and there are no
-   names, so the chain is empty. `angle-in-any-dimension.py` 117, `defining-g2.py` 273,
-   `displayg3.py` 210, `everything-in-2d.py` 2663 and 2681, `reflection-3d.py` 279.
-2. **47 chains show the same text on both ends**, `X = X` (22) or `X = Y = X` (25), with
-   no name on either side: two values built in different ways print alike, and the
-   reader cannot tell what was compared. Examples: `geometric-product.py` 162,
-   `everything-in-2d.py` 1200, `bootstrap-projection.py` 305.
-3. **A fraction inside plain parentheses** (36 chains): `_cancelling_body` and
-   `latex_broken` swap `\left(` for `(` so a side can break across rows, and the
-   parenthesis then stands half the height of the fraction beside it.
-4. **`+ −`** where a negative coefficient follows a plus (`bootstrap-product.py` 385,
-   `proof-reciprocal-frame.py` 134).
+Five layouts were drawn on the eight worst chains, in lualatex and in MathJax: A
+hanging, B ruled, C labelled sides, D summary first, E a row per blade. The reference
+doc describes each and why E was chosen.
 
 ## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-26)
 
@@ -196,6 +71,45 @@ None is layout; each needs the maintainer's word before it is changed.
 6. **The general LaTeX layout advice goes to the sandboxes' shared docs**, as a task of
    its own, not started: `tasks/port-latex-math-layout-advice-to-the-sandboxes.md`.
 
-## Open questions
+## What was done
 
-None.
+- **`src/gacalc/base.py`:** `blade_term_groups` (and the `TermGroup` alias) gives each
+  blade's term of a value as an opening, its pieces and a closing. `blade_dict_latex` is
+  built on it and prints what it printed before.
+- **`src/gacalc/nbdisplay.py`:** a side of a chain is a list of those groups (`Side`).
+  `_dict_side`, `_cancelling_side` and `_matched_sides` build sides; `_group_rows` and
+  `_side_rows` cut one into rows, a row started at each blade; `_chain_block` sets the
+  sides out as one flat `aligned` block. `_chain_block`'s docstring carries the source
+  links. `show_equal(..., match_terms=True)` displays each side through the same block.
+- **Parentheses around a fraction** are `\left(` and `\right)` on one row and `\biggl(`,
+  `\biggr)` across rows. A fraction that itself holds fractions is taller than
+  `\biggl(`; two chains have one (`bootstrap-rotation-from-projection.py` 417,
+  `everything-in-2d.py` 2753), and their parentheses are still shorter than it.
+- **`+ -`:** a term that starts with a minus sign takes no plus in front of it.
+- **Names (decision 3):** `equality_chain_latex` raises `ValueError` when the first and
+  the last value print alike and neither end of the chain is a name. One name is enough
+  for the function; the 47 calls each got a name on both sides, written from the
+  sentence above the call, by
+  `tasks/adhoc/equality-chains-readable-layout/name_alike_ends.py` (run twice; the
+  second run changed nothing).
+- **The six calls that display nothing** still display nothing:
+  `tasks/show-equal-displays-nothing.md`.
+- **Docs:** `tasks/reference/equality-chain-layout.md` (new), pointers in `CLAUDE.md`
+  and `tasks/reference/lean-python-notebook-workflow.md`, and the `CHANGELOG.md` entry
+  for `show_equal`, which is not yet released.
+
+## How it was checked
+
+- Every notebook was run again and its 260 displays recorded. The 133 that are a block
+  were typeset with lualatex and read at reading size, the 127 one-line chains at a
+  smaller size; no box was overfull. Four of the longest were also rendered by MathJax 3
+  in headless Chromium and matched.
+- `tests/test_equality_chain.py`: the flat block, the row per blade, the gap between
+  sides, the tall parentheses, the minus sign and the three name cases.
+- The format gate (`entrypoint/format.sh`), `pytest -m "not slow"` (2077 passed),
+  `basedpyright notebooks/` (0 errors), and `make docs` with its overflow check.
+
+The scripts ran in the project's container (`make shell-exec EXPOSE_PORT= CMD=...`).
+Three sandbox tools the image does not have were used on their output:
+`chromium-browser --headless` for the MathJax screenshots, `pdftoppm` and `magick` for
+page images.

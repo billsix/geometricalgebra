@@ -102,7 +102,12 @@ second_then_first
 # They are equal:
 
 # %%
-show_equal(first_then_second, second_then_first)
+show_equal(
+    r"R_{\theta_2}(R_{\theta_1}(\vec{\mathbf{x}}))",
+    first_then_second,
+    second_then_first,
+    r"R_{\theta_1}(R_{\theta_2}(\vec{\mathbf{x}}))",
+)
 
 # %% [markdown]
 # Each order is the single rotation by $\theta_1 + \theta_2$:
@@ -114,7 +119,12 @@ x.rotate(theta_1 + theta_2).simplified()
 # It equals the first order's:
 
 # %%
-show_equal(first_then_second, x.rotate(theta_1 + theta_2))
+show_equal(
+    r"R_{\theta_2}(R_{\theta_1}(\vec{\mathbf{x}}))",
+    first_then_second,
+    x.rotate(theta_1 + theta_2),
+    r"R_{\theta_1 + \theta_2}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # Drawn at the plot values: $\vec{\mathbf{x}}$ turned by $\theta_1$ first (green) or by

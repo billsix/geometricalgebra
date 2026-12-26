@@ -1197,7 +1197,12 @@ blend_figures.blend(
 # **Check:** the rotation built from the definition is the blend.
 
 # %%
-show_equal(rotation_by(theta)(x), blend)
+show_equal(
+    r"\text{the rotation from the definition}",
+    rotation_by(theta)(x),
+    blend,
+    r"\text{the blend}",
+)
 
 # %% [markdown]
 # **A rotation commutes with the quarter turn. So it is fixed by where it sends one
@@ -1222,7 +1227,12 @@ show_equal(
 # **Check:** gacalc's rotation is $R_\theta(\vec{\mathbf{x}})$.
 
 # %%
-show_equal(x.rotate(theta), rotation_by(theta)(x))
+show_equal(
+    r"\text{gacalc's rotation}",
+    x.rotate(theta),
+    rotation_by(theta)(x),
+    r"R_\theta(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # ## Rotate from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$
@@ -1530,7 +1540,12 @@ show_perpendicular(project(onto=a)(x), reject(away_from=a)(x))
 # **Check:** twice.
 
 # %%
-show_equal(project(onto=a)(project(onto=a)(x)), project(onto=a)(x))
+show_equal(
+    r"\operatorname{proj}_{\vec{\mathbf{a}}}(\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}))",
+    project(onto=a)(project(onto=a)(x)),
+    project(onto=a)(x),
+    r"\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # **The two tests, for any $\vec{\mathbf{a}}$. $\vec{\mathbf{b}}$ is parallel to
@@ -1640,13 +1655,23 @@ is_perpendicular(at_values(a, values), at_values(b, values))
 # **Check:** gacalc's projection is the one above.
 
 # %%
-show_equal(Vector.project(onto=a)(x), project(onto=a)(x))
+show_equal(
+    r"\text{gacalc's projection}",
+    Vector.project(onto=a)(x),
+    project(onto=a)(x),
+    r"\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # **Check:** gacalc's rejection is the one above.
 
 # %%
-show_equal(Vector.reject(away_from=a)(x), reject(away_from=a)(x))
+show_equal(
+    r"\text{gacalc's rejection}",
+    Vector.reject(away_from=a)(x),
+    reject(away_from=a)(x),
+    r"\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # ## Reflect across $\vec{\mathbf{a}}$
@@ -2357,7 +2382,12 @@ projection_product_figures.product(
 # **Check.** This formula is gacalc's definition of `project`.
 
 # %%
-show_equal(projection, project(onto=a)(x))
+show_equal(
+    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+    projection,
+    project(onto=a)(x),
+    r"\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
 
 # %%
 rejection: Vector = ((x ^ a) * a.inverse()).simplified()
@@ -2367,7 +2397,12 @@ rejection
 # **Check.** This formula is gacalc's definition of `reject`.
 
 # %%
-show_equal(rejection, reject(away_from=a)(x))
+show_equal(
+    r"(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+    rejection,
+    reject(away_from=a)(x),
+    r"\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # **Reflection, $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$.**
@@ -2387,7 +2422,12 @@ reflection
 # **Check:**
 
 # %%
-show_equal(reflection, reflect(across=a)(x))
+show_equal(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}",
+    reflection,
+    reflect(across=a)(x),
+    r"\operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # **Rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$,
@@ -2467,9 +2507,11 @@ show_equal((b * a) * x, x * (a * b))
 
 # %%
 show_equal(
+    r"\text{the two reflections}",
     reflected_twice,
     G.from_real(1 / (a.magnitude_squared() * b.magnitude_squared()))
     * (x * (a * b) * (a * b)),
+    r"\text{the right side}",
 )
 
 # %% [markdown]
@@ -2687,7 +2729,12 @@ show_equal((h * reflection * h.inverse()).simplified(), sandwich)
 # **Check:** gacalc's versor is $R$.
 
 # %%
-show_equal(G.versor_from_vectors(from_vector=a, to_vector=b), R)
+show_equal(
+    r"\text{gacalc's versor}",
+    G.versor_from_vectors(from_vector=a, to_vector=b),
+    R,
+    r"R",
+)
 
 # %% [markdown]
 # **In gacalc** the rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$ as a
@@ -2743,7 +2790,7 @@ by_rotating
 # **Check:**
 
 # %%
-show_equal(by_subtracting, by_rotating)
+show_equal(r"\text{by subtracting}", by_subtracting, by_rotating, r"\text{by rotating}")
 
 # %% [markdown]
 # **Divide the area by $\vec{\mathbf{a}}$**,
@@ -2763,7 +2810,7 @@ by_dividing
 # **Check:**
 
 # %%
-show_equal(by_subtracting, by_dividing)
+show_equal(r"\text{by subtracting}", by_subtracting, by_dividing, r"\text{by dividing}")
 
 # %% [markdown]
 # **Multiply the area by $\vec{\mathbf{a}}$** (Hestenes),
@@ -2780,7 +2827,12 @@ by_multiplying
 # **Check:**
 
 # %%
-show_equal(by_multiplying, G.from_real(a.magnitude_squared()) * by_subtracting)
+show_equal(
+    r"\text{by multiplying}",
+    by_multiplying,
+    G.from_real(a.magnitude_squared()) * by_subtracting,
+    r"|\vec{\mathbf{a}}|^2 * (\text{by subtracting})",
+)
 
 # %% [markdown]
 # **Quarter turn $\vec{\mathbf{a}}$:** the same line, since everything perpendicular to
@@ -2844,7 +2896,12 @@ frame.orthogonal_vectors()[1].simplified()
 # **Check:** gacalc's second perpendicular vector is the rejection.
 
 # %%
-show_equal(frame.orthogonal_vectors()[1], by_subtracting)
+show_equal(
+    r"\text{gacalc's second perpendicular vector}",
+    frame.orthogonal_vectors()[1],
+    by_subtracting,
+    r"\text{the rejection}",
+)
 
 # %% [markdown]
 # ## QR
@@ -3551,8 +3608,10 @@ show_equal(
 
 # %%
 show_equal(
+    r"\text{gacalc's inverse by peeling}",
     inverse(frame.to_invertible_function(inverse_method=InverseMethod.PEEL))(x),
     inverse(f_peel)(x),
+    r"\text{the peel above}",
 )
 
 # %% [markdown]

@@ -245,7 +245,12 @@ projection
 # They are equal:
 
 # %%
-show_equal(projection, by_rotation_projection)
+show_equal(
+    r"\text{the projection through the product}",
+    projection,
+    by_rotation_projection,
+    r"\text{the projection by rotating}",
+)
 
 # %% [markdown]
 # Step 2's rejection, by rotating:
@@ -263,7 +268,12 @@ rejection
 # They are equal:
 
 # %%
-show_equal(rejection, by_rotation_rejection)
+show_equal(
+    r"\text{the rejection through the product}",
+    rejection,
+    by_rotation_rejection,
+    r"\text{the rejection by rotating}",
+)
 
 # %% [markdown]
 # ### Together they give back $\vec{\mathbf{x}}$, since $\vec{\mathbf{x}} * \vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = \vec{\mathbf{x}}$

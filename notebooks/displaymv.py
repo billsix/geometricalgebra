@@ -441,7 +441,9 @@ B_inverse
 # This is gacalc's inverse: $|B|^2 * B^{-1}$ is $\tilde{B}$:
 
 # %%
-show_equal(B_squared_value * B_ab.inverse(), B_ab.reverse())
+show_equal(
+    r"|B|^2 * B^{-1}", B_squared_value * B_ab.inverse(), B_ab.reverse(), r"\tilde{B}"
+)
 
 # %% [markdown]
 # Term by term, $B^{-1} * B$: every plane part cancels, and the like terms add to
@@ -692,7 +694,12 @@ show_mult(B, B.dual(3))
 
 # %%
 B_squared_value = (B.reverse() * B).scalar_part()
-show_equal(B_squared_value * B.dual(3).inverse(), B_dual)
+show_equal(
+    r"|B|^2 * (\text{the dual})^{-1}",
+    B_squared_value * B.dual(3).inverse(),
+    B_dual,
+    r"\text{the dual}",
+)
 
 # %% [markdown]
 # Term by term, $B$ times the inverse of its dual, with $|B|^2$ by name:

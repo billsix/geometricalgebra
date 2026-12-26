@@ -280,7 +280,12 @@ x.projected_onto(a).simplified()
 # They are equal:
 
 # %%
-show_equal(projection, x.projected_onto(a))
+show_equal(
+    r"\text{the projection built here}",
+    projection,
+    x.projected_onto(a),
+    r"\text{gacalc's projection}",
+)
 
 # %% [markdown]
 # ### The projection plus the rejection is $\vec{\mathbf{x}}$

@@ -266,7 +266,12 @@ sandwich
 # It equals the reflection built by rotating:
 
 # %%
-show_equal(sandwich, reflection)
+show_equal(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}",
+    sandwich,
+    reflection,
+    r"\text{the reflection built by rotating}",
+)
 
 # %% [markdown]
 # ## Checks, for every $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$
