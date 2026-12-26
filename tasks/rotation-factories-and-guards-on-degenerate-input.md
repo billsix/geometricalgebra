@@ -1,58 +1,61 @@
-# Rotation factories and guards disagree or fail on degenerate input
+# One documented behaviour for each degenerate input
 
-**Status:** approved 2026-12-26; not started
-
-**Priority:** 5
-
-**Difficulty:** 4
-
-**Created:** 2026-12-26
+**Done:** 2026-12-26, on branch `review-2026-12-26-follow-up-tasks`. Approved by William
+Emerison Six <billsix@gmail.com>, 2026-12-26.
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §4.2 F15
 
-## BLUF
+The review found the from/to rotation factories answering opposite vectors four ways,
+and four other functions failing or misleading on edge input. Each case was reproduced
+in the container, pinned by a test written first (`tests/test_degenerate_input.py`, 13
+tests), then fixed.
 
-The rotation factories answer anti-parallel input four different ways, and four other
-functions fail or mislead on edge input. Done means one documented behaviour per case,
-raised from a guard with a message, and tests that pin it.
+| Input | Before | Now |
+| -- | -- | -- |
+| `versor_from_vectors(a, -a)` | the zero versor | `ValueError`, "opposite directions" |
+| `rotor_from_vectors(a, -a)`, `versor_rotation(a, -a)` | bare `ZeroDivisionError` | the same `ValueError` |
+| `projection_rotation` of two parallel symbols of unknown sign | `ValueError` "opposite directions" | `ValueError` saying it cannot tell |
+| `3 @ identity()` | `RecursionError` | `TypeError` |
+| `project_nb` / `reject_nb` with an `e_4` coordinate | the coordinate dropped | `ValueError` |
+| `project_nb` / `reject_nb` on a 𝒢₂ value | an unpacking `ValueError` | `ValueError` naming three dimensions |
+| `normalize` of `(sin(x)^2 + cos(x)^2 - 1) * e_1` | `0/0`, `nan` once simplified | `ZeroDivisionError` |
+| `scale_non_uniform(2.0, 4.0)` on floats | `sympy.Float` | Python `float` |
 
-## Context
+## How
 
-- The findings were re-checked on 2026-12-26: no file under `src/`, `tools/`, `tests/`,
-  `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
-  (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
-  Source line first, and find each site by its text, since line numbers move.
-- Anti-parallel vectors: `projection_rotation` raises `ValueError`; `versor_rotation`
-  and `rotor_from_vectors` raise a bare `ZeroDivisionError`; `versor_from_vectors`
-  returns the zero versor. With two unsigned symbols on one axis `projection_rotation`
-  raises "opposite directions" though that is undecided.
-- `ComposableFunction.__rmatmul__` (`src/gacalc/functions.py`): `3 @ identity()` raises
-  `RecursionError`.
-- `project_nb` / `reject_nb` (`src/gacalc/naturalbasis.py`) have no dimension guard: a
-  4D input silently loses `e_4`; a 2D input dies unpacking.
-- `normalize` on a lazy value whose coefficient is a hidden zero returns `nan` after
-  `simplified()`, against its docstring (`src/gacalc/base.py`).
-- `scale_non_uniform` puts a sympy `Float` into all-float input
-  (`src/gacalc/transforms.py`).
-- No test pins any of these (§6.2). Guards: `@validation_guard`, raised by the code that
-  finds the fault (`tasks/reference/python-coding-standard-gacalc.md`); the factories:
-  `tasks/reference/transform-and-composable-function-layer.md` and
-  `unit-bivector-and-rotors.md` (its line 62 names the wrong exception).
+- **`MultiVectorBase.require_not_opposite`** (`src/gacalc/base.py`), a
+  `@validation_guard`: raises when the product `b * a` has no bivector part and a
+  negative scalar part. `versor_from_vectors` calls it, so `rotor_from_vectors` and
+  `versor_rotation` get it; `projection_rotation` calls it in its parallel branch.
+- **Unknown sign is not opposite.** For `s * e_1` and `t * e_1` the versor
+  `s * t + |s| * |t|` is a value and is returned. `projection_rotation` has to choose
+  between the identity and an error, so it raises and says the symbols need a sign.
+- **The 𝒢₂ `rotation_from_to` is left alone:** in the plane a half turn is well defined,
+  so the guard is separate from `require_rotation_endpoints`, which it shares.
+- `__matmul__` and `__rmatmul__` return `NotImplemented` for an operand that is not a
+  `ComposableFunction`.
+- `normalize` tests its magnitude with `_coef_eq`, which simplifies a symbolic one. The
+  everyday suite took 126 s with it, as before.
+- `scale_non_uniform` converts its answer to Python floats when it was given plain
+  numbers with a float among them. The conversion is in a nested `keeping_floats`,
+  outside the body region the book prints.
 
-## Plan
+## Docs
 
-1. Tests first for each case.
-2. One guard for anti-parallel input shared by the four factories (`ValueError`, naming
-   the two vectors).
-3. Return `NotImplemented` from `__rmatmul__` for a non-function; add the dimension
-   guard; make `normalize` raise on a zero it can detect; keep floats in
-   `scale_non_uniform`.
-4. Correct the two reference docs. `CHANGELOG.md`: Fixed.
+`CHANGELOG.md` `[Unreleased]`, Fixed (five entries).
+`tasks/reference/transform-and-composable-function-layer.md` has the opposite-vectors
+rule beside the zero-vector rule. `tasks/reference/unit-bivector-and-rotors.md` named
+`ZeroDivisionError` for `i(a, b)` on parallel vectors; it raises `ValueError`.
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
+## Not done here
 
-## Decisions
+`a.projected_onto(B)` for a zero bivector `B` returns the zero vector while
+`reflected_across(B)` raises (found in
+`tasks/archive/2026/12/26/state-missing-conditions-on-proof-pages.md`). It is not in the
+review's list and has no task yet.
 
-- Go-ahead given, with "go with your recommendations" (William Emerison Six
-  <billsix@gmail.com>, 2026-12-26).
+## Checked
+
+The 13 new tests failed before the change in the ways the table's "Before" column says
+(the reproduction run) and pass now. The everyday suite: 2127 passed, 2 skipped. The
+format gate passed. The slow tests run with `make ci-local` before the merge request.

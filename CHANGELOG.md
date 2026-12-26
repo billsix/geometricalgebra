@@ -35,6 +35,21 @@ the `git log` and `tasks/archive/` for the older history.
   `gacalc.standardposition` is now `gacalc.naturalbasis`, and its `project_sp` /
   `reject_sp` are `project_nb` / `reject_nb`. There are no aliases under the old names.
 
+### Fixed
+
+- `versor_from_vectors`, `rotor_from_vectors` and `versor_rotation` raise `ValueError`
+  for two vectors that point in opposite directions, as `projection_rotation` does. The
+  first used to return the zero versor and the other two a bare `ZeroDivisionError`.
+  `projection_rotation` no longer calls two parallel symbolic vectors of unknown sign
+  "opposite"; its `ValueError` says it cannot tell.
+- `3 @ f` for a `ComposableFunction` `f` raises `TypeError` (it was a `RecursionError`).
+- `project_nb` and `reject_nb` raise `ValueError` for a vector with a coordinate past
+  `e_3` (it was dropped without a word) and for a 𝒢₂ value (it was an unpacking error).
+- `normalize` raises `ZeroDivisionError` for a symbolic value whose magnitude simplifies
+  to zero, as its docstring says; it used to return `0/0`.
+- `scale_non_uniform` and its inverse return Python floats for float input (they
+  returned `sympy.Float`). Integers stay exact.
+
 ### Added
 
 - `gacalc.nbdisplay.show_equal(*steps, match_terms=False)` and `equality_chain_latex`: a

@@ -56,6 +56,18 @@ late-bind the basis from `type(vector).basis_vector(i)` (module docstring
   Record: `tasks/archive/2026/11/10/rotation-factories-zero-vector-rule.md`;
   `tests/test_rotation_zero_vector_rule.py`.
 
+- **The opposite-vectors rule** (2026-12-26): the same four factories raise `ValueError`
+  for two vectors that point in opposite directions, through the guard
+  `MultiVectorBase.require_not_opposite`. A half turn singles out no plane, and the
+  versor `b * a + |a| * |b|` would be zero. Two parallel symbolic vectors whose signs
+  are not known are not called opposite: `versor_from_vectors` returns the versor
+  (`s * t + |s| * |t|`), and `projection_rotation`, which must choose between the
+  identity and an error, raises a `ValueError` that says it cannot tell. The 𝒢₂
+  `naturalbasis.rotation_from_to` does not use the guard: in the plane a half turn is
+  well defined. `tests/test_degenerate_input.py` pins these and the other edge cases
+  (`3 @ f`, `project_nb` outside three dimensions, `normalize` of a zero that needs
+  simplifying, floats through `scale_non_uniform`).
+
 - **`g2.rotate_90_degrees()`** (2026-09-06) — the one rotation factory that lives in a
   *generated* module, not `transforms.py`, because it is 𝒢₂-only: the quarter turn is
   `v * e_12` in closed form (exact; no rotor), wrapped as an

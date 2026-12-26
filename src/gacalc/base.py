@@ -1601,7 +1601,9 @@ class MultiVectorBase(abc.ABC):
             ZeroDivisionError: if ``A`` has zero magnitude (for any coefficient
                 kind).
         """
-        if self.magnitude_squared() == 0:
+        # _coef_eq simplifies a symbolic magnitude, so a zero written as
+        # sin(x)**2 + cos(x)**2 - 1 is found here and not returned as 0/0
+        if _coef_eq(self.magnitude_squared(), 0):
             raise ZeroDivisionError("cannot normalize a zero-magnitude multivector")
         return self * (abs(self) ** (-1))
 
@@ -2390,6 +2392,49 @@ class MultiVectorBase(abc.ABC):
                 f"{describe_caller()}: cannot rotate between the zero vector and a "
                 "nonzero vector -- the zero vector has no direction (a rotation from "
                 "zero to zero is the identity)"
+            )
+
+    @staticmethod
+    @validation_guard
+    def require_not_opposite(
+        from_vector: MultiVectorBase,
+        to_vector: MultiVectorBase,
+    ) -> None:
+        """Raise ``ValueError`` if the two nonzero vectors point in opposite directions.
+
+        A rotation from ``a`` to ``b`` turns in the plane the two span.  Opposite
+        vectors are a half turn apart and span no plane, so every plane through them
+        would do and none is singled out: the versor ``b * a + |a| * |b|`` is zero.
+        Vectors known to be parallel whose signs are not known (two unsigned symbols
+        on one axis) pass, since they may point the same way.
+
+        Args:
+            from_vector: the nonzero vector the rotation starts from.
+            to_vector: the nonzero vector the rotation ends at.
+
+        Raises:
+            ValueError: if ``to_vector`` is a negative multiple of ``from_vector``.
+
+        Examples:
+            >>> from gacalc.g3 import Vector, e_1, e_2
+            >>> Vector.require_not_opposite(1 * e_1, 2 * e_1)
+            >>> Vector.require_not_opposite(1 * e_1, 1 * e_2)
+            >>> Vector.require_not_opposite(1 * e_1, -2 * e_1)
+            ... # doctest: +ELLIPSIS
+            Traceback (most recent call last):
+                ...
+            ValueError: <module> (...): from_vector and to_vector point in opposite ...
+        """
+        product: MultiVectorBase = to_vector * from_vector
+        # A bivector part means the two span a plane; the scalar part is their dot
+        # product, negative exactly when parallel vectors point opposite ways.
+        if all(blade == () for blade in product.to_blade_dict()) and (
+            sympy.sympify(product.scalar_part()).is_negative
+        ):
+            raise ValueError(
+                f"{describe_caller()}: from_vector and to_vector point in opposite "
+                "directions (a half turn apart), so they single out no plane of "
+                f"rotation: {from_vector!r}, {to_vector!r}"
             )
 
     def implied_minimal_number_of_dimensions(self) -> int:
@@ -3682,8 +3727,8 @@ class MultiVectorBase(abc.ABC):
         ``R.inverse()`` (= ``R.reverse() / |R|^2``) divides that out, leaving a
         pure rotation.
 
-        (Assumes ``from``/``to`` are not antiparallel; the construction
-        degenerates only on that measure-zero case.)
+        Opposite vectors are a half turn apart and single out no plane, so ``R``
+        would be zero: that is a ``ValueError`` (:meth:`require_not_opposite`).
 
         A rotation from the zero vector to the zero vector is the identity, so its
         versor is ``1``; from zero to a nonzero vector (or back) is an error
@@ -3734,6 +3779,7 @@ class MultiVectorBase(abc.ABC):
             # From zero to zero: the identity rotation, whose versor is 1 (at the
             # versor's own type, the type of the product of two vectors).
             return type(to_vector * from_vector).one()
+        MultiVectorBase.require_not_opposite(from_vector, to_vector)
         # |from| * |to| -- the versor's scalar part, making it the half-angle versor.
         # Kept as the *product of two magnitudes* (two simple sqrts), NOT
         # |to from| = sqrt(|to|^2 * |from|^2): the latter is mathematically equal
@@ -3792,7 +3838,8 @@ class MultiVectorBase(abc.ABC):
         Raises:
             ValueError: if either argument is not a vector (grade 1), or exactly one
                 of them is zero (from zero to zero is the identity rotor 1).
-            ZeroDivisionError: if the vectors are antiparallel (the versor is zero).
+            ValueError: if the vectors point in opposite directions (the versor
+                would be zero; :meth:`require_not_opposite`).
 
         Examples:
             The quarter-turn rotor from ``e_1`` to ``e_2`` has length 1 and needs

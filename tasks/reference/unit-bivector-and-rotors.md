@@ -59,8 +59,8 @@ duplicate `versor_from_vectors` / `plane_rotation`.
   Validates grade-1; returns `a.outer_product(b)`. No parallel guard — the wedge of
   parallel vectors is the legitimate zero bivector.
 - **`i(a, b) → normalize(bivector_from_vectors(a, b))`** — the unit bivector
-  (`i² = −1`). The parallel-vectors guard lands here (normalizing zero raises
-  `ZeroDivisionError`, gacalc ≥ 0.0.16). Classmethod on the **full** classes
+  (`i² = −1`). The parallel-vectors guard lands here: `i` raises `ValueError` ("the two
+  vectors are parallel") before it normalizes. Classmethod on the **full** classes
   `Gn`/`G2`/`G3` (see placement).
 - **`.i()`** — instance method on the graded `Bivector`/`Versor` types, returning the
   value's unit plane. `Bivector.i() = self.normalize()`; `Versor.i()` = the existing

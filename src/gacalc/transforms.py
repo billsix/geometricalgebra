@@ -326,10 +326,14 @@ def projection_rotation(
             both_zero
             or sympy.sympify(from_vector.dot(to_vector).scalar_part()).is_positive
         )
+        if not both_zero:
+            MultiVectorBase.require_not_opposite(from_vector, to_vector)
         if same_way is not True:
             raise ValueError(
-                "projection_rotation: from_vector and to_vector point in opposite "
-                "directions, so no plane of rotation is defined"
+                "projection_rotation: from_vector and to_vector are parallel, and "
+                "their coordinates cannot tell whether they point the same way (the "
+                "identity) or opposite ways (no rotation); give the symbols a sign: "
+                f"{from_vector!r}, {to_vector!r}"
             )
 
         def identity_on_vectors(value: MultiVectorBase) -> MultiVectorBase:
@@ -1261,7 +1265,34 @@ def scale_non_uniform(*factors: Real) -> InvertibleFunction[V]:
         ...     2 * e_1 + 6 * e_2 + 3 * e_3
         ... )
         True
+
+        Floats in, floats out (integers stay exact, as fractions where needed):
+
+        >>> list(scale_non_uniform(2.0, 4.0)(1.0 * e_1 + 1.0 * e_2))
+        [2.0, 4.0, 0]
     """
+
+    def keeping_floats(
+        scale: typing.Callable[[MultiVectorBase], MultiVectorBase],
+    ) -> typing.Callable[[MultiVectorBase], MultiVectorBase]:
+        """``scale``, answering in Python floats when it was given plain numbers with
+        a float among them (the projection inside works in sympy numbers)."""
+
+        def scaled(vector: MultiVectorBase) -> MultiVectorBase:
+            result: MultiVectorBase = scale(vector)
+            numbers: list[Real] = [*factors, *vector]
+            if any(isinstance(number, sympy.Basic) for number in numbers) or not any(
+                isinstance(number, float) for number in numbers
+            ):
+                return result
+            return type(result).from_blade_dict(
+                {
+                    blade: float(coefficient)
+                    for blade, coefficient in result.to_blade_dict().items()
+                },
+            )
+
+        return scaled
 
     # doc-region-begin scale non-uniform body
     def f(vector: MultiVectorBase) -> MultiVectorBase:
@@ -1299,9 +1330,9 @@ def scale_non_uniform(*factors: Real) -> InvertibleFunction[V]:
     return typing.cast(
         InvertibleFunction[V],
         InvertibleFunction(
-            func=f,
+            func=keeping_floats(f),
             latex_repr=function_label("S", [sympy.latex(m) for m in factors]),
-            inverse=f_inv,
+            inverse=keeping_floats(f_inv),
             latex_repr_inv=function_label(
                 "S",
                 [rf"\frac{{1}}{{{sympy.latex(m)}}}" for m in factors],

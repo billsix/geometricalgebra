@@ -209,6 +209,15 @@ def _project_via_natural_basis(
 ) -> MultiVectorBase:
     MultiVectorBase.require_vectors([a, b])
     cls: type[MultiVectorBase] = type(b)
+    # The two turns are in the e_1 e_2 and e_1 e_3 planes: a type without e_3 cannot
+    # make them, and a coordinate past e_3 would be dropped without a word.
+    if getattr(cls, "DIMENSION", 3) < 3 or any(
+        v.implied_minimal_number_of_dimensions() > 3 for v in (a, b)
+    ):
+        raise ValueError(
+            "project_nb / reject_nb: the natural-basis construction is written for "
+            f"three dimensions (e_1, e_2, e_3); got {a!r} and {b!r}"
+        )
     if b == cls.zero():
         raise ValueError("project_nb: cannot project onto the zero vector")
     e_1: MultiVectorBase = cls.basis_vector(1)
