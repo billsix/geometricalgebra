@@ -1,6 +1,7 @@
 # Lay out long equality chains so a student can tell the sides apart
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead from William Emerison Six <billsix@gmail.com>,
+2026-12-26, on branch `readable-equality-chains-and-2d-notebook`)
 
 **Priority:** 2
 
@@ -50,7 +51,9 @@ goal is understandability for the student."
 
 1. **Render every chain** from the notebooks as they are, and look at each. Keep the
    images in a gitignored folder under `output/`. Sort the unreadable ones by what makes
-   them so (long side, fraction, braces, many blades, long name).
+   them so (long side, fraction, braces, many blades, long name). Also count the rows of
+   each step from its LaTeX, so the worst cases are picked by measurement as well as by
+   eye.
 2. **Research online** how long equalities are typeset for readers: the `amsmath`
    manual's alignment environments, style guides on breaking equations, and textbook
    practice. Cite what is used. Check what MathJax supports before relying on a package.

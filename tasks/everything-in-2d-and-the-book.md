@@ -1,6 +1,7 @@
 # The 2D notebook: take in the other notebooks, then compare it with the book
 
-**Status:** proposed — needs go-ahead
+**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-26); starts
+after `tasks/equality-chains-readable-layout.md`
 
 **Priority:** 3
 
@@ -29,8 +30,9 @@ commits, and the book changed only as far as the maintainer agreed.
   `tasks/reference/book-outline.md`.
 - Its plot values: `x` starts in the upper right and is rebound at two section heads
   (`tasks/archive/2026/12/26/everything-in-2d-x-per-section.md`).
-- `tasks/equality-chains-readable-layout.md` changes how equalities look. It can come
-  before or after; a passage added here uses `show_equal` either way.
+- `tasks/equality-chains-readable-layout.md` changes how equalities look. It comes first
+  (decided 2026-12-26, below): this notebook holds 109 of the 258 chains, and a passage
+  added here is then written and rendered once, in the chosen layout.
 
 ## Plan
 
@@ -40,9 +42,11 @@ Make each a unit of its own, with its own commit (unsigned).
 
 Read every notebook in `notebooks/`. List what each teaches that holds in the plane and
 is missing from `everything-in-2d.py`, with where it would go; a topic that needs space
-(3D and up) is listed as left out. Add them in the notebook's own manner, each after
-everything it uses, then run every cell and look at each new figure. The list, with what
-was taken and what was not and why, goes in this doc.
+(3D and up) is listed as left out. Write the list in this doc, **show it to the
+maintainer and wait**: he strikes what he does not want before anything is added. Then
+add the topics that remain, in the notebook's own manner, each after everything it uses,
+run every cell and look at each new figure. The list, with what was taken and what was
+not and why, stays in this doc.
 
 ### 2. Compare the notebook's order with the book
 
@@ -57,6 +61,10 @@ book only as agreed. The commit holds the proposal and whatever was agreed.
 - A long topic (the frames and QR pages, the reciprocal frame) is taken into the 2D
   notebook in its plane version only (the agent's recommendation, which William Emerison
   Six <billsix@gmail.com> said to record, 2026-12-26).
+
+- The equality-chains task is done first, and unit 1 stops after its list of missing
+  topics for the maintainer to strike from (both the agent's recommendations, accepted
+  by William Emerison Six <billsix@gmail.com>, 2026-12-26).
 
 ## Open questions
 
