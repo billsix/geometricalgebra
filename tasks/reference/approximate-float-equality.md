@@ -55,7 +55,7 @@ exactly "`numpy.allclose` but symmetric."
   should be the honest ones — no silent tolerance at all, so a bare `a.isclose(b)` is
   *exact* equality — and each call site declares the tolerance it actually relies on. GA
   results are full of exact/near-zero blades (a rotated basis vector's off-axis parts,
-  `scalar·vector = 0`, cancelling products), so those comparisons genuinely need
+  `scalar·vector = 0`, canceling products), so those comparisons genuinely need
   `abs_tol`; now that (and the `1e-5` relative level that used to be the hidden default)
   is visible at the call site. `1e-5` is looser than `math.isclose`'s stdlib defaults,
   chosen to absorb the float error the geometric operations accumulate.

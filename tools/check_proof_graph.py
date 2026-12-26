@@ -90,7 +90,7 @@ LEAN_DECLARATION: re.Pattern[str] = re.compile(
     r"^\s*(?:noncomputable\s+)?(?:theorem|lemma|def)\s+(?P<name>[\w'.]+)",
     re.MULTILINE,
 )
-# A trailing parenthesised remark on a Lean name in a lean= attribute, such as
+# A trailing parenthesized remark on a Lean name in a lean= attribute, such as
 # "(G3)" or "(a definition)".
 LEAN_REMARK: re.Pattern[str] = re.compile(r"\s*\(.*\)\s*$")
 

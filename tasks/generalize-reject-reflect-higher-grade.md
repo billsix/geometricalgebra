@@ -25,7 +25,7 @@ rejection/reflection across a blade of **any grade** (at least up to the pseudos
 
 ## Context
 
-Read first: "Reference" (the Hestenes & Sobczyk formulas) and "Current behaviour,
+Read first: "Reference" (the Hestenes & Sobczyk formulas) and "Current behavior,
 exercised in G3" below, then `tasks/reference/generated-product-typing.md`
 (project/reject grade-narrowing). The code is `MultiVectorBase.reject` and `.reflect` in
 `src/gacalc/base.py`. Open questions 1–4 are design decisions that must be answered
@@ -57,7 +57,7 @@ before any code changes; question 6 overlaps two other open tasks (see there).
   r-blade B of any grade, and whether the value being projected/rejected must itself be
   a vector (current code `MultiVectorBase.require_vector(value)`) or can be generalized.
 
-## Current behaviour, exercised in G3 (2026-08-22, after `make generate`)
+## Current behavior, exercised in G3 (2026-08-22, after `make generate`)
 
 Concrete evidence of exactly what works and what fails today (`value` = the thing being
 transformed; `blade` = the `onto`/`away_from`/`across` argument):

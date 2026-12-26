@@ -218,7 +218,7 @@ ______________________________________________________________________
 - **The generator's own pure logic is unit-tested (`tests/test_generator.py`),
   separately from its output.** Test the deterministic input→output pieces only
   transitively covered elsewhere — above all `resolve`/`product_result` ("the type
-  follows the operation"). Deliberately *not* unit-tested: generated-class behaviour
+  follows the operation"). Deliberately *not* unit-tested: generated-class behavior
   (conformance/graded suites own it), determinism (`check-generated` owns it), and the
   exact emitted *text* of whole methods ("brittle golden-file testing"). —
   `2026/06/27/unit-test-the-generator.md`
@@ -397,7 +397,7 @@ ______________________________________________________________________
   forward map + `linearity`). *The layering exception:* the method forms import
   `gacalc.transforms` **inside the method body** (`TYPE_CHECKING` imports for
   annotations) so `functions.py` stays an import-free leaf at load — the cheapest shape
-  that honours both "a method on the function type" and the leaf rule. —
+  that honors both "a method on the function type" and the leaf rule. —
   `2026/09/06/matrix-template-compile-once.md`
 
 - **In tests, examples and docs, reach for a predefined basis constant (`e_1`, `g3.e_3`,
@@ -496,7 +496,7 @@ ______________________________________________________________________
   `2026/06/08/invertiblefunction-to-matrix.md`,
   `2026/06/12/to-matrix-build-by-columns.md`
 
-- **`component(x)` was retired in favour of `coefficient(blade)`.** `component`
+- **`component(x)` was retired in favor of `coefficient(blade)`.** `component`
   *computed* `⟨A x̃⟩₀` (a product + grade projection) to recover a number the object
   already stores — and was sign-wrong for grade ≥2, a bug that hid because it was
   untested. `coefficient(blade)` is a thin direct `to_blade_dict()` lookup, correct for
@@ -631,7 +631,7 @@ ______________________________________________________________________
   `tests/test_pseudoscalar_square_sign.py`. — William Emerison Six <billsix@gmail.com>,
   2026-08-15/16.
 
-- **`match` is the house favourite, but genuine candidates are few — don't convert every
+- **`match` is the house favorite, but genuine candidates are few — don't convert every
   conditional.** The code already uses `match` at every structural-dispatch site;
   remaining `if/elif` chains are predicate guards where `match` is churn, not clarity.
   Adopting `requires-python = ">=3.13"` (the floor `typing.TypeIs` forced then; it is
@@ -882,7 +882,7 @@ ______________________________________________________________________
   `VIRTUAL_ENV`. — `2026/06/14/venv-consistency-with-mvp.md`
 
 - **License is `LGPL-2.1-only`, chosen to match mvp's `pgzero_gl`.** mvp's LGPL-2.1-only
-  `pgzero_gl` shim builds on `gacalc.g2.Vector` (it subclassed it when the licence was
+  `pgzero_gl` shim builds on `gacalc.g2.Vector` (it subclassed it when the license was
   chosen; the generated types are final now), so an LGPL gacalc makes the coupling
   license-clean. Unilaterally valid (single author across all 239 commits).
   Already-published PyPI ≤0.0.5 keep their prior GPL grant; the relicense applies from
@@ -947,7 +947,7 @@ ______________________________________________________________________
   harvested from CLAUDE.md "Dev workflow";
   `tasks/archive/2026/11/08/test-all-dims-ty-gate.md`
 
-- **Releasing & PyPI auth — resolution order and the 403 catalogue (harvested from
+- **Releasing & PyPI auth — resolution order and the 403 catalog (harvested from
   CLAUDE.md, 2026-09-13).** `make dist` (build) → `make upload` (PyPI) /
   `make upload-test` (TestPyPI rehearsal) → `make release` (build + upload, then host
   `git tag`). All run in the container; **bump `version` in `pyproject.toml` first** —

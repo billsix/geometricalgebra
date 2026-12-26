@@ -84,7 +84,7 @@ maintainer recommends passing `evaluate=False` explicitly and changing the globa
 only once, before any threads start
 ([sympy mailing list](https://groups.google.com/g/sympy/c/58swQsr7Fn8/m/M1GSVPWyAwAJ)).
 The SymPy wiki names the global flag's disadvantage: every object that supports
-`evaluate=False` must honour it
+`evaluate=False` must honor it
 ([Unevaluated Expressions](https://www.github.com/sympy/sympy/wiki/Unevaluated-Expressions)).
 
 **(c) A dynamically scoped `ContextVar` with a context manager.** Python's form of a

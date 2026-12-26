@@ -2,7 +2,7 @@
 
 **What this is:** how gacalc's Sphinx book ("Geometry 2") is built, and the
 decisions/gotchas behind it. Stood up 2026-08-02 as an empty-but- building skeleton
-(work record: `tasks/archive/2026/08/02/sphinx-book-pipeline.md`). Modelled on
+(work record: `tasks/archive/2026/08/02/sphinx-book-pipeline.md`). Modeled on
 `github.com/billsix/modelviewprojection`'s book, minus the parts gacalc doesn't need.
 
 ## What exists
@@ -103,7 +103,7 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
   opaque, like the prebuilt ones.** `scene_2d` / `scene_3d`
   (`gacalc.epixscene.frame_scene`) and `scene_around`
   (`gacalc.epixscene.bootstrap_live`) pass `background=BACKGROUND`
-  (`scene2d.BACKGROUND`, `#f2f2f2`, the same colour as the render tool's
+  (`scene2d.BACKGROUND`, `#f2f2f2`, the same color as the render tool's
   `DEFAULT_BACKGROUND`) to `epix.figure`, which flattens the PNG onto it with
   ImageMagick. A transparent figure reads badly on a dark-mode page. This needs
   `EPIX_COMMIT` `797b944…` or later (pinned 2026-11-18; epix-mirror
@@ -123,7 +123,7 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
 - **Dark mode:** ghostscript's `pngalpha` PNGs are transparent, which read badly on the
   HTML theme's dark default (only the disc stayed light). A figure file may define a
   module-level `BACKGROUND = "#rrggbb"`; the renderer then flattens its PNG onto that
-  colour with ImageMagick. The rotation figures use the disc's own fill (`#f2f2f2`,
+  color with ImageMagick. The rotation figures use the disc's own fill (`#f2f2f2`,
   `epix.white(0.95)`), so the PNG is a uniform light panel. PDFs are untouched (the page
   is white).
 - **Keyword arguments everywhere (maintainer's rule, 2026-10-07):** every call in a
@@ -276,11 +276,11 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
     *pen*, but as a `fill` it came out near-black in the eepic output; fill with an
     explicit `epix.rgb(…)` gray (`frame_scene.GRAY_FILL`).
   - `epix.label_angle` takes **radians**.
-- **A label's colour matches the line/vector it labels** (the maintainer's standard,
+- **A label's color matches the line/vector it labels** (the maintainer's standard,
   2026-10-09), so a reader instantly sees which label goes with which element. `leg()`
-  and `vector()` already do this (`leg` sets `label_color` to the leg's colour;
+  and `vector()` already do this (`leg` sets `label_color` to the leg's color;
   `vector`'s black line takes a black label); for an explicit `epix.label(...)` on a
-  coloured element, call `epix.label_color(color=<that colour>)` first and reset with
+  colored element, call `epix.label_color(color=<that colour>)` first and reset with
   `epix.label_color(color=epix.black())` after. When two similar shapes overlap — e.g.
   the unit and scaled triangles in `rotate9` — give corresponding parts the **same hue
   at different shades** (dark for the big/real one, light for the small/reference one)
@@ -333,10 +333,10 @@ and `notebooks/`) and figure scripts is checked by
 `python tools/check_notebook_prose_width.py [--fix]`, also a `make format` step, since
 E501 skips them. Every binding in a figure file is typed, as everywhere else
 (`fig: PendingFigure` declared above the `with`; `PendingFigure` is
-`gacalc.epixscene.scene2d`'s alias for what `epix.figure()` yields). **A label's colour
+`gacalc.epixscene.scene2d`'s alias for what `epix.figure()` yields). **A label's color
 matches the line/vector it labels** (the maintainer's rule, 2026-10-09) so a reader sees
 at a glance which label is which; `leg()`/`vector()` do it automatically, an explicit
-`epix.label()` on a coloured element sets `epix.label_color(color=…)` first. A book
+`epix.label()` on a colored element sets `epix.label_color(color=…)` first. A book
 notebook may also draw ePiX figures **live** in its cells (`notebooks/frame-qr-*.py`,
 via `src/gacalc/epixscene/frame_scene.py`), which relies on `epix.figure()` resetting
 ePiX's global state per figure (`EPIX_COMMIT` `275adef…` or later). **Every ePiX figure,
@@ -488,7 +488,7 @@ the PDF build dies with `LaTeX Error: Unknown graphics extension: .svg`. Note: a
 - **A table cannot break across pages.** A Markdown table of fewer than 30 rows becomes
   a `tabulary`, one box; taller than the page, its last rows are not printed
   (`Overfull \vbox (Npt too high) has occurred while \output is active`, with no `.tex`
-  line). The 3D `show_mult` tables hit this when every cancelling term took its own row,
+  line). The 3D `show_mult` tables hit this when every canceling term took its own row,
   because `latex_visible_length` counted a fraction's numerator plus its denominator; it
   now counts the wider of the two, so two or three such terms share a row.
 - **`tools/check_math_overflow.py`** reads `_build/latex/geometry2.log` and lists every

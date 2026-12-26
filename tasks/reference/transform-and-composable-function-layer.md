@@ -156,7 +156,7 @@ The one deliberate exception (2026-09-06): the `to_matrix` / `to_matrix_template
 a **function-local import** (plus `typing.TYPE_CHECKING`-guarded imports for their
 annotations), so at module-load time `functions.py` still imports nothing from gacalc
 and the graph stays acyclic. The maintainer asked for the matrix work to be reachable as
-a method on the function type; this is the cheapest shape that honours both that and the
+a method on the function type; this is the cheapest shape that honors both that and the
 leaf rule. Do not promote those imports to module level.
 
 ## Module names and the animation layer's place (decided 2026-11-18)

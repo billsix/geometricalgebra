@@ -53,7 +53,7 @@ def test_a_long_chain_is_one_flat_block_with_a_row_for_each_blade() -> None:
         G.from_real(total) * e_1 + G.from_real(total) * e_1.rotate_90_degrees()
     )
     chain: str = equality_chain_latex("L", left, left, "R")
-    # one block: a nested one would be centred on the "=" that starts its side
+    # one block: a nested one would be centered on the "=" that starts its side
     assert chain.count(r"\begin{aligned}") == 1
     # every "=" starts a row, and the sides stand apart
     assert chain.count("&= ") >= 2

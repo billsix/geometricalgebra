@@ -1,4 +1,4 @@
-# False statements and mislabelled chains on reader pages
+# False statements and mislabeled chains on reader pages
 
 **Status:** proposed — needs go-ahead
 
@@ -30,7 +30,7 @@ False statements:
   with the unit of area, over the lengths. That is minus the sine.
 - `notebooks/levels-of-abstraction.py:220-225`: "The fundamental identity" compares a
   versor with the sum of its own grade parts, which cannot fail.
-- `notebooks/displaymv.py:460`: a chain labelled `B^{-1} * (B * a)` that equals 1; the
+- `notebooks/displaymv.py:460`: a chain labeled `B^{-1} * (B * a)` that equals 1; the
   value computed is `B_inverse * B_ab`.
 - `notebooks/reference-reciprocal-frame.py:98`: the first reciprocal vector's formula
   sits under the second.
@@ -47,7 +47,7 @@ False statements:
   that agrees with "a product of vectors" in the plane; it agrees only for an even
   number of factors.
 
-Mislabelled chains (from commit `4a07aa52`, the conversion to `show_equal`):
+Mislabeled chains (from commit `4a07aa52`, the conversion to `show_equal`):
 
 - `notebooks/orthogonal.py:111`: prints "the turn · x = 0" for `a.dot(a_turned)`;
 - `notebooks/product-from-projection.py:153, 171`: "a times x", "a times y" where no `x`
@@ -63,7 +63,7 @@ do not demonstrate (`tasks/reference/demo-and-book-notebooks.md`), and
 
 1. Fix each item; for a reference notebook, add the corrected form to
    `tests/test_reference_notebook_identities.py`.
-2. Search the other `show_equal` calls converted in `4a07aa52` for the same mislabelling
+2. Search the other `show_equal` calls converted in `4a07aa52` for the same mislabeling
    (`git show 4a07aa52 --stat`, then read each `show_equal` label against its
    arguments).
 3. Re-run every touched notebook. Gates: the format gate, `make test`,

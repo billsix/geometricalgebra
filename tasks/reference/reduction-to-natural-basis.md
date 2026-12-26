@@ -78,7 +78,7 @@ What follows from the shape:
   base case at the special argument is a consistency check, not the base case's
   justification. That check is Lean's `proj_onto_x_axis` (`NaturalBasis2D.lean`,
   `NaturalBasis.lean`).
-- **Each case is a labelled equation**, and the general case cites the base case with
+- **Each case is a labeled equation**, and the general case cites the base case with
   `` :eq:`label`  ``, as every use of a named operation cites its version.
 - **Code names are not book names.** Python and Lean need distinct identifiers for the
   base case, the general case and each method (`rotate_90_degrees` and `rotate`; `proj`
@@ -226,7 +226,7 @@ Design rules (William Emerison Six <billsix@gmail.com>, 2026-11-15):
   `rotPlane_fromTo_eq_rotateFromToProj` ties it to the page.
 
 - **Names (2026-11-16):** projection and rejection are `proj_a(x)` and `rej_a(x)` in
-  every version, never `P`. Each version is a labelled equation, and each use cites it:
+  every version, never `P`. Each version is a labeled equation, and each use cites it:
   Step 2's base cases `eq-bootstrap-projection-base`, definition
   `eq-bootstrap-projection-definition`, formulas `eq-bootstrap-projection` /
   `eq-bootstrap-rejection`; Step 5's `eq-bootstrap-projection-product` /

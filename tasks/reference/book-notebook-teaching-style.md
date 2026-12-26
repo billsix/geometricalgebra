@@ -59,7 +59,7 @@ as rules:
    plain words ("an arrow times itself is 1"); the next code cell is one line
    (`e_1 * e_1`) whose output is the evidence. Many small cells, each answering exactly
    one claim, beat one cell that does several things.
-3. **Two levels of formality, the second labelled.** After the informal rules comes "The
+3. **Two levels of formality, the second labeled.** After the informal rules comes "The
    same rules, written as math", marked as optional ("a little more formal"), restating
    them as (R1), (R2) and the sort-with-a-sign / cancel-repeats procedure. A student can
    skip it and lose nothing.
@@ -295,7 +295,7 @@ Set by William Emerison Six <billsix@gmail.com> while revising
 - A binding that a cell displays, or that the page's prose names, keeps its name even if
   it is used once: the naming and scope rules do not apply to it
   (`python-coding-standard-gacalc.md`, "Where the naming and scope rules stop").
-- One subject per notebook; a short, labelled aside (like `displaymv.py`'s
+- One subject per notebook; a short, labeled aside (like `displaymv.py`'s
   units-as-arrows) is fine.
 - Headings are questions or claims; plain names come before jargon; sentences may run
   across cells.

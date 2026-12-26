@@ -79,7 +79,7 @@ pseudoscalar: G = e_1 * e_2 * e_3
 pseudoscalar
 
 # %% [markdown]
-# Squaring it means sorting six arrows with a sign and cancelling pairs. Predict the
+# Squaring it means sorting six arrows with a sign and canceling pairs. Predict the
 # answer before running the cell:
 
 # %%

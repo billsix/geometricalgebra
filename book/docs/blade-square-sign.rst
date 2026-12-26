@@ -38,9 +38,9 @@ Everything here rests on two rules you have already seen for the geometric produ
   lives; it is the one place the number* :math:`+1` *comes from.)*
 - **Rule 2 — swapping two different directions flips the sign.**
   :math:`\vec{\mathbf{e}}_i * \vec{\mathbf{e}}_j = -\,\vec{\mathbf{e}}_j * \vec{\mathbf{e}}_i` when :math:`i \neq j`. Trading the places of two
-  neighbours that are *not* the same costs one minus sign.
+  neighbors that are *not* the same costs one minus sign.
 
-That is the whole toolkit: **swap neighbours (Rule 2), and cancel a repeated pair
+That is the whole toolkit: **swap neighbors (Rule 2), and cancel a repeated pair
 (Rule 1).** We will call one use of Rule 2 a **flip**, and keep a running :math:`\pm` on
 the right as we go.
 

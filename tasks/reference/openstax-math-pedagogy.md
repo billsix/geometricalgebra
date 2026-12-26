@@ -382,7 +382,7 @@ pieces — the opposite of grinding mechanics.
 A `strategy` box states a numbered procedure, and **the very next example follows those
 exact numbered steps** (Calculus's optimization strategy → "Maximizing the Volume of a
 Box," whose solution is literally "Step 1: … Step 2: …"). This is the computational
-analogue of a theorem: a reusable recipe you invoke without re-justifying. Precalculus's
+analog of a theorem: a reusable recipe you invoke without re-justifying. Precalculus's
 "How To" boxes are the same device (How-To → Example that runs it step-for-step →
 Try-It), and this **How-To → Example → Try-It triad is the backbone of the classic-spine
 books.** For geometry: "How to bisect an angle" → worked bisection → "Try it on this

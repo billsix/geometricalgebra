@@ -752,7 +752,7 @@ multivector_lines(value=2 * one + 3 * e_1 - 1.5 * e_2 + 4 * e_3 + 0.7 * (e_1 * e
 
 # %% [markdown]
 # A symbolic coefficient has no value to mark, so its dot sits at a small arbitrary
-# position near $0$, labelled with the symbol. An 8-dimensional symbolic vector:
+# position near $0$, labeled with the symbol. An 8-dimensional symbolic vector:
 
 # %%
 multivector_lines(

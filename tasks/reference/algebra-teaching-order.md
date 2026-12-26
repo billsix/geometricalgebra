@@ -172,5 +172,5 @@ asked to hear why some things should stay separate):
   import** naming no `Versor2D` symbol, so it blocked nothing; it vanished with the
   file.)
 - **The representation/plumbing block** (the coordinate `structure`, `zero`/`one`, basis
-  blades, `ext`) is prerequisite scaffolding with no textbook analogue; it legitimately
+  blades, `ext`) is prerequisite scaffolding with no textbook analog; it legitimately
   comes first, before "addition," the way a chapter sets notation before teaching.

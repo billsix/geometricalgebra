@@ -201,7 +201,7 @@ RUN --mount=type=bind,source=entrypoint/07-install-gl.sh,target=/usr/local/bin/0
 
 # USE_TEX_LABELS builds texExpToPng (github.com/billsix/tex-expression-to-png), pinned to
 # TEXEXP_COMMIT (the commit modelviewprojection pins), which gacalc.gl.labels runs to
-# draw the graphing calculators' TeX labels. Without it the graphers run unlabelled.
+# draw the graphing calculators' TeX labels. Without it the graphers run unlabeled.
 # 08-install-tex-labels.sh installs the build tools and TeX set; install-texexp.sh
 # fetches, builds and checks it. The fetch is the only network use, at build time.
 ARG USE_TEX_LABELS=0

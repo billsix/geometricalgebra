@@ -618,7 +618,7 @@ def test_reference_notebooks_state_and_do_not_demonstrate() -> None:
     """No reference notebook shows a chain, a product table, or a sum or difference
     printed so that the reader sees it come to zero."""
     notebooks: pathlib.Path = pathlib.Path(__file__).resolve().parents[1] / "notebooks"
-    # A call of show_equal or show_mult, or the sentence that introduces a cancelling
+    # A call of show_equal or show_mult, or the sentence that introduces a canceling
     # cell: "Their sum:" or "The difference between ... and ...:".
     demonstration: re.Pattern[str] = re.compile(
         r"show_equal\(|show_mult\(|Their sum:|The difference between",

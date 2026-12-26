@@ -2,8 +2,8 @@
 
 **Reference document** — a from-scratch, hand-countable account of how the geometric
 product works in Euclidean 𝒢ₙ: write the two factors side by side, slide each vector
-left past its neighbours one swap at a time (each a sign flip), annihilate equal
-neighbours (`eᵢeᵢ = +1`), and read off the canonical blade and its sign. Written for a
+left past its neighbors one swap at a time (each a sign flip), annihilate equal
+neighbors (`eᵢeᵢ = +1`), and read off the canonical blade and its sign. Written for a
 high-school / early-college reader, in the same count-every-move voice as
 `tasks/reference/pseudoscalar-square-sign.md`, which does the special case `I_r²`.
 Durable domain + design notes; **update in place**, not archived. Last updated
@@ -22,7 +22,7 @@ over (the same rules the notebook `notebooks/displaymv.py` teaches and `gn.py`'s
 
 - **R1 — a basis vector squares to one:** `e_i e_i = +1`. *(This is where "Euclidean"
   lives.)*
-- **R2 — swapping two *different* neighbours flips the sign:** `e_i e_j = − e_j e_i` for
+- **R2 — swapping two *different* neighbors flips the sign:** `e_i e_j = − e_j e_i` for
   `i ≠ j`.
 - **Concatenation + distributivity:** writing blades next to each other concatenates
   their index lists, and multiplication distributes over `+` (so
@@ -45,7 +45,7 @@ e1 e2                 sign = −1
 = −e1 e2   (= −e_12)
 ```
 
-Out-of-order neighbours cost one flip. **`e_2 * e_1 = − e_1 e_2`**, while
+Out-of-order neighbors cost one flip. **`e_2 * e_1 = − e_1 e_2`**, while
 `e_1 * e_2 = + e_1 e_2` needs no move at all. Order is the whole difference between `+`
 and `−`.
 
@@ -73,7 +73,7 @@ e1 e1                 sign = +1
 = +1
 ```
 
-No swaps needed — the equal indices are already neighbours.
+No swaps needed — the equal indices are already neighbors.
 **`(e_1 e_3)(e_3 e_1) = +1`.** (The three ways to parenthesize this —
 `((e_1 e_3) e_3) e_1`, `e_1 ((e_3 e_3) e_1)`, `e_1 (e_3 (e_3 e_1))` — all give `+1`;
 that products do not care about grouping is exactly *associativity*, proved the same way

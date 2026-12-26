@@ -31,7 +31,7 @@
 #
 # The two-dimensional notebook, one dimension up. Each section computes with gacalc's
 # `Frame`, then draws the result with ePiX, live, from one fixed camera so a reader can
-# follow a vector from figure to figure. The colours match the 2D notebook: the frame
+# follow a vector from figure to figure. The colors match the 2D notebook: the frame
 # $\vec{\mathbf{v}}_i$ is blue, the orthogonal $\vec{\mathbf{w}}_i$ green, and the
 # target $\vec{\mathbf{y}}$ and its remainders red. The axes are drawn light and
 # unlabelled: here $\vec{\mathbf{x}}$ and $\vec{\mathbf{y}}$ are vectors, the

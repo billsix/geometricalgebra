@@ -302,7 +302,7 @@ theorem I_mul_comm (a : G3) : mul I a = mul a I := by
     `e₂` past `e₃` (one flip) and cancel the rest. Three flips, so the sign is `(−1)³`. -/
 theorem I_sq : mul I I = neg one := by
   have hI : I = mul e_1 (mul e_2 e_3) := by rw [← mul_assoc, e_1_mul_e_2, e_12_mul_e_3]; rfl
-  -- one flip each: a basis vector moves left past its neighbour and the sign changes
+  -- one flip each: a basis vector moves left past its neighbor and the sign changes
   have f31 (x : G3) : mul e_3 (mul e_1 x) = neg (mul e_1 (mul e_3 x)) := by
     rw [← mul_assoc, e_3_mul_e_1, ← e_1_mul_e_3, neg_mul, mul_assoc]
   have f21 (x : G3) : mul e_2 (mul e_1 x) = neg (mul e_1 (mul e_2 x)) := by

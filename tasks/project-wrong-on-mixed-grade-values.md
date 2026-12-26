@@ -12,7 +12,7 @@
 
 ## BLUF
 
-`Gn.project(onto=e_1)(2 + 1 * e_1)` returns zero, though projection is labelled linear
+`Gn.project(onto=e_1)(2 + 1 * e_1)` returns zero, though projection is labeled linear
 and the parts project to `2` and `e_1`. Done means `project` sums the per-grade
 projection over the value's grades, validates `onto` as `reject` and `reflect` do, and
 tests hold both.
@@ -30,7 +30,7 @@ tests hold both.
   `outer_product_of_vectors` never calls `require_vectors`.
 - Guards are written with `@validation_guard` and raise from the code that discovers the
   fault (`tasks/reference/python-coding-standard-gacalc.md`).
-- `tasks/generalize-reject-reflect-higher-grade.md` is the open task on the neighbouring
+- `tasks/generalize-reject-reflect-higher-grade.md` is the open task on the neighboring
   functions; read it so the two agree.
 
 ## Plan

@@ -194,7 +194,7 @@ e_2 * e_1
 #   \vec{\mathbf{e}}_i$ for $i \neq j$.
 #
 # Any product of basis vectors reduces by two moves: sort the indices, with a factor of
-# $-1$ for each swap of neighbours (R2), and erase any pair of equal neighbours (R1).
+# $-1$ for each swap of neighbors (R2), and erase any pair of equal neighbors (R1).
 #
 # $$
 # \begin{aligned}

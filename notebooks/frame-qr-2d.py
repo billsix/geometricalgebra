@@ -37,7 +37,7 @@
 #
 # Each section computes with gacalc's `Frame` (`gacalc.frame`) on symbolic coordinates,
 # so every result is a formula for every frame, then draws it with ePiX, live, at the
-# plot values. The colours are the same throughout: the frame $\vec{\mathbf{v}}_i$ is
+# plot values. The colors are the same throughout: the frame $\vec{\mathbf{v}}_i$ is
 # blue, the orthogonal $\vec{\mathbf{w}}_i$ green, the unit $\vec{\mathbf{u}}_i$ purple,
 # and the target $\vec{\mathbf{y}}$ and its remainders red. The axes are drawn light and
 # unlabelled: here $\vec{\mathbf{x}}$ and $\vec{\mathbf{y}}$ are vectors, the

@@ -89,7 +89,7 @@ notebook checkable:
   distributive or anticommuting move per row, so each row can be checked alone. It is
   shown first at the plot values, short enough to check by hand, then symbolically.
 - **Both sides before their difference.** A check prints the left side and the right
-  side, then the equality with `show_equal(left, right)`, each cancelling pair numbered
+  side, then the equality with `show_equal(left, right)`, each canceling pair numbered
   (`CLAUDE.md`, "Book: one name per operation"). A bare `0` on its own shows nothing.
 
 **Showing an equality: `show_equal`.** The maintainer (2026-09-30) noted that an

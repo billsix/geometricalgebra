@@ -13,7 +13,7 @@
 
 #version 330 core
 
-// Universal fragment shader: pass the interpolated vertex colour through.
+// Universal fragment shader: pass the interpolated vertex color through.
 // Used by every pipeline whose vertex shader emits the VS_OUT.color block
 // (per_vertex_color.vert and uniform_color.vert).  The geometry-shader path
 // uses passthrough_geom.frag instead.

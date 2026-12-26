@@ -356,7 +356,7 @@ meaningful:
   (`dim_mismatch_guard`). Its dimension is intrinsic (grade r → n−r for *this* algebra's
   pseudoscalar), so an off-dimension `n` is an error, not a delegation — there is no
   `super()` fallback, and `x.dual()` just works because the default *is* the dimension.
-  (Changed 2026-08-22 from `n: int | None = None`; behaviour was already correct, but a
+  (Changed 2026-08-22 from `n: int | None = None`; behavior was already correct, but a
   `None`/absent default made no sense for an intrinsically-dimensioned op —
   `tasks/archive/2026/08/22/generated-dual-default-dimension.md`.)
 - **`unit_pseudoscalar`, `unit_pseudoscalar_squared`, `bases`, `symbolic_multivector`

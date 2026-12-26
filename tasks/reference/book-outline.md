@@ -159,7 +159,7 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
     `a`), and every one that gives a rejection
     `\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})`, whatever method produced
     it. Don't introduce a new letter for a new method of computing the same thing.
-  - **Several versions, each a labelled equation.** The book will have several versions
+  - **Several versions, each a labeled equation.** The book will have several versions
     of one operation: reduction to the natural basis, coordinates, `(b · a) * a⁻¹`, and
     later the blade form `(A · B) * B⁻¹`. Each is a labelled `.. math::` equation.
     **Wherever the operation is used, cite the version used with `` :eq:`label`  ``**,
@@ -263,7 +263,7 @@ These came out of reworking `proof-projection.rst`; apply them to every proof pa
   established.
 
 - **Name a transform by what it does, from → to, as subscript and superscript:**
-  `R_a^b(x)` is the rotation from `a`'s direction to `b`'s, the from/to labelling of
+  `R_a^b(x)` is the rotation from `a`'s direction to `b`'s, the from/to labeling of
   *Model View Projection* (`ch02.rst`). All function notation is in
   `tasks/reference/function-notation.md`.
 

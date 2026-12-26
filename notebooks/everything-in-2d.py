@@ -1031,7 +1031,7 @@ at_angle
 # $$\cos(\beta + \pi/2) = -\sin(\beta), \quad \sin(\beta + \pi/2) = \cos(\beta)$$
 #
 # **Why** it is the same triangle: the two long sides are radii, at a right angle to
-# each other, and each short angle at the centre is $\beta$, one measured from
+# each other, and each short angle at the center is $\beta$, one measured from
 # $\vec{\mathbf{e}}_1$ and one from $\vec{\mathbf{e}}_2$.
 
 # %%
@@ -3071,7 +3071,7 @@ show_equal(
 
 # %% [markdown]
 # **A string of basis vectors reduces to one of the four pieces, with a sign.** Swap
-# neighbours until equal ones stand side by side, changing the sign at each swap, then
+# neighbors until equal ones stand side by side, changing the sign at each swap, then
 # replace each equal pair by $1$.
 
 # %%

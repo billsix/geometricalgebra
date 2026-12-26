@@ -19,7 +19,7 @@
 # $r * \sin(\theta)$) — have the same angles, so they are **similar**:
 # $\vec{\mathbf{x}}$'s legs are just the unit legs scaled by $r$. That is why scaling
 # the unit result by $r$ lands exactly on the rotated $\vec{\mathbf{x}}$. The small
-# triangle is drawn on top (a lighter shade of its big counterpart's colour) so the
+# triangle is drawn on top (a lighter shade of its big counterpart's color) so the
 # shared shape stays visible. Last step of the `proof-rotate.rst` sequence; geometry
 # shared through `_rotation_scene.py`. Built with the `epix` Python package
 # (github.com/billsix/epix-mirror).
@@ -88,8 +88,8 @@ with unit_circle_scene(
         align=epix.LabelPos.l,
     )
 
-    # a's (big) similar triangle first: bold hypotenuse = a, sin leg labelled. The two
-    # cos legs are collinear (both along x'), so they are drawn unlabelled and their
+    # a's (big) similar triangle first: bold hypotenuse = a, sin leg labeled. The two
+    # cos legs are collinear (both along x'), so they are drawn unlabeled and their
     # labels placed explicitly below, at well-separated radii.
     leg(
         tail=ORIGIN,

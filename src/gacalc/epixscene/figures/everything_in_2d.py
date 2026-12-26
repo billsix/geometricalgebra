@@ -1472,7 +1472,7 @@ def _addresses(
     the grid lines under them do not cross the digits. The mask colour stays set: ePiX
     applies one mask colour to the whole figure, and its default is white."""
     epix.font_size(size="footnotesize")
-    # 0.949 is 242 / 255: the figures' background, scene2d.BACKGROUND, as a colour
+    # 0.949 is 242 / 255: the figures' background, scene2d.BACKGROUND, as a color
     epix.label_mask(color=epix.rgb(r=0.949, g=0.949, b=0.949))
     epix.label_color(color=color)
     pair: tuple[int, int]

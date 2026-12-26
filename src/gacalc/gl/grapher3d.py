@@ -60,7 +60,7 @@ if typing.TYPE_CHECKING:
 
 imgui: types.ModuleType = cayley_gl.imgui
 
-#: An RGB colour in 0..1.
+#: An RGB color in 0..1.
 Color: typing.TypeAlias = tuple[float, float, float]
 
 

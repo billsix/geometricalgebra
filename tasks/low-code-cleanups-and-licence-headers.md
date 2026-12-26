@@ -1,4 +1,4 @@
-# Low code cleanups in `src/` and `tools/`, and missing licence headers
+# Low code cleanups in `src/` and `tools/`, and missing license headers
 
 **Status:** approved 2026-12-26; not started
 
@@ -14,7 +14,7 @@
 
 Small upkeep the review listed as Low: dead code, docstrings that misstate the code,
 history in comments, standard slips in the cayley and `gl` modules, and ten Python files
-without the licence header. Done means the lists in §4.3 and §5.4 are worked through and
+without the license header. Done means the lists in §4.3 and §5.4 are worked through and
 the gates pass.
 
 ## Context
@@ -24,7 +24,7 @@ the gates pass.
   (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
   Source line first, and find each site by its text, since line numbers move.
 
-- Licence header missing on nine tools and `entrypoint/pyproject_requirements.py`
+- License header missing on nine tools and `entrypoint/pyproject_requirements.py`
   (`CLAUDE.md` requires it on every `.py`); `tools/ci_local.py` is vendored and keeps
   its upstream's header.
 

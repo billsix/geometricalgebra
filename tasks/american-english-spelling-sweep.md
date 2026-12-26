@@ -1,77 +1,48 @@
 # Replace British English spellings with American English ones
 
-**Status:** proposed — needs go-ahead
-
-**Priority:** 7
-
-**Difficulty:** 4
-
-**Created:** 2026-12-26 (William Emerison Six <billsix@gmail.com>)
+**Completed:** 2026-12-26
 
 **Source:** conversation, 2026-12-26
 
-## BLUF
+## What was done
 
-Earlier agent sessions wrote British spellings ("colour", "behaviour", "labelled") in
-this project's documents, comments and docstrings, and the maintainer writes American
-English. Done means the prose this project owns uses the American spellings listed in
-github.com/billsix/runClaudeInContainer `tasks/reference/american-english-spelling.md`,
-the project's gates pass, and what was deliberately kept is recorded.
+The British spellings in this project's own prose were replaced with the American ones
+of github.com/billsix/runClaudeInContainer
+`tasks/reference/american-english-spelling.md`. The maintainer asked for the task in
+every project and then for it to be done (William Emerison Six <billsix@gmail.com>,
+2026-12-26).
 
-## Context (read first)
+- **Changed:** 67 files, 133 words. By top-level folder: `tasks` 84, top level 14,
+  `notebooks` 10, `src` 9, `book` 8, `tests` 3, `tools` 3, `entrypoint` 1, `proofs` 1.
+- **Most frequent:** colour 28, labelled 19, behaviour 15, neighbours 11, cancelling 8,
+  licence 8, analogue 5.
+- **Searched:** the whole tree, except `tasks/archive/`, `tasks/review/` (records), the
+  vendored Emacs packages and the license texts. The generated `g1.py` to `g3.py` are
+  not tracked and were not read.
 
-- **The decision** (William Emerison Six <billsix@gmail.com>, 2026-12-26): make this
-  task in every project, to replace the British spellings as that document specifies.
-  The two sandboxes were swept the same day (github.com/billsix/runClaudeInContainer
-  `tasks/archive/2026/12/26/american-english-spelling.md`); this is the same work here.
-- **The rule and the word list:** github.com/billsix/runClaudeInContainer
-  `tasks/reference/american-english-spelling.md` (in a sandbox session it is already in
-  context). **What a sweep must leave alone:** the same repository's
-  `tasks/reference/american-english-spelling-background.md`, "What a sweep leaves
-  alone".
-- **A first count, 2026-12-26:** a `git grep` for the common British stems, outside
-  `tasks/archive/`, `tasks/review/`, vendored Emacs packages, patches and license texts,
-  finds 325 words. Most frequent: labelled (95), colour (63), behaviour (23), unlabelled
-  (14), colours (14), cancelling (13), cancellation (12), analogue (12). By top-level
-  folder: `src` (133), `tasks` (110), `(top level)` (24), `notebooks` (16), `book` (13),
-  `proofs` (13). The count includes third-party text, which is not to be changed, so the
-  real number is smaller.
-- **Whose text it is decides everything.** Change only prose this project owns. Never
-  change third-party code or text vendored into the repository, a book or game whose
-  words are someone else's, a quotation, a link, a proper name, or a name defined
-  elsewhere (an API's `colour` parameter, a data file's `licence` key). Read this
-  project's `CLAUDE.md` for which folders are third-party before touching anything.
-- **Identifiers are not prose.** A function, file, test or task-slug name of this
-  project's own that holds a British spelling is renamed only where every use can be
-  found and the gate proves the rename. A name that consumers use (a published API, a
-  command-line flag, a file format's field) is a breaking change and waits for the
-  maintainer.
-- **Records stay as written:** archived tasks and review records are not swept.
-- **The scripts.** `discover.sh` (a `git grep` over the British patterns that prints
-  each word with its count) and `fix.py` (a rewrite by stem, with a list of kept lines)
-  swept the sandboxes. They were one-shot and are in
-  github.com/billsix/runClaudeInContainer's git history, under
-  `tasks/adhoc/american-english-spelling/`, in the commit "Write American English
-  spelling: an always-read list, and a sweep". That repository's
-  `tasks/sweep-british-spellings-in-the-project-repositories.md` proposes promoting them
-  to one tool; use the tool if it exists by then.
-- **A mistake to avoid:** in the sandboxes the first rewrite by stem changed a link
-  (`towardsai.net`) and another project's function name. Read every changed line that
-  sits in a link, a path or code before staging.
+## What counts as prose
 
-## Plan
+Markdown and reStructuredText outside code spans and code blocks, and the comment lines
+of source files, a notebook's Markdown cells among them. A word was left alone when it
+touched a character that joins the parts of a name, a path, a flag or a call, when it
+was in mixed case, or when it sat in a link or a slug.
 
-1. From this project's `CLAUDE.md` and its folders, list which paths are the project's
-   own prose and which are third-party; write the pathspec.
-2. Run the discovery over that pathspec, save the word list under
-   `tasks/adhoc/american-english-spelling-sweep/data/`, and read it: strike the words
-   that are the same in both varieties and the names that must stay.
-3. Rewrite, with this project's kept lines added; run it twice (the second run changes
-   nothing); read the diff, most carefully the lines in links, paths and code.
-4. Run the project's format gate and tests; stage by path.
-5. Record what was kept on purpose and the identifiers left for the maintainer.
+## Left as it was
 
-## Open questions
+- **Identifiers and code** (open question 1, decided as recommended: prose only), such
+  as `labelled_triangle` in `gacalc.epixscene` and the task slug
+  `figure-helpers-degenerate-values-and-label-colour`. Renaming a public helper is a
+  breaking change.
+- **Docstrings and trailing comments.** Only whole comment lines were read.
+- **Anchors.** A heading that changed has a new anchor; links to the old one were not
+  looked for.
 
-1. Should this project's own identifiers be renamed where the gate proves it, or only
-   prose? Recommendation: prose only, and list the identifiers.
+## Method and checks
+
+- `tasks/adhoc/american-english-spelling-sweep/fix.py`, removed with this record's
+  archive commit. Its second run changed no file. Every changed file has as many lines
+  added as removed before the Markdown was rewrapped.
+- The format gate passed (`ruff`, `ty`, the prose-width and notation checks,
+  `mdformat`).
+- Not run for this change alone: the tests and the Lean build. One Lean comment line
+  changed; the branch's `make ci-local` covers both.

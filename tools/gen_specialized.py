@@ -492,7 +492,7 @@ def class_doc_stmt(text: str) -> ast.Expr:
 #     docstring from ``CUSTOM_METHOD_DOCS`` below -- keyed by (role, method),
 #     with ``role`` the class's grade identity ("scalar"/"vector"/"bivector"/
 #     "trivector"/"versor"/"odd"/"full") or "*" for every role.  These are the
-#     docstrings worth writing by hand because grade narrows the behaviour
+#     docstrings worth writing by hand because grade narrows the behavior
 #     (reversing a vector is a no-op; a bivector reverses to its negative; ...).
 #   * Otherwise -- and always for dims >= 4 (release-only, niche) -- the method
 #     copies the *generic* base docstring (``MultiVectorBase``/``Gn``), the same

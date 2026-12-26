@@ -40,7 +40,7 @@ uses only what came before. Perpendicular is defined by Pythagoras
 (`show_perpendicular`) until the dot product exists. An operation is defined by its
 geometric or precalculus meaning, and linearity is read off the derived formula
 (`tasks/reference/book-notebook-teaching-style.md`, "A property comes out of the
-derivation"). Its functions take the book's form (`project(onto=a)(x)`, a labelled
+derivation"). Its functions take the book's form (`project(onto=a)(x)`, a labeled
 function object), and after an operation is rederived a sentence starting "In gacalc"
 names the library's call and a chain (`show_equal`) equates the two. Its figures come
 from its own module and, where the labels fit, from the book notebooks' modules; where
@@ -97,7 +97,7 @@ not a lesson (2026-11-29,
   formula line followed by where it is proved: a Lean theorem
   (`` Proof: `mul_proj_eq_dot` in `proofs/GacalcProofs/Bootstrap2D.lean`. ``) or a
   teaching page. Where no proof exists yet the line ends `(proof: to be written)`. No
-  cell shows a difference cancelling (`show_equal`) and none expands a product term by
+  cell shows a difference canceling (`show_equal`) and none expands a product term by
   term (`show_mult`): those belong to the teaching pages. A page may show an equivalent
   gacalc call and its output beside the operation's own (`R.reverse()`, then `b * a`).
   Every hand-written form on a reference page is asserted in

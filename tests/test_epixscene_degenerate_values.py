@@ -199,7 +199,7 @@ def test_plot_row_draws_its_dot_in_purple() -> None:
     def row() -> None:
         line_scene.plot_row(input_value=1, output_value=2, turn=1, text="")
 
-    # a dot is a \\circle put in the label colour; purple is rgb(0.5, 0, 0.5)
+    # a dot is a \\circle put in the label color; purple is rgb(0.5, 0, 0.5)
     dot: str = next(
         line for line in eepic_of(draw=row).splitlines() if "circle" in line
     )

@@ -54,7 +54,7 @@ steps below have landed.
 Calling `set_blade_symbols` again replaces the map. With cells run in order, a change
 shows only where something made before it is used after it: an old value prints under
 the new names (it stores no names), an old function keeps its old label (`proj_a`,
-`R_a^b` are labelled when made), and a local such as `time` is still `e_1`. Tests and
+`R_a^b` are labeled when made), and a local such as `time` is still `e_1`. Tests and
 doctests share the map, so each resets it.
 
 Two sets of names at once is the large change: each value or algebra would have to carry

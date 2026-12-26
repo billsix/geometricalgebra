@@ -626,7 +626,7 @@ containerized `make` target over a "run it on your host" instruction.
   (live in their cells, through `gacalc.epixscene`). Rules for a figure file: **every
   argument is passed by keyword** (`python tools/check_epix_keywords.py [--fix]`, a
   `make format` step); every binding is typed (`fig: PendingFigure` above the `with`);
-  **a label's colour matches the line or vector it labels**; every figure has the opaque
+  **a label's color matches the line or vector it labels**; every figure has the opaque
   `#f2f2f2` background. `python tools/check_notebook_prose_width.py [--fix]`, also a
   `make format` step, checks the prose width of notebooks and figure scripts, which E501
   skips. The install scripts, where the source lives in the image and the reasons:
@@ -666,8 +666,8 @@ containerized `make` target over a "run it on your host" instruction.
   test files shipped with the wrong header.)
 
 Rationale (why the dev gate skips the generated code + how to actually type-check it in
-full context, the PyPI-403 catalogue + credential resolution order, the JupyterLab
-bakes): `tasks/reference/design-decisions.md` › "Packaging & dev workflow" and
+full context, the PyPI-403 catalog + credential resolution order, the JupyterLab bakes):
+`tasks/reference/design-decisions.md` › "Packaging & dev workflow" and
 `generated-product-typing.md` › "High-dimension ty findings". The book build's
 lualatex/no-EPUB/`texlive-luahbtex` details and content guide:
 `tasks/reference/book-and-docs-pipeline.md`, `book-outline.md`.
@@ -803,7 +803,7 @@ names with `∘`, right to left: `f = T_b ∘ S_m`. The input is `x` and the out
 ## Book: one name per operation, every version an equation, simple versions first
 
 In the book, an operation keeps one name across all its versions (`proj_a(x)`,
-`rej_a(x)`, never a new letter per method). Each version is a labelled equation, and
+`rej_a(x)`, never a new letter per method). Each version is a labeled equation, and
 every use cites the version it relies on with `` :eq:`label`  ``. Versions for vectors
 are simple cases that later chapters replace with the general (multivector, onto a
 blade) ones; they are not the definition. Results built on an operation, such as
@@ -834,7 +834,7 @@ the derivation:** derive an operation's formula from what the reader already has
 state linearity, kept lengths and right angles as results read off it, never as part of
 the definition (William Emerison Six <billsix@gmail.com>, 2026-12-25;
 `tasks/reference/book-notebook-teaching-style.md`, the section of that name). How a
-notebook's cells teach (the guided-lab style modelled on `notebooks/displaymv.py`'s
+notebook's cells teach (the guided-lab style modeled on `notebooks/displaymv.py`'s
 opening sections): `tasks/reference/book-notebook-teaching-style.md`.
 
 ## Coordinates only when needed

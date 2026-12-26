@@ -140,7 +140,7 @@ latex_elements = {
 # A couple of Markdown niceties, matching modelviewprojection.
 myst_enable_extensions = ["colon_fence", "dollarmath"]
 
-# Number every displayed equation LaTeX-style and let a labelled one be cited by
+# Number every displayed equation LaTeX-style and let a labeled one be cited by
 # number with :eq: (the maintainer asked for TeX-style numbers, 2026-10-08).
 # math_number_all numbers every ``.. math::`` block (and, via dollarmath's default
 # myst_dmath_allow_labels, the notebooks' ``$$ … $$``) in HTML and PDF. math_numfig

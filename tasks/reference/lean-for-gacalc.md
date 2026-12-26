@@ -277,7 +277,7 @@ Mathlib version resolution is lake's own, not hand-picked):
   builders) see the "Inventory" section of
   `tasks/reference/lean-ga-proof-architecture.md`.
 
-- **Representation (decided 2026-09-28, standalone):** 𝒢ₙ is modelled concretely by a
+- **Representation (decided 2026-09-28, standalone):** 𝒢ₙ is modeled concretely by a
   coordinate `structure` whose fields are the real *coefficients* on the basis blades
   (`s`/`c1`/`c2`/`c12` in `G2`) — a field is a coefficient, so it is an `ℝ`. But the
   basis blades themselves are **elements** of the algebra, so they are defined as

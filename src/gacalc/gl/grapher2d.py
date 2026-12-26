@@ -72,7 +72,7 @@ if typing.TYPE_CHECKING:
 # imgui via cayley_gl so glfw + OpenGL.GL import before imgui_bundle.
 imgui: types.ModuleType = cayley_gl.imgui
 
-#: An RGB colour in 0..1 -- the uniform the line pipeline reads.
+#: An RGB color in 0..1 -- the uniform the line pipeline reads.
 Color: typing.TypeAlias = tuple[float, float, float]
 
 

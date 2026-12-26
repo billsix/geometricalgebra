@@ -17,7 +17,7 @@
 # The parallelogram picture of `geometry-from-vectors.rst`: corners
 # $\vec{\mathbf{a}}, \vec{\mathbf{b}}, \vec{\mathbf{c}}, \vec{\mathbf{d}}$ in order,
 # with $\vec{\mathbf{b}} - \vec{\mathbf{a}} = \vec{\mathbf{c}} - \vec{\mathbf{d}}$, and
-# the two diagonals meeting at the midpoint of each, labelled $\vec{\mathbf{m}}$. Built
+# the two diagonals meeting at the midpoint of each, labeled $\vec{\mathbf{m}}$. Built
 # with the `epix` package; `tools/render_epix_figures.py` writes
 # `_static/epix/geom-parallelogram.{pdf,png}`. CC0.
 

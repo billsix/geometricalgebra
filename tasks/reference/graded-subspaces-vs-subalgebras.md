@@ -97,7 +97,7 @@ norm, not the exception.
 | `{0,1,2,3}` | `G3` | **yes** | the whole algebra |
 
 Note the subtlety in `{0,3}` vs `{1,3}`: closure is about the *specific* grade-set's
-product behaviour, not the number of grades. `{0,3}` is closed (the central
+product behavior, not the number of grades. `{0,3}` is closed (the central
 pseudoscalar), `{1,3}` is not.
 
 ## Why gacalc's type system doesn't care

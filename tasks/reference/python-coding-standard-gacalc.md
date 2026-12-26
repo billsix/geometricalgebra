@@ -26,7 +26,7 @@ to `math.prod((pv.magnitude() for pv in make_orthogonal_frame(vectors)), start=1
 ## Annotation sweep — gacalc specifics
 
 Illustrating "annotate every binding": gacalc's repo-wide annotation sweep landed
-2026-09-09, so every remaining unannotated site is a deliberate exemption catalogued in
+2026-09-09, so every remaining unannotated site is a deliberate exemption cataloged in
 `tasks/reference/type-annotation-exemptions.md`. Re-run
 `python tools/check_annotations.py` after reshaping hand-written Python — a row it
 reports that is **not** in that doc is a genuine gap, not noise.
@@ -257,5 +257,5 @@ was applied here first: 433 trailing commas in 91 files, then one `ruff format` 
 ## Cross-links (gacalc)
 
 - `tasks/reference/conditional-refactoring-rules.md` — the Rules A–E worked examples.
-- `tasks/reference/type-annotation-exemptions.md` — the catalogued no-annotation sites
+- `tasks/reference/type-annotation-exemptions.md` — the cataloged no-annotation sites
   and their reasons.

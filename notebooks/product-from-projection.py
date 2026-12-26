@@ -380,7 +380,7 @@ at_values(sides_wedge.magnitude() / 2, values_with_c)
 # %% [markdown]
 # Drawn at the plot values: the angle at $\vec{\mathbf{a}}$ between the sides
 # toward $\vec{\mathbf{b}}$ and toward $\vec{\mathbf{c}}$, and the triangle they
-# close, labelled with its area.
+# close, labeled with its area.
 
 # %%
 figures.triangle(a=a, b=b, c=c, area=sides_wedge.magnitude() / 2, values=values_with_c)

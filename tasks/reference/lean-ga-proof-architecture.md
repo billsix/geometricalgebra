@@ -267,7 +267,7 @@ the earlier note that listed "a versor component" under C.)
 
 **Grade-structure predicates (the general pattern).** The same lift applies to any
 coordinate tuple that is really a *grade-pure object's* own components. Three predicates
-now exist, each with an `eq_…_of_is…` bridge (the `eq_vec_of_isVector` analogue) and an
+now exist, each with an `eq_…_of_is…` bridge (the `eq_vec_of_isVector` analog) and an
 `is…_…` companion: **`IsVector`** (grade 1), **`IsEvenVersor`** (grades 0+2,
 `Sandwich.lean`), **`IsBivector`** (grade 2, `G3.lean`). So a `bivector p q r` plane
 argument lifts to `{B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0)` exactly as a
@@ -1342,7 +1342,7 @@ The Lean effort's standing decisions, so a reader does not need the archived umb
 0. **The test for keeping a theorem** (William Emerison Six <billsix@gmail.com>,
    2026-12-17; `tasks/archive/2026/12/17/lean-proofs-that-teach-the-book.md`). A theorem
    stays if any one of these holds: it teaches something a page, notebook or docstring
-   says or could say; it covers the behaviour of a gacalc method (the coverage map
+   says or could say; it covers the behavior of a gacalc method (the coverage map
    above); it checks that the mathematics is right; a theorem that stays uses it. Only a
    theorem that fails all four is dropped. A trivial proof is not a reason to drop one:
    `GacalcProofs.G2.expBivector_eq_fullAngleRotor` is `rfl`, and it states a fact the

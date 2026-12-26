@@ -37,7 +37,7 @@ Everything below is just these, applied over and over (the same rules the notebo
 - **R1 — a basis vector squares to one:** `e_i e_i = +1`. *(This is where "Euclidean"
   lives; with a different signature it could be −1, and the proof still goes through —
   see the last section.)*
-- **R2 — swapping two *different* neighbours flips the sign:** `e_i e_j = − e_j e_i` for
+- **R2 — swapping two *different* neighbors flips the sign:** `e_i e_j = − e_j e_i` for
   `i ≠ j`.
 - **Concatenation:** writing blades next to each other just concatenates their index
   lists, and multiplication distributes over `+`. (We never need distributivity here —
@@ -153,7 +153,7 @@ The peeling above *is* an induction. Let `s(r)` be the sign of `I_r²`.
   block's `e_1` left past `e_r, e_{r−1}, …, e_2` — that's `r − 1` swaps by R2, since all
   those vectors differ from `e_1`. Now the two `e_1`s are adjacent; annihilate with R1.
   What remains is `e_2 * … * e_r e_2 * … * e_r`, which is `I'²` for the algebra on
-  indices `{2, …, r}`. Relabelling `2→1, 3→2, …` doesn't change any product (the rules
+  indices `{2, …, r}`. Relabeling `2→1, 3→2, …` doesn't change any product (the rules
   never mention *which* index, only whether two are equal), so that leftover squares
   with sign `s(r−1)`. Therefore
 

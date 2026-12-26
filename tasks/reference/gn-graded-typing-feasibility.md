@@ -27,7 +27,7 @@ narrow payoff. Recommendation:
 
 - **Do the narrowing with `TypeGuard`, not a class hierarchy with hand-written
   overloads.** Add thin marker subclasses `Vector(Gn)` / `Bivector(Gn)` / `Scalar(Gn)`
-  (`__slots__ = ()`, no behaviour) and a **`TypeGuard`-returning narrowing helper** per
+  (`__slots__ = ()`, no behavior) and a **`TypeGuard`-returning narrowing helper** per
   grade; wire overloads onto `Gn` methods **only where a real call site benefits**,
   never the whole product table.
 - **Operations widen back to `Gn`; re-narrow at the next known-grade step** (the
@@ -67,7 +67,7 @@ Two coherent ways to make narrowing *sound*:
   `is_vector`-style helpers return `TypeGuard[Vector]`; a binding narrows to `Vector`
   statically while the object remains a `Gn`. Cost: a mild typing fiction (`TypeGuard`
   narrows to a type the value isn't an instance of) — benign here, since the marker
-  subtypes add no behaviour, so a `Gn` and a "`Vector`" are runtime-identical. **Not
+  subtypes add no behavior, so a `Gn` and a "`Vector`" are runtime-identical. **Not
   `TypeIs`:** `TypeIs` semantically asserts the value *is an instance of* `Vector` when
   true, but a plain grade-1 `Gn` is not — so `TypeIs` on a plain-`Gn`-returning
   predicate is unsound (and `ty` won't catch it).

@@ -85,7 +85,7 @@ imports them, so `import gacalc` stays numpy + sympy only.
   `_pipeline.GLenum` (`int | Constant`), never a `# ty: ignore`.
 - **Shaders compose by string concatenation.** GLSL 330 has no `#include`, so
   `compile_program` appends a `project_*.glsl` snippet to the vertex shader. Each shader
-  carries gacalc's licence header as `//` comments above `#version`, which GLSL allows.
+  carries gacalc's license header as `//` comments above `#version`, which GLSL allows.
   All 17 vertex × snippet × geometry-shader combinations the toolkit uses were compiled
   and linked under Mesa on 2026-11-13.
 - **GL resources are freed through a registry.** Create handles with `_pipeline`'s
@@ -123,7 +123,7 @@ imports them, so `import gacalc` stays numpy + sympy only.
 - **3D: the solid mesh is lit per fragment (Blinn-Phong, half-vector model)** by one
   directional light (`lit_surface.vert` / `lit_surface.frag`; the Light menu sets its
   azimuth, elevation and the shininess; `T` switches lighting off, which leaves the
-  height-coloured solid). The lighting is in view space, so the shader needs no eye
+  height-colored solid). The lighting is in view space, so the shader needs no eye
   position: `L` is the light's world direction rotated by the view matrix, `V` is
   `-position`, `H = normalize(L + V)`, and a fragment seen from behind has its normal
   flipped toward the eye. The normals are `(-df/dx, 1, -df/dy)` normalized, built as the
@@ -166,7 +166,7 @@ imports them, so `import gacalc` stays numpy + sympy only.
   black, and count lit pixels with `glReadPixels` (2,503 of 400 × 200 on the image built
   2026-11-13).
 - The shader paints the glyph using the texture's **alpha** as a mask, never its RGB, so
-  the label colour comes from the shader whatever `--fg` produced.
+  the label color comes from the shader whatever `--fg` produced.
 - texExpToPng writes `formula.tex`/`.dvi` into the current directory, so the renderer
   runs it in its own scratch directory.
 - A label pass drawn over another program must save and restore that program's GL state

@@ -70,6 +70,6 @@ book to settle and **changes no gacalc code**.
   Grade `m−k` (left) / `k−m` (right), grade 0 included; the impl is
   `base.left_contraction`/`right_contraction`, a bilinear sum with **no** grade-0 filter
   (contrast `inner_product`'s `if lg>0 and rg>0`).
-- Settled, nothing open: the plain-dot grade-0 question resolved 2026-07-22 in favour of
+- Settled, nothing open: the plain-dot grade-0 question resolved 2026-07-22 in favor of
   Hestenes, with no second dot operation
   (`tasks/archive/2026/07/22/investigate-dot-product-grade-0.md`).

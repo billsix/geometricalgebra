@@ -78,7 +78,7 @@ COORDINATE_GRID: epix.Color = epix.black(intensity=0.2)
 # The relative graph paper a figure's vector implies (relative_grid), brown so it never
 # reads as the gray standard sheet under it (tasks/reference/figure-graph-paper.md).
 RELATIVE_GRID: epix.Color = epix.rgb(r=0.55, g=0.45, b=0.25)
-# Every ePiX PNG in the book is opaque in this colour, the disc's own fill
+# Every ePiX PNG in the book is opaque in this color, the disc's own fill
 # (epix.white(0.95)), so a dark-mode page shows a uniform light panel instead of a
 # transparent sheet: tools/render_epix_figures.py flattens the prebuilt figures onto
 # it (its DEFAULT_BACKGROUND), and the notebooks' live figures pass it to

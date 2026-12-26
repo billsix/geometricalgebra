@@ -110,7 +110,7 @@ the `git log` and `tasks/archive/` for the older history.
 ### Added
 
 - `gacalc.nbdisplay.show_equal(*steps, match_terms=False)` and `equality_chain_latex`: a
-  chain of equalities for a notebook, with the values checked equal and cancelling or
+  chain of equalities for a notebook, with the values checked equal and canceling or
   matching terms numbered. A long chain is one block with every `=` in one column and a
   row for each blade. When the two ends print alike, one of them must be given a name,
   or it raises `ValueError`.
@@ -197,7 +197,7 @@ with what to write instead.
   `scene3d.plane3` now rules its patch with a line at every whole step unless
   `faint=True`.
 - **`gacalc.epixscene.frame_scene.angle_mark(first, second, text, turn=False, ...)`**:
-  the angle between two vectors as a labelled sector, 2D or 3D; `turn=True` ends the arc
+  the angle between two vectors as a labeled sector, 2D or 3D; `turn=True` ends the arc
   in an arrowhead at the second vector. Re-exported by `bootstrap_live`.
 - **`gacalc.epixscene`: the basis vectors carry a right-angle square.**
   `scene2d.basis_vectors` and `scene3d.basis_vectors3` now draw a small square at the
@@ -205,7 +205,7 @@ with what to write instead.
 - **`gacalc.gl.grapher3d`: the solid surface is lit (Blinn-Phong, one directional
   light).** The solid mesh is now shaded per fragment instead of by height alone; the
   Light menu sets the light's azimuth, elevation and the shininess, and `T` switches
-  lighting off to get the old height-coloured solid. The normals come from sympy's
+  lighting off to get the old height-colored solid. The normals come from sympy's
   derivatives of `Surface.fn`, so a `fn` built from gacalc operations with no `float`
   casts gets exact normals (any other `fn` falls back to central differences).
   `Surface.fn` is now typed `Callable[[Real, Real], Real]`.
@@ -223,7 +223,7 @@ with what to write instead.
   whole step of `a` and of `b`), and the axes dashed where a patch covers them.
 - **`nbdisplay.show_cancellation(left, right, left_name, right_name)`** (and the
   `cancellation_latex` it displays): both sides of an identity expanded, then their
-  difference blade by blade with each cancelling pair of terms marked by a shared number
+  difference blade by blade with each canceling pair of terms marked by a shared number
   under an `\underbrace`, instead of a bare `0`. Either side may be a multivector or a
   number.
 - **`nbdisplay.show_difference(left, right)`**: just that numbered cancellation, for a
@@ -325,15 +325,15 @@ with what to write instead.
   cells, so the PDF's table spends no column on an operator.
 - **The `gacalc.epixscene` 2D and 3D scenes label the basis vectors, not `x`/`y`/`z`.**
   `scene2d.unit_circle_scene`, `scene3d.axes3`, `frame_scene.scene_2d` / `scene_3d` and
-  `bootstrap_live.scene_around` draw light, unlabelled axis lines and labelled unit
-  arrows `\vec{\mathbf{e}}_1`, `\vec{\mathbf{e}}_2` (`\vec{\mathbf{e}}_3`), from the new
-  `scene2d.basis_vectors` / `scene3d.basis_vectors3` (colour `scene2d.BASIS`). Each
-  scene takes `basis=False` for a figure that draws them itself. `scene_around` also
-  fits the basis vectors in its box. `line_scene.graph_paper_scene`, the high-school
-  graph of `y = m * x + b`, keeps its `x`/`y` labels. **Behaviour change:** a figure
-  built on these scenes looks different.
+  `bootstrap_live.scene_around` draw light, unlabeled axis lines and labeled unit arrows
+  `\vec{\mathbf{e}}_1`, `\vec{\mathbf{e}}_2` (`\vec{\mathbf{e}}_3`), from the new
+  `scene2d.basis_vectors` / `scene3d.basis_vectors3` (color `scene2d.BASIS`). Each scene
+  takes `basis=False` for a figure that draws them itself. `scene_around` also fits the
+  basis vectors in its box. `line_scene.graph_paper_scene`, the high-school graph of
+  `y = m * x + b`, keeps its `x`/`y` labels. **Behaviour change:** a figure built on
+  these scenes looks different.
 - **`nbplotutils.create_x_and_y` labels its two segments** `e₁`, `e₂` (or `f(e₁)`,
-  `f(e₂)` under a transform), in their colours.
+  `f(e₂)` under a transform), in their colors.
 - **`float_close_to_zero` defaults to `None`: float input is now compared with a
   tolerance unless you say otherwise.** This applies to `is_orthogonal_to`,
   `is_parallel_to`, `require_on_line`, `coordinate_along`, the line-to-line /
@@ -759,7 +759,7 @@ numpy and sympy.
   Behavior change.
 - **`transforms.bivector_rotation` raises `ValueError`, not `TypeError`, for a
   non-bivector.** Behavior change for code that catches `TypeError`.
-- **`uniform_scale(m)`'s inverse is labelled `S_{1/m}`**, not `S_{-m}`.
+- **`uniform_scale(m)`'s inverse is labeled `S_{1/m}`**, not `S_{-m}`.
 - **Numeric `==` no longer calls `sympy.simplify`.** Comparing two multivectors whose
   coefficients are plain numbers now short-circuits on the native `==` in both outcomes;
   sympy is reached only when a coefficient is symbolic. `simplify` can never make two
