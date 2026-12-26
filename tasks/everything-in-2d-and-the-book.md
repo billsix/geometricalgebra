@@ -52,8 +52,12 @@ derives more simply, a page that would change. Say for each whether the book sho
 follow, and why. Show the maintainer that proposal and wait; change the graph and the
 book only as agreed. The commit holds the proposal and whatever was agreed.
 
+## Decisions
+
+- A long topic (the frames and QR pages, the reciprocal frame) is taken into the 2D
+  notebook in its plane version only (the agent's recommendation, which William Emerison
+  Six <billsix@gmail.com> said to record, 2026-12-26).
+
 ## Open questions
 
-1. In step 1, should a topic that is in the notebook's scope but long (the frames and QR
-   pages, the reciprocal frame) be taken in whole, or in its plane version only?
-   (Recommended: the plane version.)
+None.
