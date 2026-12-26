@@ -489,12 +489,9 @@ line *containing* the anchor, so `Vector magnitude` would otherwise also match
 `magnitude_squared`).
 
 **`check_doc_regions.py` / `make check-regions`** — regenerates first (the outputs are
-gitignored), then over every `src/gacalc/*.py` asserts three failure modes, **loud (exit
-1), per file**, checked for begin- and end-markers **separately** (each directive
-selects on its own marker kind): It reads every `.py` under `src/gacalc`, subpackages
-included. The same target then runs `tools/check_sphinx_regions.py book/docs` (vendored
-from github.com/billsix/runClaudeInContainer, kept byte-identical), which fails on a
-book page that includes code by line number or names a region that does not exist.
+gitignored), then over every `.py` under `src/gacalc` (subpackages included) asserts
+three failure modes, **loud (exit 1), per file**, checked for begin- and end-markers
+**separately** (each directive selects on its own marker kind):
 
 1. **Exact duplicate** — a name appearing >1 time (raw `Counter`, not a set — a
    set-based check nearly missed the `x` getter/setter collision); a query always
@@ -506,6 +503,10 @@ book page that includes code by line number or names a region that does not exis
 It only counts genuine marker *comments* (`#\s*doc-region-…`), so the bare string
 `doc-region-begin` inside this generator's own code or a docstring doesn't
 false-positive. Run it after touching markers or the generator.
+
+The same target then runs `tools/check_sphinx_regions.py book/docs` (vendored from
+github.com/billsix/runClaudeInContainer, kept byte-identical), which fails on a book
+page that includes code by line number or names a region that does not exist.
 
 ______________________________________________________________________
 
