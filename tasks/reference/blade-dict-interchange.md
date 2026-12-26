@@ -13,7 +13,7 @@ protocol) and `design-decisions.md`.
 
 A multivector has several *representations* — `Gn` (the general dict-of-blades
 reference), the specialized `G`, and the graded subtypes (`Vector`, `Bivector`,
-`Versor`, `ScalarN`, ...). They all interoperate through **one** shared format:
+`Versor`, `Scalar`, ...). They all interoperate through **one** shared format:
 
 ```
 Blade      = tuple[int, ...]        # basis-vector indices; () is the scalar blade

@@ -1,7 +1,7 @@
 # Structuring the Gn geometric product: named record vs. passing tuples
 
 **Reference document** — a design-rationale comparison of how `Gn._geometric_product`
-carries a `(blade, coefficient)` term through its `decrease_grade` canonicalization: the
+carries a `(blade, coefficient)` term through its `reduce_grade` canonicalization: the
 current `BladeDictionaryEntry(NamedTuple)` vs. the earlier plain-tuple form the
 maintainer recalls as "cleaner", vs. other options. All options keep behaviour
 identical. Durable; update in place. Written 2026-10-09 (William Emerison Six
@@ -12,9 +12,9 @@ mechanism itself (the four moves) is `tasks/reference/gn-multiplication-by-hand.
 ## What the code does today
 
 `Gn._geometric_product` (`src/gacalc/gn.py`) multiplies by concatenating each left blade
-with each right blade, canonicalizing the concatenation with the recursive
-`decrease_grade`, promoting each result to a one-term `Gn`, and summing. The unit
-carried through the recursion is a **named record**:
+with each right blade, canonicalizing the concatenation with the recursive method
+`BladeDictionaryEntry.reduce_grade`, promoting each result to a one-term `Gn`, and
+summing. The unit carried through the recursion is a **named record**:
 
 ```text
 class BladeDictionaryEntry(NamedTuple):
@@ -22,12 +22,14 @@ class BladeDictionaryEntry(NamedTuple):
     coefficient: Real
     def as_multivector(self) -> Gn: ...
 
-def decrease_grade(basis_blade: BladeDictionaryEntry) -> BladeDictionaryEntry:
-    match basis_blade.blade:
-        case () | (_,):            return basis_blade
-        case (a, c, *rest) if a == c:  return decrease_grade(BladeDictionaryEntry(blade=(*rest,),         coefficient=basis_blade.coefficient))
-        case (a, c, *rest) if a > c:   return decrease_grade(BladeDictionaryEntry(blade=(c, a, *rest),    coefficient=-basis_blade.coefficient))
-        case (a, c, *rest) if a < c:   ...   # canonicalize the tail, then insert `a`
+    def reduce_grade(self) -> BladeDictionaryEntry:
+        match self.blade:
+            case ():                       return self
+            case (_,):                     return self
+            case (a, c, *rest) if a == c:  return BladeDictionaryEntry(blade=(*rest,),      coefficient=self.coefficient).reduce_grade()
+            case (a, c, *rest) if a > c:   return BladeDictionaryEntry(blade=(c, a, *rest), coefficient=-self.coefficient).reduce_grade()
+            case (a, c, *rest) if a < c:   ...   # canonicalize the tail, then insert `a`
+            case _:                        raise ValueError(...)   # unreachable
 ```
 
 ## What it used to do (the "cleaner" tuple form)
@@ -77,10 +79,10 @@ tuple** (`()` / `(a,)` / `(a, c, *rest)`), which is `basis_blades` directly in A
 - **Construction noise.** A/C are markedly terser at the recursive calls (the bulk of
   the function); B/D repeat the constructor name and keyword fields four times.
 - **Where `as_multivector()` lives.** B gives the term a natural method home, used by
-  the outer comprehension (`decrease_grade(...).as_multivector()`). A/C would make that
-  a free function `term_to_multivector(blade, coef)` or inline — slightly less tidy at
-  the call site.
-- **Hot loop.** The product maps `decrease_grade` over **every pair of blades** from the
+  the outer comprehension (`reduce_grade(...).as_multivector()`). A/C would make that a
+  free function `term_to_multivector(blade, coef)` or inline — slightly less tidy at the
+  call site.
+- **Hot loop.** The product maps `reduce_grade` over **every pair of blades** from the
   two factors. `NamedTuple` and a plain tuple allocate the same (a tuple); a frozen
   dataclass with `slots=True` is comparable. None of the options changes the
   asymptotics; this is not a performance decision.

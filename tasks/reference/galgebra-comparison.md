@@ -13,7 +13,7 @@ ______________________________________________________________________
 
 **One decision dominates everything: do you want gacalc to support
 non-Euclidean/degenerate metric signatures?** gacalc hardcodes `eᵢ²=+1` (in the
-geometric-product canonicalization `decrease_grade`, which annihilates repeats to +1).
+geometric-product canonicalization `reduce_grade`, which annihilates repeats to +1).
 That single assumption locks out the *entire applied-GA world* — spacetime algebra
 (needs −1), conformal GA (needs mixed signature/null vectors), projective GA (needs a
 `0` square), meet/join, motors, rigid-body motion. It's already your Open Issue #1, and

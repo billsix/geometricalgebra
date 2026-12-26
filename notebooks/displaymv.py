@@ -196,8 +196,8 @@ i * i
 # \vec{\mathbf{e}}_1 \text{, by (R2)}$$
 #
 # These two moves, sort with a sign and then cancel repeats, are exactly what `Gn`'s
-# geometric product carries out: in the code, the recursive `decrease_grade` helper in
-# `src/gacalc/gn.py`.
+# geometric product carries out: in the code, the recursive method
+# `BladeDictionaryEntry.reduce_grade` in `src/gacalc/gn.py`.
 
 # %% [markdown]
 # Where do the plain numbers go? Scalars first.

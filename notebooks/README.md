@@ -5,13 +5,15 @@ again, the way you would use a graphing calculator. Start JupyterLab from the re
 root with `make jupyter` (it opens here, at http://127.0.0.1:8888); the files are
 percent-format `.py` notebooks, which JupyterLab opens as notebooks.
 
-There are three kinds, and one notebook that stands alone:
+There are four kinds, and one notebook that stands alone:
 
 - **Companions.** Each one goes with a page of the book, *Geometry 2*, and computes what
   the page derives, with every coordinate a symbol. Numbers appear only to draw the
   figures, and a cell near the top holds them: change it and rerun to see new pictures.
 - **Explorations.** Each one tours a part of the library, with numbers first and symbols
   after. They make up Part IV of the book.
+- **The preview**, `preview-moving-a-triangle.py`, shows results with numbers, pictures
+  and tables before the pages that explain them. It is a page of Part I.
 - **Reference notebooks.** Each one is a page to look one operation up on: its formula,
   the gacalc call, the coordinates that call computes, and a figure, for the plane and
   for space. They make up the book's appendix, and the book's one-page reference card

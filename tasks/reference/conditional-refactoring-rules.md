@@ -197,7 +197,7 @@ return cls.from_real(x)                             return cls.from_real(x)
 
 Both replace a fall-through (a bare `raise`, a bare `return`) with an explicit `case _`
 that names the default. The pilot already uses good structural `match`es too:
-`Gn._geometric_product`'s `decrease_grade`, `base.reject`/`reflect`.
+`Gn._geometric_product`'s `reduce_grade`, `base.reject`/`reflect`.
 
 **Leave-alone (two-branch type dispatch — Rule C's own caveat):**
 `transforms.rotor_for`'s `if isinstance(theta, sympy.Expr): … else: …` stays as an
@@ -310,13 +310,13 @@ def bivector_extras() -> list[ast.stmt]:
     return extras
 
 def versor_extras() -> list[ast.stmt]: ...
-def odd3_extras() -> list[ast.stmt]: ...
+def odd_extras() -> list[ast.stmt]: ...
 def vector_extras() -> list[ast.stmt]: ...
 
 match spec.name:
     case "Bivector": body += bivector_extras()
     case "Versor":    body += versor_extras()
-    case "Odd":    body += odd3_extras()
+    case "Odd":    body += odd_extras()
     case "Vector":   body += vector_extras()
     case _:
         # grade-pure types with no extras (Trivector, Scalar, higher KVectors)

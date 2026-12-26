@@ -32,7 +32,7 @@ code asks constantly — and the answer is a formula you can verify by hand.
 ## The only three rules we need
 
 Everything below is just these, applied over and over (the same rules the notebook
-`displaymv.py` teaches and that `gn.py`'s `decrease_grade` implements):
+`displaymv.py` teaches and that `gn.py`'s `reduce_grade` implements):
 
 - **R1 — a basis vector squares to one:** `e_i e_i = +1`. *(This is where "Euclidean"
   lives; with a different signature it could be −1, and the proof still goes through —
@@ -234,6 +234,6 @@ decision.)
   the task this doc proves (Phase 2).
 - The associativity write-up in
   `tasks/archive/2026/08/25/prove-associativity-of-multiplication.md` uses the same
-  swap/annihilate machinery (`decrease_grade`) for a different theorem.
+  swap/annihilate machinery (`reduce_grade`) for a different theorem.
 - `notebooks/displaymv.py` — the plain-language intro to the three rules, for a reader
   meeting them for the first time.

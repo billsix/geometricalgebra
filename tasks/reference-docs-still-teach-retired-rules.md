@@ -1,66 +1,56 @@
-# Reference docs still teach retired rules and cite names that are gone
+# Reference docs still taught retired rules and cited names that were gone
 
-**Status:** approved 2026-12-26; not started
-
-**Priority:** 4
-
-**Difficulty:** 3
-
-**Created:** 2026-12-26
+**Done:** 2026-12-26, on branch `review-2026-12-26-follow-up-tasks`. Approved by William
+Emerison Six <billsix@gmail.com>, 2026-12-26.
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §1.1, §2.1 F10
 
-## BLUF
+Several `tasks/reference/` docs told an agent to do what the project had since
+forbidden, or cited code that no longer existed. Each was rewritten to state the present
+rule and name the present code.
 
-Several `tasks/reference/` docs tell an agent to do what the project has since
-forbidden, or cite code that no longer exists; an agent that reads them before working
-will follow them. Done means each listed doc states today's rule and names today's code,
-checked by the greps below returning nothing.
+## What changed
 
-## Context
+- **The subtraction check.** `tasks/reference/book-notebook-teaching-style.md` said in
+  four places that a check is both sides and a subtraction that shows 0. Each now says a
+  check is a chain of equalities (`show_equal`), as its own rule 14 and `CLAUDE.md` do.
+- **Matplotlib in the explorations.** The same doc and
+  `tasks/reference/demo-and-book-notebooks.md` said the explorations draw with
+  `gacalc.nbplotutils`. Both now say every notebook draws with live ePiX.
+- **`show_equal` in reference notebooks.** `demo-and-book-notebooks.md` asked a
+  reference notebook to show a hand-written form's equality with `show_equal`, against
+  its own rule a few lines above. It now says the equality is asserted in the page's
+  test and not shown.
+- **Kinds of notebook.** `demo-and-book-notebooks.md` (title and heading) and
+  `notebooks/README.md` now say four kinds and one standalone notebook, as `CLAUDE.md`
+  does; the README gained the preview's entry.
+- **`decrease_grade`.** Renamed to `BladeDictionaryEntry.reduce_grade` in seven
+  reference docs and in `notebooks/displaymv.py`'s prose.
+  `tasks/reference/geometric-product-associativity.md` now lists the method's five arms
+  and its default. `tasks/reference/gn-product-structure-options.md` shows today's
+  method in "What the code does today" and keeps the old name only in "What it used to
+  do", where it quotes commit `ca31ce5`.
+- **Lean names.** The paragraph on `CrossNaturalBasis.lean` in
+  `tasks/reference/reduction-to-natural-basis.md` named nine theorems that were never
+  declared. It was rewritten from the file's declarations, and now says what the file
+  proves: the reduction for the cross product only, with projection and rejection
+  reduced in `NaturalBasis.lean`. `tasks/reference/lean-for-gacalc.md` cited `dot_symm`;
+  the theorem is `dot_comm`.
+- **Generator names.** `construct_type_self` (removed from `tools/astbuild.py`) is gone
+  from `code-generator-architecture.md` and `design-decisions.md`; `odd3_extras` is
+  `odd_extras`; `ScalarN` is `Scalar` in four docs.
 
-- The findings were re-checked on 2026-12-26: no file under `src/`, `tools/`, `tests/`,
-  `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
-  (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
-  Source line first, and find each site by its text, since line numbers move.
-- **The subtraction check.** `tasks/reference/book-notebook-teaching-style.md` (near
-  lines 85, 177, 207, 287) says a check is both sides and a subtraction that shows 0;
-  its own rule 14, `CLAUDE.md` and `tasks/reference/book-outline.md` say a chain of
-  equalities, never a difference equal to 0.
-- **Matplotlib in the explorations.** `tasks/reference/demo-and-book-notebooks.md:18`
-  and `book-notebook-teaching-style.md` (near 15, 218, 316) say explorations draw with
-  `gacalc.nbplotutils`; `git grep -l nbplotutils -- notebooks` is empty and every figure
-  is ePiX.
-- **`show_equal` in reference notebooks.** `demo-and-book-notebooks.md:107-109` asks for
-  it; lines 96-98 and `CLAUDE.md` forbid it. The same doc says two, then three kinds of
-  notebook; `CLAUDE.md` says four and one standalone.
-- **`decrease_grade`.** Replaced by `BladeDictionaryEntry.reduce_grade`
-  (`src/gacalc/gn.py`, commit `24b114e0`), five arms and a default. Still cited in eight
-  reference docs and `notebooks/displaymv.py`:
-  `git grep -n decrease_grade -- tasks/reference notebooks`.
-- **Lean names.** `tasks/reference/reduction-to-natural-basis.md:321-328` cites nine
-  theorems that are not declared (`proj_reduced`, `vecReject_reduced`, `rotYZ_smul`, …);
-  `lean-for-gacalc.md:183` cites `dot_symm` (it is `dot_comm`).
-  `python tools/check_lean_arch_doc_names.py` reports such names for the architecture
-  doc.
-- **Generator names and paths** from §2.1: `construct_type_self`, `odd3_extras`,
-  `ScalarN` as a live type, and the eight cited paths that do not exist.
-- Related: `tasks/refresh-stale-reference-docs.md` covers docs that are out of date as a
-  whole; this task is the narrower set a reader would act on wrongly.
+## Checked and left alone
 
-## Plan
+The review listed eight cited paths as missing. Seven are citations of another
+repository's files and say so (epix-mirror's and modelviewprojection's archived tasks,
+modelviewprojection's `tasks/reference/gl-and-imgui-gotchas.md`); the eighth,
+`proofs/definitions` in `tasks/reference/book-outline.md`, is the phrase "OpenStax
+proofs/definitions", not a path.
 
-1. Rewrite each passage to state the present rule; keep no history in the doc.
-2. Replace each dead name with the live one after reading the code it refers to; where
-   the Lean theorem never existed, find the theorem that proves the claim or remove the
-   claim.
-3. Fix `notebooks/displaymv.py`'s `decrease_grade` sentence and re-run it.
-4. Re-run the greps; each returns nothing outside `tasks/archive/` and `tasks/review/`.
+## Verification
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
-
-## Decisions
-
-- Go-ahead given, with "go with your recommendations" (William Emerison Six
-  <billsix@gmail.com>, 2026-12-26).
+`git grep -n decrease_grade -- tasks/reference notebooks` finds only the "What it used
+to do" block. Every Lean name in the rewritten paragraph was read from
+`proofs/GacalcProofs/CrossNaturalBasis.lean` and `NaturalBasis.lean`. The format gate
+passed.

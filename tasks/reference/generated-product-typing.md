@@ -9,7 +9,7 @@ updated 2026-08-22. Origin: the type-precise products/sums work —
 ## The design
 
 Each generated graded type (`Scalar`/`Vector`/`Bivector`/`Versor`, and the 𝒢₃ set — the
-grade-0 `ScalarN` is per-algebra since the 2026-07-22 split, so grade-0 results below
+grade-0 `Scalar` is per-algebra since the 2026-07-22 split, so grade-0 results below
 read `Scalar` by algebra where this doc's older examples say bare `Scalar`) carries
 `@typing.overload` signatures on its product/sum methods, so a known-type call site gets
 the **exact** result type:
@@ -73,8 +73,8 @@ the **exact** result type:
   fixed-dimension type **raises on a mismatched `n`** rather than falling back to `G_n`
   (the old `_coerce(self, G_n).dual(n)` branch is gone — a `dim_mismatch_guard` helper);
   the full class `G_n` keeps `-> Self`. (2) The grade-0 `Scalar` had to become
-  **per-algebra** (`Scalar`, one per `gN.py`, no shared `scalar.py`) for
-  `ScalarN.dual()` to name the same-module pseudoscalar without a circular import — see
+  **per-algebra** (`Scalar`, one per `gN.py`, no shared `scalar.py`) for `Scalar.dual()`
+  to name the same-module pseudoscalar without a circular import — see
   `tasks/archive/2026/07/22/per-algebra-scalar-types.md`. Emitted via a `dual_method`
   helper (graded) and a parametrized `generate_scalar(n, name, full_name)`.
 - The **implementations keep the inline `match`** — runtime is unchanged; the overloads
@@ -172,7 +172,7 @@ replacing an unsound `typing.cast(typing.Self, Versor(...))`.
   `tasks/archive/2026/09/05/model-odd-graded-type.md`; subspace rationale:
   `tasks/reference/graded-subspaces-vs-subalgebras.md`.
 
-## `ScalarN` as a product lhs (done 2026-07-23)
+## `Scalar` as a product lhs (done 2026-07-23)
 
 `Scalar` now carry the same overloads as the other graded types — so
 `Scalar * Vector → Vector`, `Scalar * Bivector → Bivector`,
@@ -182,7 +182,7 @@ and `Scalar.inner_product(X) → Scalar` (scalar·X ≡ 0 under the Hestenes dot
 `outer_product` / `inner_product` / `__add__` / `__sub__` bodies (which returned
 `-> Self` with an unsound `cast(Self, coeff * rhs)` on the general arm) were replaced by
 the **same `product_overload_stubs(...)` + `dispatch_method(...)`** the graded generator
-uses — so ScalarN is no longer a special case. The impls return `-> MultiVectorBase`,
+uses — so Scalar is no longer a special case. The impls return `-> MultiVectorBase`,
 construct the resolved concrete type per rhs, and the `case _` **coerces a foreign/`Gn`
 operand to `G_n`** (the old hand-built body returned a bare `Gn` for a `Gn` rhs — now
 `Scalar * Gn → G`, matching the catch-all overload). Runtime is value-identical
@@ -194,7 +194,7 @@ were left as-is — their overloads are the separate
 `tasks/archive/2026/07/23/reflected-operator-typing-overloads.md`. See
 `tasks/archive/2026/07/23/scalar-product-typing-overloads.md`.
 
-## Aliases & ScalarN contractions (done 2026-08-02)
+## Aliases & Scalar contractions (done 2026-08-02)
 
 The two remaining gaps below are now closed. A new generator helper
 **`alias_dispatch(alias, target, …)`** (`tools/gen_specialized.py`) emits the precise
@@ -207,12 +207,12 @@ verified) and it now also emits the additions:
 - **`wedge` / `dot` aliases** — were inherited from `base` as `-> Self`, so
   `Vector.wedge(Vector)` mistyped as `Vector` (want `Bivector`) and `.dot` as `Vector`
   (want `Scalar`). Now overridden on **every** graded type
-  (Vector/Bivector/Trivector/Versor **and** ScalarN): `wedge → outer_product`,
+  (Vector/Bivector/Trivector/Versor **and** Scalar): `wedge → outer_product`,
   `dot → inner_product`, typed precisely.
-- **`ScalarN` operators** — `generate_scalar` emitted **none** of
+- **`Scalar` operators** — `generate_scalar` emitted **none** of
   `__xor__`/`__lt__`/`__gt__`/`wedge`/`dot` and no contraction dispatch, so all were
   inherited `-> Self` (`Scalar < Vector` mistyped as `Scalar`; `Scalar ^ Vector` as
-  `Scalar | Vector`). ScalarN now carries `left_contraction` / `right_contraction` as
+  `Scalar | Vector`). Scalar now carries `left_contraction` / `right_contraction` as
   full `dispatch_method`s and `__xor__` / `wedge` / `dot` / `__lt__` / `__gt__` as
   `alias_dispatch` — matching the other graded types. (`__xor__` was not in the original
   "not yet done" list but was the same gap, fixed for consistency.)

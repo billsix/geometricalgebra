@@ -10,7 +10,7 @@ does the special case `I_r²`. Durable domain + design notes; **update in place*
 archived. Last updated 2026-10-09 (William Emerison Six <billsix@gmail.com>). This is
 the general/reference form; the book's `book/docs/blade-square-sign.rst` presents the
 blade-squaring slice of the same mechanism, and the mechanism itself is `gn.py`'s
-`decrease_grade`. Every product below was checked against a `Gn` REPL.
+`reduce_grade`. Every product below was checked against a `Gn` REPL.
 
 ## The only three rules we need
 
@@ -18,7 +18,7 @@ A **blade** is a product of basis vectors written next to each other, like `e_1 
 `e_2 e_1 e_3`. A general multivector is a sum of blades with number coefficients, like
 `3 * e_1 + 4 * e_2`. The whole geometric product is these three rules, applied over and
 over (the same rules the notebook `notebooks/displaymv.py` teaches and `gn.py`'s
-`decrease_grade` implements):
+`reduce_grade` implements):
 
 - **R1 — a basis vector squares to one:** `e_i e_i = +1`. *(This is where "Euclidean"
   lives.)*
@@ -124,9 +124,9 @@ e1 e2 e3              sign = +1
 Two swaps slide `e_3` back to where it belongs; two flips make `+1`.
 **`e_3 * e_1 * e_2 = + e_123`.**
 
-## The ASCII *is* `decrease_grade`
+## The ASCII *is* `reduce_grade`
 
-`gn.py`'s `decrease_grade` canonicalizes one concatenated blade by looking at the first
+`gn.py`'s `reduce_grade` canonicalizes one concatenated blade by looking at the first
 two indices `(a, c)` and doing exactly the moves above. Its four `match` arms are the
 four things that can happen:
 

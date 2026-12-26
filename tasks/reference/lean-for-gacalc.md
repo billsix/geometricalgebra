@@ -180,7 +180,7 @@ container confirmed the reuse story end to end:
 - **The dot product is proved, not assumed.** `#print axioms real_inner_comm` (symmetry
   of the dot product on `EuclideanSpace ℝ (Fin n)`, arbitrary dimension) reported only
   `[propext, Classical.choice, Quot.sound]` — the three standard axioms, no `sorryAx`,
-  no user axiom. Our own `lagrange_2d` and `dot_symm` reported the same. So citing
+  no user axiom. Our own `lagrange_2d` and `dot_comm` reported the same. So citing
   Mathlib is reuse of *proof*.
 - **Gotcha — lemma direction:** `real_inner_comm x y : ⟪y, x⟫ = ⟪x, y⟫`, so proving
   `⟪x, y⟫ = ⟪y, x⟫` needs `(real_inner_comm x y).symm` (or `real_inner_comm y x`).

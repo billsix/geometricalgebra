@@ -55,7 +55,7 @@ The whole generator is three files under `tools/`:
 The golden rule from `CLAUDE.md`, restated because it dominates everything below: **a
 correct generator change appears in `git diff` as a `tools/` diff and *nothing* under
 `src/gacalc/`.** The three outputs — `src/gacalc/g1.py`, `g2.py`, `g3.py` — are
-gitignored build artifacts (each self-contained: its own `ScalarN` + graded types + full
+gitignored build artifacts (each self-contained: its own `Scalar` + graded types + full
 `G_n`; there is no shared `scalar.py`). Never hand-edit them; regenerate and read them
 on disk.
 
@@ -81,7 +81,7 @@ raw text header  +  "\n\n"  +  module_source(inject_region_markers(nodes))  +  "
   `AUTO-GENERATED … do not edit` banner, `from __future__`, and the imports — including
   `_coerce`, which since 2026-07-29 is defined once in `base.py` and imported (it used
   to be pasted into each module). (There is no longer a separate `SCALAR_HEADER` —
-  `ScalarN` is emitted into each `gN.py`, not its own module.) `header()` conditionally
+  `Scalar` is emitted into each `gN.py`, not its own module.) `header()` conditionally
   appends `, _OperandT` to the `gacalc.base` import only for `n <= 3` (the sandwich
   TypeVar types the specialized `Versor_n` sandwich, 𝒢₂/𝒢₃, and the `Vector.sandwich`
   re-declaration that carries the reflection docstring, 𝒢₁–𝒢₃; elsewhere it would be an
@@ -112,7 +112,7 @@ annotations lazy, so the order is for readability, not correctness):
 3. `generate_graded_type(spec, n, name)` for each `spec in graded_specs(n)` — the graded
    subtypes.
 4. `generate_constants(n, name)` — the module-level `zero`/`one`/`e_1…` constants and
-   `__all__` (which includes `ScalarN`).
+   `__all__` (which includes `Scalar`).
 
 **Where ruff runs.** After all files are written, `main()` calls `ruff_format(written)`,
 which runs `ruff check --fix --quiet` then `ruff format --quiet --line-length=88` on the
@@ -164,17 +164,13 @@ nodes; the GA layer never touches `ast.*` constructors for the common cases.
 - `construct_type_of(var, pairs)` → `type(var)(field=value, …)` — build via an operand's
   runtime type; used only by the versor `sandwich`, which is polymorphic over its
   operand.
-- `construct_type_self(pairs)` → `type(self)(…)` — a general astbuild primitive (via
-  `return_construct(..., final=False)`), **no longer used by the generator** since every
-  value type is final; kept as a DSL capability should a non-final generated type ever
-  be added.
 - `return_construct(name, pairs, owner, final)` → `return cast(Self, Name(…))`, **but**
   if `owner == name` (a same-type op) it emits the class directly: `return Name(…)` when
   `final=True` (every current caller), else `return type(self)(…)`.
 
 **Finality (graded 2026-07-21, full `G_n` 2026-07-23):** *every* generated value type is
 `@typing.final` — the graded value types (`Vector*`/`Bivector*`/`Trivector`/`Versor*`),
-`ScalarN`, **and the full classes `G`**. So same-type constructions always emit the
+`Scalar`, **and the full classes `G`**. So same-type constructions always emit the
 concrete class; the old `result_spec.kind != "full"` branch (final → concrete, full →
 `type(self)`) was **collapsed**, and the generated full class carries **no
 `type(self)`** at all. Nothing subclasses `G_n` (the graded types are the value types;

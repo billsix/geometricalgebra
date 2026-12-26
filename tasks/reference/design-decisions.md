@@ -126,15 +126,14 @@ ______________________________________________________________________
   registered class (`Vector*Vector→Versor` — "a subclass has no say over a different
   grade's class"). **Reversed for the graded types 2026-07-21** once it was confirmed
   that *nothing subclasses them* — the mvp pygame-`Vector` use case was superseded by
-  "use `gacalc.g2.Vector` **directly**"; the graded value types + `ScalarN` were made
+  "use `gacalc.g2.Vector` **directly**"; the graded value types + `Scalar` were made
   `@typing.final` (`ty` enforces via `subclass-of-final-class`), emitting the concrete
   class (`return Vector(...)`). **Extended to the full classes `G` 2026-07-23** — a
   search confirmed nothing subclasses `G_n` either (the only subclass anywhere was the
   test asserting it was *possible*; mvp never references `G`; the dimension-agnostic
   `Gn` in `gn.py` is the general representation). So `G_n` is now final too, the
   `result_spec.kind != "full"` construction branch collapsed, and the generated full
-  class carries **no `type(self)`**. `construct_type_self` survives only as an unused
-  general astbuild primitive. (`MultiVectorBase`'s own
+  class carries **no `type(self)`**. (`MultiVectorBase`'s own
   `type(self).zero()`/`from_blade_dict()` in `base.py` is **untouched** — that is
   cross-*representation* polymorphism, not subclass preservation.) —
   `2026/07/08/subclass-preserving-generated-ops.md` (original),
@@ -178,7 +177,7 @@ ______________________________________________________________________
   stay, while `_match_class` gets *more* complex — complexity moves sideways); (4)
   verbose pattern headers for byte-identical runtime. Type dispatch is legitimate
   `match` use per CLAUDE.md, so `case Vector():` stays. `Gn._geometric_product`'s
-  `decrease_grade` already destructures **blade tuples** (structural list-patterns) — a
+  `reduce_grade` already destructures **blade tuples** (structural list-patterns) — a
   different, in-idiom use. — `tasks/archive/2026/07/23/match-destructure-components.md`.
 
 - **Generated fast-path dispatch was tuned against the real Code-the-Classics op-mix,
