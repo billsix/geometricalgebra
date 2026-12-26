@@ -20,3 +20,11 @@ entrypoint/dotfiles/.emacs.d/elpa
 build/
 dist/
 **/.ipynb_checkpoints/
+
+# Large trees the image never copies: the fetched Mathlib and its build (several GB;
+# the image bakes its own under /opt/gacalc-proofs), the built book, and an exported
+# image tar (`make image-export`). Leaving them out only shortens sending the context.
+proofs/.lake
+output/
+book/docs/_build/
+gacalc-*.tar

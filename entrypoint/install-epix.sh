@@ -31,10 +31,16 @@ EPIX_URL="${EPIX_URL:-https://github.com/billsix/epix-mirror.git}"
 SRC=/epix                   # where build_py.sh expects the tree while building
 DEST="${EPIX_SRC:-/opt/epix-src}"  # where it lives afterwards (NOT a bare `epix` in /)
 
+# The fetch is of public source, so git must never ask for a credential: no terminal
+# prompt, no askpass window and no credential helper. A repository that is gone then
+# fails the build at once.
+export GIT_TERMINAL_PROMPT=0
+export GIT_ASKPASS=
+
 rm -rf "$SRC"
 git init -q "$SRC"
 git -C "$SRC" remote add origin "$EPIX_URL"
-git -C "$SRC" fetch -q --depth 1 origin "$EPIX_COMMIT"
+git -C "$SRC" -c credential.helper= fetch -q --depth 1 origin "$EPIX_COMMIT"
 git -C "$SRC" checkout -q --detach FETCH_HEAD
 echo "epix-mirror at $(git -C "$SRC" rev-parse HEAD)"
 

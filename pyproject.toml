@@ -58,6 +58,11 @@ where = ["src"]
 # archive), not maintained source -- not policed by the gate.
 extend-exclude = ["entrypoint", "tasks/adhoc"]
 
+[tool.ruff.format]
+# Vendored from github.com/billsix/runClaudeInContainer (tasks/reference/) and kept
+# byte-identical to the canonical copies, so the formatter leaves them as they are.
+exclude = ["tools/ci_local.py", "tools/check_sphinx_regions.py"]
+
 [tool.ruff.lint]
 select = [
        'F401', 'F811', 'E402', 'I001', 'TID252', "F841",
