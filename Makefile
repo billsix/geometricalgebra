@@ -322,12 +322,12 @@ test-all-dims: image ## (container) full-dim gate: generate g1..g5, ty-check the
 # g*.py, which a bare CI runner lacks -- so `image` is a prerequisite and the work
 # happens in the image's pinned toolchain. Reproducible locally via nested podman.
 .PHONY: check-regions
-check-regions: image ## (container) verify doc-region markers are unique/prefix-free/balanced (regen first)
+check-regions: image ## (container) verify doc-region markers are unique/prefix-free/balanced (regen first), and the book's includes
 	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm \
 		-v $(CURDIR):/gacalc:Z \
 		--entrypoint /bin/bash \
 		$(CONTAINER_NAME) \
-		-c 'set -e; source /venv/bin/activate; cd /gacalc; python tools/gen_specialized.py; python tools/check_doc_regions.py'
+		-c 'set -e; source /venv/bin/activate; cd /gacalc; python tools/gen_specialized.py; status=0; python tools/check_doc_regions.py || status=1; python tools/check_sphinx_regions.py book/docs || status=1; exit $$status'
 
 .PHONY: check-changelog
 check-changelog: ## Verify CHANGELOG.md has a heading for pyproject.toml's version

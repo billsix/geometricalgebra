@@ -116,6 +116,9 @@ def main() -> int:
         name: str = src.stem.replace("_", "-")
         pdf: Path = OUT / f"{name}.pdf"
         png: Path = OUT / f"{name}.png"
+        # an earlier run's output must not stand in for a figure that fails now
+        pdf.unlink(missing_ok=True)
+        png.unlink(missing_ok=True)
         with tempfile.TemporaryDirectory() as d:
             eepic: Path = Path(d) / f"{name}.eepic"
             child: subprocess.CompletedProcess[str] = subprocess.run(
@@ -170,6 +173,17 @@ def main() -> int:
     )  # _-prefixed files are shared helpers, not figures
     if args.names:
         wanted: set[str] = set(args.names)
+        known: set[str] = {p.stem for p in sources} | {
+            p.stem.replace("_", "-") for p in sources
+        }
+        unknown: list[str] = sorted(wanted - known)
+        if unknown:
+            print(
+                f"render_epix_figures: no figure named {', '.join(unknown)} in "
+                f"{FIGURES.relative_to(REPO)}",
+                file=sys.stderr,
+            )
+            return 2
         sources = [
             p for p in sources if p.stem in wanted or p.stem.replace("_", "-") in wanted
         ]

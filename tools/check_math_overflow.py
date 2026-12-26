@@ -44,13 +44,18 @@ import sys
 from collections.abc import Sequence
 
 ROOT: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
-# An overfull-box warning from the TeX log, e.g. "Overfull \hbox (3.2pt too wide)
-# in paragraph at lines 10--12" or "... detected at line 40": groups "width",
-# "first" and "last", or "at".
+# An overfull-box warning from the TeX log, in each of the four forms TeX writes:
+# "Overfull \hbox (3.2pt too wide) in paragraph at lines 10--12", "... in alignment
+# at lines 10--12" (a row of a table or of an aligned display), "... detected at
+# line 40" (a display equation), and "... has occurred while \output is active" (a
+# header, a footer or a longtable's heading, which has no .tex line). Group "width"
+# is the overflow; "where" is "paragraph" or "alignment" with "first" and "last";
+# "at" is the single line; "output" is set for the fourth form.
 OVERFULL: re.Pattern[str] = re.compile(
     r"Overfull \\hbox \((?P<width>[\d.]+)pt too wide\) "
-    r"(?:in paragraph at lines (?P<first>\d+)--(?P<last>\d+)"
-    r"|detected at line (?P<at>\d+))"
+    r"(?:in (?P<where>paragraph|alignment) at lines (?P<first>\d+)--(?P<last>\d+)"
+    r"|detected at line (?P<at>\d+)"
+    r"|(?P<output>has occurred while \\output is active))"
 )
 # An "Overfull \vbox (12.0pt too high)" warning: group "height" is the overflow.
 TOO_HIGH: re.Pattern[str] = re.compile(
@@ -76,6 +81,61 @@ def kind_of(block: Sequence[str]) -> str:
     return "text"
 
 
+def wide_boxes(
+    log: str,
+    tex: Sequence[str],
+    tolerance: float,
+) -> tuple[dict[str, int], list[tuple[float, int, str, str]]]:
+    """Count the overfull boxes of ``log`` by kind and list the ones that fail.
+
+    A box "in alignment" is a table row or an aligned display, so it is never
+    ``text``; a box overfull "while \\output is active" has no ``.tex`` line and is
+    counted as ``page`` (line 0).
+
+    >>> tex: list[str] = ["Some words.", r"\\begin{longtable}{ll}", "a & b"]
+    >>> log: str = " ".join(
+    ...     [
+    ...         r"Overfull \\hbox (30.0pt too wide) in alignment at lines 2--3",
+    ...         r"Overfull \\hbox (30.0pt too wide) in paragraph at lines 1--1",
+    ...         r"Overfull \\hbox (12.5pt too wide) has occurred while "
+    ...         r"\\output is active",
+    ...     ],
+    ... )
+    >>> counts: dict[str, int]
+    >>> wide: list[tuple[float, int, str, str]]
+    >>> counts, wide = wide_boxes(log, tex, tolerance=10.0)
+    >>> sorted(counts.items())
+    [('page', 1), ('table', 1), ('text', 1)]
+    >>> [(width, line, kind) for width, line, kind, _ in wide]
+    [(30.0, 3, 'table'), (12.5, 0, 'page')]
+
+    Returns:
+        The count of boxes per kind, and a ``(width, last .tex line, kind, content)``
+        row for each equation, table or page box wider than ``tolerance``.
+    """
+    wide: list[tuple[float, int, str, str]] = []
+    counts: dict[str, int] = {}
+    match: re.Match[str]
+    for match in OVERFULL.finditer(log):
+        width: float = float(match.group("width"))
+        if match.group("output"):
+            counts["page"] = counts.get("page", 0) + 1
+            if width > tolerance:
+                wide.append((width, 0, "page", "header, footer or table heading"))
+            continue
+        first: int = int(match.group("first") or match.group("at"))
+        last: int = int(match.group("last") or match.group("at"))
+        block: Sequence[str] = tex[max(first - 2, 0) : last]
+        kind: str = kind_of(block)
+        if kind == "text" and match.group("where") == "alignment":
+            kind = "table"
+        counts[kind] = counts.get(kind, 0) + 1
+        if kind != "text" and width > tolerance:
+            content: str = next((line.strip() for line in block if line.strip()), "")
+            wide.append((width, last, kind, content[:120]))
+    return counts, wide
+
+
 def main() -> int:
     """Print the report; return 1 when an equation or table is too wide, or a box too
     high."""
@@ -95,21 +155,11 @@ def main() -> int:
     arguments: argparse.Namespace = parser.parse_args()
     log: str = (arguments.latex_dir / "geometry2.log").read_text(errors="replace")
     tex: list[str] = (arguments.latex_dir / "geometry2.tex").read_text().splitlines()
-    wide: list[tuple[float, int, str, str]] = []
-    counts: dict[str, int] = {}
-    match: re.Match[str]
-    for match in OVERFULL.finditer(log):
-        width: float = float(match.group("width"))
-        first: int = int(match.group("first") or match.group("at"))
-        last: int = int(match.group("last") or match.group("at"))
-        block: list[str] = tex[max(first - 2, 0) : last]
-        kind: str = kind_of(block)
-        counts[kind] = counts.get(kind, 0) + 1
-        if kind != "text" and width > arguments.tolerance:
-            content: str = next((line.strip() for line in block if line.strip()), "")
-            wide.append((width, last, kind, content[:120]))
+    wide: list[tuple[float, int, str, str]]
+    counts: dict[str, int]
+    counts, wide = wide_boxes(log, tex, arguments.tolerance)
     kind: str
-    for kind in ("equation", "table", "text"):
+    for kind in ("equation", "table", "page", "text"):
         print(f"{kind}: {counts.get(kind, 0)} overfull boxes")
     width: float
     line: int
@@ -117,7 +167,8 @@ def main() -> int:
     for width, line, kind, content in sorted(wide, reverse=True):
         print(f"{width:8.1f}pt  {kind:8}  tex:{line}  {content}")
     print(
-        f"{len(wide)} equations and tables more than {arguments.tolerance:g}pt too wide"
+        f"{len(wide)} equations, tables and page boxes more than "
+        f"{arguments.tolerance:g}pt too wide"
     )
     high: list[float] = [
         height

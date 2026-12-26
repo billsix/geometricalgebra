@@ -1,59 +1,53 @@
-# Checks that pass without looking
+# Five checks now fail on the fault they exist to catch
 
-**Status:** approved 2026-12-26; not started
-
-**Priority:** 4
-
-**Difficulty:** 4
-
-**Created:** 2026-12-26
+**Done:** 2026-12-26, on branch `review-2026-12-26-follow-up-tasks`. Approved by William
+Emerison Six <billsix@gmail.com>, 2026-12-26.
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §5.2, §5.3 F17
 
-## BLUF
+Five project checks could report success without having examined what they exist to
+examine. Each now fails on a planted fault; `tests/test_gate_tools.py` plants them.
 
-Five project checks can report success without having examined what they exist to
-examine. Done means each fails on a planted fault, shown by a test or a recorded run.
+## What changed
 
-## Context
+- **`tools/check_math_overflow.py`.** Its pattern read two of the four forms TeX writes
+  for an overfull line. It now also reads "in alignment at lines A--B" (a row of a table
+  or of an aligned display, a `longtable` included; never counted as text) and "has
+  occurred while \\output is active" (a header, footer or table heading, reported as
+  kind `page`). The counting moved into `wide_boxes`, which has a doctest. The last PDF
+  log holds neither new form, so the book still passes.
+- **`tools/find_hand_built_symbolic.py`.** It reads the repository from its own path, so
+  it checks the same files from any directory (from another directory it used to scan
+  nothing and exit 0). A file that does not parse is printed as `NOT CHECKED` and fails
+  the run, and so does finding no file at all.
+- **`tools/check_doc_regions.py`** reads every `.py` under `src/gacalc`, subpackages
+  included.
+- **`tools/check_sphinx_regions.py`** is vendored, byte-identical, from
+  github.com/billsix/runClaudeInContainer `tasks/reference/check_sphinx_regions.py`.
+  `make check-regions` runs it over `book/docs` after the marker check, and reports both
+  results. The book has no `literalinclude` today, so it checks 0 includes; it is there
+  for the first one.
+- **`proofs/check.sh`** has an options gate: a `set_option` line other than
+  `maxHeartbeats` or `maxRecDepth` fails the run. The two existing uses
+  (`proofs/GacalcProofs/ReciprocalFrame3D.lean`) pass.
+- **`tools/render_epix_figures.py`.** A figure name that matches no file is an error
+  (exit 2, naming it). A figure's old PDF and PNG are removed before it is rendered, so
+  a failure cannot leave an earlier run's picture in the book.
 
-- The findings were re-checked on 2026-12-26: no file under `src/`, `tools/`, `tests/`,
-  `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
-  (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
-  Source line first, and find each site by its text, since line numbers move.
-- `tools/check_math_overflow.py`: its pattern misses overfull lines reported "in
-  alignment" or "while \\output is active", and overflow inside a `longtable`.
-- `tools/find_hand_built_symbolic.py`: scans nothing and exits 0 when run from another
-  directory; skips a file with a syntax error; does not see symbols imported from
-  `gacalc.gn` or a sum written with aliases.
-- `tools/check_doc_regions.py`: top level of `src/gacalc` only, and never that a page
-  names a region that exists. The shared `check_sphinx_regions.py` of
-  github.com/billsix/runClaudeInContainer is not vendored.
-- `proofs/check.sh` does not gate `set_option`: a proof file could switch a linter off.
-  Two uses exist and are fine (`proofs/GacalcProofs/ReciprocalFrame3D.lean`).
-- `tools/render_epix_figures.py`: a misspelled figure name renders nothing and exits 0
-  (reproduced in the container, 2026-12-26); a failed figure leaves its old output in
-  place.
-- Not here: the proof-graph check is `tasks/wire-proof-graph-check-into-make-docs.md`;
-  the figure keyword gate is `tasks/epix-keyword-check-scans-figure-modules.md`; the
-  generator's ruff step is `tasks/generator-medium-fixes-and-tests.md`.
-- `tools/check_annotations.py` and `check_lean_arch_doc_names.py` are reports by design;
-  the second is named `check_`.
-- A check script runs every step and fails if any failed
-  (github.com/billsix/runClaudeInContainer `tasks/reference/shell-and-gate-scripts.md`).
+## Checked
 
-## Plan
+In the container: the six planted-fault tests and the tools' doctests pass (11); each
+tool run once on the real tree gives the same answer as before; `ty` and `ruff` are
+clean on `tools/`; the format gate passed. `make lean` was not run: the options gate is
+two `grep` commands, and the test runs those two commands, taken from the script, on a
+planted line and an allowed one. `make ci-local` at the end of the batch runs the Lean
+job, since `proofs/` changed.
 
-1. For each check, plant the fault it should catch and watch it pass (the failing case).
-2. Fix: wider overflow patterns; repo-root-relative roots and a nonzero exit on an
-   unreadable file; vendor `check_sphinx_regions.py`; an allowlist of `set_option` lines
-   in `proofs/check.sh`; an unknown figure name is an error.
-3. Add a small test per tool under `tests/` where the tool is importable.
+## Not done
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
-
-## Decisions
-
-- Go-ahead given, with "go with your recommendations" (William Emerison Six
-  <billsix@gmail.com>, 2026-12-26).
+- `find_hand_built_symbolic.py` still does not see a symbol imported from `gacalc.gn` or
+  a sum written through aliases.
+- The proof-graph check, the figure keyword gate and the generator's ruff step have
+  their own tasks: `tasks/wire-proof-graph-check-into-make-docs.md`,
+  `tasks/epix-keyword-check-scans-figure-modules.md`,
+  `tasks/generator-medium-fixes-and-tests.md`.

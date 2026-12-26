@@ -48,6 +48,18 @@ else
   echo "[lean] no sorry/admit in sources"
 fi
 
+# Options gate: a `set_option` can switch a linter off or let a proof run without
+# limit, so only the two a long proof needs are allowed. The pattern matches a line
+# that sets any option other than maxHeartbeats or maxRecDepth, e.g.
+# "set_option linter.unusedVariables false in".
+echo "[lean] options gate (set_option only for maxHeartbeats/maxRecDepth)…"
+if grep -rnE '^[[:space:]]*set_option[[:space:]]+' GacalcProofs.lean GacalcProofs 2>/dev/null \
+    | grep -vE 'set_option[[:space:]]+(maxHeartbeats|maxRecDepth)[[:space:]]'; then
+  echo "[lean] FAIL: a set_option outside the allowed two"; status=1
+else
+  echo "[lean] no other set_option in sources"
+fi
+
 # Axioms gate: every declaration in a GacalcProofs.* module may rest only on
 # propext, Classical.choice and Quot.sound. scripts/CheckAxioms.lean logs an error
 # for each declaration with any other axiom, so `lean` exits nonzero. It is not part
