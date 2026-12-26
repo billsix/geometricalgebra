@@ -57,7 +57,7 @@ derives more simply, a page that would change. Say for each whether the book sho
 follow, and why. Show the maintainer that proposal and wait; change the graph and the
 book only as agreed. The commit holds the proposal and whatever was agreed.
 
-## Unit 1: the list (2026-12-26), for the maintainer to strike from
+## Unit 1: the list (2026-12-26)
 
 How it was made: four readers each read a group of the other 67 notebooks in full and
 compared each thing taught with `notebooks/everything-in-2d.py`; the agent then checked
@@ -240,8 +240,10 @@ quaternions; vectors with four or more coordinates.
   topics for the maintainer to strike from (both the agent's recommendations, accepted
   by William Emerison Six <billsix@gmail.com>, 2026-12-26).
 
+- **Unit 1 adds every item marked "take"** and leaves out 28, 32, 38, 42, 43, 44 and 45
+  ("go with your recommendation, leave those out and add the rest"; William Emerison Six
+  <billsix@gmail.com>, 2026-12-26).
+
 ## Open questions
 
-1. Which items of the list in "Unit 1: the list" should not be added? Answer with their
-   numbers; the agent recommends leaving 28, 32, 38, 42, 43, 44 and 45 and taking the
-   rest.
+None.
