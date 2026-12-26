@@ -1,6 +1,6 @@
 # The 2D notebook: x in the upper right until the projection section ends
 
-**Status:** done 2026-12-26, staged; move to the archive once committed
+**Status:** done 2026-12-26
 
 **Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-26.
 
