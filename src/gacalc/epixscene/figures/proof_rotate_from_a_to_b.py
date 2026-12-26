@@ -10,6 +10,7 @@ import math
 
 __all__: list[str] = ["commute", "given", "turn_1", "turn_2", "turn_3"]
 
+from gacalc.base import with_basis_names
 from gacalc.epixscene.bootstrap_live import (
     BLACK,
     BLUE,
@@ -127,7 +128,7 @@ def turn_1(
         arrow(
             head=P_A_ON_AXIS,
             color=BLACK,
-            text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
+            text=with_basis_names(r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
             offset=Point(x=-6, y=-8),
             align=LabelPos.bl,
         )
@@ -150,7 +151,7 @@ def turn_2(
         arrow(
             head=P_A_ON_AXIS,
             color=BLACK,
-            text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
+            text=with_basis_names(r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
             offset=Point(x=-6, y=-8),
             align=LabelPos.bl,
         )

@@ -10,6 +10,7 @@ from gacalc.epixscene.figures import point_of
 
 __all__: list[str] = ["resolve", "subsets"]
 
+from gacalc.base import with_basis_names
 from gacalc.epixscene.bootstrap_live import (
     BLACK,
     BLUE,
@@ -46,7 +47,11 @@ def resolve(a: Vector, step: Vector, values: PlotValues) -> PendingFigure:
     fig: PendingFigure
     with scene_around(points=[P_A, P_E2], basis=False) as fig:
         patch(corners=[Point(x=0, y=0), P_E1, P_E1 + P_E2, P_E2])
-        note(at=0.5 * (P_E1 + P_E2), text=r"$\mathbf{e}_{12}$", color=BLUE)
+        note(
+            at=0.5 * (P_E1 + P_E2),
+            text=with_basis_names(r"$\mathbf{e}_{12}$"),
+            color=BLUE,
+        )
         dashed_arrow(tail=Point(x=0, y=0), head=P_STEP, color=GREEN)
         dashed_arrow(tail=P_STEP, head=P_A, color=GREEN)
         right_angle(corner=P_STEP, toward_a=-1 * P_STEP, toward_b=P_A - P_STEP)
@@ -54,9 +59,9 @@ def resolve(a: Vector, step: Vector, values: PlotValues) -> PendingFigure:
         arrow(
             head=P_E1,
             color=BLACK,
-            text=r"$\vec{\mathbf{e}}_1$",
+            text=with_basis_names(r"$\vec{\mathbf{e}}_1$"),
             offset=Point(x=0, y=-8),
         )
-        arrow(head=P_E2, color=BLACK, text=r"$\vec{\mathbf{e}}_2$")
+        arrow(head=P_E2, color=BLACK, text=with_basis_names(r"$\vec{\mathbf{e}}_2$"))
         arrow(head=P_A, color=BLACK, text=at_values(a, values)._repr_latex_())
     return fig

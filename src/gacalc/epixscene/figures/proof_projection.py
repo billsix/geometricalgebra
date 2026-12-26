@@ -8,6 +8,7 @@ from __future__ import annotations
 
 __all__: list[str] = ["back", "base", "given", "rotated"]
 
+from gacalc.base import with_basis_names
 from gacalc.epixscene.bootstrap_live import (
     BLACK,
     BLUE,
@@ -84,7 +85,7 @@ def base(
         )
         note(
             at=0.5 * P_ALONG,
-            text=r"$x'_1 * \vec{\mathbf{e}}_1$",
+            text=with_basis_names(r"$x'_1 * \vec{\mathbf{e}}_1$"),
             color=GREEN,
             # above the leg, inside the triangle: the e_1 label is below it
             offset=Point(x=0, y=8),
@@ -93,7 +94,7 @@ def base(
         arrow(head=P_X_ALIGNED, tail=P_ALONG, color=BLUE)
         note(
             at=0.5 * (P_ALONG + P_X_ALIGNED),
-            text=r"$x'_2 * \vec{\mathbf{e}}_2$",
+            text=with_basis_names(r"$x'_2 * \vec{\mathbf{e}}_2$"),
             color=BLUE,
             offset=Point(x=6, y=0),
             align=LabelPos.r,

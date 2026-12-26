@@ -60,6 +60,8 @@ from epix import Point
 # private, so the figure files type their `fig` through this alias.
 from epix.figure import _Pending as PendingFigure
 
+from gacalc.base import with_basis_names
+
 ORIGIN: Point = Point(x=0, y=0)
 DEFAULT_LOWER_LEFT: Point = Point(x=-1.6, y=-1.3)
 DEFAULT_UPPER_RIGHT: Point = Point(x=1.5, y=1.4)
@@ -120,13 +122,13 @@ def basis_vectors() -> None:
     epix.label(
         at=Point(x=1, y=0),
         offset=Point(x=0, y=-5),
-        text=r"$\vec{\mathbf{e}}_1$",
+        text=with_basis_names(latex=r"$\vec{\mathbf{e}}_1$"),
         align=epix.LabelPos.b,
     )
     epix.label(
         at=Point(x=0, y=1),
         offset=Point(x=-5, y=0),
-        text=r"$\vec{\mathbf{e}}_2$",
+        text=with_basis_names(latex=r"$\vec{\mathbf{e}}_2$"),
         align=epix.LabelPos.l,
     )
     epix.label_color(color=epix.black())

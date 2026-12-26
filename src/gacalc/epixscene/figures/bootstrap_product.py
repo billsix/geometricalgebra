@@ -8,6 +8,7 @@ from __future__ import annotations
 
 __all__: list[str] = ["product", "quarter"]
 
+from gacalc.base import with_basis_names
 from gacalc.epixscene.bootstrap_live import (
     BLACK,
     LabelPos,
@@ -51,7 +52,9 @@ def quarter(b: Vector, quarter_turn: Vector, values: PlotValues) -> PendingFigur
         arrow(
             head=P_QUARTER,
             color=BLACK,
-            text=r"$\vec{\mathbf{b}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$",
+            text=with_basis_names(
+                r"$\vec{\mathbf{b}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$"
+            ),
             align=LabelPos.l,
             offset=Point(x=-6, y=0),
         )

@@ -56,6 +56,7 @@ import numpy as np
 import OpenGL.GL as GL
 
 import gacalc.gl.matrix_stack as ms
+from gacalc.base import basis_label
 from gacalc.gl import SHADER_DIR, cayley_gl
 from gacalc.gl import _pipeline as _p
 from gacalc.gl import labels as _labels
@@ -596,8 +597,13 @@ def run(
         pf: PlottedFunction
         for pf in functions:
             label_renderer.draw(pf.latex, (x_at, float(pf.fn(x_at)), 0.0))
-        label_renderer.draw("x", (view.center_x + 0.9 * half_w, 0.0, 0.0))
-        label_renderer.draw("y", (0.0, view.center_y + 0.9 * view.half_height, 0.0))
+        label_renderer.draw(
+            basis_label(index=1, default="x"), (view.center_x + 0.9 * half_w, 0.0, 0.0)
+        )
+        label_renderer.draw(
+            basis_label(index=2, default="y"),
+            (0.0, view.center_y + 0.9 * view.half_height, 0.0),
+        )
         label_renderer.end()
 
     def frame(w: int, h: int) -> None:

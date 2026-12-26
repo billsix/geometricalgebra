@@ -11,6 +11,7 @@ from gacalc.epixscene.figures import point_of
 
 __all__: list[str] = ["axes", "number_line", "two_lines"]
 
+from gacalc.base import with_basis_names
 from gacalc.epixscene.bootstrap_live import (
     BLACK,
     BLUE,
@@ -86,7 +87,7 @@ def axes() -> PendingFigure:
         slanted_number_line(
             unit=P_E2, low=-3, high=3, color=BLUE, labels=(-2, 2), side=1
         )
-        arrow(head=P_E1, color=GREEN, text=r"$\vec{\mathbf{e}}_1$")
-        arrow(head=P_E2, color=BLUE, text=r"$\vec{\mathbf{e}}_2$")
+        arrow(head=P_E1, color=GREEN, text=with_basis_names(r"$\vec{\mathbf{e}}_1$"))
+        arrow(head=P_E2, color=BLUE, text=with_basis_names(r"$\vec{\mathbf{e}}_2$"))
         right_angle(corner=Point(x=0, y=0), toward_a=P_E1, toward_b=P_E2)
     return fig

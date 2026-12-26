@@ -8,6 +8,7 @@ from __future__ import annotations
 
 __all__: list[str] = ["aligned", "back", "given", "reduced"]
 
+from gacalc.base import with_basis_names
 from gacalc.epixscene.figures import PlotValues, point_at
 from gacalc.epixscene.frame_scene import (
     ORIGIN3,
@@ -55,7 +56,7 @@ def aligned(
         dashed_arrow(tail=ORIGIN3, head=P_B, text=r"$\vec{\mathbf{b}}$")
         arrow(
             head=P_A_ALIGNED,
-            text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
+            text=with_basis_names(r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
             offset=Point(x=-4, y=-10),
             align=LabelPos.bl,
         )
@@ -75,7 +76,7 @@ def reduced(
         coordinate_grid()
         arrow(
             head=P_A_ALIGNED,
-            text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
+            text=with_basis_names(r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
             offset=Point(x=-4, y=-10),
             align=LabelPos.bl,
         )
@@ -83,7 +84,7 @@ def reduced(
         arrow(
             head=P_CROSS_REDUCED,
             color=PURPLE,
-            text=r"$|\vec{\mathbf{a}}| * b''_2 * \vec{\mathbf{e}}_3$",
+            text=with_basis_names(r"$|\vec{\mathbf{a}}| * b''_2 * \vec{\mathbf{e}}_3$"),
             align=LabelPos.l,
         )
         right_angle(corner=ORIGIN3, toward_a=P_A_ALIGNED, toward_b=P_CROSS_REDUCED)

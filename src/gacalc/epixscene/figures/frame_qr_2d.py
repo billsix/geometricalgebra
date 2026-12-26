@@ -21,7 +21,7 @@ __all__: list[str] = [
     "step_3",
 ]
 
-from gacalc.base import MultiVectorBase, Real
+from gacalc.base import MultiVectorBase, Real, with_basis_names
 from gacalc.epixscene.figures import PlotValues, point_at, tex
 from gacalc.epixscene.frame_scene import (
     BLUE,
@@ -212,13 +212,13 @@ def forward(v_1: Vector, v_2: Vector, values: PlotValues) -> PendingFigure:
         patch(corners=[ORIGIN2, P_E1, P_E1 + P_E2, P_E2], color=GRAY_FILL)
         arrow(
             head=P_E1,
-            text=r"$\vec{\mathbf{e}}_1$",
+            text=with_basis_names(r"$\vec{\mathbf{e}}_1$"),
             offset=Point(x=0, y=-8),
             align=LabelPos.b,
         )
         arrow(
             head=P_E2,
-            text=r"$\vec{\mathbf{e}}_2$",
+            text=with_basis_names(r"$\vec{\mathbf{e}}_2$"),
             offset=Point(x=-6, y=0),
             align=LabelPos.l,
         )
@@ -251,14 +251,14 @@ def r_map(
         arrow(
             head=P_R1,
             color=BLUE,
-            text=r"$R(\vec{\mathbf{e}}_1)$",
+            text=with_basis_names(r"$R(\vec{\mathbf{e}}_1)$"),
             offset=Point(x=0, y=-8),
             align=LabelPos.b,
         )
         arrow(
             head=P_R2,
             color=BLUE,
-            text=r"$R(\vec{\mathbf{e}}_2)$",
+            text=with_basis_names(r"$R(\vec{\mathbf{e}}_2)$"),
             offset=Point(x=0, y=8),
             align=LabelPos.t,
         )
@@ -307,12 +307,12 @@ def qr(
         arrow(
             head=P_V1,
             color=BLUE,
-            text=r"$Q(R(\vec{\mathbf{e}}_1)) = \vec{\mathbf{v}}_1$",
+            text=with_basis_names(r"$Q(R(\vec{\mathbf{e}}_1)) = \vec{\mathbf{v}}_1$"),
         )
         arrow(
             head=P_V2,
             color=BLUE,
-            text=r"$Q(R(\vec{\mathbf{e}}_2)) = \vec{\mathbf{v}}_2$",
+            text=with_basis_names(r"$Q(R(\vec{\mathbf{e}}_2)) = \vec{\mathbf{v}}_2$"),
             offset=Point(x=0, y=8),
             align=LabelPos.t,
         )

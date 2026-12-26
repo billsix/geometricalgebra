@@ -38,7 +38,7 @@ from collections.abc import Generator, Sequence
 from contextlib import contextmanager
 from typing import Protocol
 
-from gacalc.base import MultiVectorBase
+from gacalc.base import MultiVectorBase, with_basis_names
 from gacalc.epixscene.scene2d import (
     BACKGROUND,
     BLUE,
@@ -154,8 +154,18 @@ def carried_paper(
     text: str
     align: epix.LabelPos
     for tip, color, text, align in (
-        (mapped(x_coordinate=1, y_coordinate=0), GREEN, first, epix.LabelPos.br),
-        (mapped(x_coordinate=0, y_coordinate=1), BLUE, second, epix.LabelPos.tl),
+        (
+            mapped(x_coordinate=1, y_coordinate=0),
+            GREEN,
+            with_basis_names(latex=first),
+            epix.LabelPos.br,
+        ),
+        (
+            mapped(x_coordinate=0, y_coordinate=1),
+            BLUE,
+            with_basis_names(latex=second),
+            epix.LabelPos.tl,
+        ),
     ):
         epix.pen(color=color, width=1.6)
         epix.arrow(tail=origin, head=tip, scale=0.6)

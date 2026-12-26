@@ -12,7 +12,7 @@ from gacalc.epixscene.figures import tex
 __all__: list[str] = ["landed", "triangle"]
 
 
-from gacalc.base import Real
+from gacalc.base import Real, with_basis_names
 from gacalc.epixscene.bootstrap_live import (
     BLACK,
     BLUE,
@@ -66,7 +66,7 @@ def landed(
         arrow(
             head=P_A_LANDED,
             color=BLACK,
-            text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
+            text=with_basis_names(r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
             offset=Point(x=0, y=-10),
             align=LabelPos.b,
         )

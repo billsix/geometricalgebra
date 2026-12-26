@@ -42,6 +42,7 @@ import epix
 from epix import Point
 from epix.figure import _Pending as PendingFigure
 
+from gacalc.base import with_basis_names
 from gacalc.epixscene.scene2d import AXIS_LINE, BASIS, BLUE, GREEN
 
 CAMERA: Point = Point(x=9.0, y=-6.0, z=5.0)  # a +x, -y, +z view: x forward-right, z up
@@ -117,19 +118,19 @@ def basis_vectors3() -> None:
     epix.label(
         at=Point(x=1, y=0, z=0),
         offset=Point(x=-4, y=-6),
-        text=r"$\vec{\mathbf{e}}_1$",
+        text=with_basis_names(latex=r"$\vec{\mathbf{e}}_1$"),
         align=epix.LabelPos.bl,
     )
     epix.label(
         at=Point(x=0, y=1, z=0),
         offset=Point(x=4, y=-4),
-        text=r"$\vec{\mathbf{e}}_2$",
+        text=with_basis_names(latex=r"$\vec{\mathbf{e}}_2$"),
         align=epix.LabelPos.br,
     )
     epix.label(
         at=Point(x=0, y=0, z=1),
         offset=Point(x=-5, y=0),
-        text=r"$\vec{\mathbf{e}}_3$",
+        text=with_basis_names(latex=r"$\vec{\mathbf{e}}_3$"),
         align=epix.LabelPos.l,
     )
     epix.label_color(color=epix.black())

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 __all__: list[str] = ["back", "flip", "given", "parts"]
 
+from gacalc.base import with_basis_names
 from gacalc.epixscene.bootstrap_live import (
     BLACK,
     BLUE,
@@ -62,7 +63,9 @@ def flip(
         arrow(
             head=P_FLIPPED,
             color=PURPLE,
-            text=r"$x'_1 * \vec{\mathbf{e}}_1 - x'_2 * \vec{\mathbf{e}}_2$",
+            text=with_basis_names(
+                r"$x'_1 * \vec{\mathbf{e}}_1 - x'_2 * \vec{\mathbf{e}}_2$"
+            ),
         )
     return fig
 
