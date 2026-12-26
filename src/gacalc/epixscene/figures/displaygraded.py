@@ -6,6 +6,8 @@ CC0, like the other figure helpers.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 from gacalc.epixscene.figures import point_of
 
 __all__: list[str] = [
@@ -39,7 +41,7 @@ from gacalc.g2 import e_1, e_2
 BLACK: epix.Color = epix.black()
 
 
-def vectors(drawn: list[tuple[MultiVectorBase, str, epix.Color]]) -> None:
+def vectors(drawn: Sequence[tuple[MultiVectorBase, str, epix.Color]]) -> None:
     """Each vector as an arrow from the origin, labelled (LaTeX) in its own colour."""
     value: MultiVectorBase
     text: str

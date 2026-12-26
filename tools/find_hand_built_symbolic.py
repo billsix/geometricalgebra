@@ -36,6 +36,7 @@ import pathlib
 import re
 import sys
 import warnings
+from collections.abc import Mapping
 
 # A basis-vector name such as "e_12": group 1 is the index digits.
 BASIS_NAME: re.Pattern[str] = re.compile(r"^e_(\d+)$")
@@ -90,6 +91,7 @@ class Hit:
             and is used nowhere else; otherwise the reason it is not.
         """
         prefixes: set[str] = set()
+        term: Term
         for term in self.terms:
             string: str = self.symbol_strings.get(term.symbol, "")
             prefix: str
@@ -130,7 +132,7 @@ def basis_index(node: ast.expr) -> str | None:
     return matched.group(1) if matched else None
 
 
-def symbol_name(node: ast.expr, symbols: dict[str, str]) -> str | None:
+def symbol_name(node: ast.expr, symbols: Mapping[str, str]) -> str | None:
     """Give the declared symbol an expression wraps, or None.
 
     Args:
@@ -151,7 +153,7 @@ def symbol_name(node: ast.expr, symbols: dict[str, str]) -> str | None:
             return None
 
 
-def terms_of(node: ast.expr, symbols: dict[str, str]) -> list[Term] | None:
+def terms_of(node: ast.expr, symbols: Mapping[str, str]) -> list[Term] | None:
     """Split a sum into its ``symbol * e_i`` terms.
 
     Args:
@@ -169,6 +171,8 @@ def terms_of(node: ast.expr, symbols: dict[str, str]) -> list[Term] | None:
                 return None
             return [*left_terms, *right_terms]
         case ast.BinOp(left=left, op=ast.Mult(), right=right):
+            coefficient: ast.expr
+            basis: ast.expr
             for coefficient, basis in ((left, right), (right, left)):
                 symbol: str | None = symbol_name(coefficient, symbols)
                 index: str | None = basis_index(basis)
@@ -189,6 +193,7 @@ def declared_symbols(tree: ast.AST) -> dict[str, str]:
         The symbol's string (``"a_1"``) for each Python name bound to one.
     """
     symbols: dict[str, str] = {}
+    node: ast.AST
     for node in ast.walk(tree):
         targets: list[ast.expr]
         value: ast.expr | None
@@ -246,12 +251,14 @@ def hits_in(source: str, where: str, line_offset: int) -> list[Hit]:
     if not symbols:
         return []
     loads: dict[str, int] = {name: 0 for name in symbols}
+    node: ast.AST
     for node in ast.walk(tree):
         if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
             if node.id in loads:
                 loads[node.id] += 1
     found: list[tuple[int, str, list[Term]]] = []
     in_sums: dict[str, int] = {name: 0 for name in symbols}
+    node: ast.AST
     for node in ast.walk(tree):
         target: ast.expr
         value: ast.expr | None
@@ -267,6 +274,7 @@ def hits_in(source: str, where: str, line_offset: int) -> list[Hit]:
         terms: list[Term] | None = terms_of(value, symbols)
         if terms is None or len(terms) < 2:
             continue
+        term: Term
         for term in terms:
             in_sums[term.symbol] += 1
         found.append((node.lineno + line_offset, target.id, terms))
@@ -303,6 +311,7 @@ def docstring_hits(source: str, path: str) -> list[Hit]:
         return []
     parser: doctest.DocTestParser = doctest.DocTestParser()
     hits: list[Hit] = []
+    node: ast.AST
     for node in ast.walk(tree):
         if not isinstance(
             node,
@@ -360,6 +369,7 @@ def main() -> int:
         )
         return 1
     unparsed: int = 0
+    path: str
     for path in paths:
         source: str = (REPOSITORY / path).read_text()
         try:
@@ -374,6 +384,7 @@ def main() -> int:
         hits.extend(docstring_hits(source, path))
     hits.sort(key=lambda hit: (hit.verdict() == "CLEAR", hit.where, hit.line))
     to_convert: int = 0
+    hit: Hit
     for hit in hits:
         bases: str = "+".join(f"e_{term.basis_index}" for term in hit.terms)
         verdict: str = hit.verdict()

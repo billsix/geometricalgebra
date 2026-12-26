@@ -204,6 +204,7 @@ def parse_graph(text: str) -> Graph:
     edges: list[Edge] = []
     clusters: dict[str, str] = {}
     cluster: str = ""
+    raw_line: str
     for raw_line in text.splitlines():
         line: str = raw_line.split("//", 1)[0]
         cluster_match: re.Match[str] | None = CLUSTER.match(line)
@@ -266,6 +267,7 @@ def toctree_entries(text: str) -> list[str]:
     """
     entries: list[str] = []
     inside: bool = False
+    line: str
     for line in text.splitlines():
         if TOCTREE.match(line) is not None:
             inside = True
@@ -405,6 +407,8 @@ def transitive_reduction(
         [('a', 'b'), ('a', 'c')]
     """
     successors: dict[str, set[str]] = {}
+    tail: str
+    head: str
     for tail, head in edges:
         successors.setdefault(tail, set()).add(head)
 
@@ -474,6 +478,7 @@ def pages_view(graph: Graph, titles: Mapping[str, str]) -> str:
     """  # noqa: E501
     # Each page, with the cluster of its first node, in file order.
     cluster_of_page: dict[str, str] = {}
+    node: Node
     for node in graph.nodes.values():
         cluster_of_page.setdefault(node.page, node.cluster)
     edges: set[tuple[str, str]] = transitive_reduction(
@@ -658,6 +663,7 @@ def main() -> int:
             pages={path.stem for path in DOCS.glob("*.rst")},
             declared=lean_names(LEAN),
         )
+        problem: str
         for problem in problems:
             print(problem)
         print(

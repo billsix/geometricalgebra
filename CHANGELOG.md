@@ -65,6 +65,9 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Fixed
 
+- `grades()` returns the grades in increasing order. It returned them in set order,
+  which can differ from the sorted lists its docstring shows.
+
 - **Figure helpers on degenerate plot values** (`gacalc.epixscene`):
   `frame_scene.right_angle` and `angle_mark` draw nothing where they divided by zero (a
   direction of no length, two directions on one line), and

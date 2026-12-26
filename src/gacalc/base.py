@@ -2676,12 +2676,12 @@ class MultiVectorBase(abc.ABC):
         return self.to_blade_dict().get(tuple(), 0)
 
     def grades(self) -> list[int]:
-        """The distinct grades present in A — the set of blade lengths that carry a
-        nonzero coefficient (e.g. a versor gives ``[0, 2]``).  Empty for ``zero``.
+        """The distinct grades present in A, lowest first: the blade lengths that
+        carry a nonzero coefficient (a versor gives ``[0, 2]``).  Empty for ``zero``.
 
         Returns:
-            list[int]: the distinct grades present (blade lengths with a nonzero
-            coefficient); empty for ``zero``.
+            list[int]: the distinct grades present, in increasing order; empty for
+            ``zero``.
 
         Examples:
             >>> from gacalc.gn import e_1, e_2, MultiVector
@@ -2689,10 +2689,12 @@ class MultiVectorBase(abc.ABC):
             [1]
             >>> (2 + 3 * e_1 * e_2).grades()
             [0, 2]
+            >>> (3 * e_1 * e_2 + 1 * e_1 + 2).grades()
+            [0, 1, 2]
             >>> MultiVector.zero().grades()
             []
         """
-        return list(set(len(blade) for blade in self.to_blade_dict().keys()))
+        return sorted({len(blade) for blade in self.to_blade_dict()})
 
     def max_grade(self) -> int:
         """The highest grade present in A (its top blade's grade); 0 for ``zero``.

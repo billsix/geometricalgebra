@@ -49,7 +49,7 @@ never the bare class); use the function's declared return type
 deciding whether a row is an exemption needs a human (the maintainer's decision, William
 Emerison Six <billsix@gmail.com>, 2026-11-09).
 
-**Count (2026-12-26):** the auditor reports **95 rows in 25 files**.
+**Count (2026-12-26):** the auditor reports **80 rows in 22 files**.
 
 - **51 are classified-out**: 16 type aliases and 35 enum members, which the auditor
   prints but does not treat as a gap (most are from the GL and Cayley modules moved in

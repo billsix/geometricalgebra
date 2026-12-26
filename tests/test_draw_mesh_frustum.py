@@ -16,6 +16,8 @@
 The uniforms are recorded instead of sent to OpenGL, so no window is needed.
 """
 
+from collections.abc import Mapping
+
 import pytest
 
 # the GL extra is optional; without it there is nothing to test
@@ -76,11 +78,12 @@ MESH: cayley_gl.Mesh = (0, 0)
 )
 def test_draw_mesh_uploads_the_view_volume(
     volume: cayley_gl.Frustum | cayley_gl.RectangularPrism | None,
-    expected: dict[int, float],
+    expected: Mapping[int, float],
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     uploaded: dict[int, float] = {}
     monkeypatch.setattr(cayley_gl.GL, "glUniform1f", uploaded.__setitem__)
+    name: str
     for name in ("glUseProgram", "glBindVertexArray", "glDrawArrays"):
         monkeypatch.setattr(cayley_gl.GL, name, lambda *_: None)
     monkeypatch.setattr(cayley_gl._p, "set_uniforms", lambda *_: None)
