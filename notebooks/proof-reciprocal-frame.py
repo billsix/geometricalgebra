@@ -211,10 +211,10 @@ delta_table
 sympy.eye(2)
 
 # %% [markdown]
-# They are equal:
+# Side by side, entry for entry the same:
 
 # %%
-delta_table - sympy.eye(2)
+sympy.Eq(delta_table, sympy.eye(2), evaluate=False)
 
 # %% [markdown]
 # ## Theorem 4: eq 3.4, reconstruction
@@ -521,10 +521,10 @@ space_delta_table: sympy.Matrix = sympy.Matrix(
 space_delta_table
 
 # %% [markdown]
-# It equals the identity:
+# Beside the identity, entry for entry the same:
 
 # %%
-space_delta_table - sympy.eye(3)
+sympy.Eq(space_delta_table, sympy.eye(3), evaluate=False)
 
 # %% [markdown]
 # Theorem 4: the coordinates times the frame:

@@ -108,13 +108,14 @@ signed_volume(a_vec, b_vec, c_vec)
 signed_volume(b_vec, a_vec, c_vec)
 
 # %% [markdown]
-# The two are negatives of each other, so their sum simplifies to $0$:
+# The two are negatives of each other:
 
 # %%
-sympy.simplify(
-    sympy.sympify(
-        signed_volume(b_vec, a_vec, c_vec) + signed_volume(a_vec, b_vec, c_vec)
-    )
+show_equal(
+    r"\text{signed volume}(b, a, c)",
+    signed_volume(b_vec, a_vec, c_vec),
+    -signed_volume(a_vec, b_vec, c_vec),
+    r"-\text{signed volume}(a, b, c)",
 )
 
 # %% [markdown]
@@ -151,16 +152,15 @@ a.inner_product(b)
 a ^ b
 
 # %% [markdown]
-# Lagrange's identity, left side minus right side, simplified:
+# Lagrange's identity, the left side equal to the right:
 
 # %%
 dot: Real = a.inner_product(b).scalar_part()
-sympy.simplify(
-    sympy.sympify(
-        a.magnitude_squared() * b.magnitude_squared()
-        - dot**2
-        - (a ^ b).magnitude_squared()
-    )
+show_equal(
+    r"|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2 - (\vec{\mathbf{a}} \cdot \vec{\mathbf{b}})^2",
+    a.magnitude_squared() * b.magnitude_squared() - dot**2,
+    (a ^ b).magnitude_squared(),
+    r"|\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|^2",
 )
 
 # %% [markdown]
@@ -197,11 +197,12 @@ show_equal(wedge_magnitude_from_sin, (a ^ b).magnitude())
 a * b
 
 # %% [markdown]
-# and the squared sizes, subtracted:
+# and its squared size is the product of the squared lengths:
 
 # %%
-sympy.simplify(
-    sympy.sympify(
-        (a * b).magnitude_squared() - a.magnitude_squared() * b.magnitude_squared()
-    )
+show_equal(
+    r"|\vec{\mathbf{a}} * \vec{\mathbf{b}}|^2",
+    (a * b).magnitude_squared(),
+    a.magnitude_squared() * b.magnitude_squared(),
+    r"|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2",
 )

@@ -45,7 +45,7 @@ import sympy
 from gacalc.base import Real
 from gacalc.g2 import G, Vector
 from gacalc.measure import area, signed_area
-from gacalc.nbdisplay import show_mult
+from gacalc.nbdisplay import show_equal, show_mult
 
 # turn warnings into exceptions
 warnings.filterwarnings("error", category=RuntimeWarning)
@@ -88,16 +88,15 @@ a ^ b
 # \vec{\mathbf{b}})^2 = |\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|^2 .$$
 #
 # (This is Lagrange's identity, <https://en.wikipedia.org/wiki/Lagrange%27s_identity>.)
-# The left side minus the right side, simplified:
+# The left side equals the right side:
 
 # %%
 dot: Real = a.inner_product(b).scalar_part()
-sympy.simplify(
-    sympy.sympify(
-        a.magnitude_squared() * b.magnitude_squared()
-        - dot**2
-        - (a ^ b).magnitude_squared()
-    )
+show_equal(
+    r"|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2 - (\vec{\mathbf{a}} \cdot \vec{\mathbf{b}})^2",
+    a.magnitude_squared() * b.magnitude_squared() - dot**2,
+    (a ^ b).magnitude_squared(),
+    r"|\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|^2",
 )
 
 # %% [markdown]
@@ -128,10 +127,15 @@ wedge_magnitude_from_sin
 (a ^ b).magnitude()
 
 # %% [markdown]
-# The two sides, subtracted:
+# The two sides are equal:
 
 # %%
-sympy.simplify(sympy.sympify(wedge_magnitude_from_sin - (a ^ b).magnitude()))
+show_equal(
+    r"|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta)",
+    wedge_magnitude_from_sin,
+    (a ^ b).magnitude(),
+    r"|\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|",
+)
 
 # %% [markdown]
 # So $|\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}| = |\vec{\mathbf{a}}| *
@@ -147,14 +151,14 @@ sympy.simplify(sympy.sympify(wedge_magnitude_from_sin - (a ^ b).magnitude()))
 a * b
 
 # %% [markdown]
-# and $|\vec{\mathbf{a}} * \vec{\mathbf{b}}|^2 - |\vec{\mathbf{a}}|^2 *
-# |\vec{\mathbf{b}}|^2$, simplified:
+# and its squared size is the product of the squared lengths:
 
 # %%
-sympy.simplify(
-    sympy.sympify(
-        (a * b).magnitude_squared() - a.magnitude_squared() * b.magnitude_squared()
-    )
+show_equal(
+    r"|\vec{\mathbf{a}} * \vec{\mathbf{b}}|^2",
+    (a * b).magnitude_squared(),
+    a.magnitude_squared() * b.magnitude_squared(),
+    r"|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2",
 )
 
 # %% [markdown]
@@ -176,10 +180,15 @@ area(a, b)
 area(b, a)
 
 # %% [markdown]
-# The two orders, subtracted:
+# The two orders give the same area:
 
 # %%
-area(a, b) - area(b, a)
+show_equal(
+    r"\text{area}(a, b)",
+    area(a, b),
+    area(b, a),
+    r"\text{area}(b, a)",
+)
 
 # %% [markdown]
 # **A signed area remembers the order.** `signed_area` is the 2-D determinant
@@ -196,10 +205,15 @@ signed_area(a, b)
 signed_area(b, a)
 
 # %% [markdown]
-# so `signed_area(b, a) + signed_area(a, b)` is $0$,
+# so `signed_area(b, a)` is minus `signed_area(a, b)`,
 
 # %%
-signed_area(b, a) + signed_area(a, b)
+show_equal(
+    r"\text{signed area}(b, a)",
+    signed_area(b, a),
+    -signed_area(a, b),
+    r"-\text{signed area}(a, b)",
+)
 
 # %% [markdown]
 # and the unsigned area is its absolute value.
@@ -248,11 +262,15 @@ a_perp: Vector = Vector.reject(away_from=b_num)(a_num)
 a_perp
 
 # %% [markdown]
-# and the two add back up to $\vec{\mathbf{a}}$ (their sum minus $\vec{\mathbf{a}}$ is
-# $0$):
+# and the two add back up to $\vec{\mathbf{a}}$:
 
 # %%
-a_par + a_perp - a_num
+show_equal(
+    r"\text{along} + \text{across}",
+    a_par + a_perp,
+    a_num,
+    r"\vec{\mathbf{a}}",
+)
 
 # %% [markdown]
 # **The projection times $\vec{\mathbf{b}}$ is the dot product.** Predict the answer
@@ -295,7 +313,12 @@ show_mult(a_perp, b_num)
 # %% [markdown]
 # **Putting it back together.** The two products add up to the whole product, so the
 # along-and-across split of $\vec{\mathbf{a}}$ *is* the number-and-plane split of
-# $\vec{\mathbf{a}} * \vec{\mathbf{b}}$. Their sum minus the product:
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}}$:
 
 # %%
-a_par * b_num + a_perp * b_num - a_num * b_num
+show_equal(
+    r"\text{the two products added}",
+    a_par * b_num + a_perp * b_num,
+    a_num * b_num,
+    r"\vec{\mathbf{a}} * \vec{\mathbf{b}}",
+)

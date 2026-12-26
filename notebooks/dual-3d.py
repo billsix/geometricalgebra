@@ -132,15 +132,24 @@ show_equal(a ^ r, plane)
 # $\vec{\mathbf{a}} * \vec{\mathbf{r}} = \vec{\mathbf{a}} \wedge \vec{\mathbf{r}}$:
 
 # %%
-(a * r - (a ^ r)).simplified()
+show_equal(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{r}}",
+    a * r,
+    a ^ r,
+    r"\vec{\mathbf{a}} \wedge \vec{\mathbf{r}}",
+)
 
 # %% [markdown]
 # and swapping the two flips the sign,
-# $\vec{\mathbf{r}} * \vec{\mathbf{a}} = -\vec{\mathbf{a}} * \vec{\mathbf{r}}$. Their
-# sum:
+# $\vec{\mathbf{r}} * \vec{\mathbf{a}} = -\vec{\mathbf{a}} * \vec{\mathbf{r}}$:
 
 # %%
-(r * a + a * r).simplified()
+show_equal(
+    r"\vec{\mathbf{r}} * \vec{\mathbf{a}}",
+    r * a,
+    -(a * r),
+    r"-\vec{\mathbf{a}} * \vec{\mathbf{r}}",
+)
 
 # %% [markdown]
 # ## The dual of the plane

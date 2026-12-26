@@ -51,7 +51,7 @@ import gacalc.g3 as g3
 from gacalc.base import MultiVectorBase
 from gacalc.epixscene.figures import displaygraded as figures
 from gacalc.g2 import e_1, e_2
-from gacalc.nbdisplay import kind, show
+from gacalc.nbdisplay import kind, show, show_equal
 from gacalc.transforms import (
     ComposableFunction,
     InvertibleFunction,
@@ -236,10 +236,15 @@ for label, value in [
     display(Math(label + " = " + value._repr_latex_().strip("$")))
 
 # %% [markdown]
-# The versor sandwich minus `projection_rotation`'s answer is $0$:
+# The versor sandwich is `projection_rotation`'s answer:
 
 # %%
-R * w * R.inverse() - projection_rotation(from_vector=frm, to_vector=to)(w)
+show_equal(
+    r"R * \vec{\mathbf{w}} * R^{-1}",
+    R * w * R.inverse(),
+    projection_rotation(from_vector=frm, to_vector=to)(w),
+    r"\text{the projection rotation}",
+)
 
 # %% [markdown]
 # The picture of that cell: the bare sandwich `R * w * R̃` turns `w` and also

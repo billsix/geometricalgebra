@@ -348,10 +348,15 @@ show_equal(b * a.projected_onto(b), a.dot(b))
 (b * a.rejected_away_from(b)).simplified()
 
 # %% [markdown]
-# Its sum with $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$:
+# It is minus $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$:
 
 # %%
-(b * a.rejected_away_from(b) + a.wedge(b)).simplified()
+show_equal(
+    r"\vec{\mathbf{b}} * \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})",
+    b * a.rejected_away_from(b),
+    -a.wedge(b),
+    r"-\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+)
 
 # %% [markdown]
 # ### Two unit vectors multiply to the cosine and sine of the angle between them

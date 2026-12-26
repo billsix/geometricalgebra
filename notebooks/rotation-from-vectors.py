@@ -198,16 +198,26 @@ rotated_three_turns: Vector = rotation_from_to(a, b)(x).simplified()
 rotated_three_turns
 
 # %% [markdown]
-# The versor and projection routes differ by:
+# The versor route and the projection route give the same vector:
 
 # %%
-(rotated_versor - rotated_projection).simplified()
+show_equal(
+    r"\text{versor}",
+    rotated_versor,
+    rotated_projection,
+    r"\text{projection}",
+)
 
 # %% [markdown]
-# and the versor route and the three turns by:
+# and so do the versor route and the three turns:
 
 # %%
-(rotated_versor - rotated_three_turns).simplified()
+show_equal(
+    r"\text{versor}",
+    rotated_versor,
+    rotated_three_turns,
+    r"\text{three turns}",
+)
 
 # %% [markdown]
 # At the plot values, the rotated $\vec{\mathbf{x}}$:

@@ -1,0 +1,11 @@
+defining-g2.py:136  a - b
+everything-in-2d.py:213  a - b
+everything-in-2d.py:429  midpoint_to_x - midpoint
+everything-in-2d.py:916  sympy.expand((b + 1 * e_1).magnitude_squared() - b.magnitude_squared() - 1)
+geometry-from-vectors.py:161  m - a
+geometry-from-vectors.py:167  b - m
+geometry-from-vectors.py:277  c - a
+geometry-from-vectors.py:315  m_ac - m_ab
+reflection.py:212  (projection - rejection).simplified()
+vector-addition.py:116  a - b
+vector-addition.py:137  at_values(a - b, values)

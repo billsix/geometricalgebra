@@ -30,8 +30,8 @@
 # # Everything in 2D
 #
 # Every step of 2D, each built from the ones before it. A claim is in bold. Under it are
-# its picture, **Why** it holds, and a **Check**: the two sides subtracted, with symbols
-# for the coordinates, every term cancelling. To see other pictures, change the plot
+# its picture, **Why** it holds, and a **Check**: a chain of equalities from one side to
+# the other, with symbols for the coordinates. To see other pictures, change the plot
 # values and rerun.
 #
 # 1. Vectors: add, subtract, scale, length; points, segments, midpoints, triangles;

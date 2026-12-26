@@ -1,0 +1,43 @@
+canonical-form.py:156  sympy.Rational(cracker_decimal) - sympy.Rational(5, 6)
+defining-g2.py:136  a - b
+displayg2.py:268  m * m.inverse() - G.from_real(1)
+displayg2areas.py:182  area(a, b) - area(b, a)
+displayg2areas.py:255  a_par + a_perp - a_num
+displayg2areas.py:301  a_par * b_num + a_perp * b_num - a_num * b_num
+displayg2transforms.py:155  inverse(rotate(sympy.pi / 2))(rotate(sympy.pi / 2)(w)) - w
+displayg3.py:184  a_vec.dot(b_vec) + a_vec.wedge(b_vec) - a_vec * b_vec
+displayg3.py:320  m * m.inverse() - G.from_real(1)
+displayg3.py:388  b_par + b_perp - b_num
+displayg3.py:433  a_num * b_par + a_num * b_perp - a_num * b_num
+displaygraded.py:242  R * w * R.inverse() - projection_rotation(from_vector=frm, to_vector=to)(w)
+dual-3d.py:135  (a * r - (a ^ r)).simplified()
+everything-in-2d.py:213  a - b
+everything-in-2d.py:429  midpoint_to_x - midpoint
+everything-in-2d.py:916  sympy.expand((b + 1 * e_1).magnitude_squared() - b.magnitude_squared() - 1)
+frame-qr-2d.py:274  (f(1 * e_1 + 0 * e_2) - v_1).simplified()
+frame-qr-2d.py:286  (f(0 * e_1 + 1 * e_2) - v_2).simplified()
+frame-qr-2d.py:595  ((inverse(f) @ f)(general) - general).simplified()
+frame-qr-2d.py:607  ((f @ inverse(f))(general) - general).simplified()
+frame-qr-3d.py:394  ((inverse(f) @ f)(general) - general).simplified()
+frame-qr-3d.py:406  ((f @ inverse(f))(general) - general).simplified()
+geometry-from-vectors.py:161  m - a
+geometry-from-vectors.py:167  b - m
+geometry-from-vectors.py:277  c - a
+geometry-from-vectors.py:315  m_ac - m_ab
+levels-of-abstraction.py:149  dot_coordinate - dot_fixed_grade
+levels-of-abstraction.py:155  dot_fixed_grade - dot_coordinate_free
+levels-of-abstraction.py:188  wedge_coordinate - wedge_fixed_grade
+levels-of-abstraction.py:194  wedge_fixed_grade - wedge_coordinate_free
+levels-of-abstraction.py:206  wedge_coordinate_free - (a ^ b)
+projection.py:195  (a * b - along - across).simplified()
+projection.py:211  (b * a.projected_onto(b) - along).simplified()
+proof-reciprocal-frame.py:217  delta_table - sympy.eye(2)
+proof-reciprocal-frame.py:527  space_delta_table - sympy.eye(3)
+reflection-3d.py:217  (rejection_plane - x.projected_onto(n)).simplified()
+reflection-3d.py:223  (projection_plane - x.rejected_away_from(n)).simplified()
+reflection-3d.py:304  (mirror.reflected_across(B) - x).simplified()
+reflection.py:212  (projection - rejection).simplified()
+rotation-from-vectors.py:204  (rotated_versor - rotated_projection).simplified()
+rotation-from-vectors.py:210  (rotated_versor - rotated_three_turns).simplified()
+vector-addition.py:116  a - b
+vector-addition.py:137  at_values(a - b, values)

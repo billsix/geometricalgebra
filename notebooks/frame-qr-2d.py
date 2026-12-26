@@ -268,10 +268,15 @@ F
 f(1 * e_1 + 0 * e_2)
 
 # %% [markdown]
-# minus $\vec{\mathbf{v}}_1$:
+# which is $\vec{\mathbf{v}}_1$:
 
 # %%
-(f(1 * e_1 + 0 * e_2) - v_1).simplified()
+show_equal(
+    r"f(\vec{\mathbf{e}}_1)",
+    f(1 * e_1 + 0 * e_2),
+    v_1,
+    r"\vec{\mathbf{v}}_1",
+)
 
 # %% [markdown]
 # Let $\vec{\mathbf{x}} = \vec{\mathbf{e}}_2$. Then $\vec{\mathbf{y}}$ is
@@ -280,10 +285,15 @@ f(1 * e_1 + 0 * e_2)
 f(0 * e_1 + 1 * e_2)
 
 # %% [markdown]
-# minus $\vec{\mathbf{v}}_2$:
+# which is $\vec{\mathbf{v}}_2$:
 
 # %%
-(f(0 * e_1 + 1 * e_2) - v_2).simplified()
+show_equal(
+    r"f(\vec{\mathbf{e}}_2)",
+    f(0 * e_1 + 1 * e_2),
+    v_2,
+    r"\vec{\mathbf{v}}_2",
+)
 
 # %% [markdown]
 # Drawn at the plot values:
@@ -331,10 +341,10 @@ QR_product: sympy.Matrix = (Q_matrix * R_matrix).applyfunc(sympy.simplify)
 QR_product
 
 # %% [markdown]
-# minus $f$'s matrix:
+# beside $f$'s matrix, entry for entry the same:
 
 # %%
-(QR_product - F).applyfunc(sympy.simplify)
+sympy.Eq(QR_product, F.applyfunc(sympy.simplify), evaluate=False)
 
 # %% [markdown]
 # Drawn at the plot values:
@@ -589,10 +599,15 @@ general
 (inverse(f) @ f)(general).simplified()
 
 # %% [markdown]
-# minus $\vec{\mathbf{x}}$:
+# which is $\vec{\mathbf{x}}$:
 
 # %%
-((inverse(f) @ f)(general) - general).simplified()
+show_equal(
+    r"(f^{-1} \circ f)(\vec{\mathbf{x}})",
+    (inverse(f) @ f)(general),
+    general,
+    r"\vec{\mathbf{x}}",
+)
 
 # %% [markdown]
 # $f(f^{-1}(\vec{\mathbf{y}}))$, for a general $\vec{\mathbf{y}}$:
@@ -601,10 +616,15 @@ general
 (f @ inverse(f))(general).simplified()
 
 # %% [markdown]
-# minus $\vec{\mathbf{y}}$:
+# which is $\vec{\mathbf{y}}$:
 
 # %%
-((f @ inverse(f))(general) - general).simplified()
+show_equal(
+    r"(f \circ f^{-1})(\vec{\mathbf{y}})",
+    (f @ inverse(f))(general),
+    general,
+    r"\vec{\mathbf{y}}",
+)
 
 # %% [markdown]
 # ## The last reciprocal vector

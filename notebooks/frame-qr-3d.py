@@ -388,10 +388,15 @@ general
 (inverse(f) @ f)(general).simplified()
 
 # %% [markdown]
-# minus $\vec{\mathbf{x}}$:
+# which is $\vec{\mathbf{x}}$:
 
 # %%
-((inverse(f) @ f)(general) - general).simplified()
+show_equal(
+    r"(f^{-1} \circ f)(\vec{\mathbf{x}})",
+    (inverse(f) @ f)(general),
+    general,
+    r"\vec{\mathbf{x}}",
+)
 
 # %% [markdown]
 # $f(f^{-1}(\vec{\mathbf{y}}))$, for a general $\vec{\mathbf{y}}$:
@@ -400,10 +405,15 @@ general
 (f @ inverse(f))(general).simplified()
 
 # %% [markdown]
-# minus $\vec{\mathbf{y}}$:
+# which is $\vec{\mathbf{y}}$:
 
 # %%
-((f @ inverse(f))(general) - general).simplified()
+show_equal(
+    r"(f \circ f^{-1})(\vec{\mathbf{y}})",
+    (f @ inverse(f))(general),
+    general,
+    r"\vec{\mathbf{y}}",
+)
 
 # %% [markdown]
 # ## The last reciprocal vector
