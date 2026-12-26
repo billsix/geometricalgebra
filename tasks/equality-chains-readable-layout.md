@@ -112,21 +112,27 @@ Worst cases, one of each kind: `everything-in-2d.py` line 3677 (five steps, brac
 
 ### What is written about breaking equations
 
-- Knuth, *The TeXbook*, chapter 19: a displayed formula breaks **before** a binary
-  operation or a relation, and a continuation row starts at least two quads to the right
-  of where the broken subformula began.
-- The `amsmath` user's guide (`amsldoc`), "Displayed equations": `split` and `aligned`
-  put the relation symbols in one column; a row that continues a side is indented by
-  hand past that column (`&\qquad`).
+- Donald Knuth, *The TeXbook*, chapter 19, "Displayed Equations": a displayed formula
+  breaks **before** a binary operation or a relation, and a continuation row starts at
+  least two quads to the right of where the broken subformula began. The rule as quoted
+  online: https://docs.aspose.com/tex/java/latex-math-displayed-equations
+- American Mathematical Society, *User's Guide for the amsmath Package* (`amsldoc`),
+  "Displayed equations": `split` and `aligned` put the relation symbols in one column; a
+  row that continues a side is indented by hand past that column (`&\qquad`).
+  https://www.math.uni-bielefeld.de/~rost/amslatex/doc/amsldoc.pdf
 - Michael Downes, "Breaking equations", *TUGboat* 18(3), 1997 (the `breqn` package): a
   break falls before a `+` or `−`, and the rows of a right-hand side hang to the right
-  of the relation.
+  of the relation. https://tug.org/TUGboat/tb18-3/tb56down.pdf
 - MathJax 3.2's `ams` extension supports `aligned`, `alignedat`, `array` (with `[t]` and
-  a `|` column rule) and `\\[1.5ex]`; `multlined` needs the `mathtools` extension, which
-  Jupyter does not load. Every candidate below was rendered in MathJax 3 and in
-  lualatex, and uses only `aligned`, `array`, `\phantom`, `\qquad` and `\\[...]`.
-- Swanson's *Mathematics into Type* (the AMS copy-editing rules) could not be read: the
-  AMS site refused the download. Nothing here rests on it.
+  a `|` column rule) and `\\[1.5ex]`
+  (https://docs.mathjax.org/en/v3.2/input/tex/extensions/ams.html); `multlined` needs
+  the `mathtools` extension
+  (https://docs.mathjax.org/en/v3.2/input/tex/extensions/mathtools.html), which Jupyter
+  does not load. Every candidate below was rendered in MathJax 3 and in lualatex, and
+  uses only `aligned`, `array`, `\phantom`, `\qquad` and `\\[...]`.
+- Ellen Swanson, *Mathematics into Type* (the AMS copy-editing rules) could not be read:
+  the AMS site refused the download
+  (https://community.ams.org/arc/styleguide/mit-2.pdf). Nothing here rests on it.
 
 ### The candidates
 
@@ -174,16 +180,22 @@ None is layout; each needs the maintainer's word before it is changed.
 4. **`+ −`** where a negative coefficient follows a plus (`bootstrap-product.py` 385,
    `proof-reciprocal-frame.py` 134).
 
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-26)
+
+1. **Layout E**, a row per blade (the agent's recommendation, accepted), with A for a
+   side that has no blades.
+2. **The six calls that display nothing are a follow-up task**, not this one:
+   `tasks/show-equal-displays-nothing.md` ("make a follow up task for those ... don't
+   start the work").
+3. **`show_equal` requires a name on each side when the two ends print the same**, and
+   the notebooks get the names ("whatever you recommend").
+4. **The half-height parentheses beside a fraction are fixed in this task** ("whatever
+   you recommend").
+5. **The source links go in the relevant places**: the docstring of the layout code and
+   the reference doc that describes it, as well as this task.
+6. **The general LaTeX layout advice goes to the sandboxes' shared docs**, as a task of
+   its own, not started: `tasks/port-latex-math-layout-advice-to-the-sandboxes.md`.
+
 ## Open questions
 
-Asked 2026-12-26, with the candidates:
-
-1. Which layout: E (a row per blade, recommended), or A, B, C or D?
-2. The six calls that display nothing: show `(too long to print)` between the names, or
-   raise so the notebook has to name both sides (recommended: raise when there is
-   nothing to show, since an empty display teaches nothing)?
-3. The 47 chains whose ends print alike: leave them, or have `show_equal` require a name
-   on each side when the two ends print the same (recommended), and add the names in the
-   notebooks?
-4. Fix the half-height parentheses beside a fraction in the same task (recommended), or
-   leave them?
+None.

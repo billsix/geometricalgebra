@@ -56,6 +56,179 @@ derives more simply, a page that would change. Say for each whether the book sho
 follow, and why. Show the maintainer that proposal and wait; change the graph and the
 book only as agreed. The commit holds the proposal and whatever was agreed.
 
+## Unit 1: the list (2026-12-26), for the maintainer to strike from
+
+How it was made: four readers each read a group of the other 67 notebooks in full and
+compared each thing taught with `notebooks/everything-in-2d.py`; the agent then checked
+every "missing" claim with a `grep` of that notebook. Line numbers after a notebook's
+name are that notebook's. **Take** and **leave** are the agent's recommendations.
+Nothing has been added yet.
+
+Taking every "take" would add roughly half again to a notebook of 3,721 lines.
+
+### After "Vectors"
+
+1. **Take.** Points, segments, rays and lines from vectors, `a + t * (b - a)`; the
+   midpoint (`geometry-from-vectors.py` 55-239).
+2. **Take.** A triangle's sides sum to zero; the midsegment is parallel to the third
+   side and half as long; a parallelogram's diagonals bisect each other
+   (`geometry-from-vectors.py` 242-411).
+3. **Take.** The same point reads `t / s` on the number line of `s * v`
+   (`vectors-as-number-lines.py` 103-147).
+4. **Take.** Translating the whole plane by a vector, its inverse, the half-way slide
+   `t.at(0.5)`, and a sheet whose origin has moved (`vector-addition.py` 146-209,
+   `relative-graph-paper.py` 68-99). Today the notebook translates only along `e_1`.
+5. **Take** (one line). `a - b = a + (-b)` (`vector-addition.py` 127-131).
+
+### After "Functions along e_1"
+
+6. **Take.** The order of composed functions matters, and `T_b` is undone by `T_{-b}`
+   (`notation.py` 101-134).
+
+### After "Project onto e_1 and e_2"
+
+7. **Take.** A stretch with its own factor on each axis, `scale_non_uniform`
+   (`reference-scaling-translation.py` 79-89, `preview-moving-a-triangle.py` 272-316).
+
+### After "The quarter turn"
+
+8. **Take.** Plotting a table: the plotted point is the input plus the quarter-turned
+   output; a parabola (`plotting-a-table.py` 130-350). Its product form,
+   `x + f(x) * (e_1 * e_2)`, goes after "More than two factors".
+9. **Take.** Every point of a segment's perpendicular bisector is as far from one end as
+   from the other (`product-from-projection.py` 318-346; needs item 1's midpoint).
+
+### After "Rotate by an angle"
+
+10. **Take.** Rotations add their angles, `R_φ ∘ R_θ = R_{θ+φ}`, and `R_{-θ}` undoes
+    `R_θ` (`bootstrap-rotation.py` 256-287, `proof-rotate-from-a-to-b.py` 107-117). The
+    notebook uses the fact twice and never checks it.
+11. **Take.** Turn, then slide: the order matters, and the picture reads two ways, from
+    the standard sheet or from the carried one (`relative-graph-paper.py` 101-248,
+    `displayg2transforms.py` 214-245; needs item 4).
+
+### After "Rotate from a to b"
+
+12. **Take.** Only the directions matter: rescaling `a` and `b` by positive numbers
+    gives the same rotation (`rotate.py` 130-157).
+13. **Take.** The two-step form, `a` to `e_1` and then `e_1` to `b`
+    (`bootstrap-rotation-from-projection.py` 279-299).
+
+### After "Project onto a, reject from a"
+
+14. **Take** (short). Onto `e_1`, the general projection gives back the base case
+    (`bootstrap-projection.py` 234-282).
+15. **Take.** A projection has no inverse: two inputs share an output
+    (`displaygraded.py` 417-458).
+
+### After "Reflect across a"
+
+16. **Take.** The mirror described by its normal: reflecting across `a` is the negative
+    of reflecting across `a`'s quarter turn, because projection and rejection swap roles
+    (`reflection-3d.py` 196-256, in its plane version).
+
+### After "The geometric product"
+
+17. **Take.** `a * proj_a(b) = a · b` and `a * rej_a(b) = a ∧ b`, and measured the other
+    way the area changes sign (`projection.py` 117-202, `bootstrap-product.py` 281-354,
+    `projection-rejection-3d.py` 200-245). Three of the four readers named this one.
+18. **Take.** The formulas for `cos(β − α)` and `sin(β − α)` fall out of multiplying two
+    unit vectors (`rotation-from-vectors.py` 94-104, `bootstrap-product.py` 357-385).
+19. **Take.** The angle itself from two vectors, and that there is exactly one
+    (`angle-in-any-dimension.py` 228-231, `bootstrap-projection.py` 88-103). The
+    notebook never computes θ.
+20. **Take.** A triangle's area from its three corners, and the surveyor's formula
+    `a ∧ b + b ∧ c + c ∧ a = (b − a) ∧ (c − a)` (`product-from-projection.py` 349-387).
+21. **Take.** gacalc's own calls `cosine`, `sine`, `abs_sin` and `area`, and the area
+    without a sign (`levels-of-abstraction.py` 228-275, `reference-angle-area-volume.py`
+    93-121, `displayg2areas.py` 161-183).
+22. **Take.** `|a * b| = |a| * |b|` (`displayg2areas.py` 140-158; needs item 27).
+
+### After "More than two factors"
+
+23. **Take.** A general element with four symbolic coefficients, the product of two (16
+    terms), and the associative and distributive laws checked on general elements
+    (`displaymv.py` 481-609, `displayproofs.py` 50-116). The notebook's own sentence at
+    line 2209, "The check runs all of it at once", is followed by a check of three
+    vectors only.
+24. **Take.** The grade-r part of an element, `r_vector_part`, and that the parts add
+    back (`defining-g2.py` 376-399, `reference-grade-projection.py`). The notebook uses
+    the grade 0 part at line 3021 before saying what it is.
+25. **Take.** Reducing any string of basis vectors: sort with a sign, cancel repeats
+    (`displaymv.py` 156-273).
+26. **Take.** The reverse as an operation: a vector is its own, an area changes sign, a
+    product's is the factors in the other order (`reference-reverse.py`). Today it
+    appears only as one versor's `R~`.
+27. **Take.** The magnitude of any element, and the inverse as reverse over magnitude
+    squared, for a vector, an area and a versor; a mixed element has no such formula
+    (`reference-magnitude.py`, `reference-inverse.py`, `displaymv.py` 414-462).
+28. **Leave** (library names, no new idea). `bivector_from_vectors` and the unit
+    bivector `.i()` (`displaymv.py` 356-360).
+
+### After "The same operations, as products"
+
+29. **Take.** The exponential of `θ * I` is `cos(θ) + sin(θ) * I`; a rotor is a versor
+    of length 1; the half-angle sandwich with `cos(θ/2) − sin(θ/2) * I`;
+    `plane_rotation` (`reference-exponential.py`, `displayrotations.py` 262-294,
+    `reference-rotation.py` 36-50).
+30. **Take.** The product in the other order, `(â * b̂) * x`, rotates from `b` to `a`
+    (`bootstrap-rotation-from-product.py` 232-246).
+31. **Take** (one check). `I * x * I^-1 = −x` (`reflection-3d.py` 270-286, plane
+    version).
+32. **Leave.** Term-by-term tables showing `(x ∧ a) * a^-1` is a vector
+    (`bootstrap-projection-from-product.py` 101-161): the notebook gives the reason in
+    words.
+
+### In "Making the frame perpendicular" and "QR"
+
+33. **Take** (one check). `|a ∧ b| = |a| * |rej_a(b)|` (`angle-in-any-dimension.py`
+    160-184).
+34. **Take.** In a perpendicular pair `w_1`, `w_2`, `x` is the sum of its two
+    projections (`orthogonal.py` 176-225).
+35. **Take.** The matrices: `f`'s with the frame vectors as columns, `Q`'s, and
+    `Q * R = F`; that the coefficient table is triangular with ones on its diagonal
+    (`frame-qr-2d.py` 139-357).
+36. **Take.** What a linear map does to every area: an even stretch by `k` gives `k²`, a
+    stretch per axis `m_1 * m_2`, a shear 1; "congruent" and "similar"
+    (`preview-moving-a-triangle.py` 205-422).
+
+### After "The dual"
+
+37. **Take.** The dual of an area is a number, the signed area; the dual of a number is
+    an area (`reference-dual.py` 86-102, `displaymv.py` 652-713).
+38. **Leave.** Projecting onto the whole plane `I` gives `x` back
+    (`projection-rejection-3d.py` 93-145): nothing to see in two dimensions.
+
+### In "The reciprocal frame"
+
+39. **Take.** `a^1 = n / (n · a_1)` for any normal `n` of `a_2`, as a vector identity
+    (`proof-reciprocal-frame.py` 318-331).
+
+### In "The algebra, in one place"
+
+40. **Take.** The dot of a vector with an area: the vector's quarter turn times the
+    area's number, and the order changes the sign (`reference-dot-product.py` 131-186).
+41. **Take.** The even and odd parts, and a table of what each kind times each kind
+    gives (`reference-even-odd-parts.py`, `displaygraded.py` 259-279).
+42. **Leave.** The scalar product and the left and right contractions
+    (`reference-scalar-product-contractions.py`): that notebook says the book does not
+    teach them.
+43. **Leave.** `multivector_lines`, one number line per blade (`displaymv.py` 737-775);
+    narrowing a general element to a `Vector` (`displaygraded.py` 344-398): library
+    tours.
+
+### Left out, not about the plane's mathematics
+
+44. **Leave.** Exact answers against decimals (`canonical-form.py`): true of every
+    notebook, and not geometry.
+45. **Leave.** Particular triangles as examples (3-4-5, isosceles, 45-45-90).
+
+### Left out, needs space
+
+The cross product; volume and signed volume; the dual of a plane as its normal; turns
+plane by plane; a trivector cancelling in the sandwich; the wedge by coordinate planes;
+quaternions; vectors with four or more coordinates.
+
 ## Decisions
 
 - A long topic (the frames and QR pages, the reciprocal frame) is taken into the 2D
@@ -68,4 +241,6 @@ book only as agreed. The commit holds the proposal and whatever was agreed.
 
 ## Open questions
 
-None.
+1. Which items of the list in "Unit 1: the list" should not be added? Answer with their
+   numbers; the agent recommends leaving 28, 32, 38, 42, 43, 44 and 45 and taking the
+   rest.
