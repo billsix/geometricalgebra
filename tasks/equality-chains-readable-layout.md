@@ -75,6 +75,115 @@ goal is understandability for the student."
 7. Render every chain again and look at each; run the format gate, the tests,
    `make check-notebooks` and `make docs`.
 
+## Steps 1 to 4: what was found (2026-12-26)
+
+Scripts: `tasks/adhoc/equality-chains-readable-layout/` (`collect_chains.py` runs every
+notebook and records what each `show_equal` call displays; `layouts.py` measures the
+records and sets chosen ones out in each candidate layout; `render_chains.py` typesets a
+set of records with lualatex and writes the same set as a MathJax page). Their output is
+in the gitignored `output/equality-chains/`. The scripts ran in the project's container
+(`make shell-exec EXPOSE_PORT= CMD=...`, the port left out so two can run at once); the
+MathJax page was screenshot with the sandbox's `chromium-browser --headless`, which the
+image does not have, and `pdftoppm` made the page images.
+
+### The count
+
+260 calls run (a few are in loops, so more than the 258 in the source). 122 display one
+line. 138 display an `aligned` block, and in 64 of those some side has several rows. All
+260 were typeset and looked at, the 138 at reading size.
+
+### Why a long chain cannot be read
+
+`equality_chain_latex` joins the steps as `&S0 \\ &\quad = S1 \\ &\quad = S2`, and a
+step too long for a line is itself an `aligned` block (`latex_broken`). TeX and MathJax
+centre a nested block on the line it sits in, so:
+
+- the `=` stands beside the **middle** row of the side it starts, not its first row;
+- the rows of two neighbouring sides are the same distance apart as the rows of one
+  side, and start at nearly the same indent;
+- a name left of the first `=` (`A * B + A * C =`) is centred on a block of up to twelve
+  rows.
+
+Worst cases, one of each kind: `everything-in-2d.py` line 3677 (five steps, braces),
+`bootstrap-rotation-from-projection.py` 417 and `displayrotations.py` 112 (fractions),
+`displaymv.py` 603 (a name and 64 numbered braces), `bootstrap-projection.py` 349,
+`angle-in-any-dimension.py` 184 (no blades), `reflection-3d.py` 111 and `dual-3d.py` 176
+(three dimensions). `layouts.py` holds this list as `CASES`.
+
+### What is written about breaking equations
+
+- Knuth, *The TeXbook*, chapter 19: a displayed formula breaks **before** a binary
+  operation or a relation, and a continuation row starts at least two quads to the right
+  of where the broken subformula began.
+- The `amsmath` user's guide (`amsldoc`), "Displayed equations": `split` and `aligned`
+  put the relation symbols in one column; a row that continues a side is indented by
+  hand past that column (`&\qquad`).
+- Michael Downes, "Breaking equations", *TUGboat* 18(3), 1997 (the `breqn` package): a
+  break falls before a `+` or `−`, and the rows of a right-hand side hang to the right
+  of the relation.
+- MathJax 3.2's `ams` extension supports `aligned`, `alignedat`, `array` (with `[t]` and
+  a `|` column rule) and `\\[1.5ex]`; `multlined` needs the `mathtools` extension, which
+  Jupyter does not load. Every candidate below was rendered in MathJax 3 and in
+  lualatex, and uses only `aligned`, `array`, `\phantom`, `\qquad` and `\\[...]`.
+- Swanson's *Mathematics into Type* (the AMS copy-editing rules) could not be read: the
+  AMS site refused the download. Nothing here rests on it.
+
+### The candidates
+
+Each is drawn on the eight worst cases, beside the layout as it is now:
+`output/equality-chains/candidates.pdf` (lualatex, 37 pages) and
+`output/equality-chains/candidates.html` (MathJax; open it in a browser).
+
+- **A, hanging.** One flat block. Every `=` is in one column at the left, at the first
+  row of the side it starts; a side's later rows are indented two quads past it; a gap
+  of 1.5ex separates sides and there is none inside a side. A short name stays left of
+  the first `=`, on the first row.
+- **B, ruled.** A, and a side of several rows has a vertical rule down its left. The
+  rule needs an `array`, which sets its fractions in the small text size.
+- **C, labelled sides.** Each side by itself after `(1)`, `(2)`, …, then a last line
+  `(1) = (2) = (3)`.
+- **D, summary first.** `(1) = (2) = x_1 * e_1 + x_2 * e_2` on one line, then "where"
+  and each numbered side written out.
+- **E, a row per blade.** A, and a side of several rows starts a new row at each blade:
+  the rows of one blade's coefficient are indented, the next blade's `+ (` is not. In
+  `layouts.py` this is cut from the rows as they are; built for real, each blade's
+  coefficient would be broken into rows by itself.
+
+**Recommended: E**, for every chain that does not fit one line. It keeps the chain a
+written proof would have (the rule in `CLAUDE.md`), answers "where does this side start"
+with the `=` and "which rows belong together" with the indent and the gap, and lets two
+sides be compared blade against blade because each blade starts a row. A is the same
+without the blade rows and is the fallback for a side that has no blades (a number). C
+and D make the reader look up numbers, and D puts the sentence before what it is about;
+B adds ink without adding information once the gap is there.
+
+### Other things the renders showed
+
+None is layout; each needs the maintainer's word before it is changed.
+
+1. **Six calls display nothing**: both values are too wide to print and there are no
+   names, so the chain is empty. `angle-in-any-dimension.py` 117, `defining-g2.py` 273,
+   `displayg3.py` 210, `everything-in-2d.py` 2663 and 2681, `reflection-3d.py` 279.
+2. **47 chains show the same text on both ends**, `X = X` (22) or `X = Y = X` (25), with
+   no name on either side: two values built in different ways print alike, and the
+   reader cannot tell what was compared. Examples: `geometric-product.py` 162,
+   `everything-in-2d.py` 1200, `bootstrap-projection.py` 305.
+3. **A fraction inside plain parentheses** (36 chains): `_cancelling_body` and
+   `latex_broken` swap `\left(` for `(` so a side can break across rows, and the
+   parenthesis then stands half the height of the fraction beside it.
+4. **`+ −`** where a negative coefficient follows a plus (`bootstrap-product.py` 385,
+   `proof-reciprocal-frame.py` 134).
+
 ## Open questions
 
-None before the research; step 5 is where the maintainer chooses.
+Asked 2026-12-26, with the candidates:
+
+1. Which layout: E (a row per blade, recommended), or A, B, C or D?
+2. The six calls that display nothing: show `(too long to print)` between the names, or
+   raise so the notebook has to name both sides (recommended: raise when there is
+   nothing to show, since an empty display teaches nothing)?
+3. The 47 chains whose ends print alike: leave them, or have `show_equal` require a name
+   on each side when the two ends print the same (recommended), and add the names in the
+   notebooks?
+4. Fix the half-height parentheses beside a fraction in the same task (recommended), or
+   leave them?
