@@ -1,68 +1,46 @@
-# The 2D notebook: take in the other notebooks, then compare it with the book
+# The 2D notebook: took in the other notebooks, then compared with the book
 
-**Status:** units 1 and 2 are done and committed (2026-12-26); waiting for the
-maintainer's answer to the open question before any book page changes
+**Done:** 2026-12-26, on branch `readable-equality-chains-and-2d-notebook`. Asked for by
+William Emerison Six <billsix@gmail.com>, 2026-12-26.
 
-**Priority:** 3
+Two units of work on `notebooks/everything-in-2d.py`, the maintainer's standalone
+reference for everything taught in the plane.
 
-**Difficulty:** 7
+- **Unit 1** (commit `a1305455`, with `a3d1a37d`): the other 67 notebooks were read, a
+  list of 45 plane topics the notebook lacked was shown to the maintainer, and the 38 he
+  kept were added, each at the end of the section the list names. The notebook ran start
+  to finish in the container; the format gate, `basedpyright notebooks/` and the
+  annotation report were clean. Nobody looked at the new figures or the rendered chains:
+  the notebook is outside the book, so `make docs` does not build it.
+- **Unit 2** (commit `7c61c5a6`): the notebook's order of ideas was set beside
+  `book/docs/proof-dependencies.dot` and the book's contents, giving eight proposals. No
+  book page and no line of the graph was changed. The maintainer accepted the agent's
+  grouping (2026-12-26), and the proposals became tasks:
+  - 2, 4, 7 and 8: `tasks/book-part-one-small-additions-from-the-2d-notebook.md`;
+  - 1: `tasks/book-plot-a-table-after-the-quarter-turn.md`;
+  - 6: `tasks/book-explain-volume-change-in-part-one.md`;
+  - 5, not yet accepted: `tasks/book-frames-in-the-plane-page.md`;
+  - 3: no change.
 
-**Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-26. To be done by
-Fable.
+**A correction to proposal 2.** It says Part I never states that rotations add their
+angles. That was wrong: `book/docs/proof-rotate-from-a-to-b.rst`, section "The
+collapse", derives it, without a label or a graph node
+(`tasks/review/2026/12/26/repo-review.md` §3.2). The follow-up task carries the
+corrected form: label the equation and give it a node.
 
-## BLUF
+`make ci-local` passed on the branch at `7c61c5a6` (format, test, generated, notebooks;
+the Lean job skipped because nothing under `proofs/` changed).
 
-Two pieces of work on `notebooks/everything-in-2d.py`, each committed separately: bring
-into it whatever the other notebooks teach about the plane that it lacks, then use its
-order of ideas to judge the book's dependency graph and contents. Done means both
-commits, and the book changed only as far as the maintainer agreed.
-
-## Context
-
-- `everything-in-2d.py` is the maintainer's reference, not a page of the book:
-  everything taught in 2D, in order, symbolic, each claim with **Why** and **Check**.
-  How it is written: `tasks/reference/demo-and-book-notebooks.md` (the "standalone
-  notebook" paragraph) and `book-notebook-teaching-style.md`.
-- The other notebooks are listed in `notebooks/README.md`.
-- The book's graph of ideas is `book/docs/proof-dependencies.dot`, checked by
-  `python tools/check_proof_graph.py`; the teaching order:
-  `tasks/reference/teaching-order-and-dependencies.md`; the contents:
-  `tasks/reference/book-outline.md`.
-- Its plot values: `x` starts in the upper right and is rebound at two section heads
-  (`tasks/archive/2026/12/26/everything-in-2d-x-per-section.md`).
-- `tasks/archive/2026/12/26/equality-chains-readable-layout.md` changed how equalities
-  look, and came first (decided 2026-12-26, below). A `show_equal` whose two ends print
-  alike now needs a name on a side (`tasks/reference/equality-chain-layout.md`).
-
-## Plan
-
-Make each a unit of its own, with its own commit (unsigned).
-
-### 1. Take in the other notebooks
-
-Read every notebook in `notebooks/`. List what each teaches that holds in the plane and
-is missing from `everything-in-2d.py`, with where it would go; a topic that needs space
-(3D and up) is listed as left out. Write the list in this doc, **show it to the
-maintainer and wait**: he strikes what he does not want before anything is added. Then
-add the topics that remain, in the notebook's own manner, each after everything it uses,
-run every cell and look at each new figure. The list, with what was taken and what was
-not and why, stays in this doc.
-
-### 2. Compare the notebook's order with the book
-
-Read the dependency graph and the contents, and set the notebook's flow of ideas beside
-them. Write down where they differ: an order, a missing link, a topic the notebook
-derives more simply, a page that would change. Say for each whether the book should
-follow, and why. Show the maintainer that proposal and wait; change the graph and the
-book only as agreed. The commit holds the proposal and whatever was agreed.
+The list and the proposals below are kept as they were written.
 
 ## Unit 1: the list (2026-12-26)
 
 How it was made: four readers each read a group of the other 67 notebooks in full and
 compared each thing taught with `notebooks/everything-in-2d.py`; the agent then checked
 every "missing" claim with a `grep` of that notebook. Line numbers after a notebook's
-name are that notebook's. **Take** and **leave** are the agent's recommendations.
-Nothing has been added yet.
+name are that notebook's. **Take** and **leave** are the agent's recommendations. Every
+item marked take was then added, except 28, 32, 38, 42, 43, 44 and 45, which the
+maintainer left out.
 
 Taking every "take" would add roughly half again to a notebook of 3,721 lines.
 
@@ -276,7 +254,7 @@ and area; a perpendicular pair after the angle; the dual after that.
 
 ### Where they differ, and what the agent proposes for the book
 
-Each is the agent's proposal, to be accepted or declined by number.
+Each was the agent's proposal.
 
 1. **Plot a table straight after the quarter turn.** The notebook plots a table as
    `x + R_{π/2}(f(x))` with the quarter turn alone, and gives the product form
@@ -368,10 +346,3 @@ of the same names in the same order.
 - **Unit 1 adds every item marked "take"** and leaves out 28, 32, 38, 42, 43, 44 and 45
   ("go with your recommendation, leave those out and add the rest"; William Emerison Six
   <billsix@gmail.com>, 2026-12-26).
-
-## Open questions
-
-1. Which of the eight proposals in "Unit 2" should become book changes? The agent
-   recommends 2, 4, 7 and 8 (small: an equation or a few sections each) as one task, 1
-   and 6 as a task each, 5 (a new Part I page) as its own task to be decided separately,
-   and no change for 3.
