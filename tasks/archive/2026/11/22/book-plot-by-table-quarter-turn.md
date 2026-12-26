@@ -27,8 +27,8 @@ with a sentence pointing forward to it.
   other helpers have none.
 - **Lean:** `smul_e1_mul_e12`, `plotted_point_eq` (the notebook's `twin:`),
   `e2_mul_e12`, `e12_mul_smul_e1` and `mul_e12_twice`, beside `rot90` in
-  `proofs/GacalcProofs/StandardPosition2D.lean`. `y` is a genuine scalar in each, and
-  each takes objects.
+  `proofs/GacalcProofs/NaturalBasis2D.lean`. `y` is a genuine scalar in each, and each
+  takes objects.
 - **Docs:** the Part I toctree in `book/docs/index.rst`, `notebooks/README.md`,
   `book/docs/proof-dependencies.dot` (a node after `rotation_as_product`), and the
   reading order in `tasks/reference/teaching-order-and-dependencies.md` and

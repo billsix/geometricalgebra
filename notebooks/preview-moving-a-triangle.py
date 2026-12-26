@@ -58,7 +58,7 @@ from gacalc.functions import (
     inverse,
 )
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.standardposition import rotation_from_to
+from gacalc.naturalbasis import rotation_from_to
 from gacalc.transforms import (
     compose_intermediate_fns,
     scale_non_uniform,

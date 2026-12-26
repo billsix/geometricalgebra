@@ -106,7 +106,7 @@ updated scripts on HEAD reproduces the result.
   - `tasks/reference/book-notebook-teaching-style.md`: the "Write the prose math as
     LaTeX" rule and the checklist.
   - `tasks/reference/book-outline.md`: convention 5 replaced, and its examples updated.
-  - `tasks/reference/reduction-to-standard-position.md`: one formula.
+  - `tasks/reference/reduction-to-natural-basis.md`: one formula.
   - `book/docs/relative-graph-paper.rst` now tells the reader a vector is written bold
     with an arrow, as gacalc prints it.
 
@@ -176,9 +176,9 @@ rendering:
   - `add2`: `b` moved to the middle of the dashed arrow.
   - `add3`: `a + b` lifted off the tip.
   - `sub2`: `a − b` moved off the dashed line.
-  - `boot_sp4` and `sp4`: the coordinate labels moved under the middle of their arrows,
+  - `boot_nb4` and `nb4`: the coordinate labels moved under the middle of their arrows,
     and `a'_2` moved off its line.
-  - `sp5` and `proj2`: `proj` moved below-right of the foot; in `proj2`, `rej` moved
+  - `nb5` and `proj2`: `proj` moved below-right of the foot; in `proj2`, `rej` moved
     right of its line.
   - `rotate_ab_step3`: the result label moved right of its tip, away from `y`.
   - `trans2`: `O'` moved below its point, away from `P`.

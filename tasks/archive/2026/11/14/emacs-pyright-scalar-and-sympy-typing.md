@@ -19,10 +19,10 @@ maintainer's option 1.
 ## Findings (2026-11-10)
 
 159 of the 195 pyright errors outside the generated modules were one cause (166 by the
-2026-11-14 recount, after the standard-position rewrite added a few): sympy's
-`Expr.__mul__` accepts any right operand and returns `Expr`, so pyright types
-`s_1 * e_1` as `Expr` and never consults gacalc's `__rmul__`; ty types it `Any`.
-`Scalar(s_1) * e_1` / `Gn.from_real(a_1) * e_1` type correctly under both.
+2026-11-14 recount, after the natural-basis rewrite added a few): sympy's `Expr.__mul__`
+accepts any right operand and returns `Expr`, so pyright types `s_1 * e_1` as `Expr` and
+never consults gacalc's `__rmul__`; ty types it `Any`. `Scalar(s_1) * e_1` /
+`Gn.from_real(a_1) * e_1` type correctly under both.
 
 ## What changed
 
@@ -48,10 +48,10 @@ maintainer's option 1.
 ## Decisions
 
 - **Representation-agnostic library bodies put the multivector on the left** (`v * c`,
-  `cls.basis_vector(i) * x_i` in `frame.py`, `transforms.py`, `standardposition.py`, and
-  two tests over parametrized representations) instead of a scalar constructor. With
-  `cls` a parameter there is no safe constructor: `cls.from_real(c)` is the zero vector
-  when `cls` is a graded `Vector`
+  `cls.basis_vector(i) * x_i` in `frame.py`, `transforms.py`, `naturalbasis.py`, and two
+  tests over parametrized representations) instead of a scalar constructor. With `cls` a
+  parameter there is no safe constructor: `cls.from_real(c)` is the zero vector when
+  `cls` is a graded `Vector`
   (`tasks/archive/2026/11/14/graded-scalar-constructors-silent-drop.md`, which since
   made it raise), and `cls.one() * c * v` hides the math. The coefficient-times-basis
   convention is for teaching-facing code, which these bodies are not.

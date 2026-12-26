@@ -41,8 +41,8 @@ import sympy
 from gacalc.base import MultiVectorBase, Real
 from gacalc.epixscene.figures import rotation_from_vectors as figures
 from gacalc.g2 import G, Vector, Versor
+from gacalc.naturalbasis import rotation_from_to
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
-from gacalc.standardposition import rotation_from_to
 from gacalc.transforms import projection_rotation, versor_rotation
 
 # %% [markdown]

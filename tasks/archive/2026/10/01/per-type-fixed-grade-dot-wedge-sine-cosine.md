@@ -78,10 +78,9 @@ dimension-independent (𝒢₂ and 𝒢₃), and the trig family (`cosine`/`abs_
 — spun off to `tasks/levels-of-abstraction-book-voice-pass.md`.
 
 **Other:** the new public API was recorded in `CHANGELOG.md` `[Unreleased]`. A
-pre-existing `ty` failure in `tests/test_standardposition.py` surfaced during the gate
-runs and was fixed (recorded in
-`tasks/archive/2026/10/04/reduce-to-standard-position.md`), and gacalc's `Dockerfile`
-got a uv cache mount — both unrelated to the sine work.
+pre-existing `ty` failure in `tests/test_naturalbasis.py` surfaced during the gate runs
+and was fixed (recorded in `tasks/archive/2026/10/04/reduce-to-natural-basis.md`), and
+gacalc's `Dockerfile` got a uv cache mount — both unrelated to the sine work.
 
 ## Decisions (maintainer; 1–5 on 2026-09-30, 6–8 on 2026-10-01)
 
@@ -120,7 +119,7 @@ with no bridge between them (the Phase-4 gap); `uvec_wedge` was already the sign
 sine, the ready-made target. The "no abstract `⟨⟩_k` in Lean" decision
 (`tasks/archive/2026/09/30/lean-proofs-make-coordinate-free.md`) agreed with binding the
 grade per type. The whole effort was an instance of the duplicate-definition theme
-(`tasks/reference/reduction-to-standard-position.md`).
+(`tasks/reference/reduction-to-natural-basis.md`).
 
 ## Cross-references
 
@@ -128,7 +127,7 @@ grade per type. The whole effort was an instance of the duplicate-definition the
   figures).
 - Prior art (adapted down, not imported): github.com/billsix/modelviewprojection
   `src/modelviewprojection/mathutils.py` (`cosine`/`sine`/`abs_sin`).
-- Theme + mechanism: `tasks/reference/reduction-to-standard-position.md`,
+- Theme + mechanism: `tasks/reference/reduction-to-natural-basis.md`,
   `tasks/reference/contraction-and-dot-definitions.md`,
   `tasks/reference/generated-product-typing.md`,
   `tasks/reference/lean-ga-proof-architecture.md`.

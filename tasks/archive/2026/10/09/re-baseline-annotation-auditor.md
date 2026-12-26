@@ -19,7 +19,7 @@ at **32 rows, every one a listed exemption or a classified-out alias/enum**, and
   `tools/check_epix_keywords.py` (`tint`; `arg`/`param`; `lineno`/`col`/`name` in two
   loops; `report`), `tools/detect_unused_hypotheses.py` (`path`; `idx`/`name`/`s`; `bm`;
   `nm`), `tools/derive_lean_algebra.py` (`grade`).
-- `src/gacalc/standardposition.py` locals: `cls: type[MultiVectorBase]`, and
+- `src/gacalc/naturalbasis.py` locals: `cls: type[MultiVectorBase]`, and
   `xy_magnitude`/`magnitude` typed `Real` (added `Real` to the import).
 
 **Widened two read-only `list` params to the covariant `Sequence`** (clears the INVAR

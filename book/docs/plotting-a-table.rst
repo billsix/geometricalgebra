@@ -88,7 +88,7 @@ That is the point you marked on graph paper: :math:`x_1` steps along :math:`\vec
 then :math:`y_1` steps along :math:`\vec{\mathbf{e}}_2`. Do it for every column of the table and
 the dots fall on the line :math:`y_1 = m * x_1 + b_1`, the same line :doc:`one-dimension` asked you to
 find by tilting your head. The product did the tilt. (The Lean proofs state equation
-:eq:`eq-plotted-point` as ``plotted_point_eq`` in ``proofs/GacalcProofs/StandardPosition2D.lean``.)
+:eq:`eq-plotted-point` as ``plotted_point_eq`` in ``proofs/GacalcProofs/NaturalBasis2D.lean``.)
 
 Why it turns 90°
 ----------------

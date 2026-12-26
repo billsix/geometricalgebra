@@ -1,6 +1,6 @@
 import GacalcProofs.Projection3D
 import GacalcProofs.Projection2D
-import GacalcProofs.StandardPosition2D
+import GacalcProofs.NaturalBasis2D
 
 /-! # Reflection across a vector (𝒢₂ and 𝒢₃), and in a plane (𝒢₃)
 
@@ -225,21 +225,21 @@ theorem reflectVec_twice {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
   ext <;> simp only [sub, smul] <;> ring
 
 -- twin: GacalcProofs.G2.reflectVec_eq_align_flip
-/-- **Reflection by standard position** (the book's `eq-reflect-vector`): rotate `d` onto the x-axis,
-    flip the second coordinate, rotate back, and the result is `proj_d v − reject_d v`. In standard
-    position the first coordinate is the projection and the second the rejection, so the flipped vector
-    is one minus the other, and rotating back is linear (`unalignSP_sub`). -/
+/-- **Reflection by the natural basis** (the book's `eq-reflect-vector`): rotate `d` onto the x-axis,
+    flip the second coordinate, rotate back, and the result is `proj_d v − reject_d v`. With `d`
+    on the x-axis the first coordinate is the projection and the second the rejection, so the flipped vector
+    is one minus the other, and rotating back is linear (`unalignNB_sub`). -/
 theorem reflectVec_eq_align_flip {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) :
-    unalignSP d (vec (alignSP d v).c1 (-(alignSP d v).c2)) = reflectVec d v := by
+    unalignNB d (vec (alignNB d v).c1 (-(alignNB d v).c2)) = reflectVec d v := by
   have hm : magnitude d ≠ 0 := magnitude_ne_zero_of_normSq_ne_zero hd
-  have hflip : vec (alignSP d v).c1 (-(alignSP d v).c2)
-      = sub (vec (alignSP d v).c1 0) (sub (alignSP d v) (vec (alignSP d v).c1 0)) := by
+  have hflip : vec (alignNB d v).c1 (-(alignNB d v).c2)
+      = sub (vec (alignNB d v).c1 0) (sub (alignNB d v) (vec (alignNB d v).c1 0)) := by
     obtain ⟨hvs, hv12⟩ := hv_isv
-    ext <;> simp only [vec, sub, alignSP, rotPlane, hvs, hv12] <;> ring
-  rw [hflip, unalignSP_sub]
-  show sub (projectSP v d) (rejectSPByRotation v d) = _
-  rw [← rejectSP_eq_rotate_keep_rest hd_isv hm, projectSP_eq_proj hd_isv hm,
-    rejectSP_eq_reject hv_isv hd_isv hm hd, reflectVec]
+    ext <;> simp only [vec, sub, alignNB, rotPlane, hvs, hv12] <;> ring
+  rw [hflip, unalignNB_sub]
+  show sub (projectNB v d) (rejectNBByRotation v d) = _
+  rw [← rejectNB_eq_rotate_keep_rest hd_isv hm, projectNB_eq_proj hd_isv hm,
+    rejectNB_eq_reject hv_isv hd_isv hm hd, reflectVec]
 
 end GacalcProofs.G2

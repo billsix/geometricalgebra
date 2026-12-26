@@ -1,11 +1,11 @@
-import GacalcProofs.StandardPosition2D
+import GacalcProofs.NaturalBasis2D
 
-/-! # Rotating the direction of `a` onto the direction of `b` in 𝒢₂ — standard position
+/-! # Rotating the direction of `a` onto the direction of `b` in 𝒢₂ — the natural basis
 
     The book's "Proof: Rotate from direction a to direction b" (`book/docs/proof-rotate-from-a-to-b.rst`):
     using only the elementary plane rotation `rotPlane` (a procedure on the components, read off the
-    vectors' coordinates — the same tool `StandardPosition2D.lean` uses), rotate `a`'s direction onto
-    `b`'s by **reduction to standard position**, in three steps written in order of application (right
+    vectors' coordinates — the same tool `NaturalBasis2D.lean` uses), rotate `a`'s direction onto
+    `b`'s by **reduction to the natural basis**, in three steps written in order of application (right
     to left):
 
       1. `R_a^{e₁} = rotPlane (a₁/|a|) (−a₂/|a|)` — swing `a` onto the `e₁` axis.
@@ -24,7 +24,7 @@ import GacalcProofs.StandardPosition2D
     `rotPlane_comm` (plane rotations commute — the fact the book's "The collapse" cites by name),
     and `rotPlane_conj_collapse` (a conjugation by a unit `(cos, sin)` leaves the middle rotation
     unchanged). See
-    `tasks/reference/reduction-to-standard-position.md`. -/
+    `tasks/reference/reduction-to-natural-basis.md`. -/
 namespace GacalcProofs.G2
 
 /-- **Composition of plane rotations = rotation-angle addition.** `rotPlane c₁ s₁ ∘ rotPlane c₂ s₂` is
@@ -62,27 +62,27 @@ theorem rotPlane_conj_collapse (ca sa c2 s2 : ℝ) (h : ca ^ 2 + sa ^ 2 = 1) (v 
   ext <;> ring
 
 /-- **The transported `b' = R_a^{e₁}(b)`.** Swinging `b` by the same rotation that sends `a` to the
-    `e₁` axis (`alignSP a`) gives the vector whose coordinates are `(a·b)/|a|` and `(a∧b)/|a|` — so its
+    `e₁` axis (`alignNB a`) gives the vector whose coordinates are `(a·b)/|a|` and `(a∧b)/|a|` — so its
     *unit* coordinates (divide by `|b'| = |b|`) are the `(cos, sin)` that step 2 reads off. -/
 theorem bprime_coords {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    alignSP a b = vec (dot a b / magnitude a) ((wedge a b).c12 / magnitude a) := by
+    alignNB a b = vec (dot a b / magnitude a) ((wedge a b).c12 / magnitude a) := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [alignSP, rotPlane, vec, dot, wedge, mul, has, ha12, hbs, hb12]
+  simp only [alignNB, rotPlane, vec, dot, wedge, mul, has, ha12, hbs, hb12]
   ext <;> simp only <;> ring
 
 /-- **The three-step construction collapses to a single plane rotation** — the punchline. Align `a`
-    to `e₁` (`alignSP a`), rotate by any `(cos, sin)` in that frame, then un-align (`unalignSP a`): the
+    to `e₁` (`alignNB a`), rotate by any `(cos, sin)` in that frame, then un-align (`unalignNB a`): the
     align/un-align cancel and only the middle rotation `rotPlane c s` remains. For any `v`. For the
     rotation from `a` to `b` the middle `(c, s)` is `((a·b)/(|a|*|b|), (a∧b)/(|a|*|b|))` (`bprime_coords`
     divided by `|b|`). -/
 theorem rotateFromTo_collapse {a : G2} (ha : IsVector a) (hma : magnitude a ≠ 0) (c s : ℝ)
     (v : G2) :
-    unalignSP a (rotPlane c s (alignSP a v)) = rotPlane c s v := by
+    unalignNB a (rotPlane c s (alignNB a v)) = rotPlane c s v := by
   have h : (a.c1 / magnitude a) ^ 2 + (a.c2 / magnitude a) ^ 2 = 1 := by
     have h := cs_unit ha hma
     rwa [neg_div, neg_sq] at h
-  simp only [unalignSP, alignSP, neg_div]
+  simp only [unalignNB, alignNB, neg_div]
   exact rotPlane_conj_collapse _ _ c s h v
 
 /-- **The construction carries `a`'s direction to `b`'s direction.** The three-step rotation applied to
@@ -90,9 +90,9 @@ theorem rotateFromTo_collapse {a : G2} (ha : IsVector a) (hma : magnitude a ≠ 
     rotation). For nonzero `a`, `b`. -/
 theorem rotateFromTo_carries {a b : G2} (ha : IsVector a) (hb : IsVector b)
     (hma : magnitude a ≠ 0) (hmb : magnitude b ≠ 0) :
-    unalignSP a
+    unalignNB a
         (rotPlane (dot a b / (magnitude a * magnitude b))
-          ((wedge a b).c12 / (magnitude a * magnitude b)) (alignSP a a))
+          ((wedge a b).c12 / (magnitude a * magnitude b)) (alignNB a a))
       = smul (magnitude a / magnitude b) b := by
   have hma2 : magnitude a ^ 2 = a.c1 ^ 2 + a.c2 ^ 2 := magnitude_sq_of_isVector ha
   rw [rotateFromTo_collapse ha hma]

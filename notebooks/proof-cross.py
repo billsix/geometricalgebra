@@ -21,9 +21,9 @@
 # for more details.
 
 # %% [markdown]
-# # The cross product by standard position — calculations
+# # The cross product by the natural basis — calculations
 #
-# Companion to the *Proof: The Cross Product by Rotating to Standard Position* chapter.
+# Companion to the *Proof: The Cross Product by Reduction to the Natural Basis* chapter.
 # The projection chapters made a hard problem easy by turning the picture until one
 # vector lay on an axis. The cross product works the same way. Three plane rotations
 # turn the pair so that $\vec{\mathbf{a}}$ lies on $\vec{\mathbf{e}}_1$ and
@@ -35,8 +35,8 @@
 # appear only to draw the figures.
 #
 # This is the runnable, symbolic twin of the Lean capstone `cross_via_reduction`
-# (and its form through `alignSP`, `cross_via_reduction_of_vectors`) in
-# `proofs/GacalcProofs/CrossStandardPosition.lean`, whose engine is the three
+# (and its form through `alignNB`, `cross_via_reduction_of_vectors`) in
+# `proofs/GacalcProofs/CrossNaturalBasis.lean`, whose engine is the three
 # elementary cross-equivariances assembled by `cross_reduceToPlane_equivariant`.
 
 # %%
@@ -47,8 +47,8 @@ from gacalc.base import Real
 from gacalc.epixscene.figures import proof_cross as figures
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g3 import G, Vector, e_1, e_2, e_3
+from gacalc.naturalbasis import in_plane, rotation_from_to
 from gacalc.nbdisplay import at_values, show_difference, values_for
-from gacalc.standardposition import in_plane, rotation_from_to
 from gacalc.vectorcalc import cross
 
 # %% [markdown]
@@ -203,7 +203,7 @@ b_reduced
 at_values(b_reduced, values)
 
 # %% [markdown]
-# ## In standard position, the cross product is a multiple of $\vec{\mathbf{e}}_3$
+# ## With $\vec{\mathbf{a}}$ on $\vec{\mathbf{e}}_1$, the cross product is a multiple of $\vec{\mathbf{e}}_3$
 #
 # With $\vec{\mathbf{a}}$ at $|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$ and
 # $\vec{\mathbf{b}}''$ in the $\mathbf{e}_{12}$ plane,
@@ -239,25 +239,25 @@ figures.reduced(
 # Undo the three turns in reverse order, each by its inverse:
 
 # %%
-by_standard_position: Vector = in_plane(
+by_natural_basis: Vector = in_plane(
     inverse(R_xy),
     e_1,
     e_2,
     in_plane(inverse(R_xz), e_1, e_3, in_plane(inverse(R_yz), e_2, e_3, cross_reduced)),
 ).simplified()
-by_standard_position
+by_natural_basis
 
 # %% [markdown]
 # At the plot values:
 
 # %%
-at_values(by_standard_position, values)
+at_values(by_natural_basis, values)
 
 # %% [markdown]
 # Drawn at the plot values:
 
 # %%
-figures.back(a=a, b=b, by_standard_position=by_standard_position, values=values)
+figures.back(a=a, b=b, by_natural_basis=by_natural_basis, values=values)
 
 # %% [markdown]
 # ## Check, for every $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$
@@ -265,7 +265,7 @@ figures.back(a=a, b=b, by_standard_position=by_standard_position, values=values)
 # The construction gave:
 
 # %%
-by_standard_position
+by_natural_basis
 
 # %% [markdown]
 # gacalc's cross product, $(\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}) * I_3^{-1}$,
@@ -278,4 +278,4 @@ cross(a, b).simplified()
 # Their difference:
 
 # %%
-show_difference(by_standard_position, cross(a, b))
+show_difference(by_natural_basis, cross(a, b))

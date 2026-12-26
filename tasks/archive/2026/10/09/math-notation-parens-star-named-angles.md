@@ -131,7 +131,7 @@ scalar-left removals counted; the 81 other hunks read in full). Found and fixed:
   Python bodies (`versor_from_vectors` returns the geometric product plus the scalar;
   `dual` returns `self * I.inverse()`) — and beside a `*` it read as a dot product. All
   converted (36 sites across the `Rotation3D`, `Versor2D`, `Rotor`, `Sandwich`, `G3`,
-  `StandardPosition`, `ProjectionRotation2D/3D` doc comments, three reference docs, the
+  `NaturalBasis`, `ProjectionRotation2D/3D` doc comments, three reference docs, the
   graded demo notebook and `proofs/README.md`).
 - **Half-converted stragglers finished:** a matrix product `g⁻¹ * Mᵀ * g` (galgebra
   comparison), `a * e`, `b * e`, `c * e` (a test docstring),

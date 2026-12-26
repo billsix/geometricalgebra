@@ -46,13 +46,12 @@ coordinate-free (A), or object-then-pull-coords (B)?* Prefer A, then B. Open que
 coordinate-computation leaves stay coordinate) was applied as recommended; the record
 shows no separate answer.
 
-Per-file `ℝ`-taking counts at the start (2026-10-03): `Sandwich` 37,
-`CrossStandardPosition` 20, `G3` 18, `ProjectionRotation3D` 16, `Rotation2D` 16,
-`StandardPosition` 14, `ProjectionRotation2D` 13, `G2` 11, `Projection2D` 11,
-`AlgebraLaws` 8, `Projection3D` 8, `Trig` 8, `Measures` 6, `Versor2D` 6, `Exp` 5,
-`RotateComponents` 5, `TrigEquiv` 5, `Cross` 4, `Rotation3D` 4, `Contractions` 3,
-`Lagrange` 2 (both C), `Normalize` 2, `Reflect` 2, `Predicates3D` 1, `StudentTrigForms`
-1\.
+Per-file `ℝ`-taking counts at the start (2026-10-03): `Sandwich` 37, `CrossNaturalBasis`
+20, `G3` 18, `ProjectionRotation3D` 16, `Rotation2D` 16, `NaturalBasis` 14,
+`ProjectionRotation2D` 13, `G2` 11, `Projection2D` 11, `AlgebraLaws` 8, `Projection3D`
+8, `Trig` 8, `Measures` 6, `Versor2D` 6, `Exp` 5, `RotateComponents` 5, `TrigEquiv` 5,
+`Cross` 4, `Rotation3D` 4, `Contractions` 3, `Lagrange` 2 (both C), `Normalize` 2,
+`Reflect` 2, `Predicates3D` 1, `StudentTrigForms` 1.
 
 Method: bottom-up (convert the leaves a theorem rests on first, or fix all citers in the
 same step; check citers with `grep -rn '\bNAME\b'`), one file or small batch at a time,
@@ -99,7 +98,7 @@ never leaving the tree red.
   fixed the calibration **A → inlined B → a named `_coord` only when shared by ≥ 2
   callers**, recorded in the architecture doc. `ProjectionRotation3D`'s 3 capstones were
   long and delicate (`set`/`calc`, heartbeat bumps), so each kept its proof verbatim as
-  a `_coord` leaf (the delicate-proof exception). `StandardPosition` (`mul_proj_eq_dot`,
+  a `_coord` leaf (the delicate-proof exception). `NaturalBasis` (`mul_proj_eq_dot`,
   `mul_eq_proj_dot_add_reject_wedge`, inlined) and `Projection3D.reject_vec_eq`.
 - **16, `IsBivector`.** Open question 3 (add `IsBivector` to lift the plane-projection
   cluster, or leave it coordinate) was answered **(a) yes** (the maintainer,
@@ -125,8 +124,8 @@ never leaving the tree red.
   vector as input, use getters"): `IsTrivector` completed the grade family;
   `mul_triv_*`, `sandwich_fixes_own_bivector`/`_normal` (plane/normal read from `R`'s
   getters), `lagrange_property`, and the `G3` self-product leaves were lifted;
-  `CrossStandardPosition`'s `cross_rot{XY,XZ,YZ}_equivariant` were lifted with angle
-  scalars `c s`.
+  `CrossNaturalBasis`'s `cross_rot{XY,XZ,YZ}_equivariant` were lifted with angle scalars
+  `c s`.
 
 ## What stayed coordinate, and why
 
@@ -145,8 +144,8 @@ never leaving the tree red.
   need a def redesign, not a statement lift; noted as a follow-up, not done.
 - **Pure real identities** (`lagrange_2d`/`lagrange_3d`) and the companion helpers
   (`isVector_vec`, …).
-- **`CrossStandardPosition`'s capstone completion** was its own task,
-  `tasks/archive/2026/10/22/lean-cross-standard-position-capstone.md`.
+- **`CrossNaturalBasis`'s capstone completion** was its own task,
+  `tasks/archive/2026/10/22/lean-cross-natural-basis-capstone.md`.
 
 ## Follow-on
 

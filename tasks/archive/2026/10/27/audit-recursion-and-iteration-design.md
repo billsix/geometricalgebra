@@ -17,7 +17,7 @@ isn't" case was found.
 ## What was studied
 
 Read in full: `base.py`, `gn.py`, `frame.py`, `functions.py`, `transforms.py`,
-`measure.py`, `vectorcalc.py`, `standardposition.py`, `nbplotutils.py`, `__init__.py`.
+`measure.py`, `vectorcalc.py`, `naturalbasis.py`, `nbplotutils.py`, `__init__.py`.
 Excluded the generated `g1`–`g5.py` (build artifacts — any recursion there is authored
 in `tools/gen_specialized.py` and regenerated, never hand-edited).
 

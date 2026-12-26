@@ -12,12 +12,12 @@
 # ---
 
 # %% [markdown]
-# # sp1 — the goal: project $\vec{\mathbf{x}}$ onto the line through $\vec{\mathbf{a}}$
+# # nb1 — the goal: project $\vec{\mathbf{x}}$ onto the line through $\vec{\mathbf{a}}$
 #
-# The starting picture of the standard-position derivation: $\vec{\mathbf{x}}$ and
+# The starting picture of the natural-basis derivation: $\vec{\mathbf{x}}$ and
 # $\vec{\mathbf{a}}$, the line through $\vec{\mathbf{a}}$ (dashed), and the shadow of
 # $\vec{\mathbf{x}}$ on it. Built with the `epix` package;
-# `tools/render_epix_figures.py` writes `_static/epix/sp1.{pdf,png}`. CC0.
+# `tools/render_epix_figures.py` writes `_static/epix/nb1.{pdf,png}`. CC0.
 
 # %%
 from __future__ import annotations
@@ -25,9 +25,9 @@ from __future__ import annotations
 from _projection_scene import (
     LINE_HIGH,
     LINE_LOW,
+    NB_LOWER_LEFT,
+    NB_UPPER_RIGHT,
     PROJ,
-    SP_LOWER_LEFT,
-    SP_UPPER_RIGHT,
     A,
     B,
 )
@@ -45,7 +45,7 @@ from gacalc.epixscene.scene2d import (
 # %%
 fig: PendingFigure
 with unit_circle_scene(
-    lower_left=SP_LOWER_LEFT, upper_right=SP_UPPER_RIGHT, relative_along=B
+    lower_left=NB_LOWER_LEFT, upper_right=NB_UPPER_RIGHT, relative_along=B
 ) as fig:
     epix.pen(color=epix.black(intensity=0.5), width=0.8)
     epix.dashed()

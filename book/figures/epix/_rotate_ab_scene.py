@@ -1,6 +1,6 @@
 """Shared vectors for the rotate-from-a-to-b figures (``rotate_ab_goal`` … ``_step3``).
 
-The chapter rotates ``a``'s direction onto ``b``'s by reduction to standard position:
+The chapter rotates ``a``'s direction onto ``b``'s by reduction to the natural basis:
 swing ``a`` onto the e_1 axis, rotate to ``b'`` (where ``b`` has been carried), then undo
 the first rotation. ``a`` and ``b`` are deliberately **not** unit length (``a`` longer
 than the unit circle, ``b`` shorter) — magnitudes don't set the rotation, directions do.

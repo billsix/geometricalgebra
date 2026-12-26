@@ -7,16 +7,15 @@ Wrote the book section that presents a rotation defined by a **from-vector and a
 to-vector** — "rotate the direction of :math:`\vec{a}` onto the direction of
 :math:`\vec{b}`" — with **no angle ever named**. The machinery already existed in gacalc
 (Python and the Lean proofs), so this was a write-up, not new math. It is deliberately
-**not** used in the standard-position projection proof
-(`book/docs/proof-projection.rst`,
-`tasks/archive/2026/10/08/projection-standard-position-make-2d.md`), which is grounded
-in the angle-based `r(v; θ)` rotation on purpose; this is the complementary "you don't
-even need the angle" story. The prose carries a `Draft` banner for the maintainer's
-voice pass.
+**not** used in the natural-basis projection proof (`book/docs/proof-projection.rst`,
+`tasks/archive/2026/10/08/projection-natural-basis-make-2d.md`), which is grounded in
+the angle-based `r(v; θ)` rotation on purpose; this is the complementary "you don't even
+need the angle" story. The prose carries a `Draft` banner for the maintainer's voice
+pass.
 
 ## Why it earned a section
 
-The projection proof needed the angle because it reduces to standard position. The
+The projection proof needed the angle because it reduces to the natural basis. The
 geometric-algebra way to rotate "from here to there" never mentions an angle: the
 geometric product `b a / |b||a|` (or the versor from the two vectors) already encodes
 the rotation that takes one direction to the other. Shown side by side with the
@@ -77,9 +76,9 @@ not `-W`, so unresolved cross-refs would be warnings, not errors.
 ## See also
 
 - `tasks/archive/2026/10/08/book-proof-rotate-from-a-to-b.md` — the **angle-based**
-  rotate-from-a-to-b proof (reduction to standard position, cos/sin, per-step diagrams),
+  rotate-from-a-to-b proof (reduction to the natural basis, cos/sin, per-step diagrams),
   which comes first (right after "Proof: Rotate"); this is the later payoff.
-- `tasks/reference/reduction-to-standard-position.md` — the proven `projRotation`
-  account ("Step 3 — the general rotation from project/reject", "2D specialization").
+- `tasks/reference/reduction-to-natural-basis.md` — the proven `projRotation` account
+  ("Step 3 — the general rotation from project/reject", "2D specialization").
 - `tasks/reference/transform-and-composable-function-layer.md` — the rotation factories.
 - `tasks/reference/unit-bivector-and-rotors.md` — the versor / rotor math.

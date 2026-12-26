@@ -23,10 +23,10 @@ green.
   `R_{e₁}^{b}`, `P_{e₁}`, `|b|·e₁`, all still introduced.
 - **`book/docs/proof-rotate-from-a-to-b.rst`** — flipped its two **forward-references**
   to the later projection chapter into self-contained grounding: the intro states the
-  standard-position trick without depending on projection (a one-line forward *teaser*
-  to :doc:`projection` kept), and **step 1 now fully derives** "swing `a` onto `e₁`"
-  from `proof-rotate`'s `r(v; θ)` (cos/sin read off `a`, arithmetic to `|a|·e₁`) —
-  making it the authoritative home of the align move that projection cites.
+  natural-basis trick without depending on projection (a one-line forward *teaser* to
+  :doc:`projection` kept), and **step 1 now fully derives** "swing `a` onto `e₁`" from
+  `proof-rotate`'s `r(v; θ)` (cos/sin read off `a`, arithmetic to `|a|·e₁`) — making it
+  the authoritative home of the align move that projection cites.
 - **Verification** — `make docs` green (both pages render, the cross-reference resolves,
   figures embed).
 
@@ -53,5 +53,5 @@ because projection cites only step 1's align move, not the whole construction.
   this reuses.
 - `book/docs/proof-projection.rst`, `book/docs/proof-rotate-from-a-to-b.rst` — the two
   recast pages.
-- `tasks/reference/reduction-to-standard-position.md` — the shared theme both proofs sit
+- `tasks/reference/reduction-to-natural-basis.md` — the shared theme both proofs sit
   under.

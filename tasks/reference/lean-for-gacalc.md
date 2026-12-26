@@ -276,9 +276,9 @@ Mathlib version resolution is lake's own, not hand-picked):
   direction to b's carrying a to b). This list is only the earliest landmarks and drifts
   — for the **current full inventory** (which now also includes the reverse
   anti-automorphism, the sandwich/rotation suite, projection/rejection, `Cross.lean`
-  (cross/dual/scalar-triple), and `StandardPosition.lean` (reduction to standard
-  position via elementary plane rotations), and the per-grade
-  `bivector`/`trivector`/`scalar` builders) see the "Inventory" section of
+  (cross/dual/scalar-triple), and `NaturalBasis.lean` (reduction to the natural basis
+  via elementary plane rotations), and the per-grade `bivector`/`trivector`/`scalar`
+  builders) see the "Inventory" section of
   `tasks/reference/lean-ga-proof-architecture.md`.
 
 - **Representation (decided 2026-09-28, standalone):** 𝒢ₙ is modelled concretely by a

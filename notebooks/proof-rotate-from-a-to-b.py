@@ -257,7 +257,7 @@ at_values(b_prime, values)
 figures.turn_1(a=a, b=b, a_on_axis=a_on_axis, b_prime=b_prime, values=values)
 
 # %% [markdown]
-# ### Turn 2: in standard position, turn $\vec{\mathbf{e}}_1$ onto $\vec{\mathbf{b}}'$
+# ### Turn 2: with $\vec{\mathbf{a}}$ on the axis, turn $\vec{\mathbf{e}}_1$ onto $\vec{\mathbf{b}}'$
 #
 # The cosine and sine of $R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'}$
 # are read off $\vec{\mathbf{b}}'$. Rotations keep lengths, so

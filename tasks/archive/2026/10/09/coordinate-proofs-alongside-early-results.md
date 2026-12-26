@@ -81,8 +81,8 @@ have content.
    style, objects in, no `IsVector` needed since both sides read only `c1`/`c2`.
    `rotPlane_comp`'s and `rotPlane_conj_collapse`'s doc comments and the module header
    point at `rotPlane_comm`; the page cites both theorems;
-   `lean-ga-proof-architecture.md` (inventory) and `reduction-to-standard-position.md`
-   list them.
+   `lean-ga-proof-architecture.md` (inventory) and `reduction-to-natural-basis.md` list
+   them.
 2. *"Either order lands on the same corner, so addition commutes"*
    (`vector-addition.rst`, the `add3` figure) — the `TODO` became a Draft-bannered
    paragraph with the one-line coordinate check; `notebooks/vector-addition.py` replaced

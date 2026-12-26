@@ -32,14 +32,14 @@ Rotate the :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` plane by an angle :ma
 Rotate *that* plane by an angle :math:`\theta_2` with :math:`\cos(\theta_2) = k / |\vec{\mathbf{a}}|` and
 :math:`\sin(\theta_2) = -a_3 / |\vec{\mathbf{a}}|`, leaving the second coordinate alone, and
 :math:`\vec{\mathbf{a}}` lands on :math:`(|\vec{\mathbf{a}}|,\ 0,\ 0) = |\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`. Compose the two rotations and we
-are back in standard position, where projection is again "keep the first coordinate".
+are back on the :math:`\vec{\mathbf{e}}_1` axis, where projection is again "keep the first coordinate".
 
 Everything else is the same as in the plane. Each plane rotation preserves lengths and angles, so
 projection commutes with it, and the rotate / keep-the-first-coordinate / rotate-back answer is the true projection.
-This 3D construction is machine-checked in ``proofs/GacalcProofs/StandardPosition.lean``
+This 3D construction is machine-checked in ``proofs/GacalcProofs/NaturalBasis.lean``
 (``proj_rotXY_equivariant`` and ``proj_rotXZ_equivariant``, and the single theorem
-``projectSP_eq_proj``), and ``gacalc.standardposition.project_sp`` runs it, checked against the
-canonical projection by ``tests/test_standardposition.py``.
+``projectNB_eq_proj``), and ``gacalc.naturalbasis.project_nb`` runs it, checked against the
+canonical projection by ``tests/test_naturalbasis.py``.
 
 .. toctree::
    :maxdepth: 1

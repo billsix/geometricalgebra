@@ -12,17 +12,17 @@
 # ---
 
 # %% [markdown]
-# # sp3 — the whole picture rotated so $\vec{\mathbf{a}}$ lies on the e_1 axis
+# # nb3 — the whole picture rotated so $\vec{\mathbf{a}}$ lies on the e_1 axis
 #
 # After rotating by $-\theta$: the originals $\vec{\mathbf{x}}$, $\vec{\mathbf{a}}$
 # (faint, dashed) ride along to $\vec{\mathbf{x}}'$, $\vec{\mathbf{a}}'$ (solid), and
 # $\vec{\mathbf{a}}'$ now points straight along the e_1 axis. Built with the `epix`
-# package; `tools/render_epix_figures.py` writes `_static/epix/sp3.{pdf,png}`. CC0.
+# package; `tools/render_epix_figures.py` writes `_static/epix/nb3.{pdf,png}`. CC0.
 
 # %%
 from __future__ import annotations
 
-from _projection_scene import A_ROT, B_ROT, SP_LOWER_LEFT, SP_UPPER_RIGHT, A, B
+from _projection_scene import A_ROT, B_ROT, NB_LOWER_LEFT, NB_UPPER_RIGHT, A, B
 
 from gacalc.epixscene.scene2d import (
     ORIGIN,
@@ -38,7 +38,7 @@ fig: PendingFigure
 # basis=False: the figure's own vector lies along e_1 at about unit length, so a basis
 # arrow and label would sit under it and collide with its label
 with unit_circle_scene(
-    lower_left=SP_LOWER_LEFT, upper_right=SP_UPPER_RIGHT, basis=False
+    lower_left=NB_LOWER_LEFT, upper_right=NB_UPPER_RIGHT, basis=False
 ) as fig:
     # the originals, faint and dashed
     epix.pen(color=epix.black(intensity=0.55), width=1.0)

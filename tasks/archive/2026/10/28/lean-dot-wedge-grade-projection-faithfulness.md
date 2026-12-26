@@ -32,8 +32,7 @@ the `smul … one` spelling. What changed:
   embedded-scalar factor pulls out in one step.
 - Every grade-0 embedding of `dot`/`normSq` in a conclusion became `scalar (…)`:
   `mul_eq_dot_add_wedge`, `dot_is_sym_part`, `vec_mul_eq_dot_add_wedge`, `mul_vec_self`
-  (G3 and `ProjectionRotation2D`), and the `hsplit`s in
-  `Projection3D`/`StandardPosition2D`.
+  (G3 and `ProjectionRotation2D`), and the `hsplit`s in `Projection3D`/`NaturalBasis2D`.
 - **G1 left on `smul k one`** (trivial algebra; no `rVectorPart`/`IsScalar`) —
   deliberate; a cheap parity follow-up if ever wanted. `eq_smul_basis` keeps its
   `smul g.s one` term on purpose (a basis expansion where `one` is the grade-0 basis
@@ -61,13 +60,13 @@ only if a consumer needs it).
 
 `G2.lean`, `G3.lean`, `AlgebraLaws.lean` (scalar constructor/bridges/`scalar_mul`,
 embedding sites); `Projection3D.lean`, `ProjectionRotation2D.lean`,
-`StandardPosition2D.lean` (embedding sites + consumers); `GradeProjection.lean`,
+`NaturalBasis2D.lean` (embedding sites + consumers); `GradeProjection.lean`,
 `Cross.lean`, `Measures.lean` (Part B lemmas + imports); and the reference doc.
 
 ## Notes / history
 
 - **The `hsplit` consumer coupling (the one non-obvious fix).** Changing the `hsplit` in
-  `Projection3D`/`StandardPosition2D` from `smul (dot …) one` to `scalar (dot …)` broke
+  `Projection3D`/`NaturalBasis2D` from `smul (dot …) one` to `scalar (dot …)` broke
   their downstream rewrite chains, which had relied on the `smul`/`one` structure
   (`smul_mul` then `one_mul`). The fix was the single `scalar_mul` lemma in place of
   that pair. (The intermediate commit that changed the `hsplit` statements without this

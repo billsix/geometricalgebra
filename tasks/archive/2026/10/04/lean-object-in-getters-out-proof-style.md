@@ -111,8 +111,8 @@ constructing geometric objects."
 (`key_reverse_sq`, `fhat_that_eq_reverse_mul_inverse`, `magnitude_sq_of_normSq`, the
 bisector lemmas; G2 `versorFromVectors` is `magnitude`-based, so
 `versorFromVectors_mul_vec_eq` left `magnitude` atoms unsolved and was reverted to its
-bridge), `CrossStandardPosition`, `TrigEquiv`, `cos_sq_add_sin_sq` (needs `Real.sq_sqrt`
-\+ positivity), `reject_vec_eq` (a structural Hestenes-split proof with many coordinate
+bridge), `CrossNaturalBasis`, `TrigEquiv`, `cos_sq_add_sin_sq` (needs `Real.sq_sqrt` +
+positivity), `reject_vec_eq` (a structural Hestenes-split proof with many coordinate
 deps), `rotation_fixes_normal` (its `cross b a` reconciliation), and the `Sandwich`
 delicate capstones (`sandwich_carries_from_to`, `sandwich_fixes_own_bivector`/`_normal`,
 `sandwich_comp`).

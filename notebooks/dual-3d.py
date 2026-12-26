@@ -325,7 +325,7 @@ sympy.simplify(sympy.sympify(d.cosine(b)))
 #
 # The vector perpendicular to both $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ is the one
 # vector calculus calls the cross product $\vec{\mathbf{a}} \times \vec{\mathbf{b}}$.
-# *Proof: The Cross Product* builds it by rotating to standard position; here it falls
+# *Proof: The Cross Product* builds it by reduction to the natural basis; here it falls
 # out of one multiplication. gacalc's `cross`:
 
 # %%

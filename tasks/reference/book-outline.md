@@ -73,7 +73,7 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
    `product-from-projection`, right after `projection`, builds it from the projection
    and rejection of `proof-projection`: `a * b = |a| * (b'_1 + b'_2 * e₁₂)`, with `b'`
    where `b` lands once `a` is rotated onto the `e_1` axis. Lean:
-   `G2.mul_eq_magnitude_smul_alignSP` (`StandardPosition2D.lean`). This fulfils
+   `G2.mul_eq_magnitude_smul_alignNB` (`NaturalBasis2D.lean`). This fulfils
    `proof-projection`'s promise to build the product from projection, and
    `rotation-from-vectors`, which relies on `a * b = a·b + a∧b`, hangs off it.
 2. **`blade-square-sign` and `levels-of-abstraction` sit after `defining-g2`**, where
@@ -158,7 +158,7 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
     `\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})`, whatever method produced
     it. Don't introduce a new letter for a new method of computing the same thing.
   - **Several versions, each a labelled equation.** The book will have several versions
-    of one operation: rotating to standard position, coordinates, `(b · a) * a⁻¹`, and
+    of one operation: reduction to the natural basis, coordinates, `(b · a) * a⁻¹`, and
     later the blade form `(A · B) * B⁻¹`. Each is a labelled `.. math::` equation.
     **Wherever the operation is used, cite the version used with `` :eq:`label`  ``**,
     so the reader can see which formula the step depends on.
@@ -177,8 +177,7 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
     `rej_{e₁}(x)`), never a new letter. Its formula is stated directly
     (`proj_{e₁}(x) = x₁ * e₁`), as a labelled equation the general case cites. The
     pattern and its instances across the book are in
-    `tasks/reference/reduction-to-standard-position.md` ("Base case, then general
-    case").
+    `tasks/reference/reduction-to-natural-basis.md` ("Base case, then general case").
   - **Results built on a named operation are named as results, not definitions.** For
     example, `a · b = a * proj_a(b)`, `a ∧ b = a * rej_a(b)`, and the mirror forms
     `b * proj_b(a) = a · b` and `b * rej_b(a) = −(a ∧ b)` are identities stated about
@@ -250,14 +249,14 @@ These came out of reworking `proof-projection.rst`; apply them to every proof pa
   `\varphi`/`\phi`/etc. When a *second*, distinct angle must coexist, follow
   `proof-rotate.rst`: `\beta` is a vector's own pre-existing standing angle, `\theta`
   the rotation applied to it. (The `.xp`/ePiX figure labels must match the prose — e.g.
-  `sp2` draws `r"$\theta$"`.)
+  `nb2` draws `r"$\theta$"`.)
 
 - **Build each step on a tool already defined — never drop unexplained machinery.** When
   a derivation needs an earlier result (the rotation from `proof-rotate.rst`, say),
   *re-state that function and substitute into it* so the reader sees where the formula
   comes from. Do **not** introduce a bare matrix / closed form "out of nowhere" and
   assert it is the rotation. Worked instance: `proof-projection.rst` writes the
-  standard-position rotation as `R_{−θ}(x)` using the chapter-ending formula of
+  natural-basis rotation as `R_{−θ}(x)` using the chapter-ending formula of
   `proof-rotate.rst`, then plugs in `cos(−θ)=b_1/|b|`, `sin(−θ)=−b_2/|b|` — reusing even
   the "we never need the angle itself, only its cosine and sine" trick that chapter
   established.
@@ -335,7 +334,7 @@ The skeleton exists: one `book/docs/<name>.rst` prose page per section, reading 
 `notebooks/<name>.py`, executed into the book by myst_nb (`docs.sh` converts it to
 `book/docs/notebooks/<name>.ipynb`, a gitignored build artifact). The **proof pages** —
 `proof-rotate.rst`, `proof-rotate-from-a-to-b.rst` (rotate a's direction onto b's by
-reduction to standard position; added 2026-10-08), `proof-projection.rst`, and in Part
+reduction to the natural basis; added 2026-10-08), `proof-projection.rst`, and in Part
 II `proof-projection-3d.rst` and `proof-cross.rst` (both under
 `projection-rejection-3d`) — are separate pages linked from their chapter's toctree, not
 the main one. Each of those but `proof-rotate` has a companion notebook,
@@ -386,13 +385,13 @@ freely.*
 > versor sandwich or the vector→vector MVP rotate — both presuppose the product. The
 > **non-circular foundation under this spine is the three elementary coordinate-plane
 > rotations** `rotXY`/`rotXZ`/`rotYZ` (high-school 2-D rotations on a vector's
-> components — not versors, not the MVP rotate). From them, **reduction to standard
-> position** derives project/reject, and then the geometric product, cross, dot, wedge;
-> the MVP "general rotate" is then **(re)defined from project/reject**. So the rigorous
+> components — not versors, not the MVP rotate). From them, **reduction to the natural
+> basis** derives project/reject, and then the geometric product, cross, dot, wedge; the
+> MVP "general rotate" is then **(re)defined from project/reject**. So the rigorous
 > order is **plane rotations → project/reject → product → general rotate**, even though
 > the book *presents* it rotate-first for motivation. Full arc
 >
-> - the machine-checked proofs: `tasks/reference/reduction-to-standard-position.md`.
+> - the machine-checked proofs: `tasks/reference/reduction-to-natural-basis.md`.
 
 **A. Hook & framing (grab attention)**
 
@@ -503,7 +502,7 @@ pages, each with a companion notebook `notebooks/bootstrap-*.py` and ePiX figure
 rotation from projection → the product → projection through the product → rotation
 through the product. Minimal prose, every proof shown, every Lean theorem cited,
 deliberate duplication of Part I. The six pages, their Lean, and the decisions:
-`tasks/reference/reduction-to-standard-position.md` ("The 2D bootstrap in the book").
+`tasks/reference/reduction-to-natural-basis.md` ("The 2D bootstrap in the book").
 Equation labels are `eq-bootstrap-*`; later steps cite earlier steps' equations by
 number.
 

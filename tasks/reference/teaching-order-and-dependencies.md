@@ -19,12 +19,12 @@ rotation from a cosine and a sine instead of using the rotation the book had jus
    functions compute the same rotation by different routes; only some are available at a
    given point:
    - `g2.Vector.rotate(θ)`: the rotation by an angle, `proof-rotate` (first).
-   - `standardposition.rotation_from_to(from_vector, to_vector)`: the rotation from one
+   - `naturalbasis.rotation_from_to(from_vector, to_vector)`: the rotation from one
      direction to another, built from the rotation by an angle with cosine and sine read
      off coordinates (`proof-rotate-from-a-to-b`). No general projection, no geometric
      product. Returns an `InvertibleFunction`, so `inverse(R)` is the rotation back.
-   - `standardposition.in_plane(rotation, first, second, v)`: one of those 2D rotations
-     applied in a coordinate plane of 𝒢₃ (the 3D standard-position constructions).
+   - `naturalbasis.in_plane(rotation, first, second, v)`: one of those 2D rotations
+     applied in a coordinate plane of 𝒢₃ (the 3D natural-basis constructions).
    - `transforms.projection_rotation(from_vector, to_vector)`: built from general
      projection onto the plane `a ∧ b` **and** the geometric product. Available only
      after both (`product-from-projection`, `rotation-from-vectors`).
@@ -128,9 +128,9 @@ The Lean proofs start from the algebra (`G2.lean`, `G3.lean` define the product 
 table) and prove the book's constructions equal to it, so their `import` graph is not
 the book's order. As of the 2026-12-22 review:
 
-- Projection: `Projection2D.lean` defines it algebraically; `StandardPosition2D.lean`
-  proves the book's rotate, keep, rotate back route equal to it (`projectSP_eq_proj`).
-- Rotation as a product: `Rotation2D.lean` builds on `StandardPosition2D.lean` and
+- Projection: `Projection2D.lean` defines it algebraically; `NaturalBasis2D.lean` proves
+  the book's rotate, keep, rotate back route equal to it (`projectNB_eq_proj`).
+- Rotation as a product: `Rotation2D.lean` builds on `NaturalBasis2D.lean` and
   `Sandwich.lean`; the book derives `x * R` from the rotation formula alone.
 - Reflection: `Reflect.lean` proves the plane and space cases together on top of
   `Projection3D.lean`; the book does the plane first.

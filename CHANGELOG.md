@@ -12,6 +12,12 @@ the `git log` and `tasks/archive/` for the older history.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** what was called "standard position" is named for the natural basis.
+  `gacalc.standardposition` is now `gacalc.naturalbasis`, and its `project_sp` /
+  `reject_sp` are `project_nb` / `reject_nb`. There are no aliases under the old names.
+
 ### Added
 
 - **`gacalc.base.set_basis_names("time", "distance")`** names the basis vectors in

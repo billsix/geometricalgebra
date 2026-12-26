@@ -40,7 +40,7 @@ simplification.
 - **Tests:** `test_exp.py`, `test_frame_class.py` (the graded frames' symbolic inputs),
   `test_numeric_magnitude.py` (two), `test_odd.py` (the vector, and the versor through
   `G.symbolic_versor`), `test_signed_sine.py` (the Lagrange-identity test),
-  `test_standardposition.py` (two), `test_vectorcalc.py` (the triple-product test).
+  `test_naturalbasis.py` (two), `test_vectorcalc.py` (the triple-product test).
   `test_line_to_line_generated.py` lost its own `symbolic_vector(module, n, prefix)`
   helper for `module.G.symbolic_vector(prefix=...)`, and with it the `n` column of its
   cases (the ids now come from the module name).

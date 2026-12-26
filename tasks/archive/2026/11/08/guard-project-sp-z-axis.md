@@ -1,4 +1,4 @@
-# `project_sp`/`reject_sp`: raise on `b` along e₃, and accept `Gn` input
+# `project_nb`/`reject_nb`: raise on `b` along e₃, and accept `Gn` input
 
 **Created:** 2026-11-08 · **Completed:** 2026-11-08
 
@@ -7,17 +7,17 @@ two readers)
 
 ## What was wrong
 
-- `gacalc.standardposition.project_sp(a, 1*g3.e_3)` returned `Vector(nan, nan, nan)`.
-  When `b` lies along e₃, the first plane rotation divides by `|b's xy-part| = 0`. The
-  module docstring documented this caveat, but nothing checked for it.
+- `gacalc.naturalbasis.project_nb(a, 1*g3.e_3)` returned `Vector(nan, nan, nan)`. When
+  `b` lies along e₃, the first plane rotation divides by `|b's xy-part| = 0`. The module
+  docstring documented this caveat, but nothing checked for it.
 - `Gn` input crashed ("not enough values to unpack"). The module read coordinates with
   `list(v)`, and iterating a `Gn` omits zero coefficients.
 - Nothing checked that the inputs were vectors, there was no doctest, and the tuple
   unpacks and the `cos: object`/`sin: object` parameters were unannotated.
 
-## What changed (`src/gacalc/standardposition.py`)
+## What changed (`src/gacalc/naturalbasis.py`)
 
-- `MultiVectorBase.require_vectors([a, b], "project_sp")` runs first.
+- `MultiVectorBase.require_vectors([a, b], "project_nb")` runs first.
 
 - A nested `coordinates(v)` reads `v.coefficient(e_1/e_2/e_3)`, so `Gn` works. Every
   binding is now annotated, and `cos`/`sin` are typed `Real`.
@@ -25,9 +25,9 @@ two readers)
 - A `ValueError` is raised when `b_x == 0 and b_y == 0`, pointing at the canonical
   `projected_onto`. The module docstring's caveat and the two `Raises:` sections say so.
 
-- `project_sp` gains a doctest: an exact-magnitude `b`, plus the e₃ error.
+- `project_nb` gains a doctest: an exact-magnitude `b`, plus the e₃ error.
 
-- New tests in `tests/test_standardposition.py` cover:
+- New tests in `tests/test_naturalbasis.py` cover:
 
   - `b` along e₃ raising, for numeric input and for a symbolic `b_3 * e_3`, through both
     functions;

@@ -19,14 +19,14 @@ notebook, ePiX figures, and its Lean theorems cited.
   `book/docs/index.rst`.
 - Notebooks: `notebooks/bootstrap-*.py`, same names.
 - Figures: the pages' prebuilt `book/figures/epix/_bootstrap_scene.py` and `boot_*.py`
-  (Step 2 uses Part I's `sp2`–`sp5`), and the notebooks' live figure modules
+  (Step 2 uses Part I's `nb2`–`nb5`), and the notebooks' live figure modules
   `src/gacalc/epixscene/figures/bootstrap_*.py`, drawn with
   `src/gacalc/epixscene/bootstrap_live.py`.
 - Lean: `proofs/GacalcProofs/Bootstrap2D.lean`, plus the existing theorems each page
   cites.
 - The design rules and the page → Lean table live in
-  `tasks/reference/reduction-to-standard-position.md` ("The 2D bootstrap in the book");
-  this record holds the history.
+  `tasks/reference/reduction-to-natural-basis.md` ("The 2D bootstrap in the book"); this
+  record holds the history.
 
 ## The six steps at closing
 
@@ -86,9 +86,9 @@ Before starting we settled four questions:
   and add only what is missing; one page plus one notebook per step.
 
 We built the six pages and notebooks and six ePiX figures. Step 2 reused Part I's
-`sp2`–`sp5`. Two Lean theorems were added for steps that had none: projection through
+`nb2`–`nb5`. Two Lean theorems were added for steps that had none: projection through
 the product and "the projection-built rotation is `v * (â * b̂)`". Steps 4–6 measured
-`b` against `a` (`a * b = |a| * (x + y * e₁₂)`). Lean's `mul_eq_magnitude_smul_alignSP`
+`b` against `a` (`a * b = |a| * (x + y * e₁₂)`). Lean's `mul_eq_magnitude_smul_alignNB`
 states the mirror form, `b * a`.
 
 Problems found and fixed on the way:
@@ -142,7 +142,7 @@ figures and notebook. Everything that used it followed:
 
 Part I's `sp*` figures are shared with `proof-projection.rst` and
 `product-from-projection.rst`. Rather than flip them and rewrite Part I, we made
-Part-III-only copies, `boot_sp2`–`boot_sp5`.
+Part-III-only copies, `boot_nb2`–`boot_nb5`.
 
 **Step 3's figure.** The second triangle had been built on `b`'s line, and the
 maintainer's verdict was: "The second triangle is supposed to show that the rotation is
@@ -170,7 +170,7 @@ pages because their constants were written four ways (`r(v; θ)`, `proj_a`, `R_a
 `R_a^{e_1}`), and because the `a`-onto-`b` and `b`-onto-`a` exchanges recorded above,
 with the "names exchanged" notes on the pages, came from the input having no fixed name.
 The six pages, their notebooks and figures were rewritten (`r(x; θ)`, `proj(x; a)`,
-`r(x; a, b)`), and `boot_sp2` to `boot_sp5` were deleted as copies of `sp2` to `sp5`.
+`r(x; a, b)`), and `boot_nb2` to `boot_nb5` were deleted as copies of `nb2` to `nb5`.
 
 ### 2026-11-17 to 2026-12-10: book-wide sweeps that reached these pages
 
@@ -182,8 +182,8 @@ state (each archived record names the files):
   2026-12-10 to subscript constants: `R_{π/2}(x)`, `R_θ(x)`, `R_a^b(x)`, `proj_a(x)`,
   composed as `(R_b^{e₁})⁻¹ ∘ R_a^{e₁}`
   (`tasks/archive/2026/12/10/function-notation-back-to-subscript-constants.md`). The
-  pages and `tasks/reference/reduction-to-standard-position.md` use it now; the steps
-  above were updated to match.
+  pages and `tasks/reference/reduction-to-natural-basis.md` use it now; the steps above
+  were updated to match.
 - **Notebooks.** Cancellations shown with numbered underbraces
   (`tasks/archive/2026/11/20/cancellation-underbrace-everywhere.md`), the displays that
   proved nothing dropped
@@ -218,7 +218,7 @@ state (each archived record names the files):
   - all six pages and notebooks;
   - the figures `boot_rotate`, `boot_rotate_from_projection` (two triangles),
     `boot_product`, `boot_project_product` (`a⁻¹`), `boot_rotate_onesided`,
-    `boot_rotate_sandwich` (`boot_sp2`–`boot_sp5` were deleted on 2026-12-01, see
+    `boot_rotate_sandwich` (`boot_nb2`–`boot_nb5` were deleted on 2026-12-01, see
     above);
   - every Lean theorem in `Bootstrap2D.lean`.
 - **Dropped:**

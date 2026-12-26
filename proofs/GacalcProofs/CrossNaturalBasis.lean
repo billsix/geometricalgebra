@@ -1,11 +1,11 @@
 import GacalcProofs.G3
 import GacalcProofs.Cross
 import GacalcProofs.Projection3D
-import GacalcProofs.StandardPosition
+import GacalcProofs.NaturalBasis
 
-/-! # Reduction to standard position as a GENERAL tool — reduce both vectors to the e₁*e₂ plane (𝒢₃)
+/-! # Reduction to the natural basis as a GENERAL tool — reduce both vectors to the e₁*e₂ plane (𝒢₃)
 
-    `StandardPosition.lean` reduces ONE vector to the `e₁` axis (2 elementary plane rotations) and does
+    `NaturalBasis.lean` reduces ONE vector to the `e₁` axis (2 elementary plane rotations) and does
     `project`/`reject`/the geometric product there. This file makes the technique **uniform**: three
     elementary plane rotations (`rotXY`, `rotXZ`, `rotYZ` — procedures on the components, NOT versors)
     put BOTH vectors into the `e₁*e₂` plane — `a` on `e₁ = (|a|,0,0)`, `b = (b₁',b₂',0)` — after which
@@ -16,8 +16,8 @@ import GacalcProofs.StandardPosition
     for every operation.
 
     The engine is **equivariance**: each operation commutes with each elementary plane rotation
-    (`OP (R a) (R b) = R (OP a b)` for `cos²(θ) + sin²(θ) = 1`), which is exactly what licenses "rotate to standard
-    position, do the elementary 2-D op, rotate back." Equivariance is proved against the canonical
+    (`OP (R a) (R b) = R (OP a b)` for `cos²(θ) + sin²(θ) = 1`), which is exactly what licenses "rotate onto
+    `e₁`, do the elementary 2-D op, rotate back." Equivariance is proved against the canonical
     definitions (`proj`, `vecReject = b − proj_a b`, `cross = dual (wedge ..)` / `cross_vec`), so each
     reduced computation equals the canonical result. -/
 namespace GacalcProofs.G3
@@ -57,7 +57,7 @@ theorem rotYZ_fixes_e1 (c s m : ℝ) : rotYZ c s (vec m 0 0) = vec m 0 0 := by
 /-! ### Projection and rejection are equivariant under the third rotation too
 
     (`proj_rotXY_equivariant`/`proj_rotXZ_equivariant` and `vecReject_rotXY_equivariant` are in
-    `StandardPosition.lean`; these complete the set so all three ops are equivariant under all three
+    `NaturalBasis.lean`; these complete the set so all three ops are equivariant under all three
     rotations — the uniform tool.) -/
 
 /-! ### `cross` is equivariant under each elementary plane rotation (for `cos²(θ) + sin²(θ) = 1`)
@@ -136,7 +136,7 @@ theorem rotYZ_aligns_yz (b1 b2 b3 k : ℝ) (hk : k ≠ 0) (hk2 : k ^ 2 = b2 ^ 2 
 /-! ### The general 3-rotation reduction to the e₁*e₂ plane -/
 
 /-- The full reduction: compose the two rotations that put `a` on `e₁` (`rotXZ ∘ rotXY`, as in
-    `StandardPosition.rotate_b_to_e1`) with the `rotYZ` that swings `b` into the `e₁*e₂` plane. -/
+    `NaturalBasis.rotate_b_to_e1`) with the `rotYZ` that swings `b` into the `e₁*e₂` plane. -/
 noncomputable def reduceToPlane (cx sx cz sz cy sy : ℝ) (v : G3) : G3 :=
   rotYZ cy sy (rotXZ cz sz (rotXY cx sx v))
 
@@ -182,13 +182,13 @@ theorem cross_reduced (m b1 b2 : ℝ) : cross (vec m 0 0) (vec b1 b2 0) = vec 0 
 
     Assembles the step-lemmas above into the statement that the canonical cross product is
     recovered by reducing both vectors to the `e₁*e₂` plane, crossing there (a pure `e₃` vector),
-    and rotating back — closing the cross arc the way `StandardPosition.projectSP_eq_proj` caps the
+    and rotating back — closing the cross arc the way `NaturalBasis.projectNB_eq_proj` caps the
     project/reject arc. The stated form is over vector OBJECTS (`IsVector`); the reduction angles are
-    introduced inside via `reduceToPlane`, exactly as `projectSP_eq_proj` hides its angles in
-    `alignSP`. -/
+    introduced inside via `reduceToPlane`, exactly as `projectNB_eq_proj` hides its angles in
+    `alignNB`. -/
 
 /-- A plane rotation about the fixed `e₁` axis is invertible: negate the sine and reapply. The
-    `rotYZ` twin of `StandardPosition.rotXY_inv`/`rotXZ_inv`. -/
+    `rotYZ` twin of `NaturalBasis.rotXY_inv`/`rotXZ_inv`. -/
 theorem rotYZ_inv (c s s' : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (h : s' + s = 0) (v : G3) :
     rotYZ c s' (rotYZ c s v) = v := by
   ext
@@ -230,7 +230,7 @@ theorem cross_reduceToPlane_equivariant {a b : G3} (ha : IsVector a) (hb : IsVec
       cross_rotXY_equivariant ha hb cx sx hx]
 
 /-- **Rotate back** the full reduction: negate each sine, apply the three inverse rotations in the
-    reverse order (the `reduceToPlane` twin of `StandardPosition.unalignSP`). -/
+    reverse order (the `reduceToPlane` twin of `NaturalBasis.unalignNB`). -/
 noncomputable def unreduceToPlane (cx sx cz sz cy sy : ℝ) (w : G3) : G3 :=
   rotXY cx (-sx) (rotXZ cz (-sz) (rotYZ cy (-sy) w))
 
@@ -257,12 +257,12 @@ theorem cross_eq_unreduce_cross_reduce {a b : G3} (ha : IsVector a) (hb : IsVect
   rw [cross_reduceToPlane_equivariant ha hb cx sx cz sz cy sy hx hz hy,
       unreduceToPlane_reduceToPlane cx sx cz sz cy sy hx hz hy]
 
-/-- **The cross capstone (standard-position form).** Given a reduction (unit angle pairs) that puts
+/-- **The cross capstone (natural-basis form).** Given a reduction (unit angle pairs) that puts
     `a` on `e₁` (`ha_on_e1`) and lands `b` in the `e₁*e₂` plane (`hb_c3 : reduced b's e₃ = 0`), the
     cross product is recovered by crossing in that frame — where it is the pure-`e₃` vector
     `(0, 0, |a|*(reduced b).e₂)` (`cross_reduced`) — and rotating back
     (`cross_eq_unreduce_cross_reduce`). This is the cross analogue of
-    `StandardPosition.projectSP_eq_proj`: stated over vector objects, with the angles supplied as the
+    `NaturalBasis.projectNB_eq_proj`: stated over vector objects, with the angles supplied as the
     reduction that standardizes `a` and `b`. `cross_via_reduction_of_vectors` discharges `ha_on_e1`/
     `hb_c3` from the explicit reduction angles via `reduceToPlane_a_on_e1`/`reduceToPlane_b_in_plane`. -/
 theorem cross_via_reduction {a b : G3} (hav : IsVector a) (hbv : IsVector b)
@@ -284,28 +284,28 @@ theorem cross_via_reduction {a b : G3} (hav : IsVector a) (hbv : IsVector b)
   conv_lhs => rw [hbform]
   rw [cross_reduced]
 
-/-- **The cross capstone over vectors, through `alignSP`** — `cross_via_reduction` with the reduction
-    that actually standardizes `a` and `b`: `alignSP a` swings `a` onto `e₁` (`alignSP_self`), and one
-    more rotation about `e₁`, `rotYZ (b'₂/j) (−b'₃/j)` with `b' = alignSP a b` and `j = |b'₂,₃|`, lands
+/-- **The cross capstone over vectors, through `alignNB`** — `cross_via_reduction` with the reduction
+    that actually standardizes `a` and `b`: `alignNB a` swings `a` onto `e₁` (`alignNB_self`), and one
+    more rotation about `e₁`, `rotYZ (b'₂/j) (−b'₃/j)` with `b' = alignNB a b` and `j = |b'₂,₃|`, lands
     `b` in the `e₁*e₂` plane (`rotYZ_aligns_yz`). In that frame the cross is the pure-`e₃` vector
-    `(0, 0, |a|*(reduced b).e₂)` (`cross_reduced`), and `unalignSP a` after the inverse `rotYZ` brings it
+    `(0, 0, |a|*(reduced b).e₂)` (`cross_reduced`), and `unalignNB a` after the inverse `rotYZ` brings it
     back. `hk` = `a` off the `z`-axis, `hm` = `a` nonzero, `hj` = `b` not aligned with `a` (`hj2` says
     `j` is the length of `b'`'s `(y, z)` part). This is the fully-assembled "reduce → cross-in-frame →
     rotate back = canonical cross" for the cross arc. -/
 theorem cross_via_reduction_of_vectors {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (hk : xyMagnitude a ≠ 0) (hm : magnitude a ≠ 0) {j : ℝ} (hj : j ≠ 0)
-    (hj2 : j ^ 2 = (alignSP a b).c2 ^ 2 + (alignSP a b).c3 ^ 2) :
+    (hj2 : j ^ 2 = (alignNB a b).c2 ^ 2 + (alignNB a b).c3 ^ 2) :
     cross a b
-      = unalignSP a
-          (rotYZ ((alignSP a b).c2 / j) (-(-(alignSP a b).c3 / j))
+      = unalignNB a
+          (rotYZ ((alignNB a b).c2 / j) (-(-(alignNB a b).c3 / j))
             (vec 0 0 (magnitude a
-              * (rotYZ ((alignSP a b).c2 / j) (-(alignSP a b).c3 / j) (alignSP a b)).c2))) := by
+              * (rotYZ ((alignNB a b).c2 / j) (-(alignNB a b).c3 / j) (alignNB a b)).c2))) := by
   have hm2 : magnitude a ^ 2 = a.c1 ^ 2 + a.c2 ^ 2 + a.c3 ^ 2 := magnitude_sq_of_isVector ha
   have hk2 : xyMagnitude a ^ 2 = a.c1 ^ 2 + a.c2 ^ 2 := xyMagnitude_sq a
   have hcos : xyCos a = a.c1 / xyMagnitude a := by simp [xyCos, hk]
   have hsin : xySin a = -a.c2 / xyMagnitude a := by simp [xySin, hk]
-  have hbv : IsVector (alignSP a b) := by
-    unfold alignSP
+  have hbv : IsVector (alignNB a b) := by
+    unfold alignNB
     exact isVector_rotXZ (isVector_rotXY hb _ _) _ _
   have hx : xyCos a ^ 2 + xySin a ^ 2 = 1 := by
     rw [hcos, hsin, div_pow, div_pow, neg_sq, ← add_div, ← hk2]
@@ -313,28 +313,28 @@ theorem cross_via_reduction_of_vectors {a b : G3} (ha : IsVector a) (hb : IsVect
   have hz : (xyMagnitude a / magnitude a) ^ 2 + (-a.c3 / magnitude a) ^ 2 = 1 := by
     rw [div_pow, div_pow, neg_sq, ← add_div, hk2, ← hm2]
     exact div_self (pow_ne_zero 2 hm)
-  have hy : ((alignSP a b).c2 / j) ^ 2 + (-(alignSP a b).c3 / j) ^ 2 = 1 := by
+  have hy : ((alignNB a b).c2 / j) ^ 2 + (-(alignNB a b).c3 / j) ^ 2 = 1 := by
     rw [div_pow, div_pow, neg_sq, ← add_div, ← hj2]
     exact div_self (pow_ne_zero 2 hj)
   have ha_on_e1 :
       reduceToPlane (xyCos a) (xySin a) (xyMagnitude a / magnitude a) (-a.c3 / magnitude a)
-        ((alignSP a b).c2 / j) (-(alignSP a b).c3 / j) a = vec (magnitude a) 0 0 := by
-    show rotYZ _ _ (alignSP a a) = _
-    rw [alignSP_self ha hm, rotYZ_vec]
+        ((alignNB a b).c2 / j) (-(alignNB a b).c3 / j) a = vec (magnitude a) 0 0 := by
+    show rotYZ _ _ (alignNB a a) = _
+    rw [alignNB_self ha hm, rotYZ_vec]
     simp
-  have hrot := rotYZ_aligns_yz (alignSP a b).c1 (alignSP a b).c2 (alignSP a b).c3 j hj hj2
+  have hrot := rotYZ_aligns_yz (alignNB a b).c1 (alignNB a b).c2 (alignNB a b).c3 j hj hj2
   rw [← eq_vec_of_isVector hbv] at hrot
   have hb_c3 :
       (reduceToPlane (xyCos a) (xySin a) (xyMagnitude a / magnitude a) (-a.c3 / magnitude a)
-        ((alignSP a b).c2 / j) (-(alignSP a b).c3 / j) b).c3 = 0 := by
-    show (rotYZ _ _ (alignSP a b)).c3 = 0
+        ((alignNB a b).c2 / j) (-(alignNB a b).c3 / j) b).c3 = 0 := by
+    show (rotYZ _ _ (alignNB a b)).c3 = 0
     rw [hrot]
     rfl
   refine (cross_via_reduction ha hb (xyCos a) (xySin a) (xyMagnitude a / magnitude a)
-    (-a.c3 / magnitude a) ((alignSP a b).c2 / j) (-(alignSP a b).c3 / j) hx hz hy ha_on_e1
+    (-a.c3 / magnitude a) ((alignNB a b).c2 / j) (-(alignNB a b).c3 / j) hx hz hy ha_on_e1
     hb_c3).trans ?_
   have e : -(-a.c3 / magnitude a) = a.c3 / magnitude a := by ring
-  simp only [unreduceToPlane, reduceToPlane, unalignSP, alignSP]
+  simp only [unreduceToPlane, reduceToPlane, unalignNB, alignNB]
   rw [e]
 
 end GacalcProofs.G3

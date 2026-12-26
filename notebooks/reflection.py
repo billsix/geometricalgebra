@@ -26,7 +26,7 @@
 # Companion to *Reflection*. Reflecting across the $\vec{\mathbf{e}}_1$ axis is easy:
 # keep the first coordinate and flip the sign of the second coordinate. To reflect
 # across the line through any nonzero $\vec{\mathbf{a}}$, do what *Proof: Projection by
-# Rotating to Standard Position* did: rotate so that $\vec{\mathbf{a}}$ lies on the
+# Reduction to the Natural Basis* did: rotate so that $\vec{\mathbf{a}}$ lies on the
 # $\vec{\mathbf{e}}_1$ axis, do the easy reflection there, and rotate back.
 #
 # Then the same reflection two more ways: as the projection minus the rejection, and
@@ -45,8 +45,8 @@ from gacalc.base import Real
 from gacalc.epixscene.figures import reflection as figures
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g2 import G, Vector, e_1, e_2
+from gacalc.naturalbasis import rotation_from_to
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
-from gacalc.standardposition import rotation_from_to
 
 # %% [markdown]
 # ## The vectors

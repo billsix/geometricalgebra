@@ -1,4 +1,4 @@
-# Extend Lean coverage to `transforms`, `standardposition`, `functions`, `g1` (and, later, `gn`)
+# Extend Lean coverage to `transforms`, `naturalbasis`, `functions`, `g1` (and, later, `gn`)
 
 **Created:** 2026-10-04 · **Completed:** 2026-10-04 (William Emerison Six
 <billsix@gmail.com>)
@@ -13,7 +13,7 @@ are written here; its coverage map gained a subsection for these modules),
 
 The Lean corpus (`proofs/GacalcProofs/`) covered the vector-level math of `base.py`,
 `vectorcalc.py` and `measure.py` in 𝒢₂/𝒢₃, but six Python modules had never been in the
-audited surface: `transforms.py`, `standardposition.py`, `frame.py`, `functions.py`,
+audited surface: `transforms.py`, `naturalbasis.py`, `frame.py`, `functions.py`,
 `g1.py`, `gn.py`. For each public math function this task recorded either a Lean theorem
 stating its defining property (objects in, scalars in the body, objects out) or a
 "plumbing — no theorem" decision. Phases 1–3 (four of the six modules) were delivered
@@ -33,13 +33,13 @@ grade-specific, imported from `proofs/GacalcProofs.lean`. In the nested sandbox 
 was run as `proofs/check.sh` against the existing image (2–5 minutes incremental), since
 `make lean` depends on `image`.
 
-## Phase 1 — `standardposition.py` and `functions.py` (done 2026-10-04)
+## Phase 1 — `naturalbasis.py` and `functions.py` (done 2026-10-04)
 
 | Python | Lean |
 | -- | -- |
-| `standardposition.project_sp a b` (align `b` to `e₁` by `rotate_in_xy_plane` then `rotate_in_xz_plane`, keep the aligned `a`'s x-component, rotate back) | `projectSP` — the same procedure with the same `(cos, sin)` formulas (`alignSP`/`unalignSP`, `xyMagnitude`) — and **`projectSP_eq_proj`**: `projectSP a b = proj b a` for a vector `b` off the z-axis (`xyMagnitude b ≠ 0`) and nonzero; `a` arbitrary. Proof: keep-the-x-component is \`proj ( |
-| `standardposition.reject_sp a b = a − project_sp a b` | `rejectSP`, `rejectSP_eq_vecReject`, `rejectSP_eq_reject` (= Hestenes `reject b a` for vectors, via `reject_vec_eq`). |
-| `standardposition.rotate_in_xy_plane` / `_xz_plane` | `rotXY`/`rotXZ`, identical formulas (parity note; no new theorem). |
+| `naturalbasis.project_nb a b` (align `b` to `e₁` by `rotate_in_xy_plane` then `rotate_in_xz_plane`, keep the aligned `a`'s x-component, rotate back) | `projectNB` — the same procedure with the same `(cos, sin)` formulas (`alignNB`/`unalignNB`, `xyMagnitude`) — and **`projectNB_eq_proj`**: `projectNB a b = proj b a` for a vector `b` off the z-axis (`xyMagnitude b ≠ 0`) and nonzero; `a` arbitrary. Proof: keep-the-x-component is \`proj ( |
+| `naturalbasis.reject_nb a b = a − project_nb a b` | `rejectNB`, `rejectNB_eq_vecReject`, `rejectNB_eq_reject` (= Hestenes `reject b a` for vectors, via `reject_vec_eq`). |
+| `naturalbasis.rotate_in_xy_plane` / `_xz_plane` | `rotXY`/`rotXZ`, identical formulas (parity note; no new theorem). |
 | `functions.compose` / `inverse` / `identity` / `at` (`ComposableFunction`) | **plumbing — no theorem.** The one GA fact `versor_rotation`'s `backward` relies on: **`sandwich_inverse_sandwich`** (`sandwich (inverse R) (sandwich R v) = v`, any `v`, both grades), on the new `inverse_inverse`, `inverse_mul_self_of_isEvenVersor`, `mul_inverse_self_of_isEvenVersor`, `normSq_reverse`, `reverse_smul` (`Sandwich.lean`). |
 
 ## Phase 2 — `transforms.py` (done 2026-10-04, minus the angle theorem)
@@ -80,7 +80,7 @@ transcribed from, which is why there is nothing to prove about it yet.
   decided here.
 - "Plumbing — no theorem" is a recorded outcome, not a skip: each such row names the one
   GA fact it rests on, and the architecture doc's coverage map carries the same rows.
-- Hypotheses on the new theorems carry only what the proofs use; `projectSP_eq_proj`
+- Hypotheses on the new theorems carry only what the proofs use; `projectNB_eq_proj`
   takes `a` as an arbitrary multivector because the equivariance and inverse-rotation
   lemmas never look at its grade.
 
@@ -89,7 +89,7 @@ transcribed from, which is why there is nothing to prove about it yet.
 - `c74b79e` — the review's follow-through (not this task): 𝒢₃ reverse-sandwich leaves
   generalized with structural proofs, vacuous hypotheses dropped, doc drift fixed,
   `autoImplicit = false`; this task and its two spin-offs filed.
-- `78104f2` — phases 1–3: `G1.lean`; `projectSP`/`rejectSP` and their equality theorems;
+- `78104f2` — phases 1–3: `G1.lean`; `projectNB`/`rejectNB` and their equality theorems;
   the sandwich round-trip in both grades; coverage rows and README. One build iteration
   was needed: the `𝒢₃ reverse_mul` had to move above its first use, and a
   `field_simp; ring` was first written as `field_simp <;> ring` (the linter said so).

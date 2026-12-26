@@ -76,7 +76,7 @@
 # twin: GacalcProofs.G2.invPeel_frameMap
 # twin: GacalcProofs.G2.frameMap_invPeel
 # twin: GacalcProofs.G2.invReciprocal_eq_invPeel
-# twin: GacalcProofs.G2.projectSP_eq_proj
+# twin: GacalcProofs.G2.projectNB_eq_proj
 # twin: GacalcProofs.G2.normSq_eq_proj_add_reject
 # twin: GacalcProofs.G2.reflectVec_twice
 # twin: GacalcProofs.G2.mul_add
@@ -90,7 +90,7 @@ from collections.abc import Callable
 
 import sympy
 
-from gacalc import standardposition
+from gacalc import naturalbasis
 from gacalc.base import Real, set_basis_names
 from gacalc.epixscene.figures import bootstrap_product as product_figures
 from gacalc.epixscene.figures import bootstrap_projection as projection_figures
@@ -1222,16 +1222,14 @@ show_difference(rotation_from_to(from_vector=b, to_vector=a)(rotated), x)
 
 # %% [markdown]
 # **In gacalc** this rotation is
-# `standardposition.rotation_from_to(from_vector=a, to_vector=b)`, with the same two
+# `naturalbasis.rotation_from_to(from_vector=a, to_vector=b)`, with the same two
 # keywords as the function above. gacalc writes it as a blend, with the cosine and the
 # sine read from the coordinates of $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$.
 #
 # **Check:** gacalc's rotation minus the one above.
 
 # %%
-show_difference(
-    standardposition.rotation_from_to(from_vector=a, to_vector=b)(x), rotated
-)
+show_difference(naturalbasis.rotation_from_to(from_vector=a, to_vector=b)(x), rotated)
 
 # %% [markdown]
 # ## Project onto $\vec{\mathbf{a}}$, reject from $\vec{\mathbf{a}}$

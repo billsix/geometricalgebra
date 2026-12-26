@@ -39,8 +39,8 @@ from gacalc.base import Real
 from gacalc.epixscene.figures import rotate as figures
 from gacalc.functions import InvertibleFunction
 from gacalc.g2 import G, Vector, e_1, e_2
+from gacalc.naturalbasis import rotation_from_to
 from gacalc.nbdisplay import at_values, show_difference
-from gacalc.standardposition import rotation_from_to
 
 # %% [markdown]
 # ## The vectors

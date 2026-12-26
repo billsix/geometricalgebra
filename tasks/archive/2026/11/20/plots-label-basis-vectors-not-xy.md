@@ -52,7 +52,7 @@ measured along it, the figure-level follow-on to
   (`fig_forward`, which labels `e₁`, `e₂` and their images).
 - Figures whose own vector lies along `e₁` at about unit length, so the basis arrow sat
   under it and its label collided: `rotate_ab_step1.py`, `rotate_ab_step2.py`
-  (`|a| * e₁`), `sp3.py`, `sp4.py`, `boot_sp3.py`, `boot_sp4.py` (the standard-position
+  (`|a| * e₁`), `nb3.py`, `nb4.py`, `boot_nb3.py`, `boot_nb4.py` (the natural-basis
   `a'`/`b'`), `boot_rotate.py` (`cos(θ) * v`).
 - Two figure labels moved instead, to clear the 3D `e₂` label: `proj3d_e12.py`'s `rej`
   label (now right of its arrow), `proj3d_e31.py`'s `proj` label (now above-left of its

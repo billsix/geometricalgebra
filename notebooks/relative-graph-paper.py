@@ -51,8 +51,8 @@ from gacalc.base import Real
 from gacalc.epixscene.figures import relative_graph_paper as figures
 from gacalc.functions import InvertibleFunction, identity
 from gacalc.g2 import G, Vector, e_1, e_2
+from gacalc.naturalbasis import rotation_from_to
 from gacalc.nbdisplay import show_difference, values_for
-from gacalc.standardposition import rotation_from_to
 from gacalc.transforms import compose_intermediate_fns, translate
 
 # %% [markdown]

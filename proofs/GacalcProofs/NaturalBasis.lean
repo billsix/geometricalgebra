@@ -1,11 +1,11 @@
 import GacalcProofs.G3
 import GacalcProofs.G2
-import GacalcProofs.StandardPosition2D
+import GacalcProofs.NaturalBasis2D
 import GacalcProofs.Projection3D
 
-/-! # Reduction to standard position — elementary plane rotations, no versors
+/-! # Reduction to the natural basis — elementary plane rotations, no versors
 
-    "Reduction to standard position" (a.k.a. *frame reduction*) computes a hard operation by rotating
+    "Reduction to the natural basis" (a.k.a. *frame reduction*) computes a hard operation by rotating
     the figure into a convenient frame, doing the easy version there, and rotating the result back —
     the method in the maintainer's matrix-math proof `multivariate-math/proofs/crossproduct.tex`
     (rotate `a` onto the x-axis by composing plane rotations, apply the same rotations to `b`, compute
@@ -17,21 +17,21 @@ import GacalcProofs.Projection3D
     and leaves the perpendicular component `v.c3` (and the scalar/bivector parts) untouched — the
     high-school "break the vector into its components, rotate the plane, add the axis part back"
     operation. Using a versor here would be **circular**: a versor is itself a geometric product, and
-    the point of standard position is to *bootstrap* the geometric product from projection/rejection
+    the point of the natural basis is to *bootstrap* the geometric product from projection/rejection
     using only operations trusted independently of it (precalculus 2D rotation).
 
     We prove each plane rotation is linear and **preserves the dot product** (when `c² + s² = 1`),
     hence **projection and rejection are equivariant** under it: `proj (R a) (R b) = R (proj a b)`.
-    That is exactly what makes "rotate to standard position, project, rotate back" valid. Composing
+    That is exactly what makes "rotate onto `e₁`, project, rotate back" valid. Composing
     `rotXY` then `rotXZ` with the `(cos, sin)` read off `b`'s own coordinates sends `b` to `|b|*e₁`
-    (the standard position), where the projection is elementary. See
-    `tasks/reference/reduction-to-standard-position.md`. -/
+    (on the natural basis), where the projection is elementary. See
+    `tasks/reference/reduction-to-natural-basis.md`. -/
 namespace GacalcProofs.G3
 
 /-! ### Elementary coordinate-plane rotations (procedures on the components) -/
 
 /-- Rotate the e₁,e₂ (xy-plane) components of a vector by `(cos(θ) = c, sin(θ) = s)`, leaving e₃ and the
-    scalar/bivector/pseudoscalar parts untouched. As in Python (`standardposition.py`), the pair is
+    scalar/bivector/pseudoscalar parts untouched. As in Python (`naturalbasis.py`), the pair is
     copied into a 𝒢₂ vector, rotated there by the 2D `rotPlane` (the blend `c*v + s*rot90 v`,
     `GacalcProofs.G2.rotPlane_vec_eq_blend`), and written back — no matrices, no versors. -/
 noncomputable def rotXY (c s : ℝ) (v : G3) : G3 :=
@@ -83,7 +83,7 @@ theorem rotXZ_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G3) :
 
     `proj a b = (b·a / a·a)·a`, and a plane rotation is linear and preserves the dot, so both the
     scalar coefficient and the direction `a` transform the same way — the projection commutes with the
-    rotation. This is the justification of "rotate to standard position, project, rotate back": the
+    rotation. This is the justification of "rotate onto `e₁`, project, rotate back": the
     answer is the same whether you project in place or in the rotated frame and rotate back. -/
 
 /-- **Projection is equivariant under the xy-plane rotation:** `proj (R a) (R b) = R (proj a b)`
@@ -151,7 +151,7 @@ theorem mul_eq_proj_dot_add_reject_wedge {a b : G3} (ha_isv : IsVector a) (hb_is
 
 /-! ### The explicit alignment: rotate `b` onto the x-axis by composing plane rotations
 
-    The concrete standard position the maintainer described (as in `crossproduct.tex`): compose the
+    The concrete alignment the maintainer described (as in `crossproduct.tex`): compose the
     xy-plane rotation that zeroes `b₂` with the xz-plane rotation that zeroes `b₃`, sending `b` to
     `|b|*e₁`. The `(cos, sin)` are read off `b`'s own coordinates. Stated with `k = √(b₁²+b₂²)` and
     `m = |b| = √(b₁²+b₂²+b₃²)` supplied via their squares, so the arithmetic is `ring`/`field_simp`;
@@ -188,7 +188,7 @@ theorem rotXZ_aligns_xz (k b3 m : ℝ) (hm : m ≠ 0) (hm2 : m ^ 2 = k ^ 2 + b3 
   · rfl
 
 /-- **`b` rotates onto the x-axis:** composing the two plane rotations sends `b` to `|b|*e₁ =
-    vec m 0 0` (`m = |b|`). The elementary, versor-free standard-position alignment. -/
+    vec m 0 0` (`m = |b|`). The elementary, versor-free natural-basis alignment. -/
 theorem rotate_b_to_e1 (b1 b2 b3 k m : ℝ) (hk : k ≠ 0) (hm : m ≠ 0)
     (hk2 : k ^ 2 = b1 ^ 2 + b2 ^ 2) (hm2 : m ^ 2 = b1 ^ 2 + b2 ^ 2 + b3 ^ 2) :
     rotXZ (k / m) (-b3 / m) (rotXY (b1 / k) (-b2 / k) (vec b1 b2 b3)) = vec m 0 0 := by
@@ -215,9 +215,9 @@ theorem rotate_b_to_e1_magnitude (b1 b2 b3 : ℝ)
   rw [rotate_b_to_e1 b1 b2 b3 _ _ hk hb hk2 hm2]
   simp only [vec, smul]; ext <;> ring
 
-/-! ### The standard-position projection equals the Hestenes projection
+/-! ### The natural-basis projection equals the Hestenes projection
 
-    Python `standardposition.project_sp a b` (`_project_via_standard_position`): align `b` to the
+    Python `naturalbasis.project_nb a b` (`_project_via_natural_basis`): align `b` to the
     x-axis with `rotXY (b₁/k) (−b₂/k)` then `rotXZ (k/m) (−b₃/m)` (`k = |b's xy-part|`, `m = |b|`),
     apply the same to `a`, **keep the aligned `a`'s x-component** (projection onto the x-axis is the
     elementary "read off a coordinate" step — no product, `proj_onto_x_axis`), and rotate back (negate
@@ -256,7 +256,7 @@ theorem rotXZ_inv (c s s' : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (h : s' + s = 0) (v :
   · rfl
   · rfl
 
-/-- `k = |b's xy-part| = magnitude (vec b₁ b₂ 0)` — the first standard-position magnitude. -/
+/-- `k = |b's xy-part| = magnitude (vec b₁ b₂ 0)` — the first natural-basis magnitude. -/
 noncomputable def xyMagnitude (b : G3) : ℝ := magnitude (vec b.c1 b.c2 0)
 
 /-- The cosine of the first (xy) alignment, `b₁/k`. When `b` lies along `e₃` its xy shadow is zero
@@ -269,26 +269,26 @@ noncomputable def xySin (b : G3) : ℝ := if xyMagnitude b = 0 then 0 else -b.c2
 
 /-- **Align to the x-axis** (Python `align`): `rotXY (b₁/k) (−b₂/k)` then `rotXZ (k/m) (−b₃/m)`,
     with the `(cos, sin)` read off `b`'s own coordinates, applied to any `v`. -/
-noncomputable def alignSP (b v : G3) : G3 :=
+noncomputable def alignNB (b v : G3) : G3 :=
   rotXZ (xyMagnitude b / magnitude b) (-b.c3 / magnitude b) (rotXY (xyCos b) (xySin b) v)
 
 /-- **Rotate back** (Python `rotate_back`): negate each sine, apply in the reverse order. -/
-noncomputable def unalignSP (b v : G3) : G3 :=
+noncomputable def unalignNB (b v : G3) : G3 :=
   rotXY (xyCos b) (-xySin b) (rotXZ (xyMagnitude b / magnitude b) (b.c3 / magnitude b) v)
 
 /-- **Projection onto the x-axis is "keep the x-component":** `proj (m*e₁) v = (v₁, 0, 0)` for any
-    multivector `v` and `m ≠ 0` — the elementary step done in standard position, where no product is
+    multivector `v` and `m ≠ 0` — the elementary step done along `e₁`, where no product is
     needed to project. -/
 theorem proj_onto_x_axis (m : ℝ) (hm : m ≠ 0) (v : G3) : proj (vec m 0 0) v = vec v.c1 0 0 := by
   simp only [proj, dot, mul, smul, vec]
   ext <;> field_simp <;> ring
 
-/-- **Standard-position projection** (Python `standardposition.project_sp a b`): align, keep the
+/-- **Natural-basis projection** (Python `naturalbasis.project_nb a b`): align, keep the
     aligned `a`'s x-component (the elementary projection onto the x-axis), rotate back. -/
-noncomputable def projectSP (a b : G3) : G3 := unalignSP b (vec (alignSP b a).c1 0 0)
+noncomputable def projectNB (a b : G3) : G3 := unalignNB b (vec (alignNB b a).c1 0 0)
 
-/-- **Standard-position rejection** (Python `standardposition.reject_sp a b = a − project_sp a b`). -/
-noncomputable def rejectSP (a b : G3) : G3 := sub a (projectSP a b)
+/-- **Natural-basis rejection** (Python `naturalbasis.reject_nb a b = a − project_nb a b`). -/
+noncomputable def rejectNB (a b : G3) : G3 := sub a (projectNB a b)
 
 /-- `k² = b₁² + b₂²`. -/
 theorem xyMagnitude_sq (b : G3) : xyMagnitude b ^ 2 = b.c1 ^ 2 + b.c2 ^ 2 := by
@@ -312,7 +312,7 @@ theorem cs_xy_unit (b : G3) : xyCos b ^ 2 + xySin b ^ 2 = 1 := by
 
 /-- **Step 1 for any vector `b`:** the xy alignment sends `b` to `(k, 0, b₃)`. Off the `e₃` axis this is
     `rotXY_aligns_xy`; on it the shadow `(b₁, b₂)` is zero and the rotation is the identity. -/
-theorem rotXY_aligns_xy_SP {b : G3} (hbv : IsVector b) :
+theorem rotXY_aligns_xy_NB {b : G3} (hbv : IsVector b) :
     rotXY (xyCos b) (xySin b) b = vec (xyMagnitude b) 0 b.c3 := by
   have hb' : rotXY (xyCos b) (xySin b) b = rotXY (xyCos b) (xySin b) (vec b.c1 b.c2 b.c3) := by
     rw [← eq_vec_of_isVector hbv]
@@ -335,74 +335,74 @@ theorem cs_xz_unit {b : G3} (hbv : IsVector b) (hb : magnitude b ≠ 0) :
   exact div_self (pow_ne_zero 2 hb)
 
 /-- Rotating back undoes the alignment. -/
-theorem unalignSP_alignSP {b : G3} (hbv : IsVector b) (hb : magnitude b ≠ 0) (v : G3) :
-    unalignSP b (alignSP b v) = v := by
-  simp only [unalignSP, alignSP]
+theorem unalignNB_alignNB {b : G3} (hbv : IsVector b) (hb : magnitude b ≠ 0) (v : G3) :
+    unalignNB b (alignNB b v) = v := by
+  simp only [unalignNB, alignNB]
   rw [rotXZ_inv _ _ _ (cs_xz_unit hbv hb) (by ring), rotXY_inv _ _ _ (cs_xy_unit b) (by ring)]
 
-/-- **The alignment sends `b` itself to `|b|*e₁`** — `rotate_b_to_e1` read through `alignSP`. -/
-theorem alignSP_self {b : G3} (hbv : IsVector b) (hb : magnitude b ≠ 0) :
-    alignSP b b = vec (magnitude b) 0 0 := by
-  rw [alignSP, rotXY_aligns_xy_SP hbv,
+/-- **The alignment sends `b` itself to `|b|*e₁`** — `rotate_b_to_e1` read through `alignNB`. -/
+theorem alignNB_self {b : G3} (hbv : IsVector b) (hb : magnitude b ≠ 0) :
+    alignNB b b = vec (magnitude b) 0 0 := by
+  rw [alignNB, rotXY_aligns_xy_NB hbv,
     rotXZ_aligns_xz _ _ _ hb (by rw [magnitude_sq_of_isVector hbv, xyMagnitude_sq])]
 
--- twin: GacalcProofs.G3.projectSP_eq_proj
-/-- **`project_sp = project`:** the standard-position projection of `a` onto `b` is the Hestenes
+-- twin: GacalcProofs.G3.projectNB_eq_proj
+/-- **`project_nb = project`:** the natural-basis projection of `a` onto `b` is the Hestenes
     projection `proj b a`, for any nonzero vector `b` (`|b| ≠ 0`), the `e₃` axis included;
     `a` may be any multivector. In the aligned frame "keep the x-component" is `proj (|b|*e₁)`
-    (`proj_onto_x_axis` + `alignSP_self`); then equivariance of `proj` under both plane rotations,
+    (`proj_onto_x_axis` + `alignNB_self`); then equivariance of `proj` under both plane rotations,
     and undo them. -/
-theorem projectSP_eq_proj {b : G3} (hbv : IsVector b) (hb : magnitude b ≠ 0) (a : G3) :
-    projectSP a b = proj b a := by
-  have hx : vec (alignSP b a).c1 0 0 = proj (alignSP b b) (alignSP b a) := by
-    rw [alignSP_self hbv hb, proj_onto_x_axis (magnitude b) hb]
-  rw [projectSP, hx]
-  simp only [alignSP, unalignSP]
+theorem projectNB_eq_proj {b : G3} (hbv : IsVector b) (hb : magnitude b ≠ 0) (a : G3) :
+    projectNB a b = proj b a := by
+  have hx : vec (alignNB b a).c1 0 0 = proj (alignNB b b) (alignNB b a) := by
+    rw [alignNB_self hbv hb, proj_onto_x_axis (magnitude b) hb]
+  rw [projectNB, hx]
+  simp only [alignNB, unalignNB]
   rw [proj_rotXZ_equivariant _ _ (cs_xz_unit hbv hb), proj_rotXY_equivariant _ _ (cs_xy_unit b),
       rotXZ_inv _ _ _ (cs_xz_unit hbv hb) (by ring), rotXY_inv _ _ _ (cs_xy_unit b) (by ring)]
 
-/-- **`reject_sp = reject`:** the standard-position rejection is the vector rejection
+/-- **`reject_nb = reject`:** the natural-basis rejection is the vector rejection
     `a − proj b a` (`vecReject`), hence the Hestenes `reject b a` for vectors (`reject_vec_eq`). -/
-theorem rejectSP_eq_vecReject {b : G3} (hbv : IsVector b) (hb : magnitude b ≠ 0) (a : G3) :
-    rejectSP a b = vecReject b a := by
-  simp only [rejectSP, vecReject, projectSP_eq_proj hbv hb]
+theorem rejectNB_eq_vecReject {b : G3} (hbv : IsVector b) (hb : magnitude b ≠ 0) (a : G3) :
+    rejectNB a b = vecReject b a := by
+  simp only [rejectNB, vecReject, projectNB_eq_proj hbv hb]
 
--- twin: GacalcProofs.G3.rejectSP_eq_reject
-theorem rejectSP_eq_reject {a b : G3} (hav : IsVector a) (hbv : IsVector b)
-    (hb : magnitude b ≠ 0) (hbn : normSq b ≠ 0) : rejectSP a b = reject b a := by
-  rw [rejectSP_eq_vecReject hbv hb, vecReject, reject_vec_eq hbv hav hbn]
+-- twin: GacalcProofs.G3.rejectNB_eq_reject
+theorem rejectNB_eq_reject {a b : G3} (hav : IsVector a) (hbv : IsVector b)
+    (hb : magnitude b ≠ 0) (hbn : normSq b ≠ 0) : rejectNB a b = reject b a := by
+  rw [rejectNB_eq_vecReject hbv hb, vecReject, reject_vec_eq hbv hav hbn]
 
 /-! ### The rejection as the book defines it: rotate, keep what is off the x-axis, rotate back -/
 
 /-- **The book's rejection:** align `b` onto the x-axis, keep everything of `a`'s image except its
-    x-component (for a vector, its `(y, z)` part), and rotate back. `rejectSP` is the Python form
-    `a − project_sp a b`; `rejectSP_eq_rotate_keep_rest` proves the two are the same. -/
-noncomputable def rejectSPByRotation (a b : G3) : G3 :=
-  unalignSP b (sub (alignSP b a) (vec (alignSP b a).c1 0 0))
+    x-component (for a vector, its `(y, z)` part), and rotate back. `rejectNB` is the Python form
+    `a − project_nb a b`; `rejectNB_eq_rotate_keep_rest` proves the two are the same. -/
+noncomputable def rejectNBByRotation (a b : G3) : G3 :=
+  unalignNB b (sub (alignNB b a) (vec (alignNB b a).c1 0 0))
 
 /-- Rotating back distributes over subtraction (both elementary rotations are linear). -/
-theorem unalignSP_sub (b u w : G3) :
-    unalignSP b (sub u w) = sub (unalignSP b u) (unalignSP b w) := by
-  simp only [unalignSP, rotXZ_apply, rotXY_apply, sub]; ext <;> ring
+theorem unalignNB_sub (b u w : G3) :
+    unalignNB b (sub u w) = sub (unalignNB b u) (unalignNB b w) := by
+  simp only [unalignNB, rotXZ_apply, rotXY_apply, sub]; ext <;> ring
 
-/-- **The two definitions of the rejection agree:** `a − project_sp a b` (Python's `reject_sp`) is the
+/-- **The two definitions of the rejection agree:** `a − project_nb a b` (Python's `reject_nb`) is the
     book's rotate / keep the rest / rotate back, because rotating back undoes the alignment of `a` and
     distributes over the subtraction. For any nonzero vector `b` and any `a`. -/
-theorem rejectSP_eq_rotate_keep_rest {b : G3} (hbv : IsVector b) (hb : magnitude b ≠ 0) (a : G3) :
-    rejectSP a b = rejectSPByRotation a b := by
-  rw [rejectSPByRotation, unalignSP_sub, unalignSP_alignSP hbv hb]
+theorem rejectNB_eq_rotate_keep_rest {b : G3} (hbv : IsVector b) (hb : magnitude b ≠ 0) (a : G3) :
+    rejectNB a b = rejectNBByRotation a b := by
+  rw [rejectNBByRotation, unalignNB_sub, unalignNB_alignNB hbv hb]
   rfl
 
 /-- **For a vector, what is kept is its `(y, z)` part:** the aligned image of a vector has no scalar,
     bivector or pseudoscalar part, so subtracting its x-component leaves `(0, y, z)`, the rejection's
-    coordinates in standard position. -/
-theorem rejectSPByRotation_eq_keep_yz {a : G3} (ha : IsVector a) (b : G3) :
-    rejectSPByRotation a b = unalignSP b (vec 0 (alignSP b a).c2 (alignSP b a).c3) := by
+    coordinates after the alignment. -/
+theorem rejectNBByRotation_eq_keep_yz {a : G3} (ha : IsVector a) (b : G3) :
+    rejectNBByRotation a b = unalignNB b (vec 0 (alignNB b a).c2 (alignNB b a).c3) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
-  have h : sub (alignSP b a) (vec (alignSP b a).c1 0 0)
-      = vec 0 (alignSP b a).c2 (alignSP b a).c3 := by
-    simp only [alignSP, rotXZ_apply, rotXY_apply, sub, vec, has, ha12, ha13, ha23, ha123]
+  have h : sub (alignNB b a) (vec (alignNB b a).c1 0 0)
+      = vec 0 (alignNB b a).c2 (alignNB b a).c3 := by
+    simp only [alignNB, rotXZ_apply, rotXY_apply, sub, vec, has, ha12, ha13, ha23, ha123]
     ext <;> ring
-  rw [rejectSPByRotation, h]
+  rw [rejectNBByRotation, h]
 
 end GacalcProofs.G3

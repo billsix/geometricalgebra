@@ -62,7 +62,7 @@ is the dot product :math:`\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}`, and
 :math:`\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}`, now with a part in each of the three coordinate
 planes. The companion notebook computes each step with symbolic coordinates; the Lean proofs are
 ``project_add_reject`` (``proofs/GacalcProofs/Projection3D.lean``) and ``mul_proj_eq_dot`` and
-``mul_eq_proj_dot_add_reject_wedge`` (``proofs/GacalcProofs/StandardPosition.lean``).
+``mul_eq_proj_dot_add_reject_wedge`` (``proofs/GacalcProofs/NaturalBasis.lean``).
 
 .. toctree::
    :maxdepth: 1

@@ -12,19 +12,19 @@
 # ---
 
 # %% [markdown]
-# # sp4 — in standard position the projection is just a coordinate
+# # nb4 — with $\vec{\mathbf{a}}$ on $\vec{\mathbf{e}}_1$ the projection is just a coordinate
 #
 # With $\vec{\mathbf{a}}'$ on the e_1 axis, projecting onto it is trivial: the
 # projection of $\vec{\mathbf{x}}'$ is its first coordinate (blue), and the rejection is
 # its second coordinate (green). Built with the `epix` package;
-# `tools/render_epix_figures.py` writes `_static/epix/sp4.{pdf,png}`. CC0.
+# `tools/render_epix_figures.py` writes `_static/epix/nb4.{pdf,png}`. CC0.
 
 # %%
 from __future__ import annotations
 
 import math
 
-from _projection_scene import A_ROT, B_ROT, PROJ_ROT, SP_LOWER_LEFT, SP_UPPER_RIGHT
+from _projection_scene import A_ROT, B_ROT, NB_LOWER_LEFT, NB_UPPER_RIGHT, PROJ_ROT
 
 from gacalc.epixscene.scene2d import (
     BLUE,
@@ -43,7 +43,7 @@ fig: PendingFigure
 # basis=False: the figure's own vector lies along e_1 at about unit length, so a basis
 # arrow and label would sit under it and collide with its label
 with unit_circle_scene(
-    lower_left=SP_LOWER_LEFT, upper_right=SP_UPPER_RIGHT, basis=False
+    lower_left=NB_LOWER_LEFT, upper_right=NB_UPPER_RIGHT, basis=False
 ) as fig:
     vector(
         head=A_ROT,

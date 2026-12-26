@@ -115,8 +115,8 @@ would add a curve unrelated to the point.
 
 - **Have the circle, no grid (28):** `boot-project-product`, `boot-rotate`,
   `boot-rotate-from-projection`, `boot-rotate-onesided`, `boot-rotate-sandwich`,
-  `boot-sp2` to `boot-sp5`, `rotate-goal`, `rotate1` to `rotate9`, `rotate-ab-goal`,
-  `rotate-ab-step1` to `step3`, `sp1` to `sp5`. The disc is drawn in nearly the
+  `boot-nb2` to `boot-nb5`, `rotate-goal`, `rotate1` to `rotate9`, `rotate-ab-goal`,
+  `rotate-ab-step1` to `step3`, `nb1` to `nb5`. The disc is drawn in nearly the
   background's gray, so in most of them only the outline shows.
 - **Have neither (14):** `add1` to `add3`, `sub1`, `sub2`, `proj1` to `proj3`,
   `boot-product`, `geom-angle`, `geom-line`, `geom-parallelogram`, `geom-segment`,

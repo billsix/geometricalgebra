@@ -21,8 +21,8 @@ with a section in `CLAUDE.md`.
   sign went away. Two pages that had said "read them with the names exchanged" now say
   which names Lean uses; `product-from-projection` gained one such note, since the Lean
   theorem states `b * a`.
-- **Figures.** Labels follow. `boot_sp2` to `boot_sp5` were deleted: they were `sp2` to
-  `sp5` with the names exchanged.
+- **Figures.** Labels follow. `boot_nb2` to `boot_nb5` were deleted: they were `nb2` to
+  `nb5` with the names exchanged.
 - **Notebooks.** The companion notebooks' input variable is `x` (coordinates `x_1`,
   `x_2`). The four reference notebooks about functions use `x` in the plane and
   `x_space` in space, both written `x`.

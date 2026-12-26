@@ -251,11 +251,10 @@ Set by William Emerison Six <billsix@gmail.com> while revising
 - **Numbers in figure labels are computed, never typed:** a notebook-local
   `tex(value) = sympy.latex(at_values(value, values))` fills the label, so it stays
   right when the values change (`frame-qr-2d.py`, `frame-qr-3d.py`).
-- **Rotations are the taught ones** (`Vector.rotate`,
-  `standardposition.rotation_from_to` with `inverse(R)`, `standardposition.in_plane` for
-  a coordinate plane in 𝒢₃), never a local function taking a cosine and a sine, and
-  every construction uses only results taught before it:
-  `tasks/reference/teaching-order-and-dependencies.md`.
+- **Rotations are the taught ones** (`Vector.rotate`, `naturalbasis.rotation_from_to`
+  with `inverse(R)`, `naturalbasis.in_plane` for a coordinate plane in 𝒢₃), never a
+  local function taking a cosine and a sine, and every construction uses only results
+  taught before it: `tasks/reference/teaching-order-and-dependencies.md`.
 - **Where arrows meet tip to tip, draw the result first and its parts after**, so the
   parts' heads sit on top (`tasks/archive/2026/11/17/arrowheads-past-their-points.md`).
 - **When symbolic is too slow or unreadable, keep numbers and say why in the notebook.**

@@ -32,8 +32,8 @@
 # every result is a formula for every $\vec{\mathbf{x}}$ and every nonzero
 # $\vec{\mathbf{a}}$, and checks that the result is the projection and that projection
 # and rejection add back to $\vec{\mathbf{x}}$. Numbers appear only to draw the figures.
-# The Lean theorems are `projectSP_eq_proj` and `rejectSP_eq_reject` in
-# `proofs/GacalcProofs/StandardPosition.lean`.
+# The Lean theorems are `projectNB_eq_proj` and `rejectNB_eq_reject` in
+# `proofs/GacalcProofs/NaturalBasis.lean`.
 
 # %%
 import sympy
@@ -43,8 +43,8 @@ from gacalc.base import Real
 from gacalc.epixscene.figures import proof_projection_3d as figures
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g3 import G, Vector, e_1, e_2, e_3
+from gacalc.naturalbasis import in_plane, rotation_from_to
 from gacalc.nbdisplay import at_values, show_difference, values_for
-from gacalc.standardposition import in_plane, rotation_from_to
 
 # %% [markdown]
 # ## The vectors

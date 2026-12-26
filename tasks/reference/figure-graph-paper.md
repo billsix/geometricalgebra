@@ -61,7 +61,7 @@ most two grids.
   `geometric_product.rotor`): the image lies on the relative sheet's axis, so the sheet
   shows nothing the arrow does not.
 - **Step-by-step constructions whose vectors change sheet from step to step**
-  (`rotate1`–`4`, the `rotate_ab` and `proof_rotate_from_a_to_b` turns, `sp3`–`4`, the
+  (`rotate1`–`4`, the `rotate_ab` and `proof_rotate_from_a_to_b` turns, `nb3`–`4`, the
   `boot_rotate*` one-sided and sandwich figures): the given figure and the result carry
   the sheet; the intermediate turns do not, so the reader is not shown a new grid at
   every step.

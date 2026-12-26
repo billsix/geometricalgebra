@@ -37,7 +37,7 @@
 # Every coordinate is a symbol; numbers appear only to draw the figures. The Lean
 # theorems are `project_add_reject` and `reject_eq_proj_normal`
 # (`proofs/GacalcProofs/Projection3D.lean`), and `mul_proj_eq_dot` and
-# `mul_eq_proj_dot_add_reject_wedge` (`proofs/GacalcProofs/StandardPosition.lean`).
+# `mul_eq_proj_dot_add_reject_wedge` (`proofs/GacalcProofs/NaturalBasis.lean`).
 
 # %%
 # twin: GacalcProofs.G3.project_add_reject

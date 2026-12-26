@@ -174,7 +174,7 @@ gaps it found, all fixed in the second pass:
 After an operation is rederived, a sentence starting "In gacalc" names the library's
 call, and a check subtracts the derived result from it: `Vector.project`, `reject` and
 `reflect` (the factory form in the check, the method named beside it),
-`x.rotate_90_degrees()`, `x.rotate(theta)`, `standardposition.rotation_from_to`,
+`x.rotate_90_degrees()`, `x.rotate(theta)`, `naturalbasis.rotation_from_to`,
 `versor_rotation`, `projection_rotation`, `a.signed_area(b)`, `a.dual()`, and
 `Frame((a, b))` with its perpendicular vectors, coefficient table, map, both inverses
 and reciprocal vectors. Where a formula is gacalc's own definition, the text says so.

@@ -1,7 +1,7 @@
 import Mathlib
 import GacalcProofs.G2
 import GacalcProofs.Sandwich
-import GacalcProofs.StandardPosition2D
+import GacalcProofs.NaturalBasis2D
 
 /-! # Rotation from scratch, and the geometric product derived from it (2D)
 
@@ -137,7 +137,7 @@ theorem rot_basis_decomp (θ : ℝ) (v : G2) :
 -- twin: GacalcProofs.rot_eq_rotPlane
 /-- **The angle rotation is the plane rotation with `(c, s) = (cos(θ), sin(θ))`:** on a vector,
     `rot θ v = rotPlane (cos θ) (sin θ) v`. The bridge between the precalculus development (`rot`, by an
-    angle) and the standard-position one (`rotPlane`, by a `(cos, sin)` pair read off coordinates). -/
+    angle) and the natural-basis one (`rotPlane`, by a `(cos, sin)` pair read off coordinates). -/
 theorem rot_eq_rotPlane (θ : ℝ) {v : G2} (hv : G2.IsVector v) :
     rot θ v = G2.rotPlane (cos θ) (sin θ) v := by
   obtain ⟨hs, h12⟩ := hv

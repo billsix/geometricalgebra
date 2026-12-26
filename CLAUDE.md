@@ -81,17 +81,17 @@ need:
   Deliberately NO dot/triple aliases (the dot of two vectors is
   `a.dot(b).scalar_part()`, the triple product `measure.signed_volume`); grad/div/curl
   out of scope.
-- `src/gacalc/standardposition.py` — **standard-position (frame-reduction)
-  `project_sp`/`reject_sp`**: project/reject a vector onto another by rotating `b` onto
+- `src/gacalc/naturalbasis.py` — **natural-basis (frame-reduction)
+  `project_nb`/`reject_nb`**: project/reject a vector onto another by rotating `b` onto
   the `e_1` axis with elementary coordinate-plane rotations, projecting there, and
   rotating back — a deliberate *duplicate* of the canonical Hestenes `project`/`reject`,
-  proven equal in `proofs/GacalcProofs/StandardPosition.lean` (`projectSP_eq_proj` /
-  `rejectSP_eq_reject`). Also `rotation_from_to(from_vector, to_vector)`, the book's 𝒢₂
+  proven equal in `proofs/GacalcProofs/NaturalBasis.lean` (`projectNB_eq_proj` /
+  `rejectNB_eq_reject`). Also `rotation_from_to(from_vector, to_vector)`, the book's 𝒢₂
   direction-to-direction rotation (no general projection, no geometric product) as an
   `InvertibleFunction`, which the projection proof builds on, and
   `in_plane(rotation, first, second, v)`, which applies a 2D rotation in the plane of
   two basis vectors (one turn of the 3D constructions). See
-  `tasks/reference/reduction-to-standard-position.md`.
+  `tasks/reference/reduction-to-natural-basis.md`.
 - **The 𝒢₂ quarter turn** (generated into `g2.py` only): `Vector.rotate_90_degrees()` +
   the module-level `rotate_90_degrees()` factory — both `= v * e_12` (the unit
   pseudoscalar, `(x, y) -> (-y, x)`), exact, 𝒢₂-only. Rationale:
@@ -318,16 +318,16 @@ docs):**
   unconditional `sympy.sqrt`/`sympify` (guarded by `tests/test_numeric_magnitude.py`).
 - **Terminology:** 𝒢ₙ denotes the *algebra*; an instance is an *element of* 𝒢ₙ; classes
   are named after their algebra; the dimension parameter is `n` (never `grade`).
-- **"Reduction to standard position" is an accepted duplicate-definition theme** — an
-  operation may additionally have a standard-position (frame-reduction) variant that
-  rotates the figure to a standard frame, does the easy version, and rotates back; the
+- **"Reduction to the natural basis" is an accepted duplicate-definition theme** — an
+  operation may additionally have a natural-basis (frame-reduction) variant that rotates
+  the figure to a standard frame, does the easy version, and rotates back; the
   Hestenes-derived definition stays the canonical/primary one. Mark the variant with an
-  `SP`/`_sp` suffix — Lean `projectSP`/`rejectSP`, Python `project_sp`/`reject_sp` — the
+  `NB`/`_nb` suffix — Lean `projectNB`/`rejectNB`, Python `project_nb`/`reject_nb` — the
   stand-in for a prime. Same spirit as the duplicate 𝒢₂ `rotate_90_degrees`. It is also
   a **non-circular bootstrap**: 3 elementary plane rotations (`rotXY`/`rotXZ`/`rotYZ`,
   not versors) → project/reject + the geometric product/cross via reduce-to-2-D → a
   **general rotation defined from project/reject** (`transforms.projection_rotation`).
-  Full theme + the arc: `tasks/reference/reduction-to-standard-position.md`.
+  Full theme + the arc: `tasks/reference/reduction-to-natural-basis.md`.
 
 Deep mechanics + every "Caveat —" block (frozen+slots property-write quirk,
 frozen≠hashable, coefficient-view re-simplify on `Gn`, custom blade display symbols,
@@ -860,7 +860,7 @@ blade) ones; they are not the definition. Results built on an operation, such as
 operation is built from keeps the operation's name, with the special argument
 (`R_{π/2}(x)` before `R_θ(x)`; `proj_{e₁}(x)` before `proj_a(x)`). It is stated directly
 as its own equation, never derived from the general case
-(`tasks/reference/reduction-to-standard-position.md`, "Base case, then general case"). A
+(`tasks/reference/reduction-to-natural-basis.md`, "Base case, then general case"). A
 page's companion notebook computes every step with symbolic coordinates, uses numbers
 only to draw each step with live ePiX, and shows both sides of each check before their
 difference (William Emerison Six <billsix@gmail.com>, 2026-11-17). That difference is
@@ -872,9 +872,9 @@ equality gets that display: one true by definition, an inverse's round trip, a r
 an earlier check, and a property restated for each new way of writing the same rotation
 are stated in a sentence instead (`tasks/reference/book-notebook-teaching-style.md`,
 item 14). Every construction uses only results taught before it, and rotations come from
-the ones the book built (`Vector.rotate`, `standardposition.rotation_from_to`): the
-rule, the teaching order and the dependency graph (`book/docs/proof-dependencies.dot`,
-checked by `python tools/check_proof_graph.py`) are in
+the ones the book built (`Vector.rotate`, `naturalbasis.rotation_from_to`): the rule,
+the teaching order and the dependency graph (`book/docs/proof-dependencies.dot`, checked
+by `python tools/check_proof_graph.py`) are in
 `tasks/reference/teaching-order-and-dependencies.md`. Detail:
 `tasks/reference/book-outline.md` ("Pedagogical principles"). **A property comes out of
 the derivation:** derive an operation's formula from what the reader already has, and
@@ -947,7 +947,7 @@ unless the maintainer overrides it for that request:
    conventions).
 
 The projection proof is the model trio: `book/docs/proof-projection.rst` +
-`notebooks/proof-projection.py` + `proofs/GacalcProofs/StandardPosition.lean`. A Lean
+`notebooks/proof-projection.py` + `proofs/GacalcProofs/NaturalBasis.lean`. A Lean
 theorem and its Python twins (a test, a notebook) carry the same
 `twin: <qualified Lean name>` comment, so `git grep` finds them all when one changes;
 the convention and the "verify, don't derive" notebook method are in

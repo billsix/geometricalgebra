@@ -26,7 +26,7 @@
 # Companion to *Projection*. Let its input be $\vec{\mathbf{x}} = \vec{\mathbf{b}}$. The
 # projection of $\vec{\mathbf{b}}$ onto $\vec{\mathbf{a}}$ is the part of
 # $\vec{\mathbf{b}}$ along $\vec{\mathbf{a}}$; the rejection is the part across.
-# (*Proof: Projection by Rotating to Standard Position* derives how to compute them.)
+# (*Proof: Projection by Reduction to the Natural Basis* derives how to compute them.)
 # This notebook draws the two parts, checks that they add back to $\vec{\mathbf{b}}$,
 # and then multiplies each part by $\vec{\mathbf{a}}$: the part along gives a plain
 # number and the part across gives a piece of plane. Those two products split

@@ -1,7 +1,7 @@
 import GacalcProofs.Trig
 import GacalcProofs.Measures
 import GacalcProofs.Projection3D
-import GacalcProofs.StandardPosition2D
+import GacalcProofs.NaturalBasis2D
 import GacalcProofs.Bootstrap2D
 import GacalcProofs.ProjectionRotation3D
 import GacalcProofs.ReciprocalFrame2D

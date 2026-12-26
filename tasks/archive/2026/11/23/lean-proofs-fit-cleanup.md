@@ -25,9 +25,9 @@ after phase 7).
    that cited the wrong theorem or a vanished one were fixed.
 2. **Removed what nothing used.** `RotateComponents.lean` and `Normalize.lean`
    (`normalizeVec` moved into `ProjectionRotation3D`), 13 wrappers of
-   `ProjectionRotation3D`, nine `CrossStandardPosition` lemmas, the `IsScalar` apparatus
-   and unused recognizers, and about 15 single theorems. The one-shot helper that did
-   the deletions was removed at archive and is in git history.
+   `ProjectionRotation3D`, nine `CrossNaturalBasis` lemmas, the `IsScalar` apparatus and
+   unused recognizers, and about 15 single theorems. The one-shot helper that did the
+   deletions was removed at archive and is in git history.
 3. **One proof per fact.** `isEvenVersor_versorFromVectors` moved to `Sandwich`, so the
    general even-versor lemmas serve everywhere (five special cases deleted); four 𝒢₃
    `_coord` twins went; `expBivector` is `fullAngleRotor`; `|uvec α| = 1` is stated
@@ -38,13 +38,13 @@ after phase 7).
    `(b a) a = |a|² b`), `Trig.lagrange_property` and `normSq_versorFromVectors` (through
    `Lagrange.lean`), and `sandwich_fixes_own_*` (through `sandwich_of_commute`).
 5. **Restated over objects.** `RotateFromTo2D`,
-   `CrossStandardPosition.cross_via_reduction_of_vectors` (through `alignSP`),
-   `Measures` (`G2.signedArea`, `G2.area`), `G1` (`IsVector` objects, `sub`/`neg`, the
-   addition laws) and `ProjectionRotation3D` (no `_coord` theorem left; the plane lemmas
-   take any bivector; `hfn`/`htn` derived).
+   `CrossNaturalBasis.cross_via_reduction_of_vectors` (through `alignNB`), `Measures`
+   (`G2.signedArea`, `G2.area`), `G1` (`IsVector` objects, `sub`/`neg`, the addition
+   laws) and `ProjectionRotation3D` (no `_coord` theorem left; the plane lemmas take any
+   bivector; `hfn`/`htn` derived).
 6. **Where Lean differed from the book or Python.** Contractions are zero when the left
    grade exceeds the right; the book's rotate / keep the rest / rotate back rejection is
-   proved equal to Python's (`rejectSP_eq_rotate_keep_rest`); the peel's coordinates and
+   proved equal to Python's (`rejectNB_eq_rotate_keep_rest`); the peel's coordinates and
    the iterated rejection are proved equal to `frame.py`'s; `proj_a b = (b·a)*a⁻¹` is
    proved in 3D.
 7. **Results the book states that Lean lacked.** Reflection as `d * v * d⁻¹`, twice, in

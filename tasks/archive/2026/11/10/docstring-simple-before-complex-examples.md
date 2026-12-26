@@ -18,8 +18,8 @@ committed one step per file group:
   break "use the constant"), and methods whose examples were already simple.
   `__lt__`/`__gt__` examples are parenthesized, because Python chains `<` with `==`.
 - **The other hand-written modules:** 41 callables in `transforms.py`, `functions.py`,
-  `gn.py`, `frame.py`, `measure.py`, `standardposition.py` (`vectorcalc.cross` already
-  led with simple ones). Six existing examples that called `translate`/`uniform_scale`
+  `gn.py`, `frame.py`, `measure.py`, `naturalbasis.py` (`vectorcalc.cross` already led
+  with simple ones). Six existing examples that called `translate`/`uniform_scale`
   positionally were changed to `b=`/`m=` (the protected-name keyword rule).
 - **The generator** (`tools/gen_specialized.py`): the existing example-bearing
   `CUSTOM_METHOD_DOCS` entries got simple cases first, and the ~105 entries that

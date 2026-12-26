@@ -78,11 +78,11 @@ values: list[tuple[sympy.Symbol, Real]] = [
 # %% [markdown]
 # ## The product from projection
 #
-# Let Step 2's input be $\vec{\mathbf{b}}$. It puts $\vec{\mathbf{b}}$ in
-# $\vec{\mathbf{a}}$'s standard position: Step 1's rotation by minus the angle of
-# $\vec{\mathbf{a}}$ carries $\vec{\mathbf{b}}$ to $(b'_1, b'_2)$. $b'_1$ is the signed
-# length of $\vec{\mathbf{b}}$'s shadow on $\vec{\mathbf{a}}$ and $b'_2$ its height
-# above $\vec{\mathbf{a}}$.
+# Let Step 2's input be $\vec{\mathbf{b}}$. It puts $\vec{\mathbf{b}}$ where
+# $\vec{\mathbf{a}}$ lies along $\vec{\mathbf{e}}_1$: Step 1's rotation by minus the
+# angle of $\vec{\mathbf{a}}$ carries $\vec{\mathbf{b}}$ to $(b'_1, b'_2)$. $b'_1$ is
+# the signed length of $\vec{\mathbf{b}}$'s shadow on $\vec{\mathbf{a}}$ and $b'_2$ its
+# height above $\vec{\mathbf{a}}$.
 
 # %%
 measured: Vector = b.rotate(-sympy.atan2(a_2, a_1)).simplified()

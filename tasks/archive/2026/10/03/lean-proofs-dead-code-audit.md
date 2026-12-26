@@ -27,7 +27,7 @@ vestigial.
 2. Each zero-ref name was triaged by its docstring as a **deliberate result** (a named
    geometric fact, algebra law, identity, or coverage-table entry: keep) or an
    **orphaned helper** (candidate for action). The first-scan candidates were in
-   `CrossStandardPosition` (`reduceToPlane_*`, `cross_rotXY/XZ/YZ_equivariant`,
+   `CrossNaturalBasis` (`reduceToPlane_*`, `cross_rotXY/XZ/YZ_equivariant`,
    `cross_reduced`, `rotYZ_fixes_e1`), `Sandwich` (`sandwich_ahat`,
    `sandwich_plane_invariant`, `sandwich_sub`, `sandwich_comp`), `RotateComponents`,
    `Normalize` (`magnitude_normalizeVec`), `TrigEquiv` (`cos_between_uvec`), `G2`/`G3`
@@ -44,10 +44,10 @@ vestigial.
 - **The ~60 zero-reference theorems were all deliberate results.** They were named
   proven facts (`cross_anticomm_vec`, `normSq_reflectVec`, the `sandwich_*` properties,
   the exp-is-a-unit-versor lemmas, `mul_eq_proj_dot_add_reject_wedge`, the area/Lagrange
-  forms, …) or documented construction steps (`CrossStandardPosition.lean` is a file of
-  standalone reduction-to-standard-position results that do not cite each other by
-  design; cf. `tasks/reference/reduction-to-standard-position.md`). Removing them would
-  delete certified GA facts.
+  forms, …) or documented construction steps (`CrossNaturalBasis.lean` is a file of
+  standalone reduction-to-natural-basis results that do not cite each other by design;
+  cf. `tasks/reference/reduction-to-natural-basis.md`). Removing them would delete
+  certified GA facts.
 - **No `@[simp]`/`@[ext]` tags** were on any candidate, so the grep counts were
   reliable.
 - **The only genuine dead code** was the `_dot` helper orphans created by the
@@ -57,7 +57,7 @@ vestigial.
 
 No removals and no "dead" comments: everything in the corpus was an intentional result
 or machinery; the default for an uncited result is keep. One adjacent, non-dead
-observation was flagged to the maintainer without action: the `CrossStandardPosition`
+observation was flagged to the maintainer without action: the `CrossNaturalBasis`
 equivariance/reduce steps were proven but not yet assembled into a single
 cross-product-via-reduction capstone. That capstone was later done in
-`tasks/archive/2026/10/22/lean-cross-standard-position-capstone.md`.
+`tasks/archive/2026/10/22/lean-cross-natural-basis-capstone.md`.

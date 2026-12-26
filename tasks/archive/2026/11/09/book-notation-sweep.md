@@ -30,7 +30,7 @@ Every §3.4 case, per `CLAUDE.md` › "Math notation for readers":
 - **Primes:** `b'_1`, `b'_2`, `b'_3` in `proof-cross.rst` and
   `notebooks/proof-cross.py`.
 - **The basis spelling:** every `\vec{e}_i` / `\vec{e_i}` → `e_i` across the pages.
-- **The `sp2` alt text:** "the angle theta" (the figure and the prose use θ).
+- **The `nb2` alt text:** "the angle theta" (the figure and the prose use θ).
 - **`vector-addition`:** `translate(b=b)` / `translate(b=-b)`, keyword as the page says,
   and `\text{translate}(b = \vec{b})(\vec{v})` in the formula.
 - **`README.md`:** `3 * e_1 + 4 * e_2` and `3 * G.e_1 + 4 * G.e_2` spaced.

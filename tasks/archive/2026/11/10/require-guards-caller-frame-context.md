@@ -19,7 +19,7 @@ Each message now names the calling function and its call site, e.g.
   named by their qualified name, e.g. `Frame.to_invertible_function.<locals>.forward`
   where the old message said "a frame's map".
 - **Call sites:** 30, in `base.py`, `frame.py`, `measure.py`, `nbplotutils.py`,
-  `standardposition.py`, `transforms.py`, `vectorcalc.py`. The generator emits none. The
+  `naturalbasis.py`, `transforms.py`, `vectorcalc.py`. The generator emits none. The
   doctests show the guard inside a small function (`double`, `total`, `first_of_frame`),
   so the message visibly names it. `tests/test_frame.py` matches the `name (file:line)`
   form.

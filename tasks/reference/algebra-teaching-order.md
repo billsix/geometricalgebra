@@ -136,8 +136,8 @@ it rests on. Since 2026-11-09 the G2/G3 laws follow Part II's order: addition fi
 (`mul_assoc`, `one_mul`/`mul_one`, `zero_mul`, then `mul_add`/`add_mul`/`sub_mul`/
 `mul_sub`, distributivity last), then the scalar laws. `G2` gained `zero`, and `G3`'s
 `dot` moved into its product section, as in `G2`. Laws that had lived in other files
-moved in: `G2.sub_mul` (from `StandardPosition2D`), and
-`G3.zero_mul`/`add_zero`/`zero_add` (from `ProjectionRotation3D`).
+moved in: `G2.sub_mul` (from `NaturalBasis2D`), and `G3.zero_mul`/`add_zero`/`zero_add`
+(from `ProjectionRotation3D`).
 
 What changed (a pure relocation — no statement, proof, or name altered; `make lean`
 green before and after, the 232-declaration set byte-identical):

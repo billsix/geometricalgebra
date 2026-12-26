@@ -31,9 +31,8 @@ and its purpose. It also records the two things no doc had written down:
 
 The projection trio carries the first tags, as the worked example:
 
-- `proofs/GacalcProofs/StandardPosition.lean`: `projectSP_eq_proj`,
-  `rejectSP_eq_reject`;
-- `tests/test_standardposition.py`: the two `*_matches_canonical_symbolic` tests;
+- `proofs/GacalcProofs/NaturalBasis.lean`: `projectNB_eq_proj`, `rejectNB_eq_reject`;
+- `tests/test_naturalbasis.py`: the two `*_matches_canonical_symbolic` tests;
 - `book/docs/notebooks/proof-projection.py`.
 
 Other pairs that already cite each other in prose get a tag when next touched; no
@@ -53,8 +52,8 @@ The task predated several changes, and the doc was written against the current t
 
 ## Verification
 
-- `lake build GacalcProofs.StandardPosition` passed with the tags in place.
+- `lake build GacalcProofs.NaturalBasis` passed with the tags in place.
 - ruff passed on the tagged test and notebook.
-- The orphan-count pipeline printed 3 for `projectSP_eq_proj` (Lean, test, notebook) and
-  2 for `rejectSP_eq_reject`.
+- The orphan-count pipeline printed 3 for `projectNB_eq_proj` (Lean, test, notebook) and
+  2 for `rejectNB_eq_reject`.
 - Every path cited in the doc exists.

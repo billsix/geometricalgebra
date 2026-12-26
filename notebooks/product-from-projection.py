@@ -44,8 +44,8 @@ from gacalc.base import Real
 from gacalc.epixscene.figures import product_from_projection as figures
 from gacalc.functions import InvertibleFunction
 from gacalc.g2 import Bivector, G, Vector, Versor, e_1, e_2
+from gacalc.naturalbasis import rotation_from_to
 from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
-from gacalc.standardposition import rotation_from_to
 
 # %% [markdown]
 # Two general vectors:

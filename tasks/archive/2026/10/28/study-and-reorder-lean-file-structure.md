@@ -52,9 +52,9 @@ and already read docstring → def(s) → concept-grouped lemmas, dependency-cor
 are parallel `namespace G2` / `namespace G3` blocks, each itself def-then-lemma). None
 defines basis constants, so none had the basis-after-operations problem the core files
 had. Reordering a coherent 300–700-line concept file (`Sandwich` 734,
-`ProjectionRotation3D` 515, `CrossStandardPosition` 387) would be churn with real
-breakage risk, so they were left as-is — the "don't manufacture churn / stop when the
-goal is met" discretion, not a deferral.
+`ProjectionRotation3D` 515, `CrossNaturalBasis` 387) would be churn with real breakage
+risk, so they were left as-is — the "don't manufacture churn / stop when the goal is
+met" discretion, not a deferral.
 
 ## Decisions & judgment calls
 

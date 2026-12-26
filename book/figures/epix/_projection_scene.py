@@ -1,4 +1,4 @@
-"""Shared vectors for the 2D projection / rejection figures (``proj1`` … ``sp5``).
+"""Shared vectors for the 2D projection / rejection figures (``proj1`` … ``nb5``).
 
 The result figures show x projected onto the line through a; the derivation figures
 (``sp*``) rotate the whole picture so a lies on the e_1 axis, read the projection off as
@@ -44,15 +44,15 @@ PROJ: Point = _project_point(a=A, b=B)  # project(a, b): along b
 LINE_LOW: Point = Point(x=-0.55 * B.x1(), y=-0.55 * B.x2())
 LINE_HIGH: Point = Point(x=1.65 * B.x1(), y=1.65 * B.x2())
 
-# Standard position: rotate everything by -B_ANGLE, so a lands on the e_1 axis at (|a|, 0)
+# Onto e_1: rotate everything by -B_ANGLE, so a lands on the e_1 axis at (|a|, 0)
 # and x's angle drops from 66° to 46°. The projection is then just x's first coordinate.
 A_ROT: Point = polar(radius=A_LENGTH, angle=A_ANGLE - B_ANGLE)
 B_ROT: Point = polar(radius=B_LENGTH, angle=0.0)
 PROJ_ROT: Point = Point(x=A_ROT.x1(), y=0.0)  # keep x, drop y
 
-# One box for the upright (result) figures, one for the standard-position figures (b on
+# One box for the upright (result) figures, one for the natural-basis figures (b on
 # the e_1 axis pushes the useful area to the right). Same UNIT_SCALE_IN, so one scale.
 PROJ_LOWER_LEFT: Point = Point(x=-0.6, y=-0.45)
 PROJ_UPPER_RIGHT: Point = Point(x=1.7, y=1.5)
-SP_LOWER_LEFT: Point = Point(x=-0.6, y=-0.5)
-SP_UPPER_RIGHT: Point = Point(x=1.7, y=1.5)
+NB_LOWER_LEFT: Point = Point(x=-0.6, y=-0.5)
+NB_UPPER_RIGHT: Point = Point(x=1.7, y=1.5)

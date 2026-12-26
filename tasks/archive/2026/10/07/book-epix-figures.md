@@ -21,7 +21,7 @@ Outline: `tasks/reference/book-outline.md`.
    subtraction figures (2D); promoted the generic 2D helpers out of `_rotation_scene.py`
    into a shared `_scene2d.py`.
 2. `tasks/archive/2026/10/07/book-epix-figures-step-2-projection-2d.md` — projection +
-   rejection: the result, then the rotate-to-standard-position derivation (filled
+   rejection: the result, then the rotate-to-natural-basis derivation (filled
    `proof-projection.rst`'s TODO figures).
 3. `tasks/archive/2026/10/07/book-epix-figures-step-3-projection-3d.md` — projection +
    rejection in 3D onto the `e_12`, `e_23`, `e_31` planes; the first 3D figures, a new

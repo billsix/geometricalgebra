@@ -8,7 +8,7 @@ wrong place — not beside the item they named. The worst cases: `proj3` drew th
 `a = proj_b a + rej_b a` along the blue **projection** segment (so it read as the
 projection's label, not a statement about `a`); the 3D `proj3d-e31` had its `proj` and
 `rej` labels overlapping outright (their segments are near-collinear in the projection);
-`proj3d-e12`/`-e23` crowded the proj/rej/axis labels; and `proj2`/`sp5` collided `b`
+`proj3d-e12`/`-e23` crowded the proj/rej/axis labels; and `proj2`/`nb5` collided `b`
 with the `proj_b a` label near `b`'s head. All were fixed by **label placement only**
 (adjusting each `epix.label` / `vector(...)` call's `at`/`offset`/`align`) — no
 geometry, scene, or color changed — verified figure-by-figure with the render→view loop,
@@ -27,9 +27,9 @@ so the `check_epix_keywords` gate passed unchanged.
   itself** (moved into the `vector(head=A, …)` call, offset up-left above the `a` head)
   instead of a separate `epix.label` at the projection midpoint; it no longer reads as
   the projection's label.
-- **`proj2`, `sp5`** — `\vec b` pushed up-right (`align=l`) and `proj_{\vec b}\,\vec a`
+- **`proj2`, `nb5`** — `\vec b` pushed up-right (`align=l`) and `proj_{\vec b}\,\vec a`
   pushed down-left (`align=r`), so they no longer collide near `b`'s head.
-- **`sp4`** — `a'_x` nudged left, `\vec b'` nudged right, apart below the x-axis.
+- **`nb4`** — `a'_x` nudged left, `\vec b'` nudged right, apart below the x-axis.
 - **`proj3d-e12`** — `rej_{e12}` moved out beside its green segment (`offset=(18,-6)`);
   the `e_{12}` subscript now renders fully (it had only looked clipped because of the
   overlap, not a text bug).
@@ -41,7 +41,7 @@ so the `check_epix_keywords` gate passed unchanged.
   the black vector first.)
 
 The clean figures left untouched: `add1`–`3`, `sub1`–`2`, `rotate1`–`8`, `rotate-goal`,
-`proj1`, `sp1`–`3`.
+`proj1`, `nb1`–`3`.
 
 ## Decisions
 

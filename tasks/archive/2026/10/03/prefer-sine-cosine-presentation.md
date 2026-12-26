@@ -7,7 +7,7 @@
 the nonzero-guard convention, the `0/0` rationale). **Follow-ups:**
 `tasks/archive/2026/10/09/prefer-sine-cosine-presentation-followups.md` (deferred Lean
 candidates, maintainer to review),
-`tasks/archive/2026/10/22/lean-cross-standard-position-capstone.md`.
+`tasks/archive/2026/10/22/lean-cross-natural-basis-capstone.md`.
 
 ## What this was
 

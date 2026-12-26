@@ -39,7 +39,7 @@ The tag is `twin: <the theorem's fully qualified Lean name>`, written as a comme
 each language:
 
 - Lean: a `--` comment on the line above the theorem (above its `/-- … -/` doc comment,
-  if any): `-- twin: GacalcProofs.G3.projectSP_eq_proj`.
+  if any): `-- twin: GacalcProofs.G3.projectNB_eq_proj`.
 - A test: a `#` comment on the line above the test function.
 - A book notebook: a `#` comment in its first code cell, so the student does not see it
   in the rendered page. The page's Markdown still names the theorem in prose.
@@ -48,16 +48,16 @@ The worked example is the projection trio:
 
 | Form | Where |
 | -- | -- |
-| Lean | `proofs/GacalcProofs/StandardPosition.lean` (`projectSP_eq_proj`, `rejectSP_eq_reject`) |
-| Test | `tests/test_standardposition.py` (the two `*_matches_canonical_symbolic` tests) |
+| Lean | `proofs/GacalcProofs/NaturalBasis.lean` (`projectNB_eq_proj`, `rejectNB_eq_reject`) |
+| Test | `tests/test_naturalbasis.py` (the two `*_matches_canonical_symbolic` tests) |
 | Notebook | `notebooks/proof-projection.py` |
 
 Older pairs cite each other in prose ("the runnable twin of …" in a test module
-docstring, "Python `standardposition.project_sp`" in a Lean doc comment). Give such a
-pair a tag when you next touch it; nothing requires a backfill.
+docstring, "Python `naturalbasis.project_nb`" in a Lean doc comment). Give such a pair a
+tag when you next touch it; nothing requires a backfill.
 
 **Finding the twins.**
-`git grep -n "twin: GacalcProofs.G3.projectSP_eq_proj" -- '*.py' '*.lean'` lists every
+`git grep -n "twin: GacalcProofs.G3.projectNB_eq_proj" -- '*.py' '*.lean'` lists every
 member (the pathspec leaves out this doc's own examples). To find orphans, list each tag
 with its count: a tag that appears only once has lost its other side.
 

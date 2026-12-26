@@ -17,9 +17,9 @@ Two lines in `book/docs/proof-rotate-from-a-to-b.rst`, markup only:
   `**Step 1 — swing :math:`\\vec{a}` onto the x-axis.**` →
   `**Step 1 — swing** :math:`\\vec{a}` **onto the x-axis.**`
 - step 2 (two roles):
-  `**Step 2 — in standard position, rotate :math:`\\vec{e}\_1` onto :math:`\\vec{b}'`.**`
+  `**Step 2 — with `a` on the axis, rotate :math:`\\vec{e}\_1` onto :math:`\\vec{b}'`.**`
   →
-  `**Step 2 — in standard position, rotate** :math:`\\vec{e}\_1` **onto** :math:`\\vec{b}'`.`
+  `**Step 2 — with `a` on the axis, rotate** :math:`\\vec{e}\_1` **onto** :math:`\\vec{b}'`.`
   (the sentence-final period is left plain, since no word follows the last role to carry
   the bold).
 

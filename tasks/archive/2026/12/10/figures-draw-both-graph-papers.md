@@ -76,6 +76,6 @@ Taken by the agent during the work (logged for review):
 - Book build (the host-built full image, `make -n docs` line): exit 0; overflow check
   passed (0 equations or tables more than 10pt too wide). The PDF log's ~93 U+007F
   missing-glyph lines were there at the same count after the notation task, so this work
-  did not add them. Looked at: `proj1`, `sp5`, `rotate9` (book) and the live reflection
+  did not add them. Looked at: `proj1`, `nb5`, `rotate9` (book) and the live reflection
   and reciprocal-frame figures; the brown sheet lines up with `a` (and with `a_1`,
   `a_2`) and stays inside the box.

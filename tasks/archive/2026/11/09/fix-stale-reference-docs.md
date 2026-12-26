@@ -30,7 +30,7 @@
   types (`GRADE_NAMES`/`grade_name`); `check-generated` runs on g1–g3.
 - **`tasks/reference/symbolic-equality.md`:** `a.symbolically_equal(b, subs=…)`.
 - **`tasks/reference/openstax-math-pedagogy.md` §9:** marked as a 2026-08-03 snapshot.
-- **`tasks/reference/reduction-to-standard-position.md`:** the angle-free payoff is
+- **`tasks/reference/reduction-to-natural-basis.md`:** the angle-free payoff is
   `book/docs/rotation-from-vectors.rst`, with the task's archived path.
 - **`proofs/README.md`:** 34 modules; the reciprocal frame covered; the parallel
   predicate is the iff; the corpus review's new path.

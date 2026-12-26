@@ -54,7 +54,7 @@ came back the way the quarter turn did on 2026-09-06: as a generated, 𝒢₂-on
   - `scale_non_uniform_2d`: it is identical to `scale_non_uniform`.
 
 - `book/docs/notebooks/proof-cross.py` (3-D `rotate_xy`/`rotate_xz`/`rotate_yz`) was
-  left for `tasks/archive/2026/11/14/standard-position-e3-axis-and-vector-rotations.md`,
+  left for `tasks/archive/2026/11/14/natural-basis-e3-axis-and-vector-rotations.md`,
   which rewrites the 3-D plane rotations the same way.
 
 ## Verification

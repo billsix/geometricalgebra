@@ -95,25 +95,25 @@ values: list[tuple[sympy.Symbol, Real]] = [
 # %% [markdown]
 # ## The first triangle: $\vec{\mathbf{b}}$ measured against $\vec{\mathbf{a}}$
 #
-# Step 2 puts $\vec{\mathbf{b}}$ in $\vec{\mathbf{a}}$'s standard position: Step 1's
-# rotation by $-\theta_{\vec{\mathbf{a}}}$, with
+# Step 2 puts $\vec{\mathbf{b}}$ where $\vec{\mathbf{a}}$ lies along
+# $\vec{\mathbf{e}}_1$: Step 1's rotation by $-\theta_{\vec{\mathbf{a}}}$, with
 # $\theta_{\vec{\mathbf{a}}} = \operatorname{atan2}(a_2, a_1)$ the angle of
 # $\vec{\mathbf{a}}$, carries $\vec{\mathbf{b}}$ to $(b'_1, b'_2)$, the signed lengths
 # of $\vec{\mathbf{b}}$'s projection onto $\vec{\mathbf{a}}$ and of its rejection.
 
 
 # %%
-def standard_position(onto: Vector, x: Vector) -> Vector:
-    """``v`` in ``onto``'s standard position (Step 2): rotated by minus the angle of
+def natural_basis(onto: Vector, x: Vector) -> Vector:
+    """``v`` with ``onto`` rotated onto ``e_1`` (Step 2): rotated by minus the angle of
     ``onto``."""
     return x.rotate(-sympy.atan2(onto.coefficient(e_2), onto.coefficient(e_1)))
 
 
 # %% [markdown]
-# $\vec{\mathbf{b}}$ in $\vec{\mathbf{a}}$'s standard position:
+# $\vec{\mathbf{b}}$ with $\vec{\mathbf{a}}$ rotated onto $\vec{\mathbf{e}}_1$:
 
 # %%
-measured: Vector = standard_position(a, b).simplified()
+measured: Vector = natural_basis(a, b).simplified()
 measured
 
 # %% [markdown]
@@ -201,7 +201,7 @@ figures.second(x=x, cos_part=cos_part, rotated=rotated, values=values)
 def rotation_by_projection(a: Vector, b: Vector, x: Vector) -> Vector:
     """The two triangles: ``b`` measured against ``a`` gives the cosine and sine, and
     the same angle is applied to ``v``."""
-    measured: Vector = standard_position(a, b)
+    measured: Vector = natural_basis(a, b)
     cos: Real = measured.coefficient(e_1) / b.magnitude()
     sin: Real = measured.coefficient(e_2) / b.magnitude()
     return (
@@ -274,12 +274,12 @@ sympy.simplify(sympy.sympify(cos_part.dot(sin_part).scalar_part()))
 # %% [markdown]
 # ### It is the composition $(R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1})^{-1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$
 #
-# Into $\vec{\mathbf{a}}$'s standard position, then back out of $\vec{\mathbf{b}}$'s:
-# Step 1's rotation by $+\theta_{\vec{\mathbf{b}}}$, with $\theta_{\vec{\mathbf{b}}}$
-# the angle of $\vec{\mathbf{b}}$:
+# Rotate $\vec{\mathbf{a}}$ onto $\vec{\mathbf{e}}_1$, then $\vec{\mathbf{e}}_1$ onto
+# $\vec{\mathbf{b}}$: Step 1's rotation by $+\theta_{\vec{\mathbf{b}}}$, with
+# $\theta_{\vec{\mathbf{b}}}$ the angle of $\vec{\mathbf{b}}$:
 
 # %%
-composed: Vector = standard_position(a, x).rotate(sympy.atan2(b_2, b_1)).simplified()
+composed: Vector = natural_basis(a, x).rotate(sympy.atan2(b_2, b_1)).simplified()
 composed
 
 # %% [markdown]
