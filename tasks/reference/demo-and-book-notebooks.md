@@ -121,15 +121,41 @@ and put its notebooks beside its `.rst` pages.
 
 ## What every notebook shares
 
+- **Header:** a new notebook starts with exactly the header JupyterLab writes when it
+  saves one, so that running and saving it leaves no diff. The license cell follows
+  after one blank line:
+
+  ```
+  # ---
+  # jupyter:
+  #   jupytext:
+  #     text_representation:
+  #       extension: .py
+  #       format_name: percent
+  #       format_version: '1.3'
+  #       jupytext_version: 1.19.6
+  #   kernelspec:
+  #     display_name: Python 3 (ipykernel)
+  #     language: python
+  #     name: python3
+  # ---
+  ```
+
+  `jupytext_version` is the image's `jupytext` (`constraints.txt`). After that pin
+  moves, saving rewrites the line in each notebook; commit that with the pin.
+
 - **Kernel:** each header asks for `python3`, the image's `/venv` Python
   (`/venv/share/jupyter/kernels/python3`), which imports the editable gacalc.
   `make jupyter` defaults to it.
+
 - **License:** the LGPL-2.1-only header, in a code cell tagged `remove-cell` so myst-nb
   leaves it off the page.
+
 - **Gates:** `ty check notebooks` in `make format`;
   `tools/check_notebook_prose_width.py` (E501 is exempt for `notebooks/*.py`);
   `tools/check_annotations.py`; `tools/check_epix_keywords.py` for the ePiX calls; and
   pyright (`make check-notebooks`), over every notebook (the ePiX types, below).
+
 - **In the book:** `entrypoint/docs.sh` converts every `notebooks/*.py` into
   `book/docs/notebooks/<name>.ipynb`, which is build output (gitignored), and myst-nb
   executes each one, failing the build on an error. A notebook the book should leave out

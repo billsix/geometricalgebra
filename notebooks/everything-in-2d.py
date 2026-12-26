@@ -163,7 +163,7 @@ theta: sympy.Symbol = sympy.Symbol("theta", real=True)
 values: list[tuple[sympy.Symbol, Real]] = [
     *values_for(a, [2, 1]),
     *values_for(b, [1, 2]),
-    *values_for(x, [-3, 2]),
+    *values_for(x, [2, 3]),
     (theta, sympy.pi / 3),
 ]
 
@@ -527,6 +527,50 @@ figures.split(
     projection=project_onto_e_1(x),
     name=r"\vec{\mathbf{e}}_1",
     values=values,
+)
+
+# %% [markdown]
+# **The two parts are cosine and sine.** In precalculus, with $\theta$ the angle from
+# $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{x}}$, the projection is
+# $|\vec{\mathbf{x}}| * \cos(\theta) * \vec{\mathbf{e}}_1$ and the rejection is
+# $|\vec{\mathbf{x}}| * \sin(\theta) * \vec{\mathbf{e}}_2$. So their signs change with
+# the quadrant as cosine's and sine's do. The picture above is quadrant I, both
+# positive. Here are the other three.
+
+# %% [markdown]
+# **Quadrant II:** cosine negative, sine positive.
+
+# %%
+figures.split(
+    x=x,
+    onto=1 * e_1,
+    projection=project_onto_e_1(x),
+    name=r"\vec{\mathbf{e}}_1",
+    values=values_for(x, [-2, 3]),
+)
+
+# %% [markdown]
+# **Quadrant III:** cosine negative, sine negative.
+
+# %%
+figures.split(
+    x=x,
+    onto=1 * e_1,
+    projection=project_onto_e_1(x),
+    name=r"\vec{\mathbf{e}}_1",
+    values=values_for(x, [-2, -3]),
+)
+
+# %% [markdown]
+# **Quadrant IV:** cosine positive, sine negative.
+
+# %%
+figures.split(
+    x=x,
+    onto=1 * e_1,
+    projection=project_onto_e_1(x),
+    name=r"\vec{\mathbf{e}}_1",
+    values=values_for(x, [2, -3]),
 )
 
 # %% [markdown]
@@ -1183,6 +1227,20 @@ show_equal(x.rotate(theta), rotation_by(theta)(x))
 # %% [markdown]
 # ## Rotate from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$
 #
+# The pictures in this section and the next use a steeper $\vec{\mathbf{x}}$, so its
+# turned copies stay clear of $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$.
+
+
+# %%
+values = [
+    *values_for(a, [2, 1]),
+    *values_for(b, [1, 2]),
+    *values_for(x, [1, 4]),
+    (theta, sympy.pi / 3),
+]
+
+# %% [markdown]
+#
 # **The rotation to $\vec{\mathbf{e}}_1$** is the turn back from the section above,
 # given its own name:
 # $R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1} = (R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{a}}})^{-1}$.
@@ -1592,6 +1650,20 @@ show_equal(Vector.reject(away_from=a)(x), reject(away_from=a)(x))
 
 # %% [markdown]
 # ## Reflect across $\vec{\mathbf{a}}$
+#
+# The pictures from here on use an $\vec{\mathbf{x}}$ in quadrant II, which keeps the
+# vectors apart.
+
+
+# %%
+values = [
+    *values_for(a, [2, 1]),
+    *values_for(b, [1, 2]),
+    *values_for(x, [-3, 2]),
+    (theta, sympy.pi / 3),
+]
+
+# %% [markdown]
 #
 # **Keep the projection, flip the rejection:**
 
