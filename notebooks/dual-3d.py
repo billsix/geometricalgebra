@@ -320,7 +320,9 @@ sympy.simplify(sympy.sympify(b.dot(d).scalar_part()))
 # ## As cosines
 #
 # With both dot products $0$, the cosine of the angle from the dual to
-# $\vec{\mathbf{a}}$ is $0$:
+# $\vec{\mathbf{a}}$ is $0$. This needs $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ not
+# to be parallel: for a parallel pair the wedge is zero, so the dual is the zero
+# vector, which has no angle with anything, and `cosine` raises a `ValueError`.
 
 # %%
 sympy.simplify(sympy.sympify(d.cosine(a)))

@@ -30,7 +30,7 @@
 # # Reference: The Inverse
 #
 # The inverse of $A$ is what $A$ must be multiplied by to give $1$. A vector, a blade
-# and a versor each have one, in every dimension:
+# and a versor each have one unless it is zero, in every dimension:
 #
 # $$
 # A^{-1} = \frac{\tilde{A}}{|A|^2}

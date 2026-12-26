@@ -47,6 +47,9 @@
 # |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|
 # $$
 #
+# for two nonzero vectors that do not point in opposite directions. For an opposite
+# pair $R$ is zero and has no inverse: a half turn does not say which plane to turn in.
+#
 # In gacalc these are `plane_rotation(a, b)(θ)` and
 # `versor_rotation(from_vector=a, to_vector=b)`, both in `gacalc.transforms`. In the
 # plane there are also `v.rotate(θ)` and `v.rotate_90_degrees()`.

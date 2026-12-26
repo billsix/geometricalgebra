@@ -36,9 +36,11 @@
 # $\vec{\mathbf{b}}$ in the $\mathbf{e}_{12}$ plane; there the cross product is a
 # multiple of $\vec{\mathbf{e}}_3$ you can read off; turning back gives the cross
 # product of the original pair. This notebook works each step with symbolic coordinates,
-# so every result is a formula for every $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$, and
-# compares the result with gacalc's cross product, `gacalc.vectorcalc.cross`. Numbers
-# appear only to draw the figures.
+# so every result is a formula for every pair the three turns exist for:
+# $\vec{\mathbf{a}}$ not along $\vec{\mathbf{e}}_3$, and $\vec{\mathbf{b}}$ not parallel
+# to $\vec{\mathbf{a}}$. The steps say what to do otherwise. The notebook then compares
+# the result with gacalc's cross product, `gacalc.vectorcalc.cross`. Numbers appear only
+# to draw the figures.
 #
 # This is the runnable, symbolic twin of the Lean capstone `cross_via_reduction`
 # (and its form through `alignNB`, `cross_via_reduction_of_vectors`) in
@@ -190,6 +192,12 @@ figures.aligned(a=a, b=b, a_aligned=a_aligned, b_aligned=b_aligned, values=value
 # The rotation, in the $\mathbf{e}_{23}$ plane, from $\vec{\mathbf{b}}'$'s shadow there
 # to $\vec{\mathbf{e}}_2$. It leaves the $\vec{\mathbf{e}}_1$ axis, and so
 # $\vec{\mathbf{a}}$, where they are.
+#
+# When $\vec{\mathbf{b}}$ is parallel to $\vec{\mathbf{a}}$, $\vec{\mathbf{b}}'$ lies
+# on the $\vec{\mathbf{e}}_1$ axis and has no shadow in the $\mathbf{e}_{23}$ plane, so
+# there is nothing to turn and `rotation_from_to` raises a `ValueError`. No turn is
+# needed: the two vectors span no parallelogram, and their cross product is the zero
+# vector.
 
 # %%
 R_yz: InvertibleFunction[g2.Vector] = rotation_from_to(
@@ -270,7 +278,7 @@ at_values(by_natural_basis, values)
 figures.back(a=a, b=b, by_natural_basis=by_natural_basis, values=values)
 
 # %% [markdown]
-# ## Check, for every $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$
+# ## Check, for every $\vec{\mathbf{a}}$ not along $\vec{\mathbf{e}}_3$ and $\vec{\mathbf{b}}$ not parallel to it
 #
 # The construction gave:
 

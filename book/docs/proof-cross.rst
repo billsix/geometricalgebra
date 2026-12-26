@@ -54,7 +54,8 @@ that leaves the third coordinate alone:
 #. **Swing** :math:`\vec{\mathbf{a}}`\ **'s** :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` **shadow onto the** :math:`\vec{\mathbf{e}}_1` **axis**, then **swing its**
    **third coordinate down** — the two rotations of :doc:`proof-projection-3d`, read off
    :math:`\vec{\mathbf{a}}`'s coordinates, which land :math:`\vec{\mathbf{a}}` on :math:`|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`.
-   Both vectors are rotated.
+   Both vectors are rotated. (As on that page, skip the first swing when
+   :math:`\vec{\mathbf{a}}` lies along :math:`\vec{\mathbf{e}}_3`; :math:`\vec{\mathbf{a}}` is not the zero vector.)
 #. **Swing** :math:`\vec{\mathbf{b}}` **into the plane** with a third rotation, this time about the fixed
    :math:`\vec{\mathbf{e}}_1` axis (in the :math:`\mathbf{e}_{23}` plane), read off :math:`\vec{\mathbf{b}}`'s
    image — zeroing its :math:`\vec{\mathbf{e}}_3` component. Now :math:`\vec{\mathbf{b}}` lies in the plane and

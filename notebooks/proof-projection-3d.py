@@ -35,11 +35,11 @@
 # back. In space one rotation is not enough, so the construction turns one plane at a
 # time: first the $xy$-shadow of $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis,
 # then the $z$-part down. This notebook works each step with symbolic coordinates, so
-# every result is a formula for every $\vec{\mathbf{x}}$ and every nonzero
-# $\vec{\mathbf{a}}$, and checks that the result is the projection and that projection
-# and rejection add back to $\vec{\mathbf{x}}$. Numbers appear only to draw the figures.
-# The Lean theorems are `projectNB_eq_proj` and `rejectNB_eq_reject` in
-# `proofs/GacalcProofs/NaturalBasis.lean`.
+# every result is a formula for every $\vec{\mathbf{x}}$ and every $\vec{\mathbf{a}}$
+# that does not lie along $\vec{\mathbf{e}}_3$, and checks that the result is the
+# projection and that projection and rejection add back to $\vec{\mathbf{x}}$. Numbers
+# appear only to draw the figures. The Lean theorems are `projectNB_eq_proj` and
+# `rejectNB_eq_reject` in `proofs/GacalcProofs/NaturalBasis.lean`.
 
 # %%
 import sympy
@@ -100,7 +100,14 @@ figures.given(x=x, a=a, values=values)
 # Direction of a to the Direction of b* (`rotation_from_to`), applied in one coordinate
 # plane by `in_plane(rotation, first, second, v)`, which leaves the third coordinate
 # alone. The first is the rotation from $\vec{\mathbf{a}}$'s shadow
-# $a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2$ to $\vec{\mathbf{e}}_1$:
+# $a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2$ to $\vec{\mathbf{e}}_1$.
+#
+# This step needs a shadow to turn. When $\vec{\mathbf{a}}$ lies along
+# $\vec{\mathbf{e}}_3$ its shadow is the zero vector, which has no direction, and
+# `rotation_from_to` raises a `ValueError`. Skip the step in that case:
+# $\vec{\mathbf{a}}$ is already in the $\mathbf{e}_{13}$ plane, and step 2 alone brings
+# it onto the axis. (The Lean proof does the same, taking no turn for step 1.) The zero
+# vector itself has no line to project onto.
 
 # %%
 R_xy: InvertibleFunction[g2.Vector] = rotation_from_to(
@@ -259,7 +266,7 @@ at_values(rejection, values)
 figures.back(x=x, a=a, projection=projection, values=values)
 
 # %% [markdown]
-# ## Checks, for every $\vec{\mathbf{x}}$ and every nonzero $\vec{\mathbf{a}}$
+# ## Checks, for every $\vec{\mathbf{x}}$ and every $\vec{\mathbf{a}}$ not along $\vec{\mathbf{e}}_3$
 #
 # ### The construction is the projection
 #

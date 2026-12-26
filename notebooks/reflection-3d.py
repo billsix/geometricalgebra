@@ -286,7 +286,7 @@ show_equal(B * x * B.inverse(), n * x * n.inverse())
 (mirror + B * x * B.inverse()).simplified()
 
 # %% [markdown]
-# ## Checks, for every $\vec{\mathbf{x}}$ and every plane
+# ## Checks, for every $\vec{\mathbf{x}}$ and every plane (a bivector that is not zero)
 #
 # ### The mirror keeps the length
 #

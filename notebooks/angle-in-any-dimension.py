@@ -111,7 +111,8 @@ legs_squared: MultiVectorBase = a * a + r * r
 legs_squared
 
 # %% [markdown]
-# They are equal, for every value of the eight symbols:
+# They are equal, for every value of the eight symbols that leaves
+# $\vec{\mathbf{a}}$ nonzero (the rejection divides by its squared length):
 
 # %%
 show_equal(hypotenuse_squared, legs_squared)

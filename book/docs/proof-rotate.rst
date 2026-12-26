@@ -45,7 +45,11 @@ is, about the origin by some angle :math:`\theta`. Call the rotated point
    :alt: the goal — rotate x by theta
 
 From high school geometry, a point :math:`(x_1, x_2)` can be described by its
-length :math:`|\vec{\mathbf{x}}|` and the cosine and sine of its angle.
+length :math:`|\vec{\mathbf{x}}|` and the cosine and sine of its angle. That needs
+:math:`\vec{\mathbf{x}}` not to be the zero vector, which has no angle; the derivation
+below divides by :math:`|\vec{\mathbf{x}}|`. The zero vector stays where it is under
+every rotation, and the formula we arrive at has no division left in it and gives
+exactly that.
 
 .. figure:: _static/epix/rotate1.*
    :align: center

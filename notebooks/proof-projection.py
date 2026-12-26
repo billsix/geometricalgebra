@@ -234,7 +234,7 @@ at_values(rejection, values)
 figures.back(x=x, a=a, projection=projection, values=values)
 
 # %% [markdown]
-# ## Checks, for every $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$
+# ## Checks, for every $\vec{\mathbf{x}}$ and every nonzero $\vec{\mathbf{a}}$
 #
 # Each check is a chain of equalities from one formula to the other. The coordinates are
 # symbols, so each equality holds for every $\vec{\mathbf{x}}$ and every nonzero
