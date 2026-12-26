@@ -1,55 +1,46 @@
-# Pages and notebooks that use an idea before the book introduces it
+# Pages use only what the teaching order has given them
 
-**Status:** approved 2026-12-26; not started
-
-**Priority:** 5
-
-**Difficulty:** 4
-
-**Created:** 2026-12-26
+**Done:** 2026-12-26, on branch `review-2026-12-26-follow-up-tasks`. Approved by William
+Emerison Six <billsix@gmail.com>, 2026-12-26.
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §3.2 F14
 
-## BLUF
+A few notebooks used the dot product or gacalc's product-based projection before the
+teaching order (`tasks/reference/teaching-order-and-dependencies.md`) allows, and some
+cited the wrong page for where an idea came from.
 
-A few pages use the dot product, the product-based projection or a later page's result
-before the teaching order allows, and some cite the wrong page for where an idea came
-from. Done means each site uses only what precedes it, or the order doc records an
-accepted exception.
+## What changed
 
-## Context
+- **`notebooks/proof-projection.py`** no longer writes a dot product in its
+  construction: the first coordinate of the turned `x` is
+  `(x_1 * a_1 + x_2 * a_2) / |a|`, and the comparison at the end names
+  `x.projected_onto(a)` as the library's own route instead of giving its formula.
+- **The bootstrap lead was true.** `notebooks/bootstrap-product.py` (Step 4) built its
+  dot and wedge from `b.projected_onto(a)` and `b.rejected_away_from(a)`, which gacalc
+  computes with the geometric product, the thing Step 4 is building. Two new cells after
+  `measured` build the projection and rejection the way Step 2 does: each coordinate of
+  the turned vector, turned back by the angle of `a` with Step 1's `rotate`. The
+  figure's foot, `along` and `across` use them. The Step 2 values equal gacalc's for
+  symbolic `a` and `b` (checked in the container), so no output changed.
+  `notebooks/bootstrap-rotation-from-projection.py`'s figure foot is built the same way.
+- **Citations:** `notebooks/dual.py` and `notebooks/defining-g2.py` credit the turn by
+  multiplying with `e_1 * e_2` to *The Geometric Product* (they said *Rotate*);
+  `notebooks/orthogonal.py` cites *Proof: Rotate* (it named a page that does not exist)
+  and credits the projection split to *Projection*.
+- **`book/docs/proof-rotate.rst`** says "The chapter `geometric-product` notices", not
+  "The next chapter".
 
-- The findings were re-checked on 2026-12-26: no file under `src/`, `tools/`, `tests/`,
-  `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
-  (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
-  Source line first, and find each site by its text, since line numbers move.
-- `notebooks/proof-projection.py` (near 131, 252) writes `x · a / |a|` and
-  `(x · a) * a^{-1}` in the construction's narrative, before the dot product exists.
-- LEAD, to confirm by reading the code: `notebooks/bootstrap-product.py` (near 122, 174,
-  181\) and `bootstrap-rotation-from-projection.py:155` call `.projected_onto` /
-  `.rejected_away_from`, which compute through the product, the subject of Step 5, not
-  Step 2's rotation construction (`gacalc.naturalbasis`).
-- `book/docs/proof-rotate.rst` says "The next chapter, geometric-product"; the next page
-  is `proof-rotate-from-a-to-b`.
-- Wrong page cited: `notebooks/dual.py:254`, `defining-g2.py:345`,
-  `orthogonal.py:93, 116`.
-- Not here: `plotting-a-table`'s dot product and `orthogonal.rst`'s credit are in
-  `tasks/book-plot-a-table-after-the-quarter-turn.md`;
-  `tasks/angle-in-space-used-before-its-page.md` is the same kind of finding in Part II.
-- The order: `tasks/reference/teaching-order-and-dependencies.md`; the bootstrap's rule
-  of using only earlier steps: `CLAUDE.md`.
+## Left as it is
 
-## Plan
+`bootstrap-product.py`'s last section, "Measured the other way", still calls
+`a.projected_onto(b)`: it sits under "Checks", where the notebook compares its results
+with gacalc's.
 
-1. Confirm the bootstrap LEAD; if true, switch those cells to the `naturalbasis`
-   construction and compare outputs.
-2. Reword `proof-projection.py` without the dot product.
-3. Fix the four citations and the "next chapter" sentence.
+`plotting-a-table`'s dot product and `orthogonal.rst`'s credit belong to
+`tasks/book-plot-a-table-after-the-quarter-turn.md`.
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
+## Checked
 
-## Decisions
-
-- Go-ahead given, with "go with your recommendations" (William Emerison Six
-  <billsix@gmail.com>, 2026-12-26).
+The six edited notebooks ran start to finish in the container;
+`basedpyright notebooks/`: 0 errors; the format gate passed. One book page changed by
+three words; `make docs` runs once after the batch's book tasks.

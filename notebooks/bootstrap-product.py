@@ -94,6 +94,30 @@ measured: Vector = b.rotate(-sympy.atan2(a_2, a_1)).simplified()
 measured
 
 # %% [markdown]
+# Step 2 turns each part back by the angle of $\vec{\mathbf{a}}$. The shadow,
+# $b'_1 * \vec{\mathbf{e}}_1$, turned back is the projection of $\vec{\mathbf{b}}$ onto
+# $\vec{\mathbf{a}}$:
+
+# %%
+projection: Vector = (
+    (G.from_real(measured.coefficient(e_1)) * e_1)
+    .rotate(sympy.atan2(a_2, a_1))
+    .simplified()
+)
+projection
+
+# %% [markdown]
+# and the height, $b'_2 * \vec{\mathbf{e}}_2$, turned back is the rejection:
+
+# %%
+rejection: Vector = (
+    (G.from_real(measured.coefficient(e_2)) * e_2)
+    .rotate(sympy.atan2(a_2, a_1))
+    .simplified()
+)
+rejection
+
+# %% [markdown]
 # The product keeps both, times $|\vec{\mathbf{a}}|$:
 # $|\vec{\mathbf{a}}| * (b'_1 + b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$. The
 # plain-number part is the dot product and the $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$
@@ -119,7 +143,7 @@ at_values(product, values)
 # Drawn at the plot values:
 
 # %%
-figures.product(a=a, b=b, foot=b.projected_onto(a), values=values)
+figures.product(a=a, b=b, foot=projection, values=values)
 
 # %% [markdown]
 # ## The same product, term by term
@@ -171,14 +195,14 @@ figures.quarter(b=b, quarter_turn=b.rotate_90_degrees(), values=values)
 # is a plain number, the dot product:
 
 # %%
-along: MultiVectorBase = (a * b.projected_onto(a)).simplified()
+along: MultiVectorBase = (a * projection).simplified()
 along
 
 # %% [markdown]
 # $\vec{\mathbf{a}}$ times the rejection is pure area, the wedge:
 
 # %%
-across: MultiVectorBase = (a * b.rejected_away_from(a)).simplified()
+across: MultiVectorBase = (a * rejection).simplified()
 across
 
 # %% [markdown]

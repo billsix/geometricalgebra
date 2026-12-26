@@ -342,7 +342,8 @@ type(a * b).__name__
 a * b
 
 # %% [markdown]
-# A vector times the plane is a vector again, turned a quarter turn (chapter *Rotate*):
+# A vector times the plane is a vector again, turned a quarter turn (*The Geometric
+# Product*):
 
 # %%
 type(a * (e_1 * e_2)).__name__

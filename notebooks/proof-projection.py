@@ -128,7 +128,7 @@ at_values(a_aligned, values)
 
 # %% [markdown]
 # $\vec{\mathbf{x}}$ rides along. Its first coordinate there is
-# $\vec{\mathbf{x}} \cdot \vec{\mathbf{a}} / |\vec{\mathbf{a}}|$, how far
+# $(x_1 * a_1 + x_2 * a_2) / |\vec{\mathbf{a}}|$, how far
 # $\vec{\mathbf{x}}$ reaches along $\vec{\mathbf{a}}$, and its second coordinate is
 # $(x_2 * a_1 - x_1 * a_2) / |\vec{\mathbf{a}}|$, how far across:
 
@@ -248,8 +248,8 @@ figures.back(x=x, a=a, projection=projection, values=values)
 projection
 
 # %% [markdown]
-# gacalc's projection,
-# $(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$, gives:
+# gacalc's projection, `x.projected_onto(a)`, which the library computes another way
+# (with the product of later chapters), gives:
 
 # %%
 x.projected_onto(a).simplified()
