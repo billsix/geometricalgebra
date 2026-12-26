@@ -1748,6 +1748,26 @@ show_difference(
 )
 
 # %% [markdown]
+# **Lagrange's identity:** the dot squared, plus the square of the number across, is the
+# product of the squared lengths:
+#
+# $$(\vec{\mathbf{a}} \cdot \vec{\mathbf{b}})^2 + (a_1 * b_2 - a_2 * b_1)^2 = |\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2$$
+#
+# **Why:** the two numbers are $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \cos(\theta)$
+# and $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta)$, and
+# $\cos(\theta)^2 + \sin(\theta)^2 = 1$.
+#
+# **Check** with coordinates, for any two vectors, zero ones included:
+
+# %%
+# twin: GacalcProofs.lagrange_2d
+show_difference(
+    a.dot(b).scalar_part() ** 2
+    + (coordinate_1(a) * coordinate_2(b) - coordinate_2(a) * coordinate_1(b)) ** 2,
+    a.magnitude_squared() * b.magnitude_squared(),
+)
+
+# %% [markdown]
 # **The rest is the wedge,
 # $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}} = |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$:**
 # base $|\vec{\mathbf{a}}|$ times height $|\vec{\mathbf{b}}| * \sin(\theta)$, the area
@@ -1901,18 +1921,9 @@ at_values(a, values).is_parallel_to(at_values(b, values))
 at_values(a, values).is_orthogonal_to(at_values(b, values))
 
 # %% [markdown]
-# **The dot squared plus the area squared is
-# $|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2$.**
-#
-# **Why:** $\cos(\theta)^2 + \sin(\theta)^2 = 1$.
-#
-# **Check:**
-
-# %%
-show_difference(
-    a.dot(b).scalar_part() ** 2 + (a ^ b).magnitude_squared(),
-    a.magnitude_squared() * b.magnitude_squared(),
-)
+# **Lagrange's identity again, with the wedge:** the number across is the wedge's
+# number, so the dot squared plus the area squared is
+# $|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2$.
 
 # %% [markdown]
 # **In gacalc** the product is `a * b`, the dot is `a.dot(b)` and the wedge is `a ^ b`,
