@@ -1,0 +1,61 @@
+# Name the basis vectors (time, distance), in printing and in plots
+
+**Status:** proposed — needs go-ahead
+
+**Priority:** 4
+
+**Difficulty:** 6
+
+## BLUF
+
+Let a user name `e_1`, `e_2`, … (for example "time" and "distance"), so that printed
+LaTeX, local variables and every plot's axis labels use those names. Done means the
+three steps below have landed.
+
+## Context (read first)
+
+- `set_blade_symbols` in `src/gacalc/base.py` already renames blades in printed LaTeX:
+  one map for the whole session, display only, one entry per blade (`e_12` needs its
+  own). `notebooks/displayvectorcalc.py` uses it for i, j, k;
+  `tests/test_blade_symbols.py` pins it.
+- The plots mostly ignore it: `epixscene/scene2d.py`, `scene3d.py` and the figure
+  modules hardcode `e_1` text (49 lines in 18 files under `src/gacalc/epixscene`,
+  2026-12-26), and the graphers hardcode `x`, `y`, `z`.
+- Unit asides already exist as plain text examples: `gram_fe = e_1`, `mol_fe = e_2` in
+  `notebooks/displaymv.py` and `displayg2.py`.
+- epix-mirror needs no change: `epix.label` takes any LaTeX string.
+
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-26)
+
+- Names only ("time", "distance"), not units (seconds, meters).
+- Local variables are named after them (`time = e_1`, `distance = e_2`). `CLAUDE.md`'s
+  "No local aliases" rule carries that exception.
+- All plots.
+- One set of names at a time, for now.
+
+## Steps
+
+- [ ] 1. [Names and printing](named-basis-vectors-step-1-printing.md)
+- [ ] 2. [ePiX figures](named-basis-vectors-step-2-epix-figures.md)
+- [ ] 3. [Graphers](named-basis-vectors-step-3-graphers.md)
+
+## Changing the names later in a session
+
+Calling `set_blade_symbols` again is easy: it replaces the map. What goes wrong:
+
+- A value stores numbers and blades, not names. A time/distance value made earlier
+  prints under the new names when shown again.
+- Function labels are built when the function is made (`proj_a`, `R_a^b` store their
+  constant's LaTeX), so an old function keeps the old names beside values printing the
+  new ones.
+- A local such as `time` stays bound to `e_1` and prints as the new name.
+- In a notebook, output then depends on the order cells were run.
+- Tests and doctests share the map, so each must reset it.
+
+Two sets of names at once is the large change: each value or algebra would have to carry
+its names through every operation of the generated classes.
+
+## Out of scope
+
+Units and dimensional checking. The algebra will rotate a "time" component into a
+"distance" one, which has no physical meaning; nothing here prevents that.

@@ -278,7 +278,9 @@ docs):**
   Carve-outs: the full-`G` demo notebooks (`displayg2`, `displayg2transforms`,
   `displayg3`) may alias full-class constants to bare names, and `displayvectorcalc`
   binds `i, j, k = e_1, e_2, e_3` (the vector-calculus names it teaches; the maintainer,
-  2026-08-31).
+  2026-08-31). Also allowed: a local named after what its basis vector stands for
+  (`time = e_1`, `distance = e_2`; William Emerison Six <billsix@gmail.com>,
+  2026-12-26).
 - **Dot product for vectors, scalar product only where it is meant** — when the operands
   are vectors and a number is wanted, write `a.dot(b).scalar_part()` (the familiar
   `a · b`, read out as a `Real`), not `a.scalar_product(b)`, and make sure the operands
