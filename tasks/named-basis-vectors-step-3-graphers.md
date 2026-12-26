@@ -1,6 +1,11 @@
 # Named basis vectors, step 3: the graphers
 
-**Status:** proposed — needs go-ahead
+**Status:** blocked
+
+**Blocked on:** a look at both graphers on a real display (the maintainer's).
+
+**Recheck:** run `examples/grapher2d.py` and `grapher3d.py`, once as they are and once
+after `set_basis_names("time", "distance")`; the axis labels follow the names.
 
 **Priority:** 5
 
@@ -15,6 +20,12 @@
 `gacalc.gl.grapher2d` and `grapher3d` label their axes with the current names. Done
 means naming `e_1` changes the axis label, and with no names set they still read `x`,
 `y`, `z`.
+
+## Built (2026-12-26)
+
+Both graphers read `basis_label`, with `x`, `y`, `z` as the defaults. `texExpToPng`
+compiled a `\mathrm{wind\ speed}` label in the container. Only the display check is
+left.
 
 ## Plan
 

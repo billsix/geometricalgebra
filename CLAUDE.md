@@ -157,11 +157,13 @@ need:
   when `epix` is missing. **A notebook's figures live in `epixscene/figures/`, one
   module per notebook** (`notebooks/reflection-3d.py` → `figures.reflection_3d`): a
   figure cell is one call, `figures.given(x=x, a=a, values=values)`, the math stays in
-  the notebook (`tasks/reference/demo-and-book-notebooks.md`, "Figure modules"). **Every
-  right angle in a figure gets the right-angle square** (`frame_scene.right_angle`); **a
-  figure about vectors draws both graph papers**, the standard sheet and, in brown, the
-  relative sheet its vector implies (`tasks/reference/figure-graph-paper.md`); figure
-  rules: `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
+  the notebook (`tasks/reference/demo-and-book-notebooks.md`, "Figure modules"). A basis
+  blade typed into a figure label goes through `base.with_basis_names`, so it follows
+  `set_basis_names`. **Every right angle in a figure gets the right-angle square**
+  (`frame_scene.right_angle`); **a figure about vectors draws both graph papers**, the
+  standard sheet and, in brown, the relative sheet its vector implies
+  (`tasks/reference/figure-graph-paper.md`); figure rules:
+  `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
 - `notebooks/` — **every notebook** (jupytext percent-format `.py`;
   `notebooks/README.md` lists them), the one directory `make jupyter` opens. Four kinds
   and one standalone reference, `everything-in-2d.py`, which is not in the book. The

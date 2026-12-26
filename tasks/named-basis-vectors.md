@@ -1,6 +1,7 @@
 # Name the basis vectors (time, distance), in printing and in plots
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (steps 1, 2 and 4 built 2026-12-26; step 3 awaits a display
+check)
 
 **Priority:** 4
 
@@ -39,10 +40,11 @@ three steps below have landed.
 
 ## Steps
 
-- [ ] 1. [Names and printing](named-basis-vectors-step-1-printing.md)
-- [ ] 2. [ePiX figures](named-basis-vectors-step-2-epix-figures.md)
+- [x] 1. [Names and printing](archive/2026/12/26/named-basis-vectors-step-1-printing.md)
+- [x] 2. [ePiX figures](archive/2026/12/26/named-basis-vectors-step-2-epix-figures.md)
 - [ ] 3. [Graphers](named-basis-vectors-step-3-graphers.md)
-- [ ] 4. [Examples in the 2D notebook](named-basis-vectors-step-4-2d-notebook.md)
+- [x] 4.
+  [Examples in the 2D notebook](archive/2026/12/26/named-basis-vectors-step-4-2d-notebook.md)
 
 ## Changing the names later in a session
 
