@@ -13,6 +13,8 @@
 
 """A chain of equalities shows each side and refuses sides that are not equal."""
 
+from collections.abc import Sequence
+
 import pytest
 import sympy
 
@@ -113,14 +115,14 @@ def displayed(monkeypatch: pytest.MonkeyPatch) -> list[str]:
     return shown
 
 
-def test_show_equal_displays_the_chain_once(displayed: list[str]) -> None:
+def test_show_equal_displays_the_chain_once(displayed: Sequence[str]) -> None:
     a: Vector = 2 * e_1
     show_equal(r"2 * \vec{\mathbf{e}}_1", a, e_1 + e_1)
     assert displayed == [equality_chain_latex(r"2 * \vec{\mathbf{e}}_1", a, e_1 + e_1)]
 
 
 def test_show_equal_displays_nothing_when_the_values_differ(
-    displayed: list[str],
+    displayed: Sequence[str],
 ) -> None:
     with pytest.raises(ValueError):
         show_equal(1 * e_1, 2 * e_1)
@@ -128,7 +130,7 @@ def test_show_equal_displays_nothing_when_the_values_differ(
 
 
 def test_show_equal_with_matched_terms_displays_each_side(
-    displayed: list[str],
+    displayed: Sequence[str],
 ) -> None:
     a_1: sympy.Symbol
     b_1: sympy.Symbol

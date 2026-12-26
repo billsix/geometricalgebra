@@ -19,7 +19,7 @@
 # `[Unreleased]` against `<last tag>..HEAD` at squash / session end / release.
 #
 # Run from the repo root (any time; meant for the format gate -- see
-# tasks/wire-changelog-guard.md):
+# tasks/archive/2026/09/09/wire-changelog-guard.md):
 #   python tools/check_changelog.py [--pyproject P] [--changelog C]
 # Exit 0 when the heading exists, 1 with a message otherwise.
 

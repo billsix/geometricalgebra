@@ -7277,7 +7277,8 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
         # longer a scalar, so inverse() correctly raises and deriving the closed form
         # would fail.  For 𝒢₄/𝒢₅ the Versor inherits MultiVectorBase.sandwich (runtime
         # type(x) projection, no closed-form inverse) -- still correct, just not a
-        # specialized closed form.  See tasks/gacalc-g4-g5-generation-sandwich-inverse.md.
+        # specialized closed form.  See
+        # tasks/archive/2026/10/23/gacalc-g4-g5-generation-sandwich-inverse.md.
         if n <= 3:
             extras.append(
                 dispatch_method(

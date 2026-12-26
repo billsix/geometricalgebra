@@ -49,21 +49,16 @@ never the bare class); use the function's declared return type
 deciding whether a row is an exemption needs a human (the maintainer's decision, William
 Emerison Six <billsix@gmail.com>, 2026-11-09).
 
-**Count (2026-12-26):** the auditor reports **80 rows in 22 files**.
+**Count (2026-12-26):** the auditor reports **75 rows in 21 files**.
 
 - **51 are classified-out**: 16 type aliases and 35 enum members, which the auditor
   prints but does not treat as a gap (most are from the GL and Cayley modules moved in
   from modelviewprojection).
-- **19 are in two tools vendored byte-identical** from
+- **15 are in two tools vendored byte-identical** from
   github.com/billsix/runClaudeInContainer (`tools/ci_local.py`,
   `tools/check_sphinx_regions.py`); they are corrected there, not here.
 - **9 are the listed exemptions below** (2 returns §2, 1 param §3, 3 invariant params
-  §4, 3 locals and loop targets §5), last reconciled 2026-11-18.
-- **16 are gaps nobody has classified**: 14 loop targets and container parameters in
-  `tools/find_hand_built_symbolic.py` (11) and `tools/check_proof_graph.py` (5), and one
-  each in `src/gacalc/epixscene/figures/displaygraded.py` and
-  `tests/test_draw_mesh_frustum.py`. Annotate each, or list it here with its reason
-  (`tasks/low-code-cleanups-and-licence-headers.md`).
+  §4, 3 locals and loop targets §5), last reconciled 2026-12-26.
 
 Anything not in one of the first three groups is a genuine gap. Records:
 `tasks/archive/2026/10/09/re-baseline-annotation-auditor.md` (the earlier 32-row floor),

@@ -147,7 +147,7 @@ myst_enable_extensions = ["colon_fence", "dollarmath"]
 # (default True, set explicitly) ties equation numbers to numfig so they read
 # per-chapter ((2.3), not a running (7)) -- but per-chapter ALSO needs numbered
 # sections (``:numbered:`` on index.rst's toctree), which the companion
-# page/section-number work adds (tasks/pdf-section-and-page-numbers-for-print.md);
+# page/section-number work adds (tasks/archive/2026/10/09/pdf-section-and-page-numbers-for-print.md);
 # until then the equations number straight through ((3), (4), …). numfig_secnum_depth
 # sets how deep the chapter prefix goes once sections are numbered.
 # Label-naming convention (eq-<page>-<what>): tasks/reference/book-outline.md.

@@ -16,7 +16,7 @@
 from __future__ import annotations
 
 import math
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 
 import pytest
 
@@ -346,7 +346,7 @@ def _edge(src: str, dst: str) -> cayleygraph.Edge:
     ],
 )
 def test_a_second_route_between_two_spaces_is_rejected(
-    edges: list[cayleygraph.Edge],
+    edges: Sequence[cayleygraph.Edge],
 ) -> None:
     with pytest.raises(ValueError, match="two routes|acyclic"):
         cayleygraph.CayleyGraph(edges)

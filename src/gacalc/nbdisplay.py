@@ -782,6 +782,8 @@ def _matched_sides(
             )
         offset += sum(label is not None for label in left_labels)
     sides: list[Side] = []
+    side_terms: list[list[sympy.Expr]]
+    side_labels: list[list[int | None]]
     for side_terms, side_labels in zip(terms, labels, strict=True):
         made: Side = []
         blade: Blade
