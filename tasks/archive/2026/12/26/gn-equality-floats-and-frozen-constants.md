@@ -3,7 +3,7 @@
 **Done:** 2026-12-26, on branch `review-2026-12-26-follow-up-tasks`. Approved by William
 Emerison Six <billsix@gmail.com>, 2026-12-26, who chose to make `Gn` immutable.
 
-**Source:** `tasks/review/2026/12/26/repo-review.md` §4.2 F16
+**Source:** `tasks/review/2026/12/26/repo-review.md` §4.2 F15
 
 `Gn` differed from g2 and g3 in four ways a user meets as a wrong answer. Each was
 reproduced in the container, then changed in `src/gacalc/gn.py`.
