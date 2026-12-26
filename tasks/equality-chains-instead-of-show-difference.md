@@ -1,41 +1,40 @@
 # Show equalities the way a written proof does
 
-**Status:** in progress
+**Status:** done 2026-12-26
 
-**Priority:** 2
+**Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-26: "reevaluate how
+you use show difference or whatever throughout the whole restructuredetext book and
+notebooks, and have it use normal math derivation/proof of equality notations"; then "I
+actually really like the underbrace numbering if you can use it to help with the
+proofs", and "if you have to make the math proofs non-dynamic to make them the best,
+that's fine. but for the notebooks ... the equality proofs will have to be dynamic".
 
-**Difficulty:** 7
+## What was done
 
-## BLUF
+The notebooks had shown equality as `left − right = 0` (`show_difference`), with each
+side simplified first. They now show a chain, `left = … = right`, computed from the
+values: `gacalc.nbdisplay.show_equal`. Terms that cancel inside a side are written out
+and numbered alike under braces, and a law's two sides (distributivity, associativity)
+are numbered against each other. Where both sides print alike the calls carry names, and
+the prose that announced "their difference" says the two are equal. The rule is in
+`CLAUDE.md`, "Book: one name per operation", and
+`tasks/reference/book-notebook-teaching-style.md`.
 
-Asked for by William Emerison Six <billsix@gmail.com> (2026-12-26): the book and the
-notebooks showed that two things are equal by `show_difference`, a difference with
-numbered terms under braces. Show it as a written proof does instead, a chain
-`left = … = right`, and write that rule down. Done means no notebook calls
-`show_difference` or `show_cancellation`, the book's hand-written braces are gone,
-`make docs` passes and the rule docs say so.
+The book's hand-written proofs in `book/docs/*.rst` were already chains, so they were
+left as they were.
 
-## What was wrong with the old display
+## Decisions (the agent's unless said otherwise)
 
-- It showed `left − right = 0`, not `left = right`.
-- It simplified each side first, so a reader saw neither the form each side was built in
-  nor the terms that cancel between them.
-- Numbered braces are no notation a reader meets elsewhere.
+1. The braces stayed, as a step of the chain (the maintainer's wish).
+2. `show_difference` and `show_cancellation` stayed in `nbdisplay`, unused here: they
+   are released names that outside code may call.
+3. A side too wide to print (the 4D and 5D expansions) is checked but not printed; its
+   name stands for it.
+4. A law's two sides are displayed one after the other, since together they are taller
+   than a printed page.
 
-## Plan
+## Checks
 
-1. `nbdisplay.show_equal(*steps)`: each step a LaTeX string (a name, or a step written
-   by hand) or a value; every value is checked equal to the first; a value shows as it
-   was built and, where different, expanded.
-2. Convert every call; give names where both sides print alike.
-3. Check that the braces in `book/docs/*.rst` sit inside chains.
-4. Update `CLAUDE.md`, `tasks/reference/book-notebook-teaching-style.md` and
-   `tasks/reference/book-outline.md`; changelog; `make docs`.
-
-## Decisions
-
-- `show_difference` and `show_cancellation` stay in `nbdisplay`, unused by this
-  repository: they are released names that outside code may call.
-- The numbered braces stay, as a step of the chain: the value multiplied out term by
-  term, each cancelling pair numbered alike (the maintainer, 2026-12-26: they help the
-  proofs). The hand-written ones in `book/docs/*.rst` already sit inside chains.
+The format gate, the fast tests (2068 passed), basedpyright over `notebooks/` and
+`make docs` (no equation or table past the margin) passed, and every notebook that calls
+`show_equal` ran with no unequal chain. Not run: the slow tests and Lean.
