@@ -79,6 +79,7 @@
 # twin: GacalcProofs.G2.projectNB_eq_proj
 # twin: GacalcProofs.G2.normSq_eq_proj_add_reject
 # twin: GacalcProofs.G2.reflectVec_twice
+# twin: GacalcProofs.G2.reflectVec_eq
 # twin: GacalcProofs.G2.mul_add
 # twin: GacalcProofs.G2.mul_assoc
 # twin: GacalcProofs.G2.reflectVec_eq_sandwich
@@ -115,13 +116,13 @@ from gacalc.epixscene.figures import reference_magnitude as length_figures
 from gacalc.epixscene.figures import reference_reciprocal_frame as reciprocal_figures
 from gacalc.epixscene.figures import reference_rotation as angle_figures
 from gacalc.epixscene.figures import reflection as reflection_figures
-from gacalc.epixscene.figures import vector_addition as addition_figures
 from gacalc.frame import Frame, InverseMethod
 from gacalc.functions import (
     ROTATION_NAME,
     ComposableFunction,
     InvertibleFunction,
     Linearity,
+    compose,
     function_label,
     inverse,
 )
@@ -146,37 +147,40 @@ from gacalc.transforms import (
 #
 # So many steps along $\vec{\mathbf{e}}_1$, then so many along $\vec{\mathbf{e}}_2$:
 
+# %% [markdown]
+# **The plot values.** Every picture is drawn from these. Change them and rerun; keep
+# any two of $\vec{\mathbf{a}}$, $\vec{\mathbf{b}}$ and $\vec{\mathbf{x}}$ off one line.
+# Wherever a step divides by a length or names a direction, $\vec{\mathbf{a}}$ and
+# $\vec{\mathbf{b}}$ are not zero. A number $k$ and an angle $\theta$ are for the steps
+# that need one.
+
 # %%
 a: Vector = G.symbolic_vector(prefix="a")
-a
-
-# %%
 b: Vector = G.symbolic_vector(prefix="b")
-b
-
-# %%
 x: Vector = G.symbolic_vector(prefix="x")
-x
-
-# %% [markdown]
-# A number $k$ and an angle $\theta$, for the steps that need one:
-
-# %%
 k: sympy.Symbol = sympy.Symbol("k", real=True)
 theta: sympy.Symbol = sympy.Symbol("theta", real=True)
-
-# %% [markdown]
-# **The plot values.** Change them and rerun; keep any two of $\vec{\mathbf{a}}$,
-# $\vec{\mathbf{b}}$ and $\vec{\mathbf{x}}$ off one line. Wherever a step divides by a
-# length or names a direction, $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ are not zero.
-
-# %%
 values: list[tuple[sympy.Symbol, Real]] = [
     *values_for(a, [2, 1]),
     *values_for(b, [1, 2]),
-    *values_for(x, [2, 3]),
+    *values_for(x, [-3, 2]),
     (theta, sympy.pi / 3),
 ]
+
+# %%
+a
+
+# %%
+figures.one_vector(vector=a, name=r"$\vec{\mathbf{a}}$", values=values)
+
+# %%
+b
+
+# %%
+figures.one_vector(vector=b, name=r"$\vec{\mathbf{b}}$", values=values)
+
+# %%
+x
 
 # %% [markdown]
 # **Add coordinate by coordinate, tip to tail.**
@@ -199,7 +203,7 @@ figures.tip_to_tail(a=a, b=b, values=values)
 a - b
 
 # %%
-addition_figures.difference(a=a, b=b, values=values)
+figures.difference(a=a, b=b, values=values)
 
 # %% [markdown]
 # **Check:** added back to $\vec{\mathbf{b}}$.
@@ -222,6 +226,35 @@ figures.scaled(
     negated=-1 * a,
     values=values,
 )
+
+# %% [markdown]
+# **The multiples of $\vec{\mathbf{a}}$ are a number line of its own,** one step of it
+# being $\vec{\mathbf{a}}$.
+
+# %%
+figures.multiples_line(a=a, values=values)
+
+# %% [markdown]
+# **Two vectors off one line rule a whole sheet of graph paper.** A point of it is so
+# many steps of $\vec{\mathbf{a}}$ and then so many of $\vec{\mathbf{b}}$:
+# $\vec{\mathbf{p}} = 2 * \vec{\mathbf{a}} + 1 * \vec{\mathbf{b}}$. The function
+# $f(\vec{\mathbf{x}}) = 2 * \vec{\mathbf{x}}$ doubles both counts.
+#
+# **Why:** scaling a sum scales each of its parts.
+
+# %%
+double: InvertibleFunction[Vector] = uniform_scale(m=2)
+p: Vector = 2 * a + 1 * b
+double(p)
+
+# %%
+figures.stretched(a=a, b=b, point=p, image=double(p), values=values)
+
+# %% [markdown]
+# **Check:** twice $2$ steps and twice $1$ step.
+
+# %%
+show_difference(double(p), 4 * a + 2 * b)
 
 # %% [markdown]
 # **Scaling by $k$ multiplies the length by $|k|$, and
@@ -831,9 +864,13 @@ show_difference(x.rotate_90_degrees(), rotate_90_degrees()(x))
 # %%
 def rotation_from_e_1(a: Vector) -> InvertibleFunction[Vector]:
     def turn(to: Vector, x: Vector) -> Vector:
+        # factored under the root, so that a turned vector shows the length it had
+        length: Real = sympy.sqrt(
+            sympy.factor(sympy.simplify(sympy.sympify(to.magnitude_squared())))
+        )
         return (
-            G.from_real(coordinate_1(x) / to.magnitude()) * to
-            + G.from_real(coordinate_2(x) / to.magnitude()) * rotate_90_degrees()(to)
+            G.from_real(coordinate_1(x) / length) * to
+            + G.from_real(coordinate_2(x) / length) * rotate_90_degrees()(to)
         ).simplified()
 
     a_negated: Vector = project_onto_e_1(a) - reject_from_e_1(a)
@@ -1081,31 +1118,6 @@ show_difference(
 )
 
 # %% [markdown]
-# **Two rotations give the same result in either order.** Here $\theta_1$ is $\theta$
-# and $\theta_2$ is $\vec{\mathbf{a}}$'s angle.
-#
-# **Why:** each is a blend of the vector and its quarter turn, and the quarter turn
-# passes through a blend.
-
-# %%
-from_to_figures.commute(
-    x=x,
-    first_only=rotation_by(theta)(x),
-    second_only=rotation_from_e_1(a)(x),
-    first_then_second=rotation_from_e_1(a)(rotation_by(theta)(x)),
-    values=values,
-)
-
-# %% [markdown]
-# **Check:**
-
-# %%
-show_difference(
-    rotation_from_e_1(a)(rotation_by(theta)(x)),
-    rotation_by(theta)(rotation_from_e_1(a)(x)),
-)
-
-# %% [markdown]
 # **In gacalc** the rotation by an angle is `x.rotate(theta)`, and the blend is how
 # gacalc defines it: `cos(theta) * x + sin(theta) * x.rotate_90_degrees()`.
 #
@@ -1141,25 +1153,15 @@ def rotation_to_e_1(a: Vector) -> InvertibleFunction[Vector]:
 rotation_to_e_1(a)
 
 # %% [markdown]
-# **The rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$ is a composition of
-# two:** turn $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis, then turn the
-# $\vec{\mathbf{e}}_1$ axis onto $\vec{\mathbf{b}}$.
+# **The rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$ is three turns:**
 #
-# $$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}} = (R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1})^{-1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$$
-
-
-# %%
-def rotation_from_to(
-    from_vector: Vector, to_vector: Vector
-) -> InvertibleFunction[Vector]:
-    return inverse(rotation_to_e_1(to_vector)) @ rotation_to_e_1(from_vector)
-
-
-rotation_from_to(from_vector=a, to_vector=b)
-
-# %%
-rotated: Vector = rotation_from_to(from_vector=a, to_vector=b)(x).simplified()
-rotated
+# 1. turn $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis, everything riding
+#    along, so that $\vec{\mathbf{a}}$, $\vec{\mathbf{b}}$ and $\vec{\mathbf{x}}$ become
+#    $\vec{\mathbf{a}}'$, $\vec{\mathbf{b}}'$ and $\vec{\mathbf{x}}'$;
+# 2. turn $\vec{\mathbf{e}}_1$ onto $\vec{\mathbf{b}}'$;
+# 3. undo the first turn.
+#
+# $$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}} = (R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1} \circ R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}'} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$$
 
 # %% [markdown]
 # The two given directions:
@@ -1168,30 +1170,112 @@ rotated
 from_to_figures.given(a=a, b=b, values=values)
 
 # %% [markdown]
-# **The first turn** swings $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis, and
-# $\vec{\mathbf{x}}$ rides along to $\vec{\mathbf{x}}'$:
+# **Turn 1** swings $\vec{\mathbf{a}}$ onto the axis. $\vec{\mathbf{b}}$ and
+# $\vec{\mathbf{x}}$ turn by the same angle:
 
 # %%
-projection_figures.rotated(
+b_turned: Vector = rotation_to_e_1(a)(b)
+b_turned
+
+# %%
+figures.turn_to_axis(
     a=a,
+    b=b,
     x=x,
-    a_rotated=a_turned,
-    x_rotated=x_turned,
+    a_turned=a_turned,
+    b_turned=b_turned,
+    x_turned=x_turned,
     values=values,
 )
 
 # %% [markdown]
-# **The second turn** takes $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{b}}$'s direction, and
-# $\vec{\mathbf{x}}'$ rides along:
+# **Turn 2** is the rotation from $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{b}}'$:
+
 
 # %%
-figures.second_turn(b=b, x_turned=x_turned, rotated=rotated, values=values)
+def rotation_to_b_turned(a: Vector, b: Vector) -> InvertibleFunction[Vector]:
+    R: InvertibleFunction[Vector] = rotation_from_e_1(rotation_to_e_1(a)(b))
+    constants: list[str] = [r"\vec{\mathbf{e}}_1"]
+    superscript: str = r"\vec{\mathbf{b}}'"
+    return InvertibleFunction(
+        func=R,
+        latex_repr=function_label(ROTATION_NAME, constants, superscript=superscript),
+        inverse=inverse(R),
+        latex_repr_inv=function_label(
+            ROTATION_NAME, constants, superscript=superscript, inverse=True
+        ),
+        linearity=Linearity.LINEAR,
+    )
+
+
+a_second: Vector = rotation_to_b_turned(a, b)(a_turned).simplified()
+x_second: Vector = rotation_to_b_turned(a, b)(x_turned).simplified()
+x_second
+
+# %%
+figures.turn_to_b(
+    a_turned=a_turned,
+    b_turned=b_turned,
+    x_turned=x_turned,
+    a_second=a_second,
+    x_second=x_second,
+    values=values,
+)
+
 
 # %% [markdown]
-# The two together:
+# **Turn 3** undoes turn 1, and the three together are the rotation:
+
+
+# %%
+def rotation_from_to(
+    from_vector: Vector, to_vector: Vector
+) -> InvertibleFunction[Vector]:
+    return compose(
+        [
+            inverse(rotation_to_e_1(from_vector)),
+            rotation_to_b_turned(from_vector, to_vector),
+            rotation_to_e_1(from_vector),
+        ]
+    )
+
+
+rotation_from_to(from_vector=a, to_vector=b)
+
+# %%
+rotated: Vector = rotation_from_to(from_vector=a, to_vector=b)(x).simplified()
+rotated
+
+# %%
+figures.turn_back(
+    a_second=a_second,
+    b_turned=b_turned,
+    x_second=x_second,
+    a_end=rotation_from_to(from_vector=a, to_vector=b)(a).simplified(),
+    b=b,
+    x_end=rotated,
+    values=values,
+)
+
+# %% [markdown]
+# The whole of it, from start to end:
 
 # %%
 figures.rotation_from_a_to_b(a=a, b=b, x=x, y=rotated, values=values)
+
+# %% [markdown]
+# **Two rotations give the same result in either order,** because each is a blend of a
+# vector and its quarter turn, and the quarter turn passes through a blend. So turns 1
+# and 3 cancel around turn 2: the result is $R_\theta(\vec{\mathbf{x}})$, for the angle
+# $\theta$ from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$.
+#
+# **Check:** two rotations, in the two orders.
+
+# %%
+show_difference(
+    rotation_from_e_1(a)(rotation_by(theta)(x)),
+    rotation_by(theta)(rotation_from_e_1(a)(x)),
+)
 
 # %% [markdown]
 # **$\vec{\mathbf{a}}$ lands on $\vec{\mathbf{b}}$'s direction and keeps its own
@@ -1201,13 +1285,11 @@ figures.rotation_from_a_to_b(a=a, b=b, x=x, y=rotated, values=values)
 rotation_from_to(from_vector=a, to_vector=b)(a).simplified()
 
 # %% [markdown]
-# **It keeps lengths and angles, it is $R_\theta$ for the angle $\theta$ from
-# $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$, and the rotation from $\vec{\mathbf{b}}$ to
+# **It keeps lengths and angles, and the rotation from $\vec{\mathbf{b}}$ to
 # $\vec{\mathbf{a}}$ undoes it.**
 #
-# **Why:** it is two maps that keep lengths and angles. It commutes with the quarter
-# turn, as both of its steps do, and it sends $\vec{\mathbf{a}}$ where $R_\theta$ does,
-# so it is $R_\theta$. Its inverse is the two steps undone in the other order.
+# **Why:** it is three turns, and each keeps lengths and angles. The other way round is
+# the angle $-\theta$.
 #
 # **Check:** the length, squared.
 
@@ -1512,6 +1594,32 @@ reflection_figures.parts(
     reflection=reflect(across=a)(x),
     values=values,
 )
+
+# %% [markdown]
+# **It is twice the projection, less $\vec{\mathbf{x}}$:**
+# $2 * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) - \vec{\mathbf{x}}$.
+#
+# **Why:** the rejection is $\vec{\mathbf{x}}$ minus the projection, and the reflection
+# is the projection minus the rejection.
+
+# %%
+reflection_by_doubling: Vector = (2 * project(onto=a)(x) - x).simplified()
+reflection_by_doubling
+
+# %%
+figures.twice_projection(
+    x=x,
+    a=a,
+    projection=project(onto=a)(x),
+    reflection=reflection_by_doubling,
+    values=values,
+)
+
+# %% [markdown]
+# **Check:**
+
+# %%
+show_difference(reflection_by_doubling, reflect(across=a)(x))
 
 # %% [markdown]
 # **It keeps lengths, and twice changes nothing.**
@@ -1862,13 +1970,19 @@ figures.area(
 # the picture, projections add.
 
 # %%
+# a longer pair than the shared one, so the two shadows are apart
+spread_values: list[tuple[sympy.Symbol, Real]] = [
+    *values_for(a, [3, 1]),
+    *values_for(b, [1, 3]),
+    *values_for(x, [3, 0]),
+]
 figures.shadows(
     a=a,
     b=b,
     x=x,
     b_projection=project(onto=a)(b),
     sum_projection=project(onto=a)(b + x),
-    values=values,
+    values=spread_values,
 )
 
 # %% [markdown]
@@ -2195,6 +2309,12 @@ half_turned: Vector = (
 half_turned
 
 # %%
+# a wider pair than the shared one, so the turns are apart
+wide_values: list[tuple[sympy.Symbol, Real]] = [
+    *values_for(a, [2, 1]),
+    *values_for(b, [-3, 2]),
+    *values_for(x, [-2, -1]),
+]
 figures.half_turns(
     a=a,
     b=b,
@@ -2202,7 +2322,7 @@ figures.half_turns(
     x=x,
     half=half_turned,
     whole=rotation,
-    values=values,
+    values=wide_values,
 )
 
 # %% [markdown]

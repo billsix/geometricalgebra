@@ -12,6 +12,14 @@ from __future__ import annotations
 
 __all__: list[str] = [
     "area",
+    "difference",
+    "multiples_line",
+    "one_vector",
+    "stretched",
+    "turn_back",
+    "turn_to_b",
+    "turn_to_axis",
+    "twice_projection",
     "cell_turned",
     "coordinates",
     "frame",
@@ -31,7 +39,6 @@ __all__: list[str] = [
     "rotation_from_a_to_b",
     "rotation_from_e_1",
     "scaled",
-    "second_turn",
     "shadows",
     "sheared",
     "sheet_turned",
@@ -86,6 +93,7 @@ from gacalc.epixscene.line_scene import (
     count_across,
     relative_lines_scene,
     relative_number_line,
+    slanted_number_line,
 )
 from gacalc.epixscene.scene2d import RELATIVE_GRID
 from gacalc.g2 import Vector, e_1, e_2
@@ -200,6 +208,262 @@ def time_and_distance(speed: int, start: int, time: int) -> PendingFigure:
             width=1.4,
         )
         dashed_arrow(tail=Point(x=time, y=0), head=Point(x=time, y=reach), color=RED)
+    return fig
+
+
+def one_vector(vector: Vector, name: str, values: PlotValues) -> PendingFigure:
+    """One vector from the origin, labelled ``name``."""
+    P_V: Point = point_at(value=vector, values=values)
+    fig: PendingFigure
+    with scene_around(points=[P_V, Point(x=-1, y=-1)]) as fig:
+        arrow(head=P_V, color=BLACK, text=name)
+    return fig
+
+
+def difference(a: Vector, b: Vector, values: PlotValues) -> PendingFigure:
+    """``a - b`` (purple) from the origin, the same arrow from ``b``'s tip to ``a``'s
+    (dashed), and ``-1 * b`` (blue) from ``a``'s tip to the difference's."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_DIFFERENCE: Point = point_at(value=a - b, values=values)
+    fig: PendingFigure
+    with scene_around(points=[P_A, P_B, P_DIFFERENCE]) as fig:
+        arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
+        arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$", align=LabelPos.l)
+        arrow(
+            head=P_DIFFERENCE,
+            color=PURPLE,
+            text=r"$\vec{\mathbf{a}} - \vec{\mathbf{b}}$",
+        )
+        dashed_arrow(tail=P_B, head=P_A, color=PURPLE)
+        note(
+            at=0.5 * (P_A + P_B),
+            text=r"$\vec{\mathbf{a}} - \vec{\mathbf{b}}$",
+            color=PURPLE,
+            offset=Point(x=8, y=8),
+            align=LabelPos.tr,
+        )
+        arrow(tail=P_A, head=P_DIFFERENCE, color=BLUE)
+        note(
+            at=0.5 * (P_A + P_DIFFERENCE),
+            text=r"$-1 * \vec{\mathbf{b}}$",
+            color=BLUE,
+            offset=Point(x=8, y=-4),
+            align=LabelPos.br,
+        )
+    return fig
+
+
+def multiples_line(a: Vector, values: PlotValues) -> PendingFigure:
+    """The relative number line along ``a``: a tick at each of ``-3 * a`` to
+    ``3 * a``, and the arrow ``1 * a``."""
+    P_A: Point = point_at(value=a, values=values)
+    fig: PendingFigure
+    with scene_around(points=[-3 * P_A, 3 * P_A]) as fig:
+        slanted_number_line(
+            unit=P_A,
+            low=-3,
+            high=3,
+            color=PURPLE,
+            labels=(-3, -2, -1, 0, 1, 2, 3),
+        )
+        arrow(head=P_A, color=BLACK, width=2.0)
+        note(
+            at=0.5 * P_A,
+            text=r"$1 * \vec{\mathbf{a}}$",
+            offset=Point(x=8, y=-8),
+            align=LabelPos.br,
+        )
+    return fig
+
+
+def stretched(
+    a: Vector, b: Vector, point: Vector, image: Vector, values: PlotValues
+) -> PendingFigure:
+    """The graph paper of ``a`` and ``b``, with ``point = 2 * a + 1 * b`` (blue) and its
+    image under doubling, ``image = 4 * a + 2 * b`` (purple): each is counted along
+    ``a`` and then along ``b``."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_POINT: Point = point_at(value=point, values=values)
+    P_IMAGE: Point = point_at(value=image, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_A, P_B, P_POINT, P_IMAGE, 4 * P_A],
+        relative_along=P_A,
+        relative_across=P_B,
+    ) as fig:
+        arrow(tail=2 * P_A, head=P_POINT, color=BLUE)
+        arrow(tail=4 * P_A, head=P_IMAGE, color=PURPLE)
+        dashed_arrow(tail=ORIGIN2, head=4 * P_A, color=PURPLE)
+        arrow(head=P_IMAGE, color=PURPLE, text=r"$f(\vec{\mathbf{p}})$")
+        arrow(head=P_POINT, color=BLUE, text=r"$\vec{\mathbf{p}}$")
+        arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
+        arrow(head=P_B, color=BLACK, text=r"$\vec{\mathbf{b}}$", align=LabelPos.l)
+    return fig
+
+
+def turn_to_axis(
+    a: Vector,
+    b: Vector,
+    x: Vector,
+    a_turned: Vector,
+    b_turned: Vector,
+    x_turned: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """Turn 1: ``a``, ``b`` and ``x`` (dashed) turned together, until ``a`` lies on the
+    ``e_1`` axis."""
+    P_A: Point = point_at(value=a, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_X: Point = point_at(value=x, values=values)
+    P_A_TURNED: Point = point_at(value=a_turned, values=values)
+    P_B_TURNED: Point = point_at(value=b_turned, values=values)
+    P_X_TURNED: Point = point_at(value=x_turned, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_A, P_B, P_X, P_A_TURNED, P_B_TURNED, P_X_TURNED]
+    ) as fig:
+        equal_turns(pairs=[(P_A, P_A_TURNED), (P_B, P_B_TURNED), (P_X, P_X_TURNED)])
+        dashed_arrow(tail=ORIGIN2, head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$")
+        dashed_arrow(tail=ORIGIN2, head=P_B, color=BLUE, text=r"$\vec{\mathbf{b}}$")
+        dashed_arrow(tail=ORIGIN2, head=P_X, color=GREEN, text=r"$\vec{\mathbf{x}}$")
+        arrow(
+            head=P_A_TURNED,
+            color=BLACK,
+            text=r"$\vec{\mathbf{a}}'$",
+            align=LabelPos.b,
+        )
+        arrow(head=P_B_TURNED, color=BLUE, text=r"$\vec{\mathbf{b}}'$")
+        arrow(head=P_X_TURNED, color=GREEN, text=r"$\vec{\mathbf{x}}'$")
+    return fig
+
+
+def turn_to_b(
+    a_turned: Vector,
+    b_turned: Vector,
+    x_turned: Vector,
+    a_second: Vector,
+    x_second: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """Turn 2: the angle from ``e_1`` to ``b'``, carrying ``a'`` and ``x'`` (dashed) to
+    ``a''``, along ``b'``, and ``x''``."""
+    P_A_TURNED: Point = point_at(value=a_turned, values=values)
+    P_B_TURNED: Point = point_at(value=b_turned, values=values)
+    P_X_TURNED: Point = point_at(value=x_turned, values=values)
+    P_A_SECOND: Point = point_at(value=a_second, values=values)
+    P_X_SECOND: Point = point_at(value=x_second, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_A_TURNED, P_B_TURNED, P_X_TURNED, P_A_SECOND, P_X_SECOND]
+    ) as fig:
+        equal_turns(pairs=[(P_A_TURNED, P_A_SECOND), (P_X_TURNED, P_X_SECOND)])
+        dashed_arrow(tail=ORIGIN2, head=P_B_TURNED, color=BLUE)
+        note(
+            at=P_B_TURNED,
+            text=r"$\vec{\mathbf{b}}'$",
+            color=BLUE,
+            offset=Point(x=6, y=-8),
+            align=LabelPos.br,
+        )
+        dashed_arrow(
+            tail=ORIGIN2,
+            head=P_A_TURNED,
+            color=BLACK,
+            text=r"$\vec{\mathbf{a}}'$",
+        )
+        dashed_arrow(
+            tail=ORIGIN2, head=P_X_TURNED, color=GREEN, text=r"$\vec{\mathbf{x}}'$"
+        )
+        arrow(head=P_A_SECOND, color=BLACK)
+        note(
+            at=P_A_SECOND,
+            text=r"$\vec{\mathbf{a}}''$",
+            offset=Point(x=-4, y=10),
+            align=LabelPos.tl,
+        )
+        arrow(head=P_X_SECOND, color=GREEN, text=r"$\vec{\mathbf{x}}''$")
+    return fig
+
+
+def turn_back(
+    a_second: Vector,
+    b_turned: Vector,
+    x_second: Vector,
+    a_end: Vector,
+    b: Vector,
+    x_end: Vector,
+    values: PlotValues,
+) -> PendingFigure:
+    """Turn 3: the first turn undone, carrying ``a''``, ``b'`` and ``x''`` (dashed)
+    together: ``b'`` returns to ``b``, ``a''`` lands along it and ``x''`` at the
+    result."""
+    P_A_SECOND: Point = point_at(value=a_second, values=values)
+    P_B_TURNED: Point = point_at(value=b_turned, values=values)
+    P_X_SECOND: Point = point_at(value=x_second, values=values)
+    P_A_END: Point = point_at(value=a_end, values=values)
+    P_B: Point = point_at(value=b, values=values)
+    P_X_END: Point = point_at(value=x_end, values=values)
+    fig: PendingFigure
+    with scene_around(
+        points=[P_A_SECOND, P_B_TURNED, P_X_SECOND, P_A_END, P_B, P_X_END]
+    ) as fig:
+        equal_turns(
+            pairs=[(P_B_TURNED, P_B), (P_A_SECOND, P_A_END), (P_X_SECOND, P_X_END)]
+        )
+        dashed_arrow(
+            tail=ORIGIN2, head=P_B_TURNED, color=BLUE, text=r"$\vec{\mathbf{b}}'$"
+        )
+        dashed_arrow(
+            tail=ORIGIN2, head=P_X_SECOND, color=GREEN, text=r"$\vec{\mathbf{x}}''$"
+        )
+        dashed_arrow(tail=ORIGIN2, head=P_A_SECOND, color=BLACK)
+        arrow(head=P_B, color=BLUE, text=r"$\vec{\mathbf{b}}$")
+        arrow(head=P_A_END, color=BLACK)
+        arrow(
+            head=P_X_END,
+            color=PURPLE,
+            text=r"$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}})$",
+            align=LabelPos.l,
+            offset=Point(x=-6, y=0),
+        )
+    return fig
+
+
+def twice_projection(
+    x: Vector, a: Vector, projection: Vector, reflection: Vector, values: PlotValues
+) -> PendingFigure:
+    """The reflection as ``2 * proj_a(x) - x``: twice the projection (green), and then
+    ``-1 * x`` (blue) from its tip."""
+    P_X: Point = point_at(value=x, values=values)
+    P_A: Point = point_at(value=a, values=values)
+    P_PROJECTION: Point = point_at(value=projection, values=values)
+    P_REFLECTION: Point = point_at(value=reflection, values=values)
+    P_TWICE: Point = 2 * P_PROJECTION
+    fig: PendingFigure
+    with scene_around(
+        points=[P_X, P_A, -1 * P_A, P_TWICE, P_REFLECTION], relative_along=P_A
+    ) as fig:
+        dashed_arrow(tail=-1 * P_A, head=P_A, color=BLACK)
+        arrow(head=P_TWICE, color=GREEN, width=2.4)
+        note(
+            at=P_TWICE,
+            text=r"$2 * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$",
+            color=GREEN,
+            offset=Point(x=10, y=0),
+            align=LabelPos.r,
+        )
+        arrow(head=P_X, color=BLACK, text=r"$\vec{\mathbf{x}}$")
+        arrow(tail=P_TWICE, head=P_REFLECTION, color=BLUE)
+        note(
+            at=0.5 * (P_TWICE + P_REFLECTION),
+            text=r"$-1 * \vec{\mathbf{x}}$",
+            color=BLUE,
+            offset=Point(x=8, y=-4),
+            align=LabelPos.br,
+        )
+        arrow(head=P_REFLECTION, color=PURPLE, text=r"reflection")
     return fig
 
 
@@ -786,8 +1050,8 @@ def half_turns(
             head=P_WHOLE,
             color=PURPLE,
             text=r"$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}})$",
-            align=LabelPos.l,
-            offset=Point(x=-6, y=0),
+            align=LabelPos.r,
+            offset=Point(x=6, y=0),
         )
     return fig
 
@@ -917,10 +1181,10 @@ def length_and_angle(x: Vector, u_hat: Vector, values: PlotValues) -> PendingFig
             offset=Point(x=8, y=-4),
         )
         note(
-            at=0.7 * P_X,
+            at=0.55 * P_X,
             text=r"$|\vec{\mathbf{x}}|$",
-            offset=Point(x=-8, y=6),
-            align=LabelPos.tl,
+            offset=Point(x=-8, y=-6),
+            align=LabelPos.bl,
         )
     return fig
 
@@ -1277,41 +1541,6 @@ def sheet_turned(
             at=[point_at(value=turn(v), values=values) for v in LABELLED_VECTORS],
             color=RELATIVE_GRID,
             below=False,
-        )
-    return fig
-
-
-def second_turn(
-    b: Vector,
-    x_turned: Vector,
-    rotated: Vector,
-    values: PlotValues,
-) -> PendingFigure:
-    """The second turn of the rotation from ``a`` to ``b``: the graph paper turned
-    from ``e_1`` to ``b``, carrying ``x'`` (dashed) to the result (purple)."""
-    P_B: Point = point_at(value=b, values=values)
-    P_X_TURNED: Point = point_at(value=x_turned, values=values)
-    P_ROTATED: Point = point_at(value=rotated, values=values)
-    fig: PendingFigure
-    with scene_around(
-        points=[P_B, P_X_TURNED, P_ROTATED],
-        unit_circle=True,
-        relative_along=(1 / P_B.norm()) * P_B,
-    ) as fig:
-        equal_turns(pairs=[(Point(x=1, y=0), P_B), (P_X_TURNED, P_ROTATED)])
-        dashed_arrow(
-            tail=ORIGIN2,
-            head=P_X_TURNED,
-            color=BLACK,
-            text=r"$\vec{\mathbf{x}}'$",
-        )
-        arrow(head=P_B, color=BLUE, text=r"$\vec{\mathbf{b}}$")
-        arrow(
-            head=P_ROTATED,
-            color=PURPLE,
-            text=r"$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}})$",
-            offset=Point(x=-6, y=4),
-            align=LabelPos.l,
         )
     return fig
 

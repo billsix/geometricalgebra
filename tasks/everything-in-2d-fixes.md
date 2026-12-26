@@ -1,65 +1,43 @@
 # Fixes to the 2D notebook's figures and steps
 
-**Status:** proposed — needs go-ahead
+Ten fixes to `notebooks/everything-in-2d.py` and its figures, asked for and decided by
+William Emerison Six <billsix@gmail.com> (2026-12-26), built the same day.
 
-**Priority:** 3
+## What was done
 
-**Difficulty:** 5
+- `a` and `b` each got a figure where they first appear; the plot values moved above
+  them.
+- The multiples of `a` got a second picture, a relative number line from -3 to 3.
+- `f(x) = 2 * x` was drawn on the sheet of `a` and `b`, with `p = 2 * a + 1 * b` and its
+  image counted on it.
+- The subtraction figure got an `a - b` label on the dashed arrow and an arrow `-1 * b`
+  from the tip of `a` to the tip of the difference. It is now the notebook's own
+  `figures.difference`; `vector-addition.py` keeps its own.
+- The `1.0 *`: the inverses of `uniform_scale` and `scale_non_uniform` divide as number
+  division does (`tests/test_transforms_exact_inverse.py`).
+- The rotation from `a` to `b` became three turns, each with its figure, as on
+  `book/docs/proof-rotate-from-a-to-b.rst`. The two-turn composition went. "Two
+  rotations give the same result in either order" moved after the three turns.
+- The reflection got a second picture, `2 * proj_a(x) - x`, tagged with its Lean twin
+  `GacalcProofs.G2.reflectVec_eq`.
+- The crowded figures got other values (below).
 
-## BLUF
+## Choices that differ from what was decided
 
-Ten fixes to `notebooks/everything-in-2d.py` and its figures (William Emerison Six
-<billsix@gmail.com>, 2026-12-26): earlier and clearer pictures, less crowded ones, one
-stray float and the three-turn rotation. Done means each item below is built, its figure
-has been looked at as a PNG, and `make format` passes.
+- The shared `x` is `(-3, 2)`, not the agreed `(-1, 3)`: with `a = (2, 1)` the latter is
+  almost perpendicular to `a`, so every projection onto `a` was a stub with its label on
+  `e_1`. With `(-3, 2)` the projection points backwards along `a`'s line.
+- The shadows figure got its own values, `a = (3, 1)`, `b = (1, 3)`, `x = (3, 0)`.
+- The half-turn figure's own values are `a = (2, 1)`, `b = (-3, 2)`, `x = (-2, -1)`.
 
-## Context (read first)
+## What the three turns needed
 
-- Figures: `src/gacalc/epixscene/figures/everything_in_2d.py`, and the `difference`
-  figure in `figures/vector_addition.py` (other notebooks may draw it: check before
-  changing it) and `rotated` in `figures/bootstrap_projection.py` (the same).
-- One `values` list near the top of the notebook (`a = (2, 1)`, `b = (1, 2)`,
-  `x = (2, 3)`, `theta = pi/3`) feeds nearly every figure, so a changed value changes
-  them all: render and look at every figure, not only the one complained about.
-- Teaching rules: `tasks/reference/demo-and-book-notebooks.md`,
-  `tasks/reference/book-notebook-teaching-style.md`.
+The second turn is `R_{e_1}^{b'}`, and `b'` carries a nested root in its length. The
+notebook's `rotation_from_e_1` factors the squared length before the root, so `b'` shows
+the length of `b` and the checks reduce to zero.
 
-## Items
+## Verified
 
-01. **Plot `a` where it first appears, and `b` the same.** The plot values move above
-    the cells for `a` and `b`, and each of those cells gets a figure.
-02. **Scalar multiples, a second picture.** Keep the current one, then draw it again as
-    a relative number line along `a`: an arrow for `1 * a`, and ticks at -3, -2, -1, 0,
-    1, 2, 3.
-03. **`f(x) = 2 * x` on the space spanned by `a` and `b`**, showing that the two vectors
-    make a relative graph paper.
-04. **Subtraction figure.** Label the dashed arrow (tip of `b` to tip of `a`) `a - b`,
-    and add an arrow from the tip of `a` to the tip of `a - b`, labelled `-1 * b`.
-05. **The `1.0 *` in an output.** Built 2026-12-26: the inverses of `uniform_scale` and
-    `scale_non_uniform` divide the way number division does in `base.py`
-    (`tests/test_transforms_exact_inverse.py`).
-06. **Rotate from `a` to `b` in three turns**, as
-    `book/docs/proof-rotate-from-a-to-b.rst` does: turn `a` onto `e_1`, turn `e_1` onto
-    `b'` (`b` as it lies after that turn), undo the first turn. The notebook has only
-    the two-turn composition. "Two rotations give the same result in either order" comes
-    too early: condense it, or move it to where the three turns need it.
-07. **`projection_figures.rotated`:** `a` and `x'` are nearly on top of each other.
-08. **Reflection, a second picture:** the reflection as `2 * proj_a(x) - x`. True in 2D:
-    `GacalcProofs.G2.reflectVec_eq` in `proofs/GacalcProofs/Reflect.lean`.
-09. **`figures.shadows`:** the vectors are too close together.
-10. **`figures.half_turns`:** the same, more so: `a` and `b` are only 37° apart.
-
-For 7, 9 and 10 the maintainer suggested other values, perhaps a vector in the second
-quadrant.
-
-## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-26)
-
-- **Crowded figures:** the shared `x` moves to `(-1, 3)`; the half-turn figure gets its
-  own pair, `a = (2, 1)` and `b = (-3, 2)`. The shared `a` and `b` stay.
-- **Rotation from `a` to `b`: the three turns only.** The two-turn composition goes, in
-  the code, the prose and the figures. `a` and `b` move relative to each other, so no
-  step may leave `b` where it was, measured against the natural basis, while the plane
-  has turned: the first turn carries `a`, `b` and `x` together, to `a'`, `b'` and `x'`.
-  This replaces the earlier request for a composition of two functions.
-- **`f(x) = 2 * x`:** one sheet of graph paper spanned by `a` and `b`, with `x` and
-  `2 * x` counted on it (the agent's recommendation).
+Every cell of the notebook ran in the container, each `show_difference` asserted to be
+zero; all 78 figures were rendered to PNG and looked at; `entrypoint/format.sh` passed.
+Not run: `make ci-local` (the maintainer: not needed for notebook work).

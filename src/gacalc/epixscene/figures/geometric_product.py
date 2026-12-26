@@ -43,5 +43,12 @@ def rotor(
             align=LabelPos.l,
         )
         right_angle(corner=Point(x=0, y=0), toward_a=P_X, toward_b=P_QUARTER)
-        arrow(head=P_ROTATED, color=PURPLE, text=r"$\vec{\mathbf{x}} * R$")
+        # the label on the side the arrow points to, so that it is off the arrow
+        arrow(
+            head=P_ROTATED,
+            color=PURPLE,
+            text=r"$\vec{\mathbf{x}} * R$",
+            align=LabelPos.l if P_ROTATED.x1() < 0 else LabelPos.r,
+            offset=Point(x=-6 if P_ROTATED.x1() < 0 else 6, y=0),
+        )
     return fig
