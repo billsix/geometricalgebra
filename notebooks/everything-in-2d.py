@@ -2169,10 +2169,54 @@ show_equal(
 (e_1 * e_2) * x + x * (e_1 * e_2)
 
 # %% [markdown]
-# **It squares to $-1$,** the half turn:
+# **What $I$ is.** $I = \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ is the unit of area:
+# the square on the two basis vectors, turning from $\vec{\mathbf{e}}_1$ to
+# $\vec{\mathbf{e}}_2$.
 
 # %%
-(e_1 * e_2) * (e_1 * e_2)
+show(e_1 * e_2)
+
+# %% [markdown]
+# **$I * I = -1$.** Each step is one of the rules: grouping does not matter, two
+# perpendicular basis vectors change sign when swapped, and a basis vector times itself
+# is $1$.
+
+# %%
+show_equal(
+    r"I * I",
+    r"\vec{\mathbf{e}}_1 * (\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1)"
+    r" * \vec{\mathbf{e}}_2",
+    r"-1 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1)"
+    r" * (\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_2)",
+    r"-1 * 1 * 1",
+    (e_1 * e_2) * (e_1 * e_2),
+)
+
+# %% [markdown]
+# Two quarter turns are a half turn, and a half turn multiplies a vector by $-1$: that
+# is the same fact, read on the plane.
+#
+# **So $I$ is the $i$ of the complex numbers.** A number plus a multiple of $I$
+# multiplies as a complex number does:
+
+# %%
+p_1: sympy.Symbol
+p_2: sympy.Symbol
+q_1: sympy.Symbol
+q_2: sympy.Symbol
+p_1, p_2, q_1, q_2 = sympy.symbols("p_1 p_2 q_1 q_2", real=True)
+z: Versor = G.from_real(p_1) + G.from_real(p_2) * (e_1 * e_2)
+w: Versor = G.from_real(q_1) + G.from_real(q_2) * (e_1 * e_2)
+show(z, w)
+
+# %%
+show_equal(
+    r"(p_1 + p_2 * I) * (q_1 + q_2 * I)",
+    z * w,
+    G.from_real(p_1 * q_1 - p_2 * q_2)
+    + G.from_real(p_1 * q_2 + p_2 * q_1) * (e_1 * e_2),
+    r"(p_1 * q_1 - p_2 * q_2) + (p_1 * q_2 + p_2 * q_1) * I",
+)
 
 # %% [markdown]
 # **A vector times itself is its length squared.**
