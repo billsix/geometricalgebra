@@ -14,6 +14,10 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Added
 
+- **`gacalc.base.set_basis_names("time", "distance")`** names the basis vectors in
+  printed LaTeX, in the `epixscene` figures, on the deprecated 3D plot's axes and on the
+  `gl` graphers' axes. `basis_label` and `with_basis_names` give the current names to
+  other labels.
 - **`gacalc.epixscene.frame_scene.turn_mark(start, angle, text="", radius=0.7, label_at=0.6)`**
   and **`equal_turns(pairs, text="", radius=0.7, step=0.35)`**: a signed turn drawn as a
   filled sector with an arrowhead, and several equal turns at stepped radii, each with

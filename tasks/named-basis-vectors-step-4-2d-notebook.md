@@ -45,6 +45,7 @@ section runs, its figures use the names, and each claim has its **Why** and **Ch
 - The temperature figure's main point is the relative number lines. Its lines carry no
   name labels, and the basis names are used only in the time and distance example.
 - In the time and distance example the slope is the multivector
-  `speed * time⁻¹ * distance`, so the product turns the time axis onto the distance axis.
+  `speed * time⁻¹ * distance`, so the product turns the time axis onto the distance
+  axis.
 - The three temperature conversions the graphics book leaves as exercises are written
   out.
