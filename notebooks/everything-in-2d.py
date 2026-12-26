@@ -4116,10 +4116,9 @@ Q_matrix
 # none of the second. $\vec{\mathbf{b}}$ is its projection, so many of
 # $\vec{\mathbf{a}}$, plus its rejection, one of the second.
 #
-# **What a linear map does to areas.** It multiplies every area by one number, the
-# signed area of the cell it makes of the unit square. For the frame's map that number
-# is the one in $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$, the determinant of its
-# matrix.
+# **What a linear map does to areas.** It multiplies every area by one number, its
+# **volume change**: the signed area of the cell it makes of the unit square. For the
+# frame's map that number is the one in $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.
 #
 # **Why:** the wedge distributes, so the wedge of two images is the wedge of the inputs
 # times the wedge of the images of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$.
