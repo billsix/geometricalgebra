@@ -102,19 +102,33 @@ def test_interpolation_is_a_fraction_of_the_angle() -> None:
 
 
 def test_symbolic_angle_keeps_clean_half_angle_form() -> None:
-    # The whole reason it is built directly (cos(theta/2) - sin(theta/2) * i) and
-    # NOT via exp: a symbolic angle must render cos(theta/2), never
-    # cos(sqrt(theta**2)/2).  Same guarantee plane_rotation gives.
-    θ: sympy.Symbol = sympy.Symbol("theta", positive=True)
+    # The rotor is built directly (cos(theta/2) - sin(theta/2) * i) and NOT via exp,
+    # so that an angle of either sign renders cos(theta/2), never cos(|theta|/2).
+    # The symbol is real, not positive: for a positive symbol sympy drops the
+    # absolute value and both routes print alike.
+    θ: sympy.Symbol = sympy.Symbol("theta", real=True)
     i: g2.Bivector = g2.Vector.i(g2.Vector.e_1, g2.Vector.e_2)
-    rotor: InvertibleFunction[MultiVectorBase] = bivector_rotation(i)(θ)
-    # apply to e_1 and read the coefficient forms back
-    rotated: MultiVectorBase = rotor(g2.Vector.e_1)
+    rotated: MultiVectorBase = bivector_rotation(i)(θ)(g2.Vector.e_1)
+    coefficient: Real
+    for coefficient in rotated:
+        assert not sympy.sympify(coefficient).has(sympy.Abs)
+        assert "sqrt" not in str(coefficient)
     expected: MultiVectorBase = (
         g2.G.from_real(sympy.cos(θ)) * g2.Vector.e_1
         + g2.G.from_real(sympy.sin(θ)) * g2.Vector.e_2
     )
     assert rotated == expected
+
+
+def test_the_exponential_route_shows_the_absolute_value_the_factory_avoids() -> None:
+    # The contrast that gives the test above its meaning: exp of the same bivector
+    # carries |theta|, because exp reads the angle as a magnitude.
+    θ: sympy.Symbol = sympy.Symbol("theta", real=True)
+    half_turn_plane: g2.G = g2.G.from_blade_dict({(1, 2): -θ / 2})
+    assert any(
+        sympy.sympify(coefficient).has(sympy.Abs)
+        for coefficient in half_turn_plane.exp()
+    )
 
 
 def test_rejects_a_non_bivector() -> None:

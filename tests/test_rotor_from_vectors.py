@@ -53,7 +53,7 @@ a3: sympy.Symbol
 b1: sympy.Symbol
 b2: sympy.Symbol
 b3: sympy.Symbol
-a1, a2, a3, b1, b2, b3 = sympy.symbols("a1 a2 a3 b1 b2 b3", real=True, positive=True)
+a1, a2, a3, b1, b2, b3 = sympy.symbols("a1 a2 a3 b1 b2 b3", real=True)
 GENERAL_VECTOR_PAIRS: list[tuple[MultiVectorBase, MultiVectorBase]] = [
     (
         g2.G.from_real(a1) * g2.Vector.e_1 + g2.G.from_real(a2) * g2.Vector.e_2,
@@ -89,7 +89,7 @@ def test_rotor_from_vectors_is_a_unit_versor_2d_symbolic() -> None:
     a2: sympy.Symbol
     b1: sympy.Symbol
     b2: sympy.Symbol
-    a1, a2, b1, b2 = sympy.symbols("a1 a2 b1 b2", real=True, positive=True)
+    a1, a2, b1, b2 = sympy.symbols("a1 a2 b1 b2", real=True)
     a: g2.Vector = (
         g2.G.from_real(a1) * g2.Vector.e_1 + g2.G.from_real(a2) * g2.Vector.e_2
     )
@@ -104,13 +104,12 @@ def test_rotor_from_vectors_is_a_unit_versor_2d_symbolic() -> None:
     )  # R̂ R̂~ = 1: the inverse IS the reverse
 
 
+# twin: GacalcProofs.G2.rotorSandwich_normalize
 def test_rotor_reverse_sandwich_is_versor_inverse_sandwich_2d_symbolic() -> None:
     # the bridge (Rotor.lean `rotorSandwich_normalize`):
     # (R/|R|) * v * (R/|R|)~ = R * v * R⁻¹, and both are projection_rotation -- a
     # symbolic proof over general 2D vectors
-    syms: list[sympy.Symbol] = list(
-        sympy.symbols("a1 a2 b1 b2 v1 v2", real=True, positive=True)
-    )
+    syms: list[sympy.Symbol] = list(sympy.symbols("a1 a2 b1 b2 v1 v2", real=True))
     a: g2.Vector = (
         g2.G.from_real(syms[0]) * g2.Vector.e_1
         + g2.G.from_real(syms[1]) * g2.Vector.e_2
@@ -133,6 +132,7 @@ def test_rotor_reverse_sandwich_is_versor_inverse_sandwich_2d_symbolic() -> None
     )
 
 
+# twin: GacalcProofs.G3.rotorSandwich_normalize
 def test_rotor_reverse_sandwich_is_versor_inverse_sandwich_3d() -> None:
     # 3D with concrete vectors (the magnitudes are irrational, so compare by simplify)
     a: g3.Vector = 1 * g3.Vector.e_1 + 2 * g3.Vector.e_2 + 3 * g3.Vector.e_3
@@ -161,6 +161,8 @@ def test_rotor_from_unit_vectors_is_the_half_angle_rotor_symbolic() -> None:
     # is told s² = 1 − c².  Normalizing then gives exactly the half-angle rotor
     # c − s e_12 that transforms.plane_rotation builds -- the step the earlier
     # attempt got stuck on.
+    # c and s are positive on purpose: sqrt(|R|²) = 2c holds for c > 0 only (a half
+    # angle under a quarter turn); for c < 0 the rotor comes out as its negative.
     c: sympy.Symbol
     s: sympy.Symbol
     c, s = sympy.symbols("c s", real=True, positive=True)

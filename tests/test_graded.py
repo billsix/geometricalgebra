@@ -386,7 +386,6 @@ def test_versor_sandwich_equals_rotate_symbolic_2d() -> None:
     a1, a2, b1, b2, w1, w2 = sympy.symbols(
         "a1 a2 b1 b2 w1 w2",
         real=True,
-        positive=True,
     )
     frm: Gn = gn.Gn.from_real(a1) * gn.e_1 + gn.Gn.from_real(a2) * gn.e_2
     to: Gn = gn.Gn.from_real(b1) * gn.e_1 + gn.Gn.from_real(b2) * gn.e_2

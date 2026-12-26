@@ -216,6 +216,55 @@ def test_magnitude_squared_and_inverse(n: int, cls: type[MultiVectorBase]) -> No
     assert to(cls, a).inverse() == a.inverse()
 
 
+@pytest.mark.parametrize("n,cls", CASES)
+def test_magnitude_and_normalize(n: int, cls: type[MultiVectorBase]) -> None:
+    a: Gn = vec(n, 0)
+    assert scalar_eq(to(cls, a).magnitude(), a.magnitude())
+    assert to(cls, a).normalize() == a.normalize()
+    assert scalar_eq(to(cls, a).normalize().magnitude(), 1)
+
+
+@pytest.mark.parametrize("n,cls", CASES)
+def test_scalar_product(n: int, cls: type[MultiVectorBase]) -> None:
+    a: Gn
+    b: Gn
+    a, b = full(n, 0), full(n, 20)
+    assert scalar_eq(to(cls, a).scalar_product(to(cls, b)), a.scalar_product(b))
+
+
+@pytest.mark.parametrize("n,cls", CASES)
+def test_cosine_and_abs_sin(n: int, cls: type[MultiVectorBase]) -> None:
+    a: Gn
+    b: Gn
+    a, b = vec(n, 0), vec(n, 10)
+    assert scalar_eq(to(cls, a).cosine(to(cls, b)), a.cosine(b))
+    assert scalar_eq(to(cls, a).abs_sin(to(cls, b)), a.abs_sin(b))
+    # Lagrange: the two are the legs of a right triangle with hypotenuse 1
+    assert scalar_eq(
+        to(cls, a).cosine(to(cls, b)) ** 2 + to(cls, a).abs_sin(to(cls, b)) ** 2,
+        1,
+    )
+
+
+@pytest.mark.parametrize("n,cls", CASES)
+@pytest.mark.parametrize("name", ["cosine", "abs_sin"])
+def test_the_angle_with_the_zero_vector_is_refused(
+    n: int,
+    cls: type[MultiVectorBase],
+    name: str,
+) -> None:
+    a: MultiVectorBase = to(cls, vec(n, 0))
+    with pytest.raises(ValueError, match="undefined for the zero vector"):
+        getattr(a, name)(cls.zero())
+
+
+@pytest.mark.parametrize("n,cls", [(n, cls) for (n, cls) in CASES if n >= 2])
+def test_sandwich(n: int, cls: type[MultiVectorBase]) -> None:
+    a: Gn = vec(n, 0)
+    R: Gn = gn.e_1 * (1 * gn.e_1 + 1 * gn.e_2)
+    assert to(cls, R).sandwich(to(cls, a)) == R.sandwich(a)
+
+
 # --------------------------------------------------------------------------
 # geometric transformations (defined on vectors)
 # --------------------------------------------------------------------------

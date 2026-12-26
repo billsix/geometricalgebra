@@ -114,3 +114,16 @@ def test_bad_lines_raise(
 ) -> None:
     with pytest.raises(ValueError):
         line_to_line_rejection(from_vector=from_vector, away_from=away_from)
+
+
+def test_a_three_four_five_triangle_worked_by_hand() -> None:
+    """The line of ``3 * e_1 + 4 * e_2`` rejected from the ``e_1`` axis: a point of
+    the line keeps its ``e_2`` coordinate and loses its ``e_1`` coordinate, and the
+    inverse puts back 3/4 of the second as the first. The expected values are typed
+    in, not computed with ``rejected_from``."""
+    Q: InvertibleFunction[MultiVectorBase] = line_to_line_rejection(
+        from_vector=3 * g2.e_1 + 4 * g2.e_2,
+        away_from=1 * g2.e_1 + 0 * g2.e_2,
+    )
+    assert Q(6 * g2.e_1 + 8 * g2.e_2) == 0 * g2.e_1 + 8 * g2.e_2
+    assert Q.inverse(0 * g2.e_1 + 8 * g2.e_2) == 6 * g2.e_1 + 8 * g2.e_2

@@ -62,6 +62,14 @@ the gates pass.
   parameter to narrow it (nine rows a module in the shared `check_local_annotations.py`;
   a new local, `other: G = …`, would clear them).
 
+- Added 2026-12-26 by
+  `tasks/archive/2026/12/26/tests-for-display-and-figure-helpers-and-weak-tests.md`,
+  which left the low items of the review's §6.3 for the tests: the helpers written out
+  in several test files (`is_zero` in 4, `assert_same` in 5 with three bodies,
+  `tolerant` in 3), 13 comments that tell history, the empty section header in
+  `tests/test_generator.py`, `tests/test_matrix_template.py`'s test named for two cases
+  and testing one, and the 14 plain value asserts that could be doctests.
+
 ## Plan
 
 1. Headers first (mechanical).

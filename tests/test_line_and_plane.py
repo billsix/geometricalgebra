@@ -234,3 +234,21 @@ def test_generated_degenerate_configurations_raise() -> None:
         (1 * g3.e_1).line_from_plane_rejection(away_from_plane=1 * g3.Bivector.e_12)
     with pytest.raises(ValueError, match="spans no plane"):
         (1 * g3.e_1).line_to_plane_projection(to_plane=g3.Bivector.zero())
+
+
+def test_a_line_and_the_floor_worked_by_hand() -> None:
+    """The line of ``1 * e_1 + 2 * e_2 + 3 * e_3`` and the plane of ``e_1`` and
+    ``e_2``: projection keeps the first two coordinates, rejection keeps the third,
+    and each inverse returns the point of the line. The expected values are typed
+    in, not computed with the projection under test."""
+    a: g3.Vector = 1 * g3.e_1 + 2 * g3.e_2 + 3 * g3.e_3
+    floor: g3.Bivector = g3.e_1 ^ g3.e_2
+    x: g3.Vector = 2 * g3.e_1 + 4 * g3.e_2 + 6 * g3.e_3
+    shadow: g3.Vector = 2 * g3.e_1 + 4 * g3.e_2 + 0 * g3.e_3
+    height: g3.Vector = 0 * g3.e_1 + 0 * g3.e_2 + 6 * g3.e_3
+    onto: InvertibleFunction[MultiVectorBase] = line_to_plane_projection(a, floor)
+    away: InvertibleFunction[MultiVectorBase] = line_from_plane_rejection(a, floor)
+    assert onto(x) == shadow
+    assert onto.inverse(shadow) == x
+    assert away(x) == height
+    assert away.inverse(height) == x

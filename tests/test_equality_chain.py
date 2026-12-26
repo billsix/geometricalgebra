@@ -16,8 +16,9 @@
 import pytest
 import sympy
 
+from gacalc import nbdisplay
 from gacalc.g2 import G, Vector, e_1
-from gacalc.nbdisplay import equality_chain_latex
+from gacalc.nbdisplay import equality_chain_latex, show_equal
 
 
 def test_unequal_values_are_refused() -> None:
@@ -102,3 +103,39 @@ def test_a_law_numbers_each_term_like_its_partner() -> None:
 def test_a_negative_term_takes_no_plus_sign() -> None:
     chain: str = equality_chain_latex("L", 2 * e_1 - 3 * e_1.rotate_90_degrees(), "R")
     assert "+ -" not in chain and "- 3" in chain
+
+
+@pytest.fixture
+def displayed(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """The LaTeX of every ``Math`` that ``show_equal`` displays during the test."""
+    shown: list[str] = []
+    monkeypatch.setattr(nbdisplay, "display", lambda math: shown.append(math.data))
+    return shown
+
+
+def test_show_equal_displays_the_chain_once(displayed: list[str]) -> None:
+    a: Vector = 2 * e_1
+    show_equal(r"2 * \vec{\mathbf{e}}_1", a, e_1 + e_1)
+    assert displayed == [equality_chain_latex(r"2 * \vec{\mathbf{e}}_1", a, e_1 + e_1)]
+
+
+def test_show_equal_displays_nothing_when_the_values_differ(
+    displayed: list[str],
+) -> None:
+    with pytest.raises(ValueError):
+        show_equal(1 * e_1, 2 * e_1)
+    assert displayed == []
+
+
+def test_show_equal_with_matched_terms_displays_each_side(
+    displayed: list[str],
+) -> None:
+    a_1: sympy.Symbol
+    b_1: sympy.Symbol
+    a_1, b_1 = sympy.symbols("a_1 b_1", real=True)
+    left: G = G.from_blade_dict({(1,): a_1 + b_1})
+    right: G = G.from_blade_dict({(1,): b_1 + a_1})
+    show_equal("L", left, right, "R", match_terms=True)
+    assert len(displayed) == 2
+    assert "L" in displayed[0]
+    assert "R" in displayed[1]
