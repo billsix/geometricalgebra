@@ -62,9 +62,9 @@ import sympy
 from gacalc import g2, g3
 from gacalc.base import MultiVectorBase, Real
 from gacalc.epixscene.figures import reference_rotation as figures
-from gacalc.naturalbasis import in_plane, rotation_from_to
+from gacalc.naturalbasis import rotation_from_to
 from gacalc.nbdisplay import values_for
-from gacalc.transforms import plane_rotation, versor_rotation
+from gacalc.transforms import plane_rotation
 
 # %% [markdown]
 # ## The plane
@@ -118,12 +118,6 @@ rotated
 # $\vec{\mathbf{x}} * (\cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$.
 # Proof: `vec_mul_fullAngleRotor` in `proofs/GacalcProofs/Rotation2D.lean`.
 
-# %%
-turn: g2.Versor = (
-    g2.G.from_real(sympy.cos(theta)) + g2.G.from_real(sympy.sin(theta)) * g2.e_12
-)
-(x * turn).simplified()
-
 # %% [markdown]
 # ### From the direction of one vector to the direction of another
 #
@@ -156,10 +150,7 @@ R: MultiVectorBase = g2.Vector.versor_from_vectors(from_vector=a, to_vector=b)
 R
 
 # %% [markdown]
-# The difference between $R * \vec{\mathbf{x}} * R^{-1}$ and the coordinates above:
-
-# %%
-(R * x * R.inverse() - carried).simplified()
+# $R * \vec{\mathbf{x}} * R^{-1}$ has the coordinates above.
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.
@@ -196,38 +187,14 @@ x_space
 
 
 # %%
-def turn_by_theta(u: g2.Vector) -> g2.Vector:
-    """``u`` turned by ``theta`` in the plane."""
-    return u.rotate(theta)
-
-
-turned: MultiVectorBase = in_plane(turn_by_theta, g3.e_1, g3.e_2, x_space)
+turned: MultiVectorBase = plane_rotation(g3.e_1, g3.e_2)(theta)(x_space).simplified()
 turned
 
 # %% [markdown]
-# The same rotation with a rotor, $R = \cos(\theta / 2) - \sin(\theta / 2) *
-# \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$:
-
-# %%
-rotor: g3.Versor = (
-    g3.G.from_real(sympy.cos(theta / 2))
-    - g3.G.from_real(sympy.sin(theta / 2)) * g3.e_12
-)
-rotor
-
-# %% [markdown]
-# The difference between $R * \vec{\mathbf{x}} * \tilde{R}$ and the coordinates above:
-
-# %%
-(rotor * x_space * rotor.reverse() - turned).simplified()
-
-# %% [markdown]
-# `plane_rotation(g3.e_1, g3.e_2)(theta)` is that rotation as a function, for any two
-# vectors that span the plane. The difference between what it gives and the coordinates
-# above:
-
-# %%
-(plane_rotation(g3.e_1, g3.e_2)(theta)(x_space) - turned).simplified()
+# That is `plane_rotation(g3.e_1, g3.e_2)(theta)`, the rotation as a function, for any
+# two vectors that span the plane. With the rotor $R = \cos(\theta / 2) -
+# \sin(\theta / 2) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$, the product
+# $R * \vec{\mathbf{x}} * \tilde{R}$ has the same coordinates.
 
 # %% [markdown]
 # ### From the direction of one vector to the direction of another
@@ -246,9 +213,6 @@ g3.Vector.versor_from_vectors(from_vector=p, to_vector=q)
 # every coordinate a symbol, what it does to a vector fills many lines, so that is not
 # printed here. It carries $\vec{\mathbf{p}}$ to the direction of $\vec{\mathbf{q}}$:
 # the wedge of the result with $\vec{\mathbf{q}}$ is zero.
-
-# %%
-(versor_rotation(from_vector=p, to_vector=q)(p) ^ q).simplified()
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.

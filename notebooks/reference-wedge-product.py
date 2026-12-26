@@ -95,10 +95,7 @@ a ^ b
 
 # %% [markdown]
 # The order matters: $\vec{\mathbf{b}} \wedge \vec{\mathbf{a}}
-# = -\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$. Their sum:
-
-# %%
-(b ^ a) + (a ^ b)
+# = -\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.

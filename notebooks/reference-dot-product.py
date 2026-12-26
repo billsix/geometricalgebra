@@ -164,10 +164,7 @@ dot_with_bivector
 
 # %% [markdown]
 # The order matters: $B \cdot \vec{\mathbf{v}}$ is the negative,
-# $B \cdot \vec{\mathbf{v}} = -\vec{\mathbf{v}} \cdot B$. Their sum:
-
-# %%
-(B.dot(v) + v.dot(B)).simplified()
+# $B \cdot \vec{\mathbf{v}} = -\vec{\mathbf{v}} \cdot B$.
 
 # %% [markdown]
 # The values of $\vec{\mathbf{v}}$ used to draw the figure, added to the ones above:

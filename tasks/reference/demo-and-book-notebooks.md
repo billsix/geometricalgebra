@@ -101,8 +101,11 @@ not a lesson (2026-11-29,
   term (`show_mult`): those belong to the teaching pages. A page may show an equivalent
   gacalc call and its output beside the operation's own (`R.reverse()`, then `b * a`).
   Every hand-written form on a reference page is asserted in
-  `tests/test_reference_notebook_identities.py`, one test per page; add the assertion
-  when adding the formula. Record:
+  `tests/test_reference_notebook_identities.py`; add the assertion when adding the
+  formula. A form written with a cosine and a sine (a rotor) stays in the Markdown: the
+  code builds the rotation with a factory and the test asserts the two agree. The same
+  file's last test fails on a `show_equal`, a `show_mult` or a cell introduced by "Their
+  sum:" or "The difference between" in a reference notebook. Record:
   `tasks/archive/2026/11/30/reference-notebooks-lookup-only-drop-the-equality-checks.md`.
 - **Figure cells are tagged `remove-input`**, so the page shows the figure without the
   25 lines that draw it; the code stays in the notebook for a reader who runs it.

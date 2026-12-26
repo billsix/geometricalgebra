@@ -120,11 +120,7 @@ B < a
 (B > a).simplified()
 
 # %% [markdown]
-# That is the negative of the vector contracted into the bivector from the left. Their
-# sum:
-
-# %%
-((B > a) + (a < B)).simplified()
+# That is the negative of the vector contracted into the bivector from the left.
 
 # %% [markdown]
 # ## Space
