@@ -1,8 +1,7 @@
 # The 2D notebook: take in the other notebooks, then compare it with the book
 
-**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-26); the chains
-task it waited for is done
-(`tasks/archive/2026/12/26/equality-chains-readable-layout.md`)
+**Status:** units 1 and 2 are done and committed (2026-12-26); waiting for the
+maintainer's answer to the open question before any book page changes
 
 **Priority:** 3
 
@@ -258,6 +257,104 @@ Checked: the notebook runs start to finish in the container (19 s),
 looked at the new figures or the rendered chains; the notebook is outside the book
 (`book/docs/conf.py` excludes it), so `make docs` does not build it.
 
+## Unit 2: the notebook's order against the book's (2026-12-26)
+
+Compared: the section order of `notebooks/everything-in-2d.py` after unit 1, the graph
+`book/docs/proof-dependencies.dot`, the toctree of `book/docs/index.rst` and
+`tasks/reference/teaching-order-and-dependencies.md`. What the pages say was read with
+`git grep` over `book/docs/*.rst`, not by reading all 47 pages, so "the book does not
+say X" below means "no Part I page matched", and each proposal names the search to
+repeat. **No book page and no line of the graph was changed.**
+
+### Where the two agree
+
+Vectors, then segments and polygons; the quarter turn before the rotation by an angle;
+the rotation from one direction to another before projection; the base projections onto
+`e_1` before the general one; reflection from projection minus rejection, before the
+product; the product from projection and rejection, then its dot and wedge, then angle
+and area; a perpendicular pair after the angle; the dual after that.
+
+### Where they differ, and what the agent proposes for the book
+
+Each is the agent's proposal, to be accepted or declined by number.
+
+1. **Plot a table straight after the quarter turn.** The notebook plots a table as
+   `x + R_{π/2}(f(x))` with the quarter turn alone, and gives the product form
+   `x + f(x) * (e_1 * e_2)` later as a remark. The book puts `plotting-a-table` after
+   `geometric-product`, and the graph draws `rotation_as_product -> plotted_table`. The
+   reference doc already says the page "uses only the quarter turn as a product".
+   Proposed: move `plotting-a-table` to follow `rotate`, write its turn as `R_{π/2}`,
+   keep the product form as the page's last section, and redraw the edge from `quarter`.
+   Effect: a reader sees the graph they drew as a child one page sooner, and
+   `geometric-product` can open by pointing at it. Cost: one page and its notebook
+   rewritten, one edge; `plotted_point_eq` in Lean is stated with the product and would
+   need a twin stated with `rot90`.
+2. **State in Part I that rotations add their angles.** The notebook checks
+   `R_φ ∘ R_θ = R_{θ+φ}` and `R_{-θ}` as the inverse right after `R_θ`, and uses both
+   afterwards. In the book only the Part III pages say it
+   (`git grep -n -i "add their angles" -- "book/docs/*.rst"` finds
+   `bootstrap-rotation.rst` and `bootstrap-rotation-from-projection.rst`); Part I has
+   the node `commute` and no node for the sum. Proposed: a numbered equation in
+   `proof-rotate`, a node `rotation_adds_angles` between `rotation_by_angle` and
+   `commute` (commuting then follows from it in one line), Lean name `rot_add`
+   (`proofs/GacalcProofs/Rotation2D.lean`), which no node names today.
+3. **No change proposed: the notebook builds `R_θ` from "rotate from `e_1` to `a`", the
+   book builds "from `a` to `b`" from `R_θ`.** The notebook's order (quarter turn, from
+   `e_1` to `a`, by an angle, from `a` to `b`) is the base-case-first route of
+   `tasks/reference/reduction-to-natural-basis.md`; the book's is the precalculus route,
+   angle first. Both are sound. Changing the book would rewrite `proof-rotate` and
+   `proof-rotate-from-a-to-b`, and the agent sees no gain that pays for it. Listed so
+   the difference is a decision and not an accident.
+4. **Say in `product-from-projection` that the plane's angle is signed and that there is
+   exactly one.** The notebook reads the angle from the dot and the wedge's number with
+   `atan2`, one angle between `-π` and `π`, by Lagrange's identity. The book states
+   "exactly one angle" only in `angle-in-any-dimension` (between `0` and `π`, unsigned;
+   `git grep -n "exactly one angle" -- "book/docs/*.rst"`). Proposed: two sentences and
+   one equation after `eq-angle-measure`; no new node (`angle_area` covers it).
+5. **A Part I page for frames in the plane.** The notebook does the whole frame story in
+   two dimensions: a frame and its map, the perpendicular pair, QR, the reciprocal frame
+   from the dual (`a^1 = n / (n · a)`), and the frame's inverse four ways. In the book
+   all of it is in Part II (`frames-qr`, with `frame-qr-2d` as a notebook under it), and
+   the graph draws `dual_of_plane -> reciprocal_frame`, a result about space. Proposed:
+   a page after `dual`, "Frames in the plane", carrying the 2D frame, the reciprocal
+   pair and the inverse; a node `frame_in_plane` built from `orthogonal`, `dual_perp`
+   and `dot_and_wedge`; `frames` and `reciprocal_frame` in Part II then generalize it.
+   This follows the outline's "2D first, 3D second". It is the largest of the proposals:
+   a new page, its notebook (most cells exist in `notebooks/everything-in-2d.py` and
+   `notebooks/frame-qr-2d.py`), new nodes, and Lean names that already exist
+   (`GacalcProofs.G2.recip1_eq_normal_div`, `invReciprocal_frameMap`,
+   `peelLast_eq_coordinate`).
+6. **Explain the preview's "volume change" in Part I.** The notebook shows that a linear
+   map multiplies every area by one number, the signed area of the cell it makes of the
+   unit square, and reads it off for an even stretch (`k²`), a stretch per axis
+   (`m_1 * m_2`), a shear and a rotation (`1`). The book shows these in
+   `notebooks/preview-moving-a-triangle.py`, which by rule explains nothing, and no Part
+   I page comes back to it (`git grep -n -i "volume change\|shear" -- "book/docs/*.rst"`
+   finds nothing). Proposed: a section in the page of proposal 5 if it is accepted,
+   otherwise at the end of `orthogonal`; a node `volume_change` built from
+   `dot_and_wedge`.
+7. **Give `defining-g2` the operations on a general element.** The notebook teaches,
+   after "More than two factors": the grade `r` part, the reverse, the size of any
+   element, the inverse as reverse over size squared, and (in its last section) the even
+   and odd parts. `defining-g2.rst` defines the grade of a blade and names the kinds of
+   element, and says nothing of taking an element's grade `r` part, its reverse, its
+   size or its inverse
+   (`git grep -n -i "reverse\|inverse\|magnitude\|even part" -- book/docs/defining-g2.rst`
+   finds nothing); the reference notebooks in the appendix hold them. Proposed: four
+   short sections in `defining-g2`, each ending with a link to its reference notebook.
+   No node: these are definitions, not proved results.
+8. **Name the exponential where the full-angle rotor is introduced.** The notebook
+   writes `cos(θ) + sin(θ) * I` as `e^{θ * I}`. `geometric-product.rst` introduces the
+   same object as the "full-angle rotor" and never names the exponential;
+   `blade-square-sign.rst` later refers to "the exponential map that builds rotors" as
+   if known. Proposed: one sentence and one equation in `geometric-product`.
+
+### Not proposed
+
+The notebook's opening sections (functions along `e_1`, number lines, translating the
+plane, the order of composition, turn and slide read two ways) follow the book's pages
+of the same names in the same order.
+
 ## Decisions
 
 - A long topic (the frames and QR pages, the reciprocal frame) is taken into the 2D
@@ -274,4 +371,7 @@ looked at the new figures or the rendered chains; the notebook is outside the bo
 
 ## Open questions
 
-None.
+1. Which of the eight proposals in "Unit 2" should become book changes? The agent
+   recommends 2, 4, 7 and 8 (small: an equation or a few sections each) as one task, 1
+   and 6 as a task each, 5 (a new Part I page) as its own task to be decided separately,
+   and no change for 3.
