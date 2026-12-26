@@ -27,7 +27,7 @@ still resist").
 
 **Converted (object-native, `_coord` deleted):**
 
-- `CrossStandardPosition.lean` — `cross_rotXY_equivariant` / `cross_rotXZ_equivariant` /
+- `CrossNaturalBasis.lean` — `cross_rotXY_equivariant` / `cross_rotXZ_equivariant` /
   `cross_rotYZ_equivariant` now take `{a b : G3}` + `IsVector` and prove by
   `rw [eq_vec_of_isVector …]`
   - the same `ext`/`linear_combination` body; the three `_coord` leaves **and** their
@@ -35,7 +35,7 @@ still resist").
     cross capstone.)
 - `Projection3D.lean` — `reject_vec_eq` folds its structural `_coord` body in via
   `rw [eq_vec_of_isVector]`; `reject_vec_eq_coord` (the G3 one) deleted. (The 2D
-  `reject_vec_eq_coord` in `StandardPosition2D.lean` is a different lemma, untouched.)
+  `reject_vec_eq_coord` in `NaturalBasis2D.lean` is a different lemma, untouched.)
 
 **Left on `_coord` bridges (the degree-blowup / delicate tier — resume here):**
 
@@ -57,10 +57,10 @@ still resist").
 **Checked 2026-12-01** (while re-reading every open task against the tree; the first
 count, nine, was wrong, because its pattern also matched names such as
 `peelLast_eq_coordinate`): two `_coord` declarations remain in `proofs/GacalcProofs/`:
-`reject_vec_eq_coord` (`StandardPosition2D.lean`) and
-`sin_between_eq_abs_signed_vec_coord` (`TrigEquiv.lean`). The `ProjectionRotation3D`
-ones that the work records below list as remaining no longer exist; what that file still
-computes in coordinates is in `tasks/lean-proofs-fit-cleanup-leftovers.md`, item 1.
+`reject_vec_eq_coord` (`NaturalBasis2D.lean`) and `sin_between_eq_abs_signed_vec_coord`
+(`TrigEquiv.lean`). The `ProjectionRotation3D` ones that the work records below list as
+remaining no longer exist; what that file still computes in coordinates is in
+`tasks/lean-proofs-fit-cleanup-leftovers.md`, item 1.
 
 ## BLUF
 
@@ -139,7 +139,7 @@ after `magnitude`) so every module can use them; `R⁻¹ = R̃` for rotors is
 `sandwich_fixes_own_bivector/normal_coord`, `sandwich_comp_coord`, the 𝒢₃
 `versorFromVectors_mul_reverse/inverse_coord`; `Projection3D` `reject_vec_eq_coord`,
 `project_add_reject_coord`, `reject_eq_proj_normal_coord`,
-`project_eq_sub_reject_coord`; `CrossStandardPosition` `cross_rot*_equivariant_coord`;
+`project_eq_sub_reject_coord`; `CrossNaturalBasis` `cross_rot*_equivariant_coord`;
 `RotateComponents` `rotation_fixes_normal_coord`; `TrigEquiv`
 `sin_between_eq_abs_signed_vec_coord`; `Versor2D`/`Rotation3D` bisector `_coord`s; the
 `G3` `vec`-literal leaves kept by Decision 1. Regenerate the live list with the command
@@ -158,9 +158,9 @@ Without these the conversions below just re-derive sqrt facts inline each time.
 ## Targets (apply the recipes from the reference doc once the prereq exists)
 
 `cos_sq_add_sin_sq` (Trig), `sin_between_eq_abs_signed_vec` (TrigEquiv), `reject_vec_eq`
-(Projection3D — structural Hestenes split), CrossStandardPosition's
-cos/sin-parameterized equivariance (if desired), and the two `ProjectionRotation2D/3D`
-files' scaffold + capstones (`key_reverse_sq`, `fhat_that_eq_reverse_mul_inverse`,
+(Projection3D — structural Hestenes split), CrossNaturalBasis's cos/sin-parameterized
+equivariance (if desired), and the two `ProjectionRotation2D/3D` files' scaffold +
+capstones (`key_reverse_sq`, `fhat_that_eq_reverse_mul_inverse`,
 `magnitude_sq_of_normSq`, `normalizeVec_*`, the bisector lemmas,
 `projRotation_eq_sandwich`/`_isometry`). Plus the Sandwich delicate capstones still on
 their bridge (`sandwich_carries_from_to` G2+G3, `sandwich_fixes_own_bivector`/`_normal`,
@@ -187,11 +187,11 @@ The retained set at archive time, by cluster: **Sandwich**
 `versorFromVectors_mul_reverse_coord` (G2+G3), `sandwich_carries_from_to_coord` (G2+G3),
 `versorFromVectors_mul_inverse_coord`, `sandwich_fixes_own_bivector_coord`,
 `sandwich_fixes_own_normal_coord`, `sandwich_comp_coord`; **G3** `wedge_self_vec_coord`,
-`dot_self_vec_eq_normSq_coord`, `mul_vec_self_coord` (feed Projection\*,
-StandardPosition, ProjectionRotation\*); **Projection3D** `reject_vec_eq_coord`,
+`dot_self_vec_eq_normSq_coord`, `mul_vec_self_coord` (feed Projection\*, NaturalBasis,
+ProjectionRotation\*); **Projection3D** `reject_vec_eq_coord`,
 `project_add_reject_coord`, `reject_eq_proj_normal_coord`,
 `project_eq_sub_reject_coord`; **Trig** `lagrange_property_coord` (G2+G3, feeds
-`cos_sq_add_sin_sq`); **CrossStandardPosition** `cross_rot{XY,XZ,YZ}_equivariant_coord`;
+`cos_sq_add_sin_sq`); **CrossNaturalBasis** `cross_rot{XY,XZ,YZ}_equivariant_coord`;
 **Rotation3D/Versor2D** `versor_mul_from_eq_bisector_coord`,
 `from_mul_versor_eq_bisector_coord`; **RotateComponents** `sandwich_ahat_coord`,
 `rotation_fixes_normal_coord`; **TrigEquiv** `sin_between_eq_abs_signed_vec_coord`; and
@@ -252,7 +252,7 @@ green):**
 `fhat_that_eq_reverse_mul_inverse_coord`, `normalizeVec_*_coord`,
 `vec_mul_bisector_eq_coord`, the plane-projection `_coord`s); the 𝒢₃
 `versorFromVectors_mul_reverse/inverse_coord`; `Projection3D.reject_vec_eq_coord`;
-`CrossStandardPosition` `cross_rot*_equivariant_coord`;
+`CrossNaturalBasis` `cross_rot*_equivariant_coord`;
 `TrigEquiv.sin_between_eq_abs_signed_vec_coord`; the `Versor2D`/`Rotation3D` bisector
 `_coord`s; the `G3` `vec`-literal leaves kept by Decision 1. Regenerate the live list
 with the command in the sections above. The three proofs in `ProjectionRotation3D.lean`

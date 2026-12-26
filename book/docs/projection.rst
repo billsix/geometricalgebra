@@ -19,8 +19,8 @@ Projection
 ..
    TODO prose (maintainer's voice): introduce projection and rejection in 2D. The figures
    below are drafted and render via `make docs`; the narrative around them is still to be
-   written. The companion page :doc:`proof-projection` derives the same result by rotating to
-   standard position.
+   written. The companion page :doc:`proof-projection` derives the same result by reduction to
+   the natural basis.
 
 The projection of :math:`\vec{\mathbf{x}}` onto :math:`\vec{\mathbf{a}}` is the part of :math:`\vec{\mathbf{x}}` that
 points along :math:`\vec{\mathbf{a}}` — its shadow on the line through :math:`\vec{\mathbf{a}}`. Here

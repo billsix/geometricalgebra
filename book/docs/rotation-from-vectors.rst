@@ -92,7 +92,7 @@ The angle was scaffolding
 -------------------------
 
 Hold this page next to :doc:`proof-rotate-from-a-to-b`. There, rotating onto a general vector was
-"annoying," so we reduced to standard position, rotated by the angle :math:`\theta`, and rotated back;
+"annoying," so we reduced to the natural basis, rotated by the angle :math:`\theta`, and rotated back;
 the angle was the organizing idea even though we never evaluated it, and the payoff was watching
 :math:`\cos(\theta)` and :math:`\sin(\theta)` come out as the dot product and the signed area,
 

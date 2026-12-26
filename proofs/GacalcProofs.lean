@@ -10,8 +10,8 @@ import GacalcProofs.Projection3D
 import GacalcProofs.Rotation2D
 import GacalcProofs.TrigEquiv
 import GacalcProofs.Rotation3D
-import GacalcProofs.StandardPosition
-import GacalcProofs.StandardPosition2D
+import GacalcProofs.NaturalBasis
+import GacalcProofs.NaturalBasis2D
 import GacalcProofs.RotateFromTo2D
 import GacalcProofs.Cross
 import GacalcProofs.Reflect
@@ -23,7 +23,7 @@ import GacalcProofs.GradeProjection
 import GacalcProofs.Contractions
 import GacalcProofs.Measures
 import GacalcProofs.Exp
-import GacalcProofs.CrossStandardPosition
+import GacalcProofs.CrossNaturalBasis
 import GacalcProofs.ProjectionRotation3D
 import GacalcProofs.ProjectionRotation2D
 import GacalcProofs.Bootstrap2D

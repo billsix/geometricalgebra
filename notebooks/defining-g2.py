@@ -39,7 +39,11 @@ from IPython.display import display
 from gacalc.base import Real
 from gacalc.epixscene.figures import defining_g2 as figures
 from gacalc.g2 import Bivector, G, Scalar, Vector, Versor, e_1, e_2, e_12
-from gacalc.nbdisplay import at_values, show_difference, show_mult
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    show_mult,
+)
 
 # %% [markdown]
 # ## The kinds of element, at a glance
@@ -257,10 +261,10 @@ D: G = G.symbolic_multivector(n=2, prefix="d")
 B_1 * (C * D)
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference((B_1 * C) * D, B_1 * (C * D))
+show_equal((B_1 * C) * D, B_1 * (C * D))
 
 # %% [markdown]
 # So we may write a product of several elements with no parentheses at all. (Lean proves

@@ -44,9 +44,9 @@ recommendation was taken (both forms delivered) and flagged in the report.
 
 ## Design (2026-10-05)
 
-- **Coordinate leaf, not reduction to standard position.** The standard-position route
-  (carry the plane to `e₁₂` with `CrossStandardPosition.reduceToPlane`, use the 2D
-  result, transport back) needs the sandwich's equivariance under those rotations — more
+- **Coordinate leaf, not reduction to the natural basis.** The natural-basis route
+  (carry the plane to `e₁₂` with `CrossNaturalBasis.reduceToPlane`, use the 2D result,
+  transport back) needs the sandwich's equivariance under those rotations — more
   machinery than the statement is worth. Instead: unfold everything (with `|i|² = 1`,
   `i⁻¹ = ĩ`), substitute the double-angle identities for `cos θ`, `sin θ`, and each
   vector component becomes a polynomial identity modulo the two relations

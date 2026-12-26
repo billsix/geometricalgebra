@@ -36,8 +36,8 @@ every angle / `cos`/`sin` theorem (`rot`, `uvec`, `polar`, `planeRotor`,
 `fullAngleRotor`, `rotXY/XZ/YZ`, …); the definitional `vec`/`bivector`/`trivector`
 unfold leaves (`normSq_vec`, `dot_vec`, `cross_vec`, `vec_mul`, `isVector_vec`, …);
 `lagrange_2d/3d` pure-real identities; and every already-bridged `_coord` leaf still
-shared ≥2× by object theorems (`CrossStandardPosition`, `Projection3D`,
-`ProjectionRotation3D`, `Rotation3D`, `Sandwich`, `Versor2D`, `StandardPosition2D`,
+shared ≥2× by object theorems (`CrossNaturalBasis`, `Projection3D`,
+`ProjectionRotation3D`, `Rotation3D`, `Sandwich`, `Versor2D`, `NaturalBasis2D`,
 `TrigEquiv`) — the sanctioned pattern, left in place.
 
 **Borderline — listed for a per-site call, NOT converted (the agent's recommendation,

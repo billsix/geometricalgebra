@@ -10,7 +10,7 @@ Added a named 𝒢₂ `projRotation` mirroring the 3D triple in
 explicit — in 𝒢₂ the `f∧t` plane is the whole space, so `reject = 0` and the rotation
 collapses to the rotor action `v·f̂·t̂`. Pedagogical consolidation, not new mathematics;
 `make lean` green/sorry-free. The durable record lives in
-`tasks/reference/reduction-to-standard-position.md` ("2D specialization") and
+`tasks/reference/reduction-to-natural-basis.md` ("2D specialization") and
 `tasks/reference/lean-ga-proof-architecture.md` (inventory).
 
 ## Delivered
@@ -48,7 +48,7 @@ mathematics; the 2D case stayed the degenerate base case of the 3D construction.
 ## Cross-references
 
 - `proofs/GacalcProofs/ProjectionRotation.lean` — the 3D triple this mirrors.
-- `tasks/reference/reduction-to-standard-position.md` — the full arc + the "2D
+- `tasks/reference/reduction-to-natural-basis.md` — the full arc + the "2D
   specialization" entry.
 - `tasks/reference/lean-ga-proof-architecture.md` — the `Projection2DRotation.lean`
   inventory entry.

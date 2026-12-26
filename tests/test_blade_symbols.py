@@ -26,7 +26,13 @@ from collections.abc import Iterator
 
 import pytest
 
-from gacalc.base import blade_dict_latex, set_blade_symbols
+from gacalc.base import (
+    blade_dict_latex,
+    blade_latex,
+    set_basis_names,
+    set_blade_symbols,
+    with_basis_names,
+)
 from gacalc.gn import e_1, e_2
 
 IJK: dict[tuple[int, ...], str] = {
@@ -73,3 +79,22 @@ def test_plain_repr_is_untouched() -> None:
     """Display-only: ``__repr__`` (and the stored value) never see the symbols."""
     set_blade_symbols(IJK)
     assert r"\mathbf" not in repr(2 * e_1 + 3 * e_2)
+
+
+def test_basis_names_cover_every_blade_of_the_named_vectors() -> None:
+    set_basis_names("time", "distance", "mass")
+    assert blade_latex((2,)) == r"\mathrm{distance}"
+    assert blade_latex((1, 3)) == r"\mathrm{time} * \mathrm{mass}"
+    assert blade_latex((4,)) == r"\vec{\mathbf{e}}_{4}"
+
+
+def test_basis_name_with_latex_in_it_raises() -> None:
+    with pytest.raises(ValueError, match="not a plain basis name"):
+        set_basis_names(r"\alpha")
+
+
+def test_with_basis_names_leaves_unnamed_blades() -> None:
+    set_basis_names("time")
+    assert with_basis_names(r"\vec{\mathbf{e}}_1 \mathbf{e}_{12}") == (
+        r"\mathrm{time} \mathbf{e}_{12}"
+    )

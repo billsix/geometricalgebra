@@ -8,8 +8,8 @@ import GacalcProofs.Trig
 
 /-! # A general rotation defined from project/reject (𝒢₃)
 
-    **Step 3 of the reduce-to-standard-position bootstrap arc**
-    (`tasks/reference/reduction-to-standard-position.md`): a *general* rotation built from
+    **Step 3 of the reduce-to-natural-basis bootstrap arc**
+    (`tasks/reference/reduction-to-natural-basis.md`): a *general* rotation built from
     **projection / rejection** — which are themselves derived from the three elementary
     coordinate-plane rotations — so no versor / geometric-product sandwich is presupposed as the
     primitive. This mirrors gacalc's `transforms.projection_rotation` (`src/gacalc/transforms.py`):

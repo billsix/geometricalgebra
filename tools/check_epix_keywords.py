@@ -63,6 +63,7 @@ KNOWN: dict[tuple[str, str], Names] = {
     ("epix", "Point"): ["x", "y", "z"],
     ("", "Point"): ["x", "y", "z"],
     # the figure helpers (src/gacalc/epixscene/scene2d.py)
+    ("", "with_basis_names"): ["latex"],
     ("", "polar"): ["radius", "angle"],
     ("", "vector"): ["head", "text", "offset", "align"],
     ("", "dashed_vector"): ["tail", "head", "text", "offset", "align"],

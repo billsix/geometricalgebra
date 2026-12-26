@@ -9,8 +9,8 @@
    A copy of the license is available at
    https://www.gnu.org/licenses/fdl-1.3.html.
 
-Proof: The Cross Product by Rotating to Standard Position
-=========================================================
+Proof: The Cross Product by Reduction to the Natural Basis
+==========================================================
 
 .. note::
 
@@ -18,7 +18,7 @@ Proof: The Cross Product by Rotating to Standard Position
 
 In :doc:`proof-projection-3d` we reduced one vector to the :math:`\vec{\mathbf{e}}_1` axis to project in
 space. The **cross product** :math:`\vec{\mathbf{a}} \times \vec{\mathbf{b}}` yields to the same
-move, done to *both* vectors at once — and this is the last step of the reduce-to-standard-position
+move, done to *both* vectors at once — and this is the last step of the reduce-to-natural-basis
 story, the one the rest of the book promised but had not yet assembled.
 
 (The change-of-frame idea is adapted from William Emerison Six's *Multivariate Math*,
@@ -30,7 +30,7 @@ The goal
 Given two vectors :math:`\vec{\mathbf{a}}` and :math:`\vec{\mathbf{b}}` in space, we want their cross product
 :math:`\vec{\mathbf{a}} \times \vec{\mathbf{b}}` — the vector perpendicular to both, with length
 :math:`|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta)`. As with projection, a general cross
-product is annoying, but a cross product **in standard position** is trivial: if
+product is annoying, but a cross product **on the natural basis** is trivial: if
 :math:`\vec{\mathbf{a}} = (|\vec{\mathbf{a}}|, 0, 0)` lies on the :math:`\vec{\mathbf{e}}_1` axis and :math:`\vec{\mathbf{b}} = (b'_1, b'_2, 0)` lies in the
 :math:`\mathbf{e}_{12}` plane, then
 
@@ -77,23 +77,23 @@ crossing in the rotated frame and rotating back is the **same map** as crossing 
    \vec{\mathbf{a}} \times \vec{\mathbf{b}}
      = \mathcal{R}^{-1}\!\big(\, \mathcal{R}(\vec{\mathbf{a}}) \times \mathcal{R}(\vec{\mathbf{b}}) \,\big),
 
-read right to left: reduce both vectors, cross in standard position, rotate back. This is the cross
+read right to left: reduce both vectors, cross there, rotate back. This is the cross
 analogue of the projection capstone :math:`\operatorname{proj}_{\vec{\mathbf{a}}} = (R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1} \circ \operatorname{proj}_{\vec{\mathbf{e}}_1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}`.
 
-This is all machine-checked in ``proofs/GacalcProofs/CrossStandardPosition.lean``. The equivariance
+This is all machine-checked in ``proofs/GacalcProofs/CrossNaturalBasis.lean``. The equivariance
 engine is ``cross_reduceToPlane_equivariant`` (the three elementary equivariances
 ``cross_rotXY_equivariant`` / ``cross_rotXZ_equivariant`` / ``cross_rotYZ_equivariant`` composed);
-the round-trip identity above is ``cross_eq_unreduce_cross_reduce``; and the standard-position
+the round-trip identity above is ``cross_eq_unreduce_cross_reduce``; and the natural-basis
 capstone — reduced operands placed by ``reduceToPlane_a_on_e1`` / ``reduceToPlane_b_in_plane`` and
 the in-frame cross value ``cross_reduced`` — is ``cross_via_reduction`` (with its form over the
-vectors, through ``alignSP``, ``cross_via_reduction_of_vectors``).
+vectors, through ``alignNB``, ``cross_via_reduction_of_vectors``).
 
 The payoff
 ----------
 
 Look again at what we did **not** use: no cross-product formula, no geometric product, no determinant
-— only 2D rotations and the trivial standard-position cross. The same reduction that gave us
-projection and rejection gives us the cross product, closing the reduce-to-standard-position arc.
+— only 2D rotations and the trivial natural-basis cross. The same reduction that gave us
+projection and rejection gives us the cross product, closing the reduce-to-natural-basis arc.
 You can run the whole construction — and check, symbolically, that it lands on the same answer as
 ``gacalc.vectorcalc.cross`` — in the companion calculation notebook.
 

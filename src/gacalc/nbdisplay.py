@@ -31,6 +31,7 @@ result. The book's notebooks compute every step with symbolic coordinates and us
 numbers only to draw the figures, and to show a drawn step at those numbers.
 """
 
+import re
 import typing
 from collections.abc import Mapping, Sequence
 
@@ -45,6 +46,7 @@ from gacalc.base import (
     blade_dict_latex,
     blade_latex,
     latex_broken,
+    latex_visible_length,
 )
 
 V = typing.TypeVar("V", bound=MultiVectorBase)
@@ -687,6 +689,389 @@ def cancellation_latex(
         )
         for blade in blades
     ] or ["0 - 0 = 0"]
+
+
+def _value_dict(value: MultiVectorBase | Real) -> Mapping[Blade, Real]:
+    """``value``'s blade dict; a number is a scalar-blade dict (empty for ``0``)."""
+    match value:
+        case MultiVectorBase():
+            return value.to_blade_dict()
+        case _:
+            return {} if sympy.sympify(value) == 0 else {(): value}
+
+
+def _dict_body(coefficients: Mapping[Blade, Real]) -> str:
+    """A blade dict as LaTeX without delimiters, ``0`` when it is empty. A number
+    stands bare, not in the parentheses a scalar part of a multivector takes."""
+    if set(coefficients) == {()}:
+        number: sympy.Expr = sympy.sympify(coefficients[()])
+        whole: str = sympy.latex(number)
+        if latex_visible_length(whole) <= LATEX_LINE_WIDTH or not number.is_Add:
+            return whole
+        terms: list[sympy.Expr] = list(number.as_ordered_terms())
+        return latex_broken(_marked_tokens(terms, [None] * len(terms)))
+    return (
+        _math_body(blade_dict_latex(coefficients, width=LATEX_LINE_WIDTH))
+        if coefficients
+        else "0"
+    )
+
+
+def _expanded_dict(coefficients: Mapping[Blade, Real]) -> Mapping[Blade, Real]:
+    """Each coefficient over one denominator, its numerator multiplied out."""
+    out: dict[Blade, Real] = {}
+    blade: Blade
+    coefficient: Real
+    for blade, coefficient in coefficients.items():
+        numerator: sympy.Expr
+        denominator: sympy.Expr
+        numerator, denominator = sympy.fraction(
+            sympy.together(sympy.sympify(coefficient))
+        )
+        expanded: sympy.Expr = sympy.expand(numerator) / denominator
+        if expanded != 0:
+            out[blade] = expanded
+    return out
+
+
+def _require_equal(
+    first: MultiVectorBase | Real,
+    other: MultiVectorBase | Real,
+) -> None:
+    """Raise ``ValueError`` unless ``first`` and ``other`` are equal, blade by
+    blade."""
+    left: Mapping[Blade, Real] = _value_dict(first)
+    right: Mapping[Blade, Real] = _value_dict(other)
+    blade: Blade
+    for blade in {*left, *right}:
+        difference: sympy.Expr = sympy.sympify(left.get(blade, 0)) - sympy.sympify(
+            right.get(blade, 0)
+        )
+        if sympy.simplify(difference) != 0 and (
+            sympy.simplify(sympy.factor(sympy.together(difference))) != 0
+        ):
+            raise ValueError(
+                f"not equal at blade {blade}: {left.get(blade, 0)} "
+                f"and {right.get(blade, 0)}"
+            )
+
+
+#: A side that multiplies out to more terms than this shows no term-by-term step.
+_MOST_TERMS: int = 24
+
+
+def _uncombined_terms(expression: sympy.Expr) -> list[sympy.Expr]:
+    """``expression`` multiplied out with like terms left apart, as by hand: each
+    factor's terms times each other's, in order.
+
+    >>> a: sympy.Symbol
+    >>> b: sympy.Symbol
+    >>> a, b = sympy.symbols("a b")
+    >>> _uncombined_terms((a + b) * (a - b))
+    [a**2, -a*b, a*b, -b**2]
+    """
+    match expression:
+        case sympy.Add():
+            return [
+                term for part in expression.args for term in _uncombined_terms(part)
+            ]
+        case sympy.Mul():
+            terms: list[sympy.Expr] = [sympy.S.One]
+            factor: sympy.Expr
+            for factor in expression.args:
+                parts: list[sympy.Expr] = _uncombined_terms(factor)
+                terms = [left * right for left in terms for right in parts]
+                if len(terms) > _MOST_TERMS:
+                    return terms
+            return terms
+        case sympy.Pow(base=sympy.Add() as base, exp=sympy.Integer() as power) if (
+            power > 1
+        ):
+            return _uncombined_terms(sympy.Mul(*[base] * int(power), evaluate=False))
+        case _:
+            return [expression]
+
+
+def _self_cancelling_labels(
+    terms: Sequence[sympy.Expr],
+    start: int,
+) -> list[int | None]:
+    """A number for each pair of terms that sum to zero, the same on both, counting
+    from ``start``; ``None`` for a term that stays.
+
+    >>> a: sympy.Symbol
+    >>> b: sympy.Symbol
+    >>> a, b = sympy.symbols("a b")
+    >>> _self_cancelling_labels([a, b, -a], start=1)
+    [1, None, 1]
+    """
+    labels: list[int | None] = [None] * len(terms)
+    next_label: int = start
+    position: int
+    term: sympy.Expr
+    for position, term in enumerate(terms):
+        partner: int | None = next(
+            (
+                index
+                for index in range(position + 1, len(terms))
+                if labels[index] is None and terms[index] == -term
+            ),
+            None,
+        )
+        if labels[position] is None and partner is not None:
+            labels[position] = labels[partner] = next_label
+            next_label += 1
+    return labels
+
+
+def _cancelling_body(coefficients: Mapping[Blade, Real]) -> str | None:
+    """The value multiplied out term by term, each cancelling pair under braces
+    with one number; ``None`` when nothing cancels or it is too long to read."""
+    tokens: list[str] = []
+    next_label: int = 1
+    blade: Blade
+    coefficient: Real
+    for blade, coefficient in coefficients.items():
+        numerator: sympy.Expr
+        denominator: sympy.Expr
+        numerator, denominator = sympy.fraction(sympy.sympify(coefficient))
+        terms: list[sympy.Expr] = _uncombined_terms(numerator)
+        if len(terms) > _MOST_TERMS:
+            return None
+        labels: list[int | None] = _self_cancelling_labels(terms, start=next_label)
+        next_label += len({label for label in labels if label is not None})
+        part: list[str] = _marked_tokens(terms, labels)
+        if denominator != 1:
+            # a fraction's numerator cannot break across lines
+            if latex_visible_length(" ".join(part)) > LATEX_LINE_WIDTH:
+                return None
+            part = [
+                rf"\frac{{{' '.join(part)}}}{{{sympy.latex(denominator)}}}",
+            ]
+        if blade != ():
+            if denominator == 1 and len(part) > 1:
+                part[0] = r"\left(" + part[0]
+                part[-1] = part[-1] + r"\right)"
+            part[-1] = part[-1] + " " + blade_latex(blade)
+        if tokens and not part[0].startswith("- "):
+            part[0] = "+ " + part[0]
+        tokens.extend(part)
+    if next_label == 1:
+        return None
+    # \left and \right cannot sit on two rows of an aligned block
+    return latex_broken(tokens).replace(r"\left(", "(").replace(r"\right)", ")")
+
+
+def _matched_bodies(
+    first: Mapping[Blade, Real],
+    other: Mapping[Blade, Real],
+) -> list[str]:
+    """Both sides of a law multiplied out term by term, a term of one side under
+    braces with the same number as its partner on the other."""
+    terms: list[list[list[sympy.Expr]]] = [
+        [
+            _uncombined_terms(sympy.sympify(side.get(blade, 0)))
+            for blade in sorted({*first, *other}, key=lambda b: (len(b), b))
+        ]
+        for side in (first, other)
+    ]
+    labels: list[list[list[int | None]]] = [[], []]
+    offset: int = 0
+    left_terms: list[sympy.Expr]
+    right_terms: list[sympy.Expr]
+    for left_terms, right_terms in zip(*terms, strict=True):
+        left_labels: list[int | None]
+        right_labels: list[int | None]
+        left_labels, right_labels = _pair_labels(left_terms, right_terms)
+        side: int
+        found: list[int | None]
+        for side, found in enumerate((left_labels, right_labels)):
+            labels[side].append(
+                [None if label is None else label + offset for label in found]
+            )
+        offset += sum(label is not None for label in left_labels)
+    blades: list[Blade] = sorted({*first, *other}, key=lambda b: (len(b), b))
+    bodies: list[str] = []
+    for side_terms, side_labels in zip(terms, labels, strict=True):
+        tokens: list[str] = []
+        blade: Blade
+        part_terms: list[sympy.Expr]
+        part_labels: list[int | None]
+        for blade, part_terms, part_labels in zip(
+            blades, side_terms, side_labels, strict=True
+        ):
+            part: list[str] = _marked_tokens(part_terms, part_labels)
+            if blade != ():
+                part[0] = "(" + part[0]
+                part[-1] = part[-1] + ") " + blade_latex(blade)
+            if tokens and not part[0].startswith("- "):
+                part[0] = "+ " + part[0]
+            tokens.extend(part)
+        bodies.append(latex_broken(tokens))
+    return bodies
+
+
+#: A first step longer than this takes a line of its own.
+_LONGEST_NAME: int = LATEX_LINE_WIDTH // 3
+
+
+#: A step of a chain longer than this is left out when a shorter form of the same
+#: value is there to show: nobody reads a page of unsimplified algebra.
+_LONGEST_STEP: int = 4 * LATEX_LINE_WIDTH
+
+
+def _fits(text: str) -> bool:
+    """Whether a step can be printed: short enough to read, with no fraction
+    whose numerator or denominator, which cannot break, is wider than a line."""
+    # the arguments of each \frac, braces nested up to three deep
+    part: str = r"\{((?:[^{}]|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})*)\}"
+    return latex_visible_length(text) <= _LONGEST_STEP and all(
+        latex_visible_length(argument) <= LATEX_LINE_WIDTH
+        for fraction in re.findall(r"\\frac" + part + part, text)
+        for argument in fraction
+    )
+
+
+def equality_chain_latex(
+    *steps: str | MultiVectorBase | Real,
+    match_terms: bool = False,
+) -> str:
+    r"""The LaTeX of a chain of equalities, ``a = b = c``, as a written proof has it.
+
+    A step is a LaTeX string (a name for a side, or a step written by hand) or a
+    value. Every value is checked equal to the first one; strings are not checked. A
+    value is shown as it was built and, where that differs, multiplied out: the first
+    value leads from its own form to the expanded one, a later value from the expanded
+    form to its own. Where terms cancel, a middle step writes them all out, each
+    cancelling pair under braces with the same number, so a reader can cross them off.
+    A step that repeats the one before it is left out.
+
+    Args:
+        *steps: at least two, in reading order.
+        match_terms: for a law, such as distributivity, of exactly two values: write
+            both out term by term, each term numbered like its partner.
+
+    Returns:
+        str: one line when it is short, else an ``aligned`` block with a line per
+        step.
+
+    Raises:
+        ValueError: fewer than two steps, or two values that are not equal.
+
+    Example:
+        >>> from gacalc.g2 import G
+        >>> a: sympy.Symbol
+        >>> b: sympy.Symbol
+        >>> a, b = sympy.symbols("a b")
+        >>> equality_chain_latex("x", G.from_real(a * (a + b)), "y")
+        'x = a \\left(a + b\\right) = a^{2} + a b = y'
+        >>> equality_chain_latex(G.from_real(a * (a + b)), G.from_real(a * a + a * b))
+        'a \\left(a + b\\right) = a^{2} + a b'
+    """
+    if len(steps) < 2:
+        raise ValueError("an equality needs two sides")
+    first: MultiVectorBase | Real | None = None
+    shown: list[str] = []
+    step: str | MultiVectorBase | Real
+    for step in steps:
+        if isinstance(step, str):
+            shown.append(step)
+            continue
+        built: str = _dict_body(_value_dict(step))
+        expanded: str = _dict_body(_expanded_dict(_value_dict(step)))
+        if not _fits(built):
+            built = _dict_body(
+                {
+                    blade: sympy.simplify(sympy.sympify(coefficient))
+                    for blade, coefficient in _value_dict(step).items()
+                }
+            )
+        if not _fits(expanded):
+            expanded = built
+        by_terms: str | None = _cancelling_body(_value_dict(step))
+        # a value too wide to print is still checked, and its name stands for it
+        printable: bool = _fits(built)
+        middle: list[str] = [] if by_terms is None else [by_terms]
+        if first is None:
+            first = step
+            if printable:
+                shown.extend([built, *middle, expanded])
+        else:
+            _require_equal(first, step)
+            if printable:
+                shown.extend([expanded, *reversed(middle), built])
+    chain: list[str] = [
+        text
+        for index, text in enumerate(shown)
+        if not index or text != shown[index - 1]
+    ]
+    if match_terms:
+        values: list[MultiVectorBase | Real] = [
+            step for step in steps if not isinstance(step, str)
+        ]
+        if len(values) != 2:
+            raise ValueError("matching terms needs exactly two values")
+        matched: list[str] = _matched_bodies(
+            _value_dict(values[0]), _value_dict(values[1])
+        )
+        chain = [
+            *(step for step in steps[:1] if isinstance(step, str)),
+            *matched,
+            *(step for step in steps[-1:] if isinstance(step, str)),
+        ]
+    # both sides print alike: still write the equality, not one bare side
+    if len(chain) == 1:
+        chain = [chain[0], chain[0]]
+    one_line: str = " = ".join(chain)
+    if latex_visible_length(one_line) <= LATEX_LINE_WIDTH and r"\begin" not in one_line:
+        return one_line
+    # a long first step takes a line of its own, so no line holds two long steps
+    if latex_visible_length(chain[0]) > _LONGEST_NAME:
+        return (
+            "\\begin{aligned}&"
+            + chain[0]
+            + " \\\\ &\\quad = "
+            + " \\\\ &\\quad = ".join(chain[1:])
+            + "\\end{aligned}"
+        )
+    return (
+        "\\begin{aligned}"
+        + chain[0]
+        + " &= "
+        + " \\\\ &= ".join(chain[1:])
+        + "\\end{aligned}"
+    )
+
+
+def show_equal(
+    *steps: str | MultiVectorBase | Real,
+    match_terms: bool = False,
+) -> None:
+    """Display (in a notebook) ``a = b = …``, checking that the values are equal.
+
+    See ``equality_chain_latex``.
+
+    Args:
+        *steps: LaTeX strings and values, in reading order.
+        match_terms: number each term like its partner on the other side. Each
+            side is then displayed on its own, since two sides written out term by
+            term are taller than a printed page.
+    """
+    if not match_terms:
+        display(Math(equality_chain_latex(*steps)))
+        return
+    names: list[str] = [step for step in steps if isinstance(step, str)]
+    values: list[MultiVectorBase | Real] = [
+        step for step in steps if not isinstance(step, str)
+    ]
+    # equality_chain_latex checks the values and numbers the pairs
+    equality_chain_latex(*values, match_terms=True)
+    bodies: list[str] = _matched_bodies(_value_dict(values[0]), _value_dict(values[1]))
+    side: int
+    body: str
+    for side, body in enumerate(bodies):
+        name: str = names[side] if side < len(names) else ""
+        display(Math(rf"{name} = {body}"))
 
 
 def show_difference(

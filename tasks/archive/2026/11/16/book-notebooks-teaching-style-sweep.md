@@ -23,8 +23,8 @@ cell; **O** an opening that did not start from what the reader knows.
 | Notebook | Gaps fixed |
 | -- | -- |
 | `bootstrap-rotation.py`, `bootstrap-projection.py`, `bootstrap-rotation-from-projection.py`, `bootstrap-product.py`, `bootstrap-projection-from-product.py`, `bootstrap-rotation-from-product.py` | L (they already followed `book-outline.md`'s structure) |
-| `proof-projection.py` | L, A, D, C, M; the worked example now shows where $a$ lands in standard position |
-| `proof-projection-3d.py` | O, L, D, A, M; cites `projectSP_eq_proj` / `rejectSP_eq_reject` |
+| `proof-projection.py` | L, A, D, C, M; the worked example now shows where $a$ lands on the `e_1` axis |
+| `proof-projection-3d.py` | O, L, D, A, M; cites `projectNB_eq_proj` / `rejectNB_eq_reject` |
 | `proof-rotate-from-a-to-b.py` | L, A, C, M; `symbolically_equal(...) # -> True` became subtraction cells |
 | `proof-cross.py` | L, D |
 | `proof-reciprocal-frame.py` | A (12 sites); the Kronecker-delta tables show as `sympy.Matrix` |

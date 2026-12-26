@@ -81,17 +81,17 @@ need:
   Deliberately NO dot/triple aliases (the dot of two vectors is
   `a.dot(b).scalar_part()`, the triple product `measure.signed_volume`); grad/div/curl
   out of scope.
-- `src/gacalc/standardposition.py` — **standard-position (frame-reduction)
-  `project_sp`/`reject_sp`**: project/reject a vector onto another by rotating `b` onto
+- `src/gacalc/naturalbasis.py` — **natural-basis (frame-reduction)
+  `project_nb`/`reject_nb`**: project/reject a vector onto another by rotating `b` onto
   the `e_1` axis with elementary coordinate-plane rotations, projecting there, and
   rotating back — a deliberate *duplicate* of the canonical Hestenes `project`/`reject`,
-  proven equal in `proofs/GacalcProofs/StandardPosition.lean` (`projectSP_eq_proj` /
-  `rejectSP_eq_reject`). Also `rotation_from_to(from_vector, to_vector)`, the book's 𝒢₂
+  proven equal in `proofs/GacalcProofs/NaturalBasis.lean` (`projectNB_eq_proj` /
+  `rejectNB_eq_reject`). Also `rotation_from_to(from_vector, to_vector)`, the book's 𝒢₂
   direction-to-direction rotation (no general projection, no geometric product) as an
   `InvertibleFunction`, which the projection proof builds on, and
   `in_plane(rotation, first, second, v)`, which applies a 2D rotation in the plane of
   two basis vectors (one turn of the 3D constructions). See
-  `tasks/reference/reduction-to-standard-position.md`.
+  `tasks/reference/reduction-to-natural-basis.md`.
 - **The 𝒢₂ quarter turn** (generated into `g2.py` only): `Vector.rotate_90_degrees()` +
   the module-level `rotate_90_degrees()` factory — both `= v * e_12` (the unit
   pseudoscalar, `(x, y) -> (-y, x)`), exact, 𝒢₂-only. Rationale:
@@ -136,16 +136,16 @@ need:
   (2026-12-01): no notebook uses them now (every figure is ePiX), and they stay only for
   outside code until a later version removes them.
 - `src/gacalc/nbdisplay.py` — display-only notebook helpers (sympy + IPython, no
-  matplotlib): `show_mult(a, b)`, the term-by-term product table and its sum,
-  `show_cancellation(left, right, …)`, both sides of an identity cancelling term by
-  term, `show_difference(left, right)`, just that cancellation (multivectors or numbers;
-  each cancelling pair numbered alike under an `\underbrace`), and
-  `at_values(value, values)`, which substitutes plot values into a symbolic result
-  (`values_for(p, [2, 0.5, 0])` makes the pairs for a vector built by
+  matplotlib): `show_mult(a, b)`, the term-by-term product table and its sum;
+  `show_equal(*steps)`, a chain `left = … = right` as a written proof has it (each step
+  a LaTeX string or a value, the values checked equal, terms that cancel numbered alike
+  under an `\underbrace`; `match_terms=True` numbers a law's two sides against each
+  other); and `at_values(value, values)`, which substitutes plot values into a symbolic
+  result (`values_for(p, [2, 0.5, 0])` makes the pairs for a vector built by
   `G.symbolic_vector(prefix="p")`), and `show(*values)` / `kind(value)`, each value
   shown as `Type:  <LaTeX>`; every notebook imports them from here.
-- **Reference notebooks state identities and never demonstrate them** (no
-  `show_difference` or `show_mult` there); each stated form is asserted in
+- **Reference notebooks state identities and never demonstrate them** (no `show_equal`
+  or `show_mult` there); each stated form is asserted in
   `tests/test_reference_notebook_identities.py`. Rules:
   `tasks/reference/demo-and-book-notebooks.md`.
 - `src/gacalc/epixscene/` — the **ePiX scene helpers** the book's figures and
@@ -157,11 +157,13 @@ need:
   when `epix` is missing. **A notebook's figures live in `epixscene/figures/`, one
   module per notebook** (`notebooks/reflection-3d.py` → `figures.reflection_3d`): a
   figure cell is one call, `figures.given(x=x, a=a, values=values)`, the math stays in
-  the notebook (`tasks/reference/demo-and-book-notebooks.md`, "Figure modules"). **Every
-  right angle in a figure gets the right-angle square** (`frame_scene.right_angle`); **a
-  figure about vectors draws both graph papers**, the standard sheet and, in brown, the
-  relative sheet its vector implies (`tasks/reference/figure-graph-paper.md`); figure
-  rules: `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
+  the notebook (`tasks/reference/demo-and-book-notebooks.md`, "Figure modules"). A basis
+  blade typed into a figure label goes through `base.with_basis_names`, so it follows
+  `set_basis_names`. **Every right angle in a figure gets the right-angle square**
+  (`frame_scene.right_angle`); **a figure about vectors draws both graph papers**, the
+  standard sheet and, in brown, the relative sheet its vector implies
+  (`tasks/reference/figure-graph-paper.md`); figure rules:
+  `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
 - `notebooks/` — **every notebook** (jupytext percent-format `.py`;
   `notebooks/README.md` lists them), the one directory `make jupyter` opens. Four kinds
   and one standalone reference, `everything-in-2d.py`, which is not in the book. The
@@ -278,7 +280,9 @@ docs):**
   Carve-outs: the full-`G` demo notebooks (`displayg2`, `displayg2transforms`,
   `displayg3`) may alias full-class constants to bare names, and `displayvectorcalc`
   binds `i, j, k = e_1, e_2, e_3` (the vector-calculus names it teaches; the maintainer,
-  2026-08-31).
+  2026-08-31). Also allowed: a local named after what its basis vector stands for
+  (`time = e_1`, `distance = e_2`; William Emerison Six <billsix@gmail.com>,
+  2026-12-26).
 - **Dot product for vectors, scalar product only where it is meant** — when the operands
   are vectors and a number is wanted, write `a.dot(b).scalar_part()` (the familiar
   `a · b`, read out as a `Real`), not `a.scalar_product(b)`, and make sure the operands
@@ -314,16 +318,16 @@ docs):**
   unconditional `sympy.sqrt`/`sympify` (guarded by `tests/test_numeric_magnitude.py`).
 - **Terminology:** 𝒢ₙ denotes the *algebra*; an instance is an *element of* 𝒢ₙ; classes
   are named after their algebra; the dimension parameter is `n` (never `grade`).
-- **"Reduction to standard position" is an accepted duplicate-definition theme** — an
-  operation may additionally have a standard-position (frame-reduction) variant that
-  rotates the figure to a standard frame, does the easy version, and rotates back; the
+- **"Reduction to the natural basis" is an accepted duplicate-definition theme** — an
+  operation may additionally have a natural-basis (frame-reduction) variant that rotates
+  the figure to a standard frame, does the easy version, and rotates back; the
   Hestenes-derived definition stays the canonical/primary one. Mark the variant with an
-  `SP`/`_sp` suffix — Lean `projectSP`/`rejectSP`, Python `project_sp`/`reject_sp` — the
+  `NB`/`_nb` suffix — Lean `projectNB`/`rejectNB`, Python `project_nb`/`reject_nb` — the
   stand-in for a prime. Same spirit as the duplicate 𝒢₂ `rotate_90_degrees`. It is also
   a **non-circular bootstrap**: 3 elementary plane rotations (`rotXY`/`rotXZ`/`rotYZ`,
   not versors) → project/reject + the geometric product/cross via reduce-to-2-D → a
   **general rotation defined from project/reject** (`transforms.projection_rotation`).
-  Full theme + the arc: `tasks/reference/reduction-to-standard-position.md`.
+  Full theme + the arc: `tasks/reference/reduction-to-natural-basis.md`.
 
 Deep mechanics + every "Caveat —" block (frozen+slots property-write quirk,
 frozen≠hashable, coefficient-view re-simplify on `Gn`, custom blade display symbols,
@@ -856,21 +860,23 @@ blade) ones; they are not the definition. Results built on an operation, such as
 operation is built from keeps the operation's name, with the special argument
 (`R_{π/2}(x)` before `R_θ(x)`; `proj_{e₁}(x)` before `proj_a(x)`). It is stated directly
 as its own equation, never derived from the general case
-(`tasks/reference/reduction-to-standard-position.md`, "Base case, then general case"). A
+(`tasks/reference/reduction-to-natural-basis.md`, "Base case, then general case"). A
 page's companion notebook computes every step with symbolic coordinates, uses numbers
-only to draw each step with live ePiX, and shows both sides of each check before their
-difference (William Emerison Six <billsix@gmail.com>, 2026-11-17). That difference is
-shown with `show_difference(left, right)`, never a bare `simplify(left - right)`: every
-pair of cancelling terms carries the same number under an `\underbrace`, so a reader can
-match them, or cross them off on a printout; a page's hand-written cancellation (`.rst`)
-is marked the same way (William Emerison Six <billsix@gmail.com>, 2026-11-20). Not every
-equality gets that display: one true by definition, an inverse's round trip, a repeat of
-an earlier check, and a property restated for each new way of writing the same rotation
-are stated in a sentence instead (`tasks/reference/book-notebook-teaching-style.md`,
-item 14). Every construction uses only results taught before it, and rotations come from
-the ones the book built (`Vector.rotate`, `standardposition.rotation_from_to`): the
-rule, the teaching order and the dependency graph (`book/docs/proof-dependencies.dot`,
-checked by `python tools/check_proof_graph.py`) are in
+only to draw each step with live ePiX, and shows that two sides are equal as a written
+proof does: **a chain of equalities, `left = … = right`, never `left − right = 0`**
+(William Emerison Six <billsix@gmail.com>, 2026-12-26). In a notebook that is
+`show_equal(left_name, left, right, right_name)`; on a page it is an `aligned` block of
+`&=` lines. Name a side whenever its value alone would not say what it is. Numbered
+braces stay, as an aid inside a step: terms that cancel within an expression, or
+partners matched between a law's two sides, carry the same number under an
+`\underbrace`. Not every equality gets that display: one true by definition, an
+inverse's round trip, a repeat of an earlier check, and a property restated for each new
+way of writing the same rotation are stated in a sentence instead
+(`tasks/reference/book-notebook-teaching-style.md`, item 14). Every construction uses
+only results taught before it, and rotations come from the ones the book built
+(`Vector.rotate`, `naturalbasis.rotation_from_to`): the rule, the teaching order and the
+dependency graph (`book/docs/proof-dependencies.dot`, checked by
+`python tools/check_proof_graph.py`) are in
 `tasks/reference/teaching-order-and-dependencies.md`. Detail:
 `tasks/reference/book-outline.md` ("Pedagogical principles"). **A property comes out of
 the derivation:** derive an operation's formula from what the reader already has, and
@@ -943,7 +949,7 @@ unless the maintainer overrides it for that request:
    conventions).
 
 The projection proof is the model trio: `book/docs/proof-projection.rst` +
-`notebooks/proof-projection.py` + `proofs/GacalcProofs/StandardPosition.lean`. A Lean
+`notebooks/proof-projection.py` + `proofs/GacalcProofs/NaturalBasis.lean`. A Lean
 theorem and its Python twins (a test, a notebook) carry the same
 `twin: <qualified Lean name>` comment, so `git grep` finds them all when one changes;
 the convention and the "verify, don't derive" notebook method are in

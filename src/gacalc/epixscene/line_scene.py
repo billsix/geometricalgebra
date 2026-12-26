@@ -288,10 +288,12 @@ def relative_number_line(
     high: int,
     color: epix.Color,
     text: str,
+    step: int = 1,
 ) -> None:
     """Number line ``line`` of a :func:`relative_lines_scene`: its ``0`` at the position
-    ``origin``, its ``1`` one ``unit`` further, a tick and a label at every integer from
-    ``low`` to ``high``, and its name ``text`` at the left end, all in ``color``."""
+    ``origin``, its ``1`` one ``unit`` further, a tick and a label at every ``step``-th
+    integer from ``low`` to ``high``, and its name ``text`` (none when empty) at the
+    left end, all in ``color``."""
     y: float = line * RELATIVE_SPACING
     start: float = origin + low * unit
     end: float = origin + high * unit
@@ -303,7 +305,7 @@ def relative_number_line(
     )
     epix.label_color(color=color)
     mark: int
-    for mark in range(low, high + 1):
+    for mark in range(low, high + 1, step):
         at: float = origin + mark * unit
         epix.pen(color=color, width=1.4 if mark == 0 else 0.9)
         tick: float = 2 * _TICK if mark == 0 else _TICK
@@ -314,12 +316,13 @@ def relative_number_line(
             text=f"${mark}$",
             align=epix.LabelPos.b,
         )
-    epix.label(
-        at=Point(x=min(start, end), y=y),
-        offset=Point(x=-8, y=0),
-        text=text,
-        align=epix.LabelPos.l,
-    )
+    if text:
+        epix.label(
+            at=Point(x=min(start, end), y=y),
+            offset=Point(x=-8, y=0),
+            text=text,
+            align=epix.LabelPos.l,
+        )
 
 
 def count_across(

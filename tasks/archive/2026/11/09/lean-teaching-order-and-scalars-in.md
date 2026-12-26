@@ -20,7 +20,7 @@ also lists the three theorems left below) and `tasks/lean-proofs-remove-extras.m
   - The product: `mul_assoc`, `one_mul`, `mul_one`, `zero_mul`, then `mul_add`,
     `add_mul`, `sub_mul`, `mul_sub`.
 - **`G2`** gains `def zero` (G1 and G3 had one). `G2.mul_sub` is new; `G2.sub_mul` moved
-  here from `StandardPosition2D.lean`.
+  here from `NaturalBasis2D.lean`.
 - **`G3`'s laws** that lived in `ProjectionRotation3D.lean` (`zero_mul`, `add_zero`,
   `zero_add`, under "Small algebra helpers (absent elsewhere)") moved into `G3.lean`.
 - **`G3`'s `dot`** moved from after the laws into "The geometric product, the wedge, and
@@ -41,7 +41,7 @@ when needed".
   `reject_from_I_eq_zero` likewise.
 - `Projection3D.wedge_reject`, `plane_eq_wedge` and `mul_vec_inverse_self` → object
   form, with the coordinates only in the body (`eq_vec_of_isVector`). Their consumers
-  are `StandardPosition.lean`'s projection proof and `Projection3D.reject_vec_eq`.
+  are `NaturalBasis.lean`'s projection proof and `Projection3D.reject_vec_eq`.
 
 **Removed:** `G3.vec_mul_perp`. It was unused, a coordinate duplicate of the object
 `mul_eq_wedge_of_perp`, and `vec_anticomm_perp`'s doc comment wrongly said it rested on
@@ -54,7 +54,7 @@ it; that comment now names `mul_eq_wedge_of_perp`.
   `G2.dual_vec_perp`;
 - `RotateFromTo2D.rotateFromTo_collapse`/`_carries`, whose reals are a rotation's cosine
   and sine readings ("genuine scalars stay scalar");
-- `CrossStandardPosition.cross_via_reduction_of_vectors`, the explicit form beside the
+- `CrossNaturalBasis.cross_via_reduction_of_vectors`, the explicit form beside the
   object `cross_via_reduction`;
 - the definitions `Measures.signedArea` and `Exp.expBivectorGeneral`.
 

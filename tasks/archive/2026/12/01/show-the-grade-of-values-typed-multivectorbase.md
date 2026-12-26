@@ -36,7 +36,7 @@ multivectors where `MultiVectorBase` is the right word (the `sum(...)` results `
 `outer`, `contraction`, `product`, and `projected`, `rejected`, `conjugated`), or a
 comment beside them already says what they are (`product` in `versor_from_vectors`,
 "scalar + bivector"; `oriented` in `measure.signed_content`, the signed content;
-`projected_in_standard_position`). `examples/` had no such binding. None of the renamed
+`projected_in_natural_basis`). `examples/` had no such binding. None of the renamed
 names sits in a book doc region.
 
 Gates: `make format` clean; `make test` 1441 passed, 3 skipped;

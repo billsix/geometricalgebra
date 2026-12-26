@@ -3,8 +3,7 @@
 **Created:** 2026-11-10 (William Emerison Six <billsix@gmail.com>) · **Done:**
 2026-11-10
 
-**Split from:**
-`tasks/archive/2026/11/14/standard-position-e3-axis-and-vector-rotations.md`
+**Split from:** `tasks/archive/2026/11/14/natural-basis-e3-axis-and-vector-rotations.md`
 
 Decision (William Emerison Six <billsix@gmail.com>, 2026-11-10): the zero-vector rule
 applies to all the public rotation factories. A rotation from the zero vector to the
@@ -23,7 +22,7 @@ zero vector is the identity; from zero to a nonzero vector, or back, raises
   `rotor_from_vectors` inherit the identity. `projection_rotation` treats both-zero like
   same-direction parallel vectors.
 - **Not covered:** `plane_rotation(a, b)` and `bivector_rotation` take a plane and an
-  angle, not a from/to pair; `project_sp` (the reason for the rule) stays parked with
+  angle, not a from/to pair; `project_nb` (the reason for the rule) stays parked with
   its task.
 - **Tests/docs:** `tests/test_rotation_zero_vector_rule.py` (24 cases: four factories ×
   `Gn`/`g3` × identity and both raising directions); simple-first doctests on

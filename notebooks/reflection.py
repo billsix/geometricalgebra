@@ -26,7 +26,7 @@
 # Companion to *Reflection*. Reflecting across the $\vec{\mathbf{e}}_1$ axis is easy:
 # keep the first coordinate and flip the sign of the second coordinate. To reflect
 # across the line through any nonzero $\vec{\mathbf{a}}$, do what *Proof: Projection by
-# Rotating to Standard Position* did: rotate so that $\vec{\mathbf{a}}$ lies on the
+# Reduction to the Natural Basis* did: rotate so that $\vec{\mathbf{a}}$ lies on the
 # $\vec{\mathbf{e}}_1$ axis, do the easy reflection there, and rotate back.
 #
 # Then the same reflection two more ways: as the projection minus the rejection, and
@@ -45,8 +45,13 @@ from gacalc.base import Real
 from gacalc.epixscene.figures import reflection as figures
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
-from gacalc.standardposition import rotation_from_to
+from gacalc.naturalbasis import rotation_from_to
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    show_mult,
+    values_for,
+)
 
 # %% [markdown]
 # ## The vectors
@@ -201,10 +206,10 @@ figures.parts(x=x, a=a, projection=projection, reflection=reflection, values=val
 (projection - rejection).simplified()
 
 # %% [markdown]
-# Its difference from the reflection built by rotating:
+# It equals the reflection built by rotating:
 
 # %%
-show_difference(projection - rejection, reflection)
+show_equal(projection - rejection, reflection)
 
 # %% [markdown]
 # gacalc's `reflected_across` is defined as the projection minus the rejection, which
@@ -252,10 +257,10 @@ sandwich: Vector = (a * x * a.inverse()).simplified()
 sandwich
 
 # %% [markdown]
-# Its difference from the reflection built by rotating:
+# It equals the reflection built by rotating:
 
 # %%
-show_difference(sandwich, reflection)
+show_equal(sandwich, reflection)
 
 # %% [markdown]
 # ## Checks, for every $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$
@@ -286,10 +291,15 @@ twice: Vector = reflection.reflected_across(a).simplified()
 twice
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{x}}$:
+# It equals $\vec{\mathbf{x}}$:
 
 # %%
-show_difference(twice, x)
+show_equal(
+    r"\operatorname{ref}_{\vec{\mathbf{a}}}(\operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}))",
+    twice,
+    x,
+    r"\vec{\mathbf{x}}",
+)
 
 # %% [markdown]
 # Reflection in space, across a vector and across a plane, is *Reflection in Space*.

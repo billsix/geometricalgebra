@@ -43,7 +43,10 @@ from gacalc.base import Real
 from gacalc.epixscene.figures import plotting_a_table as figures
 from gacalc.functions import InvertibleFunction
 from gacalc.g2 import G, Vector, Versor, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+)
 from gacalc.transforms import translate, uniform_scale
 
 # %% [markdown]
@@ -186,10 +189,15 @@ graph_paper_point: Vector = x + G.from_real(m * x_1 + b_1) * e_2
 graph_paper_point
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(plotted, graph_paper_point)
+show_equal(
+    r"\text{the plotted point}",
+    plotted,
+    graph_paper_point,
+    r"\text{the graph paper's point}",
+)
 
 # %% [markdown]
 # At the row $x = 2$:

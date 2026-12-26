@@ -45,7 +45,7 @@ is not on PyPI.
 | `plotting-a-table.py` | Plotting a Table |
 | `relative-graph-paper.py` | Relative Graph Paper |
 | `projection.py` | Projection |
-| `proof-projection.py` | Proof: Projection by Rotating to Standard Position |
+| `proof-projection.py` | Proof: Projection by Reduction to the Natural Basis |
 | `product-from-projection.py` | The Geometric Product from Projection and Rejection |
 | `rotation-from-vectors.py` | A Rotation from Two Vectors — No Angle |
 | `reflection.py` | Reflection |
@@ -60,7 +60,7 @@ is not on PyPI.
 | -- | -- |
 | `three-dimensions.py` | Into Three Dimensions |
 | `projection-rejection-3d.py` | Projection and Rejection in 3D |
-| `proof-cross.py` | Proof: The Cross Product by Rotating to Standard Position |
+| `proof-cross.py` | Proof: The Cross Product by Reduction to the Natural Basis |
 | `proof-projection-3d.py` | Proof: Projection in Space, One Plane at a Time |
 | `dual-3d.py` | The Dual in Space |
 | `reflection-3d.py` | Reflection in Space |

@@ -9,8 +9,8 @@
    A copy of the license is available at
    https://www.gnu.org/licenses/fdl-1.3.html.
 
-Proof: Projection by Rotating to Standard Position
-==================================================
+Proof: Projection by Reduction to the Natural Basis
+===================================================
 
 .. note::
 
@@ -35,7 +35,7 @@ We are handed two vectors :math:`\vec{\mathbf{x}}` and :math:`\vec{\mathbf{a}}` 
 the piece of :math:`\vec{\mathbf{x}}` that lies along :math:`\vec{\mathbf{a}}` — its shadow on the line
 through :math:`\vec{\mathbf{a}}`.
 
-.. figure:: _static/epix/sp1.*
+.. figure:: _static/epix/nb1.*
    :align: center
    :alt: x and a, the line through a, and the shadow of x on it
 
@@ -60,14 +60,14 @@ and both vectors ride along with it.
 The angle to undo is just the angle :math:`\theta` that :math:`\vec{\mathbf{a}}` makes with the
 :math:`\vec{\mathbf{e}}_1` axis:
 
-.. figure:: _static/epix/sp2.*
+.. figure:: _static/epix/nb2.*
    :align: center
    :alt: the angle theta that a makes with the e1 axis, the amount to rotate back by
 
 Rotate the whole picture by :math:`-\theta` and :math:`\vec{\mathbf{a}}` lands flat on the :math:`\vec{\mathbf{e}}_1` axis,
 carrying :math:`\vec{\mathbf{x}}` along with it:
 
-.. figure:: _static/epix/sp3.*
+.. figure:: _static/epix/nb3.*
    :align: center
    :alt: x and a rotated so a lies on the e1 axis, with the faint originals shown dashed
 
@@ -102,7 +102,7 @@ We just moved the problem. Why is the answer we get back the *real* projection o
 
 Because a rotation does not change any length or any angle — and the projection of one
 vector onto another depends on **nothing but** their lengths and the angle between them.
-So rotating into standard position, projecting there, and rotating back is the *same map*
+So rotating onto :math:`\vec{\mathbf{e}}_1`, projecting there, and rotating back is the *same map*
 as projecting in place. The machine "project onto :math:`\vec{\mathbf{a}}`" is :math:`\operatorname{proj}_{\vec{\mathbf{a}}}`, and,
 since projecting onto :math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{a}}) = |\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`
 is just projecting onto the :math:`\vec{\mathbf{e}}_1` axis, that middle step is :math:`\operatorname{proj}_{\vec{\mathbf{e}}_1}`.
@@ -119,10 +119,10 @@ same rotation **backwards**, :math:`(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^
 The outer map is literally the inner one inverted.
 
 (That is the one fact doing the real work; it is proved once and for all in the library —
-``proj_rotPlane_equivariant`` in ``proofs/GacalcProofs/StandardPosition2D.lean`` — and the
+``proj_rotPlane_equivariant`` in ``proofs/GacalcProofs/NaturalBasis2D.lean`` — and the
 whole rotate / keep-the-first-coordinate / rotate-back procedure is proved equal to the
-geometric-algebra projection there, as the single theorem ``projectSP_eq_proj``. The rejection
-gets the same treatment: ``rejectSP_eq_rotate_keep_rest`` shows that rotate / keep the second coordinate /
+geometric-algebra projection there, as the single theorem ``projectNB_eq_proj``. The rejection
+gets the same treatment: ``rejectNB_eq_rotate_keep_rest`` shows that rotate / keep the second coordinate /
 rotate back gives the same vector as the original minus its projection.)
 
 Now the algebra
@@ -133,22 +133,22 @@ Stop thinking about geometry — the rest is bookkeeping. Putting the three step
 #. **Rotate** both vectors by :math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}`:
    :math:`\vec{\mathbf{x}}' = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}})`,
    :math:`\vec{\mathbf{a}}' = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{a}}) = |\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`.
-#. **Project in standard position** — onto the :math:`\vec{\mathbf{e}}_1` axis, which is trivial: keep the
+#. **Project** — onto the :math:`\vec{\mathbf{e}}_1` axis, which is trivial: keep the
    first coordinate of :math:`\vec{\mathbf{x}}'`, drop the rest, giving :math:`x'_1 * \vec{\mathbf{e}}_1`.
 #. **Rotate back** by :math:`(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}` — the same rotation
    undone (through :math:`+\theta`, i.e. with the sine negated).
 
-In standard position step 2 is the whole point — the projection is simply the first coordinate,
+With :math:`\vec{\mathbf{a}}` on :math:`\vec{\mathbf{e}}_1`, step 2 is the whole point — the projection is simply the first coordinate,
 and the rejection is the second coordinate:
 
-.. figure:: _static/epix/sp4.*
+.. figure:: _static/epix/nb4.*
    :align: center
-   :alt: in standard position, the projection is the first coordinate of x-prime and the rejection its second coordinate
+   :alt: with a on the e_1 axis, the projection is the first coordinate of x-prime and the rejection its second coordinate
 
 Undo the rotation and those two pieces land exactly on the projection and rejection of the
 original :math:`\vec{\mathbf{x}}` onto :math:`\vec{\mathbf{a}}`:
 
-.. figure:: _static/epix/sp5.*
+.. figure:: _static/epix/nb5.*
    :align: center
    :alt: rotated back, the projection along a and the rejection perpendicular to a
 

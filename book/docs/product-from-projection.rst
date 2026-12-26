@@ -31,9 +31,9 @@ In :doc:`proof-projection` we rotated the whole picture until :math:`\vec{\mathb
 new spot is then :math:`\vec{\mathbf{b}}' = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{b}})`, with coordinates
 :math:`(b'_1, b'_2)`.
 
-.. figure:: _static/epix/sp4.*
+.. figure:: _static/epix/nb4.*
    :align: center
-   :alt: in standard position, the projection is the first coordinate of x-prime and the rejection its second coordinate
+   :alt: with a on the e_1 axis, the projection is the first coordinate of x-prime and the rejection its second coordinate
 
 The first coordinate is how far :math:`\vec{\mathbf{b}}` reaches *along* :math:`\vec{\mathbf{a}}`: the projection. The
 second coordinate is how far it reaches *across* :math:`\vec{\mathbf{a}}`: the rejection. Nothing new so far.
@@ -92,8 +92,8 @@ Is this the same product as in :doc:`geometric-product`? Multiply
 
 It is. The rules we got from turning by 90° and the numbers we got from projecting and rejecting
 give the same object. The Lean proofs state :eq:`eq-product-from-projection` as
-``mul_eq_magnitude_smul_alignSP`` in ``proofs/GacalcProofs/StandardPosition2D.lean``, with
-``alignSP`` the rotation onto the :math:`\vec{\mathbf{e}}_1` axis (there :math:`\vec{\mathbf{a}}` is measured against
+``mul_eq_magnitude_smul_alignNB`` in ``proofs/GacalcProofs/NaturalBasis2D.lean``, with
+``alignNB`` the rotation onto the :math:`\vec{\mathbf{e}}_1` axis (there :math:`\vec{\mathbf{a}}` is measured against
 :math:`\vec{\mathbf{b}}`, so read it with the names exchanged).
 
 What the product of two vectors is

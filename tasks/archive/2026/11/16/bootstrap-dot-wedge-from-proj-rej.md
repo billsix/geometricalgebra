@@ -43,7 +43,7 @@ These were done as follows.
   - `proofs/GacalcProofs/Bootstrap2D.lean` gained `mul_proj_eq_dot`,
     `mul_reject_eq_wedge`, `mul_proj_symm`, `mul_reject_antisymm` and
     `mul_eq_mul_proj_add_mul_reject`.
-  - `StandardPosition2D.lean` gained `reject_onto_x_axis`, the rejection twin of
+  - `NaturalBasis2D.lean` gained `reject_onto_x_axis`, the rejection twin of
     `proj_onto_x_axis`.
   - Each page cites the theorems it uses.
 - **Notebooks:**
@@ -54,8 +54,8 @@ These were done as follows.
 ## Decisions (William Emerison Six <billsix@gmail.com>, 2026-11-16)
 
 The general rules are in `tasks/reference/book-outline.md` ("Pedagogical principles")
-and `tasks/reference/reduction-to-standard-position.md` ("Base case, then general
-case"), with a pointer section in `CLAUDE.md`.
+and `tasks/reference/reduction-to-natural-basis.md` ("Base case, then general case"),
+with a pointer section in `CLAUDE.md`.
 
 1. **One name for every version.** Every projection formula is `proj_a(b)`, and every
    rejection formula `rej_a(b)`. Each version is a labelled equation, and each use cites
@@ -94,7 +94,7 @@ All on 2026-11-16, on branch `bootstrap-dot-wedge-from-proj-rej`.
 3. **The base-case question.** Asked whether Step 2's `P_{e₁}` should be renamed too,
    the maintainer answered that it is the base case of projection, as `r(v; π/2)` is of
    rotation, so it keeps the operation's name. This became the "Base case, then general
-   case" section of `tasks/reference/reduction-to-standard-position.md`.
+   case" section of `tasks/reference/reduction-to-natural-basis.md`.
 4. **Lean** (commit "Lean: a\*proj_a(b) = a·b …"). Six theorems were added. The first
    two runs failed because `field_simp` did not find the nonzero denominator. That was
    fixed by stating the hypothesis in `ring_nf`'s normal form (see Verification).
@@ -106,7 +106,7 @@ All on 2026-11-16, on branch `bootstrap-dot-wedge-from-proj-rej`.
    and two notebooks were changed as listed under "What was done". Steps 3 and 6 needed
    nothing.
 7. **Reference docs** (commit "reference: Part III names …"). The page → Lean table and
-   the naming rules were added to `reduction-to-standard-position.md`, and the
+   the naming rules were added to `reduction-to-natural-basis.md`, and the
    left-multiplied form to `dot-wedge-projection-rejection.md`.
 8. **Mid-task request: the notebook style.** The maintainer pointed at "subtract and
    check zero" notebooks as the style they don't want. This was first misread as the

@@ -22,13 +22,13 @@ All four are recorded in `tasks/reference/book-outline.md`.
   rules to show the two routes agree, and names the parts dot and wedge. All three
   forms:
 
-  - **Lean:** `G2.mul_eq_magnitude_smul_alignSP` in
-    `proofs/GacalcProofs/StandardPosition2D.lean` (no warnings);
+  - **Lean:** `G2.mul_eq_magnitude_smul_alignNB` in
+    `proofs/GacalcProofs/NaturalBasis2D.lean` (no warnings);
   - **symbolic Python:** `book/docs/notebooks/product-from-projection.py`, which runs
     and is ty-clean;
   - **prose**, citing both.
 
-  It reuses the `sp4` figure, and `rotation-from-vectors` hangs off it, since that page
+  It reuses the `nb4` figure, and `rotation-from-vectors` hangs off it, since that page
   relies on `a * b = a·b + a∧b`.
 
 - **`geometric-product.rst`** now says it is the first of two routes to the product, and
@@ -87,7 +87,7 @@ edits touched the same lines.
   `levels-of-abstraction.py` and `three-dimensions.py` run as scripts;
   `ty check book/docs/notebooks` is clean; `tools/check_annotations.py` reports nothing
   for them.
-- `lake build GacalcProofs.StandardPosition2D`: clean.
+- `lake build GacalcProofs.NaturalBasis2D`: clean.
 - **A scratch HTML build** (Sphinx 9.1 in the sandbox; notebooks converted with jupytext
   and not executed): exit 0, with no undefined documents, labels or orphaned pages. The
   only warnings were the missing ePiX images and three API docstring warnings this task

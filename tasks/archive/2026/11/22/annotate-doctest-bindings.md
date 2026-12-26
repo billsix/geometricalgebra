@@ -15,7 +15,7 @@ type, and each unpacked name is declared on its own `>>>` line above the unpack,
   parses each docstring with `doctest.DocTestParser`, then each example with `ast`). It
   is still a report, not a gate. It lists none now.
 - **Hand-written modules:** 182 bindings typed in `base`, `transforms`, `functions`,
-  `measure`, `frame`, `nbdisplay`, `standardposition`, `vectorcalc`, `gn`,
+  `measure`, `frame`, `nbdisplay`, `naturalbasis`, `vectorcalc`, `gn`,
   `cayley/cayleygraph`, `cayley/cayleyscene` and `gl/grapher3d`. A value's type is its
   runtime class (`Vector`, `Versor`, `Gn`, `sympy.Symbol`); a polymorphic result takes
   the function's declared return type

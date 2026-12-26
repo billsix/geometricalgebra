@@ -11,8 +11,8 @@ file name meant a *different dimension* depending on topic (`Rotation.lean` was 
 
 Applied the approved rule — a dimension-specific file is suffixed `2D`/`3D`; a bare name
 means both dimensions or a solo-dimension concept — to the **ambiguous paired** concepts
-only (solo-dimension files like `Cross`/`Reflect`/`StandardPosition` stayed bare, having
-no sibling to confuse them with):
+only (solo-dimension files like `Cross`/`Reflect`/`NaturalBasis` stayed bare, having no
+sibling to confuse them with):
 
 - `Rotation.lean → Rotation2D.lean`, `Projection.lean → Projection3D.lean`,
   `ProjectionRotation.lean → ProjectionRotation3D.lean`,

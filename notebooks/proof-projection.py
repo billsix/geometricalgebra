@@ -27,9 +27,9 @@
 # for more details.
 
 # %% [markdown]
-# # Projection by standard position — calculations
+# # Projection by the natural basis — calculations
 #
-# Companion to the *Proof: Projection by Rotating to Standard Position* chapter.
+# Companion to the *Proof: Projection by Reduction to the Natural Basis* chapter.
 # Projecting onto the $\vec{\mathbf{e}}_1$ axis is easy: keep the first coordinate. The
 # chapter projects onto any nonzero $\vec{\mathbf{a}}$ by making $\vec{\mathbf{a}}$ the
 # $\vec{\mathbf{e}}_1$ axis for a moment: rotate so that $\vec{\mathbf{a}}$ lies on the
@@ -39,19 +39,23 @@
 # Every step here is computed with symbolic coordinates $x_1, x_2, a_1, a_2$, so each
 # result is a formula that holds for every $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$.
 # Numbers appear only to draw the figures: one cell sets them, and each step also shows
-# its formula with those numbers substituted. The Lean theorem is `projectSP_eq_proj` in
-# `proofs/GacalcProofs/StandardPosition2D.lean`.
+# its formula with those numbers substituted. The Lean theorem is `projectNB_eq_proj` in
+# `proofs/GacalcProofs/NaturalBasis2D.lean`.
 
 # %%
-# twin: GacalcProofs.G2.projectSP_eq_proj
+# twin: GacalcProofs.G2.projectNB_eq_proj
 import sympy
 
 from gacalc.base import Real
 from gacalc.epixscene.figures import proof_projection as figures
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference, values_for
-from gacalc.standardposition import rotation_from_to
+from gacalc.naturalbasis import rotation_from_to
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    values_for,
+)
 
 # %% [markdown]
 # ## The vectors
@@ -232,8 +236,8 @@ figures.back(x=x, a=a, projection=projection, values=values)
 # %% [markdown]
 # ## Checks, for every $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$
 #
-# Each check shows both formulas, then their difference. The coordinates are symbols, so
-# a difference of $0$ holds for every $\vec{\mathbf{x}}$ and every nonzero
+# Each check is a chain of equalities from one formula to the other. The coordinates are
+# symbols, so each equality holds for every $\vec{\mathbf{x}}$ and every nonzero
 # $\vec{\mathbf{a}}$.
 #
 # ### The construction is gacalc's projection
@@ -251,10 +255,10 @@ projection
 x.projected_onto(a).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(projection, x.projected_onto(a))
+show_equal(projection, x.projected_onto(a))
 
 # %% [markdown]
 # ### The projection plus the rejection is $\vec{\mathbf{x}}$
@@ -271,7 +275,7 @@ show_difference(projection, x.projected_onto(a))
 x
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(projection + rejection, x)
+show_equal(projection + rejection, x)

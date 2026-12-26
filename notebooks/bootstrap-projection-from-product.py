@@ -29,7 +29,7 @@
 # $(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$ and the rejection
 # $(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$, which match Step
 # 2's construction by rotation. Numbers appear only to draw the figure; change them and
-# rerun. Each check shows both sides, then their difference.
+# rerun. Each check is a chain of equalities from one side to the other.
 
 # %%
 import sympy
@@ -37,7 +37,12 @@ import sympy
 from gacalc.base import MultiVectorBase, Real
 from gacalc.epixscene.figures import bootstrap_projection_from_product as figures
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    show_mult,
+    values_for,
+)
 
 # %% [markdown]
 # ## The vectors
@@ -189,10 +194,15 @@ a_inverse
 (G.from_real(1 / (a_1**2 + a_2**2)) * a).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(a_inverse, G.from_real(1 / (a_1**2 + a_2**2)) * a)
+show_equal(
+    r"\vec{\mathbf{a}}^{-1}",
+    a_inverse,
+    G.from_real(1 / (a_1**2 + a_2**2)) * a,
+    r"\frac{1}{|\vec{\mathbf{a}}|^2} * \vec{\mathbf{a}}",
+)
 
 # %% [markdown]
 # ### $\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = 1$
@@ -203,10 +213,10 @@ show_difference(a_inverse, G.from_real(1 / (a_1**2 + a_2**2)) * a)
 (a * a_inverse).simplified()
 
 # %% [markdown]
-# Its difference from $1$:
+# It equals $1$:
 
 # %%
-show_difference(a * a_inverse, G.from_real(1))
+show_equal(a * a_inverse, G.from_real(1))
 
 # %% [markdown]
 # ### The product's projection and rejection are Step 2's
@@ -226,10 +236,10 @@ by_rotation_projection
 projection
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(projection, by_rotation_projection)
+show_equal(projection, by_rotation_projection)
 
 # %% [markdown]
 # Step 2's rejection, by rotating:
@@ -244,10 +254,10 @@ by_rotation_rejection
 rejection
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(rejection, by_rotation_rejection)
+show_equal(rejection, by_rotation_rejection)
 
 # %% [markdown]
 # ### Together they give back $\vec{\mathbf{x}}$, since $\vec{\mathbf{x}} * \vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = \vec{\mathbf{x}}$

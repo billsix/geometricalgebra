@@ -20,7 +20,7 @@ is marked in **every** figure, with the note that this may be revisited after se
   scene helper draws its basis through one of the two, so all figures with basis vectors
   gained the mark with no change to the figure. A figure that passes `basis=False` has
   no basis vectors and so no basis square, unless it draws its own (below).
-- **Prebuilt figures** (`book/figures/epix/`), squares added: `proj1`, `proj3`, `sp1`
+- **Prebuilt figures** (`book/figures/epix/`), squares added: `proj1`, `proj3`, `nb1`
   (the foot of the dropped perpendicular); `rotate1`, `rotate2` (the foot of the sine
   leg); `rotate6`, `rotate7`, `rotate8`, `rotate9` (the foot where the sine leg meets
   the cosine leg; both triangles in `rotate9`); `boot_rotate` (that foot, and `v`

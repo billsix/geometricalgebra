@@ -41,7 +41,10 @@
 # %%
 # twin: GacalcProofs.G2.mul_add
 from gacalc.gn import MultiVector
-from gacalc.nbdisplay import show_cancellation, show_mult
+from gacalc.nbdisplay import (
+    show_equal,
+    show_mult,
+)
 
 # %% [markdown]
 # The product distributes over addition
@@ -92,15 +95,17 @@ show_mult(A, B)
 show_mult(A, C)
 
 # %% [markdown]
-# **The two sides cancel.** For each blade, every term of $A * (B + C)$ meets the same
-# term in $A * B + A * C$. A pair carries the same number, and no term is left over:
+# **The two sides are the same terms.** For each blade, every term of $A * (B + C)$
+# meets the same term in $A * B + A * C$. A pair carries the same number, and no term is
+# left over:
 
 # %%
-show_cancellation(
+show_equal(
+    "A * (B + C)",
     A * (B + C),
     A * B + A * C,
-    left_name="A * (B + C)",
-    right_name="A * B + A * C",
+    "A * B + A * C",
+    match_terms=True,
 )
 
 # %% [markdown]

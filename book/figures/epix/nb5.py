@@ -12,20 +12,20 @@
 # ---
 
 # %% [markdown]
-# # sp5 — rotate back: the projection and rejection of the original $\vec{\mathbf{x}}$
+# # nb5 — rotate back: the projection and rejection of the original $\vec{\mathbf{x}}$
 #
-# Undo the rotation by $+\theta$ and the coordinate split from `sp4` lands exactly on
+# Undo the rotation by $+\theta$ and the coordinate split from `nb4` lands exactly on
 # the projection (blue) and rejection (green) of the original $\vec{\mathbf{x}}$ onto
 # $\vec{\mathbf{a}}$ — the same answer the geometric-algebra formula gives. Built with
 # the `epix` package; `tools/render_epix_figures.py` writes
-# `_static/epix/sp5.{pdf,png}`. CC0.
+# `_static/epix/nb5.{pdf,png}`. CC0.
 
 # %%
 from __future__ import annotations
 
 import math
 
-from _projection_scene import B_ANGLE, PROJ, SP_LOWER_LEFT, SP_UPPER_RIGHT, A, B
+from _projection_scene import B_ANGLE, NB_LOWER_LEFT, NB_UPPER_RIGHT, PROJ, A, B
 
 from gacalc.epixscene.scene2d import (
     BLUE,
@@ -42,7 +42,7 @@ from gacalc.epixscene.scene2d import (
 # %%
 fig: PendingFigure
 with unit_circle_scene(
-    lower_left=SP_LOWER_LEFT, upper_right=SP_UPPER_RIGHT, relative_along=B
+    lower_left=NB_LOWER_LEFT, upper_right=NB_UPPER_RIGHT, relative_along=B
 ) as fig:
     vector(
         head=A,

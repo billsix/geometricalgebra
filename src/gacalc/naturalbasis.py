@@ -1,21 +1,22 @@
-"""Standard-position (frame-reduction) definitions of projection and rejection.
+"""Natural-basis (frame-reduction) definitions of projection and rejection.
 
 These are **deliberate duplicate definitions** alongside the canonical Hestenes
 ``project`` / ``reject`` in :mod:`gacalc.base` (see
-``tasks/reference/reduction-to-standard-position.md``).  To project a vector ``a``
-onto a vector ``b``, rotate ``b`` onto the ``e_1`` axis (standard position) using
-**elementary coordinate-plane rotations**, keep the x-component of the aligned ``a``
-(projecting onto the x-axis is just reading off a coordinate), and rotate back::
+``tasks/reference/reduction-to-natural-basis.md``).  To project a vector ``a``
+onto a vector ``b``, rotate ``b`` onto the ``e_1`` axis (reduction to the natural
+basis) using **elementary coordinate-plane rotations**, keep the x-component of the
+aligned ``a`` (projecting onto the x-axis is just reading off a coordinate), and rotate
+back::
 
-    project_sp(a, b) = unalign( x-component of align(a) · e_1 ),
+    project_nb(a, b) = unalign( x-component of align(a) · e_1 ),
         where align rotates b's xy-part onto the x-axis (zeroing b_y), then its
         xz-part onto the x-axis (zeroing b_z), so align(b) = |b| * e_1.
 
 **No versors, no geometric product, no matrices** -- only the high-school 2D
 rotation applied to a coordinate plane, one plane at a time ("break the vector into
 its components, rotate the plane, add the axis component back").  Using a versor
-would be circular: a versor *is* a geometric product, and the point of standard
-position is to bootstrap the geometric product from projection/rejection using only
+would be circular: a versor *is* a geometric product, and the point of the
+natural basis is to bootstrap the geometric product from projection/rejection using only
 operations trusted independently of it.  This mirrors the matrix-free change-of-frame
 in ``multivariate-math/proofs/crossproduct.tex``.
 
@@ -31,16 +32,16 @@ turns between (``book/docs/proof-rotate-from-a-to-b.rst``); no angle is computed
 The quarter turn is :meth:`gacalc.g2.Vector.rotate_90_degrees`, ``(x, y) -> (-y, x)``.
 
 Proven **equal** to the canonical operations in
-``proofs/GacalcProofs/StandardPosition.lean``: ``projectSP_eq_proj`` and
-``rejectSP_eq_reject`` transcribe this module (``projectSP`` / ``rejectSP``, built
+``proofs/GacalcProofs/NaturalBasis.lean``: ``projectNB_eq_proj`` and
+``rejectNB_eq_reject`` transcribe this module (``projectNB`` / ``rejectNB``, built
 on the same 2D rotation) and prove it equals the Hestenes ``proj`` / ``reject``, via
 ``proj_onto_x_axis`` (keep-the-x-component IS the projection onto ``|b| * e_1``),
 projection-equivariance under each plane rotation, and the rotations' inverses.  The
-derived variants carry an ``_sp`` / ``SP`` suffix in both languages (the stand-in for a
+derived variants carry an ``_nb`` / ``NB`` suffix in both languages (the stand-in for a
 prime, which is not a legal Python identifier character).
 
 When ``b`` lies along the ``e_3`` axis its xy shadow is the zero vector, and the
-first rotation, from zero to zero, is the identity; ``project_sp`` / ``reject_sp`` are
+first rotation, from zero to zero, is the identity; ``project_nb`` / ``reject_nb`` are
 defined for every nonzero ``b``.
 """
 
@@ -68,7 +69,7 @@ def rotation_from_to(
     blend of the vector and its quarter turn, ``cos * v + sin * v.rotate_90_degrees()``,
     with ``cos`` and ``sin`` read off the coordinates of the two vectors.  No angle is
     computed, and it uses no general projection and no geometric product, so the
-    standard-position projection can be built on it.  Only the directions matter, not
+    natural-basis projection can be built on it.  Only the directions matter, not
     the lengths.  The inverse is the rotation from ``to_vector`` to ``from_vector``.
     From the zero vector to the zero vector is the identity; from zero to nonzero, or
     nonzero to zero, raises ``ValueError``.
@@ -168,7 +169,7 @@ def in_plane(
 
     ``v``'s coordinates along ``first`` and ``second`` are copied into a 𝒢₂ vector,
     rotated there, and written back; every other coordinate is left alone.  This is
-    how the standard-position constructions turn one coordinate plane at a time.
+    how the natural-basis constructions turn one coordinate plane at a time.
 
     Args:
         rotation: a 2D rotation, such as :func:`rotation_from_to`.
@@ -202,14 +203,14 @@ def in_plane(
     )
 
 
-def _project_via_standard_position(
+def _project_via_natural_basis(
     a: MultiVectorBase,
     b: MultiVectorBase,
 ) -> MultiVectorBase:
     MultiVectorBase.require_vectors([a, b])
     cls: type[MultiVectorBase] = type(b)
     if b == cls.zero():
-        raise ValueError("project_sp: cannot project onto the zero vector")
+        raise ValueError("project_nb: cannot project onto the zero vector")
     e_1: MultiVectorBase = cls.basis_vector(1)
     e_2: MultiVectorBase = cls.basis_vector(2)
     e_3: MultiVectorBase = cls.basis_vector(3)
@@ -251,17 +252,17 @@ def _project_via_standard_position(
 
     # align(b) = |b| * e_1, so projecting onto it is "keep the x-component":
     # no dot product, no geometric product -- just read off a coordinate.
-    projected_in_standard_position: MultiVectorBase = e_1 * align(a).coefficient(e_1)
-    return rotate_back(projected_in_standard_position)
+    projected_in_natural_basis: MultiVectorBase = e_1 * align(a).coefficient(e_1)
+    return rotate_back(projected_in_natural_basis)
 
 
-def project_sp(a: MultiVectorBase, b: MultiVectorBase) -> MultiVectorBase:
-    """Standard-position projection of vector ``a`` onto vector ``b`` (𝒢₃).
+def project_nb(a: MultiVectorBase, b: MultiVectorBase) -> MultiVectorBase:
+    """Natural-basis projection of vector ``a`` onto vector ``b`` (𝒢₃).
 
     Rotates ``b`` onto the ``e_1`` axis with elementary plane rotations, keeps the
     x-component of the aligned ``a``, and rotates back.  Equal to
     ``a.projected_onto(b)`` (the canonical Hestenes projection); the equality is the
-    theorem ``projectSP_eq_proj`` in ``proofs/GacalcProofs/StandardPosition.lean``.
+    theorem ``projectNB_eq_proj`` in ``proofs/GacalcProofs/NaturalBasis.lean``.
 
     Args:
         a: the vector being projected.
@@ -279,39 +280,39 @@ def project_sp(a: MultiVectorBase, b: MultiVectorBase) -> MultiVectorBase:
         direction of ``b`` matters, not its length:
 
         >>> from gacalc.g3 import e_1, e_2, e_3
-        >>> project_sp(3 * e_1 + 4 * e_2, 1 * e_1) == 3 * e_1
+        >>> project_nb(3 * e_1 + 4 * e_2, 1 * e_1) == 3 * e_1
         True
-        >>> project_sp(3 * e_1 + 4 * e_2, 5 * e_1) == 3 * e_1
+        >>> project_nb(3 * e_1 + 4 * e_2, 5 * e_1) == 3 * e_1
         True
-        >>> project_sp(3 * e_1 + 4 * e_2 + 5 * e_3, 2 * e_2) == 4 * e_2
+        >>> project_nb(3 * e_1 + 4 * e_2 + 5 * e_3, 2 * e_2) == 4 * e_2
         True
 
         A general ``b`` agrees with the canonical projection:
 
         >>> b: g3.Vector = 3 * e_1 + 4 * e_2 + 12 * e_3
         >>> a: g3.Vector = 1 * e_1 + 2 * e_2 + 3 * e_3
-        >>> project_sp(a, b) == a.projected_onto(b)
+        >>> project_nb(a, b) == a.projected_onto(b)
         True
 
         Along the ``e_3`` axis the first rotation turns zero into zero, the
         identity, so ``b`` may lie there too:
 
-        >>> project_sp(a, 1 * e_3) == a.projected_onto(e_3)
+        >>> project_nb(a, 1 * e_3) == a.projected_onto(e_3)
         True
-        >>> project_sp(a, 0 * e_3)  # doctest: +ELLIPSIS
+        >>> project_nb(a, 0 * e_3)  # doctest: +ELLIPSIS
         Traceback (most recent call last):
             ...
-        ValueError: project_sp: cannot project onto the zero vector
+        ValueError: project_nb: cannot project onto the zero vector
     """
-    return _project_via_standard_position(a, b)
+    return _project_via_natural_basis(a, b)
 
 
-def reject_sp(a: MultiVectorBase, b: MultiVectorBase) -> MultiVectorBase:
-    """Standard-position rejection of vector ``a`` from vector ``b`` (𝒢₃).
+def reject_nb(a: MultiVectorBase, b: MultiVectorBase) -> MultiVectorBase:
+    """Natural-basis rejection of vector ``a`` from vector ``b`` (𝒢₃).
 
-    The perpendicular component ``a − project_sp(a, b)`` — equal to the canonical
+    The perpendicular component ``a − project_nb(a, b)`` — equal to the canonical
     vector rejection ``a.rejected_away_from(b)`` (for vectors); the theorem is
-    ``rejectSP_eq_reject`` in ``proofs/GacalcProofs/StandardPosition.lean``.
+    ``rejectNB_eq_reject`` in ``proofs/GacalcProofs/NaturalBasis.lean``.
 
     Args:
         a: the vector being split.
@@ -328,16 +329,16 @@ def reject_sp(a: MultiVectorBase, b: MultiVectorBase) -> MultiVectorBase:
         rest; as with projection, the length of ``b`` does not matter:
 
         >>> from gacalc.g3 import e_1, e_2, e_3
-        >>> reject_sp(3 * e_1 + 4 * e_2, 1 * e_1) == 4 * e_2
+        >>> reject_nb(3 * e_1 + 4 * e_2, 1 * e_1) == 4 * e_2
         True
-        >>> reject_sp(3 * e_1 + 4 * e_2, 5 * e_1) == 4 * e_2
+        >>> reject_nb(3 * e_1 + 4 * e_2, 5 * e_1) == 4 * e_2
         True
 
         A general ``b`` agrees with the canonical rejection:
 
         >>> b: g3.Vector = 3 * e_1 + 4 * e_2 + 12 * e_3
         >>> a: g3.Vector = 1 * e_1 + 2 * e_2 + 3 * e_3
-        >>> reject_sp(a, b) == a.rejected_away_from(b)
+        >>> reject_nb(a, b) == a.rejected_away_from(b)
         True
     """
-    return a - project_sp(a, b)
+    return a - project_nb(a, b)

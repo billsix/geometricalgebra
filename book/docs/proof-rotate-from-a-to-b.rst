@@ -21,7 +21,7 @@ definition this book is built on (:doc:`rotate`) is different: rotate so that th
 :math:`\vec{\mathbf{a}}` is carried onto the direction of :math:`\vec{\mathbf{b}}`. Here we earn that — in 2D, using
 nothing but the rotation we already have — and, as a bonus, **without ever computing an angle**.
 
-The trick is **reduction to standard position**: rotating onto a general vector is annoying, but
+The trick is **reduction to the natural basis**: rotating onto a general vector is annoying, but
 rotating onto the :math:`\vec{\mathbf{e}}_1` axis is easy. So we move the problem to the :math:`\vec{\mathbf{e}}_1` axis, solve it there, and move it
 back. (The same move does the work later, in :doc:`proof-projection`.)
 
@@ -86,7 +86,7 @@ And it carries :math:`\vec{\mathbf{b}}` along to a new vector :math:`\vec{\mathb
    :align: center
    :alt: a swung onto the e1 axis; b carried to b-prime; faint dashed originals
 
-**Step 2 — in standard position, rotate** :math:`\vec{\mathbf{e}}_1` **onto** :math:`\vec{\mathbf{b}}'`. Now the problem is
+**Step 2 — with** :math:`\vec{\mathbf{a}}` **on the axis, rotate** :math:`\vec{\mathbf{e}}_1` **onto** :math:`\vec{\mathbf{b}}'`. Now the problem is
 easy: swing the :math:`\vec{\mathbf{e}}_1` axis up onto :math:`\vec{\mathbf{b}}'` by the angle :math:`\theta` between them — and, again,
 we read its cosine and sine straight off :math:`\vec{\mathbf{b}}'`'s coordinates
 (:math:`\cos(\theta) = b'_1/|\vec{\mathbf{b}}'|`, :math:`\sin(\theta) = b'_2/|\vec{\mathbf{b}}'|`). Call it
@@ -94,11 +94,11 @@ we read its cosine and sine straight off :math:`\vec{\mathbf{b}}'`'s coordinates
 
 .. figure:: _static/epix/rotate-ab-step2.*
    :align: center
-   :alt: in standard position, rotate e1 onto b-prime by theta
+   :alt: with a on the e1 axis, rotate e1 onto b-prime by theta
 
 **Step 3 — undo step 1.** Rotate back by :math:`(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}`, the same
 rotation as step 1 run backwards. Whatever was on the :math:`\vec{\mathbf{e}}_1` axis swings up to where :math:`\vec{\mathbf{a}}`
-started, carrying our standard-position answer with it — so the image of :math:`\vec{\mathbf{a}}` lands exactly
+started, carrying our natural-basis answer with it — so the image of :math:`\vec{\mathbf{a}}` lands exactly
 on :math:`\vec{\mathbf{b}}`'s direction, with :math:`\vec{\mathbf{a}}`'s own length: :math:`(|\vec{\mathbf{a}}|/|\vec{\mathbf{b}}|) * \vec{\mathbf{b}}`.
 
 .. figure:: _static/epix/rotate-ab-step3.*

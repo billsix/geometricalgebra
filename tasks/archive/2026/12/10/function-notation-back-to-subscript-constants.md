@@ -35,7 +35,7 @@ are in `tasks/reference/function-notation.md`; the reader's explanation is
   `S_2^{-1} = S_{1/2}`, and a closing paragraph naming `R_θ`, `R_a^b` and `proj_a`;
   `tasks/reference/function-notation.md` (rewritten), `CLAUDE.md` ("Functions: constants
   as subscripts"), `book-outline.md`, `book-notebook-teaching-style.md` and
-  `reduction-to-standard-position.md`.
+  `reduction-to-natural-basis.md`.
 - **gacalc's labels** (`src/gacalc/functions.py`):
   `function_label(name, constants, *, superscript=None, inverse=False)` prints `T_{b}`,
   `R_{a}^{b}`, `R_{\theta}^{-1}` and `(R_{a}^{b})^{-1}`.

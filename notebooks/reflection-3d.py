@@ -47,7 +47,10 @@ import sympy
 from gacalc.base import Real
 from gacalc.epixscene.figures import reflection_3d as figures
 from gacalc.g3 import Bivector, G, Vector
-from gacalc.nbdisplay import show_difference, values_for
+from gacalc.nbdisplay import (
+    show_equal,
+    values_for,
+)
 
 # %% [markdown]
 # ## The vector to reflect
@@ -95,11 +98,11 @@ across_a
 
 # %% [markdown]
 # As in the plane, it is also one product,
-# $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$. Its difference from the
+# $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$. It equals the
 # reflection:
 
 # %%
-show_difference(a * x * a.inverse(), across_a)
+show_equal(a * x * a.inverse(), across_a)
 
 # %% [markdown]
 # The values used to draw the figures. Change them and rerun.
@@ -264,10 +267,10 @@ figures.across_normal(
 # $B * \vec{\mathbf{x}} * B^{-1}$, equals the sandwich by its normal,
 # $\vec{\mathbf{n}} * \vec{\mathbf{x}} * \vec{\mathbf{n}}^{-1}$, because
 # $B = \vec{\mathbf{n}} * I$ and $I$ commutes with every vector, so the two $I$s
-# cancel. Their difference:
+# cancel. So the two are equal:
 
 # %%
-show_difference(B * x * B.inverse(), n * x * n.inverse())
+show_equal(B * x * B.inverse(), n * x * n.inverse())
 
 # %% [markdown]
 # Both are the reflection across the normal, and the mirror in the plane is minus

@@ -47,7 +47,7 @@ import sympy
 
 import gacalc.gl.matrix_stack as ms
 from gacalc import g2, g3
-from gacalc.base import Real
+from gacalc.base import Real, basis_label
 from gacalc.gl import SHADER_DIR, cayley_gl
 from gacalc.gl import _pipeline as _p
 from gacalc.gl import labels as _labels
@@ -762,9 +762,15 @@ def run(
         v_m: np.ndarray = ms.get_current_matrix(ms.MatrixStack.view)
         p_m: np.ndarray = ms.get_current_matrix(ms.MatrixStack.projection)
         label_renderer.begin(v_m, p_m, (w, h))
-        label_renderer.draw("x", (AXIS_LENGTH + 0.4, 0.0, 0.0))
-        label_renderer.draw("y", (0.0, 0.0, AXIS_LENGTH + 0.4))
-        label_renderer.draw("z", (0.0, AXIS_LENGTH + 0.4, 0.0))
+        label_renderer.draw(
+            basis_label(index=1, default="x"), (AXIS_LENGTH + 0.4, 0.0, 0.0)
+        )
+        label_renderer.draw(
+            basis_label(index=2, default="y"), (0.0, 0.0, AXIS_LENGTH + 0.4)
+        )
+        label_renderer.draw(
+            basis_label(index=3, default="z"), (0.0, AXIS_LENGTH + 0.4, 0.0)
+        )
         label_renderer.draw(surfaces[view.current].latex, (0.0, AXIS_LENGTH + 1.6, 0.0))
         label_renderer.end()
 

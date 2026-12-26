@@ -54,6 +54,7 @@ from gacalc.base import (
     MultiVectorBase,
     Real,
     blade_latex,
+    with_basis_names,
 )
 from gacalc.gn import (
     InvertibleFunction,
@@ -737,9 +738,9 @@ def create_graphs_3d(
     axes.set_zlim((-bound, bound))
     axes.set_box_aspect((1, 1, 1))
     axes.view_init(elev=elevation, azim=azimuth)
-    axes.set_xlabel("$\\vec{\\mathbf{e}}_1$")
-    axes.set_ylabel("$\\vec{\\mathbf{e}}_2$")
-    axes.set_zlabel("$\\vec{\\mathbf{e}}_3$")
+    axes.set_xlabel(with_basis_names("$\\vec{\\mathbf{e}}_1$"))
+    axes.set_ylabel(with_basis_names("$\\vec{\\mathbf{e}}_2$"))
+    axes.set_zlabel(with_basis_names("$\\vec{\\mathbf{e}}_3$"))
     if title is not None:
         axes.set_title(title)
     try:

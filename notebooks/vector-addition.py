@@ -29,8 +29,8 @@
 # two vectors adds their coordinates, and each coordinate is a sum of two ordinary
 # numbers, which gives the same answer in either order. The coordinates are left as
 # symbols, so every result holds for every $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$.
-# Numbers appear only to draw the figures. Each check shows both sides, then their
-# difference.
+# Numbers appear only to draw the figures. Each check is a chain of equalities from one
+# side to the other.
 
 # %%
 import sympy

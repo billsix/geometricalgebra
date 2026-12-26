@@ -80,8 +80,8 @@ the measures); code that already used the named operations (`reflect`,
 dot product is eq 3.5, explained in
 `tasks/reference/frames-qr-and-reciprocal-frames.md`); the trigonometric rotor in
 `transforms.py` (the sine/cosine presentation rule); notebooks whose subject is the dot
-product; `standardposition.py` (the deliberate standard-position duplicate); the
-generated `g1`–`g3` modules (the fast path by design).
+product; `naturalbasis.py` (the deliberate natural-basis duplicate); the generated
+`g1`–`g3` modules (the fast path by design).
 
 ## Decisions after the work
 

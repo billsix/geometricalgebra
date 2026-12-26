@@ -35,8 +35,8 @@ first page, and wrote the rules down.
 
 - `nbdisplay.at_values(value, values)`: a number or multivector with `(symbol, number)`
   pairs substituted, keeping the multivector's type. Every notebook's figures use it.
-- `standardposition.in_plane(rotation, first, second, v)`: a 2D rotation applied in the
-  plane of two basis vectors. It replaced two private copies inside `project_sp` and one
+- `naturalbasis.in_plane(rotation, first, second, v)`: a 2D rotation applied in the
+  plane of two basis vectors. It replaced two private copies inside `project_nb` and one
   in `proof-cross.py`.
 - `_frame_scene.line(tail, head, color, width)`: a plain line for graph-paper figures
   (book figure helpers, not the library).
@@ -47,7 +47,7 @@ first page, and wrote the rules down.
   `proof-rotate-from-a-to-b.py` (`b` symbolic, figures for the commuting turns and the
   three turns), `proof-cross.py` (`a` symbolic; the three coordinate-plane turns are
   `rotation_from_to` via `in_plane`), `proof-projection-3d.py` (the construction in
-  cells instead of a `project_sp` call), `proof-reciprocal-frame.py` (both sides
+  cells instead of a `project_nb` call), `proof-reciprocal-frame.py` (both sides
   everywhere, three figures).
 - **Part III:** all six `bootstrap-*.py` merged their worked-example and symbolic
   sections. Step 2's projection and its reuses rotate with Step 1's

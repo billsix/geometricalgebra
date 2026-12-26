@@ -9,7 +9,7 @@
 - **Licence headers:** the GFDL-1.3 comment block, identical on the 12 pages that had
   it, was prepended to the other 20 `book/docs/*.rst` pages (`api.rst` and `index.rst`
   included). `grep -Li "free documentation" book/docs/*.rst` now prints nothing.
-- **`api.rst`** documents `gacalc.standardposition` (cited by `proof-projection`) and
+- **`api.rst`** documents `gacalc.naturalbasis` (cited by `proof-projection`) and
   `gacalc.nbplotutils`. The generated `g1`–`g5` stay out, as before.
 - **`rotation-graph-paper.rst`:** "a rotation is **deformed graph paper**" became
   "**turned graph paper**" (a rotation is rigid), and the title is Title Case: "Rotation

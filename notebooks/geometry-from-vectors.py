@@ -26,8 +26,8 @@
 # A geometry course starts from points, lines and segments. The chapter builds each one
 # from vectors, using only adding vectors and multiplying a vector by a number. Here are
 # the same constructions with every coordinate left as a symbol, so each result holds
-# for every point at once. Numbers appear only to draw the figures. Each check shows
-# both sides, then their difference.
+# for every point at once. Numbers appear only to draw the figures. Each check is a
+# chain of equalities from one side to the other.
 
 # %%
 # twin: GacalcProofs.G2.segmentMidpoint_eq_segment_half
@@ -40,7 +40,10 @@ import sympy
 from gacalc.base import Real
 from gacalc.epixscene.figures import geometry_from_vectors as figures
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+)
 
 # %% [markdown]
 # ## A point is a vector from the origin
@@ -139,10 +142,10 @@ m: Vector = (a + b) / 2
 m
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(half_way, m)
+show_equal(r"\text{halfway}", half_way, m, r"\vec{\mathbf{m}}")
 
 # %% [markdown]
 # The midpoint cuts the segment into two equal halves. From $\vec{\mathbf{a}}$ to the
@@ -158,11 +161,16 @@ m - a
 b - m
 
 # %% [markdown]
-# Their difference. The two halves are the same vector, so they have the same length
-# and the same direction:
+# They are equal. The two halves are the same vector, so they have the same length and
+# the same direction:
 
 # %%
-show_difference(m - a, b - m)
+show_equal(
+    r"\vec{\mathbf{m}} - \vec{\mathbf{a}}",
+    m - a,
+    b - m,
+    r"\vec{\mathbf{b}} - \vec{\mathbf{m}}",
+)
 
 # %% [markdown]
 # At the plot values, the midpoint:
@@ -196,10 +204,10 @@ distance: Real = sympy.sqrt((b_1 - a_1) ** 2 + (b_2 - a_2) ** 2)
 distance
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(length, distance)
+show_equal(length, distance)
 
 # %% [markdown]
 # ## Rays and lines: let $t$ run further
@@ -258,10 +266,15 @@ round_trip
 c - a
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference((b - a) + (c - b), c - a)
+show_equal(
+    r"(\vec{\mathbf{b}} - \vec{\mathbf{a}}) + (\vec{\mathbf{c}} - \vec{\mathbf{b}})",
+    (b - a) + (c - b),
+    c - a,
+    r"\vec{\mathbf{c}} - \vec{\mathbf{a}}",
+)
 
 # %% [markdown]
 # The third side, $\vec{\mathbf{a}} - \vec{\mathbf{c}}$, is that trip backwards, so
@@ -297,11 +310,16 @@ m_ac - m_ab
 (c - b) / 2
 
 # %% [markdown]
-# Their difference. The midsegment is a number, $\frac{1}{2}$, times the third side:
-# it points the same way and is half as long.
+# They are equal. The midsegment is a number, $\frac{1}{2}$, times the third side: it
+# points the same way and is half as long.
 
 # %%
-show_difference(m_ac - m_ab, (c - b) / 2)
+show_equal(
+    r"\vec{\mathbf{m}}_{ac} - \vec{\mathbf{m}}_{ab}",
+    m_ac - m_ab,
+    (c - b) / 2,
+    r"\frac{1}{2} * (\vec{\mathbf{c}} - \vec{\mathbf{b}})",
+)
 
 # %% [markdown]
 # At the plot values, the two midpoints:
@@ -352,12 +370,12 @@ side_gap: Vector = G.from_real(sympy.Rational(-1, 2)) * ((b - a) - (c - d))
 side_gap
 
 # %% [markdown]
-# Their difference. The gap between the midpoints is always minus half the gap
-# between the sides, so one is zero exactly when the other is: the sides match (a
-# parallelogram) exactly when the diagonals share their midpoint.
+# They are equal. The gap between the midpoints is always minus half the gap between the
+# sides, so one is zero exactly when the other is: the sides match (a parallelogram)
+# exactly when the diagonals share their midpoint.
 
 # %%
-show_difference(midpoint_gap, side_gap)
+show_equal(midpoint_gap, side_gap)
 
 # %% [markdown]
 # Drawn at the plot values with $\vec{\mathbf{c}}$ moved to

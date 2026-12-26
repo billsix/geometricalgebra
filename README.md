@@ -27,7 +27,7 @@ src/gacalc/
   frame.py         frames + Gram–Schmidt / Hestenes orthogonalization + the reciprocal frame + `Frame`
   measure.py       area / volume / content, signed and unsigned
   vectorcalc.py    the cross product (the dual of the wedge, 𝒢₃)
-  standardposition.py  project_sp / reject_sp via elementary plane rotations (𝒢₃)
+  naturalbasis.py  project_nb / reject_nb via elementary plane rotations (𝒢₃)
   transforms.py    translate / scale / rotation factories, the line-to-line and line-and-plane
                    projections / rejections (composable, invertible)
   cayley/          coordinate frames joined by invertible functions, as a graph (+ a timed scene)

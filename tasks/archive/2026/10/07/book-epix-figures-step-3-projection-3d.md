@@ -11,8 +11,8 @@ before this step): a vector `a` in 3D and its **projection onto** and **rejectio
 each coordinate plane — `e_12` (xy), `e_23` (yz), `e_31` (zx) — drawn with ePiX's 3D
 camera through a new `_scene3d.py` helper. The camera and plane idioms came from
 epix-mirror's `notebooks/planes.py`, `cube.py`, `polyhedra.py`, `sphere.py`; the math is
-`src/gacalc/standardposition.py` and `proofs/GacalcProofs/Projection3D.lean`,
-`ProjectionRotation3D.lean`, `StandardPosition.lean`.
+`src/gacalc/naturalbasis.py` and `proofs/GacalcProofs/Projection3D.lean`,
+`ProjectionRotation3D.lean`, `NaturalBasis.lean`.
 
 ## What was done
 
@@ -39,8 +39,8 @@ epix-mirror's `notebooks/planes.py`, `cube.py`, `polyhedra.py`, `sphere.py`; the
 - Labels use the maintainer's cyclic `e_31`, with a page note that gacalc's blade
   constant is `Bivector.e_13` (`e_13 = -e_31`).
 - Three figures (one per plane, projection + rejection) plus an overview.
-- Results only here; the 3D standard-position derivation pictures were left as a
-  follow-on, after the maintainer restructures `proof-projection.rst` as 2D-then-3D.
+- Results only here; the 3D natural-basis derivation pictures were left as a follow-on,
+  after the maintainer restructures `proof-projection.rst` as 2D-then-3D.
 
 ## Implementation notes
 

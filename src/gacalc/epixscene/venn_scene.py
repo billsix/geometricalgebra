@@ -22,6 +22,7 @@ __all__: list[str] = ["BACKGROUND", "PendingFigure", "g2_subsets_scene"]
 from collections.abc import Generator
 from contextlib import contextmanager
 
+from gacalc.base import with_basis_names
 from gacalc.epixscene.scene2d import (
     BACKGROUND,
     BLUE,
@@ -82,8 +83,10 @@ def g2_subsets_scene() -> Generator[PendingFigure]:
         epix.nofill()
         _text(
             at=Point(x=5.0, y=5.85),
-            text=r"$\mathcal{G}_2$: $s + v_1 * \vec{\mathbf{e}}_1"
-            r" + v_2 * \vec{\mathbf{e}}_2 + b * \mathbf{e}_{12}$",
+            text=with_basis_names(
+                latex=r"$\mathcal{G}_2$: $s + v_1 * \vec{\mathbf{e}}_1"
+                r" + v_2 * \vec{\mathbf{e}}_2 + b * \mathbf{e}_{12}$"
+            ),
             color=black,
         )
 
@@ -96,7 +99,9 @@ def g2_subsets_scene() -> Generator[PendingFigure]:
         _text(at=Point(x=2.1, y=3.55), text=r"Vector (grade 1)", color=_ORANGE)
         _text(
             at=Point(x=2.1, y=2.75),
-            text=r"$3 * \vec{\mathbf{e}}_1 + 4 * \vec{\mathbf{e}}_2$",
+            text=with_basis_names(
+                latex=r"$3 * \vec{\mathbf{e}}_1 + 4 * \vec{\mathbf{e}}_2$"
+            ),
             color=_ORANGE,
         )
 
@@ -109,7 +114,9 @@ def g2_subsets_scene() -> Generator[PendingFigure]:
         _text(at=Point(x=6.85, y=4.6), text=r"Versor (scalar + bivector)", color=PURPLE)
         _text(
             at=Point(x=6.85, y=4.05),
-            text=r"$\cos(\theta) + \sin(\theta) * \mathbf{e}_{12}$",
+            text=with_basis_names(
+                latex=r"$\cos(\theta) + \sin(\theta) * \mathbf{e}_{12}$"
+            ),
             color=PURPLE,
         )
 
@@ -131,14 +138,18 @@ def g2_subsets_scene() -> Generator[PendingFigure]:
         )
         _text(at=Point(x=8.05, y=2.75), text=r"Bivector", color=BLUE)
         _text(at=Point(x=8.05, y=2.25), text=r"(grade 2)", color=BLUE)
-        _text(at=Point(x=8.05, y=1.7), text=r"$2 * \mathbf{e}_{12}$", color=BLUE)
+        _text(
+            at=Point(x=8.05, y=1.7),
+            text=with_basis_names(latex=r"$2 * \mathbf{e}_{12}$"),
+            color=BLUE,
+        )
 
         epix.pen(color=black, width=1.0)
         epix.label_color(color=black)
         epix.dot(at=Point(x=2.1, y=0.75))
         _text(
             at=Point(x=2.1, y=0.4),
-            text=r"$1 + \vec{\mathbf{e}}_1$: none of these",
+            text=with_basis_names(latex=r"$1 + \vec{\mathbf{e}}_1$: none of these"),
             color=black,
         )
         yield fig

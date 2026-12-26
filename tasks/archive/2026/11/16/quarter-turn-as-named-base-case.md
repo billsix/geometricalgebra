@@ -29,15 +29,15 @@ since the quarter turn is also a product with `e₁₂`. It was done for Part II
 - **Step 5** (`e₁₂ * a = −r(a; π/2)`) and **Step 6** (the one-sided rotation) cite the
   product version instead of multiplying it out again.
 - **Lean:** `rot90_eq_mul_e12` (`IsVector v → rot90 v = mul v e_12`) in
-  `proofs/GacalcProofs/StandardPosition2D.lean`. `rot90`'s doc comment now calls it the
-  base case and points to the theorem; it used to contrast the swap with the product.
-  Step 1 cites `rot90`, Step 4 cites the theorem.
+  `proofs/GacalcProofs/NaturalBasis2D.lean`. `rot90`'s doc comment now calls it the base
+  case and points to the theorem; it used to contrast the swap with the product. Step 1
+  cites `rot90`, Step 4 cites the theorem.
 - **Notebooks:** `bootstrap-rotation.py` checks the base case from the polar form;
   `bootstrap-product.py` checks `b * e₁₂` against `b.rotate_90_degrees()`.
-- **Reference:** `tasks/reference/reduction-to-standard-position.md` has the two labels
-  in the Part III naming rules, the rotation row of the base-case table, and the Step 1
-  row of the page → Lean table. Its note that Step 1 didn't yet follow the base-case
-  rule was removed.
+- **Reference:** `tasks/reference/reduction-to-natural-basis.md` has the two labels in
+  the Part III naming rules, the rotation row of the base-case table, and the Step 1 row
+  of the page → Lean table. Its note that Step 1 didn't yet follow the base-case rule
+  was removed.
 
 ## Decisions (William Emerison Six <billsix@gmail.com>, 2026-11-16)
 

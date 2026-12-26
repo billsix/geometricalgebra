@@ -11,7 +11,7 @@ grew from "a rotor is really a unit versor").
 the leaf/structural technique, inventory of
 `Rotation2D`/`Rotation3D`/`Versor2D`/`Sandwich`/`RotateComponents`/`MathlibBridge`,
 "Program decisions"); `tasks/reference/unit-bivector-and-rotors.md` (the rotor math);
-`tasks/reference/reduction-to-standard-position.md` (the complementary route P).
+`tasks/reference/reduction-to-natural-basis.md` (the complementary route P).
 
 ## Summary
 
@@ -58,8 +58,8 @@ oriented plane ℂ, and so is the 2D versor sandwich.
 
 ## Decisions
 
-- Route V (versor sandwich, product-based) and route P (project/reject via standard
-  position, non-circular) were kept distinct; this task was route V.
+- Route V (versor sandwich, product-based) and route P (project/reject via the natural
+  basis, non-circular) were kept distinct; this task was route V.
 - gacalc rotates with the inverse sandwich `R v R⁻¹` (scale-invariant), the textbook
   `R v R̃` needs a unit rotor; both agree when `R` is unit — which is why the general
   object was renamed "versor" (`tasks/archive/2026/10/04/rename-rotor-to-versor.md`).

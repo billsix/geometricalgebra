@@ -11,10 +11,10 @@ decisions/gotchas behind it. Stood up 2026-08-02 as an empty-but- building skele
   `_static/custom.css`, and the stock quickstart `Makefile`. The **outline skeleton is
   scaffolded** (2026-08-03): one `.rst` prose page per section + `api.rst` (autodoc over
   `gacalc.base`/`gn`/`functions`/`transforms`/`measure`/`vectorcalc`/`frame` — not
-  `standardposition` or `nbplotutils`, nor the generated `g1`–`g5`), and
-  **percent-format notebooks** under `notebooks/*.py` (stubs at first; which ones have
-  content is tracked in `book-outline.md` › "File layout"). Structure and the
-  prose-vs-notebook split live in `book-outline.md`.
+  `naturalbasis` or `nbplotutils`, nor the generated `g1`–`g5`), and **percent-format
+  notebooks** under `notebooks/*.py` (stubs at first; which ones have content is tracked
+  in `book-outline.md` › "File layout"). Structure and the prose-vs-notebook split live
+  in `book-outline.md`.
 - Builds to **HTML and PDF** (no EPUB).
 - **Licensing:** the book *prose* is **GFDL-1.3** (GNU Free Documentation License,
   Version 1.3 — matching mvp's book), declared in a header on each ported `.rst`
@@ -195,11 +195,10 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
     figure file `geom_segment.py` renders to `_static/epix/geom-segment.*` (the render
     tool turns `_` into `-`).
   - `_projection_scene.py` holds a (1.25 at 66°), b (1 at 20°), the projection point,
-    and the rotated-to-standard-position vectors the projection figures
-    (`proj1`–`proj3`, the result; `sp1`–`sp5`, the rotate-to-standard-position
-    derivation) share. `scene2d.right_angle_at(corner, angle)` draws a right-angle
-    square at an arbitrary corner (the origin-only `right_angle_marker` kept for the
-    rotation figures' oracle).
+    and the rotated-to-natural-basis vectors the projection figures (`proj1`–`proj3`,
+    the result; `nb1`–`nb5`, the rotate-to-natural-basis derivation) share.
+    `scene2d.right_angle_at(corner, angle)` draws a right-angle square at an arbitrary
+    corner (the origin-only `right_angle_marker` kept for the rotation figures' oracle).
   - `gacalc.epixscene.scene3d` is the **3D** stage for `proj3d_*` (projection onto the
     coordinate planes): one `CAMERA` (`Point(x=9, y=-6, z=5)`), one vector `A`,
     `frame_scene` (figure + `epix.camera.at`), and helpers `axes3` (3 arrow axes + x/y/z
@@ -228,7 +227,7 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
     midpoint). Draw the black vectors before the coloured segments that lie along them,
     or the black hides the colour. `FROM_PROJ_*` draws Step 3's one triangle twice (on
     `a`, then on `v` outside the angle from `a` to `b`). Step 2 uses Part I's
-    `sp2`–`sp5`.
+    `nb2`–`nb5`.
   - `gacalc.epixscene.frame_scene` is the stage for the live-rendered frame / QR
     notebooks: `scene_2d` / `scene_3d` (light, **unlabelled** axes, because there `x`
     and `y` name vectors; `scene_2d` rules the coordinate grid unless `ruled=False` and
@@ -427,10 +426,10 @@ the PDF build dies with `LaTeX Error: Unknown graphics extension: .svg`. Note: a
 - **Line breaks cannot split a single term.** A term wider than its space (a fraction
   over a long denominator in a table cell) needs a shorter form: name the long part. The
   3D bivector inverse in `notebooks/displaymv.py` writes `|B|²` as a symbol,
-  `B̃ * (1/|B|²)`, checks it against `inverse()` with a short `show_difference`
+  `B̃ * (1/|B|²)`, checks it against `inverse()` with a short `show_equal`
   (`|B|² * B⁻¹ = B̃`), and puts the value back with `nbdisplay.at_values` at the end. A
   long radical may simplify (`sympy.simplify` turns the 3D `volume` into `√(det²)`). A
-  `show_difference` of the long forms themselves would overflow again
+  `show_equal` of the long forms themselves would overflow again
   (`tasks/archive/2026/11/20/pdf-overflow-remaining-3d-terms.md`).
 - **A bare `|` ends a Markdown table cell, even inside `$...$`.** `show_mult`'s table is
   Markdown, so `nbdisplay._table_cell` writes each bar as `\vert` (`\|` as `\Vert`). A

@@ -28,10 +28,10 @@
 # coordinate a symbol, so each result is a formula for all vectors. The rotation from
 # $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$ is applied to $\vec{\mathbf{x}}$ as the
 # one-sided product $\vec{\mathbf{x}} * (\hat{\mathbf{a}} * \hat{\mathbf{b}})$, then as
-# the sandwich $R * \vec{\mathbf{x}} * R^{-1}$ with
-# $R = \vec{\mathbf{b}} * \vec{\mathbf{a}} + |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$.
-# Both match Step 3's rotation built from projection. Numbers appear only to draw the
-# figures; change them and rerun. Each check shows both sides, then their difference.
+# the sandwich $R * \vec{\mathbf{x}} * R^{-1}$ with $R = \vec{\mathbf{b}} *
+# \vec{\mathbf{a}} + |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$. Both match Step 3's
+# rotation built from projection. Numbers appear only to draw the figures; change them
+# and rerun. Each check is a chain of equalities from one side to the other.
 
 # %%
 import sympy
@@ -39,7 +39,12 @@ import sympy
 from gacalc.base import MultiVectorBase, Real
 from gacalc.epixscene.figures import bootstrap_rotation_from_product as figures
 from gacalc.g2 import G, Vector, Versor, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    show_mult,
+    values_for,
+)
 from gacalc.transforms import versor_rotation
 
 # %% [markdown]
@@ -212,10 +217,10 @@ by_projection
 one_sided
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(one_sided, by_projection)
+show_equal(one_sided, by_projection)
 
 # %% [markdown]
 # ### The other order turns the other way
@@ -249,18 +254,18 @@ rotation_by_projection(b, a, x)
 (G.from_real(a.magnitude()) * h).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(R * a, G.from_real(a.magnitude()) * h)
+show_equal(R * a, G.from_real(a.magnitude()) * h)
 
 # %% [markdown]
 # ### The sandwich is the one-sided form
 #
-# The sandwich and the one-sided form were shown above. Their difference:
+# The sandwich and the one-sided form were shown above, and they are equal:
 
 # %%
-show_difference(sandwich, one_sided)
+show_equal(sandwich, one_sided)
 
 # %% [markdown]
 # ### The step that makes the sandwich agree
@@ -286,10 +291,10 @@ R_unit: Versor = b_hat * a_hat + G.from_real(1)
 (a_hat * b_hat).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(R_unit.reverse() * R_unit.inverse(), a_hat * b_hat)
+show_equal(R_unit.reverse() * R_unit.inverse(), a_hat * b_hat)
 
 # %% [markdown]
 # ### gacalc agrees
@@ -300,7 +305,7 @@ show_difference(R_unit.reverse() * R_unit.inverse(), a_hat * b_hat)
 versor_rotation(from_vector=a, to_vector=b)(x).simplified()
 
 # %% [markdown]
-# Its difference from the one-sided form:
+# It equals the one-sided form:
 
 # %%
-show_difference(versor_rotation(from_vector=a, to_vector=b)(x), one_sided)
+show_equal(versor_rotation(from_vector=a, to_vector=b)(x), one_sided)

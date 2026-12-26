@@ -154,6 +154,90 @@ def set_blade_symbols(symbols: Mapping[Blade, str]) -> None:
     _blade_display_symbols.update(symbols)
 
 
+def set_basis_names(*names: str) -> None:
+    r"""Name the basis vectors for display: ``e_1`` is ``names[0]``, ``e_2`` is
+    ``names[1]``, and so on.
+
+    A higher blade of named vectors prints as their product. This replaces the whole
+    map set by :func:`set_blade_symbols`, and like it changes LaTeX only; with no
+    names it resets to the e-notation. A value stores no names, so one made earlier
+    prints under the current ones, while a function keeps the label it was made with.
+
+    Args:
+        names: one plain name per basis vector, in order: letters, digits and spaces.
+
+    Raises:
+        ValueError: on a name holding anything else.
+
+    Example:
+        >>> from gacalc.gn import e_1, e_2
+        >>> set_basis_names("time", "distance")
+        >>> (2 * e_1 + 3 * e_2)._repr_latex_()
+        '$2\\mathrm{time} +  3\\mathrm{distance}$'
+        >>> (5 * e_1 * e_2)._repr_latex_()
+        '$5\\mathrm{time} * \\mathrm{distance}$'
+        >>> set_basis_names()  # reset to the default e-notation
+    """
+    name: str
+    for name in names:
+        # one or more ASCII letters, digits and spaces, e.g. "wind speed"
+        if not re.fullmatch(r"[A-Za-z0-9 ]+", name):
+            raise ValueError(f"not a plain basis name: {name!r}")
+    latex: list[str] = [r"\mathrm{" + name.replace(" ", r"\ ") + "}" for name in names]
+    symbols: dict[Blade, str] = {}
+    grade: int
+    for grade in range(1, len(names) + 1):
+        blade: Blade
+        for blade in combinations(range(1, len(names) + 1), grade):
+            symbols[blade] = " * ".join(latex[index - 1] for index in blade)
+    set_blade_symbols(symbols)
+
+
+def basis_label(index: int, default: str) -> str:
+    r"""The LaTeX of basis vector ``index``'s name, or ``default`` when it has none.
+
+    Example:
+        >>> basis_label(index=1, default="x")
+        'x'
+        >>> set_basis_names("time")
+        >>> basis_label(index=1, default="x")
+        '\\mathrm{time}'
+        >>> set_basis_names()
+    """
+    return _blade_display_symbols.get((index,), default)
+
+
+def with_basis_names(latex: str) -> str:
+    r"""``latex`` with each basis blade written in e-notation replaced by its current
+    display symbol; a blade with none is left as written.
+
+    For a label typed by hand, such as a figure's.
+
+    Example:
+        >>> set_basis_names("time", "distance")
+        >>> with_basis_names(r"$x * \vec{\mathbf{e}}_1$")
+        '$x * \\mathrm{time}$'
+        >>> with_basis_names(r"\mathbf{e}_{12}")
+        '\\mathrm{time} * \\mathrm{distance}'
+        >>> set_basis_names()
+        >>> with_basis_names(r"$\vec{\mathbf{e}}_1$")
+        '$\\vec{\\mathbf{e}}_1$'
+    """
+
+    def named(match: re.Match[str]) -> str:
+        indices: str = match[1] or match[2]
+        blade: Blade = tuple(int(digit) for digit in indices)
+        return _blade_display_symbols.get(blade, match[0])
+
+    # "\vec{\mathbf{e}}_1" or "\mathbf{e}_{12}": the indices are group 1 when
+    # braced, group 2 when a single bare digit; the "\vec{...}" wrapper is optional.
+    return re.sub(
+        r"(?:\\vec\{)?\\mathbf\{e\}\}?_(?:\{([0-9]+)\}|([0-9]))",
+        named,
+        latex,
+    )
+
+
 def blade_latex(blade: Blade, symbols: Mapping[Blade, str] | None = None) -> str:
     r"""Render one basis blade as LaTeX: its custom symbol when ``blade`` has one,
     else ``\vec{\mathbf{e}}_{b}`` for a vector, one bold ``\mathbf{e}`` with the indices

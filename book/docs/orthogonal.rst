@@ -80,7 +80,7 @@ Two orthogonal parts that add up to :math:`\vec{\mathbf{x}}` are the legs of a r
    = |\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})|^2
    + |\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})|^2.
 
-(Lean: ``normSq_eq_proj_add_reject`` in ``proofs/GacalcProofs/StandardPosition2D.lean``.)
+(Lean: ``normSq_eq_proj_add_reject`` in ``proofs/GacalcProofs/NaturalBasis2D.lean``.)
 
 Orthogonal frames
 -----------------

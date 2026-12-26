@@ -32,7 +32,7 @@ page, the formula of decision 1 is the one shown, and `make format`,
 - The mathematics. For the vector: `|a|^2 = a_1^2 + a_2^2`. For the wedge:
   `a * rej_a(b) = a ^ b` (`a * proj_a(b)` is the dot product, a plain number), so
   `|a ^ b| = |a| * |rej_a(b)|`, base times height. Lean:
-  `mul_eq_proj_dot_add_reject_wedge` in `proofs/GacalcProofs/StandardPosition.lean`.
+  `mul_eq_proj_dot_add_reject_wedge` in `proofs/GacalcProofs/NaturalBasis.lean`.
 
 ## What was done
 

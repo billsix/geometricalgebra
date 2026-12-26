@@ -12,17 +12,17 @@
 # ---
 
 # %% [markdown]
-# # sp2 — the angle that carries $\vec{\mathbf{a}}$ to the e_1 axis
+# # nb2 — the angle that carries $\vec{\mathbf{a}}$ to the e_1 axis
 #
 # The rotation we are about to apply: $\vec{\mathbf{a}}$ makes an angle $\theta$ with
 # the e_1 axis, so rotating the whole picture by $-\theta$ lays $\vec{\mathbf{a}}$ flat
 # along it. Built with the `epix` package; `tools/render_epix_figures.py` writes
-# `_static/epix/sp2.{pdf,png}`. CC0.
+# `_static/epix/nb2.{pdf,png}`. CC0.
 
 # %%
 from __future__ import annotations
 
-from _projection_scene import B_ANGLE, B_LENGTH, SP_LOWER_LEFT, SP_UPPER_RIGHT, A, B
+from _projection_scene import B_ANGLE, B_LENGTH, NB_LOWER_LEFT, NB_UPPER_RIGHT, A, B
 
 from gacalc.epixscene.scene2d import (
     PendingFigure,
@@ -36,7 +36,7 @@ from gacalc.epixscene.scene2d import (
 # %%
 fig: PendingFigure
 with unit_circle_scene(
-    lower_left=SP_LOWER_LEFT, upper_right=SP_UPPER_RIGHT, relative_along=B
+    lower_left=NB_LOWER_LEFT, upper_right=NB_UPPER_RIGHT, relative_along=B
 ) as fig:
     wedge(start=0.0, finish=B_ANGLE, text=r"$\theta$", turn=True, shorter_side=B_LENGTH)
     vector(

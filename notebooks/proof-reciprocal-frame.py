@@ -35,8 +35,8 @@
 # coordinate, $x_k = \vec{\mathbf{a}}^k \cdot \vec{\mathbf{y}}$. Each section below
 # checks one of the chapter's eight theorems, first in the plane for a fully general
 # frame (every coordinate its own symbol), then in space for one slanted frame and a
-# fully general vector. Each check shows both sides, then their difference. Numbers
-# appear only to draw the figures.
+# fully general vector. Each check is a chain of equalities from one side to the other.
+# Numbers appear only to draw the figures.
 
 # %%
 import sympy
@@ -47,7 +47,10 @@ from gacalc.epixscene.figures import proof_reciprocal_frame as figures
 from gacalc.frame import Frame, InverseMethod, reciprocal_frame
 from gacalc.functions import InvertibleFunction
 from gacalc.g2 import G, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+)
 
 # %% [markdown]
 # ## A general frame in the plane
@@ -125,10 +128,10 @@ reciprocal: list[MultiVectorBase] = reciprocal_frame(frame)
 reciprocal[0].simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(upper_1, reciprocal[0])
+show_equal(upper_1, reciprocal[0])
 
 # %% [markdown]
 # By the formula, $\vec{\mathbf{a}}^2$ is:
@@ -144,10 +147,10 @@ upper_2
 reciprocal[1].simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(upper_2, reciprocal[1])
+show_equal(upper_2, reciprocal[1])
 
 # %% [markdown]
 # At the plot values, $\vec{\mathbf{a}}^1$:
@@ -208,7 +211,7 @@ delta_table
 sympy.eye(2)
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
 delta_table - sympy.eye(2)
@@ -223,10 +226,10 @@ coordinate_1: Real = sympy.simplify(sympy.sympify(reciprocal[0].dot(y).scalar_pa
 coordinate_1
 
 # %% [markdown]
-# Its difference from $x_1$:
+# It equals $x_1$:
 
 # %%
-show_difference(coordinate_1, x_1)
+show_equal(r"\text{the first coordinate}", coordinate_1, x_1, r"x_1")
 
 # %% [markdown]
 # $\vec{\mathbf{a}}^2 \cdot \vec{\mathbf{y}}$ is:
@@ -236,10 +239,10 @@ coordinate_2: Real = sympy.simplify(sympy.sympify(reciprocal[1].dot(y).scalar_pa
 coordinate_2
 
 # %% [markdown]
-# Its difference from $x_2$:
+# It equals $x_2$:
 
 # %%
-show_difference(coordinate_2, x_2)
+show_equal(r"\text{the second coordinate}", coordinate_2, x_2, r"x_2")
 
 # %% [markdown]
 # The vector is the sum of its coordinates times the frame,
@@ -262,10 +265,10 @@ rebuilt
 y.simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(rebuilt, y)
+show_equal(r"\text{rebuilt}", rebuilt, y, r"\vec{\mathbf{y}}")
 
 # %% [markdown]
 # Drawn at the plot values: $\vec{\mathbf{y}}$ (purple) as $x_1 * \vec{\mathbf{a}}_1$
@@ -306,10 +309,10 @@ height_ratio: Real = sympy.simplify(sympy.sympify(height_of_y / height_of_a_1))
 height_ratio
 
 # %% [markdown]
-# Its difference from $x_1$:
+# It equals $x_1$:
 
 # %%
-show_difference(height_ratio, x_1)
+show_equal(r"\text{the ratio of heights}", height_ratio, x_1, r"x_1")
 
 # %% [markdown]
 # Folding that division into the vector,
@@ -321,10 +324,10 @@ folded
 
 # %% [markdown]
 # is the reciprocal vector $\vec{\mathbf{a}}^1$ whatever the length of
-# $\vec{\mathbf{m}}$. Its difference from $\vec{\mathbf{a}}^1$:
+# $\vec{\mathbf{m}}$. It equals $\vec{\mathbf{a}}^1$:
 
 # %%
-show_difference(folded, reciprocal[0])
+show_equal(folded, reciprocal[0])
 
 # %% [markdown]
 # ## Theorem 6: the last reciprocal vector is the last rejection over its length squared
@@ -353,10 +356,10 @@ w_2_over_length: MultiVectorBase = (
 w_2_over_length
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{a}}^2$:
+# It equals $\vec{\mathbf{a}}^2$:
 
 # %%
-show_difference(w_2_over_length, reciprocal[1])
+show_equal(w_2_over_length, reciprocal[1])
 
 # %% [markdown]
 # ## Theorems 7 and 8: both inverses undo the frame's map, and they agree
@@ -384,10 +387,10 @@ x
 by_reciprocal.inverse(by_reciprocal(x)).simplified()
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{x}}$:
+# It equals $\vec{\mathbf{x}}$:
 
 # %%
-show_difference(by_reciprocal.inverse(by_reciprocal(x)), x)
+show_equal(by_reciprocal.inverse(by_reciprocal(x)), x)
 
 # %% [markdown]
 # The map, then the peeling inverse:
@@ -405,10 +408,10 @@ by_peel.inverse(by_peel(x)).simplified()
 by_reciprocal(by_reciprocal.inverse(y)).simplified()
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{y}}$:
+# It equals $\vec{\mathbf{y}}$:
 
 # %%
-show_difference(by_reciprocal(by_reciprocal.inverse(y)), y)
+show_equal(by_reciprocal(by_reciprocal.inverse(y)), y)
 
 # %% [markdown]
 # The peeling inverse and then the map, on $\vec{\mathbf{y}}$:
@@ -432,10 +435,10 @@ by_reciprocal.inverse(y).simplified()
 by_peel.inverse(y).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(by_reciprocal.inverse(y), by_peel.inverse(y))
+show_equal(by_reciprocal.inverse(y), by_peel.inverse(y))
 
 # %% [markdown]
 # ## In space
@@ -518,7 +521,7 @@ space_delta_table: sympy.Matrix = sympy.Matrix(
 space_delta_table
 
 # %% [markdown]
-# Its difference from the identity:
+# It equals the identity:
 
 # %%
 space_delta_table - sympy.eye(3)
@@ -537,10 +540,10 @@ space_rebuilt: MultiVectorBase = sum(
 space_rebuilt
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{z}}$:
+# It equals $\vec{\mathbf{z}}$:
 
 # %%
-show_difference(space_rebuilt, z)
+show_equal(r"\text{rebuilt}", space_rebuilt, z, r"\vec{\mathbf{z}}")
 
 # %% [markdown]
 # Theorem 5: with $\vec{\mathbf{n}}$ a normal to $\vec{\mathbf{b}}_1$'s face (the dual
@@ -555,10 +558,12 @@ space_folded: MultiVectorBase = (
 space_folded
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{b}}^1$:
+# It equals $\vec{\mathbf{b}}^1$:
 
 # %%
-show_difference(space_folded, space_reciprocal[0])
+show_equal(
+    r"\text{the folded form}", space_folded, space_reciprocal[0], r"\vec{\mathbf{v}}^1"
+)
 
 # %% [markdown]
 # Theorem 6: $\vec{\mathbf{w}}_3 / |\vec{\mathbf{w}}_3|^2$ is:
@@ -571,10 +576,15 @@ w_3_over_length: MultiVectorBase = (
 w_3_over_length
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{b}}^3$:
+# It equals $\vec{\mathbf{b}}^3$:
 
 # %%
-show_difference(w_3_over_length, space_reciprocal[2])
+show_equal(
+    r"\frac{\vec{\mathbf{w}}_3}{|\vec{\mathbf{w}}_3|^2}",
+    w_3_over_length,
+    space_reciprocal[2],
+    r"\vec{\mathbf{v}}^3",
+)
 
 # %% [markdown]
 # Theorems 7 and 8: both inverses undo the map, in both orders, and they agree. The map,
@@ -590,10 +600,15 @@ space_by_peel: InvertibleFunction[MultiVectorBase] = Frame(
 space_by_reciprocal.inverse(space_by_reciprocal(z)).simplified()
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{z}}$:
+# It equals $\vec{\mathbf{z}}$:
 
 # %%
-show_difference(space_by_reciprocal.inverse(space_by_reciprocal(z)), z)
+show_equal(
+    r"f^{-1}(f(\vec{\mathbf{z}}))",
+    space_by_reciprocal.inverse(space_by_reciprocal(z)),
+    z,
+    r"\vec{\mathbf{z}}",
+)
 
 # %% [markdown]
 # The map, then the peeling inverse:
@@ -611,10 +626,15 @@ space_by_peel.inverse(space_by_peel(z)).simplified()
 space_by_reciprocal(space_by_reciprocal.inverse(z)).simplified()
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{z}}$:
+# It equals $\vec{\mathbf{z}}$:
 
 # %%
-show_difference(space_by_reciprocal(space_by_reciprocal.inverse(z)), z)
+show_equal(
+    r"f(f^{-1}(\vec{\mathbf{z}}))",
+    space_by_reciprocal(space_by_reciprocal.inverse(z)),
+    z,
+    r"\vec{\mathbf{z}}",
+)
 
 # %% [markdown]
 # The peeling inverse, then the map:
@@ -638,7 +658,12 @@ space_by_reciprocal.inverse(z).simplified()
 space_by_peel.inverse(z).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(space_by_reciprocal.inverse(z), space_by_peel.inverse(z))
+show_equal(
+    r"f^{-1}(\vec{\mathbf{z}}) \text{ by reciprocals}",
+    space_by_reciprocal.inverse(z),
+    space_by_peel.inverse(z),
+    r"f^{-1}(\vec{\mathbf{z}}) \text{ by peeling}",
+)

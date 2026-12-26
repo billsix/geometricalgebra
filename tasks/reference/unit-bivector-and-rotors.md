@@ -172,9 +172,9 @@ section/equation here and in the relevant docstring, and flip its box to ✅.**
 > versor sandwich `R * v * R⁻¹` here is a **general rotation defined from the geometric
 > product** (a versor *is* a product), so it presupposes the product — it is NOT a
 > bootstrap of it. A **general rotation can also be defined from project/reject** via
-> reduction to standard position, which presupposes no product and is non-circular (the
+> reduction to the natural basis, which presupposes no product and is non-circular (the
 > bootstrap arc: 3 elementary plane rotations → project/reject → general rotation; see
-> `tasks/reference/reduction-to-standard-position.md`). "Rotors = the general rotation"
+> `tasks/reference/reduction-to-natural-basis.md`). "Rotors = the general rotation"
 > stays accurate — it's just the product-based view, not the foundation.
 
 **Status: settled (vocabulary decided 2026-10-04/05; the Lean rotor chain and its Python

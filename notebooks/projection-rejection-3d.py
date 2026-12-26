@@ -37,7 +37,7 @@
 # Every coordinate is a symbol; numbers appear only to draw the figures. The Lean
 # theorems are `project_add_reject` and `reject_eq_proj_normal`
 # (`proofs/GacalcProofs/Projection3D.lean`), and `mul_proj_eq_dot` and
-# `mul_eq_proj_dot_add_reject_wedge` (`proofs/GacalcProofs/StandardPosition.lean`).
+# `mul_eq_proj_dot_add_reject_wedge` (`proofs/GacalcProofs/NaturalBasis.lean`).
 
 # %%
 # twin: GacalcProofs.G3.project_add_reject
@@ -56,7 +56,10 @@ from gacalc.g3 import (
     e_13,
     e_23,
 )
-from gacalc.nbdisplay import show_difference, values_for
+from gacalc.nbdisplay import (
+    show_equal,
+    values_for,
+)
 
 # %% [markdown]
 # ## Onto a coordinate plane: keep two coordinates
@@ -134,10 +137,15 @@ rejection_plane: Vector = x.rejected_away_from(B).simplified()
 rejection_plane
 
 # %% [markdown]
-# They add back to $\vec{\mathbf{x}}$; the difference:
+# They add back to $\vec{\mathbf{x}}$:
 
 # %%
-show_difference(projection_plane + rejection_plane, x)
+show_equal(
+    r"\text{projection} + \text{rejection}",
+    projection_plane + rejection_plane,
+    x,
+    r"\vec{\mathbf{x}}",
+)
 
 # %% [markdown]
 # The rejection sticks straight out of the plane: it is perpendicular to both
@@ -200,10 +208,15 @@ along: Versor = (a * b.projected_onto(a)).simplified()
 along
 
 # %% [markdown]
-# and it is the dot product; the difference:
+# and it is the dot product:
 
 # %%
-show_difference(along.scalar_part(), a.dot(b).scalar_part())
+show_equal(
+    r"\text{the part along}",
+    along.scalar_part(),
+    a.dot(b).scalar_part(),
+    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}",
+)
 
 # %% [markdown]
 # $\vec{\mathbf{a}}$ times the rejection is a piece of plane, with a part in each of the
@@ -214,14 +227,13 @@ across: Versor = (a * b.rejected_away_from(a)).simplified()
 across
 
 # %% [markdown]
-# and it is the wedge; the difference:
+# and it is the wedge:
 
 # %%
-show_difference(across, a ^ b)
+show_equal(across, a ^ b)
 
 # %% [markdown]
-# Together they are the whole product $\vec{\mathbf{a}} * \vec{\mathbf{b}}$; the
-# difference:
+# Together they are the whole product $\vec{\mathbf{a}} * \vec{\mathbf{b}}$:
 
 # %%
-show_difference(a * b - along, across)
+show_equal(a * b - along, across)

@@ -31,9 +31,9 @@ The **standalone notebook** `everything-in-2d.py` is the maintainer's own refere
 a page of the book (`conf.py` excludes it): everything taught in 2D, in order, for a
 reader who already knows it, symbolic with one plot-values cell. Each claim is a bold
 line with its figure, then **Why** (a derivation of one to four lines) and **Check** (a
-`show_difference`); a claim true by definition gets neither. It reads a coefficient
-once, to project onto `e_1`; every later number comes from a projection, and every
-derivation uses only what came before. Perpendicular is defined by Pythagoras
+`show_equal`); a claim true by definition gets neither. It reads a coefficient once, to
+project onto `e_1`; every later number comes from a projection, and every derivation
+uses only what came before. Perpendicular is defined by Pythagoras
 (`show_perpendicular`) until the dot product exists. An operation is defined by its
 geometric or precalculus meaning, and linearity is read off the derived formula
 (`tasks/reference/book-notebook-teaching-style.md`, "A property comes out of the
@@ -94,11 +94,11 @@ not a lesson (2026-11-29,
   formula line followed by where it is proved: a Lean theorem
   (`` Proof: `mul_proj_eq_dot` in `proofs/GacalcProofs/Bootstrap2D.lean`. ``) or a
   teaching page. Where no proof exists yet the line ends `(proof: to be written)`. No
-  cell shows a difference cancelling (`show_difference`, `show_cancellation`) and none
-  expands a product term by term (`show_mult`): those belong to the teaching pages. A
-  page may show an equivalent gacalc call and its output beside the operation's own
-  (`R.reverse()`, then `b * a`). Every hand-written form on a reference page is asserted
-  in `tests/test_reference_notebook_identities.py`, one test per page; add the assertion
+  cell shows a difference cancelling (`show_equal`) and none expands a product term by
+  term (`show_mult`): those belong to the teaching pages. A page may show an equivalent
+  gacalc call and its output beside the operation's own (`R.reverse()`, then `b * a`).
+  Every hand-written form on a reference page is asserted in
+  `tests/test_reference_notebook_identities.py`, one test per page; add the assertion
   when adding the formula. Record:
   `tasks/archive/2026/11/30/reference-notebooks-lookup-only-drop-the-equality-checks.md`.
 - **Figure cells are tagged `remove-input`**, so the page shows the figure without the
@@ -106,10 +106,10 @@ not a lesson (2026-11-29,
   `hide-input` collapses the code in the HTML but the PDF still prints it.
 - **Where a hand-written form says more than the computed one** (one number times a
   vector, twice the projection minus the vector), state it in Markdown and show its
-  difference from the computed value with `show_difference`. Where the computed
-  coordinates run past a few lines (projection onto a general plane, a rotation from one
-  vector to another in space), do not print them: say so, and check the call against a
-  shorter form.
+  equality with the computed value with `show_equal`. Where the computed coordinates run
+  past a few lines (projection onto a general plane, a rotation from one vector to
+  another in space), do not print them: say so, and check the call against a shorter
+  form.
 - **An operation that only sorts terms** (grade projection, the reverse, even and odd
   parts, the contractions) has no figure, and its opening says so.
 

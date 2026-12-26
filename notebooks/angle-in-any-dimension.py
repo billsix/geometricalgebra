@@ -35,7 +35,7 @@
 # $$\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \cos(\theta), \qquad |\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}| = |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta),$$
 #
 # then checks them again with five. There is nothing to draw, so no numbers appear at
-# all. Each check shows both sides, then their difference.
+# all. Each check is a chain of equalities from one side to the other.
 
 # %%
 # twin: GacalcProofs.Gn.existsUnique_angle
@@ -45,7 +45,9 @@ import sympy
 
 from gacalc.base import MultiVectorBase, Real
 from gacalc.gn import Gn
-from gacalc.nbdisplay import show_difference
+from gacalc.nbdisplay import (
+    show_equal,
+)
 from gacalc.transforms import coordinate_along
 
 # %% [markdown]
@@ -106,7 +108,7 @@ legs_squared
 # They are equal, for every value of the eight symbols:
 
 # %%
-show_difference(hypotenuse_squared, legs_squared)
+show_equal(hypotenuse_squared, legs_squared)
 
 # %% [markdown]
 # ## The cosine: how far $\vec{\mathbf{b}}$ reaches along $\vec{\mathbf{a}}$
@@ -141,7 +143,12 @@ length_times_reach
 # $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \cos(\theta)$:
 
 # %%
-show_difference(dot, length_times_reach)
+show_equal(
+    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}",
+    dot,
+    length_times_reach,
+    r"|\vec{\mathbf{a}}| * (\text{reach of } \vec{\mathbf{b}})",
+)
 
 # %% [markdown]
 # ## The sine: how far $\vec{\mathbf{b}}$ reaches across $\vec{\mathbf{a}}$
@@ -168,7 +175,7 @@ base_times_height_squared
 # $|\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}| = |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta)$:
 
 # %%
-show_difference(Gn.from_real(wedge_squared), base_times_height_squared)
+show_equal(Gn.from_real(wedge_squared), base_times_height_squared)
 
 # %% [markdown]
 # ## One more coordinate
@@ -191,9 +198,11 @@ b_in_5
 
 # %%
 k_in_5: Real = coordinate_along(b_in_5.projected_onto(a_in_5), along=a_in_5)
-show_difference(
+show_equal(
+    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}",
     a_in_5.dot(b_in_5).scalar_part(),
     sympy.simplify(sympy.sympify(k_in_5 * a_in_5.magnitude_squared())),
+    r"k * |\vec{\mathbf{a}}|^2",
 )
 
 # %% [markdown]
@@ -202,7 +211,7 @@ show_difference(
 
 # %%
 r_in_5: MultiVectorBase = b_in_5.rejected_away_from(a_in_5)
-show_difference(
+show_equal(
     a_in_5.wedge(b_in_5).magnitude_squared(),
     sympy.simplify(
         sympy.sympify(a_in_5.magnitude_squared() * r_in_5.magnitude_squared())

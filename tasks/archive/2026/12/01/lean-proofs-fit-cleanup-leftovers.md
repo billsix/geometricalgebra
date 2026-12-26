@@ -29,9 +29,9 @@ done, three closed with reasons
    `Projection2D.lean` holds `reject_perp_dot`, `wedge_I_eq_zero`,
    `reject_from_I_eq_zero`; `RotateFromTo2D.lean` holds the `rotPlane` and
    `rotateFromTo` results. Neither states `mul_proj_eq_dot`, `mul_reject_eq_wedge` or
-   their neighbours for 𝒢₂; the only similar statements are `StandardPosition.lean`'s,
-   for 𝒢₃, a different algebra. `Bootstrap2D.lean` keeps them, and the `bootstrap-*`
-   pages cite them there.
+   their neighbours for 𝒢₂; the only similar statements are `NaturalBasis.lean`'s, for
+   𝒢₃, a different algebra. `Bootstrap2D.lean` keeps them, and the `bootstrap-*` pages
+   cite them there.
 4. **`G2.lean`'s late sections: left as they are.** They already follow
    `tasks/reference/algebra-teaching-order.md`: the reverse after the product, and the
    dual after the algebra laws as in `G3.lean`. The one difference from `G3`, the "dual

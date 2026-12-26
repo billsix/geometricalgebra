@@ -34,7 +34,7 @@ A pure relocation — no statement, proof, or name changed.
   `import GacalcProofs.Versor2D` the file carried vanished with it.
 - **Eight importers repointed** off `AlgebraLaws` onto `G2`/`G3`: the aggregator
   `GacalcProofs.lean` plus `ProjectionRotation3D`/`ProjectionRotation2D`,
-  `StandardPosition`, `PlaneRotation3D`, `Rotor`, `Sandwich`, `StudentTrigForms`. Each
+  `NaturalBasis`, `PlaneRotation3D`, `Rotor`, `Sandwich`, `StudentTrigForms`. Each
   directly imports both `G2` and `G3` — the coverage `AlgebraLaws` had re-exported — so
   no importer was stranded.
 - **`G1` kept its laws inline** and served as the section template: its

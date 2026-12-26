@@ -35,7 +35,7 @@
 # each check takes minutes (`tasks/reference/frames-qr-and-reciprocal-frames.md`). The
 # target $\vec{\mathbf{y}}$ of the peel is symbolic, so the peel's steps are formulas
 # for every $\vec{\mathbf{y}}$, and numbers for $\vec{\mathbf{y}}$ appear only to draw
-# the figures. Each check shows both sides, then their difference.
+# the figures. Each check is a chain of equalities from one side to the other.
 
 # %%
 import sympy
@@ -45,7 +45,10 @@ from gacalc.epixscene.figures import frame_qr_3d as figures
 from gacalc.frame import Frame
 from gacalc.functions import InvertibleFunction, MatrixBackend, inverse
 from gacalc.g3 import G, Vector, e_1, e_2, e_3
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+)
 
 # %% [markdown]
 # ## A frame and its orthogonal set
@@ -128,10 +131,12 @@ volume: Real = (v_1 ^ v_2 ^ v_3).magnitude()
 volume
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(base_area * height, volume)
+show_equal(
+    r"\text{base area} * \text{height}", base_area * height, volume, r"\text{volume}"
+)
 
 # %% [markdown]
 # Drawn at the plot values:
@@ -331,10 +336,10 @@ x
 f.inverse(y).simplified()
 
 # %% [markdown]
-# Its difference from the peeled $\vec{\mathbf{x}}$:
+# It equals the peeled $\vec{\mathbf{x}}$:
 
 # %%
-show_difference(f.inverse(y), x)
+show_equal(r"f^{-1}(\vec{\mathbf{y}})", f.inverse(y), x, r"\vec{\mathbf{x}}")
 
 # %% [markdown]
 # The map sends $\vec{\mathbf{x}}$ back to:

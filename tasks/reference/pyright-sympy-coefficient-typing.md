@@ -98,7 +98,7 @@ across `src/`, `tests/` and `book/docs/notebooks/` (record:
   Library code that needs a `G` holding a number builds it with
   `cls.from_blade_dict({(): x})`.
 - **Representation-agnostic library bodies** (where the class is a parameter,
-  `cls = type(x)`), in `frame.py`, `transforms.py` and `standardposition.py`, put the
+  `cls = type(x)`), in `frame.py`, `transforms.py` and `naturalbasis.py`, put the
   multivector on the left (`v * x.coefficient(...)`, `cls.basis_vector(i) * x_i`).
   `cls.from_real(c)` raises when `cls` is a graded vector type, and those bodies are not
   where a student reads a vector literal.

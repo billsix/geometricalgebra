@@ -28,7 +28,7 @@ reference pages carry the matching figure (decision 4), and `make format`,
   `notebooks/reference-magnitude.py` ("A versor").
 - The Lean side: the dot and wedge angle formulas in any dimension are an open task,
   `tasks/lean-prove-dot-and-wedge-angle-formulas-any-dimension.md`; the plane split is
-  `mul_eq_proj_dot_add_reject_wedge` in `proofs/GacalcProofs/StandardPosition.lean`.
+  `mul_eq_proj_dot_add_reject_wedge` in `proofs/GacalcProofs/NaturalBasis.lean`.
 - Figure helpers and rules: `src/gacalc/epixscene/frame_scene.py`, and "Figure
   conventions" in `tasks/reference/book-and-docs-pipeline.md` (right angles marked, the
   angle with its turn arrow, the grid by default, the unit circle where length is

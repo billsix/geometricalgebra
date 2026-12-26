@@ -67,7 +67,7 @@ prose passes (both placeholders).
 `data/hits-before.txt`; every hit was read — no false positives (an ePiX `Point(x=…)`
 keyword never matched). `fix.py`, a content-matching codemod, rewrote `\vec{a}_x` →
 `a_1`, `\vec{b}'_y` → `b'_2`, `\vec{b}_z` → `b_3`, and plain `a_x` → `a_1` in notebook
-code, markdown, `sympy.symbols("…")` strings and the `sp4` figure labels; a second run
+code, markdown, `sympy.symbols("…")` strings and the `nb4` figure labels; a second run
 changed nothing; `data/hits-after.txt` is empty. Two hand edits followed: the
 `proof-projection` notebook's locals for the *aligned* vector's coordinates became
 `a_aligned_1`/`a_aligned_2` (the mechanical rename would have shadowed the module-level
@@ -86,7 +86,7 @@ final codemod was run once more (then again: 0 changes).
 **Gates.** `make docs` (`make -o image docs`): exit 0 on the second run, every notebook
 executed, HTML and PDF built; the proof-rotate derivation page (`a_1/r`, `a_2/r`) and
 the projection page (`\cos = b_1/|b|`, `a'_1 e_1`) read correctly in the PDF, and the
-`sp4` labels are `a'_1`/`a'_2`. Locally: `ruff check .` / `ruff format --check .` clean,
+`nb4` labels are `a'_1`/`a'_2`. Locally: `ruff check .` / `ruff format --check .` clean,
 `ty check book/docs/notebooks` and `tools/check_epix_keywords.py` pass, the five content
 notebooks execute, `discover.sh` = 0.
 

@@ -53,5 +53,5 @@ points-to-figure-units conversion per scene type and fixed only the book's figur
   tip and the projection's head where the rejection starts, with no crossing.
 - `make docs` (HTML and PDF) with the new pin builds clean apart from the pre-existing
   `frame.py` "more than one target found for cross-reference 'InvertibleFunction'"
-  warning. The same warning from the new `standardposition.rotation_from_to` docstring
-  was fixed by naming `gacalc.functions.InvertibleFunction` in its `Returns:` line.
+  warning. The same warning from the new `naturalbasis.rotation_from_to` docstring was
+  fixed by naming `gacalc.functions.InvertibleFunction` in its `Returns:` line.

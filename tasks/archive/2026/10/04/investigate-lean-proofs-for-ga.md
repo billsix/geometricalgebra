@@ -37,9 +37,9 @@ its Mathlib counterpart.
   sign for n ≤ 3; the Lagrange identity; 2D dual ⊥; 2D versor from vectors; from-scratch
   `G3`; algebra laws; projection; the sandwich preserves length and angles; sandwich
   rotates components (matrix-free); magnitude unification; coordinate-free property
-  algebra; blade inverses; the standard-position bootstrap; the object-in sweep; the
-  simp trim; the coverage extension (𝒢₁, standard position, the sandwich round-trip);
-  the Mathlib bridges. Every step task was closed, the last four on 2026-10-04.
+  algebra; blade inverses; the natural-basis bootstrap; the object-in sweep; the simp
+  trim; the coverage extension (𝒢₁, the natural basis, the sandwich round-trip); the
+  Mathlib bridges. Every step task was closed, the last four on 2026-10-04.
 - **Follow-ons left open on purpose,** each filed as its own task (among them
   `tasks/investigate-lean-to-python-proof-notebooks.md`,
   `tasks/lean-general-multivector-inverse.md`,

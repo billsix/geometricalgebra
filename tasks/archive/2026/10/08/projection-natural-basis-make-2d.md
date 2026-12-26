@@ -1,12 +1,12 @@
-# Make the "projection by reduction to standard position" proof 2D (Lean + book + figures)
+# Make the "projection by reduction to the natural basis" proof 2D (Lean + book + figures)
 
 **Created:** 2026-10-08 (William Emerison Six <billsix@gmail.com>) · **Completed:**
 2026-10-08
 
-The reduction-to-standard-position derivation of **projection** — rotate `b` onto the
+The reduction-to-natural-basis derivation of **projection** — rotate `b` onto the
 x-axis, keep the x-component, rotate back — had been built and machine-checked **only in
-𝒢₃** (`StandardPosition.lean`, two plane rotations), yet the book chapter's prose was
-written for 3D while its figures `sp1`–`sp5` were already drawn for 2D. Projection onto
+𝒢₃** (`NaturalBasis.lean`, two plane rotations), yet the book chapter's prose was
+written for 3D while its figures `nb1`–`nb5` were already drawn for 2D. Projection onto
 a vector is intrinsically planar, so it should have been a 2D proof; the 3D framing was
 inherited from the archetype (the maintainer's cross-product derivation,
 `multivariate-math/proofs/crossproduct.tex`, where three dimensions are genuinely
@@ -14,33 +14,31 @@ needed). This made it 2D across all three artifacts — a new 𝒢₂ Lean proof
 rotate-to-standard = Hestenes equivalence), a 2D-lead rewrite of the book page, and a
 2D-primary notebook — keeping the book's 2D-first-then-3D structure and deleting no 3D
 content. All gates green; the durable account lives in
-`tasks/reference/reduction-to-standard-position.md` ("2D — the single-rotation base
-case").
+`tasks/reference/reduction-to-natural-basis.md` ("2D — the single-rotation base case").
 
 ## What was delivered
 
-- **Lean** — new `proofs/GacalcProofs/StandardPosition2D.lean` (𝒢₂, namespace
+- **Lean** — new `proofs/GacalcProofs/NaturalBasis2D.lean` (𝒢₂, namespace
   `GacalcProofs.G2`), registered in `GacalcProofs.lean`. A single elementary plane
   rotation `rotPlane` (no versor): linearity, `rotPlane_preserves_dot`,
   `proj_rotPlane_equivariant` / `vecReject_rotPlane_equivariant`, `rotPlane_aligns`
-  (`b ↦ |b|·e₁`), `rotPlane_inv`, `proj_onto_x_axis`, then **`projectSP_eq_proj`** (the
-  rotate-to-standard route = Hestenes `proj b a`) and **`rejectSP_eq_reject`** (via a
+  (`b ↦ |b|·e₁`), `rotPlane_inv`, `proj_onto_x_axis`, then **`projectNB_eq_proj`** (the
+  rotate-to-standard route = Hestenes `proj b a`) and **`rejectNB_eq_reject`** (via a
   division-free structural `reject_vec_eq`). `make lean` → `[lean] OK`, `sorry`-free.
-  The audit confirmed no 2D standard-position proof had existed (only
-  `StandardPosition.lean` in 𝒢₃; the 2D `Projection2D.lean` proves the Hestenes formula,
-  not the frame-reduction route).
+  The audit confirmed no 2D natural-basis proof had existed (only `NaturalBasis.lean` in
+  𝒢₃; the 2D `Projection2D.lean` proves the Hestenes formula, not the frame-reduction
+  route).
 - **Book prose** — `book/docs/proof-projection.rst` restructured 2D-lead (a single
-  rotation to standard position, matching figures `sp1`–`sp5`), with the xy/xz two-plane
-  material salvaged into a "Stepping up to three dimensions" section. Citations
-  repointed (2D → `StandardPosition2D.lean`, 3D → `StandardPosition.lean`); DRAFT/TODO
-  banners removed.
+  rotation onto `e_1`, matching figures `nb1`–`nb5`), with the xy/xz two-plane material
+  salvaged into a "Stepping up to three dimensions" section. Citations repointed (2D →
+  `NaturalBasis2D.lean`, 3D → `NaturalBasis.lean`); DRAFT/TODO banners removed.
 - **Notebook** — `book/docs/notebooks/proof-projection.py` made 2D-primary (explicit
-  `g2` single-rotation construction vs `projected_onto`), the 3D `project_sp` example
+  `g2` single-rotation construction vs `projected_onto`), the 3D `project_nb` example
   kept as the trailing step-up.
-- **Figures** — `sp1`–`sp5` were already 2D; verified they match the rewritten captions.
-- **Scoping** — Python `gacalc.standardposition` left 𝒢₃-only; a genuine 𝒢₂ `project_sp`
-  is deferred with the rest of the 3D/code work (the 2D notebook shows the construction
-  directly against `g2`). The 3D `StandardPosition.lean`, the page's 3D section, and the
+- **Figures** — `nb1`–`nb5` were already 2D; verified they match the rewritten captions.
+- **Scoping** — Python `gacalc.naturalbasis` left 𝒢₃-only; a genuine 𝒢₂ `project_nb` is
+  deferred with the rest of the 3D/code work (the 2D notebook shows the construction
+  directly against `g2`). The 3D `NaturalBasis.lean`, the page's 3D section, and the
   notebook's 3D example were all **kept** for the later 3D pass.
 - **Verification** — `make lean`, `make docs` (HTML + PDF built, notebook executes under
   `raise_on_error=True`, all five figures render and embed), and `make format` all
@@ -65,7 +63,7 @@ changes landed on top (and their conventions were harvested to
   `R_{\vec e_1}^{\vec b}`, though they are equal) so it is obvious the last map is the
   first inverted.
 - **Default angle symbol θ.** Replaced `φ` (`\varphi`) with `θ` throughout the prose and
-  the figures (`sp2` label + `sp2`/`sp3`/`sp5` comments); recorded "default to θ for a
+  the figures (`nb2` label + `nb2`/`nb3`/`nb5` comments); recorded "default to θ for a
   rotation angle" in `book-outline.md`.
 - **Filed `tasks/archive/2026/10/19/book-rotation-from-vectors-no-angle.md`** (done
   2026-10-19) — a book section for an angle-free rotate-from-`a`-to-`b`, with the 2D
@@ -77,7 +75,7 @@ changes landed on top (and their conventions were harvested to
 
 ## Decisions
 
-1. **`projectSP_eq_proj` proven in 𝒢₂** — the rotate-to-standard route equals the
+1. **`projectNB_eq_proj` proven in 𝒢₂** — the rotate-to-standard route equals the
    Hestenes `proj`, same as the 3D proof (maintainer's explicit ask, 2026-10-08).
 2. **Elementary plane rotation, not a versor**; the in-frame step keeps the x-component
    **literally** (no call to Hestenes `proj`), or the non-circularity claim is false
@@ -86,8 +84,8 @@ changes landed on top (and their conventions were harvested to
    with the 2D derivation and keeps a 3D step-up section; the 3D Lean/prose/notebook all
    stay for the later 3D pass. This is the book's structural principle
    (`book-outline.md` §"Two halves: 2D first, 3D second").
-4. **Python standardposition stays 𝒢₃-only for now** — the 2D library path is deferred
-   with the 3D work.
+4. **Python naturalbasis stays 𝒢₃-only for now** — the 2D library path is deferred with
+   the 3D work.
 
 ## History (commit chronology)
 
@@ -95,11 +93,11 @@ The six quick-save commits below were squashed into `000c759`; their own hashes 
 no branch, so they are not cited.
 
 1. *added task* — filed this task (then proposed) with the finding and plan.
-2. *2d projection* — the work: `StandardPosition2D.lean` (the `reject_vec_eq_coord`
-   proof first attempted with `ext <;> field_simp <;> ring`, which would **not** clear
-   the summed `(a₁²+a₂²)⁻¹` denominator regardless of the hypothesis form; replaced with
-   the division-free structural proof via `sub_mul`/`mul_assoc`/`mul_vec_inverse_self`),
-   the 2D-lead `proof-projection.rst`, the 2D-primary notebook, and the reference-doc
+2. *2d projection* — the work: `NaturalBasis2D.lean` (the `reject_vec_eq_coord` proof
+   first attempted with `ext <;> field_simp <;> ring`, which would **not** clear the
+   summed `(a₁²+a₂²)⁻¹` denominator regardless of the hypothesis form; replaced with the
+   division-free structural proof via `sub_mul`/`mul_assoc`/`mul_vec_inverse_self`), the
+   2D-lead `proof-projection.rst`, the 2D-primary notebook, and the reference-doc
    harvest; all gates green.
 3. *archived* — moved the task doc to `tasks/archive/2026/10/08/`.
 4. *updated* — post-archive prose: grounded the rotation in `r(v;θ)`, `R_{from}^{to}`
@@ -110,7 +108,7 @@ no branch, so they are not cited.
 
 ## Related
 
-- `tasks/reference/reduction-to-standard-position.md` — the durable account (2D + 3D).
+- `tasks/reference/reduction-to-natural-basis.md` — the durable account (2D + 3D).
 - `tasks/reference/book-outline.md` — the book's structure and the proof-page notation
   conventions.
 - `tasks/proof-projection-book-voice-pass.md` — the maintainer's remaining (pure) voice

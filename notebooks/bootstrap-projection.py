@@ -35,8 +35,8 @@
 # carrying $\vec{\mathbf{x}}$ along; apply the base cases there (keep the first
 # coordinate for the projection, the second coordinate for the rejection); rotate back.
 # The only rotation used is Step 1's rotation by an angle, `Vector.rotate`. Numbers
-# appear only to draw the figures; change them and rerun. Each check shows both sides,
-# then their difference.
+# appear only to draw the figures; change them and rerun. Each check is a chain of
+# equalities from one side to the other.
 
 # %%
 import sympy
@@ -44,7 +44,10 @@ import sympy
 from gacalc.base import Real
 from gacalc.epixscene.figures import bootstrap_projection as figures
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+)
 
 # %% [markdown]
 # ## The vectors
@@ -244,10 +247,15 @@ onto_e_1[0]
 G.from_real(x_1) * e_1
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(onto_e_1[0], G.from_real(x_1) * e_1)
+show_equal(
+    r"\text{first part}",
+    onto_e_1[0],
+    G.from_real(x_1) * e_1,
+    r"x_1 * \vec{\mathbf{e}}_1",
+)
 
 # %% [markdown]
 # Rejecting $\vec{\mathbf{x}}$ from $\vec{\mathbf{e}}_1$ by the construction:
@@ -263,10 +271,15 @@ onto_e_1[1]
 G.from_real(x_2) * e_2
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(onto_e_1[1], G.from_real(x_2) * e_2)
+show_equal(
+    r"\text{second part}",
+    onto_e_1[1],
+    G.from_real(x_2) * e_2,
+    r"x_2 * \vec{\mathbf{e}}_2",
+)
 
 # %% [markdown]
 # ### The projection formula
@@ -286,10 +299,10 @@ projection_formula: Vector = (
 projection_formula
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(projection, projection_formula)
+show_equal(projection, projection_formula)
 
 # %% [markdown]
 # ### The rejection formula
@@ -310,10 +323,10 @@ rejection_formula: Vector = (
 rejection_formula
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(rejection, rejection_formula)
+show_equal(rejection, rejection_formula)
 
 # %% [markdown]
 # ### The two parts add back to $\vec{\mathbf{x}}$
@@ -330,10 +343,10 @@ show_difference(rejection, rejection_formula)
 x
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(projection + rejection, x)
+show_equal(projection + rejection, x)
 
 # %% [markdown]
 # ### Projecting twice changes nothing
@@ -345,10 +358,10 @@ projected_twice: Vector = project_and_reject(a, projection)[0]
 projected_twice
 
 # %% [markdown]
-# Its difference from the projection:
+# It equals the projection:
 
 # %%
-show_difference(projected_twice, projection)
+show_equal(projected_twice, projection)
 
 # %% [markdown]
 # ### The rejection has no part along $\vec{\mathbf{a}}$
@@ -368,10 +381,10 @@ project_and_reject(a, rejection)[0]
 x.projected_onto(a).simplified()
 
 # %% [markdown]
-# Its difference from the construction's:
+# It equals the construction's:
 
 # %%
-show_difference(projection, x.projected_onto(a))
+show_equal(projection, x.projected_onto(a))
 
 # %% [markdown]
 # gacalc's rejection:
@@ -380,7 +393,7 @@ show_difference(projection, x.projected_onto(a))
 x.rejected_away_from(a).simplified()
 
 # %% [markdown]
-# Its difference from the construction's:
+# It equals the construction's:
 
 # %%
-show_difference(rejection, x.rejected_away_from(a))
+show_equal(rejection, x.rejected_away_from(a))

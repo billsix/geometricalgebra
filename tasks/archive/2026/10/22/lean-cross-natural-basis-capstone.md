@@ -1,13 +1,13 @@
-# Lean: assemble the CrossStandardPosition step-lemmas into a capstone (cross via reduction = canonical)
+# Lean: assemble the CrossNaturalBasis step-lemmas into a capstone (cross via reduction = canonical)
 
 **Created:** 2026-10-03 · **Completed:** 2026-10-22 (William Emerison Six
 <billsix@gmail.com>)
 
 ## What this was
 
-`proofs/GacalcProofs/CrossStandardPosition.lean` proved all the *steps* of computing the
-3D cross product by reducing two vectors to a standard frame (equivariance of `cross`
-under the elementary plane rotations, the `reduceToPlane_*` placements, the in-frame
+`proofs/GacalcProofs/CrossNaturalBasis.lean` proved all the *steps* of computing the 3D
+cross product by reducing two vectors to a standard frame (equivariance of `cross` under
+the elementary plane rotations, the `reduceToPlane_*` placements, the in-frame
 `cross_reduced`) but never assembled them into a capstone — the step-lemmas were
 *stranded* (proven, 0 citations). This task wrote the capstone, and per the standing
 "Lean + symbolic Python + prose/LaTeX" default, in all three forms.
@@ -25,7 +25,7 @@ citing the Lean theorem by name. That settled the task's two questions:
 
 ## What was done
 
-**Lean** (`proofs/GacalcProofs/CrossStandardPosition.lean`):
+**Lean** (`proofs/GacalcProofs/CrossNaturalBasis.lean`):
 
 - `cross_reduceToPlane_equivariant` — `cross` commutes with the full 3-rotation
   reduction, composing the three elementary equivariances. This consumes the
@@ -50,8 +50,8 @@ annotation checks pass; runs clean.
 
 **Book**: `book/docs/proof-cross.rst` states the capstone, derives the reduction, and
 cites the Lean theorems by name; wired into `index.rst` + the companion-notebook
-toctree. The arc reference doc `tasks/reference/reduction-to-standard-position.md`
-updated (cross capstone no longer "not yet assembled").
+toctree. The arc reference doc `tasks/reference/reduction-to-natural-basis.md` updated
+(cross capstone no longer "not yet assembled").
 
 ## Verification
 

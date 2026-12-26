@@ -25,7 +25,7 @@ high)`` boxes: one taller than the tolerance is usually a table that cannot brea
 across pages and is taller than one, so its last rows are not printed.
 
 A display equation from a notebook is usually a gacalc value, a ``show_mult`` table or
-a ``show_difference`` line; ``gacalc.base.blade_dict_latex`` and ``gacalc.nbdisplay``
+a ``show_equal`` chain; ``gacalc.base.blade_dict_latex`` and ``gacalc.nbdisplay``
 break those between whole terms past ``LATEX_LINE_WIDTH`` (``TABLE_CELL_WIDTH`` in a
 table). A wide hand-written equation in a ``.rst`` page needs ``\\\\`` and ``&`` at its
 line breaks.

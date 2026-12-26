@@ -1,5 +1,5 @@
 import GacalcProofs.Projection2D
-import GacalcProofs.StandardPosition2D
+import GacalcProofs.NaturalBasis2D
 import GacalcProofs.ProjectionRotation2D
 
 /-! # The 2D bootstrap: the two steps that redefine projection and rotation through the product
@@ -18,7 +18,7 @@ import GacalcProofs.ProjectionRotation2D
       cosine and sine of the angle from `a` to `b`, read off `b`'s projection and rejection on `a`:
       the `rotPlane` of `rotPlane_fromTo_eq_vec_mul`, which shows it is `v*(â*b̂)`.
       `rotPlane_fromTo_eq_rotateFromToProj` identifies it with `rotateFromToProj`, the same map
-      written through `v`'s coordinates in `a`'s standard position rebuilt along and across `b`.
+      written through `v`'s coordinates with `a` rotated onto `e₁` rebuilt along and across `b`.
       `rotateFromToProj` carries the properties:
       * `rotateFromToProj_eq_unalign_align` (it is `(R_b^{e₁})⁻¹ ∘ R_a^{e₁}`);
       * `rotateFromToProj_eq_vec_mul` (it is `v*(â*b̂)`);
@@ -93,7 +93,7 @@ theorem mul_eq_mul_proj_add_mul_reject {a b : G2} (ha : IsVector a) (hb : IsVect
 
 /-- **The rotation from projection is the one-sided product.** The elementary rotation whose cosine
     and sine are `(a·b)/(|a|*|b|)` and `(a∧b)/(|a|*|b|)` — the projection and rejection of `b` measured
-    in `a`'s standard position, divided by `|b|` (`bprime_coords`, `rotateFromTo_collapse`) — applied
+    with `a` rotated onto `e₁`, divided by `|b|` (`bprime_coords`, `rotateFromTo_collapse`) — applied
     to a vector `v` equals `v*(â*b̂)`, the right product with the two unit vectors. -/
 theorem rotPlane_fromTo_eq_vec_mul {a b v : G2} (ha : IsVector a) (hb : IsVector b)
     (hv : IsVector v) (hma : magnitude a ≠ 0) (hmb : magnitude b ≠ 0) :
@@ -107,20 +107,20 @@ theorem rotPlane_fromTo_eq_vec_mul {a b v : G2} (ha : IsVector a) (hb : IsVector
 
 /-! ### Step 3: the rotation from `a` to `b`, defined for every vector, from projection -/
 
-/-- **Step 3's rotation from `a` to `b`**, for any `v`. Read `v`'s coordinates `(x, y)` in `a`'s
-    standard position (`alignSP a v`): `x` is the signed length of `v`'s projection on `a`, `y` of its
+/-- **Step 3's rotation from `a` to `b`**, for any `v`. Read `v`'s coordinates `(x, y)` with
+    `a` rotated onto `e₁` (`alignNB a v`): `x` is the signed length of `v`'s projection on `a`, `y` of its
     rejection. Rebuild them along and across `b`: `x*b̂ + y*b̂⊥`, with `b̂⊥ = rot90 b̂` the quarter turn
     of the unit vector along `b`. Only the directions `â`, `b̂` enter. -/
 noncomputable def rotateFromToProj (a b v : G2) : G2 :=
-  add (smul (alignSP a v).c1 (normalizeVec b)) (smul (alignSP a v).c2 (rot90 (normalizeVec b)))
+  add (smul (alignNB a v).c1 (normalizeVec b)) (smul (alignNB a v).c2 (rot90 (normalizeVec b)))
 
 /-- **It is the composition of Step 2's two rotations:** `(R_b^{e₁})⁻¹ ∘ R_a^{e₁}`, turning `a`'s
     frame onto the x-axis and then the x-axis onto `b`'s frame. -/
 theorem rotateFromToProj_eq_unalign_align {a b v : G2} (hb : IsVector b) (hv : IsVector v) :
-    rotateFromToProj a b v = unalignSP b (alignSP a v) := by
+    rotateFromToProj a b v = unalignNB b (alignNB a v) := by
   obtain ⟨hbs, hb12⟩ := hb
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [rotateFromToProj, unalignSP, alignSP, rotPlane, normalizeVec, smul, add, rot90, vec,
+  simp only [rotateFromToProj, unalignNB, alignNB, rotPlane, normalizeVec, smul, add, rot90, vec,
     hbs, hb12, hvs, hv12]
   ext <;> simp only <;> ring
 
@@ -131,11 +131,11 @@ theorem rotateFromToProj_eq_vec_mul {a b v : G2} (ha : IsVector a) (hb : IsVecto
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [rotateFromToProj, alignSP, rotPlane, normalizeVec, smul, add, rot90, vec, mul,
+  simp only [rotateFromToProj, alignNB, rotPlane, normalizeVec, smul, add, rot90, vec, mul,
     has, ha12, hbs, hb12, hvs, hv12]
   ext <;> simp only <;> ring
 
-/-- `(b₁/|b|, b₂/|b|)` is a unit pair: the cosine and sine `unalignSP b` turns by. -/
+/-- `(b₁/|b|, b₂/|b|)` is a unit pair: the cosine and sine `unalignNB b` turns by. -/
 theorem cs_unit_unalign {b : G2} (hbv : IsVector b) (hb : magnitude b ≠ 0) :
     (b.c1 / magnitude b) ^ 2 + (b.c2 / magnitude b) ^ 2 = 1 := by
   rw [div_pow, div_pow, ← add_div, ← magnitude_sq_of_isVector hbv]
@@ -147,7 +147,7 @@ theorem rotateFromToProj_preserves_dot {a b u w : G2} (ha : IsVector a) (hb : Is
     (hu : IsVector u) (hw : IsVector w) (hma : magnitude a ≠ 0) (hmb : magnitude b ≠ 0) :
     dot (rotateFromToProj a b u) (rotateFromToProj a b w) = dot u w := by
   rw [rotateFromToProj_eq_unalign_align hb hu, rotateFromToProj_eq_unalign_align hb hw]
-  simp only [unalignSP, alignSP]
+  simp only [unalignNB, alignNB]
   rw [rotPlane_preserves_dot _ _ (cs_unit_unalign hb hmb),
     rotPlane_preserves_dot _ _ (cs_unit ha hma)]
 
@@ -182,14 +182,14 @@ theorem rotateFromToProj_smul_smul {a b v : G2} {k m : ℝ} (hk : 0 < k) (hm : 0
 /-- **It carries `â` to `b̂`:** `a`'s direction lands on `b`'s. -/
 theorem rotateFromToProj_normalize {a b : G2} (ha : IsVector a) (hma : magnitude a ≠ 0) :
     rotateFromToProj a b (normalizeVec a) = normalizeVec b := by
-  have hx : (alignSP a (normalizeVec a)).c1 = 1 := by
-    have e : (alignSP a (normalizeVec a)).c1 = (a.c1 ^ 2 + a.c2 ^ 2) / magnitude a ^ 2 := by
-      simp only [alignSP, rotPlane, normalizeVec, smul]
+  have hx : (alignNB a (normalizeVec a)).c1 = 1 := by
+    have e : (alignNB a (normalizeVec a)).c1 = (a.c1 ^ 2 + a.c2 ^ 2) / magnitude a ^ 2 := by
+      simp only [alignNB, rotPlane, normalizeVec, smul]
       ring
     rw [e, ← magnitude_sq_of_isVector ha]
     exact div_self (pow_ne_zero 2 hma)
-  have hy : (alignSP a (normalizeVec a)).c2 = 0 := by
-    simp only [alignSP, rotPlane, normalizeVec, smul]
+  have hy : (alignNB a (normalizeVec a)).c2 = 0 := by
+    simp only [alignNB, rotPlane, normalizeVec, smul]
     ring
   simp only [rotateFromToProj, hx, hy]
   simp only [normalizeVec, smul, add, rot90, vec]
@@ -197,7 +197,7 @@ theorem rotateFromToProj_normalize {a b : G2} (ha : IsVector a) (hma : magnitude
 
 /-- **The book's definition and `rotateFromToProj` are the same map.** Step 1's blend with the
     cosine and sine of the angle from `a` to `b` (read off `b`'s projection and rejection on `a`)
-    equals `v`'s coordinates in `a`'s standard position rebuilt along and across `b`: both are
+    equals `v`'s coordinates with `a` rotated onto `e₁` rebuilt along and across `b`: both are
     `v*(â*b̂)`. -/
 theorem rotPlane_fromTo_eq_rotateFromToProj {a b v : G2} (ha : IsVector a) (hb : IsVector b)
     (hv : IsVector v) (hma : magnitude a ≠ 0) (hmb : magnitude b ≠ 0) :

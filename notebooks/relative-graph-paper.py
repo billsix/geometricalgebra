@@ -51,8 +51,11 @@ from gacalc.base import Real
 from gacalc.epixscene.figures import relative_graph_paper as figures
 from gacalc.functions import InvertibleFunction, identity
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import show_difference, values_for
-from gacalc.standardposition import rotation_from_to
+from gacalc.naturalbasis import rotation_from_to
+from gacalc.nbdisplay import (
+    show_equal,
+    values_for,
+)
 from gacalc.transforms import compose_intermediate_fns, translate
 
 # %% [markdown]
@@ -172,17 +175,26 @@ for step in relative_steps:
 # the slid origin, which is the same thing said from a different sheet.
 #
 # The check, at every spot: the last function of each sequence, applied to
-# $\vec{\mathbf{x}}$, against $f(\vec{\mathbf{x}})$.
-# Reading right to left, their difference:
+# $\vec{\mathbf{x}}$, against $f(\vec{\mathbf{x}})$. Reading right to left:
 
 # %%
-show_difference(standard_steps[-1](x), f(x))
+show_equal(
+    r"\text{the standard steps at } \vec{\mathbf{x}}",
+    standard_steps[-1](x),
+    f(x),
+    r"f(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
-# reading left to right, their difference:
+# reading left to right:
 
 # %%
-show_difference(relative_steps[-1](x), f(x))
+show_equal(
+    r"\text{the relative steps at } \vec{\mathbf{x}}",
+    relative_steps[-1](x),
+    f(x),
+    r"f(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # The middle steps differ. Right to left, the middle picture is the turn alone, which

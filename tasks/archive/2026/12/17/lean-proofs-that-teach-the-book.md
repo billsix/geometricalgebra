@@ -45,7 +45,7 @@ recommendation:
 | Volume is base area times height | none yet | `volume_eq_base_mul_height`, 𝒢₃ (`RightTriangle.lean`) |
 | `h = \|b\| * a + \|a\| * b` makes equal angles with `a` and `b` | `bootstrap-rotation-from-product.rst` | `cos_between_bisector`, both (`RightTriangle.lean`) |
 | In an orthogonal frame, coordinates are projections | `orthogonal.rst` | `eq_add_proj_of_perp`, 𝒢₂ (`RightTriangle.lean`) |
-| Pythagoras for the two parts of a vector | `orthogonal.rst` | `normSq_eq_proj_add_reject`, 𝒢₂ (`StandardPosition2D.lean`) and 𝒢₃ (`Projection3D.lean`) |
+| Pythagoras for the two parts of a vector | `orthogonal.rst` | `normSq_eq_proj_add_reject`, 𝒢₂ (`NaturalBasis2D.lean`) and 𝒢₃ (`Projection3D.lean`) |
 | Rotate, flip, rotate back = projection minus rejection | `reflection.rst` | `reflectVec_eq_align_flip`, 𝒢₂ (`Reflect.lean`) |
 | `B * x * B⁻¹ = n * x * n⁻¹` for the plane's normal `n` | `reflection-3d.rst` | `biv_sandwich_eq_normal_sandwich`, 𝒢₃ (`Reflect.lean`) |
 | Equally far from both ends ⟺ on the perpendicular bisector | `product-from-projection.rst` | `equidistant_iff_perp_bisector`, 𝒢₂ (`GeometryObjects2D.lean`) |

@@ -12,7 +12,27 @@ the `git log` and `tasks/archive/` for the older history.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the inverses of `uniform_scale` and `scale_non_uniform` divide instead
+  of multiplying by `1.0 / m`. With an integer or symbolic `m` the result is exact (a
+  `sympy.Rational` where it was a float, no `1.0 *` in symbolic output); a float stays a
+  float.
+- **Breaking:** what was called "standard position" is named for the natural basis.
+  `gacalc.standardposition` is now `gacalc.naturalbasis`, and its `project_sp` /
+  `reject_sp` are `project_nb` / `reject_nb`. There are no aliases under the old names.
+
 ### Added
+
+- `gacalc.nbdisplay.show_equal(*steps, match_terms=False)` and `equality_chain_latex`: a
+  chain of equalities for a notebook, with the values checked equal and cancelling or
+  matching terms numbered.
+
+- **`gacalc.base.set_basis_names("time", "distance")`** names the basis vectors in
+  printed LaTeX, in the `epixscene` figures, on the deprecated 3D plot's axes and on the
+  `gl` graphers' axes. `basis_label` and `with_basis_names` give the current names to
+  other labels. `line_scene.relative_number_line` takes `step=`, to mark every `step`-th
+  integer, and draws no name when `text` is empty.
 
 - **`gacalc.epixscene.frame_scene.turn_mark(start, angle, text="", radius=0.7, label_at=0.6)`**
   and **`equal_turns(pairs, text="", radius=0.7, step=0.35)`**: a signed turn drawn as a

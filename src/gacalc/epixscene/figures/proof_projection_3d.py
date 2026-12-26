@@ -9,6 +9,7 @@ from __future__ import annotations
 
 __all__: list[str] = ["aligned", "back", "given", "keep_x"]
 
+from gacalc.base import with_basis_names
 from gacalc.epixscene.figures import PlotValues, point_at
 from gacalc.epixscene.frame_scene import (
     BLUE,
@@ -59,7 +60,7 @@ def aligned(
         arrow(head=P_X_ALIGNED, text=r"$\vec{\mathbf{x}}'$")
         arrow(
             head=P_A_ALIGNED,
-            text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
+            text=with_basis_names(r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
             offset=Point(x=-4, y=-10),
             align=LabelPos.bl,
         )
@@ -78,7 +79,7 @@ def keep_x(x_aligned: Vector, x_part: Vector, values: PlotValues) -> PendingFigu
             head=P_ALONG,
             color=GREEN,
             width=2.4,
-            text=r"$x * \vec{\mathbf{e}}_1$",
+            text=with_basis_names(r"$x * \vec{\mathbf{e}}_1$"),
             offset=Point(x=-4, y=-10),
             align=LabelPos.bl,
         )

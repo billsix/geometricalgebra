@@ -81,7 +81,7 @@ Radii are in figure units. "Order matters" means the arc got (or kept) its arrow
 | `book/.../rotate5.py`–`rotate9.py` (θ) | 0.33 → 0.8 | no → yes | order matters: rotation û → r(û; θ) |
 | `book/.../rotate_ab_goal.py` (β, θ) | 0.3, 0.55 → 0.88, 0.64 | no → yes | order matters: e₁ → a, and a → b |
 | `book/.../rotate_ab_step2.py` | 0.42 → 0.64 | no → yes | order matters: e₁ → b' |
-| `book/.../sp2.py` | 0.45 → 0.8 | no → yes | order matters: the turn from e₁ to a, undone to reach standard position |
+| `book/.../nb2.py` | 0.45 → 0.8 | no → yes | order matters: the turn from e₁ to a, undone to put a on e₁ |
 
 `book/.../` is `book/figures/epix/`; `figures/` is `src/gacalc/epixscene/figures/`.
 "Rule" is `min(1, 0.8 * shorter side)`. Not arcs, though the discovery grep hit them:

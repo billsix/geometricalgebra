@@ -47,7 +47,7 @@ Line counts: June–July went from about 11,600 to 5,650, August–September fro
   `dd68f6f`/`eca8310`/`ffa4c70`/`0ce631d`/`310d692`, the 10/08 branch commits →
   `95a941e`, `dbb8a1a`, `d7a067e`, `b28faa5`, `c23de63`, `26c9c8d`, `cfa2476`, and so
   on). Where no replacement exists, the hash was dropped: the 08/14 checkpoint
-  `ac4ebfe`, the six quick-saves of `10/08/projection-standard-position-make-2d.md` (now
+  `ac4ebfe`, the six quick-saves of `10/08/projection-natural-basis-make-2d.md` (now
   "squashed into `000c759`"), and `bc5b32f`.
 - **Names.** Bare "Bill" became "the maintainer" in prose and
   `William Emerison Six <billsix@gmail.com>` in dated stamps. The one in a verbatim

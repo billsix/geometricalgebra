@@ -27,11 +27,11 @@ kind is for").
 - **Already gone by 2026-11-25:** findings #1 and #2 (the no-op `<;> ring`s); a default
   build emitted none of the 8 warnings the task listed. The two warnings that remained
   were new since the audit: four `tac1 <;> tac2` warnings in `Bootstrap2D.lean` (two
-  chains) and the unreferenced `hb_isv` in `StandardPosition.lean` (`mul_proj_eq_dot`).
+  chains) and the unreferenced `hb_isv` in `NaturalBasis.lean` (`mul_proj_eq_dot`).
 - **Fixed:** `Bootstrap2D.lean`:
   `ext <;> simp only <;> (ring_nf; try (field_simp; ring))` (`ring_nf` closes some goals
   outright, so a plain `;` chain fails with "no goals"). `hb_isv` renamed `_hb_isv`: it
-  is a meaning gate the proof consumes implicitly. `CrossStandardPosition.lean`
+  is a meaning gate the proof consumes implicitly. `CrossNaturalBasis.lean`
   `cross_reduced`: `ext <;> ring_nf`. `ProjectionRotation3D.lean`
   `vec_mul_bisector_eq_coord`: `try ring_nf` (finding #7 and #8).
 - **Gate:** `proofs/check.sh` runs `lake build --wfail`. Proved to fail: a temporary

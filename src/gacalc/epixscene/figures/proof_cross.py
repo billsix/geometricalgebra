@@ -1,5 +1,5 @@
 """The live figures of ``notebooks/proof-cross.py``: the cross product of ``a`` and
-``b`` by turning them into standard position and back.
+``b`` by turning them onto ``e_1`` and back.
 
 CC0, like the other figure helpers.
 """
@@ -8,6 +8,7 @@ from __future__ import annotations
 
 __all__: list[str] = ["aligned", "back", "given", "reduced"]
 
+from gacalc.base import with_basis_names
 from gacalc.epixscene.figures import PlotValues, point_at
 from gacalc.epixscene.frame_scene import (
     ORIGIN3,
@@ -55,7 +56,7 @@ def aligned(
         dashed_arrow(tail=ORIGIN3, head=P_B, text=r"$\vec{\mathbf{b}}$")
         arrow(
             head=P_A_ALIGNED,
-            text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
+            text=with_basis_names(r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
             offset=Point(x=-4, y=-10),
             align=LabelPos.bl,
         )
@@ -66,7 +67,7 @@ def aligned(
 def reduced(
     a_aligned: Vector, b_reduced: Vector, cross_reduced: Vector, values: PlotValues
 ) -> PendingFigure:
-    """In standard position, the cross product (purple) is a multiple of ``e_3``."""
+    """With ``a`` on ``e_1``, the cross product (purple) is a multiple of ``e_3``."""
     P_A_ALIGNED: Point = point_at(value=a_aligned, values=values)
     P_B_REDUCED: Point = point_at(value=b_reduced, values=values)
     P_CROSS_REDUCED: Point = point_at(value=cross_reduced, values=values)
@@ -75,7 +76,7 @@ def reduced(
         coordinate_grid()
         arrow(
             head=P_A_ALIGNED,
-            text=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$",
+            text=with_basis_names(r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
             offset=Point(x=-4, y=-10),
             align=LabelPos.bl,
         )
@@ -83,7 +84,7 @@ def reduced(
         arrow(
             head=P_CROSS_REDUCED,
             color=PURPLE,
-            text=r"$|\vec{\mathbf{a}}| * b''_2 * \vec{\mathbf{e}}_3$",
+            text=with_basis_names(r"$|\vec{\mathbf{a}}| * b''_2 * \vec{\mathbf{e}}_3$"),
             align=LabelPos.l,
         )
         right_angle(corner=ORIGIN3, toward_a=P_A_ALIGNED, toward_b=P_CROSS_REDUCED)
@@ -92,12 +93,12 @@ def reduced(
 
 
 def back(
-    a: Vector, b: Vector, by_standard_position: Vector, values: PlotValues
+    a: Vector, b: Vector, by_natural_basis: Vector, values: PlotValues
 ) -> PendingFigure:
     """``a``, ``b`` and their cross product (purple), turned back."""
     P_A: Point = point_at(value=a, values=values)
     P_B: Point = point_at(value=b, values=values)
-    P_CROSS: Point = point_at(value=by_standard_position, values=values)
+    P_CROSS: Point = point_at(value=by_natural_basis, values=values)
     fig: PendingFigure
     with scene_3d(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig:
         coordinate_grid()

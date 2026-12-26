@@ -56,8 +56,8 @@ import sympy
 from gacalc import g2, g3
 from gacalc.base import MultiVectorBase, Real
 from gacalc.epixscene.figures import reference_rotation as figures
+from gacalc.naturalbasis import in_plane, rotation_from_to
 from gacalc.nbdisplay import values_for
-from gacalc.standardposition import in_plane, rotation_from_to
 from gacalc.transforms import plane_rotation, versor_rotation
 
 # %% [markdown]

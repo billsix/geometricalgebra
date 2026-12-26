@@ -40,6 +40,5 @@ book-ready. "Done" = the maintainer has revised the `.rst`/notebook prose and th
   `tasks/archive/2026/10/01/per-type-fixed-grade-dot-wedge-sine-cosine.md`.
 - Equivalence proofs the page rests on: `proofs/GacalcProofs/TrigEquiv.lean`; tests
   `tests/test_fixed_grade_dot_wedge.py`, `tests/test_signed_sine.py`.
-- The theme: `tasks/reference/reduction-to-standard-position.md` (duplicate-definition);
-  the "verify, don't derive" pedagogy in
-  `tasks/reference/lean-python-notebook-workflow.md`.
+- The theme: `tasks/reference/reduction-to-natural-basis.md` (duplicate-definition); the
+  "verify, don't derive" pedagogy in `tasks/reference/lean-python-notebook-workflow.md`.

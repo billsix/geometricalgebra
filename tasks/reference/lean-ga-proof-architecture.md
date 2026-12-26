@@ -67,9 +67,9 @@ maintainer's decisions, William Emerison Six <billsix@gmail.com>, 2026-12-17).
   `book/docs/angle-in-any-dimension.rst`: `IsAngleBetween θ a b` says `0 ≤ θ ≤ π` and
   `b = (|b|*cos(θ)/|a|)*a + r` with `|r| = |b|*sin(θ)` and `r` perpendicular to `a`,
   where perpendicular (`Perp`) means Pythagoras holds, `|a + r|² = |a|² + |r|²`. Neither
-  uses the dot or the wedge, so the two formulas are theorems. Not chosen: rotating to
-  standard position, which needs a chain of `n`-dimensional rotations, and the law of
-  cosines, which follows from this definition.
+  uses the dot or the wedge, so the two formulas are theorems. Not chosen: rotating onto
+  `e₁`, which needs a chain of `n`-dimensional rotations, and the law of cosines, which
+  follows from this definition.
 - **Bridges.** `toG2`/`toG3` (and back, `ofG2`/`ofG3`) carry the sum, the product, the
   reverse, the squared length and, for vectors, the dot and the wedge to the
   hand-written structs, and show that `Trig.lean`'s `cos_between`/`sin_between` are the
@@ -269,9 +269,9 @@ is retained by decision** for the non-polynomial tier — sqrt/`magnitude`/ `nor
 proofs, the divide-by-`normSq(a∧b)` degree-blowup plane projections, the cos/sin/angle
 and literal-then-instantiate exceptions, and the delicate `calc`/`set` capstones
 (`projRotation_eq_sandwich`/ `_isometry`, bisector machinery, `reject_vec_eq`,
-`cos_sq_add_sin_sq`, `sin_between_eq_abs_signed_vec`, CrossStandardPosition) — those
-public statements are already object-in, only their private scaffold stays coordinate.
-Pushing that tier (optional) is `tasks/push-delicate-coordinate-core-tier.md`.
+`cos_sq_add_sin_sq`, `sin_between_eq_abs_signed_vec`, CrossNaturalBasis) — those public
+statements are already object-in, only their private scaffold stays coordinate. Pushing
+that tier (optional) is `tasks/push-delicate-coordinate-core-tier.md`.
 
 **Nonzero guard for angle/trig theorems.** A theorem stated through `cos_between` /
 `sin_between` (or any `/ (|a| * |b|)` quotient) carries nonzero hypotheses —
@@ -300,7 +300,7 @@ dimensions" or a concept that exists in only one dimension (no sibling to confus
 with). **Paired** concepts are both suffixed — `Projection2D`/`Projection3D`,
 `Rotation2D`/`Rotation3D`, `ProjectionRotation2D`/`ProjectionRotation3D`,
 `Predicates2D`/`Predicates3D`. Solo-dimension files stay bare (`Cross`, `Reflect`,
-`StandardPosition`, … are 3D-only; `TrigEquiv`, `Versor2D` are 2D-only). The root
+`NaturalBasis`, … are 3D-only; `TrigEquiv`, `Versor2D` are 2D-only). The root
 `GacalcProofs.lean` imports every topic file; renaming one means updating that import
 list, any sibling `import`, **and any prose pointer in these reference docs**. The
 general algebra's files all start with `Gn` (`Gn`, `GnAngle`, `GnWedgeList`, `GnG2G3`,
@@ -636,11 +636,11 @@ where `smul k one` reads as arithmetic.
   `scalar` (named-fields, since G2 has no `zero`). All grade-0 embeddings of
   `dot`/`normSq` in conclusions now read `scalar (…)`: `G2`/`G3` `mul_eq_dot_add_wedge`,
   `dot_is_sym_part`, `mul_vec_self` (G3 and `ProjectionRotation2D`), and the `hsplit`s
-  in `Projection3D`/`StandardPosition2D`. **G1 was deliberately left on `smul k one`**
-  (it has no `scalar`; it is the trivial algebra, and `GradeProjection`/the predicate
-  set are G2/G3 only) — a small follow-up if parity is ever wanted. `eq_smul_basis`
-  keeps its `smul g.s one` term on purpose: there every term is `smul coord basis` and
-  `one` is the grade-0 *basis blade*, not a type-cast.
+  in `Projection3D`/`NaturalBasis2D`. **G1 was deliberately left on `smul k one`** (it
+  has no `scalar`; it is the trivial algebra, and `GradeProjection`/the predicate set
+  are G2/G3 only) — a small follow-up if parity is ever wanted. `eq_smul_basis` keeps
+  its `smul g.s one` term on purpose: there every term is `smul coord basis` and `one`
+  is the grade-0 *basis blade*, not a type-cast.
 
 ### dot/wedge/measures and `rVectorPart`: coordinate reads vs grade projection (decision: bridging lemmas)
 
@@ -779,7 +779,7 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 - `Rotation2D.lean` (2D angle-parameterized; `rot_add`/`rot_comm` — rotations compose by
   angle addition, hence commute; `fullAngleRotor`, `vec_mul_fullAngleRotor`; the
   half-angle `rotor θ` and `sandwich_rotor`; `normSq_uvec`/`magnitude_uvec`; and the
-  bridges to the standard-position development, `rot_eq_rotPlane` and the blend
+  bridges to the natural-basis development, `rot_eq_rotPlane` and the blend
   `rot_eq_blend`), `Rotation3D.lean` / `Versor2D.lean` (angle-free versor-from-vectors:
   bisector, `R * a = |a| * h`, `b * R = |b| * h`, proved from `(b a) a = |a|² b`
   (`vec_mul_mul_self`, `vec_mul_self_mul`), not coordinates; the carries-a→b capstone
@@ -821,48 +821,48 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   `project_add_reject`, `proj_plane = project_onto`, `proj_eq_dot_mul_inverse`
   (`proj_a b = (b·a)*a⁻¹`, 3D here, 2D in `Bootstrap2D`), and the 2D cases.
 
-- `StandardPosition.lean` — elementary coordinate-plane rotations `rotXY`/`rotXZ` (NOT
+- `NaturalBasis.lean` — elementary coordinate-plane rotations `rotXY`/`rotXZ` (NOT
   versors), their `preserves_dot` and inverses (`rotXY_inv`/`rotXZ_inv`),
   projection/rejection equivariance under them, the explicit `b ↦ |b| * e₁` alignment
   (`rotate_b_to_e1` + magnitude form), the product-from-projection payoff
-  (`mul_eq_proj_dot_add_reject_wedge`), and `projectSP`/`rejectSP` (align, keep the
+  (`mul_eq_proj_dot_add_reject_wedge`), and `projectNB`/`rejectNB` (align, keep the
   aligned `a`'s x-component — `proj_onto_x_axis`, no product — rotate back) with
-  `projectSP_eq_proj`/`rejectSP_eq_reject` (Python `standardposition` proven equal to
+  `projectNB_eq_proj`/`rejectNB_eq_reject` (Python `naturalbasis` proven equal to
   Hestenes), and the book's rotate / keep the rest / rotate back rejection
-  `rejectSPByRotation`, proved equal to Python's `a − project_sp a b`
-  (`rejectSP_eq_rotate_keep_rest`, `rejectSPByRotation_eq_keep_yz`). This is the base of
+  `rejectNBByRotation`, proved equal to Python's `a − project_nb a b`
+  (`rejectNB_eq_rotate_keep_rest`, `rejectNBByRotation_eq_keep_yz`). This is the base of
   the **bootstrap arc** (3 elementary plane rotations → project/reject/product/cross via
   reduce-to-2-D → a general rotation from project/reject; see
-  `tasks/reference/reduction-to-standard-position.md`). The uniform 3-rotation tool is
-  in `CrossStandardPosition.lean` (below).
+  `tasks/reference/reduction-to-natural-basis.md`). The uniform 3-rotation tool is in
+  `CrossNaturalBasis.lean` (below).
 
-- `CrossStandardPosition.lean` — the uniform reduce-both-to-2-D tool: `rotYZ` (the 3rd
-  plane rotation, e₂ * e₃ about `e₁`) + toolkit; `reduceToPlane`
-  (`reduceToPlane_a_on_e1` / `reduceToPlane_b_in_plane` — both vectors into the e₁ * e₂
-  plane); equivariance of the cross product under all three rotations
-  (`cross_rotXY/XZ/YZ_equivariant`, `cross_reduceToPlane_equivariant`); the in-frame
-  value `cross_reduced`; and the **cross capstone** `cross_via_reduction` /
-  `cross_eq_unreduce_cross_reduce` (reduce both → in-frame `cross_reduced` → rotate back
-  = the canonical `cross`), with `cross_via_reduction_of_vectors` stating it over two
-  vectors through `alignSP` (book `proof-cross.rst`). Projection and rejection
-  equivariance under the plane rotations is in `StandardPosition.lean`.
+- `CrossNaturalBasis.lean` — the uniform reduce-both-to-2-D tool: `rotYZ` (the 3rd plane
+  rotation, e₂ * e₃ about `e₁`) + toolkit; `reduceToPlane` (`reduceToPlane_a_on_e1` /
+  `reduceToPlane_b_in_plane` — both vectors into the e₁ * e₂ plane); equivariance of the
+  cross product under all three rotations (`cross_rotXY/XZ/YZ_equivariant`,
+  `cross_reduceToPlane_equivariant`); the in-frame value `cross_reduced`; and the
+  **cross capstone** `cross_via_reduction` / `cross_eq_unreduce_cross_reduce` (reduce
+  both → in-frame `cross_reduced` → rotate back = the canonical `cross`), with
+  `cross_via_reduction_of_vectors` stating it over two vectors through `alignNB` (book
+  `proof-cross.rst`). Projection and rejection equivariance under the plane rotations is
+  in `NaturalBasis.lean`.
 
-- `StandardPosition2D.lean` — the **2D** single-rotation case (𝒢₂): one elementary plane
+- `NaturalBasis2D.lean` — the **2D** single-rotation case (𝒢₂): one elementary plane
   rotation `rotPlane` (no versor), its linearity/`rotPlane_preserves_dot`/inverse,
   projection/rejection equivariance, the `b ↦ |b| * e₁` alignment,
-  `projectSP`/`rejectSP` with `projectSP_eq_proj`/`rejectSP_eq_reject`, and
-  `rejectSPByRotation` (`rejectSP_eq_rotate_keep_rest`). The book's 2D projection proof
+  `projectNB`/`rejectNB` with `projectNB_eq_proj`/`rejectNB_eq_reject`, and
+  `rejectNBByRotation` (`rejectNB_eq_rotate_keep_rest`). The book's 2D projection proof
   (`proof-projection.rst`).
 
-- `RotateFromTo2D.lean` — rotate `a`'s direction onto `b`'s by standard position (𝒢₂):
+- `RotateFromTo2D.lean` — rotate `a`'s direction onto `b`'s by the natural basis (𝒢₂):
   `rotPlane_comp` (rotPlane composition = angle addition), its corollary `rotPlane_comm`
   (plane rotations commute — the book's "The collapse" cites it by name; angle form
   `Rotation2D.rot_comm`), `rotPlane_conj_collapse` (proved from `rotPlane_comm` and
-  `rotPlane_comp`), `bprime_coords` (`alignSP a b = ((a·b)/|a|, (a∧b)/|a|)`),
-  `rotateFromTo_collapse` (`unalignSP a ∘ rotPlane c s ∘ alignSP a` is `rotPlane c s`,
+  `rotPlane_comp`), `bprime_coords` (`alignNB a b = ((a·b)/|a|, (a∧b)/|a|)`),
+  `rotateFromTo_collapse` (`unalignNB a ∘ rotPlane c s ∘ alignNB a` is `rotPlane c s`,
   for vectors, no free magnitudes), and `rotateFromTo_carries` (`a ↦ (|a|/|b|) * b`).
   The book's `proof-rotate-from-a-to-b.rst`; see
-  `tasks/reference/reduction-to-standard-position.md`.
+  `tasks/reference/reduction-to-natural-basis.md`.
 
 - `ProjectionRotation3D.lean` — the arc's **step 3**, a general rotation from
   project/reject: `projRotation f t v = (project_{f∧t} v)·f̂·t̂ + reject_{f∧t} v`
@@ -900,9 +900,9 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
     through the product, for a vector `a`; no nonzero hypothesis, since both sides
     divide by `|a|²`).
   - Step 3's rotation from `a` to `b` of every vector, `rotateFromToProj a b v`: `v`'s
-    coordinates in `a`'s standard position (`alignSP a v`) rebuilt along `b̂` and
+    coordinates with `a` rotated onto `e₁` (`alignNB a v`) rebuilt along `b̂` and
     `rot90 b̂`. Its theorems:
-    - `_eq_unalign_align` (it is `unalignSP b ∘ alignSP a`);
+    - `_eq_unalign_align` (it is `unalignNB b ∘ alignNB a`);
     - `_eq_vec_mul` (it is `v*(â*b̂)`, a pure `ring` identity with no magnitude
       hypotheses);
     - `_preserves_dot` (via `rotPlane_preserves_dot` twice);
@@ -919,8 +919,8 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 
   All are object-in, coordinates only in the body
   (`simp only [defs, grade zeros]; ext; ring`, with `field_simp` where a magnitude
-  divides). The page-by-page list is in
-  `tasks/reference/reduction-to-standard-position.md` ("The 2D bootstrap in the book").
+  divides). The page-by-page list is in `tasks/reference/reduction-to-natural-basis.md`
+  ("The 2D bootstrap in the book").
 
 - `Cross.lean` — the 𝒢₃ `cross a b = (a∧b) I₃⁻¹`: `cross_vec` (coordinate formula),
   `isVector_cross`, `cross_anticomm`, `cross_perp_left_dot`/`_right_dot`, `dual_vec` (3D
@@ -1093,7 +1093,7 @@ this table are in the subsection that follows it.
 | `cosine` | HAS | `cos_between`, `proj_eq_magnitude_mul_cos` (the adjacent leg), `cos_between_bisector` (RightTriangle.lean), `cos_sq_add_sin_sq`, `sandwich_preserves_cos`, `cos_between_uvec` (TrigEquiv); every `n`: the cosine of the right-triangle angle, `dot_eq_magnitude_mul_cos` (GnAngle), equal to `cos_between` at n = 2, 3 (`cos_between_toG2`, `cos_between_toG3`, GnG2G3) |
 | `abs_sin` | HAS | `sin_between`, `sin_between_eq_reject_div` (opposite over hypotenuse, RightTriangle.lean), `sin_between_eq_abs_signed_vec`, `signed_sin_between`(`_uvec`) (TrigEquiv), `sandwich_preserves_sin`; every `n`: `magnitude_wedge_eq_magnitude_mul_sin` (GnAngle), equal to `sin_between` at n = 2, 3 (`sin_between_toG2`, `sin_between_toG3`, GnG2G3) |
 | `project` / `projected_onto` | HAS | `proj`, `project_onto`, `project_add_reject`, `proj_plane_eq_project_onto` (Projection2D/Projection3D) |
-| `reject` / `rejected_away_from` | HAS | `reject`, `reject_perp`, `reject_vec_eq`, `project_add_reject`, `proj_perp_reject`, `normSq_eq_proj_add_reject` (Pythagoras; G2 in StandardPosition2D, G3 in Projection3D) |
+| `reject` / `rejected_away_from` | HAS | `reject`, `reject_perp`, `reject_vec_eq`, `project_add_reject`, `proj_perp_reject`, `normSq_eq_proj_add_reject` (Pythagoras; G2 in NaturalBasis2D, G3 in Projection3D) |
 | `reflect` / `reflected_across` | HAS | `reflectVec` (= proj − reject), `reflectVec_eq`, `reflectVec_eq_sandwich` (`d * v * d⁻¹`), `normSq_reflectVec` (isometry), `reflectVec_twice`, in 𝒢₂ and 𝒢₃; 𝒢₂ `reflectVec_eq_align_flip` (rotate, flip, rotate back); the plane: `biv_sandwich_eq_normal_sandwich`, `reflectPlane`, `reflectPlane_eq_neg_reflectVec_dual`, `normSq_reflectPlane` (Reflect.lean) |
 | `versor_from_vectors` | HAS | `versorFromVectors`, `isEvenVersor_versorFromVectors` (then the general even-versor lemmas `mul_reverse_self_of_isEvenVersor`/`mul_inverse_self_of_isEvenVersor`), `sandwich_carries_from_to`, `bisector` (Rotation3D/Sandwich); `normSq_versorFromVectors` (Lagrange closed form), `rotorFromVectors` = its normalization, `isRotor_rotorFromVectors`, `rotorSandwich_rotorFromVectors(_eq_projRotation/_carries_from_to)`, 2D `rotorFromVectors_uvec = rotor (β−α)` (Rotor.lean) |
 | `bivector_from_vectors` | HAS | the raw wedge `a∧b`: `wedge`, `wedge_vec_eq_biv` |
@@ -1112,7 +1112,7 @@ for every `n` (`Gn.inner`) and has theorems for vectors only. The general mixed-
 Everything else in the table is proven; the from-rotation derivations and the Mathlib
 bridges are recorded in the archived step tasks under `tasks/archive/2026/10/04/`.
 
-### The modules outside the original audit — `standardposition`, `functions`, `transforms`, `g1`
+### The modules outside the original audit — `naturalbasis`, `functions`, `transforms`, `g1`
 
 The table above covers `base`/`vectorcalc`/`measure`. Six further modules were brought
 into scope on 2026-10-04
@@ -1122,9 +1122,9 @@ and `gn` waits on the general-n algebra (approved 2026-12-17, prototype only).
 
 | Python | Status | Lean |
 | -- | -- | -- |
-| `standardposition.project_sp` | HAS | `projectSP` (= Python's align → keep the x-component → rotate back, same `(cos, sin)` formulas), **`projectSP_eq_proj`** (`= proj b a` for any nonzero vector `b`, the `e₃` axis included), via `proj_onto_x_axis` + `alignSP_self` + `rotXY_inv`/`rotXZ_inv` + equivariance (StandardPosition.lean) |
-| `standardposition.reject_sp` | HAS | `rejectSP`, `rejectSP_eq_vecReject`, `rejectSP_eq_reject` (= Hestenes `reject b a` for vectors), and the book's definition `rejectSPByRotation` with `rejectSP_eq_rotate_keep_rest` (StandardPosition, StandardPosition2D) |
-| `standardposition.in_plane` (the elementary plane rotations of the 3D construction) | HAS | `rotXY`/`rotXZ`/`rotYZ` and `rotPlane` (2D) — identical formulas; `*_preserves_dot`, `*_inv` |
+| `naturalbasis.project_nb` | HAS | `projectNB` (= Python's align → keep the x-component → rotate back, same `(cos, sin)` formulas), **`projectNB_eq_proj`** (`= proj b a` for any nonzero vector `b`, the `e₃` axis included), via `proj_onto_x_axis` + `alignNB_self` + `rotXY_inv`/`rotXZ_inv` + equivariance (NaturalBasis.lean) |
+| `naturalbasis.reject_nb` | HAS | `rejectNB`, `rejectNB_eq_vecReject`, `rejectNB_eq_reject` (= Hestenes `reject b a` for vectors), and the book's definition `rejectNBByRotation` with `rejectNB_eq_rotate_keep_rest` (NaturalBasis, NaturalBasis2D) |
+| `naturalbasis.in_plane` (the elementary plane rotations of the 3D construction) | HAS | `rotXY`/`rotXZ`/`rotYZ` and `rotPlane` (2D) — identical formulas; `*_preserves_dot`, `*_inv` |
 | `functions.compose` / `inverse` / `identity` | plumbing — no theorem | the one GA fact they carry for versors: `sandwich_inverse_sandwich` (`sandwich R⁻¹ ∘ sandwich R = id`, both grades), on `inverse_inverse` and `inverse_mul_self_of_isEvenVersor` (Sandwich.lean) |
 | `transforms.projection_rotation` | HAS | `projRotation_*`, `projRotation_eq_sandwich` (ProjectionRotation2D/3D) |
 | `transforms.versor_rotation` (forward / `backward`) | HAS | `sandwich_*`; backward = `sandwich_inverse_sandwich` |
@@ -1150,8 +1150,8 @@ any of them (checked against the book's citations and the Lean files on 2026-11-
 | Development (Lean) | Main theorems | Book pages that cite it | Python it backs |
 | -- | -- | -- | -- |
 | **Angle rotation** `rot θ`, the one-sided full-angle rotor `fullAngleRotor`, the half-angle `rotor θ` (`Rotation2D.lean`) | `rot_add`, `rot_comm`, `rot_eq_blend`, `vec_mul_fullAngleRotor`, `sandwich_rotor`, `sandwich_rotor_eq_rot`, `rotor_mul`; `rotor_eq_expBivector` (`Exp.lean`) | `proof-rotate.rst` (the blend `eq-rotate-formula`), `geometric-product.rst` (the full-angle rotor), `bootstrap-rotation.rst` (`rot_add`) | `g2.Vector.rotate(θ)`, `g2.rotate_90_degrees()`, `plane_rotation(e_1, e_2)(θ)`, `exp` |
-| **Plane rotation from `(cos, sin)`** `rotPlane c s` (`StandardPosition2D.lean`; 𝒢₃ `rotXY`/`rotXZ`/`rotYZ` in `StandardPosition.lean`, `CrossStandardPosition.lean`) | `rotPlane_vec_eq_blend`, `rotPlane_preserves_dot`, `rotPlane_comp`/`_comm`/`_conj_collapse` and `rotateFromTo_collapse`/`_carries` (`RotateFromTo2D.lean`); `projectSP_eq_proj`, `rejectSP_eq_rotate_keep_rest` | `proof-rotate-from-a-to-b.rst`, `bootstrap-rotation-from-projection.rst`, `proof-projection.rst`, `proof-cross.rst` | `standardposition.rotation_from_to`, `in_plane`, `project_sp`, `reject_sp` |
-| **Rotation from projection, step by step** `rotateFromToProj` (`Bootstrap2D.lean`) | `rotateFromToProj_eq_vec_mul`, `_eq_unalign_align`, `_preserves_dot`, `_normalize`, `rotPlane_fromTo_eq_vec_mul` | `bootstrap-rotation-from-projection.rst`, `bootstrap-rotation-from-product.rst`, `rotation-from-vectors.rst` | `standardposition.rotation_from_to` |
+| **Plane rotation from `(cos, sin)`** `rotPlane c s` (`NaturalBasis2D.lean`; 𝒢₃ `rotXY`/`rotXZ`/`rotYZ` in `NaturalBasis.lean`, `CrossNaturalBasis.lean`) | `rotPlane_vec_eq_blend`, `rotPlane_preserves_dot`, `rotPlane_comp`/`_comm`/`_conj_collapse` and `rotateFromTo_collapse`/`_carries` (`RotateFromTo2D.lean`); `projectNB_eq_proj`, `rejectNB_eq_rotate_keep_rest` | `proof-rotate-from-a-to-b.rst`, `bootstrap-rotation-from-projection.rst`, `proof-projection.rst`, `proof-cross.rst` | `naturalbasis.rotation_from_to`, `in_plane`, `project_nb`, `reject_nb` |
+| **Rotation from projection, step by step** `rotateFromToProj` (`Bootstrap2D.lean`) | `rotateFromToProj_eq_vec_mul`, `_eq_unalign_align`, `_preserves_dot`, `_normalize`, `rotPlane_fromTo_eq_vec_mul` | `bootstrap-rotation-from-projection.rst`, `bootstrap-rotation-from-product.rst`, `rotation-from-vectors.rst` | `naturalbasis.rotation_from_to` |
 | **Projection rotation** `projRotation f t v` (`ProjectionRotation2D.lean`, `ProjectionRotation3D.lean`) | `projRotation_carries_from_to`, `projRotation_isometry`, `projRotation_eq_sandwich`; 2D `projRotation_eq_vec_mul` | `rotation-from-vectors.rst`, `bootstrap-rotation-from-product.rst` | `transforms.projection_rotation` |
 | **Versor and rotor from vectors** `versorFromVectors`, `rotorFromVectors`, `sandwich` (`Versor2D.lean`, `Rotation3D.lean`, `Sandwich.lean`, `Rotor.lean`) | `versor_mul_from_eq_bisector`, `sandwich_carries_from_to`, `normSq_versorFromVectors`, `isRotor_rotorFromVectors`, `rotorSandwich_rotorFromVectors_carries_from_to`; 2D `rotorFromVectors_uvec` | `rotation-from-vectors.rst`, `bootstrap-rotation-from-product.rst`; `rotate.rst` names only `versor_rotation` | `MultiVectorBase.versor_from_vectors`, `rotor_from_vectors`, `transforms.versor_rotation` |
 | **Half-angle plane rotor** `planeRotor θ i` (`PlaneRotation3D.lean`) | `isRotor_planeRotor`, `rotorSandwich_planeRotor` (`R * v * R̃ = v⊥ + cos(θ) * v∥ + sin(θ) * (v ⌋ i)`), `unitPlane`, `isRotor_planeRotor_unitPlane`; `planeRotor_eq_expBivectorGeneral` | no page cites it by name (`geometric-product.rst` mentions `plane_rotation`) | `transforms.plane_rotation`, `transforms.bivector_rotation` |
@@ -1251,7 +1251,7 @@ the product underneath; `simp only [smul]` reduces `(smul k X).s` to `k * X.s` b
 projection; `rw` closes a goal that becomes syntactically `a = a`. Ordering matters — a
 lemma must be defined above its first use in the file (the 𝒢₃ `reverse_mul` had to move
 up). Mathlib's `ring` prints an info-level "Try this: ring_nf" when `ring1` fails but
-`ring_nf` closes the goal (`CrossStandardPosition.cross_reduced`): not an error.
+`ring_nf` closes the goal (`CrossNaturalBasis.cross_reduced`): not an error.
 
 ## Build discipline for the corpus
 

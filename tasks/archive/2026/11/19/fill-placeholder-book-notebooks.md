@@ -20,7 +20,7 @@ The maintainer gave the direction for each notebook (William Emerison Six
 | -- | -- | -- |
 | `dual` | `dual.py` | The dual `a * I⁻¹` is a nonzero vector, and \`a · (a I⁻¹) = ⟨(a a) I⁻¹⟩₀ = |
 | `dual-3d` (new, Part II) | `dual-3d.py` | With `r = rej_a(b)`, `d = (a ∧ b) I⁻¹ = a r I⁻¹` is perpendicular to `a`, `r` and `b`; it is the cross product |
-| `reflection` | `reflection.py` | Reflection across a vector by rotating to standard position, then equal to `proj − rej` and to `b * a * b⁻¹` |
+| `reflection` | `reflection.py` | Reflection across a vector by reduction to the natural basis, then equal to `proj − rej` and to `b * a * b⁻¹` |
 | `reflection-3d` (new, Part II) | `reflection-3d.py` | Across a vector, in a plane `B`, and from the plane's normal `n = B I⁻¹`: the mirror in `B` is minus the reflection across `n` |
 | `defining-g2` | `defining-g2.py` | Modelled on `notebooks/displaymv.py`: blades as constants, addition, the three rules, associativity, one example of each kind, the kind of each product, grades, how blades resolve when plotted; opens with a subsets (Venn) diagram |
 | `one-dimension` | `one-dimension.py` | `f = translate(b) @ uniform_scale(m)`; graph-paper subsets, then each input `x * e_1` (x = −5..5) beside its output on a parallel number line, stacked so a tilted head sees the line |

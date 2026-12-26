@@ -1,11 +1,11 @@
-# Book proof: rotate from the direction of a to the direction of b (2D, standard position)
+# Book proof: rotate from the direction of a to the direction of b (2D, the natural basis)
 
 **Created:** 2026-10-08 (William Emerison Six <billsix@gmail.com>) · **Completed:**
 2026-10-08
 
 A new Part I book page, `book/docs/proof-rotate-from-a-to-b.rst` (after "Proof:
 Rotate"), deriving how to **rotate the direction of `a` onto the direction of `b`** in
-2D by **reduction to standard position** — the same change-of-frame style the projection
+2D by **reduction to the natural basis** — the same change-of-frame style the projection
 proof uses — then collapsing it to a closed coordinate formula with no angle named.
 Delivered as Lean (machine-checked), the prose page, and four ePiX diagrams with `a`,
 `b` **not** unit length. This is the **angle-based** construction (reads cos/sin off the
@@ -14,8 +14,8 @@ as a separate later payoff
 (`tasks/archive/2026/10/19/book-rotation-from-vectors-no-angle.md`). The follow-up —
 reusing this in the projection proof — was done once the maintainer approved this page
 (`tasks/archive/2026/10/08/projection-proof-use-rotate-from-a-to-b.md`). Durable
-account: `tasks/reference/reduction-to-standard-position.md` ("2D — rotate from
-direction `a` to direction `b`").
+account: `tasks/reference/reduction-to-natural-basis.md` ("2D — rotate from direction
+`a` to direction `b`").
 
 ## The construction
 
@@ -42,7 +42,7 @@ and the signed area. Applied to `a`, it lands on `(|a|/|b|)·b` — `b`'s direct
 ## What was done
 
 - **Lean** — new `proofs/GacalcProofs/RotateFromTo2D.lean` (𝒢₂), registered in
-  `GacalcProofs.lean`, built on `StandardPosition2D.lean`'s `rotPlane`: `rotPlane_comp`
+  `GacalcProofs.lean`, built on `NaturalBasis2D.lean`'s `rotPlane`: `rotPlane_comp`
   (composition = angle addition, so rotPlanes commute), **`rotPlane_conj_collapse`**
   (conjugation by a unit `(cos,sin)` = the middle rotation), `bprime_coords`,
   `cs_a_unit`, **`rotateFromTo_collapse`** (3-step sandwich = the single coordinate
@@ -85,8 +85,7 @@ and the signed area. Applied to `a`, it lands on `(|a|/|b|)·b` — `b`'s direct
 - `book/docs/proof-rotate.rst` — the rotation-by-an-angle this builds on (comes right
   before).
 - `book/docs/proof-projection.rst` — the change-of-frame proof whose style this mirrors.
-- `tasks/reference/reduction-to-standard-position.md` — the theme + the harvested
-  account.
+- `tasks/reference/reduction-to-natural-basis.md` — the theme + the harvested account.
 - `tasks/archive/2026/10/19/book-rotation-from-vectors-no-angle.md` — the complementary
   angle-free version.
 - `tasks/archive/2026/10/08/projection-proof-use-rotate-from-a-to-b.md` — the follow-up.

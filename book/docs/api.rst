@@ -54,10 +54,10 @@ API Reference
 .. automodule:: gacalc.frame
    :members:
 
-``gacalc.standardposition``
+``gacalc.naturalbasis``
 ---------------------------
 
-.. automodule:: gacalc.standardposition
+.. automodule:: gacalc.naturalbasis
    :members:
 
 ``gacalc.nbdisplay``

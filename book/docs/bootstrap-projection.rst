@@ -22,7 +22,7 @@ are trivial: keep the first coordinate for the projection, the second coordinate
 So rotate :math:`\vec{\mathbf{a}}` onto the :math:`\vec{\mathbf{e}}_1` axis, carrying :math:`\vec{\mathbf{x}}` along, read off the two
 coordinates there, and rotate back.
 
-.. figure:: _static/epix/sp2.*
+.. figure:: _static/epix/nb2.*
    :align: center
    :alt: the angle theta that a makes with the e1 axis
 
@@ -41,7 +41,7 @@ Call that rotation :math:`R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}`, from :math
 :eq:`eq-bootstrap-rotation` it sends :math:`\vec{\mathbf{a}}` to :math:`|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1`, and its
 inverse, the same rotation with the sine negated, sends it back.
 
-.. figure:: _static/epix/sp3.*
+.. figure:: _static/epix/nb3.*
    :align: center
    :alt: x and a rotated so a lies on the e1 axis
 
@@ -64,8 +64,8 @@ The definition
 --------------
 
 The projection of :math:`\vec{\mathbf{x}}` onto :math:`\vec{\mathbf{a}}` and its rejection from
-:math:`\vec{\mathbf{a}}` are the base cases :eq:`eq-bootstrap-projection-base`, done in
-:math:`\vec{\mathbf{a}}`'s standard position:
+:math:`\vec{\mathbf{a}}` are the base cases :eq:`eq-bootstrap-projection-base`, done
+with :math:`\vec{\mathbf{a}}` rotated onto :math:`\vec{\mathbf{e}}_1`:
 
 .. math::
    :label: eq-bootstrap-projection-definition
@@ -82,9 +82,9 @@ of :math:`\vec{\mathbf{x}}` along :math:`\vec{\mathbf{a}}` depends on nothing el
 lies along :math:`\vec{\mathbf{e}}_1` the rotation does nothing, and
 :eq:`eq-bootstrap-projection-definition` gives back the base cases.
 
-.. figure:: _static/epix/sp4.*
+.. figure:: _static/epix/nb4.*
    :align: center
-   :alt: in standard position, the projection is the first coordinate of x-prime and the rejection its second coordinate
+   :alt: with a on the e_1 axis, the projection is the first coordinate of x-prime and the rejection its second coordinate
 
 The formula
 -----------
@@ -98,7 +98,7 @@ rotated input, :math:`\vec{\mathbf{x}}' = R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}
    x'_1 = \frac{a_1 * x_1 + a_2 * x_2}{|\vec{\mathbf{a}}|}, \qquad
    x'_2 = \frac{a_1 * x_2 - a_2 * x_1}{|\vec{\mathbf{a}}|}:
 
-:math:`\vec{\mathbf{x}}`'s coordinates in :math:`\vec{\mathbf{a}}`'s standard position, the signed lengths of
+:math:`\vec{\mathbf{x}}`'s coordinates with :math:`\vec{\mathbf{a}}` rotated onto :math:`\vec{\mathbf{e}}_1`, the signed lengths of
 its projection onto :math:`\vec{\mathbf{a}}` and of its rejection. Keep :math:`x'_1 * \vec{\mathbf{e}}_1` and rotate
 back. :math:`(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^{-1}` sends :math:`\vec{\mathbf{e}}_1` to the unit vector
 :math:`\vec{\mathbf{a}} / |\vec{\mathbf{a}}|`, so
@@ -123,7 +123,7 @@ The two add back to :math:`\vec{\mathbf{x}}`,
 :math:`\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) + \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) = \vec{\mathbf{x}}`,
 because :math:`x'_1 * \vec{\mathbf{e}}_1 + x'_2 * \vec{\mathbf{e}}_2` was the whole rotated :math:`\vec{\mathbf{x}}`.
 
-.. figure:: _static/epix/sp5.*
+.. figure:: _static/epix/nb5.*
    :align: center
    :alt: rotated back, the projection of x along a and the rejection across a
 
@@ -138,14 +138,14 @@ a reader running it can change the vectors and rerun. It checks the base cases
 projecting twice changes nothing, that the rejection has no part along :math:`\vec{\mathbf{a}}`, and that the two
 parts add back to :math:`\vec{\mathbf{x}}`.
 
-Lean, in ``proofs/GacalcProofs/StandardPosition2D.lean``, where the input is named
+Lean, in ``proofs/GacalcProofs/NaturalBasis2D.lean``, where the input is named
 ``a`` and the constant ``b``:
-``projectSP_eq_proj`` and ``rejectSP_eq_reject`` (the construction equals the projection
+``projectNB_eq_proj`` and ``rejectNB_eq_reject`` (the construction equals the projection
 and rejection), ``proj_onto_x_axis`` and ``reject_onto_x_axis`` (the base cases
 :eq:`eq-bootstrap-projection-base`: projecting onto the :math:`\vec{\mathbf{e}}_1` axis keeps the first coordinate,
 rejecting from it keeps the second coordinate),
 ``proj_rotPlane_equivariant`` (rotating, then projecting, equals projecting, then rotating)
-and ``unalignSP_alignSP`` (the rotation back undoes the rotation).
+and ``unalignNB_alignNB`` (the rotation back undoes the rotation).
 
 .. toctree::
    :maxdepth: 1

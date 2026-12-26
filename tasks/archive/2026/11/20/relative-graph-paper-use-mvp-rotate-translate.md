@@ -48,10 +48,10 @@ top down" (the same with `relative_basis=True`), and two screen sequences (`tran
 - **`translate` is cited from `vector-addition`,** which defines it.
 - **`rotation-graph-paper` lost its "Turning, then sliding" section and its companion
   notebook.** `notebooks/rotation-graph-paper.py` was the rotate + translate sequence
-  (`T_b ∘ R`, with `standardposition.rotation_from_to(e₁, e₁ + e₂)`, a 45° turn); its
-  cells became the new `notebooks/relative-graph-paper.py`, which `git rm`'d the old
-  file. The page keeps the `graphpaper1`–`graphpaper5` pictures and ends with a pointer
-  to the next page.
+  (`T_b ∘ R`, with `naturalbasis.rotation_from_to(e₁, e₁ + e₂)`, a 45° turn); its cells
+  became the new `notebooks/relative-graph-paper.py`, which `git rm`'d the old file. The
+  page keeps the `graphpaper1`–`graphpaper5` pictures and ends with a pointer to the
+  next page.
 
 ## What changed
 

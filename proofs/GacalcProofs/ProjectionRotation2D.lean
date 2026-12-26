@@ -6,8 +6,8 @@ import GacalcProofs.Sandwich
 
 /-! # A general rotation defined from project/reject — the 𝒢₂ parallel
 
-    The 2D companion of `ProjectionRotation3D.lean` (the 𝒢₃ step 3 of the reduce-to-standard-position
-    bootstrap arc, `tasks/reference/reduction-to-standard-position.md`). It mirrors that file exactly:
+    The 2D companion of `ProjectionRotation3D.lean` (the 𝒢₃ step 3 of the reduce-to-natural-basis
+    bootstrap arc, `tasks/reference/reduction-to-natural-basis.md`). It mirrors that file exactly:
     define a *general* rotation "from `f` to `t`" out of **projection / rejection**, split `v` into its
     in-plane part (turned through the from→to angle by `· f̂ · t̂`) and its perpendicular part (left
     fixed), then show it carries `f ↦ t`, is an isometry, and agrees with the versor sandwich.

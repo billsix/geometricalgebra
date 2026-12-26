@@ -12,7 +12,7 @@
 # ---
 
 # %% [markdown]
-# # rotate_ab_step2 — in standard position, rotate $\vec{\mathbf{e}}_1$ onto $\vec{\mathbf{b}}'$
+# # rotate_ab_step2 — with $\vec{\mathbf{a}}$ on the axis, rotate $\vec{\mathbf{e}}_1$ onto $\vec{\mathbf{b}}'$
 #
 # Step 2: with $\vec{\mathbf{a}}$ on the e_1 axis, rotate $\vec{\mathbf{e}}_1$ up onto
 # $\vec{\mathbf{b}}'$ by the angle $\theta$ — read straight off $\vec{\mathbf{b}}'$'s
