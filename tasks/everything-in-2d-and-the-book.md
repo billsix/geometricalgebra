@@ -230,6 +230,34 @@ The cross product; volume and signed volume; the dual of a plane as its normal; 
 plane by plane; a trivector cancelling in the sandwich; the wedge by coordinate planes;
 quaternions; vectors with four or more coordinates.
 
+## Unit 1: what was added (2026-12-26)
+
+Items 1 to 27, 29 to 31, 33 to 37 and 39 to 41 are in `notebooks/everything-in-2d.py`,
+each at the end of the section the list names (item 8's product form and items 23 to 27
+at the end of "More than two factors"). The notebook grew from 3,760 lines to about
+5,040, and its opening contents list names the new topics.
+
+- **Figures:** no new figure function. The added cells call the figure modules of the
+  notebooks the topics came from (`geometry_from_vectors`, `vector_addition`,
+  `vectors_as_number_lines`, `plotting_a_table`, `relative_graph_paper`, `orthogonal`,
+  `product_from_projection`, and `reflection`'s `back`).
+- **Names:** the triangle's third corner is `x` and the parallelogram's fourth is
+  `a + x - b`, so no new symbolic vector was needed. New symbols: `lambda` (a fraction
+  of a trip), `s`, `phi`, `mu`, `nu`, `m_1`, `m_2`, and a second, positive `theta` for
+  the exponential (gacalc's `exp` simplifies only for a positive angle).
+- **Item 19's check is at the plot values,** not symbolic: sympy does not simplify a
+  rotation by `atan2` of two symbolic numbers.
+- **Item 27's "no inverse" case is a sentence.** The cell that caught gacalc's error
+  needed a `print`, which the format gate rejects.
+- **Twins:** the two general-element checks carry `twin: GacalcProofs.G2.mul_assoc` and
+  `twin: GacalcProofs.G2.mul_add`.
+
+Checked: the notebook runs start to finish in the container (19 s),
+`entrypoint/format.sh` exits 0, `basedpyright notebooks/` reports 0 errors, and
+`tools/check_annotations.py` lists nothing for this notebook. Not done: nobody has
+looked at the new figures or the rendered chains; the notebook is outside the book
+(`book/docs/conf.py` excludes it), so `make docs` does not build it.
+
 ## Decisions
 
 - A long topic (the frames and QR pages, the reciprocal frame) is taken into the 2D
