@@ -1,6 +1,6 @@
 # Fixes to the 2D notebook's figures and steps
 
-**Status:** proposed — needs go-ahead and answers to the open questions
+**Status:** proposed — needs go-ahead
 
 **Priority:** 3
 
@@ -53,14 +53,14 @@ has been looked at as a PNG, and `make format` passes.
 For 7, 9 and 10 the maintainer suggested other values, perhaps a vector in the second
 quadrant.
 
-## Open questions
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-26)
 
-1. For the crowded figures (items 7, 9, 10): move the shared `x` to `(-1, 3)` in the
-   second quadrant, and give the half-turn figure its own wider pair, `a = (2, 1)` and
-   `b = (-3, 2)`, leaving the shared `a` and `b` alone (recommended)? Changing the
-   shared `b` instead changes every figure in the notebook.
-2. Item 6: should the three turns be shown first and then shown equal to the two-turn
-   composition (recommended), or should they replace the two-turn composition?
-3. Item 3: one sheet of graph paper spanned by `a` and `b`, with a point `x` and `2 * x`
-   counted on it (recommended), or two sheets side by side, the original and the one `f`
-   stretches?
+- **Crowded figures:** the shared `x` moves to `(-1, 3)`; the half-turn figure gets its
+  own pair, `a = (2, 1)` and `b = (-3, 2)`. The shared `a` and `b` stay.
+- **Rotation from `a` to `b`: the three turns only.** The two-turn composition goes, in
+  the code, the prose and the figures. `a` and `b` move relative to each other, so no
+  step may leave `b` where it was, measured against the natural basis, while the plane
+  has turned: the first turn carries `a`, `b` and `x` together, to `a'`, `b'` and `x'`.
+  This replaces the earlier request for a composition of two functions.
+- **`f(x) = 2 * x`:** one sheet of graph paper spanned by `a` and `b`, with `x` and
+  `2 * x` counted on it (the agent's recommendation).
