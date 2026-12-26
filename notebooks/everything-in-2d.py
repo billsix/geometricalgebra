@@ -34,22 +34,23 @@
 # for the coordinates, every term cancelling. To see other pictures, change the plot
 # values and rerun.
 #
-# 1. Vectors: add, subtract, scale, length
+# 1. Vectors: add, subtract, scale, length; points, segments, midpoints, triangles;
+#    translating the plane
 # 2. Functions along $\vec{\mathbf{e}}_1$: m * x + b, temperatures, time and
 #    distance
 # 3. Project onto $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, and reject from them
-# 4. The quarter turn
+# 4. The quarter turn; plotting a table; the perpendicular bisector
 # 5. Rotate from $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$
-# 6. Rotate by an angle
+# 6. Rotate by an angle; turn and slide, read two ways
 # 7. Rotate from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$
 # 8. Project onto $\vec{\mathbf{a}}$, reject from $\vec{\mathbf{a}}$
 # 9. Reflect across $\vec{\mathbf{a}}$
-# 10. The geometric product, its dot and its wedge
+# 10. The geometric product, its dot and its wedge; the angle; a triangle's area
 # 11. The rules for $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, and more than two
-#     factors
-# 12. The same operations, as products
+#     factors; general elements, grades, the reverse, the size, the inverse
+# 12. The same operations, as products; the exponential and rotors
 # 13. A frame, and making it perpendicular
-# 14. QR
+# 14. QR, matrices, and what a linear map does to areas
 # 15. The dual
 # 16. The reciprocal frame
 # 17. The frame's inverse, four ways
@@ -106,7 +107,10 @@ from gacalc.epixscene.figures import (
 from gacalc.epixscene.figures import dual as dual_figures
 from gacalc.epixscene.figures import everything_in_2d as figures
 from gacalc.epixscene.figures import geometric_product as rotor_product_figures
+from gacalc.epixscene.figures import geometry_from_vectors as geometry_figures
 from gacalc.epixscene.figures import one_dimension as line_figures
+from gacalc.epixscene.figures import orthogonal as perpendicular_figures
+from gacalc.epixscene.figures import plotting_a_table as table_figures
 from gacalc.epixscene.figures import product_from_projection as landed_figures
 from gacalc.epixscene.figures import proof_rotate as direction_figures
 from gacalc.epixscene.figures import proof_rotate_from_a_to_b as from_to_figures
@@ -116,6 +120,9 @@ from gacalc.epixscene.figures import reference_magnitude as length_figures
 from gacalc.epixscene.figures import reference_reciprocal_frame as reciprocal_figures
 from gacalc.epixscene.figures import reference_rotation as angle_figures
 from gacalc.epixscene.figures import reflection as reflection_figures
+from gacalc.epixscene.figures import relative_graph_paper as sheet_figures
+from gacalc.epixscene.figures import vector_addition as addition_figures
+from gacalc.epixscene.figures import vectors_as_number_lines as number_line_figures
 from gacalc.frame import Frame, InverseMethod
 from gacalc.functions import (
     ROTATION_NAME,
@@ -135,8 +142,11 @@ from gacalc.nbdisplay import (
     values_for,
 )
 from gacalc.transforms import (
+    compose_intermediate_fns,
     coordinate_along,
+    plane_rotation,
     projection_rotation,
+    scale_non_uniform,
     translate,
     uniform_scale,
     versor_rotation,
@@ -312,6 +322,205 @@ def show_perpendicular(u: Vector, v: Vector) -> None:
 # vector passes both tests against every vector.
 
 # %% [markdown]
+# **Subtracting is adding the negative,**
+# $\vec{\mathbf{a}} - \vec{\mathbf{b}} = \vec{\mathbf{a}} + (-1 * \vec{\mathbf{b}})$.
+#
+# **Check:**
+
+# %%
+show_equal(
+    r"\vec{\mathbf{a}} - \vec{\mathbf{b}}",
+    a - b,
+    a + (-1 * b),
+    r"\vec{\mathbf{a}} + (-1 * \vec{\mathbf{b}})",
+)
+
+# %% [markdown]
+# **A point is the tip of a vector from the origin. The points on the way from
+# $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$ are
+# $\vec{\mathbf{a}} + \lambda * (\vec{\mathbf{b}} - \vec{\mathbf{a}})$:** start at
+# $\vec{\mathbf{a}}$ and go the fraction $\lambda$ of the trip
+# $\vec{\mathbf{b}} - \vec{\mathbf{a}}$.
+
+# %%
+fraction: sympy.Symbol = sympy.Symbol("lambda", real=True)
+on_the_way: Vector = a + G.from_real(fraction) * (b - a)
+on_the_way
+
+# %% [markdown]
+# At $\lambda = 0$ it is $\vec{\mathbf{a}}$, and at $\lambda = 1$ it is
+# $\vec{\mathbf{b}}$. Every $\lambda$ from $0$ to $1$ gives a point between them: the
+# **segment**.
+
+# %%
+show(at_values(on_the_way, [(fraction, 0)]), at_values(on_the_way, [(fraction, 1)]))
+
+# %% [markdown]
+# **The midpoint is half the sum, $\frac{1}{2} * (\vec{\mathbf{a}} + \vec{\mathbf{b}})$,
+# and it cuts the segment into two equal trips.**
+#
+# **Why:** it is the point at $\lambda = \frac{1}{2}$, and
+# $\vec{\mathbf{a}} + \frac{1}{2} * (\vec{\mathbf{b}} - \vec{\mathbf{a}})$ is half of
+# each.
+
+# %%
+midpoint: Vector = (a + b) / 2
+midpoint
+
+# %%
+geometry_figures.segment(a=a, b=b, m=midpoint, values=values)
+
+# %% [markdown]
+# **Check:** the point at $\lambda = \frac{1}{2}$ is the midpoint.
+
+# %%
+show_equal(
+    r"\text{halfway}",
+    at_values(on_the_way, [(fraction, sympy.Rational(1, 2))]),
+    midpoint,
+    r"\frac{1}{2} * (\vec{\mathbf{a}} + \vec{\mathbf{b}})",
+)
+
+# %% [markdown]
+# **Check:** the trip to the midpoint is the trip on from it.
+
+# %%
+show_equal(
+    r"\vec{\mathbf{m}} - \vec{\mathbf{a}}",
+    midpoint - a,
+    b - midpoint,
+    r"\vec{\mathbf{b}} - \vec{\mathbf{m}}",
+)
+
+# %% [markdown]
+# **Let $\lambda$ run further.** With $\lambda \ge 0$ the same formula is the **ray**
+# from $\vec{\mathbf{a}}$ through $\vec{\mathbf{b}}$ (green), with $\lambda \le 0$ the
+# opposite ray (blue), and with every $\lambda$ the whole **line**. The points at
+# $\lambda = 2$ and $\lambda = -1$:
+
+# %%
+show(at_values(on_the_way, [(fraction, 2)]), at_values(on_the_way, [(fraction, -1)]))
+
+# %%
+geometry_figures.whole_line(
+    a=a, b=b, segment_point=on_the_way, t=fraction, values=values
+)
+
+# %% [markdown]
+# **A triangle is a closed trip: its three sides, walked in order, add to zero.** Take
+# the corners $\vec{\mathbf{a}}$, $\vec{\mathbf{b}}$ and $\vec{\mathbf{x}}$.
+#
+# **Why:** the first two sides together are the direct trip from $\vec{\mathbf{a}}$ to
+# $\vec{\mathbf{x}}$, and the third side is that trip backwards.
+
+# %%
+(b - a) + (x - b) + (a - x)
+
+# %% [markdown]
+# **The midsegment is parallel to the third side and half as long.** It joins the
+# midpoints of the two sides that leave $\vec{\mathbf{a}}$.
+#
+# **Why:** the two midpoints are $\frac{1}{2} * (\vec{\mathbf{a}} + \vec{\mathbf{b}})$
+# and $\frac{1}{2} * (\vec{\mathbf{a}} + \vec{\mathbf{x}})$. Subtract, and
+# $\vec{\mathbf{a}}$ cancels.
+
+# %%
+midpoint_to_x: Vector = (a + x) / 2
+midpoint_to_x - midpoint
+
+# %%
+geometry_figures.triangle(
+    a=a, b=b, c=x, m_ab=midpoint, m_ac=midpoint_to_x, values=values
+)
+
+# %% [markdown]
+# **Check:** the midsegment is half the third side.
+
+# %%
+show_equal(
+    r"\vec{\mathbf{m}}_{ax} - \vec{\mathbf{m}}_{ab}",
+    midpoint_to_x - midpoint,
+    (x - b) / 2,
+    r"\frac{1}{2} * (\vec{\mathbf{x}} - \vec{\mathbf{b}})",
+)
+
+# %% [markdown]
+# **The diagonals of a parallelogram cut each other in half.** Four corners in order,
+# $\vec{\mathbf{a}}$, $\vec{\mathbf{b}}$, $\vec{\mathbf{x}}$, $\vec{\mathbf{d}}$, are a
+# parallelogram when the side from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$ and the
+# side from $\vec{\mathbf{d}}$ to $\vec{\mathbf{x}}$ are the same trip, which makes
+# $\vec{\mathbf{d}} = \vec{\mathbf{a}} + \vec{\mathbf{x}} - \vec{\mathbf{b}}$.
+#
+# **Why:** then
+# $\vec{\mathbf{a}} + \vec{\mathbf{x}} = \vec{\mathbf{b}} + \vec{\mathbf{d}}$, and half
+# of each side of that is the midpoint of a diagonal.
+#
+# **Check:** the two diagonals have the same midpoint.
+
+# %%
+fourth_corner: Vector = a + x - b
+show_equal(
+    r"\frac{1}{2} * (\vec{\mathbf{a}} + \vec{\mathbf{x}})",
+    (a + x) / 2,
+    (b + fourth_corner) / 2,
+    r"\frac{1}{2} * (\vec{\mathbf{b}} + \vec{\mathbf{d}})",
+)
+
+# %% [markdown]
+# **A point has no number of its own: it has a number on a number line.** The point
+# $\lambda * \vec{\mathbf{a}}$ reads $\lambda$ on $\vec{\mathbf{a}}$'s line. On the line
+# of $s * \vec{\mathbf{a}}$, whose steps are $s$ times as long, the same point reads
+# $\lambda / s$.
+#
+# **Why:** $\lambda * \vec{\mathbf{a}} = (\lambda / s) * (s * \vec{\mathbf{a}})$.
+
+# %%
+step: sympy.Symbol = sympy.Symbol("s", real=True, nonzero=True)
+sympy.simplify(
+    sympy.sympify(
+        coordinate_along(G.from_real(fraction) * a, along=G.from_real(step) * a)
+    )
+)
+
+# %% [markdown]
+# The point $3 * \vec{\mathbf{a}}$, read on $\vec{\mathbf{a}}$'s line (green) and on the
+# line of $2 * \vec{\mathbf{a}}$ (blue): $3$ on one, $1.5$ on the other.
+
+# %%
+number_line_figures.two_lines(v=a, p=3 * a, values=values)
+
+# %% [markdown]
+# **Translate: add the same vector to every point.** $T_{\vec{\mathbf{b}}}$ slides the
+# whole sheet of graph paper by $\vec{\mathbf{b}}$.
+
+# %%
+slide: InvertibleFunction[Vector] = translate(b=b)
+slide(x)
+
+# %%
+addition_figures.lattice(b=b, values=values)
+
+# %% [markdown]
+# **The slid sheet's origin is at $\vec{\mathbf{b}}$.** A point that is carried along
+# keeps its coordinates on the slid sheet: still $x_1$ and $x_2$ steps, counted from the
+# sheet's own origin.
+
+# %%
+slide(0 * e_1)
+
+# %% [markdown]
+# **Sliding back by $-\vec{\mathbf{b}}$ undoes it,** and `slide.at(0.5)` is the sheet
+# slid half way.
+#
+# **Check:** there and back.
+
+# %%
+inverse(slide)(slide(x))
+
+# %%
+slide.at(0.5)(x)
+
+# %% [markdown]
 # ## Functions along $\vec{\mathbf{e}}_1$: m * x + b, temperatures, time and distance
 #
 # Here the input points along $\vec{\mathbf{e}}_1$ only:
@@ -484,6 +693,28 @@ figures.time_and_distance(speed=2, start=1, time=3)
 
 # %%
 set_basis_names()
+
+# %% [markdown]
+# **The order of two functions matters.** $T_{b} \circ S_{m}$ scales and then slides;
+# $S_{m} \circ T_{b}$ slides and then scales, and the slide is scaled with it.
+
+# %%
+slide_then_scale: InvertibleFunction[Vector] = uniform_scale(m=m) @ translate(b=shift)
+show(f(x_on_line), slide_then_scale(x_on_line))
+
+# %% [markdown]
+# **A translate is undone by the translate the other way,**
+# $T_{b}^{-1} = T_{-b}$.
+#
+# **Check:**
+
+# %%
+show_equal(
+    r"T_{b}^{-1}(\vec{\mathbf{x}})",
+    inverse(translate(b=shift))(x_on_line),
+    translate(b=-1 * shift)(x_on_line),
+    r"T_{-b}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # ## Project onto $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, reject from them
@@ -711,6 +942,35 @@ show_equal(
 )
 
 # %% [markdown]
+# **A stretch with its own factor for each axis** multiplies the projection onto
+# $\vec{\mathbf{e}}_1$ by $m_1$ and the projection onto $\vec{\mathbf{e}}_2$ by $m_2$.
+# With $m_1 = m_2$ it is the uniform scale. It has an inverse when neither factor is
+# zero: divide each part by its factor.
+
+# %%
+m_1: sympy.Symbol = sympy.Symbol("m_1", real=True, nonzero=True)
+m_2: sympy.Symbol = sympy.Symbol("m_2", real=True, nonzero=True)
+stretch: InvertibleFunction[Vector] = scale_non_uniform(m_1, m_2)
+stretch(x)
+
+# %% [markdown]
+# **Check:** it is $m_1$ of one part plus $m_2$ of the other.
+
+# %%
+show_equal(
+    r"\text{the stretch}",
+    stretch(x),
+    G.from_real(m_1) * project_onto_e_1(x) + G.from_real(m_2) * project_onto_e_2(x),
+    r"m_1 * \operatorname{proj}_{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}}) + m_2 * \operatorname{proj}_{\vec{\mathbf{e}}_2}(\vec{\mathbf{x}})",
+)
+
+# %% [markdown]
+# **Check:** there and back.
+
+# %%
+inverse(stretch)(stretch(x))
+
+# %% [markdown]
 # ## The quarter turn
 #
 # **A projection is a number times the vector it lies along. That number is the
@@ -916,6 +1176,93 @@ show_equal(
     x.rotate_90_degrees(),
     rotate_90_degrees()(x),
     r"R_{\pi/2}(\vec{\mathbf{x}})",
+)
+
+# %% [markdown]
+# **Plotting a table is a quarter turn.** A function along $\vec{\mathbf{e}}_1$ takes an
+# input on the line to an output on the same line. To plot a row, turn the output a
+# quarter and put it at the tip of its input:
+#
+# $$\vec{\mathbf{p}}(\vec{\mathbf{x}}) = \vec{\mathbf{x}} + R_{\pi/2}(f(\vec{\mathbf{x}}))$$
+#
+# For $f(\vec{\mathbf{x}}) = m * \vec{\mathbf{x}} + b_1 * \vec{\mathbf{e}}_1$ from
+# "Functions along $\vec{\mathbf{e}}_1$":
+
+# %%
+plotted: Vector = x_on_line + rotate_90_degrees()(f(x_on_line))
+plotted
+
+# %% [markdown]
+# **Check:** it is the point $(x_1, m * x_1 + b_1)$ of the graph paper.
+
+# %%
+show_equal(
+    r"\text{the plotted point}",
+    plotted,
+    x_on_line + G.from_real(m * x_1 + b_1) * e_2,
+    r"x_1 * \vec{\mathbf{e}}_1 + (m * x_1 + b_1) * \vec{\mathbf{e}}_2",
+)
+
+# %% [markdown]
+# One row, at $x_1 = 2$ with $m = 2$ and $b_1 = 1$: the input in black, the turned
+# output in purple from its tip.
+
+
+# %%
+def output_number(input_number: int) -> sympy.Expr:
+    """The output's coordinate at ``input_number``, at ``line_values``."""
+    return sympy.sympify(output_at(input_number))
+
+
+table_figures.point(output_number=output_number)
+
+# %% [markdown]
+# Every row of the table. The dots are the graph of $y = m * x + b$:
+
+# %%
+table_figures.graph(
+    inputs=inputs, outputs=[output_number(input_number) for input_number in inputs]
+)
+
+# %% [markdown]
+# **Nothing in that used a straight line.** The same steps for the function that squares
+# its input's coordinate give a parabola:
+
+
+# %%
+def square(vector: Vector) -> Vector:
+    """The vector whose coordinate along ``e_1`` is the square of ``vector``'s."""
+    number: Real = coordinate_1(vector)
+    return G.from_real(number * number) * e_1
+
+
+x_on_line + rotate_90_degrees()(square(x_on_line))
+
+# %%
+table_figures.parabola()
+
+# %% [markdown]
+# **Every point of a segment's perpendicular bisector is as far from one end as from the
+# other.** The bisector passes through the midpoint and runs along the quarter turn of
+# $\vec{\mathbf{b}} - \vec{\mathbf{a}}$; a point of it is $\lambda$ steps of that
+# quarter turn from the midpoint.
+#
+# **Why:** the trips from that point to the two ends are the hypotenuses of two right
+# triangles with the same legs, half the segment and $\lambda$ steps across.
+
+# %%
+on_bisector: Vector = midpoint + G.from_real(fraction) * rotate_90_degrees()(b - a)
+on_bisector
+
+# %% [markdown]
+# **Check:** the two distances, squared.
+
+# %%
+show_equal(
+    r"|\vec{\mathbf{p}} - \vec{\mathbf{a}}|^2",
+    (on_bisector - a).magnitude_squared(),
+    (on_bisector - b).magnitude_squared(),
+    r"|\vec{\mathbf{p}} - \vec{\mathbf{b}}|^2",
 )
 
 # %% [markdown]
@@ -1197,7 +1544,12 @@ blend_figures.blend(
 # **Check:** the rotation built from the definition is the blend.
 
 # %%
-show_equal(rotation_by(theta)(x), blend)
+show_equal(
+    r"\text{the rotation from the definition}",
+    rotation_by(theta)(x),
+    blend,
+    r"\text{the blend}",
+)
 
 # %% [markdown]
 # **A rotation commutes with the quarter turn. So it is fixed by where it sends one
@@ -1222,7 +1574,88 @@ show_equal(
 # **Check:** gacalc's rotation is $R_\theta(\vec{\mathbf{x}})$.
 
 # %%
-show_equal(x.rotate(theta), rotation_by(theta)(x))
+show_equal(
+    r"\text{gacalc's rotation}",
+    x.rotate(theta),
+    rotation_by(theta)(x),
+    r"R_\theta(\vec{\mathbf{x}})",
+)
+
+# %% [markdown]
+# **Two rotations add their angles,
+# $R_\phi \circ R_\theta = R_{\theta + \phi}$, and $R_{-\theta}$ undoes $R_\theta$.**
+#
+# **Why:** a rotation adds its angle to every vector's angle and keeps its length, so
+# two of them add both angles. In the blend, that is the formulas for the cosine and the
+# sine of a sum.
+#
+# **Check:** two turns against one.
+
+# %%
+phi: sympy.Symbol = sympy.Symbol("phi", real=True)
+show_equal(
+    r"R_\phi(R_\theta(\vec{\mathbf{x}}))",
+    rotation_by(phi)(rotation_by(theta)(x)),
+    rotation_by(theta + phi)(x),
+    r"R_{\theta + \phi}(\vec{\mathbf{x}})",
+)
+
+# %% [markdown]
+# **Check:** there and back.
+
+# %%
+show_equal(
+    r"R_{-\theta}(R_\theta(\vec{\mathbf{x}}))",
+    rotation_by(-theta)(rotation_by(theta)(x)),
+    x,
+    r"\vec{\mathbf{x}}",
+)
+
+# %% [markdown]
+# **Turn, then slide: $T_{\vec{\mathbf{b}}} \circ R_\theta$.** A rotation keeps the
+# origin where it is, and a translate moves it, so this composition carries the sheet's
+# origin to $\vec{\mathbf{b}}$:
+
+# %%
+turn_then_slide: InvertibleFunction[Vector] = slide @ rotation_by(theta)
+turn_then_slide(0 * e_1)
+
+# %%
+sheet_figures.sheet(function=turn_then_slide, values=values)
+
+# %% [markdown]
+# **The order matters.** Slide first and turn after, and the slide is turned too: the
+# origin lands at $R_\theta(\vec{\mathbf{b}})$.
+
+# %%
+slide_then_turn: InvertibleFunction[Vector] = rotation_by(theta) @ slide
+slide_then_turn(0 * e_1)
+
+# %%
+sheet_figures.sheet(function=slide_then_turn, values=values)
+
+# %% [markdown]
+# **One composition reads two ways.** Read $T_{\vec{\mathbf{b}}} \circ R_\theta$ from
+# the right, and every step is measured on the standard sheet: turn about the standard
+# origin, then slide by $\vec{\mathbf{b}}$. Read it from the left, and every step is
+# measured on the sheet as the steps before have left it: slide the sheet by
+# $\vec{\mathbf{b}}$, then turn it about its own origin, which is now at
+# $\vec{\mathbf{b}}$. The steps in between differ and the end is the same.
+#
+# **Why:** both readings end with the same function.
+#
+# **Check:** the last step of the reading from the left is the composition.
+
+# %%
+relative_steps: list[InvertibleFunction[Vector]] = list(
+    compose_intermediate_fns([slide, rotation_by(theta)], relative_basis=True)
+)
+show_equal(
+    r"\text{read from the left}",
+    relative_steps[-1](x),
+    turn_then_slide(x),
+    r"T_{\vec{\mathbf{b}}}(R_\theta(\vec{\mathbf{x}}))",
+)
 
 # %% [markdown]
 # ## Rotate from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$
@@ -1431,6 +1864,43 @@ show_equal(
 show_equal(naturalbasis.rotation_from_to(from_vector=a, to_vector=b)(x), rotated)
 
 # %% [markdown]
+# **Only the two directions matter.** Rescale $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$
+# by positive numbers $\mu$ and $\nu$ and the rotation is the same one.
+#
+# **Why:** a positive multiple of a vector has the same angle from the
+# $\vec{\mathbf{e}}_1$ axis.
+#
+# **Check:**
+
+# %%
+mu: sympy.Symbol = sympy.Symbol("mu", positive=True)
+nu: sympy.Symbol = sympy.Symbol("nu", positive=True)
+show_equal(
+    r"R_{\mu * \vec{\mathbf{a}}}^{\nu * \vec{\mathbf{b}}}(\vec{\mathbf{x}})",
+    rotation_from_to(from_vector=G.from_real(mu) * a, to_vector=G.from_real(nu) * b)(x),
+    rotated,
+    r"R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}})",
+)
+
+# %% [markdown]
+# **Two turns are enough: $\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$, then
+# $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{b}}$.**
+#
+# **Why:** the first subtracts $\vec{\mathbf{a}}$'s angle and the second adds
+# $\vec{\mathbf{b}}$'s, which together add the angle from $\vec{\mathbf{a}}$ to
+# $\vec{\mathbf{b}}$.
+#
+# **Check:**
+
+# %%
+show_equal(
+    r"R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}}(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}(\vec{\mathbf{x}}))",
+    rotation_from_e_1(b)(rotation_to_e_1(a)(x)),
+    rotated,
+    r"R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{x}})",
+)
+
+# %% [markdown]
 # ## Project onto $\vec{\mathbf{a}}$, reject from $\vec{\mathbf{a}}$
 #
 # **Turn $\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$, project there, turn back.** Given:
@@ -1530,7 +2000,12 @@ show_perpendicular(project(onto=a)(x), reject(away_from=a)(x))
 # **Check:** twice.
 
 # %%
-show_equal(project(onto=a)(project(onto=a)(x)), project(onto=a)(x))
+show_equal(
+    r"\operatorname{proj}_{\vec{\mathbf{a}}}(\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}))",
+    project(onto=a)(project(onto=a)(x)),
+    project(onto=a)(x),
+    r"\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # **The two tests, for any $\vec{\mathbf{a}}$. $\vec{\mathbf{b}}$ is parallel to
@@ -1640,13 +2115,55 @@ is_perpendicular(at_values(a, values), at_values(b, values))
 # **Check:** gacalc's projection is the one above.
 
 # %%
-show_equal(Vector.project(onto=a)(x), project(onto=a)(x))
+show_equal(
+    r"\text{gacalc's projection}",
+    Vector.project(onto=a)(x),
+    project(onto=a)(x),
+    r"\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # **Check:** gacalc's rejection is the one above.
 
 # %%
-show_equal(Vector.reject(away_from=a)(x), reject(away_from=a)(x))
+show_equal(
+    r"\text{gacalc's rejection}",
+    Vector.reject(away_from=a)(x),
+    reject(away_from=a)(x),
+    r"\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
+
+# %% [markdown]
+# **Onto $\vec{\mathbf{e}}_1$, this projection is the one the section on
+# $\vec{\mathbf{e}}_1$ started from.**
+#
+# **Why:** the rotation from $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{e}}_1$ moves nothing.
+#
+# **Check:**
+
+# %%
+show_equal(
+    r"\text{by turning}",
+    project(onto=1 * e_1)(x),
+    project_onto_e_1(x),
+    r"\text{by keeping the first coordinate}",
+)
+
+# %% [markdown]
+# **A projection has no inverse.** Add any multiple of $R_{\pi/2}(\vec{\mathbf{a}})$ to
+# $\vec{\mathbf{x}}$ and the projection onto $\vec{\mathbf{a}}$ is the same: two inputs
+# share one output, so nothing can say which one it came from. That is why `project` is
+# a `ComposableFunction` and not an `InvertibleFunction`.
+#
+# **Check:**
+
+# %%
+show_equal(
+    r"\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}} + k * R_{\pi/2}(\vec{\mathbf{a}}))",
+    project(onto=a)(x + G.from_real(k) * rotate_90_degrees()(a)),
+    project(onto=a)(x),
+    r"\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # ## Reflect across $\vec{\mathbf{a}}$
@@ -1785,6 +2302,35 @@ show_equal(
 
 # %%
 show_equal(Vector.reflect(across=a)(x), reflect(across=a)(x))
+
+# %% [markdown]
+# **The mirror, described by the line across it.** Reflecting across
+# $R_{\pi/2}(\vec{\mathbf{a}})$ is the negative of reflecting across
+# $\vec{\mathbf{a}}$.
+#
+# **Why:** the two lines are perpendicular, so the part of $\vec{\mathbf{x}}$ along one
+# is its part across the other. The projection and the rejection exchange roles, and
+# the reflection, one minus the other, changes sign.
+
+# %%
+across_quarter_turn: Vector = reflect(across=rotate_90_degrees()(a))(x)
+across_quarter_turn
+
+# %%
+reflection_figures.back(
+    x=x, a=rotate_90_degrees()(a), reflection=across_quarter_turn, values=values
+)
+
+# %% [markdown]
+# **Check:**
+
+# %%
+show_equal(
+    r"\operatorname{ref}_{R_{\pi/2}(\vec{\mathbf{a}})}(\vec{\mathbf{x}})",
+    across_quarter_turn,
+    -1 * reflect(across=a)(x),
+    r"-1 * \operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # ## The geometric product
@@ -2095,6 +2641,185 @@ show_equal(
 )
 
 # %% [markdown]
+# **$\vec{\mathbf{a}}$ times $\vec{\mathbf{b}}$'s projection is the dot, and
+# $\vec{\mathbf{a}}$ times $\vec{\mathbf{b}}$'s rejection is the wedge:**
+#
+# $$\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}}, \quad \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$$
+#
+# **Why:** measured against $\vec{\mathbf{a}}$, the projection reaches $b'_1$ along and
+# $0$ across, and the rejection reaches $0$ along and $b'_2$ across. The product keeps
+# both numbers, so each of the two keeps one.
+#
+# **Check:** the part along.
+
+# %%
+show_equal(
+    r"\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})",
+    a * project(onto=a)(b),
+    a.dot(b),
+    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}",
+)
+
+# %% [markdown]
+# **Check:** the part across.
+
+# %%
+show_equal(
+    r"\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})",
+    a * reject(away_from=a)(b),
+    a ^ b,
+    r"\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+)
+
+# %% [markdown]
+# **Measured the other way, $\vec{\mathbf{a}}$ against $\vec{\mathbf{b}}$, the dot is
+# the same and the area has the other sign.**
+#
+# **Check:** the part across, the other way.
+
+# %%
+show_equal(
+    r"\vec{\mathbf{b}} * \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})",
+    b * reject(away_from=b)(a),
+    -1 * (a ^ b),
+    r"-1 * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})",
+)
+
+# %% [markdown]
+# **The formulas for the cosine and the sine of a difference are the product of two unit
+# vectors.** Take the unit vectors at the angles $\alpha$ and $\beta$. The angle from
+# the first to the second is $\beta - \alpha$, so by the reading with the angle their
+# product is $\cos(\beta - \alpha) + \sin(\beta - \alpha) * I$. By the reading with
+# coordinates it is
+
+# %%
+unit_at_alpha: Vector = (
+    G.from_real(sympy.cos(alpha)) * e_1 + G.from_real(sympy.sin(alpha)) * e_2
+)
+unit_at_beta: Vector = (
+    G.from_real(sympy.cos(beta)) * e_1 + G.from_real(sympy.sin(beta)) * e_2
+)
+unit_at_alpha * unit_at_beta
+
+# %% [markdown]
+# The two readings are one product, so
+# $\cos(\beta - \alpha) = \cos(\alpha) * \cos(\beta) + \sin(\alpha) * \sin(\beta)$ and
+# $\sin(\beta - \alpha) = \cos(\alpha) * \sin(\beta) - \sin(\alpha) * \cos(\beta)$.
+#
+# **Check:**
+
+# %%
+show_equal(
+    r"\hat{\mathbf{u}}_\alpha * \hat{\mathbf{u}}_\beta",
+    unit_at_alpha * unit_at_beta,
+    G.from_real(sympy.cos(beta - alpha))
+    + G.from_real(sympy.sin(beta - alpha)) * (e_1 * e_2),
+    r"\cos(\beta - \alpha) + \sin(\beta - \alpha) * I",
+)
+
+# %% [markdown]
+# **The angle from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$ is read from the two
+# numbers, and there is exactly one.** Divide the product by
+# $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$ and the dot and the wedge's number become
+# $\cos(\theta)$ and $\sin(\theta)$. By Lagrange's identity their squares add to $1$:
+# they are a point of the unit circle, and a point of the unit circle is at one angle
+# between $-\pi$ and $\pi$. `atan2` reads that angle from the two numbers.
+
+# %%
+angle_a_to_b: sympy.Expr = sympy.atan2(
+    (a ^ b).coefficient(e_12), a.dot(b).scalar_part()
+)
+angle_a_to_b
+
+# %% [markdown]
+# At the plot values:
+
+# %%
+at_values(angle_a_to_b, values)
+
+# %% [markdown]
+# **Check,** at the plot values: turned by that angle, $\vec{\mathbf{a}}$ points along
+# $\vec{\mathbf{b}}$. Each side is scaled by the other's length, so the two are the
+# same vector.
+
+# %%
+show_equal(
+    r"|\vec{\mathbf{b}}| * R_\theta(\vec{\mathbf{a}})",
+    at_values(G.from_real(b.magnitude()) * rotation_by(angle_a_to_b)(a), values),
+    at_values(G.from_real(a.magnitude()) * b, values),
+    r"|\vec{\mathbf{a}}| * \vec{\mathbf{b}}",
+)
+
+# %% [markdown]
+# **A triangle's area from its three corners.** With corners $\vec{\mathbf{a}}$,
+# $\vec{\mathbf{b}}$ and $\vec{\mathbf{x}}$, wedge the two sides that leave
+# $\vec{\mathbf{a}}$ and halve. **The surveyor's formula** gets the same area from the
+# corners themselves, each wedged with the next:
+#
+# $$(\vec{\mathbf{b}} - \vec{\mathbf{a}}) \wedge (\vec{\mathbf{x}} - \vec{\mathbf{a}}) = \vec{\mathbf{a}} \wedge \vec{\mathbf{b}} + \vec{\mathbf{b}} \wedge \vec{\mathbf{x}} + \vec{\mathbf{x}} \wedge \vec{\mathbf{a}}$$
+#
+# **Why:** the wedge distributes, $\vec{\mathbf{a}} \wedge \vec{\mathbf{a}} = 0$, and
+# swapping flips the sign.
+
+# %%
+sides_wedge: Bivector = (b - a) ^ (x - a)
+sides_wedge
+
+# %%
+landed_figures.triangle(a=a, b=b, c=x, area=sides_wedge.magnitude() / 2, values=values)
+
+# %% [markdown]
+# **Check:**
+
+# %%
+show_equal(
+    r"(\vec{\mathbf{b}} - \vec{\mathbf{a}}) \wedge (\vec{\mathbf{x}} - \vec{\mathbf{a}})",
+    sides_wedge,
+    (a ^ b) + (b ^ x) + (x ^ a),
+    r"\vec{\mathbf{a}} \wedge \vec{\mathbf{b}} + \vec{\mathbf{b}} \wedge \vec{\mathbf{x}} + \vec{\mathbf{x}} \wedge \vec{\mathbf{a}}",
+)
+
+# %% [markdown]
+# **In gacalc** the cosine and the sine of the angle from $\vec{\mathbf{a}}$ to
+# $\vec{\mathbf{b}}$ are `a.cosine(b)` and `a.sine(b)`: the dot and the signed area,
+# each over $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$.
+
+# %%
+a.cosine(b)
+
+# %%
+a.sine(b)
+
+# %% [markdown]
+# **Check:** their squares add to $1$.
+
+# %%
+show_equal(
+    r"\cos(\theta)^2 + \sin(\theta)^2",
+    sympy.sympify(a.cosine(b)) ** 2 + sympy.sympify(a.sine(b)) ** 2,
+    1,
+    r"1",
+)
+
+# %% [markdown]
+# **The area without its sign** is `a.area(b)`, the same in either order, and
+# `a.abs_sin(b)` is the sine without its sign.
+
+# %%
+a.area(b)
+
+# %% [markdown]
+# **Check:** the two orders.
+
+# %%
+show_equal(
+    r"\text{the area of } \vec{\mathbf{a}}, \vec{\mathbf{b}}",
+    a.area(b),
+    b.area(a),
+    r"\text{the area of } \vec{\mathbf{b}}, \vec{\mathbf{a}}",
+)
+
+# %% [markdown]
 # ## The rules for $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$
 #
 # Put $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$ into that definition. **A unit
@@ -2330,6 +3055,184 @@ e_12.inverse()
 show_equal((a * b).inverse(), b.inverse() * a.inverse())
 
 # %% [markdown]
+# **Plotting a table, as a product.** The plotted point of "The quarter turn" was the
+# input plus the quarter-turned output. With $I$ on the right doing the turn it is
+# $\vec{\mathbf{x}} + f(\vec{\mathbf{x}}) * I$.
+#
+# **Check:**
+
+# %%
+show_equal(
+    r"\vec{\mathbf{x}} + f(\vec{\mathbf{x}}) * I",
+    x_on_line + f(x_on_line) * (e_1 * e_2),
+    plotted,
+    r"\text{the plotted point}",
+)
+
+# %% [markdown]
+# **A string of basis vectors reduces to one of the four pieces, with a sign.** Swap
+# neighbours until equal ones stand side by side, changing the sign at each swap, then
+# replace each equal pair by $1$.
+
+# %%
+show_equal(
+    r"\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1",
+    r"-1 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1) * \vec{\mathbf{e}}_2",
+    e_1 * e_2 * e_1,
+)
+
+# %%
+show_equal(
+    r"\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2",
+    r"\vec{\mathbf{e}}_2 * 1 * \vec{\mathbf{e}}_2",
+    e_2 * e_1 * e_1 * e_2,
+)
+
+# %% [markdown]
+# Numbers move to the front, since a number commutes with everything:
+
+# %%
+(2 * e_2) * (3 * e_1)
+
+# %% [markdown]
+# **A general element** has all four pieces. Three of them, every coefficient a symbol:
+
+# %%
+C: G = G.symbolic_multivector(prefix="c")
+D: G = G.symbolic_multivector(prefix="d")
+L: G = G.symbolic_multivector(prefix="l")
+show(C, D, L)
+
+# %% [markdown]
+# **The product of two is sixteen terms,** every piece of one times every piece of the
+# other, each reduced by the table:
+
+# %%
+show_mult(C, D)
+
+# %% [markdown]
+# **Grouping does not matter, and the product distributes, for general elements.** This
+# is the check that runs all of the table at once.
+#
+# **Check:** grouping.
+
+# %%
+# twin: GacalcProofs.G2.mul_assoc
+show_equal("(C * D) * L", (C * D) * L, C * (D * L), "C * (D * L)")
+
+# %% [markdown]
+# **Check:** distributing.
+
+# %%
+# twin: GacalcProofs.G2.mul_add
+show_equal("C * (D + L)", C * (D + L), C * D + C * L, "C * D + C * L")
+
+# %% [markdown]
+# **The grade $r$ part.** The **grade** of a piece is how many basis vectors it
+# multiplies together: $0$ for a number, $1$ for $\vec{\mathbf{e}}_1$ and
+# $\vec{\mathbf{e}}_2$, $2$ for $I$. $\langle C \rangle_r$ keeps the pieces of grade
+# $r$ and drops the rest; gacalc writes it `C.r_vector_part(r)`.
+
+# %%
+show(C.r_vector_part(0), C.r_vector_part(1), C.r_vector_part(2))
+
+# %% [markdown]
+# **The parts add back to the element.** For a product of two vectors, the grade $0$
+# part is the dot and the grade $2$ part is the wedge.
+#
+# **Check:** the three parts, added.
+
+# %%
+show_equal(
+    r"\langle C \rangle_0 + \langle C \rangle_1 + \langle C \rangle_2",
+    C.r_vector_part(0) + C.r_vector_part(1) + C.r_vector_part(2),
+    C,
+    "C",
+)
+
+# %% [markdown]
+# **Check:** the grade $2$ part of $\vec{\mathbf{a}} * \vec{\mathbf{b}}$ is the wedge.
+
+# %%
+show_equal(
+    r"\langle \vec{\mathbf{a}} * \vec{\mathbf{b}} \rangle_2",
+    (a * b).r_vector_part(2),
+    a ^ b,
+    r"\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+)
+
+# %% [markdown]
+# **The reverse writes every product in the other order.** A number and a vector are
+# their own reverse. An area changes sign, because
+# $\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1 = -(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$.
+# The reverse of $C$ is written $\tilde{C}$, and in gacalc `C.reverse()`.
+
+# %%
+show(a.reverse(), (a ^ b).reverse(), C.reverse())
+
+# %% [markdown]
+# **Check:** the reverse of a product is the factors in the other order.
+
+# %%
+show_equal(
+    r"\widetilde{\vec{\mathbf{a}} * \vec{\mathbf{b}}}",
+    (a * b).reverse(),
+    b * a,
+    r"\vec{\mathbf{b}} * \vec{\mathbf{a}}",
+)
+
+# %% [markdown]
+# **The size of an element, $|C|$, is the square root of the grade $0$ part of
+# $\tilde{C} * C$:** the sum of the squares of its four coefficients. For a vector it
+# is the length, and for an area it is the area without its sign.
+
+# %%
+C.magnitude_squared()
+
+# %%
+(a ^ b).magnitude()
+
+# %% [markdown]
+# **A product of two vectors is as big as its factors,
+# $|\vec{\mathbf{a}} * \vec{\mathbf{b}}| = |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$.**
+#
+# **Why:** its two coefficients are the dot and the signed area, and the sum of their
+# squares is Lagrange's identity.
+#
+# **Check:** the two sizes, squared.
+
+# %%
+show_equal(
+    r"|\vec{\mathbf{a}} * \vec{\mathbf{b}}|^2",
+    (a * b).magnitude_squared(),
+    a.magnitude_squared() * b.magnitude_squared(),
+    r"|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2",
+)
+
+# %% [markdown]
+# **The inverse is the reverse over the size squared,** for a vector, for an area and
+# for a product of vectors.
+#
+# **Why:** for each of those, $\tilde{C} * C$ is a number and nothing else, the size
+# squared. Divide by it and $C$ times the result is $1$. For a vector this is
+# $\vec{\mathbf{a}} / |\vec{\mathbf{a}}|^2$ again.
+#
+# **Check,** for the product of two vectors:
+
+# %%
+show_equal(
+    r"(\vec{\mathbf{a}} * \vec{\mathbf{b}})^{-1}",
+    (a * b).inverse(),
+    G.from_real(1 / (a * b).magnitude_squared()) * (a * b).reverse(),
+    r"\widetilde{\vec{\mathbf{a}} * \vec{\mathbf{b}}} / |\vec{\mathbf{a}} * \vec{\mathbf{b}}|^2",
+)
+
+# %% [markdown]
+# **A vector plus an area has no inverse of this form.** $\tilde{C} * C$ is then more
+# than a number, so there is nothing to divide by, and gacalc's `inverse` raises an
+# error for such an element.
+
+# %% [markdown]
 # ## The same operations, as products
 #
 # Each is the operation already drawn, so there is no new picture, and each check
@@ -2357,7 +3260,12 @@ projection_product_figures.product(
 # **Check.** This formula is gacalc's definition of `project`.
 
 # %%
-show_equal(projection, project(onto=a)(x))
+show_equal(
+    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+    projection,
+    project(onto=a)(x),
+    r"\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
 
 # %%
 rejection: Vector = ((x ^ a) * a.inverse()).simplified()
@@ -2367,7 +3275,12 @@ rejection
 # **Check.** This formula is gacalc's definition of `reject`.
 
 # %%
-show_equal(rejection, reject(away_from=a)(x))
+show_equal(
+    r"(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+    rejection,
+    reject(away_from=a)(x),
+    r"\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # **Reflection, $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$.**
@@ -2387,7 +3300,12 @@ reflection
 # **Check:**
 
 # %%
-show_equal(reflection, reflect(across=a)(x))
+show_equal(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}",
+    reflection,
+    reflect(across=a)(x),
+    r"\operatorname{ref}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # **Rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$,
@@ -2467,9 +3385,11 @@ show_equal((b * a) * x, x * (a * b))
 
 # %%
 show_equal(
+    r"\text{the two reflections}",
     reflected_twice,
     G.from_real(1 / (a.magnitude_squared() * b.magnitude_squared()))
     * (x * (a * b) * (a * b)),
+    r"\text{the right side}",
 )
 
 # %% [markdown]
@@ -2687,7 +3607,12 @@ show_equal((h * reflection * h.inverse()).simplified(), sandwich)
 # **Check:** gacalc's versor is $R$.
 
 # %%
-show_equal(G.versor_from_vectors(from_vector=a, to_vector=b), R)
+show_equal(
+    r"\text{gacalc's versor}",
+    G.versor_from_vectors(from_vector=a, to_vector=b),
+    R,
+    r"R",
+)
 
 # %% [markdown]
 # **In gacalc** the rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$ as a
@@ -2704,6 +3629,120 @@ show_equal(versor_rotation(from_vector=a, to_vector=b)(x), rotation)
 
 # %%
 show_equal(projection_rotation(from_vector=a, to_vector=b)(x), rotation)
+
+# %% [markdown]
+# **In the other order, the product turns the other way:**
+# $\vec{\mathbf{a}} * \vec{\mathbf{b}} * \vec{\mathbf{x}} / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)$
+# is the rotation from $\vec{\mathbf{b}}$ to $\vec{\mathbf{a}}$.
+#
+# **Why:** a number plus an area passes a vector with the area's sign flipped, and the
+# area's sign is the sign of the angle.
+#
+# **Check:**
+
+# %%
+show_equal(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{b}} * \vec{\mathbf{x}} / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)",
+    G.from_real(1 / (a.magnitude() * b.magnitude())) * ((a * b) * x),
+    rotation_from_to(from_vector=b, to_vector=a)(x).simplified(),
+    r"R_{\vec{\mathbf{b}}}^{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+)
+
+# %% [markdown]
+# **The rotation by an angle, as a product.** The exponential of an area $\theta * I$
+# is defined as
+#
+# $$e^{\theta * I} = \cos(\theta) + \sin(\theta) * I$$
+#
+# the versor whose two numbers are the cosine and the sine. In gacalc it is
+# `(theta * I).exp()`. Here $\theta$ is a positive angle; a negative one turns the
+# other way.
+
+# %%
+turn_angle: sympy.Symbol = sympy.Symbol("theta", positive=True)
+turn_versor: Versor = (G.from_real(turn_angle) * e_12).exp()
+turn_versor
+
+# %% [markdown]
+# **$\vec{\mathbf{x}}$ times it is the blend, $R_\theta(\vec{\mathbf{x}})$.**
+#
+# **Why:** $\vec{\mathbf{x}} * I$ is the quarter turn, so
+# $\vec{\mathbf{x}} * (\cos(\theta) + \sin(\theta) * I)$ is
+# $\cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}})$.
+#
+# **Check:**
+
+# %%
+show_equal(
+    r"\vec{\mathbf{x}} * e^{\theta * I}",
+    x * turn_versor,
+    rotation_by(turn_angle)(x),
+    r"R_\theta(\vec{\mathbf{x}})",
+)
+
+# %% [markdown]
+# **A rotor is a versor of size $1$.** $e^{\theta * I}$ is one, since
+# $\cos(\theta)^2 + \sin(\theta)^2 = 1$; the $R$ built from $\vec{\mathbf{a}}$ and
+# $\vec{\mathbf{b}}$ above is not, which is why its sandwich needed the inverse. For a
+# rotor the inverse is the reverse.
+
+# %%
+sympy.simplify(sympy.sympify(turn_versor.magnitude()))
+
+# %% [markdown]
+# **The sandwich by half the angle:** with the rotor $e^{-(\theta/2) * I}$ on the left
+# and its reverse on the right, each side turns $\vec{\mathbf{x}}$ by $\theta/2$.
+#
+# **Why:** move the left one past $\vec{\mathbf{x}}$. Its area changes sign on the way,
+# so it arrives as $e^{(\theta/2) * I}$, next to another of the same: two turns by
+# $\theta/2$.
+
+# %%
+half_rotor: Versor = (G.from_real(-turn_angle / 2) * e_12).exp()
+half_rotor
+
+# %% [markdown]
+# **Check:**
+
+# %%
+show_equal(
+    r"e^{-(\theta/2) * I} * \vec{\mathbf{x}} * e^{(\theta/2) * I}",
+    half_rotor * x * half_rotor.reverse(),
+    rotation_by(turn_angle)(x),
+    r"R_\theta(\vec{\mathbf{x}})",
+)
+
+# %% [markdown]
+# **In gacalc** `plane_rotation(e_1, e_2)(turn_angle)` is the rotation by an angle in
+# the plane of two vectors, turning from the first toward the second. It is built as
+# this sandwich.
+#
+# **Check:** gacalc's rotation in the plane is $R_\theta(\vec{\mathbf{x}})$.
+
+# %%
+show_equal(
+    r"\text{gacalc's rotation in the plane}",
+    plane_rotation(e_1, e_2)(turn_angle)(x),
+    rotation_by(turn_angle)(x),
+    r"R_\theta(\vec{\mathbf{x}})",
+)
+
+# %% [markdown]
+# **The sandwich by $I$ itself is a half turn,
+# $I * \vec{\mathbf{x}} * I^{-1} = -\vec{\mathbf{x}}$.**
+#
+# **Why:** $I$ is $e^{(\pi/2) * I}$, a quarter turn, and a sandwich turns by twice its
+# versor's angle.
+#
+# **Check:**
+
+# %%
+show_equal(
+    r"I * \vec{\mathbf{x}} * I^{-1}",
+    (e_1 * e_2) * x * e_12.inverse(),
+    -1 * x,
+    r"-1 * \vec{\mathbf{x}}",
+)
 
 # %% [markdown]
 # ## A frame
@@ -2743,7 +3782,7 @@ by_rotating
 # **Check:**
 
 # %%
-show_equal(by_subtracting, by_rotating)
+show_equal(r"\text{by subtracting}", by_subtracting, by_rotating, r"\text{by rotating}")
 
 # %% [markdown]
 # **Divide the area by $\vec{\mathbf{a}}$**,
@@ -2763,7 +3802,7 @@ by_dividing
 # **Check:**
 
 # %%
-show_equal(by_subtracting, by_dividing)
+show_equal(r"\text{by subtracting}", by_subtracting, by_dividing, r"\text{by dividing}")
 
 # %% [markdown]
 # **Multiply the area by $\vec{\mathbf{a}}$** (Hestenes),
@@ -2780,7 +3819,12 @@ by_multiplying
 # **Check:**
 
 # %%
-show_equal(by_multiplying, G.from_real(a.magnitude_squared()) * by_subtracting)
+show_equal(
+    r"\text{by multiplying}",
+    by_multiplying,
+    G.from_real(a.magnitude_squared()) * by_subtracting,
+    r"|\vec{\mathbf{a}}|^2 * (\text{by subtracting})",
+)
 
 # %% [markdown]
 # **Quarter turn $\vec{\mathbf{a}}$:** the same line, since everything perpendicular to
@@ -2844,7 +3888,49 @@ frame.orthogonal_vectors()[1].simplified()
 # **Check:** gacalc's second perpendicular vector is the rejection.
 
 # %%
-show_equal(frame.orthogonal_vectors()[1], by_subtracting)
+show_equal(
+    r"\text{gacalc's second perpendicular vector}",
+    frame.orthogonal_vectors()[1],
+    by_subtracting,
+    r"\text{the rejection}",
+)
+
+# %% [markdown]
+# **The size of the area is $|\vec{\mathbf{a}}|$ times the length of the rejection:**
+# base times height, with no angle in it.
+#
+# **Check:** both sides, squared.
+
+# %%
+show_equal(
+    r"|\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|^2",
+    (a ^ b).magnitude_squared(),
+    a.magnitude_squared() * by_subtracting.magnitude_squared(),
+    r"|\vec{\mathbf{a}}|^2 * |\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})|^2",
+)
+
+# %% [markdown]
+# **In a perpendicular pair, a vector is the sum of its two projections.** Call the pair
+# $\vec{\mathbf{w}}_1 = \vec{\mathbf{a}}$ and $\vec{\mathbf{w}}_2$, the rejection.
+#
+# **Why:** the rejection of $\vec{\mathbf{x}}$ from $\vec{\mathbf{w}}_1$ is
+# perpendicular to $\vec{\mathbf{w}}_1$, so it lies on $\vec{\mathbf{w}}_2$'s line, and
+# it is its own projection onto that line. This is not so for $\vec{\mathbf{a}}$ and
+# $\vec{\mathbf{b}}$ themselves, whose two projections overlap.
+
+# %%
+perpendicular_figures.frame(w_1=a, w_2=by_subtracting, values=values)
+
+# %% [markdown]
+# **Check:**
+
+# %%
+show_equal(
+    r"\operatorname{proj}_{\vec{\mathbf{w}}_1}(\vec{\mathbf{x}}) + \operatorname{proj}_{\vec{\mathbf{w}}_2}(\vec{\mathbf{x}})",
+    Vector.project(onto=a)(x) + Vector.project(onto=by_subtracting)(x),
+    x,
+    r"\vec{\mathbf{x}}",
+)
 
 # %% [markdown]
 # ## QR
@@ -2991,6 +4077,130 @@ show_equal(
 show_equal(frame.coefficients()[1][0], coordinate_1(b_turned) / coordinate_1(a_turned))
 
 # %% [markdown]
+# **As matrices.** A linear map is known by where it sends $\vec{\mathbf{e}}_1$ and
+# $\vec{\mathbf{e}}_2$; write those two vectors as the columns of a matrix. The frame's
+# map $f$ has the columns $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$:
+
+
+# %%
+def matrix_of_columns(first: Vector, second: Vector) -> sympy.Matrix:
+    return sympy.Matrix(
+        [
+            [coordinate_1(first), coordinate_1(second)],
+            [coordinate_2(first), coordinate_2(second)],
+        ]
+    )
+
+
+F_matrix: sympy.Matrix = matrix_of_columns(a, b)
+F_matrix
+
+# %% [markdown]
+# $Q$ has the columns $\hat{\mathbf{u}}_1$ and $\hat{\mathbf{u}}_2$:
+
+# %%
+Q_matrix: sympy.Matrix = matrix_of_columns(u_1, u_2)
+Q_matrix
+
+# %% [markdown]
+# **Composing two linear maps multiplies their matrices, so $Q * R = F$.** The product
+# of the two matrices, simplified, is $f$'s matrix:
+
+# %%
+(Q_matrix * R_matrix).applyfunc(sympy.simplify)
+
+# %% [markdown]
+# **gacalc's table is triangular with ones on its diagonal.**
+#
+# **Why:** $\vec{\mathbf{a}}$ is the first perpendicular vector itself, one of it and
+# none of the second. $\vec{\mathbf{b}}$ is its projection, so many of
+# $\vec{\mathbf{a}}$, plus its rejection, one of the second.
+#
+# **What a linear map does to areas.** It multiplies every area by one number, its
+# **volume change**: the signed area of the cell it makes of the unit square. For the
+# frame's map that number is the one in $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.
+#
+# **Why:** the wedge distributes, so the wedge of two images is the wedge of the inputs
+# times the wedge of the images of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$.
+#
+# **Check,** with the two inputs $\vec{\mathbf{x}}$ and $\vec{\mathbf{p}}$:
+
+# %%
+show_equal(
+    r"f(\vec{\mathbf{x}}) \wedge f(\vec{\mathbf{p}})",
+    frame_map(a, b)(x) ^ frame_map(a, b)(p),
+    G.from_real((a ^ b).coefficient(e_12)) * (x ^ p),
+    r"(a_1 * b_2 - a_2 * b_1) * (\vec{\mathbf{x}} \wedge \vec{\mathbf{p}})",
+)
+
+# %% [markdown]
+# **An even stretch by $k$ multiplies areas by $k^2$:**
+
+# %%
+show_equal(
+    r"(k * \vec{\mathbf{a}}) \wedge (k * \vec{\mathbf{b}})",
+    (G.from_real(k) * a) ^ (G.from_real(k) * b),
+    G.from_real(k**2) * (a ^ b),
+    r"k^2 * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})",
+)
+
+# %% [markdown]
+# **A stretch with its own factor for each axis multiplies them by $m_1 * m_2$:**
+
+# %%
+show_equal(
+    r"S(\vec{\mathbf{a}}) \wedge S(\vec{\mathbf{b}})",
+    stretch(a) ^ stretch(b),
+    G.from_real(m_1 * m_2) * (a ^ b),
+    r"m_1 * m_2 * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})",
+)
+
+# %% [markdown]
+# **A shear leaves them alone.** A shear moves each point sideways by $k$ times its
+# height. It is the slide of a cell along its base, from "Making the frame
+# perpendicular", done to the whole sheet.
+
+
+# %%
+def shear(k: Real) -> InvertibleFunction[Vector]:
+    return InvertibleFunction(
+        func=lambda x: x + G.from_real(k * coordinate_2(x)) * e_1,
+        latex_repr=function_label("H", [sympy.latex(k)]),
+        inverse=lambda x: x - G.from_real(k * coordinate_2(x)) * e_1,
+        latex_repr_inv=function_label("H", [sympy.latex(k)], inverse=True),
+        linearity=Linearity.LINEAR,
+    )
+
+
+shear(k)(x)
+
+# %%
+show_equal(
+    r"H_k(\vec{\mathbf{a}}) \wedge H_k(\vec{\mathbf{b}})",
+    shear(k)(a) ^ shear(k)(b),
+    a ^ b,
+    r"\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+)
+
+# %% [markdown]
+# **So does a rotation,** which keeps every length and every angle:
+
+# %%
+show_equal(
+    r"R_\theta(\vec{\mathbf{a}}) \wedge R_\theta(\vec{\mathbf{b}})",
+    rotation_by(theta)(a) ^ rotation_by(theta)(b),
+    a ^ b,
+    r"\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+)
+
+# %% [markdown]
+# **Congruent and similar.** Two figures are **congruent** when one is carried onto the
+# other by maps that keep every length: translates, rotations and reflections. They are
+# **similar** when an even stretch is allowed too: every length is multiplied by the
+# same $|k|$, every angle is kept, and every area is multiplied by $k^2$. A stretch with
+# two factors and a shear keep neither lengths nor angles.
+
+# %% [markdown]
 # ## The dual
 #
 # $I = \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ is the unit of area, and **the dual of
@@ -3073,6 +4283,30 @@ dual_figures.dual(a=a, a_dual=a_dual, values=values)
 
 # %%
 show_equal(r"\text{gacalc's dual}", a.dual(), a_dual, r"\vec{\mathbf{a}} * I^{-1}")
+
+# %% [markdown]
+# **The dual of an area is a number, its signed area, and the dual of a number is an
+# area.**
+#
+# **Why:** an area is a number times $I$, and $I * I^{-1} = 1$. A number times
+# $I^{-1}$ is all area.
+
+# %%
+(a ^ b).dual()
+
+# %%
+G.from_real(k).dual()
+
+# %% [markdown]
+# **Check:** the dual of the wedge is gacalc's signed area.
+
+# %%
+show_equal(
+    r"(\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}) * I^{-1}",
+    (a ^ b).dual(),
+    a.signed_area(b),
+    r"\text{the signed area}",
+)
 
 # %% [markdown]
 # ## The reciprocal frame
@@ -3160,6 +4394,27 @@ show_equal(frame.reciprocal_vectors()[0], a_reciprocal)
 
 # %%
 show_equal(frame.reciprocal_vectors()[1], b_reciprocal)
+
+# %% [markdown]
+# **Any vector perpendicular to $\vec{\mathbf{b}}$ gives $\vec{\mathbf{a}}^1$: divide it
+# by its dot with $\vec{\mathbf{a}}$,**
+# $\vec{\mathbf{a}}^1 = \vec{\mathbf{n}} / (\vec{\mathbf{n}} \cdot \vec{\mathbf{a}})$.
+#
+# **Why:** everything perpendicular to $\vec{\mathbf{b}}$ is on one line, so
+# $\vec{\mathbf{n}}$ is a multiple of $\vec{\mathbf{a}}^1$, and dividing by
+# $\vec{\mathbf{n}} \cdot \vec{\mathbf{a}}$ makes the dot with $\vec{\mathbf{a}}$ equal
+# to $1$.
+#
+# **Check,** with $\vec{\mathbf{n}}$ a number $k$ times $\vec{\mathbf{b}}$'s dual:
+
+# %%
+normal_to_b: Vector = G.from_real(k) * (b * I_inverse)
+show_equal(
+    r"\vec{\mathbf{n}} / (\vec{\mathbf{n}} \cdot \vec{\mathbf{a}})",
+    G.from_real(1 / normal_to_b.dot(a).scalar_part()) * normal_to_b,
+    a_reciprocal,
+    r"\vec{\mathbf{a}}^1",
+)
 
 # %% [markdown]
 # ## The frame's inverse
@@ -3551,8 +4806,10 @@ show_equal(
 
 # %%
 show_equal(
+    r"\text{gacalc's inverse by peeling}",
     inverse(frame.to_invertible_function(inverse_method=InverseMethod.PEEL))(x),
     inverse(f_peel)(x),
+    r"\text{the peel above}",
 )
 
 # %% [markdown]
@@ -3718,4 +4975,63 @@ show_equal(
     b * a,
     a.dot(b) - (a ^ b),
     r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} - \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+)
+
+# %% [markdown]
+# ### Even and odd
+#
+# **The even part of an element is its number and its area; the odd part is its
+# vector.** In gacalc they are `C.even_part()`, a `Versor`, and `C.odd_part()`, a
+# `Vector`.
+
+# %%
+show(C.even_part(), C.odd_part())
+
+# %% [markdown]
+# **Even times even is even, odd times odd is even, and one of each is odd:**
+#
+# | | even | odd |
+# | -- | -- | -- |
+# | **even** | even | odd |
+# | **odd** | odd | even |
+#
+# **Why:** the table of the four pieces. $1$ and $I$ are the even ones, and a product of
+# two pieces has an even number of basis vectors exactly when both have, or neither has.
+# So the versors multiply among themselves, and a versor carries a vector to a vector.
+
+# %%
+show(
+    C.even_part() * D.even_part(),
+    C.odd_part() * D.odd_part(),
+    C.even_part() * D.odd_part(),
+)
+
+# %% [markdown]
+# ### A vector dotted with an area
+#
+# **The dot of a vector with an area is a vector: the quarter turn of the vector, times
+# the area's number.** The dot is the part of the product whose grade came down, here
+# from $2$ to $1$, and in the plane that is all of the product.
+#
+# **Check:**
+
+# %%
+show_equal(
+    r"\vec{\mathbf{x}} \cdot A",
+    x.dot(A),
+    G.from_real(A.coefficient(e_12)) * rotate_90_degrees()(x),
+    r"(a_1 * b_2 - a_2 * b_1) * R_{\pi/2}(\vec{\mathbf{x}})",
+)
+
+# %% [markdown]
+# **In the other order it changes sign,** as $I * \vec{\mathbf{x}}$ does.
+#
+# **Check:**
+
+# %%
+show_equal(
+    r"A \cdot \vec{\mathbf{x}}",
+    A.dot(x),
+    -1 * x.dot(A),
+    r"-1 * (\vec{\mathbf{x}} \cdot A)",
 )

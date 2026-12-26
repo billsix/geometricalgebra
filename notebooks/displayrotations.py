@@ -291,4 +291,9 @@ R_exp
 # %%
 f: InvertibleFunction[g2.Vector] = plane_rotation(g2.Vector.e_1, g2.Vector.e_2)(φ)
 v_exp: g2.Vector = g2.G.symbolic_vector(prefix="v")
-show_equal(R_exp.sandwich(v_exp), f(v_exp))
+show_equal(
+    r"\text{the rotor's sandwich}",
+    R_exp.sandwich(v_exp),
+    f(v_exp),
+    r"\text{the rotation from the plane and the angle}",
+)

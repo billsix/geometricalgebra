@@ -288,4 +288,9 @@ cross(a, b).simplified()
 # They are equal:
 
 # %%
-show_equal(by_natural_basis, cross(a, b))
+show_equal(
+    r"\text{by the natural basis}",
+    by_natural_basis,
+    cross(a, b),
+    r"\vec{\mathbf{a}} \times \vec{\mathbf{b}}",
+)

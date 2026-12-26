@@ -159,7 +159,12 @@ full_angle_result
 # They are equal:
 
 # %%
-show_equal(full_angle_result, coordinate_formula)
+show_equal(
+    r"\vec{\mathbf{x}} * R",
+    full_angle_result,
+    coordinate_formula,
+    r"\text{the coordinate formula}",
+)
 
 # %% [markdown]
 # ### The rotation of *Proof: Rotate*
@@ -174,7 +179,12 @@ x.rotate(theta).simplified()
 # It equals $\vec{\mathbf{x}} * R$:
 
 # %%
-show_equal(full_angle_result, x.rotate(theta))
+show_equal(
+    r"\vec{\mathbf{x}} * R",
+    full_angle_result,
+    x.rotate(theta),
+    r"R_\theta(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # ### Rotation is distributive
@@ -218,4 +228,9 @@ basis_decomposition
 # It equals $\vec{\mathbf{x}} * R$:
 
 # %%
-show_equal(x * R, basis_decomposition)
+show_equal(
+    r"\vec{\mathbf{x}} * R",
+    x * R,
+    basis_decomposition,
+    r"x_1 * (\vec{\mathbf{e}}_1 * R) + x_2 * (\vec{\mathbf{e}}_2 * R)",
+)

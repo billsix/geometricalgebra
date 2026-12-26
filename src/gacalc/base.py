@@ -508,6 +508,69 @@ def signed_term_latex(term: sympy.Expr, first: bool) -> str:
     return ("- " if negative else ("" if first else "+ ")) + body
 
 
+#: One blade's term of a value, in pieces a row can break between: what opens it
+#: (``+`` and a parenthesis, when it has them), its pieces, and what closes it (a
+#: parenthesis and the blade).
+TermGroup = tuple[str, list[str], str]
+
+
+def blade_term_groups(
+    d: Mapping[Blade, Real],
+    symbols: Mapping[Blade, str] | None = None,
+    width: int = LATEX_LINE_WIDTH,
+) -> list[TermGroup]:
+    r"""Each blade's term of ``d``, in grade order, as ``(opening, pieces, closing)``:
+    the monomials of a sum coefficient are the pieces, the parentheses around them
+    and the blade's name are the opening and the closing, so a caller can break a
+    long value into rows between pieces and start a row at each blade.
+
+    Args:
+        d: the blade -> coefficient mapping.
+        symbols: a blade -> LaTeX-string map, as for :func:`blade_dict_latex`.
+        width: a term wider than this that is a fraction is itself cut into pieces
+            (:func:`term_tokens`).
+
+    Returns:
+        list[TermGroup]: one group per blade; every term after the first opens
+        with ``+``.
+
+    Example:
+        >>> a: sympy.Symbol
+        >>> b: sympy.Symbol
+        >>> c: sympy.Symbol
+        >>> a, b, c = sympy.symbols("a b c")
+        >>> ijk: dict[Blade, str] = {(1,): r"\mathbf{i}", (2,): r"\mathbf{j}"}
+        >>> blade_term_groups({(1,): a + b, (2,): c}, symbols=ijk)
+        [('(', ['a', '+ b'], ')\\mathbf{i}'), ('+ ', ['c'], '\\mathbf{j}')]
+    """
+
+    def group(index: int, blade: Blade) -> TermGroup:
+        """One blade's term: each monomial of a sum coefficient, the sum
+        parenthesized as a whole, with the blade after the last."""
+        coefficient: Real = d[blade]
+        name: str = "" if blade == tuple() else blade_latex(blade, symbols)
+        joiner: str = "" if index == 0 else "+ "
+        if not isinstance(coefficient, sympy.Expr):
+            return (joiner, [sympy.latex(coefficient)], name)
+        elif not coefficient.is_Add:
+            return (joiner, term_tokens(coefficient, first=True, width=width), name)
+        else:
+            return (
+                joiner + "(",
+                [
+                    token
+                    for position, term in enumerate(coefficient.as_ordered_terms())
+                    for token in term_tokens(term, first=position == 0, width=width)
+                ],
+                ")" + name,
+            )
+
+    return [
+        group(index, blade)
+        for index, blade in enumerate(sorted(d.keys(), key=lambda b: (len(b), b)))
+    ]
+
+
 def blade_dict_latex(
     d: Mapping[Blade, Real],
     symbols: Mapping[Blade, str] | None = None,
@@ -577,35 +640,25 @@ def blade_dict_latex(
     if latex_visible_length(line) <= width:
         return "$" + line + "$"
 
-    def tokens(index: int, blade: Blade) -> list[str]:
-        """The pieces of one blade's term: each monomial of a sum coefficient,
-        parenthesized as a whole, with the blade after the last."""
-        coefficient: Real = d[blade]
-        name: str = "" if blade == tuple() else blade_latex(blade, symbols)
-        joiner: str = "" if index == 0 else "+ "
-        if not isinstance(coefficient, sympy.Expr):
-            return [joiner + sympy.latex(coefficient) + name]
-        if not coefficient.is_Add:
-            alone: list[str] = term_tokens(coefficient, first=True, width=width)
-            alone[0] = joiner + alone[0]
-            alone[-1] = alone[-1] + name
-            return alone
-        terms: list[str] = [
-            token
-            for position, term in enumerate(coefficient.as_ordered_terms())
-            for token in term_tokens(term, first=position == 0, width=width)
-        ]
-        terms[0] = joiner + "(" + terms[0]
-        terms[-1] = terms[-1] + ")" + name
-        return terms
+    def tokens(group: TermGroup) -> list[str]:
+        """A group's pieces, the opening on the first and the closing on the last."""
+        opening: str
+        pieces: list[str]
+        closing: str
+        opening, pieces, closing = group
+        return (
+            [opening + pieces[0] + closing]
+            if len(pieces) == 1
+            else [opening + pieces[0], *pieces[1:-1], pieces[-1] + closing]
+        )
 
     return (
         "$"
         + latex_broken(
             [
                 token
-                for index, blade in enumerate(ordered)
-                for token in tokens(index, blade)
+                for group in blade_term_groups(d, symbols, width)
+                for token in tokens(group)
             ],
             width,
         )

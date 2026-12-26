@@ -16,7 +16,7 @@
 import pytest
 import sympy
 
-from gacalc.g2 import G, e_1
+from gacalc.g2 import G, Vector, e_1
 from gacalc.nbdisplay import equality_chain_latex
 
 
@@ -31,8 +31,45 @@ def test_one_side_is_refused() -> None:
         equality_chain_latex("x")
 
 
-def test_sides_that_print_alike_are_still_an_equality() -> None:
-    assert equality_chain_latex(2 * e_1, 2 * e_1).count("=") == 1
+def test_ends_that_print_alike_need_a_name() -> None:
+    with pytest.raises(ValueError, match="name a side"):
+        equality_chain_latex(2 * e_1, 2 * e_1)
+
+
+def test_ends_that_print_alike_are_shown_once_between_their_names() -> None:
+    chain: str = equality_chain_latex("L", 2 * e_1, 2 * e_1, "R")
+    assert chain.count("=") == 2
+    assert chain.count("2") == 1
+
+
+def test_one_name_is_enough_when_the_ends_print_alike() -> None:
+    assert equality_chain_latex("L", 2 * e_1, 2 * e_1).count("=") == 1
+
+
+def test_a_long_chain_is_one_flat_block_with_a_row_for_each_blade() -> None:
+    total: sympy.Expr = sum(sympy.symbols("b:z"), start=sympy.Symbol("a"))
+    left: Vector = (
+        G.from_real(total) * e_1 + G.from_real(total) * e_1.rotate_90_degrees()
+    )
+    chain: str = equality_chain_latex("L", left, left, "R")
+    # one block: a nested one would be centred on the "=" that starts its side
+    assert chain.count(r"\begin{aligned}") == 1
+    # every "=" starts a row, and the sides stand apart
+    assert chain.count("&= ") >= 2
+    assert r"\\[1.5ex]" in chain
+    # the second blade starts a row of its own, not indented
+    assert r"\\ &\phantom{{}={}} + (" in chain
+
+
+def test_parentheses_around_a_fraction_are_as_tall_as_it() -> None:
+    a: sympy.Symbol = sympy.Symbol("a")
+    b: sympy.Symbol = sympy.Symbol("b")
+    chain: str = equality_chain_latex(
+        "L",
+        G.from_real(a / b + b / a) * e_1,
+        "R",
+    )
+    assert r"\left(" in chain and r"\right)" in chain
 
 
 def test_a_side_is_shown_as_built_and_expanded() -> None:
@@ -60,3 +97,8 @@ def test_a_law_numbers_each_term_like_its_partner() -> None:
     )
     assert chain.count("_{1}") == 2
     assert chain.count("_{2}") == 2
+
+
+def test_a_negative_term_takes_no_plus_sign() -> None:
+    chain: str = equality_chain_latex("L", 2 * e_1 - 3 * e_1.rotate_90_degrees(), "R")
+    assert "+ -" not in chain and "- 3" in chain

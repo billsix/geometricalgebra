@@ -245,7 +245,12 @@ product_a
 # They are equal:
 
 # %%
-show_equal(product_a, regrouped_a)
+show_equal(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{d}}",
+    product_a,
+    regrouped_a,
+    r"\text{the product, regrouped}",
+)
 
 # %% [markdown]
 # So the plain-number part, the dot product, is $0$:
@@ -344,7 +349,9 @@ a.cross(b)
 # It equals the dual:
 
 # %%
-show_equal(a.cross(b), d)
+show_equal(
+    r"\vec{\mathbf{a}} \times \vec{\mathbf{b}}", a.cross(b), d, r"\text{the dual}"
+)
 
 # %% [markdown]
 # ## Why the vector's dual is not a vector here

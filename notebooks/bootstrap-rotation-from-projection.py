@@ -376,7 +376,7 @@ rescaled
 # It equals $\vec{\mathbf{y}}$:
 
 # %%
-show_equal(rescaled, rotated)
+show_equal(r"\text{from the rescaled vectors}", rescaled, rotated, r"\vec{\mathbf{y}}")
 
 # %% [markdown]
 # ### It carries $\vec{\mathbf{a}}$'s direction onto $\vec{\mathbf{b}}$'s

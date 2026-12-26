@@ -226,7 +226,12 @@ one_sided
 # They are equal:
 
 # %%
-show_equal(one_sided, by_projection)
+show_equal(
+    r"\text{the one-sided form}",
+    one_sided,
+    by_projection,
+    r"\text{the rotation built from projection}",
+)
 
 # %% [markdown]
 # ### The other order turns the other way

@@ -164,4 +164,9 @@ p.outer_product(q)
 # They are equal:
 
 # %%
-show_equal(product_3d.r_vector_part(2), p.outer_product(q))
+show_equal(
+    r"\text{the grade 2 part of } \vec{\mathbf{p}} * \vec{\mathbf{q}}",
+    product_3d.r_vector_part(2),
+    p.outer_product(q),
+    r"\vec{\mathbf{p}} \wedge \vec{\mathbf{q}}",
+)

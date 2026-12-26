@@ -100,8 +100,10 @@ left = … = right, not as a difference equal to `0`.
 checks that the values are equal, and displays the chain. Terms that cancel inside an
 expression are marked `\underbrace{…}_{k}` in pairs. With `match_terms=True` a law's two
 sides are written term by term, each term numbered like its partner on the other side.
-The older `show_cancellation` and `show_difference` remain in `nbdisplay` for callers
-outside the repository; no notebook uses them.
+How a long chain is set out, and when a side needs a name:
+`tasks/reference/equality-chain-layout.md`. The older `show_cancellation` and
+`show_difference` remain in `nbdisplay` for callers outside the repository; no notebook
+uses them.
 
 **The prototype, distributivity** (`notebooks/displayproofs.py`; William Emerison Six
 <billsix@gmail.com> chose distributivity and "checked by Lean", 2026-11-18):

@@ -302,7 +302,12 @@ projection_formula
 # They are equal:
 
 # %%
-show_equal(projection, projection_formula)
+show_equal(
+    r"\text{the projection built here}",
+    projection,
+    projection_formula,
+    r"\text{the formula}",
+)
 
 # %% [markdown]
 # ### The rejection formula
@@ -326,7 +331,12 @@ rejection_formula
 # They are equal:
 
 # %%
-show_equal(rejection, rejection_formula)
+show_equal(
+    r"\text{the rejection built here}",
+    rejection,
+    rejection_formula,
+    r"\text{the formula}",
+)
 
 # %% [markdown]
 # ### The two parts add back to $\vec{\mathbf{x}}$
@@ -361,7 +371,12 @@ projected_twice
 # It equals the projection:
 
 # %%
-show_equal(projected_twice, projection)
+show_equal(
+    r"\text{the projection, projected again}",
+    projected_twice,
+    projection,
+    r"\text{the projection}",
+)
 
 # %% [markdown]
 # ### The rejection has no part along $\vec{\mathbf{a}}$
@@ -384,7 +399,12 @@ x.projected_onto(a).simplified()
 # It equals the construction's:
 
 # %%
-show_equal(projection, x.projected_onto(a))
+show_equal(
+    r"\text{the projection built here}",
+    projection,
+    x.projected_onto(a),
+    r"\text{gacalc's projection}",
+)
 
 # %% [markdown]
 # gacalc's rejection:
@@ -396,4 +416,9 @@ x.rejected_away_from(a).simplified()
 # It equals the construction's:
 
 # %%
-show_equal(rejection, x.rejected_away_from(a))
+show_equal(
+    r"\text{the rejection built here}",
+    rejection,
+    x.rejected_away_from(a),
+    r"\text{gacalc's rejection}",
+)

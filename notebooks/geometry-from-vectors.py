@@ -213,7 +213,12 @@ distance
 # They are equal:
 
 # %%
-show_equal(length, distance)
+show_equal(
+    r"|\vec{\mathbf{b}} - \vec{\mathbf{a}}|",
+    length,
+    distance,
+    r"\text{the distance formula}",
+)
 
 # %% [markdown]
 # ## Rays and lines: let $t$ run further
@@ -381,7 +386,12 @@ side_gap
 # exactly when the diagonals share their midpoint.
 
 # %%
-show_equal(midpoint_gap, side_gap)
+show_equal(
+    r"\text{the gap between the midpoints}",
+    midpoint_gap,
+    side_gap,
+    r"-\frac{1}{2} * (\text{the gap between the sides})",
+)
 
 # %% [markdown]
 # Drawn at the plot values with $\vec{\mathbf{c}}$ moved to

@@ -195,7 +195,7 @@ blend
 
 # %%
 # twin: GacalcProofs.rot_eq_blend
-show_equal(rotated, blend)
+show_equal(r"\text{the rotation built above}", rotated, blend, r"\text{the blend}")
 
 # %% [markdown]
 # The blend is how gacalc defines `Vector.rotate`, so from here on the book rotates

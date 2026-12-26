@@ -153,7 +153,7 @@ rotated
 # They are equal:
 
 # %%
-show_equal(x.rotate(theta), rotated)
+show_equal(r"\text{gacalc's rotation}", x.rotate(theta), rotated, r"\text{the blend}")
 
 # %% [markdown]
 # So from here on the checks use `Vector.rotate`.
@@ -273,7 +273,12 @@ x.rotate(theta + phi).simplified()
 # They are equal:
 
 # %%
-show_equal(theta_then_phi, x.rotate(theta + phi))
+show_equal(
+    r"R_\phi(R_\theta(\vec{\mathbf{x}}))",
+    theta_then_phi,
+    x.rotate(theta + phi),
+    r"R_{\theta + \phi}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # ### Rotating by $-\theta$ undoes a rotation

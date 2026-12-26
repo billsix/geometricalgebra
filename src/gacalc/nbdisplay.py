@@ -43,9 +43,12 @@ from gacalc.base import (
     Blade,
     MultiVectorBase,
     Real,
+    TermGroup,
     blade_dict_latex,
     blade_latex,
+    blade_term_groups,
     latex_broken,
+    latex_rows,
     latex_visible_length,
 )
 
@@ -700,21 +703,101 @@ def _value_dict(value: MultiVectorBase | Real) -> Mapping[Blade, Real]:
             return {} if sympy.sympify(value) == 0 else {(): value}
 
 
-def _dict_body(coefficients: Mapping[Blade, Real]) -> str:
-    """A blade dict as LaTeX without delimiters, ``0`` when it is empty. A number
-    stands bare, not in the parentheses a scalar part of a multivector takes."""
-    if set(coefficients) == {()}:
+#: One side of an equality: the terms of its value, one group per blade
+#: (``base.blade_term_groups``). A name, or a number, is a single group.
+Side = list[TermGroup]
+
+#: The room, in visible characters, that a later row of a side gives up to its indent
+#: and to the ``=`` in front of the side.
+_INDENT: int = 6
+
+
+def _dict_side(coefficients: Mapping[Blade, Real]) -> Side:
+    """A blade dict as a side, ``0`` when it is empty. A number stands bare, not in
+    the parentheses a scalar part of a multivector takes, and is cut into its terms
+    only when it is too long for a line."""
+    if not coefficients:
+        return [("", ["0"], "")]
+    elif set(coefficients) == {()}:
         number: sympy.Expr = sympy.sympify(coefficients[()])
         whole: str = sympy.latex(number)
         if latex_visible_length(whole) <= LATEX_LINE_WIDTH or not number.is_Add:
-            return whole
+            return [("", [whole], "")]
         terms: list[sympy.Expr] = list(number.as_ordered_terms())
-        return latex_broken(_marked_tokens(terms, [None] * len(terms)))
-    return (
-        _math_body(blade_dict_latex(coefficients, width=LATEX_LINE_WIDTH))
-        if coefficients
-        else "0"
+        return [("", _marked_tokens(terms, [None] * len(terms)), "")]
+    else:
+        # a term that starts with a minus sign takes no plus sign in front of it
+        return [
+            (
+                "" if opening == "+ " and pieces[0].startswith("-") else opening,
+                pieces,
+                closing,
+            )
+            for opening, pieces, closing in blade_term_groups(
+                coefficients,
+                width=LATEX_LINE_WIDTH,
+            )
+        ]
+
+
+def _group_rows(group: TermGroup, width: int) -> list[str]:
+    r"""One blade's term as rows no wider than ``width``. Parentheses around a
+    fraction are made as tall as it: ``\left(`` and ``\right)`` when both stand on
+    one row, the fixed-size ``\biggl(`` and ``\biggr)`` when rows part them, since
+    ``\left`` cannot be closed on a later row.
+
+    >>> _group_rows(("+ (", ["a", "+ b"], ")e"), width=80)
+    ['+ (a + b)e']
+    >>> _group_rows(("(", [r"\frac{a}{b}", "+ c"], ")e"), width=80)
+    ['\\left(\\frac{a}{b} + c\\right)e']
+    >>> _group_rows(("(", [r"\frac{a}{b}", "+ c"], ")e"), width=1)
+    ['\\biggl(\\frac{a}{b}', '+ c\\biggr)e']
+    """
+    opening: str
+    pieces: list[str]
+    closing: str
+    opening, pieces, closing = group
+    rows: list[str] = latex_rows(
+        [opening + pieces[0] + closing]
+        if len(pieces) == 1
+        else [opening + pieces[0], *pieces[1:-1], pieces[-1] + closing],
+        width,
     )
+    if opening.endswith("(") and any("\\frac" in piece for piece in pieces):
+        left: str = "\\left(" if len(rows) == 1 else "\\biggl("
+        right: str = "\\right)" if len(rows) == 1 else "\\biggr)"
+        rows[0] = opening[:-1] + left + rows[0][len(opening) :]
+        rows[-1] = rows[-1][: len(rows[-1]) - len(closing)] + right + closing[1:]
+    return rows
+
+
+def _side_text(side: Side) -> str:
+    """A side on one row, however long."""
+    return " ".join(row for group in side for row in _group_rows(group, 10**9))
+
+
+def _side_rows(side: Side, width: int) -> list[str]:
+    r"""A side as the rows it takes: one when it fits in ``width``; else a row
+    started at each blade, a blade's own later rows indented, so a reader sees
+    where each blade's part begins and can set two sides blade against blade.
+
+    >>> _side_rows([("(", ["a", "+ b"], ")e"), ("+ (", ["c", "+ d"], ")f")], 20)
+    ['(a + b)e + (c + d)f']
+    >>> _side_rows([("(", ["a", "+ b"], ")e"), ("+ (", ["c", "+ d"], ")f")], 10)
+    ['(a', '\\qquad + b)e', '+ (c', '\\qquad + d)f']
+    """
+    text: str = _side_text(side)
+    if latex_visible_length(text) <= width:
+        return [text]
+    rows: list[str] = []
+    group: TermGroup
+    for group in side:
+        first: str
+        later: list[str]
+        first, *later = _group_rows(group, width - _INDENT)
+        rows.append(first)
+        rows.extend("\\qquad " + row for row in later)
+    return rows
 
 
 def _expanded_dict(coefficients: Mapping[Blade, Real]) -> Mapping[Blade, Real]:
@@ -824,10 +907,10 @@ def _self_cancelling_labels(
     return labels
 
 
-def _cancelling_body(coefficients: Mapping[Blade, Real]) -> str | None:
+def _cancelling_side(coefficients: Mapping[Blade, Real]) -> Side | None:
     """The value multiplied out term by term, each cancelling pair under braces
     with one number; ``None`` when nothing cancels or it is too long to read."""
-    tokens: list[str] = []
+    side: Side = []
     next_label: int = 1
     blade: Blade
     coefficient: Real
@@ -848,31 +931,30 @@ def _cancelling_body(coefficients: Mapping[Blade, Real]) -> str | None:
             part = [
                 rf"\frac{{{' '.join(part)}}}{{{sympy.latex(denominator)}}}",
             ]
-        if blade != ():
-            if denominator == 1 and len(part) > 1:
-                part[0] = r"\left(" + part[0]
-                part[-1] = part[-1] + r"\right)"
-            part[-1] = part[-1] + " " + blade_latex(blade)
-        if tokens and not part[0].startswith("- "):
-            part[0] = "+ " + part[0]
-        tokens.extend(part)
+        wrapped: bool = blade != () and denominator == 1 and len(part) > 1
+        side.append(
+            (
+                ("+ " if side and (wrapped or not part[0].startswith("- ")) else "")
+                + ("(" if wrapped else ""),
+                part,
+                (")" if wrapped else "")
+                + ("" if blade == () else " " + blade_latex(blade)),
+            ),
+        )
     if next_label == 1:
         return None
-    # \left and \right cannot sit on two rows of an aligned block
-    return latex_broken(tokens).replace(r"\left(", "(").replace(r"\right)", ")")
+    return side
 
 
-def _matched_bodies(
+def _matched_sides(
     first: Mapping[Blade, Real],
     other: Mapping[Blade, Real],
-) -> list[str]:
+) -> list[Side]:
     """Both sides of a law multiplied out term by term, a term of one side under
     braces with the same number as its partner on the other."""
+    blades: list[Blade] = sorted({*first, *other}, key=lambda b: (len(b), b))
     terms: list[list[list[sympy.Expr]]] = [
-        [
-            _uncombined_terms(sympy.sympify(side.get(blade, 0)))
-            for blade in sorted({*first, *other}, key=lambda b: (len(b), b))
-        ]
+        [_uncombined_terms(sympy.sympify(side.get(blade, 0))) for blade in blades]
         for side in (first, other)
     ]
     labels: list[list[list[int | None]]] = [[], []]
@@ -883,35 +965,39 @@ def _matched_bodies(
         left_labels: list[int | None]
         right_labels: list[int | None]
         left_labels, right_labels = _pair_labels(left_terms, right_terms)
-        side: int
+        position: int
         found: list[int | None]
-        for side, found in enumerate((left_labels, right_labels)):
-            labels[side].append(
+        for position, found in enumerate((left_labels, right_labels)):
+            labels[position].append(
                 [None if label is None else label + offset for label in found]
             )
         offset += sum(label is not None for label in left_labels)
-    blades: list[Blade] = sorted({*first, *other}, key=lambda b: (len(b), b))
-    bodies: list[str] = []
+    sides: list[Side] = []
     for side_terms, side_labels in zip(terms, labels, strict=True):
-        tokens: list[str] = []
+        made: Side = []
         blade: Blade
         part_terms: list[sympy.Expr]
         part_labels: list[int | None]
         for blade, part_terms, part_labels in zip(
-            blades, side_terms, side_labels, strict=True
+            blades,
+            side_terms,
+            side_labels,
+            strict=True,
         ):
             part: list[str] = _marked_tokens(part_terms, part_labels)
-            if blade != ():
-                part[0] = "(" + part[0]
-                part[-1] = part[-1] + ") " + blade_latex(blade)
-            if tokens and not part[0].startswith("- "):
-                part[0] = "+ " + part[0]
-            tokens.extend(part)
-        bodies.append(latex_broken(tokens))
-    return bodies
+            made.append(
+                (
+                    ("+ " if made and (blade != () or part[0][:2] != "- ") else "")
+                    + ("" if blade == () else "("),
+                    part,
+                    "" if blade == () else ") " + blade_latex(blade),
+                ),
+            )
+        sides.append(made)
+    return sides
 
 
-#: A first step longer than this takes a line of its own.
+#: A first step longer than this takes rows of its own, above the first ``=``.
 _LONGEST_NAME: int = LATEX_LINE_WIDTH // 3
 
 
@@ -932,6 +1018,67 @@ def _fits(text: str) -> bool:
     )
 
 
+def _chain_block(sides: Sequence[Side]) -> str:
+    r"""The sides of a chain set out to be read: on one line when they fit, else as
+    one flat ``aligned`` block.
+
+    In the block every ``=`` is in one column, on the first row of the side it
+    starts. A side's later rows start to the right of that column, a new row at
+    each blade and a blade's own later rows indented again (``_side_rows``). When
+    some side has several rows, the sides stand further apart than the rows of one
+    side. A short first side, usually a name, stays left of the first ``=``.
+
+    The block is flat on purpose: TeX and MathJax centre a nested ``aligned`` on
+    the line it sits in, which puts the ``=`` beside the middle row of a side and
+    leaves a reader unable to tell which rows belong to which side. The rules are
+    the usual ones for a displayed equation: break before a ``+`` or ``-``, and
+    start a continuation to the right of the relation (Knuth, *The TeXbook*,
+    chapter 19; the *User's Guide for the amsmath Package*, "Displayed equations",
+    https://www.math.uni-bielefeld.de/~rost/amslatex/doc/amsldoc.pdf; Downes,
+    "Breaking equations", *TUGboat* 18(3),
+    https://tug.org/TUGboat/tb18-3/tb56down.pdf). It uses only what MathJax 3
+    and LaTeX both have (https://docs.mathjax.org/en/v3.2/input/tex/extensions/ams.html).
+    More: ``tasks/reference/equality-chain-layout.md``.
+
+    >>> _chain_block([[("", ["x"], "")], [("", ["a + b"], "")]])
+    'x = a + b'
+    """
+    if not sides:
+        return ""
+    one_line: str = " = ".join(_side_text(side) for side in sides)
+    if latex_visible_length(one_line) <= LATEX_LINE_WIDTH:
+        return one_line
+    blocks: list[list[str]] = [_side_rows(side, LATEX_LINE_WIDTH) for side in sides]
+
+    def placed(rows: Sequence[str], lead: str) -> str:
+        """A side's rows, the first after ``lead``, the rest under it."""
+        return " \\\\ ".join(
+            [lead + rows[0], *("&\\phantom{{}={}} " + row for row in rows[1:])],
+        )
+
+    head: str
+    rest: list[list[str]]
+    if (
+        len(blocks) > 1
+        and len(blocks[0]) == 1
+        and latex_visible_length(blocks[0][0]) <= _LONGEST_NAME
+    ):
+        head = placed(blocks[1], blocks[0][0] + " &= ")
+        rest = blocks[2:]
+    else:
+        head = placed(blocks[0], "&\\phantom{{}={}} ")
+        rest = blocks[1:]
+    # more room between two sides than between the rows of one
+    between: str = (
+        " \\\\[1.5ex] " if any(len(rows) > 1 for rows in blocks) else " \\\\ "
+    )
+    return (
+        "\\begin{aligned}"
+        + between.join([head, *(placed(rows, "&= ") for rows in rest)])
+        + "\\end{aligned}"
+    )
+
+
 def equality_chain_latex(
     *steps: str | MultiVectorBase | Real,
     match_terms: bool = False,
@@ -944,19 +1091,24 @@ def equality_chain_latex(
     value leads from its own form to the expanded one, a later value from the expanded
     form to its own. Where terms cancel, a middle step writes them all out, each
     cancelling pair under braces with the same number, so a reader can cross them off.
-    A step that repeats the one before it is left out.
+    A step that repeats the one before it is left out, and so is the last value's own
+    form when it prints like the first value's.
 
     Args:
-        *steps: at least two, in reading order.
+        *steps: at least two, in reading order. When the first and the last value
+            print alike, one end at least must be a name: a chain that reads
+            ``X = X`` does not say what was compared.
         match_terms: for a law, such as distributivity, of exactly two values: write
             both out term by term, each term numbered like its partner.
 
     Returns:
-        str: one line when it is short, else an ``aligned`` block with a line per
-        step.
+        str: one line when it is short, else one ``aligned`` block, laid out by
+        ``_chain_block``: every ``=`` in one column at the first row of its side,
+        and a long side with a row for each blade.
 
     Raises:
-        ValueError: fewer than two steps, or two values that are not equal.
+        ValueError: fewer than two steps; two values that are not equal; or two
+            ends that print alike with a name on neither.
 
     Example:
         >>> from gacalc.g2 import G
@@ -971,39 +1123,55 @@ def equality_chain_latex(
     if len(steps) < 2:
         raise ValueError("an equality needs two sides")
     first: MultiVectorBase | Real | None = None
-    shown: list[str] = []
+    first_text: str | None = None
+    ends_alike: bool = False
+    shown: list[Side] = []
     step: str | MultiVectorBase | Real
     for step in steps:
         if isinstance(step, str):
-            shown.append(step)
+            shown.append([("", [step], "")])
             continue
-        built: str = _dict_body(_value_dict(step))
-        expanded: str = _dict_body(_expanded_dict(_value_dict(step)))
-        if not _fits(built):
-            built = _dict_body(
+        built: Side = _dict_side(_value_dict(step))
+        expanded: Side = _dict_side(_expanded_dict(_value_dict(step)))
+        if not _fits(_side_text(built)):
+            built = _dict_side(
                 {
                     blade: sympy.simplify(sympy.sympify(coefficient))
                     for blade, coefficient in _value_dict(step).items()
                 }
             )
-        if not _fits(expanded):
+        if not _fits(_side_text(expanded)):
             expanded = built
-        by_terms: str | None = _cancelling_body(_value_dict(step))
+        by_terms: Side | None = _cancelling_side(_value_dict(step))
         # a value too wide to print is still checked, and its name stands for it
-        printable: bool = _fits(built)
-        middle: list[str] = [] if by_terms is None else [by_terms]
+        printable: bool = _fits(_side_text(built))
+        middle: list[Side] = [] if by_terms is None else [by_terms]
         if first is None:
             first = step
             if printable:
                 shown.extend([built, *middle, expanded])
+                first_text = _side_text(built)
         else:
             _require_equal(first, step)
+            ends_alike = printable and _side_text(built) == first_text
             if printable:
-                shown.extend([expanded, *reversed(middle), built])
-    chain: list[str] = [
-        text
-        for index, text in enumerate(shown)
-        if not index or text != shown[index - 1]
+                shown.extend(
+                    [expanded, *reversed(middle), *([] if ends_alike else [built])],
+                )
+    if (
+        ends_alike
+        and not match_terms
+        and not isinstance(steps[0], str)
+        and not isinstance(steps[-1], str)
+    ):
+        raise ValueError(
+            "both ends print alike, so the chain would read X = X: "
+            "name a side, as in show_equal('the turned vector', left, right)"
+        )
+    chain: list[Side] = [
+        side
+        for index, side in enumerate(shown)
+        if not index or _side_text(side) != _side_text(shown[index - 1])
     ]
     if match_terms:
         values: list[MultiVectorBase | Real] = [
@@ -1011,36 +1179,15 @@ def equality_chain_latex(
         ]
         if len(values) != 2:
             raise ValueError("matching terms needs exactly two values")
-        matched: list[str] = _matched_bodies(
-            _value_dict(values[0]), _value_dict(values[1])
-        )
         chain = [
-            *(step for step in steps[:1] if isinstance(step, str)),
-            *matched,
-            *(step for step in steps[-1:] if isinstance(step, str)),
+            *([("", [step], "")] for step in steps[:1] if isinstance(step, str)),
+            *_matched_sides(_value_dict(values[0]), _value_dict(values[1])),
+            *([("", [step], "")] for step in steps[-1:] if isinstance(step, str)),
         ]
     # both sides print alike: still write the equality, not one bare side
     if len(chain) == 1:
         chain = [chain[0], chain[0]]
-    one_line: str = " = ".join(chain)
-    if latex_visible_length(one_line) <= LATEX_LINE_WIDTH and r"\begin" not in one_line:
-        return one_line
-    # a long first step takes a line of its own, so no line holds two long steps
-    if latex_visible_length(chain[0]) > _LONGEST_NAME:
-        return (
-            "\\begin{aligned}&"
-            + chain[0]
-            + " \\\\ &\\quad = "
-            + " \\\\ &\\quad = ".join(chain[1:])
-            + "\\end{aligned}"
-        )
-    return (
-        "\\begin{aligned}"
-        + chain[0]
-        + " &= "
-        + " \\\\ &= ".join(chain[1:])
-        + "\\end{aligned}"
-    )
+    return _chain_block(chain)
 
 
 def show_equal(
@@ -1066,12 +1213,21 @@ def show_equal(
     ]
     # equality_chain_latex checks the values and numbers the pairs
     equality_chain_latex(*values, match_terms=True)
-    bodies: list[str] = _matched_bodies(_value_dict(values[0]), _value_dict(values[1]))
-    side: int
-    body: str
-    for side, body in enumerate(bodies):
-        name: str = names[side] if side < len(names) else ""
-        display(Math(rf"{name} = {body}"))
+    position: int
+    side: Side
+    for position, side in enumerate(
+        _matched_sides(_value_dict(values[0]), _value_dict(values[1])),
+    ):
+        display(
+            Math(
+                _chain_block(
+                    [
+                        [("", [names[position] if position < len(names) else ""], "")],
+                        side,
+                    ],
+                ),
+            ),
+        )
 
 
 def show_difference(

@@ -12,7 +12,7 @@ file is the contributor/architecture overview. Design rationale, deep mechanics,
 history live in `tasks/reference/` (read on demand); this file stays lean and points
 there.
 
-**Latest repository review:** `tasks/review/2026/11/08/repo-review.md`. It is a frozen,
+**Latest repository review:** `tasks/review/2026/12/26/repo-review.md`. It is a frozen,
 dated snapshot of every dimension (the docs, book, code, tests, proofs, build/CI,
 backlog and archive). Re-check a finding against the tree before acting on it.
 
@@ -140,10 +140,13 @@ need:
   `show_equal(*steps)`, a chain `left = … = right` as a written proof has it (each step
   a LaTeX string or a value, the values checked equal, terms that cancel numbered alike
   under an `\underbrace`; `match_terms=True` numbers a law's two sides against each
-  other); and `at_values(value, values)`, which substitutes plot values into a symbolic
-  result (`values_for(p, [2, 0.5, 0])` makes the pairs for a vector built by
-  `G.symbolic_vector(prefix="p")`), and `show(*values)` / `kind(value)`, each value
-  shown as `Type:  <LaTeX>`; every notebook imports them from here.
+  other; a long chain is one flat block, every `=` in one column and a row for each
+  blade, and two ends that print alike need a name:
+  `tasks/reference/equality-chain-layout.md`); and `at_values(value, values)`, which
+  substitutes plot values into a symbolic result (`values_for(p, [2, 0.5, 0])` makes the
+  pairs for a vector built by `G.symbolic_vector(prefix="p")`), and `show(*values)` /
+  `kind(value)`, each value shown as `Type:  <LaTeX>`; every notebook imports them from
+  here.
 - **Reference notebooks state identities and never demonstrate them** (no `show_equal`
   or `show_mult` there); each stated form is asserted in
   `tests/test_reference_notebook_identities.py`. Rules:
