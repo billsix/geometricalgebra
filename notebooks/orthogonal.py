@@ -47,7 +47,10 @@ from gacalc.base import MultiVectorBase, Real
 from gacalc.epixscene.figures import orthogonal as figures
 from gacalc.frame import make_orthogonal_frame
 from gacalc.g2 import G, Vector
-from gacalc.nbdisplay import show_difference, values_for
+from gacalc.nbdisplay import (
+    show_equal,
+    values_for,
+)
 
 # %% [markdown]
 # ## The vectors
@@ -96,10 +99,10 @@ turn_dot: Real = a.dot(a_turned).scalar_part()
 turn_dot
 
 # %% [markdown]
-# Its difference from zero:
+# It is zero:
 
 # %%
-show_difference(turn_dot, 0)
+show_equal(r"\text{the turn} \cdot \vec{\mathbf{x}}", turn_dot, 0, r"0")
 
 # %% [markdown]
 # ## 2. The rejection is orthogonal to what it was rejected from
@@ -133,10 +136,10 @@ rejection_dot: Real = rejection.dot(a).simplified().scalar_part()
 rejection_dot
 
 # %% [markdown]
-# Its difference from zero:
+# It is zero:
 
 # %%
-show_difference(rejection_dot, 0)
+show_equal(r"\text{the rejection} \cdot \vec{\mathbf{a}}", rejection_dot, 0, r"0")
 
 # %% [markdown]
 # So the two parts are orthogonal, and Pythagoras applies. The squared length of
@@ -156,10 +159,12 @@ parts_squared: Real = (
 parts_squared
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(x_squared, parts_squared)
+show_equal(
+    r"|\vec{\mathbf{x}}|^2", x_squared, parts_squared, r"\text{the parts squared}"
+)
 
 # %% [markdown]
 # ## 3. An orthogonal frame
@@ -188,10 +193,10 @@ frame_dot: Real = w_1.dot(w_2).simplified().scalar_part()
 frame_dot
 
 # %% [markdown]
-# Its difference from zero:
+# It is zero:
 
 # %%
-show_difference(frame_dot, 0)
+show_equal(r"\vec{\mathbf{w}}_1 \cdot \vec{\mathbf{w}}_2", frame_dot, 0, r"0")
 
 # %% [markdown]
 # Drawn at the plot values:
@@ -208,7 +213,7 @@ put_back: MultiVectorBase = (x.projected_onto(w_1) + x.projected_onto(w_2)).simp
 put_back
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{x}}$:
+# It equals $\vec{\mathbf{x}}$:
 
 # %%
-show_difference(put_back, x)
+show_equal(r"\text{the parts added}", put_back, x, r"\vec{\mathbf{x}}")

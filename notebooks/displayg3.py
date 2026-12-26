@@ -49,7 +49,10 @@ from IPython.display import Math, display
 from gacalc.base import MultiVectorBase
 from gacalc.epixscene.line_scene import multivector_lines
 from gacalc.g3 import Bivector, G, Vector
-from gacalc.nbdisplay import show_difference, show_mult
+from gacalc.nbdisplay import (
+    show_equal,
+    show_mult,
+)
 
 # turn warnings into exceptions
 warnings.filterwarnings("error", category=RuntimeWarning)
@@ -197,14 +200,14 @@ show_mult(G3_1, G3_2)
 # Does grouping matter?
 # ---------------------
 #
-# Multiply three general elements both ways and subtract. Every coefficient is a
-# symbol, so a zero difference proves the product is associative for every three
-# elements of space. (`displayg2.py` lays the same proof out term by term in the plane;
-# in space each blade has sixty-four terms a side, too many to read.)
+# Multiply three general elements both ways. Every coefficient is a symbol, so their
+# equality proves the product is associative for every three elements of space.
+# (`displayg2.py` lays the same proof out term by term in the plane; in space each blade
+# has sixty-four terms a side, too many to read.)
 
 # %%
 G3_3: G = G.symbolic_multivector(prefix="c")
-show_difference((G3_1 * G3_2) * G3_3, G3_1 * (G3_2 * G3_3))
+show_equal((G3_1 * G3_2) * G3_3, G3_1 * (G3_2 * G3_3))
 
 # %% [markdown]
 # Pulling out one kind of part

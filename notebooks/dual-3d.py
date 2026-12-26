@@ -56,7 +56,10 @@ from gacalc.g3 import (
     Versor,
     e_123,
 )
-from gacalc.nbdisplay import show_difference, values_for
+from gacalc.nbdisplay import (
+    show_equal,
+    values_for,
+)
 
 # %% [markdown]
 # ## The vectors, and the plane they span
@@ -112,10 +115,10 @@ plane
 (a ^ r).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(a ^ r, plane)
+show_equal(a ^ r, plane)
 
 # %% [markdown]
 # Because $\vec{\mathbf{a}}$ and $\vec{\mathbf{r}}$ are perpendicular, their product
@@ -161,10 +164,10 @@ d.is_vector()
 
 # %% [markdown]
 # It is also $\vec{\mathbf{a}} * \vec{\mathbf{r}} * I^{-1}$, built from the
-# perpendicular pair. Its difference from the dual:
+# perpendicular pair. It equals the dual:
 
 # %%
-show_difference(a * r * I_inverse, d)
+show_equal(a * r * I_inverse, d)
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.
@@ -233,10 +236,10 @@ product_a: Versor = (a * d).simplified()
 product_a
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(product_a, regrouped_a)
+show_equal(product_a, regrouped_a)
 
 # %% [markdown]
 # So the plain-number part, the dot product, is $0$:
@@ -332,10 +335,10 @@ sympy.simplify(sympy.sympify(d.cosine(b)))
 a.cross(b)
 
 # %% [markdown]
-# Its difference from the dual:
+# It equals the dual:
 
 # %%
-show_difference(a.cross(b), d)
+show_equal(a.cross(b), d)
 
 # %% [markdown]
 # ## Why the vector's dual is not a vector here

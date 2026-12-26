@@ -35,8 +35,6 @@
 # %%
 import sympy
 
-from gacalc.nbdisplay import show_difference
-
 # %% [markdown]
 # ## A decimal is a nearby number
 #
@@ -146,10 +144,10 @@ cracker_decimal
 sympy.Rational(cracker_decimal)
 
 # %% [markdown]
-# Its difference from $\frac{5}{6}$:
+# It equals $\frac{5}{6}$:
 
 # %%
-show_difference(sympy.Rational(cracker_decimal), sympy.Rational(5, 6))
+sympy.Rational(cracker_decimal) - sympy.Rational(5, 6)
 
 # %% [markdown]
 # Times $12$ crackers, the rounding happens to land back on $10$:

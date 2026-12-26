@@ -24,10 +24,10 @@
 # # Step 1, rotation — worked example
 #
 # Companion to *Step 1: Rotation, from Precalculus*. Every step is computed with a
-# symbolic vector and angle, so each result is a formula for every vector and angle:
-# the quarter turn (the base case), then the rotation by the angle as a blend of the
-# vector and its quarter turn. Numbers appear only to draw the figures; change them and
-# rerun. Each check shows both sides, then their difference.
+# symbolic vector and angle, so each result is a formula for every vector and angle: the
+# quarter turn (the base case), then the rotation by the angle as a blend of the vector
+# and its quarter turn. Numbers appear only to draw the figures; change them and rerun.
+# Each check is a chain of equalities from one side to the other.
 
 # %%
 import sympy
@@ -35,7 +35,10 @@ import sympy
 from gacalc.base import Real
 from gacalc.epixscene.figures import bootstrap_rotation as figures
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+)
 
 # %% [markdown]
 # ## The vector and the angle
@@ -141,10 +144,10 @@ x.rotate(theta).simplified()
 rotated
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(x.rotate(theta), rotated)
+show_equal(x.rotate(theta), rotated)
 
 # %% [markdown]
 # So from here on the checks use `Vector.rotate`.
@@ -181,10 +184,15 @@ at_quarter_further: Vector = (
 at_quarter_further
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(polar.rotate_90_degrees(), at_quarter_further)
+show_equal(
+    r"R_{\pi/2}(\text{the point})",
+    polar.rotate_90_degrees(),
+    at_quarter_further,
+    r"\text{the point a quarter turn on}",
+)
 
 # %% [markdown]
 # ### The formula lands $\theta$ further round
@@ -205,10 +213,10 @@ at_theta_further: Vector = (
 at_theta_further
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(polar.rotate(theta), at_theta_further)
+show_equal(polar.rotate(theta), at_theta_further)
 
 # %% [markdown]
 # ### A rotation keeps length
@@ -228,10 +236,15 @@ rotated_length_squared
 x.magnitude_squared()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(rotated_length_squared, x.magnitude_squared())
+show_equal(
+    r"|R_\theta(\vec{\mathbf{x}})|^2",
+    rotated_length_squared,
+    x.magnitude_squared(),
+    r"|\vec{\mathbf{x}}|^2",
+)
 
 # %% [markdown]
 # ### Rotations add their angles
@@ -251,10 +264,10 @@ theta_then_phi
 x.rotate(theta + phi).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(theta_then_phi, x.rotate(theta + phi))
+show_equal(theta_then_phi, x.rotate(theta + phi))
 
 # %% [markdown]
 # ### Rotating by $-\theta$ undoes a rotation
@@ -289,10 +302,10 @@ w
 (x.rotate(theta) + w.rotate(theta)).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference((x + w).rotate(theta), x.rotate(theta) + w.rotate(theta))
+show_equal((x + w).rotate(theta), x.rotate(theta) + w.rotate(theta))
 
 # %% [markdown]
 # ### and scalar multiples to scalar multiples
@@ -311,7 +324,7 @@ k = sympy.Symbol("k", real=True)
 (G.from_real(k) * x.rotate(theta)).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference((G.from_real(k) * x).rotate(theta), G.from_real(k) * x.rotate(theta))
+show_equal((G.from_real(k) * x).rotate(theta), G.from_real(k) * x.rotate(theta))

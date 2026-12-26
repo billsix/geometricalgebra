@@ -32,12 +32,11 @@
 # In the complex numbers, multiplying by $i$ turns a point a quarter turn, and
 # multiplying by $\cos(\theta) + \sin(\theta) * i$ turns it by $\theta$. The chapter
 # claims the same for vectors in the plane: rotating $\vec{\mathbf{x}}$ by $\theta$ is
-# multiplying it, on the right, by the full-angle rotor
-# $R = \cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$. (This is
-# 2D only: nothing lies outside the plane.) This notebook checks that claim, with the
-# coordinates left as symbols, against the coordinate formula and the rotation of
-# *Proof: Rotate*. Numbers appear only to draw the figure. Each check shows both sides,
-# then their difference.
+# multiplying it, on the right, by the full-angle rotor $R = \cos(\theta) + \sin(\theta)
+# * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$. (This is 2D only: nothing lies outside the
+# plane.) This notebook checks that claim, with the coordinates left as symbols, against
+# the coordinate formula and the rotation of *Proof: Rotate*. Numbers appear only to
+# draw the figure. Each check is a chain of equalities from one side to the other.
 
 # %%
 import sympy
@@ -45,7 +44,11 @@ import sympy
 from gacalc.base import Real
 from gacalc.epixscene.figures import geometric_product as figures
 from gacalc.g2 import G, Vector, Versor
-from gacalc.nbdisplay import at_values, show_difference, show_mult
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    show_mult,
+)
 
 # %% [markdown]
 # A general vector $\vec{\mathbf{x}}$ and an angle $\theta$:
@@ -153,10 +156,10 @@ coordinate_formula
 full_angle_result
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(full_angle_result, coordinate_formula)
+show_equal(full_angle_result, coordinate_formula)
 
 # %% [markdown]
 # ### The rotation of *Proof: Rotate*
@@ -168,10 +171,10 @@ show_difference(full_angle_result, coordinate_formula)
 x.rotate(theta).simplified()
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{x}} * R$:
+# It equals $\vec{\mathbf{x}} * R$:
 
 # %%
-show_difference(full_angle_result, x.rotate(theta))
+show_equal(full_angle_result, x.rotate(theta))
 
 # %% [markdown]
 # ### Rotation is distributive
@@ -212,7 +215,7 @@ basis_decomposition: Vector = (
 basis_decomposition
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{x}} * R$:
+# It equals $\vec{\mathbf{x}} * R$:
 
 # %%
-show_difference(x * R, basis_decomposition)
+show_equal(x * R, basis_decomposition)

@@ -39,7 +39,7 @@
 #
 # The angle $\beta$ of $\vec{\mathbf{x}}$ is never computed: only its cosine and sine
 # appear, and those come from the coordinates. Numbers appear only to draw the figures.
-# Each check shows both sides, then their difference.
+# Each check is a chain of equalities from one side to the other.
 
 # %%
 import sympy
@@ -47,7 +47,9 @@ import sympy
 from gacalc.base import Real
 from gacalc.epixscene.figures import proof_rotate as figures
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import show_difference
+from gacalc.nbdisplay import (
+    show_equal,
+)
 
 # %% [markdown]
 # ## 1. The point, its length, and its direction
@@ -94,7 +96,7 @@ u_hat
 # It is on the unit circle: its squared length, against 1:
 
 # %%
-show_difference(u_hat.magnitude_squared(), 1)
+show_equal(u_hat.magnitude_squared(), 1)
 
 # %% [markdown]
 # The second direction is $\hat{\mathbf{u}}$ turned by $\pi/2$,
@@ -111,7 +113,12 @@ w_hat
 # `Vector.rotate_90_degrees`:
 
 # %%
-show_difference(w_hat, u_hat.rotate_90_degrees())
+show_equal(
+    r"\hat{\mathbf{w}}",
+    w_hat,
+    u_hat.rotate_90_degrees(),
+    r"R_{\pi/2}(\hat{\mathbf{u}})",
+)
 
 # %% [markdown]
 # Drawn at the plot values: $\vec{\mathbf{x}}$ (black), its direction
@@ -139,7 +146,7 @@ direction
 # It is still on the unit circle:
 
 # %%
-show_difference(direction.magnitude_squared(), 1)
+show_equal(direction.magnitude_squared(), 1)
 
 # %% [markdown]
 # Scaling it back to the length of $\vec{\mathbf{x}}$ gives the rotated point. Each
@@ -154,7 +161,7 @@ rotated
 # sizes: the rotated point is as long as $\vec{\mathbf{x}}$. Their squared lengths:
 
 # %%
-show_difference(rotated.magnitude_squared(), x.magnitude_squared())
+show_equal(rotated.magnitude_squared(), x.magnitude_squared())
 
 # %% [markdown]
 # Drawn at the plot values: the rotated point (purple), $\theta$ further round than
@@ -182,7 +189,7 @@ blend
 
 # %%
 # twin: GacalcProofs.rot_eq_blend
-show_difference(rotated, blend)
+show_equal(rotated, blend)
 
 # %% [markdown]
 # The blend is how gacalc defines `Vector.rotate`, so from here on the book rotates

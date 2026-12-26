@@ -35,8 +35,8 @@
 # blue, the orthogonal $\vec{\mathbf{w}}_i$ green, the unit $\vec{\mathbf{u}}_i$ purple,
 # and the target $\vec{\mathbf{y}}$ and its remainders red. The axes are drawn light and
 # unlabelled: here $\vec{\mathbf{x}}$ and $\vec{\mathbf{y}}$ are vectors, the
-# coordinates and the target of the frame's map. Each check shows both sides, then their
-# difference.
+# coordinates and the target of the frame's map. Each check is a chain of equalities
+# from one side to the other.
 
 # %%
 import sympy
@@ -46,7 +46,10 @@ from gacalc.epixscene.figures import frame_qr_2d as figures
 from gacalc.frame import Frame
 from gacalc.functions import InvertibleFunction, MatrixBackend, inverse
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+)
 
 # %% [markdown]
 # ## A frame and its orthogonal set
@@ -157,10 +160,10 @@ rebuilt_v_2: MultiVectorBase = (G.from_real(c_21) * w_1 + 1 * w_2).simplified()
 rebuilt_v_2
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{v}}_2$:
+# It equals $\vec{\mathbf{v}}_2$:
 
 # %%
-show_difference(v_2, rebuilt_v_2)
+show_equal(r"\vec{\mathbf{v}}_2", v_2, rebuilt_v_2, r"\text{rebuilt from the table}")
 
 # %% [markdown]
 # At the plot values, $c_{21}$:
@@ -216,10 +219,10 @@ area: Real = (v_1 ^ v_2).magnitude()
 area
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(base_times_height, area)
+show_equal(r"\text{base} * \text{height}", base_times_height, area, r"\text{area}")
 
 # %% [markdown]
 # Drawn at the plot values:
@@ -529,10 +532,10 @@ g: InvertibleFunction[MultiVectorBase] = peel_frame.to_invertible_function()
 g.inverse(y).simplified()
 
 # %% [markdown]
-# Its difference from the peeled $\vec{\mathbf{x}}$:
+# It equals the peeled $\vec{\mathbf{x}}$:
 
 # %%
-show_difference(g.inverse(y), x)
+show_equal(g.inverse(y), x)
 
 # %% [markdown]
 # The map sends $\vec{\mathbf{x}}$ back to:

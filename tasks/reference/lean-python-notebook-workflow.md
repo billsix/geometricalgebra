@@ -89,28 +89,26 @@ notebook checkable:
   distributive or anticommuting move per row, so each row can be checked alone. It is
   shown first at the plot values, short enough to check by hand, then symbolically.
 - **Both sides before their difference.** A check prints the left side and the right
-  side, then their difference with `show_difference(left, right)`, each cancelling pair
-  numbered (`CLAUDE.md`, "Book: one name per operation"). A bare `0` on its own shows
-  nothing.
+  side, then the equality with `show_equal(left, right)`, each cancelling pair numbered
+  (`CLAUDE.md`, "Book: one name per operation"). A bare `0` on its own shows nothing.
 
-**Showing the cancellation: `show_cancellation`.** The maintainer (2026-09-30) noted
-that an associativity notebook that printed the two expansions and then `0` "doesn't
-show" the cancellation.
-`gacalc.nbdisplay.show_cancellation(left, right, left_name, right_name)` displays both
-sides expanded, then one line per blade (`cancellation_latex`). Each monomial of the
-left side that meets an equal monomial on the right is marked `\underbrace{…}_{k}` on
-both sides, with the same `k`. Whatever does not cancel is left unmarked, and the line
-ends with the residual, `0` for an identity. MathJax and myst-nb render `\underbrace`.
-Since 2026-11-20 it also takes numbers, simplifies each side first, and has a sibling,
-`show_difference(left, right)`, that shows only the numbered lines
-(`tasks/archive/2026/11/20/cancellation-underbrace-everywhere.md`).
+**Showing an equality: `show_equal`.** The maintainer (2026-09-30) noted that an
+associativity notebook that printed the two expansions and then `0` "doesn't show" the
+cancellation, and (2026-12-26) that an equality is to be written as a proof writes it,
+left = … = right, not as a difference equal to `0`.
+`gacalc.nbdisplay.show_equal(*steps)` takes LaTeX strings (names of sides) and values,
+checks that the values are equal, and displays the chain. Terms that cancel inside an
+expression are marked `\underbrace{…}_{k}` in pairs. With `match_terms=True` a law's two
+sides are written term by term, each term numbered like its partner on the other side.
+The older `show_cancellation` and `show_difference` remain in `nbdisplay` for callers
+outside the repository; no notebook uses them.
 
 **The prototype, distributivity** (`notebooks/displayproofs.py`; William Emerison Six
 <billsix@gmail.com> chose distributivity and "checked by Lean", 2026-11-18):
 
 1. three general symbolic multivectors of 𝒢₂;
 2. `show_mult` of `a * (b + c)`, `a * b` and `a * c`;
-3. `show_cancellation` of the two sides: 8 numbered pairs per blade, nothing left over.
+3. `show_equal(..., match_terms=True)` of the two sides: 8 numbered pairs per blade.
 
 It carries `twin: GacalcProofs.G2.mul_add`. `notebooks/displaymv.py`'s associativity
 proof now ends the same way (16 pairs per blade, `twin: GacalcProofs.G2.mul_assoc`)
@@ -143,8 +141,8 @@ supporting lemmas). A new or changed proof page brings its notebook with it (Wil
 Emerison Six <billsix@gmail.com>, 2026-12-08). As of that date the six pages
 (`proof-cross`, `proof-projection`, `proof-projection-3d`, `proof-reciprocal-frame`,
 `proof-rotate`, `proof-rotate-from-a-to-b`) each have one. Their display helpers come
-from `gacalc.nbdisplay` (`show_difference`, `show_mult`, `show`, `at_values`), never a
-copy in the notebook.
+from `gacalc.nbdisplay` (`show_equal`, `show_mult`, `show`, `at_values`), never a copy
+in the notebook.
 
 ## Cross-links
 

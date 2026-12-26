@@ -39,7 +39,10 @@ from gacalc.base import Real
 from gacalc.epixscene.figures import one_dimension as figures
 from gacalc.functions import InvertibleFunction
 from gacalc.g1 import G, Vector, e_1
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+)
 from gacalc.transforms import translate, uniform_scale
 
 # %% [markdown]
@@ -204,7 +207,12 @@ figures.relative(output_at=output_at, values=values)
 # output of $f$:
 
 # %%
-show_difference(f(x).coefficient(e_1), b_1 + x_1 * m)
+show_equal(
+    r"f(\vec{\mathbf{x}}) \text{ along } \vec{\mathbf{e}}_1",
+    f(x).coefficient(e_1),
+    b_1 + x_1 * m,
+    r"b_1 + x_1 * m",
+)
 
 # %% [markdown]
 # Every output of the table is a mark on the top line. The function moved the number

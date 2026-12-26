@@ -43,7 +43,7 @@
 #    grade from the inputs, so the same code works in any dimension.
 #
 # Every coordinate is a symbol, so each equality holds for all vectors. Numbers appear
-# only to draw the figure. Each check shows the forms, then their difference.
+# only to draw the figure. Each check is a chain of equalities through the forms.
 
 # %%
 import sympy
@@ -52,7 +52,11 @@ import gacalc.g2 as g2
 from gacalc.base import Real
 from gacalc.epixscene.figures import levels_of_abstraction as figures
 from gacalc.g2 import G, Vector
-from gacalc.nbdisplay import at_values, show_difference, show_mult
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    show_mult,
+)
 
 # %% [markdown]
 # Two general vectors:
@@ -204,10 +208,15 @@ wedge_coordinate_free - (a ^ b)
 product.r_vector_part(0) + product.r_vector_part(2)
 
 # %% [markdown]
-# Their difference from the whole product:
+# It equals the whole product:
 
 # %%
-show_difference(product, product.r_vector_part(0) + product.r_vector_part(2))
+show_equal(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{b}}",
+    product,
+    product.r_vector_part(0) + product.r_vector_part(2),
+    r"\text{its grade 0 part} + \text{its grade 2 part}",
+)
 
 # %% [markdown]
 # ## Sine and cosine: the same idea

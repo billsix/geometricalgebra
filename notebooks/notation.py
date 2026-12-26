@@ -32,7 +32,9 @@ import sympy
 
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g1 import G, Vector, e_1
-from gacalc.nbdisplay import show_difference
+from gacalc.nbdisplay import (
+    show_equal,
+)
 from gacalc.transforms import translate, uniform_scale
 
 # %% [markdown]
@@ -107,10 +109,15 @@ f: InvertibleFunction[Vector] = translate(b=G.from_real(b) * e_1) @ uniform_scal
 f(G.from_real(x) * e_1)
 
 # %% [markdown]
-# Its difference from $m * x + b$ steps:
+# It equals $m * x + b$ steps:
 
 # %%
-show_difference(f(G.from_real(x) * e_1), G.from_real(y) * e_1)
+show_equal(
+    r"f(x * \vec{\mathbf{e}}_1)",
+    f(G.from_real(x) * e_1),
+    G.from_real(y) * e_1,
+    r"y * \vec{\mathbf{e}}_1",
+)
 
 # %% [markdown]
 # ## Undoing

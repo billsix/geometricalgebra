@@ -45,7 +45,12 @@ import sympy
 from gacalc.base import Real
 from gacalc.epixscene.figures import projection as figures
 from gacalc.g2 import G, Vector, Versor
-from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    show_mult,
+    values_for,
+)
 
 # %% [markdown]
 # ## The two parts
@@ -81,10 +86,10 @@ rejection: Vector = b.rejected_away_from(a).simplified()
 rejection
 
 # %% [markdown]
-# They add back to $\vec{\mathbf{b}}$; the difference:
+# They add back to $\vec{\mathbf{b}}$:
 
 # %%
-show_difference(projection + rejection, b)
+show_equal(projection + rejection, b)
 
 # %% [markdown]
 # The values used to draw the figures. Change them and rerun.

@@ -33,8 +33,8 @@
 # $$\vec{\mathbf{a}} * \vec{\mathbf{b}} = |\vec{\mathbf{a}}| * (b'_1 + b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2),$$
 #
 # and that this is the same product the multiplication rules of the geometric-product
-# chapter give. Numbers appear only to draw the figures. Each check shows both sides,
-# then their difference.
+# chapter give. Numbers appear only to draw the figures. Each check is a chain of
+# equalities from one side to the other.
 
 # %%
 # twin: GacalcProofs.G2.wedge_sides_eq_surveyor
@@ -45,7 +45,12 @@ from gacalc.epixscene.figures import product_from_projection as figures
 from gacalc.functions import InvertibleFunction
 from gacalc.g2 import Bivector, G, Vector, Versor, e_1, e_2
 from gacalc.naturalbasis import rotation_from_to
-from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    show_mult,
+    values_for,
+)
 
 # %% [markdown]
 # Two general vectors:
@@ -135,10 +140,15 @@ a_times_x: Real = sympy.simplify(sympy.sympify(a.magnitude() * b_prime_1))
 a_times_x
 
 # %% [markdown]
-# Its difference from $b_1 * a_1 + b_2 * a_2$:
+# It equals $b_1 * a_1 + b_2 * a_2$:
 
 # %%
-show_difference(a_times_x, b_1 * a_1 + b_2 * a_2)
+show_equal(
+    r"\vec{\mathbf{a}} \text{ times } \vec{\mathbf{x}}",
+    a_times_x,
+    b_1 * a_1 + b_2 * a_2,
+    r"b_1 * a_1 + b_2 * a_2",
+)
 
 # %% [markdown]
 # $|\vec{\mathbf{a}}| * b'_2$:
@@ -148,10 +158,15 @@ a_times_y: Real = sympy.simplify(sympy.sympify(a.magnitude() * b_prime_2))
 a_times_y
 
 # %% [markdown]
-# Its difference from $a_1 * b_2 - a_2 * b_1$:
+# It equals $a_1 * b_2 - a_2 * b_1$:
 
 # %%
-show_difference(a_times_y, a_1 * b_2 - a_2 * b_1)
+show_equal(
+    r"\vec{\mathbf{a}} \text{ times } \vec{\mathbf{y}}",
+    a_times_y,
+    a_1 * b_2 - a_2 * b_1,
+    r"a_1 * b_2 - a_2 * b_1",
+)
 
 # %% [markdown]
 # ## The product built from them is gacalc's geometric product
@@ -187,10 +202,15 @@ product: Versor = (a * b).simplified()
 product
 
 # %% [markdown]
-# Its difference from the built object:
+# It equals the built object:
 
 # %%
-show_difference(product, built)
+show_equal(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{b}}",
+    product,
+    built,
+    r"\text{the product built here}",
+)
 
 # %% [markdown]
 # ## The two parts are the dot and the wedge
@@ -202,10 +222,15 @@ dot: Real = a.dot(b).scalar_part()
 dot
 
 # %% [markdown]
-# Its difference from $|\vec{\mathbf{a}}| * b'_1$:
+# It equals $|\vec{\mathbf{a}}| * b'_1$:
 
 # %%
-show_difference(dot, a.magnitude() * b_prime_1)
+show_equal(
+    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}",
+    dot,
+    a.magnitude() * b_prime_1,
+    r"|\vec{\mathbf{a}}| * b'_1",
+)
 
 # %% [markdown]
 # The $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ part is the wedge
@@ -216,12 +241,14 @@ wedge: Bivector = a ^ b
 wedge
 
 # %% [markdown]
-# Its difference from
-# $|\vec{\mathbf{a}}| * b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$:
+# It equals $|\vec{\mathbf{a}}| * b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$:
 
 # %%
-show_difference(
-    wedge, G.from_real(a.magnitude() * b_prime_2) * (Vector.e_1 * Vector.e_2)
+show_equal(
+    r"\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+    wedge,
+    G.from_real(a.magnitude() * b_prime_2) * (Vector.e_1 * Vector.e_2),
+    r"|\vec{\mathbf{a}}| * b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2",
 )
 
 # %% [markdown]
@@ -232,10 +259,15 @@ show_difference(
 (G.from_real(dot) + wedge).simplified()
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{a}} * \vec{\mathbf{b}}$:
+# It equals $\vec{\mathbf{a}} * \vec{\mathbf{b}}$:
 
 # %%
-show_difference(product, G.from_real(dot) + wedge)
+show_equal(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{b}}",
+    product,
+    G.from_real(dot) + wedge,
+    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+)
 
 # %% [markdown]
 # ## Angle, area and perpendicular, from the dot and the wedge
@@ -271,10 +303,10 @@ side_dot_turn: Real = (b - a).dot((b - a).rotate_90_degrees()).scalar_part()
 side_dot_turn
 
 # %% [markdown]
-# Its difference from $0$, term by term:
+# It is $0$:
 
 # %%
-show_difference(side_dot_turn, 0)
+show_equal(side_dot_turn, 0)
 
 # %% [markdown]
 # Every point of the perpendicular bisector is as far from $\vec{\mathbf{a}}$ as from
@@ -302,10 +334,10 @@ from_b: Real = (on_bisector - b).dot(on_bisector - b).scalar_part()
 from_b
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(from_a, from_b)
+show_equal(from_a, from_b)
 
 # %% [markdown]
 # ### Area: the surveyor's formula
@@ -327,10 +359,10 @@ surveyor: Bivector = (a ^ b) + (b ^ c) + (c ^ a)
 surveyor
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(sides_wedge, surveyor)
+show_equal(sides_wedge, surveyor)
 
 # %% [markdown]
 # At the plot values, the triangle's area,

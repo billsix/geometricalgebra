@@ -25,7 +25,7 @@ An answer that is almost right cannot be tested for equality.
 So this book keeps answers exact, and writes each one in a single standard way, its **canonical
 form**: :math:`\sqrt{8}` and :math:`4 / \sqrt{2}` are both written :math:`2 * \sqrt{2}`, and
 :math:`(1 + \sqrt{2})^2` is written :math:`3 + 2 * \sqrt{2}`. Two answers are then equal exactly
-when they look the same, and checking a result means checking that a difference is :math:`0`.
+when they look the same, and checking a result means checking that two sides are equal.
 
 Keeping things exact is easier when the multiplications are ordered well. A six-pack of crackers
 costs 5 cents, so one cracker costs :math:`5/6` of a cent, which nobody can pay. Buying 12, you

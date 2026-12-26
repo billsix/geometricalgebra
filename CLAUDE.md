@@ -136,16 +136,16 @@ need:
   (2026-12-01): no notebook uses them now (every figure is ePiX), and they stay only for
   outside code until a later version removes them.
 - `src/gacalc/nbdisplay.py` — display-only notebook helpers (sympy + IPython, no
-  matplotlib): `show_mult(a, b)`, the term-by-term product table and its sum,
-  `show_cancellation(left, right, …)`, both sides of an identity cancelling term by
-  term, `show_difference(left, right)`, just that cancellation (multivectors or numbers;
-  each cancelling pair numbered alike under an `\underbrace`), and
-  `at_values(value, values)`, which substitutes plot values into a symbolic result
-  (`values_for(p, [2, 0.5, 0])` makes the pairs for a vector built by
+  matplotlib): `show_mult(a, b)`, the term-by-term product table and its sum;
+  `show_equal(*steps)`, a chain `left = … = right` as a written proof has it (each step
+  a LaTeX string or a value, the values checked equal, terms that cancel numbered alike
+  under an `\underbrace`; `match_terms=True` numbers a law's two sides against each
+  other); and `at_values(value, values)`, which substitutes plot values into a symbolic
+  result (`values_for(p, [2, 0.5, 0])` makes the pairs for a vector built by
   `G.symbolic_vector(prefix="p")`), and `show(*values)` / `kind(value)`, each value
   shown as `Type:  <LaTeX>`; every notebook imports them from here.
-- **Reference notebooks state identities and never demonstrate them** (no
-  `show_difference` or `show_mult` there); each stated form is asserted in
+- **Reference notebooks state identities and never demonstrate them** (no `show_equal`
+  or `show_mult` there); each stated form is asserted in
   `tests/test_reference_notebook_identities.py`. Rules:
   `tasks/reference/demo-and-book-notebooks.md`.
 - `src/gacalc/epixscene/` — the **ePiX scene helpers** the book's figures and
@@ -862,19 +862,21 @@ operation is built from keeps the operation's name, with the special argument
 as its own equation, never derived from the general case
 (`tasks/reference/reduction-to-natural-basis.md`, "Base case, then general case"). A
 page's companion notebook computes every step with symbolic coordinates, uses numbers
-only to draw each step with live ePiX, and shows both sides of each check before their
-difference (William Emerison Six <billsix@gmail.com>, 2026-11-17). That difference is
-shown with `show_difference(left, right)`, never a bare `simplify(left - right)`: every
-pair of cancelling terms carries the same number under an `\underbrace`, so a reader can
-match them, or cross them off on a printout; a page's hand-written cancellation (`.rst`)
-is marked the same way (William Emerison Six <billsix@gmail.com>, 2026-11-20). Not every
-equality gets that display: one true by definition, an inverse's round trip, a repeat of
-an earlier check, and a property restated for each new way of writing the same rotation
-are stated in a sentence instead (`tasks/reference/book-notebook-teaching-style.md`,
-item 14). Every construction uses only results taught before it, and rotations come from
-the ones the book built (`Vector.rotate`, `naturalbasis.rotation_from_to`): the rule,
-the teaching order and the dependency graph (`book/docs/proof-dependencies.dot`, checked
-by `python tools/check_proof_graph.py`) are in
+only to draw each step with live ePiX, and shows that two sides are equal as a written
+proof does: **a chain of equalities, `left = … = right`, never `left − right = 0`**
+(William Emerison Six <billsix@gmail.com>, 2026-12-26). In a notebook that is
+`show_equal(left_name, left, right, right_name)`; on a page it is an `aligned` block of
+`&=` lines. Name a side whenever its value alone would not say what it is. Numbered
+braces stay, as an aid inside a step: terms that cancel within an expression, or
+partners matched between a law's two sides, carry the same number under an
+`\underbrace`. Not every equality gets that display: one true by definition, an
+inverse's round trip, a repeat of an earlier check, and a property restated for each new
+way of writing the same rotation are stated in a sentence instead
+(`tasks/reference/book-notebook-teaching-style.md`, item 14). Every construction uses
+only results taught before it, and rotations come from the ones the book built
+(`Vector.rotate`, `naturalbasis.rotation_from_to`): the rule, the teaching order and the
+dependency graph (`book/docs/proof-dependencies.dot`, checked by
+`python tools/check_proof_graph.py`) are in
 `tasks/reference/teaching-order-and-dependencies.md`. Detail:
 `tasks/reference/book-outline.md` ("Pedagogical principles"). **A property comes out of
 the derivation:** derive an operation's formula from what the reader already has, and

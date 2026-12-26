@@ -36,8 +36,8 @@
 # $\vec{\mathbf{a}}$ (Step 2) and gives the cosine and sine of the angle from
 # $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$. The second is the same triangle on
 # $\vec{\mathbf{x}}$, and its hypotenuse is the rotated $\vec{\mathbf{y}}$. Numbers
-# appear only to draw the figures; change them and rerun. Each check shows both sides,
-# then their difference.
+# appear only to draw the figures; change them and rerun. Each check is a chain of
+# equalities from one side to the other.
 
 # %%
 import sympy
@@ -45,7 +45,11 @@ import sympy
 from gacalc.base import MultiVectorFn, Real
 from gacalc.epixscene.figures import bootstrap_rotation_from_projection as figures
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    values_for,
+)
 from gacalc.transforms import projection_rotation
 
 # %% [markdown]
@@ -225,10 +229,10 @@ cos_formula: Real = (a_1 * b_1 + a_2 * b_2) / (a.magnitude() * b.magnitude())
 cos_formula
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(cos, cos_formula)
+show_equal(r"\cos(\theta)", cos, cos_formula, r"\text{the formula for it}")
 
 # %% [markdown]
 # The sine was:
@@ -244,10 +248,10 @@ sin_formula: Real = (a_1 * b_2 - a_2 * b_1) / (a.magnitude() * b.magnitude())
 sin_formula
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(sin, sin_formula)
+show_equal(r"\sin(\theta)", sin, sin_formula, r"\text{the formula for it}")
 
 # %% [markdown]
 # ### They are a unit pair
@@ -258,10 +262,10 @@ show_difference(sin, sin_formula)
 sympy.simplify(sympy.sympify(cos**2 + sin**2))
 
 # %% [markdown]
-# Its difference from $1$:
+# It equals $1$:
 
 # %%
-show_difference(cos**2 + sin**2, 1)
+show_equal(cos**2 + sin**2, 1)
 
 # %% [markdown]
 # ### The second triangle's legs are perpendicular
@@ -289,10 +293,10 @@ composed
 rotated
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(rotated, composed)
+show_equal(rotated, composed)
 
 # %% [markdown]
 # ### It keeps length
@@ -369,10 +373,10 @@ rescaled: Vector = rotation_by_projection(G.from_real(p) * a, G.from_real(q) * b
 rescaled
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{y}}$:
+# It equals $\vec{\mathbf{y}}$:
 
 # %%
-show_difference(rescaled, rotated)
+show_equal(rescaled, rotated)
 
 # %% [markdown]
 # ### It carries $\vec{\mathbf{a}}$'s direction onto $\vec{\mathbf{b}}$'s
@@ -390,10 +394,12 @@ a_direction_rotated
 b.normalize().simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(a_direction_rotated, b.normalize())
+show_equal(
+    r"R(\hat{\mathbf{a}})", a_direction_rotated, b.normalize(), r"\hat{\mathbf{b}}"
+)
 
 # %% [markdown]
 # ### gacalc agrees
@@ -405,7 +411,7 @@ turn: MultiVectorFn = projection_rotation(from_vector=a, to_vector=b)
 turn(x).simplified()
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{y}}$:
+# It equals $\vec{\mathbf{y}}$:
 
 # %%
-show_difference(turn(x), rotated)
+show_equal(turn(x), rotated)

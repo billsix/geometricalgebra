@@ -48,7 +48,10 @@ import sympy
 import gacalc.g2 as g2
 from gacalc.base import MultiVectorBase
 from gacalc.gn import Gn, e_1, e_2, e_3, projection_rotation
-from gacalc.nbdisplay import show_difference, show_mult
+from gacalc.nbdisplay import (
+    show_equal,
+    show_mult,
+)
 from gacalc.transforms import ComposableFunction, InvertibleFunction, plane_rotation
 
 
@@ -103,10 +106,10 @@ projection_2d: MultiVectorBase = projection_rotation(from_vector=a, to_vector=b)
 simplified(projection_2d)
 
 # %% [markdown]
-# They are equal -- their difference is the **zero** multivector:
+# They are equal:
 
 # %%
-show_difference(sandwich_2d, projection_2d)
+show_equal(sandwich_2d, projection_2d)
 
 # %% [markdown]
 # $\mathcal{G}_3$ -- space
@@ -137,10 +140,10 @@ projection_3d: MultiVectorBase = projection_rotation(from_vector=a, to_vector=b)
 simplified(projection_3d)
 
 # %% [markdown]
-# Again equal -- the difference is the zero multivector:
+# Again equal:
 
 # %%
-show_difference(sandwich_3d, projection_3d)
+show_equal(sandwich_3d, projection_3d)
 
 # %% [markdown]
 # Every intermediate product along the way
@@ -280,13 +283,12 @@ R_exp: g2.Versor = (i * (-φ / 2)).exp()
 R_exp
 
 # %% [markdown]
-# Note the *type*: exponentiating a `g2.Bivector` lands in `g2.Versor` — the
-# exponential map carries the plane onto the rotor group, and the graded types
-# say so.  The rotor is automatically unit ($\cos^2 + \sin^2 = 1$), and its
-# sandwich agrees with the rotation `plane_rotation` builds from the same
-# plane and angle (their difference is $0$):
+# Note the *type*: exponentiating a `g2.Bivector` lands in `g2.Versor` — the exponential
+# map carries the plane onto the rotor group, and the graded types say so.  The rotor is
+# automatically unit ($\cos^2 + \sin^2 = 1$), and its sandwich agrees with the rotation
+# `plane_rotation` builds from the same plane and angle (the two are equal):
 
 # %%
 f: InvertibleFunction[g2.Vector] = plane_rotation(g2.Vector.e_1, g2.Vector.e_2)(φ)
 v_exp: g2.Vector = g2.G.symbolic_vector(prefix="v")
-show_difference(R_exp.sandwich(v_exp), f(v_exp))
+show_equal(R_exp.sandwich(v_exp), f(v_exp))

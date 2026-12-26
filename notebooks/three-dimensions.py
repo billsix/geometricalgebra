@@ -23,13 +23,13 @@
 # %% [markdown]
 # # Into Three Dimensions — calculations
 #
-# Part II starts again from the geometric product, now with three basis directions.
-# In the plane, the product of two vectors split into a plain-number part, the dot
-# product, and a bivector part, the wedge. The first thing to check is that it still
-# splits that way in space. The code for the dot and the wedge is the same code as in
-# 𝒢₂: nothing in `inner_product` or `outer_product` mentions the dimension. Every
-# coordinate is a symbol, and numbers appear only to draw the figure. Each check shows
-# both sides, then their difference.
+# Part II starts again from the geometric product, now with three basis directions. In
+# the plane, the product of two vectors split into a plain-number part, the dot product,
+# and a bivector part, the wedge. The first thing to check is that it still splits that
+# way in space. The code for the dot and the wedge is the same code as in 𝒢₂: nothing in
+# `inner_product` or `outer_product` mentions the dimension. Every coordinate is a
+# symbol, and numbers appear only to draw the figure. Each check is a chain of
+# equalities from one side to the other.
 
 # %%
 import sympy
@@ -37,7 +37,11 @@ import sympy
 import gacalc.g3 as g3
 from gacalc.base import Real
 from gacalc.epixscene.figures import three_dimensions as figures
-from gacalc.nbdisplay import at_values, show_difference, show_mult
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    show_mult,
+)
 
 # %% [markdown]
 # Two vectors in space, every coordinate a symbol:
@@ -128,10 +132,15 @@ product_3d.r_vector_part(0)
 p.inner_product(q)
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(product_3d.r_vector_part(0), p.inner_product(q))
+show_equal(
+    r"\text{the grade 0 part of } \vec{\mathbf{p}} * \vec{\mathbf{q}}",
+    product_3d.r_vector_part(0),
+    p.inner_product(q),
+    r"\vec{\mathbf{p}} \cdot \vec{\mathbf{q}}",
+)
 
 # %% [markdown]
 # The grade-2 part, $\langle \vec{\mathbf{p}} * \vec{\mathbf{q}} \rangle_2$:
@@ -146,7 +155,7 @@ product_3d.r_vector_part(2)
 p.outer_product(q)
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(product_3d.r_vector_part(2), p.outer_product(q))
+show_equal(product_3d.r_vector_part(2), p.outer_product(q))

@@ -32,11 +32,11 @@
 # Companion to *Step 4: The Geometric Product, from Projection*. Every step is computed
 # with symbolic coordinates, so each result is a formula for every $\vec{\mathbf{a}}$
 # and $\vec{\mathbf{b}}$: $\vec{\mathbf{b}}$ measured against $\vec{\mathbf{a}}$ (Step
-# 2) gives $b'_1$ and $b'_2$, and the product is
-# $|\vec{\mathbf{a}}| * (b'_1 + b'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$. Then
-# the quarter turn as a product, and the dot and wedge as $\vec{\mathbf{a}}$ times the
-# projection and the rejection. Numbers appear only to draw the figures; change them and
-# rerun. Each check shows both sides, then their difference.
+# 2) gives $b'_1$ and $b'_2$, and the product is $|\vec{\mathbf{a}}| * (b'_1 + b'_2 *
+# \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$. Then the quarter turn as a product, and the
+# dot and wedge as $\vec{\mathbf{a}}$ times the projection and the rejection. Numbers
+# appear only to draw the figures; change them and rerun. Each check is a chain of
+# equalities from one side to the other.
 
 # %%
 import sympy
@@ -44,7 +44,12 @@ import sympy
 from gacalc.base import MultiVectorBase, Real
 from gacalc.epixscene.figures import bootstrap_product as figures
 from gacalc.g2 import G, Vector, Versor, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    show_mult,
+    values_for,
+)
 
 # %% [markdown]
 # ## The vectors
@@ -193,10 +198,15 @@ product
 (a * b).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(product, a * b)
+show_equal(
+    r"\text{the product built here}",
+    product,
+    a * b,
+    r"\vec{\mathbf{a}} * \vec{\mathbf{b}}",
+)
 
 # %% [markdown]
 # ### Its parts are the dot product and the wedge
@@ -207,10 +217,15 @@ show_difference(product, a * b)
 (a.dot(b) + a.wedge(b)).simplified()
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{a}} * \vec{\mathbf{b}}$:
+# It equals $\vec{\mathbf{a}} * \vec{\mathbf{b}}$:
 
 # %%
-show_difference(a * b, a.dot(b) + a.wedge(b))
+show_equal(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{b}}",
+    a * b,
+    a.dot(b) + a.wedge(b),
+    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+)
 
 # %% [markdown]
 # ### A vector times itself is its length squared
@@ -227,10 +242,15 @@ show_difference(a * b, a.dot(b) + a.wedge(b))
 b.magnitude_squared()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(b * b, G.from_real(b.magnitude_squared()))
+show_equal(
+    r"\vec{\mathbf{b}} * \vec{\mathbf{b}}",
+    b * b,
+    G.from_real(b.magnitude_squared()),
+    r"|\vec{\mathbf{b}}|^2",
+)
 
 # %% [markdown]
 # ### The quarter turn as a product matches Step 1's
@@ -247,10 +267,15 @@ quarter_turn
 b.rotate_90_degrees()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(quarter_turn, b.rotate_90_degrees())
+show_equal(
+    r"\text{the quarter turn built here}",
+    quarter_turn,
+    b.rotate_90_degrees(),
+    r"R_{\pi/2}(\vec{\mathbf{b}})",
+)
 
 # %% [markdown]
 # ### $\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ is the dot product
@@ -267,10 +292,15 @@ along
 a.dot(b).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(along, a.dot(b))
+show_equal(
+    r"\text{the part along}",
+    along,
+    a.dot(b),
+    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}",
+)
 
 # %% [markdown]
 # ### $\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$ is the wedge
@@ -287,10 +317,15 @@ across
 a.wedge(b).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(across, a.wedge(b))
+show_equal(
+    r"\text{the part across}",
+    across,
+    a.wedge(b),
+    r"\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+)
 
 # %% [markdown]
 # ### Measured the other way, the dot keeps its value and the wedge changes sign
@@ -301,10 +336,10 @@ show_difference(across, a.wedge(b))
 (b * a.projected_onto(b)).simplified()
 
 # %% [markdown]
-# Its difference from $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}$:
+# It equals $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}$:
 
 # %%
-show_difference(b * a.projected_onto(b), a.dot(b))
+show_equal(b * a.projected_onto(b), a.dot(b))
 
 # %% [markdown]
 # $\vec{\mathbf{b}} * \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})$:
@@ -344,7 +379,7 @@ angle_form: Versor = G.from_real(sympy.cos(beta - alpha)) + G.from_real(
 angle_form
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(a_hat * b_hat, angle_form)
+show_equal(a_hat * b_hat, angle_form)

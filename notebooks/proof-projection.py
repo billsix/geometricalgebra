@@ -51,7 +51,11 @@ from gacalc.epixscene.figures import proof_projection as figures
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.naturalbasis import rotation_from_to
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    values_for,
+)
 
 # %% [markdown]
 # ## The vectors
@@ -232,8 +236,8 @@ figures.back(x=x, a=a, projection=projection, values=values)
 # %% [markdown]
 # ## Checks, for every $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$
 #
-# Each check shows both formulas, then their difference. The coordinates are symbols, so
-# a difference of $0$ holds for every $\vec{\mathbf{x}}$ and every nonzero
+# Each check is a chain of equalities from one formula to the other. The coordinates are
+# symbols, so each equality holds for every $\vec{\mathbf{x}}$ and every nonzero
 # $\vec{\mathbf{a}}$.
 #
 # ### The construction is gacalc's projection
@@ -251,10 +255,10 @@ projection
 x.projected_onto(a).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(projection, x.projected_onto(a))
+show_equal(projection, x.projected_onto(a))
 
 # %% [markdown]
 # ### The projection plus the rejection is $\vec{\mathbf{x}}$
@@ -271,7 +275,7 @@ show_difference(projection, x.projected_onto(a))
 x
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(projection + rejection, x)
+show_equal(projection + rejection, x)

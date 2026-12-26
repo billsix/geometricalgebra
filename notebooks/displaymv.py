@@ -48,7 +48,11 @@ from gacalc.gn import (
     sym_vec3_1,
     sym_vec3_2,
 )
-from gacalc.nbdisplay import at_values, show_cancellation, show_difference, show_mult
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    show_mult,
+)
 
 # turn warnings into exceptions
 warnings.filterwarnings("error", category=RuntimeWarning)
@@ -382,14 +386,18 @@ onto_e1e3: MultiVectorFn = MultiVector.project(onto=e_1 * e_3)
 onto_e1e3(sym_vec3_1) ^ onto_e1e3(sym_vec3_2)
 
 # %% [markdown]
-# The order in which the plane is named does not matter:
-# $\vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_1$ is the same plane as
-# $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_3$, so projecting onto it gives the same
-# shadow. The difference:
+# The order in which the plane is named does not matter: $\vec{\mathbf{e}}_3 *
+# \vec{\mathbf{e}}_1$ is the same plane as $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_3$, so
+# projecting onto it gives the same shadow.
 
 # %%
 onto_e3e1: MultiVectorFn = MultiVector.project(onto=e_3 * e_1)
-show_difference(onto_e3e1(sym_vec3_1), onto_e1e3(sym_vec3_1))
+show_equal(
+    r"\operatorname{proj}_{e_3 e_1}(\vec{\mathbf{a}})",
+    onto_e3e1(sym_vec3_1),
+    onto_e1e3(sym_vec3_1),
+    r"\operatorname{proj}_{e_1 e_3}(\vec{\mathbf{a}})",
+)
 
 # %% [markdown]
 # The three parts together are the wedge of the two vectors:
@@ -430,10 +438,10 @@ B_inverse: MultiVector = B_ab.reverse() * MultiVector.from_real(1 / B_squared)
 B_inverse
 
 # %% [markdown]
-# This is gacalc's inverse: $|B|^2 * B^{-1}$ is $\tilde{B}$, so the difference is $0$:
+# This is gacalc's inverse: $|B|^2 * B^{-1}$ is $\tilde{B}$:
 
 # %%
-show_difference(B_squared_value * B_ab.inverse(), B_ab.reverse())
+show_equal(B_squared_value * B_ab.inverse(), B_ab.reverse())
 
 # %% [markdown]
 # Term by term, $B^{-1} * B$: every plane part cancels, and the like terms add to
@@ -446,7 +454,12 @@ show_mult(B_inverse, B_ab)
 # Put the value of $|B|^2$ back, and the product is $1$:
 
 # %%
-show_difference(at_values(B_inverse * B_ab, [(B_squared, B_squared_value)]), one)
+show_equal(
+    r"B^{-1} * (B * a)",
+    at_values(B_inverse * B_ab, [(B_squared, B_squared_value)]),
+    one,
+    r"1",
+)
 
 # %% [markdown]
 # An aside: units as basis vectors
@@ -580,18 +593,19 @@ show_mult(G2_1, G2_2 * G2_3)
 # %% [markdown]
 # The two sums are the same. Below, each blade's terms from the first grouping are
 # matched with the same terms from the second: a pair carries the same number, and
-# every term has a partner, so the difference is $0$. Because every coefficient is a
+# every term has a partner, so the two are equal. Because every coefficient is a
 # symbol, this is not one example: it is a proof that the geometric product of 𝒢₂ is
 # associative for **every** three elements. Lean proves the same law as
 # `GacalcProofs.G2.mul_assoc`.
 
 # %%
 # twin: GacalcProofs.G2.mul_assoc
-show_cancellation(
+show_equal(
+    "(G_1 * G_2) * G_3",
     (G2_1 * G2_2) * G2_3,
     G2_1 * (G2_2 * G2_3),
-    left_name="(G_1 * G_2) * G_3",
-    right_name="G_1 * (G_2 * G_3)",
+    "G_1 * (G_2 * G_3)",
+    match_terms=True,
 )
 
 # %% [markdown]
@@ -678,7 +692,7 @@ show_mult(B, B.dual(3))
 
 # %%
 B_squared_value = (B.reverse() * B).scalar_part()
-show_difference(B_squared_value * B.dual(3).inverse(), B_dual)
+show_equal(B_squared_value * B.dual(3).inverse(), B_dual)
 
 # %% [markdown]
 # Term by term, $B$ times the inverse of its dual, with $|B|^2$ by name:
@@ -691,9 +705,11 @@ show_mult(B, B_dual_inverse)
 # With the value put back, the product is the unit volume $\mathbf{e}_{123}$:
 
 # %%
-show_difference(
+show_equal(
+    r"B * B^{*-1}",
     at_values(B * B_dual_inverse, [(B_squared, B_squared_value)]),
     e_1 * e_2 * e_3,
+    r"\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3",
 )
 
 # %% [markdown]

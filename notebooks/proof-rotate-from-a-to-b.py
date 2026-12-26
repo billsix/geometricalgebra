@@ -37,8 +37,8 @@
 # 3. **that rotation carries $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$'s direction**.
 #
 # Only the rotation of *Proof: Rotate* is used, no dot product and no geometric product.
-# Numbers appear only to draw the figures. Each check shows both sides, then their
-# difference.
+# Numbers appear only to draw the figures. Each check is a chain of equalities from one
+# side to the other.
 
 # %%
 import sympy
@@ -46,7 +46,10 @@ import sympy
 from gacalc.base import Real
 from gacalc.epixscene.figures import proof_rotate_from_a_to_b as figures
 from gacalc.g2 import G, Vector, e_1, e_2
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+)
 
 # %% [markdown]
 # ## 1. Rotations commute (in 2D)
@@ -90,10 +93,10 @@ second_then_first: Vector = x.rotate(theta_2).rotate(theta_1).simplified()
 second_then_first
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(first_then_second, second_then_first)
+show_equal(first_then_second, second_then_first)
 
 # %% [markdown]
 # Each order is the single rotation by $\theta_1 + \theta_2$:
@@ -102,10 +105,10 @@ show_difference(first_then_second, second_then_first)
 x.rotate(theta_1 + theta_2).simplified()
 
 # %% [markdown]
-# The difference from the first order:
+# It equals the first order's:
 
 # %%
-show_difference(first_then_second, x.rotate(theta_1 + theta_2))
+show_equal(first_then_second, x.rotate(theta_1 + theta_2))
 
 # %% [markdown]
 # Drawn at the plot values: $\vec{\mathbf{x}}$ turned by $\theta_1$ first (green) or by
@@ -155,10 +158,10 @@ turns_2_then_1: Vector = rotate_cs(rotate_cs(x, c_2, s_2), c_1, s_1).simplified(
 turns_2_then_1
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(turns_1_then_2, turns_2_then_1)
+show_equal(turns_1_then_2, turns_2_then_1)
 
 # %% [markdown]
 # ## 2. The three turns are one rotation
@@ -225,10 +228,15 @@ a_on_axis
 G.from_real(a.magnitude()) * e_1
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(a_on_axis, G.from_real(a.magnitude()) * e_1)
+show_equal(
+    r"\vec{\mathbf{a}} \text{ on the axis}",
+    a_on_axis,
+    G.from_real(a.magnitude()) * e_1,
+    r"|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1",
+)
 
 # %% [markdown]
 # $\vec{\mathbf{b}}$ rides along to
@@ -360,10 +368,10 @@ one_turn
 three_turns
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(three_turns, one_turn)
+show_equal(three_turns, one_turn)
 
 # %% [markdown]
 # ## 3. The rotation carries $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$'s direction
@@ -383,7 +391,12 @@ a_length_along_b: Vector = (G.from_real(a.magnitude() / b.magnitude()) * b).simp
 a_length_along_b
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(a_rotated, a_length_along_b)
+show_equal(
+    r"R(\vec{\mathbf{a}})",
+    a_rotated,
+    a_length_along_b,
+    r"|\vec{\mathbf{a}}| * \hat{\mathbf{b}}",
+)

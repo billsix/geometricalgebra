@@ -426,10 +426,10 @@ the PDF build dies with `LaTeX Error: Unknown graphics extension: .svg`. Note: a
 - **Line breaks cannot split a single term.** A term wider than its space (a fraction
   over a long denominator in a table cell) needs a shorter form: name the long part. The
   3D bivector inverse in `notebooks/displaymv.py` writes `|B|²` as a symbol,
-  `B̃ * (1/|B|²)`, checks it against `inverse()` with a short `show_difference`
+  `B̃ * (1/|B|²)`, checks it against `inverse()` with a short `show_equal`
   (`|B|² * B⁻¹ = B̃`), and puts the value back with `nbdisplay.at_values` at the end. A
   long radical may simplify (`sympy.simplify` turns the 3D `volume` into `√(det²)`). A
-  `show_difference` of the long forms themselves would overflow again
+  `show_equal` of the long forms themselves would overflow again
   (`tasks/archive/2026/11/20/pdf-overflow-remaining-3d-terms.md`).
 - **A bare `|` ends a Markdown table cell, even inside `$...$`.** `show_mult`'s table is
   Markdown, so `nbdisplay._table_cell` writes each bar as `\vert` (`\|` as `\Vert`). A

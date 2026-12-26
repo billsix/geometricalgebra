@@ -30,7 +30,7 @@
 # (`rotation_from_to(a, b)`), with no angle passed in. This notebook applies the second
 # to symbolic vectors, so every result holds for every $\vec{\mathbf{a}}$ and
 # $\vec{\mathbf{b}}$, then checks it against the first. Numbers appear only to draw the
-# figures. Each check shows both sides, then their difference.
+# figures. Each check is a chain of equalities from one side to the other.
 
 # %%
 import sympy
@@ -40,7 +40,10 @@ from gacalc.epixscene.figures import rotate as figures
 from gacalc.functions import InvertibleFunction
 from gacalc.g2 import G, Vector, e_1, e_2
 from gacalc.naturalbasis import rotation_from_to
-from gacalc.nbdisplay import at_values, show_difference
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+)
 
 # %% [markdown]
 # ## The vectors
@@ -107,10 +110,15 @@ a_length_along_b: Vector = (G.from_real(a.magnitude() / b.magnitude()) * b).simp
 a_length_along_b
 
 # %% [markdown]
-# Its difference from the rotated $\vec{\mathbf{a}}$:
+# It equals the rotated $\vec{\mathbf{a}}$:
 
 # %%
-show_difference(rotated, a_length_along_b)
+show_equal(
+    r"R(\vec{\mathbf{a}})",
+    rotated,
+    a_length_along_b,
+    r"|\vec{\mathbf{a}}| * \hat{\mathbf{b}}",
+)
 
 # %% [markdown]
 # ## The lengths don't matter
@@ -137,10 +145,10 @@ rotate_a_to_b(1 * e_1).simplified()
 rotate_scaled(1 * e_1).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(rotate_a_to_b(1 * e_1), rotate_scaled(1 * e_1))
+show_equal(rotate_a_to_b(1 * e_1), rotate_scaled(1 * e_1))
 
 # %% [markdown]
 # ## The angle is still there, as a property
@@ -174,7 +182,7 @@ x.rotate(theta).simplified()
 rotate_a_to_b(x).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(x.rotate(theta), rotate_a_to_b(x))
+show_equal(x.rotate(theta), rotate_a_to_b(x))

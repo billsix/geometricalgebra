@@ -48,7 +48,11 @@ from gacalc.epixscene.figures import proof_cross as figures
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g3 import G, Vector, e_1, e_2, e_3
 from gacalc.naturalbasis import in_plane, rotation_from_to
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    values_for,
+)
 from gacalc.vectorcalc import cross
 
 # %% [markdown]
@@ -275,7 +279,7 @@ by_natural_basis
 cross(a, b).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(by_natural_basis, cross(a, b))
+show_equal(by_natural_basis, cross(a, b))

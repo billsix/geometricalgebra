@@ -33,7 +33,7 @@
 # sympy, every coordinate a symbol: the product of two unit vectors is the full-angle
 # rotor, multiplying the first by it on the right lands on the second, and the versor,
 # projection and three-turn routes to a rotation agree. Numbers appear only to draw the
-# figures. Each check shows both sides, then their difference.
+# figures. Each check is a chain of equalities from one side to the other.
 
 # %%
 import sympy
@@ -42,7 +42,12 @@ from gacalc.base import MultiVectorBase, Real
 from gacalc.epixscene.figures import rotation_from_vectors as figures
 from gacalc.g2 import G, Vector, Versor
 from gacalc.naturalbasis import rotation_from_to
-from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    show_mult,
+    values_for,
+)
 from gacalc.transforms import projection_rotation, versor_rotation
 
 # %% [markdown]
@@ -114,10 +119,10 @@ a_hat_rotated: MultiVectorBase = (a_hat * R).simplified()
 a_hat_rotated
 
 # %% [markdown]
-# Its difference from $\hat{\mathbf{b}}$:
+# It equals $\hat{\mathbf{b}}$:
 
 # %%
-show_difference(a_hat * R, b_hat)
+show_equal(a_hat * R, b_hat)
 
 # %% [markdown]
 # Drawn at the plot values:
@@ -231,10 +236,12 @@ expected: Vector = (G.from_real(a.magnitude() / b.magnitude()) * b).simplified()
 expected
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(carried, expected)
+show_equal(
+    r"\text{the carried vector}", carried, expected, r"\text{the expected vector}"
+)
 
 # %% [markdown]
 # So the versor route, the projection route, and the angle-free three-turn

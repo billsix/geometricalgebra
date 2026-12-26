@@ -44,7 +44,11 @@ from gacalc.epixscene.figures import proof_projection_3d as figures
 from gacalc.functions import InvertibleFunction, inverse
 from gacalc.g3 import G, Vector, e_1, e_2, e_3
 from gacalc.naturalbasis import in_plane, rotation_from_to
-from gacalc.nbdisplay import at_values, show_difference, values_for
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    values_for,
+)
 
 # %% [markdown]
 # ## The vectors
@@ -267,10 +271,10 @@ projection
 x.projected_onto(a).simplified()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(projection, x.projected_onto(a))
+show_equal(projection, x.projected_onto(a))
 
 # %% [markdown]
 # ### The projection plus the rejection is $\vec{\mathbf{x}}$
@@ -287,7 +291,7 @@ show_difference(projection, x.projected_onto(a))
 x
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(projection + rejection, x)
+show_equal(projection + rejection, x)

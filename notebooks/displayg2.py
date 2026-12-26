@@ -47,7 +47,10 @@ import warnings
 from IPython.display import Math, display
 
 from gacalc.g2 import G, Vector
-from gacalc.nbdisplay import show_difference, show_mult
+from gacalc.nbdisplay import (
+    show_equal,
+    show_mult,
+)
 
 # turn warnings into exceptions
 warnings.filterwarnings("error", category=RuntimeWarning)
@@ -157,11 +160,15 @@ a_vec ^ b_vec
 
 # %% [markdown]
 # So $\vec{\mathbf{a}} * \vec{\mathbf{b}} = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} +
-# \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$. Both sides, then their difference, which
-# is $0$:
+# \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$. The two sides:
 
 # %%
-show_difference(a_vec.dot(b_vec) + a_vec.wedge(b_vec), a_vec * b_vec)
+show_equal(
+    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+    a_vec.dot(b_vec) + a_vec.wedge(b_vec),
+    a_vec * b_vec,
+    r"\vec{\mathbf{a}} * \vec{\mathbf{b}}",
+)
 
 # %% [markdown]
 # Every term times every term

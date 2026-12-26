@@ -53,7 +53,12 @@ from gacalc.g2 import (
     e_12,
     rotate_90_degrees,
 )
-from gacalc.nbdisplay import at_values, show_difference, show_mult, values_for
+from gacalc.nbdisplay import (
+    at_values,
+    show_equal,
+    show_mult,
+    values_for,
+)
 
 # %% [markdown]
 # ## The vector and its dual
@@ -153,10 +158,15 @@ a_dual.magnitude_squared()
 a.magnitude_squared()
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(a_dual.magnitude_squared(), a.magnitude_squared())
+show_equal(
+    r"|\vec{\mathbf{a}} * I^{-1}|^2",
+    a_dual.magnitude_squared(),
+    a.magnitude_squared(),
+    r"|\vec{\mathbf{a}}|^2",
+)
 
 # %% [markdown]
 # So whenever $\vec{\mathbf{a}}$ is not zero, neither is its dual, and the cosine of the
@@ -198,10 +208,10 @@ regrouped: Versor = ((a * a) * I_inverse).simplified()
 regrouped
 
 # %% [markdown]
-# Their difference:
+# They are equal:
 
 # %%
-show_difference(product, regrouped)
+show_equal(r"\text{the product}", product, regrouped, r"\text{the product, regrouped}")
 
 # %% [markdown]
 # The middle factor, $\vec{\mathbf{a}} * \vec{\mathbf{a}}$, is a plain number, the
@@ -245,10 +255,15 @@ sympy.simplify(sympy.sympify(a.cosine(a_dual)))
 inverse(rotate_90_degrees())(a)
 
 # %% [markdown]
-# Its difference from the dual:
+# It equals the dual:
 
 # %%
-show_difference(inverse(rotate_90_degrees())(a), a_dual)
+show_equal(
+    r"R_{\pi/2}^{-1}(\vec{\mathbf{a}})",
+    inverse(rotate_90_degrees())(a),
+    a_dual,
+    r"\vec{\mathbf{a}} * I^{-1}",
+)
 
 # %% [markdown]
 # The quarter-turn argument works only in the plane. The algebraic proof above never

@@ -44,7 +44,9 @@ import sympy
 from gacalc.base import Real
 from gacalc.g3 import G, Vector
 from gacalc.measure import area, signed_volume, volume
-from gacalc.nbdisplay import show_difference
+from gacalc.nbdisplay import (
+    show_equal,
+)
 
 # turn warnings into exceptions
 warnings.filterwarnings("error", category=RuntimeWarning)
@@ -180,10 +182,10 @@ wedge_magnitude_from_sin
 (a ^ b).magnitude()
 
 # %% [markdown]
-# and their difference:
+# and they are equal:
 
 # %%
-show_difference(wedge_magnitude_from_sin, (a ^ b).magnitude())
+show_equal(wedge_magnitude_from_sin, (a ^ b).magnitude())
 
 # %% [markdown]
 # **The size of a product is the product of the sizes.** As in the plane, the dot and
