@@ -32,25 +32,25 @@ three steps below have landed.
   "No local aliases" rule carries that exception.
 - All plots.
 - One set of names at a time, for now.
+- Notebook cells are always run in order. So the names may be changed partway through a
+  notebook, provided what follows builds its own values and functions.
+- `notebooks/everything-in-2d.py` gets examples: relative number lines stacked
+  vertically, `f(x) = m * x + b`, and temperature conversion (step 4).
 
 ## Steps
 
 - [ ] 1. [Names and printing](named-basis-vectors-step-1-printing.md)
 - [ ] 2. [ePiX figures](named-basis-vectors-step-2-epix-figures.md)
 - [ ] 3. [Graphers](named-basis-vectors-step-3-graphers.md)
+- [ ] 4. [Examples in the 2D notebook](named-basis-vectors-step-4-2d-notebook.md)
 
 ## Changing the names later in a session
 
-Calling `set_blade_symbols` again is easy: it replaces the map. What goes wrong:
-
-- A value stores numbers and blades, not names. A time/distance value made earlier
-  prints under the new names when shown again.
-- Function labels are built when the function is made (`proj_a`, `R_a^b` store their
-  constant's LaTeX), so an old function keeps the old names beside values printing the
-  new ones.
-- A local such as `time` stays bound to `e_1` and prints as the new name.
-- In a notebook, output then depends on the order cells were run.
-- Tests and doctests share the map, so each must reset it.
+Calling `set_blade_symbols` again replaces the map. With cells run in order, a change
+shows only where something made before it is used after it: an old value prints under
+the new names (it stores no names), an old function keeps its old label (`proj_a`,
+`R_a^b` are labelled when made), and a local such as `time` is still `e_1`. Tests and
+doctests share the map, so each resets it.
 
 Two sets of names at once is the large change: each value or algebra would have to carry
 its names through every operation of the generated classes.
