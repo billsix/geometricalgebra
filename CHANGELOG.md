@@ -14,6 +14,10 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Changed
 
+- **Breaking:** the inverses of `uniform_scale` and `scale_non_uniform` divide instead
+  of multiplying by `1.0 / m`. With an integer or symbolic `m` the result is exact (a
+  `sympy.Rational` where it was a float, no `1.0 *` in symbolic output); a float stays a
+  float.
 - **Breaking:** what was called "standard position" is named for the natural basis.
   `gacalc.standardposition` is now `gacalc.naturalbasis`, and its `project_sp` /
   `reject_sp` are `project_nb` / `reject_nb`. There are no aliases under the old names.

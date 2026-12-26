@@ -35,10 +35,9 @@ has been looked at as a PNG, and `make format` passes.
     make a relative graph paper.
 04. **Subtraction figure.** Label the dashed arrow (tip of `b` to tip of `a`) `a - b`,
     and add an arrow from the tip of `a` to the tip of `a - b`, labelled `-1 * b`.
-05. **The `1.0 *` in an output.** It is the cell `inverse(f)(f(x_on_line))` (found
-    2026-12-26 by running the cells). `transforms.uniform_scale`'s inverse multiplies by
-    `1.0 / m`. Make the inverse exact when `m` is an integer or symbolic and keep float
-    in, float out; test it; `CHANGELOG.md`.
+05. **The `1.0 *` in an output.** Built 2026-12-26: the inverses of `uniform_scale` and
+    `scale_non_uniform` divide the way number division does in `base.py`
+    (`tests/test_transforms_exact_inverse.py`).
 06. **Rotate from `a` to `b` in three turns**, as
     `book/docs/proof-rotate-from-a-to-b.rst` does: turn `a` onto `e_1`, turn `e_1` onto
     `b'` (`b` as it lies after that turn), undo the first turn. The notebook has only

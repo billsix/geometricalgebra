@@ -1166,6 +1166,12 @@ def plane_rotation(
 
 
 # doc-region-begin uniform scale signature
+def _plain_number(value: Real) -> Real:
+    """``value``, with a numpy scalar turned into the Python number it holds, which
+    is what multivector division takes."""
+    return value.item() if isinstance(value, np.generic) else value
+
+
 def uniform_scale(m: Real) -> InvertibleFunction[V]:
     # doc-region-end uniform scale signature
     """Scale uniformly by ``m`` (representation preserving -- just ``vector * m``).
@@ -1209,7 +1215,8 @@ def uniform_scale(m: Real) -> InvertibleFunction[V]:
         if m == 0.0:
             raise ValueError("Not invertible.  Scaling factor cannot be zero.")
 
-        return vector * (1.0 / m)
+        # gacalc's division: ints stay exact, floats float, symbols symbolic
+        return vector / _plain_number(m)
 
     # linear interpolation 1 -> m, so at(0) is the identity scale.
     # Representation-preserving (scales the value in place), so the result
@@ -1274,11 +1281,16 @@ def scale_non_uniform(*factors: Real) -> InvertibleFunction[V]:
             raise ValueError("Not invertible.  Scaling factors cannot be zero.")
 
         cls: type[MultiVectorBase] = type(vector)
+
+        def correction(i: int, m: Real) -> MultiVectorBase:
+            """What turns axis ``i``'s component into that component over ``m``."""
+            component: MultiVectorBase = cls.project(onto=cls.basis_vector(i + 1))(
+                vector
+            )
+            return component / _plain_number(m) - component
+
         return vector + sum(
-            (
-                (1.0 / m - 1.0) * cls.project(onto=cls.basis_vector(i + 1))(vector)
-                for i, m in enumerate(factors)
-            ),
+            (correction(i=i, m=m) for i, m in enumerate(factors)),
             start=cls.zero(),
         )
 
