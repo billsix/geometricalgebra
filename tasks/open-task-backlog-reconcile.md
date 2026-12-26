@@ -1,6 +1,6 @@
 # Reconcile the open tasks with the tree, and open tasks for untracked leftovers
 
-**Status:** proposed — needs go-ahead
+**Status:** approved 2026-12-26; not started
 
 **Priority:** 4
 
@@ -56,9 +56,10 @@ them).
 Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
 book page or figure changed; `make ci-local` before the merge request.
 
-## Open questions
+## Decisions
 
-1. (The review's question 6.) Should the two tasks marked `blocked` on a maintainer
-   decision become "proposed, waiting on answers"?
-2. (The review's question 7.) Should `tasks/adhoc/lean-proofs-fit-review/lean_usage.py`
-   be promoted to `tools/` or removed?
+- Go-ahead given, with "go with your recommendations" (William Emerison Six
+  <billsix@gmail.com>, 2026-12-26).
+- The two tasks marked `blocked` on a maintainer decision become "proposed, waiting on
+  answers".
+- `tasks/adhoc/lean-proofs-fit-review/lean_usage.py` is promoted to `tools/`.

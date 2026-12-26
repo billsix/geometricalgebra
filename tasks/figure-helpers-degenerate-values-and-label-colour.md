@@ -1,6 +1,6 @@
 # Figure helpers: division by zero on degenerate values, label colour, one script off the helpers
 
-**Status:** proposed — needs go-ahead
+**Status:** approved 2026-12-26; not started
 
 **Priority:** 6
 
@@ -51,7 +51,9 @@ or raises a clear message, and the figures are unchanged otherwise.
 Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
 book page or figure changed; `make ci-local` before the merge request.
 
-## Open questions
+## Decisions
 
-1. (The review's question 9.) Is `book/figures/epix/rotate_goal.py` exempt from the
-   shared scene helpers, or was it missed?
+- Go-ahead given, with "go with your recommendations" (William Emerison Six
+  <billsix@gmail.com>, 2026-12-26).
+- `book/figures/epix/rotate_goal.py` is not exempt: it is ported to the shared scene
+  helpers. (The agent's call: the question was put without a recommendation.)

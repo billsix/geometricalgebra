@@ -1,6 +1,6 @@
 # Archive hygiene for 2026-11-09 to 2026-12-26
 
-**Status:** proposed — needs go-ahead
+**Status:** approved 2026-12-26; not started
 
 **Priority:** 8
 
@@ -51,3 +51,8 @@ when two cited SHAs would dangle.
 
 Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
 book page or figure changed; `make ci-local` before the merge request.
+
+## Decisions
+
+- Go-ahead given, with "go with your recommendations" (William Emerison Six
+  <billsix@gmail.com>, 2026-12-26).

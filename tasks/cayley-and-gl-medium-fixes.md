@@ -1,6 +1,6 @@
 # Cayley graph and `gl` toolkit: accepted bad input and silent no-ops
 
-**Status:** proposed — needs go-ahead
+**Status:** approved 2026-12-26; not started
 
 **Priority:** 6
 
@@ -49,8 +49,9 @@ handled, with a test where no display is needed.
 Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
 book page or figure changed; `make ci-local` before the merge request.
 
-## Open questions
+## Decisions
 
-1. Should `CayleyGraph` reject any second route between two nodes (the agent's
-   recommendation, matching the docstring), or allow it and document which route `path`
-   returns?
+- Go-ahead given, with "go with your recommendations" (William Emerison Six
+  <billsix@gmail.com>, 2026-12-26).
+- `CayleyGraph` rejects any second route between two nodes, matching its docstring's
+  "unique morphism".

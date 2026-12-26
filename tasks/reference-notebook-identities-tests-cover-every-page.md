@@ -1,6 +1,6 @@
 # The reference-notebook identity tests do not cover every page
 
-**Status:** proposed — needs go-ahead
+**Status:** approved 2026-12-26; not started
 
 **Priority:** 4
 
@@ -52,8 +52,10 @@ gone from the notebooks, and the claim in `CLAUDE.md` is true.
 Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
 book page or figure changed; `make ci-local` before the merge request.
 
-## Open questions
+## Decisions
 
-1. (The review's question 5.) May a reference notebook show a hand-built trigonometric
-   versor (`reference-rotation.py`), since it states a form, or do the factories rule
-   there too?
+- Go-ahead given, with "go with your recommendations" (William Emerison Six
+  <billsix@gmail.com>, 2026-12-26).
+- A reference notebook's code builds a rotation with the factories; the trigonometric
+  form stays in its Markdown as the stated form, and the tests assert that the factory's
+  result equals it. (The agent's call: the question was put without a recommendation.)

@@ -669,7 +669,11 @@ containerized `make` target over a "run it on your host" instruction.
 - **`make dist`** (build sdist+wheel, `GACALC_DIMS=1,2,3,4,5`) → **`make upload`** /
   **`make upload-test`** (interactive `twine`) → **`make release`** (build + upload +
   host `git tag`). Bump `version` in `pyproject.toml` first — PyPI/TestPyPI permanently
-  reject a re-used version, and `release` refuses if a `v<version>` tag exists.
+  reject a re-used version, and `release` refuses if a `v<version>` tag exists. The
+  upload targets mount `~/.pypirc` and pass `TWINE_PASSWORD` into the container: a
+  recorded exception to the rule that no publish credential enters a container (William
+  Emerison Six <billsix@gmail.com>, 2026-12-26). A `git push` credential still never
+  does.
 
 - Packaging: `pyproject.toml` (setuptools, `src/` layout); runtime deps are **only**
   `numpy` + `sympy`; extras `notebooks`/`jupyter`/`dev`/`gl` (`gl` = glfw, PyOpenGL,

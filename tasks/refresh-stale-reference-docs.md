@@ -1,6 +1,6 @@
 # Refresh the reference docs that have fallen behind the code
 
-**Status:** proposed — needs go-ahead
+**Status:** approved 2026-12-26; not started
 
 **Priority:** 5
 
@@ -55,8 +55,9 @@ and the listed claims match the code.
 Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
 book page or figure changed; `make ci-local` before the merge request.
 
-## Open questions
+## Decisions
 
-1. Should `tasks/reference/galgebra-comparison.md` be rewritten against today's gacalc,
-   or cut down to the part still true (the agent's recommendation: a short capability
-   table and a link to github.com/pygae/galgebra)?
+- Go-ahead given, with "go with your recommendations" (William Emerison Six
+  <billsix@gmail.com>, 2026-12-26).
+- `tasks/reference/galgebra-comparison.md` is cut down to a short capability table and a
+  link to github.com/pygae/galgebra.

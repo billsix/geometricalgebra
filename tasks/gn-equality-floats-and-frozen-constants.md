@@ -1,6 +1,6 @@
 # `Gn`: structural equality, sympy floats from float input, mutable constants
 
-**Status:** proposed — needs go-ahead
+**Status:** approved 2026-12-26; not started
 
 **Priority:** 4
 
@@ -50,7 +50,9 @@ constants can be rebound, and the constructor stores a non-canonical key. Done m
 Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
 book page or figure changed; `make ci-local` before the merge request.
 
-## Open questions
+## Decisions
 
-1. Should `Gn` be made immutable (a breaking change, the agent's recommendation, since
-   the generated classes are), or only its module constants protected?
+- Go-ahead given, with "go with your recommendations" (William Emerison Six
+  <billsix@gmail.com>, 2026-12-26).
+- `Gn` is made immutable, as the generated classes are; a breaking change, recorded in
+  the changelog.

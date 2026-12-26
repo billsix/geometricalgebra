@@ -1,6 +1,6 @@
 # Rotation factories and guards disagree or fail on degenerate input
 
-**Status:** proposed — needs go-ahead
+**Status:** approved 2026-12-26; not started
 
 **Priority:** 5
 
@@ -51,3 +51,8 @@ raised from a guard with a message, and tests that pin it.
 
 Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
 book page or figure changed; `make ci-local` before the merge request.
+
+## Decisions
+
+- Go-ahead given, with "go with your recommendations" (William Emerison Six
+  <billsix@gmail.com>, 2026-12-26).

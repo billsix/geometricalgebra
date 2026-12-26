@@ -1,6 +1,6 @@
 # State the conditions the proof pages and notebooks leave out
 
-**Status:** proposed — needs go-ahead
+**Status:** approved 2026-12-26; not started
 
 **Priority:** 5
 
@@ -48,3 +48,8 @@ states its condition where the claim is made, and says what happens outside it.
 
 Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
 book page or figure changed; `make ci-local` before the merge request.
+
+## Decisions
+
+- Go-ahead given, with "go with your recommendations" (William Emerison Six
+  <billsix@gmail.com>, 2026-12-26).

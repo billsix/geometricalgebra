@@ -1,6 +1,6 @@
 # Lean: twin tags, dead declarations, statement shape and doc-comment notation
 
-**Status:** proposed — needs go-ahead
+**Status:** approved 2026-12-26; not started
 
 **Priority:** 7
 
@@ -52,3 +52,8 @@ gate.
 
 Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
 book page or figure changed; `make ci-local` before the merge request.
+
+## Decisions
+
+- Go-ahead given, with "go with your recommendations" (William Emerison Six
+  <billsix@gmail.com>, 2026-12-26).

@@ -1,6 +1,6 @@
 # Build layer: `.dockerignore`, fetch scripts that can prompt, the `ci_local.py` copy
 
-**Status:** proposed — needs go-ahead
+**Status:** approved 2026-12-26; not started
 
 **Priority:** 5
 
@@ -49,8 +49,11 @@ credentials, and `tools/ci_local.py` is byte-identical to the canonical copy as
 Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
 book page or figure changed; `make ci-local` before the merge request.
 
-## Open questions
+## Decisions
 
-1. (The review's question 2.) `make upload` and `make release` pass the PyPI credential
-   into the container. Should the upload move to the host, as the 2026-12-14 rule says
-   for a push, or is PyPI a recorded exception?
+- Go-ahead given, with "go with your recommendations" (William Emerison Six
+  <billsix@gmail.com>, 2026-12-26).
+- The PyPI upload stays in the container: `make upload`, `upload-test` and `release` may
+  mount `~/.pypirc` and pass `TWINE_PASSWORD`. "This is an exception to my normal rule"
+  that no publish credential enters a container (William Emerison Six
+  <billsix@gmail.com>, 2026-12-26). `CLAUDE.md` records it.
