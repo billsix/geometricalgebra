@@ -1285,6 +1285,8 @@ up). Mathlib's `ring` prints an info-level "Try this: ring_nf" when `ring1` fail
   Inventory and Coverage map below from the files (2026-11-22; the name check
   `python tools/check_lean_arch_doc_names.py`, a report, found no stale declaration name
   in them; re-run it after any rename or deletion in `proofs/`).
+- `python tools/lean_usage.py`, a report, counts where each theorem is mentioned (other
+  Lean text, the book, notebooks, tests) and lists those mentioned nowhere else.
 
 ## Program decisions
 

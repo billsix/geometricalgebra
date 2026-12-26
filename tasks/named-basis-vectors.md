@@ -10,8 +10,8 @@ check)
 ## BLUF
 
 Let a user name `e_1`, `e_2`, … (for example "time" and "distance"), so that printed
-LaTeX, local variables and every plot's axis labels use those names. Done means the
-three steps below have landed.
+LaTeX, local variables and every plot's axis labels use those names. Done means the four
+steps below have landed.
 
 ## Context (read first)
 
@@ -19,9 +19,10 @@ three steps below have landed.
   one map for the whole session, display only, one entry per blade (`e_12` needs its
   own). `notebooks/displayvectorcalc.py` uses it for i, j, k;
   `tests/test_blade_symbols.py` pins it.
-- The plots mostly ignore it: `epixscene/scene2d.py`, `scene3d.py` and the figure
-  modules hardcode `e_1` text (49 lines in 18 files under `src/gacalc/epixscene`,
-  2026-12-26), and the graphers hardcode `x`, `y`, `z`.
+- `set_basis_names` (same file) names the basis vectors; printed LaTeX and the ePiX
+  figures follow it (a basis blade typed into a figure label goes through
+  `base.with_basis_names`). The graphers' axis labels follow it in code; only a look at
+  them on a real display remains (step 3).
 - Unit asides already exist as plain text examples: `gram_fe = e_1`, `mol_fe = e_2` in
   `notebooks/displaymv.py` and `displayg2.py`.
 - epix-mirror needs no change: `epix.label` takes any LaTeX string.
@@ -40,11 +41,13 @@ three steps below have landed.
 
 ## Steps
 
-- [x] 1. [Names and printing](archive/2026/12/26/named-basis-vectors-step-1-printing.md)
-- [x] 2. [ePiX figures](archive/2026/12/26/named-basis-vectors-step-2-epix-figures.md)
-- [ ] 3. [Graphers](named-basis-vectors-step-3-graphers.md)
-- [x] 4.
-  [Examples in the 2D notebook](archive/2026/12/26/named-basis-vectors-step-4-2d-notebook.md)
+- [x] 1. Names and printing:
+  `tasks/archive/2026/12/26/named-basis-vectors-step-1-printing.md`
+- [x] 2. ePiX figures:
+  `tasks/archive/2026/12/26/named-basis-vectors-step-2-epix-figures.md`
+- [ ] 3. Graphers: `tasks/named-basis-vectors-step-3-graphers.md`
+- [x] 4. Examples in the 2D notebook:
+  `tasks/archive/2026/12/26/named-basis-vectors-step-4-2d-notebook.md`
 
 ## Changing the names later in a session
 

@@ -1,65 +1,61 @@
-# Reconcile the open tasks with the tree, and open tasks for untracked leftovers
+# Reconciled the open tasks with the tree, and opened tasks for untracked leftovers
 
-**Status:** approved 2026-12-26; not started
-
-**Priority:** 4
-
-**Difficulty:** 3
-
-**Created:** 2026-12-26
+**Done:** 2026-12-26, on branch `review-2026-12-26-follow-up-tasks`. Approved by William
+Emerison Six <billsix@gmail.com>, 2026-12-26.
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §9.2 F19
 
-## BLUF
+Six open tasks stated things the tree contradicted, and six pieces of work that archived
+tasks had left open were tracked nowhere.
 
-Six open tasks state things the tree contradicts, and eight pieces of work that archived
-tasks left open are tracked nowhere. Done means each stale fact is corrected and each
-leftover has a proposed task (the maintainer decided on 2026-12-26 that this task writes
-them).
+## Facts corrected in open tasks
 
-## Context
+- `tasks/proof-projection-book-voice-pass.md` said the draft banners were gone. The
+  page's own DRAFT/TODO banners are; the book-wide draft note (added 2026-11-09) is on
+  the page, and the task now says the voice pass removes it.
+- `tasks/push-delicate-coordinate-core-tier.md` listed a dozen declarations as still on
+  their bridges. Two `_coord` declarations remain (`reject_vec_eq_coord`,
+  `sin_between_eq_abs_signed_vec_coord`); the closing paragraph now says so and gives
+  the command that lists them.
+- `tasks/typing-base-return-types-redesign.md` named the `ty` rule
+  `invalid-method-override`; it is `incompatible-method-override`.
+- `tasks/generalize-reject-reflect-higher-grade.md` quoted `raise Exception("TODO …")`
+  and `assert value.is_vector()`. The code raises `ValueError` and calls
+  `require_vector` / `require_vectors`; ten passages and one garbled bullet were
+  corrected. Its six questions are untouched.
+- `tasks/named-basis-vectors.md`: "three steps" is four, its Context describes what is
+  built, and its step links are repo-root paths.
+- `tasks/show-equal-displays-nothing.md` gives the 2D notebook's two calls by their
+  arguments, since their line numbers had moved.
+- `tasks/selinux-support-across-containers.md` was left as written: it says not to start
+  before a reference doc in github.com/billsix/runClaudeInContainer exists, and that doc
+  does not exist yet.
 
-- The findings were re-checked on 2026-12-26: no file under `src/`, `tools/`, `tests/`,
-  `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
-  (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
-  Source line first, and find each site by its text, since line numbers move.
-- `tasks/proof-projection-book-voice-pass.md` says the draft banners are gone;
-  `book/docs/proof-projection.rst:17` has one.
-- `tasks/push-delicate-coordinate-core-tier.md` (near 249-262) lists a dozen
-  declarations as remaining; its own lines 57-63 and the tree say two
-  (`NaturalBasis2D.lean`, `TrigEquiv.lean`). Difficulty 8 no longer fits.
-- `tasks/typing-base-return-types-redesign.md` names the old `ty` rule;
-  `tasks/generalize-reject-reflect-higher-grade.md` quotes changed code and has garbled
-  Markdown near line 180.
-- `tasks/named-basis-vectors.md`: "three steps" above four; a stale Context; links
-  relative to the doc.
-- `tasks/show-equal-displays-nothing.md:36`: two line numbers in
-  `notebooks/everything-in-2d.py` moved.
-- `tasks/selinux-support-across-containers.md` depends on a doc that does not exist in
-  github.com/billsix/runClaudeInContainer.
-- Leftovers with no task: the placeholder pages `hook` and `three-dimensions` and the
-  prose of `frames-qr`; the overflow checker's `longtable` gap (now in
-  `tasks/vacuous-gates-fail-when-they-should.md`); the "Not done" Lean list of
-  `tasks/archive/2026/12/19/lean-general-gn-product-and-hestenes-dot-wedge.md`; the six
-  "(proof: to be written)" identities; "Missing character U+007F" in the PDF log;
-  whether Python adopts the general inverse; the upstream `build_py.sh` fix
-  (`tasks/archive/2026/11/19/epix-type-stubs-for-pyright.md`).
-- Only facts are corrected in another task; its status, priority and decisions are the
-  maintainer's, so report those.
+## Decisions carried out
 
-## Plan
+- `tasks/affine-flats-lines-planes-from-points.md` and
+  `tasks/parallelogram-foundational-narrative.md` are no longer `blocked`: each is
+  "proposed — waiting on the maintainer's answers", and the `Blocked on` / `Recheck`
+  lines are gone (a decision is not an outside gate).
+- `tasks/adhoc/lean-proofs-fit-review/lean_usage.py` was promoted to
+  `tools/lean_usage.py` (its repository-root path and docstring adjusted; it runs and
+  reports 892 theorems, 83 mentioned nowhere else).
+  `tasks/reference/lean-ga-proof-architecture.md` names it.
 
-1. Correct each stale fact after checking it against the tree.
-2. Write a proposed task for each leftover, citing the archived task it came from.
-3. Report the status and rating changes the agent would suggest, without making them.
+## New proposed tasks for the leftovers
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
+- `tasks/book-placeholder-pages-hook-three-dimensions-frames-qr.md` (one question: who
+  drafts them);
+- `tasks/lean-theorems-left-unstated-2026-12-19.md`;
+- `tasks/prove-the-reference-notebook-identities-marked-to-be-written.md`;
+- `tasks/pdf-log-missing-character-u007f.md`;
+- `tasks/general-inverse-in-python-decision.md` (one question);
+- `tasks/epix-mirror-build-py-needs-pythonpath.md` (the work is in another repository).
 
-## Decisions
+The overflow checker's `longtable` gap is in
+`tasks/vacuous-gates-fail-when-they-should.md`.
 
-- Go-ahead given, with "go with your recommendations" (William Emerison Six
-  <billsix@gmail.com>, 2026-12-26).
-- The two tasks marked `blocked` on a maintainer decision become "proposed, waiting on
-  answers".
-- `tasks/adhoc/lean-proofs-fit-review/lean_usage.py` is promoted to `tools/`.
+## Suggested to the maintainer, not done
+
+Ratings are his: `push-delicate-coordinate-core-tier` is rated difficulty 8 with two
+declarations left, and the agent would rate it 3.

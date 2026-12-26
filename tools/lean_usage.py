@@ -24,7 +24,8 @@ Limit: names are matched by their last component, so a 𝒢₂ theorem and its �
 count as mentions of each other. The report therefore undercounts unused theorems;
 treat a theorem it does not list as unchecked, not as used.
 
-Run from anywhere: ``python tasks/adhoc/lean-proofs-fit-review/lean_usage.py``.
+A report, not a gate: it always exits 0. Run from anywhere:
+``python tools/lean_usage.py``.
 """
 
 import collections
@@ -32,7 +33,7 @@ import pathlib
 import re
 import subprocess
 
-REPO: pathlib.Path = pathlib.Path(__file__).resolve().parents[3]
+REPO: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
 PROOFS: pathlib.Path = REPO / "proofs" / "GacalcProofs"
 READER_FACING: list[str] = [
     "book/docs/*.rst",

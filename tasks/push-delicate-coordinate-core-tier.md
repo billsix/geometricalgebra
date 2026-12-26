@@ -246,17 +246,13 @@ green):**
   `G3.lean` (next to `eq_vec_of_isVector` and `eq_bivector_of_isBivector`), so the
   earlier files can use them.
 
-**Still on their bridges (not started): this task stays open.** The
-`ProjectionRotation3D` scaffold that divides by `normSq (f ∧ t)`
-(`projRotation_*_coord`, `key_reverse_sq_coord`,
-`fhat_that_eq_reverse_mul_inverse_coord`, `normalizeVec_*_coord`,
-`vec_mul_bisector_eq_coord`, the plane-projection `_coord`s); the 𝒢₃
-`versorFromVectors_mul_reverse/inverse_coord`; `Projection3D.reject_vec_eq_coord`;
-`CrossNaturalBasis` `cross_rot*_equivariant_coord`;
-`TrigEquiv.sin_between_eq_abs_signed_vec_coord`; the `Versor2D`/`Rotation3D` bisector
-`_coord`s; the `G3` `vec`-literal leaves kept by Decision 1. Regenerate the live list
-with the command in the sections above. The three proofs in `ProjectionRotation3D.lean`
-take 40-150 s each to elaborate
-(`tasks/archive/2026/12/01/lean-speed-up-projection-rotation-3d-proofs.md`), so
-converting that file is slow to iterate on; do
-`lean-speed-up-projection-rotation-3d-proofs` first if it is to be tackled.
+**What remains (checked against the tree, 2026-12-26).** Two `_coord` declarations:
+`reject_vec_eq_coord` (`proofs/GacalcProofs/NaturalBasis2D.lean`) and
+`sin_between_eq_abs_signed_vec_coord` (`TrigEquiv.lean`). The other bridges this record
+once listed here (the `ProjectionRotation3D` scaffold, the 𝒢₃ versor `_coord`s, the
+`CrossNaturalBasis` equivariance `_coord`s, the bisector `_coord`s) no longer exist;
+what `ProjectionRotation3D.lean` still computes in coordinates is in
+`tasks/archive/2026/12/01/lean-proofs-fit-cleanup-leftovers.md`, item 1. Its slow proofs
+were dealt with in
+`tasks/archive/2026/12/01/lean-speed-up-projection-rotation-3d-proofs.md`. To list the
+leaves again: `git grep -n -E "^(theorem|lemma) [A-Za-z0-9_'.]*_coord\b" -- proofs`.

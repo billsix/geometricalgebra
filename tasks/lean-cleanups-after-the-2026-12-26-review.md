@@ -37,7 +37,7 @@ gate.
   the four-part test for keeping a theorem in
   `tasks/archive/2026/12/17/lean-proofs-that-teach-the-book.md`. A declaration a book
   page, the graph or a `twin:` names is not dead.
-- `tasks/adhoc/lean-proofs-fit-review/lean_usage.py` finds unused declarations.
+- `python tools/lean_usage.py` finds unused declarations.
 
 ## Plan
 

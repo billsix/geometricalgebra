@@ -15,8 +15,8 @@ for the homogeneous case (research 2026-08-22, below).
 
 `MultiVectorBase.reject` and `.reflect` (in `base.py`) currently only implement the case
 where the blade argument is a **vector or a bivector**. Any higher-grade blade falls
-through their `match` to `case _: raise Exception("TODO - implement project for ...")`.
-This surfaced while fixing the sequence-arity bug (see
+through their `match` to `case _: raise ValueError(...)` ("reject rejects away from a
+vector or a bivector; got …"). This surfaced while fixing the sequence-arity bug (see
 `tasks/archive/2026/06/05/correctness-bugs.md`): a 3-element span
 (`reject(away_from=[e_1, e_2, e_3])`) reduces via `outer_product_of_vectors` to the
 trivector `e_123`, which then hits the unimplemented branch. Goal: support
@@ -48,14 +48,14 @@ before any code changes; question 6 overlaps two other open tasks (see there).
   (`onto`/`away_from`) may be any r-vector, not just vector/bivector — this is the
   `match`-arm restriction above; and (b) the **value** being projected/rejected may
   itself be any r-vector, not only a grade-1 vector. Today `reject`'s inner `r()` and
-  `reflect`'s inner `r()` both `assert value.is_vector()` and narrow via
-  `r_vector_part(1)` — that grade-1 hardcoding is the (b) restriction (the inner `r()`
-  of `reject` and of `reflect` in `base.py`). `project`'s `fn` already handles a general
-  r-vector value (it computes `r = max(grades)` and narrows to that grade), so (b) is
-  mostly a `reject`/`reflect` gap.
+  `reflect`'s inner `r()` both call `MultiVectorBase.require_vector(value)` and narrow
+  via `r_vector_part(1)` — that grade-1 hardcoding is the (b) restriction (the inner
+  `r()` of `reject` and of `reflect` in `base.py`). `project`'s `fn` already handles a
+  general r-vector value (it computes `r = max(grades)` and narrows to that grade), so
+  (b) is mostly a `reject`/`reflect` gap.
 - **To confirm while reading p. 18:** that the `(a∧B)B⁻¹` rejection is valid for an
   r-blade B of any grade, and whether the value being projected/rejected must itself be
-  a vector (current code `assert value.is_vector()`) or can be generalized.
+  a vector (current code `MultiVectorBase.require_vector(value)`) or can be generalized.
 
 ## Current behaviour, exercised in G3 (2026-08-22, after `make generate`)
 
@@ -67,9 +67,9 @@ transformed; `blade` = the `onto`/`away_from`/`across` argument):
 | `project(onto=vector/bivector/trivector)(vector)` | ✓ correct |
 | `project(onto=vector)(bivector)`, `project(onto=bivector)(bivector)` | ✓ correct (cross-checked vs `Gn`: `project(e_12)(e_12+e_23) → e_12`) |
 | `reject(away=vector)(vector)`, `reject(away=bivector)(vector)` | ✓ correct |
-| **`reject(away=trivector)(vector)`** | ✗ `Exception: TODO - implement project for …` — no trivector `match` arm |
-| **`reject(away=vector)(bivector)`** | ✗ `AssertionError` — inner `r()` asserts `value.is_vector()` |
-| `reflect(...)` | mirrors `reject` (built as `project − reject`): trivector `across` raises, bivector `value` asserts |
+| **`reject(away=trivector)(vector)`** | ✗ `ValueError` ("rejects away from a vector or a bivector") — no trivector `match` arm |
+| **`reject(away=vector)(bivector)`** | ✗ `ValueError` — inner `r()` calls `require_vector(value)` |
+| `reflect(...)` | mirrors `reject` (built as `project − reject`): trivector `across` raises, bivector `value` raises |
 
 **Conclusion — `project` is already done; the gaps are entirely in `reject`/`reflect`:**
 
@@ -78,7 +78,7 @@ transformed; `blade` = the `onto`/`away_from`/`across` argument):
   grade ≥3) `away_from`/`across` falls to `case _: raise`. `project` has no such
   restriction (its `fn` uses `onto.inverse()` for any blade).
 - **Axis (b), value grade** — `reject`'s inner `r()` and `reflect`'s inner `r()`
-  (`base.py`) both `assert value.is_vector()` and narrow via `r_vector_part(1)`, so a
+  (`base.py`) both call `require_vector(value)` and narrow via `r_vector_part(1)`, so a
   bivector (or higher) **value** raises. `project`'s `fn` already handles a general
   r-vector value (computes `r = max(grades)` and narrows to that grade — verified
   correct vs `Gn`).
@@ -105,9 +105,8 @@ Lean statements.
   non-blade inputs).
 - [ ] `reflect` is built as `project - reject`, so it should generalize for free once
   `reject` does — verify, don't assume.
-- [ ] Decide whether `assert value.is_vector()` inside the inner functions can be
-  relaxed (does the book define projection of a *blade* onto a blade, not just a
-  vector?).
+- [ ] Decide whether `require_vector(value)` inside the inner functions can be relaxed
+  (does the book define projection of a *blade* onto a blade, not just a vector?).
 - [ ] Add conformance tests: project/reject/reflect across a trivector (e.g. the `G3`
   pseudoscalar) and across a 3-element vector span; check `project(a) + reject(a) == a`
   (the decomposition identity) for the higher-grade case.
@@ -167,20 +166,20 @@ which gacalc already has (`left_contraction` / `<`, see
 
 ## Related "vectors-only, generalize later" markers (same theme — fold in or spin off)
 
-Beyond `reject`/`reflect`, several methods carry the same `assert …is_vector()` +
-"probably defined more generally later in the book" TODO. They belong to this
-generalization effort (working tree is otherwise clean — nothing uncommitted was added):
+Beyond `reject`/`reflect`, several methods carry the same vectors-only guard
+(`require_vector` / `require_vectors`) + "probably defined more generally later in the
+book" TODO. They belong to this generalization effort (working tree is otherwise clean —
+nothing uncommitted was added):
 
 - **`base.is_orthogonal_to`** and **`base.is_parallel_to`** — both
-  `assert self.is_vector()` / `assert other.is_vector()` with a
+  `MultiVectorBase.require_vectors((self, other))` with a
   `# TODO - defined for vectors only …` comment (the former "not sure if I'm doing this
   correctly" flag on `is_parallel_to` is gone — it now uses the wedge-zero test,
   machine-checked in `Predicates3D.lean`; only the vectors-only restriction remains).
   Orthogonality/parallelism generalize to blades (via inner product / wedge being zero).
-- **`transforms.projection_rotation`'s inner `r`** (`transforms.py`) — \`assert
-  value.is_vector()
-  # TODO - can this be generalized?`. It's downstream of `reject`(uses`cls.reject(plane)\`), so it is
-  unblocked once `reject` accepts a general value.
+- **`transforms.projection_rotation`'s inner `r`** (`transforms.py`) is vectors-only
+  too. It is downstream of `reject` (it uses `cls.reject(plane)`), so it is unblocked
+  once `reject` accepts a general value.
 
 Decision needed: extend this task's scope to cover these (they're the same "vectors-only
 → r-vector/ blade" change), or spin off a sibling task for the predicate methods.

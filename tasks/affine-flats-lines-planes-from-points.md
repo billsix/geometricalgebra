@@ -1,6 +1,8 @@
 # Affine lines/planes from points (calc-3 style), not origin-oriented
 
-**Status:** blocked
+**Status:** proposed — waiting on the maintainer's answers to the Open questions below
+(was `blocked`; a decision is not an outside gate; William Emerison Six
+<billsix@gmail.com>, 2026-12-26)
 
 **Priority:** 7
 
@@ -13,13 +15,6 @@ tools/points-lines-planes/intersection
 
 **Updated:** 2026-10-04 (William Emerison Six <billsix@gmail.com>) — citations
 re-verified; line-number anchor replaced by section/row names.
-
-**Blocked on:** maintainer answers the Open questions below — chiefly full PGA/CGA
-substrate vs a lightweight pedagogical representation. **This is the most
-under-specified bullet and potentially the largest (architectural).**
-
-**Recheck:** the Open questions below are answered (maintainer-gated; `/recheck-blocked`
-surfaces it).
 
 **Related:** `tasks/archive/2026/11/21/book-opening-vectors-supersede-geometry-types.md`
 (done: the book side, segments, rays and lines as `a + t * (b − a)` on
