@@ -1,63 +1,63 @@
-# Generator: medium fixes, and tests for the emitters that have none
+# Generator: fallbacks fixed, ruff's result checked, emitters tested
 
-**Status:** approved 2026-12-26; not started
-
-**Priority:** 5
-
-**Difficulty:** 6
-
-**Created:** 2026-12-26
+**Done:** 2026-12-26, on branch `review-2026-12-26-follow-up-tasks`. Approved by William
+Emerison Six <billsix@gmail.com>, 2026-12-26.
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §5.3 F16
 
-## BLUF
+The review listed medium faults in `tools/gen_specialized.py` and emitters with no test.
+Each fault was reproduced in the container first.
 
-`tools/gen_specialized.py` has several medium faults and most of its emitters have no
-test, which is how the mixed-dimension bug went unseen. Done means the faults are fixed,
-each named emitter has a test, and `make check-generated` passes.
+## Fixed
 
-## Context
+- **`Versor.sandwich`'s fallback** rebuilt its result as the full class `G`. It now
+  rebuilds it as the operand's own type, as the closed-form arms do, so a `Gn` operand
+  comes back a `Gn`.
+- **A zero versor** raised a bare "division by zero". `base._reciprocal` now raises
+  `ZeroDivisionError("cannot invert a zero magnitude")` for an `int`, a `float` or a
+  symbolic value sympy knows is zero (a symbolic zero used to return `zoo`).
+- **The `__rmul__` fallback** of every graded type computed `self * lhs`, the product in
+  the wrong order. It returns `NotImplemented`, as `MultiVectorBase.__rmul__` does. One
+  visible change: `fractions.Fraction(1, 2) * v` returned a `G` holding `Fraction`
+  coefficients (typed `Vector`), and now raises `TypeError`. It is in the changelog as
+  breaking.
+- **ruff's result is checked.** A missing ruff stops the generation, and after
+  `ruff check --fix` and `ruff format` a second `ruff check` (ignoring `E501`, the
+  docstring lines the formatter may not rewrap) fails it on any finding.
+- **Template locals** `plane` and `d` are annotated.
+- **Docstring examples** write a symbolic coefficient through `G.from_real` and compare
+  with `1 * Vector.e_1`, not a bare blade or the keyword constructor. `v * e_12` stays
+  in the quarter turn's examples: the blade is the operator there, as in the page's own
+  formula.
+- **The three nested functions** of 𝒢₂'s `rotate_90_degrees` have docstrings.
+- **`Odd`'s class docstring** says "the odd part (grades 1, 3)" where it said "a graded
+  part". The review's "names 𝒢₃ in every dimension" was not reproduced: the class
+  docstring takes its dimension from the type, and the method texts that say 𝒢₃ are used
+  for g1 to g3 only.
 
-- The findings were re-checked on 2026-12-26: no file under `src/`, `tools/`, `tests/`,
-  `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
-  (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
-  Source line first, and find each site by its text, since line numbers move.
-- `Versor.sandwich`'s fallback returns `G`, not the operand's type it is annotated with;
-  `Versor.zero().sandwich(v)` raises a bare `ZeroDivisionError`.
-- The `__rmul__` fallback computes `self * lhs` for a non-number (dormant; carried from
-  the 2026-11-08 review).
-- The generator discards ruff's result (`check=False`, output dropped) and only warns
-  when ruff is missing.
-- Twelve unannotated locals per generated module (`rhs`, `plane`, `d`) come from the
-  templates; the shared `check_local_annotations.py` of
-  github.com/billsix/runClaudeInContainer lists them.
-- Generated docstring examples break project rules (a bare blade as a value, a symbolic
-  coefficient not through `from_real`); three nested functions in g2's
-  `rotate_90_degrees` have no docstring; `Odd`'s class docstring names the wrong algebra
-  in every dimension but one.
-- `generate_graded_type` is 1,625 lines; `main()` nests `generate_constants`,
-  `generate_quarter_turn` and `inject_method_docstrings`, so no test can import them.
-- Untested: `dispatch_method`, `product_overload_stubs`, `eq_method`,
-  `class_header_stmts`, `inject_region_markers`, `inject_method_docstrings`,
-  `selected_dims`, and nine more.
-- `Scalar.from_blade_dict` is in
-  `tasks/graded-value-with-higher-dimension-operand-drops-blades.md`; do that task
-  first.
-- Read first: `tasks/reference/code-generator-architecture.md`,
-  `generated-product-typing.md`; never edit `g1.py` … by hand.
+## Structure and tests
 
-## Plan
+- `generate_constants`, `generate_quarter_turn` and `inject_method_docstrings` are at
+  module level; with that change alone g1 to g3 came out byte-identical.
+- `tests/test_generator.py` gained ten tests: those three, `selected_dims`, `eq_method`,
+  `class_header_stmts`, `product_overload_stubs`, `dispatch_method` and
+  `inject_region_markers`. `tests/test_degenerate_input.py` gained three for the
+  fallbacks.
 
-1. Lift the three nested generators to module level and test them.
-2. Tests for the untested emitters, comparing emitted AST with expected source.
-3. Fix the fallbacks, the ruff step (fail when ruff fails or is absent), the templates'
-   annotations and the docstring examples.
-4. Regenerate; `make check-generated`; `make test-all-dims` once.
+## Not done
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
+- `generate_graded_type` is still about 1,600 lines.
+- The full classes' binary methods rebind their `rhs` parameter, nine rows a module in
+  the shared `check_local_annotations.py`.
+- Both are recorded in `tasks/low-code-cleanups-and-licence-headers.md`.
+- `Scalar.from_blade_dict`'s missing key check belongs to
+  `tasks/graded-value-with-higher-dimension-operand-drops-blades.md`, which is not
+  approved; only its local was annotated here.
+- The review's "nine more" untested emitters were not all given tests.
 
-## Decisions
+## Checked
 
-- Go-ahead given, with "go with your recommendations" (William Emerison Six
-  <billsix@gmail.com>, 2026-12-26).
+In the container: the generator run twice gives identical files; both region checks
+pass; `ty check tests tools src` is clean; `pytest -m "not slow"` 2145 passed, 2
+skipped. `make test-all-dims` (g1 to g5, about 1.5 hours) was started on this commit in
+a copy of the tree; its result is in the branch's merge request.

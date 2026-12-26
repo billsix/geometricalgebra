@@ -158,6 +158,7 @@ from __future__ import annotations
 import ast
 import inspect
 import os
+import shutil
 import subprocess
 import sys
 from collections.abc import Callable, Iterable, Mapping, Sequence
@@ -695,7 +696,8 @@ def _vector_proj_doc(role: DocRole, n: int) -> str:
             "    >>> x: sympy.Symbol\n"
             "    >>> k: sympy.Symbol\n"
             '    >>> x, k = sympy.symbols("x k")\n'
-            "    >>> (x * Vector.e_1).projected_onto(k * Vector.e_1) == x * Vector.e_1\n"
+            "    >>> a: Vector = G.from_real(x) * Vector.e_1\n"
+            "    >>> a.projected_onto(G.from_real(k) * Vector.e_1) == a\n"
             "    True"
         )
     return (
@@ -717,7 +719,7 @@ def _vector_proj_doc(role: DocRole, n: int) -> str:
         "    True\n"
         "    >>> v.projected_onto(3 * Vector.e_1) == 2 * Vector.e_1\n"
         "    True\n"
-        "    >>> (1 * Vector.e_1 + 1 * Vector.e_2).projected_onto(Vector.e_1) == Vector.e_1\n"
+        "    >>> (1 * Vector.e_1 + 1 * Vector.e_2).projected_onto(Vector.e_1) == 1 * Vector.e_1\n"
         "    True\n"
         "\n"
         "    For arbitrary vectors a and b the projection is  (a · b / b · b) * b,\n"
@@ -730,7 +732,7 @@ def _vector_proj_doc(role: DocRole, n: int) -> str:
         "    >>> λ: Real = a.dot(b).scalar_part() / b.dot(b).scalar_part()\n"
         "    >>> a.projected_onto(b) == λ * b\n"
         "    True\n"
-        "    >>> a.projected_onto(k * b) == a.projected_onto(b)\n"
+        "    >>> a.projected_onto(G.from_real(k) * b) == a.projected_onto(b)\n"
         "    True"
     )
 
@@ -776,7 +778,7 @@ def _vector_rej_doc(role: DocRole, n: int) -> str:
         "    True\n"
         "    >>> v.rejected_away_from(3 * Vector.e_1) == 3 * Vector.e_2\n"
         "    True\n"
-        "    >>> (1 * Vector.e_1 + 1 * Vector.e_2).rejected_away_from(Vector.e_1) == Vector.e_2\n"
+        "    >>> (1 * Vector.e_1 + 1 * Vector.e_2).rejected_away_from(Vector.e_1) == 1 * Vector.e_2\n"
         "    True\n"
         "\n"
         "    For arbitrary vectors a and b the rejection is what the projection\n"
@@ -788,7 +790,7 @@ def _vector_rej_doc(role: DocRole, n: int) -> str:
         '    >>> b: Vector = G.symbolic_vector(prefix="b")\n'
         "    >>> a.rejected_away_from(b) == a - a.projected_onto(b)\n"
         "    True\n"
-        "    >>> a.rejected_away_from(k * b) == a.rejected_away_from(b)\n"
+        "    >>> a.rejected_away_from(G.from_real(k) * b) == a.rejected_away_from(b)\n"
         "    True"
     )
 
@@ -876,7 +878,7 @@ def _eq_doc(role: DocRole, n: int) -> str:
         "\n"
         "    >>> import sympy\n"
         '    >>> x: sympy.Symbol = sympy.Symbol("x")\n'
-        f"    >>> (x + 1) ** 2 * {u} == (x ** 2 + 2 * x + 1) * {u}\n"
+        f"    >>> G.from_real((x + 1) ** 2) * {u} == G.from_real(x ** 2 + 2 * x + 1) * {u}\n"
         "    True"
     )
 
@@ -1280,7 +1282,7 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    unit plane itself:\n"
         "\n"
         "    >>> import sympy\n"
-        "    >>> (sympy.pi / 2 * Bivector.e_12).exp() == 1 * Versor.e_12\n"
+        "    >>> (G.from_real(sympy.pi / 2) * Bivector.e_12).exp() == 1 * Versor.e_12\n"
         "    True"
     ),
     "bivector|i": (
@@ -2148,7 +2150,8 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    >>> x: sympy.Symbol\n"
         "    >>> y: sympy.Symbol\n"
         "    >>> x, y = sympy.symbols('x y')\n"
-        "    >>> (x * Vector.e_1 + y * Vector.e_2).rotate_90_degrees() == Vector(coeff_e_1=-y, coeff_e_2=x)\n"
+        "    >>> v: Vector = G.from_real(x) * Vector.e_1 + G.from_real(y) * Vector.e_2\n"
+        "    >>> v.rotate_90_degrees() == G.from_real(-y) * Vector.e_1 + G.from_real(x) * Vector.e_2\n"
         "    True"
     ),
     "vector|rotate": (
@@ -2178,10 +2181,12 @@ CUSTOM_METHOD_DOCS: dict[str, DocEntry] = {
         "    >>> y: sympy.Symbol\n"
         "    >>> theta: sympy.Symbol\n"
         "    >>> x, y, theta = sympy.symbols('x y theta')\n"
-        "    >>> (x * Vector.e_1 + y * Vector.e_2).rotate(theta) == Vector(\n"
-        "    ...     coeff_e_1=x * sympy.cos(theta) - y * sympy.sin(theta),\n"
-        "    ...     coeff_e_2=x * sympy.sin(theta) + y * sympy.cos(theta),\n"
+        "    >>> v: Vector = G.from_real(x) * Vector.e_1 + G.from_real(y) * Vector.e_2\n"
+        "    >>> turned: Vector = (\n"
+        "    ...     G.from_real(x * sympy.cos(theta) - y * sympy.sin(theta)) * Vector.e_1\n"
+        "    ...     + G.from_real(x * sympy.sin(theta) + y * sympy.cos(theta)) * Vector.e_2\n"
         "    ... )\n"
+        "    >>> v.rotate(theta) == turned\n"
         "    True"
     ),
     "vector|projected_onto": _vector_proj_doc,
@@ -3891,8 +3896,9 @@ def i_classmethod(precise_ret: str | None = None) -> list[ast.stmt]:
         "i",
         [
             class_doc_stmt(I_FROM_VEC_DOC),
-            assign(
+            annotated_assign(
                 "plane",
+                name_ref("MultiVectorBase"),
                 call(
                     attribute("cls", "bivector_from_vectors"),
                     [name_ref("a"), name_ref("b")],
@@ -4639,8 +4645,12 @@ def dispatch_method(
     return_type: ast.expr | None = None,
     cast: Callable[[ast.expr], ast.Call] = cast_self,
     param_annotation: ast.expr | None = None,
+    fallback_is_typed: bool = False,
 ) -> ast.FunctionDef:
     """A method that ``match``es on the operand type (the grade product/sum table).
+
+    ``fallback_is_typed`` says ``fallback_node`` already has the return type, so the
+    default arm returns it without a cast.
 
     Defaults emit ``def <method>(self, rhs) -> typing.Self`` casting each case to
     ``Self`` (the products).  The versor sandwich overrides ``param_name='x'``,
@@ -4743,7 +4753,8 @@ def dispatch_method(
                 # the sandwich (cast_operand) still cast.
                 return_stmt(
                     fallback_node
-                    if return_type is not None and cast is cast_self
+                    if fallback_is_typed
+                    or (return_type is not None and cast is cast_self)
                     else cast(fallback_node)
                 ),
             ],
@@ -4970,7 +4981,16 @@ def generate_scalar(n: int, name: str, full_name: str) -> list[ast.stmt]:
         function_def(
             "from_blade_dict",
             [
-                assign("d", call("dict", [name_ref("blade_coef")])),
+                annotated_assign(
+                    "d",
+                    subscript(
+                        name_ref("Mapping"),
+                        ast.Tuple(
+                            elts=[name_ref("Blade"), name_ref("Real")], ctx=_LOAD
+                        ),
+                    ),
+                    call("dict", [name_ref("blade_coef")]),
+                ),
                 return_stmt(
                     ast.Call(
                         func=name_ref("cls"),
@@ -4978,11 +4998,9 @@ def generate_scalar(n: int, name: str, full_name: str) -> list[ast.stmt]:
                         keywords=[
                             ast.keyword(
                                 arg=field_name(()),
-                                value=cast_coef(
-                                    call(
-                                        attribute("d", "get"),
-                                        [constant(()), constant(0)],
-                                    )
+                                value=call(
+                                    attribute("d", "get"),
+                                    [constant(()), constant(0)],
                                 ),
                             )
                         ],
@@ -5056,9 +5074,10 @@ def generate_scalar(n: int, name: str, full_name: str) -> list[ast.stmt]:
                     ],
                     [],
                 ),
-                return_stmt(
-                    call(attribute("self", "_geometric_product"), [name_ref("lhs")])
-                ),
+                # A multivector on the left is handled by its own __mul__, so
+                # anything else that reaches here is an unsupported type; `self * lhs`
+                # would be the product in the wrong order (MultiVectorBase.__rmul__).
+                return_stmt(name_ref("NotImplemented")),
             ],
             params=[argument("self"), argument("lhs")],
             returns=self_ann,
@@ -6677,7 +6696,8 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
             else "the grade-%d (%s) part"
             % (len(spec.blades[0]), grade_words.get(len(spec.blades[0]), "k-vector"))
             if len({len(b) for b in spec.blades}) == 1
-            else "a graded part"
+            else "the odd part (grades %s)"
+            % ", ".join(str(g) for g in sorted({len(b) for b in spec.blades}))
         )
         return (
             f"An element of {kind}\n"
@@ -6902,9 +6922,10 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                     ],
                     [],
                 ),
-                return_stmt(
-                    call(attribute("self", "_geometric_product"), [name_ref("lhs")])
-                ),
+                # A multivector on the left is handled by its own __mul__, so
+                # anything else that reaches here is an unsupported type; `self * lhs`
+                # would be the product in the wrong order (MultiVectorBase.__rmul__).
+                return_stmt(name_ref("NotImplemented")),
             ],
             params=[argument("self"), argument("lhs")],
             returns=self_ann,
@@ -7265,11 +7286,28 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
                     lambda r, x: r * x * r.inverse(),
                     n,
                     full_name,
-                    call(attribute("left", "sandwich"), [name_ref("right")]),
+                    # rebuilt as x's own type, as the closed-form arms are, so a
+                    # ``Gn`` operand comes back a ``Gn`` and not the full class
+                    call(
+                        attribute(call("type", [name_ref("x")]), "from_blade_dict"),
+                        [
+                            call(
+                                attribute(
+                                    call(
+                                        attribute("left", "sandwich"),
+                                        [name_ref("right")],
+                                    ),
+                                    "to_blade_dict",
+                                ),
+                                [],
+                            )
+                        ],
+                    ),
                     param_name="x",
                     return_type=name_ref("_OperandT"),
                     cast=cast_operand,
                     param_annotation=name_ref("_OperandT"),
+                    fallback_is_typed=True,
                 )
             )
         # .i(): the versor's unit plane of rotation (alias of plane_of_rotation);
@@ -7811,6 +7849,316 @@ ALGEBRAS: list[tuple[int, str, str]] = [
 ]
 
 
+def generate_constants(n: int, name: str) -> list[ast.stmt]:
+    """Module-level basis constants for one algebra, hand-built as nodes (level C).
+
+    Each constant is emitted at its **resolved graded type** -- the smallest
+    registered type covering its blade (``zero``/``one`` -> ``Scalar_n``, a lone
+    vector blade -> ``Vector_n``, ``e_12`` -> ``Bivector_n``, the pseudoscalar ->
+    the top-grade type), not the full class ``G_n``.  So ``3 * e_1 + 4 * e_2``
+    stays a ``Vector`` (matching the printed ``3e₁ + 4e₂``), while a general
+    multivector is still reachable via the full class's own constant ``G_n.e_1``
+    or a direct ``G_n(...)`` / ``Gn`` construction.  ``gn.py`` is generated
+    separately and keeps its ``Gn`` constants (it has no graded subtypes)."""
+    nonempty: list[Blade] = [b for b in blades_for_dim(n) if b != ()]
+    scalar_name: str = scalar_spec(n).name
+    nodes: list[ast.stmt] = [
+        annotated_assign(
+            "zero",
+            name_ref(scalar_name),
+            call(attribute(scalar_name, "from_real"), [constant(0)]),
+        ),
+        annotated_assign(
+            "one",
+            name_ref(scalar_name),
+            call(attribute(scalar_name, "from_real"), [constant(1)]),
+        ),
+    ]
+    b: Blade
+    for b in nonempty:
+        graded_name: str = resolve([b], n, name).name
+        nodes.append(
+            annotated_assign(
+                blade_label(b),
+                name_ref(graded_name),
+                call(
+                    attribute(graded_name, "from_blade_dict"),
+                    [ast.Dict(keys=[constant(b)], values=[constant(1)])],
+                ),
+            )
+        )
+    exported: list[str] = [
+        name,
+        scalar_spec(n).name,
+        *(s.name for s in graded_specs(n)),
+        "zero",
+        "one",
+    ]
+    exported += [blade_label(b) for b in nonempty]
+    if n == 2:
+        # the 𝒢₂-only InvertibleFunction factory (generate_quarter_turn)
+        exported.append("rotate_90_degrees")
+    nodes.append(
+        assign("__all__", ast.List(elts=[constant(s) for s in exported], ctx=_LOAD))
+    )
+    return nodes
+
+
+def generate_quarter_turn(name: str) -> list[ast.stmt]:
+    """The module-level ``rotate_90_degrees()`` factory -- 𝒢₂ only (level C).
+
+    Emits::
+
+        def rotate_90_degrees() -> InvertibleFunction[Vector]:
+            def forward(vector: Vector) -> Vector:   # guard + the method
+            def backward(vector: Vector) -> Vector:  # guard + closed form of v * -e_12
+            def interpolate(t: float) -> ComposableFunction[Vector]:
+                # plane_rotation(e_1, e_2)(t * pi / 2); the exact turn at t >= 1
+            return InvertibleFunction(func=forward, inverse=backward, ...,
+                                      linearity=Linearity.LINEAR)
+
+    Both nested functions reject anything that is not exactly a ``Vector`` with a
+    ``TypeError`` (the classes are ``@typing.final``, so ``type(x) is Vector`` is
+    the whole test), matching ``plane_rotation``'s grade check.  The inverse's
+    body is derived like the method's -- ``unary_result`` over ``v * -e_12`` --
+    not hand-written, so the two closed forms cannot drift apart.  The whole
+    function and its body carry ``rotate_90_degrees factory`` / ``... body``
+    doc-region markers for a book to ``literalinclude``.
+    """
+    vspec: TypeSpec = resolve([(1,), (2,)], 2, name)
+    vec: str = vspec.name
+
+    def guard() -> ast.stmt:
+        return ast.If(
+            ast.Compare(
+                call("type", [name_ref("vector")]),
+                [ast.IsNot()],
+                [name_ref(vec)],
+            ),
+            [
+                ast.Raise(
+                    exc=call(
+                        "TypeError",
+                        [
+                            ast.BinOp(
+                                constant(
+                                    "rotate_90_degrees takes a grade-1 "
+                                    f"{vec} of 𝒢₂; got "
+                                ),
+                                ast.Add(),
+                                attribute(
+                                    call("type", [name_ref("vector")]),
+                                    "__name__",
+                                ),
+                            )
+                        ],
+                    ),
+                    cause=None,
+                )
+            ],
+            [],
+        )
+
+    inv_spec: TypeSpec
+    inv_exprs: list[sympy.Expr]
+    inv_spec, inv_exprs = unary_result(
+        vspec,
+        lambda a: a * Gn.from_blade_dict({(1, 2): -1}),
+        2,
+        name,
+    )
+    inv_rename: Mapping[str, tuple[str, str]] = {
+        "a_" + blade_label(b): ("vector", field_name(b)) for b in vspec.blades
+    }
+    forward: ast.stmt = function_def(
+        "forward",
+        [
+            class_doc_stmt("The quarter turn: ``vector * e_12``."),
+            guard(),
+            return_stmt(call(attribute("vector", "rotate_90_degrees"))),
+        ],
+        params=[argument("vector", name_ref(vec))],
+        returns=name_ref(vec),
+    )
+    backward: ast.stmt = function_def(
+        "backward",
+        [
+            class_doc_stmt("The quarter turn back: ``vector * -e_12``."),
+            guard(),
+            *result_block_stmts(inv_spec, inv_exprs, inv_rename),
+        ],
+        params=[argument("vector", name_ref(vec))],
+        returns=name_ref(vec),
+    )
+    interpolate: ast.stmt = function_def(
+        "interpolate",
+        [
+            class_doc_stmt(
+                "The rotation by the fraction ``t`` of the quarter turn, for an "
+                "animation; at ``t >= 1`` it is the exact quarter turn."
+            ),
+            ast.If(
+                ast.Compare(name_ref("t"), [ast.GtE()], [constant(1.0)]),
+                [return_stmt(call("rotate_90_degrees"))],
+                [],
+            ),
+            return_stmt(
+                call(
+                    call("plane_rotation", [name_ref("e_1"), name_ref("e_2")]),
+                    [
+                        ast.BinOp(
+                            ast.BinOp(
+                                name_ref("t"),
+                                ast.Mult(),
+                                attribute("math", "pi"),
+                            ),
+                            ast.Div(),
+                            constant(2),
+                        )
+                    ],
+                )
+            ),
+        ],
+        params=[argument("t", name_ref("float"))],
+        returns=subscript(name_ref("ComposableFunction"), name_ref(vec)),
+    )
+    body: list[ast.stmt] = [
+        class_doc_stmt(ROTATE_90_FACTORY_DOC),
+        marker("doc-region-begin rotate_90_degrees body"),
+        forward,
+        backward,
+        interpolate,
+        # ast.Call by hand: astbuild.call's own first parameter is named
+        # ``func``, which collides with InvertibleFunction's ``func=`` keyword.
+        return_stmt(
+            ast.Call(
+                func=name_ref("InvertibleFunction"),
+                args=[],
+                keywords=[
+                    ast.keyword(arg="func", value=name_ref("forward")),
+                    ast.keyword(
+                        arg="latex_repr",
+                        value=constant(r"R_{\pi/2}"),
+                    ),
+                    ast.keyword(arg="inverse", value=name_ref("backward")),
+                    ast.keyword(
+                        arg="latex_repr_inv",
+                        value=constant(r"R_{\pi/2}^{-1}"),
+                    ),
+                    ast.keyword(arg="interpolate", value=name_ref("interpolate")),
+                    ast.keyword(
+                        arg="linearity",
+                        value=attribute("Linearity", "LINEAR"),
+                    ),
+                ],
+            )
+        ),
+        marker("doc-region-end rotate_90_degrees body"),
+    ]
+    return [
+        marker("doc-region-begin rotate_90_degrees factory"),
+        function_def(
+            "rotate_90_degrees",
+            body,
+            params=[],
+            returns=subscript(name_ref("InvertibleFunction"), name_ref(vec)),
+        ),
+        marker("doc-region-end rotate_90_degrees factory"),
+    ]
+
+
+def inject_method_docstrings(
+    nodes: Sequence[ast.stmt],
+    n: int,
+    full_name: str,
+) -> None:
+    """Give every method of every generated class a docstring.
+
+    Mutates the class ``ast`` nodes in place.  ``@overload`` stubs are left bare
+    (they never render).  Otherwise: a specialized ``CUSTOM_METHOD_DOCS`` entry
+    *overrides* whatever the builder emitted (so g1--g3 get grade-aware text),
+    and a method with neither a custom entry nor an existing docstring falls back
+    to the copied generic base docstring.
+    """
+
+    def _set_method_docstring(func: ast.FunctionDef, text: str) -> None:
+        """Set ``func``'s docstring to ``text``, replacing any existing one."""
+        expr: ast.Expr = doc_expr(text)
+        if ast.get_docstring(func) is not None:
+            func.body[0] = expr
+        else:
+            func.body.insert(0, expr)
+
+    def custom_method_doc(role: DocRole, method: str, n: int) -> str | None:
+        """A specialized ``CUSTOM_METHOD_DOCS`` entry for ``method`` on a ``role`` class
+        of 𝒢ₙ, or ``None`` if there is none (or n is a generic-only dimension).
+
+        An entry is either literal text or a ``(role, n) -> str`` callable (so one
+        function can serve a shared method across every role with a role-appropriate
+        example).  A ``role|method`` key wins over the role-agnostic ``*|method``.
+        """
+        if n not in _CUSTOM_DOC_DIMS:
+            return None
+        entry: DocEntry | None = CUSTOM_METHOD_DOCS.get(
+            f"{role.value}|{method}"
+        ) or CUSTOM_METHOD_DOCS.get(f"*|{method}")
+        if isinstance(entry, str):
+            return entry
+        if entry is not None:
+            return entry(role, n)
+        return None
+
+    def _own_docstring(method: str) -> str | None:
+        """The docstring ``method`` defines on ``MultiVectorBase`` or ``Gn``.
+
+        Only a docstring actually written on one of those classes -- never one an
+        ``object`` dunder (``__eq__`` etc.) is inherited by accident.
+        """
+        src: type[MultiVectorBase | Gn]
+        for src in (MultiVectorBase, Gn):
+            if method in vars(src):
+                doc: str | None = inspect.getdoc(getattr(src, method))
+                if doc:
+                    return doc
+        return None
+
+    def _role_for_class(class_name: str, full_name: str) -> DocRole:
+        """The grade identity used to key ``CUSTOM_METHOD_DOCS`` for ``class_name``."""
+        if class_name == full_name:
+            return DocRole.FULL
+        known: dict[str, DocRole] = {
+            "Scalar": DocRole.SCALAR,
+            "Vector": DocRole.VECTOR,
+            "Bivector": DocRole.BIVECTOR,
+            "Trivector": DocRole.TRIVECTOR,
+            "Versor": DocRole.VERSOR,
+            "Odd": DocRole.ODD,
+        }
+        return known.get(class_name, DocRole.GENERIC)
+
+    node: ast.stmt
+    for node in nodes:
+        if not isinstance(node, ast.ClassDef):
+            continue
+        role: DocRole = _role_for_class(node.name, full_name)
+        item: ast.stmt
+        for item in node.body:
+            if not isinstance(item, ast.FunctionDef):
+                continue
+            decorators: set[str | None] = {
+                getattr(d, "attr", getattr(d, "id", None)) for d in item.decorator_list
+            }
+            if "overload" in decorators:
+                continue
+            custom: str | None = custom_method_doc(role, item.name, n)
+            if custom is not None:
+                _set_method_docstring(item, custom)
+            elif ast.get_docstring(item) is None:
+                base: str | None = _own_docstring(item.name)
+                if base:
+                    item.body.insert(0, doc_expr(base))
+
+
 def main() -> None:
     """Generate every algebra in ``ALGEBRAS`` into ``src/gacalc/gN.py``.
 
@@ -7822,328 +8170,37 @@ def main() -> None:
     """
 
     def ruff_format(paths: Sequence[str]) -> None:
-        """Format the freshly written files with ruff so the committed output is
-        already formatted in one step (no separate format.sh pass needed, matching
-        its quote style / line wrapping).  Best-effort: if ruff isn't installed, warn
-        and leave the files raw rather than failing the generation.
+        """Format the freshly written files with ruff, then lint them.
+
+        The output is formatted in this one step (no separate format.sh pass), in the
+        project's quote style and line wrapping.  A generated module that ruff cannot
+        format, or that still has a lint finding after the fixes, is a generator bug,
+        so either one stops the generation, and so does a missing ruff.
         """
-        try:
-            # Best-effort lint-fix. Its stdout is suppressed: ``ruff check`` reports
-            # not-yet-fixable diagnostics (e.g. E501 long lines) that the following
-            # ``ruff format`` pass then resolves by wrapping -- printing them here is
-            # misleading noise. The real lint gate is format.sh / CI.
-            subprocess.run(
-                ["ruff", "check", "--fix", "--quiet", *paths],
-                check=False,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
+        if shutil.which("ruff") is None:
+            raise SystemExit(
+                "gen_specialized: ruff is not installed, so the generated modules "
+                "cannot be formatted or linted (it comes with the `dev` extra)"
             )
-            subprocess.run(
-                ["ruff", "format", "--quiet", "--line-length=88", *paths],
-                check=True,
-            )
-        except FileNotFoundError:
-            sys.stdout.write(
-                "warning: ruff not found; generated files left unformatted\n"
-            )
-            return
+        # The fixable findings first.  Its result is not checked: before the format
+        # pass it still reports long lines that the formatter is about to wrap.
+        subprocess.run(
+            ["ruff", "check", "--fix", "--quiet", *paths],
+            check=False,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        subprocess.run(
+            ["ruff", "format", "--quiet", "--line-length=88", *paths],
+            check=True,
+        )
+        # What is left must be nothing but E501: a docstring line the formatter may
+        # not rewrap.  ruff prints anything else, and the generation fails.
+        subprocess.run(
+            ["ruff", "check", "--quiet", "--extend-ignore", "E501", *paths],
+            check=True,
+        )
         sys.stdout.write("formatted with ruff\n")
-
-    def generate_constants(n: int, name: str) -> list[ast.stmt]:
-        """Module-level basis constants for one algebra, hand-built as nodes (level C).
-
-        Each constant is emitted at its **resolved graded type** -- the smallest
-        registered type covering its blade (``zero``/``one`` -> ``Scalar_n``, a lone
-        vector blade -> ``Vector_n``, ``e_12`` -> ``Bivector_n``, the pseudoscalar ->
-        the top-grade type), not the full class ``G_n``.  So ``3 * e_1 + 4 * e_2``
-        stays a ``Vector`` (matching the printed ``3e₁ + 4e₂``), while a general
-        multivector is still reachable via the full class's own constant ``G_n.e_1``
-        or a direct ``G_n(...)`` / ``Gn`` construction.  ``gn.py`` is generated
-        separately and keeps its ``Gn`` constants (it has no graded subtypes)."""
-        nonempty: list[Blade] = [b for b in blades_for_dim(n) if b != ()]
-        scalar_name: str = scalar_spec(n).name
-        nodes: list[ast.stmt] = [
-            annotated_assign(
-                "zero",
-                name_ref(scalar_name),
-                call(attribute(scalar_name, "from_real"), [constant(0)]),
-            ),
-            annotated_assign(
-                "one",
-                name_ref(scalar_name),
-                call(attribute(scalar_name, "from_real"), [constant(1)]),
-            ),
-        ]
-        b: Blade
-        for b in nonempty:
-            graded_name: str = resolve([b], n, name).name
-            nodes.append(
-                annotated_assign(
-                    blade_label(b),
-                    name_ref(graded_name),
-                    call(
-                        attribute(graded_name, "from_blade_dict"),
-                        [ast.Dict(keys=[constant(b)], values=[constant(1)])],
-                    ),
-                )
-            )
-        exported: list[str] = [
-            name,
-            scalar_spec(n).name,
-            *(s.name for s in graded_specs(n)),
-            "zero",
-            "one",
-        ]
-        exported += [blade_label(b) for b in nonempty]
-        if n == 2:
-            # the 𝒢₂-only InvertibleFunction factory (generate_quarter_turn)
-            exported.append("rotate_90_degrees")
-        nodes.append(
-            assign("__all__", ast.List(elts=[constant(s) for s in exported], ctx=_LOAD))
-        )
-        return nodes
-
-    def generate_quarter_turn(name: str) -> list[ast.stmt]:
-        """The module-level ``rotate_90_degrees()`` factory -- 𝒢₂ only (level C).
-
-        Emits::
-
-            def rotate_90_degrees() -> InvertibleFunction[Vector]:
-                def forward(vector: Vector) -> Vector:   # guard + the method
-                def backward(vector: Vector) -> Vector:  # guard + closed form of v * -e_12
-                def interpolate(t: float) -> ComposableFunction[Vector]:
-                    # plane_rotation(e_1, e_2)(t * pi / 2); the exact turn at t >= 1
-                return InvertibleFunction(func=forward, inverse=backward, ...,
-                                          linearity=Linearity.LINEAR)
-
-        Both nested functions reject anything that is not exactly a ``Vector`` with a
-        ``TypeError`` (the classes are ``@typing.final``, so ``type(x) is Vector`` is
-        the whole test), matching ``plane_rotation``'s grade check.  The inverse's
-        body is derived like the method's -- ``unary_result`` over ``v * -e_12`` --
-        not hand-written, so the two closed forms cannot drift apart.  The whole
-        function and its body carry ``rotate_90_degrees factory`` / ``... body``
-        doc-region markers for a book to ``literalinclude``.
-        """
-        vspec: TypeSpec = resolve([(1,), (2,)], 2, name)
-        vec: str = vspec.name
-
-        def guard() -> ast.stmt:
-            return ast.If(
-                ast.Compare(
-                    call("type", [name_ref("vector")]),
-                    [ast.IsNot()],
-                    [name_ref(vec)],
-                ),
-                [
-                    ast.Raise(
-                        exc=call(
-                            "TypeError",
-                            [
-                                ast.BinOp(
-                                    constant(
-                                        "rotate_90_degrees takes a grade-1 "
-                                        f"{vec} of 𝒢₂; got "
-                                    ),
-                                    ast.Add(),
-                                    attribute(
-                                        call("type", [name_ref("vector")]),
-                                        "__name__",
-                                    ),
-                                )
-                            ],
-                        ),
-                        cause=None,
-                    )
-                ],
-                [],
-            )
-
-        inv_spec: TypeSpec
-        inv_exprs: list[sympy.Expr]
-        inv_spec, inv_exprs = unary_result(
-            vspec,
-            lambda a: a * Gn.from_blade_dict({(1, 2): -1}),
-            2,
-            name,
-        )
-        inv_rename: Mapping[str, tuple[str, str]] = {
-            "a_" + blade_label(b): ("vector", field_name(b)) for b in vspec.blades
-        }
-        forward: ast.stmt = function_def(
-            "forward",
-            [guard(), return_stmt(call(attribute("vector", "rotate_90_degrees")))],
-            params=[argument("vector", name_ref(vec))],
-            returns=name_ref(vec),
-        )
-        backward: ast.stmt = function_def(
-            "backward",
-            [guard()] + result_block_stmts(inv_spec, inv_exprs, inv_rename),
-            params=[argument("vector", name_ref(vec))],
-            returns=name_ref(vec),
-        )
-        interpolate: ast.stmt = function_def(
-            "interpolate",
-            [
-                ast.If(
-                    ast.Compare(name_ref("t"), [ast.GtE()], [constant(1.0)]),
-                    [return_stmt(call("rotate_90_degrees"))],
-                    [],
-                ),
-                return_stmt(
-                    call(
-                        call("plane_rotation", [name_ref("e_1"), name_ref("e_2")]),
-                        [
-                            ast.BinOp(
-                                ast.BinOp(
-                                    name_ref("t"),
-                                    ast.Mult(),
-                                    attribute("math", "pi"),
-                                ),
-                                ast.Div(),
-                                constant(2),
-                            )
-                        ],
-                    )
-                ),
-            ],
-            params=[argument("t", name_ref("float"))],
-            returns=subscript(name_ref("ComposableFunction"), name_ref(vec)),
-        )
-        body: list[ast.stmt] = [
-            class_doc_stmt(ROTATE_90_FACTORY_DOC),
-            marker("doc-region-begin rotate_90_degrees body"),
-            forward,
-            backward,
-            interpolate,
-            # ast.Call by hand: astbuild.call's own first parameter is named
-            # ``func``, which collides with InvertibleFunction's ``func=`` keyword.
-            return_stmt(
-                ast.Call(
-                    func=name_ref("InvertibleFunction"),
-                    args=[],
-                    keywords=[
-                        ast.keyword(arg="func", value=name_ref("forward")),
-                        ast.keyword(
-                            arg="latex_repr",
-                            value=constant(r"R_{\pi/2}"),
-                        ),
-                        ast.keyword(arg="inverse", value=name_ref("backward")),
-                        ast.keyword(
-                            arg="latex_repr_inv",
-                            value=constant(r"R_{\pi/2}^{-1}"),
-                        ),
-                        ast.keyword(arg="interpolate", value=name_ref("interpolate")),
-                        ast.keyword(
-                            arg="linearity",
-                            value=attribute("Linearity", "LINEAR"),
-                        ),
-                    ],
-                )
-            ),
-            marker("doc-region-end rotate_90_degrees body"),
-        ]
-        return [
-            marker("doc-region-begin rotate_90_degrees factory"),
-            function_def(
-                "rotate_90_degrees",
-                body,
-                params=[],
-                returns=subscript(name_ref("InvertibleFunction"), name_ref(vec)),
-            ),
-            marker("doc-region-end rotate_90_degrees factory"),
-        ]
-
-    def inject_method_docstrings(
-        nodes: Sequence[ast.stmt],
-        n: int,
-        full_name: str,
-    ) -> None:
-        """Give every method of every generated class a docstring.
-
-        Mutates the class ``ast`` nodes in place.  ``@overload`` stubs are left bare
-        (they never render).  Otherwise: a specialized ``CUSTOM_METHOD_DOCS`` entry
-        *overrides* whatever the builder emitted (so g1--g3 get grade-aware text),
-        and a method with neither a custom entry nor an existing docstring falls back
-        to the copied generic base docstring.
-        """
-
-        def _set_method_docstring(func: ast.FunctionDef, text: str) -> None:
-            """Set ``func``'s docstring to ``text``, replacing any existing one."""
-            expr: ast.Expr = doc_expr(text)
-            if ast.get_docstring(func) is not None:
-                func.body[0] = expr
-            else:
-                func.body.insert(0, expr)
-
-        def custom_method_doc(role: DocRole, method: str, n: int) -> str | None:
-            """A specialized ``CUSTOM_METHOD_DOCS`` entry for ``method`` on a ``role`` class
-            of 𝒢ₙ, or ``None`` if there is none (or n is a generic-only dimension).
-
-            An entry is either literal text or a ``(role, n) -> str`` callable (so one
-            function can serve a shared method across every role with a role-appropriate
-            example).  A ``role|method`` key wins over the role-agnostic ``*|method``.
-            """
-            if n not in _CUSTOM_DOC_DIMS:
-                return None
-            entry: DocEntry | None = CUSTOM_METHOD_DOCS.get(
-                f"{role.value}|{method}"
-            ) or CUSTOM_METHOD_DOCS.get(f"*|{method}")
-            if isinstance(entry, str):
-                return entry
-            if entry is not None:
-                return entry(role, n)
-            return None
-
-        def _own_docstring(method: str) -> str | None:
-            """The docstring ``method`` defines on ``MultiVectorBase`` or ``Gn``.
-
-            Only a docstring actually written on one of those classes -- never one an
-            ``object`` dunder (``__eq__`` etc.) is inherited by accident.
-            """
-            src: type[MultiVectorBase | Gn]
-            for src in (MultiVectorBase, Gn):
-                if method in vars(src):
-                    doc: str | None = inspect.getdoc(getattr(src, method))
-                    if doc:
-                        return doc
-            return None
-
-        def _role_for_class(class_name: str, full_name: str) -> DocRole:
-            """The grade identity used to key ``CUSTOM_METHOD_DOCS`` for ``class_name``."""
-            if class_name == full_name:
-                return DocRole.FULL
-            known: dict[str, DocRole] = {
-                "Scalar": DocRole.SCALAR,
-                "Vector": DocRole.VECTOR,
-                "Bivector": DocRole.BIVECTOR,
-                "Trivector": DocRole.TRIVECTOR,
-                "Versor": DocRole.VERSOR,
-                "Odd": DocRole.ODD,
-            }
-            return known.get(class_name, DocRole.GENERIC)
-
-        node: ast.stmt
-        for node in nodes:
-            if not isinstance(node, ast.ClassDef):
-                continue
-            role: DocRole = _role_for_class(node.name, full_name)
-            item: ast.stmt
-            for item in node.body:
-                if not isinstance(item, ast.FunctionDef):
-                    continue
-                decorators: set[str | None] = {
-                    getattr(d, "attr", getattr(d, "id", None))
-                    for d in item.decorator_list
-                }
-                if "overload" in decorators:
-                    continue
-                custom: str | None = custom_method_doc(role, item.name, n)
-                if custom is not None:
-                    _set_method_docstring(item, custom)
-                elif ast.get_docstring(item) is None:
-                    base: str | None = _own_docstring(item.name)
-                    if base:
-                        item.body.insert(0, doc_expr(base))
 
     def out_path(filename: str) -> str:
         return os.path.join(os.path.dirname(__file__), "..", "src", "gacalc", filename)

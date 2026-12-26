@@ -126,3 +126,41 @@ def test_scale_non_uniform_keeps_python_floats() -> None:
 def test_scale_non_uniform_keeps_integers_exact() -> None:
     halved: g2.Vector = scale_non_uniform(2, 3).inverse(1 * g2.e_1 + 1 * g2.e_2)
     assert list(halved) == [sympy.Rational(1, 2), sympy.Rational(1, 3)]
+
+
+@pytest.mark.parametrize(
+    ("zero_versor", "vector"),
+    [
+        (g2.Versor.zero(), 1 * g2.e_1),
+        (g3.Versor.zero(), 1 * g3.e_1),
+        (g2.Versor(0.0, 0.0), 1 * g2.e_1),
+    ],
+)
+def test_sandwich_with_a_zero_versor_says_what_was_inverted(
+    zero_versor: MultiVectorBase,
+    vector: MultiVectorBase,
+) -> None:
+    with pytest.raises(ZeroDivisionError, match="cannot invert a zero magnitude"):
+        zero_versor.sandwich(vector)
+
+
+def test_versor_sandwich_returns_a_general_operand_at_its_own_type() -> None:
+    quarter_turn: g2.Versor = g2.Vector.versor_from_vectors(g2.e_1, g2.e_2)
+    turned: gn.Gn = quarter_turn.sandwich(2 * gn.e_1)
+    assert type(turned) is gn.Gn
+    assert turned == 2 * gn.e_2
+
+
+@pytest.mark.parametrize(
+    "value",
+    [g2.Scalar.from_real(2), 2 * g2.e_1, 2 * g2.e_12, 2 * g3.e_1 + 3 * g3.e_123],
+)
+def test_reflected_product_defers_for_a_left_operand_that_is_not_a_number(
+    value: MultiVectorBase,
+) -> None:
+    # Python calls __rmul__ only after the left operand's own __mul__ gave up, so
+    # anything but a number is unsupported; `value * left` would be the product in
+    # the wrong order.
+    assert value.__rmul__(g2.e_12) is NotImplemented
+    with pytest.raises(TypeError):
+        "a" * value

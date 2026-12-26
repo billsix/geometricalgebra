@@ -4440,18 +4440,30 @@ def _reciprocal(x: Real) -> Real:
         Real: ``1 / x``.
 
     Raises:
-        ZeroDivisionError: if ``x`` is the integer 0.
+        ZeroDivisionError: if ``x`` is zero (an ``int``, a ``float``, or a
+            symbolic value sympy knows to be zero), with a message that says a
+            zero magnitude was inverted.
 
     Examples:
         >>> _reciprocal(2)
         1/2
         >>> _reciprocal(0.5)
         2.0
+        >>> _reciprocal(sympy.Integer(0))
+        Traceback (most recent call last):
+            ...
+        ZeroDivisionError: cannot invert a zero magnitude
     """
+    is_zero: bool
+    match x:
+        case int() | float():
+            is_zero = x == 0
+        case _:
+            is_zero = x.is_zero is True
+    if is_zero:
+        raise ZeroDivisionError("cannot invert a zero magnitude")
     match x:
         case int():
-            if x == 0:
-                raise ZeroDivisionError("division by zero")
             return sympy.Rational(1, x)
         case _:
             return 1 / x

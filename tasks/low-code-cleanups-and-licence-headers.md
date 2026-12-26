@@ -55,6 +55,13 @@ the gates pass.
   in `src/gacalc/epixscene/figures/displaygraded.py` and
   `tests/test_draw_mesh_frustum.py`. Annotate them and update that doc's count.
 
+- Added 2026-12-26 by `tasks/archive/2026/12/26/generator-medium-fixes-and-tests.md`,
+  which left two things: `generate_graded_type` in `tools/gen_specialized.py` is still
+  about 1,600 lines (split it by the groups of methods it emits, checking that g1 to g3
+  come out byte-identical), and the full classes' binary methods rebind their `rhs`
+  parameter to narrow it (nine rows a module in the shared `check_local_annotations.py`;
+  a new local, `other: G = …`, would clear them).
+
 ## Plan
 
 1. Headers first (mechanical).

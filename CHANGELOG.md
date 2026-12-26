@@ -18,22 +18,32 @@ the `git log` and `tasks/archive/` for the older history.
   Assigning to `coefficient_of_blade` raises `dataclasses.FrozenInstanceError`; build a
   new value instead. The module constants (`gn.e_1` … `gn.e_10`, `zero`, `one`) can no
   longer be changed in place.
+
 - **Breaking:** `Gn(...)` raises `ValueError` on a non-canonical blade key such as
   `(2, 1)`, as `Gn.from_blade_dict` already did. It used to store the key as given.
+
 - **Breaking:** `Gn.__eq__` compares symbolic coefficients after simplifying their
   difference, as the generated classes do, so `(x + 1)**2 * e_1` equals
   `(x**2 + 2*x + 1) * e_1`. It used to compare the stored expressions' structure. A
   comparison of two unequal symbolic values now costs a `sympy.simplify`.
+
 - **Breaking:** a `Gn` stores a floating-point coefficient as a Python `float` (it was a
   `sympy.Float`), so `magnitude()` and `inverse()` of float input return floats, as the
   generated classes do. Integers stay exact.
+
 - **Breaking:** the inverses of `uniform_scale` and `scale_non_uniform` divide instead
   of multiplying by `1.0 / m`. With an integer or symbolic `m` the result is exact (a
   `sympy.Rational` where it was a float, no `1.0 *` in symbolic output); a float stays a
   float.
+
 - **Breaking:** what was called "standard position" is named for the natural basis.
   `gacalc.standardposition` is now `gacalc.naturalbasis`, and its `project_sp` /
   `reject_sp` are `project_nb` / `reject_nb`. There are no aliases under the old names.
+
+- **Breaking:** on a generated graded type (`Scalar`, `Vector`, `Bivector`, …), a left
+  operand that is neither a number nor a multivector is rejected with `TypeError`.
+  `fractions.Fraction(1, 2) * v` used to return a `G` holding `Fraction` coefficients;
+  write `sympy.Rational(1, 2) * v`.
 
 ### Fixed
 
@@ -42,13 +52,22 @@ the `git log` and `tasks/archive/` for the older history.
   first used to return the zero versor and the other two a bare `ZeroDivisionError`.
   `projection_rotation` no longer calls two parallel symbolic vectors of unknown sign
   "opposite"; its `ValueError` says it cannot tell.
+
 - `3 @ f` for a `ComposableFunction` `f` raises `TypeError` (it was a `RecursionError`).
+
 - `project_nb` and `reject_nb` raise `ValueError` for a vector with a coordinate past
   `e_3` (it was dropped without a word) and for a 𝒢₂ value (it was an unpacking error).
+
 - `normalize` raises `ZeroDivisionError` for a symbolic value whose magnitude simplifies
   to zero, as its docstring says; it used to return `0/0`.
+
 - `scale_non_uniform` and its inverse return Python floats for float input (they
   returned `sympy.Float`). Integers stay exact.
+
+- `Versor.sandwich(x)` in 𝒢₁ to 𝒢₃ returns a `Gn` operand as a `Gn` (it returned the
+  full class `G`), and a zero versor raises
+  `ZeroDivisionError("cannot invert a zero magnitude")` where the message was a bare
+  "division by zero".
 
 ### Added
 

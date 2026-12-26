@@ -115,12 +115,13 @@ annotations lazy, so the order is for readability, not correctness):
    `__all__` (which includes `Scalar`).
 
 **Where ruff runs.** After all files are written, `main()` calls `ruff_format(written)`,
-which runs `ruff check --fix --quiet` then `ruff format --quiet --line-length=88` on the
-freshly written files. So a regen needs **no** separate `format.sh` pass — the
-committed-shape output is already formatted. It's best-effort: `FileNotFoundError` (no
-ruff) prints a warning and leaves the files raw rather than failing generation. Note the
-`--line-length=88` here is the generator's own call; the repo's `format.sh`/linter
-config governs everything hand-written.
+which runs `ruff check --fix --quiet`, then `ruff format --quiet --line-length=88`, then
+`ruff check` once more with `E501` ignored. So a regen needs **no** separate `format.sh`
+pass. A missing ruff, a file ruff cannot format, or any lint finding left after the
+fixes stops the generation: each is a generator bug (`E501` is ignored because a
+docstring line is the one thing the formatter may not rewrap). The `--line-length=88`
+here is the generator's own call; the repo's `format.sh`/linter config governs
+everything hand-written.
 
 Each per-construct generator returns `list[ast.stmt]`; `main()` concatenates them, wraps
 the whole list once through `inject_region_markers` (§6), and renders. The four "level
