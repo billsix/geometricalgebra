@@ -32,9 +32,9 @@ content. All gates green; the durable account lives in
   rotation onto `e_1`, matching figures `nb1`–`nb5`), with the xy/xz two-plane material
   salvaged into a "Stepping up to three dimensions" section. Citations repointed (2D →
   `NaturalBasis2D.lean`, 3D → `NaturalBasis.lean`); DRAFT/TODO banners removed.
-- **Notebook** — `book/docs/notebooks/proof-projection.py` made 2D-primary (explicit
-  `g2` single-rotation construction vs `projected_onto`), the 3D `project_nb` example
-  kept as the trailing step-up.
+- **Notebook** — `notebooks/proof-projection.py` made 2D-primary (explicit `g2`
+  single-rotation construction vs `projected_onto`), the 3D `project_nb` example kept as
+  the trailing step-up.
 - **Figures** — `nb1`–`nb5` were already 2D; verified they match the rewritten captions.
 - **Scoping** — Python `gacalc.naturalbasis` left 𝒢₃-only; a genuine 𝒢₂ `project_nb` is
   deferred with the rest of the 3D/code work (the 2D notebook shows the construction

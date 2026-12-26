@@ -20,8 +20,8 @@ addition commutes, so order doesn't matter.
    - `rotPlane_comm` — `proofs/GacalcProofs/RotateFromTo2D.lean:44` — the
      cosine-and-sine form the collapse actually uses, proved from `rotPlane_comp` +
      `ring`.
-2. **Symbolic Python** — `book/docs/notebooks/proof-rotate-from-a-to-b.py` has a "## 1.
-   Rotations commute (in 2D)" section running the check with symbolic coordinates.
+2. **Symbolic Python** — `notebooks/proof-rotate-from-a-to-b.py` has a "## 1. Rotations
+   commute (in 2D)" section running the check with symbolic coordinates.
 3. **Prose** — `book/docs/proof-rotate-from-a-to-b.rst` "The collapse" derives it in
    coordinates (rotate by θ₁ then θ₂ = rotate by θ₁+θ₂, and θ₁+θ₂ = θ₂+θ₁).
 4. **Citation** — that same section cites both Lean theorems by name (`rot_comm`,
@@ -44,4 +44,4 @@ items in one place.
 - `proofs/GacalcProofs/Rotation2D.lean` (`rot`, `rot_add`, `rot_comm`) and
   `RotateFromTo2D.lean` (`rotPlane_comp`, `rotPlane_comm`, `rotPlane_conj_collapse`).
 - `book/docs/proof-rotate-from-a-to-b.rst` "The collapse" +
-  `book/docs/notebooks/proof-rotate-from-a-to-b.py`.
+  `notebooks/proof-rotate-from-a-to-b.py`.

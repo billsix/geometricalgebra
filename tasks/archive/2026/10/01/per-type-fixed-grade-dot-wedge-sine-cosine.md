@@ -70,7 +70,7 @@ proofs root), `make lean` green and sorry-free: `uvec_magnitude`; `cos_between_u
 graded-part needed no new theorem (already `G2.vec_mul`/`mul_eq_dot_add_wedge`;
 cross-referenced in the file header).
 
-**Phase 5 — pedagogy.** `book/docs/notebooks/levels-of-abstraction.py` (runs) +
+**Phase 5 — pedagogy.** `notebooks/levels-of-abstraction.py` (runs) +
 `book/docs/levels-of-abstraction.rst` (in the `index.rst` toctree) show the coordinate →
 fixed-grade → coordinate-free chain for dot/wedge (all equal), coordinate-free as
 dimension-independent (𝒢₂ and 𝒢₃), and the trig family (`cosine`/`abs_sin`/signed
@@ -132,4 +132,4 @@ grade per type. The whole effort was an instance of the duplicate-definition the
   `tasks/reference/generated-product-typing.md`,
   `tasks/reference/lean-ga-proof-architecture.md`.
 - Deliverables: `proofs/GacalcProofs/TrigEquiv.lean`; `tests/test_signed_sine.py`,
-  `tests/test_fixed_grade_dot_wedge.py`; `book/docs/notebooks/levels-of-abstraction.py`.
+  `tests/test_fixed_grade_dot_wedge.py`; `notebooks/levels-of-abstraction.py`.

@@ -44,7 +44,8 @@ would have to introduce `e_2` and the product early.
 
 The unit plane is written as the product `\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` on
 the new page and `i: Versor = e_1 * e_2` in the notebook (`I` is flagged by ruff's
-E741), the form `tasks/spell-out-basis-blades-as-vector-products.md` settles on.
+E741), the form `tasks/archive/2026/11/22/spell-out-basis-blades-as-vector-products.md`
+settles on.
 
 ## Verification
 

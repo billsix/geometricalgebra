@@ -52,9 +52,9 @@ to Hestenes' reciprocal frame" ("Both inverses, chosen by keyword").
 - `CHANGELOG.md` `[Unreleased]` entries: Added (the keyword; float results may differ in
   the last bits, because the default now takes a different path) and Fixed (the graded
   `prefix_blades`).
-- `tasks/frame-inverse-head-first-recursion.md` records the maintainer's choice of both
-  methods, with the reciprocal as the default. That task's remaining question is whether
-  to rewrite the `"peel"` method head-first.
+- `tasks/archive/2026/11/18/frame-inverse-head-first-recursion.md` records the
+  maintainer's choice of both methods, with the reciprocal as the default. That task's
+  remaining question is whether to rewrite the `"peel"` method head-first.
 
 ## Not done
 

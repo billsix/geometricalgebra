@@ -81,4 +81,4 @@ to read a constant, and its comment names the other.
 ## Left
 
 `product_triangle`'s label notation belongs to
-`tasks/notation-sweep-notebooks-and-figure-labels.md`.
+`tasks/archive/2026/12/26/notation-sweep-notebooks-and-figure-labels.md`.

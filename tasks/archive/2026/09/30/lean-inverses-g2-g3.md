@@ -32,7 +32,8 @@ from-vectors versor (`versorFromVectors_mul_inverse`).
   involutions (reverse `Ã`, grade involution `Â`, Clifford conjugation `Ā`) so that the
   denominator collapses to a scalar — for 𝒢₂ of the shape `Ā / (A Ā)`, for 𝒢₃
   `(Â Ã Ā) / (A Â Ã Ā)`. These were leads to be derived or checked against the source,
-  not copied; that work moved to `tasks/lean-general-multivector-inverse.md`.
+  not copied; that work moved to
+  `tasks/archive/2026/11/18/lean-general-multivector-inverse.md`.
 
 ## Decision
 

@@ -14,8 +14,8 @@ is `tasks/reference/transform-and-composable-function-layer.md`.
   project they teach more than `Endomorphism`/`Automorphism`. The math names went into
   docstrings as "also known as…", not renames. This settled item 1 ("confirm
   `ComposableFunction` as the public type name") of
-  `tasks/composable-function-followups.md`; its module-name question (`functions` vs
-  `transforms` vs `morphisms`) stayed open there.
+  `tasks/archive/2026/11/18/composable-function-followups.md`; its module-name question
+  (`functions` vs `transforms` vs `morphisms`) stayed open there.
 - **Keep the "Cayley graph" name** in github.com/billsix/modelviewprojection, and
   document why it is defensible rather than renaming it.
 - **No code restructuring**: the single type parameter, nominal inheritance, and the
@@ -69,7 +69,7 @@ Haskell `invertible`/lens `Iso` precedents, the TFP docs).
   groupoid and `path()`, tf2, and a pointer to this repo's reference doc by GitHub URL).
 - Cross-links added in `tasks/reference/transform-and-composable-function-layer.md`,
   `tasks/reference/design-decisions.md` ("Type system & typing"), and
-  `tasks/composable-function-followups.md` (item 1 marked settled).
+  `tasks/archive/2026/11/18/composable-function-followups.md` (item 1 marked settled).
 
 ## Verification
 

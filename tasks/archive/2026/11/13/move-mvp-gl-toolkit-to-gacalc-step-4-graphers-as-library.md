@@ -7,7 +7,7 @@
 **Next:** the maintainer tags and publishes 0.1.1. Then mvp's step 5
 (github.com/billsix/modelviewprojection
 `tasks/move-mvp-gl-toolkit-to-gacalc-step-5-mvp-switch.md`) and
-`tasks/grapher3d-lit-mesh.md`.
+`tasks/archive/2026/11/25/grapher3d-lit-mesh.md`.
 
 ## Outcome
 

@@ -49,8 +49,8 @@ vectors are enough.
 
 - **Prose:** `book/docs/rotation-from-vectors.rst` — "A Rotation from Two Vectors — No
   Angle," wired into `geometric-product.rst`'s nested toctree. No ePiX figures.
-- **Notebook:** `book/docs/notebooks/rotation-from-vectors.py` (percent-format, every
-  binding typed) checks symbolically: the product of two unit vectors is the rotor
+- **Notebook:** `notebooks/rotation-from-vectors.py` (percent-format, every binding
+  typed) checks symbolically: the product of two unit vectors is the rotor
   (`cos(α−β) − sin(α−β) e₁₂`), the carry `â * (â * b̂) − b̂ == 0`, the versor and
   projection routes agree, and the rotation carries `frm` onto `(|frm|/|to|) * to`.
 - **Cited, not written** (already existed): Lean `uvec_mul_uvec`, `uvec_dot`,

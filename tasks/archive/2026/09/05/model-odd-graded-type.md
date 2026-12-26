@@ -32,7 +32,7 @@ aren't closed either); full write-up in
    `narrow(TargetType)` for clarity on the 𝒢₃ pair.
 6. **Scope 𝒢₃ only**; 𝒢₄/𝒢₅ odd subspaces and the addition-born mixed types ({0,1}
    paravector, {1,2}, {2,3}, {0,3}, …) went to the follow-up
-   `tasks/model-higher-odd-and-mixed-graded-types.md`.
+   `tasks/archive/2026/11/18/model-higher-odd-and-mixed-graded-types.md`.
 
 ## What changed
 

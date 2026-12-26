@@ -42,9 +42,13 @@ unchanged, at the maintainer's request.
   Caveat: in a git worktree the container's Markdown format step cannot run git, so the
   changed Markdown was checked with mdformat by name.
 
-## Owed to the maintainer
+## What was left to the maintainer
 
-Merge `release-0.2.0`, then on the host: `make dist`, optionally `make upload-test`,
-then `make release` (build, upload, tag `v0.2.0`), and push the tag on its own
-(`git push github v0.2.0`; a push of more than three tags starts no workflow). After
-0.2.0 is on PyPI, Programming3DComputerGraphics's blocked task can be rechecked.
+The steps handed over were: merge `release-0.2.0`, then on the host: `make dist`,
+optionally `make upload-test`, then `make release` (build, upload, tag `v0.2.0`), and
+push the tag on its own (`git push github v0.2.0`; a push of more than three tags starts
+no workflow). After 0.2.0 is on PyPI, Programming3DComputerGraphics's blocked task can
+be rechecked.
+
+As of 2026-12-26 the repository has no `v0.2.0` tag (0.3.0 is tagged); that is
+`tasks/tag-0.2.0-or-correct-the-changelog.md`.

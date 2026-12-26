@@ -58,7 +58,8 @@ assumption, with a comment that gives the reason.
 - `# twin:` lines above the nine tests that cited a Lean theorem in prose only
   (`tests/test_frame.py`, `test_frame_class.py`, `test_plane_rotation.py`,
   `test_rotor_from_vectors.py`, `test_sandwich_grades.py`). The Lean side's matching
-  comments belong to `tasks/lean-cleanups-after-the-2026-12-26-review.md`.
+  comments belong to
+  `tasks/archive/2026/12/26/lean-cleanups-after-the-2026-12-26-review.md`.
 
 ## Findings that did not hold
 

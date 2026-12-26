@@ -1,5 +1,9 @@
 # Book: the notation sweep
 
+**Superseded in part** on 2026-11-17: basis vectors are written with an arrow, as gacalc
+prints them
+(`tasks/archive/2026/11/17/notebook-text-vector-notation-matches-output.md`).
+
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
 
 **Source:** `tasks/review/2026/11/08/repo-review.md` §3.4

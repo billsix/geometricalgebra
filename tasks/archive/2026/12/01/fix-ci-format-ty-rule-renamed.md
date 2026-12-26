@@ -35,7 +35,8 @@ image for `tasks/archive/2026/12/01/bump-epix-mirror-to-newest.md`.
 
 The lasting fix, pinning `ty` (and `ruff`, also from dnf) in the venv like every other
 Python tool, is a change to what the image ships, so it is a separate task for the
-maintainer's go-ahead: `tasks/pin-ty-and-ruff-in-constraints.md`. The cross-project rule
-that came out of this (run the format gate before every commit, and once per batch the
-way CI runs it, in a fresh image) is github.com/billsix/runClaudeInContainer
+maintainer's go-ahead: `tasks/archive/2026/12/01/pin-ty-and-ruff-in-constraints.md`. The
+cross-project rule that came out of this (run the format gate before every commit, and
+once per batch the way CI runs it, in a fresh image) is
+github.com/billsix/runClaudeInContainer
 `tasks/archive/2026/12/01/format-gate-before-every-commit.md`.

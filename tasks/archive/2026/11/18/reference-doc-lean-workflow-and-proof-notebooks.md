@@ -3,12 +3,8 @@
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>; authorized batch
 `ready-tasks-batch-2026-11-18`)
 
-**Part of:** `tasks/proof-notebooks-student-math-notation-style.md` (the proof-notebook
-umbrella)
-
-**Priority:** 6
-
-**Difficulty:** 4
+**Part of:** `tasks/archive/2026/12/08/proof-notebooks-student-math-notation-style.md`
+(the proof-notebook umbrella)
 
 **Created:** 2026-09-30
 
@@ -27,13 +23,13 @@ and its purpose. It also records the two things no doc had written down:
    one move per `show_mult` row, and show both sides before their difference. The
    cancellation display (each cancelling term marked with
    `\underbrace{…}_{\text{cancel}}`) is not built yet. That is
-   `tasks/investigate-lean-to-python-proof-notebooks.md`'s job.
+   `tasks/archive/2026/11/18/investigate-lean-to-python-proof-notebooks.md`'s job.
 
 The projection trio carries the first tags, as the worked example:
 
 - `proofs/GacalcProofs/NaturalBasis.lean`: `projectNB_eq_proj`, `rejectNB_eq_reject`;
 - `tests/test_naturalbasis.py`: the two `*_matches_canonical_symbolic` tests;
-- `book/docs/notebooks/proof-projection.py`.
+- `notebooks/proof-projection.py`.
 
 Other pairs that already cite each other in prose get a tag when next touched; no
 backfill was done. `CLAUDE.md` ("Every piece of math comes in three forms") points to

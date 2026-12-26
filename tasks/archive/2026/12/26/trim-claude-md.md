@@ -54,4 +54,5 @@ github.com/billsix/runClaudeInContainer and
 `CLAUDE.md` is still long. The module layout (about 190 lines) and "Dev workflow" (about
 200\) are the bulk, and both are what a session needs before it touches code, so they
 were corrected and left in place (the agent's judgment). The stale row count in
-`type-annotation-exemptions.md` belongs to `tasks/refresh-stale-reference-docs.md`.
+`type-annotation-exemptions.md` belongs to
+`tasks/archive/2026/12/26/refresh-stale-reference-docs.md`.

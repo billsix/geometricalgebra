@@ -30,7 +30,7 @@ pin.
 **Noticed:** the rebuilt full image still has `ty` 0.0.99, because podman reused the
 cached base-package layer; CI's fresh lean image has 0.0.107. See
 `tasks/archive/2026/12/01/fix-ci-format-ty-rule-renamed.md` and
-`tasks/pin-ty-and-ruff-in-constraints.md`.
+`tasks/archive/2026/12/01/pin-ty-and-ruff-in-constraints.md`.
 
 Programming3DComputerGraphics took the same commit: its
 `tasks/archive/2026/12/01/bump-epix-mirror-to-newest.md`.

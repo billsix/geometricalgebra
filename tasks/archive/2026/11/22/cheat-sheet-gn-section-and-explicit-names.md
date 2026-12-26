@@ -1,5 +1,9 @@
 # Reference cards: a separate 𝒢ₙ section, named values by kind, grade projections for parts
 
+**Superseded** on 2026-11-29: the cheat-sheet pages became one reference card and a
+notebook per operation
+(`tasks/archive/2026/11/29/reference-notebooks-per-operation-replace-cheat-sheets.md`).
+
 **Status:** done 2026-11-22
 
 **Created:** 2026-11-22 (William Emerison Six <billsix@gmail.com>)
@@ -26,8 +30,9 @@ subscripts.
   part is `⟨A⟩_r`, and a vector keeps its coordinates `a_1`, `a_2` (decision 2). The
   grade-projection sections now give each part through the named vectors.
 - **Unit planes are spelled as products** (`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`,
-  not `\mathbf{e}_{12}`), the form `tasks/spell-out-basis-blades-as-vector-products.md`
-  settles on, so that task skips both cards.
+  not `\mathbf{e}_{12}`), the form
+  `tasks/archive/2026/11/22/spell-out-basis-blades-as-vector-products.md` settles on, so
+  that task skips both cards.
 - **Name clashes removed:** the space card's trivector is `V` (the reciprocal frame's
   `V` was the same thing), not `T`, which was also the translation `T_b`. The 𝒢ₙ page's
   `A`, `B` are any multivectors; the cards' `B` is the bivector.

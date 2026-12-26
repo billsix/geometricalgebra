@@ -1,13 +1,19 @@
 # Part III notebooks: each derivation worked with set values and live ePiX plots
 
+**Superseded in part:** values first and subtraction checks gave way to symbolic
+coordinates on 2026-11-17
+(`tasks/archive/2026/11/17/book-notebooks-symbolic-proof-style.md`), and the subtraction
+check to a chain of equalities on 2026-12-26
+(`tasks/archive/2026/12/26/equality-chains-instead-of-show-difference.md`).
+
 **Created:** 2026-11-16 (William Emerison Six <billsix@gmail.com>)
 
 **Done:** 2026-11-16, on branch `quarter-turn-and-bootstrap-notebooks`
 
-**Related:** `tasks/bare-2d-bootstrap-pages.md` (the Part III pages; open);
-`tasks/archive/2026/11/16/bootstrap-dot-wedge-from-proj-rej.md` (where the request came
-up); github.com/billsix/epix-mirror `tasks/figure-fit-to-points.md` (the follow-on
-there; proposed)
+**Related:** `tasks/archive/2026/12/10/bare-2d-bootstrap-pages.md` (the Part III pages;
+open); `tasks/archive/2026/11/16/bootstrap-dot-wedge-from-proj-rej.md` (where the
+request came up); github.com/billsix/epix-mirror `tasks/figure-fit-to-points.md` (the
+follow-on there; proposed)
 
 ## What was done
 

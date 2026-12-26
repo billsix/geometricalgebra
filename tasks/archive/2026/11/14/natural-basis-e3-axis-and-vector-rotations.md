@@ -30,9 +30,9 @@ same shape, and `projectNB_eq_proj` now needs only `b ≠ 0`.
   negative and symbolic `b_3`). The expanded-component formulas are gone. A comment at
   the quarter-turn call names the dependency on `rotate_90_degrees` being a coordinate
   swap, not a product with `e_12`.
-- **Book notebook.** `book/docs/notebooks/proof-cross.py`'s
-  `rotate_xy`/`rotate_xz`/`rotate_yz` copy their pair into a `g2.Vector` and blend
-  through one `rotate_2d(cos, sin, v)`; the symbolic check still gives `[0, 0, 0]`.
+- **Book notebook.** `notebooks/proof-cross.py`'s `rotate_xy`/`rotate_xz`/`rotate_yz`
+  copy their pair into a `g2.Vector` and blend through one `rotate_2d(cos, sin, v)`; the
+  symbolic check still gives `[0, 0, 0]`.
 - **Lean.** `NaturalBasis2D.lean` gained `rot90` (the coordinate quarter turn) and
   `rotPlane_vec_eq_blend` (`rotPlane c s (vec x y) = c*v + s*rot90 v`). `rotXY`/`rotXZ`
   (`NaturalBasis.lean`) and `rotYZ` (`CrossNaturalBasis.lean`) are defined through

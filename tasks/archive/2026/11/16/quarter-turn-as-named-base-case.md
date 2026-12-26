@@ -5,8 +5,8 @@
 **Done:** 2026-11-16, on branch `quarter-turn-and-bootstrap-notebooks`
 
 **Related:** `tasks/archive/2026/11/16/bootstrap-dot-wedge-from-proj-rej.md` (applied
-the same rules to projection and rejection); `tasks/bare-2d-bootstrap-pages.md` (the
-Part III pages; open)
+the same rules to projection and rejection);
+`tasks/archive/2026/12/10/bare-2d-bootstrap-pages.md` (the Part III pages; open)
 
 ## What was done
 

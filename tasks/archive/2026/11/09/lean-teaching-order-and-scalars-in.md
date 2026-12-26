@@ -5,8 +5,9 @@
 **Source:** `tasks/review/2026/11/08/repo-review.md` §7.2
 
 **Related:** `tasks/push-delicate-coordinate-core-tier.md` (the `_coord` tier; it now
-also lists the three theorems left below) and `tasks/lean-proofs-remove-extras.md`
-(unused tactics). Both are kept separate.
+also lists the three theorems left below) and
+`tasks/archive/2026/11/25/lean-proofs-remove-extras.md` (unused tactics). Both are kept
+separate.
 
 ## What changed
 
@@ -71,5 +72,5 @@ order, the moves).
 - `lake build` and `bash proofs/check.sh`: green. "axioms gate: 1043 declarations rest
   only on propext, Classical.choice, Quot.sound".
 - The build's warnings are the pre-existing ones: 2 lines in `G2.lean`, 6 in
-  `ProjectionRotation3D.lean`, both tracked by `tasks/lean-proofs-remove-extras.md`. No
-  new ones.
+  `ProjectionRotation3D.lean`, both tracked by
+  `tasks/archive/2026/11/25/lean-proofs-remove-extras.md`. No new ones.

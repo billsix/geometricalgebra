@@ -20,7 +20,7 @@
 
   It keeps the Draft note: no page has had the maintainer's voice pass.
 
-- **`book/docs/notebooks/rotate.py`** builds the rotation from two vectors with
+- **`notebooks/rotate.py`** builds the rotation from two vectors with
   `versor_rotation(from_vector=a, to_vector=b)`. It checks that:
 
   - it carries `a` to `(|a| / |b|) * b`;

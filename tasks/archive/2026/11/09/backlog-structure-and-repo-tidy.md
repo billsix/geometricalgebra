@@ -6,16 +6,17 @@
 
 ## What changed
 
-- **Proof-notebook umbrella.** `tasks/proof-notebooks-student-math-notation-style.md`
-  (already self-described as an umbrella, and the lowest priority number of the three)
-  is the parent. It gained a `## Context` naming its two children and holding the
-  **shared requirement** both used to state: show the cancellation with
-  `\underbrace{…}_{cancel}` through a `show_cancellation` helper, not a bare `0`.
-  - `tasks/reference-doc-lean-workflow-and-proof-notebooks.md` (the *why*) has a
-    `Part of:` header.
-  - `tasks/investigate-lean-to-python-proof-notebooks.md` (the *how*) has a `Part of:`
-    header instead of the archived Lean umbrella, and now points at the umbrella for the
-    requirement.
+- **Proof-notebook umbrella.**
+  `tasks/archive/2026/12/08/proof-notebooks-student-math-notation-style.md` (already
+  self-described as an umbrella, and the lowest priority number of the three) is the
+  parent. It gained a `## Context` naming its two children and holding the **shared
+  requirement** both used to state: show the cancellation with `\underbrace{…}_{cancel}`
+  through a `show_cancellation` helper, not a bare `0`.
+  - `tasks/archive/2026/11/18/reference-doc-lean-workflow-and-proof-notebooks.md` (the
+    *why*) has a `Part of:` header.
+  - `tasks/archive/2026/11/18/investigate-lean-to-python-proof-notebooks.md` (the *how*)
+    has a `Part of:` header instead of the archived Lean umbrella, and now points at the
+    umbrella for the requirement.
 - **Stale claims fixed:**
   - `frame-inverse-head-first-recursion` Q3 now says the "yes" overruled the original
     "no";

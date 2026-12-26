@@ -1,5 +1,9 @@
 # Book: restructure into Part I (the plane) and Part II (space), with a second route to the product
 
+**Superseded in part** on 2026-11-17: basis vectors are written with an arrow, as gacalc
+prints them
+(`tasks/archive/2026/11/17/notebook-text-vector-notation-matches-output.md`).
+
 **Created:** 2026-11-09 · **Completed:** 2026-11-09
 
 **Source:** `tasks/review/2026/11/08/repo-review.md` §3.2, §1.2, and its open questions
@@ -24,8 +28,8 @@ All four are recorded in `tasks/reference/book-outline.md`.
 
   - **Lean:** `G2.mul_eq_magnitude_smul_alignNB` in
     `proofs/GacalcProofs/NaturalBasis2D.lean` (no warnings);
-  - **symbolic Python:** `book/docs/notebooks/product-from-projection.py`, which runs
-    and is ty-clean;
+  - **symbolic Python:** `notebooks/product-from-projection.py`, which runs and is
+    ty-clean;
   - **prose**, citing both.
 
   It reuses the `nb4` figure, and `rotation-from-vectors` hangs off it, since that page

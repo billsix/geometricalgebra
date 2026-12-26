@@ -3,12 +3,8 @@
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>; authorized batch
 `ready-tasks-batch-2026-11-18`)
 
-**Part of:** `tasks/proof-notebooks-student-math-notation-style.md` (the proof-notebook
-umbrella)
-
-**Priority:** 7
-
-**Difficulty:** 7
+**Part of:** `tasks/archive/2026/12/08/proof-notebooks-student-math-notation-style.md`
+(the proof-notebook umbrella)
 
 ## Outcome
 

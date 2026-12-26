@@ -26,6 +26,7 @@ cache. Caching only hides the cost, so no cache is added.
 - **Not done:** making those three proofs faster. A plain `generalize` of the
   denominator does not work (the identity needs the denominator's definition), so a cut
   needs a structural proof or a polynomial `linear_combination`. That is
-  `tasks/lean-speed-up-projection-rotation-3d-proofs.md`, proposed and optional.
+  `tasks/archive/2026/12/01/lean-speed-up-projection-rotation-3d-proofs.md`, proposed
+  and optional.
 - **CI:** `lean.yml` runs on `v*` tags only, so a first build costs about the wall time
   above divided over the runner's cores; no change was made.

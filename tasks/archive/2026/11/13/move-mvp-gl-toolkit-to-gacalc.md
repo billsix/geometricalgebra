@@ -16,7 +16,7 @@ gacalc over steps 1 to 4:
 - mvp's whole OpenGL toolkit, as `gacalc.gl` behind a new `gl` extra;
 - the 2D and 3D graphers, as `gacalc.gl.grapher2d.run` / `grapher3d.run`, with runners
   in `examples/`;
-- the lit-mesh task, as `tasks/grapher3d-lit-mesh.md`.
+- the lit-mesh task, as `tasks/archive/2026/11/25/grapher3d-lit-mesh.md`.
 
 They shipped as gacalc 0.1.1. Step 5, in mvp, then switched mvp to these copies and
 deleted its own (record: mvp
@@ -77,8 +77,8 @@ knowledge is in `tasks/reference/gl-toolkit.md`.
 4. **mvp's `rotate_x`, `rotate_y` and `rotate_z` were not copied.** The moved Cayley
    code calls gacalc's `transforms.plane_rotation` directly (step 1).
 5. **The lit-mesh work waited for the move and lives in gacalc**:
-   `tasks/grapher3d-lit-mesh.md`, moved from mvp. Its triangulation and normals are
-   written in gacalc from the start.
+   `tasks/archive/2026/11/25/grapher3d-lit-mesh.md`, moved from mvp. Its triangulation
+   and normals are written in gacalc from the start.
 
 **Module names (the agent's choice, 2026-11-13):** `gacalc.cayley` for the GL-free graph
 and scene, and `gacalc.gl` for everything that needs OpenGL. Naming the subpackage after

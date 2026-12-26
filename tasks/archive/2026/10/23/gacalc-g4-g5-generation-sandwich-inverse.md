@@ -39,7 +39,7 @@ Work commit subject: "restrict specialized Versor.sandwich to dims \<=3 so g4/g5
 generate". Durable rationale was harvested to
 `tasks/reference/generated-algebra-generation-cost.md` (point 3, the n≥4-only
 generator-bug class). Option 3 (implement the general inverse,
-`tasks/lean-general-multivector-inverse.md`) was not pursued.
+`tasks/archive/2026/11/18/lean-general-multivector-inverse.md`) was not pursued.
 
 ## Verification (2026-10-23)
 

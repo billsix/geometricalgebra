@@ -32,7 +32,7 @@
 - `symbolic_multivector` renamed the same way and made real, as a flagged breaking
   change.
 - The 18 reference notebooks first; the rest is
-  `tasks/symbolic-constructors-sweep-the-teaching-notebooks.md`.
+  `tasks/archive/2026/11/30/symbolic-constructors-sweep-the-teaching-notebooks.md`.
 
 ## What was done
 
@@ -50,8 +50,8 @@
 - **The 18 reference notebooks**, by the codemod
   `tasks/adhoc/symbolic-constructor-to-replace-repeated-symbol-setup-in-notebooks/use_symbolic_constructors.py`
   (kept for the follow-up sweep,
-  `tasks/symbolic-constructors-sweep-the-teaching-notebooks.md`): 538 lines removed, 132
-  added. The block in the request is now
+  `tasks/archive/2026/11/30/symbolic-constructors-sweep-the-teaching-notebooks.md`): 538
+  lines removed, 132 added. The block in the request is now
 
   ```python
   p: g3.Vector = g3.G.symbolic_vector(prefix="p")

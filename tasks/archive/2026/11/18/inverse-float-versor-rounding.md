@@ -3,10 +3,6 @@
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>; overnight batch
 `overnight-batch-2026-11-18`)
 
-**Priority:** 3
-
-**Difficulty:** 3
-
 **Created:** 2026-11-18 (found while writing `tests/test_frame_svd.py` for
 `tasks/archive/2026/11/18/frame-svd-investigation.md`)
 
@@ -52,11 +48,11 @@ unchanged, `Ã / |A|²`.
   `float`, and the SVD test still failed. `Frame.orthonormal_vectors()` returns sympy
   `Float` coefficients for Python-float input, because the orthogonalization routes
   through sympy. That is an observation, not a bug fixed here. It bears on
-  `tasks/tolerance-from-coefficient-type.md`, whose "is this float input?" check must
-  treat sympy `Float` the same way.
+  `tasks/archive/2026/11/18/tolerance-from-coefficient-type.md`, whose "is this float
+  input?" check must treat sympy `Float` the same way.
 - **The helper is local to `base.py` for now.**
-  `tasks/tolerance-from-coefficient-type.md` plans to move `frame._has_float` to
-  `base.py` as the one shared check; this helper can use it then.
+  `tasks/archive/2026/11/18/tolerance-from-coefficient-type.md` plans to move
+  `frame._has_float` to `base.py` as the one shared check; this helper can use it then.
 
 ## Verification
 

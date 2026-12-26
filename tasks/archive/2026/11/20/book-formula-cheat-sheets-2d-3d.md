@@ -1,5 +1,9 @@
 # Formula cheat sheets for 𝒢₂ and 𝒢₃ at the front of the book
 
+**Superseded** on 2026-11-29: the cheat-sheet pages became one reference card and a
+notebook per operation
+(`tasks/archive/2026/11/29/reference-notebooks-per-operation-replace-cheat-sheets.md`).
+
 **Created:** 2026-11-20 (William Emerison Six <billsix@gmail.com>) · **Done:**
 2026-11-20
 

@@ -43,10 +43,10 @@ citing the Lean theorem by name. That settled the task's two questions:
   `reduceToPlane_a_on_e1` and `reduceToPlane_b_in_plane`. **All six step-lemmas now have
   ≥1 citation** (re-verified by the audit scan). Full `proofs/check.sh` green.
 
-**Symbolic Python**: `book/docs/notebooks/proof-cross.py` — the reduce-both → cross →
-rotate-back construction, verified symbolically equal to `gacalc.vectorcalc.cross`
-(exact `a`, symbolic `b`; the swing's `sqrt` cancels in the round trip). ty / ruff /
-annotation checks pass; runs clean.
+**Symbolic Python**: `notebooks/proof-cross.py` — the reduce-both → cross → rotate-back
+construction, verified symbolically equal to `gacalc.vectorcalc.cross` (exact `a`,
+symbolic `b`; the swing's `sqrt` cancels in the round trip). ty / ruff / annotation
+checks pass; runs clean.
 
 **Book**: `book/docs/proof-cross.rst` states the capstone, derives the reduction, and
 cites the Lean theorems by name; wired into `index.rst` + the companion-notebook

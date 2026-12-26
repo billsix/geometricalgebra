@@ -54,5 +54,5 @@ reciprocal frame".
 
 ## Follow-ons
 
-- `tasks/frame-inverse-head-first-recursion.md` was blocked on this task and was
-  unblocked by it.
+- `tasks/archive/2026/11/18/frame-inverse-head-first-recursion.md` was blocked on this
+  task and was unblocked by it.

@@ -14,18 +14,18 @@
   - Its two optional leftovers moved to
     `tasks/archive/2026/11/14/sandwich-followups-g4-g5-and-reflection-doc.md` (P9): the
     𝒢₄/𝒢₅ operand tests, and a reflection docstring for `Vector.sandwich`.
-- **`tasks/define-frame.md`.** The status now says only the codebase sweep and the
-  optional prose proof remain; the representation decision was made on 2026-11-04. It is
-  re-rated P6/D5 (from P8/D7, whose reason is gone), and gains a BLUF and a Context
-  section. The sweep subtask no longer waits on the decision.
+- **`tasks/archive/2026/11/18/define-frame.md`.** The status now says only the codebase
+  sweep and the optional prose proof remain; the representation decision was made on
+  2026-11-04. It is re-rated P6/D5 (from P8/D7, whose reason is gone), and gains a BLUF
+  and a Context section. The sweep subtask no longer waits on the decision.
 - **Frame coverage, made consistent in three places:**
-  - `tasks/lean-frame-class-invertible-function.md`: theorems 5 and 6 are proved.
-    Theorem 1 is proved in substance: each rejection is perpendicular to what it was
-    rejected from (`G2.dot_reject_self`; `G3.reject_line_facts`, `reject_plane_facts`).
-    Only the `w₃·w₂ = 0` corollary is unstated. Its open question 1 is marked mostly
-    moot.
-  - `tasks/lean-frame-coverage.md`: its BLUF says what is covered; its
-    Priority/Difficulty are on their own lines.
+  - `tasks/archive/2026/12/10/lean-frame-class-invertible-function.md`: theorems 5 and 6
+    are proved. Theorem 1 is proved in substance: each rejection is perpendicular to
+    what it was rejected from (`G2.dot_reject_self`; `G3.reject_line_facts`,
+    `reject_plane_facts`). Only the `w₃·w₂ = 0` corollary is unstated. Its open question
+    1 is marked mostly moot.
+  - `tasks/archive/2026/12/10/lean-frame-coverage.md`: its BLUF says what is covered;
+    its Priority/Difficulty are on their own lines.
   - `tasks/reference/lean-ga-proof-architecture.md`: the `frame.py` row is PARTIAL, with
     the same split.
 

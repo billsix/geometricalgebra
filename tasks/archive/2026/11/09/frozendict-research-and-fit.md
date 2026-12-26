@@ -1,9 +1,5 @@
 # `frozendict`: is it released, can gacalc use it, and would it improve the code?
 
-**Priority:** 6
-
-**Difficulty:** 3
-
 **Created:** 2026-11-09
 
 **Source:** conversation, 2026-11-09 (William Emerison Six <billsix@gmail.com>:

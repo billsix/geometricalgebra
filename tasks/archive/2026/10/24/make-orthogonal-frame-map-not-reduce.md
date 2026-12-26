@@ -3,7 +3,7 @@
 **Created:** 2026-10-23 · **Completed:** 2026-10-24 (William Emerison Six
 <billsix@gmail.com>)
 
-**Part of:** the frames work, `tasks/define-frame.md`. Follow-up to
+**Part of:** the frames work, `tasks/archive/2026/11/18/define-frame.md`. Follow-up to
 `tasks/archive/2026/10/22/refactor-orthogonal-frame-recursive-generators.md` (the
 rewrite improved here).
 

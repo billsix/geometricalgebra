@@ -50,4 +50,4 @@ job, since `proofs/` changed.
 - The proof-graph check, the figure keyword gate and the generator's ruff step have
   their own tasks: `tasks/wire-proof-graph-check-into-make-docs.md`,
   `tasks/epix-keyword-check-scans-figure-modules.md`,
-  `tasks/generator-medium-fixes-and-tests.md`.
+  `tasks/archive/2026/12/26/generator-medium-fixes-and-tests.md`.

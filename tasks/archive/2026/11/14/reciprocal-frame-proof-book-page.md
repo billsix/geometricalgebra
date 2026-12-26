@@ -19,12 +19,12 @@ exist in all three forms (repo `CLAUDE.md`, "Every piece of math comes in three 
   theorem cites its Lean names in `proofs/GacalcProofs/ReciprocalFrame2D.lean` /
   `ReciprocalFrame3D.lean`. It is linked from `book/docs/frames-qr.rst`'s toctree, as
   decided.
-- **Symbolic Python:** `book/docs/notebooks/proof-reciprocal-frame.py`, in the page's
-  toctree. It checks all eight theorems for a fully general 2D frame (`p, q, r, t`
-  symbols) with a general `y = x_1 * a_1 + x_2 * a_2`, and repeats them in 3D for the
-  oblique frame `2 * e_1`, `1 * e_1 + 3 * e_2`, `1 * e_1 + 1 * e_2 + 2 * e_3` with a
-  fully general vector. Each check prints a difference simplified to zero (or the
-  identity table). It runs in about 8.5 s under myst-nb.
+- **Symbolic Python:** `notebooks/proof-reciprocal-frame.py`, in the page's toctree. It
+  checks all eight theorems for a fully general 2D frame (`p, q, r, t` symbols) with a
+  general `y = x_1 * a_1 + x_2 * a_2`, and repeats them in 3D for the oblique frame
+  `2 * e_1`, `1 * e_1 + 3 * e_2`, `1 * e_1 + 1 * e_2 + 2 * e_3` with a fully general
+  vector. Each check prints a difference simplified to zero (or the identity table). It
+  runs in about 8.5 s under myst-nb.
 - Gates: the containerized book build (`entrypoint/docs.sh`: HTML + PDF) passed. Both
   pages built, the notebook executed, and the build's only warnings were the duplicate
   `InvertibleFunction` cross-reference target in `Frame.to_invertible_function`'s

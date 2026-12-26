@@ -46,7 +46,7 @@ the sentence that makes the claim and says what happens outside it.
 
 `a.projected_onto(a ^ b)` for a parallel pair (a zero bivector) returns the zero vector
 instead of raising, while `reflected_across` raises. It belongs with the guards of
-`tasks/rotation-factories-and-guards-on-degenerate-input.md`.
+`tasks/archive/2026/12/26/rotation-factories-and-guards-on-degenerate-input.md`.
 
 ## Checked
 

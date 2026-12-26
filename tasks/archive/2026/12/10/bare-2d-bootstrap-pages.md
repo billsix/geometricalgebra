@@ -140,9 +140,9 @@ figures and notebook. Everything that used it followed:
 - Step 5 became `(b · a) * a⁻¹`;
 - Lean `proj_eq_dot_mul_inverse` was restated as `proj a b = (b·a)*a⁻¹`.
 
-Part I's `sp*` figures are shared with `proof-projection.rst` and
-`product-from-projection.rst`. Rather than flip them and rewrite Part I, we made
-Part-III-only copies, `boot_nb2`–`boot_nb5`.
+Part I's `sp*` figures (renamed `nb*` on 2026-12-26) are shared with
+`proof-projection.rst` and `product-from-projection.rst`. Rather than flip them and
+rewrite Part I, we made Part-III-only copies, `boot_nb2`–`boot_nb5`.
 
 **Step 3's figure.** The second triangle had been built on `b`'s line, and the
 maintainer's verdict was: "The second triangle is supposed to show that the rotation is

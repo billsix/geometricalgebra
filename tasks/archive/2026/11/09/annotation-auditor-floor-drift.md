@@ -1,9 +1,5 @@
 # Annotation auditor: fix its blind spots, then re-baseline the floor
 
-**Priority:** 4
-
-**Difficulty:** 2
-
 **Source:** tasks/review/2026/11/08/repo-review.md §5.2, §4.3, §5.4 (the unannotated
 bindings the auditor misses)
 

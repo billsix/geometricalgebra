@@ -5,7 +5,8 @@
 
 **Follow-on:** `tasks/archive/2026/11/13/move-mvp-gl-toolkit-to-gacalc.md` (the
 umbrella, with steps 1 to 4 in gacalc and step 5 in
-github.com/billsix/modelviewprojection), plus `tasks/grapher3d-lit-mesh.md`.
+github.com/billsix/modelviewprojection), plus
+`tasks/archive/2026/11/25/grapher3d-lit-mesh.md`.
 
 ## Outcome
 

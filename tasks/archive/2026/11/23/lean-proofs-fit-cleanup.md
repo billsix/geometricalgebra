@@ -1,7 +1,7 @@
 # Lean proofs: bring the corpus in line with the book, the Python and its own rules
 
 **Status:** done 2026-11-22/23 (done-record). The phase 5 leftovers are carried by
-`tasks/lean-proofs-fit-cleanup-leftovers.md`.
+`tasks/archive/2026/12/01/lean-proofs-fit-cleanup-leftovers.md`.
 
 **Created:** 2026-11-22 (William Emerison Six <billsix@gmail.com>)
 
@@ -64,9 +64,10 @@ after phase 7).
 ## Left over
 
 The phase 5 items that were not finished are in
-`tasks/lean-proofs-fit-cleanup-leftovers.md` (the three coordinate leaves of
-`ProjectionRotation3D`, `hrn`, the `Bootstrap2D`/`RotateFromTo2D` overlap, `G2`'s late
-sections). The Python `exp` docstring does not yet cite `rotor_eq_expBivector`.
+`tasks/archive/2026/12/01/lean-proofs-fit-cleanup-leftovers.md` (the three coordinate
+leaves of `ProjectionRotation3D`, `hrn`, the `Bootstrap2D`/`RotateFromTo2D` overlap,
+`G2`'s late sections). The Python `exp` docstring does not yet cite
+`rotor_eq_expBivector`.
 
 ## Decisions
 

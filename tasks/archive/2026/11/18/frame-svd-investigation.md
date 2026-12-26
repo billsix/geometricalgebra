@@ -3,10 +3,6 @@
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>; authorized batch
 `ready-tasks-batch-2026-11-18`)
 
-**Priority:** 6
-
-**Difficulty:** 6
-
 **Created:** 2026-11-04 (William Emerison Six <billsix@gmail.com>); split out of the
 `Frame` task.
 
@@ -33,9 +29,10 @@ second). The finding is written in `tasks/reference/frames-qr-and-reciprocal-fra
   what one would return.
 - **A bug found and filed rather than fixed here:** `inverse()` rejects a float 𝒢₃
   versor because of a 1e-16 rounding residue in `Ã * A`, so `versor_rotation` crashes on
-  ordinary 3D float vectors. It is filed as `tasks/inverse-float-versor-rounding.md`,
-  priority 3. Route 1 uses `projection_rotation` wrapped in an `InvertibleFunction`
-  until then, with a comment naming the task.
+  ordinary 3D float vectors. It is filed as
+  `tasks/archive/2026/11/18/inverse-float-versor-rounding.md`, priority 3. Route 1 uses
+  `projection_rotation` wrapped in an `InvertibleFunction` until then, with a comment
+  naming the task.
 
 ## Verification
 

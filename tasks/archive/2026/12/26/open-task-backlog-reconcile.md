@@ -53,7 +53,7 @@ tasks had left open were tracked nowhere.
 - `tasks/epix-mirror-build-py-needs-pythonpath.md` (the work is in another repository).
 
 The overflow checker's `longtable` gap is in
-`tasks/vacuous-gates-fail-when-they-should.md`.
+`tasks/archive/2026/12/26/vacuous-gates-fail-when-they-should.md`.
 
 ## Suggested to the maintainer, not done
 

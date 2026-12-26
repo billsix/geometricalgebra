@@ -4,9 +4,9 @@
 
 **Source:** `tasks/review/2026/11/08/repo-review.md` §7.1 (also §1.1, §2.1)
 
-**Related:** `tasks/lean-proofs-remove-extras.md` (P6). Its plan adds `--wfail` to the
-same script. It was kept separate on purpose (decided 2026-11-08): it is an optional
-proof cleanup, waiting on its own open questions.
+**Related:** `tasks/archive/2026/11/25/lean-proofs-remove-extras.md` (P6). Its plan adds
+`--wfail` to the same script. It was kept separate on purpose (decided 2026-11-08): it
+is an optional proof cleanup, waiting on its own open questions.
 
 ## What was wrong
 

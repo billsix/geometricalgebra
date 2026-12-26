@@ -21,8 +21,8 @@ sorry-free.
 The general `content` (`|a₁∧…∧aₖ|`, arbitrary `k`) was deferred: it needs a
 dimension-general `Gn` Lean representation that does not exist (these proofs use
 concrete G2/G3 structs). Its prerequisite is
-`tasks/lean-general-gn-product-and-hestenes-dot-wedge.md` (deliberately deferred);
-`area` (k=2) and `volume` (k=3) are its concrete instances, and a `-- TODO` pointing at
-that task was left in `Measures.lean`.
+`tasks/archive/2026/12/19/lean-general-gn-product-and-hestenes-dot-wedge.md`
+(deliberately deferred); `area` (k=2) and `volume` (k=3) are its concrete instances, and
+a `-- TODO` pointing at that task was left in `Measures.lean`.
 
 Coverage map: `tasks/reference/lean-ga-proof-architecture.md`.

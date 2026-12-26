@@ -1,8 +1,7 @@
 # Pin the image's dependencies without pinning the library's consumers
 
-**Priority:** 7
-
-**Difficulty:** 3
+**Superseded in part** on 2026-12-01: the image installs with `pip`, not `uv`
+(`tasks/archive/2026/12/01/replace-uv-with-pip.md`).
 
 **Created:** 2026-11-09
 

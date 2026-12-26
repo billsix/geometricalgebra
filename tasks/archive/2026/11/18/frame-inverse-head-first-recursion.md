@@ -1,11 +1,10 @@
 # Can `Frame.to_invertible_function`'s inverse recurse head-first instead of peeling from the end?
 
+**Superseded** the same day: the peel recurses from the last vector again
+(`tasks/archive/2026/11/18/frame-peel-order-and-forward-reference.md`).
+
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>; authorized batch
 `ready-tasks-batch-2026-11-18`)
-
-**Priority:** 7
-
-**Difficulty:** 4
 
 **Created:** 2026-11-06 (William Emerison Six <billsix@gmail.com>): "I want to know if
 'peel' or whatever really has to start at the end. I'd like the recursion to go forwards
@@ -71,7 +70,7 @@ peeling from the last vector. The theorems (`invPeel_frameMap`,
 `invReciprocal_eq_invPeel`) are still true of the Python result because coordinates are
 unique, but Lean's construction no longer mirrors the Python steps. The docstring and
 the reference doc say so. Re-modelling `invPeel` head-first belongs with the parked Lean
-frame work (`tasks/lean-frame-class-invertible-function.md`).
+frame work (`tasks/archive/2026/12/10/lean-frame-class-invertible-function.md`).
 
 ## Verification
 

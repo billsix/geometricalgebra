@@ -26,7 +26,7 @@ Matrix" meant `to_matrix`, `to_matrix_template` and the
 `ComposableFunction.to_matrix`/`.to_matrix_template` methods. The methods forward to the
 `transforms` functions, so they get the guards with no code of their own. The
 `inverse_method` default branch stayed in its `match`; the enum change
-(`tasks/options-as-enums.md`) owns it.
+(`tasks/archive/2026/11/10/options-as-enums.md`) owns it.
 
 Messages keep their meaning and start with the caller via `describe_caller()`. CHANGELOG
 `[Unreleased]` → Added. Gate (host): ruff + ty clean; the transforms/frame/functions

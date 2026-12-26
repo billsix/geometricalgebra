@@ -24,10 +24,10 @@ came back the way the quarter turn did on 2026-09-06: as a generated, 𝒢₂-on
   through `sympy`, the same split `MultiVectorBase.exp` makes. The `CUSTOM_METHOD_DOCS`
   entry `vector|rotate` gives the doctests, simplest first: 0, π/2, π, agreement with
   `rotate_90_degrees`, then the symbolic `(x, y)` form.
-- `book/docs/notebooks/proof-rotate-from-a-to-b.py`: `rotate(v, theta)` calls
-  `v.rotate(theta)`, and `rotate_cs` is `cos * v + sin * v.rotate_90_degrees()`.
-  `book/docs/notebooks/proof-projection.py`: its local `rotate` uses the same blend. The
-  expanded per-coordinate formulas are gone from both.
+- `notebooks/proof-rotate-from-a-to-b.py`: `rotate(v, theta)` calls `v.rotate(theta)`,
+  and `rotate_cs` is `cos * v + sin * v.rotate_90_degrees()`.
+  `notebooks/proof-projection.py`: its local `rotate` uses the same blend. The expanded
+  per-coordinate formulas are gone from both.
 - CHANGELOG `[0.1.0]` Added entry (0.1.0 had not been tagged yet); `CLAUDE.md` (the
   quarter-turn bullet and Operators);
   `tasks/reference/transform-and-composable-function-layer.md`.
@@ -53,9 +53,9 @@ came back the way the quarter turn did on 2026-09-06: as a generated, 𝒢₂-on
     `g2.Vector.sine` gives the signed turn direction.
   - `scale_non_uniform_2d`: it is identical to `scale_non_uniform`.
 
-- `book/docs/notebooks/proof-cross.py` (3-D `rotate_xy`/`rotate_xz`/`rotate_yz`) was
-  left for `tasks/archive/2026/11/14/natural-basis-e3-axis-and-vector-rotations.md`,
-  which rewrites the 3-D plane rotations the same way.
+- `notebooks/proof-cross.py` (3-D `rotate_xy`/`rotate_xz`/`rotate_yz`) was left for
+  `tasks/archive/2026/11/14/natural-basis-e3-axis-and-vector-rotations.md`, which
+  rewrites the 3-D plane rotations the same way.
 
 ## Verification
 

@@ -21,4 +21,6 @@ Verification: `make -n` of the shell target shows no `gnupg`.
 
 The format gate (`make format`, in a freshly built image) failed with 151 `ty`
 diagnostics in code this change does not touch; ruff passed. The baseline was red before
-the change: `ty` is unpinned in the image, so a new release can add diagnostics.
+the change. The cause was not found: this record first blamed an unpinned `ty`, but `ty`
+had been pinned in `constraints.txt` since 2026-12-01
+(`tasks/archive/2026/12/01/pin-ty-and-ruff-in-constraints.md`).

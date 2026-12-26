@@ -1,5 +1,9 @@
 # Reference notebooks, one per operation, in an appendix; they replaced the three reference cards
 
+**Superseded in part** on 2026-11-30: the reference notebooks state their identities and
+no longer check them on the page
+(`tasks/archive/2026/11/30/reference-notebooks-lookup-only-drop-the-equality-checks.md`).
+
 **Created:** 2026-11-29 (William Emerison Six <billsix@gmail.com>) · **Done:**
 2026-11-29
 
@@ -107,8 +111,8 @@ The agent's choices, not the maintainer's:
 - **Docs.** `tasks/reference/book-outline.md`,
   `tasks/reference/demo-and-book-notebooks.md`, `notebooks/README.md`, `CLAUDE.md` (the
   `notebooks/` entry), `CHANGELOG.md` (the two new `frame_scene` helpers) and
-  `tasks/one-dimension-teach-plotting-from-scratch.md` (which cited the cards for
-  `eq-mx-plus-b`).
+  `tasks/archive/2026/12/01/one-dimension-teach-plotting-from-scratch.md` (which cited
+  the cards for `eq-mx-plus-b`).
 
 ## Findings worth keeping
 

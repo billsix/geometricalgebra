@@ -50,7 +50,7 @@ cosine/sine, cross-referencing `cosine`/`abs_sin`). `test_signed_sine` updated t
 are unaffected (no division; a degenerate measure of 0 is meaningful).
 
 **Notebooks + book:** inventoried — the student-facing material already largely prefers
-sin/cos (`notebooks/displayg2.py`, `book/docs/notebooks/levels-of-abstraction.py`,
+sin/cos (`notebooks/displayg2.py`, `notebooks/levels-of-abstraction.py`,
 `proof-rotate.rst`), so the library docstrings were the lagging surface (now fixed).
 Sin/cos-first writing of book *placeholders* belongs in the book's voice pass, not a
 mirror of existing text.

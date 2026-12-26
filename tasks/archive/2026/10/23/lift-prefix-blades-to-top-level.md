@@ -61,6 +61,6 @@ equivalence tests still passed).
 
 - `src/gacalc/frame.py` — `prefix_blades` (eq 3.1) + `make_orthogonal_frame_hestenes`
   (its consumer).
-- `tasks/define-frame.md` — the broader frame-API task.
+- `tasks/archive/2026/11/18/define-frame.md` — the broader frame-API task.
 - `tasks/reference/content-area-volume.md` — `measure.py`'s
   free-function-over-`MultiVectorBase` style.

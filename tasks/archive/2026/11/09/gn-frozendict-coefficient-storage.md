@@ -2,10 +2,6 @@
 
 **Done:** 2026-11-09
 
-**Priority:** 5
-
-**Difficulty:** 3
-
 **Source:** `tasks/archive/2026/11/09/frozendict-research-and-fit.md` (the research and
 measurements)
 

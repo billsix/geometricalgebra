@@ -2,10 +2,6 @@
 
 **Status:** done 2026-11-27
 
-**Priority:** 4
-
-**Difficulty:** 3
-
 **Created:** 2026-11-27 (William Emerison Six <billsix@gmail.com>)
 
 ## What this did
@@ -64,8 +60,8 @@ reStructuredText comments, which do not render.
    the old "Where" column credited to a page were left untagged.
 2. The maintainer had the typed table of contents deleted, and asked for a second
    outline, of Illustrative Mathematics' Geometry course:
-   `tasks/external-source-outline-illustrative-mathematics-geometry.md`. He chose its
-   newest edition whatever the licence.
+   `tasks/archive/2026/12/01/external-source-outline-illustrative-mathematics-geometry.md`.
+   He chose its newest edition whatever the licence.
 3. Session-end sweep: `tasks/verify-textbook-lesson-pages.md`, a blocked task from
    2026-11-21 about the same page numbers, was pointed at the outline. A first attempt
    to cite the outline from it on a `**Source:**` line with no entry ID was reported by

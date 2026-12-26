@@ -8,15 +8,15 @@
 the standard); `tasks/reference/teaching-order-and-dependencies.md` (the
 build-on-what-came-before rule and the graph);
 `tasks/archive/2026/11/17/arrowheads-past-their-points.md` (the figures' arrowheads);
-`tasks/proof-notebooks-student-math-notation-style.md` (the backfill of missing proof
-notebooks, to be written to this standard)
+`tasks/archive/2026/12/08/proof-notebooks-student-math-notation-style.md` (the backfill
+of missing proof notebooks, to be written to this standard)
 
 ## What was done
 
-`book/docs/notebooks/proof-projection.py` was rewritten with the maintainer on
-2026-11-17 into the model for every book notebook. This task applied its rules to the
-other 19 content notebooks, drew the graph of which results build on which on the book's
-first page, and wrote the rules down.
+`notebooks/proof-projection.py` was rewritten with the maintainer on 2026-11-17 into the
+model for every book notebook. This task applied its rules to the other 19 content
+notebooks, drew the graph of which results build on which on the book's first page, and
+wrote the rules down.
 
 ### The rules (William Emerison Six <billsix@gmail.com>, 2026-11-17)
 
