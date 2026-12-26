@@ -1,6 +1,6 @@
 # Rename "standard position" to the natural basis, everywhere
 
-**Status:** proposed — needs go-ahead (and answers to the open questions)
+**Status:** in progress
 
 **Priority:** 4
 
@@ -77,13 +77,11 @@ figures `book/figures/epix/sp1.py` to `sp5.py`).
 5. Verify: the search finds only the exempted hits; `make format`, `make test`,
    `make check-regions`, `make check-notebooks`, `make lean`, `make docs`.
 
-## Open questions
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-26)
 
-1. Is the wording in "Proposed wording" right, in particular "onto `e_1`" for the
-   sentences about placement?
-2. Do the code names change too (module, functions, Lean files and theorems), which
-   breaks anyone importing `gacalc.standardposition`?
-3. Do the dated review records under `tasks/review/` (87 hits) stay as they are? They
-   are frozen by convention; recommended: leave them.
-4. Do released `CHANGELOG.md` entries keep the old names? Recommended: yes, since those
-   releases shipped them.
+Told to work on the task and to use the agent's recommendations:
+
+- The wording of "Proposed wording", with "onto `e_1`" for sentences about placement.
+- The code names change too: module, functions, Lean files and theorems. Breaking.
+- The dated review records under `tasks/review/` stay as they are.
+- Released `CHANGELOG.md` entries keep the old names.
