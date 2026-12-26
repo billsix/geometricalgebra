@@ -943,25 +943,20 @@ show_difference(x.rotate(theta), rotation_by(theta)(x))
 # %% [markdown]
 # ## Rotate from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$
 #
-# **$\vec{\mathbf{a}}$ to $\vec{\mathbf{e}}_1$, then $\vec{\mathbf{e}}_1$ to
-# $\vec{\mathbf{b}}$:**
-#
-# $$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}} = R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{b}}} \circ (R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{a}}})^{-1}$$
+# **The rotation to $\vec{\mathbf{e}}_1$** is the turn back from the section above,
+# given its own name:
+# $R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1} = (R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{a}}})^{-1}$.
 
 
 # %%
-def rotation_from_to(
-    from_vector: Vector, to_vector: Vector
-) -> InvertibleFunction[Vector]:
-    R: InvertibleFunction[Vector] = rotation_from_e_1(to_vector) @ inverse(
-        rotation_from_e_1(from_vector)
-    )
-    constants: list[str] = [from_vector._repr_latex_().strip("$")]
-    superscript: str = to_vector._repr_latex_().strip("$")
+def rotation_to_e_1(a: Vector) -> InvertibleFunction[Vector]:
+    R: InvertibleFunction[Vector] = rotation_from_e_1(a)
+    constants: list[str] = [a._repr_latex_().strip("$")]
+    superscript: str = r"\vec{\mathbf{e}}_1"
     return InvertibleFunction(
-        func=lambda x: R(x),
+        func=inverse(R),
         latex_repr=function_label(ROTATION_NAME, constants, superscript=superscript),
-        inverse=lambda x: inverse(R)(x),
+        inverse=R,
         latex_repr_inv=function_label(
             ROTATION_NAME, constants, superscript=superscript, inverse=True
         ),
@@ -969,6 +964,26 @@ def rotation_from_to(
     )
 
 
+rotation_to_e_1(a)
+
+# %% [markdown]
+# **The rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$ is a composition of
+# two:** turn $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis, then turn the
+# $\vec{\mathbf{e}}_1$ axis onto $\vec{\mathbf{b}}$.
+#
+# $$R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}} = (R_{\vec{\mathbf{b}}}^{\vec{\mathbf{e}}_1})^{-1} \circ R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1}$$
+
+
+# %%
+def rotation_from_to(
+    from_vector: Vector, to_vector: Vector
+) -> InvertibleFunction[Vector]:
+    return inverse(rotation_to_e_1(to_vector)) @ rotation_to_e_1(from_vector)
+
+
+rotation_from_to(from_vector=a, to_vector=b)
+
+# %%
 rotated: Vector = rotation_from_to(from_vector=a, to_vector=b)(x).simplified()
 rotated
 
