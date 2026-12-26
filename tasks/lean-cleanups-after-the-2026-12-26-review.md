@@ -1,59 +1,56 @@
 # Lean: twin tags, dead declarations, statement shape and doc-comment notation
 
-**Status:** approved 2026-12-26; not started
-
-**Priority:** 7
-
-**Difficulty:** 5
-
-**Created:** 2026-12-26
+**Completed:** 2026-12-26
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §7.1, §7.2 F22 F24
 
-## BLUF
+## What was done
 
-The proofs have no error; these are upkeep items. Done means every Lean `twin:` tag has
-a Python twin or is removed, comments cite names that exist, the listed dead
-declarations and unused hypotheses are gone, and `make lean` passes with the axioms
-gate.
+Every `twin:` comment now has both sides, the dead declarations the review named are
+gone, and comments cite names that exist. The maintainer approved the task on 2026-12-26
+with "go with your recommendations".
 
-## Context
+- **Lean tags with no Python twin (12):** eleven got a test, in the new
+  `tests/test_lean_twins.py`, each computing its identity with symbolic coordinates. The
+  twelfth, `rot_eq_rotPlane`, lost its tag: Python has no `rotPlane` to compare.
+- **Python tags with no Lean side (22):** the nine added by
+  `tasks/archive/2026/12/26/tests-for-display-and-figure-helpers-and-weak-tests.md` and
+  thirteen older ones. Each named theorem now carries the comment. Three Python tags
+  named `GacalcProofs.G2.rot_…` for theorems that are `GacalcProofs.rot_…`; the tags in
+  `tests/test_plane_rotation.py` were corrected.
+- **Dead declarations removed (5):** `Sandwich.sandwich_fixes_orthogonal`,
+  `Sandwich.sandwich_plane_invariant`, `Rotation2D.rot_from_to`,
+  `Exp.isRotor_expBivectorGeneral` and `NaturalBasis2D.e2_mul_e12` (the same fact as
+  `G2.e_2_mul_e_12`, which stays and now has a twin). No page, graph node, test or other
+  proof used them. `G2.vec_eq_smul` is used by `rot_basis_decomp` and stays.
+- **Comments citing missing names (3)**, and two that cited the removed theorems.
+- **Product stars in doc comments:** 52 lines in 11 files now write `a*b`, the rule for
+  Lean comments.
 
-- The findings were re-checked on 2026-12-26: no file under `src/`, `tools/`, `tests/`,
-  `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
-  (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
-  Source line first, and find each site by its text, since line numbers move.
-- Twelve Lean `twin:` tags with no Python twin, three comments citing names that do not
-  exist, and four doc comments that say more than the statement: the lists in §7.1.
-- Theorems that take scalars and build the object inside, against the house rule
-  (`Sandwich.lean`, `Exp.lean`, `Rotation2D.lean`, `PlaneRotation3D.lean`); the two
-  `_coord` leaves belong to `tasks/push-delicate-coordinate-core-tier.md`.
-- Dead declarations (four carried from the 2026-11-22 record, four new, about thirty
-  more as a script's LEAD) and unused hypotheses (`Bootstrap2D.lean`,
-  `NaturalBasis.lean`, six in `StudentTrigForms.lean`).
-- Doc-comment notation: 75 spaced stars, juxtaposed products and the middle dot as
-  multiplication (§7.2), with history narration and stale pointers.
-- Read first: `tasks/reference/lean-for-gacalc.md`, `lean-ga-proof-architecture.md`, and
-  the four-part test for keeping a theorem in
-  `tasks/archive/2026/12/17/lean-proofs-that-teach-the-book.md`. A declaration a book
-  page, the graph or a `twin:` names is not dead.
-- `python tools/lean_usage.py` finds unused declarations.
+## Judgment calls
 
-## Plan
+- **The "unused" hypotheses stay.** All eight are already named with a leading
+  underscore (`_hb`, `_hv0`, `_hab`): `Bootstrap2D.mul_proj_eq_dot` and its 𝒢₃ twin keep
+  "`b` is a vector" so the statement is about vectors, and the six in
+  `StudentTrigForms.lean` are the nonzero guards the angle theorems carry by convention
+  (`tasks/reference/lean-ga-proof-architecture.md`, "Coordinates only when needed").
+- **The scalar-argument theorems were not restated.** That is proof work of its own; the
+  list moved to `tasks/push-delicate-coordinate-core-tier.md`, which already held three
+  of them.
 
-1. Twin tags: add the Python test where the identity is worth testing, otherwise remove
-   the tag.
-2. Remove dead declarations after checking each against the book, the graph and the
-   tests; remove the unused hypotheses and fix callers.
-3. Restate the scalar-argument theorems, or record in the architecture doc why each
-   stays.
-4. Sweep the doc comments.
-5. `make lean`; `python tools/check_proof_graph.py`.
+## Method and checks
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
+- `tasks/adhoc/lean-cleanups-after-the-2026-12-26-review/add_twin_tags.py` wrote the
+  Lean tags from the Python ones (found by namespace), and `close_stars.py` closed the
+  stars inside comments only. Each changed nothing on its second run.
+- `proofs/check.sh` in the container, twice (after the removals, and after the comment
+  sweep): the build passed with warnings as errors, no `sorry`, and the axioms gate
+  passed for 1391 declarations.
+- `python tools/check_proof_graph.py`: consistent. The new tests and
+  `tests/test_plane_rotation.py`: 27 passed. The format gate passed.
 
-## Decisions
+## Left
 
-- Go-ahead given, with "go with your recommendations" (William Emerison Six
-  <billsix@gmail.com>, 2026-12-26).
+Added to `tasks/low-code-cleanups-and-licence-headers.md`: the rest of §7.1 and §7.2
+(doc comments that say more than the statement, about 30 unused declarations that are
+only a lead, juxtaposed products, history in comments, stale pointers).

@@ -85,6 +85,7 @@ theorem dot_reverse_sandwich {R : G2} (hR : IsEvenVersor R) {u v : G2} :
   rw [h2, dot_reverse_conj hR]
   simp only [dot]; ring
 
+-- twin: GacalcProofs.G2.sandwich_preserves_dot
 /-- **The sandwich preserves the dot product** (object form, hence angles, 2D): for an even versor `R`
     with `|R|² ≠ 0` and ANY `u`, `v` (stated for vectors in the book; the identity needs no grade),
     `(R*u*R⁻¹) · (R*v*R⁻¹) = u · v`. Structural: pull the inverse's `1/|R|²` out of each factor
@@ -109,8 +110,8 @@ theorem reverse_smul (k : ℝ) (a : G2) : reverse (smul k a) = smul k (reverse a
   simp only [reverse, smul]; ext <;> ring
 
 -- twin: GacalcProofs.G2.mul_vec_inverse_self
-/-- **A nonzero vector times its inverse is `1`** (𝒢₂): `a * a⁻¹ = 1`, because `a⁻¹ = ã/|a|² = a/|a|²` and
-    `a * a = |a|²`. -/
+/-- **A nonzero vector times its inverse is `1`** (𝒢₂): `a*a⁻¹ = 1`, because `a⁻¹ = ã/|a|² = a/|a|²` and
+    `a*a = |a|²`. -/
 theorem mul_vec_inverse_self {a : G2} (ha : IsVector a) (han : normSq a ≠ 0) :
     mul a (inverse a) = one := by
   rw [inverse, GacalcProofs.G2.mul_smul, GacalcProofs.G2.reverse_of_isVector ha,
@@ -369,6 +370,7 @@ theorem dot_reverse_sandwich {R : G3} (hR : IsEvenVersor R) {u v : G3} :
   rw [h2, dot_reverse_conj hR]
   simp only [dot]; ring
 
+-- twin: GacalcProofs.G3.sandwich_preserves_dot
 /-- **The sandwich preserves the dot product** (object form, hence angles): for an even versor `R` with
     `|R|² ≠ 0` and ANY `u`, `v` (stated for vectors in the book; the identity needs no grade),
     `(R*u*R⁻¹) · (R*v*R⁻¹) = u · v`. Structural: pull the inverse's `1/|R|²` out of each factor
@@ -564,33 +566,6 @@ theorem sandwich_preserves_normSq_of_wedge {R : G3} (hR : IsEvenVersor R) (hr : 
   rw [sandwich, inverse, GacalcProofs.G3.mul_smul, normSq_smul, normSq_reverse_sandwich_wedge hR]
   field_simp [hr]
 
-/-- **A plane rotation leaves the orthogonal axis fixed** — the 3D fact with no 2D analogue. A versor
-    in the e₁*e₂ plane (`R = s + c₁₂*e₁₂`, `c₁₃ = c₂₃ = 0`) fixes the e₃ component: `R (z e₃) R⁻¹ = z e₃`
-    (e₃ commutes with the plane bivector, so it slides through `R*R⁻¹ = 1`). This is exactly the
-    maintainer's "no effect on components orthogonal to the plane of rotation." -/
-theorem sandwich_fixes_orthogonal (s c12 z : ℝ) (hr : normSq (evenVersor s c12 0 0) ≠ 0) :
-    sandwich (evenVersor s c12 0 0) (vec 0 0 z) = vec 0 0 z := by
-  have hd : normSq (evenVersor s c12 0 0) = s ^ 2 + c12 ^ 2 := by
-    simp only [normSq, evenVersor, mul, reverse]; ring
-  rw [hd] at hr
-  simp only [sandwich, inverse, hd]
-  simp only [evenVersor, mul, reverse, smul, vec]
-  ext <;> field_simp [hr] <;> ring
-
-/-- **A plane rotation keeps in-plane vectors in the plane.** A versor in the e₁*e₂ plane sends a
-    vector `x e₁ + y e₂` to another vector in that plane — its e₃ component stays `0`. With
-    `sandwich_fixes_orthogonal`, the plane and its normal are both invariant, so the 3D sandwich
-    reduces to a 2D rotation in the plane. -/
-theorem sandwich_plane_invariant (s c12 x y : ℝ) (hr : normSq (evenVersor s c12 0 0) ≠ 0) :
-    (sandwich (evenVersor s c12 0 0) (vec x y 0)).c3 = 0 := by
-  have hd : normSq (evenVersor s c12 0 0) = s ^ 2 + c12 ^ 2 := by
-    simp only [normSq, evenVersor, mul, reverse]; ring
-  rw [hd] at hr
-  simp only [sandwich, inverse, hd]
-  simp only [evenVersor, mul, reverse, smul, vec]
-  field_simp [hr]
-  ring
-
 /-- The sandwich is **linear** in the rotated vector: it distributes over addition. -/
 theorem sandwich_add (r u v : G3) : sandwich r (add u v) = add (sandwich r u) (sandwich r v) := by
   simp only [sandwich]; rw [GacalcProofs.G3.mul_add, GacalcProofs.G3.add_mul]
@@ -639,6 +614,7 @@ theorem evenVersor_mul_normal_comm (s p q t : ℝ) :
     mul (evenVersor s p q t) (vec t (-q) p) = mul (vec t (-q) p) (evenVersor s p q t) := by
   simp only [evenVersor, vec, mul]; ext <;> ring
 
+-- twin: GacalcProofs.G3.sandwich_fixes_own_bivector
 /-- **A rotation fixes its own plane bivector** (orientation preserved): for an even versor
     `R = s + B` with `B = p*e₁₂ + q*e₁₃ + t*e₂₃` and `|R|² ≠ 0`, `sandwich R B = B`, because `B`
     commutes with `R` (`evenVersor_mul_bivector_comm`) and so rides through `R*R⁻¹ = 1`. This is the
@@ -653,8 +629,7 @@ theorem sandwich_fixes_own_bivector {R : G3} (hR : IsEvenVersor R) (hr : normSq 
 /-- **A rotation fixes the normal to its plane** (perpendicular components unchanged): for an even
     versor `R = s + (p*e₁₂ + q*e₁₃ + t*e₂₃)` with `|R|² ≠ 0`, the vector `n = t*e₁ − q*e₂ + p*e₃` — the
     dual of the plane bivector, i.e. the axis ⊥ the plane — satisfies `sandwich R n = n`, because `n`
-    commutes with `R` (`evenVersor_mul_normal_comm`). The general-plane form of
-    `sandwich_fixes_orthogonal`. -/
+    commutes with `R` (`evenVersor_mul_normal_comm`). -/
 theorem sandwich_fixes_own_normal {R : G3} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) :
     sandwich R (vec R.c23 (-R.c13) R.c12) = vec R.c23 (-R.c13) R.c12 := by
   refine sandwich_of_commute hR hr ?_

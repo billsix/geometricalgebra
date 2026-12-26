@@ -91,12 +91,6 @@ theorem normSq_expBivectorGeneral (p q r : ℝ) (h : p ^ 2 + q ^ 2 + r ^ 2 ≠ 0
   field_simp
   nlinarith [hpyth, hm2, hmne]
 
-/-- **exp of a general bivector is a rotor** (`IsRotor`: even and unit) for `B ≠ 0`. -/
-theorem isRotor_expBivectorGeneral (p q r : ℝ) (h : p ^ 2 + q ^ 2 + r ^ 2 ≠ 0) :
-    IsRotor (expBivectorGeneral p q r) :=
-  ⟨by refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [expBivectorGeneral, add, smul, one, bivector, zero] <;> ring,
-   normSq_expBivectorGeneral p q r h⟩
-
 -- twin: GacalcProofs.G3.planeRotor_eq_expBivector12
 /-- **In the `e₁₂` plane the 3D half-angle rotor is an exponential:** `planeRotor θ e₁₂ = exp(−(θ/2)*e₁₂)`. -/
 theorem planeRotor_eq_expBivector12 (θ : ℝ) : planeRotor θ e_12 = expBivector12 (-(θ / 2)) := by

@@ -33,7 +33,7 @@ import Mathlib
     here and reserve the abstract `CliffordAlgebra` for the *equivalence* direction.
 
     "Special case + equivalence to the general case": the dot here equals the
-    coordinate sum u₁*v₁ + u₂*v₂ (`dot_eq_coord_sum`), i.e. the general Euclidean dot
+    coordinate sum u₁*v₁ + u₂*v₂ (`dot_vec`), i.e. the general Euclidean dot
     product / Mathlib's `@inner ℝ (EuclideanSpace ℝ (Fin 2))`. (The book's full
     sin/cos → rotation → geometric-product derivation is in `Rotation2D.lean`; this
     module establishes the dot/wedge-as-parts step it culminates in.) -/
@@ -174,7 +174,7 @@ theorem one_mul (a : G2) : mul one a = a := by simp only [mul, one]; ext <;> rin
 /-- `one` is a **right identity**. -/
 theorem mul_one (a : G2) : mul a one = a := by simp only [mul, one]; ext <;> ring
 
-/-- `zero` **annihilates** from the left: `0 * a = 0`. -/
+/-- `zero` **annihilates** from the left: `0*a = 0`. -/
 theorem zero_mul (a : G2) : mul zero a = zero := by simp only [mul, zero]; ext <;> ring
 
 -- twin: GacalcProofs.G2.mul_add

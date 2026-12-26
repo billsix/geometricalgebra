@@ -128,7 +128,7 @@ theorem add_mul (a b c : G1) : mul (add a b) c = add (mul a c) (mul b c) := by
 /-- `one` is a **right identity**. -/
 theorem mul_one (a : G1) : mul a one = a := by simp only [mul, one]; ext <;> ring
 
-/-- `zero` **annihilates** from the left: `0 * a = 0`. -/
+/-- `zero` **annihilates** from the left: `0*a = 0`. -/
 theorem zero_mul (a : G1) : mul zero a = zero := by simp only [mul, zero]; ext <;> ring
 
 /-- A scalar pulls out of the **left** factor. -/

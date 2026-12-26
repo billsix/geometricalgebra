@@ -69,12 +69,6 @@ theorem plotted_point_eq (x y : ℝ) :
     add (smul x e_1) (mul (smul y e_1) e_12) = add (smul x e_1) (smul y e_2) := by
   rw [smul_e1_mul_e12]
 
-/-- The same product sends `e₂` to `−e₁`: swapping `e₂` past `e₁` costs one sign, then the two `e₂`
-    cancel. With `smul_e1_mul_e12` it says every arrow `v₁*e₁ + v₂*e₂` goes to `−v₂*e₁ + v₁*e₂`. -/
-theorem e2_mul_e12 : mul e_2 e_12 = neg e_1 := by
-  simp only [mul, neg, e_1, e_2, e_12]
-  ext <;> simp only <;> ring
-
 /-- **The side matters:** multiplying the output on the left, `(e₁*e₂)*(y*e₁)`, turns it the other way,
     to `(−y)*e₂`, so the plotted graph comes out upside down. -/
 theorem e12_mul_smul_e1 (y : ℝ) : mul e_12 (smul y e_1) = smul (-y) e_2 := by

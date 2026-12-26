@@ -85,6 +85,15 @@ the gates pass.
   `proof-dependencies.rst`, the dense em dashes on five pages, a sentence in
   `proof-cross.rst`, and the reciprocal-frame row of `reference-card.rst`.
 
+- Added 2026-12-26 by
+  `tasks/archive/2026/12/26/lean-cleanups-after-the-2026-12-26-review.md`, which left
+  these of the review's §7.1 and §7.2: four doc comments that say more than their
+  statement (`Sandwich.sandwich_preserves_wedge`, `Measures.lean`, `G1.lean`,
+  `proofs/README.md`); about 30 more unused declarations, a LEAD from
+  `python tools/lean_usage.py`; products written side by side and the middle dot as
+  multiplication in doc comments; history and plans in comments; stale pointers and two
+  empty section headers; the `if … else if` chains in `GnG2G3.lean`.
+
 ## Plan
 
 1. Headers first (mechanical).
