@@ -26,6 +26,7 @@ from gacalc.base import (
     Blade,
     MultiVectorBase,
     Real,
+    _coef_eq,
     _require_canonical_blades,
 )
 
@@ -141,7 +142,7 @@ class BladeDictionaryEntry(NamedTuple):
                 raise ValueError("unreachable: non-canonical blade not handled")
 
 
-@dataclasses.dataclass(slots=True)
+@dataclasses.dataclass(eq=False, slots=True, frozen=True)
 class Gn(MultiVectorBase):
     """An element (multivector) of 𝒢ₙ, the geometric algebra of n-dimensional
     Euclidean space ℝⁿ (Hestenes' notation).
@@ -153,6 +154,10 @@ class Gn(MultiVectorBase):
 
     Terminology: 𝒢ₙ denotes the *algebra*; an instance of this class is an
     *element of* 𝒢ₙ.  The class is named after its algebra as a shorthand.
+
+    A ``Gn`` is immutable, as the generated classes are: "changing a coefficient"
+    means building a new value.  Its blade keys are canonical (indices strictly
+    increasing); the constructor raises ``ValueError`` on any other key.
 
     This representation eagerly ``sympy.simplify``s every coefficient in
     ``__post_init__``.  That is the dominant cost (profiling shows ~100%), and
@@ -192,21 +197,78 @@ class Gn(MultiVectorBase):
         This eager simplify is ``Gn``'s dominant cost and is deliberate — it keeps
         ``Gn`` the slow-but-obviously-correct oracle (the specialized ``G`` classes
         simplify lazily instead).
+
+        A coefficient that is a floating-point number is stored as a Python
+        ``float``, so float input gives float output (``magnitude``, ``inverse``),
+        as in the generated classes.  An ``int`` becomes a ``sympy.Integer`` and
+        stays exact.
+
+        Raises:
+            ValueError: on a non-canonical blade key.
+
+        Examples:
+            >>> Gn({(2, 1): 1})  # doctest: +ELLIPSIS
+            Traceback (most recent call last):
+            ...
+            ValueError: ...
+            >>> type((3.0 * e_1 + 4.0 * e_2).magnitude())
+            <class 'float'>
         """
-        # simplify all coefficients
-        self.coefficient_of_blade = {
-            blade: sympy.simplify(sympy.sympify(self.coefficient_of_blade[blade]))
-            for blade in self.coefficient_of_blade.keys()
-        }
-        # prune zero coefficient_of_blade, and store the result immutably: every
-        # Gn, and every to_blade_dict() handed out, shares this one frozendict
-        self.coefficient_of_blade = frozendict(
-            {
-                blade: self.coefficient_of_blade[blade]
-                for blade in self.coefficient_of_blade.keys()
-                if self.coefficient_of_blade[blade] != 0
-            }
+        _require_canonical_blades(self.coefficient_of_blade)
+
+        def simplified_coefficient(coefficient: Real) -> Real:
+            reduced: sympy.Expr = sympy.simplify(sympy.sympify(coefficient))
+            return float(reduced) if reduced.is_Float else reduced
+
+        # simplify every coefficient, prune the zeros, and store the result
+        # immutably: every Gn, and every to_blade_dict() handed out, shares this one
+        # frozendict.  The class is frozen, so the field is set through object.
+        object.__setattr__(
+            self,
+            "coefficient_of_blade",
+            frozendict(
+                {
+                    blade: reduced
+                    for blade, reduced in (
+                        (blade, simplified_coefficient(coefficient))
+                        for blade, coefficient in self.coefficient_of_blade.items()
+                    )
+                    if reduced != 0
+                },
+            ),
         )
+
+    def __eq__(self, other: object) -> bool:
+        """Equality  A == B, blade by blade.
+
+        Exact for plain-number coefficients; symbolic coefficients are compared
+        after simplifying their difference (``base._coef_eq``), as in the generated
+        classes, so two spellings of one polynomial are equal.
+
+        Args:
+            other: the value to compare against.
+
+        Returns:
+            bool: ``True`` iff the two multivectors are equal (``NotImplemented``
+            for a non-multivector, so a bare number never compares equal).
+
+        Examples:
+            >>> x: sympy.Symbol = sympy.Symbol("x")
+            >>> Gn.from_real((x + 1) ** 2) * e_1 == Gn.from_real(x**2 + 2 * x + 1) * e_1
+            True
+            >>> 2 * e_1 == 2
+            False
+        """
+        if not isinstance(other, MultiVectorBase):
+            return NotImplemented
+        left: Mapping[Blade, Real] = self.to_blade_dict()
+        right: Mapping[Blade, Real] = other.to_blade_dict()
+        return all(
+            _coef_eq(left.get(blade, 0), right.get(blade, 0))
+            for blade in set(left.keys()) | set(right.keys())
+        )
+
+    __hash__ = None  # type: ignore[assignment] -- equal values may print differently
 
     @classmethod
     def from_blade_dict(cls, blade_coef: Mapping[Blade, Real]) -> Gn:

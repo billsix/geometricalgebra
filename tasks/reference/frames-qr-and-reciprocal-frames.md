@@ -497,11 +497,11 @@ is the bridge between them.
   `is_parallel_to`) in 2D and 3D, symbolic, concrete and numeric;
 - the inverse form *equals* the rejection.
 
-A symbolic cross-construction check must test that `c_k − w_k` (or the scaled
-difference) is the zero multivector, not `c_k == w_k`. `Gn.__eq__` is structural, and
-two constructions of the same vector give structurally different sympy expressions.
-Subtraction simplifies to exact zero, `==` does not. Lean proves both forms for n = 2
-and 3 (`hestenes_second`, `hestenes_third`, `hestenes_inverse_second`,
+Two constructions of the same vector give structurally different sympy expressions.
+`Gn.__eq__` simplifies each coefficient's difference, so `c_k == w_k` holds; the tests
+written before 2026-12-26 check that `c_k − w_k` (or the scaled difference) is the zero
+multivector, which is equivalent. Lean proves both forms for n = 2 and 3
+(`hestenes_second`, `hestenes_third`, `hestenes_inverse_second`,
 `hestenes_inverse_third` in `proofs/GacalcProofs/ReciprocalFrame2D.lean` /
 `ReciprocalFrame3D.lean`, 2026-12-10), along with the rest of `frame.py`: see
 `tasks/reference/lean-ga-proof-architecture.md` (coverage map).

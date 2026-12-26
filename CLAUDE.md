@@ -234,8 +234,8 @@ to the concrete type.
 - `Gn` (`gn.py`) is the slow-but-obviously-correct reference (eager `sympy.simplify`);
   `G` (`g*.py`) are the fast, lazy, code-generated specialized classes, provably
   consistent with `Gn`. Every generated value type is `@typing.final` +
-  `@dataclass(frozen=True, slots=True)` (immutable — "changing a coordinate" means
-  rebinding, `v = Vector(-v.x, v.y)`). Coefficient type is
+  `@dataclass(frozen=True, slots=True)`, and `Gn` is frozen too (immutable — "changing a
+  coordinate" means rebinding, `v = Vector(-v.x, v.y)`). Coefficient type is
   `Real = int | float | sympy.Expr` (a concrete union, deliberately not `numbers.Real`).
 - **Iteration yields coefficient VALUES in blade order** — `list(v)` is a vector's
   coordinate tuple and feeds numpy/plotting directly; to decompose into single-blade

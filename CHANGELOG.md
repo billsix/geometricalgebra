@@ -14,6 +14,19 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Changed
 
+- **Breaking:** `Gn` is immutable (a frozen dataclass, as the generated classes are).
+  Assigning to `coefficient_of_blade` raises `dataclasses.FrozenInstanceError`; build a
+  new value instead. The module constants (`gn.e_1` … `gn.e_10`, `zero`, `one`) can no
+  longer be changed in place.
+- **Breaking:** `Gn(...)` raises `ValueError` on a non-canonical blade key such as
+  `(2, 1)`, as `Gn.from_blade_dict` already did. It used to store the key as given.
+- **Breaking:** `Gn.__eq__` compares symbolic coefficients after simplifying their
+  difference, as the generated classes do, so `(x + 1)**2 * e_1` equals
+  `(x**2 + 2*x + 1) * e_1`. It used to compare the stored expressions' structure. A
+  comparison of two unequal symbolic values now costs a `sympy.simplify`.
+- **Breaking:** a `Gn` stores a floating-point coefficient as a Python `float` (it was a
+  `sympy.Float`), so `magnitude()` and `inverse()` of float input return floats, as the
+  generated classes do. Integers stay exact.
 - **Breaking:** the inverses of `uniform_scale` and `scale_non_uniform` divide instead
   of multiplying by `1.0 / m`. With an integer or symbolic `m` the result is exact (a
   `sympy.Rational` where it was a float, no `1.0 *` in symbolic output); a float stays a

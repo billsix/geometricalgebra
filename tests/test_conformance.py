@@ -20,6 +20,7 @@ Equality goes through the (simplify-aware) `__eq__`, so it is exact even though
 the specialized classes do not eagerly simplify.
 """
 
+import dataclasses
 import importlib
 from collections.abc import Mapping
 from itertools import chain, combinations
@@ -542,3 +543,33 @@ def test_repr_latex_shows_simplified() -> None:
     assert "sin" in str(v.to_blade_dict()[(1,)])  # stored coefficient is still raw
     latex: str = v._repr_latex_()
     assert "sin" not in latex and "cos" not in latex  # displayed form is simplified
+
+
+@pytest.mark.parametrize("n,cls", [(2, g2.G), (3, g3.G)])
+def test_equal_polynomials_spelled_differently_are_equal(
+    n: int,
+    cls: type[MultiVectorBase],
+) -> None:
+    """``==`` simplifies the difference, in ``Gn`` as in the generated classes."""
+    x: sympy.Symbol = sympy.Symbol("x")
+    factored: Gn = Gn.from_real((x + 1) ** 2) * gn.e_1 + Gn.from_real(x) * gn.e_2
+    expanded: Gn = Gn.from_real(x**2 + 2 * x + 1) * gn.e_1 + Gn.from_real(x) * gn.e_2
+    assert factored == expanded
+    assert to(cls, factored) == to(cls, expanded)
+    assert factored == to(cls, expanded)
+    assert to(cls, factored) == expanded
+    assert factored != expanded + 1 * gn.e_1
+    assert factored - expanded == gn.zero
+
+
+def test_gn_is_immutable_and_unhashable() -> None:
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        gn.e_5.coefficient_of_blade = {}  # type: ignore[misc]  # ty: ignore[invalid-assignment]
+    assert gn.e_5 == Gn.from_blade_dict({(5,): 1})
+    with pytest.raises(TypeError):
+        hash(gn.e_1)
+
+
+def test_gn_constructor_rejects_a_non_canonical_key() -> None:
+    with pytest.raises(ValueError, match="not canonical"):
+        Gn({(2, 1): 1})

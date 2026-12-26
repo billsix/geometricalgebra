@@ -1,58 +1,53 @@
-# `Gn`: structural equality, sympy floats from float input, mutable constants
+# `Gn` agrees with the generated classes on equality, floats, keys and immutability
 
-**Status:** approved 2026-12-26; not started
+**Done:** 2026-12-26, on branch `review-2026-12-26-follow-up-tasks`. Approved by William
+Emerison Six <billsix@gmail.com>, 2026-12-26, who chose to make `Gn` immutable.
 
-**Priority:** 4
+**Source:** `tasks/review/2026/12/26/repo-review.md` §4.2 F16
 
-**Difficulty:** 5
+`Gn` differed from g2 and g3 in four ways a user meets as a wrong answer. Each was
+reproduced in the container, then changed in `src/gacalc/gn.py`.
 
-**Created:** 2026-12-26
+## What changed
 
-**Source:** `tasks/review/2026/12/26/repo-review.md` §4.2 F15
+|  | Before | Now |
+| -- | -- | -- |
+| `Gn.from_real((x + 1)**2) * e_1 == Gn.from_real(x**2 + 2*x + 1) * e_1` | `False` | `True` |
+| `(3.0 * e_1 + 4.0 * e_2).magnitude()` | a `sympy.Float` | a `float` |
+| `Gn({(2, 1): 1})` | stored the key | `ValueError` |
+| `gn.e_5.coefficient_of_blade = {}` | rebound the shared constant | `FrozenInstanceError` |
 
-## BLUF
+- **Equality.** `Gn.__eq__` compares blade by blade with `base._coef_eq`, the helper the
+  generated classes use: plain numbers exactly, symbolic coefficients by simplifying the
+  difference. `is_scalar`, `is_vector` and the zero tests call `==`, so they follow.
+  `Gn` stays unhashable (`__hash__ = None`), since equal values can print differently.
+- **Floats.** `__post_init__` stores a floating-point coefficient as a Python `float`.
+  `MultiVectorBase.magnitude` and `inverse` already return floats for float input.
+  Integers still become `sympy.Integer`, so `(2 * e_1).inverse()` is `1/2` exactly.
+- **Keys.** The constructor calls `_require_canonical_blades`, as `from_blade_dict` did.
+- **Immutability.** The dataclass is `frozen=True`; `__post_init__` sets the field
+  through `object.__setattr__`.
 
-`Gn` differs from the generated classes in ways a user meets as wrong answers: `==` is
-structural, a float magnitude comes back as a sympy `Float`, the module's basis
-constants can be rebound, and the constructor stores a non-canonical key. Done means
-`Gn` agrees with g2 and g3 on each, with conformance tests.
+`CHANGELOG.md` records all four as breaking. `CLAUDE.md`,
+`tasks/reference/design-decisions.md` and `frames-qr-and-reciprocal-frames.md` no longer
+call `Gn`'s equality structural.
 
-## Context
+## `signed_content` on `Gn`: documented, not changed
 
-- The findings were re-checked on 2026-12-26: no file under `src/`, `tools/`, `tests/`,
-  `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
-  (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
-  Source line first, and find each site by its text, since line numbers move.
-- Reproduced in the container:
-  `Gn.from_real((x + 1)**2) * e_1 == Gn.from_real(x**2 + 2*x + 1) * e_1` is `False` (the
-  same in g2 is `True`); `is_scalar`, `is_vector` and the zero tests use `==`.
-- `(3.0*gn.e_1 + 4.0*gn.e_2).magnitude()` is a sympy `Float`, against "float-in,
-  float-out" in `CLAUDE.md`.
-- `gn.e_5.coefficient_of_blade = {…}` rebinds a shared constant; `Gn({(2, 1): 1})`
-  stores the key as given.
-- `measure.signed_content` on `Gn` raises for a dependent pair where its docstring
-  promises 0 (`src/gacalc/measure.py`).
-- Read first: `tasks/reference/symbolic-equality.md`, `numeric-symbolic-mode.md`,
-  `blade-dict-interchange.md` (its line 122 says `__eq__` simplifies, which is true only
-  of the generated classes).
-- `tests/test_conformance.py` is where g2, g3 and `Gn` are held to one behaviour.
+`signed_content([1 * gn.e_1, 2 * gn.e_1])` raises, and the review read the docstring as
+promising 0. Both statements in the docstring hold: `Gn` infers the dimension from the
+largest basis index used (here 1), and two vectors in a one-dimensional space are the
+wrong count. Returning 0 would mean guessing the dimension from the number of vectors,
+which would also turn `[e_1, e_2, e_1 + e_2]` (three vectors in the plane, an error
+today) into 0. The docstring now says so and shows the pair raising on `Gn` and giving 0
+as `g2` vectors (the agent's judgment; the maintainer may prefer the other reading).
 
-## Plan
+## Checked
 
-1. Conformance rows first, failing: equality of equal-but-unsimplified values, float
-   magnitude type, a dependent pair's signed content.
-2. Give `Gn` the `__eq__` the generated classes have; check the cost on the slow
-   symbolic tests.
-3. Keep floats as floats in `magnitude`; canonicalize or reject keys in the constructor;
-   freeze the class or its constants.
-4. `CHANGELOG.md`: equality and the frozen class are breaking for `Gn` users.
-
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
-
-## Decisions
-
-- Go-ahead given, with "go with your recommendations" (William Emerison Six
-  <billsix@gmail.com>, 2026-12-26).
-- `Gn` is made immutable, as the generated classes are; a breaking change, recorded in
-  the changelog.
+`make test`'s suite in the container: 2111 passed, 2 skipped (the first run, before the
+new tests were corrected, had 2109 passing and the two new rows failing on a method name
+the test got wrong). New tests: three in `tests/test_conformance.py` (equal polynomials
+across `Gn`, g2 and g3; immutable and unhashable; the non-canonical key) and two in
+`tests/test_numeric_magnitude.py`. The code generator runs on `Gn` and regenerated g1 to
+g3 without change in behaviour. The slow symbolic tests run in `make ci-local` at the
+end of the batch (`src/gacalc/gn.py` is in its slow-path list).

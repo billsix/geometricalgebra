@@ -676,11 +676,11 @@ ______________________________________________________________________
   variant equals it *exactly* (`c_k == w_k`), symbolically and numerically in 2D/3D.
   Contrast `2026/08/16/prove-blade-square-sign-equals-pseudoscalar-squared.md`, where
   one form was strictly optimal so the other was demoted to a comment+test; here *none
-  is better*, so all stay live. **Test gotcha:** cross-construction symbolic equality
-  (the inverse variant's `c_k == w_k`) must be checked as `(c_k − w_k) == zero`, not
-  `==` — `Gn.__eq__` is structural and the two build mathematically-equal but
-  structurally-different sympy expressions; eager-simplifying subtraction reduces to
-  exact zero. — `tasks/archive/2026/11/18/define-frame.md`,
+  is better*, so all stay live. Cross-construction symbolic equality (the inverse
+  variant's `c_k == w_k`) can be checked with `==`: `Gn.__eq__` simplifies each
+  coefficient's difference, as the generated classes do (since 2026-12-26; tests written
+  before that check `(c_k − w_k) == zero`, which is equivalent). —
+  `tasks/archive/2026/11/18/define-frame.md`,
   `tasks/archive/2026/10/29/hestenes-orthogonalize-via-inverse.md`
 
 - **Named measures (`gacalc/measure.py`): free functions, with a few thin pass-through
