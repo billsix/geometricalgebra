@@ -61,8 +61,8 @@ from gacalc.gn import (
 # pictures after them draw a transform as a sheet of graph paper moved by it.
 #
 # The names used below: $T$ translates, $S$ scales each axis by its own factor, and $R$
-# rotates in the $\vec{\mathbf{e}}_1 \vec{\mathbf{e}}_2$ plane, with a positive angle
-# turning $\vec{\mathbf{e}}_1$ toward $\vec{\mathbf{e}}_2$.
+# rotates in the plane of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, with a positive
+# angle turning $\vec{\mathbf{e}}_1$ toward $\vec{\mathbf{e}}_2$.
 
 # %%
 rotate: typing.Callable[[Real], InvertibleFunction[MultiVector]] = plane_rotation(

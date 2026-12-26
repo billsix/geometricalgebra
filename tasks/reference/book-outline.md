@@ -401,9 +401,9 @@ freely.*
 - State the **canonical-form-over-decimals** stance up front (candidate for an early
   linked `.rst`).
 
-**B. 1D warm-up — `m·x + b`**
+**B. 1D warm-up — `m * x + b`**
 
-- One dimension first: `m·x + b`, **input value on the left, output value on the
+- One dimension first: `m * x + b`, **input value on the left, output value on the
   right**, on **overlaid graph paper**, with vectors **showing implicitly what's
   happening**. As built (2026-12-01,
   `tasks/archive/2026/12/01/one-dimension-teach-plotting-from-scratch.md`): a table,

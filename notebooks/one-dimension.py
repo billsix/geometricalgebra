@@ -29,7 +29,7 @@
 # %% [markdown]
 # # One dimension: m * x + b — calculations
 #
-# Companion to *One Dimension: m·x + b*. This notebook plots a function from nothing:
+# Companion to *One Dimension: m * x + b*. This notebook plots a function from nothing:
 # a table first, then each row of the table on two number lines, then all the rows at
 # once. Only after that does it take the function apart into a scale and a translate,
 # drawn as number lines that are moved and stretched.

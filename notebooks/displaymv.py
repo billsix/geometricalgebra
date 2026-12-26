@@ -85,8 +85,9 @@ e_1 * e_1
 # $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 = -(\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1)$.
 # So order matters here, unlike with ordinary numbers, where $3 * 5 = 5 * 3$. The combo
 # $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ is a brand-new object, a little piece of the
-# $\vec{\mathbf{e}}_1 \vec{\mathbf{e}}_2$ *plane*, written $\mathbf{e}_{12}$. We cannot
-# simplify it to a number, but we can always reorder it at the cost of a minus sign.
+# *plane* of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, written $\mathbf{e}_{12}$.
+# We cannot simplify it to a number, but we can always reorder it at the cost of a minus
+# sign.
 
 # %%
 e_1 * e_2
@@ -311,8 +312,7 @@ e_1 * ((e_3 * e_3) * e_1)
 # the sign, it is a fair question whether the *grouping* of many things might change the
 # answer too. It doesn't, but that is something to *prove* from the rules, not take on
 # faith. The section "Associativity in 𝒢₂, as a proof" below proves it for every pair of
-# elements of the plane; the proof for every dimension is
-# `tasks/reference/geometric-product-associativity.md`.
+# elements of the plane.
 
 # %% [markdown]
 # Dot and wedge of two vectors
@@ -365,21 +365,21 @@ sym_vec2_1.wedge(sym_vec2_2)
 #
 # In space, the wedge of two vectors has a part in each coordinate plane. Project both
 # vectors onto one coordinate plane and wedge the shadows, and you get that plane's
-# part. Onto the $\vec{\mathbf{e}}_1 \vec{\mathbf{e}}_2$ plane:
+# part. Onto the plane of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$:
 
 # %%
 onto_e1e2: MultiVectorFn = MultiVector.project(onto=e_1 * e_2)
 onto_e1e2(sym_vec3_1) ^ onto_e1e2(sym_vec3_2)
 
 # %% [markdown]
-# onto the $\vec{\mathbf{e}}_2 \vec{\mathbf{e}}_3$ plane:
+# onto the plane of $\vec{\mathbf{e}}_2$ and $\vec{\mathbf{e}}_3$:
 
 # %%
 onto_e2e3: MultiVectorFn = MultiVector.project(onto=e_2 * e_3)
 onto_e2e3(sym_vec3_1) ^ onto_e2e3(sym_vec3_2)
 
 # %% [markdown]
-# and onto the $\vec{\mathbf{e}}_1 \vec{\mathbf{e}}_3$ plane:
+# and onto the plane of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_3$:
 
 # %%
 onto_e1e3: MultiVectorFn = MultiVector.project(onto=e_1 * e_3)

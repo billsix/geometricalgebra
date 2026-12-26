@@ -76,7 +76,6 @@ def simplified(mv: MultiVectorBase) -> MultiVectorBase:
 # the rotation carries e_1 toward the unit vector at angle theta in the e_1-e_2
 # plane; the same rotation is used in 2D and 3D below
 a: Gn = e_1
-# multivector-first so Gn.__mul__ (-> Gn) is used, not sympy's Expr.__mul__
 b: Gn = e_1 * sympy.cos(θ) + e_2 * sympy.sin(θ)
 
 # %% [markdown]
@@ -243,8 +242,8 @@ cross_over_norm_a
 
 # %% [markdown]
 # Apply it to $\vec{\mathbf{b}}$. Out come the cross-product components
-# $(a_2 b_3 - a_3 b_2,\; a_3 b_1 - a_1 b_3,\; a_1 b_2 - a_2 b_1)$ — each divided by
-# $|\vec{\mathbf{a}}| = \sqrt{a_1^2 + a_2^2 + a_3^2}$:
+# $(a_2 * b_3 - a_3 * b_2,\; a_3 * b_1 - a_1 * b_3,\; a_1 * b_2 - a_2 * b_1)$ — each
+# divided by $|\vec{\mathbf{a}}| = \sqrt{a_1^2 + a_2^2 + a_3^2}$:
 
 # %%
 result: MultiVectorBase = cross_over_norm_a(b)
@@ -265,9 +264,9 @@ result
 # There is a third way to write the same rotation: the **exponential map**.
 # A unit bivector $i$ squares to $-1$, so the power series
 # $e^{A} = \sum A^k / k!$ closes into trig — for the scaled plane
-# $A = -(\theta/2)\, i$ it sums to exactly the half-angle rotor:
+# $A = -(\theta/2) * i$ it sums to exactly the half-angle rotor:
 #
-# $$ e^{-(\theta/2)\, i} \;=\; \cos(\theta/2) \;-\; \sin(\theta/2) * i $$
+# $$ e^{-(\theta/2) * i} \;=\; \cos(\theta/2) \;-\; \sin(\theta/2) * i $$
 #
 # The angle here is declared *positive*: `exp` computes $|A| = \sqrt{\theta^2}/2$, which
 # collapses to $\theta/2$ only once sympy knows the sign. The Lean proofs state the
@@ -285,8 +284,9 @@ R_exp
 # %% [markdown]
 # Note the *type*: exponentiating a `g2.Bivector` lands in `g2.Versor` — the exponential
 # map carries the plane onto the rotor group, and the graded types say so.  The rotor is
-# automatically unit ($\cos^2 + \sin^2 = 1$), and its sandwich agrees with the rotation
-# `plane_rotation` builds from the same plane and angle (the two are equal):
+# automatically unit ($\cos^2(\theta/2) + \sin^2(\theta/2) = 1$), and its sandwich
+# agrees with the rotation `plane_rotation` builds from the same plane and angle (the
+# two are equal):
 
 # %%
 f: InvertibleFunction[g2.Vector] = plane_rotation(g2.Vector.e_1, g2.Vector.e_2)(φ)

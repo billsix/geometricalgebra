@@ -38,7 +38,7 @@
 # coordinates and the target of the frame's map.
 #
 # The frame here has numbers, not symbols: with all nine frame coordinates symbolic,
-# each check takes minutes (`tasks/reference/frames-qr-and-reciprocal-frames.md`). The
+# each check takes minutes. The
 # target $\vec{\mathbf{y}}$ of the peel is symbolic, so the peel's steps are formulas
 # for every $\vec{\mathbf{y}}$, and numbers for $\vec{\mathbf{y}}$ appear only to draw
 # the figures. Each check is a chain of equalities from one side to the other.

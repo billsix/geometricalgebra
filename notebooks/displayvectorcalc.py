@@ -51,9 +51,7 @@ from gacalc.vectorcalc import cross
 
 set_blade_symbols({(1,): r"\mathbf{i}", (2,): r"\mathbf{j}", (3,): r"\mathbf{k}"})
 
-# Input-side aliases -- sanctioned for this notebook (maintainer, 2026-08-31) as
-# the deliberate pairing with the display symbols above; elsewhere the house
-# rule is to reference the basis constants by their own names.
+# The names i, j and k for the basis vectors, to go with the display symbols above.
 i: Vector = e_1
 j: Vector = e_2
 k: Vector = e_3
@@ -72,7 +70,7 @@ a
 #
 # In geometric algebra the honest product of two vectors' plane is the wedge
 # `a ∧ b`, a *bivector* (an oriented parallelogram). Only in 3 dimensions does
-# its dual — multiplication by the inverse unit pseudoscalar, `(a ∧ b) I₃⁻¹` —
+# its dual — multiplication by the inverse unit pseudoscalar, `(a ∧ b) * I₃⁻¹` —
 # land back on a *vector*: the right-hand-rule cross product. `cross` is that
 # one line; the cyclic identities come out of the algebra:
 

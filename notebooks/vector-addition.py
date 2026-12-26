@@ -185,7 +185,7 @@ figures.lattice(b=b, values=values)
 
 # %% [markdown]
 # Its **inverse** is `translate(b=-b)`: sliding the paper back undoes the slide.
-# $t^{-1}(t(\vec{\mathbf{a}}))$:
+# $T_{\vec{\mathbf{b}}}^{-1}(T_{\vec{\mathbf{b}}}(\vec{\mathbf{a}}))$:
 
 # %%
 t.inverse(t(a))
@@ -194,7 +194,8 @@ t.inverse(t(a))
 # The inverse undoes the slide, so it gives back $\vec{\mathbf{a}}$.
 
 # %% [markdown]
-# `t.at(0.5)` is the paper slid half way. $t_{0.5}(\vec{\mathbf{a}})$:
+# `t.at(0.5)` is the paper slid half way.
+# $T_{0.5 * \vec{\mathbf{b}}}(\vec{\mathbf{a}})$:
 
 # %%
 t.at(0.5)(a)

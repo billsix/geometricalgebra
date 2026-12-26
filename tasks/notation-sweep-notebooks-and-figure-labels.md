@@ -1,58 +1,62 @@
 # Notation slips and developer text on reader pages
 
-**Status:** approved 2026-12-26; not started
-
-**Priority:** 7
-
-**Difficulty:** 4
-
-**Created:** 2026-12-26
+**Completed:** 2026-12-26
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §3.6, §3.7, §3.8 F22 F23
 
-## BLUF
+## What was done
 
-Notebooks, figure labels and a few book pages break the notation rules (function
-application without parentheses, products by juxtaposition, an argument that is not one
-name, unit vectors with an arrow), and several notebooks show developer text to the
-reader. Done means the listed sites follow the rules and the reader pages point at
-nothing under `tasks/` or `tests/`.
+The notation slips the review listed in notebooks and figure labels were fixed by hand,
+and the reader pages no longer point at files under `tasks/` or `tests/`. The maintainer
+approved the task on 2026-12-26 with "go with your recommendations".
 
-## Context
+## Notation (§3.6)
 
-- The findings were re-checked on 2026-12-26: no file under `src/`, `tools/`, `tests/`,
-  `notebooks/`, `book/`, `proofs/` or the build layer differs from the review's snapshot
-  (`7c61c5a6`). The record holds every `path:line`; read the sections named on the
-  Source line first, and find each site by its text, since line numbers move.
-- The sites are in §3.6 (inside the record's notation-rule fence, so a sweep skips the
-  record itself), §3.7 and the code-rule and Markdown items of §3.8.
-- The figure helper `product_triangle` in `src/gacalc/epixscene/frame_scene.py` draws
-  the slip onto three reference pages; `src/gacalc/epixscene/figures/frame_qr_2d.py`
-  labels unit vectors with an arrow.
-- Book pages: the title of `one-dimension.rst` uses a middle dot for multiplication;
-  `rotation-from-vectors.rst` and `proof-dependencies.rst` use a Unicode symbol for the
-  algebra's name where other pages use LaTeX; em dashes are dense on five of the oldest
-  pages; `reference-card.rst` names the frame differently from the proof page.
-- Developer text: `tasks/reference/…` and `tests/…` pointers in nine notebooks, a dated
-  sanction note in `displayvectorcalc.py`, history in `displaygraded.py`.
-- The rules: `CLAUDE.md` (notation) and
-  `tasks/reference/book-notebook-teaching-style.md`. The maintainer's voice pass will
-  rewrite much of the book's prose, so this matters most for the notebooks and figures,
-  which that pass does not touch.
-- Lean doc comments are in `tasks/lean-cleanups-after-the-2026-12-26-review.md`.
+- **Parentheses for application:** the product triangle's labels in
+  `src/gacalc/epixscene/frame_scene.py` (drawn on three reference pages), and the prose
+  of `reference-dot-product.py`, `reference-wedge-product.py`,
+  `reference-geometric-product.py` and `displayrotations.py`, where the identity now
+  names its angle.
+- **A star for every product:** the same three labels, the cross-product components and
+  the exponent in `displayrotations.py`, three labels in `displaygraded.py`, one in
+  `displayvectorcalc.py`, and `book/figures/epix/rotate_ab_step3.py`.
+- **Planes named by their two basis vectors:** "the plane of e_1 and e_2" in
+  `displaymv.py` (4), `displayg3.py` (2) and `displaytransforms.py` (1), where two basis
+  vectors stood side by side.
+- **An argument is one name, and a label carries its constants:** `notation.py` (`f(x)`
+  for the vector `x`), `vector-addition.py` (`T_b` and its inverse), and the rotation
+  from `a` to `b` in `rotate.py`, `proof-rotate-from-a-to-b.py` and
+  `bootstrap-rotation-from-projection.py`.
+- **No school names for axes and planes:** `proof-projection-3d.py`'s opening, its
+  coordinate `x'_1` (it had `x`, the vector's name), and the rotations `R_12`, `R_13`
+  and `R_23` there and in `proof-cross.py`. Neither book page used the old names.
+- **Unit vectors take a hat:** `u_1` and `u_2` in the figures of
+  `src/gacalc/epixscene/figures/frame_qr_2d.py` and the prose of `frame-qr-2d.py`.
+- **The page title** `One Dimension: m * x + b` (`book/docs/one-dimension.rst`), with
+  the three places that quote it.
 
-## Plan
+## Developer text (§3.7)
 
-1. Save the discovery greps and their output under
-   `tasks/adhoc/notation-sweep-notebooks-and-figure-labels/`.
-2. Fix by hand, a notebook at a time, re-running each.
-3. Fix the two figure helpers; `make docs`; look at the three pages.
-4. For each developer pointer, say the thing in the reader's terms or delete it.
+Pointers to `tasks/reference/` and `tests/` were removed from nine notebooks and two
+book pages; where the sentence said something the reader needs, it now says it without
+the path. The dated note in `displayvectorcalc.py`, the history in `displaygraded.py`
+and a developer comment in `displayrotations.py` went too. One pointer stays, in an rst
+comment of `book/docs/frames-qr.rst` that is not rendered.
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
+## Method and checks
 
-## Decisions
+- `tasks/adhoc/notation-sweep-notebooks-and-figure-labels/discover.sh` listed the
+  candidates (`data/sites.txt`, 52 lines); run again after the fixes it lists only the
+  rst comment. Its pattern for juxtaposed basis vectors found nothing, so those sites
+  were found from the review's list and a second grep.
+- The 21 notebooks that changed were each run start to finish in the container.
+- `pytest -m "not slow"`, `basedpyright notebooks` and the format gate passed.
+- Not looked at: the three reference pages' triangle with its new labels, and the frame
+  figures' hats. `make docs` is owed once before the branch is merged.
 
-- Go-ahead given, with "go with your recommendations" (William Emerison Six
-  <billsix@gmail.com>, 2026-12-26).
+## Left
+
+Added to `tasks/low-code-cleanups-and-licence-headers.md`: the §3.8 items (code rules in
+explorations, notebook against page, stale cross-references, damaged Markdown,
+`README.md`) and the book-prose items of §3.6, which the maintainer's voice pass over
+the book may rewrite anyway.

@@ -113,7 +113,7 @@ sympy.simplify(sympy.sympify(w_1.dot(w_2).scalar_part()))
 
 # %% [markdown]
 # The unit vectors $\vec{\mathbf{u}}_i = \vec{\mathbf{w}}_i / |\vec{\mathbf{w}}_i|$
-# (purple, short) are the orthonormal set. $\vec{\mathbf{u}}_1$:
+# (purple, short) are the orthonormal set. $\hat{\mathbf{u}}_1$:
 
 # %%
 u_1: MultiVectorBase
@@ -123,7 +123,7 @@ u_1 = u_1.simplified()
 u_1
 
 # %% [markdown]
-# $\vec{\mathbf{u}}_2$:
+# $\hat{\mathbf{u}}_2$:
 
 # %%
 u_2 = u_2.simplified()
@@ -307,7 +307,7 @@ figures.forward(v_1=v_1, v_2=v_2, values=values)
 # QR splits $f$ into two steps. $R$ writes each $\vec{\mathbf{v}}_i$ in the orthonormal
 # coordinates $\vec{\mathbf{u}}_j \cdot \vec{\mathbf{v}}_i$: it keeps
 # $\vec{\mathbf{e}}_1$'s line, and its matrix is upper triangular because
-# $\vec{\mathbf{v}}_1$ has no $\vec{\mathbf{u}}_2$ part. $Q$ then turns the plane so the
+# $\vec{\mathbf{v}}_1$ has no $\hat{\mathbf{u}}_2$ part. $Q$ then turns the plane so the
 # $\vec{\mathbf{e}}_j$ land on the $\vec{\mathbf{u}}_j$: a rotation. $Q$ is itself a
 # frame's function, the frame of the $\vec{\mathbf{u}}_j$, and $R = Q^{-1} \circ f$.
 # $R$'s matrix:
@@ -401,7 +401,7 @@ y: Vector = G.from_real(y_1) * e_1 + G.from_real(y_2) * e_2
 y
 
 # %% [markdown]
-# The plot values for this part are the frame from the reference text,
+# The plot values for this part are the frame
 # $\vec{\mathbf{v}}_1 = 2 * \vec{\mathbf{e}}_1$ and
 # $\vec{\mathbf{v}}_2 = 1 * \vec{\mathbf{e}}_1 + 3 * \vec{\mathbf{e}}_2$, with
 # $\vec{\mathbf{y}} = 3 * \vec{\mathbf{e}}_1 + 3 * \vec{\mathbf{e}}_2$, so every number

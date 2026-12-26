@@ -97,13 +97,13 @@ pseudoscalar * pseudoscalar
 e_12
 
 # %% [markdown]
-# the $\vec{\mathbf{e}}_1 \vec{\mathbf{e}}_3$ plane,
+# the plane of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_3$,
 
 # %%
 e_13
 
 # %% [markdown]
-# and the $\vec{\mathbf{e}}_2 \vec{\mathbf{e}}_3$ plane:
+# and the plane of $\vec{\mathbf{e}}_2$ and $\vec{\mathbf{e}}_3$:
 
 # %%
 e_23
@@ -358,10 +358,9 @@ m.dual()
 # \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = \vec{\mathbf{a}} \wedge
 # \vec{\mathbf{b}}$$
 #
-# The proof is in `tasks/reference/dot-wedge-projection-rejection.md`; the Lean
-# theorems are `G3.mul_proj_eq_dot` and `G3.mul_eq_proj_dot_add_reject_wedge`. Take
-# $\vec{\mathbf{a}} = 1 * \vec{\mathbf{e}}_1 + 2 * \vec{\mathbf{e}}_2 + 2 *
-# \vec{\mathbf{e}}_3$,
+# The Lean theorems are `G3.mul_proj_eq_dot` and `G3.mul_eq_proj_dot_add_reject_wedge`.
+# Take
+# $\vec{\mathbf{a}} = 1 * \vec{\mathbf{e}}_1 + 2 * \vec{\mathbf{e}}_2 + 2 * \vec{\mathbf{e}}_3$,
 
 # %%
 # twin: GacalcProofs.G3.mul_proj_eq_dot

@@ -88,14 +88,14 @@ def orthogonal(
             head=P_U1,
             color=PURPLE,
             width=3.0,
-            text=r"$\vec{\mathbf{u}}_1$",
+            text=r"$\hat{\mathbf{u}}_1$",
             offset=Point(x=4, y=-10),
         )
         arrow(
             head=P_U2,
             color=PURPLE,
             width=3.0,
-            text=r"$\vec{\mathbf{u}}_2$",
+            text=r"$\hat{\mathbf{u}}_2$",
             offset=Point(x=8, y=0),
         )
     return fig
@@ -293,14 +293,14 @@ def qr(
             head=P_U1,
             color=PURPLE,
             width=2.6,
-            text=r"$\vec{\mathbf{u}}_1$",
+            text=r"$\hat{\mathbf{u}}_1$",
             offset=Point(x=4, y=-8),
         )
         arrow(
             head=P_U2,
             color=PURPLE,
             width=2.6,
-            text=r"$\vec{\mathbf{u}}_2$",
+            text=r"$\hat{\mathbf{u}}_2$",
             offset=Point(x=-6, y=0),
             align=LabelPos.l,
         )

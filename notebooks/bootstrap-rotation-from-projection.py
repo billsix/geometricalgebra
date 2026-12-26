@@ -405,7 +405,10 @@ b.normalize().simplified()
 
 # %%
 show_equal(
-    r"R(\hat{\mathbf{a}})", a_direction_rotated, b.normalize(), r"\hat{\mathbf{b}}"
+    r"R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\hat{\mathbf{a}})",
+    a_direction_rotated,
+    b.normalize(),
+    r"\hat{\mathbf{b}}",
 )
 
 # %% [markdown]

@@ -36,7 +36,7 @@ is not on PyPI.
 | `preview-moving-a-triangle.py` | Preview: Sliding, Turning and Stretching a Triangle (a page of its own: shows, explains nothing) |
 | `canonical-form.py` | Exact Answers, Not Decimals |
 | `notation.py` | How This Book Writes Functions |
-| `one-dimension.py` | One Dimension: m·x + b |
+| `one-dimension.py` | One Dimension: m * x + b |
 | `vectors-as-number-lines.py` | Vectors as Relative Number Lines |
 | `vector-addition.py` | Vector Addition |
 | `geometry-from-vectors.py` | Points, Segments, Lines and Polygons from Vectors |

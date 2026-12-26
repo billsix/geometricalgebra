@@ -70,6 +70,21 @@ the gates pass.
   `tests/test_generator.py`, `tests/test_matrix_template.py`'s test named for two cases
   and testing one, and the 14 plain value asserts that could be doctests.
 
+- Added 2026-12-26 by
+  `tasks/archive/2026/12/26/notation-sweep-notebooks-and-figure-labels.md`, which left
+  the review's §3.8 items and the book-prose items of §3.6: the code rules in
+  explorations (hand-built trigonometric versors in `notebooks/reference-rotation.py`,
+  symbolic coefficients not through `from_real` in `displayrotations.py`,
+  `displaygraded.py` and `displaymv.py`, aliases outside the carve-outs, hand-built
+  symbolic vectors the gate does not see, an `==` check in `displayrotations.py`);
+  notebook against page (`product-from-projection.py`, `projection-rejection-3d.py`,
+  `rotation-from-vectors.py`, `dual-3d.py`, `frame-qr-2d.py`); stale cross-references in
+  seven notebooks; reflow-damaged Markdown in `displaymv.py` and `displayrotations.py`,
+  whose three top-level titles should be one; `README.md`'s layout list. On book pages:
+  the Unicode name of the algebra in `rotation-from-vectors.rst` and
+  `proof-dependencies.rst`, the dense em dashes on five pages, a sentence in
+  `proof-cross.rst`, and the reciprocal-frame row of `reference-card.rst`.
+
 ## Plan
 
 1. Headers first (mechanical).

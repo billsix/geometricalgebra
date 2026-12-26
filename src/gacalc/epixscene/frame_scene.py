@@ -572,21 +572,21 @@ def product_triangle(
     )
     note(
         at=0.5 * foot,
-        text=r"$|\vec{\mathbf{a}}| |\vec{\mathbf{b}}| \cos\theta$",
+        text=r"$|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \cos(\theta)$",
         color=dot_color,
         offset=-10 * across,
         align=_label_side(direction=-1 * across),
     )
     note(
         at=0.5 * (foot + tip),
-        text=r"$|\vec{\mathbf{a}}| |\vec{\mathbf{b}}| \sin\theta$",
+        text=r"$|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta)$",
         color=wedge_color,
         offset=10 * along,
         align=_label_side(direction=along),
     )
     note(
         at=0.6 * tip,
-        text=r"$|\vec{\mathbf{a}}| |\vec{\mathbf{b}}|$",
+        text=r"$|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$",
         color=PURPLE,
         offset=10 * outward,
         align=_label_side(direction=outward),

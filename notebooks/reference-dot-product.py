@@ -119,7 +119,7 @@ figures.vectors(a=a, b=b, along=b.projected_onto(a), values=values_plane)
 # The dot product is one leg of a right triangle. Scale the triangle of
 # $\vec{\mathbf{b}}$ over $\vec{\mathbf{a}}$ by the length of $\vec{\mathbf{a}}$: the
 # green leg, along $\vec{\mathbf{a}}$, has length
-# $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \cos\theta$, the dot product. The other
+# $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \cos(\theta)$, the dot product. The other
 # leg, in gray, is the magnitude of the wedge ({doc}`reference-wedge-product`), and the
 # hypotenuse is $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$, the magnitude of the product
 # ({doc}`reference-geometric-product`).

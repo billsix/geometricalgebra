@@ -448,11 +448,10 @@ show_equal(by_reciprocal.inverse(y), by_peel.inverse(y))
 # $\vec{\mathbf{b}}_3 = 1 * \vec{\mathbf{e}}_1 + 1 * \vec{\mathbf{e}}_2 + 2 * \vec{\mathbf{e}}_3$
 # and a fully general vector $\vec{\mathbf{z}}$. Here the frame has numbers, not
 # symbols: with all nine frame coordinates symbolic, the round trips take minutes each
-# (`tasks/reference/frames-qr-and-reciprocal-frames.md`). Now the face of each frame
-# vector is a plane, eq 3.7 divides it by the volume
-# $\vec{\mathbf{b}}_1 \wedge \vec{\mathbf{b}}_2 \wedge \vec{\mathbf{b}}_3$, and the last
-# rejection $\vec{\mathbf{w}}_3$ is $\vec{\mathbf{b}}_3$'s height above the plane of
-# $\vec{\mathbf{b}}_1$ and $\vec{\mathbf{b}}_2$.
+# to compute. Now the face of each frame vector is a plane, eq 3.7 divides it by the
+# volume $\vec{\mathbf{b}}_1 \wedge \vec{\mathbf{b}}_2 \wedge \vec{\mathbf{b}}_3$, and
+# the last rejection $\vec{\mathbf{w}}_3$ is $\vec{\mathbf{b}}_3$'s height above the
+# plane of $\vec{\mathbf{b}}_1$ and $\vec{\mathbf{b}}_2$.
 
 # %%
 b_1: MultiVectorBase = 2 * g3.e_1

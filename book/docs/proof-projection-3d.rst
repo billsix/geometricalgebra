@@ -42,8 +42,7 @@ Everything else is the same as in the plane. Each plane rotation preserves lengt
 projection commutes with it, and the rotate / keep-the-first-coordinate / rotate-back answer is the true projection.
 This 3D construction is machine-checked in ``proofs/GacalcProofs/NaturalBasis.lean``
 (``proj_rotXY_equivariant`` and ``proj_rotXZ_equivariant``, and the single theorem
-``projectNB_eq_proj``), and ``gacalc.naturalbasis.project_nb`` runs it, checked against the
-canonical projection by ``tests/test_naturalbasis.py``.
+``projectNB_eq_proj``), and ``gacalc.naturalbasis.project_nb`` runs it.
 
 .. toctree::
    :maxdepth: 1

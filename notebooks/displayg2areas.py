@@ -233,7 +233,7 @@ show_equal(
 #
 # The parallel part spans no area with $\vec{\mathbf{b}}$, so its wedge is zero; the
 # perpendicular part has no dot product with it. Numbers make this easy to check by
-# hand. The proof is in `tasks/reference/dot-wedge-projection-rejection.md`.
+# hand.
 # Take $\vec{\mathbf{a}} = 2 * \vec{\mathbf{e}}_1 + 3 * \vec{\mathbf{e}}_2$,
 
 # %%

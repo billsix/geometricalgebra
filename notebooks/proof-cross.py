@@ -116,17 +116,17 @@ figures.given(a=a, b=b, values=values)
 # $a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2$ to $\vec{\mathbf{e}}_1$:
 
 # %%
-R_xy: InvertibleFunction[g2.Vector] = rotation_from_to(
+R_12: InvertibleFunction[g2.Vector] = rotation_from_to(
     g2.G.from_real(a_1) * g2.e_1 + g2.G.from_real(a_2) * g2.e_2,
     g2.e_1,
 )
-R_xy
+R_12
 
 # %% [markdown]
 # It leaves $\vec{\mathbf{a}}$ in the $\mathbf{e}_{13}$ plane:
 
 # %%
-a_step_1: Vector = in_plane(R_xy, e_1, e_2, a).simplified()
+a_step_1: Vector = in_plane(R_12, e_1, e_2, a).simplified()
 a_step_1
 
 # %% [markdown]
@@ -136,12 +136,12 @@ a_step_1
 # to $\vec{\mathbf{e}}_1$:
 
 # %%
-R_xz: InvertibleFunction[g2.Vector] = rotation_from_to(
+R_13: InvertibleFunction[g2.Vector] = rotation_from_to(
     g2.G.from_real(a_step_1.coefficient(e_1)) * g2.e_1
     + g2.G.from_real(a_step_1.coefficient(e_3)) * g2.e_2,
     g2.e_1,
 )
-R_xz
+R_13
 
 
 # %% [markdown]
@@ -151,7 +151,7 @@ R_xz
 # %%
 def align_a(x: Vector) -> Vector:
     """Steps 1 and 2: the two turns that put ``a`` on ``e_1``."""
-    return in_plane(R_xz, e_1, e_3, in_plane(R_xy, e_1, e_2, x))
+    return in_plane(R_13, e_1, e_3, in_plane(R_12, e_1, e_2, x))
 
 
 # %% [markdown]
@@ -200,18 +200,18 @@ figures.aligned(a=a, b=b, a_aligned=a_aligned, b_aligned=b_aligned, values=value
 # vector.
 
 # %%
-R_yz: InvertibleFunction[g2.Vector] = rotation_from_to(
+R_23: InvertibleFunction[g2.Vector] = rotation_from_to(
     g2.G.from_real(b_aligned.coefficient(e_2)) * g2.e_1
     + g2.G.from_real(b_aligned.coefficient(e_3)) * g2.e_2,
     g2.e_1,
 )
-R_yz
+R_23
 
 # %% [markdown]
 # $\vec{\mathbf{b}}'$ lands in the $\mathbf{e}_{12}$ plane, as $\vec{\mathbf{b}}''$:
 
 # %%
-b_reduced: Vector = in_plane(R_yz, e_2, e_3, b_aligned).simplified()
+b_reduced: Vector = in_plane(R_23, e_2, e_3, b_aligned).simplified()
 b_reduced
 
 # %% [markdown]
@@ -258,10 +258,10 @@ figures.reduced(
 
 # %%
 by_natural_basis: Vector = in_plane(
-    inverse(R_xy),
+    inverse(R_12),
     e_1,
     e_2,
-    in_plane(inverse(R_xz), e_1, e_3, in_plane(inverse(R_yz), e_2, e_3, cross_reduced)),
+    in_plane(inverse(R_13), e_1, e_3, in_plane(inverse(R_23), e_2, e_3, cross_reduced)),
 ).simplified()
 by_natural_basis
 

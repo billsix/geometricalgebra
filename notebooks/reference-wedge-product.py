@@ -121,7 +121,7 @@ figures.plane(a=a, b=b, values=values_plane)
 # The magnitude of the wedge is one leg of a right triangle. Scale the triangle of
 # $\vec{\mathbf{b}}$ over $\vec{\mathbf{a}}$ by the length of $\vec{\mathbf{a}}$: the
 # blue leg, at a right angle to $\vec{\mathbf{a}}$, has length
-# $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin\theta$, the area of the
+# $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta)$, the area of the
 # parallelogram. The other leg, in gray, is the dot product
 # ({doc}`reference-dot-product`), and the hypotenuse is
 # $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$, the magnitude of the product

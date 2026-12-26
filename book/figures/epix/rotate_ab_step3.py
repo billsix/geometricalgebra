@@ -47,7 +47,7 @@ with unit_circle_scene(lower_left=LOWER_LEFT, upper_right=UPPER_RIGHT) as fig:
     )
     vector(
         head=RESULT,
-        text=r"$\tfrac{|\vec{\mathbf{a}}|}{|\vec{\mathbf{b}}|}\,\vec{\mathbf{b}}$",
+        text=r"$\tfrac{|\vec{\mathbf{a}}|}{|\vec{\mathbf{b}}|} * \vec{\mathbf{b}}$",
         offset=Point(x=6, y=2),
         align=epix.LabelPos.r,
     )

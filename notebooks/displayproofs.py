@@ -35,8 +35,6 @@
 # term. The reader checks each row and watches the two sides cancel. Lean, a proof
 # assistant, has proved the same law for every multivector; this notebook shows the
 # computation that Lean's proof certifies.
-#
-# The method is written up in `tasks/reference/lean-python-notebook-workflow.md`.
 
 # %%
 # twin: GacalcProofs.G2.mul_add

@@ -18,8 +18,7 @@ by hand, through an intermediate **fixed-grade** form (Hestenes' definition with
 bound to a literal), up to a **coordinate-free, dimension-independent** one. The
 coordinate-free form is the one we prefer and teach as canonical; the lower rungs are kept
 as teaching aids. Showing several forms is safe because we **prove them equal** — the
-companion notebook does so symbolically, and the equivalences are pinned by the test suite
-(``tests/test_fixed_grade_dot_wedge.py``).
+companion notebook does so symbolically.
 
 .. note::
 

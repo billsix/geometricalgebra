@@ -150,7 +150,7 @@ figures.plane(a=a, b=b, along=b.projected_onto(a), values=values_plane)
 # |\vec{\mathbf{a}} * \vec{\mathbf{b}}|^2
 #   = (\vec{\mathbf{a}} \cdot \vec{\mathbf{b}})^2
 #     + |\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|^2
-#   = |\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2 * (\cos^2\theta + \sin^2\theta)
+#   = |\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2 * (\cos^2(\theta) + \sin^2(\theta))
 #   = |\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2
 # $$
 #
@@ -173,7 +173,7 @@ parts_squared
 # $\vec{\mathbf{a}}$, is the dot product. Its blue leg, at a right angle to
 # $\vec{\mathbf{a}}$, is the magnitude of the wedge. Its hypotenuse, in purple, is
 # $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$. The Pythagorean theorem on this triangle
-# is the formula above, and it is $\cos^2\theta + \sin^2\theta = 1$ scaled by
+# is the formula above, and it is $\cos^2(\theta) + \sin^2(\theta) = 1$ scaled by
 # $|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2$. The same triangle is drawn on
 # {doc}`reference-dot-product`, which is about the green leg, and on
 # {doc}`reference-wedge-product`, which is about the blue one.

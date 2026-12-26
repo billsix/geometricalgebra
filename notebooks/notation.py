@@ -119,7 +119,7 @@ f(G.from_real(x) * e_1)
 
 # %%
 show_equal(
-    r"f(x * \vec{\mathbf{e}}_1)",
+    r"f(\vec{\mathbf{x}})",
     f(G.from_real(x) * e_1),
     G.from_real(y) * e_1,
     r"y * \vec{\mathbf{e}}_1",
