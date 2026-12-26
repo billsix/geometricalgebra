@@ -35,23 +35,25 @@
 # values and rerun.
 #
 # 1. Vectors: add, subtract, scale, length
-# 2. Project onto $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, and reject from them
-# 3. The quarter turn
-# 4. Rotate from $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$
-# 5. Rotate by an angle
-# 6. Rotate from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$
-# 7. Project onto $\vec{\mathbf{a}}$, reject from $\vec{\mathbf{a}}$
-# 8. Reflect across $\vec{\mathbf{a}}$
-# 9. The geometric product, its dot and its wedge
-# 10. The rules for $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, and more than two
+# 2. Functions along $\vec{\mathbf{e}}_1$: m * x + b, temperatures, time and
+#    distance
+# 3. Project onto $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, and reject from them
+# 4. The quarter turn
+# 5. Rotate from $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{a}}$
+# 6. Rotate by an angle
+# 7. Rotate from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$
+# 8. Project onto $\vec{\mathbf{a}}$, reject from $\vec{\mathbf{a}}$
+# 9. Reflect across $\vec{\mathbf{a}}$
+# 10. The geometric product, its dot and its wedge
+# 11. The rules for $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, and more than two
 #     factors
-# 11. The same operations, as products
-# 12. A frame, and making it perpendicular
-# 13. QR
-# 14. The dual
-# 15. The reciprocal frame
-# 16. The frame's inverse, four ways
-# 17. The algebra, in one place: its rules, its laws, and its kinds of element
+# 12. The same operations, as products
+# 13. A frame, and making it perpendicular
+# 14. QR
+# 15. The dual
+# 16. The reciprocal frame
+# 17. The frame's inverse, four ways
+# 18. The algebra, in one place: its rules, its laws, and its kinds of element
 #
 # The code names the kind of each value it binds: `Vector`, `Bivector`, `Versor`. The
 # last section says what each kind is.
@@ -89,7 +91,7 @@ from collections.abc import Callable
 import sympy
 
 from gacalc import standardposition
-from gacalc.base import Real
+from gacalc.base import Real, set_basis_names
 from gacalc.epixscene.figures import bootstrap_product as product_figures
 from gacalc.epixscene.figures import bootstrap_projection as projection_figures
 from gacalc.epixscene.figures import (
@@ -103,6 +105,7 @@ from gacalc.epixscene.figures import (
 from gacalc.epixscene.figures import dual as dual_figures
 from gacalc.epixscene.figures import everything_in_2d as figures
 from gacalc.epixscene.figures import geometric_product as rotor_product_figures
+from gacalc.epixscene.figures import one_dimension as line_figures
 from gacalc.epixscene.figures import product_from_projection as landed_figures
 from gacalc.epixscene.figures import proof_rotate as direction_figures
 from gacalc.epixscene.figures import proof_rotate_from_a_to_b as from_to_figures
@@ -133,6 +136,8 @@ from gacalc.nbdisplay import (
 from gacalc.transforms import (
     coordinate_along,
     projection_rotation,
+    translate,
+    uniform_scale,
     versor_rotation,
 )
 
@@ -264,6 +269,175 @@ def show_perpendicular(u: Vector, v: Vector) -> None:
 # projection and the rejection, in "Project onto $\vec{\mathbf{a}}$, reject from
 # $\vec{\mathbf{a}}$"; the third is one number, in "The geometric product". The zero
 # vector passes both tests against every vector.
+
+# %% [markdown]
+# ## Functions along $\vec{\mathbf{e}}_1$: m * x + b, temperatures, time and distance
+#
+# Here the input points along $\vec{\mathbf{e}}_1$ only:
+# $\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1$, one number line. The function is
+# $\vec{\mathbf{y}} = m * \vec{\mathbf{x}} + b_1 * \vec{\mathbf{e}}_1$, built from a
+# **uniform scale** $S_{m}$ and then a **translate** $T_{b}$, composed right to left.
+
+# %%
+m: sympy.Symbol = sympy.Symbol("m", real=True)
+b_1: sympy.Symbol = sympy.Symbol("b_1", real=True)
+x_1: sympy.Symbol = sympy.Symbol("x_1", real=True)
+x_on_line: Vector = G.from_real(x_1) * e_1
+shift: Vector = G.from_real(b_1) * e_1
+f: InvertibleFunction[Vector] = translate(b=shift) @ uniform_scale(m=m)
+f
+
+# %%
+f(x_on_line)
+
+# %% [markdown]
+# **The inverse undoes the two steps in the other order:** slide back, then shrink.
+#
+# **Why:** the last step done is the first one to undo.
+#
+# **Check:** there and back.
+
+# %%
+inverse(f)
+
+# %%
+inverse(f)(f(x_on_line))
+
+# %% [markdown]
+# **A table**, with $m = 2$ and $b_1 = 1$:
+
+# %%
+line_values: list[tuple[sympy.Symbol, Real]] = [(m, 2), (b_1, 1)]
+inputs: list[int] = list(range(-3, 4))
+
+
+def output_at(x_value: Real) -> float:
+    """The output's coordinate at the input ``x_value``, at ``line_values``."""
+    output: Vector = at_values(f(x_on_line), [*line_values, (x_1, x_value)])
+    return float(output.coefficient(e_1))
+
+
+outputs: list[float] = [output_at(x_value) for x_value in inputs]
+list(zip(inputs, outputs, strict=True))
+
+# %% [markdown]
+# **Every row of the table, on two number lines**, one row under the other: the input on
+# the left, its output on the right.
+
+# %%
+line_figures.stack(inputs=inputs, output_at=output_at, outputs=outputs)
+
+# %% [markdown]
+# **The same function as relative number lines, stacked.** Black is the input's line.
+# $S_{m}$ leaves a line with its marks $m$ apart (green), and $T_{b}$ slides that line
+# by $b_1$ (blue). Count $2$ on the blue line and look straight down: the output.
+#
+# **Why:** the mark $x_1$ on the blue line sits at $b_1 + x_1 * m$ on the black one.
+#
+# **Check:** that position is $f$'s output.
+
+# %%
+line_figures.relative(output_at=output_at, values=line_values)
+
+# %%
+show_difference(f(x_on_line).coefficient(e_1), b_1 + x_1 * m)
+
+# %% [markdown]
+# **Temperatures.** A temperature is a number on a line, and each unit is another line
+# laid over it. From Celsius to Kelvin is a translate. From Fahrenheit to Celsius is a
+# translate by $-32$ and then a scale by $5/9$.
+#
+# These conversions follow the temperature example of *Programming 3D Computer
+# Graphics*.
+
+# %%
+t: sympy.Symbol = sympy.Symbol("t", real=True)
+temperature: Vector = G.from_real(t) * e_1
+celsius_to_kelvin: InvertibleFunction[Vector] = translate(
+    b=G.from_real(sympy.Rational(27315, 100)) * e_1
+)
+fahrenheit_to_celsius: InvertibleFunction[Vector] = uniform_scale(
+    m=sympy.Rational(5, 9)
+) @ translate(b=-32 * e_1)
+fahrenheit_to_celsius(temperature)
+
+# %% [markdown]
+# **Every other conversion is an inverse or a composition of those two.**
+
+# %%
+kelvin_to_celsius: InvertibleFunction[Vector] = inverse(celsius_to_kelvin)
+celsius_to_fahrenheit: InvertibleFunction[Vector] = inverse(fahrenheit_to_celsius)
+fahrenheit_to_kelvin: InvertibleFunction[Vector] = (
+    celsius_to_kelvin @ fahrenheit_to_celsius
+)
+kelvin_to_fahrenheit: InvertibleFunction[Vector] = inverse(fahrenheit_to_kelvin)
+show(
+    kelvin_to_celsius(temperature),
+    celsius_to_fahrenheit(temperature),
+    fahrenheit_to_kelvin(temperature),
+    kelvin_to_fahrenheit(temperature),
+)
+
+# %% [markdown]
+# **One temperature, counted straight across three relative number lines:** Celsius
+# (black), Fahrenheit (green), Kelvin (blue). Change the reading and rerun.
+
+# %%
+reading: Vector = 40 * e_1
+figures.temperatures(
+    celsius=float(reading.coefficient(e_1)),
+    fahrenheit=float(celsius_to_fahrenheit(reading).coefficient(e_1)),
+    kelvin=float(celsius_to_kelvin(reading).coefficient(e_1)),
+)
+
+# %% [markdown]
+# **Check:** boiling water, in all three.
+
+# %%
+boiling: Vector = 100 * e_1
+show(celsius_to_fahrenheit(boiling), celsius_to_kelvin(boiling))
+
+# %% [markdown]
+# **Time and distance.** Name $\vec{\mathbf{e}}_1$ time and $\vec{\mathbf{e}}_2$
+# distance. The names change only what is printed and drawn.
+
+# %%
+set_basis_names("time", "distance")
+time: Vector = e_1
+distance: Vector = e_2
+
+# %% [markdown]
+# A distance is $v * t + d_0$: a speed times a time, plus where you started. In
+# $m * \vec{\mathbf{x}} + \vec{\mathbf{b}}$ the slope now has to turn a time into a
+# distance, so it is not a number: it is $v * \mathrm{time}^{-1} * \mathrm{distance}$,
+# and it multiplies **on the right** of the time.
+#
+# **Why:** $\mathrm{time} * \mathrm{time}^{-1} = 1$, which leaves
+# $\mathrm{distance}$.
+
+# %%
+v: sympy.Symbol = sympy.Symbol("v", real=True)
+d_0: sympy.Symbol = sympy.Symbol("d_0", real=True)
+slope: Versor = G.from_real(v) * time.inverse() * distance
+start_distance: Vector = G.from_real(d_0) * distance
+elapsed: Vector = G.from_real(t) * time
+show(elapsed, slope, elapsed * slope + start_distance)
+
+# %% [markdown]
+# With a speed of $2$, a start of $1$ and a time of $3$. The distance line is laid over
+# the time line, and then the two are drawn at right angles.
+
+# %%
+figures.time_distance_lines(speed=2, start=1, time=3)
+
+# %%
+figures.time_and_distance(speed=2, start=1, time=3)
+
+# %% [markdown]
+# The rest of the notebook is about the plane, so the names go back:
+
+# %%
+set_basis_names()
 
 # %% [markdown]
 # ## Project onto $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, reject from them

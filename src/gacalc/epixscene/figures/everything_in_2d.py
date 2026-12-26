@@ -36,6 +36,9 @@ __all__: list[str] = [
     "sheared",
     "sheet_turned",
     "split",
+    "temperatures",
+    "time_and_distance",
+    "time_distance_lines",
     "tip_to_tail",
     "turn_in_frame",
     "turned_frame",
@@ -52,7 +55,7 @@ from collections.abc import Callable, Sequence
 
 import epix
 
-from gacalc.base import with_basis_names
+from gacalc.base import blade_latex, with_basis_names
 from gacalc.epixscene.bootstrap_live import (
     BLACK,
     BLUE,
@@ -79,8 +82,125 @@ from gacalc.epixscene.frame_scene import (
     patch,
     turn_mark,
 )
+from gacalc.epixscene.line_scene import (
+    count_across,
+    relative_lines_scene,
+    relative_number_line,
+)
 from gacalc.epixscene.scene2d import RELATIVE_GRID
 from gacalc.g2 import Vector, e_1, e_2
+
+
+def temperatures(celsius: float, fahrenheit: float, kelvin: float) -> PendingFigure:
+    """One temperature on three relative number lines, counted straight across: Celsius
+    (black, at the bottom), Fahrenheit (green) and Kelvin (blue). A position is ten
+    degrees Celsius. ``celsius``, ``fahrenheit`` and ``kelvin`` are the one temperature
+    read on each."""
+    position: float = celsius / 10
+    fig: PendingFigure
+    with relative_lines_scene(low=-5, high=11, lines=3) as fig:
+        relative_number_line(
+            line=0,
+            origin=0,
+            unit=1 / 10,
+            low=-40,
+            high=100,
+            color=BLACK,
+            text="",
+            step=20,
+        )
+        relative_number_line(
+            line=1,
+            origin=-32 / 18,
+            unit=1 / 18,
+            low=-40,
+            high=200,
+            color=GREEN,
+            text="",
+            step=40,
+        )
+        relative_number_line(
+            line=2,
+            origin=-27.315,
+            unit=1 / 10,
+            low=240,
+            high=380,
+            color=BLUE,
+            text="",
+            step=20,
+        )
+        count_across(
+            top_line=2,
+            top_at=position,
+            bottom_line=0,
+            bottom_at=position,
+            color=PURPLE,
+        )
+        line_number: int
+        reading: float
+        color: epix.Color
+        for line_number, reading, color in (
+            (0, celsius, BLACK),
+            (1, fahrenheit, GREEN),
+            (2, kelvin, BLUE),
+        ):
+            note(
+                at=Point(x=position + 0.9, y=line_number * 1.4 + 0.35),
+                text=f"${reading:g}$",
+                color=color,
+            )
+    return fig
+
+
+def time_distance_lines(speed: int, start: int, time: int) -> PendingFigure:
+    """The time line (black) and, relative to it, the distance line (purple): the
+    distance ``speed * time + start`` sits straight above its time. Each line is named
+    by its basis vector's current display symbol."""
+    reach: int = speed * time + start
+    fig: PendingFigure
+    with relative_lines_scene(low=-1, high=time + 1, lines=2) as fig:
+        relative_number_line(
+            line=0,
+            origin=0,
+            unit=1,
+            low=0,
+            high=time + 1,
+            color=BLACK,
+            text=f"${blade_latex(blade=(1,))}$",
+        )
+        relative_number_line(
+            line=1,
+            origin=-start / speed,
+            unit=1 / speed,
+            low=0,
+            high=reach + speed,
+            color=PURPLE,
+            text=f"${blade_latex(blade=(2,))}$",
+        )
+        count_across(
+            top_line=1,
+            top_at=time,
+            bottom_line=0,
+            bottom_at=time,
+            color=RED,
+        )
+    return fig
+
+
+def time_and_distance(speed: int, start: int, time: int) -> PendingFigure:
+    """``speed * time + start`` in the plane: the time along the first basis vector,
+    the distance along the second, each arrow labelled with its current name."""
+    reach: int = speed * time + start
+    fig: PendingFigure
+    with scene_around(points=[Point(x=time, y=0), Point(x=0, y=reach)]) as fig:
+        line(
+            tail=Point(x=0, y=start),
+            head=Point(x=time, y=reach),
+            color=PURPLE,
+            width=1.4,
+        )
+        dashed_arrow(tail=Point(x=time, y=0), head=Point(x=time, y=reach), color=RED)
+    return fig
 
 
 def tip_to_tail(a: Vector, b: Vector, values: PlotValues) -> PendingFigure:
