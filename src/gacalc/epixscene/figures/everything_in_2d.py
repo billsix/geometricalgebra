@@ -95,7 +95,7 @@ from gacalc.epixscene.line_scene import (
     relative_number_line,
     slanted_number_line,
 )
-from gacalc.epixscene.scene2d import RELATIVE_GRID
+from gacalc.epixscene.scene2d import NO_LENGTH, RELATIVE_GRID
 from gacalc.g2 import Vector, e_1, e_2
 
 
@@ -280,22 +280,37 @@ def multiples_line(a: Vector, values: PlotValues) -> PendingFigure:
 def stretched(
     a: Vector, b: Vector, point: Vector, image: Vector, values: PlotValues
 ) -> PendingFigure:
-    """The graph paper of ``a`` and ``b``, with ``point = 2 * a + 1 * b`` (blue) and its
-    image under doubling, ``image = 4 * a + 2 * b`` (purple): each is counted along
-    ``a`` and then along ``b``."""
+    """The graph paper of ``a`` and ``b``, with ``point`` (blue) and its image
+    ``image`` (purple): each is counted along ``a`` and then along ``b``.
+
+    Raises ``ValueError`` when ``a`` and ``b`` are parallel at the plot values, since
+    they then rule no graph paper to count on."""
     P_A: Point = point_at(value=a, values=values)
     P_B: Point = point_at(value=b, values=values)
     P_POINT: Point = point_at(value=point, values=values)
     P_IMAGE: Point = point_at(value=image, values=values)
+    # the area of the cell of the graph paper, signed
+    cell: float = P_A.x1() * P_B.x2() - P_A.x2() * P_B.x1()
+    if abs(cell) < NO_LENGTH:
+        raise ValueError(
+            "the graph paper needs two vectors that are not parallel; change the "
+            "plot values"
+        )
+
+    def along_a(p: Point) -> Point:
+        """The part of ``p`` counted along ``a`` on the graph paper of ``a`` and
+        ``b``."""
+        return ((p.x1() * P_B.x2() - p.x2() * P_B.x1()) / cell) * P_A
+
     fig: PendingFigure
     with scene_around(
-        points=[P_A, P_B, P_POINT, P_IMAGE, 4 * P_A],
+        points=[P_A, P_B, P_POINT, P_IMAGE, along_a(p=P_IMAGE)],
         relative_along=P_A,
         relative_across=P_B,
     ) as fig:
-        arrow(tail=2 * P_A, head=P_POINT, color=BLUE)
-        arrow(tail=4 * P_A, head=P_IMAGE, color=PURPLE)
-        dashed_arrow(tail=ORIGIN2, head=4 * P_A, color=PURPLE)
+        arrow(tail=along_a(p=P_POINT), head=P_POINT, color=BLUE)
+        arrow(tail=along_a(p=P_IMAGE), head=P_IMAGE, color=PURPLE)
+        dashed_arrow(tail=ORIGIN2, head=along_a(p=P_IMAGE), color=PURPLE)
         arrow(head=P_IMAGE, color=PURPLE, text=r"$f(\vec{\mathbf{p}})$")
         arrow(head=P_POINT, color=BLUE, text=r"$\vec{\mathbf{p}}$")
         arrow(head=P_A, color=BLACK, text=r"$\vec{\mathbf{a}}$", align=LabelPos.b)
@@ -1470,7 +1485,7 @@ def _addresses(
             align=LabelPos.b if below else LabelPos.t,
         )
     epix.label_color(color=BLACK)
-    epix.font_size(size="nsz")
+    epix.font_size(size="large")  # the size the scene set
 
 
 def points_turned(

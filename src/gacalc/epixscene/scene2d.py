@@ -93,6 +93,8 @@ BASIS: epix.Color = epix.black(intensity=0.6)
 _BASIS_SQUARE: float = 0.14
 # The axis lines, lighter still: they only orient the reader, and carry no label.
 AXIS_LINE: epix.Color = epix.black(intensity=0.4)
+#: A length below this is no length: a direction that short cannot be normalized.
+NO_LENGTH: float = 1e-9
 
 
 def basis_vectors() -> None:

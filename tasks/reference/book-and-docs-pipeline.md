@@ -261,7 +261,17 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
   - **Gotcha: `black(intensity=…)` is darkness.** As a pen, `epix.black(intensity=0.2)`
     is a light gray and `0.9` nearly black (checked by rendering, 2026-11-19).
   - **Gotcha: `epix.dot` takes the current label colour**, not the pen's, so set
-    `epix.label_color` before a dot.
+    `epix.label_color` before a dot. Checked by rendering, 2026-12-26: with a red pen
+    and a blue label color, the dot's eepic line is
+    `\put(…){\color{rgb_0000ff}$…\circle{…}$}`. For the same reason **a helper that sets
+    the label color sets it back to black before it returns**, so that the next dot or
+    label does not take a color left over from an earlier call
+    (`tests/test_epixscene_degenerate_values.py`).
+  - **A helper on degenerate plot values** (a reader may change them): a mark with
+    nothing to show is skipped (`right_angle` with a direction of no length,
+    `angle_mark` with two directions on one line), and a figure that cannot be drawn
+    raises `ValueError` ending "change the plot values" (`product_triangle_corners`,
+    `slanted_number_line`). The threshold is `scene2d.NO_LENGTH`.
   - **Gotcha: a tint of black fills dark.** `epix.black(intensity=…)` gives a gray
     *pen*, but as a `fill` it came out near-black in the eepic output; fill with an
     explicit `epix.rgb(…)` gray (`frame_scene.GRAY_FILL`).

@@ -157,7 +157,7 @@ figures.stack(inputs=inputs, output_at=output_at, outputs=outputs)
 # angle to the input, and the dots made the same line:
 
 # %%
-figures.habit(inputs=inputs, outputs=outputs)
+figures.habit(inputs=inputs, outputs=outputs, values=values)
 
 # %% [markdown]
 # Nothing in $f$ points up: its input and its output both point along

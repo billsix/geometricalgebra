@@ -65,6 +65,14 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Fixed
 
+- **Figure helpers on degenerate plot values** (`gacalc.epixscene`):
+  `frame_scene.right_angle` and `angle_mark` draw nothing where they divided by zero (a
+  direction of no length, two directions on one line), and
+  `frame_scene.product_triangle_corners` and `line_scene.slanted_number_line` raise a
+  `ValueError` that says to change the plot values. Nine helpers that set the label
+  color now set it back to black, and `plot_row`, `count_across` and `carried_paper`
+  draw their dots in the intended color.
+
 - `versor_from_vectors`, `rotor_from_vectors` and `versor_rotation` raise `ValueError`
   for two vectors that point in opposite directions, as `projection_rotation` does. The
   first used to return the zero versor and the other two a bare `ZeroDivisionError`.
