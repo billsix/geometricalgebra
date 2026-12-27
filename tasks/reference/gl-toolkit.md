@@ -72,34 +72,52 @@ imports them, so `import gacalc` stays numpy + sympy only.
 
 - **Matrices are row-major, `M @ column_vector`.** The transpose happens exactly at the
   `glUniformMatrix4fv` boundary (`GL_TRUE`). Do not "fix" that flag.
+
 - **A derived matrix stack cannot be changed.** `MatrixStack.modelview` and
   `modelviewprojection` are products computed on demand; `rotate_*`, `translate`,
   `scale`, `multiply`, `planar_shadow`, `set_current_matrix` and `push_matrix` raise
   `ValueError` for them (`matrix_stack._stored_top`, `_not_a_stack`).
+
 - **Winding is counter-clockwise everywhere.** Outward normals depend on it, so a new
   geometry builder documents its winding.
+
 - **`-1` means "uniform/attribute not present".** Justify each check on its own: gating
   one uniform's use on another's presence caused a real bug (`cayley_gl` documents it).
+
 - **GL constants are not `int`.** PyOpenGL constants subclass `int` at run time, but the
   type checker sees `OpenGL.constant.Constant`, so enum/bitfield parameters use
   `_pipeline.GLenum` (`int | Constant`), never a `# ty: ignore`.
+
 - **Shaders compose by string concatenation.** GLSL 330 has no `#include`, so
   `compile_program` appends a `project_*.glsl` snippet to the vertex shader. Each shader
   carries gacalc's license header as `//` comments above `#version`, which GLSL allows.
   All 17 vertex × snippet × geometry-shader combinations the toolkit uses were compiled
   and linked under Mesa on 2026-11-13.
+
 - **GL resources are freed through a registry.** Create handles with `_pipeline`'s
   builders so `cleanup()` releases them.
+
 - **A non-zero VAO stays bound.** macOS Core Profile requires one; `_pipeline` binds a
   default VAO on purpose and never binds 0.
+
 - **imgui's `GlfwRenderer(window)` replaces the key callback without chaining.** Set
   your `glfw.set_key_callback` *after* creating it. It also swallows the mouse-button
   callback, so poll `glfw.get_mouse_button` and gate on
   `imgui.get_io().want_capture_mouse`.
+
 - **Keep sympy out of the frame loop.** gacalc's general transform layer can return
   symbolic coefficients. If a visualization's frame time collapses, check coefficient
   types first. `cayleyscene.to_matrix` casts to float64 for exactly this reason
   (`tests/test_focus_to_matrix.py`).
+
+- **A widget whose label comes from data is drawn under a pushed ID.** Dear ImGui makes
+  a widget's ID from its label and its scope, and of two widgets with one ID only the
+  first reacts. `cayley_gl.render_tree` pushes each child group's place among its
+  siblings, and `grapher3d`'s Surface menu each surface's place in the list; a program
+  that calls `render_tree` for several top-level groups pushes an ID around each call.
+  `tests/test_gl_widget_ids.py` reads the IDs from a frame drawn with no window. The
+  rule in full: github.com/billsix/runClaudeInContainer
+  `tasks/reference/imgui-native-and-webassembly.md`, "Widget IDs: when to push one".
 
 ## The graphing calculators (`gacalc.gl.grapher2d`, `grapher3d`)
 

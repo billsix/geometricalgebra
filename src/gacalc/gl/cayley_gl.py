@@ -557,7 +557,13 @@ def render_tree(
     with `` o `` (the compose operator) between successive buttons so the row
     reads as function composition, e.g. ``[T] o [R_z]``.
     ``on_jump(start_time)``
-    is called when a button is clicked."""
+    is called when a button is clicked.
+
+    Titles come from the caller's scene, so two sibling groups may have the
+    same one.  Each child group is drawn under an ID made from its place among
+    its siblings, which keeps their tree nodes apart.  A caller that draws
+    several groups side by side does the same around each call:
+    ``imgui.push_id(index)`` before, ``imgui.pop_id()`` after."""
 
     def gui_button(
         button: cayleyscene.GuiButton,
@@ -588,8 +594,10 @@ def render_tree(
         # no new_line(): the last button isn't followed by same_line(), so the
         # next widget already falls to a new row -- an explicit new_line() here
         # would add a blank gap after each composed row.
-        for child in group.children:
+        for idx, child in enumerate(group.children):
+            imgui.push_id(idx)
             render_tree(child, on_jump)
+            imgui.pop_id()
         imgui.tree_pop()
 
 

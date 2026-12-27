@@ -86,6 +86,12 @@ the `git log` and `tasks/archive/` for the older history.
   parallel. The answer now depends on the angle only. Exact and symbolic input is
   unchanged. New: `base.is_negligible_product`, the shared test.
 
+- `gacalc.gl`: two sibling groups with the same title in `cayley_gl.render_tree`, and
+  two surfaces with the same label in `grapher3d.run`'s Surface menu, each get their own
+  widget ID. With one ID, the second tree node opened and closed with the first, and the
+  second menu item did not react. A program that draws several top-level groups with
+  `render_tree` wraps each call in `imgui.push_id(index)` / `imgui.pop_id()`.
+
 - `project` is linear over a value of several grades: `project(onto=e_1)(2 + 1 * e_1)`
   returned zero and now returns `2 + 1 * e_1`, each grade projected by itself.
 

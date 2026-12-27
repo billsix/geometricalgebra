@@ -1,41 +1,44 @@
-# Dear ImGui widgets whose labels come from data get an ID of their own
+# Widget IDs for labels that come from data
 
-**Status:** proposed — needs go-ahead
+**Completed:** 2026-12-27, on branch `ten-task-batch-2026-12-27`.
 
-**Priority:** 5
+**Asked for by:** William Emerison Six <billsix@gmail.com> (go-ahead 2026-12-27; found
+by reading the code on 2026-12-24).
 
-**Difficulty:** 2
+## What was wrong
 
-**Created:** 2026-12-24 (William Emerison Six <billsix@gmail.com>)
+Two places in the OpenGL viewers used a title or label that comes from data as a
+widget's ID. Dear ImGui makes an ID from the label and the scope, and of two widgets
+with one ID only the first reacts.
 
-## BLUF
-
-Two places in the OpenGL viewers use a title or label that comes from data as a widget's
-ID. Two groups or surfaces with the same name would clash, and the second would not
-react to a click. No clash was seen; this is from reading the code on 2026-12-24. Done
-means the two places push an ID, and a run with a checker finds no other clash.
-
-## Context (read first)
-
-- How IDs work and when to push one: github.com/billsix/runClaudeInContainer
-  `tasks/reference/imgui-native-and-webassembly.md`, "Widget IDs: when to push one". In
-  short, a widget's ID is made from its label and the scope it is in, and of two with
-  the same ID only the first takes clicks.
-- A check that finds every clash, not only one under the pointer, is in
-  github.com/billsix/spimulator: `port/gui/check_ids.py` (Python, imgui_bundle) and the
-  class `IdCheck` in `gui/imgui-wrapper.cpp` (C++). `port/gui/check.sh` runs both.
 - `src/gacalc/gl/cayley_gl.py`, `render_tree`: `imgui.tree_node(group.title)`. Two
-  sibling groups with one title share an ID and open and close together. The buttons in
-  the same function are safe: they push the label and its start.
-- `src/gacalc/gl/grapher3d.py`, the Surface menu: `menu_action(surface.label)`. The
-  caller of the grapher chooses the labels, so two may be equal.
-- github.com/billsix/Programming3DComputerGraphics draws its groups with `render_tree`
-  too, so the first fix covers it once it uses the new version.
+  sibling groups with one title shared an ID.
+- `src/gacalc/gl/grapher3d.py`, the Surface menu: one menu item per surface, labeled
+  with `surface.label`, which the caller of `run` chooses.
 
-## Plan
+## What was done
 
-1. Push an ID that tells the siblings apart in both places: the group's or the surface's
-   place in its list, since neither list changes while the window is open.
-2. Run the viewers with a checker like the one above, once with two equal titles, which
-   has to fail before step 1 and pass after it.
-3. `CHANGELOG.md`, if users of the library can meet the clash.
+- `render_tree` draws each child group between `imgui.push_id(index)` and
+  `imgui.pop_id()`, the index being the child's place among its siblings. Its docstring
+  tells a caller that draws several top-level groups to do the same around each call.
+- The Surface menu pushes each surface's place in the list around its item.
+- `tests/test_gl_widget_ids.py` draws a frame with no window and no GL context, wraps
+  `imgui.tree_node` to read each node's ID, and asserts that two sibling groups with one
+  title get different IDs and that a tree's IDs are the same on a second drawing.
+- `CHANGELOG.md` `[Unreleased]`, Fixed; `tasks/reference/gl-toolkit.md`, a convention.
+
+## Checks
+
+- The sibling test fails against the committed `render_tree` (two of three IDs equal)
+  and passes with the change.
+- The Surface menu was changed by reading only: its items are drawn only while the menu
+  is open, inside `run`, so no windowless test reaches them.
+- The format gate: clean. `pytest -m "not slow"` ran with the rest of the branch.
+
+## Left for another project
+
+github.com/billsix/Programming3DComputerGraphics calls `render_tree` for several
+top-level groups in a loop (`mvpvisualization/model.py`, `modelview.py`,
+`modelview2d.py`, `modelvieworthoprojection.py`). Two top-level groups with one title
+would still clash there until each call is wrapped in a pushed ID; its
+`tasks/imgui-widget-ids-check.md` is the place for that.
