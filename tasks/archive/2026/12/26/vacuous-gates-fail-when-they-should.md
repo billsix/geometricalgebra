@@ -49,5 +49,5 @@ job, since `proofs/` changed.
   a sum written through aliases.
 - The proof-graph check, the figure keyword gate and the generator's ruff step have
   their own tasks: `tasks/wire-proof-graph-check-into-make-docs.md`,
-  `tasks/epix-keyword-check-scans-figure-modules.md`,
+  `tasks/archive/2026/12/27/epix-keyword-check-scans-figure-modules.md`,
   `tasks/archive/2026/12/26/generator-medium-fixes-and-tests.md`.
