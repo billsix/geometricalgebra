@@ -230,7 +230,7 @@ to the concrete type.
 - A *blade* is a tuple of basis-vector indices, e.g. `(1, 2)` ≙ e₁ * e₂; **Euclidean
   signature is hardcoded** (eᵢeᵢ = 1). Full blade-dict contract — canonical keys and the
   `ValueError` on a non-canonical one, zero-omission, the eager/lazy hidden-zero split,
-  and the graded silent-drop ("exp() trap") — is in
+  and the graded own-blades-only raise ("exp() trap") — is in
   `tasks/reference/blade-dict-interchange.md`.
 - `Gn` (`gn.py`) is the slow-but-obviously-correct reference (eager `sympy.simplify`);
   `G` (`g*.py`) are the fast, lazy, code-generated specialized classes, provably

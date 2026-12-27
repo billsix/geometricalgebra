@@ -78,16 +78,23 @@ This is why `.simplified()` / `_repr_latex_` exist (show the lowest-terms form w
 mutating the stored fields), and why a lazy value can compare `==` to a simpler one even
 though their raw dicts differ.
 
-### 4. A graded type keeps ONLY its own blades (the "exp() trap")
+### 4. A graded type holds ONLY its own blades (the "exp() trap")
 
-A graded subtype's `from_blade_dict` keeps only the blades that type carries; **foreign
-keys are silently dropped** (they pass canonical validation — they just aren't this
-type's blades):
+A graded subtype's `from_blade_dict` holds only the blades that type carries; **a key
+for any other blade raises `ValueError`** (it passes canonical validation, but the type
+has no field for it). A full class `G` raises the same way on a blade of a higher
+dimension:
 
 ```
->>> Vector.from_blade_dict({(1,): 3, (2,): 4, (): 9, (1, 2): 5}).to_blade_dict()
-{(1,): 3, (2,): 4}                     # the scalar and e₁₂ are dropped
+>>> Vector.from_blade_dict({(1,): 3, (2,): 4, (): 9})
+ValueError: Vector cannot hold the basis blade 1; use the full class
+>>> g2.G.from_blade_dict({(3,): 1})
+ValueError: G cannot hold the basis blade e_3; use Gn
 ```
+
+The check is `base._require_own_blades`, called by every generated `from_blade_dict`.
+Until 2026-12-27 such a key was dropped without a word, which returned a value that was
+not the one asked for (`g2.G.from_blade_dict({(3,): 9})` was zero).
 
 Consequence — the trap: a result that carries a **new grade** must be built via
 **dispatching arithmetic**, never via `from_blade_dict` on the operand's own type. A
@@ -131,7 +138,7 @@ corrupt the value or a shared constant such as `e_1`.
   the eager `sympy.simplify` and the stored `frozendict` in `__post_init__`).
 - **The generated modules** — `from_blade_dict_method` in `tools/gen_specialized.py`
   emits each specialized class's `from_blade_dict`, which calls
-  `_require_canonical_blades` then keeps only its own blades (the silent-drop in §4).
+  `_require_canonical_blades`, then `_require_own_blades` (the raise in §4).
 
 ## Sources
 

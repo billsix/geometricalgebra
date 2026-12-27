@@ -806,7 +806,7 @@ ______________________________________________________________________
   interchange/constructor *primitive*, not user sugar, so a malformed key is a caller
   bug worth a loud error — replacing two *different* silent wrong answers (`Gn` stored
   the bad key raw → corrupt; the graded/full classes dropped it). Full contract (this +
-  zero-omission + the eager/lazy hidden-zero split + the graded silent-drop "exp()
+  zero-omission + the eager/lazy hidden-zero split + the graded own-blades-only "exp()
   trap") lives in `tasks/reference/blade-dict-interchange.md`. —
   `2026/07/29/validate-blade-dict-keys.md`,
   `2026/07/29/blade-dict-tests-and-comments.md`

@@ -65,6 +65,18 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Fixed
 
+- **Breaking:** a graded value combined with a `Gn` value, or with a value of another
+  dimension, gives the `Gn` result of the same computation, as the full class `G`
+  already did. `(1 * g2.Vector.e_1) * Gn(e_3)` returned the zero `g2.G`, `+` lost the
+  `e_3` term, and `g2.Scalar * g3.Vector` returned zero. The result type of these mixes
+  is now `Gn`, in both operand orders, for `+`, `-`, `*`, `^`, `dot`, `inner_product`
+  and the two contractions.
+
+- **Breaking:** `from_blade_dict` on a generated class raises `ValueError` on a blade
+  the class has no field for (`g3.Vector.from_blade_dict({(1, 2): 5})`,
+  `g2.G.from_blade_dict({(3,): 1})`). It used to drop the blade and return a value that
+  was not the one asked for. `Gn.from_blade_dict` holds any blade and is unchanged.
+
 - `project` is linear over a value of several grades: `project(onto=e_1)(2 + 1 * e_1)`
   returned zero and now returns `2 + 1 * e_1`, each grade projected by itself.
 
