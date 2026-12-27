@@ -561,7 +561,7 @@ space_folded
 
 # %%
 show_equal(
-    r"\text{the folded form}", space_folded, space_reciprocal[0], r"\vec{\mathbf{v}}^1"
+    r"\text{the folded form}", space_folded, space_reciprocal[0], r"\vec{\mathbf{b}}^1"
 )
 
 # %% [markdown]
@@ -582,7 +582,7 @@ show_equal(
     r"\frac{\vec{\mathbf{w}}_3}{|\vec{\mathbf{w}}_3|^2}",
     w_3_over_length,
     space_reciprocal[2],
-    r"\vec{\mathbf{v}}^3",
+    r"\vec{\mathbf{b}}^3",
 )
 
 # %% [markdown]

@@ -117,6 +117,10 @@ def test_geometric_product() -> None:
     assert_same(p * q, p.dot(q) + (p ^ q))
     # Space: the unit of volume commutes with a vector
     assert_same(g3.e_123 * p, p * g3.e_123)
+    # The plane: a basis vector times the unit of area is that vector a quarter
+    # turn on, so e_1 turns to e_2 and e_2 turns to -e_1
+    assert_same(g2.e_1 * g2.e_12, 1 * g2.e_2)
+    assert_same(g2.e_2 * g2.e_12, -1 * g2.e_1)
 
 
 def test_magnitude() -> None:
@@ -416,6 +420,25 @@ def test_magnitude_of_each_kind() -> None:
     assert_same((a * a).scalar_part(), a.magnitude() ** 2)
     # The plane, a bivector: the area of the parallelogram
     assert_same((a ^ b).magnitude() ** 2, a.area(b) ** 2)
+    # Space, a bivector: each number that is squared is the area of the shadow
+    # on a coordinate plane, the wedge of the two vectors' shadows there
+    p_1: Real
+    p_2: Real
+    p_3: Real
+    p_1, p_2, p_3 = p
+    q_1: Real
+    q_2: Real
+    q_3: Real
+    q_1, q_2, q_3 = q
+    shadow_areas: list[sympy.Expr] = [
+        p_1 * q_2 - p_2 * q_1,
+        p_1 * q_3 - p_3 * q_1,
+        p_2 * q_3 - p_3 * q_2,
+    ]
+    assert_same(
+        (p ^ q).magnitude() ** 2,
+        sum((area**2 for area in shadow_areas), start=sympy.Integer(0)),
+    )
     # The plane: base times height
     assert_same(
         (a ^ b).magnitude() ** 2,

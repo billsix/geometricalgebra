@@ -197,8 +197,8 @@ sympy.simplify(sympy.sympify(p.cosine(q)) ** 2 + sympy.sympify(p.abs_sin(q)) ** 
 # %% [markdown]
 # ### The area
 #
-# The area of the parallelogram, in coordinates. The three squared numbers are the
-# areas of its shadows on the three coordinate planes:
+# The area of the parallelogram, in coordinates. The three numbers that are squared are
+# the areas of its shadows on the three coordinate planes:
 
 # %%
 p.area(q)

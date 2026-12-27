@@ -457,7 +457,7 @@ show_mult(B_inverse, B_ab)
 
 # %%
 show_equal(
-    r"B^{-1} * (B * a)",
+    r"B^{-1} * B",
     at_values(B_inverse * B_ab, [(B_squared, B_squared_value)]),
     one,
     r"1",

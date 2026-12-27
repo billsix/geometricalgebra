@@ -233,20 +233,20 @@ show_equal(
 # %% [markdown]
 # ## The fundamental identity: $\vec{\mathbf{a}} * \vec{\mathbf{b}} = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$
 #
-# The two parts put back together:
+# The dot product and the wedge, each computed by itself and then added:
 
 # %%
-product.r_vector_part(0) + product.r_vector_part(2)
+a.dot(b) + (a ^ b)
 
 # %% [markdown]
-# It equals the whole product:
+# The sum equals the geometric product:
 
 # %%
 show_equal(
     r"\vec{\mathbf{a}} * \vec{\mathbf{b}}",
     product,
-    product.r_vector_part(0) + product.r_vector_part(2),
-    r"\text{its grade 0 part} + \text{its grade 2 part}",
+    a.dot(b) + (a ^ b),
+    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
 )
 
 # %% [markdown]
@@ -259,8 +259,9 @@ show_equal(
 #   $|\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}| / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)$,
 #   the companion to `cosine`; and
 # - the signed **`sine`**, 𝒢₂ only,
-#   $((\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}) \cdot (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)) / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)$,
-#   whose sign is the turn direction, so swapping the arguments negates it.
+#   $((\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)^{-1}) / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)$,
+#   the wedge divided by the unit of area and by the two lengths. Its sign is the turn
+#   direction, so swapping the arguments negates it.
 #
 # They agree in size, and $\cos(\theta)^2 + \sin(\theta)^2 = 1$ (Lagrange's identity,
 # <https://en.wikipedia.org/wiki/Lagrange%27s_identity>). The cosine of the angle from

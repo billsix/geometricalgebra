@@ -76,13 +76,14 @@ g2.e_2 * g2.e_1
 g2.e_12 * g2.e_12
 
 # %% [markdown]
-# A basis vector times the unit of area is the other basis vector, a quarter turn away:
+# A basis vector times the unit of area is that vector a quarter turn on.
+# $\vec{\mathbf{e}}_1$ turns to $\vec{\mathbf{e}}_2$:
 
 # %%
 g2.e_1 * g2.e_12
 
 # %% [markdown]
-# and
+# and $\vec{\mathbf{e}}_2$ turns to $-\vec{\mathbf{e}}_1$:
 
 # %%
 g2.e_2 * g2.e_12

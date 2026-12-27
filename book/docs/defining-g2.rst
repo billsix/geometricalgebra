@@ -48,9 +48,10 @@ parts, and those have names.
 
 The **grade** of a blade is the number of arrows it is made of. An element such as
 :math:`1 + \vec{\mathbf{e}}_1` mixes grades 0 and 1 and is none of the named kinds; it is a general
-element of :math:`\mathcal{G}_2`. Zero belongs to every kind. (Some books use "versor" for a product
-of vectors. In the plane the two meanings agree: every nonzero scalar-plus-bivector is a product of
-two vectors.)
+element of :math:`\mathcal{G}_2`. Zero belongs to every kind. (Some books call any product of
+invertible vectors a versor. In the plane, this page's versors are the products of an even number of
+vectors: every nonzero scalar-plus-bivector is a product of two vectors, and a product of an odd
+number of vectors is a vector.)
 
 Adding and subtracting
 ----------------------

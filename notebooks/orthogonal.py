@@ -108,7 +108,12 @@ turn_dot
 # It is zero:
 
 # %%
-show_equal(r"\text{the turn} \cdot \vec{\mathbf{x}}", turn_dot, 0, r"0")
+show_equal(
+    r"\vec{\mathbf{a}} \cdot \text{its quarter turn}",
+    turn_dot,
+    0,
+    r"0",
+)
 
 # %% [markdown]
 # ## 2. The rejection is orthogonal to what it was rejected from

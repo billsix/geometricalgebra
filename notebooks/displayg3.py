@@ -59,7 +59,7 @@ warnings.filterwarnings("error", category=RuntimeWarning)
 
 # Bare names for the full-G basis constants, so the code reads like the math.
 # These are the FULL 𝒢₃ constants (e_1 here is G.e_1), not the graded Vector that
-# `from gacalc.g3 import e_1` gives; every value in this notebook is a G.
+# `from gacalc.g3 import e_1` gives.
 e_1: G = G.e_1
 e_2: G = G.e_2
 e_3: G = G.e_3

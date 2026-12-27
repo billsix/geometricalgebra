@@ -88,6 +88,10 @@ a_reciprocal: MultiVectorBase = reciprocal[0].simplified()
 a_reciprocal
 
 # %% [markdown]
+# That is $\vec{\mathbf{b}} * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})^{-1}$. Proof of
+# the coordinates: `recip1_vec` in `proofs/GacalcProofs/ReciprocalFrame2D.lean`.
+
+# %% [markdown]
 # and the second, $\vec{\mathbf{b}}^1$:
 
 # %%
@@ -95,8 +99,8 @@ b_reciprocal: MultiVectorBase = reciprocal[1].simplified()
 b_reciprocal
 
 # %% [markdown]
-# That is $\vec{\mathbf{b}} * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})^{-1}$. Proof of
-# the coordinates: `recip1_vec` in `proofs/GacalcProofs/ReciprocalFrame2D.lean`.
+# That is $-\vec{\mathbf{a}} * (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}})^{-1}$. Proof
+# of the coordinates: `recip2_vec` in the same file.
 
 # %% [markdown]
 # $\vec{\mathbf{a}}^1$ has dot product $1$ with $\vec{\mathbf{a}}$:
