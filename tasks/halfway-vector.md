@@ -91,16 +91,47 @@ wants its twin.
 Not in this task: any change to `lit_surface.frag`, and the release that the graphics
 course would pin (the maintainer tags and publishes).
 
-## Open questions
+## Lean: what exists and what this task adds
 
-1. Which result should the method return: (a) the unit halfway vector, as lighting
-   wants, or (b) `|b| * a + |a| * b`, as the versor derivation writes it, with the
-   caller normalizing? (Recommended: (a), with (b) reachable as a second method only if
-   question 2 says so.)
-2. Should the unnormalized form `|b| * a + |a| * b` also be public, so that the
-   notebook, the test and the figure call it by name? (Recommended: yes; it is the one
-   whose symbolic form the book prints.)
-3. What name: `a.halfway_to(b)`, `Vector.halfway_vector(a, b)` as a classmethod like
-   `versor_from_vectors`, or `angle_bisector`? (Recommended: a classmethod
-   `halfway_vector(a, b)`, the lighting term, with `angle_bisector` for the unnormalized
-   one if question 2 is yes.)
+Checked 2026-12-27. The unnormalized `bisector` is defined in both algebras, and
+`cos_between_bisector` proves that it makes equal angles with its two vectors. **The
+unit halfway vector that lighting uses has no Lean definition and no theorem.** Add, in
+𝒢₂ and 𝒢₃ (a new file `proofs/GacalcProofs/HalfwayVector.lean`, imported by the root
+module):
+
+- `halfwayVector a b`, defined as
+  `normalizeVec (add (normalizeVec a) (normalizeVec b))`, the formula the Python method
+  and the shader compute;
+- `halfwayVector_eq_normalizeVec_bisector`: it is the `bisector` scaled to length 1, so
+  the two forms in "The two forms" name one direction;
+- `magnitude_halfwayVector`: its length is 1, for nonzero `a` and `b` that are not
+  opposite (stated as `bisector a b` having nonzero `normSq`);
+- `cos_between_halfwayVector`: it makes equal angles with `a` and `b`, from
+  `cos_between_bisector`.
+
+Each carries a `twin:` comment shared with its Python test. Gate: `make lean`.
+
+## Decisions
+
+William Emerison Six <billsix@gmail.com>, 2026-12-27, answering the three questions this
+task first listed:
+
+1. **Two functions, both public.** "make a halfway_vector and a
+   halfway_vector_normalised method". `halfway_vector` is `|b| * a + |a| * b`, the one
+   the versor derivation writes; the normalized one is that vector at length 1, which is
+   Blinn-Phong's `H`.
+2. **Each exists as a classmethod and as an instance method, the instance one calling
+   the class one.** "you could make both, where the instance one calls the class one".
+
+The agent's calls, each cheap to reverse before a release:
+
+- **The second name is spelled `halfway_vector_normalized`**, with a z: the project
+  writes American English in new identifiers, and the existing method is `normalize`.
+- **The instance methods are `a.halfway_to(b)` and `a.halfway_to_normalized(b)`.** One
+  class cannot hold a classmethod and an instance method of the same name, so the
+  instance pair needs its own; the classmethods are `Vector.halfway_vector(a, b)` and
+  `Vector.halfway_vector_normalized(a, b)`, beside `versor_from_vectors`.
+- **The three hand-written copies call `halfway_vector`** (plan step 4).
+- **Lean keeps the name `bisector`** for the unnormalized vector, and its doc comment
+  names the Python method; the new definition is `halfwayVectorNormalized` (the section
+  above calls it `halfwayVector`).
