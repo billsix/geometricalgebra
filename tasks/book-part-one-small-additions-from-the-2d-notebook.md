@@ -44,9 +44,10 @@ passes.
 3. **Operations on a general element** (proposal 7). In `book/docs/defining-g2.rst`,
    four short sections: the grade `r` part, the reverse, the size of any element, the
    inverse as reverse over size squared. Each ends with a link to its reference
-   notebook. No node: these are definitions. While there, see the versor definition
-   finding in §3.3 of the review (tracked by
-   `tasks/fix-false-statements-on-reader-pages.md`), which touches the same page.
+   notebook. No node: these are definitions. The versor definition finding in §3.3 of
+   the review touched the same page and is corrected (2026-12-27,
+   `tasks/archive/2026/12/27/fix-false-statements-on-reader-pages.md`): the page's
+   parenthesis now says its versors are the products of an even number of vectors.
 4. **Name the exponential** (proposal 8). In `book/docs/geometric-product.rst`, where
    the full-angle rotor is introduced: one sentence and one equation naming it
    `e^{θ * I}`, so `blade-square-sign.rst`'s "the exponential map that builds rotors"
