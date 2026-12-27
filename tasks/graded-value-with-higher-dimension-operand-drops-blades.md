@@ -1,6 +1,6 @@
 # A graded value combined with a higher-dimension operand drops blades
 
-**Status:** proposed — needs go-ahead
+**Status:** approved, not started (decision recorded 2026-12-27)
 
 **Priority:** 2
 
@@ -17,6 +17,32 @@ wrong answer with no error. The generated fallback for graded types coerces the 
 operand to the dimension's full class, which discards blades it cannot hold. Done means
 the mixed operations either give the right `Gn` value or raise, in both operand orders,
 with tests.
+
+## Start here (cold start)
+
+- Nothing of this task is started: no code, test or page has changed for it.
+- Branch off `master` (which holds the 2026-12-26 review batch and the fixes for
+  follow-ups F2, F4, F5 and F8), commit unsigned (`git commit --no-gpg-sign`), run the
+  format gate before each commit, and `make ci-local` before asking for the merge.
+- Run project code in the container: `make shell-exec EXPOSE_PORT= CMD="..."`. The
+  everyday tests are `make shell-exec EXPOSE_PORT= CMD='pytest -m "not slow" -q'` (2245
+  passed, 2 skipped on 2026-12-27).
+- `make ci-local` leaves a lean image tagged `gacalc:latest`. Tag the full image first
+  (`podman tag localhost/gacalc:latest localhost/gacalc:full-before-ci-local`) and tag
+  it back afterwards, or ePiX and Lean are missing from later runs.
+- The gate tools are pinned in `constraints.txt` (`ty` 1.5.0, `ruff` 0.17.8, `pytest`
+  9.2.0).
+- Read first: `tools/gen_specialized.py`, function `dispatch_method` (its `case _` arm
+  is the fallback) and the nested helper `coerce_pair_gn` further down, which builds the
+  `left/right: Gn = Gn.from_blade_dict(...)` pair the full class uses; then
+  `tasks/reference/code-generator-architecture.md`.
+- Regenerate g1 to g3 with
+  `make shell-exec EXPOSE_PORT= CMD="python tools/gen_specialized.py"`;
+  `make check-generated` proves the generator deterministic. `make test-all-dims`
+  generates g1 to g5 and takes about 1.5 hours: run it in the background to a log.
+- Related: `tasks/test-g4-g5-before-dist.md` (the gate that would catch this fault) and
+  `tasks/archive/2026/12/27/project-wrong-on-mixed-grade-values.md` (F2, which made
+  `project` raise on a bad `onto`; a model for the changelog wording of a new error).
 
 ## Context
 
@@ -42,8 +68,8 @@ with tests.
 1. Write the failing tests first: each graded type of g2 and g3 against a `Gn` value and
    against a graded value of the other dimension, for `+`, `-`, `*`, `^` and the dot, in
    both orders, compared with the same computation done wholly in `Gn`.
-2. Change the fallback as question 1 decides; make `from_blade_dict` raise on a key the
-   class cannot hold, in every generated class.
+2. Change the fallback to widen to `Gn` (decision 1); make `from_blade_dict` raise on a
+   key the class cannot hold, in every generated class.
 3. Regenerate; `make check-generated`.
 4. `CHANGELOG.md` `[Unreleased]`: a Fixed entry (a result type changes for these mixes).
 
@@ -51,7 +77,20 @@ Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` whe
 book page or figure changed; `make ci-local` before the merge request.
 `make test-all-dims` once, since the generator changed.
 
+## Decisions
+
+1. **The mixed operation widens to `Gn`**, as the full class `G` does; it does not
+   raise. A graded value of one dimension combined with a `Gn` value, or with a value of
+   a higher dimension, returns the `Gn` result of the same computation done wholly in
+   `Gn`, in both operand orders. (William Emerison Six <billsix@gmail.com>, 2026-12-27;
+   the agent's recommendation, accepted.)
+   - Why: `g2.G.e_1 + Gn(e_3)` already widens, and the reversed order of the failing
+     product already returns the right `Gn`; raising would make the graded types
+     stricter than the full class they stand for.
+   - `from_blade_dict` raising on a key the class cannot hold (plan step 2) is not part
+     of this question and stays in the plan; it is a breaking change for a caller who
+     relied on the silent zero, so mark it so in `CHANGELOG.md`.
+
 ## Open questions
 
-1. Should the mixed operation widen to `Gn`, as the full class `G` does (the agent's
-   recommendation), or raise a `TypeError`?
+None.
