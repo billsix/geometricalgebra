@@ -118,10 +118,80 @@ def test_volume_is_base_area_times_height() -> None:
 def test_bisector_makes_equal_angles(a: MultiVectorBase, b: MultiVectorBase) -> None:
     """With ``h = |b| * a + |a| * b``: ``(a · h) / |a| = (b · h) / |b|``, which is the
     equality of the two cosines, each times ``|h|``."""
-    h: MultiVectorBase = a * b.magnitude() + b * a.magnitude()
+    h: MultiVectorBase = a.halfway_to(b)
     assert is_zero(
         a.dot(h).scalar_part() * b.magnitude() - b.dot(h).scalar_part() * a.magnitude()
     )
+
+
+# The unit halfway vector (Blinn-Phong's H) is checked with numbers: its symbolic
+# form nests one square root inside another, which sympy does not simplify to zero.
+LIGHT_AND_EYE: pytest.MarkDecorator = pytest.mark.parametrize(
+    ("a", "b"),
+    [
+        pytest.param(3 * g2.e_1 + 4 * g2.e_2, 5 * g2.e_1 - 12 * g2.e_2, id="plane"),
+        pytest.param(
+            1 * g3.e_1 + 2 * g3.e_2 + 2 * g3.e_3,
+            4 * g3.e_1 - 3 * g3.e_3,
+            id="space",
+        ),
+    ],
+)
+
+
+# twin: GacalcProofs.G2.magnitude_halfwayVectorNormalized
+# twin: GacalcProofs.G3.magnitude_halfwayVectorNormalized
+@LIGHT_AND_EYE
+def test_unit_halfway_vector_has_length_one(
+    a: MultiVectorBase, b: MultiVectorBase
+) -> None:
+    """``|H| = 1``."""
+    assert is_zero(squared_length(a.halfway_to_normalized(b)) - 1)
+
+
+# twin: GacalcProofs.G2.cos_between_halfwayVectorNormalized
+# twin: GacalcProofs.G3.cos_between_halfwayVectorNormalized
+@LIGHT_AND_EYE
+def test_unit_halfway_vector_makes_equal_angles(
+    a: MultiVectorBase, b: MultiVectorBase
+) -> None:
+    """``cos`` of the angle from ``a`` to ``H`` equals that from ``b`` to ``H``."""
+    H: MultiVectorBase = a.halfway_to_normalized(b)
+    assert is_zero(a.cosine(H) - b.cosine(H))
+
+
+# twin: GacalcProofs.G2.halfwayVectorNormalized_eq_normalizeVec_add
+# twin: GacalcProofs.G3.halfwayVectorNormalized_eq_normalizeVec_add
+@LIGHT_AND_EYE
+def test_unit_halfway_vector_is_the_normalized_sum_of_unit_vectors(
+    a: MultiVectorBase, b: MultiVectorBase
+) -> None:
+    """``H = normalize(â + b̂)``, the form a shader writes."""
+    shader_form: MultiVectorBase = (a.normalize() + b.normalize()).normalize()
+    assert all(
+        is_zero(left - right)
+        for left, right in zip(a.halfway_to_normalized(b), shader_form, strict=True)
+    )
+
+
+def test_halfway_class_and_instance_forms_agree() -> None:
+    """``Vector.halfway_vector(a, b)`` is ``a.halfway_to(b)``, and likewise at
+    length 1."""
+    a: g3.Vector = 1 * g3.e_1 + 2 * g3.e_2 + 2 * g3.e_3
+    b: g3.Vector = 4 * g3.e_1 - 3 * g3.e_3
+    assert g3.Vector.halfway_vector(a, b) == a.halfway_to(b)
+    assert g3.Vector.halfway_vector(a, b) == 5 * a + 3 * b
+    assert g3.Vector.halfway_vector_normalized(a, b) == a.halfway_to_normalized(b)
+
+
+def test_unit_halfway_vector_needs_a_direction() -> None:
+    """Opposite vectors, and a zero vector, have no halfway direction."""
+    with pytest.raises(ValueError, match="no direction is halfway"):
+        g3.Vector.halfway_vector_normalized(1 * g3.e_1, -2 * g3.e_1)
+    with pytest.raises(ValueError, match="no direction is halfway"):
+        g3.Vector.halfway_vector_normalized(g3.Vector.zero(), 1 * g3.e_2)
+    with pytest.raises(ValueError):
+        g3.Vector.halfway_vector(g3.e_1 * g3.e_2, 1 * g3.e_1)
 
 
 # twin: GacalcProofs.G2.equidistant_iff_perp_bisector

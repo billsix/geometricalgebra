@@ -3411,7 +3411,7 @@ show_equal(
 # zero and a half turn has no bisector; that case is left out.)
 
 # %%
-h: Vector = G.from_real(b.magnitude()) * a + G.from_real(a.magnitude()) * b
+h: Vector = a.halfway_to(b)
 h
 
 # %%

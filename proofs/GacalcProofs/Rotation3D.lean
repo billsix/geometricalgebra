@@ -55,7 +55,8 @@ open Real
 
 /-- The **half-angle (bisector) vector** of `from`/`to`: `h = |to|*from + |from|*to`.
     Scale each vector by the *other's* magnitude and add — the sum bisects the angle
-    (`base.py` `versor_from_vectors`, the `h` there). Uses the general `magnitude = √normSq`
+    (`base.py` `halfway_vector`, the `h` of `versor_from_vectors`; at length 1,
+    `HalfwayVector.lean`). Uses the general `magnitude = √normSq`
     (all grades), which agrees with `√(a·a)` on a vector. -/
 noncomputable def bisector (fromV toV : G3) : G3 :=
   add (smul (magnitude toV) fromV) (smul (magnitude fromV) toV)

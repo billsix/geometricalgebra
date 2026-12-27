@@ -3710,7 +3710,7 @@ class MultiVectorBase(abc.ABC):
 
         Derivation (write ``a = from_vector``, ``b = to_vector``).  Scale each
         input by the *other's* length and add -- this is the half-angle, or
-        angle-bisector, vector::
+        angle-bisector, vector (:meth:`halfway_vector`)::
 
             h  =  |b| * a  +  |a| * b
 
@@ -4015,6 +4015,170 @@ class MultiVectorBase(abc.ABC):
                 f"{method_name}() is defined for a scalar + bivector versor; "
                 f"this value also has grade(s) {stray}"
             )
+
+    @classmethod
+    def halfway_vector(cls, a: _OperandT, b: _OperandT) -> _OperandT:
+        r"""The vector halfway between ``a`` and ``b``: ``h = |b| * a + |a| * b``.
+
+        Scale each vector by the *other's* length and add.  Both ``|b| * a`` and
+        ``|a| * b`` have length ``|a| * |b|``, so the two and their sum make a
+        rhombus, and ``h`` is its diagonal: it makes the same angle with ``a`` as
+        with ``b``, half of the angle between them.  Its length is
+        ``2 * |a| * |b| * cos(θ/2)``, so it is *not* a unit vector; lighting wants
+        :meth:`halfway_vector_normalized`.  The sum ``a + b`` alone is halfway only
+        when ``|a| = |b|``.
+
+        This is the ``h`` that :meth:`versor_from_vectors` is derived from
+        (``h * a = |a| * R``).  For opposite vectors ``h`` is the zero vector: a half
+        turn has no halfway direction.
+
+        Args:
+            a: one vector.
+            b: the other vector.
+
+        Returns:
+            the vector ``|b| * a + |a| * b``, of the arguments' own type.
+
+        Raises:
+            ValueError: if either argument is not a vector (grade 1).
+
+        Examples:
+            Halfway between ``e_1`` and ``e_2`` is their diagonal:
+
+            >>> from gacalc.g3 import Vector, e_1, e_2
+            >>> Vector.halfway_vector(1 * e_1, 1 * e_2) == 1 * e_1 + 1 * e_2
+            True
+
+            The lengths change the length of the result and not its direction,
+            which ``a + b`` would not manage:
+
+            >>> h: Vector = Vector.halfway_vector(1 * e_1, 3 * e_2)
+            >>> h == 3 * e_1 + 3 * e_2
+            True
+            >>> 1 * e_1 + 3 * e_2 == h
+            False
+
+            Opposite vectors have no halfway direction:
+
+            >>> Vector.halfway_vector(1 * e_1, -2 * e_1) == Vector.zero()
+            True
+        """
+        MultiVectorBase.require_vectors((a, b))
+        return a * b.magnitude() + b * a.magnitude()
+
+    @classmethod
+    def halfway_vector_normalized(cls, a: _OperandT, b: _OperandT) -> _OperandT:
+        r"""The unit vector halfway between ``a`` and ``b``:
+        :meth:`halfway_vector` rescaled to length 1.
+
+        It equals ``(â + b̂)`` normalized, for the unit vectors ``â`` and ``b̂``.  In
+        Blinn-Phong lighting it is ``H``: with ``L`` the direction to the light and
+        ``V`` the direction to the eye, ``H`` is halfway between them, and the
+        highlight is brightest where the surface normal ``N`` lines up with ``H``
+        (the specular term is a power of ``N · H``).
+
+        Args:
+            a: one nonzero vector.
+            b: the other nonzero vector, not opposite to ``a``.
+
+        Returns:
+            the unit vector in the direction of ``|b| * a + |a| * b``, of the
+            arguments' own type.
+
+        Raises:
+            ValueError: if either argument is not a vector (grade 1), or if no
+                direction is halfway between them: one of them is zero, or they
+                point in opposite directions.
+
+        Examples:
+            The light is along ``e_1`` and the eye along ``e_2``, at any distances;
+            ``H`` is the unit diagonal:
+
+            >>> import sympy
+            >>> from gacalc.g3 import Vector, e_1, e_2, e_3
+            >>> L: Vector = 5 * e_1
+            >>> V: Vector = 2 * e_2
+            >>> H: Vector = Vector.halfway_vector_normalized(L, V)
+            >>> H == (1 * e_1 + 1 * e_2) / sympy.sqrt(2)
+            True
+            >>> H.magnitude()
+            1
+
+            ``N · H``, the number the specular term raises to a power, for a
+            surface that faces the eye:
+
+            >>> N: Vector = 1 * e_2
+            >>> N.dot(H).scalar_part() == 1 / sympy.sqrt(2)
+            True
+
+            Floats in, floats out:
+
+            >>> F: Vector = Vector.halfway_vector_normalized(1.0 * e_1, 1.0 * e_3)
+            >>> round(F.coefficient(e_1), 6), round(F.coefficient(e_3), 6)
+            (0.707107, 0.707107)
+
+            Opposite vectors have no halfway direction:
+
+            >>> Vector.halfway_vector_normalized(1 * e_1, -1 * e_1)
+            ... # doctest: +ELLIPSIS
+            Traceback (most recent call last):
+                ...
+            ValueError: halfway_vector_normalized: no direction is halfway ...
+        """
+        h: _OperandT = cls.halfway_vector(a, b)
+        # _coef_eq simplifies a symbolic magnitude, so a zero is found here and
+        # not handed to normalize
+        if _coef_eq(h.magnitude_squared(), 0):
+            raise ValueError(
+                "halfway_vector_normalized: no direction is halfway between a zero "
+                f"vector and another, or between opposite vectors: {a!r}, {b!r}"
+            )
+        return h.normalize()
+
+    def halfway_to(self, other: typing.Self) -> typing.Self:
+        """The vector halfway between this vector and ``other``:
+        ``|other| * self + |self| * other`` (:meth:`halfway_vector`, as a method of
+        the vector).
+
+        Args:
+            other: the other vector.
+
+        Returns:
+            Self: the halfway vector, not of unit length.
+
+        Raises:
+            ValueError: if either is not a vector (grade 1).
+
+        Examples:
+            >>> from gacalc.g2 import Vector, e_1, e_2
+            >>> a: Vector = 1 * e_1
+            >>> a.halfway_to(3 * e_2) == 3 * e_1 + 3 * e_2
+            True
+        """
+        return type(self).halfway_vector(self, other)
+
+    def halfway_to_normalized(self, other: typing.Self) -> typing.Self:
+        """The unit vector halfway between this vector and ``other``
+        (:meth:`halfway_vector_normalized`, as a method of the vector).
+
+        Args:
+            other: the other nonzero vector, not opposite to this one.
+
+        Returns:
+            Self: the unit halfway vector.
+
+        Raises:
+            ValueError: if either is not a vector (grade 1), or if no direction is
+                halfway between them (one is zero, or they are opposite).
+
+        Examples:
+            >>> import sympy
+            >>> from gacalc.g2 import Vector, e_1, e_2
+            >>> L: Vector = 5 * e_1
+            >>> L.halfway_to_normalized(2 * e_2) == (1 * e_1 + 1 * e_2) / sympy.sqrt(2)
+            True
+        """
+        return type(self).halfway_vector_normalized(self, other)
 
     @classmethod
     def bivector_from_vectors(
