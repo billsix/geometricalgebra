@@ -17,21 +17,21 @@ The maintainer asked for the work on 2026-12-27 ("make a branch, do the work").
   `PyOpenGL` 3.1.10 to 4.0.0. `matplotlib` and its dependencies, `pandas`, `bleach` and
   `httpx` left the set; `pytest` and its dependencies joined it.
 - `PyOpenGL` 4 ships type stubs, which raised two findings in `src/gacalc/gl/`: an
-  unused `ty: ignore` in `cayley_gl.py` (removed) and a draw mode typed
-  `int | Constant` in `grapher2d.py` (now `int`, which a GL constant is).
+  unused `ty: ignore` in `cayley_gl.py` (removed) and a draw mode typed `int | Constant`
+  in `grapher2d.py` (now `int`, which a GL constant is).
 - `CLAUDE.md` names `pytest` among the pinned gate tools.
 
 ## Checks
 
 A full `make image` on the new pins. The format gate passed. `pytest -m "not slow"`
 collected the same tests as before the change: 2245 passed, 2 skipped.
-`basedpyright notebooks/`: 0 errors. `make docs` and `make ci-local FULL=1` were run
-for the branch after this commit; their results are in the merge request.
+`basedpyright notebooks/`: 0 errors. `make docs` and `make ci-local FULL=1` were run for
+the branch after this commit; their results are in the merge request.
 
 ## Not done
 
-- No window was opened with `PyOpenGL` 4: the graphers and the Cayley viewer are
-  checked by their headless tests only.
-- `sympy`, `pandas`, `setuptools` and `wheel` are still installed from dnf as well
-  (the review's §8.4). `pandas` is no longer in the pinned set, so the dnf copy is the
-  only one. No open task covers these.
+- No window was opened with `PyOpenGL` 4: the graphers and the Cayley viewer are checked
+  by their headless tests only.
+- `sympy`, `pandas`, `setuptools` and `wheel` are still installed from dnf as well (the
+  review's §8.4). `pandas` is no longer in the pinned set, so the dnf copy is the only
+  one. No open task covers these.
