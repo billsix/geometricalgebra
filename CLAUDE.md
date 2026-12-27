@@ -581,7 +581,13 @@ containerized `make` target over a "run it on your host" instruction.
 
 - **`make generate`** / **`make generate-all`** (g1–g5) / **`make test-all-dims`** (the
   full-dim gate: generates g1–g5, runs `ty check --no-respect-ignore-files src` over
-  them in full context, then the suite).
+  them in full context, then the suite). `tests/test_conformance.py`,
+  `test_sandwich_grades.py` and `test_odd.py` build their g4/g5 cases from
+  `tests/_helpers.py`'s `release_only_modules()`, and each reports a dimension that is
+  not generated as a skip (a failure under `GACALC_REQUIRE_DIMS=4,5`, which `make dist`
+  and `make test-all-dims` set). **`make dist` runs those three files before the build;
+  `make release` refuses to upload unless `make test-all-dims` passed on the same tree**
+  (its stamp is `output/test-all-dims.passed`).
 
 - **`make lean`** — build + verify the Lean 4 / Mathlib proofs in `proofs/`
   (machine-checked math behind the GA derivations; an independent oracle, NOT a check of

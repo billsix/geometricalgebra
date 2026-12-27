@@ -308,15 +308,34 @@ generate: ## Generate the specialized algebras (g1/g2/g3.py -- the dev default) 
 generate-all: ## Generate ALL algebras incl. g4/g5 (SLOW: g5 ~87 min) -- release/CI
 	GACALC_DIMS=$(ALL_DIMS) python3 tools/gen_specialized.py
 
+# What identifies the tree a gate ran on: the commit, and a hash of the tracked
+# changes not yet committed.  `test-all-dims` records it when it passes, and
+# `release` refuses to upload from any other tree.
+TREE_ID = $$(git rev-parse HEAD) $$(git diff HEAD | git hash-object --stdin)
+ALL_DIMS_STAMP := $(CURDIR)/output/test-all-dims.passed
+# The test files that build g4/g5 cases when those modules are present.
+HIGH_DIMENSION_TESTS := tests/test_sandwich_grades.py tests/test_conformance.py \
+	tests/test_odd.py
+
 .PHONY: test-all-dims
 # The full-dim gate: generate every algebra (g1--g5), type-check them in full context
 # (ty over src/ including the gitignored generated modules), then run the suite.
-test-all-dims: image ## (container) full-dim gate: generate g1..g5, ty-check them, run the suite (SLOW ~1.5h)
+# GACALC_REQUIRE_DIMS makes a test file fail, not skip, if g4 or g5 did not import.
+# The stamp reads "running" until the suite has passed, so a failed run leaves no pass.
+test-all-dims: image ## (container) full-dim gate: generate g1..g5, ty-check them, run the suite (SLOW ~1.5h); `make release` needs it to have passed on the same tree
+	mkdir -p $(dir $(ALL_DIMS_STAMP))
+	echo running > $(ALL_DIMS_STAMP)
 	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm \
 		-v $(CURDIR):/gacalc:Z \
 		--entrypoint /bin/bash \
 		$(CONTAINER_NAME) \
-		-c 'set -e; source /venv/bin/activate; cd /gacalc; GACALC_DIMS=$(ALL_DIMS) python tools/gen_specialized.py; ty check --no-respect-ignore-files src; python -m pytest'
+		-c 'set -e; source /venv/bin/activate; cd /gacalc; GACALC_DIMS=$(ALL_DIMS) python tools/gen_specialized.py; ty check --no-respect-ignore-files src; GACALC_REQUIRE_DIMS=4,5 python -m pytest'
+	echo "$(TREE_ID)" > $(ALL_DIMS_STAMP)
+
+.PHONY: require-test-all-dims
+require-test-all-dims: ## (host) fail unless `make test-all-dims` passed on this exact tree
+	@[ -f $(ALL_DIMS_STAMP) ] && [ "$$(cat $(ALL_DIMS_STAMP))" = "$(TREE_ID)" ] \
+		|| { echo "make test-all-dims has not passed on this tree (this commit and its uncommitted changes); run it first (about 1.5 hours)"; exit 1; }
 
 # Run INSIDE the container (like `test`): both steps need sympy to regenerate the
 # g*.py, which a bare CI runner lacks -- so `image` is a prerequisite and the work
@@ -523,6 +542,7 @@ dist: image ## Build sdist + wheel INSIDE the container -> $(DIST_DIR) on the ho
 		$(CONTAINER_NAME) \
 		-c 'set -e; source /venv/bin/activate; cd /gacalc; \
 		    GACALC_DIMS=$(ALL_DIMS) python tools/gen_specialized.py; \
+		    GACALC_REQUIRE_DIMS=4,5 python -m pytest -p no:cacheprovider -m "not slow" $(HIGH_DIMENSION_TESTS); \
 		    python -m build --no-isolation --outdir /dist'
 
 .PHONY: upload
@@ -551,7 +571,7 @@ upload-test: dist ## (container) upload $(DIST_DIR)/* to TestPyPI to rehearse; -
 		-c 'source /venv/bin/activate; twine check /dist/* && twine upload $(TWINE_VERBOSE) --repository testpypi /dist/*'
 
 .PHONY: release
-release: dist ## (host) version-tag guard + (container) upload + (host) git tag
+release: require-test-all-dims dist ## (host) full-dim gate + version-tag guards, (container) upload, (host) git tag
 	@git rev-parse "v$(VERSION)" >/dev/null 2>&1 \
 		&& { echo "tag v$(VERSION) already exists -- bump version in pyproject.toml"; exit 1; } \
 		|| true

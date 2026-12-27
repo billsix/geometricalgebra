@@ -24,12 +24,16 @@ cross-product direction), ``a`` is **in** the plane, and ``a + perp`` **mixes** 
 """
 
 import dataclasses
-import importlib
 import typing
 from types import ModuleType
 
 import pytest
 import sympy
+from _helpers import (
+    RELEASE_ONLY_DIMENSIONS,
+    release_only_modules,
+    require_release_only_dimension,
+)
 
 import gacalc.g3 as g3
 from gacalc.base import MultiVectorBase
@@ -132,13 +136,7 @@ def test_sandwich_grade_preservation_is_one_coefficient() -> None:
 
 # g4/g5 are release-only (GACALC_DIMS=1,2,3,4,5): test whichever are generated, as
 # tests/test_conformance.py does.
-ODD_MODULES: dict[int, ModuleType] = {3: g3}
-_n: int
-for _n in (4, 5):
-    try:
-        ODD_MODULES[_n] = importlib.import_module(f"gacalc.g{_n}")
-    except ModuleNotFoundError:
-        pass
+ODD_MODULES: dict[int, ModuleType] = {3: g3} | release_only_modules()
 
 
 CASTS: dict[int, str] = {1: "to_vector", 3: "to_trivector", 5: "to_fivevector"}
@@ -167,3 +165,9 @@ def test_odd_holds_the_odd_grades_and_casts_to_each(n: int) -> None:
         cast: MultiVectorBase = getattr(value, CASTS[grade])()
         assert cast.to_blade_dict() == {blade: 2}
         assert cast.grades() == [grade]
+
+
+@pytest.mark.parametrize("n", RELEASE_ONLY_DIMENSIONS)
+def test_release_only_dimension_was_tested(n: int) -> None:
+    """A skip here means this file's 𝒢ₙ cases did not run."""
+    require_release_only_dimension(n)
