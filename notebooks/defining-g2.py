@@ -194,7 +194,7 @@ e_2 * e_1
 #   \vec{\mathbf{e}}_i$ for $i \neq j$.
 #
 # Any product of basis vectors reduces by two moves: sort the indices, with a factor of
-# $-1$ for each swap of neighbours (R2), and erase any pair of equal neighbours (R1).
+# $-1$ for each swap of neighbors (R2), and erase any pair of equal neighbors (R1).
 #
 # $$
 # \begin{aligned}
@@ -275,8 +275,7 @@ show_equal((B_1 * C) * D, B_1 * (C * D))
 # %% [markdown]
 # So we may write a product of several elements with no parentheses at all. (Lean proves
 # associativity for the line, the plane and space, `mul_assoc` in `G1.lean`, `G2.lean`
-# and `G3.lean`; the proof for every dimension is in
-# `tasks/reference/geometric-product-associativity.md`.)
+# and `G3.lean`.)
 
 # %% [markdown]
 # ## One of each kind
@@ -342,7 +341,8 @@ type(a * b).__name__
 a * b
 
 # %% [markdown]
-# A vector times the plane is a vector again, turned a quarter turn (chapter *Rotate*):
+# A vector times the plane is a vector again, turned a quarter turn (*The Geometric
+# Product*):
 
 # %%
 type(a * (e_1 * e_2)).__name__

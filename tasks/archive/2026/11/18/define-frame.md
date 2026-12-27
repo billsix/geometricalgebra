@@ -3,10 +3,6 @@
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>; the last two parts
 were done in the authorized batch `ready-tasks-batch-2026-11-18`)
 
-**Priority:** 6
-
-**Difficulty:** 5
-
 **Created:** 2026-07-22
 
 ## Outcome
@@ -67,12 +63,12 @@ The work, in order:
 4. **(c) The prose proof of eqs 3.1–3.2:** written into the reference doc, by induction
    (`A_k = w_1 * … * w_k`, hence `c_k = |A_{k-1}|² * w_k` and `A_{k-1}⁻¹ * A_k = w_k`).
    The Python form is `tests/test_frame.py`. The Lean form is skipped, because frames in
-   Lean are parked (`tasks/lean-frame-coverage.md`).
+   Lean are parked (`tasks/archive/2026/12/10/lean-frame-coverage.md`).
 
 ## Left for later (not in this task)
 
 These are downstream, as galgebra shows: GA-native linear operators (outermorphisms
 defined by where a frame goes), and inverses from the adjoint and the pseudoscalar
 scale, without row reduction. `tasks/reference/galgebra-comparison.md` (Findings 1, 3b
-and the roadmap) holds the design notes. `tasks/frame-svd-investigation.md` is the open
-frame follow-up.
+and the roadmap) holds the design notes.
+`tasks/archive/2026/11/18/frame-svd-investigation.md` is the open frame follow-up.

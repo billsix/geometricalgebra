@@ -152,7 +152,14 @@ at_values(sin, values)
 # Drawn at the plot values:
 
 # %%
-figures.first(a=a, b=b, foot=b.projected_onto(a), values=values)
+figures.first(
+    a=a,
+    b=b,
+    foot=(G.from_real(measured.coefficient(e_1)) * e_1).rotate(
+        sympy.atan2(a_2, a_1),
+    ),
+    values=values,
+)
 
 # %% [markdown]
 # ## The second triangle: the same angle on $\vec{\mathbf{x}}$
@@ -398,7 +405,10 @@ b.normalize().simplified()
 
 # %%
 show_equal(
-    r"R(\hat{\mathbf{a}})", a_direction_rotated, b.normalize(), r"\hat{\mathbf{b}}"
+    r"R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\hat{\mathbf{a}})",
+    a_direction_rotated,
+    b.normalize(),
+    r"\hat{\mathbf{b}}",
 )
 
 # %% [markdown]

@@ -43,8 +43,8 @@ here"). There was nothing in 2D.
 - **`tasks/reference/lean-ga-proof-architecture.md`**: the `is_parallel_to` coverage row
   is now HAS, and the Predicates bullet names the new theorems.
 
-- **`tasks/lean-frame-coverage.md`** (parked) notes that its planned k = 2 converse is
-  done and can be reused.
+- **`tasks/archive/2026/12/10/lean-frame-coverage.md`** (parked) notes that its planned
+  k = 2 converse is done and can be reused.
 
 ## Forms
 
@@ -58,7 +58,7 @@ the Python `is_parallel_to` tests are unchanged.
   is closed by `simp` with `mul_zero`, and each remaining component by an exact
   `field_simp`/`linear_combination` step, so no unused-tactic lints are added.
 - `lake build`: success. The only warnings are the pre-existing ones tracked by
-  `tasks/lean-proofs-remove-extras.md`.
+  `tasks/archive/2026/11/25/lean-proofs-remove-extras.md`.
 - `bash proofs/check.sh`: "axioms gate: 1031 declarations rest only on propext,
   Classical.choice, Quot.sound" (1024 before), `[lean] OK`.
 - The `is_parallel_to` doctest passes; `ruff`: clean.

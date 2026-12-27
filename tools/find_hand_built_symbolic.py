@@ -21,9 +21,9 @@ nowhere but in such sums: ``G.symbolic_vector(prefix="a")``, or for ``Gn``
 ``Gn.symbolic_multivector(n=4, prefix="a").r_vector_part(1)``, builds the same vector.
 The rule is in ``tasks/reference/demo-and-book-notebooks.md``.
 
-Run from the repository root; the exit status is 1 when a clear hit is not in
-``KEPT``, and those hits are what it prints.  ``entrypoint/format.sh`` runs it as a
-gate step.  ``--all`` prints every hand-built sum with the reason it stays:
+Run from anywhere; the exit status is 1 when a clear hit is not in ``KEPT``, or a
+file cannot be parsed, and those are what it prints.  ``entrypoint/format.sh`` runs
+it as a gate step.  ``--all`` prints every hand-built sum with the reason it stays:
 
     python3 tools/find_hand_built_symbolic.py [--all]
 """
@@ -36,9 +36,12 @@ import pathlib
 import re
 import sys
 import warnings
+from collections.abc import Mapping
 
 # A basis-vector name such as "e_12": group 1 is the index digits.
 BASIS_NAME: re.Pattern[str] = re.compile(r"^e_(\d+)$")
+# The repository root: the files are read from here, wherever the tool is run.
+REPOSITORY: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
 # The directories that hold Python a person wrote.
 ROOTS: tuple[str, ...] = ("src", "tests", "tools", "notebooks", "examples", "book")
 # The generated algebras, src/gacalc/g1.py and up.
@@ -88,6 +91,7 @@ class Hit:
             and is used nowhere else; otherwise the reason it is not.
         """
         prefixes: set[str] = set()
+        term: Term
         for term in self.terms:
             string: str = self.symbol_strings.get(term.symbol, "")
             prefix: str
@@ -128,7 +132,7 @@ def basis_index(node: ast.expr) -> str | None:
     return matched.group(1) if matched else None
 
 
-def symbol_name(node: ast.expr, symbols: dict[str, str]) -> str | None:
+def symbol_name(node: ast.expr, symbols: Mapping[str, str]) -> str | None:
     """Give the declared symbol an expression wraps, or None.
 
     Args:
@@ -149,7 +153,7 @@ def symbol_name(node: ast.expr, symbols: dict[str, str]) -> str | None:
             return None
 
 
-def terms_of(node: ast.expr, symbols: dict[str, str]) -> list[Term] | None:
+def terms_of(node: ast.expr, symbols: Mapping[str, str]) -> list[Term] | None:
     """Split a sum into its ``symbol * e_i`` terms.
 
     Args:
@@ -167,6 +171,8 @@ def terms_of(node: ast.expr, symbols: dict[str, str]) -> list[Term] | None:
                 return None
             return [*left_terms, *right_terms]
         case ast.BinOp(left=left, op=ast.Mult(), right=right):
+            coefficient: ast.expr
+            basis: ast.expr
             for coefficient, basis in ((left, right), (right, left)):
                 symbol: str | None = symbol_name(coefficient, symbols)
                 index: str | None = basis_index(basis)
@@ -187,6 +193,7 @@ def declared_symbols(tree: ast.AST) -> dict[str, str]:
         The symbol's string (``"a_1"``) for each Python name bound to one.
     """
     symbols: dict[str, str] = {}
+    node: ast.AST
     for node in ast.walk(tree):
         targets: list[ast.expr]
         value: ast.expr | None
@@ -244,12 +251,14 @@ def hits_in(source: str, where: str, line_offset: int) -> list[Hit]:
     if not symbols:
         return []
     loads: dict[str, int] = {name: 0 for name in symbols}
+    node: ast.AST
     for node in ast.walk(tree):
         if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
             if node.id in loads:
                 loads[node.id] += 1
     found: list[tuple[int, str, list[Term]]] = []
     in_sums: dict[str, int] = {name: 0 for name in symbols}
+    node: ast.AST
     for node in ast.walk(tree):
         target: ast.expr
         value: ast.expr | None
@@ -265,6 +274,7 @@ def hits_in(source: str, where: str, line_offset: int) -> list[Hit]:
         terms: list[Term] | None = terms_of(value, symbols)
         if terms is None or len(terms) < 2:
             continue
+        term: Term
         for term in terms:
             in_sums[term.symbol] += 1
         found.append((node.lineno + line_offset, target.id, terms))
@@ -301,6 +311,7 @@ def docstring_hits(source: str, path: str) -> list[Hit]:
         return []
     parser: doctest.DocTestParser = doctest.DocTestParser()
     hits: list[Hit] = []
+    node: ast.AST
     for node in ast.walk(tree):
         if not isinstance(
             node,
@@ -326,11 +337,12 @@ def source_files() -> list[str]:
         Their paths relative to the repository root, sorted.
     """
     return sorted(
-        file.as_posix()
+        relative
         for root in ROOTS
-        for file in pathlib.Path(root).rglob("*.py")
+        for file in (REPOSITORY / root).rglob("*.py")
+        for relative in [file.relative_to(REPOSITORY).as_posix()]
         if not SKIPPED_DIRECTORIES.intersection(file.parts)
-        and not GENERATED.match(file.as_posix())
+        and not GENERATED.match(relative)
     )
 
 
@@ -338,7 +350,8 @@ def main() -> int:
     """Print the hits that must be converted, or with ``--all`` every hit.
 
     Returns:
-        The process exit status: 1 when a clear hit is not in ``KEPT``, else 0.
+        The process exit status: 1 when a clear hit is not in ``KEPT``, when a
+        file does not parse, or when no file was found; else 0.
     """
     parser: argparse.ArgumentParser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -348,12 +361,30 @@ def main() -> int:
     )
     show_all: bool = parser.parse_args().all
     hits: list[Hit] = []
-    for path in source_files():
-        source: str = pathlib.Path(path).read_text()
+    paths: list[str] = source_files()
+    if not paths:
+        print(  # noqa: T201 -- the report is the tool's output
+            f"no Python files under {REPOSITORY}: nothing was checked",
+            file=sys.stderr,
+        )
+        return 1
+    unparsed: int = 0
+    path: str
+    for path in paths:
+        source: str = (REPOSITORY / path).read_text()
+        try:
+            ast.parse(source)
+        except SyntaxError as error:
+            unparsed += 1
+            print(  # noqa: T201 -- the report is the tool's output
+                f"NOT CHECKED {path}:{error.lineno} does not parse: {error.msg}",
+            )
+            continue
         hits.extend(hits_in(source, path, 0))
         hits.extend(docstring_hits(source, path))
     hits.sort(key=lambda hit: (hit.verdict() == "CLEAR", hit.where, hit.line))
     to_convert: int = 0
+    hit: Hit
     for hit in hits:
         bases: str = "+".join(f"e_{term.basis_index}" for term in hit.terms)
         verdict: str = hit.verdict()
@@ -374,7 +405,7 @@ def main() -> int:
             "(tasks/reference/demo-and-book-notebooks.md)",
             file=sys.stderr,
         )
-    return 1 if to_convert else 0
+    return 1 if to_convert or unparsed else 0
 
 
 if __name__ == "__main__":

@@ -8,10 +8,6 @@
 
 **Grew out of:** `tasks/archive/2026/09/30/lean-inverses-g2-g3.md`
 
-**Priority:** 7
-
-**Difficulty:** 7
-
 ## Outcome
 
 `proofs/GacalcProofs/GeneralInverse.lean` inverts every invertible element of 𝒢₂ and 𝒢₃,

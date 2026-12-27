@@ -56,7 +56,7 @@ knowledge was produced; nothing in this repository changes except a pointer.
 
 General, for any project that prints math through MathJax or LaTeX:
 
-1. **A nested `aligned` (or `array`) block is centred on the line it sits in.** Put one
+1. **A nested `aligned` (or `array`) block is centered on the line it sits in.** Put one
    after an `=` and the `=` stands beside the block's middle row. Build one flat block
    instead, or give the inner block `[t]`.
 2. **Break before a `+`, a `−` or a relation, never after**, and start a continuation

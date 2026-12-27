@@ -131,10 +131,7 @@ sympy.simplify(sympy.sympify(cross.dot(q).scalar_part()))
 
 # %% [markdown]
 # The order matters: $\vec{\mathbf{q}} \times \vec{\mathbf{p}}
-# = -\vec{\mathbf{p}} \times \vec{\mathbf{q}}$. Their sum:
-
-# %%
-(q.cross(p) + cross).simplified()
+# = -\vec{\mathbf{p}} \times \vec{\mathbf{q}}$.
 
 # %% [markdown]
 # ### With a third vector: the scalar triple product

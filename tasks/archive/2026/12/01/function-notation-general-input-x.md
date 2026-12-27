@@ -148,5 +148,6 @@ All on 2026-12-01, in discussion with the maintainer (William Emerison Six
    reported and not objected to.
 
 5. **Two other tasks were given a pointer here,**
-   `tasks/one-dimension-teach-plotting-from-scratch.md` (it names `S_m` and `T_b`) and
-   `tasks/bare-2d-bootstrap-pages.md` (its six pages are rewritten by step 8).
+   `tasks/archive/2026/12/01/one-dimension-teach-plotting-from-scratch.md` (it names
+   `S_m` and `T_b`) and `tasks/archive/2026/12/10/bare-2d-bootstrap-pages.md` (its six
+   pages are rewritten by step 8).

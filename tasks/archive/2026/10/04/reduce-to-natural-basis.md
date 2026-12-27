@@ -91,10 +91,9 @@ copy.
   equality to `projected_onto`/`rejected_away_from`).
 - **Docs:** `tasks/reference/reduction-to-natural-basis.md`; the `CLAUDE.md` module
   bullet and the "accepted duplicate-definition theme" rule; `proofs/README.md`.
-- **Book (DRAFT):** `book/docs/proof-projection.rst` +
-  `book/docs/notebooks/proof-projection.py` (executes; registered in `projection.rst`'s
-  toctree; figures left as `.. TODO`; not yet built with `make docs`). Voice pass →
-  `tasks/proof-projection-book-voice-pass.md`.
+- **Book (DRAFT):** `book/docs/proof-projection.rst` + `notebooks/proof-projection.py`
+  (executes; registered in `projection.rst`'s toctree; figures left as `.. TODO`; not
+  yet built with `make docs`). Voice pass → `tasks/proof-projection-book-voice-pass.md`.
 
 ## History — the versor detour (why decision 5)
 

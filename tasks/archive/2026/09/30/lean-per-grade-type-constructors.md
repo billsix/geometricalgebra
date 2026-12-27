@@ -42,7 +42,7 @@ and the `IsVector` predicates already carry the grade fact.
   proofs).
 
 No other task covered the Lean type representation (the Python side is
-`tasks/model-higher-odd-and-mixed-graded-types.md`).
+`tasks/archive/2026/11/18/model-higher-odd-and-mixed-graded-types.md`).
 
 ## Verification
 

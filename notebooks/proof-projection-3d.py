@@ -33,12 +33,13 @@
 # plane, projecting $\vec{\mathbf{x}}$ onto $\vec{\mathbf{a}}$ took one rotation: turn
 # $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis, keep the first coordinate, turn
 # back. In space one rotation is not enough, so the construction turns one plane at a
-# time: first the $xy$-shadow of $\vec{\mathbf{a}}$ onto the $\vec{\mathbf{e}}_1$ axis,
-# then the $z$-part down. This notebook works each step with symbolic coordinates, so
-# every result is a formula for every $\vec{\mathbf{x}}$ and every nonzero
-# $\vec{\mathbf{a}}$, and checks that the result is the projection and that projection
-# and rejection add back to $\vec{\mathbf{x}}$. Numbers appear only to draw the figures.
-# The Lean theorems are `projectNB_eq_proj` and `rejectNB_eq_reject` in
+# time: first the shadow of $\vec{\mathbf{a}}$ in the plane of $\vec{\mathbf{e}}_1$ and
+# $\vec{\mathbf{e}}_2$ onto the $\vec{\mathbf{e}}_1$ axis, then the $\vec{\mathbf{e}}_3$
+# part down. This notebook works each step with symbolic coordinates, so every result is
+# a formula for every $\vec{\mathbf{x}}$ and every $\vec{\mathbf{a}}$ that does not lie
+# along $\vec{\mathbf{e}}_3$, and checks that the result is the projection and that
+# projection and rejection add back to $\vec{\mathbf{x}}$. Numbers appear only to draw
+# the figures. The Lean theorems are `projectNB_eq_proj` and `rejectNB_eq_reject` in
 # `proofs/GacalcProofs/NaturalBasis.lean`.
 
 # %%
@@ -100,21 +101,28 @@ figures.given(x=x, a=a, values=values)
 # Direction of a to the Direction of b* (`rotation_from_to`), applied in one coordinate
 # plane by `in_plane(rotation, first, second, v)`, which leaves the third coordinate
 # alone. The first is the rotation from $\vec{\mathbf{a}}$'s shadow
-# $a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2$ to $\vec{\mathbf{e}}_1$:
+# $a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2$ to $\vec{\mathbf{e}}_1$.
+#
+# This step needs a shadow to turn. When $\vec{\mathbf{a}}$ lies along
+# $\vec{\mathbf{e}}_3$ its shadow is the zero vector, which has no direction, and
+# `rotation_from_to` raises a `ValueError`. Skip the step in that case:
+# $\vec{\mathbf{a}}$ is already in the $\mathbf{e}_{13}$ plane, and step 2 alone brings
+# it onto the axis. (The Lean proof does the same, taking no turn for step 1.) The zero
+# vector itself has no line to project onto.
 
 # %%
-R_xy: InvertibleFunction[g2.Vector] = rotation_from_to(
+R_12: InvertibleFunction[g2.Vector] = rotation_from_to(
     g2.G.from_real(a_1) * g2.e_1 + g2.G.from_real(a_2) * g2.e_2,
     g2.e_1,
 )
-R_xy
+R_12
 
 # %% [markdown]
 # It leaves $\vec{\mathbf{a}}$ in the $\mathbf{e}_{13}$ plane, at
 # $k * \vec{\mathbf{e}}_1 + a_3 * \vec{\mathbf{e}}_3$ with $k$ the length of the shadow:
 
 # %%
-a_step_1: Vector = in_plane(R_xy, e_1, e_2, a).simplified()
+a_step_1: Vector = in_plane(R_12, e_1, e_2, a).simplified()
 a_step_1
 
 # %% [markdown]
@@ -124,12 +132,12 @@ a_step_1
 # to $\vec{\mathbf{e}}_1$:
 
 # %%
-R_xz: InvertibleFunction[g2.Vector] = rotation_from_to(
+R_13: InvertibleFunction[g2.Vector] = rotation_from_to(
     g2.G.from_real(a_step_1.coefficient(e_1)) * g2.e_1
     + g2.G.from_real(a_step_1.coefficient(e_3)) * g2.e_2,
     g2.e_1,
 )
-R_xz
+R_13
 
 
 # %% [markdown]
@@ -139,7 +147,7 @@ R_xz
 # %%
 def align(v: Vector) -> Vector:
     """Steps 1 and 2: the two turns that put ``b`` on ``e_1``."""
-    return in_plane(R_xz, e_1, e_3, in_plane(R_xy, e_1, e_2, v))
+    return in_plane(R_13, e_1, e_3, in_plane(R_12, e_1, e_2, v))
 
 
 # %% [markdown]
@@ -177,9 +185,9 @@ figures.aligned(x=x, a=a, x_aligned=x_aligned, a_aligned=a_aligned, values=value
 # %% [markdown]
 # ## Step 3: on the $\vec{\mathbf{e}}_1$ axis, keep the first coordinate
 #
-# Projecting onto $\vec{\mathbf{e}}_1$ keeps $\vec{\mathbf{x}}'$'s first coordinate,
-# $x * \vec{\mathbf{e}}_1$; the rest, the $\vec{\mathbf{e}}_2$ and $\vec{\mathbf{e}}_3$
-# parts, is the rejection there:
+# Projecting onto $\vec{\mathbf{e}}_1$ keeps $\vec{\mathbf{x}}'$'s first coordinate
+# times $\vec{\mathbf{e}}_1$, $x'_1 * \vec{\mathbf{e}}_1$; the rest, the
+# $\vec{\mathbf{e}}_2$ and $\vec{\mathbf{e}}_3$ parts, is the rejection there:
 
 # %%
 x_part: Vector = (G.from_real(x_aligned.coefficient(e_1)) * e_1).simplified()
@@ -196,7 +204,7 @@ across_part: Vector = (
 across_part
 
 # %% [markdown]
-# At the plot values, $x * \vec{\mathbf{e}}_1$:
+# At the plot values, $x'_1 * \vec{\mathbf{e}}_1$:
 
 # %%
 at_values(x_part, values)
@@ -222,7 +230,7 @@ figures.keep_x(x_aligned=x_aligned, x_part=x_part, values=values)
 # %%
 def rotate_back(v: Vector) -> Vector:
     """Undo steps 2 and 1, in that order."""
-    return in_plane(inverse(R_xy), e_1, e_2, in_plane(inverse(R_xz), e_1, e_3, v))
+    return in_plane(inverse(R_12), e_1, e_2, in_plane(inverse(R_13), e_1, e_3, v))
 
 
 # %% [markdown]
@@ -259,7 +267,7 @@ at_values(rejection, values)
 figures.back(x=x, a=a, projection=projection, values=values)
 
 # %% [markdown]
-# ## Checks, for every $\vec{\mathbf{x}}$ and every nonzero $\vec{\mathbf{a}}$
+# ## Checks, for every $\vec{\mathbf{x}}$ and every $\vec{\mathbf{a}}$ not along $\vec{\mathbf{e}}_3$
 #
 # ### The construction is the projection
 #

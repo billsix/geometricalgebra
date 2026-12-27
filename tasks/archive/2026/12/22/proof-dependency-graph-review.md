@@ -3,10 +3,6 @@
 **Completed:** 2026-12-22 (William Emerison Six <billsix@gmail.com>, overnight batch;
 the maintainer asked the agent to answer the questions itself)
 
-**Priority:** 4
-
-**Difficulty:** 5
-
 **Created:** 2026-12-22 (William Emerison Six <billsix@gmail.com>)
 
 The maintainer found `book/docs/proof-dependencies.dot`, the graph on the book's first

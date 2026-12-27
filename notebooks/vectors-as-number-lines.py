@@ -77,7 +77,7 @@ values: list[tuple[sympy.Symbol, Real]] = [
 # %% [markdown]
 # Drawn at the plot values: $\vec{\mathbf{v}}$ in black, and its number line in green,
 # with a tick at every whole step. Before running the cell, predict where the tick
-# labelled $-1$ falls.
+# labeled $-1$ falls.
 
 # %%
 figures.number_line(v=v, values=values)

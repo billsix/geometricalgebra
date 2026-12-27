@@ -61,12 +61,10 @@ archived.
    `to_matrix_template` and has 32 uses, including two book notebooks (`frame-qr-2d.py`,
    `frame-qr-3d.py`). The choice is what to build, not how to compare.
 
-There are also two module-level states, both display-only:
+There is also one module-level state, display-only:
 
 - `base._blade_display_symbols`, a module global set by `set_blade_symbols`, which
-  exists because Jupyter calls `_repr_latex_()` with no arguments;
-- `nbplotutils._axes`, a `ContextVar` for the axes of the enclosing
-  `with create_graphs():` block.
+  exists because Jupyter calls `_repr_latex_()` with no arguments.
 
 ## The options, and what other libraries do
 
@@ -86,7 +84,7 @@ maintainer recommends passing `evaluate=False` explicitly and changing the globa
 only once, before any threads start
 ([sympy mailing list](https://groups.google.com/g/sympy/c/58swQsr7Fn8/m/M1GSVPWyAwAJ)).
 The SymPy wiki names the global flag's disadvantage: every object that supports
-`evaluate=False` must honour it
+`evaluate=False` must honor it
 ([Unevaluated Expressions](https://www.github.com/sympy/sympy/wiki/Unevaluated-Expressions)).
 
 **(c) A dynamically scoped `ContextVar` with a context manager.** Python's form of a
@@ -159,8 +157,7 @@ itself, so it does the right thing at build time and at call time with no rule t
 ## Recommendation
 
 1. **Tolerance: decide from the values (d), and keep the keyword only as an override.**
-   - Change `float_close_to_zero: bool = False` to
-     `float_close_to_zero: bool | None = None`.
+   - The keyword is `float_close_to_zero: bool | None = None` (it was `bool = False`).
    - `None` means: tolerant when any coefficient involved is a Python `float`, exact
      otherwise. This is `frame.py`'s existing `_has_float`, moved to `base.py` so every
      comparison shares it.

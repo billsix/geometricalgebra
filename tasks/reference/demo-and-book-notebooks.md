@@ -1,4 +1,4 @@
-# The notebooks: one directory, two kinds
+# The notebooks: one directory, four kinds
 
 Every gacalc notebook is a jupytext percent-format `.py` in `notebooks/`, the directory
 `make jupyter` opens and `notebooks/README.md` indexes. The maintainer's aim (William
@@ -8,14 +8,17 @@ find them. The book's 32 companion notebooks and the 11 demo notebooks were two
 directories (`book/docs/notebooks/` and `notebooks/`) until
 `tasks/archive/2026/11/19/notebooks-one-directory.md` merged them.
 
-## Three kinds, by role
+## Four kinds, by role
+
+Companions and explorations (the table), the preview and the reference notebooks (below
+it), and one notebook that stands alone.
 
 |  | Companion ("book notebook") | Exploration ("demo notebook", `display*.py`) |
 | -- | -- | -- |
 | Role | goes with one book page, named after it | tours one part of the library |
 | In the book | a sub-page of its page's toctree | a page of Part IV — Explorations (`index.rst`) |
 | Values | symbolic throughout; numbers only in one plot-values cell and the figures | numbers before symbols |
-| Figures | live ePiX, through `gacalc.epixscene` | matplotlib, through `gacalc.nbplotutils` |
+| Figures | live ePiX, through `gacalc.epixscene` | live ePiX, through `gacalc.epixscene` |
 | Classes | the graded `g2`/`g3` types | the full `G` classes, with bare-name aliases (the `CLAUDE.md` carve-out) |
 
 A **preview notebook** (`preview-<subject>.py`, today only
@@ -37,14 +40,14 @@ uses only what came before. Perpendicular is defined by Pythagoras
 (`show_perpendicular`) until the dot product exists. An operation is defined by its
 geometric or precalculus meaning, and linearity is read off the derived formula
 (`tasks/reference/book-notebook-teaching-style.md`, "A property comes out of the
-derivation"). Its functions take the book's form (`project(onto=a)(x)`, a labelled
+derivation"). Its functions take the book's form (`project(onto=a)(x)`, a labeled
 function object), and after an operation is rederived a sentence starting "In gacalc"
-names the library's call and a check subtracts the two. Its figures come from its own
-module and, where the labels fit, from the book notebooks' modules; where the book
-derives with a sequence of figures, it draws the same sequence. Its first code cell
-carries a `twin:` tag for each check whose Lean theorem already has one; it adds none to
-a Lean file without being asked (William Emerison Six <billsix@gmail.com>, 2026-12-25;
-records: `tasks/archive/2026/12/25/everything-in-2d-notebook.md`,
+names the library's call and a chain (`show_equal`) equates the two. Its figures come
+from its own module and, where the labels fit, from the book notebooks' modules; where
+the book derives with a sequence of figures, it draws the same sequence. Its first code
+cell carries a `twin:` tag for each check whose Lean theorem already has one; it adds
+none to a Lean file without being asked (William Emerison Six <billsix@gmail.com>,
+2026-12-25; records: `tasks/archive/2026/12/25/everything-in-2d-notebook.md`,
 `everything-in-2d-half-angle-versor.md` and
 `everything-in-2d-parallel-and-perpendicular-tests.md` beside it).
 
@@ -94,22 +97,25 @@ not a lesson (2026-11-29,
   formula line followed by where it is proved: a Lean theorem
   (`` Proof: `mul_proj_eq_dot` in `proofs/GacalcProofs/Bootstrap2D.lean`. ``) or a
   teaching page. Where no proof exists yet the line ends `(proof: to be written)`. No
-  cell shows a difference cancelling (`show_equal`) and none expands a product term by
+  cell shows a difference canceling (`show_equal`) and none expands a product term by
   term (`show_mult`): those belong to the teaching pages. A page may show an equivalent
   gacalc call and its output beside the operation's own (`R.reverse()`, then `b * a`).
   Every hand-written form on a reference page is asserted in
-  `tests/test_reference_notebook_identities.py`, one test per page; add the assertion
-  when adding the formula. Record:
+  `tests/test_reference_notebook_identities.py`; add the assertion when adding the
+  formula. A form written with a cosine and a sine (a rotor) stays in the Markdown: the
+  code builds the rotation with a factory and the test asserts the two agree. The same
+  file's last test fails on a `show_equal`, a `show_mult` or a cell introduced by "Their
+  sum:" or "The difference between" in a reference notebook. Record:
   `tasks/archive/2026/11/30/reference-notebooks-lookup-only-drop-the-equality-checks.md`.
 - **Figure cells are tagged `remove-input`**, so the page shows the figure without the
   25 lines that draw it; the code stays in the notebook for a reader who runs it.
   `hide-input` collapses the code in the HTML but the PDF still prints it.
 - **Where a hand-written form says more than the computed one** (one number times a
-  vector, twice the projection minus the vector), state it in Markdown and show its
-  equality with the computed value with `show_equal`. Where the computed coordinates run
-  past a few lines (projection onto a general plane, a rotation from one vector to
-  another in space), do not print them: say so, and check the call against a shorter
-  form.
+  vector, twice the projection minus the vector), state it in Markdown; its equality
+  with the computed value is asserted in the page's test, not shown. Where the computed
+  coordinates run past a few lines (projection onto a general plane, a rotation from one
+  vector to another in space), do not print them: say so, and give the shorter form the
+  test asserts.
 - **An operation that only sorts terms** (grade projection, the reverse, even and odd
   parts, the contractions) has no figure, and its opening says so.
 
@@ -120,6 +126,10 @@ because of history, not design. The demo notebooks came with the first Jupyter i
 and put its notebooks beside its `.rst` pages.
 
 ## What every notebook shares
+
+- **No widgets.** Running a cell again with other plot values is the interactivity
+  (William Emerison Six <billsix@gmail.com>, 2026-12-01;
+  `tasks/archive/2026/12/01/port-explorations-to-epix.md`).
 
 - **Header:** a new notebook starts with exactly the header JupyterLab writes when it
   saves one, so that running and saving it leaves no diff. The license cell follows

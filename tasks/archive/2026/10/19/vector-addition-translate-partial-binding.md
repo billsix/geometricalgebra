@@ -61,7 +61,7 @@ the maintainer's voice pass.
   new shared `grid(...)` helper in `_scene2d.py` (unit grid, `offset`-shifted, `faint`
   toggle), and `TRANS_*` box + sample points in `_addition_scene.py`. Keyword-only and
   typed, per the house rules.
-- **Notebook:** `translate` cells appended to `book/docs/notebooks/vector-addition.py`:
+- **Notebook:** `translate` cells appended to `notebooks/vector-addition.py`:
   `t = translate(b=b)` applied to `a`, to the basis vectors, and to the `{0,1,2}²`
   lattice (each moved by `b`); `t.inverse(t(a)) == a`; `t.at(0.5)(a)` the half-way
   slide.

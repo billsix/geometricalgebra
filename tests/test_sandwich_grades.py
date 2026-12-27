@@ -32,6 +32,7 @@ import importlib
 from types import ModuleType
 
 import pytest
+import sympy
 
 import gacalc.g2 as g2
 import gacalc.g3 as g3
@@ -49,9 +50,46 @@ def _quarter_turn_e12_3d() -> MultiVectorBase:
     )
 
 
+# --- Versor sandwich on VECTOR operands keeps their dot product ---------------
+
+
+# twin: GacalcProofs.G3.sandwich_preserves_dot
+def test_versor_sandwich_preserves_the_dot_product_3d() -> None:
+    """A rotation keeps lengths and angles: ``(R a R⁻¹) · (R b R⁻¹) = a · b``, for
+    general symbolic vectors and a versor with whole-number coordinates."""
+    a: g3.Vector = g3.G.symbolic_vector(prefix="a")
+    b: g3.Vector = g3.G.symbolic_vector(prefix="b")
+    R: MultiVectorBase = g3.Vector.versor_from_vectors(
+        from_vector=1 * g3.e_1 + 2 * g3.e_2 + 2 * g3.e_3,
+        to_vector=2 * g3.e_1 - 1 * g3.e_2 + 2 * g3.e_3,
+    )
+    difference: sympy.Expr = sympy.simplify(
+        sympy.sympify(R.sandwich(a).dot(R.sandwich(b)).scalar_part())
+        - sympy.sympify(a.dot(b).scalar_part()),
+    )
+    assert difference == 0
+
+
+# twin: GacalcProofs.G2.sandwich_preserves_dot
+def test_versor_sandwich_preserves_the_dot_product_2d() -> None:
+    """The same in the plane."""
+    a: g2.Vector = g2.G.symbolic_vector(prefix="a")
+    b: g2.Vector = g2.G.symbolic_vector(prefix="b")
+    R: MultiVectorBase = g2.Vector.versor_from_vectors(
+        from_vector=3 * g2.e_1 + 4 * g2.e_2,
+        to_vector=1 * g2.e_1 + 2 * g2.e_2,
+    )
+    difference: sympy.Expr = sympy.simplify(
+        sympy.sympify(R.sandwich(a).dot(R.sandwich(b)).scalar_part())
+        - sympy.sympify(a.dot(b).scalar_part()),
+    )
+    assert difference == 0
+
+
 # --- Versor sandwich on a BIVECTOR operand (rotating a plane) ----------------
 
 
+# twin: GacalcProofs.G3.sandwich_fixes_own_bivector
 def test_versor_sandwich_fixes_own_plane_3d() -> None:
     """A rotation fixes its own plane bivector: ``R e_12 R⁻¹ = e_12``."""
     rotation: MultiVectorBase = _quarter_turn_e12_3d()

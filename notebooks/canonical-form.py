@@ -153,7 +153,7 @@ sympy.Rational(cracker_decimal)
 # It equals $\frac{5}{6}$:
 
 # %%
-sympy.Rational(cracker_decimal) - sympy.Rational(5, 6)
+sympy.Rational(cracker_decimal) == sympy.Rational(5, 6)
 
 # %% [markdown]
 # Times $12$ crackers, the rounding happens to land back on $10$:

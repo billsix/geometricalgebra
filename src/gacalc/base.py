@@ -1601,7 +1601,9 @@ class MultiVectorBase(abc.ABC):
             ZeroDivisionError: if ``A`` has zero magnitude (for any coefficient
                 kind).
         """
-        if self.magnitude_squared() == 0:
+        # _coef_eq simplifies a symbolic magnitude, so a zero written as
+        # sin(x)**2 + cos(x)**2 - 1 is found here and not returned as 0/0
+        if _coef_eq(self.magnitude_squared(), 0):
             raise ZeroDivisionError("cannot normalize a zero-magnitude multivector")
         return self * (abs(self) ** (-1))
 
@@ -2392,6 +2394,49 @@ class MultiVectorBase(abc.ABC):
                 "zero to zero is the identity)"
             )
 
+    @staticmethod
+    @validation_guard
+    def require_not_opposite(
+        from_vector: MultiVectorBase,
+        to_vector: MultiVectorBase,
+    ) -> None:
+        """Raise ``ValueError`` if the two nonzero vectors point in opposite directions.
+
+        A rotation from ``a`` to ``b`` turns in the plane the two span.  Opposite
+        vectors are a half turn apart and span no plane, so every plane through them
+        would do and none is singled out: the versor ``b * a + |a| * |b|`` is zero.
+        Vectors known to be parallel whose signs are not known (two unsigned symbols
+        on one axis) pass, since they may point the same way.
+
+        Args:
+            from_vector: the nonzero vector the rotation starts from.
+            to_vector: the nonzero vector the rotation ends at.
+
+        Raises:
+            ValueError: if ``to_vector`` is a negative multiple of ``from_vector``.
+
+        Examples:
+            >>> from gacalc.g3 import Vector, e_1, e_2
+            >>> Vector.require_not_opposite(1 * e_1, 2 * e_1)
+            >>> Vector.require_not_opposite(1 * e_1, 1 * e_2)
+            >>> Vector.require_not_opposite(1 * e_1, -2 * e_1)
+            ... # doctest: +ELLIPSIS
+            Traceback (most recent call last):
+                ...
+            ValueError: <module> (...): from_vector and to_vector point in opposite ...
+        """
+        product: MultiVectorBase = to_vector * from_vector
+        # A bivector part means the two span a plane; the scalar part is their dot
+        # product, negative exactly when parallel vectors point opposite ways.
+        if all(blade == () for blade in product.to_blade_dict()) and (
+            sympy.sympify(product.scalar_part()).is_negative
+        ):
+            raise ValueError(
+                f"{describe_caller()}: from_vector and to_vector point in opposite "
+                "directions (a half turn apart), so they single out no plane of "
+                f"rotation: {from_vector!r}, {to_vector!r}"
+            )
+
     def implied_minimal_number_of_dimensions(self) -> int:
         """The dimension of the smallest coordinate space that holds this vector.
 
@@ -2631,12 +2676,12 @@ class MultiVectorBase(abc.ABC):
         return self.to_blade_dict().get(tuple(), 0)
 
     def grades(self) -> list[int]:
-        """The distinct grades present in A — the set of blade lengths that carry a
-        nonzero coefficient (e.g. a versor gives ``[0, 2]``).  Empty for ``zero``.
+        """The distinct grades present in A, lowest first: the blade lengths that
+        carry a nonzero coefficient (a versor gives ``[0, 2]``).  Empty for ``zero``.
 
         Returns:
-            list[int]: the distinct grades present (blade lengths with a nonzero
-            coefficient); empty for ``zero``.
+            list[int]: the distinct grades present, in increasing order; empty for
+            ``zero``.
 
         Examples:
             >>> from gacalc.gn import e_1, e_2, MultiVector
@@ -2644,10 +2689,12 @@ class MultiVectorBase(abc.ABC):
             [1]
             >>> (2 + 3 * e_1 * e_2).grades()
             [0, 2]
+            >>> (3 * e_1 * e_2 + 1 * e_1 + 2).grades()
+            [0, 1, 2]
             >>> MultiVector.zero().grades()
             []
         """
-        return list(set(len(blade) for blade in self.to_blade_dict().keys()))
+        return sorted({len(blade) for blade in self.to_blade_dict()})
 
     def max_grade(self) -> int:
         """The highest grade present in A (its top blade's grade); 0 for ``zero``.
@@ -2982,7 +3029,7 @@ class MultiVectorBase(abc.ABC):
         symbolic stay exact (via :meth:`magnitude`).
 
         The *signed* (oriented) sine exists only in 𝒢₂, where two vectors have a
-        single turn direction; see the plotting helper ``nbplotutils.sine``.
+        single turn direction; see ``gacalc.g2.Vector.sine``.
 
         Args:
             other: the other multivector.
@@ -3682,8 +3729,8 @@ class MultiVectorBase(abc.ABC):
         ``R.inverse()`` (= ``R.reverse() / |R|^2``) divides that out, leaving a
         pure rotation.
 
-        (Assumes ``from``/``to`` are not antiparallel; the construction
-        degenerates only on that measure-zero case.)
+        Opposite vectors are a half turn apart and single out no plane, so ``R``
+        would be zero: that is a ``ValueError`` (:meth:`require_not_opposite`).
 
         A rotation from the zero vector to the zero vector is the identity, so its
         versor is ``1``; from zero to a nonzero vector (or back) is an error
@@ -3734,6 +3781,7 @@ class MultiVectorBase(abc.ABC):
             # From zero to zero: the identity rotation, whose versor is 1 (at the
             # versor's own type, the type of the product of two vectors).
             return type(to_vector * from_vector).one()
+        MultiVectorBase.require_not_opposite(from_vector, to_vector)
         # |from| * |to| -- the versor's scalar part, making it the half-angle versor.
         # Kept as the *product of two magnitudes* (two simple sqrts), NOT
         # |to from| = sqrt(|to|^2 * |from|^2): the latter is mathematically equal
@@ -3792,7 +3840,8 @@ class MultiVectorBase(abc.ABC):
         Raises:
             ValueError: if either argument is not a vector (grade 1), or exactly one
                 of them is zero (from zero to zero is the identity rotor 1).
-            ZeroDivisionError: if the vectors are antiparallel (the versor is zero).
+            ValueError: if the vectors point in opposite directions (the versor
+                would be zero; :meth:`require_not_opposite`).
 
         Examples:
             The quarter-turn rotor from ``e_1`` to ``e_2`` has length 1 and needs
@@ -4393,18 +4442,30 @@ def _reciprocal(x: Real) -> Real:
         Real: ``1 / x``.
 
     Raises:
-        ZeroDivisionError: if ``x`` is the integer 0.
+        ZeroDivisionError: if ``x`` is zero (an ``int``, a ``float``, or a
+            symbolic value sympy knows to be zero), with a message that says a
+            zero magnitude was inverted.
 
     Examples:
         >>> _reciprocal(2)
         1/2
         >>> _reciprocal(0.5)
         2.0
+        >>> _reciprocal(sympy.Integer(0))
+        Traceback (most recent call last):
+            ...
+        ZeroDivisionError: cannot invert a zero magnitude
     """
+    is_zero: bool
+    match x:
+        case int() | float():
+            is_zero = x == 0
+        case _:
+            is_zero = x.is_zero is True
+    if is_zero:
+        raise ZeroDivisionError("cannot invert a zero magnitude")
     match x:
         case int():
-            if x == 0:
-                raise ZeroDivisionError("division by zero")
             return sympy.Rational(1, x)
         case _:
             return 1 / x

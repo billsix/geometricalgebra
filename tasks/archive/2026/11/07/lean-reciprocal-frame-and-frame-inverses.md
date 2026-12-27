@@ -17,8 +17,9 @@ entry, the coverage rows, and the proof techniques this needed.
 1. **Scope against the on-hold Lean frame task** (William Emerison Six
    <billsix@gmail.com>, 2026-11-07: "sure"). This task proved rejection orthogonality
    and took over theorems 5 (round trip) and 6 (last reciprocal) of
-   `tasks/lean-frame-class-invertible-function.md`; its theorems 2–4 stayed on hold
-   there, and `tasks/lean-frame-coverage.md` stayed parked.
+   `tasks/archive/2026/12/10/lean-frame-class-invertible-function.md`; its theorems 2–4
+   stayed on hold there, and `tasks/archive/2026/12/10/lean-frame-coverage.md` stayed
+   parked.
 2. **Lean only** (the maintainer's request). The prose + LaTeX book page that
    CLAUDE.md's three-forms rule calls for was not written; its home would be
    `book/docs/frames-qr.rst`. The symbolic Python form is the tests in

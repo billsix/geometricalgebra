@@ -30,8 +30,8 @@
 # # Everything in 2D
 #
 # Every step of 2D, each built from the ones before it. A claim is in bold. Under it are
-# its picture, **Why** it holds, and a **Check**: the two sides subtracted, with symbols
-# for the coordinates, every term cancelling. To see other pictures, change the plot
+# its picture, **Why** it holds, and a **Check**: a chain of equalities from one side to
+# the other, with symbols for the coordinates. To see other pictures, change the plot
 # values and rerun.
 #
 # 1. Vectors: add, subtract, scale, length; points, segments, midpoints, triangles;
@@ -1031,7 +1031,7 @@ at_angle
 # $$\cos(\beta + \pi/2) = -\sin(\beta), \quad \sin(\beta + \pi/2) = \cos(\beta)$$
 #
 # **Why** it is the same triangle: the two long sides are radii, at a right angle to
-# each other, and each short angle at the centre is $\beta$, one measured from
+# each other, and each short angle at the center is $\beta$, one measured from
 # $\vec{\mathbf{e}}_1$ and one from $\vec{\mathbf{e}}_2$.
 
 # %%
@@ -3071,7 +3071,7 @@ show_equal(
 
 # %% [markdown]
 # **A string of basis vectors reduces to one of the four pieces, with a sign.** Swap
-# neighbours until equal ones stand side by side, changing the sign at each swap, then
+# neighbors until equal ones stand side by side, changing the sign at each swap, then
 # replace each equal pair by $1$.
 
 # %%

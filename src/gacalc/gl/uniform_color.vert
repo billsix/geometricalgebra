@@ -13,9 +13,9 @@
 
 #version 330 core
 
-// Shared vertex shader for geometry drawn in a single solid colour set from a
+// Shared vertex shader for geometry drawn in a single solid color set from a
 // uniform: the ground (dark gray), the coordinate-axis arrows + origin sphere
-// (per-axis colour), the NDC cube (white), and the frustum outline (white).
+// (per-axis color), the NDC cube (white), and the frustum outline (white).
 // The caller sets `color` before drawing.
 //
 // project() is appended at compile time from a per-demo snippet -- see

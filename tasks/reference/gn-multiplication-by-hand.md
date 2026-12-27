@@ -2,15 +2,15 @@
 
 **Reference document** — a from-scratch, hand-countable account of how the geometric
 product works in Euclidean 𝒢ₙ: write the two factors side by side, slide each vector
-left past its neighbours one swap at a time (each a sign flip), annihilate equal
-neighbours (`eᵢeᵢ = +1`), and read off the canonical blade and its sign. Written for a
+left past its neighbors one swap at a time (each a sign flip), annihilate equal
+neighbors (`eᵢeᵢ = +1`), and read off the canonical blade and its sign. Written for a
 high-school / early-college reader, in the same count-every-move voice as
-\[[pseudoscalar-square-sign]\] (`tasks/reference/pseudoscalar-square-sign.md`), which
-does the special case `I_r²`. Durable domain + design notes; **update in place**, not
-archived. Last updated 2026-10-09 (William Emerison Six <billsix@gmail.com>). This is
-the general/reference form; the book's `book/docs/blade-square-sign.rst` presents the
-blade-squaring slice of the same mechanism, and the mechanism itself is `gn.py`'s
-`decrease_grade`. Every product below was checked against a `Gn` REPL.
+`tasks/reference/pseudoscalar-square-sign.md`, which does the special case `I_r²`.
+Durable domain + design notes; **update in place**, not archived. Last updated
+2026-10-09 (William Emerison Six <billsix@gmail.com>). This is the general/reference
+form; the book's `book/docs/blade-square-sign.rst` presents the blade-squaring slice of
+the same mechanism, and the mechanism itself is `gn.py`'s `reduce_grade`. Every product
+below was checked against a `Gn` REPL.
 
 ## The only three rules we need
 
@@ -18,11 +18,11 @@ A **blade** is a product of basis vectors written next to each other, like `e_1 
 `e_2 e_1 e_3`. A general multivector is a sum of blades with number coefficients, like
 `3 * e_1 + 4 * e_2`. The whole geometric product is these three rules, applied over and
 over (the same rules the notebook `notebooks/displaymv.py` teaches and `gn.py`'s
-`decrease_grade` implements):
+`reduce_grade` implements):
 
 - **R1 — a basis vector squares to one:** `e_i e_i = +1`. *(This is where "Euclidean"
   lives.)*
-- **R2 — swapping two *different* neighbours flips the sign:** `e_i e_j = − e_j e_i` for
+- **R2 — swapping two *different* neighbors flips the sign:** `e_i e_j = − e_j e_i` for
   `i ≠ j`.
 - **Concatenation + distributivity:** writing blades next to each other concatenates
   their index lists, and multiplication distributes over `+` (so
@@ -45,7 +45,7 @@ e1 e2                 sign = −1
 = −e1 e2   (= −e_12)
 ```
 
-Out-of-order neighbours cost one flip. **`e_2 * e_1 = − e_1 e_2`**, while
+Out-of-order neighbors cost one flip. **`e_2 * e_1 = − e_1 e_2`**, while
 `e_1 * e_2 = + e_1 e_2` needs no move at all. Order is the whole difference between `+`
 and `−`.
 
@@ -73,11 +73,11 @@ e1 e1                 sign = +1
 = +1
 ```
 
-No swaps needed — the equal indices are already neighbours.
+No swaps needed — the equal indices are already neighbors.
 **`(e_1 e_3)(e_3 e_1) = +1`.** (The three ways to parenthesize this —
 `((e_1 e_3) e_3) e_1`, `e_1 ((e_3 e_3) e_1)`, `e_1 (e_3 (e_3 e_1))` — all give `+1`;
 that products do not care about grouping is exactly *associativity*, proved the same way
-in \[[geometric-product-associativity]\]
+in `tasks/reference/geometric-product-associativity.md`
 (`tasks/reference/geometric-product-associativity.md`).)
 
 ### Coefficients come along for the ride — `(2 e_1)(3 e_3)(4 e_3)(5 e_1)`
@@ -124,9 +124,9 @@ e1 e2 e3              sign = +1
 Two swaps slide `e_3` back to where it belongs; two flips make `+1`.
 **`e_3 * e_1 * e_2 = + e_123`.**
 
-## The ASCII *is* `decrease_grade`
+## The ASCII *is* `reduce_grade`
 
-`gn.py`'s `decrease_grade` canonicalizes one concatenated blade by looking at the first
+`gn.py`'s `reduce_grade` canonicalizes one concatenated blade by looking at the first
 two indices `(a, c)` and doing exactly the moves above. Its four `match` arms are the
 four things that can happen:
 
@@ -149,10 +149,10 @@ comprehension at the bottom of `Gn._geometric_product`.
 Two proofs reuse exactly this slide-flip-annihilate machinery, and reading them after
 this is the natural next step:
 
-- \[[pseudoscalar-square-sign]\] (`tasks/reference/pseudoscalar-square-sign.md`) — the
-  special case `I_r² = (−1)^(r(r−1)/2)`, counting the swaps it takes to canonicalize
-  `I_r` against itself.
-- \[[geometric-product-associativity]\]
+- `tasks/reference/pseudoscalar-square-sign.md` — the special case
+  `I_r² = (−1)^(r(r−1)/2)`, counting the swaps it takes to canonicalize `I_r` against
+  itself.
+- `tasks/reference/geometric-product-associativity.md`
   (`tasks/reference/geometric-product-associativity.md`) — why the grouping never
   matters (the parenthesization aside under `(e_1 e_3)(e_3 e_1)` above, in general).
 

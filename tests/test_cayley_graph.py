@@ -16,7 +16,7 @@
 from __future__ import annotations
 
 import math
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 
 import pytest
 
@@ -321,3 +321,40 @@ def test_same_space_is_empty_identity_path() -> None:
     p: Vector
     for p in SAMPLES:
         assert f(p).isclose(p, rel_tol=1e-5, abs_tol=1e-5)
+
+
+def _edge(src: str, dst: str) -> cayleygraph.Edge:
+    """An edge that translates one unit along ``e_1``."""
+    return cayleygraph.Edge(
+        src=src,
+        dst=dst,
+        steps=[("T", translate(b=1 * e_1 + 0 * e_2 + 0 * e_3))],
+    )
+
+
+@pytest.mark.parametrize(
+    "edges",
+    [
+        # a diamond: a -> b -> d and a -> c -> d
+        [_edge("a", "b"), _edge("b", "d"), _edge("a", "c"), _edge("c", "d")],
+        # a shortcut beside a two-edge route
+        [_edge("a", "b"), _edge("b", "c"), _edge("a", "c")],
+        # the same edge given twice
+        [_edge("a", "b"), _edge("a", "b")],
+        # an edge from a space to itself
+        [_edge("a", "a")],
+    ],
+)
+def test_a_second_route_between_two_spaces_is_rejected(
+    edges: Sequence[cayleygraph.Edge],
+) -> None:
+    with pytest.raises(ValueError, match="two routes|acyclic"):
+        cayleygraph.CayleyGraph(edges)
+
+
+def test_a_tree_with_arrows_both_ways_is_accepted() -> None:
+    # one route between every two spaces, whichever way each arrow points
+    g: cayleygraph.CayleyGraph = cayleygraph.CayleyGraph(
+        [_edge("a", "root"), _edge("root", "b"), _edge("c", "b")],
+    )
+    assert len(g.path("a", "c").route) == 3

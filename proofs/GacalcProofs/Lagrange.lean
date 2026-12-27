@@ -11,6 +11,7 @@ import Mathlib
     Mathlib's `inner_mul_le_norm_mul_norm` (Cauchy–Schwarz) is the ≤ half. -/
 namespace GacalcProofs
 
+-- twin: GacalcProofs.lagrange_2d
 /-- Lagrange's identity in 2D (a∧b is the single minor a₁*b₂ − a₂*b₁). -/
 theorem lagrange_2d (a1 a2 b1 b2 : ℝ) :
     (a1 ^ 2 + a2 ^ 2) * (b1 ^ 2 + b2 ^ 2)

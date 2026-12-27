@@ -9,9 +9,10 @@ the proofs. Updated in place (never archived).
 **Status:** living document, updated in place. Written 2026-09-29 (William Emerison Six
 <billsix@gmail.com>) from the versor / projection / algebra-law session; reconciled
 2026-10-04 after the Mathlib bridges completed the original program (29 modules at
-completion; 35 as of 2026-11-22; the inventory and coverage map below were rewritten
-from the files on that date, after the fit cleanup
-`tasks/archive/2026/11/23/lean-proofs-fit-cleanup.md`; `make lean` green).
+completion; 42 on 2026-12-26, counted with `ls proofs/GacalcProofs/*.lean`). The
+inventory and coverage map below were rewritten from the files on 2026-11-22, after the
+fit cleanup `tasks/archive/2026/11/23/lean-proofs-fit-cleanup.md`, and extended as the
+frame and general-n files landed.
 
 ## The representation (settled)
 
@@ -121,6 +122,46 @@ Concrete example: G2 `reject_perp` went from a `vec`-form `field_simp` bash to
 in `a, b`. **Write proofs structurally; let only the leaves touch coordinates.**
 (Follow-up audit: `tasks/archive/2026/09/30/lean-proofs-make-coordinate-free.md`.)
 
+### Coordinates only when needed: the rule in full
+
+Prefer the **object/coordinate-free** form — a vector/multivector over its real
+coefficients — in a **statement**, not just a proof: a Lean theorem takes `(a b : G3)` +
+`IsVector` rather than `(a1 a2 a3 : ℝ)`, and Python works on multivectors, **unless
+coordinates are genuinely needed**. Coordinates are fine where they are what's needed (a
+leaf/bridge lemma, a fact inherently about components) — they are not a default. The
+test is simply: *do we need the coordinates here?* If not, don't expose them.
+
+**Geometric objects in, scalars in the body, geometric objects out** (in = the
+function's parameters, out = its conclusion/return, in-the-body = the implementation). A
+Lean theorem takes the **object** and a grade predicate as inputs
+(`{a : G3} (ha : IsVector a)`, `{R} (hR : IsEvenVersor R)`, `{B} IsBivector`,
+`{T} IsTrivector`), and its **conclusion is about objects** too; only **in the body**,
+where the proof needs coordinates, does it drop to scalars —
+`obtain ⟨hs, h12, …⟩ := ha; simp only [defs, those-zeros]; field_simp; ring`, computing
+on the getters `a.c1`/`a.c12`. It does **NOT** take free scalars `(a1 a2 a3 : ℝ)` as
+inputs and *construct* `vec a1 a2 a3` inside — that inverted "scalars in, build the
+object" shape is what we are removing. So **avoid a separate scalar-taking `_coord`
+leaf** (`foo_coord (reals) : P (vec reals)` bridged by
+`foo {obj} := by have h := foo_coord …; rwa [← eq_vec] at h`): fold the computation into
+the object theorem. **Shared computation is shared through OBJECT theorems** — a
+composite (`cos_between` preservation) composes the object `dot`/ `magnitude`
+isometries, not a scalar leaf. A named `_coord` leaf is justified ONLY when a genuinely
+fragile coordinate proof (`set`/`calc`/big `field_simp`) must be kept verbatim and is
+shared by ≥2 object theorems. **Genuine scalars stay scalar** — angles (`θ`/`α`/`β`), a
+rotation's `cos`/`sin`, a scalar multiple `k`, and pure-real identities
+(`lagrange_2d/3d`); and the definitional `vec`-literal unfold leaves (`normSq_vec`,
+`dot_vec`, `cross_vec`, …) stay coordinate (their RHS *is* coordinate arithmetic).
+**Carry only what the proof uses** — drop a grade hypothesis or `simp` component the
+body never needs (some theorems are more general than first stated — the
+reverse-sandwich isometries hold for ANY multivector in both grades); **but a name being
+absent from the body does NOT prove it unused** (`field_simp`/`simp` use `_ ≠ 0` hyps
+from context unnamed), and Lean flags only the signature kind (`unusedVariables`
+warning), so decide by **delete-and-rebuild** — and read a failure: a `ring` timeout
+means *this proof* needs the hypothesis (restructure it), only a residual-goal failure
+means the *theorem* does. The corpus sweep is **done for the polynomial tier**
+(2026-10-04); the method, final tier split, and reusable recipes live in
+`tasks/reference/lean-ga-proof-architecture.md` (record: `tasks/archive/2026/10/04/`).
+
 **Coordinates only when needed — and this governs the STATEMENT, not just the proof.**
 State a theorem over **objects** — a vector/multivector `(a b : G3)` with an `IsVector`
 hypothesis — rather than over its real coefficients `(a1 a2 a3 : ℝ)`, *unless
@@ -226,7 +267,7 @@ the earlier note that listed "a versor component" under C.)
 
 **Grade-structure predicates (the general pattern).** The same lift applies to any
 coordinate tuple that is really a *grade-pure object's* own components. Three predicates
-now exist, each with an `eq_…_of_is…` bridge (the `eq_vec_of_isVector` analogue) and an
+now exist, each with an `eq_…_of_is…` bridge (the `eq_vec_of_isVector` analog) and an
 `is…_…` companion: **`IsVector`** (grade 1), **`IsEvenVersor`** (grades 0+2,
 `Sandwich.lean`), **`IsBivector`** (grade 2, `G3.lean`). So a `bivector p q r` plane
 argument lifts to `{B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0)` exactly as a
@@ -410,9 +451,9 @@ category (2D `G2` + 3D `G3` unless noted):
   predicate; 𝒢₃'s coordinate-literal twin `vec_mul_eq_dot_add_wedge` is gone, 𝒢₁ keeps
   its own, with `eq_vec_of_isVector` the bridge to a literal); the orthogonal corollary
   `mul_eq_wedge_of_perp` (`a⊥b ⟹ a*b = a∧b`; its coordinate twin `vec_mul_perp` was
-  removed 2026-11-09). G2 + G3 (G2's split lives in `Projection2D.lean`, where `dot` and
-  `wedge` are both in scope). `IsVector` is closed under the operations used to build a
-  rejection: `isVector_vec`, `IsVector.smul`, `IsVector.sub`.
+  removed 2026-11-09). G2 + G3 (G2's split is `mul_eq_dot_add_wedge` in `G2.lean`).
+  `IsVector` is closed under the operations used to build a rejection: `isVector_vec`,
+  `IsVector.smul`, `IsVector.sub`.
 - **Statement shape (2026-11-09):** `wedge_reject`, `mul_reject_eq_wedge` and
   `mul_vec_inverse_self` (`Projection3D`) and `wedge_I_eq_zero`/`reject_from_I_eq_zero`
   (`Projection2D`) take `IsVector` objects; they used to take free coordinates and build
@@ -615,7 +656,8 @@ delete-and-rebuild — is the "Hypotheses" section below.
 Two linked conventions about how a **scalar** (`ℝ`) and a **grade** relate to a
 multivector. (Decided and implemented 2026-10-28, William Emerison Six
 <billsix@gmail.com> — both the `scalar` constructor and the `rVectorPart` bridging
-lemmas; work record: \[[lean-dot-wedge-grade-projection-faithfulness]\].)
+lemmas; work record:
+`tasks/archive/2026/10/28/lean-dot-wedge-grade-projection-faithfulness.md`.)
 
 ### Embed a scalar with the `scalar` constructor, not `smul k one`
 
@@ -1054,23 +1096,26 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   Mathlib's `CliffordAlgebra` of the quadratic form `Q`, the sum of squares).
 
 Remaining (the umbrella is archived,
-`tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`): the general multivector
-inverse in Python and the Lean→notebook pipeline — each its own task. Landed: the
-general-n algebra with the general pseudoscalar sign and the two angle formulas
-(2026-12-19, the `Gn*.lean` files), the 3D rotor angle theorem (2026-10-05,
-`PlaneRotation3D.lean`) and the reciprocal frame (2026-11-07,
-`ReciprocalFrame2D/3D.lean`), and the rest of `frame.py` (2026-12-10, the same files).
+`tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`): whether Python adopts the
+general multivector inverse (`tasks/general-inverse-in-python-decision.md`). The
+Lean→notebook pipeline was investigated and its method written down
+(`tasks/archive/2026/11/18/investigate-lean-to-python-proof-notebooks.md`,
+`tasks/reference/lean-python-notebook-workflow.md`). Landed: the general-n algebra with
+the general pseudoscalar sign and the two angle formulas (2026-12-19, the `Gn*.lean`
+files), the 3D rotor angle theorem (2026-10-05, `PlaneRotation3D.lean`) and the
+reciprocal frame (2026-11-07, `ReciprocalFrame2D/3D.lean`), and the rest of `frame.py`
+(2026-12-10, the same files).
 
 ## Coverage map (public method → Lean coverage)
 
 Every public math method in `src/gacalc/{base,vectorcalc,measure}.py` against the
 theorems in `proofs/GacalcProofs/*.lean`, read from the actual theorem statements. HAS =
 a theorem states the operation's defining property; PARTIAL = only a special case or an
-adjacent fact; NONE = no theorem. Counts: **30 HAS, 2 PARTIAL, 0 NONE** of 32 methods —
-for vector operands in n ∈ {2, 3} unless a row says every `n`; the general-grade forms
-are the PARTIAL rows. (The audit that produced this table and the seven gap tasks it
-filed are archived under `tasks/archive/2026/10/01/` and `10/02/`.) The modules outside
-this table are in the subsection that follows it.
+adjacent fact; NONE = no theorem. Counts: **29 HAS, 2 PARTIAL, 0 NONE** of 31 rows — for
+vector operands in n ∈ {2, 3} unless a row says every `n`; the general-grade forms are
+the PARTIAL rows. (The audit that produced this table and the seven gap tasks it filed
+are archived under `tasks/archive/2026/10/01/` and `10/02/`.) The modules outside this
+table are in the subsection that follows it.
 
 | Method (`base.py` unless noted) | Coverage | Theorem(s) / file — or task |
 | -- | -- | -- |
@@ -1116,9 +1161,10 @@ bridges are recorded in the archived step tasks under `tasks/archive/2026/10/04/
 
 The table above covers `base`/`vectorcalc`/`measure`. Six further modules were brought
 into scope on 2026-10-04
-(`tasks/archive/2026/10/04/lean-coverage-extend-transforms-frame-gn.md`); frames are
-their own task, the 3D rotor angle theorem landed 2026-10-05 (`PlaneRotation3D.lean`),
-and `gn` waits on the general-n algebra (approved 2026-12-17, prototype only).
+(`tasks/archive/2026/10/04/lean-coverage-extend-transforms-frame-gn.md`); the 3D rotor
+angle theorem landed 2026-10-05 (`PlaneRotation3D.lean`), the frames on 2026-11-07 and
+2026-12-10 (`ReciprocalFrame2D/3D.lean`), and the general-n algebra behind `gn` on
+2026-12-19 (the `Gn*.lean` files).
 
 | Python | Status | Lean |
 | -- | -- | -- |
@@ -1131,11 +1177,11 @@ and `gn` waits on the general-n algebra (approved 2026-12-17, prototype only).
 | `transforms.bivector_rotation` / `plane_rotation` (half-angle rotor by θ in a general 3D plane) | HAS | `PlaneRotation3D.planeRotor θ i`, `isRotor_planeRotor`, **`rotorSandwich_planeRotor`** (`R * v * R̃ = v⊥ + cos(θ) * v∥ + sin(θ) * (v ⌋ i)` for a unit bivector `i`, any vector `v`), `cos_between_rotorSandwich_planeRotor` (in-plane `v`: angle θ), `rotorSandwich_planeRotor_fixes_normal`; 2D case `Rotation2D.sandwich_rotor`; the plane of two vectors `unitPlane a b` and `isRotor_planeRotor_unitPlane`; `planeRotor_eq_expBivectorGeneral` (the rotor is `exp(−(θ/2)*i)`); unit-ness also `Exp.normSq_expBivectorGeneral` |
 | `transforms.bivector_rotation(θ).at(t)`, `functions.at` | plumbing — no theorem | the rotor factory's interpolation law rebuilds the rotor with `t·θ`; composites interpolate component-wise |
 | `transforms.translate`, `uniform_scale`, `scale_non_uniform`, `to_matrix`, `MatrixTemplate`, `to_matrix_template` | plumbing — no theorem | affine/matrix bookkeeping; `scale_non_uniform` rests on `proj` onto `e_i` (covered) |
-| `g1.py` (𝒢₁) | HAS | `G1.lean`: `mul`/`wedge` (oracle-transcribed), `I_sq` (= **+1**), `I_sq_eq_sign`, `mul_comm`, `mul_assoc`, the addition laws, `vec_mul` (pure scalar), `wedge_vec` (= 0: all 1D vectors parallel), `dot_vec`, `normSq_vec`, `magnitude_vec` (\`= |
+| `g1.py` (𝒢₁) | HAS | `G1.lean`: `mul`/`wedge` (oracle-transcribed), `I_sq` (= **+1**), `I_sq_eq_sign`, `mul_comm`, `mul_assoc`, the addition laws, `vec_mul` (pure scalar), `wedge_vec` (= 0: all 1D vectors parallel), `dot_vec`, `normSq_vec`, `magnitude_vec` (the absolute value of the coordinate), `dual_vec` (a scalar), `mul_vec_inverse_self` |
 | `frame.reciprocal_frame`, `all_wedged_except_the_kth`, `kronecker_delta`, `Frame.reciprocal_vectors` | HAS | `recip*` (eq 3.7), `isVector_recip*`, `dot_recip_kronecker` (eq 3.5), `reconstruct` (ReciprocalFrame2D/3D) |
 | `Frame.to_invertible_function` (both `inverse_method`s) | HAS | `invReciprocal_frameMap`, `frameMap_invReciprocal`, `invPeel_frameMap`, `frameMap_invPeel`, `invReciprocal_eq_invPeel`; the peel's step: `recip*_eq_reject_div`, `invPeel_comb` (ReciprocalFrame2D/3D) |
 | `make_orthogonal_frame`, `Frame.orthogonal_vectors` | HAS | n = 2, 3: pairwise orthogonality (`G2.dot_reject_self`; `G3.reject_line_facts`, `reject_plane_facts`, `dot_reject_plane_reject_line`), the iterated rejection equal to the plane rejection (`reject_plane_eq_iterated`) (ReciprocalFrame2D/3D) |
-| `make_orthogonal_frame_hestenes`, `make_orthogonal_frame_hestenes_inverse` | HAS | n = 2, 3: `hestenes_second`, `hestenes_third` (\`c_k = |
+| `make_orthogonal_frame_hestenes`, `make_orthogonal_frame_hestenes_inverse` | HAS | n = 2, 3: `hestenes_second`, `hestenes_third` (`c_k` is `w_k` times the squared size of `A_{k-1}`), `hestenes_inverse_second`, `hestenes_inverse_third` (with `inverse` for `reverse` it is `w_k` exactly) (ReciprocalFrame2D/3D) |
 | `Frame.coefficients`, `iter(frame)` | HAS | n = 2, 3: `frame_coefficients_triangular`, `rebuild_second`, `rebuild_third`; the squared lengths `normSq_reject_mul`, `normSq_reject_line_mul`, `normSq_reject_plane_mul`, `prod_normSq_orthogonal`; the peel's `(w·y)/(w·v)` coordinates `peel*_eq_coordinate` (ReciprocalFrame2D/3D) |
 | `are_linearly_independent`, `is_frame` | HAS | two vectors: `wedge_eq_zero_iff_parallel` (Predicates2D/3D); three in 𝒢₃, for a nondegenerate plane: `vol3_eq_zero_iff_inPlane` (ReciprocalFrame3D) |
 | `prefix_blades` | plumbing — no theorem | the prefix wedges `a₁`, `a₁ ∧ a₂`, `vol3` appear inside the theorems above |
@@ -1256,9 +1302,9 @@ up). Mathlib's `ring` prints an info-level "Try this: ring_nf" when `ring1` fail
 ## Build discipline for the corpus
 
 - `make lean` depends on `image`. On the host that is a no-op when the image is current;
-  **inside a nested sandbox it re-runs the whole 16 GB `podman build`** (the host image
-  is reused only as a base, not as build cache). Run the gate's own line against the
-  existing image instead:
+  **inside a nested sandbox it re-runs the whole `podman build` of the full image** (the
+  host image is reused only as a base, not as build cache). Run the gate's own line
+  against the existing image instead:
   `podman run --cgroups=disabled --rm -v $PWD:/gacalc:Z --entrypoint /bin/bash localhost/gacalc /gacalc/proofs/check.sh`
   (full incremental gate ≈ 2–5 min; `Sandwich` alone ≈ 70 s).
 - `lake` reads each source when it reaches that module, so editing a file while a build
@@ -1285,12 +1331,22 @@ up). Mathlib's `ring` prints an info-level "Try this: ring_nf" when `ring1` fail
   Inventory and Coverage map below from the files (2026-11-22; the name check
   `python tools/check_lean_arch_doc_names.py`, a report, found no stale declaration name
   in them; re-run it after any rename or deletion in `proofs/`).
+- `python tools/lean_usage.py`, a report, counts where each theorem is mentioned (other
+  Lean text, the book, notebooks, tests) and lists those mentioned nowhere else.
 
 ## Program decisions
 
 The Lean effort's standing decisions, so a reader does not need the archived umbrella
 (`tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`):
 
+0. **The test for keeping a theorem** (William Emerison Six <billsix@gmail.com>,
+   2026-12-17; `tasks/archive/2026/12/17/lean-proofs-that-teach-the-book.md`). A theorem
+   stays if any one of these holds: it teaches something a page, notebook or docstring
+   says or could say; it covers the behavior of a gacalc method (the coverage map
+   above); it checks that the mathematics is right; a theorem that stays uses it. Only a
+   theorem that fails all four is dropped. A trivial proof is not a reason to drop one:
+   `GacalcProofs.G2.expBivector_eq_fullAngleRotor` is `rfl`, and it states a fact the
+   exponential notebook teaches.
 1. **Purpose:** a private, machine-checked oracle for the *mathematics* behind the
    derivations — not student material, and not a verification of the Python (that is a
    separate, unstarted undertaking).

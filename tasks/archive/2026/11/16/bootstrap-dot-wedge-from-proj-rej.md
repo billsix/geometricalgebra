@@ -1,12 +1,18 @@
 # 2D bootstrap: proj/rej named, base cases stated, dot and wedge as `a * proj_a(b)` and `a * rej_a(b)`
 
+**Superseded in part:** values first and subtraction checks gave way to symbolic
+coordinates on 2026-11-17
+(`tasks/archive/2026/11/17/book-notebooks-symbolic-proof-style.md`), and the subtraction
+check to a chain of equalities on 2026-12-26
+(`tasks/archive/2026/12/26/equality-chains-instead-of-show-difference.md`).
+
 **Created:** 2026-11-16 (William Emerison Six <billsix@gmail.com>)
 
 **Done:** 2026-11-16
 
-**Related:** `tasks/bare-2d-bootstrap-pages.md` (the Part III pages; still open);
-`tasks/archive/2026/11/16/quarter-turn-as-named-base-case.md` (the same rules applied to
-the quarter turn; done);
+**Related:** `tasks/archive/2026/12/10/bare-2d-bootstrap-pages.md` (the Part III pages;
+still open); `tasks/archive/2026/11/16/quarter-turn-as-named-base-case.md` (the same
+rules applied to the quarter turn; done);
 `tasks/archive/2026/11/19/notebook-dot-wedge-projection-demo.md` (its Q2 was answered
 here); `tasks/archive/2026/11/16/bootstrap-notebooks-show-derivations.md` (the follow-on
 for the Part III notebooks; done)

@@ -210,6 +210,7 @@ theorem isVector_recip {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (
   rw [recip1_vec hD, recip2_vec hD, recip3_vec hD]
   exact ⟨isVector_vec _ _ _, isVector_vec _ _ _, isVector_vec _ _ _⟩
 
+-- twin: GacalcProofs.G3.dot_recip_kronecker
 /-- **Eq 3.5, the Kronecker delta:** `aᵏ·a_j = 1` when `j = k` and `0` otherwise, all nine cases. -/
 theorem dot_recip_kronecker {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
@@ -224,6 +225,7 @@ theorem dot_recip_kronecker {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector 
   refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp only [dot_vec] <;> field_simp <;>
     (try simp only [det3]) <;> ring
 
+-- twin: GacalcProofs.G3.reconstruct
 /-- **Eq 3.4, reconstruction:** `y = (a¹·y)*a₁ + (a²·y)*a₂ + (a³·y)*a₃`. -/
 theorem reconstruct {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (ha3 : IsVector a3)
     (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
@@ -410,6 +412,7 @@ theorem peelFirst_eq_coordinate {a1 a2 a3 : G3} (ha1 : IsVector a1) (y : G3) :
           / dot a1 a1 := by
   rw [peelFirst, dot_self_vec_eq_normSq ha1]
 
+-- twin: GacalcProofs.G3.recip3_eq_reject_div
 /-- **The last reciprocal vector is the last rejection over its squared length:** `a³ = w₃/|w₃|²`. -/
 theorem recip3_eq_reject_div {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
@@ -462,6 +465,7 @@ theorem dot_comb_basis (x1 x2 x3 : ℝ) :
       dot (comb e_1 e_2 e_3 x1 x2 x3) e_3 = x3 := by
   refine ⟨?_, ?_, ?_⟩ <;> simp only [comb, add, smul, dot, mul, e_1, e_2, e_3] <;> ring
 
+-- twin: GacalcProofs.G3.invPeel_frameMap
 theorem invPeel_frameMap {a1 a2 a3 x : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hx : IsVector x) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
     invPeel a1 a2 a3 (frameMap a1 a2 a3 x) = x := by
@@ -477,6 +481,7 @@ theorem invPeel_eq_reciprocal_coords {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 
     (dot (recip3 a1 a2 a3) y)
   rwa [reconstruct ha1 ha2 ha3 hy hA] at key
 
+-- twin: GacalcProofs.G3.frameMap_invPeel
 theorem frameMap_invPeel {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
     frameMap a1 a2 a3 (invPeel a1 a2 a3 y) = y := by
@@ -485,6 +490,7 @@ theorem frameMap_invPeel {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a
   rw [invPeel_eq_reciprocal_coords ha1 ha2 ha3 hy hA, frameMap, d1, d2, d3]
   exact reconstruct ha1 ha2 ha3 hy hA
 
+-- twin: GacalcProofs.G3.frameMap_invReciprocal
 theorem frameMap_invReciprocal {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
     frameMap a1 a2 a3 (invReciprocal a1 a2 a3 y) = y := by
@@ -493,6 +499,7 @@ theorem frameMap_invReciprocal {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVe
   rw [invReciprocal, frameMap, d1, d2, d3]
   exact reconstruct ha1 ha2 ha3 hy hA
 
+-- twin: GacalcProofs.G3.invReciprocal_frameMap
 theorem invReciprocal_frameMap {a1 a2 a3 x : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hx : IsVector x) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
     invReciprocal a1 a2 a3 (frameMap a1 a2 a3 x) = x := by
@@ -504,6 +511,7 @@ theorem invReciprocal_frameMap {a1 a2 a3 x : G3} (ha1 : IsVector a1) (ha2 : IsVe
   rw [k11, k12, k13, k21, k22, k23, k31, k32, k33]
   ring_nf
 
+-- twin: GacalcProofs.G3.invReciprocal_eq_invPeel
 /-- **The two inverses agree** on every vector. -/
 theorem invReciprocal_eq_invPeel {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :

@@ -2,7 +2,7 @@
 
 **Reference document** — a distilled index of the durable design decisions and their
 rationale, pulled from the archived task docs so they're not lost in the don't-trawl
-archive. Not a task; update in place. Last updated 2026-09-06.
+archive. Not a task; update in place.
 
 Each entry: **what** was decided · *why* (the surprising/re-litigable part) · the
 archived task where it was decided. CLAUDE.md is the "what is true now"; this is the
@@ -126,15 +126,14 @@ ______________________________________________________________________
   registered class (`Vector*Vector→Versor` — "a subclass has no say over a different
   grade's class"). **Reversed for the graded types 2026-07-21** once it was confirmed
   that *nothing subclasses them* — the mvp pygame-`Vector` use case was superseded by
-  "use `gacalc.g2.Vector` **directly**"; the graded value types + `ScalarN` were made
+  "use `gacalc.g2.Vector` **directly**"; the graded value types + `Scalar` were made
   `@typing.final` (`ty` enforces via `subclass-of-final-class`), emitting the concrete
   class (`return Vector(...)`). **Extended to the full classes `G` 2026-07-23** — a
   search confirmed nothing subclasses `G_n` either (the only subclass anywhere was the
   test asserting it was *possible*; mvp never references `G`; the dimension-agnostic
   `Gn` in `gn.py` is the general representation). So `G_n` is now final too, the
   `result_spec.kind != "full"` construction branch collapsed, and the generated full
-  class carries **no `type(self)`**. `construct_type_self` survives only as an unused
-  general astbuild primitive. (`MultiVectorBase`'s own
+  class carries **no `type(self)`**. (`MultiVectorBase`'s own
   `type(self).zero()`/`from_blade_dict()` in `base.py` is **untouched** — that is
   cross-*representation* polymorphism, not subclass preservation.) —
   `2026/07/08/subclass-preserving-generated-ops.md` (original),
@@ -178,7 +177,7 @@ ______________________________________________________________________
   stay, while `_match_class` gets *more* complex — complexity moves sideways); (4)
   verbose pattern headers for byte-identical runtime. Type dispatch is legitimate
   `match` use per CLAUDE.md, so `case Vector():` stays. `Gn._geometric_product`'s
-  `decrease_grade` already destructures **blade tuples** (structural list-patterns) — a
+  `reduce_grade` already destructures **blade tuples** (structural list-patterns) — a
   different, in-idiom use. — `tasks/archive/2026/07/23/match-destructure-components.md`.
 
 - **Generated fast-path dispatch was tuned against the real Code-the-Classics op-mix,
@@ -219,7 +218,7 @@ ______________________________________________________________________
 - **The generator's own pure logic is unit-tested (`tests/test_generator.py`),
   separately from its output.** Test the deterministic input→output pieces only
   transitively covered elsewhere — above all `resolve`/`product_result` ("the type
-  follows the operation"). Deliberately *not* unit-tested: generated-class behaviour
+  follows the operation"). Deliberately *not* unit-tested: generated-class behavior
   (conformance/graded suites own it), determinism (`check-generated` owns it), and the
   exact emitted *text* of whole methods ("brittle golden-file testing"). —
   `2026/06/27/unit-test-the-generator.md`
@@ -348,11 +347,10 @@ ______________________________________________________________________
   callers); `__iter__` is left *unannotated on purpose* (typing it `Generator[Real]`
   makes `case [*sequence]:` in project/reject/reflect falsely match a lone multivector);
   reused-name locals (`sa`/`sb` bound to two types) stay inferred;
-  polymorphic-over-`cls` locals are typed `MultiVectorBase`; generated-method *params*
-  are deliberately not annotated (polymorphic operands — a missing annotation is
-  `Unknown`, not an error). The generator's `cse` temporaries are unannotated to avoid
-  stamping `: numbers.Real` on every arithmetic line. —
-  `2026/07/18/annotate-local-variable-types.md`, `2026/06/06/add-python-types.md`,
+  polymorphic-over-`cls` locals are typed `MultiVectorBase`. The generator annotates
+  what it emits: method parameters, and each `cse` temporary as `Real`
+  (`tools/gen_specialized.py`, where it builds the temporaries with `annotated_assign`).
+  — `2026/07/18/annotate-local-variable-types.md`, `2026/06/06/add-python-types.md`,
   `2026/06/27/add-types-signatures-and-tools.md`
 
 ## API & conventions
@@ -378,8 +376,12 @@ ______________________________________________________________________
   `cos(θ) * v + sin(θ) * v.rotate_90_degrees()`.** It restores, 𝒢₂-only, the planar
   `transforms.rotate(angle)` removed in `2081e18` (which turned e₃ into a trivector
   outside 𝒢₂). A method, not a factory, because `plane_rotation(e_1, e_2)(θ)` is already
-  the composable form. Record: `tasks/archive/2026/11/10/g2-rotate-by-angle-restore.md`
-  (William Emerison Six <billsix@gmail.com>, 2026-11-10).
+  the composable form. Two helpers removed with the old `rotate` are deliberately not
+  restored: `rotate_around` (it is `compose([translate(b=c), rotate, translate(b=-c)])`,
+  and no caller wants it) and `is_clockwise` / `is_counter_clockwise` (unused when
+  removed; `g2.Vector.sine` gives the signed turn direction). Record:
+  `tasks/archive/2026/11/10/g2-rotate-by-angle-restore.md` (William Emerison Six
+  <billsix@gmail.com>, 2026-11-10).
 
 - **Compile-once matrix templates live in the library:
   `to_matrix_template(fn, cls, params)` → `MatrixTemplate` (constants + slots +
@@ -395,7 +397,7 @@ ______________________________________________________________________
   forward map + `linearity`). *The layering exception:* the method forms import
   `gacalc.transforms` **inside the method body** (`TYPE_CHECKING` imports for
   annotations) so `functions.py` stays an import-free leaf at load — the cheapest shape
-  that honours both "a method on the function type" and the leaf rule. —
+  that honors both "a method on the function type" and the leaf rule. —
   `2026/09/06/matrix-template-compile-once.md`
 
 - **In tests, examples and docs, reach for a predefined basis constant (`e_1`, `g3.e_3`,
@@ -494,7 +496,7 @@ ______________________________________________________________________
   `2026/06/08/invertiblefunction-to-matrix.md`,
   `2026/06/12/to-matrix-build-by-columns.md`
 
-- **`component(x)` was retired in favour of `coefficient(blade)`.** `component`
+- **`component(x)` was retired in favor of `coefficient(blade)`.** `component`
   *computed* `⟨A x̃⟩₀` (a product + grade projection) to recover a number the object
   already stores — and was sign-wrong for grade ≥2, a bug that hid because it was
   untested. `coefficient(blade)` is a thin direct `to_blade_dict()` lookup, correct for
@@ -629,12 +631,13 @@ ______________________________________________________________________
   `tests/test_pseudoscalar_square_sign.py`. — William Emerison Six <billsix@gmail.com>,
   2026-08-15/16.
 
-- **`match` is the house favourite, but genuine candidates are few — don't convert every
+- **`match` is the house favorite, but genuine candidates are few — don't convert every
   conditional.** The code already uses `match` at every structural-dispatch site;
   remaining `if/elif` chains are predicate guards where `match` is churn, not clarity.
-  Adopting `requires-python = ">=3.13"` (floor forced by `typing.TypeIs`) surfaced a
-  latent bug: a string forward-ref `|`'d with a real type in project/reject/reflect that
-  only worked by luck under old semantics. — `2026/06/05/use-match-and-modern-python.md`
+  Adopting `requires-python = ">=3.13"` (the floor `typing.TypeIs` forced then; it is
+  `>=3.15` today) surfaced a latent bug: a string forward-ref `|`'d with a real type in
+  project/reject/reflect that only worked by luck under old semantics. —
+  `2026/06/05/use-match-and-modern-python.md`
 
 - **The Python coding standard splits enforced-by-ruff from judgment-calls, and prose is
   spent only on the latter.** Don't re-prose PEP 8 layout / Pyflakes / import sorting /
@@ -677,11 +680,11 @@ ______________________________________________________________________
   variant equals it *exactly* (`c_k == w_k`), symbolically and numerically in 2D/3D.
   Contrast `2026/08/16/prove-blade-square-sign-equals-pseudoscalar-squared.md`, where
   one form was strictly optimal so the other was demoted to a comment+test; here *none
-  is better*, so all stay live. **Test gotcha:** cross-construction symbolic equality
-  (the inverse variant's `c_k == w_k`) must be checked as `(c_k − w_k) == zero`, not
-  `==` — `Gn.__eq__` is structural and the two build mathematically-equal but
-  structurally-different sympy expressions; eager-simplifying subtraction reduces to
-  exact zero. — `tasks/archive/2026/11/18/define-frame.md`,
+  is better*, so all stay live. Cross-construction symbolic equality (the inverse
+  variant's `c_k == w_k`) can be checked with `==`: `Gn.__eq__` simplifies each
+  coefficient's difference, as the generated classes do (since 2026-12-26; tests written
+  before that check `(c_k − w_k) == zero`, which is equivalent). —
+  `tasks/archive/2026/11/18/define-frame.md`,
   `tasks/archive/2026/10/29/hestenes-orthogonalize-via-inverse.md`
 
 - **Named measures (`gacalc/measure.py`): free functions, with a few thin pass-through
@@ -713,11 +716,11 @@ ______________________________________________________________________
   free function over `MultiVectorBase` + an inherited `MultiVectorBase.cross(other)`
   pass-through (deferred import) — **not** generated per-algebra, EXCEPT one narrowing
   override: 𝒢₃'s generated `Vector.cross` (see
-  `tasks/reference/generated-product-typing.md`). Dot is `scalar_product` and the scalar
-  triple product IS `measure.signed_volume` (`a · (b × c) = det` — identity gated by
-  test), so no synonyms were added; grad/div/curl parked (need multivector fields). A
-  "vector-calculus subclass" was the original idea and is **impossible** — the generated
-  types are `@typing.final`. —
+  `tasks/reference/generated-product-typing.md`). The dot of two vectors is
+  `a.dot(b).scalar_part()` and the scalar triple product IS `measure.signed_volume`
+  (`a · (b × c) = det` — identity gated by test), so no synonyms were added;
+  grad/div/curl parked (need multivector fields). A "vector-calculus subclass" was the
+  original idea and is **impossible** — the generated types are `@typing.final`. —
   `tasks/archive/2026/08/31/custom-symbols-and-vector-calc.md`,
   `tasks/archive/2026/08/31/generated-vector-cross.md`
 
@@ -758,7 +761,7 @@ ______________________________________________________________________
   `2026/06/12/graded-bivector-dual-simplify.md`
 
 - **To force a display *form* that survives `Gn`, transform the blade dict directly —
-  never rebuild the multivector.** `nbplotutils._expand_numerators_dict` expands
+  never rebuild the multivector.** `nbdisplay._expand_numerators_dict` expands
   numerators but keeps denominators factored, working *without* `from_blade_dict`. An
   ABC `expanded_numerators()` was built first and *removed as dead*: rebuilding via
   `from_blade_dict` re-runs `Gn.__post_init__`'s eager `sympy.simplify`, which
@@ -790,9 +793,8 @@ ______________________________________________________________________
   the parameter and bypass the global). **Rename-only, canonical keys validated** (a
   display map can't express a signed rename like quaternion `j = e₃₁ = −e₁₃` — that
   reading was dropped: i/j/k label the basis *vectors*), display/LaTeX only — `__repr__`
-  and the blade-dict interchange never change. Deduping the two renderers moved
-  `nbplotutils._blade_latex` into `base.blade_latex` (subscripts now braced; plot labels
-  lost their `\,` join — both cosmetic). —
+  and the blade-dict interchange never change. The one renderer is `base.blade_latex`
+  (subscripts now braced; plot labels lost their `\,` join — both cosmetic). —
   `tasks/archive/2026/08/31/custom-symbols-and-vector-calc.md`
 
 ## Correctness fixes worth remembering
@@ -841,6 +843,10 @@ ______________________________________________________________________
 
 ## Packaging & dev workflow
 
+- **Push a release tag on its own**: `git push github v<version>`. GitHub starts no
+  workflow for a push that carries more than three tags, so a tag pushed with others can
+  skip `lean.yml`. Record: `tasks/archive/2026/12/22/release-0.2.0.md`.
+
 - **The changelog entry is part of a finished unit, and `tools/check_changelog.py`
   guards the release.** 0.0.19 shipped with an empty `[Unreleased]` (2026-09-05; the
   entry was written retroactively the next day), so the cross-project convention now
@@ -876,7 +882,8 @@ ______________________________________________________________________
   `VIRTUAL_ENV`. — `2026/06/14/venv-consistency-with-mvp.md`
 
 - **License is `LGPL-2.1-only`, chosen to match mvp's `pgzero_gl`.** mvp's LGPL-2.1-only
-  `pgzero_gl` shim subclasses `gacalc.g2.Vector`, so an LGPL gacalc makes the coupling
+  `pgzero_gl` shim builds on `gacalc.g2.Vector` (it subclassed it when the license was
+  chosen; the generated types are final now), so an LGPL gacalc makes the coupling
   license-clean. Unilaterally valid (single author across all 239 commits).
   Already-published PyPI ≤0.0.5 keep their prior GPL grant; the relicense applies from
   the next release — bump version first. — `2026/07/08/relicense-to-lgpl.md`
@@ -940,7 +947,7 @@ ______________________________________________________________________
   harvested from CLAUDE.md "Dev workflow";
   `tasks/archive/2026/11/08/test-all-dims-ty-gate.md`
 
-- **Releasing & PyPI auth — resolution order and the 403 catalogue (harvested from
+- **Releasing & PyPI auth — resolution order and the 403 catalog (harvested from
   CLAUDE.md, 2026-09-13).** `make dist` (build) → `make upload` (PyPI) /
   `make upload-test` (TestPyPI rehearsal) → `make release` (build + upload, then host
   `git tag`). All run in the container; **bump `version` in `pyproject.toml` first** —
@@ -957,12 +964,3 @@ ______________________________________________________________________
   first successful upload *creates* the project — you don't make it on the website). Add
   `VERBOSE=1` (e.g. `make upload-test VERBOSE=1`) for twine's exact reason. — harvested
   from CLAUDE.md "Dev workflow"
-
-- **Verifying a notebook/plot change is behaviour-preserving: call `savefig` INSIDE the
-  `with create_graphs(...) as ax:` block (harvested from CLAUDE.md, 2026-09-13).**
-  `create_graphs` (`nbplotutils.py`) is a context manager that `display(fig)`s and then
-  `plt.close()`s on exit, so saving *after* the block captures a **blank** canvas — and
-  blank-vs-blank compares equal, making a "pixel-identical" claim vacuous. Sanity-check
-  the baseline is non-blank first, and reconstruct the "before" via
-  `git stash`/`git show`, never a hand-edited copy (the cross-project "derive the before
-  mechanically" rule). — `2026/07/19/dedup-draw-ndc-plot-helper.md`

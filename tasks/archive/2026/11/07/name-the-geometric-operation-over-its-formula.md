@@ -20,13 +20,13 @@ frame tests took about twice as long (below).
    through `inverse` (ints become exact rationals, floats stay floats); the helper's
    doctest shows both. `frame.py` stopped importing `sympy`; the `reciprocal_frame`
    doctest imports it itself.
-2. **The book notebooks** `book/docs/notebooks/frame-qr-2d.py` and `frame-qr-3d.py`: the
-   five coordinate steps (`x_1`, `x_2` in 2D; `x_3`, `x_2`, `x_1` in 3D) project and
-   divide. The markdown says "project", and keeps the "two heights, one divided by the
-   other" reading, since the projection's length is the height. The setup cells' dot
-   products stayed: they show that `w_1` is *not* perpendicular to the last vector,
-   which is a dot-product fact. The figures' labels (`w_2 · y / |w_2|` as a height)
-   stayed: they draw heights.
+2. **The book notebooks** `notebooks/frame-qr-2d.py` and `frame-qr-3d.py`: the five
+   coordinate steps (`x_1`, `x_2` in 2D; `x_3`, `x_2`, `x_1` in 3D) project and divide.
+   The markdown says "project", and keeps the "two heights, one divided by the other"
+   reading, since the projection's length is the height. The setup cells' dot products
+   stayed: they show that `w_1` is *not* perpendicular to the last vector, which is a
+   dot-product fact. The figures' labels (`w_2 · y / |w_2|` as a height) stayed: they
+   draw heights.
 3. **The forward map** was changed to read `x.coefficient(cls.basis_vector(i))`.
 4. **`_project_point`** (`book/figures/epix/_projection_scene.py`) builds two `g2`
    vectors, calls `projected_onto`, and reads the point back with

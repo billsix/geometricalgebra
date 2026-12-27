@@ -28,7 +28,8 @@ per-file PLAN. It did its one job in
   `--check`. It records that the reorder used this one-shot tool, which is now removed.
   New declarations keep the order by hand, per `CLAUDE.md` and
   `tasks/reference/algebra-teaching-order.md`.
-- `tasks/annotation-auditor-floor-drift.md` notes that the tool's audit rows are gone.
+- `tasks/archive/2026/11/09/annotation-auditor-floor-drift.md` notes that the tool's
+  audit rows are gone.
 
 ## Verification
 

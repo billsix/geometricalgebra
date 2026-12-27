@@ -143,16 +143,26 @@ dot_coordinate_free: g2.Scalar = a.inner_product(b)
 dot_coordinate_free
 
 # %% [markdown]
-# Rung 1 minus rung 2:
+# Rung 1 equals rung 2:
 
 # %%
-dot_coordinate - dot_fixed_grade
+show_equal(
+    r"\text{rung 1}",
+    dot_coordinate,
+    dot_fixed_grade,
+    r"\text{rung 2}",
+)
 
 # %% [markdown]
-# and rung 2 minus rung 3:
+# and rung 2 equals rung 3:
 
 # %%
-dot_fixed_grade - dot_coordinate_free
+show_equal(
+    r"\text{rung 2}",
+    dot_fixed_grade,
+    dot_coordinate_free,
+    r"\text{rung 3}",
+)
 
 # %% [markdown]
 # ## Wedge product: the grade-2 part
@@ -182,16 +192,26 @@ wedge_coordinate_free: g2.Bivector = a.outer_product(b)
 wedge_coordinate_free
 
 # %% [markdown]
-# Rung 1 minus rung 2:
+# Rung 1 equals rung 2:
 
 # %%
-wedge_coordinate - wedge_fixed_grade
+show_equal(
+    r"\text{rung 1}",
+    wedge_coordinate,
+    wedge_fixed_grade,
+    r"\text{rung 2}",
+)
 
 # %% [markdown]
-# rung 2 minus rung 3:
+# rung 2 equals rung 3:
 
 # %%
-wedge_fixed_grade - wedge_coordinate_free
+show_equal(
+    r"\text{rung 2}",
+    wedge_fixed_grade,
+    wedge_coordinate_free,
+    r"\text{rung 3}",
+)
 
 # %% [markdown]
 # The operator `a ^ b`:
@@ -200,10 +220,15 @@ wedge_fixed_grade - wedge_coordinate_free
 a ^ b
 
 # %% [markdown]
-# minus rung 3:
+# equals rung 3:
 
 # %%
-wedge_coordinate_free - (a ^ b)
+show_equal(
+    r"\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+    a ^ b,
+    wedge_coordinate_free,
+    r"\text{rung 3}",
+)
 
 # %% [markdown]
 # ## The fundamental identity: $\vec{\mathbf{a}} * \vec{\mathbf{b}} = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$
@@ -263,16 +288,26 @@ a.sine(b)
 b.sine(a)
 
 # %% [markdown]
-# Swapping the vectors negates it. Their sum:
+# Swapping the vectors negates it:
 
 # %%
-sympy.simplify(sympy.sympify(a.sine(b) + b.sine(a)))
+show_equal(
+    r"\text{the sine from } \vec{\mathbf{b}} \text{ to } \vec{\mathbf{a}}",
+    b.sine(a),
+    -a.sine(b),
+    r"-(\text{the sine from } \vec{\mathbf{a}} \text{ to } \vec{\mathbf{b}})",
+)
 
 # %% [markdown]
-# The signed and unsigned sines agree in size. $|\sin(\theta)|$ minus the unsigned sine:
+# The signed and unsigned sines agree in size:
 
 # %%
-sympy.simplify(sympy.sympify(abs(a.sine(b)) - a.abs_sin(b)))
+show_equal(
+    r"|\sin(\theta)|",
+    abs(a.sine(b)),
+    a.abs_sin(b),
+    r"\text{the unsigned sine}",
+)
 
 # %% [markdown]
 # $\cos(\theta)^2 + \sin(\theta)^2$:

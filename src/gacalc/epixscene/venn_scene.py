@@ -55,6 +55,7 @@ def g2_subsets_scene() -> Generator[PendingFigure]:
         """A centred label in ``color``."""
         epix.label_color(color=color)
         epix.label(at=at, offset=Point(x=0, y=0), text=text, align=epix.LabelPos.c)
+        epix.label_color(color=epix.black())
 
     def _region(
         center: Point,

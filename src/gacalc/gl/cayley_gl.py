@@ -166,7 +166,8 @@ def setup_orbit_view(camera: _p.Camera, w: int, h: int) -> None:
     ms.set_to_identity_matrix(ms.MatrixStack.projection)
     ms.perspective(
         field_of_view=45.0,
-        aspect_ratio=float(w) / float(h),
+        # a minimized window reports a zero height
+        aspect_ratio=float(w) / float(h) if h else 1.0,
         near_z=0.1,
         far_z=10000.0,
     )

@@ -2,7 +2,7 @@
 
 **What this is:** how gacalc's Sphinx book ("Geometry 2") is built, and the
 decisions/gotchas behind it. Stood up 2026-08-02 as an empty-but- building skeleton
-(work record: `tasks/archive/2026/08/02/sphinx-book-pipeline.md`). Modelled on
+(work record: `tasks/archive/2026/08/02/sphinx-book-pipeline.md`). Modeled on
 `github.com/billsix/modelviewprojection`'s book, minus the parts gacalc doesn't need.
 
 ## What exists
@@ -10,11 +10,10 @@ decisions/gotchas behind it. Stood up 2026-08-02 as an empty-but- building skele
 - **`book/docs/`** — the Sphinx source: `conf.py`, `index.rst`, `api.rst`,
   `_static/custom.css`, and the stock quickstart `Makefile`. The **outline skeleton is
   scaffolded** (2026-08-03): one `.rst` prose page per section + `api.rst` (autodoc over
-  `gacalc.base`/`gn`/`functions`/`transforms`/`measure`/`vectorcalc`/`frame` — not
-  `naturalbasis` or `nbplotutils`, nor the generated `g1`–`g5`), and **percent-format
-  notebooks** under `notebooks/*.py` (stubs at first; which ones have content is tracked
-  in `book-outline.md` › "File layout"). Structure and the prose-vs-notebook split live
-  in `book-outline.md`.
+  `gacalc.base`/`gn`/`functions`/`transforms`/`measure`/`vectorcalc`/`frame`/
+  `naturalbasis`/`nbdisplay`, not the generated `g1`–`g5`), and **percent-format
+  notebooks** under `notebooks/*.py` (listed by kind in `notebooks/README.md`).
+  Structure and the prose-vs-notebook split live in `book-outline.md`.
 - Builds to **HTML and PDF** (no EPUB).
 - **Licensing:** the book *prose* is **GFDL-1.3** (GNU Free Documentation License,
   Version 1.3 — matching mvp's book), declared in a header on each ported `.rst`
@@ -104,7 +103,7 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
   opaque, like the prebuilt ones.** `scene_2d` / `scene_3d`
   (`gacalc.epixscene.frame_scene`) and `scene_around`
   (`gacalc.epixscene.bootstrap_live`) pass `background=BACKGROUND`
-  (`scene2d.BACKGROUND`, `#f2f2f2`, the same colour as the render tool's
+  (`scene2d.BACKGROUND`, `#f2f2f2`, the same color as the render tool's
   `DEFAULT_BACKGROUND`) to `epix.figure`, which flattens the PNG onto it with
   ImageMagick. A transparent figure reads badly on a dark-mode page. This needs
   `EPIX_COMMIT` `797b944…` or later (pinned 2026-11-18; epix-mirror
@@ -124,7 +123,7 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
 - **Dark mode:** ghostscript's `pngalpha` PNGs are transparent, which read badly on the
   HTML theme's dark default (only the disc stayed light). A figure file may define a
   module-level `BACKGROUND = "#rrggbb"`; the renderer then flattens its PNG onto that
-  colour with ImageMagick. The rotation figures use the disc's own fill (`#f2f2f2`,
+  color with ImageMagick. The rotation figures use the disc's own fill (`#f2f2f2`,
   `epix.white(0.95)`), so the PNG is a uniform light panel. PDFs are untouched (the page
   is white).
 - **Keyword arguments everywhere (maintainer's rule, 2026-10-07):** every call in a
@@ -163,9 +162,9 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
   a `USE_EPIX=0` image installs only its stubs (`entrypoint/install-epix-stubs.sh`).
   Each module keeps its CC0 dedication. The helpers that hold one prebuilt figure set's
   constants (`_rotation_scene`, `_addition_scene`, `_projection_scene`,
-  `_graphpaper_scene`, `_bootstrap_scene`, `_rotate_ab_scene`) stay beside their figures
-  in `book/figures/epix/`, `_`-prefixed so the renderer skips them. The renderer runs
-  each figure from that directory, so they import as siblings.
+  `_graphpaper_scene`, `_bootstrap_scene`, `_rotate_ab_scene`, `_geometry_scene`) stay
+  beside their figures in `book/figures/epix/`, `_`-prefixed so the renderer skips them.
+  The renderer runs each figure from that directory, so they import as siblings.
   - `src/gacalc/epixscene/scene2d.py` is the **generic** 2D stage and primitives every
     figure builds from: colours, `polar`, `unit_circle_scene` (the disc-and-axes stage,
     with a `disc: bool = True` toggle so a figure that doesn't need the circle still
@@ -262,16 +261,26 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
   - **Gotcha: `black(intensity=…)` is darkness.** As a pen, `epix.black(intensity=0.2)`
     is a light gray and `0.9` nearly black (checked by rendering, 2026-11-19).
   - **Gotcha: `epix.dot` takes the current label colour**, not the pen's, so set
-    `epix.label_color` before a dot.
+    `epix.label_color` before a dot. Checked by rendering, 2026-12-26: with a red pen
+    and a blue label color, the dot's eepic line is
+    `\put(…){\color{rgb_0000ff}$…\circle{…}$}`. For the same reason **a helper that sets
+    the label color sets it back to black before it returns**, so that the next dot or
+    label does not take a color left over from an earlier call
+    (`tests/test_epixscene_degenerate_values.py`).
+  - **A helper on degenerate plot values** (a reader may change them): a mark with
+    nothing to show is skipped (`right_angle` with a direction of no length,
+    `angle_mark` with two directions on one line), and a figure that cannot be drawn
+    raises `ValueError` ending "change the plot values" (`product_triangle_corners`,
+    `slanted_number_line`). The threshold is `scene2d.NO_LENGTH`.
   - **Gotcha: a tint of black fills dark.** `epix.black(intensity=…)` gives a gray
     *pen*, but as a `fill` it came out near-black in the eepic output; fill with an
     explicit `epix.rgb(…)` gray (`frame_scene.GRAY_FILL`).
   - `epix.label_angle` takes **radians**.
-- **A label's colour matches the line/vector it labels** (the maintainer's standard,
+- **A label's color matches the line/vector it labels** (the maintainer's standard,
   2026-10-09), so a reader instantly sees which label goes with which element. `leg()`
-  and `vector()` already do this (`leg` sets `label_color` to the leg's colour;
+  and `vector()` already do this (`leg` sets `label_color` to the leg's color;
   `vector`'s black line takes a black label); for an explicit `epix.label(...)` on a
-  coloured element, call `epix.label_color(color=<that colour>)` first and reset with
+  colored element, call `epix.label_color(color=<that colour>)` first and reset with
   `epix.label_color(color=epix.black())` after. When two similar shapes overlap — e.g.
   the unit and scaled triangles in `rotate9` — give corresponding parts the **same hue
   at different shades** (dark for the big/real one, light for the small/reference one)
@@ -281,11 +290,11 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
 - **Why Python, not `.xp`:** the maintainer's choice (2026-10-07) — one language across
   the book's notebooks and figures, and the figure source is itself a runnable notebook.
 - **ePiX draws every figure** (William Emerison Six <billsix@gmail.com>, 2026-12-01). It
-  replaced the decision of 2026-10-06 that matplotlib (`nbplotutils.py`) stay beside
-  ePiX for the interactive notebooks: the five explorations that still used it were
-  ported (`tasks/archive/2026/12/01/port-explorations-to-epix.md`), and `nbplotutils` is
-  deprecated. The first ported figure (2026-10-06) was `rotate-goal` (`rotate.rst`,
-  `proof-rotate.rst`), replacing a hand-drawn CC0 SVG.
+  replaced the decision of 2026-10-06 that matplotlib stay beside ePiX for the
+  interactive notebooks: the five explorations that still used it were ported
+  (`tasks/archive/2026/12/01/port-explorations-to-epix.md`), and the matplotlib helpers
+  (`gacalc.nbplotutils`) are removed. The first ported figure (2026-10-06) was
+  `rotate-goal` (`rotate.rst`, `proof-rotate.rst`), replacing a hand-drawn CC0 SVG.
 - **A `scene_2d` box larger than about 3 units each side does not render:** `scene_2d`
   draws at `UNIT_SCALE_IN` (1.2 in per unit), and Ghostscript fails
   (`figure not rendered: elaps`) on a page that large. A bigger picture uses
@@ -294,6 +303,47 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
 - **Gotcha:** a lean image (`MINIMAL_IMAGE=1`, so `USE_EPIX=0`) has no `elaps`; the
   renderer exits 2 with a message naming the flag, and `make docs` stops there — the
   book needs the full image anyway (`BUILD_DOCS=1`).
+
+## ePiX in the image
+
+With `USE_EPIX=1` (the default) the image holds the maintainer's mirror
+github.com/billsix/epix-mirror, built from source at the commit pinned by the
+Dockerfile's `EPIX_COMMIT` ARG (bump that one ARG to move it) and installed in
+`/usr/local` — `epix` (`.xp` → eepic), `elaps` (→ eps/pdf), `flix` (animations), `laps`,
+plus `libepix.a` + headers; the source stays at `/opt/epix-src` (its `samples/README`
+and `notebooks/` are the figure-writing reference; it is fetched to `/epix` only while
+epix-mirror's `build_py.sh` builds the extension, then moved — a bare `epix` directory
+in `/` would shadow the package as a namespace package when the cwd is `/`). Scripts:
+`entrypoint/06-install-epix.sh` (packages: git, meson/g++ — g++ is a *runtime* need, the
+drivers compile each figure — ghostscript, ImageMagick, the TeX set) and
+`entrypoint/install-epix.sh` (shallow git fetch of the pin, `meson install`). ePiX draws
+**every figure**, the book's and the notebooks' (the explorations moved off matplotlib
+on 2026-12-01, replacing the 2026-10-06 decision that the two coexist): the book's
+LaTeX-native figure source is written in **Python** with the `epix` package (installed
+editable in `/venv`, nanobind extension built at image build): `book/figures/epix/*.py`,
+rendered by `make docs` via `tools/render_epix_figures.py` to
+`_static/epix/<name>.{pdf,png}` and referenced as `_static/epix/<name>.*`. **Every
+argument in a figure file is passed by keyword** — `polar(radius=1, angle=BETA)`,
+`epix.pen(color=..., width=...)`, `epix.black(intensity=0.45)` — so a figure reads as a
+scene description; the only exceptions are positional-only builtins (`math.cos(x)`).
+Checked and fixed by `python tools/check_epix_keywords.py [--fix]` (which also checks
+the known epix calls in the book notebooks that mention `epix`), a `make format` gate
+step (the maintainer's rule, 2026-10-07). The prose width of the notebooks (the book's
+and `notebooks/`) and figure scripts is checked by
+`python tools/check_notebook_prose_width.py [--fix]`, also a `make format` step, since
+E501 skips them. Every binding in a figure file is typed, as everywhere else
+(`fig: PendingFigure` declared above the `with`; `PendingFigure` is
+`gacalc.epixscene.scene2d`'s alias for what `epix.figure()` yields). **A label's color
+matches the line/vector it labels** (the maintainer's rule, 2026-10-09) so a reader sees
+at a glance which label is which; `leg()`/`vector()` do it automatically, an explicit
+`epix.label()` on a colored element sets `epix.label_color(color=…)` first. A book
+notebook may also draw ePiX figures **live** in its cells (`notebooks/frame-qr-*.py`,
+via `src/gacalc/epixscene/frame_scene.py`), which relies on `epix.figure()` resetting
+ePiX's global state per figure (`EPIX_COMMIT` `275adef…` or later). **Every ePiX figure,
+prebuilt or live, has the opaque `#f2f2f2` background** (`scene2d.BACKGROUND`): the
+render tool flattens the prebuilt PNGs onto it, and the live scene helpers pass it as
+`epix.figure(background=…)` (`EPIX_COMMIT` `797b944…` or later). Details:
+`tasks/reference/book-and-docs-pipeline.md` ("ePiX figures").
 
 ## Figure conventions
 
@@ -414,13 +464,13 @@ the PDF build dies with `LaTeX Error: Unknown graphics extension: .svg`. Note: a
   `text/latex`, `text/markdown`, `text/plain`
   (`myst_nb.core.render.base_render_priority()["latex"]`). An output with nothing better
   than SVG prints its `text/plain`: that is how 47 `<Figure size … with 1 Axes>` lines
-  got into the PDF. `nbplotutils` therefore emits each matplotlib figure as SVG (HTML,
-  Jupyter) and PDF (LaTeX)
-  (`tasks/archive/2026/11/20/pdf-matplotlib-figure-repr-text.md`).
+  got into the PDF, when the notebooks drew with matplotlib
+  (`tasks/archive/2026/11/20/pdf-matplotlib-figure-repr-text.md`). A figure's output
+  therefore has to carry a PDF or PNG form for LaTeX.
 - **Display math does not wrap in LaTeX.** A computed value is one `text/latex` line, so
   a long one ran past the margin. `base.blade_dict_latex` (hence `_repr_latex_`), the
   `nbdisplay` cancellation lines and product-table cells break themselves into `aligned`
-  rows past `LATEX_LINE_WIDTH` / `TABLE_CELL_WIDTH` visible characters
+  rows past `base.LATEX_LINE_WIDTH` / `nbdisplay.TABLE_CELL_WIDTH` visible characters
   (`base.latex_visible_length`). A hand-written `.. math::` block needs `\\` (and `&`)
   at each line break: source newlines alone set it on one line.
 - **Line breaks cannot split a single term.** A term wider than its space (a fraction
@@ -438,7 +488,7 @@ the PDF build dies with `LaTeX Error: Unknown graphics extension: .svg`. Note: a
 - **A table cannot break across pages.** A Markdown table of fewer than 30 rows becomes
   a `tabulary`, one box; taller than the page, its last rows are not printed
   (`Overfull \vbox (Npt too high) has occurred while \output is active`, with no `.tex`
-  line). The 3D `show_mult` tables hit this when every cancelling term took its own row,
+  line). The 3D `show_mult` tables hit this when every canceling term took its own row,
   because `latex_visible_length` counted a fraction's numerator plus its denominator; it
   now counts the wider of the two, so two or three such terms share a row.
 - **`tools/check_math_overflow.py`** reads `_build/latex/geometry2.log` and lists every
@@ -546,11 +596,11 @@ The follow-ups that were open here are fixed (work record: the archived
 `docstrings-for-sphinx` task; the cross-project recipe in the shared
 `sphinx-book-conventions.md`):
 
-1. **`|A|`-style RST warnings** — there were far fewer than the ~12 predicted (most
-   `|A|` are already inside ` `
-   ``  code-spans or `::` literal blocks, which RST doesn't parse). The genuinely-bare `|`/ ``
-   ``` `` tokens (in ```magnitude`/`magnitude_squared`/`inverse`/`cosine`/`exp`/ `normalize`, one `versor_from_vectors``` prose line, a stray `` ``Rational``s ``, and ```measure.py``` ) were wrapped in the `` `` `` code-role.  ```make
-   docs\` → **0** substitution warnings.
+1. **A bare vertical bar in a docstring is an RST substitution.** A docstring that
+   writes a magnitude with bars outside a code span or a literal block draws a
+   "substitution" warning. The docstrings of `magnitude`, `magnitude_squared`,
+   `inverse`, `cosine`, `exp`, `normalize` and `measure.py` put such text in
+   double-backtick code spans; `make docs` reports **0** substitution warnings.
 2. **`ₙ` (U+2099) missing from FreeSerif** — a luaotfload fallback to DejaVu Sans (by
    file) supplies it, FreeSerif kept as main (it has 𝒢). **0** `Missing character`.
 3. **Undefined hyperrefs 169 → 0** — `autodoc_typehints = "none"` + `api.rst`

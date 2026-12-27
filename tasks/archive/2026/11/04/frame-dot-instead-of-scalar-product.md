@@ -25,7 +25,7 @@ in `tools/gen_specialized.py`). For two vectors the values agree,
   number out, so no `typing.cast` was needed. A bare cast would have been wrong: `dot`'s
   value really is a multivector. Three inline uses did not earn a helper. The same
   spelling replaced `scalar_product` in `tests/test_frame_class.py` and in the
-  in-progress book notebooks `book/docs/notebooks/frame-qr-2d.py` / `frame-qr-3d.py`
+  in-progress book notebooks `notebooks/frame-qr-2d.py` / `frame-qr-3d.py`
   (`tasks/archive/2026/11/04/frame-notebooks-epix.md`).
 - **Vector checks.** The frame's own vectors were already checked
   (`are_linearly_independent` raises on a non-vector). The map and its inverse were made

@@ -4,12 +4,13 @@
 
 ## What was asked
 
-`notebooks/reference-reverse.py` has no figure and says so ("The reverse changes signs
-and draws nothing"). The maintainer wants the plane section to show the reverse: the
+`notebooks/reference-reverse.py` had no figure and said so ("The reverse changes signs
+and draws nothing"). The maintainer wanted the plane section to show the reverse: the
 same picture twice, the two vectors and their parallelogram, with the arrow on the angle
 going from the first vector to the second in one and from the second to the first in the
-other. Done = the plane section draws that pair, the sentence saying the page has no
-figure is replaced, and `make format`, `make check-notebooks`, `make docs` pass.
+other. Done meant that the plane section drew that pair, the sentence saying the page
+had no figure was replaced, and `make format`, `make check-notebooks` and `make docs`
+passed.
 
 ## Background
 

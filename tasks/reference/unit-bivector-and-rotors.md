@@ -3,7 +3,7 @@
 **Reference document** — the math and design behind gacalc's plane/rotor helpers: the
 unit bivector `i` of a plane, the `bivector_from_vectors` / `i` builders, the `.i()`
 extractor, and the `rotor = exp(bivector)` relationship. Durable domain + design notes;
-**update in place**, not archived. Last updated 2026-08-14. Spawned from the task
+**update in place**, not archived. Spawned from the task
 `tasks/archive/2026/08/15/redo-exp-book-referenced.md` (the `exp()` redo + `i` work);
 this doc holds the *why*, the task holds the *work*.
 
@@ -59,8 +59,8 @@ duplicate `versor_from_vectors` / `plane_rotation`.
   Validates grade-1; returns `a.outer_product(b)`. No parallel guard — the wedge of
   parallel vectors is the legitimate zero bivector.
 - **`i(a, b) → normalize(bivector_from_vectors(a, b))`** — the unit bivector
-  (`i² = −1`). The parallel-vectors guard lands here (normalizing zero raises
-  `ZeroDivisionError`, gacalc ≥ 0.0.16). Classmethod on the **full** classes
+  (`i² = −1`). The parallel-vectors guard lands here: `i` raises `ValueError` ("the two
+  vectors are parallel") before it normalizes. Classmethod on the **full** classes
   `Gn`/`G2`/`G3` (see placement).
 - **`.i()`** — instance method on the graded `Bivector`/`Versor` types, returning the
   value's unit plane. `Bivector.i() = self.normalize()`; `Versor.i()` = the existing
@@ -73,8 +73,8 @@ types (`Bivector`/`Versor`) are **siblings** (all `@typing.final` subclasses of
 on the graded types do **not** collide. Keep `i(a,b)` **off** the shared base (else the
 graded `.i()` shadows the inherited classmethod), and don't put `.i()` on the full `G`
 classes. `bivector_from_vectors` *is* safe on the base (no instance-method twin).
-**`plane_rotation` (`transforms.py`) already inlines exactly `a∧b` + guard + normalize —
-refactor it to call these, one implementation.**
+`plane_rotation` (`transforms.py`) builds the same unit bivector inline (`a ∧ b`, the
+parallel guard, `normalize`) and does not call `i`.
 
 **Decided (William Emerison Six <billsix@gmail.com>, 2026-08-14):** the **`i(a,b)`
 classmethod goes on `Gn`, `G2`, `G3`, *and* `Vector`** (a,b are vectors, so
@@ -252,7 +252,7 @@ Status: **done** in `proofs/GacalcProofs/` — (1) `sandwich_preserves_normSq`/`
 (`sandwich (rotor θ) v = rot θ v`); (4) `sandwich_comp` (𝒢₃) and `Rotation2D.rotor_mul`.
 Plus the from-vectors link: `Rotor.rotorFromVectors_uvec`
 (`versorFromVectors (uvec α) (uvec β)` normalized IS `rotor (β − α)`) and the Lagrange
-closed form `normSq_versorFromVectors`. The original plan, kept for the record:
+closed form `normSq_versorFromVectors`. The four statements, as planned and as proved:
 
 Prove in `G2` (standalone, reusing the landed elements/table), covering both the general
 and textbook forms:

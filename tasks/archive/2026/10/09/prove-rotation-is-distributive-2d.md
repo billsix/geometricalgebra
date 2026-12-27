@@ -23,7 +23,7 @@ permanent test (`make test` green). All gates green.
   `v * R = v₁ (e₁ * R) + v₂ (e₂ * R)`, ending on "a rotation is determined by what it
   does to e₁ and e₂" (the hook for the graph-paper picture). Cites the Lean theorem
   names.
-- **Python** (`book/docs/notebooks/geometric-product.py`): cells checking
+- **Python** (`notebooks/geometric-product.py`): cells checking
   `(a + b) * R == a * R + b * R` and the basis decomposition symbolically (both simplify
   to the zero vector). Plus a permanent assertion test
   `test_rotation_is_distributive_over_addition_symbolic_2d` in

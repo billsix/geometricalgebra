@@ -41,9 +41,9 @@ confirm it uses no gacalc type.
 
 Likely to move (plain points in, ePiX calls out):
 
-- `frame_scene.arrow` and `dashed_arrow`: an arrow with a label in the arrow's colour,
-  and the label colour set back to black afterwards.
-- `frame_scene.note`: a label in a given colour, the colour set back afterwards.
+- `frame_scene.arrow` and `dashed_arrow`: an arrow with a label in the arrow's color,
+  and the label color set back to black afterwards.
+- `frame_scene.note`: a label in a given color, the color set back afterwards.
 - `frame_scene.line` and `patch`: a plain line and a light-filled polygon.
 - `frame_scene.angle_mark`, `turn_mark` and `equal_turns`: a filled sector for an angle;
   a signed turn with an arrowhead; several equal turns at stepped radii.
@@ -55,18 +55,18 @@ Likely to move (plain points in, ePiX calls out):
 - `frame_scene.right_angle`: ePiX has `right_angle(loc, leg1, leg2, scale)`. Check
   whether gacalc's version (2D and 3D, legs given as directions) can become a call.
 - The small masked label written for the 2D notebook's rotation grid
-  (`figures/everything_in_2d.py`, `_addresses`): set the font size, mask and colour,
+  (`figures/everything_in_2d.py`, `_addresses`): set the font size, mask and color,
   draw, and set them back.
 
 Gaps in ePiX itself that a helper works around, to fix at the source instead:
 
-- `epix.dot` and `epix.circ` draw in black whatever the pen colour is (found while
+- `epix.dot` and `epix.circ` draw in black whatever the pen color is (found while
   drawing the rotation grid: the turned points could not be blue, so the originals are
   rings and the images dots).
 - `epix.label_mask` takes a `Color`, and the figure background is given to
   `epix.figure(background=...)` as a hex string, so a masked label has to repeat the
   background as `epix.rgb(...)`.
-- The label mask colour is one setting for the whole figure, applied when the figure is
+- The label mask color is one setting for the whole figure, applied when the figure is
   written: setting it for one label changes every masked label, the basis vectors'
   included, and `epix.label_mask()` with no argument sets white, not "no mask".
 
@@ -77,14 +77,14 @@ Not candidates:
 - `line_scene.py`, `paper_scene.py`: they import `MultiVectorBase` and
   `ComposableFunction`; their subject is gacalc's values and functions.
 - `scene2d.vector`, `leg`, `polar`, `unit_circle`, `basis_vectors`: check each; some
-  encode the book's own colour roles and labels (`\vec{\mathbf{e}}_1`).
+  encode the book's own color roles and labels (`\vec{\mathbf{e}}_1`).
 
 ## Open questions
 
 1. Which of the "likely to move" helpers does the maintainer want in ePiX? The agent
    recommends the arrows, `note`, the three angle marks and the two graph papers, and
    deciding `scene_around` and `right_angle` after reading them against ePiX's own.
-2. Should the colour roles (`BLUE`, `GREEN`, `PURPLE`, `RED`, the fills) move with them,
+2. Should the color roles (`BLUE`, `GREEN`, `PURPLE`, `RED`, the fills) move with them,
    or stay in gacalc and be passed in? The agent recommends they stay: they are the
    book's convention, not ePiX's.
 3. Should the two gaps in ePiX be fixed in this task or in their own epix-mirror tasks?

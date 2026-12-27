@@ -45,17 +45,17 @@ as running code:
 The whole generator is three files under `tools/`:
 
 - `tools/gen_specialized.py` — the domain layer: GA knowledge, the type registry, the
-  symbolic→AST bridge, and one builder per emitted construct. ~2300 lines.
+  symbolic→AST bridge, and one builder per emitted construct. About 8,200 lines.
 - `tools/astbuild.py` — the domain-agnostic node-builder DSL + the doc-region machinery.
   Knows nothing about geometric algebra; only the conventions of the code this generator
-  emits (`cast_self`/`cast_coef`, marker sentinels). ~470 lines.
+  emits (`cast_self`/`cast_coef`, marker sentinels). About 560 lines.
 - `tools/check_doc_regions.py` — a standalone verifier (`make check-regions`) over the
   emitted markers.
 
 The golden rule from `CLAUDE.md`, restated because it dominates everything below: **a
 correct generator change appears in `git diff` as a `tools/` diff and *nothing* under
 `src/gacalc/`.** The three outputs — `src/gacalc/g1.py`, `g2.py`, `g3.py` — are
-gitignored build artifacts (each self-contained: its own `ScalarN` + graded types + full
+gitignored build artifacts (each self-contained: its own `Scalar` + graded types + full
 `G_n`; there is no shared `scalar.py`). Never hand-edit them; regenerate and read them
 on disk.
 
@@ -81,7 +81,7 @@ raw text header  +  "\n\n"  +  module_source(inject_region_markers(nodes))  +  "
   `AUTO-GENERATED … do not edit` banner, `from __future__`, and the imports — including
   `_coerce`, which since 2026-07-29 is defined once in `base.py` and imported (it used
   to be pasted into each module). (There is no longer a separate `SCALAR_HEADER` —
-  `ScalarN` is emitted into each `gN.py`, not its own module.) `header()` conditionally
+  `Scalar` is emitted into each `gN.py`, not its own module.) `header()` conditionally
   appends `, _OperandT` to the `gacalc.base` import only for `n <= 3` (the sandwich
   TypeVar types the specialized `Versor_n` sandwich, 𝒢₂/𝒢₃, and the `Vector.sandwich`
   re-declaration that carries the reflection docstring, 𝒢₁–𝒢₃; elsewhere it would be an
@@ -112,15 +112,16 @@ annotations lazy, so the order is for readability, not correctness):
 3. `generate_graded_type(spec, n, name)` for each `spec in graded_specs(n)` — the graded
    subtypes.
 4. `generate_constants(n, name)` — the module-level `zero`/`one`/`e_1…` constants and
-   `__all__` (which includes `ScalarN`).
+   `__all__` (which includes `Scalar`).
 
 **Where ruff runs.** After all files are written, `main()` calls `ruff_format(written)`,
-which runs `ruff check --fix --quiet` then `ruff format --quiet --line-length=88` on the
-freshly written files. So a regen needs **no** separate `format.sh` pass — the
-committed-shape output is already formatted. It's best-effort: `FileNotFoundError` (no
-ruff) prints a warning and leaves the files raw rather than failing generation. Note the
-`--line-length=88` here is the generator's own call; the repo's `format.sh`/linter
-config governs everything hand-written.
+which runs `ruff check --fix --quiet`, then `ruff format --quiet --line-length=88`, then
+`ruff check` once more with `E501` ignored. So a regen needs **no** separate `format.sh`
+pass. A missing ruff, a file ruff cannot format, or any lint finding left after the
+fixes stops the generation: each is a generator bug (`E501` is ignored because a
+docstring line is the one thing the formatter may not rewrap). The `--line-length=88`
+here is the generator's own call; the repo's `format.sh`/linter config governs
+everything hand-written.
 
 Each per-construct generator returns `list[ast.stmt]`; `main()` concatenates them, wraps
 the whole list once through `inject_region_markers` (§6), and renders. The four "level
@@ -152,8 +153,8 @@ nodes; the GA layer never touches `ast.*` constructors for the common cases.
   `argument(name, annotation)` → `ast.arg`.
 - `annotated_assign(target, annotation, value)` → `ast.AnnAssign` (used for typed fields
   and typed locals); `assign(target, value)` → plain `ast.Assign`.
-- `dataclass_decorator(**flags)` → `@dataclasses.dataclass(eq=False, slots=True)` (the
-  flags passed by the callers).
+- `dataclass_decorator(**flags)` → the decorator with the flags its callers pass:
+  `@dataclasses.dataclass(eq=False, slots=True, frozen=True, repr=False)`.
 
 **Construction helpers** (the subclass story lives here — see the finality note below):
 
@@ -164,17 +165,13 @@ nodes; the GA layer never touches `ast.*` constructors for the common cases.
 - `construct_type_of(var, pairs)` → `type(var)(field=value, …)` — build via an operand's
   runtime type; used only by the versor `sandwich`, which is polymorphic over its
   operand.
-- `construct_type_self(pairs)` → `type(self)(…)` — a general astbuild primitive (via
-  `return_construct(..., final=False)`), **no longer used by the generator** since every
-  value type is final; kept as a DSL capability should a non-final generated type ever
-  be added.
 - `return_construct(name, pairs, owner, final)` → `return cast(Self, Name(…))`, **but**
   if `owner == name` (a same-type op) it emits the class directly: `return Name(…)` when
   `final=True` (every current caller), else `return type(self)(…)`.
 
 **Finality (graded 2026-07-21, full `G_n` 2026-07-23):** *every* generated value type is
 `@typing.final` — the graded value types (`Vector*`/`Bivector*`/`Trivector`/`Versor*`),
-`ScalarN`, **and the full classes `G`**. So same-type constructions always emit the
+`Scalar`, **and the full classes `G`**. So same-type constructions always emit the
 concrete class; the old `result_spec.kind != "full"` branch (final → concrete, full →
 `type(self)`) was **collapsed**, and the generated full class carries **no
 `type(self)`** at all. Nothing subclasses `G_n` (the graded types are the value types;
@@ -275,8 +272,9 @@ grade support** — never from runtime float values. This is what makes
   (`Vector`, `Bivector`, `Trivector`, `FourVector`, `FiveVector`, … up to the
   pseudoscalar — the number-word `<N>Vector` scheme, fallback `KVector{k}`), plus the
   even-subalgebra `Versor` (n≥2; for n==1 the even part is just the scalar, so no
-  Versor). (Generalized from the old hand-listed Vector/Bivector/ Trivector 2026-08-22,
-  so 𝒢₄ gets `FourVector`, 𝒢₅ `FiveVector`, etc.)
+  Versor) and, for n≥3, the odd part `Odd` (grades 1 and 3, and 5 in 𝒢₅). (Generalized
+  from the old hand-listed Vector/Bivector/ Trivector 2026-08-22, so 𝒢₄ gets
+  `FourVector`, 𝒢₅ `FiveVector`, etc.)
 - `full_spec(n, full_name)` — the all-blades `G_n`.
 - `registry_for_dim(n, full_name)` = `[SCALAR, *graded_specs(n), full_spec(...)]`.
 
@@ -358,7 +356,7 @@ meaningful:
   (`dim_mismatch_guard`). Its dimension is intrinsic (grade r → n−r for *this* algebra's
   pseudoscalar), so an off-dimension `n` is an error, not a delegation — there is no
   `super()` fallback, and `x.dual()` just works because the default *is* the dimension.
-  (Changed 2026-08-22 from `n: int | None = None`; behaviour was already correct, but a
+  (Changed 2026-08-22 from `n: int | None = None`; behavior was already correct, but a
   `None`/absent default made no sense for an intrinsically-dimensioned op —
   `tasks/archive/2026/08/22/generated-dual-default-dimension.md`.)
 - **`unit_pseudoscalar`, `unit_pseudoscalar_squared`, `bases`, `symbolic_multivector`
@@ -493,9 +491,9 @@ line *containing* the anchor, so `Vector magnitude` would otherwise also match
 `magnitude_squared`).
 
 **`check_doc_regions.py` / `make check-regions`** — regenerates first (the outputs are
-gitignored), then over every `src/gacalc/*.py` asserts three failure modes, **loud (exit
-1), per file**, checked for begin- and end-markers **separately** (each directive
-selects on its own marker kind):
+gitignored), then over every `.py` under `src/gacalc` (subpackages included) asserts
+three failure modes, **loud (exit 1), per file**, checked for begin- and end-markers
+**separately** (each directive selects on its own marker kind):
 
 1. **Exact duplicate** — a name appearing >1 time (raw `Counter`, not a set — a
    set-based check nearly missed the `x` getter/setter collision); a query always
@@ -507,6 +505,10 @@ selects on its own marker kind):
 It only counts genuine marker *comments* (`#\s*doc-region-…`), so the bare string
 `doc-region-begin` inside this generator's own code or a docstring doesn't
 false-positive. Run it after touching markers or the generator.
+
+The same target then runs `tools/check_sphinx_regions.py book/docs` (vendored from
+github.com/billsix/runClaudeInContainer, kept byte-identical), which fails on a book
+page that includes code by line number or names a region that does not exist.
 
 ______________________________________________________________________
 

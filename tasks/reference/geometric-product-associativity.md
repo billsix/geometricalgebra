@@ -2,9 +2,9 @@
 
 **Reference document** — a self-contained proof that `Gn`'s geometric product is
 associative, `(AB)C = A(BC)`, derived directly from the definition as implemented
-(concatenate blade index-sequences, canonicalize with `decrease_grade`, extend
-bilinearly) — the *simple* route that falls out of the match rules, not the
-tensor-algebra / Bergman Diamond-Lemma machinery. Harvested from the completed task
+(concatenate blade index-sequences, canonicalize with `reduce_grade`, extend bilinearly)
+— the *simple* route that falls out of the match rules, not the tensor-algebra / Bergman
+Diamond-Lemma machinery. Harvested from the completed task
 `tasks/archive/2026/08/25/prove-associativity-of-multiplication.md`. **Code anchors
 verified 2026-08-25** against `src/gacalc/gn.py`; the computational check
 `(A*B)*C == A*(B*C)` was re-run on symbolic 𝒢₃ full multivectors (True).
@@ -12,9 +12,10 @@ verified 2026-08-25** against `src/gacalc/gn.py`; the computational check
 ## What multiplication *is*, in `gn`
 
 A **blade** is an index sequence `α = (a₁,…,a_p)` meaning `e_{a₁}···e_{a_p}`. Write
-`dg(·)` for `decrease_grade` (the nested function inside `Gn._geometric_product`,
-`gn.py`) and `α ++ β` for sequence concatenation. On blades the geometric product is, by
-definition,
+`dg(·)` for `reduce_grade` (a method of `BladeDictionaryEntry`, `gn.py`, which
+`Gn._geometric_product` calls; why a named record carries each term:
+`tasks/reference/gn-product-structure-options.md`) and `α ++ β` for sequence
+concatenation. On blades the geometric product is, by definition,
 
 > `e_α · e_β  =  dg(α ++ β)` (a signed canonical blade),
 
@@ -32,12 +33,12 @@ Two structural facts, both immediate:
   determines both `S` and `λ`: if `λ₁ e_{S₁} = λ₂ e_{S₂}` with `S₁, S₂` canonical, then
   `S₁ = S₂` and `λ₁ = λ₂`.
 
-## The four `decrease_grade` arms (`gn.py`)
+## The arms of `reduce_grade` (`gn.py`)
 
 `dg` recurses over `blade` via structural `match`; the arms, exactly as implemented:
 
-- `() | (_,)` — a scalar or single basis vector is already canonical: **return
-  unchanged**.
+- `()` and `(_,)`, an arm each — a scalar or single basis vector is already canonical:
+  **return unchanged**.
 - `(a, c, *rest) if a == c` — **drop the pair**, keep the coefficient: `e_a e_a = 1`
   (rule **R1**, Euclidean `+1`), a true identity → the element is unchanged.
 - `(a, c, *rest) if a > c` — **swap** to `(c, a, *rest)` and **negate** the coefficient:
@@ -45,6 +46,9 @@ Two structural facts, both immediate:
 - `(a, c, *rest) if a < c` — asserts no identity; it only **reorders which pair the
   recursion visits next** (canonicalize the tail `(c, *rest)`, then reinsert `a` in
   place). Any element-changing step it triggers is a nested R1/R2 arm.
+- `case _` — unreachable (a tuple is empty, a singleton, or has a head pair, and two
+  integers are equal, greater or less); it raises, and is there because the type
+  checkers cannot prove the guarded `match` exhaustive.
 
 ## Lemma 1 (soundness — every arm preserves the element)
 
@@ -88,11 +92,11 @@ Hence `(e_α e_β) e_γ = e_α (e_β e_γ)`, and by linearity `(AB)C = A(BC)`. �
 ## Reading of the proof
 
 Associativity is three small facts: (1) concatenation of index sequences is associative
-— trivial (C); (2) `decrease_grade`'s arms are sound — they are literally R1 and R2
-(Lemma 1); (3) the canonical blade is unique — because blades are a basis (B ⇒ Lemma 2).
-No confluence machinery, no tensor algebra: `(AB)C` and `A(BC)` are both `dg` of *the
-same* concatenation `α ++ β ++ γ`, differing only in an intermediate `dg` that Lemma 2
-shows is invisible.
+— trivial (C); (2) `reduce_grade`'s arms are sound — they are literally R1 and R2 (Lemma
+1); (3) the canonical blade is unique — because blades are a basis (B ⇒ Lemma 2). No
+confluence machinery, no tensor algebra: `(AB)C` and `A(BC)` are both `dg` of *the same*
+concatenation `α ++ β ++ γ`, differing only in an intermediate `dg` that Lemma 2 shows
+is invisible.
 
 ## Honest caveat — (B) is assumed, not proved
 
@@ -111,6 +115,7 @@ same proof goes through unchanged. The library hardcodes `+1`.
 
 - **Computational:** `(A*B)*C == A*(B*C)` holds for symbolic 𝒢₃ full multivectors
   (re-verified 2026-08-25; also `notebooks/displaymv.py` has a 𝒢₂ instance cell).
-- Code: `Gn._geometric_product` / its nested `decrease_grade` (`src/gacalc/gn.py`).
+- Code: `Gn._geometric_product` / `BladeDictionaryEntry.reduce_grade`
+  (`src/gacalc/gn.py`).
 - Origin: `tasks/archive/2026/08/25/prove-associativity-of-multiplication.md`.
 - Builds on the "explain gn multiplication" material.

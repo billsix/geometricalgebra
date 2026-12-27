@@ -7,11 +7,12 @@ brought `src/`, `tools/`, `tests/` and `notebooks/` to the point where **every**
 unannotated site is one of these.
 
 **Why it exists:** without this list, each exemption looks like an oversight, and the
-next sweep re-derives the same four dead ends. The governing rule is `CLAUDE.md` ›
-"Coding standard (Python)" › "(b) Judgment calls" › **"Type annotations — annotate
-generously"**, including its escape hatch: *don't fight the checker* — a locally-correct
-annotation that forces edits to unrelated logic, or breaks flow-narrowing, is not worth
-it.
+next sweep re-derives the same four dead ends. The governing rule is the type-annotation
+section of the shared `python-coding-standard.md` of
+github.com/billsix/runClaudeInContainer (`tasks/reference/`) and gacalc's additions in
+`tasks/reference/python-coding-standard-gacalc.md`, including its escape hatch: *don't
+fight the checker* — a locally-correct annotation that forces edits to unrelated logic,
+or breaks flow-narrowing, is not worth it.
 
 ## How to see the current state
 
@@ -48,16 +49,21 @@ never the bare class); use the function's declared return type
 deciding whether a row is an exemption needs a human (the maintainer's decision, William
 Emerison Six <billsix@gmail.com>, 2026-11-09).
 
-**Floor (re-baselined 2026-11-18):** the auditor reports **63 rows in 19 files** — every
-one either a listed exemption below or a *classified-out* row (a type alias or an `Enum`
-member, which the auditor prints but does not treat as a gap). The split: **45
-classified-out** (14 type aliases, 31 enum members, most of them from the GL and Cayley
-modules moved in from modelviewprojection) and **18 listed exemptions** (9 `Any` §1, 2
-returns §2, 1 param §3, 3 invariant params §4, 3 locals and loop targets §5). Anything
-*not* on this list is a genuine gap: annotate it, or add it here with its reason.
-Records: `tasks/archive/2026/10/09/re-baseline-annotation-auditor.md` (the earlier
-32-row floor), `tasks/archive/2026/11/09/annotation-auditor-floor-drift.md` (the
-per-scope and unpacking detection, and the 66 gaps it found and fixed),
+**Count (2026-12-26):** the auditor reports **75 rows in 21 files**.
+
+- **51 are classified-out**: 16 type aliases and 35 enum members, which the auditor
+  prints but does not treat as a gap (most are from the GL and Cayley modules moved in
+  from modelviewprojection).
+- **15 are in two tools vendored byte-identical** from
+  github.com/billsix/runClaudeInContainer (`tools/ci_local.py`,
+  `tools/check_sphinx_regions.py`); they are corrected there, not here.
+- **9 are the listed exemptions below** (2 returns §2, 1 param §3, 3 invariant params
+  §4, 3 locals and loop targets §5), last reconciled 2026-12-26.
+
+Anything not in one of the first three groups is a genuine gap. Records:
+`tasks/archive/2026/10/09/re-baseline-annotation-auditor.md` (the earlier 32-row floor),
+`tasks/archive/2026/11/09/annotation-auditor-floor-drift.md` (the per-scope and
+unpacking detection, and the 66 gaps it found and fixed),
 `tasks/archive/2026/11/18/re-baseline-annotation-auditor-after-gl-move.md` (the moved-in
 GL and Cayley modules, 97 rows, annotated; one generator parameter widened to
 `Mapping`), and `tasks/archive/2026/11/18/notebooks-like-displaymv.md` (the 6 notebook
@@ -65,18 +71,14 @@ symbol unpacks of §6, now declared).
 
 ## The exemptions
 
-### 1. `InvertibleFunction[Any]` on the plotting entry points (9 sites)
+### 1. `Any` in a polymorphic transform parameter
 
-`src/gacalc/nbplotutils.py` — `create_basis`, `create_unit_circle`, `create_x_and_y`,
-`_draw_labelled_triangle`, `draw_isoceles_triangle`, `draw_second_right_triangle`,
-`draw_right_triangle`, `draw_ndc`, `draw_screen` all take `fn: InvertibleFunction[Any]`.
-
-`CLAUDE.md` blesses `[Any]` for **a polymorphic parameter that accepts any transform and
-applies it internally**. These functions plot whatever representation the caller hands
-them; the transform generic is *invariant*, so any concrete parameter would reject a
-caller passing a different representation. Note this is a *parameterized* `Any`, not a
-bare generic — a bare `InvertibleFunction` would degrade the parameter to implicit `Any`
-silently, which is the thing the rule is against.
+The shared standard blesses `[Any]` for **a polymorphic parameter that accepts any
+transform and applies it internally**: the transform generic is *invariant*, so any
+concrete parameter would reject a caller passing a different representation. It is a
+*parameterized* `Any`, not a bare generic (a bare `InvertibleFunction` would degrade the
+parameter to implicit `Any` silently, which is the thing the rule is against). The nine
+plotting entry points that used it went with `gacalc.nbplotutils`.
 
 The same reasoning covers `notebooks/displaymv.py`'s `S` alias for `scale_non_uniform`,
 which is additionally **variadic** (`*factors: float`), hence `Callable[..., ...]`.
@@ -144,7 +146,9 @@ exempted from it.
 
 ## Cross-links
 
-- `CLAUDE.md` › "Coding standard (Python)" › "(b) Judgment calls" — the governing rule.
+- The shared `python-coding-standard.md` of github.com/billsix/runClaudeInContainer
+  (`tasks/reference/`), and `tasks/reference/python-coding-standard-gacalc.md`: the
+  governing rule.
 - `tasks/reference/conditional-refactoring-rules.md` — the sibling discretionary-sweep
   discipline (never churn what is already clear; protect what matters).
 - `tasks/reference/generated-product-typing.md` — why the generated types are shaped as

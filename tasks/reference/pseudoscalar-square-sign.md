@@ -32,12 +32,12 @@ code asks constantly — and the answer is a formula you can verify by hand.
 ## The only three rules we need
 
 Everything below is just these, applied over and over (the same rules the notebook
-`displaymv.py` teaches and that `gn.py`'s `decrease_grade` implements):
+`displaymv.py` teaches and that `gn.py`'s `reduce_grade` implements):
 
 - **R1 — a basis vector squares to one:** `e_i e_i = +1`. *(This is where "Euclidean"
   lives; with a different signature it could be −1, and the proof still goes through —
   see the last section.)*
-- **R2 — swapping two *different* neighbours flips the sign:** `e_i e_j = − e_j e_i` for
+- **R2 — swapping two *different* neighbors flips the sign:** `e_i e_j = − e_j e_i` for
   `i ≠ j`.
 - **Concatenation:** writing blades next to each other just concatenates their index
   lists, and multiplication distributes over `+`. (We never need distributivity here —
@@ -153,7 +153,7 @@ The peeling above *is* an induction. Let `s(r)` be the sign of `I_r²`.
   block's `e_1` left past `e_r, e_{r−1}, …, e_2` — that's `r − 1` swaps by R2, since all
   those vectors differ from `e_1`. Now the two `e_1`s are adjacent; annihilate with R1.
   What remains is `e_2 * … * e_r e_2 * … * e_r`, which is `I'²` for the algebra on
-  indices `{2, …, r}`. Relabelling `2→1, 3→2, …` doesn't change any product (the rules
+  indices `{2, …, r}`. Relabeling `2→1, 3→2, …` doesn't change any product (the rules
   never mention *which* index, only whether two are equal), so that leftover squares
   with sign `s(r−1)`. Therefore
 
@@ -198,12 +198,11 @@ serves both `reverse()` and the square of the pseudoscalar with one function.
 
 ## In the code
 
-- **`base.pseudoscalar_squared_sign(r)`** returns this `±1`. As of Phase 1 it computes
-  it the slow, obviously-correct way — it *actually squares* the r-dimensional unit
-  pseudoscalar (`Gn.unit_pseudoscalar_squared(r).scalar_part()`) — deliberately, so the
-  code matched a fact before we optimized. The Phase-2 change (see the task) swaps in
-  the proven closed form `(-1) ** ((r * (r - 1)) // 2)`, keeping the slow line as a
-  comment so a reader sees they're the same calculation.
+- **`base.pseudoscalar_squared_sign(r)`** returns this `±1` by the proven closed form
+  `(-1) ** ((r * (r - 1)) // 2)`. A comment beside it keeps the slow, obviously correct
+  way, squaring the r-dimensional unit pseudoscalar
+  (`Gn.unit_pseudoscalar_squared(r).scalar_part()`), so a reader sees the two are the
+  same calculation.
 - **Callers:** `Gn.reverse()` and `exp()` call it per use; the generator evaluates it at
   code-gen time and bakes a constant `±1` into each generated `reverse()`, so the
   specialized classes pay nothing at runtime either way.
@@ -226,14 +225,13 @@ decision.)
 
 ## Related
 
-- \[[gn-multiplication-by-hand]\] (`tasks/reference/gn-multiplication-by-hand.md`) — the
-  **general** slide-flip-annihilate account of the geometric product; this doc is its
-  special case `I_r²`. Read that first for the mechanism, this for the pseudoscalar
-  sign.
+- `tasks/reference/gn-multiplication-by-hand.md` — the **general** slide-flip-annihilate
+  account of the geometric product; this doc is its special case `I_r²`. Read that first
+  for the mechanism, this for the pseudoscalar sign.
 - `tasks/archive/2026/08/16/prove-blade-square-sign-equals-pseudoscalar-squared.md` —
   the task this doc proves (Phase 2).
 - The associativity write-up in
   `tasks/archive/2026/08/25/prove-associativity-of-multiplication.md` uses the same
-  swap/annihilate machinery (`decrease_grade`) for a different theorem.
+  swap/annihilate machinery (`reduce_grade`) for a different theorem.
 - `notebooks/displaymv.py` — the plain-language intro to the three rules, for a reader
   meeting them for the first time.

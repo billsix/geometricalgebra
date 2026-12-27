@@ -26,7 +26,7 @@ to `math.prod((pv.magnitude() for pv in make_orthogonal_frame(vectors)), start=1
 ## Annotation sweep — gacalc specifics
 
 Illustrating "annotate every binding": gacalc's repo-wide annotation sweep landed
-2026-09-09, so every remaining unannotated site is a deliberate exemption catalogued in
+2026-09-09, so every remaining unannotated site is a deliberate exemption cataloged in
 `tasks/reference/type-annotation-exemptions.md`. Re-run
 `python tools/check_annotations.py` after reshaping hand-written Python — a row it
 reports that is **not** in that doc is a genuine gap, not noise.
@@ -42,8 +42,8 @@ not import `base`. So:
   takes `[Any]` — invariance makes a fixed base-parameter reject concrete-typed
   arguments, and a bound TypeVar reject the internal base-application, so `Any` is the
   only thing compatible both ways;
-- the notebooks aren't in the `ty` gate — verify their generics with `pyright` in the
-  container, where the host `ty` can't reach.
+- the notebooks are in both type gates: `make format` runs `ty check notebooks`, and
+  `make check-notebooks` runs basedpyright over them.
 
 Detail: `tasks/reference/transform-and-composable-function-layer.md`,
 `tasks/reference/generated-product-typing.md`.
@@ -52,7 +52,8 @@ Detail: `tasks/reference/transform-and-composable-function-layer.md`,
 
 Illustrating the shared "What earns an extraction: duplication, or naming a phase" rule.
 
-**Module-level, because more than one caller needs it.** `nbplotutils._to_xy` replaced
+**Module-level, because more than one caller needs it.** In the matplotlib helpers
+(`gacalc.nbplotutils`, removed since; the counts stand as the example) `_to_xy` replaced
 the same 79-char lambda written out **9 times across 5 functions**;
 `_draw_labelled_triangle` replaced three 58-line, 91–93%-identical `draw_*_triangle`
 helpers with one function plus three ~10-line callers (**net −75 lines**, all rendered
@@ -256,5 +257,5 @@ was applied here first: 433 trailing commas in 91 files, then one `ruff format` 
 ## Cross-links (gacalc)
 
 - `tasks/reference/conditional-refactoring-rules.md` — the Rules A–E worked examples.
-- `tasks/reference/type-annotation-exemptions.md` — the catalogued no-annotation sites
+- `tasks/reference/type-annotation-exemptions.md` — the cataloged no-annotation sites
   and their reasons.

@@ -2,10 +2,6 @@
 
 **Completed:** 2026-11-18 (William Emerison Six <billsix@gmail.com>)
 
-**Priority:** 4
-
-**Difficulty:** 3
-
 **Created:** 2026-11-16 (William Emerison Six <billsix@gmail.com>)
 
 **Related:** github.com/billsix/epix-mirror

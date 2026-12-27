@@ -8,10 +8,10 @@ Two changes to the figures of `notebooks/reference-magnitude.py`, asked for by t
 maintainer on 2026-11-30. (1) A new figure for the magnitude of a vector, drawn the way
 a high-school student knows the Pythagorean theorem: the vector as the hypotenuse of a
 right triangle whose legs are its two coordinates. (2) The existing figure for the
-magnitude of the wedge gains the rejection of `b` from `a`, drawn as the height of the
-parallelogram, and states the area as base times height. Done = both figures are on the
-page, the formula of decision 1 is the one shown, and `make format`,
-`make check-notebooks`, `make docs` pass.
+magnitude of the wedge gained the rejection of `b` from `a`, drawn as the height of the
+parallelogram, and stated the area as base times height. Done meant that both figures
+were on the page, the formula of decision 1 was the one shown, and `make format`,
+`make check-notebooks` and `make docs` passed.
 
 ## Background
 

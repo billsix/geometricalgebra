@@ -24,11 +24,8 @@ import GacalcProofs.NaturalBasis2D
       * Reading off its parts: the scalar part is cos(β − α) = the **dot** product,
         the e₁*e₂ part is sin(β − α) = the **wedge** — connecting to
         `GacalcProofs.G2` (dot = symmetric part, wedge = antisymmetric part).
-      * **Rotation "from a to b" for general (non-unit) vectors** (the book's exact
-        framing): with vectors in polar form, `b = (|b|/|a|)*rot (φb − φa) a`
-        (`rot_from_to`) — magnitude scales by the ratio, direction rotates by the
-        angle from a to b; and the full-angle rotor built from the two directions carries
-        one to the other (`fullAngleRotorFromTo_carry`).
+      * **Rotation "from a to b"** (the book's framing): the full-angle rotor built
+        from the two directions carries one to the other (`fullAngleRotorFromTo_carry`).
       * **The rotor sandwich:** the half-angle `rotor θ = cos(θ/2) − sin(θ/2)*e₁₂` (a unit
         versor, `isRotor_rotor`) rotates by the full angle through `R*v*R̃` (`sandwich_rotor`),
         agrees with the one-sided form (`sandwich_rotor_eq_vec_mul_fullAngleRotor`) and with
@@ -107,6 +104,7 @@ theorem rot_eq_vec_mul_fullAngleRotor (θ : ℝ) (v : G2) :
     rot θ v = G2.mul (G2.vec v.c1 v.c2) (fullAngleRotor θ) :=
   (vec_mul_fullAngleRotor θ (G2.isVector_vec v.c1 v.c2)).symm
 
+-- twin: GacalcProofs.rot_add_vec
 /-- **Rotation is additive (distributive over +):** `rot θ (u + v) = rot θ u + rot θ v`. The book's
     reason (`geometric-product.rst`): rotating is multiplying by the full-angle rotor, and the
     geometric product distributes over `+`. -/
@@ -117,6 +115,7 @@ theorem rot_add_vec (θ : ℝ) (u v : G2) : rot θ (G2.add u v) = G2.add (rot θ
   simp only [rot_eq_vec_mul_fullAngleRotor]
   rw [hsum, G2.add_mul]
 
+-- twin: GacalcProofs.rot_smul
 /-- **Rotation is homogeneous:** `rot θ (k • v) = k • rot θ v`: a number pulls out of the product. With
     `rot_add_vec` this makes rotation **linear**. -/
 theorem rot_smul (θ k : ℝ) (v : G2) : rot θ (G2.smul k v) = G2.smul k (rot θ v) := by
@@ -125,6 +124,7 @@ theorem rot_smul (θ k : ℝ) (v : G2) : rot θ (G2.smul k v) = G2.smul k (rot �
   simp only [rot_eq_vec_mul_fullAngleRotor]
   rw [hk, G2.smul_mul]
 
+-- twin: GacalcProofs.rot_basis_decomp
 /-- **A rotation is fixed by what it does to the natural basis:** `rot θ v = v₁ • rot θ e₁ + v₂ • rot
     θ e₂`. This is the payoff of linearity (`rot_add_vec` + `rot_smul`) — rotate the two basis vectors
     and every vector's rotation follows, the fact the book's "rotation is rotating the graph paper"
@@ -134,7 +134,6 @@ theorem rot_basis_decomp (θ : ℝ) (v : G2) :
   rw [← rot_smul, ← rot_smul, ← rot_add_vec, ← G2.vec_eq_smul]
   rfl
 
--- twin: GacalcProofs.rot_eq_rotPlane
 /-- **The angle rotation is the plane rotation with `(c, s) = (cos(θ), sin(θ))`:** on a vector,
     `rot θ v = rotPlane (cos θ) (sin θ) v`. The bridge between the precalculus development (`rot`, by an
     angle) and the natural-basis one (`rotPlane`, by a `(cos, sin)` pair read off coordinates). -/
@@ -211,17 +210,6 @@ theorem rot_polar (r φ θ : ℝ) : rot θ (polar r φ) = polar r (φ + θ) := b
   simp only [rot, polar, G2.vec, cos_add, sin_add]
   ext <;> ring
 
-/-- **Rotation from a to b** (the book's framing) for general, possibly non-unit
-    vectors: writing `a = polar ra φa` and `b = polar rb φb` with `a ≠ 0` (`ra ≠ 0`),
-    b is a rotated by the angle from a to b and rescaled by the magnitude ratio:
-    `b = (|b|/|a|)*rot (φb − φa) a`. -/
-theorem rot_from_to (ra rb φa φb : ℝ) (h : ra ≠ 0) :
-    polar rb φb = G2.smul (rb / ra) (rot (φb - φa) (polar ra φa)) := by
-  have hφ : φa + (φb - φa) = φb := by ring
-  rw [rot_polar, hφ]
-  simp only [polar, G2.smul, G2.vec]
-  ext <;> field_simp <;> ring
-
 /-- Rotating a unit direction: `rot θ` sends the unit vector at angle α to the unit
     vector at angle α + θ (the r = 1 case of `rot_polar`, stated on `uvec`). -/
 theorem rot_uvec (α θ : ℝ) : rot θ (uvec α) = uvec (α + θ) := by
@@ -246,7 +234,7 @@ theorem fullAngleRotorFromTo_carry (α β : ℝ) :
     The general GA rotation (the one that generalizes to 3D) is the **sandwich**
     `v ↦ R*v*R̃` by a rotor `R` — a *unit* versor. gacalc's rotor uses the **half angle**:
     `R = cos(θ/2)*1 − sin(θ/2)*e₁₂`, and sandwiching a vector by it rotates by the *full*
-    angle θ (`sandwich_rotor`). For a rotor `R*R̃ = 1` (`rotor_unit`/`rotor_unit'`), so `R̃`
+    angle θ (`sandwich_rotor`). For a rotor `R*R̃ = 1` (`rotor_unit`), so `R̃`
     is the two-sided inverse and the reverse sandwich `R*v*R̃` equals the inverse sandwich
     `R*v*R⁻¹` that gacalc's `MultiVectorBase.sandwich` implements (`sandwich_rotor_eq_rot`,
     through `Sandwich.IsRotor`). The un-normalized *versor* + inverse-sandwich form

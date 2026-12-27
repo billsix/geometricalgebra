@@ -14,9 +14,10 @@ Decision Q5 of the umbrella fixed the statement as `Iᵣ² = (−1)^(r(r−1)/2)
 proved against each from-scratch algebra's own `I²`: `G1.I_sq_eq_sign` (`+1`, r = 1),
 `G2.I_sq_eq_sign` (`−1`, r = 2), `G3.I_sq_eq_sign` (`−1`, r = 3), each reading the sign
 off the algebra's `I_sq`. The general-n statement was pushed to
-`tasks/lean-general-gn-product-and-hestenes-dot-wedge.md` (deferred) on 2026-10-04
-(maintainer: "we can just do it for 1, 2, and 3 dimensions … and if we can write it for
-a general n case, great, or push that to the task involving the general n case").
+`tasks/archive/2026/12/19/lean-general-gn-product-and-hestenes-dot-wedge.md` (deferred)
+on 2026-10-04 (maintainer: "we can just do it for 1, 2, and 3 dimensions … and if we can
+write it for a general n case, great, or push that to the task involving the general n
+case").
 
 ## What the Python already established (recorded for the general-n task)
 

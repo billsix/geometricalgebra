@@ -26,9 +26,9 @@ A chain that fits in `base.LATEX_LINE_WIDTH` (60 visible characters) is one line
 2. **A side's later rows start to the right of the `=` column** (`\phantom{{}={}}`), so
    nothing but an `=` is ever in it.
 3. **A side too long for a line gets a row for each blade.** Two multivectors are equal
-   exactly when they agree blade by blade, so a reader compares the
-   $\\vec{\\mathbf{e}}\_1$ rows of two sides, then the $\\vec{\\mathbf{e}}\_2$ rows. A
-   blade's own later rows are indented again (`\qquad`); the next blade's `+ (` is not.
+   exactly when they agree blade by blade, so a reader compares the `e_1` rows of two
+   sides, then the `e_2` rows. A blade's own later rows are indented again (`\qquad`);
+   the next blade's `+ (` is not.
 4. **A row breaks before a `+` or `-`**, never after one, and never inside a fraction.
 5. **Sides stand further apart than the rows of one side** (`\\[1.5ex]`), but only when
    some side has more than one row.
@@ -43,11 +43,11 @@ A chain that fits in `base.LATEX_LINE_WIDTH` (60 visible characters) is one line
 ## Why the block is flat
 
 The first version put each long side in an `aligned` block of its own, after
-`&\quad = `. TeX and MathJax centre a nested `aligned` on the line it sits in, so the
-`=` stood beside the *middle* row of its side, a name left of the first `=` was centred
-on up to twelve rows, and the rows of two neighbouring sides looked alike. A nested
-block can be top-aligned (`\begin{aligned}[t]`), but then a side cannot give each blade
-a row at the block's own indent without a third level of nesting.
+`&\quad = `. TeX and MathJax center a nested `aligned` on the line it sits in, so the
+`=` stood beside the *middle* row of its side, a name left of the first `=` was centered
+on up to twelve rows, and the rows of two neighboring sides looked alike. A nested block
+can be top-aligned (`\begin{aligned}[t]`), but then a side cannot give each blade a row
+at the block's own indent without a third level of nesting.
 
 ## Names
 

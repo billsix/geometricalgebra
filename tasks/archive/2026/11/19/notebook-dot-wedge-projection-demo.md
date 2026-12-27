@@ -17,8 +17,8 @@ The math was already proved (`tasks/reference/dot-wedge-projection-rejection.md`
   `notebooks/displayg2.py` (commit `adb4b1d`, 2026-08-03), and moved on 2026-11-18 to
   `notebooks/displayg2areas.py`, in the section "Which part of a makes the dot, and
   which the wedge?". It projects `a` onto `b` and multiplies on the right.
-- **2D and 3D, book:** `book/docs/notebooks/projection.py` and
-  `book/docs/notebooks/projection-rejection-3d.py`, filled by
+- **2D and 3D, book:** `notebooks/projection.py` and
+  `notebooks/projection-rejection-3d.py`, filled by
   `tasks/archive/2026/11/19/fill-remaining-placeholder-book-notebooks.md`.
 - **3D, demo notebook:** a new section in `notebooks/displayg3.py`, "Which part of b
   makes the dot, and which the wedge?", placed before "Each part on its own number

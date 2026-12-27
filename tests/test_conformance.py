@@ -20,6 +20,7 @@ Equality goes through the (simplify-aware) `__eq__`, so it is exact even though
 the specialized classes do not eagerly simplify.
 """
 
+import dataclasses
 import importlib
 from collections.abc import Mapping
 from itertools import chain, combinations
@@ -213,6 +214,55 @@ def test_magnitude_squared_and_inverse(n: int, cls: type[MultiVectorBase]) -> No
     a: Gn = vec(n, 0)
     assert scalar_eq(to(cls, a).magnitude_squared(), a.magnitude_squared())
     assert to(cls, a).inverse() == a.inverse()
+
+
+@pytest.mark.parametrize("n,cls", CASES)
+def test_magnitude_and_normalize(n: int, cls: type[MultiVectorBase]) -> None:
+    a: Gn = vec(n, 0)
+    assert scalar_eq(to(cls, a).magnitude(), a.magnitude())
+    assert to(cls, a).normalize() == a.normalize()
+    assert scalar_eq(to(cls, a).normalize().magnitude(), 1)
+
+
+@pytest.mark.parametrize("n,cls", CASES)
+def test_scalar_product(n: int, cls: type[MultiVectorBase]) -> None:
+    a: Gn
+    b: Gn
+    a, b = full(n, 0), full(n, 20)
+    assert scalar_eq(to(cls, a).scalar_product(to(cls, b)), a.scalar_product(b))
+
+
+@pytest.mark.parametrize("n,cls", CASES)
+def test_cosine_and_abs_sin(n: int, cls: type[MultiVectorBase]) -> None:
+    a: Gn
+    b: Gn
+    a, b = vec(n, 0), vec(n, 10)
+    assert scalar_eq(to(cls, a).cosine(to(cls, b)), a.cosine(b))
+    assert scalar_eq(to(cls, a).abs_sin(to(cls, b)), a.abs_sin(b))
+    # Lagrange: the two are the legs of a right triangle with hypotenuse 1
+    assert scalar_eq(
+        to(cls, a).cosine(to(cls, b)) ** 2 + to(cls, a).abs_sin(to(cls, b)) ** 2,
+        1,
+    )
+
+
+@pytest.mark.parametrize("n,cls", CASES)
+@pytest.mark.parametrize("name", ["cosine", "abs_sin"])
+def test_the_angle_with_the_zero_vector_is_refused(
+    n: int,
+    cls: type[MultiVectorBase],
+    name: str,
+) -> None:
+    a: MultiVectorBase = to(cls, vec(n, 0))
+    with pytest.raises(ValueError, match="undefined for the zero vector"):
+        getattr(a, name)(cls.zero())
+
+
+@pytest.mark.parametrize("n,cls", [(n, cls) for (n, cls) in CASES if n >= 2])
+def test_sandwich(n: int, cls: type[MultiVectorBase]) -> None:
+    a: Gn = vec(n, 0)
+    R: Gn = gn.e_1 * (1 * gn.e_1 + 1 * gn.e_2)
+    assert to(cls, R).sandwich(to(cls, a)) == R.sandwich(a)
 
 
 # --------------------------------------------------------------------------
@@ -542,3 +592,33 @@ def test_repr_latex_shows_simplified() -> None:
     assert "sin" in str(v.to_blade_dict()[(1,)])  # stored coefficient is still raw
     latex: str = v._repr_latex_()
     assert "sin" not in latex and "cos" not in latex  # displayed form is simplified
+
+
+@pytest.mark.parametrize("n,cls", [(2, g2.G), (3, g3.G)])
+def test_equal_polynomials_spelled_differently_are_equal(
+    n: int,
+    cls: type[MultiVectorBase],
+) -> None:
+    """``==`` simplifies the difference, in ``Gn`` as in the generated classes."""
+    x: sympy.Symbol = sympy.Symbol("x")
+    factored: Gn = Gn.from_real((x + 1) ** 2) * gn.e_1 + Gn.from_real(x) * gn.e_2
+    expanded: Gn = Gn.from_real(x**2 + 2 * x + 1) * gn.e_1 + Gn.from_real(x) * gn.e_2
+    assert factored == expanded
+    assert to(cls, factored) == to(cls, expanded)
+    assert factored == to(cls, expanded)
+    assert to(cls, factored) == expanded
+    assert factored != expanded + 1 * gn.e_1
+    assert factored - expanded == gn.zero
+
+
+def test_gn_is_immutable_and_unhashable() -> None:
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        gn.e_5.coefficient_of_blade = {}  # type: ignore[misc]  # ty: ignore[invalid-assignment]
+    assert gn.e_5 == Gn.from_blade_dict({(5,): 1})
+    with pytest.raises(TypeError):
+        hash(gn.e_1)
+
+
+def test_gn_constructor_rejects_a_non_canonical_key() -> None:
+    with pytest.raises(ValueError, match="not canonical"):
+        Gn({(2, 1): 1})

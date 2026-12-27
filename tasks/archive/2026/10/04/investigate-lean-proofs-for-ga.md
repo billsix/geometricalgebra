@@ -41,11 +41,12 @@ its Mathlib counterpart.
   trim; the coverage extension (𝒢₁, the natural basis, the sandwich round-trip); the
   Mathlib bridges. Every step task was closed, the last four on 2026-10-04.
 - **Follow-ons left open on purpose,** each filed as its own task (among them
-  `tasks/investigate-lean-to-python-proof-notebooks.md`,
-  `tasks/lean-general-multivector-inverse.md`,
-  `tasks/lean-general-gn-product-and-hestenes-dot-wedge.md`): the general-n algebra (and
-  with it the general pseudoscalar sign and Hestenes dot/wedge), the general multivector
-  inverse, the Lean→notebook pipeline, the 3D rotor angle theorem, frames.
+  `tasks/archive/2026/11/18/investigate-lean-to-python-proof-notebooks.md`,
+  `tasks/archive/2026/11/18/lean-general-multivector-inverse.md`,
+  `tasks/archive/2026/12/19/lean-general-gn-product-and-hestenes-dot-wedge.md`): the
+  general-n algebra (and with it the general pseudoscalar sign and Hestenes dot/wedge),
+  the general multivector inverse, the Lean→notebook pipeline, the 3D rotor angle
+  theorem, frames.
 
 ## Decisions (harvested verbatim-in-substance into `tasks/reference/lean-ga-proof-architecture.md` "Program decisions")
 

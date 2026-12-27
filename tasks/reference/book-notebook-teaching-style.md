@@ -7,14 +7,15 @@ existing example, and what to avoid. Update in place; never archive. Created 202
 
 **It covers every notebook** (William Emerison Six <billsix@gmail.com>, 2026-11-18). All
 of them live in `notebooks/` (since 2026-11-19,
-`tasks/reference/demo-and-book-notebooks.md`), and each is one of two kinds, set by its
-role, not its directory:
+`tasks/reference/demo-and-book-notebooks.md`), and these rules are written for the two
+kinds that teach, set by role, not directory (the reference and preview notebooks have
+their own rules in that doc):
 
 - a **companion** (a "book notebook") goes with one book page, is named after it, stays
   symbolic throughout and draws with live ePiX;
 - an **exploration** (a "demo notebook", the `display*.py` files) tours part of the
-  library, puts numbers before symbols, may draw with matplotlib (`gacalc.nbplotutils`),
-  and is a page of the book's Part IV.
+  library, puts numbers before symbols, draws with live ePiX as well, and is a page of
+  the book's Part IV.
 
 Rules that fit only one kind say so (rule 6, "Symbolic notebooks").
 
@@ -58,7 +59,7 @@ as rules:
    plain words ("an arrow times itself is 1"); the next code cell is one line
    (`e_1 * e_1`) whose output is the evidence. Many small cells, each answering exactly
    one claim, beat one cell that does several things.
-3. **Two levels of formality, the second labelled.** After the informal rules comes "The
+3. **Two levels of formality, the second labeled.** After the informal rules comes "The
    same rules, written as math", marked as optional ("a little more formal"), restating
    them as (R1), (R2) and the sort-with-a-sign / cancel-repeats procedure. A student can
    skip it and lose nothing.
@@ -83,9 +84,10 @@ as rules:
    `a` times every term of `b`, and the sum. It is the multiply-everything-by-everything
    grid from rule 1, so the student sees where each term of the answer came from instead
    of receiving a simplified result. For a property such as associativity, show both
-   sides' tables, then one cell with the difference (`0`).
+   sides' tables, then the chain that equates them (rule 14).
 8. **Point the curious at the implementation.** One sentence names where the code does
-   the same steps (`decrease_grade` in `src/gacalc/gn.py`), for the reader who wants it.
+   the same steps (`BladeDictionaryEntry.reduce_grade` in `src/gacalc/gn.py`), for the
+   reader who wants it.
 
 **What else the maintainer likes in it** (studied 2026-11-18, confirmed by William
 Emerison Six <billsix@gmail.com>;
@@ -174,7 +176,7 @@ copied:
   it. `tools/check_notebook_prose_width.py [--fix]` checks that (a `make format` step).
 - **Say what a table or check shows.** The associativity tables in `displaymv.py` have
   no lead-in, so the student must infer that two groupings are being compared. Say it,
-  and say what the result means: with general symbolic multivectors, a zero difference
+  and say what the result means: with general symbolic multivectors, a chain that holds
   is a proof for every element of the algebra, not an example. Call it a proof when it
   is one.
 - **No developer noise the student can see.** No `# pyright: ignore[...]` trailers on
@@ -204,11 +206,12 @@ From `tasks/archive/2026/11/16/book-notebooks-teaching-style-sweep.md`:
 - **Math in `$…$`, code in backticks.** A name the reader types (`versor_rotation`,
   `Vector.rotate(θ)`, a Lean theorem, a file path) stays in backticks; a formula becomes
   LaTeX.
-- **A check is both sides, then a subtraction that shows $0$.** Show the first formula
-  in its own cell, the second in the next, then `(left - right).simplified()`, which
-  reduces to $0$ even for trigonometric identities; `symbolically_equal(...)`, `==` and
-  `assert` show nothing and are not used. With symbolic coordinates one check covers
-  every value, and a list of per-point differences adds nothing.
+- **A check is a chain of equalities, never a difference equal to $0$** (rule 14):
+  `show_equal(left_name, left, right, right_name)` displays `left = … = right` and
+  raises if the values differ, trigonometric identities included.
+  `symbolically_equal(...)`, `==` and `assert` show nothing and are not used. With
+  symbolic coordinates one check covers every value, and a list of per-point checks adds
+  nothing.
 - **One displayed value per cell.** A tuple as a cell's last expression, `(cos, sin)`,
   does not render as math; end the cell on `cos` and put `sin` in the next cell (William
   Emerison Six <billsix@gmail.com>, 2026-11-17).
@@ -284,7 +287,7 @@ Set by William Emerison Six <billsix@gmail.com> while revising
   them.
 - Every step is symbolic; numbers appear only in the plot-values cell, the figures and
   the plot-values `show_mult` tables.
-- Each check shows both sides before the difference; each cell displays one value.
+- Each check is a chain with both ends shown; each cell displays one value.
 - Every construction uses only earlier results, and rotations are the taught ones.
 - Products whose expansion is the point are shown with `show_mult`, with a lead-in: at
   the plot values first, then symbolic.
@@ -292,7 +295,7 @@ Set by William Emerison Six <billsix@gmail.com> while revising
 - A binding that a cell displays, or that the page's prose names, keeps its name even if
   it is used once: the naming and scope rules do not apply to it
   (`python-coding-standard-gacalc.md`, "Where the naming and scope rules stop").
-- One subject per notebook; a short, labelled aside (like `displaymv.py`'s
+- One subject per notebook; a short, labeled aside (like `displaymv.py`'s
   units-as-arrows) is fine.
 - Headings are questions or claims; plain names come before jargon; sentences may run
   across cells.
@@ -312,6 +315,5 @@ trailers. The notebooks were also exempted from E501 and added to
 with the problems listed under "What to avoid"; it was brought to this standard, and its
 transforms and graph paper moved to `notebooks/displaytransforms.py`, in
 `tasks/archive/2026/11/16/displaymv-teaching-style.md`. `show_mult` lives in the
-display-only `gacalc.nbdisplay` (sympy and IPython, no matplotlib), so the book's
-ePiX-drawn notebooks import it from there; `gacalc.nbplotutils` re-exports it for the
-demo notebooks.
+display-only `gacalc.nbdisplay` (sympy and IPython, no matplotlib), and every notebook
+imports it from there.

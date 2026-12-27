@@ -60,7 +60,7 @@ if typing.TYPE_CHECKING:
 
 imgui: types.ModuleType = cayley_gl.imgui
 
-#: An RGB colour in 0..1.
+#: An RGB color in 0..1.
 Color: typing.TypeAlias = tuple[float, float, float]
 
 
@@ -280,7 +280,9 @@ def surface_gradient(
     y_symbol: sympy.Symbol = sympy.Symbol("y", real=True)
     try:
         height: sympy.Expr = sympy.sympify(surface.fn(x_symbol, y_symbol))
-    except TypeError:
+    except TypeError, AttributeError, sympy.SympifyError:
+        # the function does not accept symbols (it calls ``math.sin``, or reads
+        # an attribute a number has and a symbol lacks)
         return central_difference
     partials: typing.Callable[[float, float], tuple[float, float]] = sympy.lambdify(
         (x_symbol, y_symbol),
@@ -295,7 +297,7 @@ def surface_gradient(
             df_dx, df_dy = partials(x, y)
             if math.isfinite(df_dx) and math.isfinite(df_dy):
                 return float(df_dx) * g2.e_1 + float(df_dy) * g2.e_2
-        except ZeroDivisionError, ValueError:
+        except ArithmeticError, ValueError:
             pass  # undefined here: fall through to the central difference
         return central_difference(x, y)
 

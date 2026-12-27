@@ -34,7 +34,7 @@ grade-driven auto-narrowing). This is the opt-in follow-on to the investigation
 ## Plan (design (A) — static-only via TypeGuard)
 
 1. Add marker subtypes in `gn.py`: `class Vector(Gn): __slots__ = ()` (and `Bivector`,
-   `Scalar` as warranted). No behaviour, no new fields.
+   `Scalar` as warranted). No behavior, no new fields.
 2. Add **`Gn`-specific** narrowing helpers returning `TypeGuard[...]` (NOT a retype of
    the inherited `base.is_*`, which is shared with `G` and can't name a `gn`-level
    subtype). Either `gn`-level free functions (`gn_as_vector`?) or `Gn` methods. Use

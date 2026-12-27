@@ -15,11 +15,11 @@ version, etc". The per-step peel figures were added at the maintainer's request
   `tasks/archive/2026/11/04/reset-global-state-between-figures.md`). It was confirmed as
   `master` on epix-mirror's `github` remote (`git ls-remote`), and the image build
   logged `epix-mirror at 275adef…`.
-- **Two notebooks**, `book/docs/notebooks/frame-qr-2d.py` (11 figures) and
-  `frame-qr-3d.py` (9 figures), under a new page `book/docs/frames-qr.rst` (toctree
-  entry after `projection-rejection-3d` in `index.rst`; prose deferred behind a
-  `TODO prose` comment, as on `projection-rejection-3d.rst`). Each section computes with
-  gacalc's `Frame` and then draws in its own cell, live, from the numbers just computed:
+- **Two notebooks**, `notebooks/frame-qr-2d.py` (11 figures) and `frame-qr-3d.py` (9
+  figures), under a new page `book/docs/frames-qr.rst` (toctree entry after
+  `projection-rejection-3d` in `index.rst`; prose deferred behind a `TODO prose`
+  comment, as on `projection-rejection-3d.rst`). Each section computes with gacalc's
+  `Frame` and then draws in its own cell, live, from the numbers just computed:
   - 2D: the frame and its orthogonal and unit sets; the coefficient table as a shadow
     (`4/5 * w_1`); area as `|w_1| * |w_2|`; the forward map (unit square →
     parallelogram); `R` (shear and scale) and then `Q ∘ R`; the peel in four figures

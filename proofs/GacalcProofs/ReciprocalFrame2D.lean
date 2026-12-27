@@ -115,6 +115,7 @@ theorem isVector_recip2 {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
   rw [recip2_vec (area_ne_zero_vec hA)]
   exact isVector_vec _ _
 
+-- twin: GacalcProofs.G2.dot_recip_kronecker
 /-- **Eq 3.5, the Kronecker delta:** `aᵏ·a_j = 1` when `j = k` and `0` otherwise, all four cases. -/
 theorem dot_recip_kronecker {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (hA : normSq (wedge a1 a2) ≠ 0) :
@@ -127,6 +128,7 @@ theorem dot_recip_kronecker {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
   generalize hdd : p * t - q * r = d at hd ⊢
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [dot_vec] <;> field_simp <;> subst hdd <;> ring
 
+-- twin: GacalcProofs.G2.reconstruct
 /-- **Eq 3.4, reconstruction:** a vector is the sum of its reciprocal-frame coordinates times the frame,
     `y = (a¹·y)*a₁ + (a²·y)*a₂`. -/
 theorem reconstruct {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2) (hy : IsVector y)
@@ -200,6 +202,7 @@ theorem recip2_eq_normal_div {a1 a2 m : G2} (ha1 : IsVector a1) (ha2 : IsVector 
 
 /-! ### The peel: rejection orthogonality, and the last reciprocal vector -/
 
+-- twin: GacalcProofs.G2.dot_reject_self
 /-- **The rejection is perpendicular to what it was rejected from:** `w₂·a₁ = 0`, `w₂ = reject a₁ a₂`.
     The peel's first step rests on it. -/
 theorem dot_reject_self {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
@@ -240,6 +243,7 @@ theorem peelFirst_eq_coordinate {a1 a2 : G2} (ha1 : IsVector a1) (y : G2) :
       = dot a1 (sub y (smul (peelLast a1 a2 y) a2)) / dot a1 a1 := by
   rw [peelFirst, dot_self_vec_eq_normSq ha1]
 
+-- twin: GacalcProofs.G2.recip2_eq_reject_div
 /-- **The last reciprocal vector is the last rejection over its squared length:** `a² = w₂/|w₂|²`.
     The peel finds one face normal by rejection; the reciprocal frame folds its height in. -/
 theorem recip2_eq_reject_div {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)

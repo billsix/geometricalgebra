@@ -25,11 +25,10 @@ notebook proved the result live.
 - **`book/docs/geometric-product.rst`:** the bridge: `(−a_y, a_x)` **is** `a·e₁₂`, so
   `R = cos θ + sin θ·e₁₂` is the rotor and rotating is `a·R`; plus the keep-it-exact
   (`12·6⁻¹·5`, cross-linked to `canonical-form`) framing. GFDL header.
-- **`book/docs/notebooks/rotate.py`:** rotates `e₁` by 90° → `e₂` (a first from→to
-  example).
-- **`book/docs/notebooks/geometric-product.py`:** symbolically verifies
-  `a·(cos θ + sin θ·e₁₂)` equals the coordinate formula **and** gacalc's
-  `plane_rotation`; the difference renders as `0`.
+- **`notebooks/rotate.py`:** rotates `e₁` by 90° → `e₂` (a first from→to example).
+- **`notebooks/geometric-product.py`:** symbolically verifies `a·(cos θ + sin θ·e₁₂)`
+  equals the coordinate formula **and** gacalc's `plane_rotation`; the difference
+  renders as `0`.
 - **SVGs** copied into `book/docs/_static/cc0/` (the maintainer's own
   `williamesix/rotate*.svg`, and the CC0 `Stephan_Kulla` unit circle, attribution
   preserved via the `cc0/<author>/` path).

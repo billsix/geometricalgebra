@@ -90,7 +90,7 @@ values: list[tuple[sympy.Symbol, Real]] = [
 # %% [markdown]
 # ## 1. The quarter turn is orthogonal
 #
-# The quarter turn of $\vec{\mathbf{a}}$ from *Proof: Rotate by an Angle* points a
+# The quarter turn of $\vec{\mathbf{a}}$ from *Proof: Rotate* points a
 # right angle away from it. Its dot product with $\vec{\mathbf{a}}$:
 
 # %%
@@ -113,7 +113,7 @@ show_equal(r"\text{the turn} \cdot \vec{\mathbf{x}}", turn_dot, 0, r"0")
 # %% [markdown]
 # ## 2. The rejection is orthogonal to what it was rejected from
 #
-# *The Geometric Product from Projection and Rejection* split $\vec{\mathbf{x}}$ into
+# *Projection* split $\vec{\mathbf{x}}$ into
 # its projection onto $\vec{\mathbf{a}}$ and its rejection from $\vec{\mathbf{a}}$:
 
 # %%

@@ -212,6 +212,9 @@ def test_parallel_vectors_rejected() -> None:
         plane_rotation(g2.e_1, -g2.e_1)
 
 
+# twin: GacalcProofs.rot_add_vec
+# twin: GacalcProofs.rot_smul
+# twin: GacalcProofs.rot_basis_decomp
 def test_rotation_is_distributive_over_addition_symbolic_2d() -> None:
     """Rotation distributes over +: (a + b) * R == a * R + b * R, and a's rotation is
     the sum of the basis rotations -- the linearity behind the natural-basis

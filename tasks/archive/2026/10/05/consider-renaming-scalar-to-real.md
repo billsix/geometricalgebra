@@ -94,7 +94,7 @@ change.
   Gates run nested against the existing image: `make test` (696 passed), `make format`
   (ruff fixed 11 import orderings; ty clean), `make check-generated`,
   `make check-regions`. `make docs` was not run; one code cell in
-  `book/docs/notebooks/levels-of-abstraction.py` called `from_real`, left for the next
-  docs build to check.
+  `notebooks/levels-of-abstraction.py` called `from_real`, left for the next docs build
+  to check.
 - **Version:** `pyproject.toml` stayed at 0.1.0; the breaking bump to 0.2.0 and the
   promotion of `[Unreleased]` were left to the maintainer's release step.

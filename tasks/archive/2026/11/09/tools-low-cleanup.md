@@ -30,7 +30,7 @@ Six <billsix@gmail.com>, 2026-11-09): delete `tools/detect_unused_hypotheses.py`
   today).
 - **`tools/detect_unused_hypotheses.py`** was deleted. Its mentions in
   `tasks/reference/lean-ga-proof-architecture.md` and
-  `tasks/lean-proofs-remove-extras.md` are updated.
+  `tasks/archive/2026/11/25/lean-proofs-remove-extras.md` are updated.
 
 ## Verification
 

@@ -34,8 +34,9 @@ need:
 - `src/gacalc/functions.py` — the **leaf** composable-function layer:
   `ComposableFunction` (compose + LaTeX label, no inverse) + its subtype
   `InvertibleFunction` (+ inverse), `Linearity`, `NotInvertibleError`,
-  `compose`/`inverse`/`identity`. **Imports nothing internal** (unbounded `TypeVar`) —
-  the one module `base` is allowed to import.
+  `compose`/`inverse`/`identity`, the `MatrixBackend` enum, and `function_label` with
+  `ROTATION_NAME` (the labels of `tasks/reference/function-notation.md`). **Imports
+  nothing internal** (unbounded `TypeVar`) — the one module `base` is allowed to import.
 - `src/gacalc/base.py` — `MultiVectorBase` (the abstract base) + the type aliases
   `Blade`, `Real`, `MultiVectorFn`. Imports only the `functions` leaf.
 - `src/gacalc/gn.py` — `Gn`, the general dimension-agnostic representation, plus the
@@ -50,8 +51,10 @@ need:
   guard), their plane versions `line_to_plane_projection` / `line_from_plane_rejection`,
   \+ `coordinate_along`); derives any basis from the value's own type, so it preserves
   `Gn`/`G`. **Re-exports** the `functions` names.
-- `src/gacalc/frame.py` — **frames** (H&S p. 27): `are_linearly_independent`/`is_frame`,
-  the eq-3.1 prefix-blade primitive `prefix_blades` (`A_0 = 1`, `A_k = v_1 ∧ … ∧ v_k`; a
+- `src/gacalc/frame.py` — **frames** (H&S p. 27): `are_linearly_independent`/`is_frame`
+  (guards `require_frame`, `require_spanning_frame`), the reciprocal frame's helpers
+  `kronecker_delta` and `all_wedged_except_the_kth`, the `InverseMethod` enum, the
+  eq-3.1 prefix-blade primitive `prefix_blades` (`A_0 = 1`, `A_k = v_1 ∧ … ∧ v_k`; a
   reusable building block), + three orthogonalizations kept side by side for teaching:
   `make_orthogonal_frame` (rejection), `make_orthogonal_frame_hestenes` (closed form
   `reverse(A_{k-1}) * A_k`, equal to rejection up to the positive scalar `|A_{k-1}|²`),
@@ -114,9 +117,9 @@ need:
   See `tasks/reference/code-generator-architecture.md`,
   `graded-subspaces-vs-subalgebras.md`, `generated-algebra-generation-cost.md`.
 - `src/gacalc/cayley/` — **coordinate frames joined by invertible functions** (moved
-  from modelviewprojection; GL-free): `cayleygraph.py` (the immutable acyclic
-  `CayleyGraph`, whose `path(a, b)` composes edges and inverts any walked against its
-  arrow) and `cayleyscene.py` (a graph
+  from modelviewprojection; GL-free): `cayleygraph.py` (the immutable `CayleyGraph`,
+  which allows one route only between two spaces and whose `path(a, b)` composes that
+  route's edges, inverting any walked against its arrow) and `cayleyscene.py` (a graph
   - declarative `Scene` → a timed `Animation`; `to_matrix` for GL's 4×4). The name, and
     the frame-graph vs blade-table trap:
     `tasks/reference/composable-function-algebraic-identity.md`.
@@ -132,9 +135,6 @@ need:
   live in `examples/` (outside pytest's `testpaths`, so a test run never opens a window;
   `format.sh` type-checks them). Import order, Wayland's `PYGLFW_LIBRARY`, headless runs
   and the GL conventions: `tasks/reference/gl-toolkit.md`.
-- `src/gacalc/nbplotutils.py` — the matplotlib plotting helpers, **deprecated**
-  (2026-12-01): no notebook uses them now (every figure is ePiX), and they stay only for
-  outside code until a later version removes them.
 - `src/gacalc/nbdisplay.py` — display-only notebook helpers (sympy + IPython, no
   matplotlib): `show_mult(a, b)`, the term-by-term product table and its sum;
   `show_equal(*steps)`, a chain `left = … = right` as a written proof has it (each step
@@ -191,8 +191,8 @@ need:
 - `tests/` — `test_multivector.py` (`Gn`), `test_conformance.py` (parametrized over
   `[Gn, G]`), `test_graded.py` (graded subtypes), `test_generator.py` (the generator's
   own logic), `test_vectorcalc.py` (cross product), `test_blade_symbols.py`
-  (display-symbol map), and more. **~1,600 tests** (incl. doctests via
-  `--doctest-modules`); `make test` skips the ones marked `slow`.
+  (display-symbol map), and more (doctests included, via `--doctest-modules`);
+  `make test` skips the ones marked `slow`.
 - `tools/gen_specialized.py` — the code generator (builds each module as Python `ast`
   nodes, rendered with `ast.unparse`); `tools/astbuild.py` — its domain-agnostic
   node-builder DSL; `tools/bench.py` — `Gn`-vs-specialized benchmark.
@@ -200,7 +200,8 @@ need:
   `.emacs.d/elpa/` tree**. **The vendored Emacs tree is intentional and off-limits.** It
   is committed on purpose so the author has a reproducible Emacs environment; do **not**
   read, edit, reformat, gitignore, or factor it into any analysis. Tooling that walks
-  the repo (e.g. `format.sh`) is scoped away from it (see Dev workflow).
+  the repo (e.g. `format.sh`) is scoped away from it (see Dev workflow). How the
+  in-container Emacs gets Python LSP: `tasks/reference/emacs-lsp-setup.md`.
 - **Search with `git grep`, never `grep -r` from the repo root.** A recursive grep walks
   `proofs/.lake` (the fetched Mathlib, 7.7 GB, gitignored) and the vendored Emacs tree,
   and runs for minutes; `git grep` reads tracked files only.
@@ -234,8 +235,8 @@ to the concrete type.
 - `Gn` (`gn.py`) is the slow-but-obviously-correct reference (eager `sympy.simplify`);
   `G` (`g*.py`) are the fast, lazy, code-generated specialized classes, provably
   consistent with `Gn`. Every generated value type is `@typing.final` +
-  `@dataclass(frozen=True, slots=True)` (immutable — "changing a coordinate" means
-  rebinding, `v = Vector(-v.x, v.y)`). Coefficient type is
+  `@dataclass(frozen=True, slots=True)`, and `Gn` is frozen too (immutable — "changing a
+  coordinate" means rebinding, `v = Vector(-v.x, v.y)`). Coefficient type is
   `Real = int | float | sympy.Expr` (a concrete union, deliberately not `numbers.Real`).
 - **Iteration yields coefficient VALUES in blade order** — `list(v)` is a vector's
   coordinate tuple and feeds numpy/plotting directly; to decompose into single-blade
@@ -431,7 +432,7 @@ judgment-calls split, naming grammar, expressions/CQS, `sum`/`math.prod` folds, 
 idioms checklist, type-annotation policy, generics parameterization, inline-once, the
 extraction rules, comments, the conditional Rules A–E, and the modern-Python list.
 **gacalc's own worked examples and type-layer specifics (the `base.reject` extraction,
-the `nbplotutils` dedup, `ComposableFunction`/ `InvertibleFunction` invariance, the
+the plotting-helper dedup, `ComposableFunction`/ `InvertibleFunction` invariance, the
 annotation-sweep exemptions) are in `tasks/reference/python-coding-standard-gacalc.md`**
 — read both. Read before reshaping Python. A green `make format` is authority for
 everything ruff checks.
@@ -502,9 +503,9 @@ containerized `make` target over a "run it on your host" instruction.
   `main()` under `if __name__ == "__main__":`): `--doctest-modules` imports every file
   in `testpaths`, so a script that opens a window or exits at import breaks collection.
   **`make test-full`** runs everything, the tests marked `@pytest.mark.slow` included
-  (~1,600 tests, ~27 min, nearly all of it the 3D symbolic frame tests); CI runs it.
-  **Mark a new test `slow` when it takes over 10 s in the container** (the marker is
-  registered in `pytest.ini`; mark only the slow parametrized cases, with
+  (about 32 min, nearly all of it the 3D symbolic frame tests); CI runs it. **Mark a new
+  test `slow` when it takes over 10 s in the container** (the marker is registered in
+  `pytest.ini`; mark only the slow parametrized cases, with
   `pytest.param(..., marks=pytest.mark.slow)`), timed in `make test`'s own run, not the
   full one, where sympy's cache can make a test look fast after a slow one. Quick host
   run: `python -m pytest -q -m "not slow"` after `make generate`.
@@ -606,7 +607,7 @@ containerized `make` target over a "run it on your host" instruction.
   `04` LaTeX), the Lean 4 theorem-prover toolchain, the Sphinx doc stack, ePiX, and the
   graphers' `texExpToPng` labels — none of which pytest/doctests need. Use it for: the
   test/lint gate, fast CI, and building nested inside a
-  runClaudeInContainer/runCrushInContainer sandbox where a 7 GB image is wasteful.
+  runClaudeInContainer/runCrushInContainer sandbox where the full image is wasteful.
   **`MINIMAL_IMAGE` is a build-content signal, deliberately separate from
   `NESTED_PODMAN`** (which is run-capability only, used by `PODMAN_RUN_FLAGS`); the
   sandbox does **not** auto-set it, so a plain nested `make image` builds the full image
@@ -618,45 +619,18 @@ containerized `make` target over a "run it on your host" instruction.
   runClaudeInContainer `tasks/reference/minimal-nested-images.md`.
 
 - **ePiX in the image (`USE_EPIX=1`, the default):** the maintainer's mirror
-  github.com/billsix/epix-mirror, built from source at the commit pinned by the
-  Dockerfile's `EPIX_COMMIT` ARG (bump that one ARG to move it) and installed in
-  `/usr/local` — `epix` (`.xp` → eepic), `elaps` (→ eps/pdf), `flix` (animations),
-  `laps`, plus `libepix.a` + headers; the source stays at `/opt/epix-src` (its
-  `samples/README` and `notebooks/` are the figure-writing reference; it is fetched to
-  `/epix` only while epix-mirror's `build_py.sh` builds the extension, then moved — a
-  bare `epix` directory in `/` would shadow the package as a namespace package when the
-  cwd is `/`). Scripts: `entrypoint/06-install-epix.sh` (packages: git, meson/g++ — g++
-  is a *runtime* need, the drivers compile each figure — ghostscript, ImageMagick, the
-  TeX set) and `entrypoint/install-epix.sh` (shallow git fetch of the pin,
-  `meson install`). ePiX draws **every figure**, the book's and the notebooks' (the
-  explorations moved off matplotlib on 2026-12-01, replacing the 2026-10-06 decision
-  that the two coexist): the book's LaTeX-native figure source is written in **Python**
-  with the `epix` package (installed editable in `/venv`, nanobind extension built at
-  image build): `book/figures/epix/*.py`, rendered by `make docs` via
-  `tools/render_epix_figures.py` to `_static/epix/<name>.{pdf,png}` and referenced as
-  `_static/epix/<name>.*`. **Every argument in a figure file is passed by keyword** —
-  `polar(radius=1, angle=BETA)`, `epix.pen(color=..., width=...)`,
-  `epix.black(intensity=0.45)` — so a figure reads as a scene description; the only
-  exceptions are positional-only builtins (`math.cos(x)`). Checked and fixed by
-  `python tools/check_epix_keywords.py [--fix]` (which also checks the known epix calls
-  in the book notebooks that mention `epix`), a `make format` gate step (the
-  maintainer's rule, 2026-10-07). The prose width of the notebooks (the book's and
-  `notebooks/`) and figure scripts is checked by
-  `python tools/check_notebook_prose_width.py [--fix]`, also a `make format` step, since
-  E501 skips them. Every binding in a figure file is typed, as everywhere else
-  (`fig: PendingFigure` declared above the `with`; `PendingFigure` is
-  `gacalc.epixscene.scene2d`'s alias for what `epix.figure()` yields). **A label's
-  colour matches the line/vector it labels** (the maintainer's rule, 2026-10-09) so a
-  reader sees at a glance which label is which; `leg()`/`vector()` do it automatically,
-  an explicit `epix.label()` on a coloured element sets `epix.label_color(color=…)`
-  first. A book notebook may also draw ePiX figures **live** in its cells
-  (`notebooks/frame-qr-*.py`, via `src/gacalc/epixscene/frame_scene.py`), which relies
-  on `epix.figure()` resetting ePiX's global state per figure (`EPIX_COMMIT` `275adef…`
-  or later). **Every ePiX figure, prebuilt or live, has the opaque `#f2f2f2`
-  background** (`scene2d.BACKGROUND`): the render tool flattens the prebuilt PNGs onto
-  it, and the live scene helpers pass it as `epix.figure(background=…)` (`EPIX_COMMIT`
-  `797b944…` or later). Details: `tasks/reference/book-and-docs-pipeline.md` ("ePiX
-  figures").
+  github.com/billsix/epix-mirror, built from source at the commit in the Dockerfile's
+  `EPIX_COMMIT` ARG (bump that one ARG to move it). ePiX draws **every figure**: the
+  book's (`book/figures/epix/*.py`, Python, rendered by `make docs` through
+  `tools/render_epix_figures.py` to `_static/epix/<name>.{pdf,png}`) and the notebooks'
+  (live in their cells, through `gacalc.epixscene`). Rules for a figure file: **every
+  argument is passed by keyword** (`python tools/check_epix_keywords.py [--fix]`, a
+  `make format` step); every binding is typed (`fig: PendingFigure` above the `with`);
+  **a label's color matches the line or vector it labels**; every figure has the opaque
+  `#f2f2f2` background. `python tools/check_notebook_prose_width.py [--fix]`, also a
+  `make format` step, checks the prose width of notebooks and figure scripts, which E501
+  skips. The install scripts, where the source lives in the image and the reasons:
+  `tasks/reference/book-and-docs-pipeline.md` ("ePiX figures", "ePiX in the image").
 
 - **`make docs`** — builds the Sphinx book ("Geometry 2", `book/docs/`) to HTML + PDF
   into `output/gacalc/` (needs an image built with `BUILD_DOCS=1`, the default). It ends
@@ -669,7 +643,11 @@ containerized `make` target over a "run it on your host" instruction.
 - **`make dist`** (build sdist+wheel, `GACALC_DIMS=1,2,3,4,5`) → **`make upload`** /
   **`make upload-test`** (interactive `twine`) → **`make release`** (build + upload +
   host `git tag`). Bump `version` in `pyproject.toml` first — PyPI/TestPyPI permanently
-  reject a re-used version, and `release` refuses if a `v<version>` tag exists.
+  reject a re-used version, and `release` refuses if a `v<version>` tag exists. The
+  upload targets mount `~/.pypirc` and pass `TWINE_PASSWORD` into the container: a
+  recorded exception to the rule that no publish credential enters a container (William
+  Emerison Six <billsix@gmail.com>, 2026-12-26). A `git push` credential still never
+  does.
 
 - Packaging: `pyproject.toml` (setuptools, `src/` layout); runtime deps are **only**
   `numpy` + `sympy`; extras `notebooks`/`jupyter`/`dev`/`gl` (`gl` = glfw, PyOpenGL,
@@ -679,7 +657,7 @@ containerized `make` target over a "run it on your host" instruction.
   `py.typed` marker (package data), so a consumer's mypy/pyright reads gacalc's
   annotations. License LGPL-2.1-only.
 
-- \*\*License headers: every `.py` file (source, tests, tools, notebooks) starts with
+- **License headers:** every `.py` file (source, tests, tools, notebooks) starts with
   the project's LGPL-2.1-only header — copy it verbatim from
   `tests/test_rotate_90_degrees.py` — with
   `Copyright (c) 2025-2026 William Emerison Six` (this project began in 2025). Never the
@@ -688,8 +666,7 @@ containerized `make` target over a "run it on your host" instruction.
   test files shipped with the wrong header.)
 
 Rationale (why the dev gate skips the generated code + how to actually type-check it in
-full context, the PyPI-403 catalogue + credential resolution order, the JupyterLab
-bakes, the savefig-inside-`with` verification lesson):
+full context, the PyPI-403 catalog + credential resolution order, the JupyterLab bakes):
 `tasks/reference/design-decisions.md` › "Packaging & dev workflow" and
 `generated-product-typing.md` › "High-dimension ty findings". The book build's
 lualatex/no-EPUB/`texlive-luahbtex` details and content guide:
@@ -732,9 +709,10 @@ clean CI runner, never on a dev box whose image happens to carry it (same
 invisible-locally class as the `: image` bug above). The break that proved it:
 `make check-generated` died on `cmp: command not found` because `cmp` (from
 **`diffutils`**) was not installed; fixed by adding `diffutils` to the base group
-(`d478c9d`). The full gate → tool → install-group audit (and why `git` is deliberately
-**absent** from the base image — a host concern for `check-format`'s `git diff`, while
-`lean` installs its own for `lake`) is
+(`d478c9d`). The full gate → tool → install-group audit (and why no gate inside the
+image runs `git`: `check-format`'s `git diff` runs on the host, `lean` installs its own
+for `lake`, and the `git-core` that `entrypoint/install-mdformat.sh` installs is there
+for mdformat's install only) is
 `tasks/archive/2026/10/09/dockerfile-missing-ci-packages.md`.
 
 **`make check-format` ends with `git diff --exit-code`, which compares the working tree
@@ -772,74 +750,42 @@ noise. Within reason; use discretion. Record:
 
 ## Math notation for readers: parentheses apply, `*` multiplies, every angle is named
 
-Three rules for every place a reader sees math — book prose and figure labels, book and
-demo notebooks, Python docstrings (hand-written and the generator's
-`CUSTOM_METHOD_DOCS`), Lean doc comments, reference docs, README (William Emerison Six
-<billsix@gmail.com>, 2026-10-08/09; the sweep that applied them is
-`tasks/archive/2026/10/09/math-notation-parens-star-named-angles.md`):
+For every place a reader sees math: book prose and figure labels, every notebook's
+Markdown, Python docstrings (hand-written and the generator's `CUSTOM_METHOD_DOCS`),
+Lean doc comments, reference docs, README (William Emerison Six <billsix@gmail.com>,
+2026-10-08/09). The reasons, the worked cases and each exemption:
+`tasks/reference/math-notation-for-readers.md`.
 
-<!-- notation-rule: begin -->  (the sweep codemod skips this span: it quotes the rejected forms)
+<!-- notation-rule: begin -->
 
-- **Parentheses show function application, never multiplication** — `cos(θ)`,
-  `\cos(\theta)`, not `cos θ` / `\cos\theta`. A reader from precalculus reads `cos θ` as
-  a product.
-- **Every multiplication has an explicit `*`, scalar or geometric** —
-  `r * (cos(θ), sin(θ))`, `|a| * |b| * sin(θ)`, `\cos(\theta) * \vec{\mathbf{a}}`,
-  `\vec{\mathbf{a}} * \mathbf{e}_{12}`, `e_1 * e_2 * e_1`. Juxtaposition never means a
-  product where a reader sees math, so the typeset math reads exactly like the code,
-  where `*` *is* the geometric product (Operators above). In LaTeX the symbol is a
-  **literal `*`** in math mode — not `\ast`, not `\cdot` (the dot product), not `\times`
+- **Parentheses show function application, never multiplication:** `cos(θ)`,
+  `\cos(\theta)`, not `cos θ` / `\cos\theta`.
+- **Every multiplication has an explicit `*`, scalar or geometric:**
+  `|a| * |b| * sin(θ)`, `\cos(\theta) * \vec{\mathbf{a}}`, `e_1 * e_2 * e_1`. In LaTeX
+  it is a literal `*` in math mode, not `\ast`, `\cdot` (the dot product) or `\times`
   (the cross product).
-- **Every angle is named** — `sin(θ) = y/r`, `(cos(θ) = c, sin(θ) = s)`, `cos(θ) = 0`;
-  never `sin = y/r`, `(cos = c, sin = s)`, `cos = 0`.
-- **Typeset LaTeX writes vectors the way gacalc's output does** (`blade_latex` in
-  `src/gacalc/base.py`): a vector `\vec{\mathbf{a}}`, a unit vector `\hat{\mathbf{a}}`,
-  a basis vector `\vec{\mathbf{e}}_1`. A blade of grade 2 or more that is a **value** is
-  written as the product of its basis vectors,
-  `y * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` (`1 * …` when it stands alone, as in
-  `I = 1 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`), parenthesized after a vector,
-  `\vec{\mathbf{a}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)`, so the reader sees
-  what it is (William Emerison Six <billsix@gmail.com>, 2026-11-22). The one bold
-  `\mathbf{e}_{12}` stays where it **names** the blade: where a page introduces it
-  (`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 = \mathbf{e}_{12}`, "call it"), as a plane's
-  name ("the `\mathbf{e}_{12}` plane") or a subscript (`proj_{\mathbf{e}_{12}}`), in a
-  figure label, and where the text points at gacalc's printed output. The plane
-  `\vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_1` is written as that product, since gacalc's
-  `e_13` is its negative. Scalars, coordinates (`a_1`), angles, and capital multivectors
-  and rotors (`R`, `B`) stay plain. This covers book pages, the Markdown of every
-  notebook (the book's and the demo notebooks under `notebooks/` alike) and figure
-  labels (William Emerison Six <billsix@gmail.com>, 2026-11-17). Put the accent outside
-  the bold, `\vec{\mathbf{a}}`: lualatex draws `\mathbf{\vec{a}}`'s arrow from the bold
-  text font, as a garbled glyph. Spell it out: Jupyter does not see Sphinx's MathJax
-  macros. Python docstrings and Lean comments are plain text and keep `e_1`.
-- **In Lean doc comments the star carries no surrounding spaces** — `|a|*|b|`, `R*v*R̃`,
-  `a₁*b₂ − a₂*b₁` — so multiplication visually binds tighter than `+`/`−` (with spaces,
-  `a₁ * b₂-a₂ * b₁` reads as if the minus bound tighter; those comments are pure
-  monospace prose-math). **Everywhere else keeps the spaced `a * b`**, on purpose: LaTeX
-  math (book pages, MathJax notebooks) is *rendered*, so source spacing is ignored and
-  `*`/`−` get equal operator spacing however you type it; and Python docstring math
-  doubles as copyable code, where `2 * e_1` / `translate(b=3 * e_1)` is correct PEP 8
-  and `2*e_1` would read as bad Python. Lean *code* keeps the language's own spacing.
-
-**The middle dot is the dot product, never a multiplication to mark.** `a·b`, `u·v`,
-`(v·d / d·d)`, and the Hestenes plane projection `(c·B)B⁻¹` keep the dot. A versor
-identity such as `R = b * a + |a| * |b|` or `R * a = |a| * h` takes the star because its
-Lean statement is `mul` (the geometric product); written `b·a` it reads as a dot product
-one line away from a real one. The `∗` scalar-product symbol in `base.py` docstrings
-(`Ã ∗ B`) is a third thing and stays.
-
-**Exempt**, because the form is dictated from outside: Lean *code* (`Real.cos θ` is the
-language's application syntax; doc comments are not exempt), Python code
-(`sympy.cos(theta)` already applies with parentheses; a Python local named `cos` is a
-name, not notation), and doctest lines. Juxtaposition also survives, on purpose, where
-it is not a product being written: a **quotation of the reader's prior notation**
-(`a i + b j`, `(x + 2)(x + 3)`).
-
-**A doc that quotes a rejected spelling on purpose** — these rule paragraphs do — fences
-the span with `<!-- notation-rule: begin -->` / `<!-- notation-rule: end -->` so a
-re-sweep skips it.
+- **Every angle is named:** `sin(θ) = y/r`, `cos(θ) = 0`; never `sin = y/r`, `cos = 0`.
 
 <!-- notation-rule: end -->
+
+- **The middle dot is the dot product and stays** (`a·b`, `(c·B)B⁻¹`). A versor identity
+  such as `R = b * a + |a| * |b|` takes the star: its Lean statement is `mul`.
+- **Typeset LaTeX writes vectors the way gacalc's output does:** a vector
+  `\vec{\mathbf{a}}`, a unit vector `\hat{\mathbf{a}}`, a basis vector
+  `\vec{\mathbf{e}}_1`, the accent outside the bold. A blade of grade 2 or more that is
+  a **value** is the product of its basis vectors,
+  `y * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`, in parentheses after a vector; the bold
+  `\mathbf{e}_{12}` stays only where it **names** the blade (where a page introduces it,
+  a plane's name, a subscript, a figure label, gacalc's printed output). Scalars,
+  coordinates (`a_1`), angles and capital multivectors (`R`, `B`) stay plain. Spell it
+  out: Jupyter does not see Sphinx's MathJax macros. Python docstrings and Lean comments
+  are plain text and keep `e_1`.
+- **In Lean doc comments the star has no spaces around it** (`|a|*|b|`, `R*v*R̃`);
+  everywhere else it is the spaced `a * b`.
+- **Exempt:** Lean code (`Real.cos θ`), Python code, doctest lines, and a quotation of
+  the reader's earlier notation (`a i + b j`, `(x + 2)(x + 3)`).
+- **A doc that quotes a rejected spelling on purpose** fences the span with the two
+  `notation-rule` comments used above, so a later sweep skips it.
 
 ## Functions: constants as subscripts, `T_b(x)`, input `x`
 
@@ -857,7 +803,7 @@ names with `∘`, right to left: `f = T_b ∘ S_m`. The input is `x` and the out
 ## Book: one name per operation, every version an equation, simple versions first
 
 In the book, an operation keeps one name across all its versions (`proj_a(x)`,
-`rej_a(x)`, never a new letter per method). Each version is a labelled equation, and
+`rej_a(x)`, never a new letter per method). Each version is a labeled equation, and
 every use cites the version it relies on with `` :eq:`label`  ``. Versions for vectors
 are simple cases that later chapters replace with the general (multivector, onto a
 blade) ones; they are not the definition. Results built on an operation, such as
@@ -888,53 +834,30 @@ the derivation:** derive an operation's formula from what the reader already has
 state linearity, kept lengths and right angles as results read off it, never as part of
 the definition (William Emerison Six <billsix@gmail.com>, 2026-12-25;
 `tasks/reference/book-notebook-teaching-style.md`, the section of that name). How a
-notebook's cells teach (the guided-lab style modelled on `notebooks/displaymv.py`'s
+notebook's cells teach (the guided-lab style modeled on `notebooks/displaymv.py`'s
 opening sections): `tasks/reference/book-notebook-teaching-style.md`.
 
 ## Coordinates only when needed
 
-Prefer the **object/coordinate-free** form — a vector/multivector over its real
-coefficients — in a **statement**, not just a proof: a Lean theorem takes `(a b : G3)` +
-`IsVector` rather than `(a1 a2 a3 : ℝ)`, and Python works on multivectors, **unless
-coordinates are genuinely needed**. Coordinates are fine where they are what's needed (a
-leaf/bridge lemma, a fact inherently about components) — they are not a default. The
-test is simply: *do we need the coordinates here?* If not, don't expose them.
+Prefer the **object** form, a vector or multivector and not its real coefficients, in a
+**statement** and not only in a proof: a Lean theorem takes `{a : G3} (ha : IsVector a)`
+rather than `(a1 a2 a3 : ℝ)`, and Python works on multivectors, **unless coordinates are
+what is needed** (a leaf lemma, a fact about components). The test is: *do we need the
+coordinates here?*
 
-**Geometric objects in, scalars in the body, geometric objects out** (in = the
-function's parameters, out = its conclusion/return, in-the-body = the implementation). A
-Lean theorem takes the **object** and a grade predicate as inputs
-(`{a : G3} (ha : IsVector a)`, `{R} (hR : IsEvenVersor R)`, `{B} IsBivector`,
-`{T} IsTrivector`), and its **conclusion is about objects** too; only **in the body**,
-where the proof needs coordinates, does it drop to scalars —
-`obtain ⟨hs, h12, …⟩ := ha; simp only [defs, those-zeros]; field_simp; ring`, computing
-on the getters `a.c1`/`a.c12`. It does **NOT** take free scalars `(a1 a2 a3 : ℝ)` as
-inputs and *construct* `vec a1 a2 a3` inside — that inverted "scalars in, build the
-object" shape is what we are removing. So **avoid a separate scalar-taking `_coord`
-leaf** (`foo_coord (reals) : P (vec reals)` bridged by
-`foo {obj} := by have h := foo_coord …; rwa [← eq_vec] at h`): fold the computation into
-the object theorem. **Shared computation is shared through OBJECT theorems** — a
-composite (`cos_between` preservation) composes the object `dot`/ `magnitude`
-isometries, not a scalar leaf. A named `_coord` leaf is justified ONLY when a genuinely
-fragile coordinate proof (`set`/`calc`/big `field_simp`) must be kept verbatim and is
-shared by ≥2 object theorems. **Genuine scalars stay scalar** — angles (`θ`/`α`/`β`), a
-rotation's `cos`/`sin`, a scalar multiple `k`, and pure-real identities
-(`lagrange_2d/3d`); and the definitional `vec`-literal unfold leaves (`normSq_vec`,
-`dot_vec`, `cross_vec`, …) stay coordinate (their RHS *is* coordinate arithmetic).
-**Carry only what the proof uses** — drop a grade hypothesis or `simp` component the
-body never needs (some theorems are more general than first stated — the
-reverse-sandwich isometries hold for ANY multivector in both grades); **but a name being
-absent from the body does NOT prove it unused** (`field_simp`/`simp` use `_ ≠ 0` hyps
-from context unnamed), and Lean flags only the signature kind (`unusedVariables`
-warning), so decide by **delete-and-rebuild** — and read a failure: a `ring` timeout
-means *this proof* needs the hypothesis (restructure it), only a residual-goal failure
-means the *theorem* does. The corpus sweep is **done for the polynomial tier**
-(2026-10-04); the method, final tier split, and reusable recipes live in
-`tasks/reference/lean-ga-proof-architecture.md` (record: `tasks/archive/2026/10/04/`).
+**Geometric objects in, scalars in the body, geometric objects out.** A theorem does not
+take free scalars and build `vec a1 a2 a3` inside, and it has no separate scalar-taking
+`_coord` leaf unless a fragile coordinate proof must be kept verbatim and two or more
+object theorems share it. Shared computation is shared through object theorems. Genuine
+scalars stay scalar (angles, a rotation's cosine and sine, a multiple `k`, pure-real
+identities such as `lagrange_2d`), and so do the definitional `vec`-literal leaves
+(`normSq_vec`, `dot_vec`). Carry only the hypotheses the proof uses, decided by
+**delete-and-rebuild** and never by reading the body: `field_simp` and `simp` use a
+`_ ≠ 0` hypothesis from context without naming it.
 
-The **per-theorem A/B/C judgment** (coordinate-free object / object-then-pull-coords /
-keep genuine scalars), the nonzero-guard convention for angle/trig theorems, and the
-Lean detail are in `tasks/reference/lean-ga-proof-architecture.md` ("Coordinates only
-when needed").
+The rule in full, the per-theorem A/B/C judgment, the nonzero-guard convention for angle
+theorems and the recipes: `tasks/reference/lean-ga-proof-architecture.md` ("Coordinates
+only when needed").
 
 ## Every piece of math comes in three forms: Lean, symbolic Python, prose + LaTeX
 
@@ -964,10 +887,10 @@ forms unprompted; when a request plainly wants only one form, say which of the o
 you are skipping and why, rather than silently dropping them. The agent's own tendency
 this guards against: writing the prose and stopping, or proving in Lean and never
 showing the student the coordinates. **One exception is standing: every book proof page
-(`book/docs/proof-*.rst`) has a companion notebook, `notebooks/<same name>.py`**, so a
-new or changed proof page brings its notebook with it (William Emerison Six
-<billsix@gmail.com>, 2026-12-08; record:
-`tasks/archive/2026/12/08/proof-notebooks-student-math-notation-style.md`).
+(`book/docs/proof-*.rst`) has a companion notebook, `notebooks/<same name>.py`** (all
+but `proof-dependencies.rst`, the page that shows the graph), so a new or changed proof
+page brings its notebook with it (William Emerison Six <billsix@gmail.com>, 2026-12-08;
+record: `tasks/archive/2026/12/08/proof-notebooks-student-math-notation-style.md`).
 
 ## Assessment / known issues
 
@@ -980,21 +903,11 @@ Open issues (genuinely open; resolution history lives in git + archived task doc
    cases — and is NOT the general multivector inverse (it raises on a mixed-grade `A`).
    The general 𝒢₂/𝒢₃ closed form (Hitzer & Sangwine, through the grade involution and
    the Clifford conjugate) is proved in `proofs/GacalcProofs/GeneralInverse.lean`;
-   whether Python adopts it is undecided. (The former `is_parallel_to`
-   self-flagged-uncertainty is resolved — it now uses the wedge-zero test `A ∧ B = 0`.
-   For vectors with `A ≠ 0`, `A ∧ B = 0 ⟺ B = k * A` is machine-checked as
-   `wedge_eq_zero_iff_parallel` in `proofs/GacalcProofs/Predicates3D.lean` and
-   `Predicates2D.lean`.)
+   whether Python adopts it is undecided
+   (`tasks/general-inverse-in-python-decision.md`).
 
 ## Future directions (not yet decided)
 
-- **Graded / blade subtypes** — **built**
-  (`Scalar_n`/`Vector_n`/`Bivector_n`/`Trivector`/ `Versor_n`, plus `Odd` (the odd part)
-  in 𝒢₃ and up, 𝒢₃'s generated `Vector.cross`, and 𝒢₂'s generated `rotate_90_degrees`).
-  Products/sums carry `@typing.overload` signatures so the types are precise for a type
-  checker, not just at runtime. Design + history:
-  `tasks/reference/generated-product-typing.md`, `graded-subspaces-vs-subalgebras.md`,
-  `design-decisions.md`, and the README "Graded subtypes" section.
 - **Paravectors** (scalar + vector; the Algebra-of-Physical-Space object that yields a
   Lorentzian norm from Euclidean 𝒢₃): the author does **not yet know this area well
   enough** to commit to a design. Noted because future work may use them; do not

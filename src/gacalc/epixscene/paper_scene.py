@@ -172,6 +172,7 @@ def carried_paper(
         epix.label_color(color=color)
         epix.label(at=tip, offset=Point(x=0, y=0), text=text, align=align)
     epix.pen(color=epix.black(), width=1.0)
+    epix.label_color(color=epix.black())  # a dot is drawn in the label colour
     epix.dot(at=origin)
 
 
@@ -231,3 +232,4 @@ def labelled_triangle(
     for corner, text in zip(points, labels, strict=True):
         epix.dot(at=corner)
         epix.label(at=corner, offset=Point(x=4, y=4), text=text, align=epix.LabelPos.tr)
+    epix.label_color(color=epix.black())

@@ -33,10 +33,13 @@ the sentence above promised an equality. Decide what such a call should show, ma
     `show_equal(hypotenuse_squared, legs_squared)` (eight symbols, four dimensions);
   - `notebooks/defining-g2.py` 273;
   - `notebooks/displayg3.py` 210;
-  - `notebooks/everything-in-2d.py` 2705 and 2723;
+  - `notebooks/everything-in-2d.py`, two calls under the half-angle versor:
+    `show_equal(R * x * R.reverse(), G.from_real(h.magnitude_squared()) * rotation)` and
+    `show_equal((h * reflection * h.inverse()).simplified(), sandwich)`;
   - `notebooks/reflection-3d.py` 279.
 
-  Line numbers are as of commit `929085d8`; find a call again by its arguments.
+  Line numbers are as of commit `929085d8`; find a call again by its arguments (the 2D
+  notebook's two are given by their arguments, since that file has grown since).
 
 - To list them again: the source task's `collect_chains.py` recorded each call's
   display, and an empty one has `"latex": [""]`. That script was deleted when its task

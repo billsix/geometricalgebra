@@ -160,7 +160,7 @@ gets Lagrange by `ring` (`tasks/reference/unit-bivector-and-rotors.md` §7).
 
 `tasks/archive/2026/10/05/consolidate-symbolic-equality-predicate.md` (done 2026-10-05)
 — consolidate `_same_value`/`simplify_equal` into a single public predicate and expand
-the symbolic tests. (Blocked on a small API decision — see that task.)
+the symbolic tests.
 
 ## Cross-links
 

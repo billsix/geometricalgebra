@@ -89,7 +89,7 @@ notebook checkable:
   distributive or anticommuting move per row, so each row can be checked alone. It is
   shown first at the plot values, short enough to check by hand, then symbolically.
 - **Both sides before their difference.** A check prints the left side and the right
-  side, then the equality with `show_equal(left, right)`, each cancelling pair numbered
+  side, then the equality with `show_equal(left, right)`, each canceling pair numbered
   (`CLAUDE.md`, "Book: one name per operation"). A bare `0` on its own shows nothing.
 
 **Showing an equality: `show_equal`.** The maintainer (2026-09-30) noted that an
@@ -101,9 +101,7 @@ checks that the values are equal, and displays the chain. Terms that cancel insi
 expression are marked `\underbrace{…}_{k}` in pairs. With `match_terms=True` a law's two
 sides are written term by term, each term numbered like its partner on the other side.
 How a long chain is set out, and when a side needs a name:
-`tasks/reference/equality-chain-layout.md`. The older `show_cancellation` and
-`show_difference` remain in `nbdisplay` for callers outside the repository; no notebook
-uses them.
+`tasks/reference/equality-chain-layout.md`.
 
 **The prototype, distributivity** (`notebooks/displayproofs.py`; William Emerison Six
 <billsix@gmail.com> chose distributivity and "checked by Lean", 2026-11-18):

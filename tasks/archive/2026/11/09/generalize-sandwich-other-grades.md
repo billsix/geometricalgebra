@@ -28,7 +28,7 @@ Done this session (commit staged separately):
   proj − rej and preserve grade (the pseudoscalar fixed, since a line reflection is a
   proper 180° rotation).
 
-**Blocked / not done:**
+**Not done by this task:**
 
 - **𝒢₄/𝒢₅ verification — UNBLOCKED 2026-10-23.** g4/g5 now generate; the generation bug
   is fixed and archived at
@@ -83,7 +83,7 @@ bivector rotates to a bivector, a trivector to a trivector, and a general multiv
 rotates grade-by-grade. So the same derive-the-closed-form trick applies to every
 operand grade, and each comes out type-correct.
 
-## What to consider later
+## Not built (ideas recorded at the time)
 
 - **`Versor3.sandwich(Bivector3) → Bivector3`** — rotating a plane/area element (e.g.
   rotating a rotation plane, or an oriented area). `Versor3 * Bivector3` is
@@ -104,10 +104,10 @@ operand grade, and each comes out type-correct.
 - **Higher dimensions:** 𝒢₄/𝒢₅ exist (release-only, `make test-all-dims`); the same
   family applies (with more grades).
 
-## Why deferred
+## Why they were not built
 
-`Versor·Vector → Vector` covers the immediate need (rotations in mvp). The other grades
-have no current consumer, and each adds generated code + tests. Pick them up when a use
+`Versor·Vector → Vector` covered the immediate need (rotations in mvp). The other grades
+had no consumer, and each adds generated code + tests. They were left for when a use
 appears (e.g. rotating bivectors/planes in a demo, or a reflection teaching example), so
 the generator surface grows only where it's exercised.
 

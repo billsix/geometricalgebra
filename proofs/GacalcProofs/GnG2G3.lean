@@ -74,7 +74,7 @@ theorem toG2_one : toG2 (1 : Gn 2) = G2.one := by
 theorem toG2_reverse (A : Gn 2) : toG2 (reverse A) = G2.reverse (toG2 A) := by
   ext <;> simp [toG2, G2.reverse, reverse, show sign (∅ : Blade 2) (∅ : Blade 2) = 1 from by decide, show sign ({0} : Blade 2) ({0} : Blade 2) = 1 from by decide, show sign ({1} : Blade 2) ({1} : Blade 2) = 1 from by decide, show sign ({0, 1} : Blade 2) ({0, 1} : Blade 2) = -1 from by decide]
 
-/-- `G2.lean` takes the plain-number part of `A * A~`, 𝒢ₙ of `A~ * A`; they are the same number. -/
+/-- `G2.lean` takes the plain-number part of `A*A~`, 𝒢ₙ of `A~*A`; they are the same number. -/
 theorem toG2_normSq (A : Gn 2) : G2.normSq (toG2 A) = normSq A := by
   rw [normSq, scalar_mul_comm, G2.normSq, ← toG2_reverse, ← toG2_mul]; rfl
 
@@ -204,7 +204,7 @@ theorem toG3_one : toG3 (1 : Gn 3) = G3.one := by
 theorem toG3_reverse (A : Gn 3) : toG3 (reverse A) = G3.reverse (toG3 A) := by
   ext <;> simp [toG3, G3.reverse, reverse, show sign (∅ : Blade 3) (∅ : Blade 3) = 1 from by decide, show sign ({0} : Blade 3) ({0} : Blade 3) = 1 from by decide, show sign ({1} : Blade 3) ({1} : Blade 3) = 1 from by decide, show sign ({2} : Blade 3) ({2} : Blade 3) = 1 from by decide, show sign ({0, 1} : Blade 3) ({0, 1} : Blade 3) = -1 from by decide, show sign ({0, 2} : Blade 3) ({0, 2} : Blade 3) = -1 from by decide, show sign ({1, 2} : Blade 3) ({1, 2} : Blade 3) = -1 from by decide, show sign ({0, 1, 2} : Blade 3) ({0, 1, 2} : Blade 3) = -1 from by decide]
 
-/-- `G3.lean` takes the plain-number part of `A * A~`, 𝒢ₙ of `A~ * A`; they are the same number. -/
+/-- `G3.lean` takes the plain-number part of `A*A~`, 𝒢ₙ of `A~*A`; they are the same number. -/
 theorem toG3_normSq (A : Gn 3) : G3.normSq (toG3 A) = normSq A := by
   rw [normSq, scalar_mul_comm, G3.normSq, ← toG3_reverse, ← toG3_mul]; rfl
 

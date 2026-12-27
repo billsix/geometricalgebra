@@ -52,7 +52,8 @@ recommendation:
 
 `cos_between` and `sin_between` are *defined* as fractions of the dot and the wedge, so
 before this nothing in Lean said that they were the right triangle's ratios. These
-theorems do not start `tasks/lean-prove-dot-and-wedge-angle-formulas-any-dimension.md`,
+theorems do not start
+`tasks/archive/2026/12/19/lean-prove-dot-and-wedge-angle-formulas-any-dimension.md`,
 which gives the angle its own meaning in any dimension.
 
 `orthogonal.rst` also cites `cos_perp_iff_mul_eq_wedge`, which existed uncited. The

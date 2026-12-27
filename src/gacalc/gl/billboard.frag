@@ -15,7 +15,7 @@
 
 // The texExpToPng PNG is a glyph MASK: dvipng in this image renders the formula
 // black-on-transparent regardless of `--fg`, but the alpha channel carries the
-// glyph coverage.  So paint the glyphs a fixed colour here, using that alpha as
+// glyph coverage.  So paint the glyphs a fixed color here, using that alpha as
 // the mask, rather than reading the texture's (black) RGB.  Straight (non-
 // premultiplied) alpha; the caller enables SRC_ALPHA / ONE_MINUS_SRC_ALPHA.
 in vec2 v_uv;

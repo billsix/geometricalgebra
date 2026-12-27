@@ -19,7 +19,7 @@ code.
 - `cayley_gl` — the toolkit that draws `gacalc.cayley` scenes;
 - `labels` — TeX billboard labels.
 
-Eleven GLSL shaders ship next to them as package data. The modules need the optional
+Thirteen GLSL shaders ship next to them as package data. The modules need the optional
 `gl` extra (glfw, PyOpenGL, imgui-bundle, Pillow), and nothing outside `gacalc.gl`
 imports them, so `import gacalc` stays numpy + sympy only.
 `tests/test_gl_import_boundary.py` enforces that.
@@ -72,6 +72,10 @@ imports them, so `import gacalc` stays numpy + sympy only.
 
 - **Matrices are row-major, `M @ column_vector`.** The transpose happens exactly at the
   `glUniformMatrix4fv` boundary (`GL_TRUE`). Do not "fix" that flag.
+- **A derived matrix stack cannot be changed.** `MatrixStack.modelview` and
+  `modelviewprojection` are products computed on demand; `rotate_*`, `translate`,
+  `scale`, `multiply`, `planar_shadow`, `set_current_matrix` and `push_matrix` raise
+  `ValueError` for them (`matrix_stack._stored_top`, `_not_a_stack`).
 - **Winding is counter-clockwise everywhere.** Outward normals depend on it, so a new
   geometry builder documents its winding.
 - **`-1` means "uniform/attribute not present".** Justify each check on its own: gating
@@ -81,7 +85,7 @@ imports them, so `import gacalc` stays numpy + sympy only.
   `_pipeline.GLenum` (`int | Constant`), never a `# ty: ignore`.
 - **Shaders compose by string concatenation.** GLSL 330 has no `#include`, so
   `compile_program` appends a `project_*.glsl` snippet to the vertex shader. Each shader
-  carries gacalc's licence header as `//` comments above `#version`, which GLSL allows.
+  carries gacalc's license header as `//` comments above `#version`, which GLSL allows.
   All 17 vertex × snippet × geometry-shader combinations the toolkit uses were compiled
   and linked under Mesa on 2026-11-13.
 - **GL resources are freed through a registry.** Create handles with `_pipeline`'s
@@ -119,7 +123,7 @@ imports them, so `import gacalc` stays numpy + sympy only.
 - **3D: the solid mesh is lit per fragment (Blinn-Phong, half-vector model)** by one
   directional light (`lit_surface.vert` / `lit_surface.frag`; the Light menu sets its
   azimuth, elevation and the shininess; `T` switches lighting off, which leaves the
-  height-coloured solid). The lighting is in view space, so the shader needs no eye
+  height-colored solid). The lighting is in view space, so the shader needs no eye
   position: `L` is the light's world direction rotated by the view matrix, `V` is
   `-position`, `H = normalize(L + V)`, and a fragment seen from behind has its normal
   flipped toward the eye. The normals are `(-df/dx, 1, -df/dy)` normalized, built as the
@@ -128,6 +132,10 @@ imports them, so `import gacalc` stays numpy + sympy only.
   symbols (so an authored `fn` must not cast to `float`), and central differences stand
   in for a `fn` that cannot take symbols and for a point where the derivative is
   undefined (a cone's tip).
+- **A plotted function without a value at a sample** (a pole, a square root of a
+  negative number, an overflow: `ArithmeticError` or `ValueError`) gives a NaN vertex in
+  `grapher2d.sample_curve`, a gap in the curve. Any other exception is a bug in the
+  function and still stops the grapher with its traceback.
 - **Rendering the 3D solid headless:**
   `python tools/grapher3d_render_probe.py OUT.png [lit|unlit] [SURFACE_INDEX]` runs the
   real `run` under Xvfb with the solid on, reads the framebuffer with `glReadPixels` and
@@ -158,7 +166,7 @@ imports them, so `import gacalc` stays numpy + sympy only.
   black, and count lit pixels with `glReadPixels` (2,503 of 400 × 200 on the image built
   2026-11-13).
 - The shader paints the glyph using the texture's **alpha** as a mask, never its RGB, so
-  the label colour comes from the shader whatever `--fg` produced.
+  the label color comes from the shader whatever `--fg` produced.
 - texExpToPng writes `formula.tex`/`.dvi` into the current directory, so the renderer
   runs it in its own scratch directory.
 - A label pass drawn over another program must save and restore that program's GL state

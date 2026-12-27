@@ -1,6 +1,8 @@
 # Center the parallelogram as the foundational shape (area, linear transforms)
 
-**Status:** blocked
+**Status:** proposed — waiting on the maintainer's answers to the Open questions below
+(was `blocked`; a decision is not an outside gate; William Emerison Six
+<billsix@gmail.com>, 2026-12-26)
 
 **Priority:** 6
 
@@ -23,12 +25,6 @@ Open question 1 is
 maintainer's words "the parallelogram is the relative graph paper! By showing graph
 paper embedded in graph paper, it should be very clear why the parallelogram is so
 important!" This task keeps the book-prose half.
-
-**Blocked on:** maintainer answers the Open questions below (book-narrative vs
-code/notebook deliverable; which primitives).
-
-**Recheck:** the Open questions below are answered (maintainer-gated; `/recheck-blocked`
-surfaces it).
 
 ## BLUF
 

@@ -251,11 +251,11 @@ sympy.simplify(sympy.sympify(a.cosine(a_dual)))
 # %% [markdown]
 # ## A second look: the dual is a quarter turn
 #
-# In the plane there is a second way to see this. The chapter *Rotate* turned a vector
-# by $90°$ by multiplying by $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$. Multiplying by
-# $I^{-1} = -1 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ instead turns it $90°$ the
-# other way, clockwise. So the dual of $\vec{\mathbf{a}}$ is $\vec{\mathbf{a}}$ turned
-# back a quarter turn:
+# In the plane there is a second way to see this. *The Geometric Product* turned a
+# vector by $90°$ by multiplying by $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$.
+# Multiplying by $I^{-1} = -1 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ instead turns
+# it $90°$ the other way, clockwise. So the dual of $\vec{\mathbf{a}}$ is
+# $\vec{\mathbf{a}}$ turned back a quarter turn:
 
 # %%
 inverse(rotate_90_degrees())(a)

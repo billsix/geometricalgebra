@@ -72,6 +72,7 @@ from gacalc.epixscene.scene2d import (
     BLUE,
     GREEN,
     GRID,
+    NO_LENGTH,
     ORIGIN,
     PURPLE,
     PendingFigure,
@@ -149,6 +150,7 @@ def graph_line(start: Point, end: Point, color: epix.Color, text: str) -> None:
     epix.line(tail=start, head=end)
     epix.label_color(color=color)
     epix.label(at=end, offset=Point(x=4, y=0), text=text, align=epix.LabelPos.r)
+    epix.label_color(color=epix.black())
 
 
 @contextmanager
@@ -251,6 +253,7 @@ def tip(
             text=text,
             align=epix.LabelPos.t,
         )
+    epix.label_color(color=epix.black())
 
 
 RELATIVE_SPACING: float = 1.4  # the height between two relative number lines
@@ -323,6 +326,7 @@ def relative_number_line(
             text=text,
             align=epix.LabelPos.l,
         )
+    epix.label_color(color=epix.black())
 
 
 def count_across(
@@ -341,8 +345,10 @@ def count_across(
     epix.dashed()
     epix.line(tail=top, head=bottom)
     epix.line_style(style="-")
+    epix.label_color(color=color)  # a dot is drawn in the label colour
     epix.dot(at=top)
     epix.dot(at=bottom)
+    epix.label_color(color=epix.black())
 
 
 def multivector_lines(
@@ -453,8 +459,15 @@ def slanted_number_line(
     """The number line along the vector ``unit``: its points ``t * unit`` for ``t`` from
     ``low`` to ``high``, a tick at every integer ``t``, and the integers in ``labels``
     written beside their ticks, on the side ``side`` (``1`` or ``-1``) of the line. The
-    whole line is shifted by ``offset``, to set two lines side by side."""
+    whole line is shifted by ``offset``, to set two lines side by side.
+
+    Raises ``ValueError`` for a ``unit`` of no length, which has no direction to
+    draw the line along."""
     length: float = math.hypot(unit.x1(), unit.x2())
+    if length < NO_LENGTH:
+        raise ValueError(
+            "a number line needs a unit vector that is not zero; change the plot values"
+        )
     across: Point = Point(x=-unit.x2() / length, y=unit.x1() / length)
     epix.pen(color=color, width=0.9)
     epix.line(tail=offset + low * unit, head=offset + high * unit)
@@ -472,6 +485,7 @@ def slanted_number_line(
             text=f"${mark}$",
             align=epix.LabelPos.c,
         )
+    epix.label_color(color=epix.black())
 
 
 @contextmanager
@@ -529,15 +543,16 @@ def plot_row(input_value: float, output_value: float, turn: float, text: str) ->
     epix.arrow(tail=ORIGIN, head=Point(x=input_value, y=0), scale=0.5)
     epix.pen(color=PURPLE, width=1.4)
     epix.arrow(tail=Point(x=input_value, y=0), head=tip_point, scale=0.5)
+    epix.label_color(color=PURPLE)  # a dot is drawn in the label colour
     epix.dot(at=tip_point)
     if text:
-        epix.label_color(color=PURPLE)
         epix.label(
             at=tip_point,
             offset=Point(x=5, y=0),
             text=text,
             align=epix.LabelPos.r,
         )
+    epix.label_color(color=epix.black())
 
 
 def turn_picture(length: float, before: str, after: str) -> None:
@@ -564,6 +579,7 @@ def turn_picture(length: float, before: str, after: str) -> None:
         turn=True,
         shorter_side=length,
     )
+    epix.label_color(color=epix.black())
 
 
 def line_through(start: Point, end: Point) -> None:

@@ -172,8 +172,7 @@ ARG EPIX_COMMIT=fd02850e3f398c4888e010037965616442d915df
 
 # ePiX (github.com/billsix/epix-mirror), pinned to EPIX_COMMIT, built from source with
 # Meson into /usr/local -- the `epix`/`elaps`/`flix`/`laps` drivers + libepix for the
-# book's LaTeX-native figures (decision 2026-10-06: epix COEXISTS with the matplotlib
-# plotting in nbplotutils.py; it is the book's figure source, not the notebooks').
+# LaTeX-native figures: every figure of the book and of the notebooks.
 # Two host-runnable scripts: 06-install-epix.sh (dnf: git, meson/g++, ghostscript,
 # ImageMagick, the TeX set epix's own render script names) then install-epix.sh (shallow
 # git fetch of the pinned commit, meson install). Gated on USE_EPIX; placed before
@@ -202,7 +201,7 @@ RUN --mount=type=bind,source=entrypoint/07-install-gl.sh,target=/usr/local/bin/0
 
 # USE_TEX_LABELS builds texExpToPng (github.com/billsix/tex-expression-to-png), pinned to
 # TEXEXP_COMMIT (the commit modelviewprojection pins), which gacalc.gl.labels runs to
-# draw the graphing calculators' TeX labels. Without it the graphers run unlabelled.
+# draw the graphing calculators' TeX labels. Without it the graphers run unlabeled.
 # 08-install-tex-labels.sh installs the build tools and TeX set; install-texexp.sh
 # fetches, builds and checks it. The fetch is the only network use, at build time.
 ARG USE_TEX_LABELS=0

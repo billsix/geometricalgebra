@@ -3,7 +3,7 @@
 **Created:** 2026-07-16 · **Completed:** 2026-07-17
 
 The core shipped in gacalc 0.0.9 (2026-07-17). Two non-blocking follow-ups were spun off
-to `tasks/composable-function-followups.md`.
+to `tasks/archive/2026/11/18/composable-function-followups.md`.
 
 ## The problem
 
@@ -78,6 +78,7 @@ gacalc 0.0.9 reaching PyPI.
 
 ## Follow-ups (spun off)
 
-`tasks/composable-function-followups.md`: (1) reassess the `functions` vs `transforms`
-module names from a newcomer's view; (2) decide whether the animation layer
-(`at`/`steps`) sits on the base `ComposableFunction` or only on `InvertibleFunction`.
+`tasks/archive/2026/11/18/composable-function-followups.md`: (1) reassess the
+`functions` vs `transforms` module names from a newcomer's view; (2) decide whether the
+animation layer (`at`/`steps`) sits on the base `ComposableFunction` or only on
+`InvertibleFunction`.

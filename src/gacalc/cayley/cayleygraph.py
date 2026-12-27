@@ -44,8 +44,10 @@ Schreier graph of a simply transitive action *is* the Cayley graph.  So the
 name is earned, not just evocative.  In categorical terms the structure is a
 **groupoid** (spaces as objects, invertible transforms as arrows), and
 :meth:`CayleyGraph.path` computes the unique morphism in the free groupoid on
-this DAG.  The engineering twin is ROS's ``tf2`` frame tree, which composes and
-auto-inverts transforms along paths the same way.  Depth + web references:
+this graph (unique because the graph is a forest once its arrows are ignored:
+construction rejects a second route between two spaces).  The engineering
+twin is ROS's ``tf2`` frame tree, which composes and auto-inverts transforms
+along paths the same way.  Depth + web references:
 ``tasks/reference/composable-function-algebraic-identity.md`` in this repo.
 
 No OpenGL here -- pure data + math, so it is unit-testable with no display.
@@ -251,6 +253,19 @@ class CayleyGraph(typing.Generic[N]):
     Traceback (most recent call last):
         ...
     ValueError: Cayley graph must be acyclic; cycle through ...
+
+    Two spaces are joined by **one route only**, whichever way its arrows point,
+    so that ``path(a, b)`` is the one function from ``a`` to ``b``.  A second
+    route (a diamond, or the same edge given twice) is rejected as well:
+
+    >>> CayleyGraph([
+    ...     Edge(Space.world, Space.camera, [("V", identity)]),
+    ...     Edge(Space.camera, Space.ndc, [("P", identity)]),
+    ...     Edge(Space.world, Space.ndc, [("PV", identity)]),
+    ... ])  # doctest: +ELLIPSIS
+    Traceback (most recent call last):
+        ...
+    ValueError: Cayley graph has two routes between ...
     """
 
     def __init__(self, edges: typing.Iterable[Edge]) -> None:
@@ -265,6 +280,7 @@ class CayleyGraph(typing.Generic[N]):
             k: tuple(v) for k, v in adj.items()
         }
         self._assert_acyclic()
+        self._assert_one_route()
 
     def _assert_acyclic(self) -> None:
         """Validate the DIRECTED edges have no cycle (DFS 3-coloring)."""
@@ -293,6 +309,29 @@ class CayleyGraph(typing.Generic[N]):
             if color.get(n, _DfsColor.WHITE) == _DfsColor.WHITE:
                 visit(n)
 
+    def _assert_one_route(self) -> None:
+        """Validate that no two spaces are joined by more than one route, with the
+        arrows ignored: each edge must join two groups of spaces that no earlier
+        edge joined."""
+        group_of: typing.Dict[N, N] = {n: n for n in self._adj}
+
+        def group(n: N) -> N:
+            while group_of[n] != n:
+                n = group_of[n]
+            return n
+
+        e: Edge
+        for e in self._edges:
+            src_group: N = group(e.src)
+            dst_group: N = group(e.dst)
+            if src_group == dst_group:
+                raise ValueError(
+                    f"Cayley graph has two routes between {node_label(e.src)} and "
+                    f"{node_label(e.dst)}; the edge between them closes a loop, so "
+                    f"path() would have to pick one"
+                )
+            group_of[src_group] = dst_group
+
     @property
     def spaces(self) -> typing.Tuple[N, ...]:
         return tuple(self._adj.keys())
@@ -302,8 +341,8 @@ class CayleyGraph(typing.Generic[N]):
         return self._edges
 
     def _route(self, a: N, b: N) -> typing.List[typing.Tuple[Edge, bool]]:
-        """Shortest route a->b over the undirected graph (BFS).  Acyclicity is
-        already guaranteed, so this always terminates."""
+        """The one route a->b over the undirected graph (BFS).  Construction
+        guarantees there is at most one, so this always terminates."""
 
         # BFS bookkeeping: node -> (parent, edge, walked_forward), None at the
         # root.  A PEP 695 `type` statement, so it stays local to this function

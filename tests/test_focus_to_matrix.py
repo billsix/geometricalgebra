@@ -58,4 +58,5 @@ def test_to_matrix_is_float64_through_a_rotation() -> None:
 def test_focus_matrix_is_invertible() -> None:
     # the perspective / ortho focus path inverts this matrix (np.linalg.inv);
     # an object-dtype matrix would raise a UFuncTypeError here.
-    np.linalg.inv(_focus_matrix())
+    matrix: np.ndarray = _focus_matrix()
+    assert np.allclose(np.linalg.inv(matrix) @ matrix, np.eye(4))

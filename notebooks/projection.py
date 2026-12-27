@@ -189,10 +189,15 @@ across
 (a * b).simplified()
 
 # %% [markdown]
-# minus the two pieces:
+# which is the two pieces added:
 
 # %%
-(a * b - along - across).simplified()
+show_equal(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{b}}",
+    a * b,
+    along + across,
+    r"\text{the plain number} + \text{the piece of plane}",
+)
 
 # %% [markdown]
 # So the product of two vectors carries two facts at once: a plain number from the part
@@ -208,11 +213,21 @@ across
 # $\vec{\mathbf{b}}$. The plain number is the same:
 
 # %%
-(b * a.projected_onto(b) - along).simplified()
+show_equal(
+    r"\vec{\mathbf{b}} * \operatorname{proj}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})",
+    b * a.projected_onto(b),
+    along,
+    r"\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})",
+)
 
 # %% [markdown]
 # but the piece of plane changes sign, because the turn from $\vec{\mathbf{b}}$ to
-# $\vec{\mathbf{a}}$ goes the other way. The sum of the two:
+# $\vec{\mathbf{a}}$ goes the other way:
 
 # %%
-(b * a.rejected_away_from(b) + across).simplified()
+show_equal(
+    r"\vec{\mathbf{b}} * \operatorname{rej}_{\vec{\mathbf{b}}}(\vec{\mathbf{a}})",
+    b * a.rejected_away_from(b),
+    -across,
+    r"-\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})",
+)

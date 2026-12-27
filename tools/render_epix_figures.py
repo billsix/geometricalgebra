@@ -1,4 +1,17 @@
 #!/usr/bin/env python3
+# Copyright (c) 2025-2026 William Emerison Six
+# SPDX-License-Identifier: LGPL-2.1-only
+#
+# This library is free software; you can redistribute it and/or modify
+# it under the terms of the GNU Lesser General Public License, version
+# 2.1, as published by the Free Software Foundation.
+#
+# This library is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License (the LICENSE file in this repository)
+# for more details.
+
 """Render the book's ePiX figures (``book/figures/epix/*.py``) for Sphinx.
 
 Each figure is a jupytext percent-format Python file, written the way
@@ -116,6 +129,9 @@ def main() -> int:
         name: str = src.stem.replace("_", "-")
         pdf: Path = OUT / f"{name}.pdf"
         png: Path = OUT / f"{name}.png"
+        # an earlier run's output must not stand in for a figure that fails now
+        pdf.unlink(missing_ok=True)
+        png.unlink(missing_ok=True)
         with tempfile.TemporaryDirectory() as d:
             eepic: Path = Path(d) / f"{name}.eepic"
             child: subprocess.CompletedProcess[str] = subprocess.run(
@@ -170,6 +186,17 @@ def main() -> int:
     )  # _-prefixed files are shared helpers, not figures
     if args.names:
         wanted: set[str] = set(args.names)
+        known: set[str] = {p.stem for p in sources} | {
+            p.stem.replace("_", "-") for p in sources
+        }
+        unknown: list[str] = sorted(wanted - known)
+        if unknown:
+            print(
+                f"render_epix_figures: no figure named {', '.join(unknown)} in "
+                f"{FIGURES.relative_to(REPO)}",
+                file=sys.stderr,
+            )
+            return 2
         sources = [
             p for p in sources if p.stem in wanted or p.stem.replace("_", "-") in wanted
         ]

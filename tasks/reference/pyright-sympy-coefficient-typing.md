@@ -1,8 +1,8 @@
 # Why pyright (Emacs) types `symbol * vector` as a sympy `Expr`, and what fixes it
 
-Investigated 2026-11-10 with pyright 1.1.414 (the version
-`entrypoint/01-install-base.sh` pins for lsp-pyright) and sympy 1.14, over `src/gacalc`,
-`tests`, `notebooks` and `book/docs/notebooks`.
+Investigated 2026-11-10 with pyright 1.1.414 and sympy 1.14 (the image now pins
+basedpyright, in `entrypoint/image-requirements.in`), over `src/gacalc`, `tests`,
+`notebooks` and `book/docs/notebooks`.
 
 ## What pyright reports
 

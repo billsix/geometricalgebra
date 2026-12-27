@@ -211,16 +211,26 @@ n
 # \operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{x}}).
 # $$
 #
-# The first: the rejection from the plane minus the projection onto the normal is
+# The first:
 
 # %%
-(rejection_plane - x.projected_onto(n)).simplified()
+show_equal(
+    r"\operatorname{rej}_{B}(\vec{\mathbf{x}})",
+    rejection_plane,
+    x.projected_onto(n),
+    r"\operatorname{proj}_{\vec{\mathbf{n}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
-# The second: the projection onto the plane minus the rejection from the normal is
+# The second:
 
 # %%
-(projection_plane - x.rejected_away_from(n)).simplified()
+show_equal(
+    r"\operatorname{proj}_{B}(\vec{\mathbf{x}})",
+    projection_plane,
+    x.rejected_away_from(n),
+    r"\operatorname{rej}_{\vec{\mathbf{n}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # So the two roles swap. Reflecting across the normal keeps the part along
@@ -247,10 +257,15 @@ across_n: Vector = x.reflected_across(n).simplified()
 across_n
 
 # %% [markdown]
-# The mirror image plus the reflection across the normal:
+# The mirror image is minus the reflection across the normal:
 
 # %%
-(mirror + across_n).simplified()
+show_equal(
+    r"\text{mirror}",
+    mirror,
+    -across_n,
+    r"-\operatorname{ref}_{\vec{\mathbf{n}}}(\vec{\mathbf{x}})",
+)
 
 # %% [markdown]
 # They differ only in sign: the two routes give the same mirror, once the $-1$ is put
@@ -280,25 +295,40 @@ show_equal(B * x * B.inverse(), n * x * n.inverse())
 
 # %% [markdown]
 # Both are the reflection across the normal, and the mirror in the plane is minus
-# either one. The mirror image plus $B * \vec{\mathbf{x}} * B^{-1}$:
+# either one:
 
 # %%
-(mirror + B * x * B.inverse()).simplified()
+show_equal(
+    r"\text{mirror}",
+    mirror,
+    -(B * x * B.inverse()),
+    r"-B * \vec{\mathbf{x}} * B^{-1}",
+)
 
 # %% [markdown]
-# ## Checks, for every $\vec{\mathbf{x}}$ and every plane
+# ## Checks, for every $\vec{\mathbf{x}}$ and every plane (a bivector that is not zero)
 #
 # ### The mirror keeps the length
 #
-# The squared length of the mirror image minus that of $\vec{\mathbf{x}}$:
+# The squared length of the mirror image is that of $\vec{\mathbf{x}}$:
 
 # %%
-sympy.simplify(sympy.sympify(mirror.magnitude_squared() - x.magnitude_squared()))
+show_equal(
+    r"|\text{mirror}|^2",
+    mirror.magnitude_squared(),
+    x.magnitude_squared(),
+    r"|\vec{\mathbf{x}}|^2",
+)
 
 # %% [markdown]
 # ### Mirroring twice gives back $\vec{\mathbf{x}}$
 #
-# The mirror image of the mirror image, minus $\vec{\mathbf{x}}$:
+# The mirror image of the mirror image is $\vec{\mathbf{x}}$:
 
 # %%
-(mirror.reflected_across(B) - x).simplified()
+show_equal(
+    r"\text{mirror of the mirror}",
+    mirror.reflected_across(B),
+    x,
+    r"\vec{\mathbf{x}}",
+)

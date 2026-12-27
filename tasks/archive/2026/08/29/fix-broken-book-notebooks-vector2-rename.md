@@ -10,11 +10,9 @@
 Two book notebooks failed to execute during `make docs`, so their rendered pages shipped
 a Python traceback instead of their output:
 
-- `book/docs/notebooks/geometric-product.py` —
-  `from gacalc.g2 import Bivector2, Vector2` →
+- `notebooks/geometric-product.py` — `from gacalc.g2 import Bivector2, Vector2` →
   `ImportError: cannot import name 'Bivector2' from 'gacalc.g2'`
-- `book/docs/notebooks/rotate.py` — `from gacalc.g2 import Vector2` → the same for
-  `Vector2`.
+- `notebooks/rotate.py` — `from gacalc.g2 import Vector2` → the same for `Vector2`.
 
 `gacalc.g2` exports `Vector` / `Bivector`: the graded types dropped their `2` suffix in
 0.0.15 (see `tasks/reference/design-decisions.md`, "graded-typed module basis

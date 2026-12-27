@@ -275,6 +275,8 @@ class LabelRenderer:
         clip: np.ndarray = self._vp @ np.array([c[0], c[1], c[2], 1.0])
         if clip[3] <= 1e-6:
             return  # behind the camera
+        if self._vw == 0.0 or self._vh == 0.0:
+            return  # a minimized window: nothing to draw into
         half_h: float = height_px / self._vh  # half-height in NDC
         half_w: float = (height_px * (img_w / img_h)) / self._vw  # pixel aspect
         corners: tuple[tuple[float, float, float, float], ...] = (

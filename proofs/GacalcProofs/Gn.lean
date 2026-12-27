@@ -4,7 +4,7 @@ import Mathlib
 
     A multivector of 𝒢ₙ is a table of `2ⁿ` real coefficients, one for each set of basis-vector
     indices: the same data as gacalc's `Gn` blade dictionary (`src/gacalc/gn.py`), with the missing
-    keys stored as zeros. Everything follows from one rule for blades, `e_S * e_T = ± e_{S ∆ T}`: an
+    keys stored as zeros. Everything follows from one rule for blades, `e_S*e_T = ± e_{S ∆ T}`: an
     index in both sets cancels (`eᵢ*eᵢ = 1`), and the sign counts the pairs that are out of order.
 
     `G2.lean` and `G3.lean` write their algebras out coefficient by coefficient and stay as they
@@ -55,10 +55,10 @@ noncomputable instance : Module ℝ (Gn n) := inferInstanceAs (Module ℝ (Blade
 /-- Moving `e_j` left past `e_i`: a sign if they are out of order, none otherwise. -/
 def swapSign (i j : Fin n) : ℤ := if j < i then -1 else 1
 
-/-- The sign of `e_S * e_T`: one flip for each pair that is out of order. -/
+/-- The sign of `e_S*e_T`: one flip for each pair that is out of order. -/
 def sign (S T : Blade n) : ℤ := ∏ i ∈ S, ∏ j ∈ T, swapSign i j
 
-/-- The **geometric product**: `e_S * e_T = ± e_{S ∆ T}`, extended to sums. The coefficient on `C`
+/-- The **geometric product**: `e_S*e_T = ± e_{S ∆ T}`, extended to sums. The coefficient on `C`
     collects the pairs of blades whose product is `C`: any `S`, with `S ∆ C`. -/
 noncomputable instance : Mul (Gn n) where
   mul A B := fun C => ∑ S, (sign S (S ∆ C) : ℝ) * A S * B (S ∆ C)
@@ -175,7 +175,7 @@ noncomputable instance : Algebra ℝ (Gn n) :=
       ext C; simp only [mul_apply, smul_apply, Finset.mul_sum]
       exact Finset.sum_congr rfl fun _ _ => by ring)
 
-/-- The blade rule itself: `e_S * e_T = ± e_{S ∆ T}`. -/
+/-- The blade rule itself: `e_S*e_T = ± e_{S ∆ T}`. -/
 theorem e_mul_e (S T : Blade n) : e S * e T = (sign S T : ℝ) • e (S ∆ T) := by
   ext C
   rw [mul_apply, Finset.sum_eq_single S]
@@ -188,7 +188,7 @@ theorem e_mul_e (S T : Blade n) : e S * e T = (sign S T : ℝ) • e (S ∆ T) :
 
 /-! ## 3. The pseudoscalar's square in every dimension, the reverse and the grade involution -/
 
-/-- **`e_S * e_S = (−1)^(r*(r−1)/2)`** for a blade of `r` basis vectors (`r choose 2`): the last one
+/-- **`e_S*e_S = (−1)^(r*(r−1)/2)`** for a blade of `r` basis vectors (`r choose 2`): the last one
     passes the other `r − 1`, then the same for what is left. -/
 theorem sign_self (S : Blade n) : sign S S = (-1) ^ S.card.choose 2 := by
   induction S using Finset.induction_on_max with
@@ -218,7 +218,7 @@ theorem I_sq : (I : Gn n) * I = ((-1 : ℝ) ^ n.choose 2) • 1 := by
     (`sign_self`). -/
 noncomputable def reverse (A : Gn n) : Gn n := fun S => (sign S S : ℝ) * A S
 
-/-- **Reversing a product reverses the factors**: `(A*B)~ = B~ * A~`. -/
+/-- **Reversing a product reverses the factors**: `(A*B)~ = B~*A~`. -/
 theorem reverse_mul (A B : Gn n) : reverse (A * B) = reverse B * reverse A := by
   ext C
   simp only [reverse, mul_apply, Finset.mul_sum]
@@ -272,7 +272,7 @@ theorem involute_involute (A : Gn n) : involute (involute A) = A := by
 
 /-! ## 4. Magnitude -/
 
-/-- `|A|²`, the plain-number part of `A~ * A`, as in Hestenes. -/
+/-- `|A|²`, the plain-number part of `A~*A`, as in Hestenes. -/
 noncomputable def normSq (A : Gn n) : ℝ := (reverse A * A) ∅
 
 /-- `|A|²` is the sum of the squared coefficients. -/
@@ -477,8 +477,8 @@ theorem dot_sub_right (a b c : Gn n) : dot a (b - c) = dot a b - dot a c := by
 theorem dot_smul_right (k : ℝ) (a b : Gn n) : dot a (k • b) = k * dot a b := by
   simp only [dot, mul_smul_comm, smul_apply]
 
-/-- Multiplying ANY multivector by a vector scales `|·|²` by the vector's: `(A*r)~ * (A*r)` is
-    `r * (A~ * A) * r`, the plain-number part does not care about the order of two factors, and
+/-- Multiplying ANY multivector by a vector scales `|·|²` by the vector's: `(A*r)~*(A*r)` is
+    `r*(A~*A)*r`, the plain-number part does not care about the order of two factors, and
     `r*r = |r|²`. -/
 theorem normSq_mul_vec (A : Gn n) {r : Gn n} (hr : IsVector r) :
     normSq (A * r) = normSq A * normSq r := by

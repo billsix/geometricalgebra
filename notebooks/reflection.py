@@ -274,7 +274,7 @@ show_equal(
 )
 
 # %% [markdown]
-# ## Checks, for every $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$
+# ## Checks, for every $\vec{\mathbf{x}}$ and every nonzero $\vec{\mathbf{a}}$
 #
 # ### A reflection keeps the length
 #

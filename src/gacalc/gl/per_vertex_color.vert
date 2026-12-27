@@ -13,7 +13,7 @@
 
 #version 330 core
 
-// Shared vertex shader for geometry that carries a per-vertex colour
+// Shared vertex shader for geometry that carries a per-vertex color
 // (the paddles and the square).  Used by every mvpvisualization demo.
 //
 // The body of project() is appended at compile time from a per-demo snippet

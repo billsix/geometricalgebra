@@ -1,5 +1,8 @@
 # Dockerfile: install each venv package once, pinned; silence uv's hardlink warning (done)
 
+**Superseded in part** on 2026-12-01: the image installs with `pip`, not `uv`
+(`tasks/archive/2026/12/01/replace-uv-with-pip.md`).
+
 **Done:** 2026-11-18 (William Emerison Six <billsix@gmail.com>)
 
 `make image` printed uv's "Failed to hardlink files" warning, and the pinned dependency

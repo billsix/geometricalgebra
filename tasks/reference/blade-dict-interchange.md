@@ -13,7 +13,7 @@ protocol) and `design-decisions.md`.
 
 A multivector has several *representations* — `Gn` (the general dict-of-blades
 reference), the specialized `G`, and the graded subtypes (`Vector`, `Bivector`,
-`Versor`, `ScalarN`, ...). They all interoperate through **one** shared format:
+`Versor`, `Scalar`, ...). They all interoperate through **one** shared format:
 
 ```
 Blade      = tuple[int, ...]        # basis-vector indices; () is the scalar blade
@@ -110,7 +110,7 @@ corrupt the value or a shared constant such as `e_1`.
   `frozendict` both satisfy it. The `Gn` field keeps that type so `Gn({...})` still
   accepts a dict literal (typing the field `frozendict[...]` would force every
   constructor call to pass one). Code that builds a blade dict by writing into it types
-  it `dict[Blade, Real]` (`nbplotutils._expand_numerators_dict`).
+  it `dict[Blade, Real]` (`nbdisplay._expand_numerators_dict`).
 - **Only `Gn` stores one.** The specialized classes store fields and build a fresh
   `dict` per `to_blade_dict()` call. The display-symbol registry and the tools' lookup
   tables stay `dict`: nothing that could misuse them mutates them.

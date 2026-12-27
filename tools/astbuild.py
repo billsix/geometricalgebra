@@ -200,7 +200,7 @@ def inject_region_markers(body: Sequence[ast.stmt]) -> list[ast.stmt]:
         ]
         # ClassVar declarations (DIMENSION + the e_* basis constants), emitted
         # contiguously by class_header_stmts, get a ``<C> cls variables`` region
-        # -- the class-level analogue of ``instance variables``.  ("cls
+        # -- the class-level analog of ``instance variables``.  ("cls
         # variables", not "class variables": the latter would string-prefix the
         # existing ``<C> class`` region, which check-regions forbids.)
         classvar_indices: list[int] = [

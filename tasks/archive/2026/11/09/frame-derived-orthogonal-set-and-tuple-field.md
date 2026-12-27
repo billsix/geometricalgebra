@@ -29,7 +29,7 @@ once and reuse it.
 
 Every caller passes a tuple: the doctests, `tests/test_frame_class.py` (including
 `Frame(())` and the new `test_non_tuple_raises`), and the two book notebooks
-`book/docs/notebooks/frame-qr-2d.py` and `frame-qr-3d.py`. Also updated:
+`notebooks/frame-qr-2d.py` and `frame-qr-3d.py`. Also updated:
 
 - the `CHANGELOG.md` `[Unreleased]` › Added entry for `Frame`;
 - `CLAUDE.md`'s `Frame` description;
@@ -39,8 +39,8 @@ Every caller passes a tuple: the doctests, `tests/test_frame_class.py` (includin
   it were updated;
 - the examples in `tasks/reference/python-coding-standard-gacalc.md` and
   `tasks/reference/symbolic-equality.md`;
-- the wording in `tasks/frame-inverse-head-first-recursion.md` and
-  `tasks/lean-frame-class-invertible-function.md`.
+- the wording in `tasks/archive/2026/11/18/frame-inverse-head-first-recursion.md` and
+  `tasks/archive/2026/12/10/lean-frame-class-invertible-function.md`.
 
 ## Decisions
 

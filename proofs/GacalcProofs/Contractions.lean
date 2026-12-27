@@ -24,7 +24,7 @@ noncomputable def rightContraction (k m : ℕ) (a b : G3) : G3 :=
   if m ≤ k then rVectorPart (k - m) (mul a b) else zero
 
 /-- **A bigger blade cannot be contracted out of a smaller one:** if the left grade `k` exceeds the
-    right grade `m`, the left contraction is zero (gacalc's `(e_1 * e_2) ⌋ e_1 = 0`). -/
+    right grade `m`, the left contraction is zero (gacalc's `(e_1*e_2) ⌋ e_1 = 0`). -/
 theorem leftContraction_eq_zero_of_lt {k m : ℕ} (h : m < k) (a b : G3) :
     leftContraction k m a b = zero := by
   simp [leftContraction, Nat.not_le.mpr h]

@@ -14,8 +14,9 @@
 
 """Verify gacalc's ``doc-region`` markers are safe to include from a book.
 
-gacalc's source (hand-written ``functions.py`` / ``transforms.py`` and the
-generated ``g1``/``g2``/``g3``) carries ``# doc-region-begin
+gacalc's source (every ``.py`` file under ``src/gacalc``, its subpackages included:
+the hand-written ``functions.py`` / ``transforms.py`` and the generated
+``g1``/``g2``/``g3``) carries ``# doc-region-begin
 <name>`` / ``# doc-region-end <name>`` markers so *modelviewprojection*'s book
 can ``literalinclude`` slices of it.  A Sphinx ``:start-after:`` /
 ``:end-before:`` query fails **silently** if the anchors are not well-formed, so
@@ -104,7 +105,7 @@ def main() -> int:
         return 1
     errors: list[str] = []
     path: pathlib.Path
-    for path in sorted(_SRC.glob("*.py")):
+    for path in sorted(_SRC.rglob("*.py")):
         errors.extend(_errors_in(path))
 
     if not errors:

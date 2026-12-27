@@ -322,12 +322,12 @@ test-all-dims: image ## (container) full-dim gate: generate g1..g5, ty-check the
 # g*.py, which a bare CI runner lacks -- so `image` is a prerequisite and the work
 # happens in the image's pinned toolchain. Reproducible locally via nested podman.
 .PHONY: check-regions
-check-regions: image ## (container) verify doc-region markers are unique/prefix-free/balanced (regen first)
+check-regions: image ## (container) verify doc-region markers are unique/prefix-free/balanced (regen first), and the book's includes
 	$(CONTAINER_CMD) run $(PODMAN_RUN_FLAGS) --rm \
 		-v $(CURDIR):/gacalc:Z \
 		--entrypoint /bin/bash \
 		$(CONTAINER_NAME) \
-		-c 'set -e; source /venv/bin/activate; cd /gacalc; python tools/gen_specialized.py; python tools/check_doc_regions.py'
+		-c 'set -e; source /venv/bin/activate; cd /gacalc; python tools/gen_specialized.py; status=0; python tools/check_doc_regions.py || status=1; python tools/check_sphinx_regions.py book/docs || status=1; exit $$status'
 
 .PHONY: check-changelog
 check-changelog: ## Verify CHANGELOG.md has a heading for pyproject.toml's version
@@ -346,9 +346,8 @@ check-generated: image ## (container) verify tools/gen_specialized.py is determi
 		$(CONTAINER_NAME) \
 		-c 'set -e; source /venv/bin/activate; cd /gacalc; python tools/gen_specialized.py; mkdir -p /tmp/gen0; cp $(GENERATED) /tmp/gen0/; python tools/gen_specialized.py; for f in $(GENERATED); do cmp -s "$$f" "/tmp/gen0/$$(basename "$$f")" || { echo "ERROR: tools/gen_specialized.py is non-deterministic ($$f differs between runs)."; exit 1; }; done; echo "generator is deterministic"'
 
-# basedpyright type gate over notebooks/.  `ty` (via `make format`) covers src/tests
-# but NOT the notebooks, so a bad notebook annotation lands silently (exactly how
-# an earlier annotation regression slipped past until a manual container run).
+# basedpyright type gate over notebooks/, a second checker beside the `ty check
+# notebooks` that `make format` runs.
 # basedpyright lives only in the image's /venv, so this runs in-container, mirroring
 # `test`'s minimal invocation (NOT shell-exec).  Regenerates the gitignored g*.py
 # first so the notebooks' gacalc.g2/g3 imports resolve, then runs basedpyright over

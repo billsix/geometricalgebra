@@ -48,7 +48,7 @@ circle falls between the two arrowheads: the sentence under the figure, drawn.
   (`x * e_1` on `e_1`).
 
 Follow-up for the collisions (ten, on a second look):
-`tasks/figures-fix-label-collisions-in-plane-figures.md`.
+`tasks/archive/2026/11/30/figures-fix-label-collisions-in-plane-figures.md`.
 
 ## Verification
 

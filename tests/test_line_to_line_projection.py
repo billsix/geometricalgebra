@@ -150,3 +150,16 @@ def test_coordinate_along_agrees_with_division(
         assert coordinate == pytest.approx(quotient)
     else:
         assert sympy.simplify(sympy.sympify(coordinate - quotient)) == 0
+
+
+def test_a_three_four_five_triangle_worked_by_hand() -> None:
+    """The line of ``3 * e_1 + 4 * e_2`` projected to the ``e_1`` axis: a point of
+    the line keeps its ``e_1`` coordinate and loses its ``e_2`` coordinate, and the
+    inverse puts back 4/3 of the first as the second. The expected values are typed
+    in, not computed with ``projected_onto``."""
+    P: InvertibleFunction[MultiVectorBase] = line_to_line_projection(
+        from_vector=3 * g2.e_1 + 4 * g2.e_2,
+        to_vector=1 * g2.e_1 + 0 * g2.e_2,
+    )
+    assert P(6 * g2.e_1 + 8 * g2.e_2) == 6 * g2.e_1 + 0 * g2.e_2
+    assert P.inverse(6 * g2.e_1 + 0 * g2.e_2) == 6 * g2.e_1 + 8 * g2.e_2

@@ -31,14 +31,14 @@
 #
 # The two-dimensional notebook, one dimension up. Each section computes with gacalc's
 # `Frame`, then draws the result with ePiX, live, from one fixed camera so a reader can
-# follow a vector from figure to figure. The colours match the 2D notebook: the frame
+# follow a vector from figure to figure. The colors match the 2D notebook: the frame
 # $\vec{\mathbf{v}}_i$ is blue, the orthogonal $\vec{\mathbf{w}}_i$ green, and the
 # target $\vec{\mathbf{y}}$ and its remainders red. The axes are drawn light and
 # unlabelled: here $\vec{\mathbf{x}}$ and $\vec{\mathbf{y}}$ are vectors, the
 # coordinates and the target of the frame's map.
 #
 # The frame here has numbers, not symbols: with all nine frame coordinates symbolic,
-# each check takes minutes (`tasks/reference/frames-qr-and-reciprocal-frames.md`). The
+# each check takes minutes. The
 # target $\vec{\mathbf{y}}$ of the peel is symbolic, so the peel's steps are formulas
 # for every $\vec{\mathbf{y}}$, and numbers for $\vec{\mathbf{y}}$ appear only to draw
 # the figures. Each check is a chain of equalities from one side to the other.
@@ -388,10 +388,15 @@ general
 (inverse(f) @ f)(general).simplified()
 
 # %% [markdown]
-# minus $\vec{\mathbf{x}}$:
+# which is $\vec{\mathbf{x}}$:
 
 # %%
-((inverse(f) @ f)(general) - general).simplified()
+show_equal(
+    r"(f^{-1} \circ f)(\vec{\mathbf{x}})",
+    (inverse(f) @ f)(general),
+    general,
+    r"\vec{\mathbf{x}}",
+)
 
 # %% [markdown]
 # $f(f^{-1}(\vec{\mathbf{y}}))$, for a general $\vec{\mathbf{y}}$:
@@ -400,10 +405,15 @@ general
 (f @ inverse(f))(general).simplified()
 
 # %% [markdown]
-# minus $\vec{\mathbf{y}}$:
+# which is $\vec{\mathbf{y}}$:
 
 # %%
-((f @ inverse(f))(general) - general).simplified()
+show_equal(
+    r"(f \circ f^{-1})(\vec{\mathbf{y}})",
+    (f @ inverse(f))(general),
+    general,
+    r"\vec{\mathbf{y}}",
+)
 
 # %% [markdown]
 # ## The last reciprocal vector

@@ -262,10 +262,15 @@ m.normalize()
 m.inverse()
 
 # %% [markdown]
-# and a vector times its inverse is $1$, so their product minus $1$ is $0$:
+# and a vector times its inverse is $1$:
 
 # %%
-m * m.inverse() - G.from_real(1)
+show_equal(
+    r"m * m^{-1}",
+    m * m.inverse(),
+    G.from_real(1),
+    r"1",
+)
 
 # %% [markdown]
 # The *reverse* writes each product of arrows in the opposite order. For the piece of

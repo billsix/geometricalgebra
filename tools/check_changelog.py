@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
-# Copyright (c) 2026 William Emerison Six
+# Copyright (c) 2025-2026 William Emerison Six
+# SPDX-License-Identifier: LGPL-2.1-only
 #
+# This library is free software; you can redistribute it and/or modify
+# it under the terms of the GNU Lesser General Public License, version
+# 2.1, as published by the Free Software Foundation.
+#
+# This library is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# Lesser General Public License (the LICENSE file in this repository)
+# for more details.
+
 # Fail if the version in pyproject.toml has no `## [<version>]` heading in
 # CHANGELOG.md -- the guard against releasing unlogged (gacalc 0.0.19 shipped
 # with an empty `[Unreleased]` on 2026-09-05). It catches an unlogged RELEASE
@@ -8,7 +19,7 @@
 # `[Unreleased]` against `<last tag>..HEAD` at squash / session end / release.
 #
 # Run from the repo root (any time; meant for the format gate -- see
-# tasks/wire-changelog-guard.md):
+# tasks/archive/2026/09/09/wire-changelog-guard.md):
 #   python tools/check_changelog.py [--pyproject P] [--changelog C]
 # Exit 0 when the heading exists, 1 with a message otherwise.
 

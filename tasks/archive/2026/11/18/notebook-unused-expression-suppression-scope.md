@@ -2,10 +2,6 @@
 
 **Completed:** 2026-11-18
 
-**Priority:** 6
-
-**Difficulty:** 1
-
 **Created:** 2026-11-18 (William Emerison Six <billsix@gmail.com>: "do type suppression
 for the unused expression … at the top of the file, instead of per line … I don't want
 that exception on every line, it clutters up the view of the notebooks")
@@ -54,6 +50,6 @@ ruff needed nothing, because its equivalent rule, B018, is not selected in
 In the container:
 
 - `pyright notebooks/` gave 0 errors and 0 warnings;
-- `pyright book/docs/notebooks/rotate.py` reported no unused expression;
+- `pyright notebooks/rotate.py` reported no unused expression;
 - a scratch `src/gacalc/` file ending in `x + 1` still warned `reportUnusedExpression`,
   and was deleted afterwards.

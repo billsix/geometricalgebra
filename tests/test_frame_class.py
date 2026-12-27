@@ -308,6 +308,14 @@ def test_forward_sends_basis_to_frame(
     assert f.linearity == Linearity.LINEAR
 
 
+# twin: GacalcProofs.G2.invReciprocal_frameMap
+# twin: GacalcProofs.G3.invReciprocal_frameMap
+# twin: GacalcProofs.G2.frameMap_invReciprocal
+# twin: GacalcProofs.G3.frameMap_invReciprocal
+# twin: GacalcProofs.G2.invPeel_frameMap
+# twin: GacalcProofs.G3.invPeel_frameMap
+# twin: GacalcProofs.G2.frameMap_invPeel
+# twin: GacalcProofs.G3.frameMap_invPeel
 @pytest.mark.parametrize(
     ("function_name", "x"),
     [
@@ -405,6 +413,8 @@ def is_zero_vector(value: MultiVectorBase) -> bool:
 
 # This compares the two methods with each other, so it takes both functions at once
 # rather than parametrizing over the method.
+# twin: GacalcProofs.G2.invReciprocal_eq_invPeel
+# twin: GacalcProofs.G3.invReciprocal_eq_invPeel
 @pytest.mark.parametrize(
     ("reciprocal_name", "peel_name", "y"),
     [

@@ -26,11 +26,14 @@ from gacalc.gn import Gn
 
 
 def test_symmetric() -> None:
-    a: g2.Vector = g2.Vector(1.0, 2.0)
-    b: g2.Vector = g2.Vector(1.0 + 1e-7, 2.0)
-    assert a.isclose(b, rel_tol=1e-5)
-    # order-independent, unlike the old np.isclose (b-as-reference) behaviour
-    assert a.isclose(b, rel_tol=1e-5) == b.isclose(a, rel_tol=1e-5)
+    # |a - b| is 1. Relative to the larger value, 2, a tolerance of 0.6 allows 1.2,
+    # so the two are close in either order. A formula that measures against one
+    # operand only (numpy's, against the second) allows 0.6 when that operand is
+    # 1, and would call them close in one order and not in the other.
+    a: g2.Vector = g2.Vector(1.0, 0.0)
+    b: g2.Vector = g2.Vector(2.0, 0.0)
+    assert a.isclose(b, rel_tol=0.6)
+    assert b.isclose(a, rel_tol=0.6)
 
 
 def test_abs_tol_needed_for_near_zero() -> None:

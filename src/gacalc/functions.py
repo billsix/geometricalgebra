@@ -210,6 +210,8 @@ class ComposableFunction(typing.Generic[V]):
             >>> (foo @ inverse(foo))(5)
             5
         """
+        if not isinstance(f2, ComposableFunction):
+            return NotImplemented
         # doc-region-begin composable function compose body
         return compose([self, f2])
         # doc-region-end composable function compose body
@@ -218,7 +220,9 @@ class ComposableFunction(typing.Generic[V]):
         """Reflected ``@`` — composition when this function is the right operand;
         defers to the left operand's own composition (see ``__matmul__``).
         """
-        return f2 @ self
+        if not isinstance(f2, ComposableFunction):
+            return NotImplemented
+        return compose([f2, self])
 
     def _repr_latex_(self) -> str:
         """Render this function's LaTeX label as inline math for Jupyter's rich

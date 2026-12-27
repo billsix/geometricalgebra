@@ -375,6 +375,8 @@ def is_zero_vector(value: MultiVectorBase) -> bool:
     return all(is_zero(c) for c in value.to_blade_dict().values())
 
 
+# twin: GacalcProofs.G2.dot_recip_kronecker
+# twin: GacalcProofs.G3.dot_recip_kronecker
 @pytest.mark.parametrize("frame", FRAMES, ids=FRAME_IDS)
 def test_reciprocal_frame_is_the_kronecker_delta(
     frame: Sequence[MultiVectorBase],
@@ -403,6 +405,8 @@ def test_reciprocal_vectors_are_pure_vectors(frame: Sequence[MultiVectorBase]) -
         assert a_upper.grades() == [1]
 
 
+# twin: GacalcProofs.G2.reconstruct
+# twin: GacalcProofs.G3.reconstruct
 @pytest.mark.parametrize(
     ("frame", "y"),
     [(symbolic_2d_frame, sym_y2), (symbolic_3d_frame, sym_y3)],
@@ -425,6 +429,8 @@ def test_reciprocal_frame_reconstructs_a_vector_symbolic(
     assert is_zero_vector(rebuilt - y)
 
 
+# twin: GacalcProofs.G2.recip2_eq_reject_div
+# twin: GacalcProofs.G3.recip3_eq_reject_div
 @pytest.mark.parametrize("frame", FRAMES_WITH_SLOW_3D_SYMBOLIC)
 def test_last_reciprocal_vector_is_the_last_rejection(
     frame: Sequence[MultiVectorBase],

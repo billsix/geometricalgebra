@@ -37,7 +37,7 @@
 #
 # Each section computes with gacalc's `Frame` (`gacalc.frame`) on symbolic coordinates,
 # so every result is a formula for every frame, then draws it with ePiX, live, at the
-# plot values. The colours are the same throughout: the frame $\vec{\mathbf{v}}_i$ is
+# plot values. The colors are the same throughout: the frame $\vec{\mathbf{v}}_i$ is
 # blue, the orthogonal $\vec{\mathbf{w}}_i$ green, the unit $\vec{\mathbf{u}}_i$ purple,
 # and the target $\vec{\mathbf{y}}$ and its remainders red. The axes are drawn light and
 # unlabelled: here $\vec{\mathbf{x}}$ and $\vec{\mathbf{y}}$ are vectors, the
@@ -113,7 +113,7 @@ sympy.simplify(sympy.sympify(w_1.dot(w_2).scalar_part()))
 
 # %% [markdown]
 # The unit vectors $\vec{\mathbf{u}}_i = \vec{\mathbf{w}}_i / |\vec{\mathbf{w}}_i|$
-# (purple, short) are the orthonormal set. $\vec{\mathbf{u}}_1$:
+# (purple, short) are the orthonormal set. $\hat{\mathbf{u}}_1$:
 
 # %%
 u_1: MultiVectorBase
@@ -123,7 +123,7 @@ u_1 = u_1.simplified()
 u_1
 
 # %% [markdown]
-# $\vec{\mathbf{u}}_2$:
+# $\hat{\mathbf{u}}_2$:
 
 # %%
 u_2 = u_2.simplified()
@@ -268,10 +268,15 @@ F
 f(1 * e_1 + 0 * e_2)
 
 # %% [markdown]
-# minus $\vec{\mathbf{v}}_1$:
+# which is $\vec{\mathbf{v}}_1$:
 
 # %%
-(f(1 * e_1 + 0 * e_2) - v_1).simplified()
+show_equal(
+    r"f(\vec{\mathbf{e}}_1)",
+    f(1 * e_1 + 0 * e_2),
+    v_1,
+    r"\vec{\mathbf{v}}_1",
+)
 
 # %% [markdown]
 # Let $\vec{\mathbf{x}} = \vec{\mathbf{e}}_2$. Then $\vec{\mathbf{y}}$ is
@@ -280,10 +285,15 @@ f(1 * e_1 + 0 * e_2)
 f(0 * e_1 + 1 * e_2)
 
 # %% [markdown]
-# minus $\vec{\mathbf{v}}_2$:
+# which is $\vec{\mathbf{v}}_2$:
 
 # %%
-(f(0 * e_1 + 1 * e_2) - v_2).simplified()
+show_equal(
+    r"f(\vec{\mathbf{e}}_2)",
+    f(0 * e_1 + 1 * e_2),
+    v_2,
+    r"\vec{\mathbf{v}}_2",
+)
 
 # %% [markdown]
 # Drawn at the plot values:
@@ -297,7 +307,7 @@ figures.forward(v_1=v_1, v_2=v_2, values=values)
 # QR splits $f$ into two steps. $R$ writes each $\vec{\mathbf{v}}_i$ in the orthonormal
 # coordinates $\vec{\mathbf{u}}_j \cdot \vec{\mathbf{v}}_i$: it keeps
 # $\vec{\mathbf{e}}_1$'s line, and its matrix is upper triangular because
-# $\vec{\mathbf{v}}_1$ has no $\vec{\mathbf{u}}_2$ part. $Q$ then turns the plane so the
+# $\vec{\mathbf{v}}_1$ has no $\hat{\mathbf{u}}_2$ part. $Q$ then turns the plane so the
 # $\vec{\mathbf{e}}_j$ land on the $\vec{\mathbf{u}}_j$: a rotation. $Q$ is itself a
 # frame's function, the frame of the $\vec{\mathbf{u}}_j$, and $R = Q^{-1} \circ f$.
 # $R$'s matrix:
@@ -331,10 +341,10 @@ QR_product: sympy.Matrix = (Q_matrix * R_matrix).applyfunc(sympy.simplify)
 QR_product
 
 # %% [markdown]
-# minus $f$'s matrix:
+# beside $f$'s matrix, entry for entry the same:
 
 # %%
-(QR_product - F).applyfunc(sympy.simplify)
+sympy.Eq(QR_product, F.applyfunc(sympy.simplify), evaluate=False)
 
 # %% [markdown]
 # Drawn at the plot values:
@@ -391,7 +401,7 @@ y: Vector = G.from_real(y_1) * e_1 + G.from_real(y_2) * e_2
 y
 
 # %% [markdown]
-# The plot values for this part are the frame from the reference text,
+# The plot values for this part are the frame
 # $\vec{\mathbf{v}}_1 = 2 * \vec{\mathbf{e}}_1$ and
 # $\vec{\mathbf{v}}_2 = 1 * \vec{\mathbf{e}}_1 + 3 * \vec{\mathbf{e}}_2$, with
 # $\vec{\mathbf{y}} = 3 * \vec{\mathbf{e}}_1 + 3 * \vec{\mathbf{e}}_2$, so every number
@@ -589,10 +599,15 @@ general
 (inverse(f) @ f)(general).simplified()
 
 # %% [markdown]
-# minus $\vec{\mathbf{x}}$:
+# which is $\vec{\mathbf{x}}$:
 
 # %%
-((inverse(f) @ f)(general) - general).simplified()
+show_equal(
+    r"(f^{-1} \circ f)(\vec{\mathbf{x}})",
+    (inverse(f) @ f)(general),
+    general,
+    r"\vec{\mathbf{x}}",
+)
 
 # %% [markdown]
 # $f(f^{-1}(\vec{\mathbf{y}}))$, for a general $\vec{\mathbf{y}}$:
@@ -601,10 +616,15 @@ general
 (f @ inverse(f))(general).simplified()
 
 # %% [markdown]
-# minus $\vec{\mathbf{y}}$:
+# which is $\vec{\mathbf{y}}$:
 
 # %%
-((f @ inverse(f))(general) - general).simplified()
+show_equal(
+    r"(f \circ f^{-1})(\vec{\mathbf{y}})",
+    (f @ inverse(f))(general),
+    general,
+    r"\vec{\mathbf{y}}",
+)
 
 # %% [markdown]
 # ## The last reciprocal vector

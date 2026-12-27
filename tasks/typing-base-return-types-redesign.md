@@ -16,8 +16,8 @@ William Emerison Six <billsix@gmail.com>, 2026-11-08, when (a2) was chosen);
 
 `MultiVectorBase` declares its products and sums as returning `Self`, which is false for
 the graded types (`Vector * Vector` is a `Versor`). The generated graded overrides
-therefore carry 121 `# ty: ignore[invalid-method-override]` comments. Two changes would
-make the types true and remove every suppression:
+therefore carry 121 `# ty: ignore[incompatible-method-override]` comments. Two changes
+would make the types true and remove every suppression:
 
 1. **Overloads in the base** that state what is actually known: a number times `x` is
    `Self`; a sum of two values of the same type is `Self`; anything else is
@@ -84,7 +84,7 @@ type:
   them.
 
 Every generated graded overload is then a compatible refinement, so ty reports no
-`invalid-method-override` and no suppression is needed.
+`incompatible-method-override` and no suppression is needed.
 
 **`Gn` and the full `G` can claim their narrower types without runtime code.** `Gn`
 declares `(rhs: MultiVectorBase) -> Gn` overloads in an `if typing.TYPE_CHECKING:`
@@ -141,7 +141,7 @@ Run `bash tasks/adhoc/typing-base-return-types-redesign/run.sh`.
 - [ ] Add `LinearSpace` (in `functions.py` or `base.py`, respecting the layering rule in
   `CLAUDE.md`). Bound `translate`/`uniform_scale`/`scale_non_uniform`'s `V` by it.
 - [ ] Remove `mark_graded_return_overrides` and the `header_comment` sentinel, if
-  nothing else uses it. ty must then report no `invalid-method-override` on g1–g5.
+  nothing else uses it. ty must then report no `incompatible-method-override` on g1–g5.
 - [ ] Gates:
   - `ty check --no-respect-ignore-files src` plus tests/tools/notebooks;
   - `make check-notebooks`;

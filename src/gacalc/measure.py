@@ -212,6 +212,11 @@ def signed_content(vectors: Sequence[MultiVectorBase]) -> Real:
     ``±``) or too many (``k > n``, over-determined).  Use :func:`content` (unsigned)
     there.
 
+    On ``Gn`` the count is judged against the inferred ``n``, so two vectors along
+    ``e_1`` alone (``[1 * gn.e_1, 2 * gn.e_1]``) are two vectors in a one-dimensional
+    space and raise.  A fixed-dimension type says which space is meant: the same
+    pair as ``g2`` vectors lies in the plane and gives ``0``.
+
     Examples:
         >>> import gacalc.gn as gn  # signed content also works on the general Gn
         >>> signed_content([1 * gn.e_1, 1 * gn.e_2])          # oriented unit square
@@ -225,6 +230,13 @@ def signed_content(vectors: Sequence[MultiVectorBase]) -> Real:
         >>> signed_content(
         ...     [1 * gn.e_1, 1 * gn.e_3, 1 * gn.e_1 + 1 * gn.e_3]
         ... )  # coplanar (k = n = 3) -> 0
+        0
+        >>> signed_content([1 * gn.e_1, 2 * gn.e_1])  # doctest: +ELLIPSIS
+        Traceback (most recent call last):
+        ...
+        ValueError: ... got k = 2, n = 1. Use content() (unsigned) for k != n.
+        >>> import gacalc.g2 as g2
+        >>> signed_content([1 * g2.e_1, 2 * g2.e_1])  # the same pair in the plane
         0
 
     Raises:

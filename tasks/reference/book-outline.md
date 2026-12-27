@@ -53,12 +53,14 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
   lettered appendices: the two headings on the root page are rubrics, not sections
   (under a section, every page became a section of that one chapter), and a raw
   `\appendix` precedes the last toctree.
-- **Part I — The plane:** hook, canonical-form, notation, one-dimension, multiplication,
-  trigonometry, sets, vectors-as-number-lines, vector-addition, geometry-from-vectors,
-  rotate (proof pages `proof-rotate`, `proof-rotate-from-a-to-b`), geometric-product,
-  plotting-a-table, rotation-graph-paper, relative-graph-paper, projection
-  (`proof-projection`), product-from-projection (`rotation-from-vectors`), reflection,
-  orthogonal, dual, defining-g2, levels-of-abstraction, interactive-calculator.
+- **Part I — The plane:** hook, the preview `notebooks/preview-moving-a-triangle` (a
+  notebook that is a page by itself), canonical-form, notation, one-dimension,
+  multiplication, trigonometry, sets, vectors-as-number-lines, vector-addition,
+  geometry-from-vectors, rotate (proof pages `proof-rotate`,
+  `proof-rotate-from-a-to-b`), geometric-product, plotting-a-table,
+  rotation-graph-paper, relative-graph-paper, projection (`proof-projection`),
+  product-from-projection (`rotation-from-vectors`), reflection, orthogonal, dual,
+  defining-g2, levels-of-abstraction, interactive-calculator.
 - **Part II — Space:** three-dimensions, blade-square-sign, projection-rejection-3d
   (`proof-projection-3d`, `proof-cross`), dual-3d, reflection-3d, frames-qr
   (`proof-reciprocal-frame`), angle-in-any-dimension.
@@ -157,7 +159,7 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
     `a`), and every one that gives a rejection
     `\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})`, whatever method produced
     it. Don't introduce a new letter for a new method of computing the same thing.
-  - **Several versions, each a labelled equation.** The book will have several versions
+  - **Several versions, each a labeled equation.** The book will have several versions
     of one operation: reduction to the natural basis, coordinates, `(b · a) * a⁻¹`, and
     later the blade form `(A · B) * B⁻¹`. Each is a labelled `.. math::` equation.
     **Wherever the operation is used, cite the version used with `` :eq:`label`  ``**,
@@ -261,7 +263,7 @@ These came out of reworking `proof-projection.rst`; apply them to every proof pa
   established.
 
 - **Name a transform by what it does, from → to, as subscript and superscript:**
-  `R_a^b(x)` is the rotation from `a`'s direction to `b`'s, the from/to labelling of
+  `R_a^b(x)` is the rotation from `a`'s direction to `b`'s, the from/to labeling of
   *Model View Projection* (`ch02.rst`). All function notation is in
   `tasks/reference/function-notation.md`.
 
@@ -316,8 +318,12 @@ These came out of reworking `proof-projection.rst`; apply them to every proof pa
   `numfig`/`math_numfig` so the number is per-chapter `(2.3)` once sections are numbered
   (the `:numbered:` toctree from the page/section-number work). Give an equation a
   `:label:` **only when prose refers back to it**, named `eq-<page>-<what>` (e.g.
-  `eq-rotate-formula`, the rotation formula of `proof-rotate.rst`), and cite it with
-  `:eq:\`name\``— which renders the number as a cross-document link in both builders (verified:`geometric-product.rst`and`proof-rotate-from-a-to-b.rst`cite`proof-rotate`'s formula). A multi-line derivation written as one `\\begin{aligned}…\\end{aligned}`block takes a single number, not one per line. Record:`tasks/archive/2026/10/09/number-equations-with-labels.md\`.
+  `eq-rotate-formula`, the rotation formula of `proof-rotate.rst`), and cite it with the
+  `:eq:` role, which renders the number as a cross-document link in both builders
+  (verified: `geometric-product.rst` and `proof-rotate-from-a-to-b.rst` cite
+  `proof-rotate`'s formula). A multi-line derivation written as one `aligned` block
+  takes a single number, not one per line. Record:
+  `tasks/archive/2026/10/09/number-equations-with-labels.md`.
 - **A Part I proof page states the result, proves it, then verifies it in coordinates**
   (2026-10-09; the rule and its taper are under "Coordinate-free is the destination"
   above). In the prose when the check is a few lines (vector addition commutes because
@@ -336,26 +342,26 @@ The skeleton exists: one `book/docs/<name>.rst` prose page per section, reading 
 reduction to the natural basis; added 2026-10-08), `proof-projection.rst`, and in Part
 II `proof-projection-3d.rst` and `proof-cross.rst` (both under
 `projection-rejection-3d`) — are separate pages linked from their chapter's toctree, not
-the main one. Each of those but `proof-rotate` has a companion notebook,
-`notebooks/proof-<name>.py`, holding the page's coordinate checks.
-`rotation-from-vectors.rst` (child of `product-from-projection` since 2026-11-09; added
-2026-10-19) is the **angle-free** companion to the angle-based
-`proof-rotate-from-a-to-b`: the product of two vectors *is* the rotation from one to the
-other, with no angle named (the geometric-product route `â * b̂`, the project/reject
-route, and `versor_from_vectors`/`versor_rotation`/`projection_rotation`), citing the
-existing Lean (`fullAngleRotorFromTo_carry`, `projRotation_*`); it has a companion
-notebook `notebooks/rotation-from-vectors.py`.
+the main one. Each has a companion notebook, `notebooks/proof-<name>.py`, holding the
+page's coordinate checks. `rotation-from-vectors.rst` (child of
+`product-from-projection` since 2026-11-09; added 2026-10-19) is the **angle-free**
+companion to the angle-based `proof-rotate-from-a-to-b`: the product of two vectors *is*
+the rotation from one to the other, with no angle named (the geometric-product route
+`â * b̂`, the project/reject route, and
+`versor_from_vectors`/`versor_rotation`/`projection_rotation`), citing the existing Lean
+(`fullAngleRotorFromTo_carry`, `projRotation_*`); it has a companion notebook
+`notebooks/rotation-from-vectors.py`.
 
-- **Prose + companion notebook** (gacalc + sympy/plot): hook, canonical-form, notation,
+- **Prose + companion notebook** (gacalc + sympy/plot): canonical-form, notation,
   one-dimension, vectors-as-number-lines, relative-graph-paper, vector-addition,
   geometry-from-vectors, rotate, geometric-product, plotting-a-table, projection,
   product-from-projection, reflection, orthogonal, dual, defining-g2,
   levels-of-abstraction, three-dimensions, projection-rejection-3d, frames-qr
   (`frame-qr-2d`, `frame-qr-3d`), angle-in-any-dimension, and the proof pages
-  `proof-rotate-from-a-to-b`, `proof-projection`, `proof-projection-3d`, `proof-cross`,
-  `rotation-from-vectors`.
-- **Prose only** (for now): multiplication, trigonometry, sets, interactive-calculator,
-  blade-square-sign, and the proof page `proof-rotate`.
+  `proof-rotate`, `proof-rotate-from-a-to-b`, `proof-projection`, `proof-projection-3d`,
+  `proof-cross`, `rotation-from-vectors`.
+- **Prose only** (for now): hook, multiplication, trigonometry, sets,
+  interactive-calculator, blade-square-sign.
 - **Prose + ePiX figures, no companion notebook** (a conceptual page, not a notebook
   stub): `rotation-graph-paper` (in the toctree after `geometric-product`), the
   "rotation is turning the graph paper" picture built from the
@@ -365,13 +371,9 @@ notebook `notebooks/rotation-from-vectors.py`.
   turn-then-slide readings, so `rotation-graph-paper` has no companion notebook of its
   own (William Emerison Six <billsix@gmail.com>, 2026-11-20).
 
-A notebook starts as a stub holding a single `1 + 1` cell (proves it executes) and fills
-in per the outline below. Filled so far (2026-11-09): `levels-of-abstraction`, `rotate`,
-`geometric-product`, `vector-addition`, `product-from-projection`, `three-dimensions`,
-`frame-qr-2d`, `frame-qr-3d`, and the proof companions `proof-rotate-from-a-to-b`,
-`proof-projection`, `proof-projection-3d`, `proof-cross`, `rotation-from-vectors`. The
-rest are still stubs. Every notebook is fully typed Python (`CLAUDE.md` › "Coding
-standard (Python)").
+Every companion notebook is filled in; none is a `1 + 1` stub any longer. The list of
+all notebooks, by kind, is `notebooks/README.md`. Every notebook is fully typed Python
+(`CLAUDE.md` › "Coding standard (Python)").
 
 ## Part I — Two dimensions (first half)
 
@@ -399,9 +401,9 @@ freely.*
 - State the **canonical-form-over-decimals** stance up front (candidate for an early
   linked `.rst`).
 
-**B. 1D warm-up — `m·x + b`**
+**B. 1D warm-up — `m * x + b`**
 
-- One dimension first: `m·x + b`, **input value on the left, output value on the
+- One dimension first: `m * x + b`, **input value on the left, output value on the
   right**, on **overlaid graph paper**, with vectors **showing implicitly what's
   happening**. As built (2026-12-01,
   `tasks/archive/2026/12/01/one-dimension-teach-plotting-from-scratch.md`): a table,

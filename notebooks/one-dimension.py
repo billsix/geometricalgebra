@@ -29,7 +29,7 @@
 # %% [markdown]
 # # One dimension: m * x + b — calculations
 #
-# Companion to *One Dimension: m·x + b*. This notebook plots a function from nothing:
+# Companion to *One Dimension: m * x + b*. This notebook plots a function from nothing:
 # a table first, then each row of the table on two number lines, then all the rows at
 # once. Only after that does it take the function apart into a scale and a translate,
 # drawn as number lines that are moved and stretched.
@@ -157,7 +157,7 @@ figures.stack(inputs=inputs, output_at=output_at, outputs=outputs)
 # angle to the input, and the dots made the same line:
 
 # %%
-figures.habit(inputs=inputs, outputs=outputs)
+figures.habit(inputs=inputs, outputs=outputs, values=values)
 
 # %% [markdown]
 # Nothing in $f$ points up: its input and its output both point along

@@ -77,6 +77,6 @@ declare at use, nest and shadow").
 - `tasks/archive/2026/11/06/reuse-existing-vector-check.md` — one shared vector check;
   it replaced the nested `require_vector` this task kept and the check inside the new
   method.
-- `tasks/frame-inverse-head-first-recursion.md` — whether `peel` can run
-  first-element-first; it waited on
+- `tasks/archive/2026/11/18/frame-inverse-head-first-recursion.md` — whether `peel` can
+  run first-element-first; it waited on
   `tasks/archive/2026/11/07/reciprocal-frame-hestenes.md`, which was done 2026-11-07.

@@ -79,7 +79,7 @@ pseudoscalar: G = e_1 * e_2 * e_3
 pseudoscalar
 
 # %% [markdown]
-# Squaring it means sorting six arrows with a sign and cancelling pairs. Predict the
+# Squaring it means sorting six arrows with a sign and canceling pairs. Predict the
 # answer before running the cell:
 
 # %%
@@ -97,13 +97,13 @@ pseudoscalar * pseudoscalar
 e_12
 
 # %% [markdown]
-# the $\vec{\mathbf{e}}_1 \vec{\mathbf{e}}_3$ plane,
+# the plane of $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_3$,
 
 # %%
 e_13
 
 # %% [markdown]
-# and the $\vec{\mathbf{e}}_2 \vec{\mathbf{e}}_3$ plane:
+# and the plane of $\vec{\mathbf{e}}_2$ and $\vec{\mathbf{e}}_3$:
 
 # %%
 e_23
@@ -178,10 +178,15 @@ a_vec.dot(b_vec)
 a_vec ^ b_vec
 
 # %% [markdown]
-# The dot plus the wedge, minus the product, is $0$:
+# The dot plus the wedge is the product:
 
 # %%
-a_vec.dot(b_vec) + a_vec.wedge(b_vec) - a_vec * b_vec
+show_equal(
+    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+    a_vec.dot(b_vec) + a_vec.wedge(b_vec),
+    a_vec * b_vec,
+    r"\vec{\mathbf{a}} * \vec{\mathbf{b}}",
+)
 
 # %% [markdown]
 # Every term times every term
@@ -314,10 +319,15 @@ m.normalize()
 m.inverse()
 
 # %% [markdown]
-# A vector times its inverse, minus $1$, is $0$:
+# A vector times its inverse is $1$:
 
 # %%
-m * m.inverse() - G.from_real(1)
+show_equal(
+    r"m * m^{-1}",
+    m * m.inverse(),
+    G.from_real(1),
+    r"1",
+)
 
 # %% [markdown]
 # The reverse writes $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3$
@@ -348,10 +358,9 @@ m.dual()
 # \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = \vec{\mathbf{a}} \wedge
 # \vec{\mathbf{b}}$$
 #
-# The proof is in `tasks/reference/dot-wedge-projection-rejection.md`; the Lean
-# theorems are `G3.mul_proj_eq_dot` and `G3.mul_eq_proj_dot_add_reject_wedge`. Take
-# $\vec{\mathbf{a}} = 1 * \vec{\mathbf{e}}_1 + 2 * \vec{\mathbf{e}}_2 + 2 *
-# \vec{\mathbf{e}}_3$,
+# The Lean theorems are `G3.mul_proj_eq_dot` and `G3.mul_eq_proj_dot_add_reject_wedge`.
+# Take
+# $\vec{\mathbf{a}} = 1 * \vec{\mathbf{e}}_1 + 2 * \vec{\mathbf{e}}_2 + 2 * \vec{\mathbf{e}}_3$,
 
 # %%
 # twin: GacalcProofs.G3.mul_proj_eq_dot
@@ -381,11 +390,15 @@ b_perp: MultiVectorBase = b_num.rejected_away_from(a_num)
 b_perp
 
 # %% [markdown]
-# and the two add back up to $\vec{\mathbf{b}}$ (their sum minus $\vec{\mathbf{b}}$ is
-# $0$):
+# and the two add back up to $\vec{\mathbf{b}}$:
 
 # %%
-b_par + b_perp - b_num
+show_equal(
+    r"\text{along} + \text{across}",
+    b_par + b_perp,
+    b_num,
+    r"\vec{\mathbf{b}}",
+)
 
 # %% [markdown]
 # **$\vec{\mathbf{a}}$ times the projection is the dot product.** Predict the answer
@@ -426,11 +439,15 @@ a_num.wedge(b_num)
 show_mult(a_num, b_perp)
 
 # %% [markdown]
-# **Putting it back together.** The two products add up to the whole product. Their sum
-# minus $\vec{\mathbf{a}} * \vec{\mathbf{b}}$:
+# **Putting it back together.** The two products add up to the whole product:
 
 # %%
-a_num * b_par + a_num * b_perp - a_num * b_num
+show_equal(
+    r"\text{the two products added}",
+    a_num * b_par + a_num * b_perp,
+    a_num * b_num,
+    r"\vec{\mathbf{a}} * \vec{\mathbf{b}}",
+)
 
 # %% [markdown]
 # Each part on its own number line

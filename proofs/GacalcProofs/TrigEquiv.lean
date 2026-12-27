@@ -17,8 +17,8 @@ import GacalcProofs.Versor2D
     `abs_sin` (unsigned) / `sine` (signed), `abs(sine) == abs_sin`.
 
     The *fixed-grade = graded-part* half of Phase 4 needs no new theorem here: that dot is the grade-0
-    part and wedge the grade-2 part of the product is already `GacalcProofs.G2.vec_mul` /
-    `mul_eq_dot_add_wedge`. See `tasks/reference/lean-ga-proof-architecture.md`. -/
+    part and wedge the grade-2 part of the product is already
+    `GacalcProofs.G2.mul_eq_dot_add_wedge`. See `tasks/reference/lean-ga-proof-architecture.md`. -/
 
 namespace GacalcProofs
 

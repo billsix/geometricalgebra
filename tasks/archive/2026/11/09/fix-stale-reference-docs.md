@@ -38,7 +38,7 @@
   `tasks/review/2026/10/04/lean-proof-corpus-review.md`, under the deep-review
   convention for dated records. It has a banner saying what in it is out of date, and is
   otherwise unedited. Every reference was repointed: two live docs (one hunk of
-  `tasks/lean-frame-coverage.md`) and five archived ones.
+  `tasks/archive/2026/12/10/lean-frame-coverage.md`) and five archived ones.
 
 ## Verification
 

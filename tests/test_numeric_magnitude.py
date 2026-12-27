@@ -24,7 +24,9 @@ import pytest
 import sympy
 
 import gacalc.g3 as g3
+import gacalc.gn as gn
 from gacalc.base import MultiVectorBase
+from gacalc.gn import Gn
 from gacalc.transforms import InvertibleFunction, inverse, versor_rotation
 
 
@@ -75,3 +77,15 @@ def test_normalize_and_inverse_of_zero_raise_for_every_coefficient_kind() -> Non
     # regression: a non-zero symbolic vector must NOT trip the guard.
     symbolic: g3.Vector = g3.G.symbolic_vector(prefix="a")
     assert symbolic * symbolic.inverse() == g3.G.one()
+
+
+def test_gn_float_coefficients_stay_python_floats() -> None:
+    v: Gn = 3.0 * gn.e_1 + 4.0 * gn.e_2
+    assert type(v.to_blade_dict()[(1,)]) is float
+    assert type(v.magnitude()) is float
+    assert v.magnitude() == 5.0
+    assert type(v.inverse().to_blade_dict()[(1,)]) is float
+
+
+def test_gn_integer_coefficients_stay_exact() -> None:
+    assert (2 * gn.e_1).inverse().to_blade_dict()[(1,)] == sympy.Rational(1, 2)

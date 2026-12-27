@@ -23,9 +23,9 @@ For vectors `a_1, …, a_k`, two equal ways to compute the same unsigned scalar:
 `content = |a_1 ∧ … ∧ a_k|` (`= √det(Gram)`) `= ∏_{j=1..k} |h_j|` (W&T p. 146, the
 product of heights, `h_j` = `v_j` rejected from the span of the previous vectors). The
 heights are exactly gacalc's `make_orthogonal_frame` (`h_j = w_j`;
-`tasks/define-frame.md`), so this is the high-school "base × height" generalized to k
-dimensions, and the two computations mirror the two orthogonalizations kept for
-teaching.
+`tasks/archive/2026/11/18/define-frame.md`), so this is the high-school "base × height"
+generalized to k dimensions, and the two computations mirror the two orthogonalizations
+kept for teaching.
 
 **A wedge is not its content.** `a ∧ b ∧ c ∧ d` is an oriented grade-4 blade;
 `content([a,b,c,d])` is its non-negative magnitude. Rewriting a wedge that needs the

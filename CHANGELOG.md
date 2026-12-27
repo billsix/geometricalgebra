@@ -14,18 +14,106 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Changed
 
+- **Breaking:** `Gn` is immutable (a frozen dataclass, as the generated classes are).
+  Assigning to `coefficient_of_blade` raises `dataclasses.FrozenInstanceError`; build a
+  new value instead. The module constants (`gn.e_1` … `gn.e_10`, `zero`, `one`) can no
+  longer be changed in place.
+
+- **Breaking:** `Gn(...)` raises `ValueError` on a non-canonical blade key such as
+  `(2, 1)`, as `Gn.from_blade_dict` already did. It used to store the key as given.
+
+- **Breaking:** `Gn.__eq__` compares symbolic coefficients after simplifying their
+  difference, as the generated classes do, so `(x + 1)**2 * e_1` equals
+  `(x**2 + 2*x + 1) * e_1`. It used to compare the stored expressions' structure. A
+  comparison of two unequal symbolic values now costs a `sympy.simplify`.
+
+- **Breaking:** a `Gn` stores a floating-point coefficient as a Python `float` (it was a
+  `sympy.Float`), so `magnitude()` and `inverse()` of float input return floats, as the
+  generated classes do. Integers stay exact.
+
 - **Breaking:** the inverses of `uniform_scale` and `scale_non_uniform` divide instead
   of multiplying by `1.0 / m`. With an integer or symbolic `m` the result is exact (a
   `sympy.Rational` where it was a float, no `1.0 *` in symbolic output); a float stays a
   float.
+
 - **Breaking:** what was called "standard position" is named for the natural basis.
   `gacalc.standardposition` is now `gacalc.naturalbasis`, and its `project_sp` /
   `reject_sp` are `project_nb` / `reject_nb`. There are no aliases under the old names.
 
+- **Breaking:** on a generated graded type (`Scalar`, `Vector`, `Bivector`, …), a left
+  operand that is neither a number nor a multivector is rejected with `TypeError`.
+  `fractions.Fraction(1, 2) * v` used to return a `G` holding `Fraction` coefficients;
+  write `sympy.Rational(1, 2) * v`.
+
+- **Breaking:** `CayleyGraph` rejects a second route between two spaces (a diamond, a
+  shortcut beside a longer route, the same edge twice), with `ValueError`. It used to
+  accept one and `path` returned whichever route its search met first.
+
+- **Breaking:** `gacalc.gl.matrix_stack`'s `rotate_x`, `rotate_y`, `rotate_z`,
+  `translate`, `scale`, `multiply` and `planar_shadow` raise `ValueError` for
+  `MatrixStack.modelview` and `modelviewprojection`. Those are products computed on
+  demand, and the call used to do nothing.
+
+### Removed
+
+- **Breaking:** `gacalc.nbplotutils`, the matplotlib plotting helpers, deprecated since
+  2026-12-01. Every figure is drawn with ePiX (`gacalc.epixscene`). The `notebooks`
+  extra no longer installs matplotlib, matplotlib-inline or pandas.
+- **Breaking:** `nbdisplay.show_cancellation`, `show_difference` and
+  `cancellation_latex`, which showed two sides equal by subtracting them. Use
+  `show_equal(left_name, left, right, right_name)`.
+
+### Fixed
+
+- `grades()` returns the grades in increasing order. It returned them in set order,
+  which can differ from the sorted lists its docstring shows.
+
+- **Figure helpers on degenerate plot values** (`gacalc.epixscene`):
+  `frame_scene.right_angle` and `angle_mark` draw nothing where they divided by zero (a
+  direction of no length, two directions on one line), and
+  `frame_scene.product_triangle_corners` and `line_scene.slanted_number_line` raise a
+  `ValueError` that says to change the plot values. Nine helpers that set the label
+  color now set it back to black, and `plot_row`, `count_across` and `carried_paper`
+  draw their dots in the intended color.
+
+- `versor_from_vectors`, `rotor_from_vectors` and `versor_rotation` raise `ValueError`
+  for two vectors that point in opposite directions, as `projection_rotation` does. The
+  first used to return the zero versor and the other two a bare `ZeroDivisionError`.
+  `projection_rotation` no longer calls two parallel symbolic vectors of unknown sign
+  "opposite"; its `ValueError` says it cannot tell.
+
+- `3 @ f` for a `ComposableFunction` `f` raises `TypeError` (it was a `RecursionError`).
+
+- `project_nb` and `reject_nb` raise `ValueError` for a vector with a coordinate past
+  `e_3` (it was dropped without a word) and for a 𝒢₂ value (it was an unpacking error).
+
+- `normalize` raises `ZeroDivisionError` for a symbolic value whose magnitude simplifies
+  to zero, as its docstring says; it used to return `0/0`.
+
+- `scale_non_uniform` and its inverse return Python floats for float input (they
+  returned `sympy.Float`). Integers stay exact.
+
+- `Versor.sandwich(x)` in 𝒢₁ to 𝒢₃ returns a `Gn` operand as a `Gn` (it returned the
+  full class `G`), and a zero versor raises
+  `ZeroDivisionError("cannot invert a zero magnitude")` where the message was a bare
+  "division by zero".
+
+- A `cayleyscene.Animation` whose `InverseOperations` path has several edges lists every
+  edge's steps in `ndc_tree` (it listed the first edge's only), and a `CoordinateFrame`
+  whose parent is more than one edge away raises a `ValueError` that says so (it was an
+  unpacking error).
+
+- `gacalc.gl.grapher2d` leaves a gap in a curve where the plotted function has no value
+  (a pole, a square root of a negative number, an overflow); the exception used to close
+  the window. `grapher3d`'s lighting falls back to a central difference for any
+  arithmetic error and for a function that does not accept symbols.
+
+- The graphers' label and Cayley views no longer divide by a zero window height.
+
 ### Added
 
 - `gacalc.nbdisplay.show_equal(*steps, match_terms=False)` and `equality_chain_latex`: a
-  chain of equalities for a notebook, with the values checked equal and cancelling or
+  chain of equalities for a notebook, with the values checked equal and canceling or
   matching terms numbered. A long chain is one block with every `=` in one column and a
   row for each blade. When the two ends print alike, one of them must be given a name,
   or it raises `ValueError`.
@@ -112,7 +200,7 @@ with what to write instead.
   `scene3d.plane3` now rules its patch with a line at every whole step unless
   `faint=True`.
 - **`gacalc.epixscene.frame_scene.angle_mark(first, second, text, turn=False, ...)`**:
-  the angle between two vectors as a labelled sector, 2D or 3D; `turn=True` ends the arc
+  the angle between two vectors as a labeled sector, 2D or 3D; `turn=True` ends the arc
   in an arrowhead at the second vector. Re-exported by `bootstrap_live`.
 - **`gacalc.epixscene`: the basis vectors carry a right-angle square.**
   `scene2d.basis_vectors` and `scene3d.basis_vectors3` now draw a small square at the
@@ -120,7 +208,7 @@ with what to write instead.
 - **`gacalc.gl.grapher3d`: the solid surface is lit (Blinn-Phong, one directional
   light).** The solid mesh is now shaded per fragment instead of by height alone; the
   Light menu sets the light's azimuth, elevation and the shininess, and `T` switches
-  lighting off to get the old height-coloured solid. The normals come from sympy's
+  lighting off to get the old height-colored solid. The normals come from sympy's
   derivatives of `Surface.fn`, so a `fn` built from gacalc operations with no `float`
   casts gets exact normals (any other `fn` falls back to central differences).
   `Surface.fn` is now typed `Callable[[Real, Real], Real]`.
@@ -138,7 +226,7 @@ with what to write instead.
   whole step of `a` and of `b`), and the axes dashed where a patch covers them.
 - **`nbdisplay.show_cancellation(left, right, left_name, right_name)`** (and the
   `cancellation_latex` it displays): both sides of an identity expanded, then their
-  difference blade by blade with each cancelling pair of terms marked by a shared number
+  difference blade by blade with each canceling pair of terms marked by a shared number
   under an `\underbrace`, instead of a bare `0`. Either side may be a multivector or a
   number.
 - **`nbdisplay.show_difference(left, right)`**: just that numbered cancellation, for a
@@ -240,15 +328,15 @@ with what to write instead.
   cells, so the PDF's table spends no column on an operator.
 - **The `gacalc.epixscene` 2D and 3D scenes label the basis vectors, not `x`/`y`/`z`.**
   `scene2d.unit_circle_scene`, `scene3d.axes3`, `frame_scene.scene_2d` / `scene_3d` and
-  `bootstrap_live.scene_around` draw light, unlabelled axis lines and labelled unit
-  arrows `\vec{\mathbf{e}}_1`, `\vec{\mathbf{e}}_2` (`\vec{\mathbf{e}}_3`), from the new
-  `scene2d.basis_vectors` / `scene3d.basis_vectors3` (colour `scene2d.BASIS`). Each
-  scene takes `basis=False` for a figure that draws them itself. `scene_around` also
-  fits the basis vectors in its box. `line_scene.graph_paper_scene`, the high-school
-  graph of `y = m * x + b`, keeps its `x`/`y` labels. **Behaviour change:** a figure
-  built on these scenes looks different.
+  `bootstrap_live.scene_around` draw light, unlabeled axis lines and labeled unit arrows
+  `\vec{\mathbf{e}}_1`, `\vec{\mathbf{e}}_2` (`\vec{\mathbf{e}}_3`), from the new
+  `scene2d.basis_vectors` / `scene3d.basis_vectors3` (color `scene2d.BASIS`). Each scene
+  takes `basis=False` for a figure that draws them itself. `scene_around` also fits the
+  basis vectors in its box. `line_scene.graph_paper_scene`, the high-school graph of
+  `y = m * x + b`, keeps its `x`/`y` labels. **Behaviour change:** a figure built on
+  these scenes looks different.
 - **`nbplotutils.create_x_and_y` labels its two segments** `e₁`, `e₂` (or `f(e₁)`,
-  `f(e₂)` under a transform), in their colours.
+  `f(e₂)` under a transform), in their colors.
 - **`float_close_to_zero` defaults to `None`: float input is now compared with a
   tolerance unless you say otherwise.** This applies to `is_orthogonal_to`,
   `is_parallel_to`, `require_on_line`, `coordinate_along`, the line-to-line /
@@ -674,7 +762,7 @@ numpy and sympy.
   Behavior change.
 - **`transforms.bivector_rotation` raises `ValueError`, not `TypeError`, for a
   non-bivector.** Behavior change for code that catches `TypeError`.
-- **`uniform_scale(m)`'s inverse is labelled `S_{1/m}`**, not `S_{-m}`.
+- **`uniform_scale(m)`'s inverse is labeled `S_{1/m}`**, not `S_{-m}`.
 - **Numeric `==` no longer calls `sympy.simplify`.** Comparing two multivectors whose
   coefficients are plain numbers now short-circuits on the native `==` in both outcomes;
   sympy is reached only when a coefficient is symbolic. `simplify` can never make two

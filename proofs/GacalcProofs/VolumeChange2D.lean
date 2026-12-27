@@ -9,8 +9,8 @@ import GacalcProofs.G2
       * a **slide** `x ↦ x + t` leaves every side vector as it was, so it keeps every length,
         angle and area;
       * a **stretch of the axes** `S_{m₁, m₂}` multiplies the wedge of any two vectors by
-        `m₁ * m₂`, the step's **volume change** (in the plane, volume is area);
-      * an **even stretch** `S_m = S_{m, m}` multiplies it by `m * m`.
+        `m₁*m₂`, the step's **volume change** (in the plane, volume is area);
+      * an **even stretch** `S_m = S_{m, m}` multiplies it by `m*m`.
 
     Every statement takes and returns objects; the proofs drop to coefficients. -/
 namespace GacalcProofs.G2
@@ -28,8 +28,8 @@ theorem slide_keeps_side (a b t : G2) : sub (add b t) (add a t) = sub b a := by
 
 -- twin: GacalcProofs.G2.wedge_scaleNonUniform
 /-- **Stretching the axes multiplies a wedge by the product of the stretches**: for vectors `u`
-    and `v`, `S_{m₁, m₂}(u) ∧ S_{m₁, m₂}(v) = (m₁ * m₂) * (u ∧ v)`. So every parallelogram, and
-    every triangle, has its area multiplied by `m₁ * m₂`, the volume change. -/
+    and `v`, `S_{m₁, m₂}(u) ∧ S_{m₁, m₂}(v) = (m₁*m₂)*(u ∧ v)`. So every parallelogram, and
+    every triangle, has its area multiplied by `m₁*m₂`, the volume change. -/
 theorem wedge_scaleNonUniform (m₁ m₂ : ℝ) {u v : G2} (hu : IsVector u) (hv : IsVector v) :
     wedge (scaleNonUniform m₁ m₂ u) (scaleNonUniform m₁ m₂ v) = smul (m₁ * m₂) (wedge u v) := by
   obtain ⟨hus, hu12⟩ := hu
@@ -38,7 +38,7 @@ theorem wedge_scaleNonUniform (m₁ m₂ : ℝ) {u v : G2} (hu : IsVector u) (hv
 
 -- twin: GacalcProofs.G2.wedge_smul_smul
 /-- **An even stretch multiplies a wedge by the square of the stretch**:
-    `(m * u) ∧ (m * v) = (m * m) * (u ∧ v)`, the volume change of `S_m`. -/
+    `(m*u) ∧ (m*v) = (m*m)*(u ∧ v)`, the volume change of `S_m`. -/
 theorem wedge_smul_smul (m : ℝ) (u v : G2) :
     wedge (smul m u) (smul m v) = smul (m * m) (wedge u v) := by
   ext <;> simp only [wedge, smul] <;> ring

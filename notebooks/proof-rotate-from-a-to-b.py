@@ -411,7 +411,7 @@ a_length_along_b
 
 # %%
 show_equal(
-    r"R(\vec{\mathbf{a}})",
+    r"R_{\vec{\mathbf{a}}}^{\vec{\mathbf{b}}}(\vec{\mathbf{a}})",
     a_rotated,
     a_length_along_b,
     r"|\vec{\mathbf{a}}| * \hat{\mathbf{b}}",

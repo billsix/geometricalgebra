@@ -97,7 +97,7 @@ norm, not the exception.
 | `{0,1,2,3}` | `G3` | **yes** | the whole algebra |
 
 Note the subtlety in `{0,3}` vs `{1,3}`: closure is about the *specific* grade-set's
-product behaviour, not the number of grades. `{0,3}` is closed (the central
+product behavior, not the number of grades. `{0,3}` is closed (the central
 pseudoscalar), `{1,3}` is not.
 
 ## Why gacalc's type system doesn't care
@@ -110,16 +110,17 @@ typed. `Odd` is no different.
 What *does* matter is that the product's **return type follows the operation**, resolved
 from the symbolic result's grade support (see
 `tasks/reference/generated-product-typing.md`). So the generator types
-`Odd * Odd → Versor_3` (odd × odd = even) automatically — the non-closure surfaces as a
-*correct return type*, never as a problem. That is exactly why adding `Odd` is safe: the
-type records a subspace, and the generator's grade-support resolution already handles
-the fact that products leave it.
+`Odd * Odd → Versor` (odd × odd = even) automatically, in every algebra from 𝒢₃ up — the
+non-closure surfaces as a *correct return type*, never as a problem. That is exactly why
+adding `Odd` is safe: the type records a subspace, and the generator's grade-support
+resolution already handles the fact that products leave it.
 
 ## Related
 
-- `tasks/archive/2026/09/05/model-odd-graded-type.md` — the task that registers
-  `Odd = {1,3}` and (Option B) adds a grade query + cast so an `Odd` value can be
-  narrowed to `Vector`/`Trivector` when a grade vanishes.
+- `tasks/archive/2026/09/05/model-odd-graded-type.md` — the task that registers `Odd`
+  (grades `{1,3}`; the generator emits it for every `n >= 3`, `{1,3,5}` in 𝒢₅) and
+  (Option B) adds a grade query + cast so an `Odd` value can be narrowed to
+  `Vector`/`Trivector` when a grade vanishes.
 - `tasks/reference/generated-product-typing.md` — how the generator resolves a product's
   return type from its grade support ("smallest covering registered type, else widen to
   `G_n`").

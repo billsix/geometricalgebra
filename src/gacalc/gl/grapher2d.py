@@ -72,7 +72,7 @@ if typing.TYPE_CHECKING:
 # imgui via cayley_gl so glfw + OpenGL.GL import before imgui_bundle.
 imgui: types.ModuleType = cayley_gl.imgui
 
-#: An RGB colour in 0..1 -- the uniform the line pipeline reads.
+#: An RGB color in 0..1 -- the uniform the line pipeline reads.
 Color: typing.TypeAlias = tuple[float, float, float]
 
 
@@ -145,6 +145,35 @@ class DynamicLines:
 # ---------------------------------------------------------------------------
 
 
+#: The largest magnitude a vertex coordinate (a 32-bit float) can hold.
+LARGEST_VERTEX_COORDINATE: float = float(np.finfo(np.float32).max)
+
+
+def value_or_nan(fn: typing.Callable[[float], float], x: float) -> float:
+    """``fn(x)``, or NaN where ``fn`` has no value (a pole, a square root of a
+    negative number, an overflow), so a plot skips the point and the window stays
+    open.
+
+    >>> value_or_nan(lambda x: 1.0 / x, 4.0)
+    0.25
+    >>> value_or_nan(lambda x: 1.0 / x, 0.0)
+    nan
+    >>> value_or_nan(math.sqrt, -1.0)
+    nan
+
+    A value too large for the 32-bit floats the vertex buffer holds counts as no
+    value as well:
+
+    >>> value_or_nan(lambda x: 10.0**x, 300.0)
+    nan
+    """
+    try:
+        y: float = float(fn(x))
+    except ArithmeticError, ValueError:
+        return math.nan
+    return y if abs(y) <= LARGEST_VERTEX_COORDINATE else math.nan
+
+
 def sample_curve(
     fn: typing.Callable[[float], float],
     x_lo: float,
@@ -161,13 +190,18 @@ def sample_curve(
 
     >>> sample_curve(lambda x: 2.0 * x, 0.0, 1.0, 3).reshape(-1, 3).tolist()
     [[0.0, 0.0, 0.0], [0.5, 1.0, 0.0], [1.0, 2.0, 0.0]]
+
+    Where the function has no value the sample is NaN, a gap in the curve:
+
+    >>> sample_curve(lambda x: 1.0 / x, 0.0, 1.0, 2).reshape(-1, 3).tolist()
+    [[0.0, nan, 0.0], [1.0, 1.0, 0.0]]
     """
     xs: np.ndarray = np.linspace(x_lo, x_hi, n_samples)
     verts: list[float] = []
     x: np.float64
     for x in xs:
         xf: float = float(x)
-        verts.extend([xf, float(fn(xf)), 0.0])
+        verts.extend([xf, value_or_nan(fn, xf), 0.0])
     return np.array(verts, dtype=np.float32)
 
 
@@ -596,7 +630,9 @@ def run(
         x_at: float = view.center_x + 0.55 * half_w
         pf: PlottedFunction
         for pf in functions:
-            label_renderer.draw(pf.latex, (x_at, float(pf.fn(x_at)), 0.0))
+            y_at: float = value_or_nan(pf.fn, x_at)
+            if math.isfinite(y_at):  # no caption where the curve has no point
+                label_renderer.draw(pf.latex, (x_at, y_at, 0.0))
         label_renderer.draw(
             basis_label(index=1, default="x"), (view.center_x + 0.9 * half_w, 0.0, 0.0)
         )

@@ -23,7 +23,7 @@ the display is complete or the call refuses, with a test.
   limit is `_MOST_TERMS`. Reproduced in the container on 2026-12-26.
 - No notebook passes a product that long today, so nothing on a page is wrong yet.
 - The display rules: `tasks/reference/equality-chain-layout.md`.
-- `tasks/show-equal-displays-nothing.md` is the neighbouring open task in the same
+- `tasks/show-equal-displays-nothing.md` is the neighboring open task in the same
   function family; doing the two together saves a notebook re-run.
 - The review also notes `match_terms=True` assigns names by count (§4.2).
 

@@ -36,9 +36,11 @@
 # $\vec{\mathbf{b}}$ in the $\mathbf{e}_{12}$ plane; there the cross product is a
 # multiple of $\vec{\mathbf{e}}_3$ you can read off; turning back gives the cross
 # product of the original pair. This notebook works each step with symbolic coordinates,
-# so every result is a formula for every $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$, and
-# compares the result with gacalc's cross product, `gacalc.vectorcalc.cross`. Numbers
-# appear only to draw the figures.
+# so every result is a formula for every pair the three turns exist for:
+# $\vec{\mathbf{a}}$ not along $\vec{\mathbf{e}}_3$, and $\vec{\mathbf{b}}$ not parallel
+# to $\vec{\mathbf{a}}$. The steps say what to do otherwise. The notebook then compares
+# the result with gacalc's cross product, `gacalc.vectorcalc.cross`. Numbers appear only
+# to draw the figures.
 #
 # This is the runnable, symbolic twin of the Lean capstone `cross_via_reduction`
 # (and its form through `alignNB`, `cross_via_reduction_of_vectors`) in
@@ -114,17 +116,17 @@ figures.given(a=a, b=b, values=values)
 # $a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2$ to $\vec{\mathbf{e}}_1$:
 
 # %%
-R_xy: InvertibleFunction[g2.Vector] = rotation_from_to(
+R_12: InvertibleFunction[g2.Vector] = rotation_from_to(
     g2.G.from_real(a_1) * g2.e_1 + g2.G.from_real(a_2) * g2.e_2,
     g2.e_1,
 )
-R_xy
+R_12
 
 # %% [markdown]
 # It leaves $\vec{\mathbf{a}}$ in the $\mathbf{e}_{13}$ plane:
 
 # %%
-a_step_1: Vector = in_plane(R_xy, e_1, e_2, a).simplified()
+a_step_1: Vector = in_plane(R_12, e_1, e_2, a).simplified()
 a_step_1
 
 # %% [markdown]
@@ -134,12 +136,12 @@ a_step_1
 # to $\vec{\mathbf{e}}_1$:
 
 # %%
-R_xz: InvertibleFunction[g2.Vector] = rotation_from_to(
+R_13: InvertibleFunction[g2.Vector] = rotation_from_to(
     g2.G.from_real(a_step_1.coefficient(e_1)) * g2.e_1
     + g2.G.from_real(a_step_1.coefficient(e_3)) * g2.e_2,
     g2.e_1,
 )
-R_xz
+R_13
 
 
 # %% [markdown]
@@ -149,7 +151,7 @@ R_xz
 # %%
 def align_a(x: Vector) -> Vector:
     """Steps 1 and 2: the two turns that put ``a`` on ``e_1``."""
-    return in_plane(R_xz, e_1, e_3, in_plane(R_xy, e_1, e_2, x))
+    return in_plane(R_13, e_1, e_3, in_plane(R_12, e_1, e_2, x))
 
 
 # %% [markdown]
@@ -190,20 +192,26 @@ figures.aligned(a=a, b=b, a_aligned=a_aligned, b_aligned=b_aligned, values=value
 # The rotation, in the $\mathbf{e}_{23}$ plane, from $\vec{\mathbf{b}}'$'s shadow there
 # to $\vec{\mathbf{e}}_2$. It leaves the $\vec{\mathbf{e}}_1$ axis, and so
 # $\vec{\mathbf{a}}$, where they are.
+#
+# When $\vec{\mathbf{b}}$ is parallel to $\vec{\mathbf{a}}$, $\vec{\mathbf{b}}'$ lies
+# on the $\vec{\mathbf{e}}_1$ axis and has no shadow in the $\mathbf{e}_{23}$ plane, so
+# there is nothing to turn and `rotation_from_to` raises a `ValueError`. No turn is
+# needed: the two vectors span no parallelogram, and their cross product is the zero
+# vector.
 
 # %%
-R_yz: InvertibleFunction[g2.Vector] = rotation_from_to(
+R_23: InvertibleFunction[g2.Vector] = rotation_from_to(
     g2.G.from_real(b_aligned.coefficient(e_2)) * g2.e_1
     + g2.G.from_real(b_aligned.coefficient(e_3)) * g2.e_2,
     g2.e_1,
 )
-R_yz
+R_23
 
 # %% [markdown]
 # $\vec{\mathbf{b}}'$ lands in the $\mathbf{e}_{12}$ plane, as $\vec{\mathbf{b}}''$:
 
 # %%
-b_reduced: Vector = in_plane(R_yz, e_2, e_3, b_aligned).simplified()
+b_reduced: Vector = in_plane(R_23, e_2, e_3, b_aligned).simplified()
 b_reduced
 
 # %% [markdown]
@@ -250,10 +258,10 @@ figures.reduced(
 
 # %%
 by_natural_basis: Vector = in_plane(
-    inverse(R_xy),
+    inverse(R_12),
     e_1,
     e_2,
-    in_plane(inverse(R_xz), e_1, e_3, in_plane(inverse(R_yz), e_2, e_3, cross_reduced)),
+    in_plane(inverse(R_13), e_1, e_3, in_plane(inverse(R_23), e_2, e_3, cross_reduced)),
 ).simplified()
 by_natural_basis
 
@@ -270,7 +278,7 @@ at_values(by_natural_basis, values)
 figures.back(a=a, b=b, by_natural_basis=by_natural_basis, values=values)
 
 # %% [markdown]
-# ## Check, for every $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$
+# ## Check, for every $\vec{\mathbf{a}}$ not along $\vec{\mathbf{e}}_3$ and $\vec{\mathbf{b}}$ not parallel to it
 #
 # The construction gave:
 

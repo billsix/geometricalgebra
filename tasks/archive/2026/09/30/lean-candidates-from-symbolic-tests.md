@@ -65,4 +65,5 @@ The step commits were squashed into `3f6e933`. The inventory in
 `tasks/reference/lean-ga-proof-architecture.md` was updated.
 
 **Deferred:** item 4 (frame theory, a large new area belonging with
-`tasks/define-frame.md`) and item 6 (needs `area` / `content` definitions in Lean).
+`tasks/archive/2026/11/18/define-frame.md`) and item 6 (needs `area` / `content`
+definitions in Lean).

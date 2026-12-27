@@ -4,14 +4,14 @@
 
 ## What was asked
 
-The maintainer wants the geometric product of two vectors in the plane shown so that its
-main point is a formula the student knows from high school, `cos^2 + sin^2 = 1`: the
+The maintainer wanted the geometric product of two vectors in the plane shown so that
+its main point is a formula the student knows from high school, `cos^2 + sin^2 = 1`: the
 product `a * b` has a dot part of size `|a| |b| cos(theta)` and a wedge part of size
-`|a| |b| sin(theta)`, and together they account for exactly `|a| |b|`. Done =
-`notebooks/reference-geometric-product.py` shows the identity in symbols with gacalc, a
-figure makes the two parts and the whole visible, the dot-product and wedge-product
-reference pages carry the matching figure (decision 4), and `make format`,
-`make check-notebooks`, `make docs` pass.
+`|a| |b| sin(theta)`, and together they account for exactly `|a| |b|`. Done meant that
+`notebooks/reference-geometric-product.py` showed the identity in symbols with gacalc, a
+figure made the two parts and the whole visible, the dot-product and wedge-product
+reference pages carried the matching figure (decision 4), and `make format`,
+`make check-notebooks` and `make docs` passed.
 
 ## Background
 
@@ -27,8 +27,9 @@ reference pages carry the matching figure (decision 4), and `make format`,
   `notebooks/bootstrap-product.py`. The magnitude of a versor is on
   `notebooks/reference-magnitude.py` ("A versor").
 - The Lean side: the dot and wedge angle formulas in any dimension are an open task,
-  `tasks/lean-prove-dot-and-wedge-angle-formulas-any-dimension.md`; the plane split is
-  `mul_eq_proj_dot_add_reject_wedge` in `proofs/GacalcProofs/NaturalBasis.lean`.
+  `tasks/archive/2026/12/19/lean-prove-dot-and-wedge-angle-formulas-any-dimension.md`;
+  the plane split is `mul_eq_proj_dot_add_reject_wedge` in
+  `proofs/GacalcProofs/NaturalBasis.lean`.
 - Figure helpers and rules: `src/gacalc/epixscene/frame_scene.py`, and "Figure
   conventions" in `tasks/reference/book-and-docs-pipeline.md` (right angles marked, the
   angle with its turn arrow, the grid by default, the unit circle where length is
@@ -91,8 +92,8 @@ option that was on the table.
 4. **The dot-product and wedge-product pages** (a requirement the maintainer added, not
    a choice between options): whatever plane figures the geometric-product page shows,
    `notebooks/reference-dot-product.py` and `notebooks/reference-wedge-product.py` show
-   similar ones. Plan step 4 is the reading of "similar" used here, and it is this
-   document's interpretation, not the maintainer's wording: the same triangle with the
-   same values, box and colours, each page stressing its own leg. It covers the page's
-   existing "Two vectors" figure too: check that the dot and wedge pages' plane figures
-   match it, and bring them into line where they differ.
+   similar ones. The reading of "similar" used here is this document's interpretation,
+   not the maintainer's wording: the same triangle with the same values, box and
+   colours, each page stressing its own leg. It covers the page's existing "Two vectors"
+   figure too: check that the dot and wedge pages' plane figures match it, and bring
+   them into line where they differ.

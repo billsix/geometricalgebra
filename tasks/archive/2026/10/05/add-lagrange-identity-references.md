@@ -28,8 +28,7 @@ audited, each cited or ruled out.
     (`√det(Gram)`, which is Lagrange for k = 2) and `vectorcalc.py` `cross`
     (`|a||b| sin(θ)`).
   - **Tests / book:** `test_signed_sine.py`, `test_multivector.py`,
-    `test_rotor_from_vectors.py`, `book/docs/notebooks/levels-of-abstraction.py`, one
-    link each.
+    `test_rotor_from_vectors.py`, `notebooks/levels-of-abstraction.py`, one link each.
   - **Lean:** the `Trig.lean` header and `Rotor.lean`'s `normSq_versorFromVectors`
     docstrings point at `Lagrange.lean`, which carries the link (Lean sites cite the
     module rather than repeat the URL).

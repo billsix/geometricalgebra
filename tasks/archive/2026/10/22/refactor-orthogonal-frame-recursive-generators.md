@@ -3,8 +3,8 @@
 **Created:** 2026-10-22 (William Emerison Six <billsix@gmail.com>) · **Completed:**
 2026-10-22
 
-**Part of:** the frames work — `tasks/define-frame.md` (the functions were added in its
-Phase 1)
+**Part of:** the frames work — `tasks/archive/2026/11/18/define-frame.md` (the functions
+were added in its Phase 1)
 
 Both orthogonalizations in `src/gacalc/frame.py` were rewritten as a
 **behavior-preserving teaching refactor**. `make_orthogonal_frame` became a nested
@@ -14,14 +14,15 @@ multiple**; `make_orthogonal_frame_hestenes` became two **self-referential gener
 blades into `c_k = reverse(A_{k-1}) * A_k`. Public signatures and the
 `list[MultiVectorBase]` return were unchanged. The refactor touched only Python style;
 it did not depend on the then-parked `Frame`-class representation decision or the Lean
-frame coverage (`tasks/lean-frame-coverage.md`).
+frame coverage (`tasks/archive/2026/12/10/lean-frame-coverage.md`).
 
 ## Constraints the rewrite kept
 
 - The two functions are a deliberate teaching pair computing the *same* orthogonal
   directions two ways (equal up to a positive scalar per vector,
-  `c_k == |A_{k-1}|² * w_k`); both are public and both stay (`tasks/define-frame.md`,
-  2026-08-23). Only *how each is written* changed.
+  `c_k == |A_{k-1}|² * w_k`); both are public and both stay
+  (`tasks/archive/2026/11/18/define-frame.md`, 2026-08-23). Only *how each is written*
+  changed.
 - `match` + total dispatch with a mandatory-feeling `case _` (`CLAUDE.md` › "Prefer
   `match` / total dispatch"), and **Rule E** of
   `tasks/reference/conditional-refactoring-rules.md`: a named nested function reads the

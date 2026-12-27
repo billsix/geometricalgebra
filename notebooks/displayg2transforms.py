@@ -49,6 +49,7 @@ from gacalc.base import Real
 from gacalc.epixscene.figures import displayg2transforms as figures
 from gacalc.epixscene.line_scene import multivector_lines
 from gacalc.g2 import G
+from gacalc.nbdisplay import show_equal
 from gacalc.transforms import (
     InvertibleFunction,
     compose,
@@ -148,11 +149,15 @@ scale_non_uniform(2, 3)(w)
 compose([rotate(sympy.pi / 2), translate(b=5 * e_1)])(w)
 
 # %% [markdown]
-# A transform followed by its inverse is back where it started, so the round trip
-# minus $\vec{\mathbf{w}}$ is $0$:
+# A transform followed by its inverse is back where it started:
 
 # %%
-inverse(rotate(sympy.pi / 2))(rotate(sympy.pi / 2)(w)) - w
+show_equal(
+    r"\text{the round trip}",
+    inverse(rotate(sympy.pi / 2))(rotate(sympy.pi / 2)(w)),
+    w,
+    r"\vec{\mathbf{w}}",
+)
 
 # %% [markdown]
 # Each part on its own number line

@@ -9,8 +9,8 @@
    A copy of the license is available at
    https://www.gnu.org/licenses/fdl-1.3.html.
 
-One Dimension: m·x + b
-======================
+One Dimension: m * x + b
+========================
 
 .. note::
 

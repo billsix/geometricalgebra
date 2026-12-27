@@ -69,6 +69,7 @@ from gacalc.epixscene.scene2d import (
     BLUE,
     COORDINATE_GRID,
     GREEN,
+    NO_LENGTH,
     PURPLE,
     PURPLE_FILL,
     UNIT_SCALE_IN,
@@ -374,8 +375,11 @@ def angle_mark(
     ``radius`` defaults to :func:`~gacalc.epixscene.scene2d.arc_radius` of the shorter
     of the two vectors: 1, or ``0.8 *`` the shorter one when that is less;
     ``label_at`` places the label along the bisector, as a fraction of the radius
-    (more than 1 puts it outside a narrow sector)."""
-
+    (more than 1 puts it outside a narrow sector). Nothing is drawn when a direction
+    has no length, or when the two lie along one line (no angle, or a half turn,
+    whose side cannot be told)."""
+    if first.norm() < NO_LENGTH or second.norm() < NO_LENGTH:
+        return
     if radius is None:
         radius = arc_radius(shorter_side=min(first.norm(), second.norm()))
     along: Point = (1 / first.norm()) * first
@@ -384,6 +388,8 @@ def angle_mark(
         second.x1() * along.x1() + second.x2() * along.x2() + second.x3() * along.x3()
     )
     across_raw: Point = second - reach * along
+    if across_raw.norm() < NO_LENGTH:
+        return
     across: Point = (1 / across_raw.norm()) * across_raw
     angle: float = math.atan2(across_raw.norm(), reach)
     steps: int = 24
@@ -484,12 +490,27 @@ def equal_turns(
 
 def product_triangle_corners(first: Point, second: Point) -> tuple[Point, Point]:
     """The two far corners of :func:`product_triangle`, for sizing a scene: the foot
-    of the right angle and the tip of the hypotenuse."""
+    of the right angle and the tip of the hypotenuse.
+
+    Raises ``ValueError`` when the triangle has a side of no length: a vector is
+    zero, or the two are parallel or perpendicular."""
+    if first.norm() < NO_LENGTH or second.norm() < NO_LENGTH:
+        raise ValueError(
+            "the product triangle needs two vectors that are not zero; change the "
+            "plot values"
+        )
     along: Point = (1 / first.norm()) * first
     reach: float = (
         second.x1() * along.x1() + second.x2() * along.x2() + second.x3() * along.x3()
     )
-    return (first.norm() * reach) * along, first.norm() * second
+    foot: Point = (first.norm() * reach) * along
+    tip: Point = first.norm() * second
+    if foot.norm() < NO_LENGTH or (tip - foot).norm() < NO_LENGTH:
+        raise ValueError(
+            "the product triangle has a leg of no length when the two vectors are "
+            "parallel or perpendicular; change the plot values"
+        )
+    return foot, tip
 
 
 def _label_side(direction: Point) -> epix.LabelPos:
@@ -551,21 +572,21 @@ def product_triangle(
     )
     note(
         at=0.5 * foot,
-        text=r"$|\vec{\mathbf{a}}| |\vec{\mathbf{b}}| \cos\theta$",
+        text=r"$|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \cos(\theta)$",
         color=dot_color,
         offset=-10 * across,
         align=_label_side(direction=-1 * across),
     )
     note(
         at=0.5 * (foot + tip),
-        text=r"$|\vec{\mathbf{a}}| |\vec{\mathbf{b}}| \sin\theta$",
+        text=r"$|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta)$",
         color=wedge_color,
         offset=10 * along,
         align=_label_side(direction=along),
     )
     note(
         at=0.6 * tip,
-        text=r"$|\vec{\mathbf{a}}| |\vec{\mathbf{b}}|$",
+        text=r"$|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$",
         color=PURPLE,
         offset=10 * outward,
         align=_label_side(direction=outward),
@@ -579,7 +600,10 @@ def right_angle(
     size: float = 0.18,
 ) -> None:
     """A right-angle square at ``corner`` with legs along the directions ``toward_a``
-    and ``toward_b`` (which must be perpendicular). 2D or 3D."""
+    and ``toward_b`` (which must be perpendicular). 2D or 3D. A direction of no
+    length has no right angle to mark, so nothing is drawn."""
+    if toward_a.norm() < NO_LENGTH or toward_b.norm() < NO_LENGTH:
+        return
     unit_a: Point = (size / toward_a.norm()) * toward_a
     unit_b: Point = (size / toward_b.norm()) * toward_b
     epix.pen(color=epix.black(), width=0.8)

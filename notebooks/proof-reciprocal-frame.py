@@ -211,10 +211,10 @@ delta_table
 sympy.eye(2)
 
 # %% [markdown]
-# They are equal:
+# Side by side, entry for entry the same:
 
 # %%
-delta_table - sympy.eye(2)
+sympy.Eq(delta_table, sympy.eye(2), evaluate=False)
 
 # %% [markdown]
 # ## Theorem 4: eq 3.4, reconstruction
@@ -448,11 +448,10 @@ show_equal(by_reciprocal.inverse(y), by_peel.inverse(y))
 # $\vec{\mathbf{b}}_3 = 1 * \vec{\mathbf{e}}_1 + 1 * \vec{\mathbf{e}}_2 + 2 * \vec{\mathbf{e}}_3$
 # and a fully general vector $\vec{\mathbf{z}}$. Here the frame has numbers, not
 # symbols: with all nine frame coordinates symbolic, the round trips take minutes each
-# (`tasks/reference/frames-qr-and-reciprocal-frames.md`). Now the face of each frame
-# vector is a plane, eq 3.7 divides it by the volume
-# $\vec{\mathbf{b}}_1 \wedge \vec{\mathbf{b}}_2 \wedge \vec{\mathbf{b}}_3$, and the last
-# rejection $\vec{\mathbf{w}}_3$ is $\vec{\mathbf{b}}_3$'s height above the plane of
-# $\vec{\mathbf{b}}_1$ and $\vec{\mathbf{b}}_2$.
+# to compute. Now the face of each frame vector is a plane, eq 3.7 divides it by the
+# volume $\vec{\mathbf{b}}_1 \wedge \vec{\mathbf{b}}_2 \wedge \vec{\mathbf{b}}_3$, and
+# the last rejection $\vec{\mathbf{w}}_3$ is $\vec{\mathbf{b}}_3$'s height above the
+# plane of $\vec{\mathbf{b}}_1$ and $\vec{\mathbf{b}}_2$.
 
 # %%
 b_1: MultiVectorBase = 2 * g3.e_1
@@ -521,10 +520,10 @@ space_delta_table: sympy.Matrix = sympy.Matrix(
 space_delta_table
 
 # %% [markdown]
-# It equals the identity:
+# Beside the identity, entry for entry the same:
 
 # %%
-space_delta_table - sympy.eye(3)
+sympy.Eq(space_delta_table, sympy.eye(3), evaluate=False)
 
 # %% [markdown]
 # Theorem 4: the coordinates times the frame:

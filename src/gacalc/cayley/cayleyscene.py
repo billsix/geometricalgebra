@@ -251,10 +251,17 @@ class Timeline(typing.Generic[N]):
         s: cayleygraph.Step
         for placement in scene.coordinate_frames:
             t += placement.dwell_before
-            ((edge_obj, _fwd),) = scene.graph.path(
+            route: typing.List[typing.Tuple[cayleygraph.Edge, bool]] = scene.graph.path(
                 placement.space,
                 placement.parent,
             ).route
+            if len(route) != 1:
+                raise ValueError(
+                    f"a CoordinateFrame's parent must be one edge away: "
+                    f"{cayleygraph.node_label(placement.space)} -> "
+                    f"{cayleygraph.node_label(placement.parent)} is {len(route)} edges"
+                )
+            edge_obj = route[0][0]
             first: float = t
             for s in edge_obj.steps:
                 self.steps.append(TimedStep(s.label, s, t, dur, placement.space))
@@ -420,18 +427,21 @@ class Animation(typing.Generic[N]):
         op: InverseOperations[N] | NonInvertibleTransformation
         for op in self.scene.to_ndc:
             if isinstance(op, InverseOperations):
-                track: typing.Optional[InverseOpsTrack] = self._track_for(op)
-                if track is None:
+                tracks: typing.List[InverseOpsTrack] = self._tracks_for(op)
+                if not tracks:
                     continue
+                # one track per edge of the path; the last edge walked is the
+                # outermost, so it is listed first
                 buttons: typing.List[GuiButton] = [
                     GuiButton(
-                        s.label + "^{-1}",
+                        s.label if track.forward else s.label + "^{-1}",
                         start,
                         self._is_active(start, time),
                     )
+                    for track in reversed(tracks)
                     for s, start, _dur in reversed(track.timed)
                 ]
-                out.append(GuiGroup(track.group_title, buttons))
+                out.append(GuiGroup(tracks[0].group_title, buttons))
             else:  # NonInvertibleTransformation
                 steps: typing.List[GpuStep] = [
                     g
@@ -445,16 +455,14 @@ class Animation(typing.Generic[N]):
                 out.append(GuiGroup(op.group_title, buttons))
         return out
 
-    def _track_for(self, op: InverseOperations) -> typing.Optional[InverseOpsTrack]:
+    def _tracks_for(self, op: InverseOperations) -> typing.List[InverseOpsTrack]:
+        """The tracks of one ``InverseOperations`` segment, one per edge of its
+        path, in the order they are walked."""
         title: str = op.group_title or (
             f"{cayleygraph.node_label(op.from_space)}->"
             f"{cayleygraph.node_label(op.to_space)}"
         )
-        tr: InverseOpsTrack
-        for tr in self.timeline.inverse_tracks:
-            if tr.group_title == title:
-                return tr
-        return None
+        return [tr for tr in self.timeline.inverse_tracks if tr.group_title == title]
 
 
 def to_matrix(f: InvertibleFunction[Vector]) -> np.ndarray:

@@ -19,9 +19,10 @@ stating its defining property (objects in, scalars in the body, objects out) or 
 "plumbing — no theorem" decision. Phases 1–3 (four of the six modules) were delivered
 with `make lean` green and the architecture doc's coverage map extended. The former
 phase 4 (`gn.py`) needs a dimension-general algebra and moved as scope into
-`tasks/lean-general-gn-product-and-hestenes-dot-wedge.md` (deferred). Frames and the 3D
-rotor angle theorem were split into their own tasks (`tasks/lean-frame-coverage.md`,
-parked; `tasks/archive/2026/10/05/lean-rotor-3d-angle-theorem.md`, done 2026-10-05).
+`tasks/archive/2026/12/19/lean-general-gn-product-and-hestenes-dot-wedge.md` (deferred).
+Frames and the 3D rotor angle theorem were split into their own tasks
+(`tasks/archive/2026/12/10/lean-frame-coverage.md`, parked;
+`tasks/archive/2026/10/05/lean-rotor-3d-angle-theorem.md`, done 2026-10-05).
 
 How the work was done: `G1`/`G2`/`G3` are coordinate structs with hand-written
 `mul`/`wedge`/`reverse` (𝒢₁'s and 𝒢₃'s transcribed from the Python `Gn` oracle by
@@ -67,11 +68,11 @@ with its wedge term vanishing), `dot_vec`, `normSq_vec`, `magnitude_vec`
 
 `Gn`, `bases(n)`, `basis_vector`, `unit_pseudoscalar(n)`, `dual(n)` for `n ∉ {2,3}`,
 `symbolic_multivector` need a dimension-general representation, which is the whole
-subject of `tasks/lean-general-gn-product-and-hestenes-dot-wedge.md`; once that exists
-the remaining step is only "prove `G1`/`G2`/`G3` ≃ the `n = 1, 2, 3` instances", which
-that task's open question 3 names. That scope was moved there at this archive, so this
-task closed with its own deliverables. `Gn` is the oracle the Lean algebras were
-transcribed from, which is why there is nothing to prove about it yet.
+subject of `tasks/archive/2026/12/19/lean-general-gn-product-and-hestenes-dot-wedge.md`;
+once that exists the remaining step is only "prove `G1`/`G2`/`G3` ≃ the `n = 1, 2, 3`
+instances", which that task's open question 3 names. That scope was moved there at this
+archive, so this task closed with its own deliverables. `Gn` is the oracle the Lean
+algebras were transcribed from, which is why there is nothing to prove about it yet.
 
 ## Decisions
 

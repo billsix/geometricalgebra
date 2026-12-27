@@ -232,8 +232,8 @@ module, shares one `coefficients()` computation per frame (about 68 s for the 3D
 through module-scoped fixtures, and runs in about 3.5 minutes. With the peel inverse,
 the 3D symbolic round-trip test takes about 60 s, against about 50 s for the coefficient
 back-substitution. The maintainer prefers correctness to runtime (2026-11-04), so the
-fully symbolic 3D tests stay in the default suite rather than being replaced by numeric
-spot checks.
+fully symbolic 3D tests are kept rather than replaced by numeric spot checks; they are
+marked `slow`, so `make test` skips them and `make test-full` and CI run them.
 
 **Why rejection rather than a Hestenes closed form.** When `Frame` was built, both
 Hestenes forms returned zeros on the graded `g2`/`g3` types (`prefix_blades` seeded
@@ -497,11 +497,11 @@ is the bridge between them.
   `is_parallel_to`) in 2D and 3D, symbolic, concrete and numeric;
 - the inverse form *equals* the rejection.
 
-A symbolic cross-construction check must test that `c_k − w_k` (or the scaled
-difference) is the zero multivector, not `c_k == w_k`. `Gn.__eq__` is structural, and
-two constructions of the same vector give structurally different sympy expressions.
-Subtraction simplifies to exact zero, `==` does not. Lean proves both forms for n = 2
-and 3 (`hestenes_second`, `hestenes_third`, `hestenes_inverse_second`,
+Two constructions of the same vector give structurally different sympy expressions.
+`Gn.__eq__` simplifies each coefficient's difference, so `c_k == w_k` holds; the tests
+written before 2026-12-26 check that `c_k − w_k` (or the scaled difference) is the zero
+multivector, which is equivalent. Lean proves both forms for n = 2 and 3
+(`hestenes_second`, `hestenes_third`, `hestenes_inverse_second`,
 `hestenes_inverse_third` in `proofs/GacalcProofs/ReciprocalFrame2D.lean` /
 `ReciprocalFrame3D.lean`, 2026-12-10), along with the rest of `frame.py`: see
 `tasks/reference/lean-ga-proof-architecture.md` (coverage map).

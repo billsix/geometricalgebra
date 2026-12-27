@@ -36,7 +36,7 @@ theorem normSq_reflectVec {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
   exact (normSq_eq_proj_add_reject hd_isv hv_isv hd).symm
 
 -- twin: GacalcProofs.G3.reflectVec_eq_sandwich
-/-- **The reflection as a product:** `reflect_d v = d * v * d⁻¹` (the book's `eq-reflect-sandwich`), for a
+/-- **The reflection as a product:** `reflect_d v = d*v*d⁻¹` (the book's `eq-reflect-sandwich`), for a
     nonzero vector `d` and a vector `v`. The part of `v` along `d` commutes with `d` and stays; the part
     across anticommutes and is negated. -/
 theorem reflectVec_eq_sandwich {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
@@ -51,7 +51,7 @@ theorem reflectVec_eq_sandwich {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVect
     rw [proj, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul]
   have across : mul d (sub v (proj d v)) = neg (mul (sub v (proj d v)) d) :=
     vec_anticomm_perp hd_isv hrv (by rw [dot_comm]; exact reject_perp_dot d v hdd)
-  -- so `d` moves past both, the across part picks up a sign, and `d * d⁻¹ = 1`
+  -- so `d` moves past both, the across part picks up a sign, and `d*d⁻¹ = 1`
   have key : mul (mul d (add (proj d v) (sub v (proj d v)))) (inverse d)
       = sub (proj d v) (sub v (proj d v)) := by
     rw [GacalcProofs.G3.mul_add, GacalcProofs.G3.add_mul, along, across, GacalcProofs.G3.neg_mul,
@@ -87,7 +87,7 @@ theorem reflectVec_twice {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
 
 /-! ## Reflection in a plane, and across the plane's normal -/
 
-/-- **The dual of a plane is a vector**: for a bivector `B`, `dual B = B * I⁻¹` has only grade-1
+/-- **The dual of a plane is a vector**: for a bivector `B`, `dual B = B*I⁻¹` has only grade-1
     parts. -/
 theorem isVector_dual_of_isBivector {B : G3} (hB : IsBivector B) : IsVector (dual B) := by
   obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
@@ -130,11 +130,11 @@ theorem normSq_reflectPlane {B v : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0
   simp only [normSq, neg, mul, reverse]
   ring
 
-/-- **A plane is its normal times `I`**: `B = (dual B) * I`, since `dual B = B * I⁻¹`. -/
+/-- **A plane is its normal times `I`**: `B = (dual B)*I`, since `dual B = B*I⁻¹`. -/
 theorem dual_mul_I (B : G3) : mul (dual B) I = B := by
   rw [dual, GacalcProofs.G3.mul_assoc, ← I_mul_comm I_inv, I_mul_I_inv, GacalcProofs.G3.mul_one]
 
-/-- `I * B⁻¹ = n⁻¹` for a plane `B` and its normal `n = dual B`: both are `n / |B|²`. -/
+/-- `I*B⁻¹ = n⁻¹` for a plane `B` and its normal `n = dual B`: both are `n / |B|²`. -/
 theorem I_mul_inverse_biv {B : G3} (hB : IsBivector B) :
     mul I (inverse B) = inverse (dual B) := by
   have hrev : mul I (reverse B) = dual B := by
@@ -145,8 +145,8 @@ theorem I_mul_inverse_biv {B : G3} (hB : IsBivector B) :
 
 -- twin: GacalcProofs.G3.biv_sandwich_eq_normal_sandwich
 /-- **The plane and its normal give the same sandwich** (the book's `reflection-3d.rst`):
-    `B * x * B⁻¹ = n * x * n⁻¹` for a plane `B` with normal `n = dual B`. Write `B = n * I`; `I` commutes
-    with everything, so it slides past `x`, and `I * B⁻¹ = n⁻¹`. -/
+    `B*x*B⁻¹ = n*x*n⁻¹` for a plane `B` with normal `n = dual B`. Write `B = n*I`; `I` commutes
+    with everything, so it slides past `x`, and `I*B⁻¹ = n⁻¹`. -/
 theorem biv_sandwich_eq_normal_sandwich {B : G3} (hB : IsBivector B) (x : G3) :
     mul (mul B x) (inverse B) = mul (mul (dual B) x) (inverse (dual B)) := by
   conv_lhs => rw [← dual_mul_I B]
@@ -160,6 +160,7 @@ namespace GacalcProofs.G2
 /-- Reflection of `v` across the vector `d` in 𝒢₂: `reflect_d v = proj_d v − reject_d v`. -/
 noncomputable def reflectVec (d v : G2) : G2 := sub (proj d v) (reject d v)
 
+-- twin: GacalcProofs.G2.reflectVec_eq
 /-- **Reflection is twice the projection minus the vector** (𝒢₂): `reflect_d v = 2*proj_d v − v`. -/
 theorem reflectVec_eq {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd : normSq d ≠ 0) :
     reflectVec d v = sub (smul 2 (proj d v)) v := by
@@ -167,7 +168,7 @@ theorem reflectVec_eq {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd
   ext <;> simp only [sub, smul] <;> ring
 
 -- twin: GacalcProofs.G2.reflectVec_eq_sandwich
-/-- **The reflection as a product, 𝒢₂:** `reflect_d v = d * v * d⁻¹` for a nonzero vector `d` and a vector
+/-- **The reflection as a product, 𝒢₂:** `reflect_d v = d*v*d⁻¹` for a nonzero vector `d` and a vector
     `v`: the part along `d` commutes with `d` and stays, the part across anticommutes and is negated.
     The easy case `d = e₁` multiplies out to `(x, y) ↦ (x, −y)`. -/
 theorem reflectVec_eq_sandwich {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
@@ -182,7 +183,7 @@ theorem reflectVec_eq_sandwich {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVect
     rw [proj, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_mul]
   have across : mul d (sub v (proj d v)) = neg (mul (sub v (proj d v)) d) :=
     vec_anticomm_perp hd_isv hrv (by rw [dot_comm]; exact reject_perp_dot d v hdd)
-  -- so `d` moves past both, the across part picks up a sign, and `d * d⁻¹ = 1`
+  -- so `d` moves past both, the across part picks up a sign, and `d*d⁻¹ = 1`
   have key : mul (mul d (add (proj d v) (sub v (proj d v)))) (inverse d)
       = sub (proj d v) (sub v (proj d v)) := by
     rw [GacalcProofs.G2.mul_add, GacalcProofs.G2.add_mul, along, across, GacalcProofs.G2.neg_mul,

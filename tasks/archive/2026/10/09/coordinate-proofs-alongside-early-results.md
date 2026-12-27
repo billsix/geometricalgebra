@@ -71,10 +71,10 @@ have content.
 1. *"In 2D, rotations commute"* (`proof-rotate-from-a-to-b.rst` › "The collapse") — was
    asserted and used, never shown. The page now expands `r(r(v; θ₁); θ₂)` by hand with
    the angle-addition identities to `r(v; θ₁ + θ₂)`, which is symmetric in the two
-   angles. A new companion notebook `book/docs/notebooks/proof-rotate-from-a-to-b.py`
-   (linked from `rotate.rst`'s toctree) checks with symbolic coordinates: commutation in
-   the angle form and in the `(cos, sin)` form, the three-turn sandwich collapsing to
-   the single rotation, and that rotation carrying `a` to `(|a|/|b|) b` — every
+   angles. A new companion notebook `notebooks/proof-rotate-from-a-to-b.py` (linked from
+   `rotate.rst`'s toctree) checks with symbolic coordinates: commutation in the angle
+   form and in the `(cos, sin)` form, the three-turn sandwich collapsing to the single
+   rotation, and that rotation carrying `a` to `(|a|/|b|) b` — every
    `symbolically_equal` is `True`. Lean: `rot_comm` in `Rotation2D.lean` (`rot_add`
    twice and `add_comm`) and `rotPlane_comm` in `RotateFromTo2D.lean` (`rotPlane_comp`
    twice and two `ring`-proved scalar rewrites; no unit constraint, any `v`) — house

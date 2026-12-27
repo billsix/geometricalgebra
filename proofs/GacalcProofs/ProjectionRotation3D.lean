@@ -144,13 +144,13 @@ theorem normSq_mul_vec {M a : G3} (ha : IsVector a) :
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec ha
   simp only [normSq, mul, reverse, vec]; ring
 
-/-- **The projection is one scalar times a polynomial:** `project_B v = (1/|B|²) * ((v·B) * B̃)`.
+/-- **The projection is one scalar times a polynomial:** `project_B v = (1/|B|²)*((v·B)*B̃)`.
     Unfolds `inverse`; lets a proof pull the only division out before it touches coordinates. -/
 theorem project_onto_eq_smul (B v : G3) :
     project_onto B v = smul (1 / normSq B) (mul (inner_vb v B) (reverse B)) := by
   rw [project_onto, inverse, GacalcProofs.G3.mul_smul]
 
-/-- **The rejection is one scalar times a polynomial:** `reject_B v = (1/|B|²) * ((v∧B) * B̃)`. -/
+/-- **The rejection is one scalar times a polynomial:** `reject_B v = (1/|B|²)*((v∧B)*B̃)`. -/
 theorem reject_eq_smul (B v : G3) :
     reject B v = smul (1 / normSq B) (mul (wedge v B) (reverse B)) := by
   rw [reject, inverse, GacalcProofs.G3.mul_smul]

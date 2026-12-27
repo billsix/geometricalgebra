@@ -31,8 +31,9 @@ the named corollaries. It mirrors Python's `reverse` in `src/gacalc/base.py`.
 
 The inventory in `tasks/reference/lean-ga-proof-architecture.md` was updated. A
 show-mult-style proof notebook for this was left to
-`tasks/investigate-lean-to-python-proof-notebooks.md`. Distinct from
-`tasks/lean-general-multivector-inverse.md`, which only uses `reverse_mul`.
+`tasks/archive/2026/11/18/investigate-lean-to-python-proof-notebooks.md`. Distinct from
+`tasks/archive/2026/11/18/lean-general-multivector-inverse.md`, which only uses
+`reverse_mul`.
 
 ## Verification
 

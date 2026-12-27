@@ -1,6 +1,8 @@
 # Affine lines/planes from points (calc-3 style), not origin-oriented
 
-**Status:** blocked
+**Status:** proposed — waiting on the maintainer's answers to the Open questions below
+(was `blocked`; a decision is not an outside gate; William Emerison Six
+<billsix@gmail.com>, 2026-12-26)
 
 **Priority:** 7
 
@@ -13,13 +15,6 @@ tools/points-lines-planes/intersection
 
 **Updated:** 2026-10-04 (William Emerison Six <billsix@gmail.com>) — citations
 re-verified; line-number anchor replaced by section/row names.
-
-**Blocked on:** maintainer answers the Open questions below — chiefly full PGA/CGA
-substrate vs a lightweight pedagogical representation. **This is the most
-under-specified bullet and potentially the largest (architectural).**
-
-**Recheck:** the Open questions below are answered (maintainer-gated; `/recheck-blocked`
-surfaces it).
 
 **Related:** `tasks/archive/2026/11/21/book-opening-vectors-supersede-geometry-types.md`
 (done: the book side, segments, rays and lines as `a + t * (b − a)` on
@@ -43,12 +38,11 @@ graded-notebook examples.
 ## Context (investigation 2026-08-27)
 
 - **Scope flag — this is likely large/architectural.**
-  `tasks/reference/galgebra-comparison.md` (the TL;DR table rows #7 and #9, and §
-  "Finding 1 — Metrics, signatures & frames") records that non-origin
-  lines/planes/points + meet/join/incidence need a **projective (PGA)** or **conformal
-  (CGA)** model, which needs mixed/degenerate metric signatures — listed as gap row #7
-  (signatures, "large, architectural") gating row #9 (meet/join/incidence). gacalc today
-  is **Euclidean origin-through-subspaces only**.
+  `tasks/reference/galgebra-comparison.md` (the rows "Metric signature" and "Meet, join,
+  incidence") records that non-origin lines/planes/points + meet/join/incidence need a
+  **projective (PGA)** or **conformal (CGA)** model, which needs mixed/degenerate metric
+  signatures — listed as gap row #7 (signatures, "large, architectural") gating row #9
+  (meet/join/incidence). gacalc today is **Euclidean origin-through-subspaces only**.
 - A **lightweight interim** exists as an alternative: store an offset point + a
   direction/normal blade in plain 𝒢ₙ, without a full projective model — much smaller,
   enough for calc-3 pedagogy.
@@ -61,15 +55,15 @@ graded-notebook examples.
 - If **pedagogical interim**: a point + direction/normal blade representation in 𝒢ₙ;
   constructors from 2 points (line) / 3 points (plane); standard-form ↔ object;
   graded-notebook examples.
-- If **full PGA/CGA**: this becomes the metric-signatures architectural project
-  (galgebra-comparison #7).
+- If **full PGA/CGA**: this becomes the metric-signatures architectural project (the
+  comparison's "Metric signature" row).
 
 ## Open questions
 
 1. **Full model or interim?** Do you want the full **PGA/CGA** affine-geometry substrate
-   (large, gated on metric signatures per galgebra-comparison #7), or a **pedagogical**
-   calc-3 representation (point + direction/normal blade) that skips conformal
-   machinery? *(Recommend: pedagogical interim first.)*
+   (large, gated on metric signatures, the comparison's "Metric signature" row), or a
+   **pedagogical** calc-3 representation (point + direction/normal blade) that skips
+   conformal machinery? *(Recommend: pedagogical interim first.)*
 2. **"Transform 2d into 3d"** — what does this mean: an embedding of 2D into 3D, or a
    homogeneous lift?
 3. Confirm this is distinct from the origin-through-subspace projections work

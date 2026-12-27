@@ -1,5 +1,11 @@
 # Bring every book notebook up to the teaching-style standard
 
+**Superseded in part:** values first and subtraction checks gave way to symbolic
+coordinates on 2026-11-17
+(`tasks/archive/2026/11/17/book-notebooks-symbolic-proof-style.md`), and the subtraction
+check to a chain of equalities on 2026-12-26
+(`tasks/archive/2026/12/26/equality-chains-instead-of-show-difference.md`).
+
 **Completed:** 2026-11-16 (William Emerison Six <billsix@gmail.com>; done by Claude on
 the `book-notebooks-teaching-style` branch)
 
@@ -10,9 +16,9 @@ Every book notebook with content (20 of `book/docs/notebooks/*.py`; the task fir
 `tasks/reference/book-notebook-teaching-style.md`. The ten 16-line placeholders were
 left alone; they get the standard when written. The `show_mult` tables went in first, in
 `tasks/archive/2026/11/16/book-notebooks-show-mult-tables.md`; the style of the proof
-companions moved here from `tasks/proof-notebooks-student-math-notation-style.md`, which
-keeps only the backfill of a notebook for every proof (decided by the maintainer
-2026-11-16).
+companions moved here from
+`tasks/archive/2026/12/08/proof-notebooks-student-math-notation-style.md`, which keeps
+only the backfill of a notebook for every proof (decided by the maintainer 2026-11-16).
 
 Gap survey before the revision, and what each notebook got. Codes: **L** prose math in
 backticks, not `$…$` LaTeX; **A** checks that showed nothing or gave the answer first

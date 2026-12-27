@@ -3,16 +3,16 @@
 **Completed:** 2026-11-04. Requested and decided by William Emerison Six
 <billsix@gmail.com>; implemented by the agent.
 
-**Resolved:** the "representation decision" in `tasks/define-frame.md`: a dedicated
-`Frame` class.
+**Resolved:** the "representation decision" in
+`tasks/archive/2026/11/18/define-frame.md`: a dedicated `Frame` class.
 
 **Math and design rationale:** `tasks/reference/frames-qr-and-reciprocal-frames.md`.
 
 **Follow-ups:** `tasks/archive/2026/11/04/frame-notebooks-epix.md` (the 2D/3D ePiX
 notebooks, done after the ePiX reset landed),
-`tasks/lean-frame-class-invertible-function.md` (Lean equivalents),
+`tasks/archive/2026/12/10/lean-frame-class-invertible-function.md` (Lean equivalents),
 `tasks/archive/2026/11/07/reciprocal-frame-hestenes.md` (done 2026-11-07),
-`tasks/frame-svd-investigation.md`, and
+`tasks/archive/2026/11/18/frame-svd-investigation.md`, and
 `tasks/archive/2026/11/07/frame-prefix-blades-graded-zero-seed.md` (a pre-existing bug
 found along the way).
 
@@ -122,5 +122,5 @@ decomposition with the lengths factored out.
 
 `CHANGELOG.md` `[Unreleased]` "Added: `Frame`"; the `CLAUDE.md` module-layout entry for
 `frame.py`; `tasks/reference/frames-qr-and-reciprocal-frames.md` (new);
-`tasks/define-frame.md` (representation decided, sweep unblocked);
-`tasks/lean-frame-coverage.md` (cross-link).
+`tasks/archive/2026/11/18/define-frame.md` (representation decided, sweep unblocked);
+`tasks/archive/2026/12/10/lean-frame-coverage.md` (cross-link).

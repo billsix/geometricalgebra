@@ -12,8 +12,8 @@ notebooks whose figures showed it); github.com/billsix/epix-mirror
 
 In the book's ePiX figures an arrow's visible tip ran past the point it was drawn to, so
 arrows that met at a point crossed. The maintainer saw it in
-`book/docs/notebooks/proof-projection.py`'s last figure, where the projection and the
-rejection add up to $a$ and their arrowheads went through each other.
+`notebooks/proof-projection.py`'s last figure, where the projection and the rejection
+add up to $a$ and their arrowheads went through each other.
 
 Measured on a 600 dpi probe (arrows drawn to a red reference line): the eepic put the
 head polygon's tip exactly on the point, and the rendered tip overshot by 2.0 pt at pen

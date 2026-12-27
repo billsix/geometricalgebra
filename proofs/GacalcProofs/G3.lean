@@ -184,7 +184,7 @@ theorem one_mul (a : G3) : mul one a = a := by simp only [mul, one]; ext <;> rin
 /-- `one` is a **right identity**. -/
 theorem mul_one (a : G3) : mul a one = a := by simp only [mul, one]; ext <;> ring
 
-/-- `zero` **annihilates** from the left: `0 * a = 0`. -/
+/-- `zero` **annihilates** from the left: `0*a = 0`. -/
 theorem zero_mul (a : G3) : mul zero a = zero := by simp only [mul, zero]; ext <;> ring
 
 /-- The product **distributes over addition on the left**. -/
@@ -292,7 +292,7 @@ theorem e_12_mul_e_3 : mul e_12 e_3 = e_123 := by
   simp only [mul, e_12, e_3, e_123]; ext <;> ring
 
 -- twin: GacalcProofs.G3.I_mul_comm
-/-- **The pseudoscalar commutes with everything in 𝒢₃:** `I * a = a * I` for every `a`. (In 𝒢₂ it
+/-- **The pseudoscalar commutes with everything in 𝒢₃:** `I*a = a*I` for every `a`. (In 𝒢₂ it
     anticommutes with vectors; in odd dimension `I` is central.) -/
 theorem I_mul_comm (a : G3) : mul I a = mul a I := by
   simp only [mul, I, e_123]; ext <;> ring
@@ -302,7 +302,7 @@ theorem I_mul_comm (a : G3) : mul I a = mul a I := by
     `e₂` past `e₃` (one flip) and cancel the rest. Three flips, so the sign is `(−1)³`. -/
 theorem I_sq : mul I I = neg one := by
   have hI : I = mul e_1 (mul e_2 e_3) := by rw [← mul_assoc, e_1_mul_e_2, e_12_mul_e_3]; rfl
-  -- one flip each: a basis vector moves left past its neighbour and the sign changes
+  -- one flip each: a basis vector moves left past its neighbor and the sign changes
   have f31 (x : G3) : mul e_3 (mul e_1 x) = neg (mul e_1 (mul e_3 x)) := by
     rw [← mul_assoc, e_3_mul_e_1, ← e_1_mul_e_3, neg_mul, mul_assoc]
   have f21 (x : G3) : mul e_2 (mul e_1 x) = neg (mul e_1 (mul e_2 x)) := by

@@ -16,9 +16,15 @@ set -euo pipefail
 TEXEXP_URL="${TEXEXP_URL:-https://github.com/billsix/tex-expression-to-png.git}"
 SRC=$(mktemp -d)
 
+# The fetch is of public source, so git must never ask for a credential: no terminal
+# prompt, no askpass window and no credential helper. A repository that is gone then
+# fails the build at once.
+export GIT_TERMINAL_PROMPT=0
+export GIT_ASKPASS=
+
 git init -q "$SRC"
 git -C "$SRC" remote add origin "$TEXEXP_URL"
-git -C "$SRC" fetch -q --depth 1 origin "$TEXEXP_COMMIT"
+git -C "$SRC" -c credential.helper= fetch -q --depth 1 origin "$TEXEXP_COMMIT"
 git -C "$SRC" checkout -q --detach FETCH_HEAD
 echo "tex-expression-to-png at $(git -C "$SRC" rev-parse HEAD)"
 

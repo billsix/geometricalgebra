@@ -43,9 +43,18 @@ late-bind the basis from `type(vector).basis_vector(i)` (module docstring
 
 - **`projection_rotation`** (`transforms.py`), **`versor_rotation`**,
   **`plane_rotation`**, **`bivector_rotation`** — different *specifications* of a
-  rotation, all funnelling through the shared **`_unit_bivector_rotor_factory`** (the
-  default `rotor_for` of `plane_rotation` and `bivector_rotation`). (The naming
-  distinguishes the rotation *spec* from its rotor *formulation*.)
+  rotation. `plane_rotation` and `bivector_rotation` build their rotor with the shared
+  **`_unit_bivector_rotor_factory`**; `projection_rotation` uses the projection formula
+  and `versor_rotation` the sandwich of `versor_from_vectors`. (The naming distinguishes
+  the rotation *spec* from its rotor *formulation*.)
+
+- **The line-to-line maps** (`transforms.py`):
+  `line_to_line_projection(from_vector, to_vector)` and
+  `line_to_line_rejection(from_vector, away_from)` are projection and rejection
+  restricted to one line, so each is an `InvertibleFunction`; the guard
+  `require_on_line` checks the input. `line_to_plane_projection` and
+  `line_from_plane_rejection` are the plane versions, and
+  `coordinate_along(vector, along)` reads the number `vector` is of `along`.
 
 - **The zero-vector rule** (2026-11-10) — every from/to factory (`projection_rotation`,
   `versor_rotation`, `MultiVectorBase.versor_from_vectors`, `rotor_from_vectors`) treats
@@ -55,6 +64,18 @@ late-bind the basis from `type(vector).basis_vector(i)` (module docstring
   vector, with a misleading "opposite directions" message or a `ZeroDivisionError`.
   Record: `tasks/archive/2026/11/10/rotation-factories-zero-vector-rule.md`;
   `tests/test_rotation_zero_vector_rule.py`.
+
+- **The opposite-vectors rule** (2026-12-26): the same four factories raise `ValueError`
+  for two vectors that point in opposite directions, through the guard
+  `MultiVectorBase.require_not_opposite`. A half turn singles out no plane, and the
+  versor `b * a + |a| * |b|` would be zero. Two parallel symbolic vectors whose signs
+  are not known are not called opposite: `versor_from_vectors` returns the versor
+  (`s * t + |s| * |t|`), and `projection_rotation`, which must choose between the
+  identity and an error, raises a `ValueError` that says it cannot tell. The 𝒢₂
+  `naturalbasis.rotation_from_to` does not use the guard: in the plane a half turn is
+  well defined. `tests/test_degenerate_input.py` pins these and the other edge cases
+  (`3 @ f`, `project_nb` outside three dimensions, `normalize` of a zero that needs
+  simplifying, floats through `scale_non_uniform`).
 
 - **`g2.rotate_90_degrees()`** (2026-09-06) — the one rotation factory that lives in a
   *generated* module, not `transforms.py`, because it is 𝒢₂-only: the quarter turn is
@@ -135,7 +156,7 @@ The one deliberate exception (2026-09-06): the `to_matrix` / `to_matrix_template
 a **function-local import** (plus `typing.TYPE_CHECKING`-guarded imports for their
 annotations), so at module-load time `functions.py` still imports nothing from gacalc
 and the graph stays acyclic. The maintainer asked for the matrix work to be reachable as
-a method on the function type; this is the cheapest shape that honours both that and the
+a method on the function type; this is the cheapest shape that honors both that and the
 leaf rule. Do not promote those imports to module level.
 
 ## Module names and the animation layer's place (decided 2026-11-18)

@@ -51,7 +51,7 @@ import gacalc.g3 as g3
 from gacalc.base import MultiVectorBase
 from gacalc.epixscene.figures import displaygraded as figures
 from gacalc.g2 import e_1, e_2
-from gacalc.nbdisplay import kind, show
+from gacalc.nbdisplay import kind, show, show_equal
 from gacalc.transforms import (
     ComposableFunction,
     InvertibleFunction,
@@ -206,7 +206,7 @@ display(figures.plane())
 # `projection_rotation(from, to)` rotates a vector by `project`/`reject` +
 # the geometric product. The *versor* way builds `R = versor_from_vectors(from, to)`
 # = `|from| * |to| + to * from` and sandwiches: `R * v * R⁻¹`. They give the **same**
-# rotation — provably, even symbolically (see `tests/test_graded.py`).
+# rotation, for every pair of vectors: the cell below shows it with symbols.
 
 # %%
 frm: g2.Vector
@@ -217,7 +217,7 @@ show(R)
 
 # %% [markdown]
 # Because `R` is not normalized, the bare sandwich `R * v * R̃` *scales* as well as
-# rotates — by `R.magnitude_squared()` (= `R R̃`). Using `R.inverse()` (which is
+# rotates — by `R.magnitude_squared()` (= `R * R̃`). Using `R.inverse()` (which is
 # `R̃ / |R|²`) divides that out, leaving a pure rotation equal to `projection_rotation`.
 
 # %%
@@ -225,9 +225,9 @@ w: g2.Vector = e_1
 label: str
 value: MultiVectorBase
 for label, value in [
-    (r"R\,\tilde R", R * R.reverse()),
-    (r"R\,w\,\tilde R", R * w * R.reverse()),
-    (r"R\,w\,R^{-1}", R * w * R.inverse()),
+    (r"R * \tilde{R}", R * R.reverse()),
+    (r"R * w * \tilde{R}", R * w * R.reverse()),
+    (r"R * w * R^{-1}", R * w * R.inverse()),
     (
         r"\mathrm{projection\_rotation}(w)",
         projection_rotation(from_vector=frm, to_vector=to)(w),
@@ -236,10 +236,15 @@ for label, value in [
     display(Math(label + " = " + value._repr_latex_().strip("$")))
 
 # %% [markdown]
-# The versor sandwich minus `projection_rotation`'s answer is $0$:
+# The versor sandwich is `projection_rotation`'s answer:
 
 # %%
-R * w * R.inverse() - projection_rotation(from_vector=frm, to_vector=to)(w)
+show_equal(
+    r"R * \vec{\mathbf{w}} * R^{-1}",
+    R * w * R.inverse(),
+    projection_rotation(from_vector=frm, to_vector=to)(w),
+    r"\text{the projection rotation}",
+)
 
 # %% [markdown]
 # The picture of that cell: the bare sandwich `R * w * R̃` turns `w` and also
@@ -346,10 +351,8 @@ show(B, B.dual(), B * B.dual())
 #
 # `vector * bivector` in 𝒢₃ is generally **vector + trivector** — grades {1,3}, the
 # **odd part** of 𝒢₃. That is the mirror of the even part {0,2} = `g3.Versor`, and it
-# has its own named type, **`g3.Odd`** (before it was registered, this widened to
-# the full `g3.G`). It is a graded *subspace*, **not** a subalgebra: odd·odd = even,
-# so `Odd * Odd` is a `Versor` — see
-# `tasks/reference/graded-subspaces-vs-subalgebras.md`.
+# has its own named type, **`g3.Odd`**. It is a graded *subspace*, **not** a
+# subalgebra: the product of two odd elements is even, so `Odd * Odd` is a `Versor`.
 
 # %%
 kind(u * B)

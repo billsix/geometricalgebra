@@ -1,10 +1,10 @@
 # Apply the 2026-11-06 naming and scope rules across geometricalgebra
 
-**Done:** 2026-11-25 (work commit; the archive move follows). Source: the maintainer
-(William Emerison Six <billsix@gmail.com>, 2026-11-06): "make a task to search through
-all of geometricalgebra and see if there is programming advice that we added that should
-be applied to the codebase, to refactor it". Deferred on 2026-11-14 so the maintainer
-could be present; approved and run on 2026-11-25 as the last of the seven repositories.
+**Done:** 2026-11-25. Source: the maintainer (William Emerison Six <billsix@gmail.com>,
+2026-11-06): "make a task to search through all of geometricalgebra and see if there is
+programming advice that we added that should be applied to the codebase, to refactor
+it". Deferred on 2026-11-14 so the maintainer could be present; approved and run on
+2026-11-25 as the last of the seven repositories.
 
 ## What this did
 
@@ -59,8 +59,8 @@ behaviour. The vendored Emacs tree and `proofs/` (Lean) are out of scope.
   - **Notebooks and figures, 1:** `mapping` into `draw` in
     `notebooks/relative-graph-paper.py`. The tool had moved the jupytext `# %%` cell
     marker above `mapping` into the function body, which merged two cells; the marker
-    was put back above `draw`, and no repository I nested has another indented cell
-    marker.
+    was put back above `draw`, and no repository this sweep nested has another indented
+    cell marker.
   - The tool skipped every helper with a doctest (`doctest` does not collect a nested
     function) and every helper named in another file (`_require_canonical_blades`,
     `draw_angle`, `arrow`, `basis_vectors`, `toggle_fullscreen`, `set_current_matrix`,
@@ -115,9 +115,10 @@ behaviour. The vendored Emacs tree and `proofs/` (Lean) are out of scope.
   `book/figures/epix`; ePiX is not in the lean image), and the OpenGL toolkit (`gl/`,
   nine nested helpers; it needs a display).
 
-## Owed
+## What was left to the maintainer
 
-- The maintainer runs `examples/grapher2d.py` and `examples/grapher3d.py` once on a real
-  display (the Light menu and `T` key were already on the list from the 2026-11-25
-  batch), to see the nested GL helpers draw.
-- `make test-full` in CI on the pushed branch is the check for the slow tests.
+- Still open on 2026-12-26: the maintainer runs `examples/grapher2d.py` and
+  `examples/grapher3d.py` once on a real display (the Light menu and `T` key were
+  already on the list from the 2026-11-25 batch), to see the nested GL helpers draw.
+- `make test-full` in CI on the pushed branch was the check for the slow tests; it has
+  run on every push since.

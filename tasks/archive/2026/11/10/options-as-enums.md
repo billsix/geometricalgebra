@@ -27,11 +27,11 @@ a caller still passing the old string gets a clear message).
   parameters.
 - **Discovery:** `tasks/adhoc/options-as-enums/discover.sh` (53 hits, logged in
   `data/hits.txt`, each read). The call sites, book notebooks
-  (`book/docs/notebooks/frame-qr-2d.py`, `frame-qr-3d.py`), tests and docs (`CLAUDE.md`,
-  three `tasks/reference/` docs) were rewritten by
-  `tasks/adhoc/options-as-enums/codemod.py` (idempotent: the second run changed
-  nothing). The enum definitions, signatures and `match` statements were edited by hand.
-  All three one-shot files were removed in the archive commit.
+  (`notebooks/frame-qr-2d.py`, `frame-qr-3d.py`), tests and docs (`CLAUDE.md`, three
+  `tasks/reference/` docs) were rewritten by `tasks/adhoc/options-as-enums/codemod.py`
+  (idempotent: the second run changed nothing). The enum definitions, signatures and
+  `match` statements were edited by hand. All three one-shot files were removed in the
+  archive commit.
 - **Decisions** (William Emerison Six <billsix@gmail.com>, 2026-11-10): plain
   `enum.Enum`, strings no longer accepted, a breaking change with a minor bump; scope
   includes `tools/` and `nbplotutils.py`. The version bump `0.0.20` → `0.1.0` was done

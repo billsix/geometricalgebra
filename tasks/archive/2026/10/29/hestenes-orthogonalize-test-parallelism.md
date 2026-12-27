@@ -28,9 +28,10 @@ In `tests/test_frame.py`, the four reverse-variant tests were renamed
 The `_prev_blade_magnitude_squared` factor helper was removed, and with it the
 now-unused `content` / `Real` / `Sequence` imports. The leading comment block was
 reframed from "equivalence up to a positive scalar" to "parallel to rejection", noting
-the exact scale is pinned elsewhere. `tasks/define-frame.md`'s 2026-09-02 record got a
-2026-10-29 note on the rename/re-scope, and `tasks/reference/design-decisions.md`'s "two
-orthogonalizations" bullet was updated in the session-end sweep.
+the exact scale is pinned elsewhere. `tasks/archive/2026/11/18/define-frame.md`'s
+2026-09-02 record got a 2026-10-29 note on the rename/re-scope, and
+`tasks/reference/design-decisions.md`'s "two orthogonalizations" bullet was updated in
+the session-end sweep.
 
 ## Decision
 

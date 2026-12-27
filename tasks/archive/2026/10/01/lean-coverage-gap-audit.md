@@ -30,8 +30,8 @@ Filed 7 gap tasks (grouped to avoid stub-spam): reflect, normalize, predicates,
 grade-projection, contractions, measures, exp. All were subsequently proven in Lean and
 archived (`tasks/archive/2026/10/02/lean-proof-*.md`); the only gap left open was
 general `content` (blocked on the dimension-general `Gn` layer,
-`tasks/lean-general-gn-product-and-hestenes-dot-wedge.md`). Gaps already owned by an
-existing task were NOT re-filed: general graded `inner_product`
+`tasks/archive/2026/12/19/lean-general-gn-product-and-hestenes-dot-wedge.md`). Gaps
+already owned by an existing task were NOT re-filed: general graded `inner_product`
 (`lean-general-gn-product-and-hestenes-dot-wedge`), general mixed-grade `inverse`
 (`lean-general-multivector-inverse`), and the dot/wedge/pseudoscalar 3D-from-rotation
 derivations

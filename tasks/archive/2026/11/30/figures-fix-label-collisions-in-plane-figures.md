@@ -7,11 +7,11 @@
 
 ## What was asked
 
-In several live plane figures one label is drawn on top of another, usually a result's
+In several live plane figures one label was drawn on top of another, usually a result's
 label on a basis vector's label. The archived grid task listed five; a second look at
-the contact sheets found five more of the same kind. Done = in each figure below every
-label can be read, `make format`, `make check-notebooks` and `make docs` pass, and a
-contact sheet of the changed figures has been looked at.
+the contact sheets found five more of the same kind. Done meant that in each figure
+below every label could be read, that `make format`, `make check-notebooks` and
+`make docs` passed, and that a contact sheet of the changed figures had been looked at.
 
 ## Background
 

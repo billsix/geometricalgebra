@@ -78,7 +78,7 @@ What follows from the shape:
   base case at the special argument is a consistency check, not the base case's
   justification. That check is Lean's `proj_onto_x_axis` (`NaturalBasis2D.lean`,
   `NaturalBasis.lean`).
-- **Each case is a labelled equation**, and the general case cites the base case with
+- **Each case is a labeled equation**, and the general case cites the base case with
   `` :eq:`label`  ``, as every use of a named operation cites its version.
 - **Code names are not book names.** Python and Lean need distinct identifiers for the
   base case, the general case and each method (`rotate_90_degrees` and `rotate`; `proj`
@@ -226,7 +226,7 @@ Design rules (William Emerison Six <billsix@gmail.com>, 2026-11-15):
   `rotPlane_fromTo_eq_rotateFromToProj` ties it to the page.
 
 - **Names (2026-11-16):** projection and rejection are `proj_a(x)` and `rej_a(x)` in
-  every version, never `P`. Each version is a labelled equation, and each use cites it:
+  every version, never `P`. Each version is a labeled equation, and each use cites it:
   Step 2's base cases `eq-bootstrap-projection-base`, definition
   `eq-bootstrap-projection-definition`, formulas `eq-bootstrap-projection` /
   `eq-bootstrap-rejection`; Step 5's `eq-bootstrap-projection-product` /
@@ -317,17 +317,18 @@ rotor) is the later payoff, written up in `book/docs/rotation-from-vectors.rst`
 (`tasks/archive/2026/10/19/book-rotation-from-vectors-no-angle.md`).
 
 **The uniform 3-rotation tool** (`CrossNaturalBasis.lean`): `rotYZ` (the third plane
-rotation, e₂ * e₃ about `e₁`) + its toolkit
-(`rotYZ_smul`/`rotYZ_sub`/`rotYZ_preserves_dot`/`rotYZ_vec`/ `rotYZ_fixes_e1`, and the
-`rotXZ_sub`/`rotXY_vec`/`rotXZ_vec` companions); `reduceToPlane`
-(`rotYZ ∘ rotXZ ∘ rotXY`) with `reduceToPlane_a_on_e1` (`a ↦ |a| * e₁`) and
-`reduceToPlane_b_in_plane` (reduced `b` has `.c3 = 0` — so **both** vectors are in the
-e₁ * e₂ plane); equivariance of all three operations under all three rotations
-(`proj_rotYZ_equivariant`, `vecReject_rotXZ/YZ_equivariant`,
-`cross_rotXY/XZ/YZ_equivariant`); and the elementary 2-D evals in the reduced frame —
-`proj_reduced`, `vecReject_reduced`, `cross_reduced`
-(`cross (|a| * e₁) (b₁,b₂,0) = (0,0,|a| * b₂)`). project/reject/cross all run through
-the one 3-rotation frame uniformly.
+rotation, e₂ * e₃ about `e₁`) + its toolkit (`rotYZ_apply`/`rotYZ_vec`/`rotYZ_fixes_e1`/
+`rotYZ_aligns_yz`/`rotYZ_inv`, the `rotXY_vec`/`rotXZ_vec` companions, and
+`isVector_rotXY`/`XZ`/`YZ`); `reduceToPlane` (`rotYZ ∘ rotXZ ∘ rotXY`) with
+`reduceToPlane_a_on_e1` (`a ↦ |a| * e₁`) and `reduceToPlane_b_in_plane` (reduced `b` has
+`.c3 = 0` — so **both** vectors are in the e₁ * e₂ plane); equivariance of the cross
+product under all three rotations (`cross_rotXY/XZ/YZ_equivariant`, and for the whole
+reduction `cross_reduceToPlane_equivariant`); the elementary 2-D evaluation in the
+reduced frame, `cross_reduced` (`cross (|a| * e₁) (b₁,b₂,0) = (0,0,|a| * b₂)`); and the
+way back, `unreduceToPlane` with `unreduceToPlane_reduceToPlane`, ending in
+`cross_via_reduction`. The file proves the reduction for the cross product only:
+projection and rejection are reduced in `NaturalBasis.lean` with two rotations
+(`proj_rotXY_equivariant`, `proj_rotXZ_equivariant`, `vecReject_rotXY_equivariant`).
 
 **Step 3 — the general rotation from project/reject** (`ProjectionRotation3D.lean`):
 `projRotation f t v = (project_{f∧t} v)·f̂·t̂ + reject_{f∧t} v` (mirrors the Python
@@ -370,10 +371,9 @@ route-equivalence).
 
 **Cross-product capstone — done** (2026-10-22, `cross_via_reduction` in
 `proofs/GacalcProofs/CrossNaturalBasis.lean`, all three forms: Lean + symbolic-Python
-notebook + book page). **Not yet done:** the maintainer's voice pass on the drafted book
-pages + notebooks (`tasks/proof-projection-book-voice-pass.md`, which also holds the
-remaining book/notebook ideas; the new `proof-cross` page/notebook join that voice-pass
-queue).
+notebook + book page). The maintainer's voice pass on the drafted book pages and
+notebooks, `proof-cross` included, is the open task
+`tasks/proof-projection-book-voice-pass.md`.
 
 ## Where it belongs
 

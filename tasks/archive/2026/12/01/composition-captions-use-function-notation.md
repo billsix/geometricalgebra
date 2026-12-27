@@ -41,8 +41,8 @@ has no `\Box` (nor `\square`). The labels kept `\Box`, as the book writes it, an
 `nbplotutils.mathtext_title` swaps in the Unicode `□` for the 11 plot titles of
 `displaytransforms` and `displayg2transforms`. ePiX captions go through LaTeX and take
 the label as it is (checked in `relative-graph-paper`). The maintainer then asked for
-`tasks/port-explorations-to-epix.md`, which moves those plots to ePiX and removes the
-helper.
+`tasks/archive/2026/12/01/port-explorations-to-epix.md`, which moves those plots to ePiX
+and removes the helper.
 
 Gates, in the image: `make format`'s steps clean; 1441 tests passed (3 skipped, slow
 ones deselected); the generator deterministic; doc-region markers OK; pyright over
