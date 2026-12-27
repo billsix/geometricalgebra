@@ -28,7 +28,6 @@ from collections.abc import Callable, Generator, Mapping, Sequence
 from itertools import chain, combinations
 from typing import TypeIs
 
-import numpy as np
 import sympy
 
 from gacalc.functions import (
@@ -781,6 +780,49 @@ def resolve_float_tolerance(
         float_close_to_zero
         if float_close_to_zero is not None
         else has_float_coefficients(values)
+    )
+
+
+#: How small, relative to the product of its operands' lengths, a float product may
+#: be and still count as zero (``is_negligible_product``).
+_PRODUCT_REL_TOL: float = 1e-5
+
+
+def is_negligible_product(
+    product: "MultiVectorBase",
+    operands: Sequence["MultiVectorBase"],
+) -> bool:
+    """Whether a float ``product`` of vectors is zero beside its operands' lengths.
+
+    The floating-point test behind :meth:`MultiVectorBase.is_orthogonal_to`,
+    :meth:`MultiVectorBase.is_parallel_to` and
+    :func:`gacalc.frame.are_linearly_independent`:
+    ``|product| <= 1e-5 * |v_1| * … * |v_k|``.  For an inner product of two
+    vectors that is ``|cos(θ)| <= 1e-5``, and for their outer product
+    ``|sin(θ)| <= 1e-5``, so the answer depends on the angle and not on how
+    long the vectors are.
+
+    When an operand has length zero, or the lengths' product rounds to zero,
+    the product is zero too and the answer is ``True``.
+
+    >>> from gacalc.gn import e_1, e_2
+    >>> a: MultiVectorBase = 1e-3 * e_1
+    >>> is_negligible_product(a.inner_product(a), [a, a])
+    False
+    >>> b: MultiVectorBase = 1e6 * e_1 + 1e-3 * e_2
+    >>> is_negligible_product(b.outer_product(1e6 * e_1), [b, 1e6 * e_1])
+    True
+
+    Args:
+        product: the inner or outer product of ``operands``.
+        operands: the vectors that were multiplied.
+
+    Returns:
+        ``True`` when the product's magnitude is at most ``1e-5`` of the
+        product of the operands' magnitudes.
+    """
+    return float(product.magnitude()) <= _PRODUCT_REL_TOL * math.prod(
+        float(v.magnitude()) for v in operands
     )
 
 
@@ -2491,10 +2533,12 @@ class MultiVectorBase(abc.ABC):
 
         Args:
             other: the other vector.
-            float_close_to_zero: ``True`` tests the inner product with a ``numpy``
+            float_close_to_zero: ``True`` tests the inner product with a
                 floating-point tolerance, ``False`` exactly; ``None`` (the default)
                 uses the tolerance when either vector holds floats
-                (:func:`resolve_float_tolerance`).
+                (:func:`resolve_float_tolerance`).  The tolerance is relative to
+                the vectors' lengths, ``|A · B| <= 1e-5 * |A| * |B|``, which is
+                ``|cos(θ)| <= 1e-5`` (:func:`is_negligible_product`).
 
         Returns:
             bool: ``True`` iff ``A · B`` is (approximately) zero.
@@ -2530,12 +2574,7 @@ class MultiVectorBase(abc.ABC):
             )
 
         return bool(
-            np.isclose(
-                float(self.inner_product(other).scalar_part()),
-                float(0.0),
-                rtol=1e-5,
-                atol=1e-5,
-            )
+            is_negligible_product(self.inner_product(other), (self, other))
             if resolve_float_tolerance(float_close_to_zero, (self, other))
             else (self.inner_product(other) == type(self).zero())
         )
@@ -2608,7 +2647,7 @@ class MultiVectorBase(abc.ABC):
 
         wedge: typing.Self = self.outer_product(other)
         if resolve_float_tolerance(float_close_to_zero, (self, other)):
-            return wedge.isclose(type(self).zero(), rel_tol=1e-5, abs_tol=1e-5)
+            return is_negligible_product(wedge, (self, other))
         return bool(wedge == type(self).zero())
 
     def scalar_part(self) -> Real:

@@ -77,6 +77,15 @@ the `git log` and `tasks/archive/` for the older history.
   `g2.G.from_blade_dict({(3,): 1})`). It used to drop the blade and return a value that
   was not the one asked for. `Gn.from_blade_dict` holds any blade and is unchanged.
 
+- **Breaking:** with float input, `is_orthogonal_to`, `is_parallel_to`,
+  `frame.are_linearly_independent` (and so `is_frame` and `Frame`) judge the product
+  beside the vectors' lengths: `|a · b| <= 1e-5 * |a| * |b|`, and the same for the
+  wedge. They compared the product with the fixed `1e-5`, so
+  `(1e-3 * e_1).is_orthogonal_to(1e-3 * e_1)` was `True`, two perpendicular vectors of
+  length 0.003 were not a frame, and long vectors a small angle apart were never
+  parallel. The answer now depends on the angle only. Exact and symbolic input is
+  unchanged. New: `base.is_negligible_product`, the shared test.
+
 - `project` is linear over a value of several grades: `project(onto=e_1)(2 + 1 * e_1)`
   returned zero and now returns `2 + 1 * e_1`, each grade projected by itself.
 
