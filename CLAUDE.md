@@ -568,12 +568,12 @@ containerized `make` target over a "run it on your host" instruction.
   `pip install --force-reinstall` (`entrypoint/pyproject_requirements.py` turns the
   pyproject lists into a requirements file, since pip cannot install them without
   gacalc); `pyproject.toml` stays loose for the library's consumers. The format gate's
-  `ruff` and `ty` come from the `dev` extra, so they are pinned there too, never
-  installed from dnf (a dnf package cannot be pinned, and CI's fresh image would get a
-  newer gate than a local one). basedpyright (the Emacs language server and the
-  notebooks gate; its wheel brings Node.js, so no npm) is pinned the same way, from
-  `entrypoint/image-requirements.in`. To bump: `make update-pins` (needs the network),
-  then `make image` and the gates.
+  `ruff` and `ty` and the test gate's `pytest` come from the `dev` extra, so they are
+  pinned there too, never installed from dnf (a dnf package cannot be pinned, and CI's
+  fresh image would get a newer gate than a local one). basedpyright (the Emacs language
+  server and the notebooks gate; its wheel brings Node.js, so no npm) is pinned the same
+  way, from `entrypoint/image-requirements.in`. To bump: `make update-pins` (needs the
+  network), then `make image` and the gates.
 
 - **`make generate`** / **`make generate-all`** (g1–g5) / **`make test-all-dims`** (the
   full-dim gate: generates g1–g5, runs `ty check --no-respect-ignore-files src` over

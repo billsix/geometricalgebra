@@ -709,7 +709,7 @@ def clear_viewport(window: "GLFWWindow") -> tuple[int, int]:
     h: int
     w, h = glfw.get_framebuffer_size(window)
     GL.glViewport(0, 0, w, h)
-    mask: int = GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT  # ty: ignore
+    mask: int = GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT
     GL.glClear(mask)
     return w, h
 

@@ -1,49 +1,37 @@
 # Pin `pytest`, and regenerate `constraints.txt` with `make update-pins`
 
-**Status:** proposed — needs go-ahead
-
-**Priority:** 2
-
-**Difficulty:** 3
-
-**Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-26.
+**Completed:** 2026-12-27
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §8.1 F5
 
-## BLUF
+## What was done
 
-The test gate's runner is the one gate tool that is not pinned: `pytest` comes from dnf,
-so CI's fresh image can get a different version from a local one. And `constraints.txt`
-still carries a `uv pip compile` header that `make update-pins` has not written since
-2026-12-01. Done means `pytest` is installed in `/venv` from a pin, the dnf line is
-gone, `constraints.txt` is this project's `pip freeze`, and `make ci-local` passes.
+The maintainer asked for the work on 2026-12-27 ("make a branch, do the work").
 
-## Context
+- `pytest` is in the `dev` extra of `pyproject.toml` and `python3-pytest` is gone from
+  `entrypoint/01-install-base.sh`. The image has `/venv/bin/pytest` (9.2.0) and no
+  `/usr/bin/pytest`.
+- `constraints.txt` is `make update-pins`' `pip freeze` again (158 pins, 163 before),
+  with that target's header in place of the `uv pip compile` one.
+- The regeneration moved 48 packages. The two large jumps are `ty` 0.0.107 to 1.5.0 and
+  `PyOpenGL` 3.1.10 to 4.0.0. `matplotlib` and its dependencies, `pandas`, `bleach` and
+  `httpx` left the set; `pytest` and its dependencies joined it.
+- `PyOpenGL` 4 ships type stubs, which raised two findings in `src/gacalc/gl/`: an
+  unused `ty: ignore` in `cayley_gl.py` (removed) and a draw mode typed
+  `int | Constant` in `grapher2d.py` (now `int`, which a GL constant is).
+- `CLAUDE.md` names `pytest` among the pinned gate tools.
 
-- `entrypoint/01-install-base.sh` installs `python3-pytest`; `pytest` is in no extra and
-  not in `constraints.txt`; there is no `/venv/bin/pytest`.
-- `CLAUDE.md` ("pinned gate tools") gives the reason: "a dnf package cannot be pinned,
-  and CI's fresh image would get a newer gate than a local one". The incident that rule
-  came from: `tasks/archive/2026/12/01/fix-ci-format-ty-rule-renamed.md`.
-- `constraints.txt` last changed in `e4108196` (2026-12-03); how that edit was made is
-  not known. `make update-pins` (`Makefile`) writes a `pip freeze` with its own header.
-- The shared rule (github.com/billsix/runClaudeInContainer `CLAUDE.md`, "Python deps in
-  a container image"): `pip install --force-reinstall` every package into `/venv`, pin
-  the whole resolved set. `sympy`, `pandas`, `setuptools` and `wheel` are also installed
-  from dnf and shadowed by venv copies (the review's §8.4).
-- A doctest plugin or `pytest` option the suite relies on may behave differently in the
-  pinned version: compare the collected test count before and after (2,077 passed for
-  `make test` on 2026-12-26).
+## Checks
 
-## Plan
+A full `make image` on the new pins. The format gate passed. `pytest -m "not slow"`
+collected the same tests as before the change: 2245 passed, 2 skipped.
+`basedpyright notebooks/`: 0 errors. `make docs` and `make ci-local FULL=1` were run
+for the branch after this commit; their results are in the merge request.
 
-1. Add `pytest` to the `dev` extra or `entrypoint/image-requirements.in`; remove
-   `python3-pytest` from the dnf list.
-2. `make update-pins`; read the diff of `constraints.txt` (expect the header to change
-   and versions to move); `make image`.
-3. Confirm `/venv/bin/pytest` exists and is the one `make test` runs.
-4. Update `CLAUDE.md` where it lists the pinned tools.
+## Not done
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request. Here
-`make ci-local FULL=1`, since the image changed.
+- No window was opened with `PyOpenGL` 4: the graphers and the Cayley viewer are
+  checked by their headless tests only.
+- `sympy`, `pandas`, `setuptools` and `wheel` are still installed from dnf as well
+  (the review's §8.4). `pandas` is no longer in the pinned set, so the dnf copy is the
+  only one. No open task covers these.
