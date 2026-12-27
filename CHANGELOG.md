@@ -65,6 +65,15 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Fixed
 
+- `project` is linear over a value of several grades: `project(onto=e_1)(2 + 1 * e_1)`
+  returned zero and now returns `2 + 1 * e_1`, each grade projected by itself.
+
+- **Breaking:** `project` raises `ValueError` for an `onto` that is zero, a plain number
+  or of several grades (it returned zero), and `outer_product_of_vectors` raises
+  `ValueError` for no arguments or a non-vector (it raised `TypeError`, or wedged the
+  value in), so `project`, `reject` and `reflect` refuse such a sequence.
+
+
 - `grades()` returns the grades in increasing order. It returned them in set order,
   which can differ from the sorted lists its docstring shows.
 

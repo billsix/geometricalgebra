@@ -1,45 +1,31 @@
 # `project` returns zero for a mixed-grade value, and accepts a bad `onto`
 
-**Status:** proposed — needs go-ahead
-
-**Priority:** 2
-
-**Difficulty:** 3
-
-**Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-26.
+**Completed:** 2026-12-27
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §4.1, §4.2 F2
 
-## BLUF
+## What was done
 
-`Gn.project(onto=e_1)(2 + 1 * e_1)` returns zero, though projection is labeled linear
-and the parts project to `2` and `e_1`. Done means `project` sums the per-grade
-projection over the value's grades, validates `onto` as `reject` and `reflect` do, and
-tests hold both.
+The maintainer asked for the work on 2026-12-27 ("make a branch, do the work").
 
-## Context
+- `project` in `src/gacalc/base.py` projects a value grade by grade and sums the parts,
+  so it is linear over a value of several grades: `project(onto=e_1)(2 + 1 * e_1)` is
+  `2 + 1 * e_1`, where it was zero. The result is built in the value's own type.
+- `onto` is checked when the function is made: `TypeError` for something that is neither
+  a multivector nor a sequence of them, `ValueError` for zero, a plain number or a value
+  of several grades.
+- `outer_product_of_vectors` calls `require_vectors`, so `project`, `reject` and
+  `reflect` refuse an empty sequence or one holding a non-vector with a `ValueError`
+  that names the caller.
+- Tests: `tests/test_project_mixed_grades.py` (ten: `Gn` with numbers and symbols, g2,
+  g3 onto a plane, and each bad `onto`), and a doctest on `project`.
+- `CHANGELOG.md`: Fixed, with the new errors marked breaking.
 
-- Reproduced in the container on 2026-12-26: `Gn.project(onto=e_1)(2 + 1 * e_1)` and
-  `Gn.project(onto=e_1)(1 * e_1 + (e_1 ^ e_2))` both return zero.
-- The code: `project` in `src/gacalc/base.py` (find the grade test with
-  `git grep -n "def project" src/gacalc/base.py`). The 2026-11-08 review's §4.1 fix
-  covered pure grades; this is its mixed-grade remainder.
-- `onto` is not validated: `project(onto=zero)` returns zero where `reject` and
-  `reflect` raise; `project(onto=Gn.from_real(5))` returns zero; `project(onto=[])`
-  raises `TypeError`; a list holding a bivector is accepted, because
-  `outer_product_of_vectors` never calls `require_vectors`.
-- Guards are written with `@validation_guard` and raise from the code that discovers the
-  fault (`tasks/reference/python-coding-standard-gacalc.md`).
-- `tasks/generalize-reject-reflect-higher-grade.md` is the open task on the neighboring
-  functions; read it so the two agree.
+## Checks
 
-## Plan
+`pytest -m "not slow"`: 2245 passed, 2 skipped. The format gate passed.
 
-1. Failing tests first: linearity over a mixed-grade value in `Gn`, g2 and g3, numeric
-   and symbolic; each bad `onto`.
-2. Sum the per-grade branch over `grades()`.
-3. Add the `onto` guards; call `require_vectors` in `outer_product_of_vectors`.
-4. A doctest on `project` showing a mixed-grade input. `CHANGELOG.md`: Fixed.
+## Not done
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
+The tests were written with the fix, not run against the old code first; the old
+behavior is the one the review reproduced on 2026-12-26.
