@@ -76,10 +76,10 @@ def turn(output_number: OutputNumber) -> PendingFigure:
         turn_picture(
             length=length,
             before=with_basis_names(
-                rf"${sympy.latex(output_number(2))} * \vec{{\mathbf{{e}}}}_1$"
+                latex=rf"${sympy.latex(output_number(2))} * \vec{{\mathbf{{e}}}}_1$"
             ),
             after=with_basis_names(
-                rf"${sympy.latex(output_number(2))} * \vec{{\mathbf{{e}}}}_2$"
+                latex=rf"${sympy.latex(output_number(2))} * \vec{{\mathbf{{e}}}}_2$"
             ),
         )
     return fig_turn

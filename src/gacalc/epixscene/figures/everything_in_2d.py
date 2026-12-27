@@ -566,7 +566,7 @@ def rotation_from_e_1(
             head=P_Y,
             color=PURPLE,
             text=with_basis_names(
-                r"$R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$"
+                latex=r"$R_{\vec{\mathbf{e}}_1}^{\vec{\mathbf{a}}}(\vec{\mathbf{x}})$"
             ),
         )
     return fig
@@ -1161,14 +1161,14 @@ def turned_frame(
         arrow(
             head=P_A_TURNED,
             color=BLUE,
-            text=with_basis_names(r"$R(\vec{\mathbf{e}}_1) = \vec{\mathbf{a}}'$"),
+            text=with_basis_names(latex=r"$R(\vec{\mathbf{e}}_1) = \vec{\mathbf{a}}'$"),
             offset=Point(x=0, y=-8),
             align=LabelPos.b,
         )
         arrow(
             head=P_B_TURNED,
             color=BLUE,
-            text=with_basis_names(r"$R(\vec{\mathbf{e}}_2) = \vec{\mathbf{b}}'$"),
+            text=with_basis_names(latex=r"$R(\vec{\mathbf{e}}_2) = \vec{\mathbf{b}}'$"),
         )
         dashed_arrow(tail=P_B_TURNED, head=P_FOOT, color=BLUE)
         right_angle(
@@ -1542,7 +1542,7 @@ def sheet_turned(
             head=P_ALONG,
             color=BLUE,
             width=2.4,
-            text=with_basis_names(r"$R(\vec{\mathbf{e}}_1)$"),
+            text=with_basis_names(latex=r"$R(\vec{\mathbf{e}}_1)$"),
             offset=Point(x=8, y=4),
         )
         _addresses(
@@ -1608,13 +1608,13 @@ def unit_square_to(
         patch(corners=[ORIGIN2, P_E1, P_E1 + P_E2, P_E2], color=GRAY_FILL)
         arrow(
             head=P_E1,
-            text=with_basis_names(r"$\vec{\mathbf{e}}_1$"),
+            text=with_basis_names(latex=r"$\vec{\mathbf{e}}_1$"),
             offset=Point(x=0, y=-8),
             align=LabelPos.b,
         )
         arrow(
             head=P_E2,
-            text=with_basis_names(r"$\vec{\mathbf{e}}_2$"),
+            text=with_basis_names(latex=r"$\vec{\mathbf{e}}_2$"),
             offset=Point(x=-6, y=0),
             align=LabelPos.l,
         )

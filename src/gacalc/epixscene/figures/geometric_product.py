@@ -38,7 +38,7 @@ def rotor(
             head=P_QUARTER,
             color=BLUE,
             text=with_basis_names(
-                r"$\vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$"
+                latex=r"$\vec{\mathbf{x}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$"
             ),
             align=LabelPos.l,
         )

@@ -66,7 +66,7 @@ def landed(
         arrow(
             head=P_A_LANDED,
             color=BLACK,
-            text=with_basis_names(r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
+            text=with_basis_names(latex=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
             offset=Point(x=0, y=-10),
             align=LabelPos.b,
         )

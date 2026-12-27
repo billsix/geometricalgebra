@@ -115,7 +115,7 @@ def quarter_turn(rotated: g2.Vector) -> PendingFigure:
         angle(from_vector=e_1, to_vector=rotated)
         vectors(
             drawn=[
-                (e_1, with_basis_names(r"\vec{\mathbf{e}}_1"), BLUE),
+                (e_1, with_basis_names(latex=r"\vec{\mathbf{e}}_1"), BLUE),
                 (rotated, r"\mathrm{rotated}", GREEN),
             ]
         )
@@ -126,11 +126,13 @@ def plane() -> PendingFigure:
     """The unit plane ``e_12`` as the square that ``e_1`` and ``e_2`` span."""
     fig_5: PendingFigure
     with scene_around(points=[Point(x=-3, y=-3), Point(x=3, y=3)]) as fig_5:
-        bivector(first=e_1, second=e_2, label=with_basis_names(r"\mathbf{e}_{12}"))
+        bivector(
+            first=e_1, second=e_2, label=with_basis_names(latex=r"\mathbf{e}_{12}")
+        )
         vectors(
             drawn=[
-                (e_1, with_basis_names(r"\vec{\mathbf{e}}_1"), BLACK),
-                (e_2, with_basis_names(r"\vec{\mathbf{e}}_2"), BLACK),
+                (e_1, with_basis_names(latex=r"\vec{\mathbf{e}}_1"), BLACK),
+                (e_2, with_basis_names(latex=r"\vec{\mathbf{e}}_2"), BLACK),
             ]
         )
     return fig_5

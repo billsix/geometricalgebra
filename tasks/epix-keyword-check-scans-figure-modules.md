@@ -1,44 +1,39 @@
 # `check_epix_keywords.py` never scans the figure modules
 
-**Status:** proposed — needs go-ahead
-
-**Priority:** 4
-
-**Difficulty:** 3
-
-**Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-26.
+**Completed:** 2026-12-27
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §5.2 F8
 
-## BLUF
+## What was done
 
-The gate that requires keyword arguments in ePiX calls globs `src/gacalc/epixscene/*.py`
-without recursing, so the 58 modules of `src/gacalc/epixscene/figures/` are never
-checked. Pointed at them on 2026-12-26 it reported 38 positional arguments and 70
-unknown callees. Done means the default run covers the figure modules, its other blind
-spots are closed, and it passes.
+The maintainer asked for the work on 2026-12-27 ("make a branch, do the work").
 
-## Context
+- `tools/check_epix_keywords.py` scans `src/gacalc/epixscene/` at every depth, so the
+  figure modules under `figures/` are checked.
+- The helpers' parameter names are read from their source with `ast`; the hand-kept
+  rows for them are gone. A helper call is recognized through the file's own imports
+  from `gacalc.epixscene`, because gacalc has functions with the same bare names
+  (`in_plane`, `rotation_from_e_1`): matching by name reported 80 false findings in the
+  notebooks.
+- Dotted callees are followed, so `epix.camera.at(...)` is checked.
+- An `epix` call the table does not list is reported in every file, notebooks included.
+  The 70 "unknown callees" of the review were `sympy`, gacalc and local calls, not
+  figure calls; they are no longer reported.
+- A path given relative to the working directory, or outside the repository, no longer
+  crashes the report.
+- 40 positional arguments now carry their keyword: 38 `with_basis_names(latex=...)` in
+  the figure modules and the two `epix.camera.at(at=camera)` in `frame_scene.py` and
+  `scene3d.py`.
 
-- `tools/check_epix_keywords.py`: the non-recursive `HELPERS.glob("*.py")`; it skips any
-  callee deeper than `name.attr(...)`, which hides `epix.camera.at(camera)` in
-  `src/gacalc/epixscene/frame_scene.py` and `scene3d.py`; it drops unknown callees in
-  notebooks; it crashes on a relative path argument when there are findings; its `KNOWN`
-  table is short for two helpers, so `--fix` could write a syntax error.
-- All 38 positional findings are `with_basis_names(r"…")`.
-- The rule it enforces and the helpers: `tasks/reference/book-and-docs-pipeline.md`
-  (ePiX figures) and `CLAUDE.md`.
-- `tasks/move-generic-figure-helpers-to-epix.md` is open on the same helpers; read it
-  before changing `KNOWN`.
+## Checks
 
-## Plan
+The tool exits 0 on the tree. A probe file with a positional helper call (bare and
+through its module), a positional `epix.camera.at` and an unlisted `epix` call was
+reported on every line. The format gate (which runs the tool) and
+`pytest -m "not slow"` (2245 passed, 2 skipped) passed.
 
-1. Make the default scan recursive; fix the relative-path crash; complete `KNOWN` from
-   the helpers' signatures (read them with `ast`, so the table cannot fall behind).
-2. Decide the 70 unknown callees: add each to the table or exempt it by name with a
-   reason.
-3. Fix the 38 positional arguments and the two `epix.camera.at` calls.
-4. `make docs` and look at a sample of figures: the output should not change.
+## Not done
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
+- Methods of helper classes and nested functions are not checked; only module-level
+  functions are.
+- `make docs` was run once for the whole branch, not for this task alone.

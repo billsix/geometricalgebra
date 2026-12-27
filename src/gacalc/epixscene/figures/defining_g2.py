@@ -49,7 +49,7 @@ def resolve(a: Vector, step: Vector, values: PlotValues) -> PendingFigure:
         patch(corners=[Point(x=0, y=0), P_E1, P_E1 + P_E2, P_E2])
         note(
             at=0.5 * (P_E1 + P_E2),
-            text=with_basis_names(r"$\mathbf{e}_{12}$"),
+            text=with_basis_names(latex=r"$\mathbf{e}_{12}$"),
             color=BLUE,
         )
         dashed_arrow(tail=Point(x=0, y=0), head=P_STEP, color=GREEN)
@@ -59,9 +59,11 @@ def resolve(a: Vector, step: Vector, values: PlotValues) -> PendingFigure:
         arrow(
             head=P_E1,
             color=BLACK,
-            text=with_basis_names(r"$\vec{\mathbf{e}}_1$"),
+            text=with_basis_names(latex=r"$\vec{\mathbf{e}}_1$"),
             offset=Point(x=0, y=-8),
         )
-        arrow(head=P_E2, color=BLACK, text=with_basis_names(r"$\vec{\mathbf{e}}_2$"))
+        arrow(
+            head=P_E2, color=BLACK, text=with_basis_names(latex=r"$\vec{\mathbf{e}}_2$")
+        )
         arrow(head=P_A, color=BLACK, text=at_values(a, values)._repr_latex_())
     return fig
