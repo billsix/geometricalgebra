@@ -5,7 +5,7 @@ code that imports gacalc: renamed or removed public methods, changed defaults, c
 return types, new immutability. Not exhaustive; the bar is *"would a consumer bumping
 the pin need to migrate?"*. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com); versions match the `git` tags and PyPI
-releases.
+releases (the tags `0.0.2`, `0.0.3` and `0.1.1` have no `v`).
 
 Releases before 0.0.14 predate this changelog and are not retro-documented here — see
 the `git log` and `tasks/archive/` for the older history.
@@ -144,7 +144,7 @@ the `git log` and `tasks/archive/` for the older history.
   the same label. The book notebooks' figures use them to mark the angles a rotation
   keeps equal.
 
-## [0.3.0] — 2026-12-25
+## [0.3.0] — 2026-12-24
 
 Breaking, so a minor bump before 1.0: a scene drawn with `gacalc.gl.cayley_gl` and a
 perspective `Frustum` can look different. Nothing outside `gacalc.gl` changed.

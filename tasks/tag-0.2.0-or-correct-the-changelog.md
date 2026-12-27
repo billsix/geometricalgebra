@@ -1,7 +1,6 @@
 # No `v0.2.0` tag, and the 0.1.1 tag has no `v`
 
-**Status:** waiting on the maintainer: his tag and push on the host, and questions 2 and
-3
+**Status:** waiting on the maintainer: his `v0.2.0` tag and pushes on the host
 
 **Priority:** 4
 
@@ -53,8 +52,8 @@ part is finding the commits and printing the commands.
 
 1. Done: the release commit is found (see "Start here").
 2. The maintainer runs the three commands in decision 1 on the host.
-3. When questions 2 and 3 are answered: edit the `CHANGELOG.md` sentence and the
-   `[0.3.0]` date as answered, run the format gate, commit unsigned.
+3. Done 2026-12-27: the `CHANGELOG.md` sentence and the `[0.3.0]` date are edited
+   (decisions 2 and 3).
 4. Confirm `git tag --sort=v:refname` lists `v0.2.0`, then write the done-record and
    archive the task.
 
@@ -72,14 +71,16 @@ part is finding the commits and printing the commands.
    The pushed `v*` tag starts `lean.yml` on that commit; `make ci-local FULL=1` passed
    its Lean job on the release commit (`tasks/archive/2026/12/22/release-0.2.0.md`).
 
+2. **No `v0.1.1` tag.** A new `v*` tag would start `lean.yml` on a November commit for
+   no gain. The `CHANGELOG.md` sentence now names the three tags without a `v`: `0.0.2`,
+   `0.0.3` and `0.1.1` (`v0.0.4` to `v0.0.20` have it). (William Emerison Six
+   <billsix@gmail.com>, 2026-12-27; the agent's recommendation, accepted.)
+
+3. **`[0.3.0]` is dated 2026-12-24 in `CHANGELOG.md`**, the date of tag `v0.3.0` and its
+   commit; it said 2026-12-25. (William Emerison Six <billsix@gmail.com>, 2026-12-27;
+   the agent's recommendation, accepted.)
+
 ## Open questions
 
-Neither blocks decision 1. The task is archived once the tag exists
-(`git tag --sort=v:refname` shows `v0.2.0`) and both are answered.
-
-2. Add a `v0.1.1` tag beside `0.1.1` (`git tag v0.1.1 0.1.1^{}`)? The agent recommends
-   no: it would start `lean.yml` on a November commit for no gain. If no, the changelog
-   sentence gets "(0.1.1 and earlier are tagged without the `v`)".
-3. `[0.3.0]` is dated 2026-12-25 in `CHANGELOG.md`; the tag `v0.3.0` and its commit are
-   dated 2026-12-24. Change the changelog to 2026-12-24 (the agent's recommendation), or
-   leave it?
+None. The task is archived once the tag exists (`git tag --sort=v:refname` shows
+`v0.2.0`).
