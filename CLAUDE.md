@@ -373,6 +373,10 @@ project/reject grade-narrowing) live in:
   reverse sandwich) — any plane / representation; a versor's
   `magnitude()`/`plane_of_rotation()`/`angle()`/`conjugate()` read `r`, `I`, `θ`, `R̄`
   back out of `R = r * (cos(θ) + I * sin(θ))`
+- halfway vector: `cls.halfway_vector(a, b)` = `|b| * a + |a| * b` (equal angles with
+  both; the `h` behind `versor_from_vectors`) and `cls.halfway_vector_normalized(a, b)`
+  (that at length 1: Blinn-Phong's `H` from `L` and `V`); instance forms
+  `a.halfway_to(b)` / `a.halfway_to_normalized(b)`. Lean: `HalfwayVector.lean`
 - cross product (𝒢₃ only): `vectorcalc.cross(a, b)` = `(a ∧ b) I₃⁻¹` (the dual of the
   wedge; right-handed, `e₁ × e₂ = e₃`) / `a.cross(b)` (on 𝒢₃'s generated `Vector` a
   closed form typed `Vector -> Vector`). Dot of two vectors = `a.dot(b).scalar_part()`;

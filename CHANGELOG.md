@@ -123,6 +123,15 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Added
 
+- `halfway_vector(a, b)` and `halfway_vector_normalized(a, b)`, classmethods on every
+  multivector type, with the instance forms `a.halfway_to(b)` and
+  `a.halfway_to_normalized(b)`. The first is `|b| * a + |a| * b`, the vector that makes
+  equal angles with `a` and `b` (the `h` that `versor_from_vectors` is derived from).
+  The second is that vector at length 1: in Blinn-Phong lighting, `H` for the direction
+  to the light and the direction to the eye. It raises `ValueError` when no direction is
+  halfway (a zero vector, or opposite vectors). Lean:
+  `proofs/GacalcProofs/HalfwayVector.lean`.
+
 - `gacalc.nbdisplay.show_equal(*steps, match_terms=False)` and `equality_chain_latex`: a
   chain of equalities for a notebook, with the values checked equal and canceling or
   matching terms numbered. A long chain is one block with every `=` in one column and a

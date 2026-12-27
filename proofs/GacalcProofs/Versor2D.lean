@@ -20,7 +20,8 @@ namespace GacalcProofs.G2
 
 open Real
 
-/-- The **half-angle (bisector) vector** of `from`/`to`: `h = |to|*from + |from|*to`. -/
+/-- The **half-angle (bisector) vector** of `from`/`to`: `h = |to|*from + |from|*to`
+    (`base.py` `halfway_vector`; at length 1, `HalfwayVector.lean`). -/
 noncomputable def bisector (fromV toV : G2) : G2 :=
   add (smul (magnitude toV) fromV) (smul (magnitude fromV) toV)
 
