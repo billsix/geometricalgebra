@@ -141,3 +141,19 @@ def test_show_equal_with_matched_terms_displays_each_side(
     assert len(displayed) == 2
     assert "L" in displayed[0]
     assert "R" in displayed[1]
+
+
+def test_matched_terms_of_a_long_product_keep_every_symbol() -> None:
+    symbols: list[sympy.Symbol] = [sympy.Symbol(f"q{i}") for i in range(12)]
+    product: sympy.Expr = sympy.Mul(
+        *[symbols[i] + symbols[i + 1] for i in range(0, 12, 2)],
+        evaluate=False,
+    )
+    sides: list[nbdisplay.Side] = nbdisplay._matched_sides(
+        {(1,): product},
+        {(1,): sympy.expand(product)},
+    )
+    left: str = nbdisplay._chain_block([sides[0], sides[0]])
+    i: int
+    for i in range(12):
+        assert f"q_{{{i}}}" in left

@@ -73,6 +73,8 @@ the `git log` and `tasks/archive/` for the older history.
   `ValueError` for no arguments or a non-vector (it raised `TypeError`, or wedged the
   value in), so `project`, `reject` and `reflect` refuse such a sequence.
 
+- `show_equal(match_terms=True)` no longer prints part of a product that multiplies out
+  to more than 24 terms: such a product is written whole, as one term.
 
 - `grades()` returns the grades in increasing order. It returned them in set order,
   which can differ from the sorted lists its docstring shows.

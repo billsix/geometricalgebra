@@ -1,39 +1,30 @@
 # `show_equal(match_terms=True)` prints a truncated side for a long product
 
-**Status:** proposed — needs go-ahead
-
-**Priority:** 4
-
-**Difficulty:** 2
-
-**Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-26.
+**Completed:** 2026-12-27
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §4.1 F4
 
-## BLUF
+## What was done
 
-For a product whose expansion passes the term limit, `_uncombined_terms` returns early
-and `match_terms=True` prints what it has: 32 of 64 terms for six binomials, with two of
-the symbols missing from the left side. A displayed equation that is false. Done means
-the display is complete or the call refuses, with a test.
+The maintainer asked for the work on 2026-12-27 ("make a branch, do the work").
 
-## Context
+- `_uncombined_terms` in `src/gacalc/nbdisplay.py` returned the terms it had when a
+  product passed `_MOST_TERMS` (24), so the terms no longer summed to the expression and
+  `show_equal(match_terms=True)` printed part of a side. It now returns the product
+  whole, as one term, so its result always sums to its argument.
+- A matched display of such a product therefore shows it unexpanded, with no numbered
+  partners. The plan's other route, falling back to the unmatched chain, was not needed.
+- Tests: `test_matched_terms_of_a_long_product_keep_every_symbol` in
+  `tests/test_equality_chain.py` (six binomials, twelve symbols) and a doctest.
+- `CHANGELOG.md`: Fixed.
 
-- The code: `_uncombined_terms` and `_matched_sides` in `src/gacalc/nbdisplay.py`; the
-  limit is `_MOST_TERMS`. Reproduced in the container on 2026-12-26.
-- No notebook passes a product that long today, so nothing on a page is wrong yet.
-- The display rules: `tasks/reference/equality-chain-layout.md`.
-- `tasks/show-equal-displays-nothing.md` is the neighboring open task in the same
-  function family; doing the two together saves a notebook re-run.
-- The review also notes `match_terms=True` assigns names by count (§4.2).
+## Checks
 
-## Plan
+`pytest -m "not slow"`: 2245 passed, 2 skipped. The format gate passed. The two
+notebooks that pass `match_terms=True` (`displaymv.py`, `displayproofs.py`) hold no
+product that long, so their output is the same; they were not re-run.
 
-1. A failing test in `tests/test_equality_chain.py`: six binomials, every symbol appears
-   on the matched side.
-2. When the expansion passes the limit, fall back to the unmatched display (the agent's
-   recommendation) so nothing false is printed; `_matched_sides` checks the term count.
-3. Re-run the notebooks that pass `match_terms=True` and compare their output.
+## Not done
 
-Gates: the format gate, `make test`, `make check-notebooks`, and `make docs` where a
-book page or figure changed; `make ci-local` before the merge request.
+Names are still assigned to sides by count (the review's §4.2); that belongs to
+`tasks/show-equal-displays-nothing.md`.
