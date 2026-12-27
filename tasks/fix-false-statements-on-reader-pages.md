@@ -1,6 +1,6 @@
 # False statements and mislabeled chains on reader pages
 
-**Status:** proposed — needs go-ahead
+**Status:** approved, not started (decision recorded 2026-12-27)
 
 **Priority:** 3
 
@@ -16,6 +16,31 @@ Seven notebooks and two book pages say something false to the reader, and three
 notebooks print the wrong name beside an equality chain. Each is listed below with what
 is wrong. Done means each is corrected, the notebooks re-run, and where a statement can
 be checked a chain checks it.
+
+## Start here (cold start)
+
+- Nothing of this task is started: no code, test or page has changed for it.
+- Branch off `master` (which holds the 2026-12-26 review batch and the fixes for
+  follow-ups F2, F4, F5 and F8), commit unsigned (`git commit --no-gpg-sign`), run the
+  format gate before each commit, and `make ci-local` before asking for the merge.
+- Run project code in the container: `make shell-exec EXPOSE_PORT= CMD="..."`. The
+  everyday tests are `make shell-exec EXPOSE_PORT= CMD='pytest -m "not slow" -q'` (2245
+  passed, 2 skipped on 2026-12-27).
+- `make ci-local` leaves a lean image tagged `gacalc:latest`. Tag the full image first
+  (`podman tag localhost/gacalc:latest localhost/gacalc:full-before-ci-local`) and tag
+  it back afterwards, or ePiX and Lean are missing from later runs.
+- The gate tools are pinned in `constraints.txt` (`ty` 1.5.0, `ruff` 0.17.8, `pytest`
+  9.2.0).
+- The line numbers in Context are from commit `302dcd8a` and have moved (the 2026-12-26
+  batch edited many notebooks): find each item by its quoted text with `git grep -n`.
+- Re-run a notebook in the container; a notebook's header must match what JupyterLab
+  saves, or running it leaves a diff (`tasks/reference/demo-and-book-notebooks.md`).
+- `show_equal` raises when both ends print alike and neither is named, and lays long
+  chains out by `tasks/reference/equality-chain-layout.md`; a chain taller than a PDF
+  page fails `make docs`.
+- `book/docs/defining-g2.rst` uses "versor" in its figure's alt text, its list of kinds,
+  the parenthesis "(Some books use "versor" for a product ...)" and the paragraph on the
+  kind of a product; read all four before editing.
 
 ## Context
 
@@ -70,8 +95,17 @@ do not demonstrate (`tasks/reference/demo-and-book-notebooks.md`), and
    `make check-notebooks`, and `make docs` where a book page or figure changed;
    `make ci-local` before the merge request.
 
+## Decisions
+
+1. **`book/docs/defining-g2.rst` keeps "versor" for a scalar plus a bivector, and the
+   sentence that this agrees with "a product of vectors" in the plane goes.** (William
+   Emerison Six <billsix@gmail.com>, 2026-12-27; the agent's recommendation, accepted.)
+   - If the page still needs to mention the other usage, say only what is true: other
+     books call any product of invertible vectors a versor, and in the plane this page's
+     versors are the products of an even number of vectors.
+   - Why: every other page and the library (`versor_rotation`, the `Versor` class) use
+     the word this way; renaming the even elements would touch the whole book.
+
 ## Open questions
 
-1. `book/docs/defining-g2.rst`: keep "versor" for a scalar plus a bivector and drop the
-   sentence that it agrees with "a product of vectors" (the agent's recommendation), or
-   use another word for the even elements?
+None.
