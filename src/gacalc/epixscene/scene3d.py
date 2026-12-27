@@ -83,7 +83,7 @@ def frame_scene(
     fig: PendingFigure
     with epix.figure(lower_left=lower_left, upper_right=upper_right, size=size) as fig:
         epix.font_size(size="large")
-        epix.camera.at(camera)
+        epix.camera.at(at=camera)
         yield fig
 
 

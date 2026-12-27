@@ -2153,6 +2153,7 @@ class MultiVectorBase(abc.ABC):
             ... ) == MultiVector.zero()
             True
         """
+        MultiVectorBase.require_vectors(vectors)
         return functools.reduce(lambda a, b: a ^ b, vectors)
 
     def r_vector_part(self, r: int) -> typing.Self:
@@ -3096,6 +3097,11 @@ class MultiVectorBase(abc.ABC):
             gacalc.functions.ComposableFunction[MultiVectorBase]: the
             (non-invertible) projection ``A ↦ (A · B) * B⁻¹``.
 
+        Raises:
+            TypeError: if ``onto`` is neither a multivector nor a sequence of them.
+            ValueError: if ``onto`` is zero, a plain number or of several grades, or
+                a sequence that is empty or holds a non-vector.
+
         Examples:
             Projecting onto the natural basis keeps one coordinate. Only the
             direction of ``onto`` matters, not its length (or its sign), so
@@ -3129,6 +3135,11 @@ class MultiVectorBase(abc.ABC):
             >>> MultiVector.project(onto=e_1)(e_1 ^ e_2) == MultiVector.zero()
             True
 
+            A value of several grades projects grade by grade:
+
+            >>> MultiVector.project(onto=e_1)(2 + 1 * e_1 + 3 * e_2) == 2 + 1 * e_1
+            True
+
             Projection and rejection split a vector into its parallel and
             perpendicular parts, which sum back to it (shown for general 2-D vectors):
 
@@ -3147,30 +3158,43 @@ class MultiVectorBase(abc.ABC):
             if is_multivector_sequence(onto):
                 return cls.project(cls.outer_product_of_vectors(*onto))
 
+        if not isinstance(onto, MultiVectorBase):
+            raise TypeError(
+                "project projects onto a multivector or a sequence of vectors; "
+                f"got {onto!r}"
+            )
+        if onto == type(onto).zero() or onto.is_scalar() or not onto.is_r_vector():
+            raise ValueError(
+                f"project projects onto a nonzero blade of grade 1 or more; got {onto}"
+            )
+
+        blade: MultiVectorBase = onto
+
+        def project_r_vector(part: MultiVectorBase, r: int) -> MultiVectorBase:
+            if r == 0:  # 2.9b
+                return part
+            if r > blade.max_grade():
+                # An r-vector has no part inside a blade of lower grade s: the
+                # projection is an outermorphism, so it maps the r-vector to a
+                # wedge of r vectors in an s-dimensional subspace, which is 0.
+                # Eq. 2.9c does not apply here, because the Hestenes inner
+                # product A · B is the nonzero grade-(r - s) part of A * B.
+                return type(part).zero()
+            # 2.9c, for r <= s.  The generic product type can widen (Vector *
+            # Bivector -> G, since that product could carry a grade-3 part, which
+            # is identically zero for a projection), so keep grade r only.
+            return ((part.dot(blade)) * blade.inverse()).r_vector_part(r)
+
         def fn(value: MultiVectorBase) -> MultiVectorBase:
-            if value.is_scalar():  # 2.9b
-                return value
-            elif value.is_r_vector():  # 2.9c, for r <= s
-                grades: list[int] = list(value.grades())
-                r: int = max(grades) if grades else 0
-                if r > onto.max_grade():
-                    # An r-vector has no part inside a blade of lower grade s: the
-                    # projection is an outermorphism, so it maps the r-vector to a
-                    # wedge of r vectors in an s-dimensional subspace, which is 0.
-                    # Eq. 2.9c does not apply here, because the Hestenes inner
-                    # product A · B is the nonzero grade-(r - s) part of A * B.
-                    return type(value).zero()
-                projected: MultiVectorBase = (value.dot(onto)) * onto.inverse()
-                # P_B(A) preserves A's grade r, so the result is a grade-r blade.
-                # The generic product type can widen (e.g. Vector * Bivector ->
-                # G, since vector * bivector *could* carry a grade-3 part -- which
-                # is identically zero for a projection): keep grade r and stay in
-                # A's own type.
-                return type(value).from_blade_dict(
-                    projected.r_vector_part(r).to_blade_dict()
+            # Projection is linear, so a value of several grades projects grade by
+            # grade.  It preserves each grade, so the result fits the value's type.
+            blades: dict[Blade, Real] = {}
+            r: int
+            for r in value.grades():
+                blades.update(
+                    project_r_vector(value.r_vector_part(r), r).to_blade_dict()
                 )
-            else:
-                return (value.dot(onto)).dot(onto.inverse())  # 2.9a
+            return type(value).from_blade_dict(blades)
 
         return ComposableFunction(
             fn,

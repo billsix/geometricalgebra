@@ -654,13 +654,19 @@ _MOST_TERMS: int = 24
 
 def _uncombined_terms(expression: sympy.Expr) -> list[sympy.Expr]:
     """``expression`` multiplied out with like terms left apart, as by hand: each
-    factor's terms times each other's, in order.
+    factor's terms times each other's, in order. The terms always sum to
+    ``expression``.
 
     >>> a: sympy.Symbol
     >>> b: sympy.Symbol
     >>> a, b = sympy.symbols("a b")
     >>> _uncombined_terms((a + b) * (a - b))
     [a**2, -a*b, a*b, -b**2]
+
+    A product of more than ``_MOST_TERMS`` terms stays whole, as one term:
+
+    >>> len(_uncombined_terms((a + b) ** 5))
+    1
     """
     match expression:
         case sympy.Add():
@@ -674,7 +680,8 @@ def _uncombined_terms(expression: sympy.Expr) -> list[sympy.Expr]:
                 parts: list[sympy.Expr] = _uncombined_terms(factor)
                 terms = [left * right for left in terms for right in parts]
                 if len(terms) > _MOST_TERMS:
-                    return terms
+                    # too many to read: the product stays one term, unexpanded
+                    return [expression]
             return terms
         case sympy.Pow(base=sympy.Add() as base, exp=sympy.Integer() as power) if (
             power > 1

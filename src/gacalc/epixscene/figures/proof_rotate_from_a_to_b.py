@@ -128,7 +128,7 @@ def turn_1(
         arrow(
             head=P_A_ON_AXIS,
             color=BLACK,
-            text=with_basis_names(r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
+            text=with_basis_names(latex=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
             offset=Point(x=-6, y=-8),
             align=LabelPos.bl,
         )
@@ -151,7 +151,7 @@ def turn_2(
         arrow(
             head=P_A_ON_AXIS,
             color=BLACK,
-            text=with_basis_names(r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
+            text=with_basis_names(latex=r"$|\vec{\mathbf{a}}| * \vec{\mathbf{e}}_1$"),
             offset=Point(x=-6, y=-8),
             align=LabelPos.bl,
         )

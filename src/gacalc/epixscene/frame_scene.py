@@ -218,7 +218,7 @@ def scene_3d(
         background=BACKGROUND,
     ) as fig:
         epix.font_size(size="large")
-        epix.camera.at(camera)
+        epix.camera.at(at=camera)
         epix.pen(color=epix.black(intensity=0.5), width=0.8)
         axis: Point
         for axis in _AXIS_HEADS_3D:

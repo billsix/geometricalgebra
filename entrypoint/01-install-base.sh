@@ -20,15 +20,14 @@ fi
 
 status=0
 
-# ruff and ty are NOT here: they install into /venv from pyproject.toml's dev extra,
-# pinned in constraints.txt, so every image runs the same format gate (a dnf package
+# ruff, ty and pytest are NOT here: they install into /venv from pyproject.toml's dev
+# extra, pinned in constraints.txt, so every image runs the same gates (a dnf package
 # cannot be pinned).
 dnf install -y \
     python3 \
     python3-setuptools \
     python3-sympy \
     python3-pandas \
-    python3-pytest \
     python3-wheel \
     diffutils \
     tmux \

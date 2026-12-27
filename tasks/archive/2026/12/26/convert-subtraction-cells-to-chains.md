@@ -52,8 +52,9 @@ Eleven cells display a difference that is the result itself, not a check: `a - b
   prose and print it with `x` coordinates, as before.
 
 `tasks/show-equal-displays-nothing.md` and
-`tasks/show-equal-match-terms-truncates-long-products.md` were not done first: neither
-is approved. Their fixes will re-render these chains; no call needs to change.
+`tasks/archive/2026/12/27/show-equal-match-terms-truncates-long-products.md` were not
+done first: neither is approved. Their fixes will re-render these chains; no call needs
+to change.
 
 ## How
 

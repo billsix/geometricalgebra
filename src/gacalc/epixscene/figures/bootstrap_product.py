@@ -53,7 +53,7 @@ def quarter(b: Vector, quarter_turn: Vector, values: PlotValues) -> PendingFigur
             head=P_QUARTER,
             color=BLACK,
             text=with_basis_names(
-                r"$\vec{\mathbf{b}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$"
+                latex=r"$\vec{\mathbf{b}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$"
             ),
             align=LabelPos.l,
             offset=Point(x=-6, y=0),

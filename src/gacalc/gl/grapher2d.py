@@ -424,7 +424,7 @@ def run(
             update_dynamic_lines(lines, sample_curve(pf.fn, x_lo, x_hi, n_samples))
         curve_build_key = key
 
-    def draw_lines(vao: int, count: int, color: Color, mode: _p.GLenum) -> None:
+    def draw_lines(vao: int, count: int, color: Color, mode: int) -> None:
         GL.glUseProgram(line_pipeline.program)
         GL.glBindVertexArray(vao)
         GL.glUniform3f(line_pipeline.u_color, *color)

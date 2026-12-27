@@ -18,23 +18,23 @@ The figures under ``book/figures/epix/`` and their shared helpers in
 ``src/gacalc/epixscene/`` read like a scene description, so a call
 such as ``epix.label(at=head, offset=Point(x=7, y=0), text="$x$", align=...)`` says
 what each value is; ``polar(1, BETA)`` does not. This tool walks each figure file's
-AST and reports every positional argument to a call whose parameter names it knows
-(the ``epix`` binding's ``nb::arg`` names and the figure helpers' own parameters);
-with ``--fix`` it inserts the ``name=`` in front of each one (text edits from the
-end of the file backwards, so positions stay valid), leaving comments and layout
-alone -- run ``ruff format`` afterwards.
+AST and reports every positional argument to a figure call: a call into the
+``epix`` binding (parameter names in ``KNOWN``, from its ``nb::arg`` names) or to a
+module-level function of the figure helpers (parameter names read from the helpers'
+source, so they cannot fall behind). A helper call is recognized through the file's
+own imports from ``gacalc.epixscene``, never by its bare name, since gacalc has
+functions of the same names. With ``--fix`` it inserts the ``name=`` in front of
+each one (text edits from the end of the file backwards, so positions stay valid),
+leaving comments and layout alone -- run ``ruff format`` afterwards.
 
-Exempt: calls whose parameters are positional-only (``math.*`` and the other C
-builtins) and calls this table does not know (reported as "unknown", never
-rewritten -- extend the table instead of guessing).
-
-The notebooks that draw ePiX figures live (``notebooks/*.py`` that mention ``epix``)
-are checked too, but only their calls this table knows: the rest of a notebook is
-ordinary gacalc code, so its unknown callees are not reported.
+An ``epix`` call that ``KNOWN`` does not list is reported as "unknown" and never
+rewritten: extend the table instead of guessing. Every other call (``math``,
+``sympy``, gacalc, a local callable) is not a figure call and is left alone.
 
 Usage: ``python tools/check_epix_keywords.py [--fix] [PATH ...]``
-(default: every ``*.py`` under book/figures/epix and src/gacalc/epixscene, plus those
-notebooks). Exit 1 if any positional argument remains.
+(default: every ``*.py`` under book/figures/epix and, at any depth, under
+src/gacalc/epixscene, plus the notebooks that mention ``epix``). Exit 1 if any
+positional argument remains.
 """
 
 from __future__ import annotations
@@ -75,17 +75,9 @@ KNOWN: dict[tuple[str, str], Names] = {
     ("epix", "Path"): ["data", "closed", "filled"],
     ("epix", "Point"): ["x", "y", "z"],
     ("", "Point"): ["x", "y", "z"],
-    # the figure helpers (src/gacalc/epixscene/scene2d.py)
+    ("epix.camera", "at"): {1: ["at"], 3: ["x", "y", "z"]},
+    # gacalc.base, which the figure modules import it from
     ("", "with_basis_names"): ["latex"],
-    ("", "polar"): ["radius", "angle"],
-    ("", "vector"): ["head", "text", "offset", "align"],
-    ("", "dashed_vector"): ["tail", "head", "text", "offset", "align"],
-    ("", "parallelogram"): ["corner_a", "corner_b", "color"],
-    ("", "wedge"): ["start", "finish", "text", "radius"],
-    ("", "right_angle_marker"): ["angle", "size"],
-    ("", "right_angle_at"): ["corner", "angle", "size"],
-    ("", "leg"): ["tail", "head", "color", "text", "angle", "offset"],
-    ("", "unit_circle_scene"): ["lower_left", "upper_right", "disc"],
 }
 tint: str
 for tint in ("black", "white", "red", "green", "blue", "yellow", "cyan", "magenta"):
@@ -112,30 +104,101 @@ def apply(path: Path, edits: Sequence[tuple[int, int, str]]) -> None:
     path.write_text("\n".join(lines))
 
 
+def helper_parameters() -> dict[str, dict[str, list[str]]]:
+    """The figure helpers' module-level functions: module name, then function
+    name, then the parameter names the function takes by position."""
+    found: dict[str, dict[str, list[str]]] = {}
+    path: Path
+    for path in sorted(HELPERS.rglob("*.py")):
+        functions: dict[str, list[str]] = found.setdefault(path.stem, {})
+        node: ast.stmt
+        for node in ast.parse(path.read_text()).body:
+            if isinstance(node, ast.FunctionDef):
+                functions[node.name] = [
+                    arg.arg for arg in [*node.args.posonlyargs, *node.args.args]
+                ]
+    return found
+
+
 def main() -> int:
+    helpers: dict[str, dict[str, list[str]]] = helper_parameters()
 
     def scan(path: Path) -> tuple[list[tuple[int, int, str]], list[str]]:
         """Positional args to rewrite (lineno, col, name) and unknown-callee reports."""
 
         def names_for(key: tuple[str, str], arity: int) -> list[str] | None:
-            """The parameter list for ``key`` at this arity, if the table knows it."""
+            """The parameter list for ``key`` at this arity, if it is known."""
             entry: Names | None = KNOWN.get(key)
-            if entry is None:
-                return None
             if isinstance(entry, dict):
                 return entry.get(arity)
-            return entry
+            if entry is not None:
+                return entry
+            module: str
+            name: str
+            module, name = key
+            if not module:
+                return functions.get(name)
+            if module.partition(".")[0] in modules:
+                return helpers.get(module.rpartition(".")[2], {}).get(name)
+            return None
 
         def callee(node: ast.Call) -> tuple[str, str] | None:
-            """(module, name) for ``name(...)`` / ``module.name(...)``, else None."""
+            """(dotted module, name) for ``name(...)``, ``module.name(...)`` and
+            ``package.module.name(...)``, else None."""
             func: ast.expr = node.func
             if isinstance(func, ast.Name):
                 return ("", func.id)
-            if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name):
-                return (func.value.id, func.attr)
-            return None
+            if not isinstance(func, ast.Attribute):
+                return None
+            parts: list[str] = []
+            owner: ast.expr = func.value
+            while isinstance(owner, ast.Attribute):
+                parts.append(owner.attr)
+                owner = owner.value
+            if not isinstance(owner, ast.Name):
+                return None
+            return (".".join([owner.id, *reversed(parts)]), func.attr)
 
         tree: ast.Module = ast.parse(path.read_text())
+        # What this file can call from the figure helpers: ``functions`` by bare
+        # name, ``modules`` by the name a helper module or package is bound to.
+        functions: dict[str, list[str]] = {}
+        modules: set[str] = set()
+        rebound: set[str] = set()
+        found: ast.AST
+        for found in ast.walk(tree):
+            match found:
+                case ast.ImportFrom(module=source, names=aliases, level=level) if (
+                    level or (source or "").startswith("gacalc.epixscene")
+                ):
+                    alias: ast.alias
+                    for alias in aliases:
+                        bound: str = alias.asname or alias.name
+                        stem: str = (source or "").rpartition(".")[2]
+                        if alias.name in helpers or alias.name == "figures":
+                            modules.add(bound)
+                        elif alias.name in helpers.get(stem, {}):
+                            functions[bound] = helpers[stem][alias.name]
+                case ast.Import(names=aliases):
+                    for alias in aliases:
+                        if alias.name.startswith("gacalc.epixscene") and alias.asname:
+                            modules.add(alias.asname)
+                case ast.arg(arg=bound_name):
+                    rebound.add(bound_name)
+                case ast.Name(id=bound_name, ctx=ast.Store()):
+                    rebound.add(bound_name)
+                case _:
+                    pass
+        if path.is_relative_to(HELPERS):
+            # the file's own functions, but not a name a parameter or local also
+            # takes somewhere in the file: there the call may be to that value
+            functions.update(
+                {
+                    name: params
+                    for name, params in helpers[path.stem].items()
+                    if name not in rebound
+                },
+            )
         edits: list[tuple[int, int, str]] = []
         unknown: list[str] = []
         node: ast.AST
@@ -157,11 +220,14 @@ def main() -> int:
             )
             if params is None:
                 params = names_for(key, len(node.args))
-            if params is None:
+            if params is None and module.partition(".")[0] == "epix":
                 unknown.append(
                     f"{path.name}:{node.lineno}: "
                     f"{module + '.' if module else ''}{name}(…)"
                 )
+                continue
+            if params is None:
+                # sympy and gacalc calls, a local callable: not figure calls
                 continue
             arg: ast.expr
             param: str
@@ -186,7 +252,7 @@ def main() -> int:
     args: argparse.Namespace = parser.parse_args()
     paths: list[Path] = args.paths or [
         *sorted(FIGURES.glob("*.py")),
-        *sorted(HELPERS.glob("*.py")),
+        *sorted(HELPERS.rglob("*.py")),
         *sorted(
             p for p in NOTEBOOKS.glob("*.py") if "epix" in p.read_text(encoding="utf-8")
         ),
@@ -194,33 +260,28 @@ def main() -> int:
 
     status: int = 0
     path: Path
-    for path in paths:
+    for path in (given.resolve() for given in paths):
         edits: list[tuple[int, int, str]]
         unknown: list[str]
         edits, unknown = scan(path)
         report: str
         # a notebook's other calls are gacalc code, not figure code
-        figure_file: bool = path.resolve().is_relative_to(
-            FIGURES
-        ) or path.resolve().is_relative_to(HELPERS)
-        for report in unknown if figure_file else []:
+        for report in unknown:
             print(f"unknown callee (not rewritten): {report}")
             status = 1
         if not edits:
             continue
+        shown: Path = path.relative_to(REPO) if path.is_relative_to(REPO) else path
         if args.fix:
             apply(path, edits)
-            print(f"{path.relative_to(REPO)}: {len(edits)} keyword(s) inserted")
+            print(f"{shown}: {len(edits)} keyword(s) inserted")
         else:
             status = 1
             lineno: int
             col: int
             name: str
             for lineno, col, name in sorted(edits):
-                print(
-                    f"{path.relative_to(REPO)}:{lineno}:{col + 1}: "
-                    f"positional argument; use {name}="
-                )
+                print(f"{shown}:{lineno}:{col + 1}: positional argument; use {name}=")
     return status
 
 

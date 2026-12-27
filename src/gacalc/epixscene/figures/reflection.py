@@ -64,7 +64,7 @@ def flip(
             head=P_FLIPPED,
             color=PURPLE,
             text=with_basis_names(
-                r"$x'_1 * \vec{\mathbf{e}}_1 - x'_2 * \vec{\mathbf{e}}_2$"
+                latex=r"$x'_1 * \vec{\mathbf{e}}_1 - x'_2 * \vec{\mathbf{e}}_2$"
             ),
         )
     return fig
