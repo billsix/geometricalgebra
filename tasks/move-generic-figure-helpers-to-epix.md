@@ -55,8 +55,8 @@ Likely to move (plain points in, ePiX calls out):
 - `frame_scene.right_angle`: ePiX has `right_angle(loc, leg1, leg2, scale)`. Check
   whether gacalc's version (2D and 3D, legs given as directions) can become a call.
 - The small masked label written for the 2D notebook's rotation grid
-  (`figures/everything_in_2d.py`, `_addresses`): set the font size, mask and color,
-  draw, and set them back.
+  (`src/gacalc/epixscene/figures/everything_in_2d.py`, `_addresses`): set the font size,
+  mask and color, draw, and set them back.
 
 Gaps in ePiX itself that a helper works around, to fix at the source instead:
 
