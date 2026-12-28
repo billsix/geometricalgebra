@@ -38,12 +38,11 @@ from collections.abc import Callable, Iterator, Sequence
 from enum import Enum
 from itertools import accumulate, pairwise
 
-import numpy as np
-
 from gacalc.base import (
     MultiVectorBase,
     Real,
     describe_caller,
+    is_negligible_product,
     resolve_float_tolerance,
     validation_guard,
 )
@@ -60,11 +59,14 @@ def are_linearly_independent(
 
     The outer product of the vectors is the (signed) volume of the parallelotope
     they span; it vanishes iff they are linearly dependent.  For float vectors the
-    vanishing test is a tolerant ``np.isclose`` on the blade's magnitude (exact zero
-    would not hold after rounding); exact and symbolic vectors use the exact
-    ``≠ 0``.  ``float_close_to_zero`` overrides that choice: ``True`` forces the
-    tolerance, ``False`` exactness, and ``None`` (the default) decides from the
-    vectors (:func:`~gacalc.base.resolve_float_tolerance`).  Mirrors
+    vanishing test is a tolerance on the blade's magnitude beside the product of the
+    vectors' lengths, ``|a_1 ∧ … ∧ a_k| <= 1e-5 * |a_1| * … * |a_k|``
+    (:func:`~gacalc.base.is_negligible_product`; exact zero would not hold after
+    rounding, and the answer does not depend on how long the vectors are); exact and
+    symbolic vectors use the exact ``≠ 0``.  ``float_close_to_zero`` overrides that
+    choice: ``True`` forces the tolerance, ``False`` exactness, and ``None`` (the
+    default) decides from the vectors
+    (:func:`~gacalc.base.resolve_float_tolerance`).  Mirrors
     :meth:`MultiVectorBase.is_orthogonal_to`.
 
     Every input must be a vector (grade 1); a non-vector member is a misuse and
@@ -105,7 +107,7 @@ def are_linearly_independent(
     MultiVectorBase.require_vectors(vectors)
     blade: MultiVectorBase = MultiVectorBase.outer_product_of_vectors(*vectors)
     return (
-        not bool(np.isclose(float(blade.magnitude()), 0.0, rtol=1e-5, atol=1e-5))
+        not is_negligible_product(blade, vectors)
         if resolve_float_tolerance(float_close_to_zero, vectors)
         else blade != type(blade).zero()
     )

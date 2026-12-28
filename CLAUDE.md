@@ -230,7 +230,7 @@ to the concrete type.
 - A *blade* is a tuple of basis-vector indices, e.g. `(1, 2)` ≙ e₁ * e₂; **Euclidean
   signature is hardcoded** (eᵢeᵢ = 1). Full blade-dict contract — canonical keys and the
   `ValueError` on a non-canonical one, zero-omission, the eager/lazy hidden-zero split,
-  and the graded silent-drop ("exp() trap") — is in
+  and the graded own-blades-only raise ("exp() trap") — is in
   `tasks/reference/blade-dict-interchange.md`.
 - `Gn` (`gn.py`) is the slow-but-obviously-correct reference (eager `sympy.simplify`);
   `G` (`g*.py`) are the fast, lazy, code-generated specialized classes, provably
@@ -581,7 +581,13 @@ containerized `make` target over a "run it on your host" instruction.
 
 - **`make generate`** / **`make generate-all`** (g1–g5) / **`make test-all-dims`** (the
   full-dim gate: generates g1–g5, runs `ty check --no-respect-ignore-files src` over
-  them in full context, then the suite).
+  them in full context, then the suite). `tests/test_conformance.py`,
+  `test_sandwich_grades.py` and `test_odd.py` build their g4/g5 cases from
+  `tests/_helpers.py`'s `release_only_modules()`, and each reports a dimension that is
+  not generated as a skip (a failure under `GACALC_REQUIRE_DIMS=4,5`, which `make dist`
+  and `make test-all-dims` set). **`make dist` runs those three files before the build;
+  `make release` refuses to upload unless `make test-all-dims` passed on the same tree**
+  (its stamp is `output/test-all-dims.passed`).
 
 - **`make lean`** — build + verify the Lean 4 / Mathlib proofs in `proofs/`
   (machine-checked math behind the GA derivations; an independent oracle, NOT a check of

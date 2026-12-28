@@ -21,13 +21,17 @@ the specialized classes do not eagerly simplify.
 """
 
 import dataclasses
-import importlib
 from collections.abc import Mapping
 from itertools import chain, combinations
 from types import ModuleType
 
 import pytest
 import sympy
+from _helpers import (
+    RELEASE_ONLY_DIMENSIONS,
+    release_only_modules,
+    require_release_only_dimension,
+)
 
 import gacalc.g1 as g1
 import gacalc.g2 as g2
@@ -41,13 +45,7 @@ from gacalc.transforms import projection_rotation
 # only when generated with GACALC_DIMS=1,2,3,4,5 (make generate-all / dist / the
 # full-dim gate).  Include whichever specialized modules are present, so the
 # default suite covers g1--g3 and the full-dim gate additionally covers g4/g5.
-MODULES: dict[int, ModuleType] = {1: g1, 2: g2, 3: g3}
-_n: int
-for _n in (4, 5):
-    try:
-        MODULES[_n] = importlib.import_module(f"gacalc.g{_n}")
-    except ModuleNotFoundError:
-        pass
+MODULES: dict[int, ModuleType] = {1: g1, 2: g2, 3: g3} | release_only_modules()
 
 SPECIALIZED: dict[int, type[MultiVectorBase]] = {n: mod.G for n, mod in MODULES.items()}
 
@@ -622,3 +620,9 @@ def test_gn_is_immutable_and_unhashable() -> None:
 def test_gn_constructor_rejects_a_non_canonical_key() -> None:
     with pytest.raises(ValueError, match="not canonical"):
         Gn({(2, 1): 1})
+
+
+@pytest.mark.parametrize("n", RELEASE_ONLY_DIMENSIONS)
+def test_release_only_dimension_was_tested(n: int) -> None:
+    """A skip here means this file's 𝒢ₙ cases did not run."""
+    require_release_only_dimension(n)

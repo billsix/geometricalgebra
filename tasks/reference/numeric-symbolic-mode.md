@@ -27,8 +27,13 @@ Six <billsix@gmail.com> asked for it on 2026-11-16).
 else `base.has_float_coefficients(values)`, which treats any Python `float` or sympy
 `Float` coefficient as float input. A factory's call-time checks resolve against the
 call's input. The record is
-`tasks/archive/2026/11/18/tolerance-from-coefficient-type.md`. The inventory below
-describes the code as the research found it.
+`tasks/archive/2026/11/18/tolerance-from-coefficient-type.md`. What the tolerance is,
+for the three predicates that test a product of vectors against zero
+(`is_orthogonal_to`, `is_parallel_to`, `frame.are_linearly_independent`):
+`base.is_negligible_product`, `|product| <= 1e-5 * |v_1| * … * |v_k|`, so the answer
+depends on the angle and not on the vectors' lengths
+(`tests/test_float_predicates_scale.py`). The inventory below describes the code as the
+research found it.
 
 ## Before: three mechanisms (as researched)
 

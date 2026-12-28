@@ -65,6 +65,33 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Fixed
 
+- **Breaking:** a graded value combined with a `Gn` value, or with a value of another
+  dimension, gives the `Gn` result of the same computation, as the full class `G`
+  already did. `(1 * g2.Vector.e_1) * Gn(e_3)` returned the zero `g2.G`, `+` lost the
+  `e_3` term, and `g2.Scalar * g3.Vector` returned zero. The result type of these mixes
+  is now `Gn`, in both operand orders, for `+`, `-`, `*`, `^`, `dot`, `inner_product`
+  and the two contractions.
+
+- **Breaking:** `from_blade_dict` on a generated class raises `ValueError` on a blade
+  the class has no field for (`g3.Vector.from_blade_dict({(1, 2): 5})`,
+  `g2.G.from_blade_dict({(3,): 1})`). It used to drop the blade and return a value that
+  was not the one asked for. `Gn.from_blade_dict` holds any blade and is unchanged.
+
+- **Breaking:** with float input, `is_orthogonal_to`, `is_parallel_to`,
+  `frame.are_linearly_independent` (and so `is_frame` and `Frame`) judge the product
+  beside the vectors' lengths: `|a · b| <= 1e-5 * |a| * |b|`, and the same for the
+  wedge. They compared the product with the fixed `1e-5`, so
+  `(1e-3 * e_1).is_orthogonal_to(1e-3 * e_1)` was `True`, two perpendicular vectors of
+  length 0.003 were not a frame, and long vectors a small angle apart were never
+  parallel. The answer now depends on the angle only. Exact and symbolic input is
+  unchanged. New: `base.is_negligible_product`, the shared test.
+
+- `gacalc.gl`: two sibling groups with the same title in `cayley_gl.render_tree`, and
+  two surfaces with the same label in `grapher3d.run`'s Surface menu, each get their own
+  widget ID. With one ID, the second tree node opened and closed with the first, and the
+  second menu item did not react. A program that draws several top-level groups with
+  `render_tree` wraps each call in `imgui.push_id(index)` / `imgui.pop_id()`.
+
 - `project` is linear over a value of several grades: `project(onto=e_1)(2 + 1 * e_1)`
   returned zero and now returns `2 + 1 * e_1`, each grade projected by itself.
 

@@ -150,7 +150,7 @@ cracker_decimal
 sympy.Rational(cracker_decimal)
 
 # %% [markdown]
-# It equals $\frac{5}{6}$:
+# Is it equal to $\frac{5}{6}$? It is not:
 
 # %%
 sympy.Rational(cracker_decimal) == sympy.Rational(5, 6)

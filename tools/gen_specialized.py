@@ -4362,10 +4362,23 @@ def class_header_stmts(
                 parse_expr("Mapping[Blade, Real]"),
                 call("dict", [name_ref("blade_coef")]),
             ),
-            # loud rejection of a non-canonical key (base's shared validator) --
-            # canonical-but-foreign keys still fall through the ``d.get``s below
-            # (the documented graded silent-drop)
+            # loud rejection of a non-canonical key (base's shared validator)
             ast.Expr(value=call("_require_canonical_blades", [name_ref("d")])),
+            # and of a canonical key this class has no field for: dropping it
+            # would return a value that is not the one asked for
+            ast.Expr(
+                value=call(
+                    "_require_own_blades",
+                    [
+                        name_ref("d"),
+                        constant(tuple(blades)),
+                        name_ref("cls"),
+                        # where such a value can live: a graded type's in the
+                        # full class, the full class's in Gn
+                        constant("Gn" if len(blades) == 2**n else "the full class"),
+                    ],
+                )
+            ),
             return_stmt(ast.Call(func=name_ref("cls"), args=[], keywords=keywords)),
         ]
         return function_def(
@@ -4742,10 +4755,16 @@ def dispatch_method(
                     name_ref(full_name),
                     call("_coerce", [name_ref("self"), name_ref(full_name)]),
                 ),
+                # An operand of another representation (a Gn, another
+                # dimension's class) stays as it is: the full class cannot hold
+                # every blade of it, and its own method widens both to Gn.
                 annotated_assign(
                     "right",
-                    name_ref(full_name),
-                    call("_coerce", [name_ref(param_name), name_ref(full_name)]),
+                    name_ref("MultiVectorBase"),
+                    call(
+                        "_coerce_operand",
+                        [name_ref(param_name), name_ref(full_name)],
+                    ),
                 ),
                 # The Gn-coerce fallback returns a G_n.  The overloaded graded
                 # products/sums (return_type set, cast_self) return MultiVectorBase,
@@ -7156,7 +7175,7 @@ def generate_graded_type(spec: TypeSpec, n: int, full_name: str) -> list[ast.stm
             returns=name_ref("Real"),
         ),
         # one(): a type with no scalar slot cannot hold 1 (base's from_real(1)
-        # would silently drop it to the zero value), so it returns this algebra's
+        # would raise), so it returns this algebra's
         # Scalar instead -- the multiplicative identity, as Scalar.one() is.
         *(
             []
@@ -7811,9 +7830,11 @@ from gacalc.base import (
     Real,{tolerance_import}
     _coef_eq,
     _coerce,
+    _coerce_operand,
     _reciprocal,
     _require_canonical_blades,
-    _require_float,{operand_import}
+    _require_float,
+    _require_own_blades,{operand_import}
 )
 {functions_import}from gacalc.gn import Gn
 {transforms_import}"""

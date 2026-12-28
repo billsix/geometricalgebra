@@ -28,11 +28,15 @@ These are the runnable twin of ``proofs/GacalcProofs/Sandwich.lean``'s
 ``sandwich_fixes_own_bivector`` / ``sandwich_preserves_dot`` / grade coverage.
 """
 
-import importlib
 from types import ModuleType
 
 import pytest
 import sympy
+from _helpers import (
+    RELEASE_ONLY_DIMENSIONS,
+    release_only_modules,
+    require_release_only_dimension,
+)
 
 import gacalc.g2 as g2
 import gacalc.g3 as g3
@@ -222,13 +226,7 @@ def test_versor_sandwich_keeps_integer_input_exact(module: ModuleType) -> None:
 # `make dist`); these cases run only where they are present, as in
 # tests/test_conformance.py.  Their Versor inherits MultiVectorBase.sandwich (no
 # specialized closed form), so these check that base method on every operand grade.
-HIGH_MODULES: list[ModuleType] = []
-_name: str
-for _name in ("gacalc.g4", "gacalc.g5"):
-    try:
-        HIGH_MODULES.append(importlib.import_module(_name))
-    except ModuleNotFoundError:
-        pass
+HIGH_MODULES: list[ModuleType] = list(release_only_modules().values())
 
 # The grade-pure operand classes above grade 1, by name, in 𝒢₄ and 𝒢₅.
 _OPERAND_CLASSES: tuple[str, ...] = (
@@ -279,3 +277,9 @@ def test_versor_sandwich_higher_grades_matches_gn(
         Gn.from_blade_dict(operand.to_blade_dict())
     )
     assert Gn.from_blade_dict(rotated.to_blade_dict()) == reference
+
+
+@pytest.mark.parametrize("n", RELEASE_ONLY_DIMENSIONS)
+def test_release_only_dimension_was_tested(n: int) -> None:
+    """A skip here means this file's 𝒢ₙ cases did not run."""
+    require_release_only_dimension(n)

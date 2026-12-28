@@ -150,7 +150,7 @@ a_times_x
 
 # %%
 show_equal(
-    r"\vec{\mathbf{a}} \text{ times } \vec{\mathbf{x}}",
+    r"|\vec{\mathbf{a}}| * b'_1",
     a_times_x,
     b_1 * a_1 + b_2 * a_2,
     r"b_1 * a_1 + b_2 * a_2",
@@ -168,7 +168,7 @@ a_times_y
 
 # %%
 show_equal(
-    r"\vec{\mathbf{a}} \text{ times } \vec{\mathbf{y}}",
+    r"|\vec{\mathbf{a}}| * b'_2",
     a_times_y,
     a_1 * b_2 - a_2 * b_1,
     r"a_1 * b_2 - a_2 * b_1",

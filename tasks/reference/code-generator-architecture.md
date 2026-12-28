@@ -400,10 +400,14 @@ Structure of the emitted method:
    the `Self`-returning ops — the early-out in 1 covers it) — the graded product/sum
    table. Each arm's body is
    `result_block_stmts(result_spec, out_exprs, rename_map(...), cast, owner=self.name, via_var=param_name if cast is cast_operand else None)`.
-4. **The fallback `case _:`** — coerce both operands to the full `G_n` via the
-   module-level `_coerce(x, G_n)` helper and delegate to `G_n`'s op:
-   `return cast(<T>, fallback_node)`. This is how a `Gn`, the full class, or any foreign
-   operand is handled. `fallback_node` is passed in by the caller (e.g. `left * right`,
+4. **The fallback `case _:`** — coerce `self` to the full `G_n` with
+   `_coerce(self, G_n)` and the other operand with `_coerce_operand(x, G_n)`, then
+   delegate to `G_n`'s op: `return cast(<T>, fallback_node)`. `_coerce_operand` (in
+   `base.py`) leaves an operand of another representation as it is (a `Gn`, a class of
+   another dimension's module), because `G_n` may be unable to hold its blades; `G_n`'s
+   own method then widens both operands to `Gn`. This is how a `Gn`, the full class, or
+   any foreign operand is handled (`tests/test_mixed_representation.py`).
+   `fallback_node` is passed in by the caller (e.g. `left * right`,
    `left.inner_product(right)`).
 
 **Parameters** (the knobs the sandwich and overload work turn):

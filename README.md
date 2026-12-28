@@ -278,8 +278,18 @@ GACALC_DIMS=1,2,3,4 python tools/gen_specialized.py   # a custom subset
 never pays their cost; `make dist` / `make release` set `GACALC_DIMS=1,2,3,4,5` so g4/g5
 are generated **once at publish** and baked into the sdist/wheel — a
 `pip install gacalc` then gives you `from gacalc.g4 import G, e_1, e_2` with no
-generation needed. To exercise the full set locally (e.g. before a release), use
-`make test-all-dims` (the full-dim gate) — it generates g1–g5 and runs the suite.
+generation needed. To exercise the full set locally, use `make test-all-dims` (the
+full-dim gate, about 1.5 hours) — it generates g1–g5 and runs the suite.
+
+A release cannot be built without the g4/g5 tests having run:
+
+- `make dist` (and so `make upload` / `make upload-test`) runs the three test files that
+  build g4/g5 cases, right after generating them, and stops before the build on a
+  failure.
+- `make release` refuses to upload unless `make test-all-dims` has passed on the same
+  tree (the same commit and the same uncommitted changes).
+- In the everyday suite, each of those files reports the dimensions it could not test as
+  a skip; `pytest -rs` lists them.
 
 To add a **brand-new** dimension (say `𝒢₆`), append one entry to `ALL_ALGEBRAS`:
 

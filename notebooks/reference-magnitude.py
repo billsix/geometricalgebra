@@ -174,7 +174,8 @@ p.magnitude()
 # ### A bivector
 #
 # The magnitude of $B = \vec{\mathbf{p}} \wedge \vec{\mathbf{q}}$ is the area of the
-# parallelogram. Each squared number is the area of its shadow on a coordinate plane:
+# parallelogram. Each number that is squared is the area of its shadow on a coordinate
+# plane:
 
 # %%
 B_space: g3.Bivector = p ^ q

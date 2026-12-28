@@ -675,12 +675,16 @@ def run(
             idx: int
             surface: Surface
             for idx, surface in enumerate(surfaces):
+                # the caller chooses the labels, and two may be equal: the
+                # surface's place in the list keeps the items' IDs apart
+                imgui.push_id(idx)
                 cayley_gl.menu_action(
                     surface.label,
                     "",
                     lambda i=idx: select(i),
                     selected=(idx == view.current),
                 )
+                imgui.pop_id()
             imgui.end_menu()
         if imgui.begin_menu("Controls", True):
             _, view.dx = imgui.slider_float("Grid step dx", view.dx, 0.2, 2.0)

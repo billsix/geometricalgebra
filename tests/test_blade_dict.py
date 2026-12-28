@@ -24,8 +24,8 @@ to and from a blade dict (``Mapping[Blade, Real]``), and all shared arithmetic i
 - readers omit exact-zero coefficients and treat a missing blade as 0 —
   with the eager/lazy split: ``Gn`` simplifies a hidden zero away, the lazy
   classes keep it (structural ``!= 0`` only);
-- a graded type's ``from_blade_dict`` keeps ONLY its own blades (foreign keys
-  silently dropped — why results must be built via dispatching arithmetic);
+- a graded type's ``from_blade_dict`` holds ONLY its own blades (another key
+  raises — why results must be built via dispatching arithmetic);
 - coefficient types survive the round trip (float stays float in the lazy
   classes; ``Gn``'s eager simplify normalizes numbers to sympy).
 
@@ -153,15 +153,19 @@ def test_hidden_zero_eager_vs_lazy() -> None:
     assert lazy == g2.G.zero()
 
 
-def test_graded_from_blade_dict_keeps_only_own_blades() -> None:
-    # A graded type's from_blade_dict reads ONLY its own blade keys; anything
-    # else is silently dropped.  This is why results carrying a new grade must
-    # be built via dispatching arithmetic (e.g. Bivector + scalar -> Versor),
-    # never by from_blade_dict on the operand's type -- the trap exp() documents.
-    assert g2.Bivector.from_blade_dict({(): 7, (1, 2): 3}).to_blade_dict() == {
-        (1, 2): 3
-    }
-    assert g3.Vector.from_blade_dict({(1,): 1, (1, 2): 9}).to_blade_dict() == {(1,): 1}
+def test_graded_from_blade_dict_raises_on_a_blade_it_has_no_field_for() -> None:
+    # A graded type's from_blade_dict holds ONLY its own blades, and says so
+    # for any other key: dropping it would give a value that was not asked for.
+    # This is why results carrying a new grade must be built via dispatching
+    # arithmetic (e.g. Bivector + scalar -> Versor), never by from_blade_dict
+    # on the operand's type -- the trap exp() documents.
+    with pytest.raises(ValueError, match="Bivector cannot hold the basis blade 1"):
+        g2.Bivector.from_blade_dict({(): 7, (1, 2): 3})
+    with pytest.raises(ValueError, match="Vector cannot hold the basis blade e_12"):
+        g3.Vector.from_blade_dict({(1,): 1, (1, 2): 9})
+    # the full class holds its dimension's blades only
+    with pytest.raises(ValueError, match="G cannot hold the basis blade e_3; use Gn"):
+        g2.G.from_blade_dict({(3,): 9})
     # the Versor spans scalar + bivectors, so both survive there
     assert g2.Versor.from_blade_dict({(): 7, (1, 2): 3}).to_blade_dict() == {
         (): 7,

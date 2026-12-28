@@ -57,7 +57,7 @@ That leaves two questions, and the two pages below answer them in order.
 Later, once we have the **geometric product**, rotation gets a coordinate-free definition: the
 product of the two vectors *is* the rotation (:doc:`geometric-product`,
 :doc:`rotation-from-vectors`). The companion notebook already runs the from-to rotation in gacalc,
-as ``versor_rotation(from_vector=a, to_vector=b)``.
+as ``naturalbasis.rotation_from_to(a, b)``, the three-rotation construction of the second proof.
 
 .. toctree::
    :maxdepth: 1
