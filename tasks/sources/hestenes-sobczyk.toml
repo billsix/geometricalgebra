@@ -11,17 +11,21 @@
 # - PAGES: as cited in the code, unverified against the maintainer's copy.
 #   page_verified is false throughout. Equation numbers are bare listings, as
 #   lesson numbers are for pearson-geo.
-# - BANNER: authors and title only. Edition, publisher, year and ISBN are not
-#   stated anywhere in the code and are entered only once the maintainer confirms
-#   them from his copy.
+# - BANNER: authors and title from the code's citations; publisher, year and
+#   ISBN as read from the maintainer's hardcover copy on 2026-12-30 (D. Reidel
+#   Publishing Company, first published 1984 in hardbound, reprinted 1987 in
+#   paperback; ISBN 90-277-1673-0 hardbound, 90-277-2561-6 paperback).
 #
 # The book is all rights reserved. Add titles, numbers, pages, equation numbers
 # and own-words summaries only; never its definitions, theorem or equation
 # statements, examples or figures.
 
-citation = "Hestenes and Sobczyk, *Clifford Algebra to Geometric Calculus*"
+citation = "Hestenes and Sobczyk, *Clifford Algebra to Geometric Calculus*, D. Reidel, 1984"
 title = "Clifford Algebra to Geometric Calculus"
 authors = ["David Hestenes", "Garret Sobczyk"]
+publisher = "D. Reidel Publishing Company"
+year = 1984
+isbn = "90-277-1673-0"
 licence = "all rights reserved"
 entered = 2026-12-30
 
