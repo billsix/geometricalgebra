@@ -29,10 +29,10 @@ Read first:
 - `tasks/sources/hestenes-sobczyk.toml` — banner currently: D. Reidel Publishing
   Company, year 1984, ISBN `90-277-1673-0`, paperback reprint 1987 with ISBN
   `90-277-2561-6` recorded in the header comment.
-- `tasks/hestenes-sobczyk-bibliography-and-pages.md` — "Answers received so far": the
-  maintainer read "first published in 1984 in hardbound" from his copy (an earlier
-  reading of 1943 was corrected by him to 1984), and has no internet access at the
-  moment. The edition statement on the title page was still unanswered.
+- `tasks/hestenes-sobczyk-bibliography-and-pages.md` — "What was done": the maintainer
+  read "first published in 1984 in hardbound" from his copy (an earlier reading of 1943
+  was corrected by him to 1984), has no internet access at the moment, and no edition
+  statement is printed in his copy.
 - `~/.config/crush/reference/external-source-outlines.md` — entry IDs never change;
   banner fields are free-form top-level keys.
 

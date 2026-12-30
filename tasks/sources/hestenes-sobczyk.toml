@@ -4,8 +4,10 @@
 # Coverage is NOT recorded here: run /source-coverage hestenes-sobczyk.
 #
 # Where each field came from (2026-12-30): harvested from the Python citations in
-# src/ and tests/, surveyed by tasks/adhoc/external-source-outline-hestenes-sobczyk/
-# (discover.sh, hits.txt, classification.md). Each entry's title and summary are
+# src/ and tests/, surveyed by the audit trail in
+# tasks/adhoc/external-source-outline-hestenes-sobczyk/ (discover.sh, hits.txt,
+# classification.md; removed at archive, in git history, commit 0111291b).
+# Each entry's title and summary are
 # the project's own words, describing what the citing method computes.
 # - PAGES: confirmed against the maintainer's hardcover copy on 2026-12-30, except
 #   parity (page 8) and eq-3-1 / eq-3-2 (page 27), which are still as cited in
