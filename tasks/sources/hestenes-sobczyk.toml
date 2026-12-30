@@ -1,0 +1,157 @@
+# Outline of Hestenes and Sobczyk, Clifford Algebra to Geometric Calculus, the book
+# the library itself is implemented from. Format and rules: the
+# external-source-outlines.md reference doc of github.com/billsix/runClaudeInContainer.
+# Coverage is NOT recorded here: run /source-coverage hestenes-sobczyk.
+#
+# Where each field came from (2026-12-30): harvested from the Python citations in
+# src/ and tests/, surveyed by tasks/adhoc/external-source-outline-hestenes-sobczyk/
+# (discover.sh, hits.txt, classification.md). The book itself was not read, and no
+# chapter or section titles were invented: each entry's title and summary are the
+# project's own words, describing what the citing method computes.
+# - PAGES: as cited in the code, unverified against the maintainer's copy.
+#   page_verified is false throughout. Equation numbers are bare listings, as
+#   lesson numbers are for pearson-geo.
+# - BANNER: authors and title only. Edition, publisher, year and ISBN are not
+#   stated anywhere in the code and are entered only once the maintainer confirms
+#   them from his copy.
+#
+# The book is all rights reserved. Add titles, numbers, pages, equation numbers
+# and own-words summaries only; never its definitions, theorem or equation
+# statements, examples or figures.
+
+citation = "Hestenes and Sobczyk, *Clifford Algebra to Geometric Calculus*"
+title = "Clifford Algebra to Geometric Calculus"
+authors = ["David Hestenes", "Garret Sobczyk"]
+licence = "all rights reserved"
+entered = 2026-12-30
+
+# --------------------------------------------------------------------------- page 4
+
+[[entries]]
+id = "grades"
+page = 4
+page_verified = false
+title = "grades: r-vectors and the scalar part"
+summary = "the r-vector part of a multivector, testing for homogeneity of grade r, and reading off the scalar (grade 0) part"
+note = "Cited in src/gacalc/base.py:2169 (r_vector_part), :2208 (is_homogeneous_of_grade_r), :2256 (is_r_vector), :2656 (scalar_part). Page as cited in the code; not verified against the maintainer's copy."
+
+# --------------------------------------------------------------------------- page 5
+
+[[entries]]
+id = "reverse"
+page = 5
+page_verified = false
+title = "the reverse"
+summary = "reversing the order of the basis vectors in each blade"
+note = "Cited in src/gacalc/base.py:2730 (reverse). Page as cited in the code; not verified against the maintainer's copy."
+
+# --------------------------------------------------------------------------- page 6
+
+[[entries]]
+id = "inner-and-outer-products"
+page = 6
+page_verified = false
+title = "inner and outer products"
+summary = "the inner (dot) product and the outer (wedge) product, the grade-lowering and grade-raising parts of the geometric product"
+note = "Cited in src/gacalc/base.py:1727 (inner_product), :1827 (outer_product). Page as cited in the code; not verified against the maintainer's copy."
+
+# --------------------------------------------------------------------------- page 8
+
+[[entries]]
+id = "parity"
+page = 8
+page_verified = false
+title = "even and odd parts"
+summary = "splitting a multivector into its even-grade and odd-grade parts"
+note = "Cited in src/gacalc/base.py:2926 (even_part), :2951 (odd_part). Page as cited in the code; not verified against the maintainer's copy."
+
+# --------------------------------------------------------------------------- page 9
+
+[[entries]]
+id = "orthogonality"
+page = 9
+page_verified = false
+title = "orthogonality"
+summary = "two multivectors are orthogonal when their inner product is zero"
+note = "Cited in src/gacalc/base.py:2531 (is_orthogonal_to). Page as cited in the code; not verified against the maintainer's copy."
+
+# -------------------------------------------------------------------------- page 13
+
+[[entries]]
+id = "magnitude-and-scalar-product"
+page = 13
+page_verified = false
+title = "magnitude and the scalar product"
+summary = "the magnitude (norm) of a multivector, and the scalar product, the grade 0 part of a geometric product"
+note = "Cited in src/gacalc/base.py:1517 (magnitude), :1884 (scalar_product). Page as cited in the code; not verified against the maintainer's copy."
+
+# -------------------------------------------------------------------------- page 14
+
+[[entries]]
+id = "cosine"
+page = 14
+page_verified = false
+title = "the cosine between two multivectors"
+summary = "the cosine of the angle between two multivectors, read from their scalar product and magnitudes"
+note = "Cited in src/gacalc/base.py:2977 (cosine). Page as cited in the code; not verified against the maintainer's copy."
+
+# -------------------------------------------------------------------------- page 18
+
+[[entries]]
+id = "inverses-projection-rejection"
+page = 18
+page_verified = false
+title = "inverses, projection and rejection"
+summary = "the inverse of a blade or versor, and projecting a multivector onto a blade and rejecting the rest"
+note = "Cited in src/gacalc/base.py:2783 (inverse), :3091 (project), :3223 (reject). Page as cited in the code; not verified against the maintainer's copy."
+
+# -------------------------------------------------------------------------- page 27
+
+[[entries]]
+id = "frames"
+page = 27
+page_verified = false
+title = "frames"
+summary = "a frame is a set of vectors whose outer product is nonzero, equivalently a linearly independent set"
+note = "Cited in src/gacalc/frame.py:16 (module docstring), tests/test_frame.py:17 and :234. The reciprocal frame is also cited at src/gacalc/frame.py:244 as (H&S p. 27-28). Page as cited in the code; not verified against the maintainer's copy."
+
+# ----------------------------------------------------------------------- equations
+
+[[entries]]
+id = "eq-2-9c"
+number = "2.9c"
+title = "equation 2.9c: the projection formula"
+summary = "the projection of an r-vector onto a blade of grade s at least r, from the inner product with the blade and its inverse"
+note = "Cited in src/gacalc/base.py:3184, inside project, with no page given."
+
+[[entries]]
+id = "eq-3-1"
+number = "3.1"
+page = 27
+page_verified = false
+title = "equation 3.1: the prefix blades of a frame"
+summary = "the prefix outer products A_0 = 1, A_k = v_1 wedge ... wedge v_k of a frame's vectors"
+note = "Cited in src/gacalc/frame.py:233 and :377 (prefix_blades), and tests/test_frame.py:234. Page as cited in the code; not verified against the maintainer's copy."
+
+[[entries]]
+id = "eq-3-2"
+number = "3.2"
+page = 27
+page_verified = false
+title = "equation 3.2: orthogonalizing a frame by a closed form"
+summary = "each orthogonal vector c_k as the reverse of A_{k-1} times A_k, built directly from the original frame"
+note = "Cited in src/gacalc/frame.py:244 and :382 (make_orthogonal_frame_hestenes), and tests/test_frame.py:234. Page as cited in the code; not verified against the maintainer's copy."
+
+[[entries]]
+id = "eq-3-6"
+number = "3.6"
+title = "equation 3.6: the frame's pseudoscalar"
+summary = "the wedge of all the frame's vectors, the frame's pseudoscalar"
+note = "Cited in src/gacalc/frame.py:582 (reciprocal_frame), with no page given."
+
+[[entries]]
+id = "eq-3-7"
+number = "3.7"
+title = "equation 3.7: the reciprocal frame vectors"
+summary = "each reciprocal vector built from the frame's pseudoscalar, leaving one frame vector out of the wedge"
+note = "Cited in src/gacalc/frame.py:582 (reciprocal_frame), with no page given."

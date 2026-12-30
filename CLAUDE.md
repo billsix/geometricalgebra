@@ -18,13 +18,15 @@ backlog and archive). Re-check a finding against the tree before acting on it.
 
 **External sources the book reads:** `tasks/sources/<key>.toml` holds the outline of
 each (today `pearson-geo`, a printed high-school geometry textbook, and `im-geo`,
-Illustrative Mathematics' online Geometry course, v.360, CC BY-NC 4.0, cited by link). A
-book page or notebook that covers one of its entries carries a
-`covers: <key>/<entry id>` comment above the passage, written with the page;
-`/source-coverage` derives what is covered, planned and not addressed. Never record
-coverage by hand, and never commit the source's own wording. Rules: the
-external-source-outlines.md reference doc of github.com/billsix/runClaudeInContainer;
-the objects' vector constructions: `tasks/reference/high-school-geometry-objects.md`.
+Illustrative Mathematics' online Geometry course, v.360, CC BY-NC 4.0, cited by link;
+and `hestenes-sobczyk`, the Hestenes and Sobczyk book the library itself is implemented
+from, outlined only from the page and equation citations in `src/` and `tests/`). A book
+page or notebook that covers one of its entries carries a `covers: <key>/<entry id>`
+comment above the passage, written with the page; `/source-coverage` derives what is
+covered, planned and not addressed. Never record coverage by hand, and never commit the
+source's own wording. Rules: the external-source-outlines.md reference doc of
+github.com/billsix/runClaudeInContainer; the objects' vector constructions:
+`tasks/reference/high-school-geometry-objects.md`.
 
 ## Module layout
 
