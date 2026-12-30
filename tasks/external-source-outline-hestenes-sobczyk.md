@@ -1,6 +1,6 @@
 # A third external source outline: Hestenes and Sobczyk, *Clifford Algebra to Geometric Calculus*
 
-**Status:** in progress
+**Status:** done 2026-12-30
 
 **Priority:** 5
 
@@ -10,110 +10,56 @@
 
 ## BLUF
 
-Search the Python code for every reference to Hestenes and Sobczyk, *Clifford Algebra to
-Geometric Calculus*, especially the ones carrying a page number or an equation number,
-and put what is found in a third `tasks/sources/<key>.toml` outline, following the
-scheme already used for `pearson-geo` and `im-geo`. Done = the outline exists with
-stable entry IDs, the survey that produced it is kept as an audit trail,
-`/source-coverage <key>` runs clean, and the `CLAUDE.md` "External sources" pointer
-names the new file. Tagging product files with `covers:` is a separate decision (Open
-question 4), not assumed.
+The Python code was surveyed for every reference to Hestenes and Sobczyk, *Clifford
+Algebra to Geometric Calculus*, and what was found was put in a third
+`tasks/sources/hestenes-sobczyk.toml` outline, following the scheme already used for
+`pearson-geo` and `im-geo`. Done = the outline exists with 14 stable entry IDs, the
+survey is kept as an audit trail, `/source-coverage hestenes-sobczyk` runs clean, and
+the `CLAUDE.md` "External sources" pointer names the new file.
 
-## Context
+## What was built
 
-Read first:
+- `tasks/sources/hestenes-sobczyk.toml` (14 entries, all `undecided`, no `skip`): one
+  entry per cited page (4, 5, 6, 8, 9, 13, 14, 18, 27) and one per equation cited by
+  number (2.9c, 3.1, 3.2, 3.6, 3.7). Titles and summaries are the project's own words,
+  describing what the citing method computes; each entry's `note` records the citing
+  file and line. Every harvested page is `page_verified = false`.
+- `tasks/adhoc/external-source-outline-hestenes-sobczyk/` — the audit trail:
+  `discover.sh` (the exact `git grep` discovery commands, relative paths), `hits.txt`
+  (the full 98-hit list), and `classification.md` (each hit classified as page citation,
+  equation citation, bare mention, or name-only `make_orthogonal_frame_hestenes*` / Lean
+  `twin:`).
+- `CLAUDE.md` — the external-sources paragraph now names `hestenes-sobczyk` as a third
+  source, outlined only from the page and equation citations in `src/` and `tests/`.
 
-- `~/.config/crush/reference/external-source-outlines.md` (the shared convention:
-  outline in `tasks/sources/<key>.toml`, coverage derived by `source_coverage.py`, never
-  stored; entry IDs are permanent short names, never numbers or pages).
-- `tasks/sources/pearson-geo.toml` and `tasks/sources/im-geo.toml` (the two worked
-  examples; note IM's `url` field and Pearson's `page` / `page_verified`).
-- `tasks/archive/2026/11/27/external-source-outline-pearson-geometry.md` and
-  `tasks/archive/2026/12/01/external-source-outline-illustrative-mathematics-geometry.md`
-  (how each file was built and tagged).
-- `CLAUDE.md`, "External sources the book reads" — currently lists only the two
-  high-school sources.
-
-Initial survey (2026-12-30, `git grep -n -i "hestenes|sobczyk" -- '*.py'`):
-
-- 98 mentions across `src/`, `tests/`, `tools/`, `notebooks/`; about 60 in `src/`,
-  `tests/` and `tools/` once `make_orthogonal_frame_hestenes*` and Lean `twin:` names
-  are set aside.
-- 19 full-title citations ("Hestenes and Sobczyk, *Clifford Algebra to Geometric
-  Calculus*, page N" or `p. N`): 17 in `src/gacalc/base.py` (pages 4, 5, 6, 8, 9, 13,
-  14, 18), 1 in `src/gacalc/frame.py` (p. 27), and 2 in `tests/test_frame.py` (p. 27).
-  Every page cited is in the range 4–27.
-- Equation references without a page: `frame.py:244` (eq-3.2), `frame.py:582` (eqs 3.6
-  and 3.7), `base.py:3184` (Eq. 2.9c).
-- `tools/gen_specialized.py` mentions Hestenes only for notation and the
-  grade-0-excluding dot product — no page numbers. The generated `g1.py`/`g2.py`/`g3.py`
-  are gitignored build artifacts: search the generator, never the generated files.
-- No other source in the repo currently has an outline; this would be the first one for
-  a book the library itself is implemented from (see `CLAUDE.md`: "Many methods cite the
-  page/equation number they implement").
-
-Copyright: the book is all rights reserved. An outline holds titles, numbers, page
-numbers and own-words summaries only — never its definitions, theorem statements,
-equations' statements, examples or figures. Equation *numbers* (e.g. "3.7") are bare
-listings, as lesson numbers are for Pearson.
-
-## Goal
-
-- A survey of every Python reference to the book, with page/equation numbers, kept under
-  `tasks/adhoc/external-source-outline-hestenes-sobczyk/`.
-- `tasks/sources/<key>.toml` in the established format, banner stating provenance and
-  what may be added, entries with stable IDs.
-- `/source-coverage <key>` reporting the new entries with no problem lines.
-- The `CLAUDE.md` external-sources pointer updated to name the third file.
-
-## Plan
-
-1. **Survey.** `git grep -n -i "hestenes|sobczyk"` and
-   `git grep -n "Clifford Algebra to Geometric Calculus"` over `*.py`, excluding the
-   gitignored generated modules. For each hit, record file, line, the citing function or
-   docstring, and any page or equation number. Save the discovery command and the hit
-   list as `tasks/adhoc/external-source-outline-hestenes-sobczyk/` (relative paths, per
-   the ad-hoc script rules); a substantive script goes there too. Classify each hit:
-   page citation, equation citation, bare mention (notation, "Hestenes dot", naming), or
-   Lean `twin:` name (not a citation).
-2. **Decide the entry shape** from the Open questions, then group the citations into
-   entries. Start from what the code actually cites (pages 4–27 and equations 2.9c,
-   3.1–3.7); do not invent chapters or sections the code does not support, and do not
-   read the book to fill gaps the maintainer has not asked for. A partial outline is
-   valid.
-3. **Write the TOML.** Banner: only what the code gives (authors, title) until the
-   maintainer confirms edition, publisher, year and ISBN from his copy (Decision 5),
-   provenance of each field, licence note. Entries: `id`, `title`, `number`
-   (chapter/section/equation as applicable), `page` with `page_verified = false` unless
-   the maintainer read it from his copy, `summary` in the project's own words,
-   `decision` only where stated. `entered = <today>`.
-4. **Verify.** Run `python3 ~/.config/crush/reference/source_coverage.py <key>` (or
-   `/source-coverage <key>`); fix every problem line (duplicate or malformed ID, `skip`
-   without `reason`, citation of a non-existent entry).
-5. **Docs.** Update the `CLAUDE.md` external-sources paragraph. Do not add a hand-kept
-   coverage column anywhere.
-6. **Stage** the TOML, the adhoc audit trail, and the `CLAUDE.md` change by path.
-
-## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-30)
+## Decisions applied (William Emerison Six <billsix@gmail.com>, 2026-12-30)
 
 1. **Key:** `hestenes-sobczyk`, both authors, matching the citation form in the code.
-2. **Entry granularity:** sections, plus one entry per equation the code cites by number
-   (2.9c, 3.1, 3.2, 3.6, 3.7), since those are the citable units.
-3. **Search scope:** survey all four of `src/`, `tests/`, `tools/` and `notebooks/`, but
-   build entries from the `src/`/`tests/` citations; notebook mentions go in the survey
-   only.
-4. **Tagging:** leave the existing prose citations in docstrings alone. The outline is a
-   pure index until a new unit of work touches a citation.
-5. **Bibliography and page verification:** confirm edition, publisher, year and ISBN
-   from the maintainer's copy before entering them; until then the banner carries only
-   what the code itself gives (authors and title), and every page harvested from the
-   code is `page_verified = false`. Do not enter bibliographic details from memory.
+2. **Entry granularity:** one entry per cited page (as a section-level entry), plus one
+   entry per equation the code cites by number (2.9c, 3.1, 3.2, 3.6, 3.7). No chapter or
+   section titles were invented; the book was not read.
+3. **Search scope:** surveyed all four of `src/`, `tests/`, `tools/` and `notebooks/`;
+   entries were built from the `src/`/`tests/` citations only. Notebook mentions are in
+   the survey only.
+4. **Tagging:** no prose citation in any file was changed, and no `covers:` tag was
+   added. The outline is a pure index until a new unit of work touches a citation.
+5. **Bibliography and page verification:** the banner carries only authors and title;
+   edition, publisher, year and ISBN are entered only once the maintainer confirms them
+   from his copy. Every harvested page is `page_verified = false`.
 
-## Notes
+## Verification
 
-- A new entry is "not addressed" until a product file tags it or a task cites it on a
-  `**Source:**` line — adding the outline changes no status elsewhere.
-- If the maintainer later reads pages from his copy, correct `page` and set
-  `page_verified = true` the way `tasks/verify-textbook-lesson-pages.md` does for
-  Pearson; entry IDs never change with such corrections.
-- This task does not change any citation in `src/`, `tests/`, `tools/` or `notebooks/`.
+- `python3 ~/.config/crush/reference/source_coverage.py hestenes-sobczyk` reports 14
+  entries, all `not-addressed` (no tags exist yet, per Decision 4), 11 page numbers
+  unchecked, and no problem lines; exit 0.
+- The TOML parses with `tomllib`; all 19 full-title page citations and all 5 equation
+  citations are represented.
+
+## Still open
+
+- Bibliographic confirmation: edition, publisher, year and ISBN from the maintainer's
+  copy, then set `page_verified = true` on pages read from it the way
+  `tasks/verify-textbook-lesson-pages.md` does for Pearson. Entry IDs do not change with
+  such corrections.
+- Tagging product files with `covers: hestenes-sobczyk/...` is a separate unit of work,
+  not done here.
