@@ -15,11 +15,13 @@ open Lean Elab Command
 elab "#check_gacalc_axioms" : command => do
   let env ← getEnv
   let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+  -- bound once: `moduleNames` builds a new array of every module's name each time it is read
+  let moduleNames : Array Name := env.header.moduleNames
   let mut checked : Nat := 0
   let mut failures : Array (Name × Array Name) := #[]
   for (declName, _) in env.constants.map₁.toList do
     let some moduleIdx := env.getModuleIdxFor? declName | continue
-    let moduleName : Name := env.header.moduleNames[moduleIdx.toNat]!
+    let moduleName : Name := moduleNames[moduleIdx.toNat]!
     unless (`GacalcProofs).isPrefixOf moduleName do continue
     if declName.isInternal then continue
     checked := checked + 1

@@ -63,8 +63,7 @@ fi
 # Axioms gate: every declaration in a GacalcProofs.* module may rest only on
 # propext, Classical.choice and Quot.sound. scripts/CheckAxioms.lean logs an error
 # for each declaration with any other axiom, so `lean` exits nonzero. It is not part
-# of the GacalcProofs library, so `lake build` does not build it. (~3 min: it loads
-# all of GacalcProofs and walks each declaration's dependencies.)
+# of the GacalcProofs library, so `lake build` does not build it.
 echo "[lean] axioms gate…"
 lake env lean scripts/CheckAxioms.lean || status=1
 
