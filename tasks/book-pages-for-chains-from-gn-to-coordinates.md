@@ -1,8 +1,7 @@
 # Book and notebooks: pages for the chains from the definition to coordinates
 
-**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-31), not
-started; it was parked for a few hours the same day on the agent's recommendation, which
-the agent withdrew
+**Status:** the wedge page and notebook are drafted (2026-12-31); waiting for the
+maintainer's revision (William Emerison Six <billsix@gmail.com>)
 
 **Priority:** 5
 
@@ -76,3 +75,23 @@ without breaking "every construction uses only results taught before it".
 ## Not in this task
 
 Any Lean; chains other than the first.
+
+## The draft (2026-12-31)
+
+`book/docs/wedge-from-the-definition.rst` and its notebook, in a new appendix, "From
+coordinates to the definition". (The decision above named it "From the definition to
+coordinates"; the title follows the direction the pages read in, and is one line of
+`book/docs/index.rst` to change back.) The rule for such a page is in
+`tasks/reference/book-outline.md`.
+
+- **How a step is marked:** the words at the right of a line on the page are the comment
+  on the Lean step, shortened; the page cites the Lean theorem by name, and there is no
+  tag per step.
+- **The page is in 𝒢₂, not `Gn`:** the notebook uses `g2`, whose results the reader has
+  met. The Lean chain is `Gn.Dim2.outer_vec_coords`.
+- **The page has one line per idea, not one per `calc` step.** The Lean writes the nine
+  terms out and then removes eight; on the page that is one line, with the nine terms
+  below it.
+
+**Pages for the other chains** (scalar product, inner product, reverse, projection,
+cross product) are not planned until the maintainer has read this one.

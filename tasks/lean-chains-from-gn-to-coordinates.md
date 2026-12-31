@@ -1,7 +1,8 @@
 # Lean chains from `Gn` to coordinates: the umbrella, and where the work stands
 
-**Status:** in progress on branch `lean-chains-from-gn-to-coordinates` (8 of 10 steps
-done)
+**Status:** the Lean and the Python are done on branch
+`lean-chains-from-gn-to-coordinates`; step 8 is left for a later session and step 10
+waits for the maintainer's revision of two drafted pages
 
 **Priority:** 3
 
@@ -97,15 +98,17 @@ outside our control.
   declarations.
 - [ ] **8. Investigation: `dot` or `scalarProduct` in each vector theorem.**
   `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`. It ends in findings and
-  questions for the maintainer, not in changes.
+  questions for the maintainer, not in changes. **Not started, and not part of this
+  branch:** it is a judgment on about 181 theorems, one page of the book at a time, and
+  this branch's work does not depend on it.
 - [x] **9. Python twins.**
   `tasks/archive/2026/12/31/python-twins-for-the-unrolled-lean-definitions.md`: every
   `_table` theorem, the two expansions by grades, and the main results of
   `GnOperations.lean`.
 - [ ] **10. The book.** `tasks/book-geometric-product-by-grades-then-distribution.md`
-  (the agent drafts the 𝒢₂ page section and notebook, the maintainer revises), then
-  `tasks/book-pages-for-chains-from-gn-to-coordinates.md` (an appendix, one page per
-  chain, each read from coordinates up).
+  and `tasks/book-pages-for-chains-from-gn-to-coordinates.md`. Drafted: the 𝒢₂ page's
+  "Multiplying" by grades first, and the appendix page `wedge-from-the-definition`, each
+  with its notebook. Both wait for the maintainer's revision.
 
 **Then, to finish the branch:** a last read of the task and reference documents for one
 voice (no history rewrite); `make ci-local FULL=1` (Lean changed, so the Lean job must
@@ -143,9 +146,6 @@ All by William Emerison Six <billsix@gmail.com>, 2026-12-31; the full records ar
 Updated at each step's end; the milestones' commits are in the step tasks.
 
 - **Branch:** unsigned commits ahead of `master` (`d60f523a`). Nothing is pushed.
-- **Not run on this branch:** the Python test suite and `make ci-local`. The Python
-  changes so far are comments and docstrings citing renamed theorems, and
-  `tools/derive_lean_algebra.py` (its doctests pass).
 - **The proof gate is quick now:** the axioms step takes 4 s, down from 91 s, so all of
   `proofs/check.sh` takes under two minutes.
 - **Image:** `localhost/gacalc:latest` is the full image (Lean included).
@@ -181,15 +181,13 @@ the places where a plausible-looking result can be wrong without any gate saying
 - **Commit `02459701`** ("docs: mul is to be rewritten too…") also carries a two-line
   change to `tasks/release-0.4.0-with-gl-state.md` that its message does not mention: an
   `--amend` by one writer landed on the other's commit. Content is right; left as it is.
-- **No Python twin, page or notebook** exists yet for `wedge_table`, `inner_table`,
-  `inner_vec`, `reverse_table` or `inner_vb_eq_inner` (steps 9 and 10).
 
 ## Questions still with the maintainer
 
 1. Answered 2026-12-31: equation 1.9, the sum of the grade parts, is on page 3 (the
    outline entry `sum-of-grade-parts`); the reverse's sign by grade is equation 1.19 on
    page 5.
-2. `tasks/archive/2026/12/31/lean-gn-definitions-for-dual-inverse-projection.md`: its
-   one question.
+2. `tasks/lean-g2-g3-operations-as-the-general-formula.md`: whether `proj` in `G2` and
+   `G3` should be defined by the general formula.
 3. Not Lean, same repository: `tasks/gl-pipeline-objects-in-cayley-gl.md` (two) and
    `tasks/screenshot-option-in-the-graphers.md` (one).

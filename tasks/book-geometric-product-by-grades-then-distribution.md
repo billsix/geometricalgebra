@@ -1,6 +1,7 @@
 # Book: explain the geometric product by grade parts first, then distribution
 
-**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-31), not started
+**Status:** the 𝒢₂ page and notebook are drafted (2026-12-31); waiting for the
+maintainer's revision (William Emerison Six <billsix@gmail.com>). The 𝒢₃ page is owed.
 
 **Priority:** 5
 
@@ -27,21 +28,11 @@ below passes; the 𝒢₃ page follows when Part II's page is written.
 - **Why:** `CLAUDE.md`, "What the Lean proofs are for". The decomposition (Hestenes and
   Sobczyk p. 3, eq. 1.9) is what makes the general product something a student can break
   down, and it is the same first step the inner and outer products take.
-- **What the page says today** (read 2026-12-31). `book/docs/defining-g2.rst`,
-  "Multiplying": "Multiply everything by everything, as with `(x + 2)(x + 3)`, and clean
-  up with three rules", then, as its last paragraph, the kinds of product: a vector
-  times a vector is a versor, a vector times `e_1 * e_2` is a vector, a bivector times a
-  bivector is a scalar. So the page distributes over basis blades first and mentions the
-  grades afterward, as a consequence. "The algebra and its pieces", above it, names the
-  grades but never writes an element as the sum of its parts. `notebooks/defining-g2.py`
-  shows the product with `show_mult`, term by term over basis blades.
-  `book/docs/three-dimensions.rst` is a placeholder. `book/docs/geometric-product.rst`
-  meets the product from rotation and is not the place.
-- **Lean twins, not written yet:** the decomposition `A = ⟨A⟩₀ + ⟨A⟩₁ + ⟨A⟩₂` and the
-  expanded product `A * B = Σ_r Σ_s ⟨A⟩_r * ⟨B⟩_s` are planned in
-  `tasks/archive/2026/12/31/lean-chain-shared-links.md`; the sum over basis blades and
-  `mul_table` in `tasks/archive/2026/12/31/lean-mul-as-the-sum-over-basis-blades.md`.
-  Their names are fixed there.
+- **What the page said before the draft.** `book/docs/defining-g2.rst`, "Multiplying",
+  distributed over basis blades first and mentioned the kinds of product afterward, as a
+  consequence; it never wrote an element as the sum of its parts.
+- **The Lean twins:** `eq_sum_rVectorPart`, `mul_eq_sum_rVectorPart_mul` and `mul_table`
+  in `proofs/GacalcProofs/G2.lean`.
 - **Rules for a page and its notebook:** `tasks/reference/book-outline.md`,
   `tasks/reference/book-notebook-teaching-style.md`,
   `tasks/reference/math-notation-for-readers.md`, `CLAUDE.md` ("Book: one name per
@@ -89,3 +80,23 @@ For 𝒢₃ the table is 4 by 4, sixteen cells holding sixty-four basis products
   (`python tools/check_proof_graph.py`).
 - `make docs` builds, with no overflow reported.
 - The 𝒢₃ page is either written the same way or named here as still owed.
+
+## The draft (2026-12-31)
+
+In `book/docs/defining-g2.rst`: the decomposition (`eq-g2-grade-parts`) at the end of
+"The algebra and its pieces"; then "Multiplying" as the nine parts
+(`eq-g2-product-by-grades`), the 3 by 3 table of kinds, the three rules inside one part
+with the vector times a vector worked out (`eq-g2-vector-times-vector`), and the whole
+product blade by blade (`eq-g2-product-table`). `notebooks/defining-g2.py` follows the
+same order: the grade parts moved up to stand before addition, then each of the nine
+products in a cell of its own, their sum equal to `A * B`, and the `show_mult` table of
+all sixteen. The graph has two new results, `grade_parts` and `product_by_grades`.
+
+**For the maintainer to look at while revising:**
+
+- The notebook's later section "What kind is a product?" now repeats part of what the
+  nine cells show. It was left alone, since it teaches the types; it could be cut.
+- The page's order was chosen to match the notebook's: grades, adding, multiplying.
+
+**Still owed:** the 𝒢₃ page. `book/docs/three-dimensions.rst` is a placeholder, so there
+is no page to put the 4 by 4 table on yet.

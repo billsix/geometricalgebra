@@ -21,7 +21,7 @@ comment (`tasks/reference/lean-python-notebook-workflow.md`):
 
 The chains that only carry a result between `Gn` and `G2` or `G3` have no twin: Python
 has one definition of each operation, so there is nothing to compare. The distributive
-laws have none either, since `tests/test_conformance.py` tests them.
+laws have none either: `notebooks/displayproofs.py` shows and checks them.
 
 Every test runs in under a second, so none is marked `slow`. The page and notebook, the
 third form, are `tasks/book-geometric-product-by-grades-then-distribution.md` and
