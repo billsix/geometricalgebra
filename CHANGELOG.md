@@ -42,8 +42,14 @@ the `git log` and `tasks/archive/` for the older history.
   rectangle as a sum of prisms. The 3D grapher shows the prisms under the surface; the
   2D grapher beside it shows the inner integral, exact and as a sum, with the outer
   sum's rectangles. ImGui windows list `dx`, `dy`, `dx * dy`, every prism, the outer and
-  inner sums, the total and SymPy's exact value. Run it with
-  `python examples/double_integral.py`.
+  inner sums, the total and SymPy's exact value; a click on a row of any table selects
+  that part or prism in every window and in both panes. The left pane also typesets the
+  continuous problem (the iterated integral, the reduced function and their values). Run
+  it with `python examples/double_integral.py`.
+
+- `gacalc.gl.grapher2d.LayerTools.draw_pinned_labels`, `gacalc.gl.labels`'
+  `LabelRenderer.size` and the `anchor` argument of `LabelRenderer.draw`: typeset lines
+  pinned to a corner of a pane.
 
 - **Breaking:** `Gn` is immutable (a frozen dataclass, as the generated classes are).
   Assigning to `coefficient_of_blade` raises `dataclasses.FrozenInstanceError`; build a

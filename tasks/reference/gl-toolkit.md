@@ -265,10 +265,30 @@ imports them, so `import gacalc` stays numpy + sympy only.
   - **The owner's windows:** "Double integral" (the controls; `dx`, `dy`, `dx * dy`; the
     sum, the exact value, their difference) and "Inner sum" (the inner terms of one
     outer part). Both are module-level functions that call no GL.
-  - **One selection:** a click on a row of "Outer sum" sets
-    `IntegralState.selected_term`. The 2D layer picks out that rectangle, `prism_layer`
-    reads it through its `selected_outer` function and lightens that part's prisms, and
-    "Inner sum" lists it.
+  - **One selection, shown and taken by every window:** `Selection` holds an outer part
+    and, inside it, at most one inner part (one prism), and which window changed it. A
+    click on a row of "Outer sum", "Inner sum" or "Prisms" sets it; each table draws its
+    selected row, "Prisms" tints the other rows of the outer part, and a table scrolls
+    once to a row selected elsewhere (`Selection.wants_scroll`). The inner-sum and prism
+    tables are one function, `draw_terms_table`. The outer sum's table belongs to the
+    one-variable layer: the owner copies the outer part to and from
+    `IntegralState.selected_term` each frame.
+  - **The selection in the 3D scene:** the outer part's prisms are lightened, the one
+    selected prism is orange with white edges, and the plane section of the surface that
+    the inner sum runs along is drawn (`build_section`). The section and the selected
+    prism's edges are drawn with the depth test off: a prism behind taller ones changed
+    no pixel otherwise.
+  - **The continuous case, typeset on the left pane:** `continuous_formulas` builds four
+    lines from SymPy (the iterated integral and its value, `g` and its closed form, the
+    outer integral of `g`, the inner sum `G`), every product a literal `*`, with "(no
+    closed form)" where SymPy has none. `formula_layer` pins them to the pane's top left
+    corner through `grapher2d.LayerTools.draw_pinned_labels` (screen space, one glyph
+    size: `LabelRenderer.size` and the `anchor` of `LabelRenderer.draw`). They are
+    typeset again only when the surface, the region or the order changes and no ImGui
+    item is active, since each new line is one LaTeX run. With no `texExpToPng` the
+    first three are plain text in the "Double integral" window. The limits are
+    expressions (`iterated_integral_latex`), ready for an inner limit that depends on
+    the outer variable.
   - **`sync`, once a frame after the controls and before the panes draw,** compares the
     problem (surface, limits, counts, sample points, inner variable) with the one last
     seen. On a change it sets the outer sum's limits, bumps `IntegralState.revision`,
@@ -285,7 +305,7 @@ imports them, so `import gacalc` stays numpy + sympy only.
   typed limit is taken on Enter, not per keystroke: the cone example takes 1.2 s to
   integrate.
 - **Rendering the double integral headless:**
-  `python tools/double_integral_render_probe.py shot OUT.png [scene|imgui] [surface=K] [select=I] [no-prisms] [no-rectangles]`
+  `python tools/double_integral_render_probe.py shot OUT.png [scene|imgui] [surface=K] [select=I[,J]] [no-prisms] [no-rectangles] [labels]`
   runs the real `double_integral.run`, and `diff A.png B.png` works as the one-variable
   probe's does. A change that belongs to one pane must stay in it: at 1920 wide the
   split is column 768; leaving out the prisms changed columns 1256..1431 only, leaving
