@@ -1,6 +1,15 @@
 # Python: inline argument checks that should be validation guards
 
-**Status:** open — one question for the maintainer, not started
+**Status:** withdrawn 2026-12-31 — not needed; nothing was done
+
+**Withdrawn:** the maintainer asked for this task remembering a decorator named for
+validation guards and wanting inline checks moved to it. That decorator already exists
+(`validation_guard` in `src/gacalc/base.py`, on thirteen `require_*` functions) and the
+convention is already in `CLAUDE.md` ("Check 'must be a vector' with the shared guard").
+Once that was pointed out he withdrew the task as unnecessary (William Emerison Six
+<billsix@gmail.com>, 2026-12-31). No code or reference document changed. The survey
+below (90 `raise TypeError|ValueError` sites, 13 marked guards) is kept as it was
+written, in case the question comes up again; its plan and its open question are void.
 
 **Priority:** 4
 
