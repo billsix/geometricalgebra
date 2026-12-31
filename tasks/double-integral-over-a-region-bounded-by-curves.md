@@ -1,7 +1,7 @@
 # Double integral over a region bounded by curves
 
-**Status:** proposed — needs go-ahead; start after `tasks/double-integral-grapher.md`
-closes
+**Status:** proposed — needs go-ahead (both questions answered 2026-12-31); start after
+`tasks/double-integral-grapher.md` closes
 
 **Priority:** 5
 
@@ -68,20 +68,22 @@ three sums agree in a test for each, and SymPy's exact value is shown beside the
 - **The exact value:** `_reduced_expression` with the limit expressions. Cache on the
   region, not on four floats.
 
-## Open questions
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
-1. Should the region's limit curves be shown in (a) a third, top-down 2D pane, or (b)
-   only as the outline on the ground of the 3D pane? Recommended: (a).
-2. Should a region be picked from the runner's list (a), or should the limits be typed
-   as formulas into the window and parsed (b)? Recommended: (a); parsing typed text is
-   its own task.
+Both were the agent's recommendations, which he took.
 
-## Milestones (to be fixed at go-ahead)
+1. **The limit curves get a third, top-down 2D pane,** beside the outline on the ground
+   of the 3D pane. Why: the left pane's vertical axis is `g`, not `y`, so nothing else
+   shows `c(x)` and `d(x)` as curves.
+2. **A region is picked from the runner's list,** as a surface is. Typing limits as
+   formulas and parsing them is not part of this task.
+
+## Milestones
 
 1. `Region`, and the numbers: `prism_terms`, `reduced_at`, `inner_sum_terms` over
    varying inner limits; the three-sums test for two curved regions.
 2. Prisms over the region in the 3D pane, and its outline on the ground.
 3. The windows: per-part `dy`, the region picker.
 4. The formulas with curved limits; SymPy's exact value.
-5. The top-down pane (if question 1 is (a)).
+5. The top-down pane.
 6. Documents and the whole gate.
