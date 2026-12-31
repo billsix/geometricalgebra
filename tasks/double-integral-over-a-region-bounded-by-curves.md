@@ -1,7 +1,8 @@
 # Double integral over a region bounded by curves
 
-**Status:** proposed — needs go-ahead (both questions answered 2026-12-31); start after
-`tasks/double-integral-grapher.md` closes
+**Status:** proposed — needs go-ahead (both questions answered 2026-12-31). The
+rectangle version it builds on is done
+(`tasks/archive/2026/12/31/double-integral-grapher.md`).
 
 **Priority:** 5
 
@@ -9,8 +10,8 @@
 
 **Started:** 2026-12-31
 
-**Depends on:** `tasks/double-integral-grapher.md`, milestones 8 to 11 (the shared
-selection, and the formula code that takes the inner limits as expressions).
+**Depends on:** `tasks/archive/2026/12/31/double-integral-grapher.md`, done 2026-12-31
+(the shared selection, and the formula code that takes the inner limits as expressions).
 
 ## BLUF
 
@@ -30,11 +31,30 @@ three sums agree in a test for each, and SymPy's exact value is shown beside the
 - **Read first:** `tasks/reference/gl-toolkit.md` ("A window is a list of panes",
   "Double integral"); `src/gacalc/gl/double_integral.py` (`DoubleIntegralState`,
   `prism_terms`, `reduced_at`, `inner_sum_terms`, `_reduced_expression`, `prism_layer`,
-  `run` and its `sync`); `tasks/double-integral-grapher.md`, "The region described by
-  formulas".
+  `run` and its `sync`, `continuous_formulas`, `iterated_integral_latex`); "What the
+  rectangle version left ready" below.
 - **The rule that shaped the rectangle version holds here:** the real graphers with
   layers and panes added, never a new renderer; numbers in ImGui windows; every sum
   checked against another way of computing it.
+
+## What the rectangle version left ready
+
+- **`iterated_integral_latex(integrand, outer, inner)` takes each limit as a SymPy
+  expression,** and its doctest typesets `y` from `x^2` to `2 * x`.
+  `continuous_formulas` and `_reduced_expression` still take the rectangle's four floats
+  and make constant limits from them; they are what this task changes.
+- **The numbers are floats:** `DoubleIntegralState` keeps `a, b, c, d`.
+- **The selection** (`Selection`, `draw_terms_table`, `selected_parts`) works per outer
+  part and per prism, and does not assume the inner parts are the same width from one
+  outer part to the next.
+- **The plot is right-handed:** a layer's vertices go through `in_world`
+  (`grapher3d.world_point`: the plot's `y` is world minus `z`). A new builder (the
+  region's outline on the ground) must use it.
+- **Not ready:** `dy` then differs from one outer part to the next. The "Prisms" table
+  has a `dy` column per row; the "Double integral" window's single `dy` line does not.
+  `prism_terms`, `reduced_at` and `inner_sum_terms` take one `c` and `d`; they must take
+  the limits at each outer sample point. Swapping the order of integration needs the
+  region described the other way round, which SymPy cannot always do.
 
 ## What changes from the rectangle
 
