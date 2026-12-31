@@ -18,6 +18,13 @@ cuts ``[a, b]`` into ``n`` equal parts and gives one :class:`RectangleTerm` per
 part (where the height is read, the width, the height, the area), and
 :func:`rectangle_sum` adds the areas.  The two builders turn the same terms into
 vertex arrays, so what a table lists is what a plot draws.
+
+:func:`layer` makes the :class:`gacalc.gl.grapher2d.Layer` that draws them under
+a plotted function.  A runner adds it to the grapher::
+
+    grapher2d.run(FUNCTIONS, layers=[integral_approximation.layer()])
+
+The window, the view, panning and zooming are the grapher's own.
 """
 
 import dataclasses
@@ -25,6 +32,7 @@ import math
 import typing
 
 import numpy as np
+import OpenGL.GL as GL
 
 from gacalc.gl import grapher2d
 
@@ -196,3 +204,121 @@ def build_rectangle_outline(terms: typing.Sequence[RectangleTerm]) -> np.ndarray
         verts.extend([x_hi, y_hi, 0.0, x_lo, y_hi, 0.0])
         verts.extend([x_lo, y_hi, 0.0, x_lo, y_lo, 0.0])
     return np.array(verts, dtype=np.float32)
+
+
+# ---------------------------------------------------------------------------
+# The layer: the rectangles drawn on the 2D grapher.
+# ---------------------------------------------------------------------------
+
+#: How opaque the rectangles' fill is: the grid and the axes show through it.
+FILL_ALPHA: float = 0.35
+
+#: Everything the terms depend on: ``(a, b, n, fraction, function_index, revision)``.
+TermsKey: typing.TypeAlias = tuple[float, float, int, float, int, int]
+
+
+@dataclasses.dataclass
+class IntegralState:
+    """What the layer shows.  A caller that passes its own to :func:`layer` may
+    change it between frames."""
+
+    a: float = 0.0
+    b: float = 2.0
+    n: int = 4
+    fraction: float = 0.0  # 0 the edge nearer a, 1/2 the midpoint, 1 the far edge
+    function_index: int = 0  # which of the grapher's functions is approximated
+    #: A caller adds 1 when a plotted function's meaning changes (its ``fn`` reads
+    #: state that changed), so that the terms are computed again.
+    revision: int = 0
+
+
+@dataclasses.dataclass
+class _Drawn:
+    """The grapher's tools and this layer's meshes, from ``setup`` on."""
+
+    tools: grapher2d.LayerTools
+    fill: grapher2d.DynamicLines
+    outline: grapher2d.DynamicLines
+    uploaded_key: TermsKey | None = None
+
+
+def layer(state: IntegralState | None = None) -> grapher2d.Layer:
+    """The layer that draws the rectangle approximation of one of the grapher's
+    functions: filled rectangles the grid shows through, and their edges, in the
+    function's colour.
+
+    Args:
+        state: what to show; a fresh :class:`IntegralState` when omitted.
+
+    Returns:
+        grapher2d.Layer: pass it in ``grapher2d.run``'s ``layers``.
+    """
+    shown: IntegralState = state if state is not None else IntegralState()
+    drawn: _Drawn | None = None
+    terms: tuple[RectangleTerm, ...] = ()
+    terms_key: TermsKey | None = None
+
+    def current_terms() -> tuple[RectangleTerm, ...]:
+        """The terms for ``shown``, computed again only when it has changed.
+        Calls no GL."""
+        nonlocal terms, terms_key
+        if drawn is None:
+            return ()
+        functions: typing.Sequence[grapher2d.PlottedFunction] = drawn.tools.functions
+        shown.function_index = max(0, min(shown.function_index, len(functions) - 1))
+        key: TermsKey = (
+            shown.a,
+            shown.b,
+            shown.n,
+            shown.fraction,
+            shown.function_index,
+            shown.revision,
+        )
+        if key != terms_key:
+            terms = rectangle_terms(
+                functions[shown.function_index].fn,
+                shown.a,
+                shown.b,
+                shown.n,
+                shown.fraction,
+            )
+            terms_key = key
+        return terms
+
+    def setup(tools: grapher2d.LayerTools) -> None:
+        nonlocal drawn
+        # placeholders (one degenerate triangle, one degenerate edge); the first
+        # frame uploads the real rectangles
+        drawn = _Drawn(
+            tools=tools,
+            fill=tools.build_mesh(np.zeros(9, dtype=np.float32)),
+            outline=tools.build_mesh(np.zeros(6, dtype=np.float32)),
+        )
+
+    def upload(mesh: grapher2d.DynamicLines, verts: np.ndarray) -> None:
+        """Replace ``mesh``'s vertices; with none to draw, only its count changes."""
+        if drawn is None:
+            return
+        if verts.size == 0:
+            mesh.count = 0
+        else:
+            drawn.tools.update_mesh(mesh, verts)
+
+    def draw(w: int, h: int) -> None:
+        if drawn is None:
+            return
+        current: tuple[RectangleTerm, ...] = current_terms()
+        if terms_key != drawn.uploaded_key:
+            upload(drawn.fill, build_rectangle_fill(current))
+            upload(drawn.outline, build_rectangle_outline(current))
+            drawn.uploaded_key = terms_key
+        color: grapher2d.Color = drawn.tools.functions[shown.function_index].color
+        if drawn.fill.count:
+            drawn.tools.draw_mesh_translucent(drawn.fill, color, FILL_ALPHA)
+        if drawn.outline.count:
+            drawn.tools.draw_mesh(drawn.outline, color, GL.GL_LINES)
+
+    def windows() -> None:
+        pass  # this layer has no ImGui window
+
+    return grapher2d.Layer(setup=setup, draw=draw, windows=windows)

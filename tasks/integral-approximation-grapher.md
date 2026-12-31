@@ -393,10 +393,10 @@ is filled in when the milestone is reached.
 
 1. **A layer can draw on the 2D grapher.** `grapher2d.run(..., layers=())`, `Layer`,
    `LayerTools`. Check: `examples/grapher2d.py` under Xvfb for 12 s, exit 137 and no
-   traceback; `make test`. Commit:
+   traceback; `make test`. Commit: `f434bbed`.
 2. **The numbers, with no window.** `integral_approximation.py`'s pure core:
    `partition`, `RectangleTerm`, `rectangle_terms`, `rectangle_sum`, the two builders.
-   Check: its doctests. Commit:
+   Check: its doctests. Commit: `8b005e90`.
 3. **Rectangles under the curve.** The layer and the runner
    `examples/integral_approximation.py`, no window of values yet. Check: the render
    probe's picture with the layer differs from the one without, inside `[a, b]` only.
