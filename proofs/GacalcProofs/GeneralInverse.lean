@@ -92,7 +92,7 @@ noncomputable def cliffordConjugate (a : G3) : G3 :=
 /-- The conjugate is the reverse of the grade involution. -/
 theorem cliffordConjugate_eq_reverse_gradeInvolution (a : G3) :
     cliffordConjugate a = reverse (gradeInvolution a) := by
-  ext <;> simp [cliffordConjugate, reverse, gradeInvolution]
+  ext <;> simp [cliffordConjugate, reverse_table, gradeInvolution]
 
 /-- `N = A*Ā`: a scalar plus a pseudoscalar (the next theorem). -/
 noncomputable def conjProduct (a : G3) : G3 := mul a (cliffordConjugate a)

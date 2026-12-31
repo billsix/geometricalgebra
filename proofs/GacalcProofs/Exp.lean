@@ -62,7 +62,7 @@ theorem expBivector12_eq_evenVersor (θ : ℝ) :
 
 /-- **exp of a bivector is a unit versor (rotor):** `|exp(θ*e₁₂)|² = 1`. -/
 theorem normSq_expBivector12 (θ : ℝ) : normSq (expBivector12 θ) = 1 := by
-  simp only [normSq, expBivector12, add, smul, one, e_12, mul, reverse]
+  simp only [normSq, expBivector12, add, smul, one, e_12, mul, reverse_table]
   linear_combination Real.sin_sq_add_cos_sq θ
 
 /-- `exp(θ*e₁₂)` is a **rotor** (`IsRotor`: even and unit). -/
@@ -83,7 +83,7 @@ noncomputable def expBivectorGeneral (p q r : ℝ) : G3 :=
 theorem normSq_expBivectorGeneral (p q r : ℝ) (h : p ^ 2 + q ^ 2 + r ^ 2 ≠ 0) :
     normSq (expBivectorGeneral p q r) = 1 := by
   have hS : (0 : ℝ) ≤ p ^ 2 + q ^ 2 + r ^ 2 := by positivity
-  simp only [expBivectorGeneral, normSq, add, smul, one, bivector, mul, reverse, zero]
+  simp only [expBivectorGeneral, normSq, add, smul, one, bivector, mul, reverse_table, zero]
   set m := Real.sqrt (p ^ 2 + q ^ 2 + r ^ 2) with hm
   have hm2 : m ^ 2 = p ^ 2 + q ^ 2 + r ^ 2 := Real.sq_sqrt hS
   have hmne : m ≠ 0 := Real.sqrt_ne_zero'.mpr (lt_of_le_of_ne hS (Ne.symm h))

@@ -202,7 +202,7 @@ theorem toG3_one : toG3 (1 : Gn 3) = G3.one := by
 
 /-- The reverse: `(−1)^(r*(r−1)/2)` on grade `r` is the sign pattern written out in `G3.lean`. -/
 theorem toG3_reverse (A : Gn 3) : toG3 (reverse A) = G3.reverse (toG3 A) := by
-  ext <;> simp [toG3, G3.reverse, reverse, show sign (∅ : Blade 3) (∅ : Blade 3) = 1 from by decide, show sign ({0} : Blade 3) ({0} : Blade 3) = 1 from by decide, show sign ({1} : Blade 3) ({1} : Blade 3) = 1 from by decide, show sign ({2} : Blade 3) ({2} : Blade 3) = 1 from by decide, show sign ({0, 1} : Blade 3) ({0, 1} : Blade 3) = -1 from by decide, show sign ({0, 2} : Blade 3) ({0, 2} : Blade 3) = -1 from by decide, show sign ({1, 2} : Blade 3) ({1, 2} : Blade 3) = -1 from by decide, show sign ({0, 1, 2} : Blade 3) ({0, 1, 2} : Blade 3) = -1 from by decide]
+  ext <;> simp [toG3, G3.reverse_table, reverse, show sign (∅ : Blade 3) (∅ : Blade 3) = 1 from by decide, show sign ({0} : Blade 3) ({0} : Blade 3) = 1 from by decide, show sign ({1} : Blade 3) ({1} : Blade 3) = 1 from by decide, show sign ({2} : Blade 3) ({2} : Blade 3) = 1 from by decide, show sign ({0, 1} : Blade 3) ({0, 1} : Blade 3) = -1 from by decide, show sign ({0, 2} : Blade 3) ({0, 2} : Blade 3) = -1 from by decide, show sign ({1, 2} : Blade 3) ({1, 2} : Blade 3) = -1 from by decide, show sign ({0, 1, 2} : Blade 3) ({0, 1, 2} : Blade 3) = -1 from by decide]
 
 /-- `G3.lean` takes the plain-number part of `A*A~`, 𝒢ₙ of `A~*A`; they are the same number. -/
 theorem toG3_normSq (A : Gn 3) : G3.normSq (toG3 A) = normSq A := by

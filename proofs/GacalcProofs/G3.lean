@@ -204,10 +204,18 @@ noncomputable def dot (a b : G3) : G3 := inner a b
     It equals the book's dot product, the Euclidean `a₁*b₁ + a₂*b₂ + a₃*b₃`, only on two vectors. -/
 noncomputable def scalarProduct (a b : G3) : ℝ := (mul a b).s
 
-/-- Reverse `R̃` — grade sign (−1)^(k(k−1)/2): grades 0,1 fixed, grades 2,3 negated
-    (transcribed from gacalc; matches the G2 reverse pattern extended to grade 3). -/
+/-- The reverse `ã` in 𝒢₃: the grade-`r` part takes the sign `(−1)^(r*(r−1)/2)`, since
+    putting the `r` vector factors of a blade in the opposite order takes `r*(r−1)/2` swaps (H&S
+    p. 5; `tasks/sources/hestenes-sobczyk.toml`, entry `reverse-sign-by-grade`). Written out for
+    the grades 0 to 3: `⟨a⟩₀ + ⟨a⟩₁ − ⟨a⟩₂ − ⟨a⟩₃`. -/
 noncomputable def reverse (a : G3) : G3 :=
-  ⟨a.s, a.c1, a.c2, a.c3, -a.c12, -a.c13, -a.c23, -a.c123⟩
+  add (add (add (rVectorPart 0 a) (rVectorPart 1 a)) (neg (rVectorPart 2 a))) (neg (rVectorPart 3 a))
+
+/-- `reverse` in coordinates: what the signed sum of grade parts comes to, blade by blade.
+    The coefficients of the three bivector blades and of `e₁*e₂*e₃` change sign; the others
+    stay. -/
+theorem reverse_table (a : G3) : reverse a = ⟨a.s, a.c1, a.c2, a.c3, -a.c12, -a.c13, -a.c23, -a.c123⟩ := by
+  simp only [reverse, rVectorPart, add, neg]; ext <;> ring
 
 /-! ### Magnitude (squared is the primitive) -/
 
@@ -309,7 +317,7 @@ theorem one_smul (a : G3) : smul 1 a = a := by simp only [smul]; ext <;> ring
 /-- `normSq a = Σ (component)²` — the scalar part of `a ã` is positive-definite (every blade's reverse
     sign cancels its square's sign). -/
 theorem normSq_eq_sum_sq (a : G3) : normSq a = a.s ^ 2 + a.c1 ^ 2 + a.c2 ^ 2 + a.c3 ^ 2 + a.c12 ^ 2 + a.c13 ^ 2 + a.c23 ^ 2 + a.c123 ^ 2 := by
-  simp only [normSq, mul, reverse]; ring
+  simp only [normSq, mul, reverse_table]; ring
 
 theorem normSq_nonneg (a : G3) : 0 ≤ normSq a := by
   rw [normSq_eq_sum_sq]; positivity
@@ -395,7 +403,7 @@ theorem I_sq_eq_sign : (mul I I).s = (-1 : ℝ) ^ (3 * (3 - 1) / 2) := by
 
 /-- Reverse is an involution. -/
 theorem reverse_reverse (a : G3) : reverse (reverse a) = a := by
-  simp only [reverse]; ext <;> ring
+  simp only [reverse_table]; ext <;> ring
 
 /-! ### Scalar-product leaf lemmas — bilinearity and the coordinate form -/
 
@@ -470,17 +478,17 @@ theorem wedge_vec_eq_biv (a1 a2 a3 b1 b2 b3 : ℝ) :
 
 /-- **Leaf:** `|a|² = a₁² + a₂² + a₃²` on a coordinate vector. -/
 theorem normSq_vec (a1 a2 a3 : ℝ) : normSq (vec a1 a2 a3) = a1 ^ 2 + a2 ^ 2 + a3 ^ 2 := by
-  simp only [normSq, mul, reverse, vec]; ring
+  simp only [normSq, mul, reverse_table, vec]; ring
 
 /-- **Leaf:** `|a∧b|² = (a₁*b₂−a₂*b₁)² + (a₁*b₃−a₃*b₁)² + (a₂*b₃−a₃*b₂)²`. -/
 theorem normSq_wedge_vec (a1 a2 a3 b1 b2 b3 : ℝ) :
     normSq (wedge (vec a1 a2 a3) (vec b1 b2 b3))
       = (a1 * b2 - a2 * b1) ^ 2 + (a1 * b3 - a3 * b1) ^ 2 + (a2 * b3 - a3 * b2) ^ 2 := by
-  simp only [normSq, wedge_table, mul, reverse, vec]; ring
+  simp only [normSq, wedge_table, mul, reverse_table, vec]; ring
 
 /-- `reverse` fixes a vector (it only flips the sign of grades 2 and 3, which a vector lacks). -/
 theorem reverse_vec (x y z : ℝ) : reverse (vec x y z) = vec x y z := by
-  simp only [reverse, vec]; ext <;> ring
+  simp only [reverse_table, vec]; ext <;> ring
 
 /-! ### The fundamental split `a b = a·b + a∧b` (coordinate form) -/
 
@@ -601,13 +609,13 @@ theorem wedge_self_vec {a : G3} (ha : IsVector a) : wedge a a = zero := by
 /-- `a · a = |a|²` for a vector `a`. -/
 theorem scalarProduct_self_vec_eq_normSq {a : G3} (ha : IsVector a) : scalarProduct a a = normSq a := by
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
-  simp only [scalarProduct, normSq, mul, reverse, ha12, ha13, ha23, ha123]
+  simp only [scalarProduct, normSq, mul, reverse_table, ha12, ha13, ha23, ha123]
   ring
 
 /-- `a a = |a|²*1` for a vector `a`. -/
 theorem mul_vec_self {a : G3} (ha : IsVector a) : mul a a = scalar (normSq a) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
-  simp only [normSq, mul, reverse, scalar, zero, has, ha12, ha13, ha23, ha123]
+  simp only [normSq, mul, reverse_table, scalar, zero, has, ha12, ha13, ha23, ha123]
   ext <;> ring
 
 /-- **Pythagoras for vectors**: if `u·v = 0` then `|u + v|² = |u|² + |v|²`. Multiply out

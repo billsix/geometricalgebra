@@ -272,6 +272,7 @@ are for the 44 modules of `GacalcProofs` from nothing (`rm -rf proofs/.lake/buil
 | before (milestone 4) |  |  | 92 s |
 | `G1` unrolled | 3, in 1 file | 1 | 70 s |
 | `G2` unrolled | 39, in 14 files | 0 | 71 s |
+| `G3` unrolled | 57, in 14 files | 0 | 70 s |
 
 - **`G1`:** the one proof that broke is `reverse_reverse`, which was `ext <;> rfl` and
   is `simp only [reverse_table]` now: the unrolled sum is not the coordinate form by
@@ -281,6 +282,15 @@ are for the 44 modules of `GacalcProofs` from nothing (`rm -rf proofs/.lake/buil
   where it named `G2.reverse`, and is otherwise the proof it was; the script made that
   change with the others. `G2.reverse_reverse` already unfolded the definition through a
   lemma list.
+- **`G3`:** nothing broke; `toG3_reverse` names `G3.reverse_table`, as `toG2_reverse`
+  does.
+- **In all:** 99 lemma-list elements in 23 files, one proof repaired by hand, and no
+  measurable change in build time (the first figure was taken right after 7.7 GB was
+  copied, so the file cache was cold; the wedge's record has 67 to 69 s for the same
+  build). The task's count of 101 theorems that unfold `reverse` was a text match over
+  theorems; the script counts list elements, and a theorem can hold more than one.
+- **Whether `Gn` should state the reverse by grades** (`Gn.reverse` is a sign for each
+  blade) is not done here, as the task says; it belongs to the chain tasks.
 - **A mistake while measuring, repaired:** the first baseline ran `lake clean`, which in
   this Lake version removes the built files of every package, Mathlib included, and the
   build began compiling Mathlib. The agent stopped that container and copied the image's

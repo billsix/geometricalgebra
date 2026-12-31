@@ -232,7 +232,7 @@ theorem reject_eq_proj_normal {B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0
     simp only [scalarProduct, dual, I_inv, mul, hBs, hB1, hB2, hB3, hB123]; ring
   rw [hd1] at hBn
   simp only [reject, inverse, proj, hd1, hd2]
-  simp only [dual, I_inv, wedge_table, mul, reverse, smul, scalarProduct, hBs, hB1, hB2, hB3, hB123,
+  simp only [dual, I_inv, wedge_table, mul, reverse_table, smul, scalarProduct, hBs, hB1, hB2, hB3, hB123,
              hcs]
   ext <;> field_simp [hBn] <;> ring
 

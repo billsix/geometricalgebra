@@ -91,7 +91,7 @@ theorem norm_toE {a : G3} (ha : IsVector a) : ‖toE a‖ = magnitude a := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   rw [EuclideanSpace.norm_eq, magnitude]
   congr 1
-  simp [toE, Fin.sum_univ_three, normSq, mul, reverse, has, ha12, ha13, ha23, ha123]; ring
+  simp [toE, Fin.sum_univ_three, normSq, mul, reverse_table, has, ha12, ha13, ha23, ha123]; ring
 
 theorem scalarProduct_comm_of_inner {a b : G3} (ha : IsVector a) (hb : IsVector b) : scalarProduct a b = scalarProduct b a := by
   rw [scalarProduct_eq_inner ha hb, scalarProduct_eq_inner hb ha, real_inner_comm]
