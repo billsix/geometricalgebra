@@ -7,7 +7,7 @@
 "Findings (2026-12-31)" and its open questions 1, 2, 5 and 8
 
 **Followed by (proposed):** `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`,
-`tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`
+`tasks/archive/2026/12/31/lean-bridges-from-gn-for-all-grades-and-g1.md`
 
 ## What was done
 

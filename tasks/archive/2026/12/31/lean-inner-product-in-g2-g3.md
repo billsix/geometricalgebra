@@ -65,7 +65,8 @@ all three built:
    again against the unrolled form. `Gn.reverse` is a sign for each blade, not a sum
    over grades; the theorem that states it by grades is `reverse_eq_sum_gradePart` in
    `tasks/archive/2026/12/31/lean-chain-shared-links.md`, not built here. The link for
-   `inner` is in `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`.
+   `inner` is in
+   `tasks/archive/2026/12/31/lean-bridges-from-gn-for-all-grades-and-g1.md`.
 
 Read together, the three give the sequence the chain tasks want: `Gn`'s definition, the
 same formula with the grades filled in, the coordinates. How many steps the `_table`
@@ -251,8 +252,9 @@ What each document was given:
   written out.
 - **`CHANGELOG.md`: no entry.** It records what a consumer of the Python package would
   see; the wedge's change the same day has none, and nothing here changed the Python.
-- **Another open task's fact:** `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`
-  said the names would change; it was corrected to say they had.
+- **Another open task's fact:**
+  `tasks/archive/2026/12/31/lean-bridges-from-gn-for-all-grades-and-g1.md` said the
+  names would change; it was corrected to say they had.
 - **`mul`:** the architecture document first said `mul` stays a table; `02459701`
   corrected it after the maintainer's new decision.
 - **Checks:** `proofs/check.sh` exit 0, 1439 declarations on the three standard axioms;
@@ -274,7 +276,7 @@ sandbox's Python, since they rewrite text and import nothing of the project.
   task asked for the Lean. The pages are
   `tasks/book-pages-for-chains-from-gn-to-coordinates.md`.
 - **No bridge `toG2_inner`/`toG3_inner`:**
-  `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`.
+  `tasks/archive/2026/12/31/lean-bridges-from-gn-for-all-grades-and-g1.md`.
 - **`Gn.reverse` stated by grades:** decided yes by the maintainer; it is
   `reverse_eq_sum_gradePart` in `tasks/archive/2026/12/31/lean-chain-shared-links.md`.
 - **Whether `Gn.wedge` (two vectors only, `gradePart 2 (a * b)`) should be treated as

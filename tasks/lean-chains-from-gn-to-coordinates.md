@@ -78,7 +78,8 @@ outside our control.
   the sum of the grade parts and the product expanded by grades in all four algebras,
   the reverse by grades in `Gn` for every `n`, and the small facts a chain cites. Proof
   gate: 1497 declarations.
-- [x] **4. Bridges.** `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`: the grade
+- [x] **4. Bridges.**
+  `tasks/archive/2026/12/31/lean-bridges-from-gn-for-all-grades-and-g1.md`: the grade
   part and the outer and inner products for all multivectors, every bridge for `G1`, and
   a vector carried back to `Gn`. Proof gate: 1536 declarations.
 - [ ] **5. The first chains.** `tasks/lean-chains-grade-part-outer-wedge-dot.md`,

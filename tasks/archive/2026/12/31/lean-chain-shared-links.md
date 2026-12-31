@@ -35,7 +35,7 @@ The agent's own choices, for the maintainer to overrule:
 - **The facts for one `n` with colliding names are in namespaces `Gn.Dim2` and
   `Gn.Dim3`,** each with its own notation for the basis blades (`e₁`, `e₁₂`).
 - **`n = 1` waited for `toG1`,** which
-  `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md` adds.
+  `tasks/archive/2026/12/31/lean-bridges-from-gn-for-all-grades-and-g1.md` adds.
 - **`Gn.eq_sum_gradePart` is not marked as a chain:** it is one fact about finite sums,
   proved coefficient by coefficient.
 

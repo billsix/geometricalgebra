@@ -29,7 +29,7 @@ The list, from the source task:
 
 Two items of the source list were done on 2026-12-31 and are not above: the bridge from
 `outer` to `G1.wedge`, `G2.wedge` and `G3.wedge` for all multivectors, and the bridge to
-`G1` (`tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`).
+`G1` (`tasks/archive/2026/12/31/lean-bridges-from-gn-for-all-grades-and-g1.md`).
 
 Read first: `tasks/reference/lean-for-gacalc.md`, `lean-ga-proof-architecture.md`, and
 the four-part test for keeping a theorem in

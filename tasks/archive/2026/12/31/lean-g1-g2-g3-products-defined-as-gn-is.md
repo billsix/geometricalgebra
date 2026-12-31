@@ -198,7 +198,8 @@ it in the same pass. The narrower definitions (`signedArea`, the contractions,
    edits. `G1`, then `G2`, then `G3`, a commit each.
 2. `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`: `inner` as the unrolled
    sum, `inner_vec`, and `inner_vb` tied to it.
-3. `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`: the table above.
+3. `tasks/archive/2026/12/31/lean-bridges-from-gn-for-all-grades-and-g1.md`: the table
+   above.
 
 The Python side is the model and needs no change: `Gn` computes these products by the
 general rule and `tools/gen_specialized.py` writes the unrolled closed forms into
