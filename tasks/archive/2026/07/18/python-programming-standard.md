@@ -8,8 +8,9 @@ fixed, and the judgment-call standard was applied across every hand-written modu
 the generator's emitted output, plus a `Blade` alias and a typed `TypeSpec`. The repo
 ended fully ruff + ty clean, 285 tests passing, the generator deterministic. (The
 standard has since moved: the portable part to the shared
-github.com/billsix/runClaudeInContainer `tasks/reference/python-coding-standard.md`,
-gacalc's own specifics to `tasks/reference/python-coding-standard-gacalc.md`.)
+github.com/billsix/runClaudeInContainer
+`tasks/reference/coding-standards/python-coding-standard.md`, gacalc's own specifics to
+`tasks/reference/python-coding-standard-gacalc.md`.)
 
 The standard was to capture two things: normal Python stated **with its rationale** (why
 `sorted(xs)`, an expression returning a new list, rather than `xs.sort()`, which mutates
