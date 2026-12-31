@@ -1,6 +1,6 @@
 # OpenGL calls that change global state go in context managers
 
-**Status:** open — study first; not started
+**Status:** open — study first; both questions answered (Decisions); not started
 
 **Priority:** 5
 
@@ -132,13 +132,16 @@ unchanged.
 5. The book's prose, where the code it shows changed.
 6. Tell the sandbox task what was built, so its document describes the real thing.
 
-## Open questions
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
-1. Should the context managers cover (a) the bindings only (program, vertex array,
-   buffers, textures, framebuffer), or (b) capabilities and parameters too (`glEnable`,
-   `glViewport`, `glBlendFunc`, …)? Recommended: (a) first, as you described; then (b)
-   for `glEnable` / `glDisable` only, where the two-pane window already showed the
-   problem.
-2. May the book's early demos keep the bare `glUseProgram` calls, with the context
-   managers introduced at a later chapter, or should every demo use them? Recommended:
-   the early demos keep them; the reader should see the call the manager wraps.
+Both were the agent's recommendations, which he took.
+
+1. **Bindings first, then capabilities; parameters are left alone.** The context
+   managers cover the program, the vertex array, buffers, textures and the framebuffer.
+   After those, `glEnable` / `glDisable` get one too, since the two-pane window in
+   gacalc already showed a capability leaking from one pane to the next. `glViewport`,
+   `glScissor`, `glBlendFunc` and the other calls that set a value are not wrapped by
+   this task.
+2. **The book's early demos keep the bare `glUseProgram` calls,** and a later chapter
+   introduces the context managers, so the reader sees the call a manager wraps before
+   the manager. Which chapter is for the study to propose (point 6).

@@ -1,6 +1,7 @@
 # OpenGL programs: one pipeline object per shader program
 
-**Status:** open — study first, then the conversion; not started
+**Status:** open — study first, then the conversion; the question is answered
+(Decisions); not started
 
 **Priority:** 5
 
@@ -144,12 +145,14 @@ convert one program at a time, and require byte-identical pictures after.
 6. Documents, `CHANGELOG.md` (a public name changes: `gacalc.gl._pipeline.Pipeline`; say
    whether `_pipeline` counts as public), the whole gate.
 
-## Open questions
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
-1. Should the conversion change github.com/billsix/Programming3DComputerGraphics as
-   well, where the eight unread files turn out not to use the pattern, or is this task
-   gacalc only? Recommended: gacalc only here; a finding about the book's own demos
-   becomes a task in that repository, since its demos are the book's included source.
+The agent's recommendation, which he took.
+
+1. **This task converts gacalc only.** Where the study finds a demo of
+   github.com/billsix/Programming3DComputerGraphics that does not use the pattern, that
+   becomes a task in that repository, written from the study. Why: its demos are the
+   source the book includes, so changing them is a change to the book.
 
 ## Not in this task
 
