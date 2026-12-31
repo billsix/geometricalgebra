@@ -633,3 +633,77 @@ def test_two_pairs_of_curved_limits_are_refused() -> None:
             2,
             2,
         )
+
+
+@pytest.mark.parametrize(
+    "region",
+    [None, *REGIONS],
+    ids=lambda region: "rectangle" if region is None else region.label,
+)
+def test_the_window_offers_the_regions_without_a_gl_context(
+    frame: None,
+    region: Region | None,
+) -> None:
+    """The region list, the limits written as formulas and the widths as a
+    range are drawn, and drawing them changes nothing."""
+    shown: DoubleIntegralState = (
+        DoubleIntegralState()
+        if region is None
+        else state_over(region, nx=4, ny=3, fraction=0.5)
+    )
+    before: DoubleIntegralState = DoubleIntegralState(**vars(shown))
+    double_integral.draw_problem_window(
+        shown,
+        bowl,
+        exact=None,
+        window_anchor=(1.0, 0.0),
+        selection=Selection(),
+        regions=REGIONS,
+    )
+    assert shown == before
+
+
+def test_choosing_a_region_takes_its_order_and_its_outer_interval() -> None:
+    shown: DoubleIntegralState = DoubleIntegralState(a=-3.0, b=3.0, c=-1.0, d=1.0)
+    double_integral.choose_region(shown, BETWEEN_PARABOLAS)
+    assert (shown.inner, shown.a, shown.b) == (InnerVariable.Y, -1.0, 1.0)
+    # the other pair is kept for the rectangle to come back to
+    assert (shown.c, shown.d) == (-1.0, 1.0)
+    double_integral.choose_region(shown, None)
+    assert double_integral.bounds_of(shown) == (-1.0, 1.0, -1.0, 1.0)
+
+
+def test_the_other_order_is_found_from_either_description() -> None:
+    both_ways: Region = Region(
+        label="under the line, both ways",
+        lower=UNDER_THE_LINE.lower,
+        upper=UNDER_THE_LINE.upper,
+        outer_low=0.0,
+        outer_high=2.0,
+        other_order=RIGHT_OF_THE_LINE,
+    )
+    listed: list[Region] = [both_ways, BETWEEN_PARABOLAS]
+    assert double_integral.other_description(both_ways, listed) is RIGHT_OF_THE_LINE
+    assert double_integral.other_description(RIGHT_OF_THE_LINE, listed) is both_ways
+    assert double_integral.other_description(BETWEEN_PARABOLAS, listed) is None
+
+
+def test_the_cells_seen_from_above_are_the_prisms_bases() -> None:
+    shown: DoubleIntegralState = state_over(BETWEEN_PARABOLAS, nx=4, ny=3, fraction=0.5)
+    terms: tuple[double_integral.PrismTerm, ...] = double_integral.prism_terms(
+        bowl,
+        *double_integral.bounds_of(shown),
+        shown.nx,
+        shown.ny,
+        shown.fraction_x,
+        shown.fraction_y,
+    )
+    triangles: typing.Any
+    lines: typing.Any
+    triangles, lines = double_integral.build_footprints(terms)
+    assert triangles.reshape(-1, 3, 3).shape[0] == 2 * len(terms)
+    assert lines.reshape(-1, 2, 3).shape[0] == 4 * len(terms)
+    # flat on the plot, and inside the box that holds the region
+    assert not triangles.reshape(-1, 3)[:, 2].any()
+    assert triangles.reshape(-1, 3)[:, 0].min() == pytest.approx(-1.0)
+    assert triangles.reshape(-1, 3)[:, 1].max() <= 2.0

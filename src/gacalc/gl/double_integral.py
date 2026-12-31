@@ -504,6 +504,18 @@ def continuous_formulas(
     \\int_{0}^{2} \\int_{0}^{\\frac{1}{2}} x^{2} + y^{2} \\, dx \\, dy = \\frac{17}{12}
     >>> print(shown.inner_sum)
     G(y) = \\sum_{i} f(x_i, y) * dx
+
+    An inner limit may be a function of the outer variable, for a region
+    bounded by curves; here ``y`` runs from ``x^2`` to ``2 * x``:
+
+    >>> shown = continuous_formulas(
+    ...     f, 0.0, 2.0, lambda x: x * x, lambda x: 2 * x, InnerVariable.Y
+    ... )
+    >>> assert shown is not None
+    >>> print(shown.iterated)
+    \\int_{0}^{2} \\int_{x^{2}}^{2 * x} x * y \\, dy \\, dx = \\frac{8}{3}
+    >>> shown.text[1]
+    'g(x) = integral from y = x^2 to 2 * x of x * y dy = -x^5/2 + 2 * x^3'
     """
     reduced: sympy.Expr | None
     total: sympy.Expr | None
@@ -1413,6 +1425,206 @@ def build_region_outline(
     return in_world(np.asarray(verts, dtype=np.float32))
 
 
+def from_above(world: np.ndarray) -> np.ndarray:
+    """Ground points of the 3D scene as points of a 2D plot of the ``x, y``
+    plane: the inverse of :func:`in_world` for points at height 0.
+
+    >>> from_above(in_world(np.array([1.0, 0.0, 2.0], dtype=np.float32))).tolist()
+    [1.0, 2.0, 0.0]
+    """
+    points: np.ndarray = world.reshape(-1, 3)
+    plot: np.ndarray = np.zeros_like(points)
+    plot[:, 0] = points[:, 0]
+    plot[:, 1] = -points[:, 2]
+    return plot.reshape(-1)
+
+
+def build_footprints(
+    terms: typing.Sequence[PrismTerm],
+) -> tuple[np.ndarray, np.ndarray]:
+    """``(triangles, lines)``: the cells the prisms stand on, seen from above,
+    in plot coordinates at ``z = 0``: two triangles and four edges a cell.
+
+    >>> f: typing.Callable[[Real, Real], Real] = lambda x, y: x * y
+    >>> triangles: np.ndarray
+    >>> lines: np.ndarray
+    >>> triangles, lines = build_footprints(
+    ...     prism_terms(f, 0.0, 2.0, lambda x: 0 * x, lambda x: x, 2, 1, 1.0, 0.0)
+    ... )
+    >>> triangles.reshape(-1, 3, 3).shape, lines.reshape(-1, 2, 3).shape
+    ((4, 3, 3), (8, 2, 3))
+    >>> triangles.reshape(-1, 3)[:, 1].max()   # the second part reaches y = 2
+    np.float32(2.0)
+    """
+    triangles: list[float] = []
+    lines: list[float] = []
+    term: PrismTerm
+    for term in terms:
+        corners: list[tuple[float, float]] = [
+            (term.x0, term.y0),
+            (term.x1, term.y0),
+            (term.x1, term.y1),
+            (term.x0, term.y1),
+        ]
+        k: int
+        for k in (0, 1, 2, 0, 2, 3):
+            triangles.extend([*corners[k], 0.0])
+        for k in range(4):
+            lines.extend([*corners[k], 0.0, *corners[(k + 1) % 4], 0.0])
+    return (
+        np.asarray(triangles, dtype=np.float32),
+        np.asarray(lines, dtype=np.float32),
+    )
+
+
+#: The top-down pane: the cells' colour, and how opaque each kind of cell is.
+FOOTPRINT_COLOR: Color = (0.45, 0.8, 0.95)
+FOOTPRINT_ALPHA: float = 0.22
+SELECTED_PART_ALPHA: float = 0.55
+SELECTED_CELL_ALPHA: float = 0.9
+
+#: Everything the top-down pane's meshes depend on.
+RegionKey: typing.TypeAlias = tuple[
+    Bound,
+    Bound,
+    Bound,
+    Bound,
+    int,
+    int,
+    float,
+    float,
+    InnerVariable,
+    int | None,
+    int | None,
+]
+
+
+@dataclasses.dataclass
+class _RegionDrawn:
+    """The 2D grapher's tools and the top-down pane's meshes."""
+
+    tools: grapher2d.LayerTools
+    cells: grapher2d.DynamicLines
+    edges: grapher2d.DynamicLines
+    outline: grapher2d.DynamicLines
+    selected_part: grapher2d.DynamicLines
+    selected_cell: grapher2d.DynamicLines
+    uploaded_key: RegionKey | None = None
+
+
+def region_layer(
+    state: DoubleIntegralState,
+    selection: Selection,
+) -> grapher2d.Layer:
+    """A 2D grapher layer that shows the region of integration from above, in
+    the ``x, y`` plane: the cells the prisms stand on, the region's boundary
+    over them, the selected outer part's cells brighter, and the selected
+    prism's cell in the selected prism's colour.
+
+    With a region bounded by curves the cells step along the boundary, because
+    each outer part reads its inner interval at its own sample point.
+
+    Args:
+        state: the problem, shared with the other panes.
+        selection: what is picked out, shared with them too.
+    """
+    drawn: _RegionDrawn | None = None
+
+    def setup(tools: grapher2d.LayerTools) -> None:
+        nonlocal drawn
+        # placeholders; the first frame uploads the real meshes
+        drawn = _RegionDrawn(
+            tools=tools,
+            cells=tools.build_mesh(np.zeros(9, dtype=np.float32)),
+            edges=tools.build_mesh(np.zeros(6, dtype=np.float32)),
+            outline=tools.build_mesh(np.zeros(6, dtype=np.float32)),
+            selected_part=tools.build_mesh(np.zeros(9, dtype=np.float32)),
+            selected_cell=tools.build_mesh(np.zeros(9, dtype=np.float32)),
+        )
+
+    def draw(w: int, h: int) -> None:
+        if drawn is None:
+            return
+        selected: int | None
+        selected_inner: int | None
+        selected, selected_inner = selected_parts(state, selection)
+        key: RegionKey = (
+            *bounds_of(state),
+            state.nx,
+            state.ny,
+            state.fraction_x,
+            state.fraction_y,
+            state.inner,
+            selected,
+            selected_inner,
+        )
+        if key != drawn.uploaded_key:
+            # the cells do not depend on the integrand: any function will do
+            terms: tuple[PrismTerm, ...] = prism_terms(
+                lambda x, y: 0.0,
+                *bounds_of(state),
+                state.nx,
+                state.ny,
+                state.fraction_x,
+                state.fraction_y,
+            )
+            triangles: np.ndarray
+            lines: np.ndarray
+            triangles, lines = build_footprints(terms)
+            drawn.tools.update_mesh(drawn.cells, triangles)
+            drawn.tools.update_mesh(drawn.edges, lines)
+            drawn.tools.update_mesh(
+                drawn.outline,
+                from_above(build_region_outline(*bounds_of(state))),
+            )
+            inner_is_y: bool = state.inner is InnerVariable.Y
+            if selected is not None:
+                drawn.tools.update_mesh(
+                    drawn.selected_part,
+                    build_footprints(
+                        [
+                            term
+                            for term in terms
+                            if (term.i if inner_is_y else term.j) == selected
+                        ],
+                    )[0],
+                )
+            if selected is not None and selected_inner is not None:
+                index: int = prism_row(
+                    state.nx,
+                    state.ny,
+                    state.inner,
+                    selected,
+                    selected_inner,
+                )
+                drawn.tools.update_mesh(
+                    drawn.selected_cell,
+                    build_footprints([terms[index]])[0],
+                )
+            drawn.uploaded_key = key
+        drawn.tools.draw_mesh_translucent(drawn.cells, FOOTPRINT_COLOR, FOOTPRINT_ALPHA)
+        if selected is not None:
+            drawn.tools.draw_mesh_translucent(
+                drawn.selected_part,
+                FOOTPRINT_COLOR,
+                SELECTED_PART_ALPHA,
+            )
+        if selected is not None and selected_inner is not None:
+            drawn.tools.draw_mesh_translucent(
+                drawn.selected_cell,
+                SELECTED_PRISM_COLOR,
+                SELECTED_CELL_ALPHA,
+            )
+        drawn.tools.draw_mesh(drawn.edges, PRISM_EDGE_COLOR, GL.GL_LINES)
+        drawn.tools.draw_mesh(drawn.outline, REGION_OUTLINE_COLOR, GL.GL_LINES)
+
+    def windows() -> None:
+        # explicit no-op: this layer has no window
+        return
+
+    return grapher2d.Layer(setup=setup, draw=draw, windows=windows)
+
+
 #: How far the selected outer part's prisms are lightened toward white.
 SELECTED_LIGHTEN: float = 0.55
 
@@ -2217,6 +2429,31 @@ def split_layout(w: int, h: int) -> typing.Sequence[cayley_gl.Rect]:
     return [(0, 0, split, h), (split, 0, w - split, h)]
 
 
+#: With a third pane: the fractions of the width the reduced function's pane and
+#: the top-down pane take; the 3D pane has the rest.
+THREE_PANE_FRACTIONS: tuple[float, float] = (0.30, 0.18)
+
+
+def three_pane_layout(w: int, h: int) -> typing.Sequence[cayley_gl.Rect]:
+    """The rectangles of three panes side by side: the reduced function, the
+    region from above, the 3D scene.
+
+    The tables open along the bottom of the window and the "Double integral"
+    window at its top right, so a column keeps its middle clear of both; the
+    3D pane's middle is left of that window.
+
+    >>> three_pane_layout(1000, 600)
+    [(0, 0, 300, 600), (300, 0, 180, 600), (480, 0, 520, 600)]
+    """
+    first: int = int(w * THREE_PANE_FRACTIONS[0])
+    second: int = int(w * THREE_PANE_FRACTIONS[1])
+    return [
+        (0, 0, first, h),
+        (first, 0, second, h),
+        (first + second, 0, w - first - second, h),
+    ]
+
+
 def run(
     surfaces: typing.Sequence[grapher3d.Surface],
     title: str = "Double integral",
@@ -2226,7 +2463,8 @@ def run(
     regions: typing.Sequence[Region] = (),
 ) -> None:
     """Open a window on the double integral of each of ``surfaces`` over a
-    rectangle, as a sum of prisms, and run until it is closed.
+    rectangle, or over one of ``regions``, as a sum of prisms, and run until it
+    is closed.
 
     The right pane is the 3D grapher (:mod:`gacalc.gl.grapher3d`) with the prisms
     added.  The left pane is the 2D grapher (:mod:`gacalc.gl.grapher2d`) plotting
@@ -2246,6 +2484,8 @@ def run(
             nothing when omitted.
         regions: regions bounded by curves, offered beside the rectangle in
             the "Double integral" window; ``state.region`` is the one in use.
+            With any, a third pane between the two shows the region from above
+            (:func:`region_layer`).
     """
     shown: DoubleIntegralState = state if state is not None else DoubleIntegralState()
     # the discrete reduced function is the second of the left pane's two curves
@@ -2441,12 +2681,29 @@ def run(
         if picked.wants_scroll(OUTER_SUM_WINDOW):
             outer.scroll_to_selected = True
 
+    if not regions:
+        cayley_gl.run_panes(
+            window,
+            impl,
+            imguiio,
+            [left, right],
+            split_layout,
+            windows=windows,
+        )
+        return
+    above: cayley_gl.Pane = grapher2d.open_pane(
+        window,
+        imguiio,
+        [],
+        layers=[region_layer(shown, picked)],
+        controls_menu="Region view",
+    )
     cayley_gl.run_panes(
         window,
         impl,
         imguiio,
-        [left, right],
-        split_layout,
+        [left, above, right],
+        three_pane_layout,
         windows=windows,
     )
 

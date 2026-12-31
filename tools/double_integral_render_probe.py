@@ -16,7 +16,7 @@ Usage (inside the container, with DISPLAY set to an Xvfb)::
 
     PROBE=tools/double_integral_render_probe.py
     python $PROBE shot OUT.png [scene|imgui] [surface=K] [select=I[,J]] \\
-        [no-prisms] [no-rectangles] [region=K[x]]
+        [no-prisms] [no-rectangles] [region=K[x]] [regions]
     python $PROBE diff A.png B.png
 
 ``shot`` runs the real :func:`gacalc.gl.double_integral.run` on the runner's
@@ -29,7 +29,9 @@ leave out the right pane's prisms and the left pane's rectangles; ``labels``
 turns the TeX labels on (an image with ``texExpToPng``), which draws the
 continuous case's formulas on the left pane.  ``region=K`` integrates over the
 runner's region ``K`` in place of the rectangle, and ``region=Kx`` over that
-region's description for the other order of integration.
+region's description for the other order of integration; ``regions`` offers
+the runner's regions while integrating over the rectangle.  Either one adds
+the third pane, the region from above, between the other two.
 
 ``diff`` prints how many pixels differ between two such pictures and the box that
 holds them, in pixels from the top left.  A picture with and one without a
@@ -57,6 +59,7 @@ def shot(
     with_rectangles: bool,
     with_labels: bool = False,
     region: str = "",
+    with_regions: bool = False,
 ) -> None:
     """Run the double-integral grapher and save one frame."""
     example: types.ModuleType = render_probe_common.load_example("double_integral")
@@ -94,7 +97,7 @@ def shot(
             show_rectangles=with_rectangles,
         ),
         selection=double_integral.Selection(outer=selected[0], inner=selected[1]),
-        regions=example.REGIONS,
+        regions=example.REGIONS if with_regions else (),
     )
 
 
@@ -135,6 +138,8 @@ def main(arguments: typing.Sequence[str]) -> None:
                 with_prisms="no-prisms" not in modes,
                 with_rectangles="no-rectangles" not in modes,
                 with_labels="labels" in modes,
+                with_regions="regions" in modes
+                or any(mode.startswith("region=") for mode in modes),
                 region=next(
                     (
                         mode.removeprefix("region=")
