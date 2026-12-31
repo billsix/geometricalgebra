@@ -99,6 +99,15 @@ noncomputable def neg (a : G2) : G2 := ⟨-a.s, -a.c1, -a.c2, -a.c12⟩
 /-- Scalar multiple. -/
 noncomputable def smul (r : ℝ) (a : G2) : G2 := ⟨r * a.s, r * a.c1, r * a.c2, r * a.c12⟩
 
+/-- The sum of a list of multivectors: `sum [x, y, z]` is `x + (y + (z + 0))`. -/
+noncomputable def sum (terms : List G2) : G2 := terms.foldr add zero
+
+/-- The sum of no terms is `zero`. -/
+theorem sum_nil : sum [] = zero := rfl
+
+/-- The sum of a list is its first term plus the sum of the others. -/
+theorem sum_cons (x : G2) (xs : List G2) : sum (x :: xs) = add x (sum xs) := rfl
+
 /-- A multiple of `1` is a scalar. -/
 theorem smul_one_eq_scalar (r : ℝ) : smul r one = scalar r := by
   simp only [smul, one, scalar]; ext <;> ring
@@ -112,31 +121,31 @@ theorem smul_one_eq_scalar (r : ℝ) : smul r one = scalar r := by
     product of `Gn` (`Gn.mul_apply`) with the dimension fixed. The terms are the output of
     `tools/derive_lean_algebra.py 2 --lean-mul`. -/
 noncomputable def mul (a b : G2) : G2 :=
-  add (add (add
+  sum [
     -- `a.s*1` times each term of `b`
-    (add (add (add
-      (smul (a.s * b.s) one)  -- 1*1 = 1
-      (smul (a.s * b.c1) e_1))  -- 1*e₁ = e₁
-      (smul (a.s * b.c2) e_2))  -- 1*e₂ = e₂
-      (smul (a.s * b.c12) e_12))  -- 1*e₁₂ = e₁₂
+    sum [
+      smul (a.s * b.s) one,  -- 1*1 = 1
+      smul (a.s * b.c1) e_1,  -- 1*e₁ = e₁
+      smul (a.s * b.c2) e_2,  -- 1*e₂ = e₂
+      smul (a.s * b.c12) e_12],  -- 1*e₁₂ = e₁₂
     -- `a.c1*e₁` times each term of `b`
-    (add (add (add
-      (smul (a.c1 * b.s) e_1)  -- e₁*1 = e₁
-      (smul (a.c1 * b.c1) one))  -- e₁*e₁ = 1
-      (smul (a.c1 * b.c2) e_12))  -- e₁*e₂ = e₁₂
-      (smul (a.c1 * b.c12) e_2)))  -- e₁*e₁₂ = e₂
+    sum [
+      smul (a.c1 * b.s) e_1,  -- e₁*1 = e₁
+      smul (a.c1 * b.c1) one,  -- e₁*e₁ = 1
+      smul (a.c1 * b.c2) e_12,  -- e₁*e₂ = e₁₂
+      smul (a.c1 * b.c12) e_2],  -- e₁*e₁₂ = e₂
     -- `a.c2*e₂` times each term of `b`
-    (add (add (add
-      (smul (a.c2 * b.s) e_2)  -- e₂*1 = e₂
-      (smul (-(a.c2 * b.c1)) e_12))  -- e₂*e₁ = −e₁₂
-      (smul (a.c2 * b.c2) one))  -- e₂*e₂ = 1
-      (smul (-(a.c2 * b.c12)) e_1)))  -- e₂*e₁₂ = −e₁
+    sum [
+      smul (a.c2 * b.s) e_2,  -- e₂*1 = e₂
+      smul (-(a.c2 * b.c1)) e_12,  -- e₂*e₁ = −e₁₂
+      smul (a.c2 * b.c2) one,  -- e₂*e₂ = 1
+      smul (-(a.c2 * b.c12)) e_1],  -- e₂*e₁₂ = −e₁
     -- `a.c12*e₁₂` times each term of `b`
-    (add (add (add
-      (smul (a.c12 * b.s) e_12)  -- e₁₂*1 = e₁₂
-      (smul (-(a.c12 * b.c1)) e_2))  -- e₁₂*e₁ = −e₂
-      (smul (a.c12 * b.c2) e_1))  -- e₁₂*e₂ = e₁
-      (smul (-(a.c12 * b.c12)) one))  -- e₁₂*e₁₂ = −1
+    sum [
+      smul (a.c12 * b.s) e_12,  -- e₁₂*1 = e₁₂
+      smul (-(a.c12 * b.c1)) e_2,  -- e₁₂*e₁ = −e₂
+      smul (a.c12 * b.c2) e_1,  -- e₁₂*e₂ = e₁
+      smul (-(a.c12 * b.c12)) one]]  -- e₁₂*e₁₂ = −1
 
 -- twin: GacalcProofs.G2.mul_table
 /-- `mul` in coordinates: the terms of the sum collected blade by blade. The same table
@@ -147,7 +156,7 @@ theorem mul_table (a b : G2) : mul a b =
       c2 := a.s * b.c2 + a.c2 * b.s + a.c1 * b.c12 - a.c12 * b.c1,
       c12 := a.s * b.c12 + a.c12 * b.s + a.c1 * b.c2 - a.c2 * b.c1 } := by
   -- each basis blade is a list of coefficients, one of them 1 and the others 0
-  simp only [mul, add, smul, one, e_1, e_2, e_12]
+  simp only [mul, sum_cons, sum_nil, add, zero, smul, one, e_1, e_2, e_12]
   -- collect (ring: + and * are commutative and associative, * is distributive over +,
   -- and a term on another blade is multiplied by 0)
   ext
@@ -234,16 +243,16 @@ theorem mul_grades_2_2 (a b : G2) : mul (rVectorPart 2 a) (rVectorPart 2 b) =
     out. A term with `r + s` above 2 is a grade part that 𝒢₂ does not have, so it is
     zero. This is `Gn.outer` with the dimension fixed. -/
 noncomputable def wedge (a b : G2) : G2 :=
-  add
-    (add (add (add (rVectorPart (0 + 0) (mul (rVectorPart 0 a) (rVectorPart 0 b)))
-      (rVectorPart (0 + 1) (mul (rVectorPart 0 a) (rVectorPart 1 b))))
-      (rVectorPart (0 + 2) (mul (rVectorPart 0 a) (rVectorPart 2 b))))
-    (add (add (rVectorPart (1 + 0) (mul (rVectorPart 1 a) (rVectorPart 0 b)))
-      (rVectorPart (1 + 1) (mul (rVectorPart 1 a) (rVectorPart 1 b))))
-      (rVectorPart (1 + 2) (mul (rVectorPart 1 a) (rVectorPart 2 b)))))
-    (add (add (rVectorPart (2 + 0) (mul (rVectorPart 2 a) (rVectorPart 0 b)))
-      (rVectorPart (2 + 1) (mul (rVectorPart 2 a) (rVectorPart 1 b))))
-      (rVectorPart (2 + 2) (mul (rVectorPart 2 a) (rVectorPart 2 b))))
+  sum [
+    rVectorPart (0 + 0) (mul (rVectorPart 0 a) (rVectorPart 0 b)),
+    rVectorPart (0 + 1) (mul (rVectorPart 0 a) (rVectorPart 1 b)),
+    rVectorPart (0 + 2) (mul (rVectorPart 0 a) (rVectorPart 2 b)),
+    rVectorPart (1 + 0) (mul (rVectorPart 1 a) (rVectorPart 0 b)),
+    rVectorPart (1 + 1) (mul (rVectorPart 1 a) (rVectorPart 1 b)),
+    rVectorPart (1 + 2) (mul (rVectorPart 1 a) (rVectorPart 2 b)),
+    rVectorPart (2 + 0) (mul (rVectorPart 2 a) (rVectorPart 0 b)),
+    rVectorPart (2 + 1) (mul (rVectorPart 2 a) (rVectorPart 1 b)),
+    rVectorPart (2 + 2) (mul (rVectorPart 2 a) (rVectorPart 2 b))]
 
 -- twin: GacalcProofs.G2.wedge_table
 -- chain
@@ -256,51 +265,51 @@ theorem wedge_table (a b : G2) : wedge a b =
       c12 := a.c1 * b.c2 - a.c2 * b.c1 + a.c12 * b.s + a.s * b.c12 } := by
   calc wedge a b
     -- the definition: the grade `r + s` part of each product of grade parts
-    _ = add (add
-      (add (add (rVectorPart (0 + 0) (mul (rVectorPart 0 a) (rVectorPart 0 b)))
-        (rVectorPart (0 + 1) (mul (rVectorPart 0 a) (rVectorPart 1 b))))
-        (rVectorPart (0 + 2) (mul (rVectorPart 0 a) (rVectorPart 2 b))))
-      (add (add (rVectorPart (1 + 0) (mul (rVectorPart 1 a) (rVectorPart 0 b)))
-        (rVectorPart (1 + 1) (mul (rVectorPart 1 a) (rVectorPart 1 b))))
-        (rVectorPart (1 + 2) (mul (rVectorPart 1 a) (rVectorPart 2 b)))))
-      (add (add (rVectorPart (2 + 0) (mul (rVectorPart 2 a) (rVectorPart 0 b)))
-        (rVectorPart (2 + 1) (mul (rVectorPart 2 a) (rVectorPart 1 b))))
-        (rVectorPart (2 + 2) (mul (rVectorPart 2 a) (rVectorPart 2 b)))) := rfl
+    _ = sum [
+        rVectorPart (0 + 0) (mul (rVectorPart 0 a) (rVectorPart 0 b)),
+        rVectorPart (0 + 1) (mul (rVectorPart 0 a) (rVectorPart 1 b)),
+        rVectorPart (0 + 2) (mul (rVectorPart 0 a) (rVectorPart 2 b)),
+        rVectorPart (1 + 0) (mul (rVectorPart 1 a) (rVectorPart 0 b)),
+        rVectorPart (1 + 1) (mul (rVectorPart 1 a) (rVectorPart 1 b)),
+        rVectorPart (1 + 2) (mul (rVectorPart 1 a) (rVectorPart 2 b)),
+        rVectorPart (2 + 0) (mul (rVectorPart 2 a) (rVectorPart 0 b)),
+        rVectorPart (2 + 1) (mul (rVectorPart 2 a) (rVectorPart 1 b)),
+        rVectorPart (2 + 2) (mul (rVectorPart 2 a) (rVectorPart 2 b))] := rfl
     -- multiply the grade parts, each product a list of coefficients
-    _ = add (add
-      (add (add (rVectorPart 0 ⟨a.s * b.s, 0, 0, 0⟩)
-        (rVectorPart 1 ⟨0, a.s * b.c1, a.s * b.c2, 0⟩))
-        (rVectorPart 2 ⟨0, 0, 0, a.s * b.c12⟩))
-      (add (add (rVectorPart 1 ⟨0, a.c1 * b.s, a.c2 * b.s, 0⟩)
-        (rVectorPart 2 ⟨a.c1 * b.c1 + a.c2 * b.c2, 0, 0, a.c1 * b.c2 - a.c2 * b.c1⟩))
-        (rVectorPart 3 ⟨0, -(a.c2 * b.c12), a.c1 * b.c12, 0⟩)))
-      (add (add (rVectorPart 2 ⟨0, 0, 0, a.c12 * b.s⟩)
-        (rVectorPart 3 ⟨0, a.c12 * b.c2, -(a.c12 * b.c1), 0⟩))
-        (rVectorPart 4 ⟨-(a.c12 * b.c12), 0, 0, 0⟩)) := by
+    _ = sum [
+        rVectorPart 0 ⟨a.s * b.s, 0, 0, 0⟩,
+        rVectorPart 1 ⟨0, a.s * b.c1, a.s * b.c2, 0⟩,
+        rVectorPart 2 ⟨0, 0, 0, a.s * b.c12⟩,
+        rVectorPart 1 ⟨0, a.c1 * b.s, a.c2 * b.s, 0⟩,
+        rVectorPart 2 ⟨a.c1 * b.c1 + a.c2 * b.c2, 0, 0, a.c1 * b.c2 - a.c2 * b.c1⟩,
+        rVectorPart 3 ⟨0, -(a.c2 * b.c12), a.c1 * b.c12, 0⟩,
+        rVectorPart 2 ⟨0, 0, 0, a.c12 * b.s⟩,
+        rVectorPart 3 ⟨0, a.c12 * b.c2, -(a.c12 * b.c1), 0⟩,
+        rVectorPart 4 ⟨-(a.c12 * b.c12), 0, 0, 0⟩] := by
         rw [mul_grades_0_0, mul_grades_0_1, mul_grades_0_2, mul_grades_1_0, mul_grades_1_1, mul_grades_1_2, mul_grades_2_0, mul_grades_2_1, mul_grades_2_2]
     -- keep the one grade of each product; there is no grade above 2
-    _ = add (add
-      (add (add ⟨a.s * b.s, 0, 0, 0⟩
-        ⟨0, a.s * b.c1, a.s * b.c2, 0⟩)
-        ⟨0, 0, 0, a.s * b.c12⟩)
-      (add (add ⟨0, a.c1 * b.s, a.c2 * b.s, 0⟩
-        ⟨0, 0, 0, a.c1 * b.c2 - a.c2 * b.c1⟩)
-        ⟨0, 0, 0, 0⟩))
-      (add (add ⟨0, 0, 0, a.c12 * b.s⟩
-        ⟨0, 0, 0, 0⟩)
-        ⟨0, 0, 0, 0⟩) := by
+    _ = sum [
+        ⟨a.s * b.s, 0, 0, 0⟩,
+        ⟨0, a.s * b.c1, a.s * b.c2, 0⟩,
+        ⟨0, 0, 0, a.s * b.c12⟩,
+        ⟨0, a.c1 * b.s, a.c2 * b.s, 0⟩,
+        ⟨0, 0, 0, a.c1 * b.c2 - a.c2 * b.c1⟩,
+        ⟨0, 0, 0, 0⟩,
+        ⟨0, 0, 0, a.c12 * b.s⟩,
+        ⟨0, 0, 0, 0⟩,
+        ⟨0, 0, 0, 0⟩] := by
         simp only [rVectorPart_0, rVectorPart_1, rVectorPart_2, rVectorPart_above]
-    -- add them, coefficient by coefficient
-    _ = ⟨a.s * b.s + 0 + 0 + (0 + 0 + 0) + (0 + 0 + 0),
-        0 + a.s * b.c1 + 0 + (a.c1 * b.s + 0 + 0) + (0 + 0 + 0),
-        0 + a.s * b.c2 + 0 + (a.c2 * b.s + 0 + 0) + (0 + 0 + 0),
-        0 + 0 + a.s * b.c12 + (0 + (a.c1 * b.c2 - a.c2 * b.c1) + 0) + (a.c12 * b.s + 0 + 0)⟩ := rfl
-    -- adding 0 changes nothing
+    -- add them, coefficient by coefficient: each is the sum of a list of numbers
+    _ = ⟨[a.s * b.s, 0, 0, 0, 0, 0, 0, 0, 0].sum,
+        [0, a.s * b.c1, 0, a.c1 * b.s, 0, 0, 0, 0, 0].sum,
+        [0, a.s * b.c2, 0, a.c2 * b.s, 0, 0, 0, 0, 0].sum,
+        [0, 0, a.s * b.c12, 0, a.c1 * b.c2 - a.c2 * b.c1, 0, a.c12 * b.s, 0, 0].sum⟩ := rfl
+    -- add up each list; adding 0 changes nothing
     _ = ⟨a.s * b.s,
         a.s * b.c1 + a.c1 * b.s,
         a.s * b.c2 + a.c2 * b.s,
-        a.s * b.c12 + (a.c1 * b.c2 - a.c2 * b.c1) + a.c12 * b.s⟩ := by
-        simp only [_root_.add_zero, _root_.zero_add]
+        a.s * b.c12 + ((a.c1 * b.c2 - a.c2 * b.c1) + a.c12 * b.s)⟩ := by
+        simp only [List.sum_cons, List.sum_nil, _root_.add_zero, _root_.zero_add]
     -- the same terms in the table's order (ring: + and * are commutative and associative,
     -- * is distributive over +)
     _ = _ := G2.ext (by ring) (by ring) (by ring) (by ring)
@@ -312,11 +321,11 @@ theorem wedge_table (a b : G2) : wedge a b =
     have. The sum starts at grade 1 because the inner product with a grade-0 part is zero.
     This is `Gn.inner` with the dimension fixed, and Python's `inner_product`. -/
 noncomputable def inner (a b : G2) : G2 :=
-  add
-    (add (rVectorPart 0 (mul (rVectorPart 1 a) (rVectorPart 1 b)))
-      (rVectorPart 1 (mul (rVectorPart 1 a) (rVectorPart 2 b))))
-    (add (rVectorPart 1 (mul (rVectorPart 2 a) (rVectorPart 1 b)))
-      (rVectorPart 0 (mul (rVectorPart 2 a) (rVectorPart 2 b))))
+  sum [
+    rVectorPart 0 (mul (rVectorPart 1 a) (rVectorPart 1 b)),
+    rVectorPart 1 (mul (rVectorPart 1 a) (rVectorPart 2 b)),
+    rVectorPart 1 (mul (rVectorPart 2 a) (rVectorPart 1 b)),
+    rVectorPart 0 (mul (rVectorPart 2 a) (rVectorPart 2 b))]
 
 -- twin: GacalcProofs.G2.inner_table
 -- chain
@@ -329,36 +338,36 @@ theorem inner_table (a b : G2) : inner a b =
       c12 := 0 } := by
   calc inner a b
     -- the definition: the grade `|r−s|` part of each product of grade parts, from grade 1
-    _ = add
-      (add (rVectorPart 0 (mul (rVectorPart 1 a) (rVectorPart 1 b)))
-        (rVectorPart 1 (mul (rVectorPart 1 a) (rVectorPart 2 b))))
-      (add (rVectorPart 1 (mul (rVectorPart 2 a) (rVectorPart 1 b)))
-        (rVectorPart 0 (mul (rVectorPart 2 a) (rVectorPart 2 b)))) := rfl
+    _ = sum [
+        rVectorPart 0 (mul (rVectorPart 1 a) (rVectorPart 1 b)),
+        rVectorPart 1 (mul (rVectorPart 1 a) (rVectorPart 2 b)),
+        rVectorPart 1 (mul (rVectorPart 2 a) (rVectorPart 1 b)),
+        rVectorPart 0 (mul (rVectorPart 2 a) (rVectorPart 2 b))] := rfl
     -- multiply the grade parts, each product a list of coefficients
-    _ = add
-      (add (rVectorPart 0 ⟨a.c1 * b.c1 + a.c2 * b.c2, 0, 0, a.c1 * b.c2 - a.c2 * b.c1⟩)
-        (rVectorPart 1 ⟨0, -(a.c2 * b.c12), a.c1 * b.c12, 0⟩))
-      (add (rVectorPart 1 ⟨0, a.c12 * b.c2, -(a.c12 * b.c1), 0⟩)
-        (rVectorPart 0 ⟨-(a.c12 * b.c12), 0, 0, 0⟩)) := by
+    _ = sum [
+        rVectorPart 0 ⟨a.c1 * b.c1 + a.c2 * b.c2, 0, 0, a.c1 * b.c2 - a.c2 * b.c1⟩,
+        rVectorPart 1 ⟨0, -(a.c2 * b.c12), a.c1 * b.c12, 0⟩,
+        rVectorPart 1 ⟨0, a.c12 * b.c2, -(a.c12 * b.c1), 0⟩,
+        rVectorPart 0 ⟨-(a.c12 * b.c12), 0, 0, 0⟩] := by
         rw [mul_grades_1_1, mul_grades_1_2, mul_grades_2_1, mul_grades_2_2]
     -- keep the one grade of each product
-    _ = add
-      (add ⟨a.c1 * b.c1 + a.c2 * b.c2, 0, 0, 0⟩
-        ⟨0, -(a.c2 * b.c12), a.c1 * b.c12, 0⟩)
-      (add ⟨0, a.c12 * b.c2, -(a.c12 * b.c1), 0⟩
-        ⟨-(a.c12 * b.c12), 0, 0, 0⟩) := by
+    _ = sum [
+        ⟨a.c1 * b.c1 + a.c2 * b.c2, 0, 0, 0⟩,
+        ⟨0, -(a.c2 * b.c12), a.c1 * b.c12, 0⟩,
+        ⟨0, a.c12 * b.c2, -(a.c12 * b.c1), 0⟩,
+        ⟨-(a.c12 * b.c12), 0, 0, 0⟩] := by
         simp only [rVectorPart_0, rVectorPart_1]
-    -- add them, coefficient by coefficient
-    _ = ⟨(a.c1 * b.c1 + a.c2 * b.c2) + 0 + (0 + -(a.c12 * b.c12)),
-        0 + -(a.c2 * b.c12) + (a.c12 * b.c2 + 0),
-        0 + a.c1 * b.c12 + (-(a.c12 * b.c1) + 0),
-        0 + 0 + (0 + 0)⟩ := rfl
-    -- adding 0 changes nothing
+    -- add them, coefficient by coefficient: each is the sum of a list of numbers
+    _ = ⟨[a.c1 * b.c1 + a.c2 * b.c2, 0, 0, -(a.c12 * b.c12)].sum,
+        [0, -(a.c2 * b.c12), a.c12 * b.c2, 0].sum,
+        [0, a.c1 * b.c12, -(a.c12 * b.c1), 0].sum,
+        [0, 0, 0, 0].sum⟩ := rfl
+    -- add up each list; adding 0 changes nothing
     _ = ⟨(a.c1 * b.c1 + a.c2 * b.c2) + -(a.c12 * b.c12),
         -(a.c2 * b.c12) + a.c12 * b.c2,
         a.c1 * b.c12 + -(a.c12 * b.c1),
         0⟩ := by
-        simp only [_root_.add_zero, _root_.zero_add]
+        simp only [List.sum_cons, List.sum_nil, _root_.add_zero, _root_.zero_add]
     -- the same terms in the table's order (ring: + and * are commutative and associative,
     -- * is distributive over +)
     _ = _ := G2.ext (by ring) (by ring) (by ring) (by ring)

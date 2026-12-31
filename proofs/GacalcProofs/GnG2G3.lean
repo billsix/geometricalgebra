@@ -141,6 +141,14 @@ theorem toG1_outer (A B : Gn 1) : toG1 (outer A B) = G1.wedge (toG1 A) (toG1 B) 
           (G1.add (G1.rVectorPart (1 + 0) (G1.mul (G1.rVectorPart 1 (toG1 A)) (G1.rVectorPart 0 (toG1 B))))
             (G1.rVectorPart (1 + 1) (G1.mul (G1.rVectorPart 1 (toG1 A)) (G1.rVectorPart 1 (toG1 B))))) := by
         simp only [toG1_add, toG1_gradePart, toG1_mul]
+    -- the same sum as a list: how its terms are grouped does not matter, and a list ends
+    -- by adding 0
+    _ = G1.sum [
+        G1.rVectorPart (0 + 0) (G1.mul (G1.rVectorPart 0 (toG1 A)) (G1.rVectorPart 0 (toG1 B))),
+        G1.rVectorPart (0 + 1) (G1.mul (G1.rVectorPart 0 (toG1 A)) (G1.rVectorPart 1 (toG1 B))),
+        G1.rVectorPart (1 + 0) (G1.mul (G1.rVectorPart 1 (toG1 A)) (G1.rVectorPart 0 (toG1 B))),
+        G1.rVectorPart (1 + 1) (G1.mul (G1.rVectorPart 1 (toG1 A)) (G1.rVectorPart 1 (toG1 B)))] := by
+        simp only [G1.sum_cons, G1.sum_nil, G1.add_assoc, G1.add_zero]
     -- which is the definition of the wedge there
     _ = G1.wedge (toG1 A) (toG1 B) := rfl
 
@@ -408,6 +416,19 @@ theorem toG2_outer (A B : Gn 2) : toG2 (outer A B) = G2.wedge (toG2 A) (toG2 B) 
             (G2.rVectorPart (2 + 1) (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 1 (toG2 B)))))
             (G2.rVectorPart (2 + 2) (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 2 (toG2 B))))) := by
         simp only [toG2_add, toG2_gradePart, toG2_mul]
+    -- the same sum as a list: how its terms are grouped does not matter, and a list ends
+    -- by adding 0
+    _ = G2.sum [
+        G2.rVectorPart (0 + 0) (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 0 (toG2 B))),
+        G2.rVectorPart (0 + 1) (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 1 (toG2 B))),
+        G2.rVectorPart (0 + 2) (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 2 (toG2 B))),
+        G2.rVectorPart (1 + 0) (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 0 (toG2 B))),
+        G2.rVectorPart (1 + 1) (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 1 (toG2 B))),
+        G2.rVectorPart (1 + 2) (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 2 (toG2 B))),
+        G2.rVectorPart (2 + 0) (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 0 (toG2 B))),
+        G2.rVectorPart (2 + 1) (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 1 (toG2 B))),
+        G2.rVectorPart (2 + 2) (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 2 (toG2 B)))] := by
+        simp only [G2.sum_cons, G2.sum_nil, G2.add_assoc, G2.add_zero]
     -- which is the definition of the wedge there
     _ = G2.wedge (toG2 A) (toG2 B) := rfl
 
@@ -460,6 +481,14 @@ theorem toG2_inner (A B : Gn 2) : toG2 (inner A B) = G2.inner (toG2 A) (toG2 B) 
           (G2.add (G2.rVectorPart 1 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 1 (toG2 B))))
             (G2.rVectorPart 0 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 2 (toG2 B))))) := by
         simp only [toG2_add, toG2_gradePart, toG2_mul]
+    -- the same sum as a list: how its terms are grouped does not matter, and a list ends
+    -- by adding 0
+    _ = G2.sum [
+        G2.rVectorPart 0 (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 1 (toG2 B))),
+        G2.rVectorPart 1 (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 2 (toG2 B))),
+        G2.rVectorPart 1 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 1 (toG2 B))),
+        G2.rVectorPart 0 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 2 (toG2 B)))] := by
+        simp only [G2.sum_cons, G2.sum_nil, G2.add_assoc, G2.add_zero]
     -- which is the definition of the inner product there
     _ = G2.inner (toG2 A) (toG2 B) := rfl
 
@@ -833,6 +862,14 @@ theorem toG3_reverse (A : Gn 3) : toG3 (reverse A) = G3.reverse (toG3 A) := by
     -- sums, negatives and grade parts become those of `G3.lean`
     _ = G3.add (G3.add (G3.add (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 1 (toG3 A))) (G3.neg (G3.rVectorPart 2 (toG3 A)))) (G3.neg (G3.rVectorPart 3 (toG3 A))) := by
         simp only [toG3_add, toG3_neg, toG3_gradePart]
+    -- the same sum as a list: how its terms are grouped does not matter, and a list ends
+    -- by adding 0
+    _ = G3.sum [
+        G3.rVectorPart 0 (toG3 A),
+        G3.rVectorPart 1 (toG3 A),
+        G3.neg (G3.rVectorPart 2 (toG3 A)),
+        G3.neg (G3.rVectorPart 3 (toG3 A))] := by
+        simp only [G3.sum_cons, G3.sum_nil, G3.add_assoc, G3.add_zero]
     -- which is the definition of the reverse there
     _ = G3.reverse (toG3 A) := rfl
 
@@ -893,6 +930,26 @@ theorem toG3_outer (A B : Gn 3) : toG3 (outer A B) = G3.wedge (toG3 A) (toG3 B) 
             (G3.rVectorPart (3 + 2) (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 2 (toG3 B)))))
             (G3.rVectorPart (3 + 3) (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 3 (toG3 B))))) := by
         simp only [toG3_add, toG3_gradePart, toG3_mul]
+    -- the same sum as a list: how its terms are grouped does not matter, and a list ends
+    -- by adding 0
+    _ = G3.sum [
+        G3.rVectorPart (0 + 0) (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 0 (toG3 B))),
+        G3.rVectorPart (0 + 1) (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 1 (toG3 B))),
+        G3.rVectorPart (0 + 2) (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 2 (toG3 B))),
+        G3.rVectorPart (0 + 3) (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 3 (toG3 B))),
+        G3.rVectorPart (1 + 0) (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 0 (toG3 B))),
+        G3.rVectorPart (1 + 1) (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 1 (toG3 B))),
+        G3.rVectorPart (1 + 2) (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 2 (toG3 B))),
+        G3.rVectorPart (1 + 3) (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 3 (toG3 B))),
+        G3.rVectorPart (2 + 0) (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 0 (toG3 B))),
+        G3.rVectorPart (2 + 1) (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 1 (toG3 B))),
+        G3.rVectorPart (2 + 2) (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 2 (toG3 B))),
+        G3.rVectorPart (2 + 3) (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 3 (toG3 B))),
+        G3.rVectorPart (3 + 0) (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 0 (toG3 B))),
+        G3.rVectorPart (3 + 1) (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 1 (toG3 B))),
+        G3.rVectorPart (3 + 2) (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 2 (toG3 B))),
+        G3.rVectorPart (3 + 3) (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 3 (toG3 B)))] := by
+        simp only [G3.sum_cons, G3.sum_nil, G3.add_assoc, G3.add_zero]
     -- which is the definition of the wedge there
     _ = G3.wedge (toG3 A) (toG3 B) := rfl
 
@@ -975,6 +1032,19 @@ theorem toG3_inner (A B : Gn 3) : toG3 (inner A B) = G3.inner (toG3 A) (toG3 B) 
             (G3.rVectorPart 1 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 2 (toG3 B)))))
             (G3.rVectorPart 0 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 3 (toG3 B))))) := by
         simp only [toG3_add, toG3_gradePart, toG3_mul]
+    -- the same sum as a list: how its terms are grouped does not matter, and a list ends
+    -- by adding 0
+    _ = G3.sum [
+        G3.rVectorPart 0 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 1 (toG3 B))),
+        G3.rVectorPart 1 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 2 (toG3 B))),
+        G3.rVectorPart 2 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 3 (toG3 B))),
+        G3.rVectorPart 1 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 1 (toG3 B))),
+        G3.rVectorPart 0 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 2 (toG3 B))),
+        G3.rVectorPart 1 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 3 (toG3 B))),
+        G3.rVectorPart 2 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 1 (toG3 B))),
+        G3.rVectorPart 1 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 2 (toG3 B))),
+        G3.rVectorPart 0 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 3 (toG3 B)))] := by
+        simp only [G3.sum_cons, G3.sum_nil, G3.add_assoc, G3.add_zero]
     -- which is the definition of the inner product there
     _ = G3.inner (toG3 A) (toG3 B) := rfl
 
