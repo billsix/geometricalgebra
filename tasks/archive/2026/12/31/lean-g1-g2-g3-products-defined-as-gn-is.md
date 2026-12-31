@@ -28,7 +28,11 @@ are the maintainer's (William Emerison Six <billsix@gmail.com>, 2026-12-31).
 1. **`wedge` is the sum unrolled as nested `add`** (1a). Built:
    `tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`.
 2. **Every term of the double sum is written** (2a), those above the top grade included.
-3. **`mul` stays a coefficient table** (3a), tied to `Gn` by `toG2_mul`/`toG3_mul`.
+3. **`mul` stays a coefficient table** (3a), **changed the same day to: `mul` is the sum
+   over pairs of basis blades, written out, with `mul_table` as the theorem.** The agent
+   had recommended (3a) by counting the theorems that unfold `mul`, the mistake it made
+   on `dot` and `reverse`; it withdrew that, and the maintainer agreed. Task:
+   `tasks/lean-mul-as-the-sum-over-basis-blades.md`.
 4. **`reverse` is unrolled** (4b): a signed sum of grade parts, as `wedge` is a sum of
    them. The recommendation had been to leave it; the maintainer's reason is the same
    rule as for `wedge`: a definition reads as Hestenes' formula with the grades filled

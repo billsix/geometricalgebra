@@ -48,8 +48,10 @@ What follows from that:
 - **Readable beats short, and beats cheap.** Two recommendations of 2026-12-31 were
   wrong for missing this: to keep `dot` as the name of the scalar product because a
   rename touched 181 theorems, and to leave `reverse` as one line of signs because it
-  was already short. A mathematician's library would do both. Here the name has to mean
-  what the student was taught, and the definition has to read as the formula.
+  was already short. A third, to keep `mul` a coefficient table because 224 theorems
+  unfold it, was withdrawn the same day. A mathematician's library would do all three.
+  Here the name has to mean what the student was taught, and the definition has to read
+  as the formula.
 - **Two directions, one chain.** The book teaches from the plane upward, coordinates
   first, and ends at the coordinate-free form. A Lean chain is most easily written from
   the definition down. Every step is an equality, so the page reads the same chain from

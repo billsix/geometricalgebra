@@ -58,9 +58,9 @@ in a day's work, state it for `n = 2` and `n = 3` (the blades are finitely many,
 **A multivector is the sum of its grade parts** (Hestenes and Sobczyk p. 3, eq. 1.9, as
 the maintainer cited it from his copy; William Emerison Six <billsix@gmail.com>,
 2026-12-31: "this is important so that we can break it down for the geometric product,
-inner product, outer product"). For `A` in `G3`:
-`A = ⟨A⟩₀ + ⟨A⟩₁ + ⟨A⟩₂ + ⟨A⟩₃`. It is the first step of every chain about a product:
-write each factor as its grades, then distribute.
+inner product, outer product"). For `A` in `G3`: `A = ⟨A⟩₀ + ⟨A⟩₁ + ⟨A⟩₂ + ⟨A⟩₃`. It is
+the first step of every chain about a product: write each factor as its grades, then
+distribute.
 
 What exists (read 2026-12-31): `Gn.sum_gradePart` (`Gn.lean`), and
 `rVectorPart_complete` for `G2` and `G3` (`GradeProjection.lean`). Nothing for `G1`, and
@@ -68,9 +68,9 @@ no proof in the tree uses any of the three. Four things keep them from serving a
 
 - **They face the wrong way.** Each states `(the sum) = A`. A chain starts from `A`, so
   state `A = (the sum)`; a `calc` step can then cite it as a term.
-- **They are far from the definition.** `rVectorPart` is defined in `G1.lean`,
-  `G2.lean` and `G3.lean`; the decomposition is in a later file. State it directly
-  below `rVectorPart`, in each algebra's own file.
+- **They are far from the definition.** `rVectorPart` is defined in `G1.lean`, `G2.lean`
+  and `G3.lean`; the decomposition is in a later file. State it directly below
+  `rVectorPart`, in each algebra's own file.
 - **`G1` has none.** Add `a = ⟨a⟩₀ + ⟨a⟩₁`.
 - **Each is one line** (`simp only […]; ext <;> ring`). By the rule for `_table`
   theorems this one is also a result the student needs to see, so write it as a chain
@@ -95,14 +95,15 @@ sixteen terms in `G3`, nine in `G2`, four in `G1`. No algebra states it. `inner`
 grade part taken of each term, so the definitions assume the expansion and never show
 it; it is the line a student most needs to see before either definition.
 
-- **`Gn`:** `mul_eq_sum_gradePart_mul (A B : Gn n) : A * B = ∑ r ∈ range (n + 1), ∑ s ∈
-  range (n + 1), gradePart r A * gradePart s B`. A chain of two steps: the decomposition
-  on each factor, then the product distributes over both sums (Mathlib's
-  `Finset.sum_mul` and `Finset.mul_sum`, one group).
+- **`Gn`:**
+  `mul_eq_sum_gradePart_mul (A B : Gn n) : A * B = ∑ r ∈ range (n + 1), ∑ s ∈ range (n + 1), gradePart r A * gradePart s B`.
+  A chain of two steps: the decomposition on each factor, then the product distributes
+  over both sums (Mathlib's `Finset.sum_mul` and `Finset.mul_sum`, one group).
 - **`G1`, `G2`, `G3`:** the same, written out as nested `add` in the grouping `wedge`
   and `inner` use (by `r`, then by `s`), stated below `mul_add` and `add_mul`, which it
-  needs. A chain: the decomposition on each factor, then "the product distributes"
-  (`mul_add`, `add_mul`).
+  needs (`tasks/lean-mul-as-the-sum-over-basis-blades.md`, done first, rewrites their
+  proofs coordinate by coordinate). A chain: the decomposition on each factor, then "the
+  product distributes" (`mul_add`, `add_mul`).
 - **What it then gives, each one more step** (state them here only if a chain in
   `tasks/lean-chains-grade-part-outer-wedge-dot.md` asks; otherwise leave them to that
   task): `wedge A B` and `inner A B` are that sum with `rVectorPart (r + s)` and
