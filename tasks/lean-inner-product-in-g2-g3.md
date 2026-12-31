@@ -197,3 +197,24 @@ names with the definition; `toG2_dot` is `toG2_scalarProduct`, `mul_eq_dot_add_w
 - **Another open task's facts:** `tasks/lean-chains-grade-part-outer-wedge-dot.md` named
   `toG2_dot`, `G2.dot_vec` and `mul_eq_dot_add_wedge` in its plan; they carry the new
   names there now.
+
+### Milestone 2: `inner` (2026-12-31)
+
+`inner` is in `G1.lean`, `G2.lean` and `G3.lean`, directly below `wedge_table`: H&S eq.
+1.21 with the grades filled in, one term in `G1`, four in `G2`, nine in `G3`, grouped by
+`r` as `wedge` is. `inner_table` below each proves it equal to its coefficients, by the
+same one line `wedge_table` uses (`simp only […]; ext <;> ring`).
+
+- **The grade of each term is the numeral that `|r − s|` comes to** (`rVectorPart 1` for
+  `r = 1`, `s = 2`), not an expression: natural-number subtraction would need a `max`
+  and a `min`, as `Gn.inner` has, and the task asked for a numeral.
+- **The tables come from the oracle.** `tools/derive_lean_algebra.py` prints
+  `A.inner_product(B)` now, next to the product, the wedge and the reverse; the three
+  tables are its output for `n = 1, 2, 3`, run in the container.
+- **`MathlibBridge.lean`:** inside `namespace G2` and `namespace G3` a bare `inner` is
+  now the new definition, so the two statements that meant Mathlib's write
+  `@Inner.inner ℝ _ _`, as `GnMathlibBridge.lean` already did.
+- **No Python twin was added.** Python's `inner_product` has its own doctests; a test
+  that pins the Lean tables' coefficients against `Gn` is not in this task.
+- **Checks:** `proofs/check.sh` exit 0, 1428 declarations (1419 before);
+  `tools/check_lean_arch_doc_names.py` and `entrypoint/format.sh` exit 0.

@@ -12,13 +12,14 @@
 # Lesser General Public License (the LICENSE file in this repository)
 # for more details.
 
-"""Derive a from-scratch Lean geometric-algebra's product / wedge / reverse
-formulas from gacalc's `Gn` reference (the oracle), for verbatim transcription
+"""Derive a from-scratch Lean geometric-algebra's product / wedge / inner /
+reverse formulas from gacalc's `Gn` reference (the oracle), for verbatim transcription
 into a Lean `G<n>` module (e.g. `proofs/GacalcProofs/G3.lean`).
 
 Runs `Gn` on two fully-symbolic *n*-dimensional multivectors (one sympy symbol
 per basis blade) and prints each output coefficient of the geometric product
-``A * B``, the wedge ``A ^ B``, and the reverse ``A~``, as an expanded formula.
+``A * B``, the wedge ``A ^ B``, the Hestenes inner product ``A · B``, and the
+reverse ``A~``, as an expanded formula.
 This is the mechanical "before" (per the repo's codegen / instrumentation
 conventions — derive the target mechanically, never hand-transcribe), so the Lean
 product is **correct-by-construction against gacalc** rather than hand-derived.
@@ -91,6 +92,7 @@ def main() -> None:
     B: Gn = Gn.from_blade_dict(b)
     dump(f"geometric product  A * B  (𝒢{n})", A * B, "c", all_blades)
     dump("wedge  A ^ B", A.outer_product(B), "w", all_blades)
+    dump("inner product  A · B", A.inner_product(B), "i", all_blades)
     dump("reverse  A~ (grade sign)", A.reverse(), "r", all_blades)
 
 

@@ -144,6 +144,27 @@ theorem wedge_table (a b : G2) : wedge a b =
       c12 := a.c1 * b.c2 - a.c2 * b.c1 + a.c12 * b.s + a.s * b.c12 } := by
   simp only [wedge, rVectorPart, mul, add, smul, one, e_1, e_2, e_12]; ext <;> ring
 
+/-- Hestenes' inner product of any two multivectors of 𝒢₂ (H&S eq. 1.21):
+    `⟨⟨a⟩_r * ⟨b⟩_s⟩_|r−s|` summed over the grades `r` and `s` from 1 to 2, written out
+    (four terms). The sum starts at grade 1 because the inner product with a grade-0 part is
+    zero. This is `Gn.inner` with the dimension fixed, and Python's `inner_product`. -/
+noncomputable def inner (a b : G2) : G2 :=
+  add
+    (add (rVectorPart 0 (mul (rVectorPart 1 a) (rVectorPart 1 b)))
+      (rVectorPart 1 (mul (rVectorPart 1 a) (rVectorPart 2 b))))
+    (add (rVectorPart 1 (mul (rVectorPart 2 a) (rVectorPart 1 b)))
+      (rVectorPart 0 (mul (rVectorPart 2 a) (rVectorPart 2 b))))
+
+/-- `inner` as a table of coefficients: what the sum over grades comes to, blade by blade.
+    The same table gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). Proofs that need
+    coordinates rewrite with this. -/
+theorem inner_table (a b : G2) : inner a b =
+    { s := a.c1 * b.c1 - a.c12 * b.c12 + a.c2 * b.c2,
+      c1 := a.c12 * b.c2 - a.c2 * b.c12,
+      c2 := a.c1 * b.c12 - a.c12 * b.c1,
+      c12 := 0 } := by
+  simp only [inner, rVectorPart, mul, add, smul, one, e_1, e_2, e_12]; ext <;> ring
+
 /-- The scalar product `a·b = ⟨a b⟩₀` in 𝒢₂ (scalar part of the geometric product): Python's
     `scalar_product`. It equals the book's dot product, the Euclidean `a₁*b₁ + a₂*b₂`, only on two
     vectors. -/

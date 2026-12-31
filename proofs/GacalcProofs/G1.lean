@@ -99,6 +99,19 @@ noncomputable def wedge (a b : G1) : G1 :=
 theorem wedge_table (a b : G1) : wedge a b = ⟨a.s * b.s, a.c1 * b.s + a.s * b.c1⟩ := by
   simp only [wedge, rVectorPart, mul, add]; ext <;> ring
 
+/-- Hestenes' inner product of any two multivectors of 𝒢₁ (H&S eq. 1.21):
+    `⟨⟨a⟩_r * ⟨b⟩_s⟩_|r−s|` summed over the grades `r` and `s` from 1 to 1, written out
+    (one term). The sum starts at grade 1 because the inner product with a grade-0 part is
+    zero. This is `Gn.inner` with the dimension fixed, and Python's `inner_product`. -/
+noncomputable def inner (a b : G1) : G1 :=
+  rVectorPart 0 (mul (rVectorPart 1 a) (rVectorPart 1 b))
+
+/-- `inner` as a table of coefficients: what the sum over grades comes to, blade by blade.
+    The same table gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). Proofs that need
+    coordinates rewrite with this. -/
+theorem inner_table (a b : G1) : inner a b = ⟨a.c1 * b.c1, 0⟩ := by
+  simp only [inner, rVectorPart, mul]; ext <;> ring
+
 /-- The reverse: grades 0 and 1 both have sign `+`, so it is the identity. -/
 def reverse (a : G1) : G1 := ⟨a.s, a.c1⟩
 

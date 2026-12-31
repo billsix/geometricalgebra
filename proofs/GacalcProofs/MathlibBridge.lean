@@ -37,7 +37,7 @@ noncomputable def toE (a : G2) : EuclideanSpace ℝ (Fin 2) := WithLp.toLp 2 ![a
 
 /-- **The from-scratch dot IS Mathlib's inner product** (2D), for vectors. -/
 theorem scalarProduct_eq_inner {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    scalarProduct a b = @inner ℝ _ _ (toE a) (toE b) := by
+    scalarProduct a b = @Inner.inner ℝ _ _ (toE a) (toE b) := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
   simp [toE, EuclideanSpace.inner_toLp_toLp, dotProduct, Fin.sum_univ_two, scalarProduct, mul, has, ha12, hbs,
@@ -81,7 +81,7 @@ noncomputable def toE (a : G3) : EuclideanSpace ℝ (Fin 3) := WithLp.toLp 2 ![a
 def toF (a : G3) : Fin 3 → ℝ := ![a.c1, a.c2, a.c3]
 
 theorem scalarProduct_eq_inner {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    scalarProduct a b = @inner ℝ _ _ (toE a) (toE b) := by
+    scalarProduct a b = @Inner.inner ℝ _ _ (toE a) (toE b) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   simp [toE, EuclideanSpace.inner_toLp_toLp, dotProduct, Fin.sum_univ_three, scalarProduct, mul, has, ha12, ha13,

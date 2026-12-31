@@ -161,6 +161,40 @@ theorem wedge_table (a b : G3) : wedge a b =
       c123 := a.c1 * b.c23 + a.c12 * b.c3 + a.c123 * b.s - a.c13 * b.c2 - a.c2 * b.c13 + a.c23 * b.c1 + a.c3 * b.c12 + a.s * b.c123 } := by
   simp only [wedge, rVectorPart, mul, add]; ext <;> ring
 
+/-- Hestenes' inner product of any two multivectors of 𝒢₃ (H&S eq. 1.21):
+    `⟨⟨a⟩_r * ⟨b⟩_s⟩_|r−s|` summed over the grades `r` and `s` from 1 to 3, written out
+    (nine terms). The sum starts at grade 1 because the inner product with a grade-0 part is
+    zero. This is `Gn.inner` with the dimension fixed, and Python's `inner_product`. -/
+noncomputable def inner (a b : G3) : G3 :=
+  add
+    (add (add (add (rVectorPart 0 (mul (rVectorPart 1 a) (rVectorPart 1 b)))
+      (rVectorPart 1 (mul (rVectorPart 1 a) (rVectorPart 2 b))))
+      (rVectorPart 2 (mul (rVectorPart 1 a) (rVectorPart 3 b))))
+    (add (add (rVectorPart 1 (mul (rVectorPart 2 a) (rVectorPart 1 b)))
+      (rVectorPart 0 (mul (rVectorPart 2 a) (rVectorPart 2 b))))
+      (rVectorPart 1 (mul (rVectorPart 2 a) (rVectorPart 3 b)))))
+    (add (add (rVectorPart 2 (mul (rVectorPart 3 a) (rVectorPart 1 b)))
+      (rVectorPart 1 (mul (rVectorPart 3 a) (rVectorPart 2 b))))
+      (rVectorPart 0 (mul (rVectorPart 3 a) (rVectorPart 3 b))))
+
+/-- `inner` as a table of coefficients: what the sum over grades comes to, blade by blade.
+    The same table gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). Proofs that need
+    coordinates rewrite with this. -/
+theorem inner_table (a b : G3) : inner a b =
+    { s := a.c1 * b.c1 - a.c12 * b.c12 - a.c123 * b.c123 - a.c13 * b.c13 + a.c2 * b.c2
+        - a.c23 * b.c23 + a.c3 * b.c3,
+      c1 := a.c12 * b.c2 - a.c123 * b.c23 + a.c13 * b.c3 - a.c2 * b.c12 - a.c23 * b.c123
+        - a.c3 * b.c13,
+      c2 := a.c1 * b.c12 - a.c12 * b.c1 + a.c123 * b.c13 + a.c13 * b.c123 + a.c23 * b.c3
+        - a.c3 * b.c23,
+      c3 := a.c1 * b.c13 - a.c12 * b.c123 - a.c123 * b.c12 - a.c13 * b.c1 + a.c2 * b.c23
+        - a.c23 * b.c2,
+      c12 := a.c123 * b.c3 + a.c3 * b.c123,
+      c13 := -(a.c123 * b.c2) - a.c2 * b.c123,
+      c23 := a.c1 * b.c123 + a.c123 * b.c1,
+      c123 := 0 } := by
+  simp only [inner, rVectorPart, mul, add]; ext <;> ring
+
 /-- The scalar product ⟨A B⟩₀ — the scalar part of the geometric product: Python's `scalar_product`.
     It equals the book's dot product, the Euclidean `a₁*b₁ + a₂*b₂ + a₃*b₃`, only on two vectors. -/
 noncomputable def scalarProduct (a b : G3) : ℝ := (mul a b).s
