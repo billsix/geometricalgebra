@@ -119,7 +119,7 @@ imports them, so `import gacalc` stays numpy + sympy only.
   rule in full: github.com/billsix/runClaudeInContainer
   `tasks/reference/imgui-native-and-webassembly.md`, "Widget IDs: when to push one".
 
-## The graphing calculators (`gacalc.gl.grapher2d`, `grapher3d`)
+## The graphing calculators (`gacalc.gl.grapher2d`, `grapher3d`, `double_integral`)
 
 - **Shape.** The authored data types (`PlottedFunction`, `Surface`), view state and
   numpy geometry builders are module-level and doctested. `run(functions)` /
@@ -162,6 +162,28 @@ imports them, so `import gacalc` stays numpy + sympy only.
 - **Checking them headless:** run each runner under Xvfb with `timeout -s KILL 12`. Exit
   137 with no traceback means it opened the window and drew frames for the whole run
   (2026-11-13, both runners).
+- **Double integral: split viewport.** `gacalc.gl.double_integral.run(integrands)` draws
+  two panes side by side: the left pane (40% of the width) is an ortho view, auto-fit to
+  the outer variable's range and the reduced function's range, showing rectangles for
+  the inner sums; the right pane is the usual orbit perspective over the rectangle
+  `[a, b] × [c, d]`, domain `x` to world `x`, domain `y` to world `z`, height `f` to
+  world `y`. Each pane sets its own `glViewport` and clears color and depth before
+  drawing, with the matrix stack reset between panes, because
+  `cayley_gl.setup_ortho_2d_view` is a centered letterboxed viewport, not a split. Orbit
+  dragging is gated to right-pane pixels; arrow keys still steer both. Label passes run
+  per pane, each with that pane's own viewport size.
+- **Double integral: prisms and sampling.** Prisms are 10 triangles per cell (top face
+  plus four sides, bottom omitted, sides shaded darker); negative heights extend
+  downward from the ground. The sample fraction along each cell defaults to 0, the
+  left/beginning endpoint, in both directions; `1/2` gives the midpoint. The inner
+  variable is selectable (`dy` then `dx`, or `dx` then `dy`). The exact value comes from
+  cached sympy inner-then-outer integration with bounds converted through
+  `sympy.Rational(str(value))` so decimal limits stay exact, falling back to the
+  unevaluated `Integral` when `integrate` fails.
+- **Rendering the double integral headless:**
+  `python tools/double_integral_render_probe.py OUT.png [INTEGRAND_INDEX]` runs the real
+  `run` under Xvfb with prisms on and labels off, reads the framebuffer with
+  `glReadPixels` and writes a PNG, reporting the count of non-dark pixels.
 
 ## TeX billboard labels (`gacalc.gl.labels`)
 

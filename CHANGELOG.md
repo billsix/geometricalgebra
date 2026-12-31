@@ -12,6 +12,13 @@ the `git log` and `tasks/archive/` for the older history.
 
 ## [Unreleased]
 
+### Added
+
+- A double-integral grapher, `gacalc.gl.double_integral.run(integrands)`: a
+  split-viewport window showing a rectangle Riemann sum as prisms over `[a, b] × [c, d]`
+  beside the reduced inner-sum rectangles, with the exact value from sympy. Run it with
+  `python examples/double_integral.py`.
+
 ### Changed
 
 - **Breaking:** `Gn` is immutable (a frozen dataclass, as the generated classes are).
