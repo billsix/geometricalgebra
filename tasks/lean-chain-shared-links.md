@@ -63,8 +63,8 @@ inner product, outer product"). For `A` in `G3`:
 write each factor as its grades, then distribute.
 
 What exists (read 2026-12-31): `Gn.sum_gradePart` (`Gn.lean`), and
-`rVectorPart_complete` for `G2` and `G3` (`GradeProjection.lean`). Nothing for `G1`, and no proof in the tree
-uses any of the three. Four things keep them from serving a chain:
+`rVectorPart_complete` for `G2` and `G3` (`GradeProjection.lean`). Nothing for `G1`, and
+no proof in the tree uses any of the three. Four things keep them from serving a chain:
 
 - **They face the wrong way.** Each states `(the sum) = A`. A chain starts from `A`, so
   state `A = (the sum)`; a `calc` step can then cite it as a term.
@@ -83,6 +83,36 @@ neighbors), cite eq. 1.9 in the doc comment, and add the entry to
 one-line consequences only if something cites them (`twin:` tags, the architecture
 document); otherwise rename. Add the bridge-free corollaries the product chains will
 want only when a chain asks for them.
+
+**The product, expanded by grades** (the maintainer's go-ahead, William Emerison Six
+<billsix@gmail.com>, 2026-12-31). With each factor written as its grades (eq. 1.9,
+above) and the product distributed over both sums:
+
+`A * B = Σ_r Σ_s ⟨A⟩_r * ⟨B⟩_s`
+
+sixteen terms in `G3`, nine in `G2`, four in `G1`. No algebra states it. `inner` and
+`outer` (and `G1`/`G2`/`G3`'s `inner` and `wedge`) are defined as this double sum with a
+grade part taken of each term, so the definitions assume the expansion and never show
+it; it is the line a student most needs to see before either definition.
+
+- **`Gn`:** `mul_eq_sum_gradePart_mul (A B : Gn n) : A * B = ∑ r ∈ range (n + 1), ∑ s ∈
+  range (n + 1), gradePart r A * gradePart s B`. A chain of two steps: the decomposition
+  on each factor, then the product distributes over both sums (Mathlib's
+  `Finset.sum_mul` and `Finset.mul_sum`, one group).
+- **`G1`, `G2`, `G3`:** the same, written out as nested `add` in the grouping `wedge`
+  and `inner` use (by `r`, then by `s`), stated below `mul_add` and `add_mul`, which it
+  needs. A chain: the decomposition on each factor, then "the product distributes"
+  (`mul_add`, `add_mul`).
+- **What it then gives, each one more step** (state them here only if a chain in
+  `tasks/lean-chains-grade-part-outer-wedge-dot.md` asks; otherwise leave them to that
+  task): `wedge A B` and `inner A B` are that sum with `rVectorPart (r + s)` and
+  `rVectorPart |r − s|` taken of each term, which is their definition; and for two
+  vectors, eq. 1.9 applied to the product `a * b`, whose grades 1 and 3 are zero, is
+  `a * b = a · b + a ∧ b`.
+
+Decomposition and distributivity are two facts. Distributivity holds for any
+multivectors; eq. 1.9 supplies the sums it is applied to. Keep them as two steps with
+two comments in every chain.
 
 In `GnG2G3.lean`, for `n = 2`, then `n = 3`, then `n = 1`:
 
