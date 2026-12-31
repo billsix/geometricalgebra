@@ -1,6 +1,6 @@
 # Lean: `mul` in `G1`, `G2` and `G3` as the sum over basis blades, and distributivity shown
 
-**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-31), not started
+**Status:** in progress (approved, William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
 **Priority:** 4
 
@@ -144,64 +144,28 @@ and `entrypoint/format.sh` exit 0 (run through `make shell-exec`).
 
 ## What was done
 
-Kept as the work goes. **State on 2026-12-31, when the session ended: no milestone is
-started.** No Lean file was changed, nothing was built, and nothing was measured. What
-exists is a reading of the tree and a plan.
+Kept as the work goes. A reading of the tree on 2026-12-31 predicted that every proof
+which unfolds `mul` does it through a lemma list, so that naming `mul_table` there would
+be the whole repair. The measurement confirmed it.
 
-### Read from the tree (2026-12-31)
+### Milestone 1: measured in the working tree, 2026-12-31
 
-- **How lemma lists name `mul`.** Every proof that unfolds `mul` does it through a
-  bracketed lemma list after `simp only`, `simp` or `rw`. A search of
-  `proofs/GacalcProofs/` found no `unfold mul`, `delta`, `dsimp [mul]`,
-  `norm_num [mul]`, `show` or `decide` that depends on the table. So the repair is
-  expected to be the one the reverse needed: each list element `mul` (bare inside the
-  algebra's namespace, or `G2.mul` qualified) becomes `mul_table`. This is a prediction,
-  not a measurement.
-- **Where `mul` is named** (whole-word matches per file, comments included): `G1` 39,
-  `G2` 84, `G3` 104, `Sandwich` 76, `ProjectionRotation3D` 40, `GeneralInverse` 21,
-  `ReciprocalFrame3D` 19, `NaturalBasis2D` 18, `Projection3D` 17, `Rotation2D` 17,
-  `Reflect` 16, and 24 more files with 15 or fewer.
-- **The names the definition needs** are all above `mul` in each file: `add`, `smul`,
-  `neg`, `one`, and the blades `e_1`, `e_2`, `e_12` (`G2`), `e_1` … `e_123` (`G3`). The
-  fields are `s`, `c1`, …, `c123`.
-- **The basis products are not directly below `mul` today.** `G2.lean` has them under
-  "The multiplication table" (`e_1_sq`, `e_2_sq`, `e_1_mul_e_2`, `e_2_mul_e_1`,
-  `e_1_mul_e_12`, `e_2_mul_e_12`, `e_12_sq`: 7 of the 16 pairs, or 7 of the 9 that do
-  not involve `one`). `G3.lean` has `e_1_sq`, `e_2_sq`, `e_3_sq`, `e_1_mul_e_2`,
-  `e_1_mul_e_3`, `e_2_mul_e_3`, `e_2_mul_e_1`, `e_3_mul_e_1`, `e_3_mul_e_2`,
-  `e_12_mul_e_3` and `I_sq`: 11 of 64. Moving them below `mul_table` needs each one's
-  own dependencies checked (`G2.e_12_sq` is a `calc` that cites other theorems).
-
-### The plan the agent had settled on, not carried out
-
-- **The scratch copy is the working tree,** one algebra at a time and uncommitted until
-  it builds, as the reverse was measured
-  (`tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`, "How it was measured"): a
-  second copy of `proofs/` would need its own 7.7 GB `.lake`. Time a build from nothing
-  with `rm -rf proofs/.lake/build` and then `lake build --wfail` in the container (about
-  70 s for the 44 modules today). **Never `lake clean`:** it deletes Mathlib's built
-  files.
-- **The codemod** is to follow `unroll_reverse.py` (in the history at `327a5f32`,
-  `tasks/adhoc/lean-inner-product-in-g2-g3/unroll_reverse.py`): rewrite the definition,
-  write `mul_table` below it with the old coefficient form, unchanged, as its right-hand
-  side, and repoint the lemma lists of one algebra by reading which namespace a proof is
-  in. It must run in the container, since it imports the oracle.
-- **The term list from the oracle.** `tools/derive_lean_algebra.py` prints the
-  coefficient tables and not the term list. The plan was a `--lean-mul` option that
-  prints the body of `mul` as nested `add`s of `smul (a.c1 * b.c2) e_12` terms (a
-  negative one as `smul (-(a.c2 * b.c1)) e_12`), one to a line, by the blade of `a` and
-  then the blade of `b`, with the basis product beside each term as a comment
-  (`-- e₂*e₁ = −e₁₂`), and for each coordinate the pairs of blades that land on it, for
-  `mul_table`'s comments. The sign and blade of each pair come from `Gn`:
-  `Gn.from_blade_dict({left: 1}) * Gn.from_blade_dict({right: 1})`. Nothing of it was
-  written to the tree.
-- **`mul_table`'s proof** was to be `simp only [mul, add, smul, one, e_1, …]`, then
-  `ext`, then one `· ring` for each coordinate under a comment that names the pairs
-  landing on that blade and the laws `ring` stands for. Not a `calc`: the intermediate
-  expression in `G3` would be 512 products. Whether that meets
-  `tasks/reference/lean-one-step-proof-chains.md` ("A `_table` theorem is not a leaf")
-  is for whoever continues to decide.
-
-### Not done
-
-Milestones 1 to 7, all of them.
+- **The scratch copy was the working tree, uncommitted,** not `Spike*.lean` files: the
+  measurement then covers the whole library, and a second copy of `proofs/` would need
+  its own 7.7 GB `.lake`.
+- **The terms come from the oracle:** `tools/derive_lean_algebra.py <n> --lean-mul`
+  prints the body of `mul`, one term to a line, by the blade of `a` and then the blade
+  of `b`, with the basis product beside each term.
+- **The codemod** is `tasks/adhoc/lean-mul-as-the-sum-over-basis-blades/unroll_mul.py`:
+  it writes the definition, writes `mul_table` below it with the old coefficient form
+  unchanged, and repoints the lemma lists of one algebra.
+- **What broke:** with all three algebras converted (237 lemma-list elements: 20 for
+  `G1`, 97 for `G2`, 120 for `G3`), 2 proofs of the library failed, both in
+  `ProjectionRotation3D.lean` (`versor_mul_project_eq`, `versor_mul_reject_comm`) and
+  both at `congr 1`, which tries `rfl` on two products and ran out of heartbeats
+  unfolding 64 terms each. `refine congrArg (smul _) ?_` in its place says the step that
+  was meant, and both build. No other proof needed a change, and `G3` needs no helper.
+- **Build time:** `G3.lean` 5.5 s, `G2.lean` 4.1 s, `G1.lean` 3.3 s and `GnG2G3.lean`
+  7.5 s after. The unchanged library builds from nothing in 69 s; the converted one is
+  timed at milestone 4.
+- **Decision:** the repair is mechanical, so the task goes on.
