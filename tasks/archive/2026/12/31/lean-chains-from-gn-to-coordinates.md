@@ -59,7 +59,8 @@ Each step's commits are in its own record.
   and `tasks/book-pages-for-chains-from-gn-to-coordinates.md`.
 - **The question step 7 raised,** whether `proj` in `G2` and `G3` should be defined by
   the general formula: `tasks/lean-g2-g3-operations-as-the-general-formula.md`.
-- **The release** that waited for this branch: `tasks/release-0.4.0-with-gl-state.md`.
+- **The release** that waited for this branch:
+  `tasks/archive/2026/12/31/release-0.4.0-with-gl-state.md`.
 
 ## Decisions that spanned the steps
 
@@ -87,8 +88,8 @@ All by William Emerison Six <billsix@gmail.com>, 2026-12-31; the full records ar
   every lemma list that unfolded it at the new `_table` theorem, one algebra at a time.
   `reverse` took 99 lemma lists and one repair by hand.
 - **Commit `02459701`** ("docs: mul is to be rewritten too…") also carries a two-line
-  change to `tasks/release-0.4.0-with-gl-state.md` that its message does not mention:
-  one writer's `--amend` fell on another's commit.
+  change to `tasks/archive/2026/12/31/release-0.4.0-with-gl-state.md` that its message
+  does not mention: one writer's `--amend` fell on another's commit.
 - **Commit `abf62422` gives a wrong cause** for the book build's failure, and says
   `master` had it too. A theorem name that this branch lengthened did not fit the PDF's
   line; `65705557` fixed that.
