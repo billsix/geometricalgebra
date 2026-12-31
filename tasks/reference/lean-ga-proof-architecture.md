@@ -188,7 +188,7 @@ The three product names mean in Lean what they mean in Python (`src/gacalc/base.
   coordinate table is a result a student can check, never the definition. `mul` is the
   one definition still to be rewritten to it
   (`tasks/lean-mul-as-the-sum-over-basis-blades.md`). Record, with what was measured:
-  `tasks/lean-inner-product-in-g2-g3.md`.
+  `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`.
 
 The four ways a definition is written:
 

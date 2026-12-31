@@ -37,7 +37,7 @@ general `n`); `src/gacalc/base.py` for how Python defines each (`dual`, `inverse
 
 The rule this serves: a definition in `G2` or `G3` is the general formula with the
 grades filled in, and a theorem proves it equal to coordinates
-(`tasks/lean-inner-product-in-g2-g3.md`, "The rule").
+(`tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`, "The rule").
 
 Nothing here was built or measured. The order below is by how little each needs.
 

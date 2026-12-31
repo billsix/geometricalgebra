@@ -4,7 +4,8 @@
 
 **Created:** 2026-12-31
 
-**Next:** `tasks/lean-inner-product-in-g2-g3.md` (the work the answers give), then
+**Next:** `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md` (the work the
+answers give), then
 `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`
 
 ## What this was
@@ -56,7 +57,8 @@ are the maintainer's (William Emerison Six <billsix@gmail.com>, 2026-12-31).
    `inner_vb` to the new `inner`.
 8. **Go-ahead for the wedge task** (yes).
 
-Answers 4, 6 and 7 are planned in `tasks/lean-inner-product-in-g2-g3.md`.
+Answers 4, 6 and 7 are planned in
+`tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`.
 
 ## Findings (2026-12-31)
 
@@ -194,8 +196,8 @@ it in the same pass. The narrower definitions (`signedArea`, the contractions,
 1. `tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`:
    `rVectorPart` into the three algebra files, `wedge` unrolled, `wedge_table`, the 88
    edits. `G1`, then `G2`, then `G3`, a commit each.
-2. `tasks/lean-inner-product-in-g2-g3.md`: `inner` as the unrolled sum, `inner_vec`, and
-   `inner_vb` tied to it.
+2. `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`: `inner` as the unrolled
+   sum, `inner_vec`, and `inner_vb` tied to it.
 3. `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`: the table above.
 
 The Python side is the model and needs no change: `Gn` computes these products by the

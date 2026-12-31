@@ -6,7 +6,7 @@
 **Source:** `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`,
 "Findings (2026-12-31)" and its open questions 1, 2, 5 and 8
 
-**Followed by (proposed):** `tasks/lean-inner-product-in-g2-g3.md`,
+**Followed by (proposed):** `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`,
 `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`
 
 ## What was done

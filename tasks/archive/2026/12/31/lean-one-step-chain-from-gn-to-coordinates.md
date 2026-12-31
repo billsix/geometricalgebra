@@ -137,7 +137,7 @@ Follow-on tasks written, each `proposed — needs go-ahead`:
 After this investigation the maintainer answered the questions of
 `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md` and stated a rule
 (William Emerison Six <billsix@gmail.com>, 2026-12-31), recorded in
-`tasks/lean-inner-product-in-g2-g3.md`, "The rule":
+`tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`, "The rule":
 
 - A definition in `G1`, `G2` or `G3` is the general formula with the grades filled in. A
   theorem, `<name>_table`, then proves that written-out form equal to the coordinate
