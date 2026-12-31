@@ -12,7 +12,7 @@
 **Source:** `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`,
 "Decisions", answer 6
 
-**Depends on:** `tasks/lean-chain-shared-links.md`,
+**Depends on:** `tasks/archive/2026/12/31/lean-chain-shared-links.md`,
 `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`,
 `tasks/lean-chains-grade-part-outer-wedge-dot.md` (the first chains, which set the
 pattern)

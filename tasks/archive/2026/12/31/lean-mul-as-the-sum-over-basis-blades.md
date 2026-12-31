@@ -29,7 +29,8 @@ pairs of basis blades".
    recommended by counting the theorems a change would touch.
 3. **The order of the terms is free.** The product is to be *explained* by grade parts
    before distribution (`tasks/book-geometric-product-by-grades-then-distribution.md`,
-   `tasks/lean-chain-shared-links.md`); it need not be *defined* that way.
+   `tasks/archive/2026/12/31/lean-chain-shared-links.md`); it need not be *defined* that
+   way.
 
 The agent's own choices, for him to overrule:
 

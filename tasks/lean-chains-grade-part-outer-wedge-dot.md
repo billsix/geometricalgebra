@@ -11,7 +11,7 @@
 **Source:** `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`,
 "Findings (2026-12-31)" and its open questions 1 to 5
 
-**Depends on:** `tasks/lean-chain-shared-links.md`,
+**Depends on:** `tasks/archive/2026/12/31/lean-chain-shared-links.md`,
 `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`; better after
 `tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`, which removes
 the one step of the wedge chain that is not a rewrite

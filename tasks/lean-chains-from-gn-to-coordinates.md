@@ -74,10 +74,10 @@ outside our control.
   and 64 terms with the basis product beside each; `mul_table` is the table; the laws of
   the product name the law of the real numbers they rest on. Two proofs were repaired by
   hand. Proof gate: 1442 declarations.
-- [x] **3. The shared links.** `tasks/lean-chain-shared-links.md`: the sum of the grade
-  parts and the product expanded by grades in all four algebras, the reverse by grades
-  in `Gn` for every `n`, and the small facts a chain cites. Proof gate: 1497
-  declarations.
+- [x] **3. The shared links.** `tasks/archive/2026/12/31/lean-chain-shared-links.md`:
+  the sum of the grade parts and the product expanded by grades in all four algebras,
+  the reverse by grades in `Gn` for every `n`, and the small facts a chain cites. Proof
+  gate: 1497 declarations.
 - [ ] **4. Bridges.** `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`.
 - [ ] **5. The first chains.** `tasks/lean-chains-grade-part-outer-wedge-dot.md`,
   including the `_table` theorems rewritten as chains. Each step's comment is the

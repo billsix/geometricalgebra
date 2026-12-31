@@ -55,10 +55,10 @@ comment as the Lean. Done when every theorem in the table has a twin test that p
 `A_r` is `A.r_vector_part(r)`, with `A` and `B` general symbolic elements.
 
 **Later theorems join the table as they are written** (each task says where): the sum of
-the grade parts and the expanded product (`tasks/lean-chain-shared-links.md`), and
-`mul_table` and the distributive laws
-(`tasks/archive/2026/12/31/lean-mul-as-the-sum-over-basis-blades.md`). Whoever finishes
-one of those tasks adds its rows here, or its twins directly.
+the grade parts and the expanded product
+(`tasks/archive/2026/12/31/lean-chain-shared-links.md`), and `mul_table` and the
+distributive laws (`tasks/archive/2026/12/31/lean-mul-as-the-sum-over-basis-blades.md`).
+Whoever finishes one of those tasks adds its rows here, or its twins directly.
 
 ## Milestones
 

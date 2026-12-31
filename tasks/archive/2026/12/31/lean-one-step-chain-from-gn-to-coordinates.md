@@ -44,7 +44,7 @@ recommended letter as the question stood after its rewording.
    these proofs are for"), the agent withdrew the recommendation, and he agreed.
    `tasks/book-pages-for-chains-from-gn-to-coordinates.md` is approved.
 9. **`Gn.reverse` keeps its definition and gains a theorem stating it by grades** (9a):
-   in `tasks/lean-chain-shared-links.md`.
+   in `tasks/archive/2026/12/31/lean-chain-shared-links.md`.
 
 ## Findings (2026-12-31)
 
@@ -127,7 +127,7 @@ anything on the book or notebook side.
 
 Follow-on tasks written, each `proposed — needs go-ahead`:
 
-- `tasks/lean-chain-shared-links.md`
+- `tasks/archive/2026/12/31/lean-chain-shared-links.md`
 - `tasks/lean-chains-grade-part-outer-wedge-dot.md`
 - `tasks/lean-check-one-step-proofs-tool.md`
 - `tasks/book-pages-for-chains-from-gn-to-coordinates.md`

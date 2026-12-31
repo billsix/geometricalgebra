@@ -41,6 +41,6 @@ verified; the header comment says so.
 - "eq. 1.19" in the doc comments of `reverse` in `G1.lean`, `G2.lean` and `G3.lean`:
   `tasks/lean-chains-from-gn-to-coordinates.md`, "Known flaws".
 - "p. 3, eq. 1.9" in the decomposition theorems when they are stated:
-  `tasks/lean-chain-shared-links.md` already asks for it.
+  `tasks/archive/2026/12/31/lean-chain-shared-links.md` already asks for it.
 - Page 8 (parity) and equations 3.1 and 3.2 (page 27) are still unverified:
   `tasks/hestenes-sobczyk-bibliography-and-pages.md`.

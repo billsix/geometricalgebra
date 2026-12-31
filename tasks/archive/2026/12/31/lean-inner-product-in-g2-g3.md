@@ -64,8 +64,8 @@ all three built:
    `toG3_reverse` existed and unfolded the coordinate `reverse`, so they were proved
    again against the unrolled form. `Gn.reverse` is a sign for each blade, not a sum
    over grades; the theorem that states it by grades is `reverse_eq_sum_gradePart` in
-   `tasks/lean-chain-shared-links.md`, not built here. The link for `inner` is in
-   `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`.
+   `tasks/archive/2026/12/31/lean-chain-shared-links.md`, not built here. The link for
+   `inner` is in `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`.
 
 Read together, the three give the sequence the chain tasks want: `Gn`'s definition, the
 same formula with the grades filled in, the coordinates. How many steps the `_table`
@@ -276,7 +276,7 @@ sandbox's Python, since they rewrite text and import nothing of the project.
 - **No bridge `toG2_inner`/`toG3_inner`:**
   `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`.
 - **`Gn.reverse` stated by grades:** decided yes by the maintainer; it is
-  `reverse_eq_sum_gradePart` in `tasks/lean-chain-shared-links.md`.
+  `reverse_eq_sum_gradePart` in `tasks/archive/2026/12/31/lean-chain-shared-links.md`.
 - **Whether `Gn.wedge` (two vectors only, `gradePart 2 (a * b)`) should be treated as
   `Gn.dot` was,** since `Gn.outer` is the general operation: the question this task
   raised and did not answer. It was carried to
