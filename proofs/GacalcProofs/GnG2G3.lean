@@ -58,7 +58,7 @@ theorem toG2_mul (A B : Gn 2) : toG2 (A * B) = GacalcProofs.G2.mul (toG2 A) (toG
     simp only [show (∅ : Blade 2) ∆ ({0, 1} : Blade 2) = ({0, 1} : Blade 2) from by decide, show ({0} : Blade 2) ∆ ({0, 1} : Blade 2) = ({1} : Blade 2) from by decide, show ({1} : Blade 2) ∆ ({0, 1} : Blade 2) = ({0} : Blade 2) from by decide, show ({0, 1} : Blade 2) ∆ ({0, 1} : Blade 2) = (∅ : Blade 2) from by decide]
     simp only [show sign (∅ : Blade 2) ({0, 1} : Blade 2) = 1 from by decide, show sign ({0} : Blade 2) ({1} : Blade 2) = 1 from by decide, show sign ({1} : Blade 2) ({0} : Blade 2) = -1 from by decide, show sign ({0, 1} : Blade 2) (∅ : Blade 2) = 1 from by decide]
     push_cast; ring
-  ext <;> simp only [toG2, GacalcProofs.G2.mul, h0, h1, h2, h3] <;> ring
+  ext <;> simp only [toG2, GacalcProofs.G2.mul_table, h0, h1, h2, h3] <;> ring
 
 /-! ### The other operations at `n = 2` -/
 
@@ -95,7 +95,7 @@ theorem toG2_wedge {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
   have hbs : b (∅ : Blade 2) = 0 := hb _ (by decide)
   have hbc12 : b ({0, 1} : Blade 2) = 0 := hb _ (by decide)
   have hc12 := congrArg G2.c12 (toG2_mul a b)
-  simp only [toG2, G2.mul, has, hac12, hbs, hbc12] at hc12
+  simp only [toG2, G2.mul_table, has, hac12, hbs, hbc12] at hc12
   ext <;> simp [toG2, G2.wedge_table, wedge, gradePart, has, hac12, hbs, hbc12, hc12,
     show (∅ : Blade 2).card = 0 from by decide, show ({0} : Blade 2).card = 1 from by decide, show ({1} : Blade 2).card = 1 from by decide, show ({0, 1} : Blade 2).card = 2 from by decide]
 

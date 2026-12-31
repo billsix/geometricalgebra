@@ -43,12 +43,12 @@ noncomputable def conjNorm (a : G2) : ℝ := (mul a (cliffordConjugate a)).s
 /-- `A*Ā` is a scalar, for every `A`. -/
 theorem mul_cliffordConjugate (a : G2) :
     mul a (cliffordConjugate a) = scalar (conjNorm a) := by
-  simp only [mul, cliffordConjugate, conjNorm, scalar]; ext <;> ring
+  simp only [mul_table, cliffordConjugate, conjNorm, scalar]; ext <;> ring
 
 /-- `Ā*A` is the same scalar. -/
 theorem cliffordConjugate_mul (a : G2) :
     mul (cliffordConjugate a) a = scalar (conjNorm a) := by
-  simp only [mul, cliffordConjugate, conjNorm, scalar]; ext <;> ring
+  simp only [mul_table, cliffordConjugate, conjNorm, scalar]; ext <;> ring
 
 /-- The **general inverse** `A⁻¹ = Ā / (A*Ā)`. -/
 noncomputable def generalInverse (a : G2) : G2 := smul (conjNorm a)⁻¹ (cliffordConjugate a)
@@ -68,7 +68,7 @@ theorem generalInverse_mul {a : G2} (h : conjNorm a ≠ 0) : mul (generalInverse
 /-- For a vector, `A*Ā = −|A|²`. -/
 theorem conjNorm_of_isVector {a : G2} (ha : IsVector a) : conjNorm a = -normSq a := by
   obtain ⟨hs, h12⟩ := ha
-  simp only [conjNorm, normSq, mul, cliffordConjugate, reverse_table, hs, h12]; ring
+  simp only [conjNorm, normSq, mul_table, cliffordConjugate, reverse_table, hs, h12]; ring
 
 /-- For a vector the general inverse is the familiar `Ã / |A|²`. -/
 theorem generalInverse_eq_inverse_of_isVector {a : G2} (ha : IsVector a) :

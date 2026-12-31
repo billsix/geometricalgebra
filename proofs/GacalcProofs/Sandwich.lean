@@ -38,7 +38,7 @@ theorem isEvenVersor_evenVersor (s c : ℝ) : IsEvenVersor (evenVersor s c) := �
 
 /-- `|evenVersor s c|² = s² + c²`. -/
 theorem normSq_evenVersor (s c : ℝ) : normSq (evenVersor s c) = s ^ 2 + c ^ 2 := by
-  simp only [normSq, evenVersor, mul, reverse_table]; ring
+  simp only [normSq, evenVersor, mul_table, reverse_table]; ring
 
 /-- `|a|² = a · ã`: `normSq` is the scalar part of `a ã`, i.e. the dot with the reverse (definitional). -/
 theorem normSq_eq_scalarProduct_reverse (a : G2) : normSq a = scalarProduct a (reverse a) := rfl
@@ -47,14 +47,14 @@ theorem normSq_eq_scalarProduct_reverse (a : G2) : normSq a = scalarProduct a (r
 theorem mul_reverse_self_of_isEvenVersor {R : G2} (hR : IsEvenVersor R) :
     mul R (reverse R) = smul (normSq R) one := by
   obtain ⟨hR1, hR2⟩ := hR
-  simp only [normSq, mul, reverse_table, one, smul, hR1, hR2]
+  simp only [normSq, mul_table, reverse_table, one, smul, hR1, hR2]
   ext <;> ring
 
 /-- `R̃*R = |R|²*1` for an even versor `R` (2D) — the same scalar from the other side. -/
 theorem reverse_mul_self_of_isEvenVersor {R : G2} (hR : IsEvenVersor R) :
     mul (reverse R) R = smul (normSq R) one := by
   obtain ⟨hR1, hR2⟩ := hR
-  simp only [normSq, mul, reverse_table, one, smul, hR1, hR2]
+  simp only [normSq, mul_table, reverse_table, one, smul, hR1, hR2]
   ext <;> ring
 
 /-- **Conjugation by an even versor scales the scalar part:** `⟨R*X*R̃⟩₀ = |R|²*⟨X⟩₀` for ANY `X` (2D).
@@ -99,7 +99,7 @@ theorem sandwich_preserves_scalarProduct {R : G2} (hR : IsEvenVersor R) (hr : no
 
 /-- `normSq` of a scalar multiple: `|k•a|² = k²|a|²` (2D). -/
 theorem normSq_smul (k : ℝ) (a : G2) : normSq (smul k a) = k ^ 2 * normSq a := by
-  simp only [normSq, smul, reverse_table, mul]; ring
+  simp only [normSq, smul, reverse_table, mul_table]; ring
 
 /-- `|ã|² = |a|²` — the reverse preserves `normSq` (the scalar part is symmetric). -/
 theorem normSq_reverse (a : G2) : normSq (reverse a) = normSq a := by
@@ -208,7 +208,7 @@ theorem isEvenVersor_versorFromVectors {a b : G2} (ha : IsVector a) (hb : IsVect
   obtain ⟨ha_s, ha_c12⟩ := ha
   obtain ⟨hb_s, hb_c12⟩ := hb
   refine ⟨?_, ?_⟩ <;>
-    simp only [versorFromVectors, add, mul, smul, one, ha_s, ha_c12, hb_s, hb_c12] <;> ring
+    simp only [versorFromVectors, add, mul_table, smul, one, ha_s, ha_c12, hb_s, hb_c12] <;> ring
 
 /-- **The versor from `a, b` carries `a` to `b`** in 𝒢₂: `R*a*R⁻¹ = (|a|/|b|)*b` (angle-free) — the
     2D twin of `Rotation3D`'s `sandwich_carries_from_to`, same assembly. In 𝒢₂ the plane is the whole
@@ -237,7 +237,7 @@ theorem wedge_reverse_sandwich {R : G2} (hR : IsEvenVersor R) {u v : G2} :
     wedge (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R))
       = smul (normSq R) (mul (mul R (wedge u v)) (reverse R)) := by
   obtain ⟨hR1, hR2⟩ := hR
-  simp only [normSq, wedge_table, mul, reverse_table, smul, hR1, hR2]
+  simp only [normSq, wedge_table, mul_table, reverse_table, smul, hR1, hR2]
   ext <;> ring
 
 /-- **The sandwich preserves the outer product** (object form, 2D outermorphism):
@@ -256,7 +256,7 @@ theorem sandwich_preserves_wedge {R : G2} (hR : IsEvenVersor R) {u v : G2} :
 theorem normSq_reverse_sandwich_wedge {R : G2} (hR : IsEvenVersor R) {u v : G2} :
     normSq (mul (mul R (wedge u v)) (reverse R)) = normSq R ^ 2 * normSq (wedge u v) := by
   obtain ⟨hR1, hR2⟩ := hR
-  simp only [normSq, wedge_table, mul, reverse_table, hR1, hR2]
+  simp only [normSq, wedge_table, mul_table, reverse_table, hR1, hR2]
   ring
 
 /-- **The sandwich preserves the wedge's squared magnitude** (object form, 2D): `|R*(u∧v)*R⁻¹|² = |u∧v|²`

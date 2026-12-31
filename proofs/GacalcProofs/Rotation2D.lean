@@ -82,7 +82,7 @@ theorem rot_comm (θ φ : ℝ) (v : G2) : rot θ (rot φ v) = rot φ (rot θ v) 
 /-- Rotation preserves the squared norm of a vector (magnitudes are unchanged). -/
 theorem rot_normSq (θ : ℝ) {v : G2} (hv : G2.IsVector v) : G2.normSq (rot θ v) = G2.normSq v := by
   obtain ⟨hs, h12⟩ := hv
-  simp only [G2.normSq, rot, G2.vec, G2.mul, G2.reverse_table, hs, h12]
+  simp only [G2.normSq, rot, G2.vec, G2.mul_table, G2.reverse_table, hs, h12]
   linear_combination (v.c1 ^ 2 + v.c2 ^ 2) * cos_sq_add_sin_sq θ
 
 /-- The **full-angle rotor** for angle θ, as a linear combination of the basis *elements* `one`
@@ -95,7 +95,7 @@ noncomputable def fullAngleRotor (θ : ℝ) : G2 := G2.add (G2.smul (cos θ) G2.
 theorem vec_mul_fullAngleRotor (θ : ℝ) {v : G2} (hv : G2.IsVector v) :
     G2.mul v (fullAngleRotor θ) = rot θ v := by
   obtain ⟨hs, h12⟩ := hv
-  simp only [G2.mul, fullAngleRotor, G2.add, G2.smul, G2.one, G2.e_12, rot, G2.vec, hs, h12]
+  simp only [G2.mul_table, fullAngleRotor, G2.add, G2.smul, G2.one, G2.e_12, rot, G2.vec, hs, h12]
   ext <;> ring
 
 /-- `rot θ v` reads only `v`'s vector part, so for EVERY `v` it is that part times the full-angle
@@ -179,7 +179,7 @@ theorem uvec_eq_vec (α : ℝ) : uvec α = G2.vec (cos α) (sin α) := by
     them:** (uvec α)(uvec β) = fullAngleRotor (β − α). This is the geometric product derived
     from rotation. -/
 theorem uvec_mul_uvec (α β : ℝ) : G2.mul (uvec α) (uvec β) = fullAngleRotor (β - α) := by
-  simp only [G2.mul, uvec, fullAngleRotor, G2.add, G2.smul, G2.one, G2.e_1, G2.e_2, G2.e_12,
+  simp only [G2.mul_table, uvec, fullAngleRotor, G2.add, G2.smul, G2.one, G2.e_1, G2.e_2, G2.e_12,
     cos_sub, sin_sub]
   ext <;> ring
 
@@ -250,7 +250,7 @@ noncomputable def rotor (θ : ℝ) : G2 :=
 
 /-- `rotor θ` is **unit**: `R*R̃ = 1`. -/
 theorem rotor_unit (θ : ℝ) : G2.mul (rotor θ) (G2.reverse (rotor θ)) = G2.one := by
-  simp only [rotor, G2.reverse_table, G2.mul, G2.add, G2.smul, G2.one, G2.e_12]
+  simp only [rotor, G2.reverse_table, G2.mul_table, G2.add, G2.smul, G2.one, G2.e_12]
   ext <;> first | linear_combination sin_sq_add_cos_sq (θ / 2) | ring
 
 /-- `rotor θ` is a **rotor** in the sense of `Sandwich.IsRotor` (even and unit), so the general
@@ -275,7 +275,7 @@ theorem sandwich_rotor (θ : ℝ) {v : G2} (hv : G2.IsVector v) :
     have h2 := sin_two_mul (θ / 2)
     rw [show (2 : ℝ) * (θ / 2) = θ by ring] at h2
     exact h2
-  simp only [rotor, G2.reverse_table, G2.mul, G2.vec, G2.add, G2.smul, G2.one, G2.e_12, rot, hc, hs,
+  simp only [rotor, G2.reverse_table, G2.mul_table, G2.vec, G2.add, G2.smul, G2.one, G2.e_12, rot, hc, hs,
     hv0, hv12]
   ext <;> ring
 
@@ -296,7 +296,7 @@ theorem sandwich_rotor_eq_rot (θ : ℝ) {v : G2} (hv : G2.IsVector v) :
     so composing two sandwich rotations is a single sandwich by the product rotor (the
     total rotation angle is θ₁ + θ₂). -/
 theorem rotor_mul (θ₁ θ₂ : ℝ) : G2.mul (rotor θ₂) (rotor θ₁) = rotor (θ₁ + θ₂) := by
-  simp only [rotor, G2.mul, G2.add, G2.smul, G2.one, G2.e_12]
+  simp only [rotor, G2.mul_table, G2.add, G2.smul, G2.one, G2.e_12]
   rw [show (θ₁ + θ₂) / 2 = θ₂ / 2 + θ₁ / 2 by ring]
   simp only [cos_add, sin_add]
   ext <;> ring

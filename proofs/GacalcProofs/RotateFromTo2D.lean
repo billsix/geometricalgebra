@@ -68,7 +68,7 @@ theorem bprime_coords {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     alignNB a b = vec (scalarProduct a b / magnitude a) ((wedge a b).c12 / magnitude a) := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [alignNB, rotPlane, vec, scalarProduct, wedge_table, mul, has, ha12, hbs, hb12]
+  simp only [alignNB, rotPlane, vec, scalarProduct, wedge_table, mul_table, has, ha12, hbs, hb12]
   ext <;> simp only <;> ring
 
 /-- **The three-step construction collapses to a single plane rotation** — the punchline. Align `a`
@@ -98,7 +98,7 @@ theorem rotateFromTo_carries {a b : G2} (ha : IsVector a) (hb : IsVector b)
   rw [rotateFromTo_collapse ha hma]
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [rotPlane, smul, scalarProduct, wedge_table, mul, has, ha12, hbs, hb12]
+  simp only [rotPlane, smul, scalarProduct, wedge_table, mul_table, has, ha12, hbs, hb12]
   ext
   · simp
   · field_simp

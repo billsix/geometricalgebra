@@ -56,7 +56,7 @@ theorem sin_between_eq_abs_signed_vec_coord (a1 a2 b1 b2 : ℝ) :
       = |(G2.wedge (G2.vec a1 a2) (G2.vec b1 b2)).c12| := by
     have hnsq : G2.normSq (G2.wedge (G2.vec a1 a2) (G2.vec b1 b2))
         = (G2.wedge (G2.vec a1 a2) (G2.vec b1 b2)).c12 ^ 2 := by
-      simp only [G2.normSq, G2.wedge_table, G2.vec, G2.mul, G2.reverse_table]; ring
+      simp only [G2.normSq, G2.wedge_table, G2.vec, G2.mul_table, G2.reverse_table]; ring
     rw [G2.magnitude, hnsq, Real.sqrt_sq_eq_abs]
   rw [G2.sin_between, hw, signed_sin_between, abs_div, abs_of_nonneg hden]
 

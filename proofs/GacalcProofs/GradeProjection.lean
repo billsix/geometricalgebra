@@ -53,7 +53,7 @@ theorem wedge_eq_rVectorPart_two {a b : G2} (ha : IsVector a) (hb : IsVector b) 
     wedge a b = rVectorPart 2 (mul a b) := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [wedge_table, rVectorPart, mul, smul, e_12, has, ha12, hbs, hb12]; ext <;> ring
+  simp only [wedge_table, rVectorPart, mul_table, smul, e_12, has, ha12, hbs, hb12]; ext <;> ring
 
 end G2
 

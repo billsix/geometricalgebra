@@ -102,7 +102,7 @@ theorem rotPlane_fromTo_eq_vec_mul {a b v : G2} (ha : IsVector a) (hb : IsVector
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [rotPlane, normalizeVec, smul, mul, scalarProduct, wedge_table, has, ha12, hbs, hb12, hvs, hv12]
+  simp only [rotPlane, normalizeVec, smul, mul_table, scalarProduct, wedge_table, has, ha12, hbs, hb12, hvs, hv12]
   ext <;> simp only <;> field_simp <;> ring
 
 /-! ### Step 3: the rotation from `a` to `b`, defined for every vector, from projection -/
@@ -131,7 +131,7 @@ theorem rotateFromToProj_eq_vec_mul {a b v : G2} (ha : IsVector a) (hb : IsVecto
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [rotateFromToProj, alignNB, rotPlane, normalizeVec, smul, add, rot90, vec, mul,
+  simp only [rotateFromToProj, alignNB, rotPlane, normalizeVec, smul, add, rot90, vec, mul_table,
     has, ha12, hbs, hb12, hvs, hv12]
   ext <;> simp only <;> ring
 

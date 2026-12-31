@@ -62,7 +62,7 @@ noncomputable def invPeel (a1 a2 y : G2) : G2 :=
 /-- `|a ∧ b|²` of two coordinate vectors is the squared signed area. -/
 theorem normSq_wedge_vec (p q r t : ℝ) :
     normSq (wedge (vec p q) (vec r t)) = (p * t - q * r) ^ 2 := by
-  simp only [normSq, mul, reverse_table, wedge_table, vec]; ring
+  simp only [normSq, mul_table, reverse_table, wedge_table, vec]; ring
 
 /-- A nonzero signed area makes the first vector nonzero. -/
 theorem sumSq_ne_zero_of_area {p q r t : ℝ} (hd : p * t - q * r ≠ 0) : p ^ 2 + q ^ 2 ≠ 0 := by
@@ -74,18 +74,18 @@ theorem sumSq_ne_zero_of_area {p q r t : ℝ} (hd : p * t - q * r ≠ 0) : p ^ 2
 theorem recip1_vec {p q r t : ℝ} (hd : p * t - q * r ≠ 0) :
     recip1 (vec p q) (vec r t) = vec (t / (p * t - q * r)) (-r / (p * t - q * r)) := by
   simp only [recip1, inverse, normSq_wedge_vec]
-  ext <;> simp only [mul, smul, reverse_table, wedge_table, vec] <;> field_simp <;> ring
+  ext <;> simp only [mul_table, smul, reverse_table, wedge_table, vec] <;> field_simp <;> ring
 
 theorem recip2_vec {p q r t : ℝ} (hd : p * t - q * r ≠ 0) :
     recip2 (vec p q) (vec r t) = vec (-q / (p * t - q * r)) (p / (p * t - q * r)) := by
   simp only [recip2, inverse, normSq_wedge_vec]
-  ext <;> simp only [mul, smul, reverse_table, wedge_table, vec] <;> field_simp <;> ring
+  ext <;> simp only [mul_table, smul, reverse_table, wedge_table, vec] <;> field_simp <;> ring
 
 theorem reject_vec {p q r t : ℝ} (hn : p ^ 2 + q ^ 2 ≠ 0) :
     reject (vec p q) (vec r t)
       = vec (-(q * (p * t - q * r)) / (p ^ 2 + q ^ 2)) (p * (p * t - q * r) / (p ^ 2 + q ^ 2)) := by
   simp only [reject, inverse, normSq_vec]
-  ext <;> simp only [mul, smul, reverse_table, wedge_table, vec] <;> field_simp <;> ring
+  ext <;> simp only [mul_table, smul, reverse_table, wedge_table, vec] <;> field_simp <;> ring
 
 theorem normSq_reject_vec {p q r t : ℝ} (hn : p ^ 2 + q ^ 2 ≠ 0) :
     normSq (reject (vec p q) (vec r t)) = (p * t - q * r) ^ 2 / (p ^ 2 + q ^ 2) := by
@@ -140,7 +140,7 @@ theorem reconstruct {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2) (hy :
   have hd := area_ne_zero_vec hA
   rw [recip1_vec hd, recip2_vec hd]
   generalize hdd : p * t - q * r = d at hd ⊢
-  ext <;> simp only [add, smul, scalarProduct, mul, vec] <;> field_simp <;> subst hdd <;> ring
+  ext <;> simp only [add, smul, scalarProduct, mul_table, vec] <;> field_simp <;> subst hdd <;> ring
 
 /-! ### Similar triangles -/
 
@@ -270,7 +270,7 @@ theorem invReciprocal_frameMap {a1 a2 x : G2} (ha1 : IsVector a1) (ha2 : IsVecto
   have hd := area_ne_zero_vec hA
   simp only [invReciprocal, frameMap, recip1_vec hd, recip2_vec hd]
   generalize hdd : p * t - q * r = d at hd ⊢
-  ext <;> simp only [add, smul, scalarProduct, mul, vec, e_1, e_2] <;> field_simp <;> subst hdd <;> ring
+  ext <;> simp only [add, smul, scalarProduct, mul_table, vec, e_1, e_2] <;> field_simp <;> subst hdd <;> ring
 
 -- twin: GacalcProofs.G2.frameMap_invReciprocal
 theorem frameMap_invReciprocal {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
@@ -282,7 +282,7 @@ theorem frameMap_invReciprocal {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVecto
   have hd := area_ne_zero_vec hA
   simp only [invReciprocal, frameMap, recip1_vec hd, recip2_vec hd]
   generalize hdd : p * t - q * r = d at hd ⊢
-  ext <;> simp only [add, smul, scalarProduct, mul, vec, e_1, e_2] <;> field_simp <;> subst hdd <;> ring
+  ext <;> simp only [add, smul, scalarProduct, mul_table, vec, e_1, e_2] <;> field_simp <;> subst hdd <;> ring
 
 -- twin: GacalcProofs.G2.invPeel_frameMap
 theorem invPeel_frameMap {a1 a2 x : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
@@ -297,7 +297,7 @@ theorem invPeel_frameMap {a1 a2 x : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
   rw [normSq_reject_vec hn, reject_vec hn, normSq_vec]
   generalize hdd : p * t - q * r = d at hd ⊢
   generalize hnn : p ^ 2 + q ^ 2 = n at hn ⊢
-  ext <;> simp only [add, sub, smul, scalarProduct, mul, vec, e_1, e_2] <;> field_simp <;>
+  ext <;> simp only [add, sub, smul, scalarProduct, mul_table, vec, e_1, e_2] <;> field_simp <;>
     (subst hdd; subst hnn; ring)
 
 -- twin: GacalcProofs.G2.frameMap_invPeel
@@ -313,7 +313,7 @@ theorem frameMap_invPeel {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
   rw [normSq_reject_vec hn, reject_vec hn, normSq_vec]
   generalize hdd : p * t - q * r = d at hd ⊢
   generalize hnn : p ^ 2 + q ^ 2 = n at hn ⊢
-  ext <;> simp only [add, sub, smul, scalarProduct, mul, vec, e_1, e_2] <;> field_simp <;>
+  ext <;> simp only [add, sub, smul, scalarProduct, mul_table, vec, e_1, e_2] <;> field_simp <;>
     (subst hdd; subst hnn; ring)
 
 -- twin: GacalcProofs.G2.invReciprocal_eq_invPeel
@@ -385,7 +385,7 @@ theorem hestenes_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   have hn : p ^ 2 + q ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
   rw [reject_vec hn, normSq_vec]
-  ext <;> simp only [mul, reverse_table, wedge_table, smul, vec] <;> field_simp <;> ring
+  ext <;> simp only [mul_table, reverse_table, wedge_table, smul, vec] <;> field_simp <;> ring
 
 -- twin: GacalcProofs.G2.hestenes_inverse_second
 /-- **`a₁⁻¹*(a₁ ∧ a₂) = w₂`**, exactly. -/
@@ -395,6 +395,6 @@ theorem hestenes_inverse_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   have hn : p ^ 2 + q ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
   rw [reject_vec hn, inverse, normSq_vec]
-  ext <;> simp only [mul, reverse_table, wedge_table, smul, vec] <;> field_simp <;> ring
+  ext <;> simp only [mul_table, reverse_table, wedge_table, smul, vec] <;> field_simp <;> ring
 
 end GacalcProofs.G2

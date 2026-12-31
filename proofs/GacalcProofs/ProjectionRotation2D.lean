@@ -42,7 +42,7 @@ theorem reject_plane_eq_zero {f t v : G2} (hf : IsVector f) (ht : IsVector t) (h
   rw [reject]
   have hz : wedge v (wedge f t) = (⟨0, 0, 0, 0⟩ : G2) := by
     simp only [wedge_table, hfs, hf12, hts, ht12, hvs, hv12]; ext <;> ring
-  rw [hz]; simp only [mul]; ext <;> ring
+  rw [hz]; simp only [mul_table]; ext <;> ring
 
 /-- **General rotation from projection/rejection** (mirrors `G3.projRotation` and
     `transforms.projection_rotation`): `projRotation f t v = (project_{f∧t} v) · f̂ · t̂ + reject_{f∧t} v`.
@@ -59,7 +59,7 @@ noncomputable def projRotation (f t v : G2) : G2 :=
 theorem projRotation_eq_vec_mul {f t v : G2} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v) :
     projRotation f t v = mul (mul v (normalizeVec f)) (normalizeVec t) := by
   rw [projRotation, reject_plane_eq_zero hf ht hv]
-  simp only [sub, add, mul, normalizeVec, smul]; ext <;> ring
+  simp only [sub, add, mul_table, normalizeVec, smul]; ext <;> ring
 
 /-! ### Carries from → to -/
 
@@ -86,7 +86,7 @@ theorem normSq_mul_three_vec {v f t : G2} (hv : IsVector v) (ht : IsVector t) :
     normSq (mul (mul v f) t) = normSq v * normSq f * normSq t := by
   obtain ⟨hvs, hv12⟩ := hv
   obtain ⟨hts, ht12⟩ := ht
-  simp only [normSq, mul, reverse_table, hvs, hv12, hts, ht12]
+  simp only [normSq, mul_table, reverse_table, hvs, hv12, hts, ht12]
   ring
 
 /-- **The rotation is an isometry:** `|projRotation f t v|² = |v|²`. The rotation is `v · f̂ · t̂` with
@@ -120,7 +120,7 @@ theorem versorFromVectors_mul_vec_eq {f t v : G2} (hf : IsVector f) (ht : IsVect
   obtain ⟨hfs, hf12⟩ := hf
   obtain ⟨hts, ht12⟩ := ht
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [versorFromVectors, mul, reverse_table, add, smul, one, hfs, hf12, hts, ht12, hvs, hv12]
+  simp only [versorFromVectors, mul_table, reverse_table, add, smul, one, hfs, hf12, hts, ht12, hvs, hv12]
   ext <;> ring
 
 /-- **The key √-bearing identity**, proven structurally: `|f|*|t|*R̃² = |R|²*(f t)`. The only analytic
@@ -140,7 +140,7 @@ theorem key_reverse_sq {f t : G2} (hf : IsVector f) (ht : IsVector t) :
   simp only [versorFromVectors]
   set Mf := magnitude f
   set Mt := magnitude t
-  simp only [reverse_table, mul, add, smul, one, normSq, hfs, hf12, hts, ht12]
+  simp only [reverse_table, mul_table, add, smul, one, normSq, hfs, hf12, hts, ht12]
   ext
   · linear_combination (Mf * Mt + (f.c1 * t.c1 + f.c2 * t.c2)) * hK2
   · ring

@@ -40,7 +40,7 @@ theorem scalarProduct_eq_inner {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     scalarProduct a b = @Inner.inner ℝ _ _ (toE a) (toE b) := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp [toE, EuclideanSpace.inner_toLp_toLp, dotProduct, Fin.sum_univ_two, scalarProduct, mul, has, ha12, hbs,
+  simp [toE, EuclideanSpace.inner_toLp_toLp, dotProduct, Fin.sum_univ_two, scalarProduct, mul_table, has, ha12, hbs,
         hb12]; ring
 
 /-- **The from-scratch magnitude IS Mathlib's norm** (2D), for vectors. -/
@@ -48,7 +48,7 @@ theorem norm_toE {a : G2} (ha : IsVector a) : ‖toE a‖ = magnitude a := by
   obtain ⟨has, ha12⟩ := ha
   rw [EuclideanSpace.norm_eq, magnitude]
   congr 1
-  simp [toE, Fin.sum_univ_two, normSq, mul, reverse_table, has, ha12]; ring
+  simp [toE, Fin.sum_univ_two, normSq, mul_table, reverse_table, has, ha12]; ring
 
 /-- Symmetry of the dot, proved by citing Mathlib's `real_inner_comm` through the bridge. It repeats
     `scalarProduct_comm` on purpose: the same fact reached through Mathlib's inner product. -/

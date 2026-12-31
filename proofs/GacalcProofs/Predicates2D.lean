@@ -16,7 +16,7 @@ theorem dual_perp_scalarProduct {v : G2} (hv : IsVector v) : scalarProduct (dual
   -- the book's proof (`dual.rst`): regroup, a vector times itself is a number, a number times
   -- `I⁻¹` is all area
   rw [scalarProduct_comm, scalarProduct, dual, ← mul_assoc, mul_vec_self hv]
-  simp only [scalar, mul, I_inv]; ring
+  simp only [scalar, mul_table, I_inv]; ring
 
 /-- **A vector is parallel to its scalar multiples** (2D): `a ∧ (k*a) = 0`, including the
     anti-parallel `k < 0` case. The 2D twin of `G3.wedge_parallel_smul`. -/
