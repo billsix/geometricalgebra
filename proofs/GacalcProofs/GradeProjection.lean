@@ -93,7 +93,7 @@ theorem wedge_eq_rVectorPart_two {a b : G3} (ha : IsVector a) (hb : IsVector b) 
     wedge a b = rVectorPart 2 (mul a b) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [wedge_table, rVectorPart, mul, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]
+  simp only [wedge_table, rVectorPart, mul_table, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]
   ext <;> ring
 
 end G3

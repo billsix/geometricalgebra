@@ -17,7 +17,7 @@ theorem lagrange_property {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     scalarProduct a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [scalarProduct, normSq, wedge_table, mul, reverse_table, ha12, ha13, ha23, ha123,
+  simp only [scalarProduct, normSq, wedge_table, mul_table, reverse_table, ha12, ha13, ha23, ha123,
              hbs, hb12, hb13, hb23, hb123]
   linear_combination (-1 : ℝ) * GacalcProofs.lagrange_3d a.c1 a.c2 a.c3 b.c1 b.c2 b.c3
 

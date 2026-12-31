@@ -91,33 +91,135 @@ noncomputable def smul (r : ℝ) (a : G3) : G3 :=
 
 /-! ### The geometric product, the wedge, the inner product and the dot, and the scalar product -/
 
-/-- The Euclidean geometric product in 𝒢₃ (transcribed from gacalc's `Gn` via
-    `tools/derive_lean_algebra.py`). `noncomputable` (ℝ field ops). -/
-noncomputable def mul (a b : G3) : G3 where
-  s :=
-    a.c1 * b.c1 - a.c12 * b.c12 - a.c123 * b.c123 - a.c13 * b.c13 + a.c2 * b.c2
-      - a.c23 * b.c23 + a.c3 * b.c3 + a.s * b.s
-  c1 :=
-    a.c1 * b.s + a.c12 * b.c2 - a.c123 * b.c23 + a.c13 * b.c3 - a.c2 * b.c12
-      - a.c23 * b.c123 - a.c3 * b.c13 + a.s * b.c1
-  c2 :=
-    a.c1 * b.c12 - a.c12 * b.c1 + a.c123 * b.c13 + a.c13 * b.c123 + a.c2 * b.s
-      + a.c23 * b.c3 - a.c3 * b.c23 + a.s * b.c2
-  c3 :=
-    a.c1 * b.c13 - a.c12 * b.c123 - a.c123 * b.c12 - a.c13 * b.c1 + a.c2 * b.c23
-      - a.c23 * b.c2 + a.c3 * b.s + a.s * b.c3
-  c12 :=
-    a.c1 * b.c2 + a.c12 * b.s + a.c123 * b.c3 - a.c13 * b.c23 - a.c2 * b.c1
-      + a.c23 * b.c13 + a.c3 * b.c123 + a.s * b.c12
-  c13 :=
-    a.c1 * b.c3 + a.c12 * b.c23 - a.c123 * b.c2 + a.c13 * b.s - a.c2 * b.c123
-      - a.c23 * b.c12 - a.c3 * b.c1 + a.s * b.c13
-  c23 :=
-    a.c1 * b.c123 - a.c12 * b.c13 + a.c123 * b.c1 + a.c13 * b.c12 + a.c2 * b.c3
-      + a.c23 * b.s - a.c3 * b.c2 + a.s * b.c23
-  c123 :=
-    a.c1 * b.c23 + a.c12 * b.c3 + a.c123 * b.s - a.c13 * b.c2 - a.c2 * b.c13
-      + a.c23 * b.c1 + a.c3 * b.c12 + a.s * b.c123
+/-- The geometric product of any two multivectors of 𝒢₃: write `a` and `b` in the basis,
+    distribute, and replace each product of two basis blades by the blade it comes to, with
+    its sign. That is sixty-four terms, one for each pair of blades, by the blade of `a` and then
+    the blade of `b`; the comment beside a term is the basis product it uses. This is the
+    product of `Gn` (`Gn.mul_apply`) with the dimension fixed. The terms are the output of
+    `tools/derive_lean_algebra.py 3 --lean-mul`. -/
+noncomputable def mul (a b : G3) : G3 :=
+  add (add (add (add (add (add (add
+    -- `a.s*1` times each term of `b`
+    (add (add (add (add (add (add (add
+      (smul (a.s * b.s) one)  -- 1*1 = 1
+      (smul (a.s * b.c1) e_1))  -- 1*e₁ = e₁
+      (smul (a.s * b.c2) e_2))  -- 1*e₂ = e₂
+      (smul (a.s * b.c3) e_3))  -- 1*e₃ = e₃
+      (smul (a.s * b.c12) e_12))  -- 1*e₁₂ = e₁₂
+      (smul (a.s * b.c13) e_13))  -- 1*e₁₃ = e₁₃
+      (smul (a.s * b.c23) e_23))  -- 1*e₂₃ = e₂₃
+      (smul (a.s * b.c123) e_123))  -- 1*e₁₂₃ = e₁₂₃
+    -- `a.c1*e₁` times each term of `b`
+    (add (add (add (add (add (add (add
+      (smul (a.c1 * b.s) e_1)  -- e₁*1 = e₁
+      (smul (a.c1 * b.c1) one))  -- e₁*e₁ = 1
+      (smul (a.c1 * b.c2) e_12))  -- e₁*e₂ = e₁₂
+      (smul (a.c1 * b.c3) e_13))  -- e₁*e₃ = e₁₃
+      (smul (a.c1 * b.c12) e_2))  -- e₁*e₁₂ = e₂
+      (smul (a.c1 * b.c13) e_3))  -- e₁*e₁₃ = e₃
+      (smul (a.c1 * b.c23) e_123))  -- e₁*e₂₃ = e₁₂₃
+      (smul (a.c1 * b.c123) e_23)))  -- e₁*e₁₂₃ = e₂₃
+    -- `a.c2*e₂` times each term of `b`
+    (add (add (add (add (add (add (add
+      (smul (a.c2 * b.s) e_2)  -- e₂*1 = e₂
+      (smul (-(a.c2 * b.c1)) e_12))  -- e₂*e₁ = −e₁₂
+      (smul (a.c2 * b.c2) one))  -- e₂*e₂ = 1
+      (smul (a.c2 * b.c3) e_23))  -- e₂*e₃ = e₂₃
+      (smul (-(a.c2 * b.c12)) e_1))  -- e₂*e₁₂ = −e₁
+      (smul (-(a.c2 * b.c13)) e_123))  -- e₂*e₁₃ = −e₁₂₃
+      (smul (a.c2 * b.c23) e_3))  -- e₂*e₂₃ = e₃
+      (smul (-(a.c2 * b.c123)) e_13)))  -- e₂*e₁₂₃ = −e₁₃
+    -- `a.c3*e₃` times each term of `b`
+    (add (add (add (add (add (add (add
+      (smul (a.c3 * b.s) e_3)  -- e₃*1 = e₃
+      (smul (-(a.c3 * b.c1)) e_13))  -- e₃*e₁ = −e₁₃
+      (smul (-(a.c3 * b.c2)) e_23))  -- e₃*e₂ = −e₂₃
+      (smul (a.c3 * b.c3) one))  -- e₃*e₃ = 1
+      (smul (a.c3 * b.c12) e_123))  -- e₃*e₁₂ = e₁₂₃
+      (smul (-(a.c3 * b.c13)) e_1))  -- e₃*e₁₃ = −e₁
+      (smul (-(a.c3 * b.c23)) e_2))  -- e₃*e₂₃ = −e₂
+      (smul (a.c3 * b.c123) e_12)))  -- e₃*e₁₂₃ = e₁₂
+    -- `a.c12*e₁₂` times each term of `b`
+    (add (add (add (add (add (add (add
+      (smul (a.c12 * b.s) e_12)  -- e₁₂*1 = e₁₂
+      (smul (-(a.c12 * b.c1)) e_2))  -- e₁₂*e₁ = −e₂
+      (smul (a.c12 * b.c2) e_1))  -- e₁₂*e₂ = e₁
+      (smul (a.c12 * b.c3) e_123))  -- e₁₂*e₃ = e₁₂₃
+      (smul (-(a.c12 * b.c12)) one))  -- e₁₂*e₁₂ = −1
+      (smul (-(a.c12 * b.c13)) e_23))  -- e₁₂*e₁₃ = −e₂₃
+      (smul (a.c12 * b.c23) e_13))  -- e₁₂*e₂₃ = e₁₃
+      (smul (-(a.c12 * b.c123)) e_3)))  -- e₁₂*e₁₂₃ = −e₃
+    -- `a.c13*e₁₃` times each term of `b`
+    (add (add (add (add (add (add (add
+      (smul (a.c13 * b.s) e_13)  -- e₁₃*1 = e₁₃
+      (smul (-(a.c13 * b.c1)) e_3))  -- e₁₃*e₁ = −e₃
+      (smul (-(a.c13 * b.c2)) e_123))  -- e₁₃*e₂ = −e₁₂₃
+      (smul (a.c13 * b.c3) e_1))  -- e₁₃*e₃ = e₁
+      (smul (a.c13 * b.c12) e_23))  -- e₁₃*e₁₂ = e₂₃
+      (smul (-(a.c13 * b.c13)) one))  -- e₁₃*e₁₃ = −1
+      (smul (-(a.c13 * b.c23)) e_12))  -- e₁₃*e₂₃ = −e₁₂
+      (smul (a.c13 * b.c123) e_2)))  -- e₁₃*e₁₂₃ = e₂
+    -- `a.c23*e₂₃` times each term of `b`
+    (add (add (add (add (add (add (add
+      (smul (a.c23 * b.s) e_23)  -- e₂₃*1 = e₂₃
+      (smul (a.c23 * b.c1) e_123))  -- e₂₃*e₁ = e₁₂₃
+      (smul (-(a.c23 * b.c2)) e_3))  -- e₂₃*e₂ = −e₃
+      (smul (a.c23 * b.c3) e_2))  -- e₂₃*e₃ = e₂
+      (smul (-(a.c23 * b.c12)) e_13))  -- e₂₃*e₁₂ = −e₁₃
+      (smul (a.c23 * b.c13) e_12))  -- e₂₃*e₁₃ = e₁₂
+      (smul (-(a.c23 * b.c23)) one))  -- e₂₃*e₂₃ = −1
+      (smul (-(a.c23 * b.c123)) e_1)))  -- e₂₃*e₁₂₃ = −e₁
+    -- `a.c123*e₁₂₃` times each term of `b`
+    (add (add (add (add (add (add (add
+      (smul (a.c123 * b.s) e_123)  -- e₁₂₃*1 = e₁₂₃
+      (smul (a.c123 * b.c1) e_23))  -- e₁₂₃*e₁ = e₂₃
+      (smul (-(a.c123 * b.c2)) e_13))  -- e₁₂₃*e₂ = −e₁₃
+      (smul (a.c123 * b.c3) e_12))  -- e₁₂₃*e₃ = e₁₂
+      (smul (-(a.c123 * b.c12)) e_3))  -- e₁₂₃*e₁₂ = −e₃
+      (smul (a.c123 * b.c13) e_2))  -- e₁₂₃*e₁₃ = e₂
+      (smul (-(a.c123 * b.c23)) e_1))  -- e₁₂₃*e₂₃ = −e₁
+      (smul (-(a.c123 * b.c123)) one))  -- e₁₂₃*e₁₂₃ = −1
+
+/-- `mul` in coordinates: the terms of the sum collected blade by blade. The same table
+    gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). -/
+theorem mul_table (a b : G3) : mul a b =
+    { s := a.c1 * b.c1 - a.c12 * b.c12 - a.c123 * b.c123 - a.c13 * b.c13 + a.c2 * b.c2
+      - a.c23 * b.c23 + a.c3 * b.c3 + a.s * b.s,
+      c1 := a.c1 * b.s + a.c12 * b.c2 - a.c123 * b.c23 + a.c13 * b.c3 - a.c2 * b.c12
+      - a.c23 * b.c123 - a.c3 * b.c13 + a.s * b.c1,
+      c2 := a.c1 * b.c12 - a.c12 * b.c1 + a.c123 * b.c13 + a.c13 * b.c123 + a.c2 * b.s
+      + a.c23 * b.c3 - a.c3 * b.c23 + a.s * b.c2,
+      c3 := a.c1 * b.c13 - a.c12 * b.c123 - a.c123 * b.c12 - a.c13 * b.c1 + a.c2 * b.c23
+      - a.c23 * b.c2 + a.c3 * b.s + a.s * b.c3,
+      c12 := a.c1 * b.c2 + a.c12 * b.s + a.c123 * b.c3 - a.c13 * b.c23 - a.c2 * b.c1
+      + a.c23 * b.c13 + a.c3 * b.c123 + a.s * b.c12,
+      c13 := a.c1 * b.c3 + a.c12 * b.c23 - a.c123 * b.c2 + a.c13 * b.s - a.c2 * b.c123
+      - a.c23 * b.c12 - a.c3 * b.c1 + a.s * b.c13,
+      c23 := a.c1 * b.c123 - a.c12 * b.c13 + a.c123 * b.c1 + a.c13 * b.c12 + a.c2 * b.c3
+      + a.c23 * b.s - a.c3 * b.c2 + a.s * b.c23,
+      c123 := a.c1 * b.c23 + a.c12 * b.c3 + a.c123 * b.s - a.c13 * b.c2 - a.c2 * b.c13
+      + a.c23 * b.c1 + a.c3 * b.c12 + a.s * b.c123 } := by
+  -- each basis blade is a list of coefficients, one of them 1 and the others 0
+  simp only [mul, add, smul, one, e_1, e_2, e_3, e_12, e_13, e_23, e_123]
+  -- collect (ring: + and * are commutative and associative, * is distributive over +,
+  -- and a term on another blade is multiplied by 0)
+  ext
+  · -- the coefficient of 1, from 1*1, e₁*e₁, e₂*e₂, e₃*e₃, e₁₂*e₁₂, e₁₃*e₁₃, e₂₃*e₂₃ and e₁₂₃*e₁₂₃
+    ring
+  · -- the coefficient of e₁, from 1*e₁, e₁*1, e₂*e₁₂, e₃*e₁₃, e₁₂*e₂, e₁₃*e₃, e₂₃*e₁₂₃ and e₁₂₃*e₂₃
+    ring
+  · -- the coefficient of e₂, from 1*e₂, e₁*e₁₂, e₂*1, e₃*e₂₃, e₁₂*e₁, e₁₃*e₁₂₃, e₂₃*e₃ and e₁₂₃*e₁₃
+    ring
+  · -- the coefficient of e₃, from 1*e₃, e₁*e₁₃, e₂*e₂₃, e₃*1, e₁₂*e₁₂₃, e₁₃*e₁, e₂₃*e₂ and e₁₂₃*e₁₂
+    ring
+  · -- the coefficient of e₁₂, from 1*e₁₂, e₁*e₂, e₂*e₁, e₃*e₁₂₃, e₁₂*1, e₁₃*e₂₃, e₂₃*e₁₃ and e₁₂₃*e₃
+    ring
+  · -- the coefficient of e₁₃, from 1*e₁₃, e₁*e₃, e₂*e₁₂₃, e₃*e₁, e₁₂*e₂₃, e₁₃*1, e₂₃*e₁₂ and e₁₂₃*e₂
+    ring
+  · -- the coefficient of e₂₃, from 1*e₂₃, e₁*e₁₂₃, e₂*e₃, e₃*e₂, e₁₂*e₁₃, e₁₃*e₁₂, e₂₃*1 and e₁₂₃*e₁
+    ring
+  · -- the coefficient of e₁₂₃, from 1*e₁₂₃, e₁*e₂₃, e₂*e₁₃, e₃*e₁₂, e₁₂*e₃, e₁₃*e₂, e₂₃*e₁ and e₁₂₃*1
+    ring
 
 /-- Grade-r projection `⟨a⟩_r` on 𝒢₃ (grades 0,1,2,3; higher r gives 0). -/
 noncomputable def rVectorPart (r : ℕ) (a : G3) : G3 :=
@@ -162,7 +264,7 @@ theorem wedge_table (a b : G3) : wedge a b =
       c13 := a.c1 * b.c3 + a.c13 * b.s - a.c3 * b.c1 + a.s * b.c13,
       c23 := a.c2 * b.c3 + a.c23 * b.s - a.c3 * b.c2 + a.s * b.c23,
       c123 := a.c1 * b.c23 + a.c12 * b.c3 + a.c123 * b.s - a.c13 * b.c2 - a.c2 * b.c13 + a.c23 * b.c1 + a.c3 * b.c12 + a.s * b.c123 } := by
-  simp only [wedge, rVectorPart, mul, add]; ext <;> ring
+  simp only [wedge, rVectorPart, mul_table, add]; ext <;> ring
 
 /-- Hestenes' inner product of any two multivectors of 𝒢₃ (H&S eq. 1.21):
     `⟨⟨a⟩_r * ⟨b⟩_s⟩_|r−s|` summed over the grades `r` and `s` from 1 to 3, written out
@@ -197,7 +299,7 @@ theorem inner_table (a b : G3) : inner a b =
       c13 := -(a.c123 * b.c2) - a.c2 * b.c123,
       c23 := a.c1 * b.c123 + a.c123 * b.c1,
       c123 := 0 } := by
-  simp only [inner, rVectorPart, mul, add]; ext <;> ring
+  simp only [inner, rVectorPart, mul_table, add]; ext <;> ring
 
 /-- The dot product `a·b` of any two multivectors of 𝒢₃: a spelling of `inner`, as
     Python's `dot` is a spelling of `inner_product`. Its value is a multivector; for two
@@ -259,40 +361,40 @@ theorem add_neg_cancel (a : G3) : add a (neg a) = zero := by
 
 /-- The geometric product is **associative**. -/
 theorem mul_assoc (a b c : G3) : mul (mul a b) c = mul a (mul b c) := by
-  simp only [mul]; ext <;> ring
+  simp only [mul_table]; ext <;> ring
 
 /-- `one` is a **left identity**. -/
-theorem one_mul (a : G3) : mul one a = a := by simp only [mul, one]; ext <;> ring
+theorem one_mul (a : G3) : mul one a = a := by simp only [mul_table, one]; ext <;> ring
 
 /-- `one` is a **right identity**. -/
-theorem mul_one (a : G3) : mul a one = a := by simp only [mul, one]; ext <;> ring
+theorem mul_one (a : G3) : mul a one = a := by simp only [mul_table, one]; ext <;> ring
 
 /-- `zero` **annihilates** from the left: `0*a = 0`. -/
-theorem zero_mul (a : G3) : mul zero a = zero := by simp only [mul, zero]; ext <;> ring
+theorem zero_mul (a : G3) : mul zero a = zero := by simp only [mul_table, zero]; ext <;> ring
 
 /-- The product **distributes over addition on the left**. -/
 theorem mul_add (a b c : G3) : mul a (add b c) = add (mul a b) (mul a c) := by
-  simp only [mul, add]; ext <;> ring
+  simp only [mul_table, add]; ext <;> ring
 
 /-- The product **distributes over addition on the right**. -/
 theorem add_mul (a b c : G3) : mul (add a b) c = add (mul a c) (mul b c) := by
-  simp only [mul, add]; ext <;> ring
+  simp only [mul_table, add]; ext <;> ring
 
 /-- The product **distributes over subtraction on the right**. -/
 theorem sub_mul (a b c : G3) : mul (sub a b) c = sub (mul a c) (mul b c) := by
-  simp only [mul, sub]; ext <;> ring
+  simp only [mul_table, sub]; ext <;> ring
 
 /-- The product **distributes over subtraction on the left**. -/
 theorem mul_sub (a b c : G3) : mul a (sub b c) = sub (mul a b) (mul a c) := by
-  simp only [mul, sub]; ext <;> ring
+  simp only [mul_table, sub]; ext <;> ring
 
 /-- A minus sign pulls out of the **left** factor. -/
 theorem neg_mul (a b : G3) : mul (neg a) b = neg (mul a b) := by
-  simp only [mul, neg]; ext <;> ring
+  simp only [mul_table, neg]; ext <;> ring
 
 /-- A minus sign pulls out of the **right** factor. -/
 theorem mul_neg (a b : G3) : mul a (neg b) = neg (mul a b) := by
-  simp only [mul, neg]; ext <;> ring
+  simp only [mul_table, neg]; ext <;> ring
 
 /-- Two minus signs cancel: `−(−a) = a`. -/
 theorem neg_neg (a : G3) : neg (neg a) = a := by
@@ -300,11 +402,11 @@ theorem neg_neg (a : G3) : neg (neg a) = a := by
 
 /-- A scalar pulls out of the **left** factor. -/
 theorem smul_mul (k : ℝ) (a b : G3) : mul (smul k a) b = smul k (mul a b) := by
-  simp only [mul, smul]; ext <;> ring
+  simp only [mul_table, smul]; ext <;> ring
 
 /-- A scalar pulls out of the **right** factor. -/
 theorem mul_smul (k : ℝ) (a b : G3) : mul a (smul k b) = smul k (mul a b) := by
-  simp only [mul, smul]; ext <;> ring
+  simp only [mul_table, smul]; ext <;> ring
 
 /-- Scalar multiples compose: `k • (m • a) = (k·m) • a`. -/
 theorem smul_smul (k m : ℝ) (a : G3) : smul k (smul m a) = smul (k * m) a := by
@@ -313,7 +415,7 @@ theorem smul_smul (k m : ℝ) (a : G3) : smul k (smul m a) = smul (k * m) a := b
 /-- Multiplying by an embedded scalar is scalar multiplication: `(scalar k) b = k • b` — the algebra
     companion of the `scalar` constructor (3D twin of the G2 lemma). -/
 theorem scalar_mul (k : ℝ) (b : G3) : mul (scalar k) b = smul k b := by
-  simp only [mul, scalar, zero, smul]; ext <;> ring
+  simp only [mul_table, scalar, zero, smul]; ext <;> ring
 
 /-- `1 • a = a`. -/
 theorem one_smul (a : G3) : smul 1 a = a := by simp only [smul]; ext <;> ring
@@ -321,7 +423,7 @@ theorem one_smul (a : G3) : smul 1 a = a := by simp only [smul]; ext <;> ring
 /-- `normSq a = Σ (component)²` — the scalar part of `a ã` is positive-definite (every blade's reverse
     sign cancels its square's sign). -/
 theorem normSq_eq_sum_sq (a : G3) : normSq a = a.s ^ 2 + a.c1 ^ 2 + a.c2 ^ 2 + a.c3 ^ 2 + a.c12 ^ 2 + a.c13 ^ 2 + a.c23 ^ 2 + a.c123 ^ 2 := by
-  simp only [normSq, mul, reverse_table]; ring
+  simp only [normSq, mul_table, reverse_table]; ring
 
 theorem normSq_nonneg (a : G3) : 0 ≤ normSq a := by
   rw [normSq_eq_sum_sq]; positivity
@@ -341,7 +443,7 @@ def I_inv : G3 := { s := 0, c1 := 0, c2 := 0, c3 := 0, c12 := 0, c13 := 0, c23 :
 
 /-- I₃ · I₃⁻¹ = 1. -/
 theorem I_mul_I_inv : mul I I_inv = one := by
-  simp only [mul, I, e_123, I_inv, one]; ext <;> ring
+  simp only [mul_table, I, e_123, I_inv, one]; ext <;> ring
 
 /-- The dual `A* = A · I₃⁻¹` (grade r ↦ grade 3−r), matching gacalc's `dual`
     (base.py). In 3D, `dual (a ∧ b)` is the plane normal (gacalc's `cross a b`). -/
@@ -349,36 +451,36 @@ noncomputable def dual (a : G3) : G3 := mul a I_inv
 
 /-! ### The geometric-product multiplication table (confirms the transcription) -/
 
-theorem e_1_sq : mul e_1 e_1 = one := by simp only [mul, e_1, one]; ext <;> ring
-theorem e_2_sq : mul e_2 e_2 = one := by simp only [mul, e_2, one]; ext <;> ring
-theorem e_3_sq : mul e_3 e_3 = one := by simp only [mul, e_3, one]; ext <;> ring
+theorem e_1_sq : mul e_1 e_1 = one := by simp only [mul_table, e_1, one]; ext <;> ring
+theorem e_2_sq : mul e_2 e_2 = one := by simp only [mul_table, e_2, one]; ext <;> ring
+theorem e_3_sq : mul e_3 e_3 = one := by simp only [mul_table, e_3, one]; ext <;> ring
 
 /-- e₁*e₂ = e₁₂ (the bivector is the product of the two basis vectors). -/
-theorem e_1_mul_e_2 : mul e_1 e_2 = e_12 := by simp only [mul, e_1, e_2, e_12]; ext <;> ring
-theorem e_1_mul_e_3 : mul e_1 e_3 = e_13 := by simp only [mul, e_1, e_3, e_13]; ext <;> ring
-theorem e_2_mul_e_3 : mul e_2 e_3 = e_23 := by simp only [mul, e_2, e_3, e_23]; ext <;> ring
+theorem e_1_mul_e_2 : mul e_1 e_2 = e_12 := by simp only [mul_table, e_1, e_2, e_12]; ext <;> ring
+theorem e_1_mul_e_3 : mul e_1 e_3 = e_13 := by simp only [mul_table, e_1, e_3, e_13]; ext <;> ring
+theorem e_2_mul_e_3 : mul e_2 e_3 = e_23 := by simp only [mul_table, e_2, e_3, e_23]; ext <;> ring
 
 /-- e₂*e₁ = −e₁₂ (orthogonal basis vectors anticommute). -/
 theorem e_2_mul_e_1 : mul e_2 e_1 = neg e_12 := by
-  simp only [mul, e_2, e_1, e_12, neg]; ext <;> ring
+  simp only [mul_table, e_2, e_1, e_12, neg]; ext <;> ring
 
 /-- e₃*e₁ = −e₁₃. -/
 theorem e_3_mul_e_1 : mul e_3 e_1 = neg e_13 := by
-  simp only [mul, e_3, e_1, e_13, neg]; ext <;> ring
+  simp only [mul_table, e_3, e_1, e_13, neg]; ext <;> ring
 
 /-- e₃*e₂ = −e₂₃. -/
 theorem e_3_mul_e_2 : mul e_3 e_2 = neg e_23 := by
-  simp only [mul, e_3, e_2, e_23, neg]; ext <;> ring
+  simp only [mul_table, e_3, e_2, e_23, neg]; ext <;> ring
 
 /-- e₁*e₂*e₃ = e₁₂₃ (the pseudoscalar is the product of the three basis vectors). -/
 theorem e_12_mul_e_3 : mul e_12 e_3 = e_123 := by
-  simp only [mul, e_12, e_3, e_123]; ext <;> ring
+  simp only [mul_table, e_12, e_3, e_123]; ext <;> ring
 
 -- twin: GacalcProofs.G3.I_mul_comm
 /-- **The pseudoscalar commutes with everything in 𝒢₃:** `I*a = a*I` for every `a`. (In 𝒢₂ it
     anticommutes with vectors; in odd dimension `I` is central.) -/
 theorem I_mul_comm (a : G3) : mul I a = mul a I := by
-  simp only [mul, I, e_123]; ext <;> ring
+  simp only [mul_table, I, e_123]; ext <;> ring
 
 /-- **The pseudoscalar squares to −1:** I₃² = −1 = (−1)^(3*2/2), by the book's flips
     (`blade-square-sign.rst`): slide `e₁` left past `e₃` and `e₂` (two flips), cancel it, then slide
@@ -412,37 +514,37 @@ theorem reverse_reverse (a : G3) : reverse (reverse a) = a := by
 /-! ### Scalar-product leaf lemmas — bilinearity and the coordinate form -/
 
 /-- **The scalar product is symmetric:** `a·b = b·a` (the scalar part of a product is symmetric). -/
-theorem scalarProduct_comm (a b : G3) : scalarProduct a b = scalarProduct b a := by simp only [scalarProduct, mul]; ring
+theorem scalarProduct_comm (a b : G3) : scalarProduct a b = scalarProduct b a := by simp only [scalarProduct, mul_table]; ring
 
 /-- `scalarProduct` distributes over addition on the left. -/
 theorem scalarProduct_add_left (u w v : G3) : scalarProduct (add u w) v = scalarProduct u v + scalarProduct w v := by
-  simp only [scalarProduct, mul, add]; ring
+  simp only [scalarProduct, mul_table, add]; ring
 
 /-- `scalarProduct` distributes over subtraction on the left (it is bilinear). -/
 theorem scalarProduct_sub_left (u w v : G3) : scalarProduct (sub u w) v = scalarProduct u v - scalarProduct w v := by
-  simp only [scalarProduct, mul, sub]; ring
+  simp only [scalarProduct, mul_table, sub]; ring
 
 /-- `scalarProduct` pulls out a scalar on the left. -/
 theorem scalarProduct_smul_left (k : ℝ) (u v : G3) : scalarProduct (smul k u) v = k * scalarProduct u v := by
-  simp only [scalarProduct, mul, smul]; ring
+  simp only [scalarProduct, mul_table, smul]; ring
 
 /-- `scalarProduct` distributes over addition on the right (bilinear on the right too). -/
 theorem scalarProduct_add_right (u v w : G3) : scalarProduct u (add v w) = scalarProduct u v + scalarProduct u w := by
-  simp only [scalarProduct, mul, add]; ring
+  simp only [scalarProduct, mul_table, add]; ring
 
 /-- `scalarProduct` distributes over subtraction on the right. -/
 theorem scalarProduct_sub_right (u v w : G3) : scalarProduct u (sub v w) = scalarProduct u v - scalarProduct u w := by
-  simp only [scalarProduct, mul, sub]; ring
+  simp only [scalarProduct, mul_table, sub]; ring
 
 /-- `scalarProduct` pulls out a scalar on the right. -/
 theorem scalarProduct_smul_right (k : ℝ) (u v : G3) : scalarProduct u (smul k v) = k * scalarProduct u v := by
-  simp only [scalarProduct, mul, smul]; ring
+  simp only [scalarProduct, mul_table, smul]; ring
 
 /-- **Leaf:** the dot product on coordinate vectors is the Euclidean dot `a₁*b₁ + a₂*b₂ + a₃*b₃`. Reuse
     this named lemma instead of re-deriving it inline. -/
 theorem scalarProduct_vec (a1 a2 a3 b1 b2 b3 : ℝ) :
     scalarProduct (vec a1 a2 a3) (vec b1 b2 b3) = a1 * b1 + a2 * b2 + a3 * b3 := by
-  simp only [scalarProduct, mul, vec]; ring
+  simp only [scalarProduct, mul_table, vec]; ring
 
 /-! ### Outer-product (wedge) leaf lemmas — bilinearity and the coordinate forms -/
 
@@ -482,13 +584,13 @@ theorem wedge_vec_eq_biv (a1 a2 a3 b1 b2 b3 : ℝ) :
 
 /-- **Leaf:** `|a|² = a₁² + a₂² + a₃²` on a coordinate vector. -/
 theorem normSq_vec (a1 a2 a3 : ℝ) : normSq (vec a1 a2 a3) = a1 ^ 2 + a2 ^ 2 + a3 ^ 2 := by
-  simp only [normSq, mul, reverse_table, vec]; ring
+  simp only [normSq, mul_table, reverse_table, vec]; ring
 
 /-- **Leaf:** `|a∧b|² = (a₁*b₂−a₂*b₁)² + (a₁*b₃−a₃*b₁)² + (a₂*b₃−a₃*b₂)²`. -/
 theorem normSq_wedge_vec (a1 a2 a3 b1 b2 b3 : ℝ) :
     normSq (wedge (vec a1 a2 a3) (vec b1 b2 b3))
       = (a1 * b2 - a2 * b1) ^ 2 + (a1 * b3 - a3 * b1) ^ 2 + (a2 * b3 - a3 * b2) ^ 2 := by
-  simp only [normSq, wedge_table, mul, reverse_table, vec]; ring
+  simp only [normSq, wedge_table, mul_table, reverse_table, vec]; ring
 
 /-- `reverse` fixes a vector (it only flips the sign of grades 2 and 3, which a vector lacks). -/
 theorem reverse_vec (x y z : ℝ) : reverse (vec x y z) = vec x y z := by
@@ -568,7 +670,7 @@ theorem inner_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     inner a b = scalar (scalarProduct a b) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [inner_table, scalar, zero, scalarProduct, mul, has, ha12, ha13, ha23, ha123, hbs, hb12,
+  simp only [inner_table, scalar, zero, scalarProduct, mul_table, has, ha12, ha13, ha23, ha123, hbs, hb12,
     hb13, hb23, hb123]; ext <;> ring
 
 /-- **The fundamental identity `a b = a·b + a∧b`, for arbitrary vectors** (Hestenes' defining relation,
@@ -579,7 +681,7 @@ theorem mul_eq_scalarProduct_add_wedge {a b : G3} (ha : IsVector a) (hb : IsVect
     mul a b = add (scalar (scalarProduct a b)) (wedge a b) := by
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [mul, wedge_table, scalar, zero, scalarProduct, add]
+  simp only [mul_table, wedge_table, scalar, zero, scalarProduct, add]
   ext <;> simp only [ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123] <;> ring
 
 /-- **Orthogonal vectors' geometric product is their wedge:** for vectors with `a·b = 0`,
@@ -613,13 +715,13 @@ theorem wedge_self_vec {a : G3} (ha : IsVector a) : wedge a a = zero := by
 /-- `a · a = |a|²` for a vector `a`. -/
 theorem scalarProduct_self_vec_eq_normSq {a : G3} (ha : IsVector a) : scalarProduct a a = normSq a := by
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
-  simp only [scalarProduct, normSq, mul, reverse_table, ha12, ha13, ha23, ha123]
+  simp only [scalarProduct, normSq, mul_table, reverse_table, ha12, ha13, ha23, ha123]
   ring
 
 /-- `a a = |a|²*1` for a vector `a`. -/
 theorem mul_vec_self {a : G3} (ha : IsVector a) : mul a a = scalar (normSq a) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
-  simp only [normSq, mul, reverse_table, scalar, zero, has, ha12, ha13, ha23, ha123]
+  simp only [normSq, mul_table, reverse_table, scalar, zero, has, ha12, ha13, ha23, ha123]
   ext <;> ring
 
 /-- **Pythagoras for vectors**: if `u·v = 0` then `|u + v|² = |u|² + |v|²`. Multiply out

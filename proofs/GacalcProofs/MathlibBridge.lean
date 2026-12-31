@@ -84,14 +84,14 @@ theorem scalarProduct_eq_inner {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     scalarProduct a b = @Inner.inner ℝ _ _ (toE a) (toE b) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp [toE, EuclideanSpace.inner_toLp_toLp, dotProduct, Fin.sum_univ_three, scalarProduct, mul, has, ha12, ha13,
+  simp [toE, EuclideanSpace.inner_toLp_toLp, dotProduct, Fin.sum_univ_three, scalarProduct, mul_table, has, ha12, ha13,
         ha23, ha123, hbs, hb12, hb13, hb23, hb123]; ring
 
 theorem norm_toE {a : G3} (ha : IsVector a) : ‖toE a‖ = magnitude a := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   rw [EuclideanSpace.norm_eq, magnitude]
   congr 1
-  simp [toE, Fin.sum_univ_three, normSq, mul, reverse_table, has, ha12, ha13, ha23, ha123]; ring
+  simp [toE, Fin.sum_univ_three, normSq, mul_table, reverse_table, has, ha12, ha13, ha23, ha123]; ring
 
 theorem scalarProduct_comm_of_inner {a b : G3} (ha : IsVector a) (hb : IsVector b) : scalarProduct a b = scalarProduct b a := by
   rw [scalarProduct_eq_inner ha hb, scalarProduct_eq_inner hb ha, real_inner_comm]
@@ -137,7 +137,7 @@ theorem signedVolume_eq_det {a b c : G3} (ha : IsVector a) (hb : IsVector b) (hc
     signedVolume a b c = Matrix.det ![toF a, toF b, toF c] := by
   rw [← triple_product_eq_det, ← toF_cross hb hc, ← scalarProduct_cross_eq_signedVolume ha hb hc]
   rw [eq_vec_of_isVector ha, eq_vec_of_isVector hb, eq_vec_of_isVector hc, cross_vec]
-  simp [scalarProduct, mul, toF, vec, dotProduct, Fin.sum_univ_three]
+  simp [scalarProduct, mul_table, toF, vec, dotProduct, Fin.sum_univ_three]
 
 end G3
 

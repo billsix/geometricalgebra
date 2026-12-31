@@ -49,7 +49,7 @@ theorem leftContraction_vec_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     leftContraction 1 1 a b = scalar (scalarProduct a b) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [leftContraction, Nat.le_refl, ↓reduceIte, rVectorPart, mul, scalar, scalarProduct, zero,
+  simp only [leftContraction, Nat.le_refl, ↓reduceIte, rVectorPart, mul_table, scalar, scalarProduct, zero,
     has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]
 
 /-- For two vectors the **right** contraction is likewise the scalar dot `⟨ab⟩₀`. -/
@@ -57,7 +57,7 @@ theorem rightContraction_vec_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) 
     rightContraction 1 1 a b = scalar (scalarProduct a b) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [rightContraction, Nat.le_refl, ↓reduceIte, rVectorPart, mul, scalar, scalarProduct, zero,
+  simp only [rightContraction, Nat.le_refl, ↓reduceIte, rVectorPart, mul_table, scalar, scalarProduct, zero,
     has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]
 
 /-- **Grade-0 inclusion — the Taylor-vs-Hestenes difference.** A *scalar* `α` (grade 0) left-contracted
@@ -67,7 +67,7 @@ theorem rightContraction_vec_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) 
 theorem leftContraction_scalar_vec (α : ℝ) {b : G3} (hb : IsVector b) :
     leftContraction 0 1 (scalar α) b = smul α b := by
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [leftContraction, Nat.zero_le, ↓reduceIte, rVectorPart, mul, scalar, smul, zero,
+  simp only [leftContraction, Nat.zero_le, ↓reduceIte, rVectorPart, mul_table, scalar, smul, zero,
     hbs, hb12, hb13, hb23, hb123]
   ext <;> ring
 

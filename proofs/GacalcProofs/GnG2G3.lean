@@ -188,7 +188,7 @@ theorem toG3_mul (A B : Gn 3) : toG3 (A * B) = GacalcProofs.G3.mul (toG3 A) (toG
     simp only [show (∅ : Blade 3) ∆ ({0, 1, 2} : Blade 3) = ({0, 1, 2} : Blade 3) from by decide, show ({0} : Blade 3) ∆ ({0, 1, 2} : Blade 3) = ({1, 2} : Blade 3) from by decide, show ({1} : Blade 3) ∆ ({0, 1, 2} : Blade 3) = ({0, 2} : Blade 3) from by decide, show ({2} : Blade 3) ∆ ({0, 1, 2} : Blade 3) = ({0, 1} : Blade 3) from by decide, show ({0, 1} : Blade 3) ∆ ({0, 1, 2} : Blade 3) = ({2} : Blade 3) from by decide, show ({0, 2} : Blade 3) ∆ ({0, 1, 2} : Blade 3) = ({1} : Blade 3) from by decide, show ({1, 2} : Blade 3) ∆ ({0, 1, 2} : Blade 3) = ({0} : Blade 3) from by decide, show ({0, 1, 2} : Blade 3) ∆ ({0, 1, 2} : Blade 3) = (∅ : Blade 3) from by decide]
     simp only [show sign (∅ : Blade 3) ({0, 1, 2} : Blade 3) = 1 from by decide, show sign ({0} : Blade 3) ({1, 2} : Blade 3) = 1 from by decide, show sign ({1} : Blade 3) ({0, 2} : Blade 3) = -1 from by decide, show sign ({2} : Blade 3) ({0, 1} : Blade 3) = 1 from by decide, show sign ({0, 1} : Blade 3) ({2} : Blade 3) = 1 from by decide, show sign ({0, 2} : Blade 3) ({1} : Blade 3) = -1 from by decide, show sign ({1, 2} : Blade 3) ({0} : Blade 3) = 1 from by decide, show sign ({0, 1, 2} : Blade 3) (∅ : Blade 3) = 1 from by decide]
     push_cast; ring
-  ext <;> simp only [toG3, GacalcProofs.G3.mul, h0, h1, h2, h3, h4, h5, h6, h7] <;> ring
+  ext <;> simp only [toG3, GacalcProofs.G3.mul_table, h0, h1, h2, h3, h4, h5, h6, h7] <;> ring
 
 /-! ### The other operations at `n = 3` -/
 
@@ -233,7 +233,7 @@ theorem toG3_wedge {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
   have hc12 := congrArg G3.c12 (toG3_mul a b)
   have hc13 := congrArg G3.c13 (toG3_mul a b)
   have hc23 := congrArg G3.c23 (toG3_mul a b)
-  simp only [toG3, G3.mul, has, hac12, hac13, hac23, hac123, hbs, hbc12, hbc13, hbc23, hbc123] at hc12 hc13 hc23
+  simp only [toG3, G3.mul_table, has, hac12, hac13, hac23, hac123, hbs, hbc12, hbc13, hbc23, hbc123] at hc12 hc13 hc23
   ext <;> simp [toG3, G3.wedge_table, wedge, gradePart, has, hac12, hac13, hac23, hac123, hbs, hbc12, hbc13, hbc23, hbc123, hc12, hc13, hc23,
     show (∅ : Blade 3).card = 0 from by decide, show ({0} : Blade 3).card = 1 from by decide, show ({1} : Blade 3).card = 1 from by decide, show ({2} : Blade 3).card = 1 from by decide, show ({0, 1} : Blade 3).card = 2 from by decide, show ({0, 2} : Blade 3).card = 2 from by decide, show ({1, 2} : Blade 3).card = 2 from by decide, show ({0, 1, 2} : Blade 3).card = 3 from by decide]
 

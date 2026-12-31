@@ -27,7 +27,7 @@ theorem normSq_wedge3_eq_signedVolume_sq {a b c : G3}
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   obtain ⟨hcs, hc12, hc13, hc23, hc123⟩ := hc
-  simp only [normSq, signedVolume, wedge_table, mul, reverse_table,
+  simp only [normSq, signedVolume, wedge_table, mul_table, reverse_table,
     has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123, hcs, hc12, hc13, hc23, hc123]
   ring
 

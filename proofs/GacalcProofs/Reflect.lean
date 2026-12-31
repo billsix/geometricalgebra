@@ -92,12 +92,12 @@ theorem reflectVec_twice {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
 theorem isVector_dual_of_isBivector {B : G3} (hB : IsBivector B) : IsVector (dual B) := by
   obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp only [dual, I_inv, mul, hBs, hB1, hB2, hB3, hB123] <;> ring
+    simp only [dual, I_inv, mul_table, hBs, hB1, hB2, hB3, hB123] <;> ring
 
 /-- **A plane's normal is as long as the plane**: `|dual B|² = |B|²`, for a bivector `B`. -/
 theorem normSq_dual_of_isBivector {B : G3} (hB : IsBivector B) : normSq (dual B) = normSq B := by
   obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
-  simp only [normSq, dual, I_inv, mul, reverse_table, hBs, hB1, hB2, hB3, hB123]
+  simp only [normSq, dual, I_inv, mul_table, reverse_table, hBs, hB1, hB2, hB3, hB123]
   ring
 
 /-- Reflection of `v` in the plane `B`: `reflect_B v = project_B v − reject_B v` (gacalc's
@@ -127,7 +127,7 @@ theorem normSq_reflectPlane {B v : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0
   have hn_isv : IsVector (dual B) := isVector_dual_of_isBivector hB
   have hn : normSq (dual B) ≠ 0 := by rw [normSq_dual_of_isBivector hB]; exact hBn
   rw [reflectPlane_eq_neg_reflectVec_dual hB hBn hv, ← normSq_reflectVec hn_isv hv hn]
-  simp only [normSq, neg, mul, reverse_table]
+  simp only [normSq, neg, mul_table, reverse_table]
   ring
 
 /-- **A plane is its normal times `I`**: `B = (dual B)*I`, since `dual B = B*I⁻¹`. -/
@@ -139,7 +139,7 @@ theorem I_mul_inverse_biv {B : G3} (hB : IsBivector B) :
     mul I (inverse B) = inverse (dual B) := by
   have hrev : mul I (reverse B) = dual B := by
     obtain ⟨hs, h1, h2, h3, h123⟩ := hB
-    ext <;> simp only [mul, I, e_123, reverse_table, dual, I_inv, hs, h1, h2, h3, h123] <;> ring
+    ext <;> simp only [mul_table, I, e_123, reverse_table, dual, I_inv, hs, h1, h2, h3, h123] <;> ring
   rw [inverse, inverse, normSq_dual_of_isBivector hB, reverse_of_isVector (isVector_dual_of_isBivector hB),
     GacalcProofs.G3.mul_smul, hrev]
 

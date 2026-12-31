@@ -63,12 +63,12 @@ theorem mul_wedge_self {a b : G3} (ha : IsVector a) (hb : IsVector b) :
   have hw : wedge a b = sub (mul a b) (scalar (scalarProduct a b)) := by
     rw [mul_eq_scalarProduct_add_wedge ha hb]; ext <;> simp only [sub, add, scalar, zero] <;> ring
   have hs : mul a (scalar (scalarProduct a b)) = smul (scalarProduct a b) a := by
-    ext <;> simp only [mul, scalar, zero, smul] <;> ring
+    ext <;> simp only [mul_table, scalar, zero, smul] <;> ring
   rw [hw, mul_sub, ← mul_assoc, mul_vec_self ha, scalar_mul, hs]
 
 /-- **A vector times `I⁻¹` has no plain-number part** (it is a plane, the vector's dual). -/
 theorem dual_s_of_isVector {v : G3} (hv : IsVector v) : (dual v).s = 0 := by
-  simp only [dual, mul, I_inv, hv.1, hv.2.2.2.2]; ring
+  simp only [dual, mul_table, I_inv, hv.1, hv.2.2.2.2]; ring
 
 -- twin: GacalcProofs.G3.dual_wedge_perp_left_scalarProduct
 /-- **The dual of `a ∧ b` (the plane normal) is ⊥ `a`** — for vectors `a`, `b`. The dual of
@@ -189,7 +189,7 @@ theorem inner_vb_eq_inner {a B : G3} (ha : IsVector a) (hB : IsBivector B) :
     inner_vb a B = inner a B := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
-  simp only [inner_vb, inner_table, vec, mul, has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3, hB123]
+  simp only [inner_vb, inner_table, vec, mul_table, has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3, hB123]
   ext <;> ring
 
 /-- **Hestenes projection onto a bivector (plane):** `project_B A = (A · B) B⁻¹` — the in-plane
@@ -204,7 +204,7 @@ theorem mul_biv_eq_inner_add_wedge {a B : G3} (ha : IsVector a) (hB : IsBivector
     mul a B = add (inner_vb a B) (wedge a B) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
-  ext <;> simp only [mul, inner_vb, vec, wedge_table, add, has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3,
+  ext <;> simp only [mul_table, inner_vb, vec, wedge_table, add, has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3,
     hB123] <;> ring
 
 -- twin: GacalcProofs.G3.project_add_reject
@@ -229,10 +229,10 @@ theorem reject_eq_proj_normal {B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0
   obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
   obtain ⟨hcs, _, _, _, _⟩ := hc
   have hd2 : scalarProduct (dual B) (dual B) = B.c12 ^ 2 + B.c13 ^ 2 + B.c23 ^ 2 := by
-    simp only [scalarProduct, dual, I_inv, mul, hBs, hB1, hB2, hB3, hB123]; ring
+    simp only [scalarProduct, dual, I_inv, mul_table, hBs, hB1, hB2, hB3, hB123]; ring
   rw [hd1] at hBn
   simp only [reject, inverse, proj, hd1, hd2]
-  simp only [dual, I_inv, wedge_table, mul, reverse_table, smul, scalarProduct, hBs, hB1, hB2, hB3, hB123,
+  simp only [dual, I_inv, wedge_table, mul_table, reverse_table, smul, scalarProduct, hBs, hB1, hB2, hB3, hB123,
              hcs]
   ext <;> field_simp [hBn] <;> ring
 

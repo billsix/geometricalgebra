@@ -101,12 +101,12 @@ noncomputable def conjProduct (a : G3) : G3 := mul a (cliffordConjugate a)
 theorem conjProduct_grades (a : G3) :
     (conjProduct a).c1 = 0 ∧ (conjProduct a).c2 = 0 ∧ (conjProduct a).c3 = 0 ∧
       (conjProduct a).c12 = 0 ∧ (conjProduct a).c13 = 0 ∧ (conjProduct a).c23 = 0 := by
-  simp only [conjProduct, mul, cliffordConjugate]
+  simp only [conjProduct, mul_table, cliffordConjugate]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> ring
 
 /-- `Ā*A = A*Ā`. -/
 theorem cliffordConjugate_mul (a : G3) : mul (cliffordConjugate a) a = conjProduct a := by
-  simp only [conjProduct, mul, cliffordConjugate]; ext <;> ring
+  simp only [conjProduct, mul_table, cliffordConjugate]; ext <;> ring
 
 /-- The scalar `N*N̂ = N₀² + N₁₂₃²`, the denominator of the general inverse. -/
 noncomputable def conjNorm (a : G3) : ℝ :=
@@ -115,13 +115,13 @@ noncomputable def conjNorm (a : G3) : ℝ :=
 /-- `N*N̂` is a scalar, for every `A`. -/
 theorem conjProduct_mul_gradeInvolution (a : G3) :
     mul (conjProduct a) (gradeInvolution (conjProduct a)) = scalar (conjNorm a) := by
-  simp only [conjNorm, conjProduct, mul, cliffordConjugate, gradeInvolution, scalar, zero]
+  simp only [conjNorm, conjProduct, mul_table, cliffordConjugate, gradeInvolution, scalar, zero]
   ext <;> ring
 
 /-- `N̂` commutes with `A` (a scalar plus a pseudoscalar is central in 𝒢₃). -/
 theorem gradeInvolution_conjProduct_comm (a : G3) :
     mul (gradeInvolution (conjProduct a)) a = mul a (gradeInvolution (conjProduct a)) := by
-  simp only [conjProduct, mul, cliffordConjugate, gradeInvolution]; ext <;> ring
+  simp only [conjProduct, mul_table, cliffordConjugate, gradeInvolution]; ext <;> ring
 
 /-- The **general inverse** `A⁻¹ = Ā*N̂ / (N*N̂)`, with `N = A*Ā`. -/
 noncomputable def generalInverse (a : G3) : G3 :=

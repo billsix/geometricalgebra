@@ -70,13 +70,13 @@ theorem rotXZ_smul (c s k : ℝ) (v : G3) : rotXZ c s (smul k v) = smul k (rotXZ
     cancel and `(c²+s²)` scales the in-plane part back to itself. -/
 theorem rotXY_preserves_scalarProduct (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G3) :
     scalarProduct (rotXY c s u) (rotXY c s v) = scalarProduct u v := by
-  simp only [scalarProduct, rotXY_apply, mul]
+  simp only [scalarProduct, rotXY_apply, mul_table]
   linear_combination (u.c1 * v.c1 + u.c2 * v.c2) * hcs
 
 /-- **`rotXZ` preserves the dot product** when `c² + s² = 1`. -/
 theorem rotXZ_preserves_scalarProduct (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G3) :
     scalarProduct (rotXZ c s u) (rotXZ c s v) = scalarProduct u v := by
-  simp only [scalarProduct, rotXZ_apply, mul]
+  simp only [scalarProduct, rotXZ_apply, mul_table]
   linear_combination (u.c1 * v.c1 + u.c3 * v.c3) * hcs
 
 /-! ### Projection and rejection are equivariant under a plane rotation
@@ -280,7 +280,7 @@ noncomputable def unalignNB (b v : G3) : G3 :=
     multivector `v` and `m ≠ 0` — the elementary step done along `e₁`, where no product is
     needed to project. -/
 theorem proj_onto_x_axis (m : ℝ) (hm : m ≠ 0) (v : G3) : proj (vec m 0 0) v = vec v.c1 0 0 := by
-  simp only [proj, scalarProduct, mul, smul, vec]
+  simp only [proj, scalarProduct, mul_table, smul, vec]
   ext <;> field_simp <;> ring
 
 /-- **Natural-basis projection** (Python `naturalbasis.project_nb a b`): align, keep the

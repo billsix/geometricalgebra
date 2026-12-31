@@ -102,7 +102,7 @@ theorem reject_perp (a b : G3) (ha : scalarProduct a a ≠ 0) :
 theorem parallel_smul {a : G3} (ha : IsVector a) (_ha0 : normSq a ≠ 0) (k : ℝ) :
     sin_between a (smul k a) = 0 := by
   have hm : magnitude (wedge a (smul k a)) = 0 := by
-    rw [wedge_parallel_smul ha k]; simp [magnitude, normSq, mul, reverse_table, zero]
+    rw [wedge_parallel_smul ha k]; simp [magnitude, normSq, mul_table, reverse_table, zero]
   simp only [sin_between, hm, zero_div]
 
 /-- **Area = |a|*|b|*sin(θ)** — the student's area-of-a-parallelogram formula, from `area = |a∧b|`

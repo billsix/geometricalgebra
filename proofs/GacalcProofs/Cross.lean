@@ -28,7 +28,7 @@ noncomputable def cross (a b : G3) : G3 := dual (wedge a b)
 theorem cross_vec (a1 a2 a3 b1 b2 b3 : ℝ) :
     cross (vec a1 a2 a3) (vec b1 b2 b3)
       = vec (a2 * b3 - a3 * b2) (a3 * b1 - a1 * b3) (a1 * b2 - a2 * b1) := by
-  simp only [cross, dual, I_inv, wedge_table, mul, vec]; ext <;> ring
+  simp only [cross, dual, I_inv, wedge_table, mul_table, vec]; ext <;> ring
 
 -- twin: GacalcProofs.G3.isVector_cross
 /-- **The cross product of two vectors is a vector** (grade 1): the dual of the bivector `a ∧ b`. -/
@@ -36,7 +36,7 @@ theorem isVector_cross {a b : G3} (ha : IsVector a) (hb : IsVector b) : IsVector
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp only [cross, dual, I_inv, wedge_table, mul, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23,
+    simp only [cross, dual, I_inv, wedge_table, mul_table, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23,
       hb123] <;> ring
 
 /-- **The cross product is anticommutative:** `a × b = −(b × a)`, for vectors (the wedge is
@@ -61,7 +61,7 @@ theorem cross_perp_right_scalarProduct {a b : G3} (ha : IsVector a) (hb : IsVect
     vanish). This is the 3D companion of the 2D `G2.dual_vec` (which is the −90° turn). -/
 theorem dual_vec (x y z : ℝ) :
     dual (vec x y z) = bivector (-z) y (-x) := by
-  simp only [dual, I_inv, mul, vec, bivector, zero]; ext <;> ring
+  simp only [dual, I_inv, mul_table, vec, bivector, zero]; ext <;> ring
 
 /-- The **signed volume** of three vectors = the pseudoscalar (e₁₂₃) coefficient of `a ∧ b ∧ c`
     (gacalc `measure.signed_volume`; the 3×3 determinant with rows `a`, `b`, `c`). -/
@@ -74,7 +74,7 @@ theorem wedge_assoc (a b c : G3) : wedge (wedge a b) c = wedge a (wedge b c) := 
 /-- **The plain-number part of a dual is the pseudoscalar coefficient**: `⟨A I⁻¹⟩₀ = A.c123`, because
     only `e₁₂₃` times `I⁻¹` is a plain number. -/
 theorem dual_s (A : G3) : (dual A).s = A.c123 := by
-  simp only [dual, mul, I_inv]; ring
+  simp only [dual, mul_table, I_inv]; ring
 
 /-- **The scalar triple product equals the signed volume:** `a · (b × c) = signedVolume a b c`.
     Regroup `a ((b∧c) I⁻¹)` as `(a (b∧c)) I⁻¹`: its plain-number part is the `e₁₂₃` coefficient of

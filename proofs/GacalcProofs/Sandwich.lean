@@ -301,18 +301,18 @@ theorem isEvenVersor_evenVersor (s c12 c13 c23 : ℝ) :
 /-- `|evenVersor s c₁₂ c₁₃ c₂₃|² = s² + c₁₂² + c₁₃² + c₂₃²`. -/
 theorem normSq_evenVersor (s c12 c13 c23 : ℝ) :
     normSq (evenVersor s c12 c13 c23) = s ^ 2 + c12 ^ 2 + c13 ^ 2 + c23 ^ 2 := by
-  simp only [normSq, evenVersor, mul, reverse_table]; ring
+  simp only [normSq, evenVersor, mul_table, reverse_table]; ring
 
 /-- **Leaf:** `|B|² = p² + q² + r²` for a bivector `B = p*e₁₂ + q*e₁₃ + r*e₂₃`. Reuse instead of
     re-deriving inline. -/
 theorem normSq_biv (p q r : ℝ) : normSq (bivector p q r) = p ^ 2 + q ^ 2 + r ^ 2 := by
-  simp only [normSq, bivector, zero, mul, reverse_table]; ring
+  simp only [normSq, bivector, zero, mul_table, reverse_table]; ring
 
 /-- `T T̃ = |T|²*1` for a trivector (pseudoscalar) `T` (object form). -/
 theorem mul_triv_reverse_self {T : G3} (hT : IsTrivector T) :
     mul T (reverse T) = smul (normSq T) one := by
   obtain ⟨hTs, _, _, _, hT12, hT13, hT23⟩ := hT
-  simp only [normSq, mul, reverse_table, one, smul, hTs, hT12, hT13, hT23]
+  simp only [normSq, mul_table, reverse_table, one, smul, hTs, hT12, hT13, hT23]
   ext <;> ring
 
 /-- `T T⁻¹ = 1` for a trivector `T` with `|T|² ≠ 0` (object form). -/
@@ -323,7 +323,7 @@ theorem mul_triv_inverse_self {T : G3} (hT : IsTrivector T) (hTn : normSq T ≠ 
 
 /-- **Reverse is an anti-automorphism:** `(a b)~ = b~ a~`. General (no evenness needed). -/
 theorem reverse_mul (a b : G3) : reverse (mul a b) = mul (reverse b) (reverse a) := by
-  simp only [reverse_table, mul]; ext <;> ring
+  simp only [reverse_table, mul_table]; ext <;> ring
 
 /-- `|a|² = a · ã`: `normSq` is the scalar part of `a ã`, i.e. the dot with the reverse (definitional). -/
 theorem normSq_eq_scalarProduct_reverse (a : G3) : normSq a = scalarProduct a (reverse a) := rfl
@@ -332,14 +332,14 @@ theorem normSq_eq_scalarProduct_reverse (a : G3) : normSq a = scalarProduct a (r
 theorem mul_reverse_self_of_isEvenVersor {R : G3} (hR : IsEvenVersor R) :
     mul R (reverse R) = smul (normSq R) one := by
   obtain ⟨hR1, hR2, hR3, hR123⟩ := hR
-  simp only [normSq, mul, reverse_table, one, smul, hR1, hR2, hR3, hR123]
+  simp only [normSq, mul_table, reverse_table, one, smul, hR1, hR2, hR3, hR123]
   ext <;> ring
 
 /-- `R̃*R = |R|²*1` for an even versor `R` — the same scalar from the other side. -/
 theorem reverse_mul_self_of_isEvenVersor {R : G3} (hR : IsEvenVersor R) :
     mul (reverse R) R = smul (normSq R) one := by
   obtain ⟨hR1, hR2, hR3, hR123⟩ := hR
-  simp only [normSq, mul, reverse_table, one, smul, hR1, hR2, hR3, hR123]
+  simp only [normSq, mul_table, reverse_table, one, smul, hR1, hR2, hR3, hR123]
   ext <;> ring
 
 /-- **Conjugation by an even versor scales the scalar part:** `⟨R*X*R̃⟩₀ = |R|²*⟨X⟩₀` for ANY `X`.
@@ -389,13 +389,13 @@ theorem isEvenVersor_versorFromVectors {a b : G3} (ha : IsVector a) (hb : IsVect
   obtain ⟨ha_s, ha_c12, ha_c13, ha_c23, ha_c123⟩ := ha
   obtain ⟨hb_s, hb_c12, hb_c13, hb_c23, hb_c123⟩ := hb
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp only [versorFromVectors, add, mul, smul, one, ha_s, ha_c12, ha_c13, ha_c23, ha_c123,
+    simp only [versorFromVectors, add, mul_table, smul, one, ha_s, ha_c12, ha_c13, ha_c23, ha_c123,
       hb_s, hb_c12, hb_c13, hb_c23, hb_c123] <;> ring
 
 theorem mul_biv_reverse_self {B : G3} (hB : IsBivector B) :
     mul B (reverse B) = smul (normSq B) one := by
   obtain ⟨_, hB1, hB2, hB3, hB123⟩ := hB
-  simp only [normSq, mul, reverse_table, one, smul, hB1, hB2, hB3, hB123]
+  simp only [normSq, mul_table, reverse_table, one, smul, hB1, hB2, hB3, hB123]
   ext <;> ring
 
 theorem mul_biv_inverse_self {B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0) :
@@ -429,7 +429,7 @@ theorem sandwich_carries_from_to {a b : G3} (ha : IsVector a) (hb : IsVector b)
 
 /-- `normSq` of a scalar multiple: `|k•a|² = k²|a|²`. -/
 theorem normSq_smul (k : ℝ) (a : G3) : normSq (smul k a) = k ^ 2 * normSq a := by
-  simp only [normSq, smul, reverse_table, mul]; ring
+  simp only [normSq, smul, reverse_table, mul_table]; ring
 
 /-- `|ã|² = |a|²` — the reverse preserves `normSq` (the scalar part is symmetric). -/
 theorem normSq_reverse (a : G3) : normSq (reverse a) = normSq a := by
@@ -530,7 +530,7 @@ theorem wedge_reverse_sandwich {R : G3} (hR : IsEvenVersor R) {u v : G3} :
     wedge (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R))
       = smul (normSq R) (mul (mul R (wedge u v)) (reverse R)) := by
   obtain ⟨hR1, hR2, hR3, hR123⟩ := hR
-  simp only [normSq, wedge_table, mul, reverse_table, smul, hR1, hR2, hR3, hR123]
+  simp only [normSq, wedge_table, mul_table, reverse_table, smul, hR1, hR2, hR3, hR123]
   ext <;> ring
 
 /-- **The sandwich preserves the outer product** (object form, the *outermorphism* property):
@@ -554,7 +554,7 @@ theorem sandwich_preserves_wedge {R : G3} (hR : IsEvenVersor R) {u v : G3} :
 theorem normSq_reverse_sandwich_wedge {R : G3} (hR : IsEvenVersor R) {u v : G3} :
     normSq (mul (mul R (wedge u v)) (reverse R)) = normSq R ^ 2 * normSq (wedge u v) := by
   obtain ⟨hR1, hR2, hR3, hR123⟩ := hR
-  simp only [normSq, wedge_table, mul, reverse_table, hR1, hR2, hR3, hR123]
+  simp only [normSq, wedge_table, mul_table, reverse_table, hR1, hR2, hR3, hR123]
   ring
 
 /-- **The sandwich preserves the wedge's squared magnitude** (object form): `|R (u∧v) R⁻¹|² = |u∧v|²` — a
@@ -585,7 +585,7 @@ theorem sandwich_evenVersor_vec_isVector {R : G3} (hR : IsEvenVersor R) {v : G3}
     IsVector (sandwich R v) := by
   rw [eq_evenVersor_of_isEvenVersor hR, eq_vec_of_isVector hv]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp only [sandwich, inverse, evenVersor, mul, reverse_table, smul, vec] <;> ring
+    simp only [sandwich, inverse, evenVersor, mul_table, reverse_table, smul, vec] <;> ring
 
 /-- **The from-vectors versor is an even versor** — `versorFromVectors a b = evenVersor …`, its scalar
     part `b*a + |a|*|b|` and its bivector part `b∧a`. This bridge lets the general `evenVersor` results
@@ -594,7 +594,7 @@ theorem versorFromVectors_eq_evenVersor (a1 a2 a3 b1 b2 b3 : ℝ) :
     versorFromVectors (vec a1 a2 a3) (vec b1 b2 b3)
       = evenVersor (b1 * a1 + b2 * a2 + b3 * a3 + magnitude (vec a1 a2 a3) * magnitude (vec b1 b2 b3))
           (b1 * a2 - b2 * a1) (b1 * a3 - b3 * a1) (b2 * a3 - b3 * a2) := by
-  simp only [versorFromVectors, evenVersor, mul, add, smul, one, vec]; ext <;> ring
+  simp only [versorFromVectors, evenVersor, mul_table, add, smul, one, vec]; ext <;> ring
 
 /-- **What commutes with a rotation is fixed by it:** if `R x = x R` then `R x R⁻¹ = x`, because `x`
     rides through `R R⁻¹ = 1`. Needs `|R|² ≠ 0` so the inverse exists. -/
@@ -606,13 +606,13 @@ theorem sandwich_of_commute {R x : G3} (hR : IsEvenVersor R) (hr : normSq R ≠ 
     `R B = s B + B B = B R`. -/
 theorem evenVersor_mul_bivector_comm (s p q t : ℝ) :
     mul (evenVersor s p q t) (bivector p q t) = mul (bivector p q t) (evenVersor s p q t) := by
-  simp only [evenVersor, bivector, zero, mul]; ext <;> ring
+  simp only [evenVersor, bivector, zero, mul_table]; ext <;> ring
 
 /-- An even versor commutes with the normal `n = t*e₁ − q*e₂ + p*e₃` to its plane (the dual of its
     plane bivector). -/
 theorem evenVersor_mul_normal_comm (s p q t : ℝ) :
     mul (evenVersor s p q t) (vec t (-q) p) = mul (vec t (-q) p) (evenVersor s p q t) := by
-  simp only [evenVersor, vec, mul]; ext <;> ring
+  simp only [evenVersor, vec, mul_table]; ext <;> ring
 
 -- twin: GacalcProofs.G3.sandwich_fixes_own_bivector
 /-- **A rotation fixes its own plane bivector** (orientation preserved): for an even versor
@@ -659,7 +659,7 @@ theorem normSq_mul {R1 R2 : G3} (h1 : IsEvenVersor R1) (h2 : IsEvenVersor R2) :
     normSq (mul R1 R2) = normSq R1 * normSq R2 := by
   obtain ⟨a1, a2, a3, a123⟩ := h1
   obtain ⟨b1, b2, b3, b123⟩ := h2
-  simp only [normSq, mul, reverse_table, a1, a2, a3, a123, b1, b2, b3, b123]
+  simp only [normSq, mul_table, reverse_table, a1, a2, a3, a123, b1, b2, b3, b123]
   ring
 
 /-- **Inverse of a product:** `(R₁ R₂)⁻¹ = R₂⁻¹ R₁⁻¹` for even versors, with no nonzero guard (at
