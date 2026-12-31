@@ -86,7 +86,8 @@ outside our control.
   `tasks/archive/2026/12/31/lean-chains-grade-part-outer-wedge-dot.md`: the product of
   two vectors in coordinates, and from it the outer, scalar and inner products; the
   reverse; `a*b = a·b + a∧b`; and the `_table` theorems. Proof gate: 1592 declarations.
-- [x] **6. The check tool.** `tasks/lean-check-one-step-proofs-tool.md`: a report,
+- [x] **6. The check tool.**
+  `tasks/archive/2026/12/31/lean-check-one-step-proofs-tool.md`: a report,
   `tools/check_one_step_proofs.py`, and a test that the tree's 42 chains pass it.
 - [ ] **7. The remaining operations defined in `Gn` first.**
   `tasks/lean-gn-definitions-for-dual-inverse-projection.md` (one open question, in the

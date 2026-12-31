@@ -36,7 +36,8 @@ recommended letter as the question stood after its rewording.
    wedge and dot of two vectors, and `a*b = a·b + a∧b`, for `n = 2`, then 3, then 1.
 6. **The results with no statement in `Gn` are defined in `Gn` first** (6b), one
    operation at a time: `tasks/lean-gn-definitions-for-dual-inverse-projection.md`.
-7. **The check is a report tool** (7a): `tasks/lean-check-one-step-proofs-tool.md`.
+7. **The check is a report tool** (7a):
+   `tasks/archive/2026/12/31/lean-check-one-step-proofs-tool.md`.
 8. **The chains stay a Lean matter for now** (8a), **changed the same day to: each chain
    gets its book page and notebook.** The agent's recommendation of (a) treated the
    pages as an optional extra. The maintainer then said what the Lean is for (to help
@@ -129,7 +130,7 @@ Follow-on tasks written, each `proposed — needs go-ahead`:
 
 - `tasks/archive/2026/12/31/lean-chain-shared-links.md`
 - `tasks/archive/2026/12/31/lean-chains-grade-part-outer-wedge-dot.md`
-- `tasks/lean-check-one-step-proofs-tool.md`
+- `tasks/archive/2026/12/31/lean-check-one-step-proofs-tool.md`
 - `tasks/book-pages-for-chains-from-gn-to-coordinates.md`
 
 ## What the maintainer's later answers mean for the questions (2026-12-31)
