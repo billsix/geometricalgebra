@@ -741,14 +741,32 @@ def build_reduced_rectangles(
 
 
 def build_left_axes(lo: float, hi: float, lo_y: float, hi_y: float) -> np.ndarray:
-    """The two axes of the left pane: the horizontal axis at ``lo_y``
-    and the vertical axis at ``lo`` (GL_LINES), 4 vertices:
+    """The two axes of the left pane: the horizontal axis just above
+    ``lo_y`` and the vertical axis just right of ``lo`` (GL_LINES), 4
+    vertices.  Each is inset 2% of its span so the line falls inside the
+    ortho bounds instead of on the window edge, where rasterization
+    clips it entirely:
 
     >>> build_left_axes(0.0, 1.0, -0.1, 0.6).reshape(-1, 3).shape
     (4, 3)
     """
+    inset_x: float = 0.02 * (hi - lo)
+    inset_y: float = 0.02 * (hi_y - lo_y)
     return np.array(
-        [lo, lo_y, 0.0, hi, lo_y, 0.0, lo, lo_y, 0.0, lo, hi_y, 0.0],
+        [
+            lo,
+            lo_y + inset_y,
+            0.0,
+            hi,
+            lo_y + inset_y,
+            0.0,
+            lo + inset_x,
+            lo_y,
+            0.0,
+            lo + inset_x,
+            hi_y,
+            0.0,
+        ],
         dtype=np.float32,
     )
 
@@ -1503,6 +1521,16 @@ def run(
     def frame(w: int, h: int) -> None:
         nonlocal mouse_prev, current_left_w, current_right_w, current_h
         nonlocal current_left_bounds
+
+        def clear_pane(x: int, pane_w: int) -> None:
+            # glClear ignores the viewport and clears the whole
+            # framebuffer, so a per-pane clear needs the scissor test
+            # or it wipes the other pane's just-drawn pixels.
+            GL.glEnable(GL.GL_SCISSOR_TEST)
+            GL.glScissor(x, 0, pane_w, h)
+            GL.glClear(int(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT))
+            GL.glDisable(GL.GL_SCISSOR_TEST)
+
         view.b = max(view.b, view.a + 0.1)
         view.d = max(view.d, view.c + 0.1)
         view.nx = max(1, view.nx)
@@ -1515,7 +1543,7 @@ def run(
         mouse_prev = orbit_input_right(current_left_w)
         # Left pane: the reduced integral, ortho, auto-fit.
         GL.glViewport(0, 0, current_left_w, h)
-        GL.glClear(int(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT))
+        clear_pane(0, current_left_w)
         ms.set_to_identity_matrix(ms.MatrixStack.model)
         ms.set_to_identity_matrix(ms.MatrixStack.view)
         ms.set_to_identity_matrix(ms.MatrixStack.projection)
@@ -1541,7 +1569,7 @@ def run(
             draw_left_labels()
         # Right pane: the prisms and surface, orbit perspective.
         GL.glViewport(current_left_w, 0, current_right_w, h)
-        GL.glClear(int(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT))
+        clear_pane(current_left_w, current_right_w)
         cayley_gl.setup_orbit_view(camera, current_right_w, h)
         if view.show_ground:
             draw_lines(
