@@ -353,17 +353,17 @@ m.dual()
 # $\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$). Multiplied by
 # $\vec{\mathbf{a}}$ on the left, each part makes exactly one half of the product:
 #
-# $$
-# \begin{aligned}
-# \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
-#   &= \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} \\
-# \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})
-#   &= \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}
-# \end{aligned}
-# $$
+# $$\vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) =
+# \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} \qquad\qquad \vec{\mathbf{a}} *
+# \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = \vec{\mathbf{a}} \wedge
+# \vec{\mathbf{b}}$$
 #
-# The Lean theorems are `G3.mul_proj_eq_scalarProduct` and
-# `G3.mul_eq_proj_scalarProduct_add_reject_wedge`. Take
+# The Lean theorems:
+#
+# - `G3.mul_proj_eq_scalarProduct`
+# - `G3.mul_eq_proj_scalarProduct_add_reject_wedge`
+#
+# Take
 # $\vec{\mathbf{a}} = 1 * \vec{\mathbf{e}}_1 + 2 * \vec{\mathbf{e}}_2 + 2 * \vec{\mathbf{e}}_3$,
 
 # %%
