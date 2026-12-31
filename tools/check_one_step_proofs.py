@@ -64,6 +64,8 @@ GROUPS: dict[str, re.Pattern[str]] = {
     "a grade part as a list of coefficients": re.compile(r"rVectorPart_(\d|above)"),
     "the products of the grade parts": re.compile(r"mul_grades_\d_\d"),
     "the sign the reverse gives a grade": re.compile(r"reverse_sign_\d"),
+    "the products of two vectors": re.compile(r"(inner|outer|project|reject)_vec"),
+    "the basis blades times the pseudoscalar": re.compile(r"e\d+_mul_e\d+"),
     "change of representation": re.compile(r"toG\d_\w+"),
 }
 # The words the comment above a "ring" or "module" step must hold.

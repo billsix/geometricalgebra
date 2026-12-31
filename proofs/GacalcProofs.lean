@@ -42,3 +42,4 @@ import GacalcProofs.GnAngle
 import GacalcProofs.GnWedgeList
 import GacalcProofs.GnG2G3
 import GacalcProofs.GnMathlibBridge
+import GacalcProofs.GnOperations
