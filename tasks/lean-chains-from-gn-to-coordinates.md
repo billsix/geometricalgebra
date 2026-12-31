@@ -1,6 +1,6 @@
 # Lean chains from `Gn` to coordinates: the umbrella, and where the work stands
 
-**Status:** in progress on branch `lean-chains-from-gn-to-coordinates` (2 of 10 steps
+**Status:** in progress on branch `lean-chains-from-gn-to-coordinates` (3 of 10 steps
 done)
 
 **Priority:** 3
@@ -74,10 +74,10 @@ outside our control.
   and 64 terms with the basis product beside each; `mul_table` is the table; the laws of
   the product name the law of the real numbers they rest on. Two proofs were repaired by
   hand. Proof gate: 1442 declarations.
-- [ ] **3. The shared links.** `tasks/lean-chain-shared-links.md`: the sum of the grade
-  parts (`A = ⟨A⟩₀ + ⟨A⟩₁ + …`, facing that way, in all four algebras, `G1` included),
-  the product expanded by grades (`A * B = Σ_r Σ_s ⟨A⟩_r * ⟨B⟩_s`), and
-  `reverse_eq_sum_gradePart` in `Gn`.
+- [x] **3. The shared links.** `tasks/lean-chain-shared-links.md`: the sum of the grade
+  parts and the product expanded by grades in all four algebras, the reverse by grades
+  in `Gn` for every `n`, and the small facts a chain cites. Proof gate: 1497
+  declarations.
 - [ ] **4. Bridges.** `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`.
 - [ ] **5. The first chains.** `tasks/lean-chains-grade-part-outer-wedge-dot.md`,
   including the `_table` theorems rewritten as chains. Each step's comment is the

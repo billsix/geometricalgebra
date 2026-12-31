@@ -180,7 +180,8 @@ The three product names mean in Lean what they mean in Python (`src/gacalc/base.
 - **Links from `Gn`:** `toG2_scalarProduct`, `toG3_scalarProduct`, `toG2_reverse` and
   `toG3_reverse` exist. None exists for `inner` yet
   (`tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`), and `Gn.reverse` is a sign
-  for each blade, not a sum over grades.
+  for each blade; `Gn.reverse_eq_sum_gradePart` states it as the signed sum over grades,
+  for every `n`.
 - **The rule** (the maintainer, William Emerison Six <billsix@gmail.com>, 2026-12-31):
   the definition in `G1`, `G2` or `G3` is the general formula with the grades filled in,
   and a theorem then proves that this written-out form equals the coordinate form. The
@@ -957,8 +958,8 @@ In **Python** (`base.py`) the products ARE grade projections of the geometric pr
 `scalarProduct := (mul a b).s`, `normSq := (mul a (reverse a)).s`,
 `signedArea := (mul … ).c12`, `signedVolume := (wedge … ).c123` — even though the
 grade-projection operator **`rVectorPart` already exists**
-(`G1.lean`/`G2.lean`/`G3.lean`; with `evenPart`/`oddPart`, `rVectorPart_idem`,
-`rVectorPart_complete` in `GradeProjection.lean`) and is already how `Contractions.lean`
+(`G1.lean`/`G2.lean`/`G3.lean`; and `eq_sum_rVectorPart`; with `evenPart`/`oddPart` and
+`rVectorPart_idem` in `GradeProjection.lean`) and is already how `Contractions.lean`
 defines `leftContraction`/`rightContraction`.
 
 Only **1-dimensional grades** are a single coordinate, so only these reads are a
@@ -1334,7 +1335,7 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   `swapSign`), the ring and algebra instances (`mul_assoc`, `one_mul`, `mul_one`),
   `e_mul_e`, the pseudoscalar `I` with `I_sq` (`I² = (−1)^(n choose 2)`), `reverse`
   (`reverse_mul`) and `involute` (`involute_mul`), `normSq`/`magnitude`, `gradePart`
-  (`sum_gradePart`), `IsVector`, Hestenes' `inner` and `outer`, and for vectors
+  (`eq_sum_gradePart`), `IsVector`, Hestenes' `inner` and `outer`, and for vectors
   `scalarProduct` and `wedge`: `mul_eq_scalarProduct_add_wedge`, `scalarProduct_comm`,
   `wedge_antisymm`, `scalarProduct_is_sym_part`, `wedge_is_antisym_part`, bilinearity,
   `normSq_mul_vec`/`magnitude_mul_vec` (multiplying by a vector multiplies lengths),
@@ -1398,7 +1399,7 @@ table are in the subsection that follows it.
 | `scalar_product` | HAS | `scalarProduct`, the scalar part `⟨AB⟩₀`; for vectors `scalarProduct_vec`/`scalarProduct_comm` + bilinearity, `scalarProduct_is_sym_part` (object form in both G2 and G3); = Mathlib's `inner`: `scalarProduct_eq_inner`, with `scalarProduct_comm_of_inner` and Cauchy–Schwarz `abs_scalarProduct_le_magnitude_mul` by citation (MathlibBridge) |
 | `left_contraction` | HAS | `leftContraction_vec_vec` (= dot), `leftContraction_scalar_vec` (grade-0 inclusion), `leftContraction_eq_zero_of_lt` (zero when `m < k`, as Python), `leftContraction_same_grade` (Contractions.lean) |
 | `right_contraction` | HAS | `rightContraction_vec_vec`, `rightContraction_eq_zero_of_lt`, `rightContraction_same_grade` (Contractions.lean) |
-| `r_vector_part` | HAS | `rVectorPart`, `rVectorPart_idem`, `rVectorPart_complete` (GradeProjection.lean) |
+| `r_vector_part` | HAS | `rVectorPart`, `rVectorPart_idem` (GradeProjection.lean), `eq_sum_rVectorPart` (G1/G2/G3.lean) |
 | `is_orthogonal_to` | HAS | `perp_iff_mul_eq_wedge` (`a·b=0 ⟺ ab=a∧b`) (Predicates3D.lean) |
 | `is_parallel_to` | HAS | `wedge_eq_zero_iff_parallel` (for vectors with `a ≠ 0`: `a ∧ b = 0 ⟺ ∃ k, b = k*a`), from `wedge_parallel_smul` and its converse `parallel_of_wedge_eq_zero`, in Predicates3D.lean and Predicates2D.lean (2026-11-08); Python `is_parallel_to` uses the wedge-zero form |
 | `reverse` | HAS | `reverse` (the signed sum of grade parts) and its coordinates `reverse_table` (G1/G2/G3), `reverse_reverse`, `reverse_mul` (anti-automorphism), `reverse_vec`, `reverse_of_isVector`, `reverse_mul_vec` |
