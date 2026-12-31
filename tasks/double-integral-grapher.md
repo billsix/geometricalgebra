@@ -1,8 +1,8 @@
 # Double-integral grapher: discrete prisms, ImGui approximations, SymPy exact
 
 **Status:** open — first pass built, architecture does not match the maintainer's
-intent; approach and plan rewritten 2026-12-31; waits on its prerequisite and on the
-maintainer's go-ahead
+intent; approach and plan rewritten 2026-12-31; its prerequisite is built (2026-12-31,
+under the maintainer's review); waits on the maintainer's go-ahead
 
 **Priority:** 4
 
@@ -10,9 +10,10 @@ maintainer's go-ahead
 
 **Started:** 2026-12-30
 
-**Depends on:** `tasks/integral-approximation-grapher.md` (the one-variable case, built
-as a layer on the real `grapher2d`; its last step corrects this task's approach and
-plan, so do it first)
+**Depends on:** `tasks/integral-approximation-grapher.md` (the one-variable case, a
+layer on the real `grapher2d`). It is built, commits `f434bbed` to `e16c5da8` on this
+branch, and this document was brought up to date with it on 2026-12-31: read "What the
+one-variable work established" below before the plan.
 
 ## BLUF
 
@@ -176,8 +177,50 @@ something".
 ## Approach (rewritten 2026-12-31, after `tasks/integral-approximation-grapher.md` was designed)
 
 This replaces the first handoff's "Suggested approach". It was written from the
-one-variable task's design before that task was built; that task's last step corrects
-whatever here turns out wrong. **Do that task first.**
+one-variable task's design and corrected once that task was built (2026-12-31); the next
+section lists what the build showed.
+
+### What the one-variable work established (2026-12-31)
+
+Read `src/gacalc/gl/integral_approximation.py` (about 450 lines) and the `Layer` and
+`LayerTools` classes in `src/gacalc/gl/grapher2d.py` first; they are the model for steps
+02 and 03.
+
+- **The hook as built.** `grapher2d.run(functions, title, layers=())`. A `Layer` is a
+  frozen dataclass of three functions: `setup(tools)`, `draw(w, h)`, `windows()`.
+  `LayerTools` has `functions`, `view`, `build_mesh`, `update_mesh`, `draw_mesh` and
+  `draw_mesh_translucent`. Layers draw after the backdrop and **under** the curves, with
+  the depth test off. `windows()` is called right after the menu bar and calls no GL.
+  Adding it took 75 lines and changed nothing for a caller with no layers.
+- **The layer as built.**
+  `integral_approximation.layer(state=None, window_title="Integral approximation", show_controls=True)`.
+  `IntegralState` has `a`, `b`, `n`, `fraction`, `function_index`, `revision` and
+  `selected_term`. A `RectangleTerm` has `start`, `sample_x`, `width`, `height` and
+  `area` (`start`, not `left`: with `b < a` it is the right edge).
+- **The translucent fill works** under Mesa llvmpipe with `glBlendColor` and
+  `GL_CONSTANT_ALPHA`; the grid shows through. The prisms could use the same call if
+  they should not hide the surface.
+- **A GL primitive is typed `int`** in a signature (`mode: int`), as `draw_lines` has
+  it: `ty` rejects `_pipeline.GLenum` where PyOpenGL's stub wants `int`.
+- **The layer's window opens at a fixed place** (the top right, 460 pixels wide,
+  `first_use_ever`). This task has four windows: `layer` needs a way to be told where
+  its window opens (a position parameter), or the owner places all four. Not built;
+  decide it in step 08.
+- **`imgui.ini`** in the working directory moves windows between runs. A probe runs in
+  an empty directory; a test context calls `io.set_ini_filename("")`
+  (`tasks/reference/gl-toolkit.md`).
+- **The probe to copy is `tools/integral_approximation_render_probe.py`,** not the 3D
+  one: it takes the picture before or after Dear ImGui is drawn (`scene`, `imgui`), and
+  its `diff` reports the box of changed pixels. That turns "the left pane draws" into a
+  number: with and without the outer layer, the changed pixels must lie inside the left
+  rectangle. Step 09 should be built this way, and be written at step 02, not last, so
+  every step after it has a picture to check.
+- **A window is tested without GL** by setting the layer up with mesh helpers that do
+  nothing (`integral_layer_for` in `tests/test_gl_widget_ids.py`) and calling
+  `windows()` inside the test's ImGui frame.
+- **How the work went:** seven commits, each a state that ran, each checked by a picture
+  or a doctest. The first pass's blank left pane would have been caught at the first of
+  them.
 
 The program is three things, in this order of work:
 
@@ -196,7 +239,8 @@ steps 1 and 2.
   `discrete_reduced_values`, `discrete_reduced_sum`, `reduced_at`,
   `_reduced_expression`, `exact_value`, `InnerVariable`, `build_prisms`,
   `build_prism_wireframe`.
-- **Imported instead of defined:** `partition`, from `gacalc.gl.integral_approximation`.
+- **Imported instead of defined** (done, `8b005e90`): `partition`, from
+  `gacalc.gl.integral_approximation`.
 - **Replaced by an existing type:** `Integrand` has the same four fields as
   `grapher3d.Surface` (`fn`, `label`, `color`, `latex`). Use `Surface`; the runner's
   `INTEGRANDS` becomes a list of `Surface`.
@@ -396,14 +440,13 @@ limit slider changes the limit every frame: integrate when the slider is release
 
 Each step ends with `make test` and `make format` green and is its own commit.
 
-01. `tasks/integral-approximation-grapher.md`, whole. Its last step corrects this
-    document.
+01. Done 2026-12-31: `tasks/integral-approximation-grapher.md`, whole.
 02. `grapher3d.run(..., layers=())`: `Layer` and `LayerTools` for 3D, mirroring 2D's.
     Check: the `grapher3d` render probe gives the same PNG with no layers.
 03. The prism layer and its "Prisms" window, tried in a full-window `grapher3d` through
     a temporary runner. Rename `View` to `DoubleIntegralState`, use `Surface` for
-    `Integrand`, import `partition`. Check: an Xvfb run, and a probe frame with prisms
-    lit.
+    `Integrand`. Write the new render probe here (see step 09). Check: an Xvfb run, and
+    the probe's `diff` with and without the prism layer.
 04. `open_pane` in `grapher2d`, with `run` rebuilt on it. Check: both 2D runners under
     Xvfb, and the one-variable probe's frame unchanged.
 05. `open_pane` in `grapher3d`, with `run` rebuilt on it. Check: the `grapher3d` probe's

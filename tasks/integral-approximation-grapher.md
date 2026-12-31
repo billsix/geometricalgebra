@@ -1,7 +1,7 @@
 # Integral approximation in the 2D grapher: rectangles and an ImGui table of the terms
 
-**Status:** in progress — go-ahead given 2026-12-31; milestones below; the maintainer
-reviews before it is archived
+**Status:** built 2026-12-31, all seven milestones committed; waits for the maintainer's
+review before the done-record rewrite and the archive move
 
 **Priority:** 3
 
@@ -406,8 +406,26 @@ is filled in when the milestone is reached.
 5. **A selected row.** Click a row, its rectangle is brighter. Check: the probe with a
    term selected. Commit: `863bff22`.
 6. **Documents.** gl-toolkit.md, `CHANGELOG.md`, `CLAUDE.md`. Check: `make format`,
-   `make test`. Commit:
-7. **`tasks/double-integral-grapher.md` reconciled** (Design, step 6). Commit:
+   `make test`. Commit: `e16c5da8`.
+7. **`tasks/double-integral-grapher.md` reconciled** (Design, step 6). Commit: the one
+   that added this line, "tasks: double-integral task brought up to date".
+
+## What was built differently from the design
+
+- `RectangleTerm.start`, not `left`: with `b < a` that edge is on the right.
+- `draw_mesh`'s primitive is typed `int`: `ty` rejects `_pipeline.GLenum` where
+  PyOpenGL's stub wants `int`, and `draw_lines` already used `int`.
+- The translucent fill needed no fallback: the constant-alpha blend works under Mesa
+  llvmpipe.
+- The render probe has two more things than planned: a `diff` subcommand that prints the
+  box of changed pixels, and the choice of a picture with or without Dear ImGui
+  (`scene`, `imgui`).
+- Found on the way: `imgui.ini` in the working directory moves windows between runs, and
+  the widget-ID test's frame wrote one into the repository once it drew a real window.
+  Both are fixed and recorded in `tasks/reference/gl-toolkit.md`.
+- Not done: the last line of Design step 6 (archive). The maintainer reviews first. Not
+  seen on a real display: every check ran under Xvfb with software GL, and no check
+  clicked or typed in the window (the probe's `select=I` sets the state a click sets).
 
 ## Not in this task
 
