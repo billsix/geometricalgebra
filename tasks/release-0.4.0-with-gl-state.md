@@ -46,17 +46,19 @@ tag `v0.4.0` is pushed, and the book repository's blocked task has been told.
    changelog (`git diff v0.3.0 -- src/gacalc`), so nothing breaking is missing. Check:
    `make format` exits 0 (it runs `tools/check_changelog.py`).
 2. **[HOST, maintainer] Commit** the two files, signed.
-3. **[HOST, maintainer] `make test-all-dims`** on that commit. It generates 𝒢₁ to 𝒢₅,
-   type-checks them and runs the suite; `make release` refuses to upload without its
-   stamp for the same tree. Not run on `d60f523a` or later as of 2026-12-31.
+3. **[HOST, maintainer] `make test-all-dims`** on that commit (about 1.5 hours). It
+   generates 𝒢₁ to 𝒢₅, type-checks them, runs the suite and writes a stamp for the
+   tree. **`make release` does not run these tests.** It only reads the stamp and stops
+   with an error when the stamp is missing or is for another tree, so this step cannot
+   be skipped. Not run on `d60f523a` or later as of 2026-12-31.
 4. **[HOST, maintainer] `make release`.** It builds the sdist and wheel with all five
    dimensions, uploads to PyPI, and tags `v0.4.0`. PyPI rejects a version number that
    was ever used, so a failed upload after a partial one needs 0.4.1.
 5. **[HOST, maintainer] Push** `master` and the tag to both remotes.
 6. **[AGENT] Tell the consumer.** In github.com/billsix/Programming3DComputerGraphics:
-   move the pin (`gacalc==` in `constraints.txt`, by that repository's own pin update,
-   and `GACALC_VERSION` in the `Dockerfile`, which must match), rebuild its image, and run the recheck in its
-   `tasks/gl-global-state-in-context-managers.md`. The right-handed `grapher3d` and the
-   GL state change are breaking for that repository's demos that import `gacalc.gl`:
-   read its use of both before calling the pin move done.
+   move the pin (`gacalc[gl]==` in `requirements.txt`, `gacalc==` in `constraints.txt`,
+   and `GACALC_VERSION` in the `Dockerfile`, which must match), rebuild its image, and
+   run the recheck in its `tasks/gl-global-state-in-context-managers.md`. The
+   right-handed `grapher3d` and the GL state change are breaking for that repository's
+   demos that import `gacalc.gl`: read its use of both before calling the pin move done.
 7. **Archive this task.**
