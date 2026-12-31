@@ -135,8 +135,43 @@ imports them, so `import gacalc` stays numpy + sympy only.
 - **GL resources are freed through a registry.** Create handles with `_pipeline`'s
   builders so `cleanup()` releases them.
 
-- **A non-zero VAO stays bound.** macOS Core Profile requires one; `_pipeline` binds a
-  default VAO on purpose and never binds 0.
+- **A non-zero VAO stays bound.** macOS Core Profile requires one; `setup_window` makes
+  a default VAO with `gl_state.make_default_vertex_array()` and nothing binds 0.
+
+- **GL state is set in context managers.** A call that makes a program, vertex array,
+  buffer, texture or framebuffer current, or turns a capability on or off, goes through
+  `gacalc.gl.gl_state`, so it is put back when its block ends, however the block ends:
+
+  ```python
+  with gl_state.use_program(pipeline.program), gl_state.bound_vertex_array(vao):
+      GL.glUniform3f(pipeline.u_color, *color)
+      GL.glDrawArrays(GL.GL_LINES, 0, count)
+  ```
+
+  - **A binding goes back to its default, not to what it was:** program 0, buffer 0,
+    texture 0 with `GL_TEXTURE0` the active unit, framebuffer 0, and the window's
+    default VAO. So blocks of one kind do not nest; a helper called inside a
+    `use_program` block does not open its own (`StandardObjects._draw_volume`, whose two
+    callers make the program current).
+  - **A capability goes back to what it was** (`gl_state.enabled`, `gl_state.disabled`),
+    because the panes differ: `grapher2d` draws with blending on, `grapher3d` with it
+    off, and the label renderer serves both.
+  - **A pane's frame is one block** (`pane_gl_state` in each `open_pane`), so a pane
+    leaves no capability on for the next pane in the window.
+  - **Calls that set a value are direct:** `glViewport`, `glScissor`, `glBlendFunc`,
+    `glPolygonOffset`, `glHint`. Set one inside the block of the capability it belongs
+    to.
+  - **A `begin()` / `end()` pair holds its managers in a `contextlib.ExitStack`**
+    (`LabelRenderer`), since its caller draws between the two.
+  - **`make format` fails on a direct call** (`tools/check_gl_state_calls.py`, which
+    reads `src/gacalc/gl`, `examples` and `tools`). A line that must stay direct says
+    why in a `# gl-state: <reason>` comment; the one such line is `setup_window`'s depth
+    test, the window's default.
+  - **Dear ImGui's renderer is unaffected:** it saves the program, active texture unit,
+    array and element buffers, vertex array and the capabilities it sets before it
+    draws, and restores them (`imgui_bundle` 1.93, read 2026-12-31).
+  - Checked without a window: `tests/test_gl_state.py` replaces the module's `GL` with a
+    recorder.
 
 - **imgui's `GlfwRenderer(window)` replaces the key callback without chaining.** Set
   your `glfw.set_key_callback` *after* creating it. It also swallows the mouse-button

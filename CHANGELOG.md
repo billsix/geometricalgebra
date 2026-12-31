@@ -21,6 +21,14 @@ the `git log` and `tasks/archive/` for the older history.
   in the plot's axes. A `Layer` that builds its own vertices must place them with the
   new `grapher3d.world_point(x, y, height)`.
 
+- **`gacalc.gl` leaves no program, mesh or texture current after it draws.** Every draw
+  routine of `cayley_gl.StandardObjects`, the graphers and `labels.LabelRenderer` now
+  ends with program 0, the window's default vertex array, buffer 0 and texture 0
+  current, where it used to leave its own. Code that called `glUniform*` after one of
+  them, counting on its program still being current, must make the program current
+  itself (`with gl_state.use_program(...)`). `LabelRenderer.end()` puts the vertex array
+  and array buffer back to those defaults, not to what `begin()` found.
+
 ### Added
 
 - `gacalc.gl.shader_pipelines`: one frozen class and one builder for each shader program
@@ -29,6 +37,12 @@ the `git log` and `tasks/archive/` for the older history.
   program and that program's own uniform and attribute locations.
   `gacalc.gl._pipeline.compile_program` is a module-level function. `_pipeline.Pipeline`
   and `build_pipeline` are unchanged.
+
+- `gacalc.gl.gl_state`: context managers that set OpenGL state for a block and put it
+  back when the block ends (`use_program`, `bound_vertex_array`, `bound_buffer`,
+  `bound_texture`, `bound_framebuffer`, `enabled`, `disabled`), and
+  `make_default_vertex_array` / `set_default_vertex_array` for the vertex array a
+  core-profile window keeps bound.
 
 - `gacalc.gl.grapher2d.run` takes `layers`: a `Layer` draws on top of the plot with the
   grapher's own mesh helpers (`LayerTools`) and may add ImGui windows.
