@@ -908,6 +908,9 @@ student can follow at a time, and Lean guarantees each step.
 - **A chain belongs on a page.** It is a draft of a book proof, so it gets its page and
   notebook ("Every piece of math comes in three forms", below).
 
+A chain is marked `-- chain`, and `python tools/check_one_step_proofs.py` lists each
+step that breaks the rule (a report; a test asserts that the tree's chains have none).
+
 Detail: `tasks/reference/lean-for-gacalc.md` ("What these proofs are for");
 `tasks/reference/lean-one-step-proof-chains.md` (the rule for a chain).
 

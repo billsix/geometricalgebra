@@ -84,6 +84,14 @@ each of which is `rfl` or a `ring` step with its comment.
 Banned in a chain theorem: `simp` without `only`, `ext`, `norm_num`, `decide`, `omega`,
 `linarith`, `field_simp`, `<;>`, and any tactic outside the `calc`.
 
+**The check.** `python tools/check_one_step_proofs.py` reads every marked theorem and
+prints a row for each step that breaks the rule; the groups above are its table
+`GROUPS`. It is a report and not a gate, but `tests/test_check_one_step_proofs.py`
+asserts that the chains in the tree have no row, so `make test` fails on a new chain
+that breaks the rule. Two facts from no common group in one `rw` or `simp only` are a
+row; a single fact is always one group, so a chain may cite any one theorem. A fact that
+belongs with others is added to its group there and here.
+
 Each step is an equality, so the chain read from the bottom up is the proof that the
 coordinate formula implements the definition. No second proof is needed for that
 direction.
