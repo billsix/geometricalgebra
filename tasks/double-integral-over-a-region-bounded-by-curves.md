@@ -1,8 +1,7 @@
 # Double integral over a region bounded by curves
 
-**Status:** proposed — needs go-ahead (both questions answered 2026-12-31). The
-rectangle version it builds on is done
-(`tasks/archive/2026/12/31/double-integral-grapher.md`).
+**Status:** in progress — started 2026-12-31 under the maintainer's overnight go-ahead
+(it is item 5 of that night's list); the build notes are at the end
 
 **Priority:** 5
 
@@ -107,3 +106,26 @@ Both were the agent's recommendations, which he took.
 4. The formulas with curved limits; SymPy's exact value.
 5. The top-down pane.
 6. Documents and the whole gate.
+
+## Build notes (2026-12-31)
+
+### The design, as built in milestone 1
+
+- **A limit is a number or a function of the other variable** (`Bound`). Every function
+  that took `a, b, c, d` as floats takes them as `Bound`s; `bound_at(bound, other)`
+  reads one as a number and `bound_expression(bound, symbol)` as a SymPy expression.
+  Only one pair may be functions (`prism_terms` raises otherwise), and the outer pair
+  must be numbers.
+- **`Region`** (label, `lower`, `upper`, the outer interval, `inner`, and an optional
+  `other_order`) is what a runner lists. `DoubleIntegralState.region` holds the one in
+  use, None for the rectangle, and `bounds_of(state)` gives the four limits: the state's
+  numbers, with the region's two curves in place of the inner pair.
+- **`prism_terms` is the one place that cuts the region into cells.** A `PrismTerm` now
+  carries its cell (`x0, x1, y0, y1`), and `rectangle_sum`, `discrete_reduced_values`,
+  `build_prisms` and `build_prism_wireframe` are written on it. The inner limits are
+  read at each outer part's sample point, so a part's prisms have that part's `dy`.
+- **Checked:** the rectangle's nine pictures are byte-identical; for three regions
+  (under a line, between two parabolas, and the triangle described with `x` as the inner
+  variable) the prisms' sum, the outer sum of inner sums and the sum of the discrete
+  reduced values agree with a double loop written in the test, and SymPy's exact value
+  is the one computed in the test.

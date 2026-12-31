@@ -84,6 +84,82 @@ class InnerVariable(enum.Enum):
     Y = "y"
 
 
+#: One limit of integration: a number, or a function of the other variable
+#: (an inner limit that follows a curve).  A function is ordinary Python with
+#: no ``float`` casts, so that SymPy can read it too.
+Bound: typing.TypeAlias = float | typing.Callable[[Real], Real]
+
+
+@dataclasses.dataclass(frozen=True)
+class Region:
+    """A region of the plane bounded by two curves, as an iterated integral
+    describes it: the outer variable runs over ``[outer_low, outer_high]``, and
+    at each of its values the inner variable runs from ``lower`` to ``upper``
+    there.
+
+    The triangle under the line ``y = x``, for ``x`` from 0 to 2:
+
+    >>> under_line: Region = Region(
+    ...     label="under y = x",
+    ...     lower=lambda x: 0 * x,
+    ...     upper=lambda x: x,
+    ...     outer_low=0.0,
+    ...     outer_high=2.0,
+    ... )
+    >>> under_line.inner
+    <InnerVariable.Y: 'y'>
+    """
+
+    label: str
+    lower: typing.Callable[[Real], Real]
+    upper: typing.Callable[[Real], Real]
+    outer_low: float
+    outer_high: float
+    #: The variable the two curves bound: ``Y`` for ``y`` between functions of
+    #: ``x``.
+    inner: InnerVariable = InnerVariable.Y
+    #: The same region described for the other order of integration, where the
+    #: author wrote one.
+    other_order: "Region | None" = None
+
+
+def _is_number(bound: Bound) -> typing.TypeIs[float]:
+    return isinstance(bound, (int, float))
+
+
+def bound_at(bound: Bound, other: float) -> float:
+    """The limit's value where the other variable is ``other``.
+
+    >>> bound_at(2.0, 5.0)
+    2.0
+    >>> bound_at(lambda x: x * x, 3.0)
+    9.0
+    """
+    return bound if _is_number(bound) else float(bound(other))
+
+
+def bound_expression(bound: Bound, other: sympy.Symbol) -> sympy.Expr:
+    """The limit as a SymPy expression in the other variable; a number that is
+    not whole becomes a fraction.
+
+    >>> x: sympy.Symbol = sympy.Symbol("x", real=True)
+    >>> bound_expression(0.5, x)
+    1/2
+    >>> bound_expression(lambda x: 2 * x, x)
+    2*x
+    """
+    return (
+        sympy.Rational(str(bound)) if _is_number(bound) else sympy.sympify(bound(other))
+    )
+
+
+def _fixed(bound: Bound) -> float:
+    """An outer limit, which must be a number."""
+    if not _is_number(bound):
+        raise ValueError("only the inner pair of limits may be functions")
+    return bound
+
+
 # ---------------------------------------------------------------------------
 # Pure core: partition, rectangle sum, discrete reduced values, SymPy.
 # ---------------------------------------------------------------------------
@@ -95,10 +171,10 @@ def _value_at(fn: typing.Callable[[Real, Real], Real], x: float, y: float) -> fl
 
 def rectangle_sum(
     fn: typing.Callable[[Real, Real], Real],
-    a: float,
-    b: float,
-    c: float,
-    d: float,
+    a: Bound,
+    b: Bound,
+    c: Bound,
+    d: Bound,
     nx: int,
     ny: int,
     fx: float = 0.0,
@@ -118,25 +194,15 @@ def rectangle_sum(
     >>> rectangle_sum(f, 0.0, 1.0, 0.0, 1.0, 2, 2, fx=0.5, fy=0.5)
     0.25
     """
-    xs: tuple[float, ...] = partition(a, b, nx)
-    ys: tuple[float, ...] = partition(c, d, ny)
-    dx: float = (b - a) / nx
-    dy: float = (d - c) / ny
-    total: float = 0.0
-    i: int
-    j: int
-    for i in range(nx):
-        for j in range(ny):
-            total += _value_at(fn, xs[i] + fx * dx, ys[j] + fy * dy)
-    return dx * dy * total
+    return prism_sum(prism_terms(fn, a, b, c, d, nx, ny, fx, fy))
 
 
 def discrete_reduced_values(
     fn: typing.Callable[[Real, Real], Real],
-    a: float,
-    b: float,
-    c: float,
-    d: float,
+    a: Bound,
+    b: Bound,
+    c: Bound,
+    d: Bound,
     nx: int,
     ny: int,
     inner: InnerVariable,
@@ -152,31 +218,24 @@ def discrete_reduced_values(
     >>> discrete_reduced_values(f, 0.0, 1.0, 0.0, 1.0, 2, 2, InnerVariable.Y)
     (0.0, 0.125)
     """
+    terms: tuple[PrismTerm, ...] = prism_terms(fn, a, b, c, d, nx, ny, fx, fy)
     if inner is InnerVariable.Y:
-        xs: tuple[float, ...] = partition(a, b, nx)
-        ys: tuple[float, ...] = partition(c, d, ny)
-        dx: float = (b - a) / nx
-        dy: float = (d - c) / ny
         return tuple(
-            dy * sum(_value_at(fn, xs[i] + fx * dx, ys[j] + fy * dy) for j in range(ny))
+            math.fsum(term.height * term.width_y for term in terms if term.i == i)
             for i in range(nx)
         )
-    xs = partition(a, b, nx)
-    ys = partition(c, d, ny)
-    dx = (b - a) / nx
-    dy = (d - c) / ny
     return tuple(
-        dx * sum(_value_at(fn, xs[i] + fx * dx, ys[j] + fy * dy) for i in range(nx))
+        math.fsum(term.height * term.width_x for term in terms if term.j == j)
         for j in range(ny)
     )
 
 
 def discrete_reduced_sum(
     fn: typing.Callable[[Real, Real], Real],
-    a: float,
-    b: float,
-    c: float,
-    d: float,
+    a: Bound,
+    b: Bound,
+    c: Bound,
+    d: Bound,
     nx: int,
     ny: int,
     inner: InnerVariable,
@@ -195,16 +254,20 @@ def discrete_reduced_sum(
     values: tuple[float, ...] = discrete_reduced_values(
         fn, a, b, c, d, nx, ny, inner, fx=fx, fy=fy
     )
-    outer_width: float = (b - a) / nx if inner is InnerVariable.Y else (d - c) / ny
+    outer_width: float = (
+        (_fixed(b) - _fixed(a)) / nx
+        if inner is InnerVariable.Y
+        else (_fixed(d) - _fixed(c)) / ny
+    )
     return outer_width * sum(values)
 
 
 def reduced_at(
     fn: typing.Callable[[Real, Real], Real],
-    a: float,
-    b: float,
-    c: float,
-    d: float,
+    a: Bound,
+    b: Bound,
+    c: Bound,
+    d: Bound,
     inner: InnerVariable,
     outer_value: float,
     n_inner: int,
@@ -218,32 +281,40 @@ def reduced_at(
     >>> reduced_at(f, 0.0, 1.0, 0.0, 1.0, InnerVariable.Y, 0.5, 2)
     0.125
     """
-    if inner is InnerVariable.Y:
-        ys: tuple[float, ...] = partition(c, d, n_inner)
-        dy: float = (d - c) / n_inner
-        return dy * sum(
-            _value_at(fn, outer_value, ys[j] + fraction * dy) for j in range(n_inner)
-        )
-    xs: tuple[float, ...] = partition(a, b, n_inner)
-    dx: float = (b - a) / n_inner
-    return dx * sum(
-        _value_at(fn, xs[i] + fraction * dx, outer_value) for i in range(n_inner)
+    low: float
+    high: float
+    low, high = (
+        (bound_at(c, outer_value), bound_at(d, outer_value))
+        if inner is InnerVariable.Y
+        else (bound_at(a, outer_value), bound_at(b, outer_value))
     )
+    edges: tuple[float, ...] = partition(low, high, n_inner)
+    width: float = (high - low) / n_inner
+
+    def value(inner_value: float) -> float:
+        return (
+            _value_at(fn, outer_value, inner_value)
+            if inner is InnerVariable.Y
+            else _value_at(fn, inner_value, outer_value)
+        )
+
+    return width * sum(value(edges[k] + fraction * width) for k in range(n_inner))
 
 
-#: Cache of SymPy results, keyed by ``(id(fn), a, b, c, d, inner)``.
+#: Cache of SymPy results, keyed by ``(id(fn), a, b, c, d, inner)``; a limit that
+#: is a function is its own key.
 _REDUCED_CACHE: dict[
-    tuple[int, float, float, float, float, InnerVariable],
+    tuple[int, Bound, Bound, Bound, Bound, InnerVariable],
     tuple[sympy.Expr | None, sympy.Expr | None, sympy.Symbol, sympy.Symbol, bool],
 ] = {}
 
 
 def _reduced_expression(
     fn: typing.Callable[[Real, Real], Real],
-    a: float,
-    b: float,
-    c: float,
-    d: float,
+    a: Bound,
+    b: Bound,
+    c: Bound,
+    d: Bound,
     inner: InnerVariable,
 ) -> tuple[sympy.Expr | None, sympy.Expr | None, sympy.Symbol, sympy.Symbol, bool]:
     """``(reduced, total, outer_symbol, inner_symbol, evaluated)``: the
@@ -252,7 +323,7 @@ def _reduced_expression(
     ``sympy.integrate`` cannot evaluate; ``(None, None, ...)`` where
     ``fn`` cannot be called on symbols at all.  Cached per function,
     region and inner variable."""
-    key: tuple[int, float, float, float, float, InnerVariable] = (
+    key: tuple[int, Bound, Bound, Bound, Bound, InnerVariable] = (
         id(fn),
         a,
         b,
@@ -269,27 +340,24 @@ def _reduced_expression(
     x_sym: sympy.Symbol = sympy.Symbol("x", real=True)
     y_sym: sympy.Symbol = sympy.Symbol("y", real=True)
 
-    def _bound(value: float) -> sympy.Expr:
-        return sympy.Rational(str(value))
-
     if inner is InnerVariable.Y:
         inner_sym: sympy.Symbol = y_sym
         outer_sym: sympy.Symbol = x_sym
         inner_range: tuple[sympy.Symbol, sympy.Expr, sympy.Expr] = (
             y_sym,
-            _bound(c),
-            _bound(d),
+            bound_expression(c, x_sym),
+            bound_expression(d, x_sym),
         )
         outer_range: tuple[sympy.Symbol, sympy.Expr, sympy.Expr] = (
             x_sym,
-            _bound(a),
-            _bound(b),
+            bound_expression(a, y_sym),
+            bound_expression(b, y_sym),
         )
     else:
         inner_sym = x_sym
         outer_sym = y_sym
-        inner_range = (x_sym, _bound(a), _bound(b))
-        outer_range = (y_sym, _bound(c), _bound(d))
+        inner_range = (x_sym, bound_expression(a, y_sym), bound_expression(b, y_sym))
+        outer_range = (y_sym, bound_expression(c, x_sym), bound_expression(d, x_sym))
     result: tuple[
         sympy.Expr | None, sympy.Expr | None, sympy.Symbol, sympy.Symbol, bool
     ]
@@ -399,10 +467,10 @@ class ContinuousFormulas:
 
 def continuous_formulas(
     fn: typing.Callable[[Real, Real], Real],
-    a: float,
-    b: float,
-    c: float,
-    d: float,
+    a: Bound,
+    b: Bound,
+    c: Bound,
+    d: Bound,
     inner: InnerVariable,
 ) -> ContinuousFormulas | None:
     """The formulas of the double integral of ``fn`` over ``[a, b] x [c, d]``,
@@ -446,17 +514,30 @@ def continuous_formulas(
     if reduced is None or total is None:
         return None
 
-    def limit(value: float) -> sympy.Expr:
-        return sympy.Rational(str(value))
-
     x_limits: Limits
     y_limits: Limits
     if inner is InnerVariable.Y:
-        x_limits = (outer_symbol, limit(a), limit(b))
-        y_limits = (inner_symbol, limit(c), limit(d))
+        x_limits = (
+            outer_symbol,
+            bound_expression(a, inner_symbol),
+            bound_expression(b, inner_symbol),
+        )
+        y_limits = (
+            inner_symbol,
+            bound_expression(c, outer_symbol),
+            bound_expression(d, outer_symbol),
+        )
     else:
-        x_limits = (inner_symbol, limit(a), limit(b))
-        y_limits = (outer_symbol, limit(c), limit(d))
+        x_limits = (
+            inner_symbol,
+            bound_expression(a, outer_symbol),
+            bound_expression(b, outer_symbol),
+        )
+        y_limits = (
+            outer_symbol,
+            bound_expression(c, inner_symbol),
+            bound_expression(d, inner_symbol),
+        )
     outer_limits: Limits = x_limits if inner is InnerVariable.Y else y_limits
     inner_limits: Limits = y_limits if inner is InnerVariable.Y else x_limits
     integrand: sympy.Expr = sympy.sympify(fn(x_limits[0], y_limits[0]))
@@ -537,10 +618,10 @@ def formula_layer(
 
 def exact_value(
     fn: typing.Callable[[Real, Real], Real],
-    a: float,
-    b: float,
-    c: float,
-    d: float,
+    a: Bound,
+    b: Bound,
+    c: Bound,
+    d: Bound,
     inner: InnerVariable,
 ) -> tuple[float | None, sympy.Expr | None]:
     """``(numeric, symbolic)``: the SymPy inner-then-outer integral of
@@ -585,10 +666,10 @@ def in_world(points: np.ndarray) -> np.ndarray:
 
 def build_prisms(
     fn: typing.Callable[[Real, Real], Real],
-    a: float,
-    b: float,
-    c: float,
-    d: float,
+    a: Bound,
+    b: Bound,
+    c: Bound,
+    d: Bound,
     nx: int,
     ny: int,
     fx: float,
@@ -620,10 +701,6 @@ def build_prisms(
     >>> float(positions.reshape(-1, 3)[:, 1].min())
     -1.0
     """
-    xs: tuple[float, ...] = partition(a, b, nx)
-    ys: tuple[float, ...] = partition(c, d, ny)
-    dx: float = (b - a) / nx
-    dy: float = (d - c) / ny
     positions: list[float] = []
     colors: list[float] = []
 
@@ -631,38 +708,35 @@ def build_prisms(
         positions.extend([x, y, z])
         colors.extend([color[0] * shade, color[1] * shade, color[2] * shade])
 
-    i: int
-    j: int
     corner_index: int
     k: int
     x: float
     z: float
-    for i in range(nx):
-        for j in range(ny):
-            h: float = _value_at(fn, xs[i] + fx * dx, ys[j] + fy * dy)
-            corners: list[tuple[float, float]] = [
-                (xs[i], ys[j]),
-                (xs[i + 1], ys[j]),
-                (xs[i + 1], ys[j + 1]),
-                (xs[i], ys[j + 1]),
-            ]
-            for corner_index in (0, 1, 2, 0, 2, 3):
-                x, z = corners[corner_index]
-                emit(x, h, z, 1.0)
-            for k in range(4):
-                k2: int = (k + 1) % 4
-                x0: float
-                z0: float
-                x1: float
-                z1: float
-                x0, z0 = corners[k]
-                x1, z1 = corners[k2]
-                emit(x0, 0.0, z0, SIDE_SHADE)
-                emit(x1, 0.0, z1, SIDE_SHADE)
-                emit(x1, h, z1, SIDE_SHADE)
-                emit(x0, 0.0, z0, SIDE_SHADE)
-                emit(x1, h, z1, SIDE_SHADE)
-                emit(x0, h, z0, SIDE_SHADE)
+    term: PrismTerm
+    for term in prism_terms(fn, a, b, c, d, nx, ny, fx, fy):
+        h: float = term.height
+        corners: list[tuple[float, float]] = [
+            (term.x0, term.y0),
+            (term.x1, term.y0),
+            (term.x1, term.y1),
+            (term.x0, term.y1),
+        ]
+        for corner_index in (0, 1, 2, 0, 2, 3):
+            x, z = corners[corner_index]
+            emit(x, h, z, 1.0)
+        for k in range(4):
+            x0: float
+            z0: float
+            x1: float
+            z1: float
+            x0, z0 = corners[k]
+            x1, z1 = corners[(k + 1) % 4]
+            emit(x0, 0.0, z0, SIDE_SHADE)
+            emit(x1, 0.0, z1, SIDE_SHADE)
+            emit(x1, h, z1, SIDE_SHADE)
+            emit(x0, 0.0, z0, SIDE_SHADE)
+            emit(x1, h, z1, SIDE_SHADE)
+            emit(x0, h, z0, SIDE_SHADE)
     return (
         in_world(np.array(positions, dtype=np.float32)),
         np.array(colors, dtype=np.float32),
@@ -671,10 +745,10 @@ def build_prisms(
 
 def build_prism_wireframe(
     fn: typing.Callable[[Real, Real], Real],
-    a: float,
-    b: float,
-    c: float,
-    d: float,
+    a: Bound,
+    b: Bound,
+    c: Bound,
+    d: Bound,
     nx: int,
     ny: int,
     fx: float,
@@ -691,45 +765,34 @@ def build_prism_wireframe(
     >>> verts.reshape(-1, 3).shape
     (24, 3)
     """
-    xs: tuple[float, ...] = partition(a, b, nx)
-    ys: tuple[float, ...] = partition(c, d, ny)
-    dx: float = (b - a) / nx
-    dy: float = (d - c) / ny
+    terms: tuple[PrismTerm, ...] = prism_terms(fn, a, b, c, d, nx, ny, fx, fy)
+
+    def corners_of(term: PrismTerm) -> list[tuple[float, float]]:
+        return [
+            (term.x0, term.y0),
+            (term.x1, term.y0),
+            (term.x1, term.y1),
+            (term.x0, term.y1),
+        ]
+
     verts: list[float] = []
-    i: int
-    j: int
     k: int
     x: float
     z: float
-    for j in range(ny + 1):
-        for i in range(nx):
-            verts.extend([xs[i], 0.0, ys[j], xs[i + 1], 0.0, ys[j]])
-    for i in range(nx + 1):
-        for j in range(ny):
-            verts.extend([xs[i], 0.0, ys[j], xs[i], 0.0, ys[j + 1]])
-    for i in range(nx):
-        for j in range(ny):
-            h: float = _value_at(fn, xs[i] + fx * dx, ys[j] + fy * dy)
-            corners: list[tuple[float, float]] = [
-                (xs[i], ys[j]),
-                (xs[i + 1], ys[j]),
-                (xs[i + 1], ys[j + 1]),
-                (xs[i], ys[j + 1]),
-            ]
+    term: PrismTerm
+    for height_of in (lambda term: 0.0, lambda term: term.height):
+        for term in terms:
+            corners: list[tuple[float, float]] = corners_of(term)
+            h: float = height_of(term)
             for k in range(4):
-                k2: int = (k + 1) % 4
-                verts.extend(
-                    [
-                        corners[k][0],
-                        h,
-                        corners[k][1],
-                        corners[k2][0],
-                        h,
-                        corners[k2][1],
-                    ]
-                )
-            for x, z in corners:
-                verts.extend([x, 0.0, z, x, h, z])
+                next_x: float
+                next_z: float
+                x, z = corners[k]
+                next_x, next_z = corners[(k + 1) % 4]
+                verts.extend([x, h, z, next_x, h, next_z])
+    for term in terms:
+        for x, z in corners_of(term):
+            verts.extend([x, 0.0, z, x, term.height, z])
     return in_world(np.array(verts, dtype=np.float32))
 
 
@@ -776,6 +839,25 @@ class DoubleIntegralState:
     fraction_x: float = 0.0  # 0 the edge nearer a, 1/2 the midpoint, 1 the far edge
     fraction_y: float = 0.0
     show_prisms: bool = True
+    #: The region integrated over, when it is not the rectangle
+    #: ``[a, b] x [c, d]``: its two curves take the place of the inner pair of
+    #: limits, and ``a, b`` (``c, d`` when the region's inner variable is ``x``)
+    #: stay the outer interval.
+    region: Region | None = None
+
+
+def bounds_of(shown: DoubleIntegralState) -> tuple[Bound, Bound, Bound, Bound]:
+    """``(a, b, c, d)`` of the state's problem: numbers for the rectangle, and
+    the region's two curves in place of the inner pair.
+
+    >>> bounds_of(DoubleIntegralState())
+    (0.0, 2.0, 0.0, 2.0)
+    """
+    if shown.region is None:
+        return (shown.a, shown.b, shown.c, shown.d)
+    if shown.region.inner is InnerVariable.Y:
+        return (shown.a, shown.b, shown.region.lower, shown.region.upper)
+    return (shown.region.lower, shown.region.upper, shown.c, shown.d)
 
 
 @dataclasses.dataclass(frozen=True)
@@ -784,6 +866,10 @@ class PrismTerm:
 
     i: int  # the cell's place along x
     j: int  # the cell's place along y
+    x0: float  # the cell: [x0, x1] x [y0, y1]
+    x1: float
+    y0: float
+    y1: float
     sample_x: float  # where the height is read
     sample_y: float
     width_x: float  # dx
@@ -794,10 +880,10 @@ class PrismTerm:
 
 def prism_terms(
     fn: typing.Callable[[Real, Real], Real],
-    a: float,
-    b: float,
-    c: float,
-    d: float,
+    a: Bound,
+    b: Bound,
+    c: Bound,
+    d: Bound,
     nx: int,
     ny: int,
     fx: float = 0.0,
@@ -820,31 +906,65 @@ def prism_terms(
     >>> [term.volume for term in terms]
     [0.015625, 0.046875, 0.046875, 0.140625]
     """
-    xs: tuple[float, ...] = partition(a, b, nx)
-    ys: tuple[float, ...] = partition(c, d, ny)
-    width_x: float = (b - a) / nx
-    width_y: float = (d - c) / ny
+    x_fixed: bool = _is_number(a) and _is_number(b)
+    if not x_fixed and not (_is_number(c) and _is_number(d)):
+        raise ValueError("only one pair of limits may be functions")
     terms: list[PrismTerm] = []
+
+    def add(
+        i: int,
+        j: int,
+        xs: tuple[float, ...],
+        ys: tuple[float, ...],
+        width_x: float,
+        width_y: float,
+    ) -> None:
+        sample_x: float = xs[i] + fx * width_x
+        sample_y: float = ys[j] + fy * width_y
+        height: float = _value_at(fn, sample_x, sample_y)
+        terms.append(
+            PrismTerm(
+                i=i,
+                j=j,
+                x0=xs[i],
+                x1=xs[i + 1],
+                y0=ys[j],
+                y1=ys[j + 1],
+                sample_x=sample_x,
+                sample_y=sample_y,
+                width_x=width_x,
+                width_y=width_y,
+                height=height,
+                volume=height * width_x * width_y,
+            ),
+        )
+
     i: int
-    for i in range(nx):
-        j: int
-        for j in range(ny):
-            sample_x: float = xs[i] + fx * width_x
-            sample_y: float = ys[j] + fy * width_y
-            height: float = _value_at(fn, sample_x, sample_y)
-            terms.append(
-                PrismTerm(
-                    i=i,
-                    j=j,
-                    sample_x=sample_x,
-                    sample_y=sample_y,
-                    width_x=width_x,
-                    width_y=width_y,
-                    height=height,
-                    volume=height * width_x * width_y,
-                ),
-            )
-    return tuple(terms)
+    j: int
+    if x_fixed:
+        # y between two limits that may follow x: read them at each part's
+        # sample point
+        x_low: float = bound_at(a, 0.0)
+        x_width: float = (bound_at(b, 0.0) - x_low) / nx
+        x_edges: tuple[float, ...] = partition(x_low, bound_at(b, 0.0), nx)
+        for i in range(nx):
+            at_x: float = x_edges[i] + fx * x_width
+            low: float = bound_at(c, at_x)
+            high: float = bound_at(d, at_x)
+            for j in range(ny):
+                add(i, j, x_edges, partition(low, high, ny), x_width, (high - low) / ny)
+        return tuple(terms)
+    # x between two limits that follow y
+    y_low: float = bound_at(c, 0.0)
+    y_width: float = (bound_at(d, 0.0) - y_low) / ny
+    y_edges: tuple[float, ...] = partition(y_low, bound_at(d, 0.0), ny)
+    for j in range(ny):
+        at_y: float = y_edges[j] + fy * y_width
+        low = bound_at(a, at_y)
+        high = bound_at(b, at_y)
+        for i in range(nx):
+            add(i, j, partition(low, high, nx), y_edges, (high - low) / nx, y_width)
+    return tuple(sorted(terms, key=lambda term: (term.i, term.j)))
 
 
 def prism_sum(terms: typing.Sequence[PrismTerm]) -> float:
@@ -865,10 +985,10 @@ def prism_sum(terms: typing.Sequence[PrismTerm]) -> float:
 #: Everything the prisms depend on: the surface's index, then the state's fields.
 PrismKey: typing.TypeAlias = tuple[
     int,
-    float,
-    float,
-    float,
-    float,
+    Bound,
+    Bound,
+    Bound,
+    Bound,
     int,
     int,
     float,
@@ -1069,22 +1189,20 @@ def color_prism(colors: np.ndarray, index: int, color: Color) -> np.ndarray:
     return by_prism.reshape(-1)
 
 
-def build_prism_edges(term: PrismTerm, a: float, c: float) -> np.ndarray:
-    """The twelve edges of one prism of the partition that starts at ``(a, c)``,
-    as ``GL_LINES`` vertices in world coordinates (:func:`in_world`: domain ``x``
-    to world ``x``, height to world ``y``, domain ``y`` to world minus ``z``).
+def build_prism_edges(term: PrismTerm) -> np.ndarray:
+    """The twelve edges of one prism, as ``GL_LINES`` vertices in world
+    coordinates (:func:`in_world`: domain ``x`` to world ``x``, height to world
+    ``y``, domain ``y`` to world minus ``z``).
 
     >>> f: typing.Callable[[Real, Real], Real] = lambda x, y: x + y
     >>> term: PrismTerm = prism_terms(f, 0.0, 2.0, 0.0, 2.0, 2, 2, 1.0, 1.0)[3]
-    >>> edges: np.ndarray = build_prism_edges(term, 0.0, 0.0).reshape(12, 2, 3)
+    >>> edges: np.ndarray = build_prism_edges(term).reshape(12, 2, 3)
     >>> [float(edges[:, :, 0].min()), float(edges[:, :, 0].max())]
     [1.0, 2.0]
     >>> float(edges[:, :, 1].max())
     4.0
     """
-    x0: float = a + term.i * term.width_x
-    z0: float = c + term.j * term.width_y
-    return _box_edges(x0, x0 + term.width_x, z0, z0 + term.width_y, term.height)
+    return _box_edges(term.x0, term.x1, term.y0, term.y1, term.height)
 
 
 def _box_edges(x0: float, x1: float, z0: float, z1: float, height: float) -> np.ndarray:
@@ -1108,10 +1226,10 @@ def _box_edges(x0: float, x1: float, z0: float, z1: float, height: float) -> np.
 
 def build_section(
     fn: typing.Callable[[Real, Real], Real],
-    a: float,
-    b: float,
-    c: float,
-    d: float,
+    a: Bound,
+    b: Bound,
+    c: Bound,
+    d: Bound,
     inner: InnerVariable,
     outer_value: float,
     segments: int = SECTION_SEGMENTS,
@@ -1136,7 +1254,11 @@ def build_section(
     """
     low: float
     high: float
-    low, high = (c, d) if inner is InnerVariable.Y else (a, b)
+    low, high = (
+        (bound_at(c, outer_value), bound_at(d, outer_value))
+        if inner is InnerVariable.Y
+        else (bound_at(a, outer_value), bound_at(b, outer_value))
+    )
 
     def point(inner_value: float, on_ground: bool) -> tuple[float, float, float]:
         x: float
@@ -1231,10 +1353,7 @@ def prism_layer(
     def current_key(tools: grapher3d.LayerTools) -> PrismKey:
         return (
             tools.view.current,
-            shown.a,
-            shown.b,
-            shown.c,
-            shown.d,
+            *bounds_of(shown),
             shown.nx,
             shown.ny,
             shown.fraction_x,
@@ -1251,10 +1370,7 @@ def prism_layer(
         if key != terms_key:
             terms = prism_terms(
                 drawn.tools.surfaces[drawn.tools.view.current].fn,
-                shown.a,
-                shown.b,
-                shown.c,
-                shown.d,
+                *bounds_of(shown),
                 shown.nx,
                 shown.ny,
                 shown.fraction_x,
@@ -1296,10 +1412,7 @@ def prism_layer(
             colors: np.ndarray
             positions, colors = build_prisms(
                 surface.fn,
-                shown.a,
-                shown.b,
-                shown.c,
-                shown.d,
+                *bounds_of(shown),
                 shown.nx,
                 shown.ny,
                 shown.fraction_x,
@@ -1318,10 +1431,7 @@ def prism_layer(
                     drawn.section,
                     build_section(
                         surface.fn,
-                        shown.a,
-                        shown.b,
-                        shown.c,
-                        shown.d,
+                        *bounds_of(shown),
                         shown.inner,
                         inner_sum_terms(shown, surface.fn, selected)[0],
                     ),
@@ -1337,17 +1447,14 @@ def prism_layer(
                 colors = color_prism(colors, index, SELECTED_PRISM_COLOR)
                 drawn.tools.update_lines(
                     drawn.selected_edges,
-                    build_prism_edges(current_terms()[index], shown.a, shown.c),
+                    build_prism_edges(current_terms()[index]),
                 )
             drawn.tools.update_colored(drawn.solid, positions, colors)
             drawn.tools.update_lines(
                 drawn.edges,
                 build_prism_wireframe(
                     surface.fn,
-                    shown.a,
-                    shown.b,
-                    shown.c,
-                    shown.d,
+                    *bounds_of(shown),
                     shown.nx,
                     shown.ny,
                     shown.fraction_x,
@@ -1472,10 +1579,10 @@ DISCRETE_COLOR: Color = (0.45, 0.8, 0.95)
 #: Everything the left pane's curves depend on.
 ProblemKey: typing.TypeAlias = tuple[
     int,
-    float,
-    float,
-    float,
-    float,
+    Bound,
+    Bound,
+    Bound,
+    Bound,
     int,
     int,
     InnerVariable,
@@ -1486,15 +1593,15 @@ ProblemKey: typing.TypeAlias = tuple[
 
 #: What the written-out formulas depend on: the surface, the region and the
 #: order of integration.
-FormulaKey: typing.TypeAlias = tuple[int, float, float, float, float, InnerVariable]
+FormulaKey: typing.TypeAlias = tuple[int, Bound, Bound, Bound, Bound, InnerVariable]
 
 
 def exact_reduced_function(
     fn: typing.Callable[[Real, Real], Real],
-    a: float,
-    b: float,
-    c: float,
-    d: float,
+    a: Bound,
+    b: Bound,
+    c: Bound,
+    d: Bound,
     inner: InnerVariable,
 ) -> typing.Callable[[float], float] | None:
     """The inner integral of ``fn`` as a plain numeric function of the outer
@@ -1621,10 +1728,7 @@ def draw_problem_window(
         imgui.separator()
         approximation: float = rectangle_sum(
             fn,
-            shown.a,
-            shown.b,
-            shown.c,
-            shown.d,
+            *bounds_of(shown),
             shown.nx,
             shown.ny,
             shown.fraction_x,
@@ -1675,29 +1779,34 @@ def inner_sum_terms(
     >>> reduced_at(f, 0.0, 2.0, 0.0, 2.0, InnerVariable.Y, 0.5, 4)
     0.75
     """
+    a: Bound
+    b: Bound
+    c: Bound
+    d: Bound
+    a, b, c, d = bounds_of(shown)
     if shown.inner is InnerVariable.Y:
-        outer_value: float = shown.a + (outer_index + shown.fraction_x) * (
-            (shown.b - shown.a) / shown.nx
+        outer_value: float = _fixed(a) + (outer_index + shown.fraction_x) * (
+            (_fixed(b) - _fixed(a)) / shown.nx
         )
         return (
             outer_value,
             integral_approximation.rectangle_terms(
                 lambda y: _value_at(fn, outer_value, y),
-                shown.c,
-                shown.d,
+                bound_at(c, outer_value),
+                bound_at(d, outer_value),
                 shown.ny,
                 shown.fraction_y,
             ),
         )
-    outer_value = shown.c + (outer_index + shown.fraction_y) * (
-        (shown.d - shown.c) / shown.ny
+    outer_value = _fixed(c) + (outer_index + shown.fraction_y) * (
+        (_fixed(d) - _fixed(c)) / shown.ny
     )
     return (
         outer_value,
         integral_approximation.rectangle_terms(
             lambda x: _value_at(fn, x, outer_value),
-            shown.a,
-            shown.b,
+            bound_at(a, outer_value),
+            bound_at(b, outer_value),
             shown.nx,
             shown.fraction_x,
         ),
@@ -1921,10 +2030,7 @@ def run(
         )
         return reduced_at(
             surfaces[surface_view.current].fn,
-            shown.a,
-            shown.b,
-            shown.c,
-            shown.d,
+            *bounds_of(shown),
             shown.inner,
             outer_value,
             n_inner,
@@ -1990,10 +2096,7 @@ def run(
         previous: ProblemKey | None = synced_key
         key: ProblemKey = (
             surface_view.current,
-            shown.a,
-            shown.b,
-            shown.c,
-            shown.d,
+            *bounds_of(shown),
             shown.nx,
             shown.ny,
             shown.inner,
@@ -2023,18 +2126,12 @@ def run(
         outer.revision += 1
         exact = exact_reduced_function(
             surfaces[surface_view.current].fn,
-            shown.a,
-            shown.b,
-            shown.c,
-            shown.d,
+            *bounds_of(shown),
             shown.inner,
         )
         exact_total, _ = exact_value(
             surfaces[surface_view.current].fn,
-            shown.a,
-            shown.b,
-            shown.c,
-            shown.d,
+            *bounds_of(shown),
             shown.inner,
         )
         left.invalidate()
@@ -2047,20 +2144,14 @@ def run(
         nonlocal formulas, formula_key
         key: FormulaKey = (
             surface_view.current,
-            shown.a,
-            shown.b,
-            shown.c,
-            shown.d,
+            *bounds_of(shown),
             shown.inner,
         )
         if key == formula_key or imgui.is_any_item_active():
             return
         formulas = continuous_formulas(
             surfaces[surface_view.current].fn,
-            shown.a,
-            shown.b,
-            shown.c,
-            shown.d,
+            *bounds_of(shown),
             shown.inner,
         )
         formula_key = key

@@ -20,10 +20,12 @@ in a Dear ImGui frame with no window behind it.
 """
 
 import itertools
+import math
 import typing
 from collections.abc import Iterator
 
 import pytest
+import sympy
 
 from gacalc.base import Real
 
@@ -37,6 +39,7 @@ from gacalc.gl import (  # noqa: E402  (after the importorskip)
 from gacalc.gl.double_integral import (  # noqa: E402
     DoubleIntegralState,
     InnerVariable,
+    Region,
     Selection,
 )
 
@@ -424,3 +427,209 @@ def test_formulas_name_the_order_and_write_every_star(
     )
     assert order in formulas.iterated
     assert r"x y" not in formulas.iterated and r"2 x" not in formulas.reduced
+
+
+def product_of(x: Real, y: Real) -> Real:
+    """x * y."""
+    return x * y
+
+
+#: y from 0 up to the line y = x, for x from 0 to 2: a triangle.
+UNDER_THE_LINE: Region = Region(
+    label="under the line y = x",
+    lower=lambda x: 0 * x,
+    upper=lambda x: x,
+    outer_low=0.0,
+    outer_high=2.0,
+)
+#: y between the parabolas x² and 2 - x², for x from -1 to 1.
+BETWEEN_PARABOLAS: Region = Region(
+    label="between y = x² and y = 2 - x²",
+    lower=lambda x: x * x,
+    upper=lambda x: 2 - x * x,
+    outer_low=-1.0,
+    outer_high=1.0,
+)
+#: The triangle again, described the other way: x from y to 2, for y from 0 to 2.
+RIGHT_OF_THE_LINE: Region = Region(
+    label="right of the line x = y",
+    lower=lambda y: y,
+    upper=lambda y: 2 + 0 * y,
+    outer_low=0.0,
+    outer_high=2.0,
+    inner=InnerVariable.X,
+)
+REGIONS: list[Region] = [UNDER_THE_LINE, BETWEEN_PARABOLAS, RIGHT_OF_THE_LINE]
+
+
+def state_over(
+    region: Region, nx: int, ny: int, fraction: float
+) -> DoubleIntegralState:
+    """A state that integrates over ``region``, its outer interval the region's."""
+    inner_is_y: bool = region.inner is InnerVariable.Y
+    return DoubleIntegralState(
+        a=region.outer_low if inner_is_y else 0.0,
+        b=region.outer_high if inner_is_y else 0.0,
+        c=0.0 if inner_is_y else region.outer_low,
+        d=0.0 if inner_is_y else region.outer_high,
+        nx=nx,
+        ny=ny,
+        inner=region.inner,
+        fraction_x=fraction,
+        fraction_y=fraction,
+        region=region,
+    )
+
+
+@pytest.mark.parametrize("region", REGIONS, ids=lambda region: region.label)
+@pytest.mark.parametrize("fraction", [0.0, 0.5, 1.0])
+def test_the_sums_agree_over_a_region_bounded_by_curves(
+    region: Region,
+    fraction: float,
+) -> None:
+    """The prisms' sum, the outer sum of inner sums, the sum of the discrete
+    reduced values, and a double loop written here."""
+    shown: DoubleIntegralState = state_over(region, nx=5, ny=3, fraction=fraction)
+    inner_is_y: bool = region.inner is InnerVariable.Y
+    n_outer: int = shown.nx if inner_is_y else shown.ny
+    n_inner: int = shown.ny if inner_is_y else shown.nx
+    outer_width: float = (region.outer_high - region.outer_low) / n_outer
+    # written out here, with nothing of the module's: at each outer sample point
+    # the inner interval is read from the two curves and cut into equal parts
+    by_hand: float = 0.0
+    outer_index: int
+    for outer_index in range(n_outer):
+        at: float = region.outer_low + (outer_index + fraction) * outer_width
+        low: float = float(region.lower(at))
+        inner_width: float = (float(region.upper(at)) - low) / n_inner
+        inner_index: int
+        for inner_index in range(n_inner):
+            along: float = low + (inner_index + fraction) * inner_width
+            height: float = float(bowl(at, along) if inner_is_y else bowl(along, at))
+            by_hand += height * inner_width * outer_width
+    terms: tuple[double_integral.PrismTerm, ...] = double_integral.prism_terms(
+        bowl,
+        *double_integral.bounds_of(shown),
+        shown.nx,
+        shown.ny,
+        shown.fraction_x,
+        shown.fraction_y,
+    )
+    assert double_integral.prism_sum(terms) == pytest.approx(by_hand)
+    assert double_integral.discrete_reduced_sum(
+        bowl,
+        *double_integral.bounds_of(shown),
+        shown.nx,
+        shown.ny,
+        shown.inner,
+        shown.fraction_x,
+        shown.fraction_y,
+    ) == pytest.approx(by_hand)
+
+    def discrete_reduced(outer_value: float) -> float:
+        return double_integral.reduced_at(
+            bowl,
+            *double_integral.bounds_of(shown),
+            shown.inner,
+            outer_value,
+            n_inner,
+            fraction,
+        )
+
+    outer_terms: tuple[integral_approximation.RectangleTerm, ...] = (
+        integral_approximation.rectangle_terms(
+            discrete_reduced,
+            region.outer_low,
+            region.outer_high,
+            n_outer,
+            fraction,
+        )
+    )
+    assert integral_approximation.rectangle_sum(outer_terms) == pytest.approx(by_hand)
+    outer_term: integral_approximation.RectangleTerm
+    for outer_index, outer_term in enumerate(outer_terms):
+        inner_terms: tuple[integral_approximation.RectangleTerm, ...]
+        _, inner_terms = double_integral.inner_sum_terms(shown, bowl, outer_index)
+        assert integral_approximation.rectangle_sum(inner_terms) == pytest.approx(
+            outer_term.height,
+        )
+    # every prism stands inside the region: between the two curves at its
+    # part's sample point
+    term: double_integral.PrismTerm
+    for term in terms:
+        at = term.sample_x if inner_is_y else term.sample_y
+        inner_low: float = term.y0 if inner_is_y else term.x0
+        inner_high: float = term.y1 if inner_is_y else term.x1
+        assert float(region.lower(at)) <= inner_low + 1e-12
+        assert inner_high <= float(region.upper(at)) + 1e-12
+
+
+def test_the_exact_value_over_a_region_is_sympys() -> None:
+    """x * y under the line y = x, for x from 0 to 2, integrates to 2; the
+    midpoint sums approach it; and both descriptions of the triangle agree."""
+    shown: DoubleIntegralState = state_over(UNDER_THE_LINE, nx=40, ny=40, fraction=0.5)
+    numeric: float | None
+    symbolic: sympy.Expr | None
+    numeric, symbolic = double_integral.exact_value(
+        product_of,
+        *double_integral.bounds_of(shown),
+        shown.inner,
+    )
+    assert symbolic == 2
+    assert numeric == pytest.approx(2.0)
+    approximation: float = double_integral.rectangle_sum(
+        product_of,
+        *double_integral.bounds_of(shown),
+        shown.nx,
+        shown.ny,
+        shown.fraction_x,
+        shown.fraction_y,
+    )
+    assert math.isclose(approximation, 2.0, rel_tol=1e-3)
+    other_way: DoubleIntegralState = state_over(
+        RIGHT_OF_THE_LINE,
+        nx=40,
+        ny=40,
+        fraction=0.5,
+    )
+    assert (
+        double_integral.exact_value(
+            product_of,
+            *double_integral.bounds_of(other_way),
+            other_way.inner,
+        )[1]
+        == 2
+    )
+
+
+def test_the_exact_value_between_two_parabolas() -> None:
+    """Against the integral written out with SymPy here."""
+    x: sympy.Symbol
+    y: sympy.Symbol
+    x, y = sympy.symbols("x y", real=True)
+    expected: sympy.Expr = sympy.integrate(
+        sympy.integrate(x * x + y * y + x, (y, x * x, 2 - x * x)),
+        (x, -1, 1),
+    )
+    shown: DoubleIntegralState = state_over(BETWEEN_PARABOLAS, nx=4, ny=4, fraction=0.0)
+    assert (
+        double_integral.exact_value(
+            bowl,
+            *double_integral.bounds_of(shown),
+            shown.inner,
+        )[1]
+        == expected
+    )
+
+
+def test_two_pairs_of_curved_limits_are_refused() -> None:
+    with pytest.raises(ValueError, match="only one pair"):
+        double_integral.prism_terms(
+            bowl,
+            lambda y: y,
+            2.0,
+            lambda x: x,
+            2.0,
+            2,
+            2,
+        )
