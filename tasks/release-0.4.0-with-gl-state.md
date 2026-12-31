@@ -54,8 +54,8 @@ tag `v0.4.0` is pushed, and the book repository's blocked task has been told.
    was ever used, so a failed upload after a partial one needs 0.4.1.
 5. **[HOST, maintainer] Push** `master` and the tag to both remotes.
 6. **[AGENT] Tell the consumer.** In github.com/billsix/Programming3DComputerGraphics:
-   move the pin (`gacalc==` in `requirements.txt` and `GACALC_VERSION` in the
-   `Dockerfile`, which must match), rebuild its image, and run the recheck in its
+   move the pin (`gacalc==` in `constraints.txt`, by that repository's own pin update,
+   and `GACALC_VERSION` in the `Dockerfile`, which must match), rebuild its image, and run the recheck in its
    `tasks/gl-global-state-in-context-managers.md`. The right-handed `grapher3d` and the
    GL state change are breaking for that repository's demos that import `gacalc.gl`:
    read its use of both before calling the pin move done.

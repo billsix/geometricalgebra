@@ -348,5 +348,9 @@ are for the 44 modules of `GacalcProofs` from nothing (`rm -rf proofs/.lake/buil
   `tools/derive_lean_algebra.py`; `entrypoint/format.sh` (ruff and ty) passed on them.
 - **The two scripts stay** under `tasks/adhoc/lean-inner-product-in-g2-g3/` until this
   task is archived; both are one-shot.
+- **`mul`:** this task's decision "`mul` stays a table" was replaced the same day, while
+  the work ran: `tasks/lean-mul-as-the-sum-over-basis-blades.md` (approved, not started)
+  rewrites it. Nothing here touched `mul`; the architecture document says where that
+  stands.
 - **The open question in this task** (whether `Gn.wedge` should be treated as `Gn.dot`
   was) is still open.

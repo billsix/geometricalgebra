@@ -52,8 +52,9 @@ maintainer reopened how `G1`/`G2`/`G3` define their products on 2026-12-31; the
 inventory and measurements are in the section after this one. Three definitions in `G1`,
 `G2` and `G3` are Hestenes' formula with the grades filled in since 2026-12-31, `wedge`,
 `inner` and `reverse`, and the coordinate form of each is a theorem (`wedge_table`,
-`inner_table`, `reverse_table`); the two subsections on them are there. `mul` stays a
-table, by the maintainer's decision of the same day.
+`inner_table`, `reverse_table`); the two subsections on them are there. `mul` is still a
+table; writing it as the sum over pairs of basis blades, with `mul_table` as the
+theorem, is approved and not started (`tasks/lean-mul-as-the-sum-over-basis-blades.md`).
 
 - **Representation.** A basis blade is a set of indices, `Gn.Blade n = Finset (Fin n)`,
   and a multivector is its coefficient function, `Gn n = Gn.Blade n → ℝ`. The product of
@@ -185,7 +186,8 @@ The three product names mean in Lean what they mean in Python (`src/gacalc/base.
   the definition in `G1`, `G2` or `G3` is the general formula with the grades filled in,
   and a theorem then proves that this written-out form equals the coordinate form. The
   coordinate table is a result a student can check, never the definition. `mul` is the
-  exception he kept. Record, with what was measured:
+  one definition still to be rewritten to it
+  (`tasks/lean-mul-as-the-sum-over-basis-blades.md`). Record, with what was measured:
   `tasks/lean-inner-product-in-g2-g3.md`.
 
 The four ways a definition is written:
