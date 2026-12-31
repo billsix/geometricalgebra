@@ -25,7 +25,9 @@ integrands, TeX labels off and no saved window layout, and saves frame 6.
 ``surface=K`` shows integrand ``K``; ``select=I`` selects outer part ``I``, as a
 click on its row of "Outer sum" does, and ``select=I,J`` the prism at inner part
 ``J`` of it, as a click in "Prisms" does; ``no-prisms`` and ``no-rectangles``
-leave out the right pane's prisms and the left pane's rectangles.
+leave out the right pane's prisms and the left pane's rectangles; ``labels``
+turns the TeX labels on (an image with ``texExpToPng``), which draws the
+continuous case's formulas on the left pane.
 
 ``diff`` prints how many pixels differ between two such pictures and the box that
 holds them, in pixels from the top left.  A picture with and one without a
@@ -51,22 +53,23 @@ def shot(
     selected: tuple[int | None, int | None],
     with_prisms: bool,
     with_rectangles: bool,
+    with_labels: bool = False,
 ) -> None:
     """Run the double-integral grapher and save one frame."""
     example: types.ModuleType = render_probe_common.load_example("double_integral")
 
     @dataclasses.dataclass
     class ProbeView3D(grapher3d.View3D):
-        """The 3D pane's view state, on the chosen surface, TeX labels off."""
+        """The 3D pane's view state, on the chosen surface."""
 
         current: int = surface_index
-        show_labels: bool = False
+        show_labels: bool = with_labels
 
     @dataclasses.dataclass
     class ProbeView2D(grapher2d.View2D):
-        """The 2D pane's view state, with the TeX labels off."""
+        """The 2D pane's view state."""
 
-        show_labels: bool = False
+        show_labels: bool = with_labels
 
     grapher3d.View3D = ProbeView3D  # ty: ignore[invalid-assignment]
     grapher2d.View2D = ProbeView2D  # ty: ignore[invalid-assignment]
@@ -118,6 +121,7 @@ def main(arguments: typing.Sequence[str]) -> None:
                 selected=selected_parts(modes),
                 with_prisms="no-prisms" not in modes,
                 with_rectangles="no-rectangles" not in modes,
+                with_labels="labels" in modes,
             )
         case ["diff", first, second]:
             render_probe_common.diff(pathlib.Path(first), pathlib.Path(second))

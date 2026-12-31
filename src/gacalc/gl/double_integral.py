@@ -43,7 +43,13 @@ import OpenGL.GL as GL
 import sympy
 
 from gacalc.base import Real
-from gacalc.gl import cayley_gl, grapher2d, grapher3d, integral_approximation
+from gacalc.gl import (
+    cayley_gl,
+    grapher2d,
+    grapher3d,
+    integral_approximation,
+    labels,
+)
 from gacalc.gl.integral_approximation import format_number, partition
 
 if typing.TYPE_CHECKING:
@@ -306,6 +312,226 @@ def _reduced_expression(
     result = (reduced, total, outer_sym, inner_sym, evaluated)
     _REDUCED_CACHE[key] = result
     return result
+
+
+def _tex(expr: sympy.Basic) -> str:
+    """SymPy's LaTeX for ``expr`` with every multiplication a literal ``*``."""
+    return sympy.latex(expr, mul_symbol=" * ")
+
+
+def _plain(expr: sympy.Basic) -> str:
+    """``expr`` as plain text, with ``^`` for a power and a spaced ``*``."""
+    return sympy.sstr(expr).replace("**", "^").replace("*", " * ")
+
+
+#: One variable of an iterated integral with its limits: ``(symbol, low, high)``.
+#: The limits are expressions, so that an inner limit may depend on the outer
+#: variable.
+Limits: typing.TypeAlias = tuple[sympy.Symbol, sympy.Expr, sympy.Expr]
+
+
+def iterated_integral_latex(
+    integrand: sympy.Expr,
+    outer: Limits,
+    inner: Limits,
+) -> str:
+    """The iterated integral of ``integrand``, inner integral first, as LaTeX.
+
+    >>> x: sympy.Symbol
+    >>> y: sympy.Symbol
+    >>> x, y = sympy.symbols("x y", real=True)
+    >>> zero: sympy.Expr = sympy.Integer(0)
+    >>> two: sympy.Expr = sympy.Integer(2)
+    >>> print(iterated_integral_latex(x * y, (x, zero, two), (y, zero, two)))
+    \\int_{0}^{2} \\int_{0}^{2} x * y \\, dy \\, dx
+
+    An inner limit may be a formula in the outer variable:
+
+    >>> print(iterated_integral_latex(x * y, (x, zero, two), (y, x**2, 2 * x)))
+    \\int_{0}^{2} \\int_{x^{2}}^{2 * x} x * y \\, dy \\, dx
+    """
+    return (
+        f"\\int_{{{_tex(outer[1])}}}^{{{_tex(outer[2])}}} "
+        f"{single_integral_latex(_tex(integrand), inner)} \\, d{_tex(outer[0])}"
+    )
+
+
+def single_integral_latex(integrand_latex: str, limits: Limits) -> str:
+    """The integral of an integrand already in LaTeX over one variable.
+
+    >>> y: sympy.Symbol = sympy.Symbol("y", real=True)
+    >>> half: sympy.Expr = sympy.Rational(1, 2)
+    >>> print(single_integral_latex("g(y)", (y, sympy.Integer(0), half)))
+    \\int_{0}^{\\frac{1}{2}} g(y) \\, dy
+    """
+    return (
+        f"\\int_{{{_tex(limits[1])}}}^{{{_tex(limits[2])}}} "
+        f"{integrand_latex} \\, d{_tex(limits[0])}"
+    )
+
+
+#: What stands in for a closed form SymPy could not find.
+NO_CLOSED_FORM_LATEX: str = "\\text{(no closed form)}"
+NO_CLOSED_FORM_TEXT: str = "(no closed form)"
+
+
+@dataclasses.dataclass(frozen=True)
+class ContinuousFormulas:
+    """The continuous problem the prisms approximate, written out: as LaTeX for
+    the left pane, and as plain text for an image that cannot typeset it."""
+
+    #: The iterated integral with its limits and integrand, and its value.
+    iterated: str
+    #: The reduced function the left pane plots: its name, the inner integral
+    #: that defines it, and its closed form.
+    reduced: str
+    #: The outer integral of the reduced function, and its value.
+    outer: str
+    #: The inner sum the discrete curve plots.
+    inner_sum: str
+    #: The two curves' names, for their captions: ``g(x)`` and ``G(x)``.
+    reduced_name: str
+    inner_sum_name: str
+    #: The first three, as plain text.
+    text: tuple[str, str, str]
+
+
+def continuous_formulas(
+    fn: typing.Callable[[Real, Real], Real],
+    a: float,
+    b: float,
+    c: float,
+    d: float,
+    inner: InnerVariable,
+) -> ContinuousFormulas | None:
+    """The formulas of the double integral of ``fn`` over ``[a, b] x [c, d]``,
+    integrating over ``inner`` first; None where ``fn`` cannot be called on
+    symbols.
+
+    >>> f: typing.Callable[[Real, Real], Real] = lambda x, y: x * y
+    >>> shown: ContinuousFormulas | None = continuous_formulas(
+    ...     f, 0.0, 2.0, 0.0, 2.0, InnerVariable.Y
+    ... )
+    >>> assert shown is not None
+    >>> print(shown.iterated)
+    \\int_{0}^{2} \\int_{0}^{2} x * y \\, dy \\, dx = 4
+    >>> print(shown.reduced)
+    g(x) = \\int_{0}^{2} x * y \\, dy = 2 * x
+    >>> print(shown.outer)
+    \\int_{0}^{2} g(x) \\, dx = 4
+    >>> print(shown.inner_sum)
+    G(x) = \\sum_{j} f(x, y_j) * dy
+    >>> shown.text[1]
+    'g(x) = integral from y = 0 to 2 of x * y dy = 2 * x'
+
+    In the other order the roles swap, and a limit that is not a whole number
+    is written as a fraction:
+
+    >>> bowl: typing.Callable[[Real, Real], Real] = lambda x, y: x**2 + y**2
+    >>> shown = continuous_formulas(bowl, 0.0, 0.5, 0.0, 2.0, InnerVariable.X)
+    >>> assert shown is not None
+    >>> print(shown.iterated)
+    \\int_{0}^{2} \\int_{0}^{\\frac{1}{2}} x^{2} + y^{2} \\, dx \\, dy = \\frac{17}{12}
+    >>> print(shown.inner_sum)
+    G(y) = \\sum_{i} f(x_i, y) * dx
+    """
+    reduced: sympy.Expr | None
+    total: sympy.Expr | None
+    outer_symbol: sympy.Symbol
+    inner_symbol: sympy.Symbol
+    reduced, total, outer_symbol, inner_symbol, _ = _reduced_expression(
+        fn, a, b, c, d, inner
+    )
+    if reduced is None or total is None:
+        return None
+
+    def limit(value: float) -> sympy.Expr:
+        return sympy.Rational(str(value))
+
+    x_limits: Limits
+    y_limits: Limits
+    if inner is InnerVariable.Y:
+        x_limits = (outer_symbol, limit(a), limit(b))
+        y_limits = (inner_symbol, limit(c), limit(d))
+    else:
+        x_limits = (inner_symbol, limit(a), limit(b))
+        y_limits = (outer_symbol, limit(c), limit(d))
+    outer_limits: Limits = x_limits if inner is InnerVariable.Y else y_limits
+    inner_limits: Limits = y_limits if inner is InnerVariable.Y else x_limits
+    integrand: sympy.Expr = sympy.sympify(fn(x_limits[0], y_limits[0]))
+    reduced_found: bool = not reduced.has(sympy.Integral)
+    total_found: bool = not total.has(sympy.Integral)
+    name: str = f"g({outer_symbol})"
+
+    def plain_integral(integrand_text: str, limits: Limits) -> str:
+        return (
+            f"integral from {limits[0]} = {_plain(limits[1])} to "
+            f"{_plain(limits[2])} of {integrand_text} d{limits[0]}"
+        )
+
+    index: str = "j" if inner is InnerVariable.Y else "i"
+    sample: str = (
+        f"f({outer_symbol}, {inner_symbol}_{index})"
+        if inner is InnerVariable.Y
+        else f"f({inner_symbol}_{index}, {outer_symbol})"
+    )
+    inner_text: str = plain_integral(_plain(integrand), inner_limits)
+    total_latex: str = _tex(total) if total_found else NO_CLOSED_FORM_LATEX
+    total_text: str = _plain(total) if total_found else NO_CLOSED_FORM_TEXT
+    return ContinuousFormulas(
+        iterated=(
+            f"{iterated_integral_latex(integrand, outer_limits, inner_limits)}"
+            f" = {total_latex}"
+        ),
+        reduced=(
+            f"{name} = {single_integral_latex(_tex(integrand), inner_limits)} = "
+            f"{_tex(reduced) if reduced_found else NO_CLOSED_FORM_LATEX}"
+        ),
+        outer=f"{single_integral_latex(name, outer_limits)} = {total_latex}",
+        inner_sum=(f"G({outer_symbol}) = \\sum_{{{index}}} {sample} * d{inner_symbol}"),
+        reduced_name=name,
+        inner_sum_name=f"G({outer_symbol})",
+        text=(
+            f"{plain_integral(inner_text, outer_limits)} = {total_text}",
+            f"{name} = {inner_text} = "
+            f"{_plain(reduced) if reduced_found else NO_CLOSED_FORM_TEXT}",
+            f"{plain_integral(name, outer_limits)} = {total_text}",
+        ),
+    )
+
+
+def formula_layer(
+    formulas: typing.Callable[[], ContinuousFormulas | None],
+) -> grapher2d.Layer:
+    """A 2D grapher layer that writes the continuous problem at the pane's top
+    left corner, pinned to the screen: the iterated integral with its value, the
+    reduced function ``g`` and the outer integral of it, and the inner sum ``G``.
+    (The two curves carry the names ``g(x)`` and ``G(x)`` as their captions.)
+
+    Args:
+        formulas: what to write now, or None for nothing.
+    """
+    lent: grapher2d.LayerTools | None = None
+
+    def setup(tools: grapher2d.LayerTools) -> None:
+        nonlocal lent
+        lent = tools
+
+    def draw(w: int, h: int) -> None:
+        shown: ContinuousFormulas | None = formulas()
+        if lent is None or shown is None:
+            return
+        lent.draw_pinned_labels(
+            [shown.iterated, shown.reduced, shown.outer, shown.inner_sum],
+            w,
+            h,
+        )
+
+    def windows() -> None:
+        # explicit no-op: this layer has no window
+        return
+
+    return grapher2d.Layer(setup=setup, draw=draw, windows=windows)
 
 
 def exact_value(
@@ -1256,6 +1482,11 @@ ProblemKey: typing.TypeAlias = tuple[
 ]
 
 
+#: What the written-out formulas depend on: the surface, the region and the
+#: order of integration.
+FormulaKey: typing.TypeAlias = tuple[int, float, float, float, float, InnerVariable]
+
+
 def exact_reduced_function(
     fn: typing.Callable[[Real, Real], Real],
     a: float,
@@ -1314,6 +1545,7 @@ def draw_problem_window(
     exact: float | None,
     window_anchor: tuple[float, float],
     selection: Selection | None = None,
+    formula_text: typing.Sequence[str] = (),
 ) -> None:
     """The "Double integral" ImGui window: the controls for ``shown``, then the
     parts (``dx``, ``dy``, ``dx * dy``), the sum of the prisms, the exact value
@@ -1325,6 +1557,8 @@ def draw_problem_window(
         exact: the integral's exact value, or None when SymPy has none.
         window_anchor: where the window first opens.
         selection: what is picked out; the window says it in words.
+        formula_text: the continuous problem as plain text lines, for an
+            image that cannot typeset it on the grid; empty for none.
     """
 
     def sample_point(name: str, fraction: float) -> float:
@@ -1404,6 +1638,11 @@ def draw_problem_window(
             imgui.text(f"sum - exact  =  {format_number(approximation - exact)}")
         imgui.separator()
         imgui.text_wrapped(describe_selection(shown, fn, selection))
+        if formula_text:
+            imgui.separator()
+            line: str
+            for line in formula_text:
+                imgui.text_wrapped(line)
     # end() pairs with begin() whether or not the window is expanded
     imgui.end()
 
@@ -1694,24 +1933,30 @@ def run(
     impl: "cayley_gl.GlfwRenderer"
     imguiio: "cayley_gl.imgui.IO"
     window, impl, imguiio = cayley_gl.setup(title)
+    # the grapher reads each caption from this list every frame; sync_formulas
+    # puts a copy with the new caption in place when the problem changes
+    curves: list[grapher2d.PlottedFunction] = [
+        grapher2d.PlottedFunction(
+            fn=exact_reduced,
+            label="the inner integral, exact",
+            color=EXACT_COLOR,
+            latex="g",
+        ),
+        grapher2d.PlottedFunction(
+            fn=discrete_reduced,
+            label="the inner sum",
+            color=DISCRETE_COLOR,
+            latex="G",
+        ),
+    ]
+    formulas: ContinuousFormulas | None = None
+    formula_key: FormulaKey | None = None
     left: cayley_gl.Pane = grapher2d.open_pane(
         window,
         imguiio,
-        [
-            grapher2d.PlottedFunction(
-                fn=exact_reduced,
-                label="the inner integral, exact",
-                color=EXACT_COLOR,
-                latex="g",
-            ),
-            grapher2d.PlottedFunction(
-                fn=discrete_reduced,
-                label="the inner sum",
-                color=DISCRETE_COLOR,
-                latex="G",
-            ),
-        ],
+        curves,
         layers=[
+            formula_layer(lambda: formulas),
             integral_approximation.layer(
                 outer,
                 window_title=OUTER_SUM_WINDOW,
@@ -1793,6 +2038,40 @@ def run(
         left.invalidate()
         synced_key = key
 
+    def sync_formulas() -> None:
+        """Write the continuous problem out again, once a change of it is
+        finished: each new formula is one run of LaTeX, so nothing is
+        typeset while a control is still held or typed into."""
+        nonlocal formulas, formula_key
+        key: FormulaKey = (
+            surface_view.current,
+            shown.a,
+            shown.b,
+            shown.c,
+            shown.d,
+            shown.inner,
+        )
+        if key == formula_key or imgui.is_any_item_active():
+            return
+        formulas = continuous_formulas(
+            surfaces[surface_view.current].fn,
+            shown.a,
+            shown.b,
+            shown.c,
+            shown.d,
+            shown.inner,
+        )
+        formula_key = key
+        if formulas is not None:
+            curves[0] = dataclasses.replace(
+                curves[0],
+                latex=formulas.reduced_name,
+            )
+            curves[1] = dataclasses.replace(
+                curves[1],
+                latex=formulas.inner_sum_name,
+            )
+
     def windows() -> None:
         nonlocal outer_term_set
         fn: typing.Callable[[Real, Real], Real] = surfaces[surface_view.current].fn
@@ -1803,11 +2082,16 @@ def run(
             shown,
             fn,
             exact_total,
-            window_anchor=(0.0, 0.0),
+            # the top right corner: the top left is where the formulas are
+            window_anchor=(1.0, 0.0),
             selection=picked,
+            formula_text=(
+                formulas.text if formulas is not None and not labels.AVAILABLE else ()
+            ),
         )
         # after the controls, so that this frame's panes draw this frame's problem
         sync()
+        sync_formulas()
         draw_inner_sum_window(shown, fn, picked, window_anchor=(0.42, 1.0))
         # the outer sum's table shows the outer part, and scrolls to one
         # selected in another window

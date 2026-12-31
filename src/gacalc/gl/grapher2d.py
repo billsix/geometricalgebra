@@ -94,6 +94,14 @@ class PlottedFunction:
 # ---------------------------------------------------------------------------
 
 PLOT_HALF_RANGE: float = 50.0  # grid/axes span [-50, 50] in x and y
+
+# Pinned labels (LayerTools.draw_pinned_labels), in pixels: where the first
+# line's top left corner is (under the menu bar), the first line's height (the
+# others are drawn at its scale), and the space between lines.
+PINNED_LABEL_LEFT: float = 24.0
+PINNED_LABEL_TOP: float = 44.0
+PINNED_LABEL_HEIGHT: float = 46.0
+PINNED_LABEL_GAP: float = 10.0
 TICK_LENGTH: float = 0.15  # half-length of an axis tick mark, world units
 
 GRID_COLOR: Color = (0.16, 0.16, 0.2)
@@ -156,6 +164,11 @@ class LayerTools:
     #: Draw a ``GL_TRIANGLES`` mesh in one colour, blended over what is already
     #: drawn with the given opacity (0 invisible, 1 opaque).
     draw_mesh_translucent: typing.Callable[[DynamicLines, Color, float], None]
+    #: Typeset LaTeX lines, one under the other, from the pane's top left
+    #: corner, for a pane ``w`` by ``h`` pixels.  They are pinned to the
+    #: screen: panning and zooming do not move them.  Draws nothing while
+    #: the labels are switched off or the image has no ``texExpToPng``.
+    draw_pinned_labels: typing.Callable[[typing.Sequence[str], int, int], None]
 
 
 @dataclasses.dataclass(frozen=True)
@@ -492,6 +505,34 @@ def open_pane(
         draw_lines(mesh.vao, mesh.count, color, GL.GL_TRIANGLES)
         GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
 
+    def draw_pinned_labels(lines: typing.Sequence[str], w: int, h: int) -> None:
+        if not (view.show_labels and label_renderer.available) or not w or not h:
+            return
+        # with identity matrices a label's point is in normalized device
+        # coordinates: (-1, 1) is the pane's top left corner
+        identity: np.ndarray = np.identity(4, dtype=np.float32)
+        label_renderer.begin(identity, identity, (w, h))
+        # one scale for every line, set by the first: the glyphs of a line with
+        # tall fractions are then the size of the others', and the line is taller
+        scale: float | None = None
+        down: float = PINNED_LABEL_TOP
+        latex: str
+        for latex in lines:
+            size: tuple[int, int] | None = label_renderer.size(latex)
+            if size is None:
+                continue
+            if scale is None:
+                scale = PINNED_LABEL_HEIGHT / size[1]
+            height_px: float = size[1] * scale
+            label_renderer.draw(
+                latex,
+                (-1.0 + 2.0 * PINNED_LABEL_LEFT / w, 1.0 - 2.0 * down / h, 0.0),
+                height_px=height_px,
+                anchor=(0.0, 1.0),
+            )
+            down += height_px + PINNED_LABEL_GAP
+        label_renderer.end()
+
     layer: Layer
     for layer in layers:
         layer.setup(
@@ -502,6 +543,7 @@ def open_pane(
                 update_mesh=update_dynamic_lines,
                 draw_mesh=draw_mesh,
                 draw_mesh_translucent=draw_mesh_translucent,
+                draw_pinned_labels=draw_pinned_labels,
             ),
         )
 

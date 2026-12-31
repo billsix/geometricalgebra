@@ -133,6 +133,7 @@ def integral_layer_for(
             update_mesh=lambda mesh, verts: None,
             draw_mesh=lambda mesh, color, mode: None,
             draw_mesh_translucent=lambda mesh, color, alpha: None,
+            draw_pinned_labels=lambda lines, w, h: None,
         ),
     )
     return layer

@@ -253,15 +253,30 @@ class LabelRenderer:
         self._prev_array_buffer = int(GL.glGetIntegerv(GL.GL_ARRAY_BUFFER_BINDING))
         GL.glBindVertexArray(self._vao)
 
+    def size(self, latex: str) -> tuple[int, int] | None:
+        """``(width, height)`` of the typeset image of ``latex`` in its own
+        pixels, or None when it cannot be typeset.  Two labels drawn at heights
+        in the ratio of their image heights have glyphs of one size."""
+        if not self.available:
+            return None
+        tex: Label | None = self._texture_for(latex)
+        return None if tex is None else (tex[1], tex[2])
+
     def draw(
         self,
         latex: str,
         center_world: typing.Sequence[float],
         *,
         height_px: float = 44.0,
+        anchor: tuple[float, float] = (0.5, 0.5),
     ) -> None:
-        """Draw ``latex`` centered at world point ``center_world`` (xyz), sized
-        to ``height_px`` screen pixels tall (width follows the glyph aspect)."""
+        """Draw ``latex`` at world point ``center_world`` (xyz), sized to
+        ``height_px`` screen pixels tall (width follows the glyph aspect).
+
+        ``anchor`` says which part of the label sits on the point, as
+        fractions of its width (from the left) and height (from the bottom):
+        the default ``(0.5, 0.5)`` centers it, ``(0, 1)`` puts its top left
+        corner there."""
         if not self.available:
             return
         tex: Label | None = self._texture_for(latex)
@@ -279,13 +294,17 @@ class LabelRenderer:
             return  # a minimized window: nothing to draw into
         half_h: float = height_px / self._vh  # half-height in NDC
         half_w: float = (height_px * (img_w / img_h)) / self._vw  # pixel aspect
+        left: float = -2.0 * anchor[0] * half_w
+        right: float = left + 2.0 * half_w
+        bottom: float = -2.0 * anchor[1] * half_h
+        top: float = bottom + 2.0 * half_h
         corners: tuple[tuple[float, float, float, float], ...] = (
-            (-half_w, -half_h, 0.0, 0.0),
-            (half_w, -half_h, 1.0, 0.0),
-            (half_w, half_h, 1.0, 1.0),
-            (-half_w, -half_h, 0.0, 0.0),
-            (half_w, half_h, 1.0, 1.0),
-            (-half_w, half_h, 0.0, 1.0),
+            (left, bottom, 0.0, 0.0),
+            (right, bottom, 1.0, 0.0),
+            (right, top, 1.0, 1.0),
+            (left, bottom, 0.0, 0.0),
+            (right, top, 1.0, 1.0),
+            (left, top, 0.0, 1.0),
         )
         buf: np.ndarray = np.empty((_VERTS, _FLOATS_PER_VERT), dtype=np.float32)
         i: int

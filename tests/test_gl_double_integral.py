@@ -356,3 +356,71 @@ def test_rows_with_one_first_cell_get_different_ids(
     draw()
     assert len(ids) == 6
     assert len(set(ids)) == 6
+
+
+def product(x: Real, y: Real) -> Real:
+    """x * y."""
+    return x * y
+
+
+def test_the_window_writes_the_formulas_as_text_when_asked(
+    frame: None,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """An image with no texExpToPng shows the continuous problem as text in the
+    "Double integral" window."""
+    written: list[str] = []
+    real_text_wrapped: typing.Callable[[str], None] = imgui.text_wrapped
+
+    def record(text: str) -> None:
+        written.append(text)
+        real_text_wrapped(text)
+
+    monkeypatch.setattr(imgui, "text_wrapped", record)
+    shown: double_integral.DoubleIntegralState = double_integral.DoubleIntegralState()
+    formulas: double_integral.ContinuousFormulas | None = (
+        double_integral.continuous_formulas(
+            product,
+            shown.a,
+            shown.b,
+            shown.c,
+            shown.d,
+            shown.inner,
+        )
+    )
+    assert formulas is not None
+    double_integral.draw_problem_window(
+        shown,
+        product,
+        4.0,
+        window_anchor=(0.0, 0.0),
+        formula_text=formulas.text,
+    )
+    assert written[-3:] == [
+        "integral from x = 0 to 2 of integral from y = 0 to 2 of x * y dy dx = 4",
+        "g(x) = integral from y = 0 to 2 of x * y dy = 2 * x",
+        "integral from x = 0 to 2 of g(x) dx = 4",
+    ]
+
+
+@pytest.mark.parametrize("fn", [product, bowl])
+@pytest.mark.parametrize(
+    "inner",
+    [double_integral.InnerVariable.Y, double_integral.InnerVariable.X],
+)
+def test_formulas_name_the_order_and_write_every_star(
+    fn: typing.Callable[[Real, Real], Real],
+    inner: double_integral.InnerVariable,
+) -> None:
+    """Two integrands, in both orders: the iterated integral
+    names both variables in the order integrated, and no product is written by
+    juxtaposition (SymPy's default)."""
+    formulas: double_integral.ContinuousFormulas | None = (
+        double_integral.continuous_formulas(fn, 0.0, 2.0, 0.0, 2.0, inner)
+    )
+    assert formulas is not None
+    order: str = (
+        r"\, dy \, dx" if inner is double_integral.InnerVariable.Y else r"\, dx \, dy"
+    )
+    assert order in formulas.iterated
+    assert r"x y" not in formulas.iterated and r"2 x" not in formulas.reduced
