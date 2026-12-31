@@ -24,8 +24,9 @@ generation (7.2 KB).
   Operators cheat-sheet and the full `make` command + gate list earn their inline place
   every session.
 - **The coding standard's judgment-call prose went to a new shared cross-project doc**,
-  github.com/billsix/runClaudeInContainer `tasks/reference/python-coding-standard.md`,
-  rather than being folded into the 60 KB `design-decisions.md`; it cross-links
+  github.com/billsix/runClaudeInContainer
+  `tasks/reference/coding-standards/python-coding-standard.md`, rather than being folded
+  into the 60 KB `design-decisions.md`; it cross-links
   `tasks/reference/conditional-refactoring-rules.md` and
   `tasks/reference/type-annotation-exemptions.md`. (gacalc's own worked examples later
   got `tasks/reference/python-coding-standard-gacalc.md`.)

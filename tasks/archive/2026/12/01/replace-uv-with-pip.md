@@ -7,14 +7,14 @@
 and the new rule)
 
 The image no longer uses uv. Per runClaudeInContainer
-`tasks/reference/python-coding-standard.md` ("Pin direct dependencies"), the
-`Dockerfile` installs packages into the `--system-site-packages` `/venv` with
-`pip install --force-reinstall -c constraints.txt` (the early setuptools/wheel install,
-the pinned dependency layer, nanobind and sphinx), and gacalc itself with plain
-`pip install --no-deps --no-build-isolation .`. The entry scripts' editable installs
-(`entrypoint/shell.sh`, `jupyter.sh`, `docs.sh`, `install-epix.sh`) are plain
-`pip install --quiet --no-deps --no-index --no-build-isolation -e .`. The pip cache
-mount is `/root/.cache/pip`, `UV_LINK_MODE` is gone, the image sets
+`tasks/reference/coding-standards/python-coding-standard.md` ("Pin direct
+dependencies"), the `Dockerfile` installs packages into the `--system-site-packages`
+`/venv` with `pip install --force-reinstall -c constraints.txt` (the early
+setuptools/wheel install, the pinned dependency layer, nanobind and sphinx), and gacalc
+itself with plain `pip install --no-deps --no-build-isolation .`. The entry scripts'
+editable installs (`entrypoint/shell.sh`, `jupyter.sh`, `docs.sh`, `install-epix.sh`)
+are plain `pip install --quiet --no-deps --no-index --no-build-isolation -e .`. The pip
+cache mount is `/root/.cache/pip`, `UV_LINK_MODE` is gone, the image sets
 `PIP_DISABLE_PIP_VERSION_CHECK=1`, and `uv` left `entrypoint/01-install-base.sh`.
 
 pip cannot install a pyproject's dependencies without the project, and the dependency

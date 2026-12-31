@@ -9,14 +9,15 @@ it". Deferred on 2026-11-14 so the maintainer could be present; approved and run
 ## What this did
 
 Five rules entered the shared Python standard on 2026-11-06
-(github.com/billsix/runClaudeInContainer, `tasks/reference/python-coding-standard.md`:
-"Inline a value used once, and name it in a comment instead of a binding" and "What
-earns an extraction"): inline a binding used once; a binding used twice does not
-automatically earn a name; declare a name at the point of use; nest a helper with one
-caller inside that caller; shadow deliberately when nesting. The task surveyed the
-hand-written Python in `src/gacalc/` (not the generated `g*.py`), `tools/`, `tests/`,
-`notebooks/`, `book/figures/epix/` and `examples/`, and refactored without changing
-behaviour. The vendored Emacs tree and `proofs/` (Lean) are out of scope.
+(github.com/billsix/runClaudeInContainer,
+`tasks/reference/coding-standards/python-coding-standard.md`: "Inline a value used once,
+and name it in a comment instead of a binding" and "What earns an extraction"): inline a
+binding used once; a binding used twice does not automatically earn a name; declare a
+name at the point of use; nest a helper with one caller inside that caller; shadow
+deliberately when nesting. The task surveyed the hand-written Python in `src/gacalc/`
+(not the generated `g*.py`), `tools/`, `tests/`, `notebooks/`, `book/figures/epix/` and
+`examples/`, and refactored without changing behaviour. The vendored Emacs tree and
+`proofs/` (Lean) are out of scope.
 
 ## Decisions, in order (William Emerison Six <billsix@gmail.com>, 2026-11-25)
 

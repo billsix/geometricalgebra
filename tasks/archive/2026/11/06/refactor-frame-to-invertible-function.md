@@ -59,9 +59,9 @@ declare at use, nest and shadow").
 ## Knowledge extracted to the shared layer (in both sandbox repos)
 
 - github.com/billsix/runClaudeInContainer:
-  - github.com/billsix/runClaudeInContainer `tasks/reference/python-coding-standard.md`:
-    the inline-once section rewritten around decisions 1, 2 and 6; two bullets for
-    decisions 3 and 7.
+  - github.com/billsix/runClaudeInContainer
+    `tasks/reference/coding-standards/python-coding-standard.md`: the inline-once
+    section rewritten around decisions 1, 2 and 6; two bullets for decisions 3 and 7.
   - github.com/billsix/runClaudeInContainer `tasks/reference/code-style-conventions.md`:
     a new language-agnostic section "Names: inline what is used once, declare at the
     point of use, nest and shadow".

@@ -41,10 +41,10 @@ without the name.
 
 The lesson was slated for the **Python coding standard** reference doc in **both**
 github.com/billsix/runClaudeInContainer and github.com/billsix/runCrushInContainer
-(canonical `tasks/reference/python-coding-standard.md` + byte-identical mirror): a
-**single-use local variable, defined and then used immediately**, should by default be
-**inlined and used as a value**; exceptions are allowed when the name genuinely serves a
-purpose (documents a non-obvious intermediate, or is reused) — discretion, defaulting to
-inline. It was deferred to the single cross-repo pass after the four Gn/frame tasks were
-accepted, per the maintainer's "update docs once I'm satisfied" framing (shared with the
-sibling tasks).
+(canonical `tasks/reference/coding-standards/python-coding-standard.md` + byte-identical
+mirror): a **single-use local variable, defined and then used immediately**, should by
+default be **inlined and used as a value**; exceptions are allowed when the name
+genuinely serves a purpose (documents a non-obvious intermediate, or is reused) —
+discretion, defaulting to inline. It was deferred to the single cross-repo pass after
+the four Gn/frame tasks were accepted, per the maintainer's "update docs once I'm
+satisfied" framing (shared with the sibling tasks).

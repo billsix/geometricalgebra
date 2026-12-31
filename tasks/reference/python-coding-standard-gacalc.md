@@ -2,11 +2,11 @@
 
 **Reference document.** gacalc's own worked examples and repo-specific details for the
 shared cross-project Python standard. Read this *together with* the shared doc
-`runClaudeInContainer/tasks/reference/python-coding-standard.md` (canonical:
-github.com/billsix/runClaudeInContainer): the shared doc holds the portable rules; this
-doc holds gacalc's worked examples, file paths, and type-layer specifics. Moved out of
-the shared doc on 2026-10-12 so that doc stays portable (William Emerison Six
-<billsix@gmail.com>). Each section names the shared rule it illustrates. Update in
+`runClaudeInContainer/tasks/reference/coding-standards/python-coding-standard.md`
+(canonical: github.com/billsix/runClaudeInContainer): the shared doc holds the portable
+rules; this doc holds gacalc's worked examples, file paths, and type-layer specifics.
+Moved out of the shared doc on 2026-10-12 so that doc stays portable (William Emerison
+Six <billsix@gmail.com>). Each section names the shared rule it illustrates. Update in
 place.
 
 ## Reduce with `sum`/`math.prod` — worked example
@@ -249,9 +249,10 @@ shows the plain repr. ruff's `T201` enforces it
 ## A wrapped call stacks one argument per line (2026-12-04)
 
 The shared standard's "A wrapped call stacks its arguments one per line" rule
-(github.com/billsix/runClaudeInContainer `tasks/reference/python-coding-standard.md`)
-was applied here first: 433 trailing commas in 91 files, then one `ruff format` commit
-(listed in `.git-blame-ignore-revs`). Record:
+(github.com/billsix/runClaudeInContainer
+`tasks/reference/coding-standards/python-coding-standard.md`) was applied here first:
+433 trailing commas in 91 files, then one `ruff format` commit (listed in
+`.git-blame-ignore-revs`). Record:
 `tasks/archive/2026/12/04/python-format-arguments-stacked-under-open-bracket.md`.
 
 ## Cross-links (gacalc)

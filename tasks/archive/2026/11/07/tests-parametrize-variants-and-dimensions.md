@@ -7,8 +7,8 @@ for it to be done in the same session). **Completed:** 2026-11-07.
 
 The survey found test families worth folding, so they were folded, and the technique
 went into the shared Python coding standard (github.com/billsix/runClaudeInContainer
-`tasks/reference/python-coding-standard.md`, section "Tests: parametrize over the
-variants, don't copy the test", mirrored byte-identically to
+`tasks/reference/coding-standards/python-coding-standard.md`, section "Tests:
+parametrize over the variants, don't copy the test", mirrored byte-identically to
 github.com/billsix/runCrushInContainer's two copies). The gacalc worked examples are in
 `tasks/reference/python-coding-standard-gacalc.md`. The standard went to the shared doc,
 not the personal overlay in the dotfiles repo, because the rule is portable.
