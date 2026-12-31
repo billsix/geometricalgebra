@@ -126,6 +126,26 @@ theorem eq_sum_rVectorPart (a : G1) :
     -- each is a grade part of `a`
     _ = add (rVectorPart 0 a) (rVectorPart 1 a) := rfl
 
+/-! The grade parts, and the product of any two of them, multiplied out. `wedge` and `inner`
+    are sums of these with one grade kept of each. -/
+
+theorem rVectorPart_0 (a : G1) : rVectorPart 0 a = ⟨a.s, 0⟩ := rfl
+theorem rVectorPart_1 (a : G1) : rVectorPart 1 a = ⟨0, a.c1⟩ := rfl
+theorem rVectorPart_above (r : ℕ) (a : G1) : rVectorPart (r + 2) a = ⟨0, 0⟩ := rfl
+
+theorem mul_grades_0_0 (a b : G1) : mul (rVectorPart 0 a) (rVectorPart 0 b) =
+    ⟨a.s * b.s, 0⟩ := by
+  simp only [mul_table, rVectorPart_0]; ext <;> ring
+theorem mul_grades_0_1 (a b : G1) : mul (rVectorPart 0 a) (rVectorPart 1 b) =
+    ⟨0, a.s * b.c1⟩ := by
+  simp only [mul_table, rVectorPart_0, rVectorPart_1]; ext <;> ring
+theorem mul_grades_1_0 (a b : G1) : mul (rVectorPart 1 a) (rVectorPart 0 b) =
+    ⟨0, a.c1 * b.s⟩ := by
+  simp only [mul_table, rVectorPart_0, rVectorPart_1]; ext <;> ring
+theorem mul_grades_1_1 (a b : G1) : mul (rVectorPart 1 a) (rVectorPart 1 b) =
+    ⟨a.c1 * b.c1, 0⟩ := by
+  simp only [mul_table, rVectorPart_1]; ext <;> ring
+
 /-- The outer (wedge) product of any two multivectors of 𝒢₁ (H&S eq. 1.22):
     `⟨⟨a⟩_r * ⟨b⟩_s⟩_(r+s)` summed over the grades `r` and `s` from 0 to 1, written
     out. A term with `r + s` above 1 is a grade part that 𝒢₁ does not have, so it is
@@ -137,10 +157,41 @@ noncomputable def wedge (a b : G1) : G1 :=
     (add (rVectorPart (1 + 0) (mul (rVectorPart 1 a) (rVectorPart 0 b)))
       (rVectorPart (1 + 1) (mul (rVectorPart 1 a) (rVectorPart 1 b))))
 
+-- chain
 /-- `wedge` in coordinates: what the sum over grades comes to, blade by blade. The same table
     gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). -/
 theorem wedge_table (a b : G1) : wedge a b = ⟨a.s * b.s, a.c1 * b.s + a.s * b.c1⟩ := by
-  simp only [wedge, rVectorPart, mul_table, add]; ext <;> ring
+  calc wedge a b
+    -- the definition: the grade `r + s` part of each product of grade parts
+    _ = add
+      (add (rVectorPart (0 + 0) (mul (rVectorPart 0 a) (rVectorPart 0 b)))
+        (rVectorPart (0 + 1) (mul (rVectorPart 0 a) (rVectorPart 1 b))))
+      (add (rVectorPart (1 + 0) (mul (rVectorPart 1 a) (rVectorPart 0 b)))
+        (rVectorPart (1 + 1) (mul (rVectorPart 1 a) (rVectorPart 1 b)))) := rfl
+    -- multiply the grade parts, each product a list of coefficients
+    _ = add
+      (add (rVectorPart 0 ⟨a.s * b.s, 0⟩)
+        (rVectorPart 1 ⟨0, a.s * b.c1⟩))
+      (add (rVectorPart 1 ⟨0, a.c1 * b.s⟩)
+        (rVectorPart 2 ⟨a.c1 * b.c1, 0⟩)) := by
+        rw [mul_grades_0_0, mul_grades_0_1, mul_grades_1_0, mul_grades_1_1]
+    -- keep the one grade of each product; there is no grade above 1
+    _ = add
+      (add ⟨a.s * b.s, 0⟩
+        ⟨0, a.s * b.c1⟩)
+      (add ⟨0, a.c1 * b.s⟩
+        ⟨0, 0⟩) := by
+        simp only [rVectorPart_0, rVectorPart_1, rVectorPart_above]
+    -- add them, coefficient by coefficient
+    _ = ⟨a.s * b.s + 0 + (0 + 0),
+        0 + a.s * b.c1 + (a.c1 * b.s + 0)⟩ := rfl
+    -- adding 0 changes nothing
+    _ = ⟨a.s * b.s,
+        a.s * b.c1 + a.c1 * b.s⟩ := by
+        simp only [_root_.add_zero, _root_.zero_add]
+    -- the same terms in the table's order (ring: + and * are commutative and associative,
+    -- * is distributive over +)
+    _ = _ := G1.ext (by ring) (by ring)
 
 /-- Hestenes' inner product of any two multivectors of 𝒢₁ (H&S eq. 1.21):
     `⟨⟨a⟩_r * ⟨b⟩_s⟩_|r−s|` summed over the grades `r` and `s` from 1 to 1, written out
@@ -151,10 +202,19 @@ theorem wedge_table (a b : G1) : wedge a b = ⟨a.s * b.s, a.c1 * b.s + a.s * b.
 noncomputable def inner (a b : G1) : G1 :=
   rVectorPart 0 (mul (rVectorPart 1 a) (rVectorPart 1 b))
 
+-- chain
 /-- `inner` in coordinates: what the sum over grades comes to, blade by blade. The same table
     gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). -/
 theorem inner_table (a b : G1) : inner a b = ⟨a.c1 * b.c1, 0⟩ := by
-  simp only [inner, rVectorPart, mul_table]; ext <;> ring
+  calc inner a b
+    -- the definition: the grade `|r−s|` part of each product of grade parts, from grade 1
+    _ = rVectorPart 0 (mul (rVectorPart 1 a) (rVectorPart 1 b)) := rfl
+    -- multiply the grade parts, each product a list of coefficients
+    _ = rVectorPart 0 ⟨a.c1 * b.c1, 0⟩ := by
+        rw [mul_grades_1_1]
+    -- keep the one grade of each product
+    _ = ⟨a.c1 * b.c1, 0⟩ := by
+        simp only [rVectorPart_0]
 
 /-- The dot product `a·b` of any two multivectors of 𝒢₁: a spelling of `inner`, as
     Python's `dot` is a spelling of `inner_product`. Its value is a multivector; for two
@@ -168,10 +228,22 @@ noncomputable def dot (a b : G1) : G1 := inner a b
 noncomputable def reverse (a : G1) : G1 :=
   add (rVectorPart 0 a) (rVectorPart 1 a)
 
+-- chain
 /-- `reverse` in coordinates: what the signed sum of grade parts comes to, blade by blade.
     Every coefficient stays: in 𝒢₁ the reverse changes nothing. -/
 theorem reverse_table (a : G1) : reverse a = ⟨a.s, a.c1⟩ := by
-  simp only [reverse, rVectorPart, add]; ext <;> ring
+  calc reverse a
+    -- the definition: each grade part with its sign
+    _ = add (rVectorPart 0 a) (rVectorPart 1 a) := rfl
+    -- each grade part is a list of coefficients
+    _ = add ⟨a.s, 0⟩
+      ⟨0, a.c1⟩ := by
+        rw [rVectorPart_0, rVectorPart_1]
+    -- add them, coefficient by coefficient
+    _ = ⟨a.s + 0, 0 + a.c1⟩ := rfl
+    -- adding 0 changes nothing
+    _ = ⟨a.s, a.c1⟩ := by
+        simp only [_root_.add_zero, _root_.zero_add]
 
 /-! ### Magnitude (squared is the primitive) -/
 

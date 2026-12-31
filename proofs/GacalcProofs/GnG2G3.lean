@@ -38,6 +38,13 @@ theorem sum_range_four {M : Type*} [AddCommMonoid M] (f : ℕ → M) :
     ∑ r ∈ range 4, f r = f 0 + f 1 + f 2 + f 3 := by
   simp [Finset.sum_range_succ]
 
+/-! The sign `(−1)^(r*(r−1)/2)` that the reverse gives grade `r`. Grades 0 and 1 have the
+    same exponent, 0, so `reverse_sign_0` serves both. -/
+
+theorem reverse_sign_0 : (-1 : ℝ) ^ (0 * (0 - 1) / 2) = 1 := by norm_num
+theorem reverse_sign_2 : (-1 : ℝ) ^ (2 * (2 - 1) / 2) = -1 := by norm_num
+theorem reverse_sign_3 : (-1 : ℝ) ^ (3 * (3 - 1) / 2) = -1 := by norm_num
+
 /-! ### 𝒢₁ -/
 
 /-- The 2 blades of 𝒢₁, listed. -/
@@ -72,10 +79,36 @@ theorem toG1_smul (k : ℝ) (A : Gn 1) : toG1 (k • A) = G1.smul k (toG1 A) := 
 theorem toG1_one : toG1 (1 : Gn 1) = G1.one := by
   ext <;> simp [toG1, G1.one, one_apply]
 
-/-- The reverse changes nothing in 𝒢₁, as `G1.reverse_table` says. -/
+/-- The grade part: the coefficients on the blades of `r` basis vectors, as `G1.lean` lists them. -/
+theorem toG1_gradePart (r : ℕ) (A : Gn 1) :
+    toG1 (gradePart r A) = G1.rVectorPart r (toG1 A) := by
+  rcases r with _ | _ | r <;> ext <;> simp [toG1, gradePart, G1.rVectorPart,
+    show (∅ : Blade 1).card = 0 from by decide,
+    show ({0} : Blade 1).card = 1 from by decide]
+
+-- chain
+/-- **The reverse** (H&S eq. 1.19): grade `r` takes the sign `(−1)^(r*(r−1)/2)`, and the sum over
+    grades, written out, is the definition in `G1.lean`. -/
 theorem toG1_reverse (A : Gn 1) : toG1 (reverse A) = G1.reverse (toG1 A) := by
-  ext <;> simp [toG1, G1.reverse_table, reverse, show sign (∅ : Blade 1) (∅ : Blade 1) = 1 from by decide,
-    show sign ({0} : Blade 1) ({0} : Blade 1) = 1 from by decide]
+  calc toG1 (reverse A)
+    -- the reverse is the signed sum of the grade parts
+    _ = toG1 (∑ r ∈ range 2, ((-1 : ℝ) ^ (r * (r - 1) / 2)) • gradePart r A) := by
+        rw [reverse_eq_sum_gradePart]
+    -- the sum written out
+    _ = toG1 (((-1 : ℝ) ^ (0 * (0 - 1) / 2)) • gradePart 0 A
+          + ((-1 : ℝ) ^ (1 * (1 - 1) / 2)) • gradePart 1 A) := by
+        rw [sum_range_two]
+    -- the sign of each grade (the exponent is 0 for grades 0 and 1)
+    _ = toG1 ((1 : ℝ) • gradePart 0 A + (1 : ℝ) • gradePart 1 A) := by
+        rw [reverse_sign_0]
+    -- 1 times a multivector is itself
+    _ = toG1 (gradePart 0 A + gradePart 1 A) := by
+        simp only [one_smul]
+    -- sums and grade parts become those of `G1.lean`
+    _ = G1.add (G1.rVectorPart 0 (toG1 A)) (G1.rVectorPart 1 (toG1 A)) := by
+        simp only [toG1_add, toG1_gradePart]
+    -- which is the definition of the reverse there
+    _ = G1.reverse (toG1 A) := rfl
 
 /-- `G1.lean` takes the plain-number part of `A*A~`, 𝒢ₙ of `A~*A`; they are the same number. -/
 theorem toG1_normSq (A : Gn 1) : G1.normSq (toG1 A) = normSq A := by
@@ -89,13 +122,6 @@ theorem toG1_scalarProduct (a b : Gn 1) : G1.scalarProduct (toG1 a) (toG1 b) = s
 
 theorem isVector_toG1 {a : Gn 1} (ha : IsVector a) : G1.IsVector (toG1 a) :=
   ha _ (by decide)
-
-/-- The grade part: the coefficients on the blades of `r` basis vectors, as `G1.lean` lists them. -/
-theorem toG1_gradePart (r : ℕ) (A : Gn 1) :
-    toG1 (gradePart r A) = G1.rVectorPart r (toG1 A) := by
-  rcases r with _ | _ | r <;> ext <;> simp [toG1, gradePart, G1.rVectorPart,
-    show (∅ : Blade 1).card = 0 from by decide,
-    show ({0} : Blade 1).card = 1 from by decide]
 
 -- chain
 /-- **The outer product of any two multivectors of 𝒢₁** (H&S eq. 1.22) is `G1.wedge`: the double
@@ -197,6 +223,54 @@ theorem vector_eq_coords {a : Gn 1} (ha : IsVector a) :
   rcases hS with rfl | rfl <;>
     simp (decide := true) [e, ha (∅ : Blade 1) (by decide)]
 
+-- chain
+/-- **The product of two vectors of 𝒢₁ in coordinates**: a number. -/
+theorem mul_coords (x₁ y₁ : ℝ) :
+    (x₁ • e₁) * (y₁ • e₁)
+      = (x₁ * y₁) • 1 := by
+  calc (x₁ • e₁) * (y₁ • e₁)
+    -- numbers move to the front
+    _ = (x₁ * y₁) • (e₁ * e₁) := by
+        simp only [smul_mul_smul_comm]
+    -- the products of the basis vectors
+    _ = (x₁ * y₁) • 1 := by
+        simp only [e1_mul_e1]
+
+-- chain
+/-- **The scalar product of two vectors, from its definition `⟨a*b⟩₀` (H&S eq. 1.44) to
+    coordinates.** -/
+theorem scalarProduct_coords {a b : Gn 1} (ha : IsVector a) (hb : IsVector b) :
+    scalarProduct a b = a ({0} : Blade 1) * b ({0} : Blade 1) := by
+  calc scalarProduct a b
+    -- the definition: the coefficient of 1 in the product
+    _ = (a * b) ∅ := rfl
+    -- a vector in coordinates
+    _ = ((a ({0} : Blade 1) • e₁)
+          * (b ({0} : Blade 1) • e₁)) ∅ := by
+        rw [← vector_eq_coords ha, ← vector_eq_coords hb]
+    -- the product in coordinates, above
+    _ = ((a ({0} : Blade 1) * b ({0} : Blade 1)) • (1 : Gn 1)) ∅ := by
+        rw [mul_coords]
+    -- the coefficient of a sum, term by term
+    _ = (a ({0} : Blade 1) * b ({0} : Blade 1)) * (1 : Gn 1) ∅ := rfl
+    -- the coefficient of 1 is 1 in `1`
+    _ = (a ({0} : Blade 1) * b ({0} : Blade 1)) * 1 := by
+        rw [one_apply_empty]
+    -- a number times 1 is itself
+    _ = a ({0} : Blade 1) * b ({0} : Blade 1) := by
+        simp only [mul_one]
+
+-- chain
+/-- The inner product of two vectors in coordinates: their scalar product, as a multiple of
+    `1`. -/
+theorem inner_vec_coords {a b : Gn 1} (ha : IsVector a) (hb : IsVector b) :
+    inner a b = (a ({0} : Blade 1) * b ({0} : Blade 1)) • 1 := by
+  calc inner a b
+    -- on two vectors the one term left is the scalar part of `a*b`
+    _ = scalarProduct a b • 1 := inner_vec ha hb
+    -- the scalar product in coordinates, above
+    _ = (a ({0} : Blade 1) * b ({0} : Blade 1)) • 1 := by rw [scalarProduct_coords ha hb]
+
 end Dim1
 
 /-! `toG1` of each basis blade, and of a vector given by its coordinates. -/
@@ -257,9 +331,39 @@ theorem toG2_smul (k : ℝ) (A : Gn 2) : toG2 (k • A) = G2.smul k (toG2 A) := 
 theorem toG2_one : toG2 (1 : Gn 2) = G2.one := by
   ext <;> simp [toG2, G2.one, one_apply]
 
-/-- The reverse: `(−1)^(r*(r−1)/2)` on grade `r` is the sign pattern written out in `G2.lean`. -/
+/-- The grade part: the coefficients on the blades of `r` basis vectors, as `G2.lean` lists them. -/
+theorem toG2_gradePart (r : ℕ) (A : Gn 2) :
+    toG2 (gradePart r A) = G2.rVectorPart r (toG2 A) := by
+  rcases r with _ | _ | _ | r <;> ext <;> simp [toG2, gradePart, G2.rVectorPart, G2.add, G2.smul, G2.one, G2.e_1, G2.e_2, G2.e_12,
+    show (∅ : Blade 2).card = 0 from by decide,
+    show ({0} : Blade 2).card = 1 from by decide,
+    show ({1} : Blade 2).card = 1 from by decide,
+    show ({0, 1} : Blade 2).card = 2 from by decide]
+
+-- chain
+/-- **The reverse** (H&S eq. 1.19): grade `r` takes the sign `(−1)^(r*(r−1)/2)`, and the sum over
+    grades, written out, is the definition in `G2.lean`. -/
 theorem toG2_reverse (A : Gn 2) : toG2 (reverse A) = G2.reverse (toG2 A) := by
-  ext <;> simp [toG2, G2.reverse_table, reverse, show sign (∅ : Blade 2) (∅ : Blade 2) = 1 from by decide, show sign ({0} : Blade 2) ({0} : Blade 2) = 1 from by decide, show sign ({1} : Blade 2) ({1} : Blade 2) = 1 from by decide, show sign ({0, 1} : Blade 2) ({0, 1} : Blade 2) = -1 from by decide]
+  calc toG2 (reverse A)
+    -- the reverse is the signed sum of the grade parts
+    _ = toG2 (∑ r ∈ range 3, ((-1 : ℝ) ^ (r * (r - 1) / 2)) • gradePart r A) := by
+        rw [reverse_eq_sum_gradePart]
+    -- the sum written out
+    _ = toG2 (((-1 : ℝ) ^ (0 * (0 - 1) / 2)) • gradePart 0 A
+          + ((-1 : ℝ) ^ (1 * (1 - 1) / 2)) • gradePart 1 A
+          + ((-1 : ℝ) ^ (2 * (2 - 1) / 2)) • gradePart 2 A) := by
+        rw [sum_range_three]
+    -- the sign of each grade (the exponent is 0 for grades 0 and 1)
+    _ = toG2 ((1 : ℝ) • gradePart 0 A + (1 : ℝ) • gradePart 1 A + (-1 : ℝ) • gradePart 2 A) := by
+        rw [reverse_sign_0, reverse_sign_2]
+    -- 1 times a multivector is itself, and −1 times it is its negative
+    _ = toG2 (gradePart 0 A + gradePart 1 A + -gradePart 2 A) := by
+        simp only [one_smul, neg_one_smul]
+    -- sums, negatives and grade parts become those of `G2.lean`
+    _ = G2.add (G2.add (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 1 (toG2 A))) (G2.neg (G2.rVectorPart 2 (toG2 A))) := by
+        simp only [toG2_add, toG2_neg, toG2_gradePart]
+    -- which is the definition of the reverse there
+    _ = G2.reverse (toG2 A) := rfl
 
 /-- `G2.lean` takes the plain-number part of `A*A~`, 𝒢ₙ of `A~*A`; they are the same number. -/
 theorem toG2_normSq (A : Gn 2) : G2.normSq (toG2 A) = normSq A := by
@@ -273,15 +377,6 @@ theorem toG2_scalarProduct (a b : Gn 2) : G2.scalarProduct (toG2 a) (toG2 b) = s
 
 theorem isVector_toG2 {a : Gn 2} (ha : IsVector a) : G2.IsVector (toG2 a) :=
   ⟨ha _ (by decide), ha _ (by decide)⟩
-
-/-- The grade part: the coefficients on the blades of `r` basis vectors, as `G2.lean` lists them. -/
-theorem toG2_gradePart (r : ℕ) (A : Gn 2) :
-    toG2 (gradePart r A) = G2.rVectorPart r (toG2 A) := by
-  rcases r with _ | _ | _ | r <;> ext <;> simp [toG2, gradePart, G2.rVectorPart, G2.add, G2.smul, G2.one, G2.e_1, G2.e_2, G2.e_12,
-    show (∅ : Blade 2).card = 0 from by decide,
-    show ({0} : Blade 2).card = 1 from by decide,
-    show ({1} : Blade 2).card = 1 from by decide,
-    show ({0, 1} : Blade 2).card = 2 from by decide]
 
 -- chain
 /-- **The outer product of any two multivectors of 𝒢₂** (H&S eq. 1.22) is `G2.wedge`: the double
@@ -456,6 +551,134 @@ theorem vector_eq_coords {a : Gn 2} (ha : IsVector a) :
   rcases hS with rfl | rfl | rfl | rfl <;>
     simp (decide := true) [e, ha (∅ : Blade 2) (by decide), ha ({0, 1} : Blade 2) (by decide)]
 
+-- chain
+/-- **The product of two vectors of 𝒢₂ in coordinates**: a number and a multiple of each `eᵢ*eⱼ`. -/
+theorem mul_coords (x₁ x₂ y₁ y₂ : ℝ) :
+    (x₁ • e₁ + x₂ • e₂) * (y₁ • e₁ + y₂ • e₂)
+      = (x₁ * y₁ + x₂ * y₂) • 1 + (x₁ * y₂ - x₂ * y₁) • e₁₂ := by
+  calc (x₁ • e₁ + x₂ • e₂) * (y₁ • e₁ + y₂ • e₂)
+    -- the product distributes over the sums
+    _ = (x₁ • e₁ * (y₁ • e₁) + x₁ • e₁ * (y₂ • e₂))
+          + (x₂ • e₂ * (y₁ • e₁) + x₂ • e₂ * (y₂ • e₂)) := by
+        rw [add_mul, mul_add, mul_add]
+    -- numbers move to the front
+    _ = ((x₁ * y₁) • (e₁ * e₁) + (x₁ * y₂) • (e₁ * e₂))
+          + ((x₂ * y₁) • (e₂ * e₁) + (x₂ * y₂) • (e₂ * e₂)) := by
+        simp only [smul_mul_smul_comm]
+    -- the products of the basis vectors
+    _ = ((x₁ * y₁) • 1 + (x₁ * y₂) • e₁₂)
+          + ((x₂ * y₁) • -e₁₂ + (x₂ * y₂) • 1) := by
+        simp only [e1_mul_e1, e1_mul_e2, e2_mul_e1, e2_mul_e2]
+    -- collect the terms on each blade (module: the vector-space laws)
+    _ = (x₁ * y₁ + x₂ * y₂) • 1 + (x₁ * y₂ - x₂ * y₁) • e₁₂ := by module
+
+-- chain
+/-- The grade-2 part of that product. -/
+theorem gradePart_two_mul_coords (x₁ x₂ y₁ y₂ : ℝ) :
+    gradePart 2 ((x₁ • e₁ + x₂ • e₂) * (y₁ • e₁ + y₂ • e₂))
+      = (x₁ * y₂ - x₂ * y₁) • e₁₂ := by
+  calc gradePart 2 ((x₁ • e₁ + x₂ • e₂) * (y₁ • e₁ + y₂ • e₂))
+    -- the product in coordinates
+    _ = gradePart 2 ((x₁ * y₁ + x₂ * y₂) • 1 + (x₁ * y₂ - x₂ * y₁) • e₁₂) := by rw [mul_coords]
+    -- the grade part of a sum, term by term
+    _ = (x₁ * y₁ + x₂ * y₂) • gradePart 2 1
+          + (x₁ * y₂ - x₂ * y₁) • gradePart 2 e₁₂ := by
+        simp only [gradePart_add, gradePart_smul]
+    -- keep grade 2: `1` has grade 0, `eᵢ*eⱼ` has grade 2
+    _ = (x₁ * y₁ + x₂ * y₂) • 0
+          + (x₁ * y₂ - x₂ * y₁) • e₁₂ := by
+        rw [← e_empty, gradePart_e_of_card_ne (by decide), gradePart_e_of_card (by decide)]
+    -- a multiple of 0 is 0, and adding 0 changes nothing
+    _ = (x₁ * y₂ - x₂ * y₁) • e₁₂ := by
+        simp only [smul_zero, zero_add]
+
+-- chain
+/-- **The outer product of two vectors, from Hestenes' definition (H&S eq. 1.22) to
+    coordinates.** -/
+theorem outer_vec_coords {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
+    outer a b
+      = (a ({0} : Blade 2) * b ({1} : Blade 2) - a ({1} : Blade 2) * b ({0} : Blade 2)) • e₁₂ := by
+  have ha0 : gradePart 0 a = 0 := gradePart_of_isVector_of_ne ha (by decide)
+  have ha2 : gradePart 2 a = 0 := gradePart_of_isVector_of_ne ha (by decide)
+  have hb0 : gradePart 0 b = 0 := gradePart_of_isVector_of_ne hb (by decide)
+  have hb2 : gradePart 2 b = 0 := gradePart_of_isVector_of_ne hb (by decide)
+  calc outer a b
+    -- the definition of the outer product at `n = 2`
+    _ = ∑ r ∈ range 3, ∑ s ∈ range 3, gradePart (r + s) (gradePart r a * gradePart s b) := rfl
+    -- the sum written out
+    _ = (gradePart (0 + 0) (gradePart 0 a * gradePart 0 b)
+            + gradePart (0 + 1) (gradePart 0 a * gradePart 1 b)
+            + gradePart (0 + 2) (gradePart 0 a * gradePart 2 b))
+          + (gradePart (1 + 0) (gradePart 1 a * gradePart 0 b)
+            + gradePart (1 + 1) (gradePart 1 a * gradePart 1 b)
+            + gradePart (1 + 2) (gradePart 1 a * gradePart 2 b))
+          + (gradePart (2 + 0) (gradePart 2 a * gradePart 0 b)
+            + gradePart (2 + 1) (gradePart 2 a * gradePart 1 b)
+            + gradePart (2 + 2) (gradePart 2 a * gradePart 2 b)) := by
+        rw [sum_range_three, sum_range_three, sum_range_three, sum_range_three]
+    -- `a` and `b` are vectors: every grade part but the first is 0
+    _ = (gradePart (0 + 0) (0 * 0)
+            + gradePart (0 + 1) (0 * gradePart 1 b)
+            + gradePart (0 + 2) (0 * 0))
+          + (gradePart (1 + 0) (gradePart 1 a * 0)
+            + gradePart (1 + 1) (gradePart 1 a * gradePart 1 b)
+            + gradePart (1 + 2) (gradePart 1 a * 0))
+          + (gradePart (2 + 0) (0 * 0)
+            + gradePart (2 + 1) (0 * gradePart 1 b)
+            + gradePart (2 + 2) (0 * 0)) := by
+        rw [ha0, ha2, hb0, hb2]
+    -- a product with 0 is 0, its grade part is 0, and adding 0 changes nothing
+    _ = gradePart (1 + 1) (gradePart 1 a * gradePart 1 b) := by
+        simp only [zero_mul, mul_zero, gradePart_zero, add_zero, zero_add]
+    -- a vector is its own grade-1 part
+    _ = gradePart 2 (a * b) := by
+        rw [gradePart_one_of_isVector ha, gradePart_one_of_isVector hb]
+    -- a vector in coordinates
+    _ = gradePart 2 ((a ({0} : Blade 2) • e₁ + a ({1} : Blade 2) • e₂)
+          * (b ({0} : Blade 2) • e₁ + b ({1} : Blade 2) • e₂)) := by
+        rw [← vector_eq_coords ha, ← vector_eq_coords hb]
+    -- the grade-2 part of the product, above
+    _ = (a ({0} : Blade 2) * b ({1} : Blade 2) - a ({1} : Blade 2) * b ({0} : Blade 2)) • e₁₂ :=
+        gradePart_two_mul_coords _ _ _ _
+
+-- chain
+/-- **The scalar product of two vectors, from its definition `⟨a*b⟩₀` (H&S eq. 1.44) to
+    coordinates.** -/
+theorem scalarProduct_coords {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
+    scalarProduct a b = a ({0} : Blade 2) * b ({0} : Blade 2) + a ({1} : Blade 2) * b ({1} : Blade 2) := by
+  calc scalarProduct a b
+    -- the definition: the coefficient of 1 in the product
+    _ = (a * b) ∅ := rfl
+    -- a vector in coordinates
+    _ = ((a ({0} : Blade 2) • e₁ + a ({1} : Blade 2) • e₂)
+          * (b ({0} : Blade 2) • e₁ + b ({1} : Blade 2) • e₂)) ∅ := by
+        rw [← vector_eq_coords ha, ← vector_eq_coords hb]
+    -- the product in coordinates, above
+    _ = ((a ({0} : Blade 2) * b ({0} : Blade 2) + a ({1} : Blade 2) * b ({1} : Blade 2)) • (1 : Gn 2)
+          + (a ({0} : Blade 2) * b ({1} : Blade 2) - a ({1} : Blade 2) * b ({0} : Blade 2)) • e₁₂) ∅ := by
+        rw [mul_coords]
+    -- the coefficient of a sum, term by term
+    _ = (a ({0} : Blade 2) * b ({0} : Blade 2) + a ({1} : Blade 2) * b ({1} : Blade 2)) * (1 : Gn 2) ∅
+          + (a ({0} : Blade 2) * b ({1} : Blade 2) - a ({1} : Blade 2) * b ({0} : Blade 2)) * e₁₂ ∅ := rfl
+    -- the coefficient of 1 is 1 in `1` and 0 in every other blade
+    _ = (a ({0} : Blade 2) * b ({0} : Blade 2) + a ({1} : Blade 2) * b ({1} : Blade 2)) * 1
+          + (a ({0} : Blade 2) * b ({1} : Blade 2) - a ({1} : Blade 2) * b ({0} : Blade 2)) * 0 := by
+        rw [one_apply_empty, e_apply_empty (by decide)]
+    -- a number times 1 is itself, a number times 0 is 0, and adding 0 changes nothing
+    _ = a ({0} : Blade 2) * b ({0} : Blade 2) + a ({1} : Blade 2) * b ({1} : Blade 2) := by
+        simp only [mul_one, mul_zero, add_zero]
+
+-- chain
+/-- The inner product of two vectors in coordinates: their scalar product, as a multiple of
+    `1`. -/
+theorem inner_vec_coords {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
+    inner a b = (a ({0} : Blade 2) * b ({0} : Blade 2) + a ({1} : Blade 2) * b ({1} : Blade 2)) • 1 := by
+  calc inner a b
+    -- on two vectors the one term left is the scalar part of `a*b`
+    _ = scalarProduct a b • 1 := inner_vec ha hb
+    -- the scalar product in coordinates, above
+    _ = (a ({0} : Blade 2) * b ({0} : Blade 2) + a ({1} : Blade 2) * b ({1} : Blade 2)) • 1 := by rw [scalarProduct_coords ha hb]
+
 end Dim2
 
 /-! `toG2` of each basis blade, and of a vector given by its coordinates. -/
@@ -472,6 +695,38 @@ theorem toG2_vec (x : Fin 2 → ℝ) : toG2 (vec x) = G2.vec (x 0) (x 1) := by
   · exact vec_singleton x 0
   · exact vec_singleton x 1
   · exact isVector_vec x _ (by decide)
+
+-- chain
+/-- **The wedge of two vectors in `G2.lean`, from Hestenes' definition to coordinates.** -/
+theorem toG2_outer_coords {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
+    toG2 (outer a b) =
+      G2.smul (a ({0} : Blade 2) * b ({1} : Blade 2) - a ({1} : Blade 2) * b ({0} : Blade 2)) G2.e_12 := by
+  calc toG2 (outer a b)
+    -- the outer product of two vectors in coordinates, above
+    _ = toG2 ((a ({0} : Blade 2) * b ({1} : Blade 2) - a ({1} : Blade 2) * b ({0} : Blade 2)) • e ({0, 1} : Blade 2)) := by
+        rw [Dim2.outer_vec_coords ha hb]
+    -- sums and multiples become those of `G2.lean`
+    _ = G2.smul (a ({0} : Blade 2) * b ({1} : Blade 2) - a ({1} : Blade 2) * b ({0} : Blade 2)) (toG2 (e ({0, 1} : Blade 2))) := rfl
+    -- and so do the basis blades
+    _ = G2.smul (a ({0} : Blade 2) * b ({1} : Blade 2) - a ({1} : Blade 2) * b ({0} : Blade 2)) G2.e_12 := by
+        rw [toG2_e12]
+
+-- chain
+/-- **`a*b = a·b + a∧b` crosses to `G2.lean`**: the statement in `Gn` is
+    `Gn.mul_eq_scalarProduct_add_wedge`. -/
+theorem toG2_mul_of_vectors {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
+    toG2 (a * b) = G2.add (G2.scalar (scalarProduct a b)) (G2.wedge (toG2 a) (toG2 b)) := by
+  calc toG2 (a * b)
+    -- the product of two vectors is a number and a wedge
+    _ = toG2 (scalarProduct a b • 1 + wedge a b) := by rw [mul_eq_scalarProduct_add_wedge ha hb]
+    -- sums and multiples become those of `G2.lean`
+    _ = G2.add (G2.smul (scalarProduct a b) (toG2 1)) (toG2 (wedge a b)) := rfl
+    -- and so do `1` and the wedge
+    _ = G2.add (G2.smul (scalarProduct a b) G2.one) (G2.wedge (toG2 a) (toG2 b)) := by
+        rw [toG2_one, toG2_wedge ha hb]
+    -- a multiple of `1` is a scalar
+    _ = G2.add (G2.scalar (scalarProduct a b)) (G2.wedge (toG2 a) (toG2 b)) := by
+        rw [G2.smul_one_eq_scalar]
 
 /-! ### 𝒢₃ -/
 
@@ -542,9 +797,44 @@ theorem toG3_smul (k : ℝ) (A : Gn 3) : toG3 (k • A) = G3.smul k (toG3 A) := 
 theorem toG3_one : toG3 (1 : Gn 3) = G3.one := by
   ext <;> simp [toG3, G3.one, one_apply]
 
-/-- The reverse: `(−1)^(r*(r−1)/2)` on grade `r` is the sign pattern written out in `G3.lean`. -/
+/-- The grade part: the coefficients on the blades of `r` basis vectors, as `G3.lean` lists them. -/
+theorem toG3_gradePart (r : ℕ) (A : Gn 3) :
+    toG3 (gradePart r A) = G3.rVectorPart r (toG3 A) := by
+  rcases r with _ | _ | _ | _ | r <;> ext <;> simp [toG3, gradePart, G3.rVectorPart,
+    show (∅ : Blade 3).card = 0 from by decide,
+    show ({0} : Blade 3).card = 1 from by decide,
+    show ({1} : Blade 3).card = 1 from by decide,
+    show ({2} : Blade 3).card = 1 from by decide,
+    show ({0, 1} : Blade 3).card = 2 from by decide,
+    show ({0, 2} : Blade 3).card = 2 from by decide,
+    show ({1, 2} : Blade 3).card = 2 from by decide,
+    show ({0, 1, 2} : Blade 3).card = 3 from by decide]
+
+-- chain
+/-- **The reverse** (H&S eq. 1.19): grade `r` takes the sign `(−1)^(r*(r−1)/2)`, and the sum over
+    grades, written out, is the definition in `G3.lean`. -/
 theorem toG3_reverse (A : Gn 3) : toG3 (reverse A) = G3.reverse (toG3 A) := by
-  ext <;> simp [toG3, G3.reverse_table, reverse, show sign (∅ : Blade 3) (∅ : Blade 3) = 1 from by decide, show sign ({0} : Blade 3) ({0} : Blade 3) = 1 from by decide, show sign ({1} : Blade 3) ({1} : Blade 3) = 1 from by decide, show sign ({2} : Blade 3) ({2} : Blade 3) = 1 from by decide, show sign ({0, 1} : Blade 3) ({0, 1} : Blade 3) = -1 from by decide, show sign ({0, 2} : Blade 3) ({0, 2} : Blade 3) = -1 from by decide, show sign ({1, 2} : Blade 3) ({1, 2} : Blade 3) = -1 from by decide, show sign ({0, 1, 2} : Blade 3) ({0, 1, 2} : Blade 3) = -1 from by decide]
+  calc toG3 (reverse A)
+    -- the reverse is the signed sum of the grade parts
+    _ = toG3 (∑ r ∈ range 4, ((-1 : ℝ) ^ (r * (r - 1) / 2)) • gradePart r A) := by
+        rw [reverse_eq_sum_gradePart]
+    -- the sum written out
+    _ = toG3 (((-1 : ℝ) ^ (0 * (0 - 1) / 2)) • gradePart 0 A
+          + ((-1 : ℝ) ^ (1 * (1 - 1) / 2)) • gradePart 1 A
+          + ((-1 : ℝ) ^ (2 * (2 - 1) / 2)) • gradePart 2 A
+          + ((-1 : ℝ) ^ (3 * (3 - 1) / 2)) • gradePart 3 A) := by
+        rw [sum_range_four]
+    -- the sign of each grade (the exponent is 0 for grades 0 and 1)
+    _ = toG3 ((1 : ℝ) • gradePart 0 A + (1 : ℝ) • gradePart 1 A + (-1 : ℝ) • gradePart 2 A + (-1 : ℝ) • gradePart 3 A) := by
+        rw [reverse_sign_0, reverse_sign_2, reverse_sign_3]
+    -- 1 times a multivector is itself, and −1 times it is its negative
+    _ = toG3 (gradePart 0 A + gradePart 1 A + -gradePart 2 A + -gradePart 3 A) := by
+        simp only [one_smul, neg_one_smul]
+    -- sums, negatives and grade parts become those of `G3.lean`
+    _ = G3.add (G3.add (G3.add (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 1 (toG3 A))) (G3.neg (G3.rVectorPart 2 (toG3 A)))) (G3.neg (G3.rVectorPart 3 (toG3 A))) := by
+        simp only [toG3_add, toG3_neg, toG3_gradePart]
+    -- which is the definition of the reverse there
+    _ = G3.reverse (toG3 A) := rfl
 
 /-- `G3.lean` takes the plain-number part of `A*A~`, 𝒢ₙ of `A~*A`; they are the same number. -/
 theorem toG3_normSq (A : Gn 3) : G3.normSq (toG3 A) = normSq A := by
@@ -558,19 +848,6 @@ theorem toG3_scalarProduct (a b : Gn 3) : G3.scalarProduct (toG3 a) (toG3 b) = s
 
 theorem isVector_toG3 {a : Gn 3} (ha : IsVector a) : G3.IsVector (toG3 a) :=
   ⟨ha _ (by decide), ha _ (by decide), ha _ (by decide), ha _ (by decide), ha _ (by decide)⟩
-
-/-- The grade part: the coefficients on the blades of `r` basis vectors, as `G3.lean` lists them. -/
-theorem toG3_gradePart (r : ℕ) (A : Gn 3) :
-    toG3 (gradePart r A) = G3.rVectorPart r (toG3 A) := by
-  rcases r with _ | _ | _ | _ | r <;> ext <;> simp [toG3, gradePart, G3.rVectorPart,
-    show (∅ : Blade 3).card = 0 from by decide,
-    show ({0} : Blade 3).card = 1 from by decide,
-    show ({1} : Blade 3).card = 1 from by decide,
-    show ({2} : Blade 3).card = 1 from by decide,
-    show ({0, 1} : Blade 3).card = 2 from by decide,
-    show ({0, 2} : Blade 3).card = 2 from by decide,
-    show ({1, 2} : Blade 3).card = 2 from by decide,
-    show ({0, 1, 2} : Blade 3).card = 3 from by decide]
 
 -- chain
 /-- **The outer product of any two multivectors of 𝒢₃** (H&S eq. 1.22) is `G3.wedge`: the double
@@ -811,6 +1088,171 @@ theorem vector_eq_coords {a : Gn 3} (ha : IsVector a) :
   rcases hS with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp (decide := true) [e, ha (∅ : Blade 3) (by decide), ha ({0, 1} : Blade 3) (by decide), ha ({0, 2} : Blade 3) (by decide), ha ({1, 2} : Blade 3) (by decide), ha ({0, 1, 2} : Blade 3) (by decide)]
 
+-- chain
+/-- **The product of two vectors of 𝒢₃ in coordinates**: a number and a multiple of each `eᵢ*eⱼ`. -/
+theorem mul_coords (x₁ x₂ x₃ y₁ y₂ y₃ : ℝ) :
+    (x₁ • e₁ + x₂ • e₂ + x₃ • e₃) * (y₁ • e₁ + y₂ • e₂ + y₃ • e₃)
+      = (x₁ * y₁ + x₂ * y₂ + x₃ * y₃) • 1 + (x₁ * y₂ - x₂ * y₁) • e₁₂ + (x₁ * y₃ - x₃ * y₁) • e₁₃ + (x₂ * y₃ - x₃ * y₂) • e₂₃ := by
+  calc (x₁ • e₁ + x₂ • e₂ + x₃ • e₃) * (y₁ • e₁ + y₂ • e₂ + y₃ • e₃)
+    -- the product distributes over the sums
+    _ = (x₁ • e₁ * (y₁ • e₁) + x₁ • e₁ * (y₂ • e₂) + x₁ • e₁ * (y₃ • e₃))
+          + (x₂ • e₂ * (y₁ • e₁) + x₂ • e₂ * (y₂ • e₂) + x₂ • e₂ * (y₃ • e₃))
+          + (x₃ • e₃ * (y₁ • e₁) + x₃ • e₃ * (y₂ • e₂) + x₃ • e₃ * (y₃ • e₃)) := by
+        rw [add_mul, add_mul, mul_add, mul_add, mul_add, mul_add, mul_add, mul_add]
+    -- numbers move to the front
+    _ = ((x₁ * y₁) • (e₁ * e₁) + (x₁ * y₂) • (e₁ * e₂) + (x₁ * y₃) • (e₁ * e₃))
+          + ((x₂ * y₁) • (e₂ * e₁) + (x₂ * y₂) • (e₂ * e₂) + (x₂ * y₃) • (e₂ * e₃))
+          + ((x₃ * y₁) • (e₃ * e₁) + (x₃ * y₂) • (e₃ * e₂) + (x₃ * y₃) • (e₃ * e₃)) := by
+        simp only [smul_mul_smul_comm]
+    -- the products of the basis vectors
+    _ = ((x₁ * y₁) • 1 + (x₁ * y₂) • e₁₂ + (x₁ * y₃) • e₁₃)
+          + ((x₂ * y₁) • -e₁₂ + (x₂ * y₂) • 1 + (x₂ * y₃) • e₂₃)
+          + ((x₃ * y₁) • -e₁₃ + (x₃ * y₂) • -e₂₃ + (x₃ * y₃) • 1) := by
+        simp only [e1_mul_e1, e1_mul_e2, e1_mul_e3, e2_mul_e1, e2_mul_e2, e2_mul_e3, e3_mul_e1, e3_mul_e2, e3_mul_e3]
+    -- collect the terms on each blade (module: the vector-space laws)
+    _ = (x₁ * y₁ + x₂ * y₂ + x₃ * y₃) • 1 + (x₁ * y₂ - x₂ * y₁) • e₁₂ + (x₁ * y₃ - x₃ * y₁) • e₁₃ + (x₂ * y₃ - x₃ * y₂) • e₂₃ := by module
+
+-- chain
+/-- The grade-2 part of that product. -/
+theorem gradePart_two_mul_coords (x₁ x₂ x₃ y₁ y₂ y₃ : ℝ) :
+    gradePart 2 ((x₁ • e₁ + x₂ • e₂ + x₃ • e₃) * (y₁ • e₁ + y₂ • e₂ + y₃ • e₃))
+      = (x₁ * y₂ - x₂ * y₁) • e₁₂
+          + (x₁ * y₃ - x₃ * y₁) • e₁₃
+          + (x₂ * y₃ - x₃ * y₂) • e₂₃ := by
+  calc gradePart 2 ((x₁ • e₁ + x₂ • e₂ + x₃ • e₃) * (y₁ • e₁ + y₂ • e₂ + y₃ • e₃))
+    -- the product in coordinates
+    _ = gradePart 2 ((x₁ * y₁ + x₂ * y₂ + x₃ * y₃) • 1 + (x₁ * y₂ - x₂ * y₁) • e₁₂ + (x₁ * y₃ - x₃ * y₁) • e₁₃ + (x₂ * y₃ - x₃ * y₂) • e₂₃) := by rw [mul_coords]
+    -- the grade part of a sum, term by term
+    _ = (x₁ * y₁ + x₂ * y₂ + x₃ * y₃) • gradePart 2 1
+          + (x₁ * y₂ - x₂ * y₁) • gradePart 2 e₁₂
+          + (x₁ * y₃ - x₃ * y₁) • gradePart 2 e₁₃
+          + (x₂ * y₃ - x₃ * y₂) • gradePart 2 e₂₃ := by
+        simp only [gradePart_add, gradePart_smul]
+    -- keep grade 2: `1` has grade 0, `eᵢ*eⱼ` has grade 2
+    _ = (x₁ * y₁ + x₂ * y₂ + x₃ * y₃) • 0
+          + (x₁ * y₂ - x₂ * y₁) • e₁₂
+          + (x₁ * y₃ - x₃ * y₁) • e₁₃
+          + (x₂ * y₃ - x₃ * y₂) • e₂₃ := by
+        rw [← e_empty, gradePart_e_of_card_ne (by decide), gradePart_e_of_card (by decide), gradePart_e_of_card (by decide), gradePart_e_of_card (by decide)]
+    -- a multiple of 0 is 0, and adding 0 changes nothing
+    _ = (x₁ * y₂ - x₂ * y₁) • e₁₂
+          + (x₁ * y₃ - x₃ * y₁) • e₁₃
+          + (x₂ * y₃ - x₃ * y₂) • e₂₃ := by
+        simp only [smul_zero, zero_add]
+
+-- chain
+/-- **The outer product of two vectors, from Hestenes' definition (H&S eq. 1.22) to
+    coordinates.** -/
+theorem outer_vec_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
+    outer a b
+      = (a ({0} : Blade 3) * b ({1} : Blade 3) - a ({1} : Blade 3) * b ({0} : Blade 3)) • e₁₂
+          + (a ({0} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({0} : Blade 3)) • e₁₃
+          + (a ({1} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({1} : Blade 3)) • e₂₃ := by
+  have ha0 : gradePart 0 a = 0 := gradePart_of_isVector_of_ne ha (by decide)
+  have ha2 : gradePart 2 a = 0 := gradePart_of_isVector_of_ne ha (by decide)
+  have ha3 : gradePart 3 a = 0 := gradePart_of_isVector_of_ne ha (by decide)
+  have hb0 : gradePart 0 b = 0 := gradePart_of_isVector_of_ne hb (by decide)
+  have hb2 : gradePart 2 b = 0 := gradePart_of_isVector_of_ne hb (by decide)
+  have hb3 : gradePart 3 b = 0 := gradePart_of_isVector_of_ne hb (by decide)
+  calc outer a b
+    -- the definition of the outer product at `n = 3`
+    _ = ∑ r ∈ range 4, ∑ s ∈ range 4, gradePart (r + s) (gradePart r a * gradePart s b) := rfl
+    -- the sum written out
+    _ = (gradePart (0 + 0) (gradePart 0 a * gradePart 0 b)
+            + gradePart (0 + 1) (gradePart 0 a * gradePart 1 b)
+            + gradePart (0 + 2) (gradePart 0 a * gradePart 2 b)
+            + gradePart (0 + 3) (gradePart 0 a * gradePart 3 b))
+          + (gradePart (1 + 0) (gradePart 1 a * gradePart 0 b)
+            + gradePart (1 + 1) (gradePart 1 a * gradePart 1 b)
+            + gradePart (1 + 2) (gradePart 1 a * gradePart 2 b)
+            + gradePart (1 + 3) (gradePart 1 a * gradePart 3 b))
+          + (gradePart (2 + 0) (gradePart 2 a * gradePart 0 b)
+            + gradePart (2 + 1) (gradePart 2 a * gradePart 1 b)
+            + gradePart (2 + 2) (gradePart 2 a * gradePart 2 b)
+            + gradePart (2 + 3) (gradePart 2 a * gradePart 3 b))
+          + (gradePart (3 + 0) (gradePart 3 a * gradePart 0 b)
+            + gradePart (3 + 1) (gradePart 3 a * gradePart 1 b)
+            + gradePart (3 + 2) (gradePart 3 a * gradePart 2 b)
+            + gradePart (3 + 3) (gradePart 3 a * gradePart 3 b)) := by
+        rw [sum_range_four, sum_range_four, sum_range_four, sum_range_four, sum_range_four]
+    -- `a` and `b` are vectors: every grade part but the first is 0
+    _ = (gradePart (0 + 0) (0 * 0)
+            + gradePart (0 + 1) (0 * gradePart 1 b)
+            + gradePart (0 + 2) (0 * 0)
+            + gradePart (0 + 3) (0 * 0))
+          + (gradePart (1 + 0) (gradePart 1 a * 0)
+            + gradePart (1 + 1) (gradePart 1 a * gradePart 1 b)
+            + gradePart (1 + 2) (gradePart 1 a * 0)
+            + gradePart (1 + 3) (gradePart 1 a * 0))
+          + (gradePart (2 + 0) (0 * 0)
+            + gradePart (2 + 1) (0 * gradePart 1 b)
+            + gradePart (2 + 2) (0 * 0)
+            + gradePart (2 + 3) (0 * 0))
+          + (gradePart (3 + 0) (0 * 0)
+            + gradePart (3 + 1) (0 * gradePart 1 b)
+            + gradePart (3 + 2) (0 * 0)
+            + gradePart (3 + 3) (0 * 0)) := by
+        rw [ha0, ha2, ha3, hb0, hb2, hb3]
+    -- a product with 0 is 0, its grade part is 0, and adding 0 changes nothing
+    _ = gradePart (1 + 1) (gradePart 1 a * gradePart 1 b) := by
+        simp only [zero_mul, mul_zero, gradePart_zero, add_zero, zero_add]
+    -- a vector is its own grade-1 part
+    _ = gradePart 2 (a * b) := by
+        rw [gradePart_one_of_isVector ha, gradePart_one_of_isVector hb]
+    -- a vector in coordinates
+    _ = gradePart 2 ((a ({0} : Blade 3) • e₁ + a ({1} : Blade 3) • e₂ + a ({2} : Blade 3) • e₃)
+          * (b ({0} : Blade 3) • e₁ + b ({1} : Blade 3) • e₂ + b ({2} : Blade 3) • e₃)) := by
+        rw [← vector_eq_coords ha, ← vector_eq_coords hb]
+    -- the grade-2 part of the product, above
+    _ = (a ({0} : Blade 3) * b ({1} : Blade 3) - a ({1} : Blade 3) * b ({0} : Blade 3)) • e₁₂
+          + (a ({0} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({0} : Blade 3)) • e₁₃
+          + (a ({1} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({1} : Blade 3)) • e₂₃ :=
+        gradePart_two_mul_coords _ _ _ _ _ _
+
+-- chain
+/-- **The scalar product of two vectors, from its definition `⟨a*b⟩₀` (H&S eq. 1.44) to
+    coordinates.** -/
+theorem scalarProduct_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
+    scalarProduct a b = a ({0} : Blade 3) * b ({0} : Blade 3) + a ({1} : Blade 3) * b ({1} : Blade 3) + a ({2} : Blade 3) * b ({2} : Blade 3) := by
+  calc scalarProduct a b
+    -- the definition: the coefficient of 1 in the product
+    _ = (a * b) ∅ := rfl
+    -- a vector in coordinates
+    _ = ((a ({0} : Blade 3) • e₁ + a ({1} : Blade 3) • e₂ + a ({2} : Blade 3) • e₃)
+          * (b ({0} : Blade 3) • e₁ + b ({1} : Blade 3) • e₂ + b ({2} : Blade 3) • e₃)) ∅ := by
+        rw [← vector_eq_coords ha, ← vector_eq_coords hb]
+    -- the product in coordinates, above
+    _ = ((a ({0} : Blade 3) * b ({0} : Blade 3) + a ({1} : Blade 3) * b ({1} : Blade 3) + a ({2} : Blade 3) * b ({2} : Blade 3)) • (1 : Gn 3)
+          + (a ({0} : Blade 3) * b ({1} : Blade 3) - a ({1} : Blade 3) * b ({0} : Blade 3)) • e₁₂
+          + (a ({0} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({0} : Blade 3)) • e₁₃
+          + (a ({1} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({1} : Blade 3)) • e₂₃) ∅ := by
+        rw [mul_coords]
+    -- the coefficient of a sum, term by term
+    _ = (a ({0} : Blade 3) * b ({0} : Blade 3) + a ({1} : Blade 3) * b ({1} : Blade 3) + a ({2} : Blade 3) * b ({2} : Blade 3)) * (1 : Gn 3) ∅
+          + (a ({0} : Blade 3) * b ({1} : Blade 3) - a ({1} : Blade 3) * b ({0} : Blade 3)) * e₁₂ ∅
+          + (a ({0} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({0} : Blade 3)) * e₁₃ ∅
+          + (a ({1} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({1} : Blade 3)) * e₂₃ ∅ := rfl
+    -- the coefficient of 1 is 1 in `1` and 0 in every other blade
+    _ = (a ({0} : Blade 3) * b ({0} : Blade 3) + a ({1} : Blade 3) * b ({1} : Blade 3) + a ({2} : Blade 3) * b ({2} : Blade 3)) * 1
+          + (a ({0} : Blade 3) * b ({1} : Blade 3) - a ({1} : Blade 3) * b ({0} : Blade 3)) * 0
+          + (a ({0} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({0} : Blade 3)) * 0
+          + (a ({1} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({1} : Blade 3)) * 0 := by
+        rw [one_apply_empty, e_apply_empty (by decide), e_apply_empty (by decide), e_apply_empty (by decide)]
+    -- a number times 1 is itself, a number times 0 is 0, and adding 0 changes nothing
+    _ = a ({0} : Blade 3) * b ({0} : Blade 3) + a ({1} : Blade 3) * b ({1} : Blade 3) + a ({2} : Blade 3) * b ({2} : Blade 3) := by
+        simp only [mul_one, mul_zero, add_zero]
+
+-- chain
+/-- The inner product of two vectors in coordinates: their scalar product, as a multiple of
+    `1`. -/
+theorem inner_vec_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
+    inner a b = (a ({0} : Blade 3) * b ({0} : Blade 3) + a ({1} : Blade 3) * b ({1} : Blade 3) + a ({2} : Blade 3) * b ({2} : Blade 3)) • 1 := by
+  calc inner a b
+    -- on two vectors the one term left is the scalar part of `a*b`
+    _ = scalarProduct a b • 1 := inner_vec ha hb
+    -- the scalar product in coordinates, above
+    _ = (a ({0} : Blade 3) * b ({0} : Blade 3) + a ({1} : Blade 3) * b ({1} : Blade 3) + a ({2} : Blade 3) * b ({2} : Blade 3)) • 1 := by rw [scalarProduct_coords ha hb]
+
 end Dim3
 
 /-! `toG3` of each basis blade, and of a vector given by its coordinates. -/
@@ -839,6 +1281,46 @@ theorem toG3_vec (x : Fin 3 → ℝ) : toG3 (vec x) = G3.vec (x 0) (x 1) (x 2) :
   · exact isVector_vec x _ (by decide)
   · exact isVector_vec x _ (by decide)
   · exact isVector_vec x _ (by decide)
+
+-- chain
+/-- **The wedge of two vectors in `G3.lean`, from Hestenes' definition to coordinates.** -/
+theorem toG3_outer_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
+    toG3 (outer a b) =
+      G3.add (G3.add (G3.smul (a ({0} : Blade 3) * b ({1} : Blade 3) - a ({1} : Blade 3) * b ({0} : Blade 3)) G3.e_12)
+        (G3.smul (a ({0} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({0} : Blade 3)) G3.e_13))
+        (G3.smul (a ({1} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({1} : Blade 3)) G3.e_23) := by
+  calc toG3 (outer a b)
+    -- the outer product of two vectors in coordinates, above
+    _ = toG3 ((a ({0} : Blade 3) * b ({1} : Blade 3) - a ({1} : Blade 3) * b ({0} : Blade 3)) • e ({0, 1} : Blade 3)
+          + (a ({0} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({0} : Blade 3)) • e ({0, 2} : Blade 3)
+          + (a ({1} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({1} : Blade 3)) • e ({1, 2} : Blade 3)) := by
+        rw [Dim3.outer_vec_coords ha hb]
+    -- sums and multiples become those of `G3.lean`
+    _ = G3.add (G3.add (G3.smul (a ({0} : Blade 3) * b ({1} : Blade 3) - a ({1} : Blade 3) * b ({0} : Blade 3)) (toG3 (e ({0, 1} : Blade 3))))
+        (G3.smul (a ({0} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({0} : Blade 3)) (toG3 (e ({0, 2} : Blade 3)))))
+        (G3.smul (a ({1} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({1} : Blade 3)) (toG3 (e ({1, 2} : Blade 3)))) := rfl
+    -- and so do the basis blades
+    _ = G3.add (G3.add (G3.smul (a ({0} : Blade 3) * b ({1} : Blade 3) - a ({1} : Blade 3) * b ({0} : Blade 3)) G3.e_12)
+        (G3.smul (a ({0} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({0} : Blade 3)) G3.e_13))
+        (G3.smul (a ({1} : Blade 3) * b ({2} : Blade 3) - a ({2} : Blade 3) * b ({1} : Blade 3)) G3.e_23) := by
+        rw [toG3_e12, toG3_e13, toG3_e23]
+
+-- chain
+/-- **`a*b = a·b + a∧b` crosses to `G3.lean`**: the statement in `Gn` is
+    `Gn.mul_eq_scalarProduct_add_wedge`. -/
+theorem toG3_mul_of_vectors {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
+    toG3 (a * b) = G3.add (G3.scalar (scalarProduct a b)) (G3.wedge (toG3 a) (toG3 b)) := by
+  calc toG3 (a * b)
+    -- the product of two vectors is a number and a wedge
+    _ = toG3 (scalarProduct a b • 1 + wedge a b) := by rw [mul_eq_scalarProduct_add_wedge ha hb]
+    -- sums and multiples become those of `G3.lean`
+    _ = G3.add (G3.smul (scalarProduct a b) (toG3 1)) (toG3 (wedge a b)) := rfl
+    -- and so do `1` and the wedge
+    _ = G3.add (G3.smul (scalarProduct a b) G3.one) (G3.wedge (toG3 a) (toG3 b)) := by
+        rw [toG3_one, toG3_wedge ha hb]
+    -- a multiple of `1` is a scalar
+    _ = G3.add (G3.scalar (scalarProduct a b)) (G3.wedge (toG3 a) (toG3 b)) := by
+        rw [G3.smul_one_eq_scalar]
 
 end Gn
 

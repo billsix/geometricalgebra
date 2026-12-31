@@ -76,6 +76,12 @@ theorem e_empty : (e ∅ : Gn n) = 1 := rfl
 
 theorem one_apply (S : Blade n) : (1 : Gn n) S = if S = ∅ then 1 else 0 := rfl
 
+/-- The coefficient of `1` in `1` is 1 … -/
+theorem one_apply_empty : (1 : Gn n) ∅ = 1 := rfl
+/-- … and in any other basis blade it is 0. -/
+theorem e_apply_empty {S : Blade n} (hS : S ≠ ∅) : (e S : Gn n) ∅ = 0 := by
+  simp [e, hS.symm]
+
 /-! ## 2. The sign rule, and why the product is associative -/
 
 theorem swapSign_mul_self (i j : Fin n) : swapSign i j * swapSign i j = 1 := by
