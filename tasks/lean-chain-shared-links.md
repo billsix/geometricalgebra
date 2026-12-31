@@ -55,6 +55,35 @@ in a day's work, state it for `n = 2` and `n = 3` (the blades are finitely many,
 `decide` on the signs), say so in the reference document, and leave the general one in
 `tasks/lean-theorems-left-unstated-2026-12-19.md`.
 
+**A multivector is the sum of its grade parts** (Hestenes and Sobczyk p. 3, eq. 1.9, as
+the maintainer cited it from his copy; William Emerison Six <billsix@gmail.com>,
+2026-12-31: "this is important so that we can break it down for the geometric product,
+inner product, outer product"). For `A` in `G3`:
+`A = ⟨A⟩₀ + ⟨A⟩₁ + ⟨A⟩₂ + ⟨A⟩₃`. It is the first step of every chain about a product:
+write each factor as its grades, then distribute.
+
+What exists (read 2026-12-31): `Gn.sum_gradePart` (`Gn.lean`), and
+`rVectorPart_complete` for `G2` and `G3` (`GradeProjection.lean`). Nothing for `G1`, and no proof in the tree
+uses any of the three. Four things keep them from serving a chain:
+
+- **They face the wrong way.** Each states `(the sum) = A`. A chain starts from `A`, so
+  state `A = (the sum)`; a `calc` step can then cite it as a term.
+- **They are far from the definition.** `rVectorPart` is defined in `G1.lean`,
+  `G2.lean` and `G3.lean`; the decomposition is in a later file. State it directly
+  below `rVectorPart`, in each algebra's own file.
+- **`G1` has none.** Add `a = ⟨a⟩₀ + ⟨a⟩₁`.
+- **Each is one line** (`simp only […]; ext <;> ring`). By the rule for `_table`
+  theorems this one is also a result the student needs to see, so write it as a chain
+  down to the fields, or say in the task why it stays a leaf.
+
+Name it for what it says, the same in all four algebras (`eq_sum_rVectorPart` in
+`G1`/`G2`/`G3`, `eq_sum_gradePart` in `Gn`, or better names found on reading the
+neighbors), cite eq. 1.9 in the doc comment, and add the entry to
+`tasks/sources/hestenes-sobczyk.toml` if the outline lacks it. Keep the old names as
+one-line consequences only if something cites them (`twin:` tags, the architecture
+document); otherwise rename. Add the bridge-free corollaries the product chains will
+want only when a chain asks for them.
+
 In `GnG2G3.lean`, for `n = 2`, then `n = 3`, then `n = 1`:
 
 | Fact | Proof that built (`n = 2`) |
