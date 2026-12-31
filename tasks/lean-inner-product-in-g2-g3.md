@@ -70,6 +70,35 @@ built, and what breaks was not measured.
   contractions and `proj` are left alone; `inner_vb` gets one theorem tying it to
   `inner`.
 
+## The rule: an unrolled definition comes with its proof down to coordinates
+
+The maintainer's rule (William Emerison Six <billsix@gmail.com>, 2026-12-31), restating
+his first wording of the tasking: the definition in `G1`, `G2` or `G3` is the general
+formula with the grades filled in, and a theorem then proves that this written-out form
+equals the coordinate form. The coordinate table is never the definition; it is a
+result. `wedge` already has this shape: the definition is the nine-term sum, and
+`wedge_table` proves it equal to the four coefficients.
+
+So each definition this task writes has three parts, and a milestone is not done until
+all three build:
+
+1. **The definition**, unrolled (`inner`, `reverse`).
+2. **`<name>_table`**: the unrolled form equals the coordinate form (the struct with its
+   fields written out). For `reverse` the right-hand side is today's definition, moved
+   into the theorem. This is the proof the rule asks for; it is required, not a repair
+   aid for the lemma lists.
+3. **The link from `Gn`**, where `Gn` states the operation. `toG2_reverse` and
+   `toG3_reverse` exist and unfold today's `reverse`, so they are proved again against
+   the unrolled form. `Gn.reverse` is a sign for each blade, not a sum over grades;
+   whether `Gn` gets a theorem stating it by grades is noted for the chain task and not
+   done here. The link for `inner` is in
+   `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`.
+
+Read together, the three give the sequence the chain task wants: `Gn`'s definition, the
+same formula with the grades filled in, the coordinates. How many steps the `_table`
+proof may take in one line (`wedge_table` is one `simp only` and `ext <;> ring`) is
+question 3 of `tasks/lean-one-step-chain-from-gn-to-coordinates.md`, not decided here.
+
 ## Milestones
 
 Each ends in a commit and passes `proofs/check.sh` (through `make shell-exec`).
