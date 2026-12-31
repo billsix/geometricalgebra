@@ -1,7 +1,7 @@
 # Integral approximation in the 2D grapher: rectangles and an ImGui table of the terms
 
-**Status:** open — design approved, questions answered, implementation not started (the
-maintainer said not to start yet, 2026-12-31)
+**Status:** in progress — go-ahead given 2026-12-31; milestones below; the maintainer
+reviews before it is archived
 
 **Priority:** 3
 
@@ -383,6 +383,31 @@ this task proved wrong or made simpler. In particular:
 
 Then archive this task (done-record rewrite first), and leave the double-integral task
 `open`.
+
+## Milestones
+
+Each is a state of the tree in which the program runs and shows one more thing, with a
+check, and ends in one unsigned commit (the maintainer's go-ahead and his request for
+commits along the way, William Emerison Six <billsix@gmail.com>, 2026-12-31). The commit
+is filled in when the milestone is reached.
+
+1. **A layer can draw on the 2D grapher.** `grapher2d.run(..., layers=())`, `Layer`,
+   `LayerTools`. Check: `examples/grapher2d.py` under Xvfb for 12 s, exit 137 and no
+   traceback; `make test`. Commit:
+2. **The numbers, with no window.** `integral_approximation.py`'s pure core:
+   `partition`, `RectangleTerm`, `rectangle_terms`, `rectangle_sum`, the two builders.
+   Check: its doctests. Commit:
+3. **Rectangles under the curve.** The layer and the runner
+   `examples/integral_approximation.py`, no window of values yet. Check: the render
+   probe's picture with the layer differs from the one without, inside `[a, b]` only.
+   Commit:
+4. **The window of values.** Controls, the table, the sum. Check: the widget-ID test;
+   the probe's picture shows the window. Commit:
+5. **A selected row.** Click a row, its rectangle is brighter. Check: the probe with a
+   term selected. Commit:
+6. **Documents.** gl-toolkit.md, `CHANGELOG.md`, `CLAUDE.md`. Check: `make format`,
+   `make test`. Commit:
+7. **`tasks/double-integral-grapher.md` reconciled** (Design, step 6). Commit:
 
 ## Not in this task
 
