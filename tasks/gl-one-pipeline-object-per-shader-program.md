@@ -1,7 +1,7 @@
 # OpenGL programs: one pipeline object per shader program
 
-**Status:** open — study first, then the conversion; the question is answered
-(Decisions); not started
+**Status:** open — the study is done (Study findings); three questions from it wait for
+the maintainer (Open questions, at the end); the conversion is not started
 
 **Priority:** 5
 
@@ -98,6 +98,56 @@ picture the render probes take is unchanged.
 - The Python coding standard in github.com/billsix/runClaudeInContainer
   (`tasks/reference/python-coding-standard.md`).
 
+## Study findings (2026-12-31, by reading both repositories; nothing was run)
+
+The five study points, and one thing the task did not expect.
+
+1. **The other eight files.** The pattern is used exactly where a file has two or more
+   shader programs. In github.com/billsix/Programming3DComputerGraphics:
+
+   | File | Programs | How the locations are held |
+   | -- | -- | -- |
+   | `demos/demo20/demo20.py` | 1 | one module-level `shader`, bound once |
+   | `demos/demo21`, `demo21a` | 2 | `TrianglePipeline`, `GroundPipeline` |
+   | `demos/demo22`, `demo22b` | 4 | `MainPipeline` and three shadow pipelines |
+   | `demos/demo22a`, `demo23`, `demo24` | 1 | loose module-level `u_mvp`, `u_model`, … (8 to 10 names) |
+   | `mvpvisualization/modelviewperspectiveprojection.py`, `rasterize.py` | gacalc's | `gacalc.gl._pipeline.Pipeline` |
+   | `tools/probe_fragment_tests.py` | gacalc's | the same |
+   | `wxapp.py` | 1 | a field on the panel; the location looked up at each draw |
+
+   So the book's own code has three forms, and the single-program demos that come after
+   demo 21 (22a, 23, 24) do not use the pattern.
+
+2. **The word.** The book's prose never names the pattern: "pipeline" appears in its
+   chapters and glossary only as the fixed-function pipeline and the transformation
+   (graphics) pipeline. The pattern's only explanation is the comment above
+   `TrianglePipeline` in `demo21.py`. Chapter 21 shows `demo21.py` whole, with a
+   `literalinclude` of the file; demos 21 to 24 carry no `doc-region` markers.
+
+3. **What belongs in the object:** the program handle and that program's locations, and
+   nothing else. In the book's demos the vertex arrays are separate module-level names,
+   and `draw_triangles(vao, vertex_count)` takes one as an argument, so one program
+   draws several meshes. gacalc is the same (`LayerTools.build_mesh`).
+
+4. **One class per program, with a protocol for what they share.** gacalc's
+   `set_uniforms(u_m, u_v, u_p)` already takes the three locations as plain integers, so
+   no base class is needed for it; a `typing.Protocol` with `program`, `u_m`, `u_v`,
+   `u_p` is enough where a function takes "any pipeline".
+
+5. **Builders.** `build_pipeline` composes shader source from snippets and takes flags
+   (`anim=`, `screenspace=`, `project=`). The flags choose both the source and which
+   optional fields are looked up, which is why the fields are optional. A builder per
+   program keeps the composition helper and drops the flags from the type.
+
+**Not expected: github.com/billsix/Programming3DComputerGraphics is a consumer of the
+class this task changes.** Its `mvpvisualization/` programs and
+`tools/probe_fragment_tests.py` import `gacalc.gl._pipeline` as `_p` and annotate with
+`_p.Pipeline` (through `cayley_gl`'s scene object, `standard_objects.cube_pipeline`);
+`demo22a` and `demo24` import `GLenum` from the same module. Splitting or renaming
+`Pipeline` breaks those files unless they change in step, and gacalc is installed there
+from a pinned release. The module's leading underscore says "private", and a second
+repository imports it.
+
 ## What to study before converting
 
 1. **The eight files not read yet:** do they use the pattern, an earlier form of it, or
@@ -161,3 +211,21 @@ The agent's recommendation, which he took.
   manager for a program reads naturally as a method or a function of its pipeline
   object.
 - The sandbox document: its own task, named under "Related".
+
+## Open questions
+
+1. Should `cayley_gl`'s five pipelines be converted in this task (which changes
+   `github.com/billsix/Programming3DComputerGraphics`'s `mvpvisualization/` programs in
+   step, and needs a gacalc release they can pin), or should this task stop at
+   `grapher2d`, `grapher3d` and `labels`, which only gacalc uses, and leave `cayley_gl`
+   to a second task? Recommended: stop at the three; they hold the loose locations the
+   pattern fixes, and `cayley_gl`'s one-class shape is what the other repository depends
+   on.
+2. Should the module other repositories import be given a public name
+   (`gacalc.gl.pipeline`, with `_pipeline` kept as an alias for a release)? Recommended:
+   yes, in the second task, since a private name with an outside consumer is the thing
+   that makes this change risky.
+3. Should a task be added in github.com/billsix/Programming3DComputerGraphics to bring
+   its single-program demos (22a, 23, 24) to the pattern, and to say the pattern's name
+   in the book's prose? Recommended: yes, as `proposed`; you decide there, since it
+   changes what the reader sees.

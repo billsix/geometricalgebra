@@ -1,6 +1,7 @@
 # OpenGL calls that change global state go in context managers
 
-**Status:** open — study first; both questions answered (Decisions); not started
+**Status:** open — the study is done by reading (Study findings; the Dear ImGui point is
+left); three questions from it wait for the maintainer (at the end); no code is changed
 
 **Priority:** 5
 
@@ -79,6 +80,67 @@ unchanged.
   stays bound", "GL resources are freed through a registry", "A window is a list of
   panes"), `src/gacalc/gl/_pipeline.py`.
 
+## Study findings (2026-12-31, by reading both repositories; one timing was run)
+
+What reading settled, point by point of "What to study", and three corrections to the
+Context above, which was written from counts alone.
+
+**Corrections.**
+
+- **The book's demos do not reset state after each draw.** `demo21.py`'s
+  `draw_triangles` sets the program and the vertex array, draws, and leaves both set. Of
+  the `glUseProgram(0)` calls (10, in seven files), most are one line at shutdown.
+- **The book's demos keep a default vertex array bound, as gacalc does,** and for the
+  same stated reason: `demo21.py` creates `_default_vao`, binds it, and says "we never
+  call `glBindVertexArray(0)`", because a macOS Core Profile context forbids vertex
+  array 0. gacalc's `_pipeline.setup_window` has the same lines.
+- **Three later demos break that rule.** `demo22a.py`, `demo23.py` and `demo24.py` call
+  `glBindVertexArray(0)` after their draws (six, six and three times). On macOS the next
+  attribute or draw call made before another bind is an error. Nobody has reported it
+  failing; it has not been run on a Mac for this study. A context manager whose default
+  is the default vertex array removes these by construction.
+
+**The study points.**
+
+1. **Which calls.** Per the decision, bindings first. Found in the two repositories:
+   `glUseProgram`, `glBindVertexArray`, `glBindBuffer`, `glBindTexture`,
+   `glActiveTexture`, `glBindFramebuffer` (`demo22`'s shadow pass). No
+   `glBindRenderbuffer`.
+2. **Default against previous: the default, and blocks of one kind do not nest.**
+   Nothing in either repository needs a nested block of one kind: a draw routine binds
+   one program and one vertex array. The shadow demos bind a framebuffer, draw, and bind
+   0, which is one block.
+3. **The vertex array's default is the window's default vertex array in both
+   repositories,** not 0 (the Context guessed 0 for the book). The manager therefore
+   needs that handle: either `setup_window` records it where the manager can read it, or
+   the manager reads it once with `glGetIntegerv(GL_VERTEX_ARRAY_BINDING)` when the
+   context is made.
+4. **Cost.** Timed in plain Python with a stand-in for the GL call (200,000 runs): two
+   bare calls 91 ns; a `contextlib.contextmanager` block 735 ns; a class with
+   `__enter__` and `__exit__` 212 ns. At 100 blocks a frame the generator form adds
+   0.065 ms to a 16.7 ms frame. Either form is affordable; the class form costs a sixth
+   as much and can refuse to nest with one field. Not measured: a real frame of
+   `grapher3d` or demo 22.
+5. **Dear ImGui's renderer: not checked.** `imgui_bundle` is not installed outside the
+   project containers, and the container was in use. To do: read
+   `imgui_bundle/python_backends/opengl_backend_programmable.py` in the image for the
+   state it saves and restores.
+6. **The book's included code is smaller than the Context feared.** Only demos 1 to 20
+   carry `doc-region` markers, and of the shader demos that is `demo20.py` alone (three
+   regions: the imports, the OpenGL version, compiling the shaders; its one
+   `glUseProgram` is outside them). Chapter 21 includes `demo21.py` as a whole file. So
+   the decision "early demos keep the bare calls" comes to: `demo20` and `demo21` stay
+   as they are, and the managers appear from demo 22 on, or in a new chapter after 21.
+7. **Where they live.** gacalc: a new `src/gacalc/gl/gl_state.py`, since
+   github.com/billsix/Programming3DComputerGraphics already imports `gacalc.gl` in its
+   later demos (`matrix_stack`, `_pipeline.GLenum`) and can import the managers from
+   there instead of keeping a second copy. That makes it one implementation, not two
+   with the same names.
+8. **Enforcement.** A
+   `git grep -n -E 'GL\.gl(UseProgram|BindVertexArray|BindBuffer| BindTexture|BindFramebuffer|ActiveTexture)\(' -- '*.py' ':!src/gacalc/gl/gl_state.py'`
+   that must print nothing, as a `make format` step, with an allowlist for the demos
+   that keep bare calls on purpose.
+
 ## What to study, and decide, before changing code
 
 1. **Which calls.** Three kinds, by how they behave:
@@ -145,3 +207,19 @@ Both were the agent's recommendations, which he took.
 2. **The book's early demos keep the bare `glUseProgram` calls,** and a later chapter
    introduces the context managers, so the reader sees the call a manager wraps before
    the manager. Which chapter is for the study to propose (point 6).
+
+## Open questions (from the study)
+
+1. Should the context managers be written once, in gacalc (`gacalc.gl.gl_state`), and
+   imported by github.com/billsix/Programming3DComputerGraphics's demos, or written in
+   each repository? Recommended: once, in gacalc; the later demos already import
+   `gacalc.gl`. The cost is that a book demo's reader must open a second repository to
+   see what `use_program` does.
+2. Should the three demos that call `glBindVertexArray(0)` (`demo22a`, `demo23`,
+   `demo24`) be fixed now, as a small task of their own in
+   github.com/billsix/Programming3DComputerGraphics, before this task reaches them?
+   Recommended: yes; it is a three-file fix and does not need the managers.
+3. Should the managers be classes with `__enter__` / `__exit__` (212 ns a block, can
+   refuse to nest) or `contextlib.contextmanager` functions (735 ns, the form
+   `push_transformation` has and the shorter one to read)? Recommended: the
+   `contextmanager` form; the time is not felt, and the book already teaches that form.
