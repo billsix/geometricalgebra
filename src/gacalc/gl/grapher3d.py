@@ -497,35 +497,41 @@ def build_axes() -> np.ndarray:
 # ---------------------------------------------------------------------------
 
 
-def run(
+def open_pane(
+    window: "GLFWWindow",
+    imguiio: "cayley_gl.imgui.IO",
     surfaces: typing.Sequence[Surface],
-    title: str = "3D Graphing Calculator",
     layers: typing.Sequence[Layer] = (),
-) -> None:
-    """Open a window plotting ``surfaces``, one at a time, and run until the
-    window is closed.
+    view_state: View3D | None = None,
+    controls_menu: str = "Controls",
+) -> cayley_gl.Pane:
+    """The 3D grapher for ``surfaces``, as a pane of a window that is already
+    open: everything :func:`run` shows, drawn into whatever rectangle its
+    ``frame`` is given.
 
-    Each of ``layers`` draws in the scene after the surface and may add ImGui
-    windows (see :class:`Layer`).
+    Args:
+        window: the GLFW window, from ``cayley_gl.setup``.
+        imguiio: its ImGui IO.
+        surfaces: what to plot, one at a time.
+        layers: drawn in the scene after the surface; each may add ImGui
+            windows (see :class:`Layer`).
+        view_state: which surface is shown and the draw modes, to use and to
+            change; a fresh :class:`View3D` when omitted.
+        controls_menu: the label of the pane's Controls menu, for a window
+            whose panes would otherwise have two menus of one name.
 
-    Controls: left-drag / arrows orbit, the mouse wheel zooms, the Surface
-    menu picks the function, ``W`` / ``S`` toggle the wireframe and the solid
-    mesh, ``T`` toggles the lighting, the Light menu sets the light's
-    direction and the highlight's sharpness, ``L`` toggles the TeX labels, F11
-    toggles fullscreen and Esc quits.
+    Returns:
+        cayley_gl.Pane: pass it to ``cayley_gl.run_panes``.
     """
-    view: View3D = View3D()
-    win_state: cayley_gl.WindowState = cayley_gl.WindowState()
+    view: View3D = view_state if view_state is not None else View3D()
     mouse_prev: tuple[float, float] | None = None
-
-    window: "GLFWWindow"
-    impl: "cayley_gl.GlfwRenderer"
-    imguiio: "cayley_gl.imgui.IO"
-    window, impl, imguiio = cayley_gl.setup(title)
-    GL.glClearColor(0.07, 0.07, 0.09, 1.0)
-    GL.glEnable(GL.GL_DEPTH_TEST)
     camera: _p.Camera = cayley_gl.make_camera(r=22.0)
-    cayley_gl.install_scroll(window, imguiio, camera)
+
+    def set_gl_state() -> None:
+        """The GL state this pane draws with; another pane may have left its
+        own (the 2D grapher smooths its lines)."""
+        GL.glEnable(GL.GL_DEPTH_TEST)
+        GL.glDisable(GL.GL_LINE_SMOOTH)
 
     line_pipeline: _p.Pipeline = _p.build_pipeline(
         "uniform_color.vert",
@@ -662,7 +668,7 @@ def run(
     axes_count: int
     axes_vao, axes_count = _p.make_lines_vao(build_axes(), line_pipeline.attr_position)
     # (current, dx, dy) the meshes were last built at -- rebuild when it changes.
-    built_key: tuple[int, float, float] = (view.current, view.dx, view.dy)
+    built_key: tuple[int, float, float] | None = (view.current, view.dx, view.dy)
 
     def rebuild_meshes_if_needed() -> None:
         nonlocal built_key
@@ -802,16 +808,7 @@ def run(
     def toggle_labels() -> None:
         view.show_labels = not view.show_labels
 
-    def imgui_menubar() -> None:
-        if not imgui.begin_main_menu_bar():
-            return
-        if imgui.begin_menu("File", True):
-            cayley_gl.menu_action(
-                "Quit",
-                "Esc",
-                lambda: glfw.set_window_should_close(window, True),
-            )
-            imgui.end_menu()
+    def menus() -> None:
         if imgui.begin_menu("Surface", True):
             idx: int
             surface: Surface
@@ -827,7 +824,7 @@ def run(
                 )
                 imgui.pop_id()
             imgui.end_menu()
-        if imgui.begin_menu("Controls", True):
+        if imgui.begin_menu(controls_menu, True):
             _, view.dx = imgui.slider_float("Grid step dx", view.dx, 0.2, 2.0)
             _, view.dy = imgui.slider_float("Grid step dy", view.dy, 0.2, 2.0)
             cayley_gl.menu_action(
@@ -870,24 +867,8 @@ def run(
                 256.0,
             )
             imgui.end_menu()
-        if imgui.begin_menu("View", True):
-            cayley_gl.menu_action(
-                "Fullscreen",
-                "F11",
-                lambda: cayley_gl.toggle_fullscreen(window, win_state),
-                selected=win_state.fullscreen,
-            )
-            imgui.end_menu()
-        imgui.end_main_menu_bar()
 
-    def on_key(
-        window: "GLFWWindow",
-        key: int,
-        scancode: int,
-        action: int,
-        mods: int,
-    ) -> None:
-        cayley_gl.common_key(window, win_state, key, action)
+    def on_key(key: int, action: int) -> None:
         if action != glfw.PRESS:
             return
         match key:
@@ -900,7 +881,7 @@ def run(
             case glfw.KEY_L:
                 toggle_labels()
             case _:
-                pass  # every other key is handled by common_key or ignored
+                pass  # every other key is the window's (Esc, F11) or ignored
 
     def draw_labels(w: int, h: int) -> None:
         """Billboard LaTeX labels: the x/y/z axis tips (domain x -> world x,
@@ -921,10 +902,18 @@ def run(
         label_renderer.draw(surfaces[view.current].latex, (0.0, AXIS_LENGTH + 1.6, 0.0))
         label_renderer.end()
 
-    def frame(w: int, h: int) -> None:
+    def frame(rect: cayley_gl.Rect, has_cursor: bool) -> None:
         nonlocal mouse_prev
+        w: int = rect[2]
+        h: int = rect[3]
+        set_gl_state()
         rebuild_meshes_if_needed()
-        mouse_prev = cayley_gl.orbit_input(window, imguiio, camera, mouse_prev)
+        # the arrow keys and a drag orbit only the pane that has the cursor
+        mouse_prev = (
+            cayley_gl.orbit_input(window, imguiio, camera, mouse_prev)
+            if has_cursor
+            else None
+        )
         cayley_gl.setup_orbit_view(camera, w, h)
         draw_lines(axes_vao, axes_count, AXIS_COLOR)
         if view.show_solid:
@@ -940,21 +929,57 @@ def run(
         if view.show_labels and label_renderer.available:
             draw_labels(w, h)
 
-    # The event loop.  The key callback goes in after cayley_gl.setup created
-    # the GlfwRenderer, so it replaces imgui's key handling.  The menubar is
-    # drawn after begin_frame and before the clear.
-    glfw.set_key_callback(window, on_key)
-    t_prev: float = glfw.get_time()
-    while not glfw.window_should_close(window):
-        t_prev = cayley_gl.begin_frame(impl, t_prev)
-        imgui_menubar()
+    def on_scroll(y_off: float) -> None:
+        """The mouse wheel moves the camera in and out."""
+        camera.r = max(3.0, camera.r - y_off * math.log(camera.r))
+
+    def windows() -> None:
+        layer: Layer
         for layer in layers:
             layer.windows()
-        w: int
-        h: int
-        w, h = cayley_gl.clear_viewport(window)
-        frame(w, h)
-        cayley_gl.end_frame(window, impl)
-    # Release the label textures while the GL context still exists.
-    label_renderer.cleanup()
-    cayley_gl.shutdown()
+
+    def invalidate() -> None:
+        """Build the surface's meshes again next frame."""
+        nonlocal built_key
+        built_key = None
+
+    return cayley_gl.Pane(
+        frame=frame,
+        menus=menus,
+        windows=windows,
+        on_key=on_key,
+        on_scroll=on_scroll,
+        invalidate=invalidate,
+        # release the label textures while the GL context still exists
+        cleanup=label_renderer.cleanup,
+    )
+
+
+def run(
+    surfaces: typing.Sequence[Surface],
+    title: str = "3D Graphing Calculator",
+    layers: typing.Sequence[Layer] = (),
+) -> None:
+    """Open a window plotting ``surfaces``, one at a time, and run until the
+    window is closed.
+
+    Each of ``layers`` draws in the scene after the surface and may add ImGui
+    windows (see :class:`Layer`).
+
+    Controls: left-drag / arrows orbit, the mouse wheel zooms, the Surface
+    menu picks the function, ``W`` / ``S`` toggle the wireframe and the solid
+    mesh, ``T`` toggles the lighting, the Light menu sets the light's
+    direction and the highlight's sharpness, ``L`` toggles the TeX labels, F11
+    toggles fullscreen and Esc quits.
+    """
+    window: "GLFWWindow"
+    impl: "cayley_gl.GlfwRenderer"
+    imguiio: "cayley_gl.imgui.IO"
+    window, impl, imguiio = cayley_gl.setup(title)
+    cayley_gl.run_panes(
+        window,
+        impl,
+        imguiio,
+        [open_pane(window, imguiio, surfaces, layers)],
+        cayley_gl.whole_framebuffer,
+    )
