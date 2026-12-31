@@ -30,10 +30,10 @@ tag `v0.4.0` is pushed, and the book repository's blocked task has been told.
   in `pyproject.toml` is `0.3.0`; the newest tag is `v0.3.0`.
 - **Why 0.4.0.** The project is before 1.0, and `[Unreleased]` has breaking entries, so
   the minor number moves.
-- **Why it waited.** The release could have been cut from `master` at `d60f523a`, from
-  a second checkout; the maintainer chose to hold it until the Lean work is merged, so
-  one release carries both. The Lean branch changes no version line and no changelog
-  entry of its own so far; if it adds one, it goes under `[Unreleased]` before step 1.
+- **Why it waited.** The release could have been cut from `master` at `d60f523a`, from a
+  second checkout; the maintainer chose to hold it until the Lean work is merged, so one
+  release carries both. The Lean branch changes no version line and no changelog entry
+  of its own so far; if it adds one, it goes under `[Unreleased]` before step 1.
 - **How a release is made:** `CLAUDE.md`, "Dev workflow" (`make dist`, `make release`),
   and the rules on versions and changelogs in the versioning-and-changelogs.md reference
   document of github.com/billsix/runClaudeInContainer.
@@ -47,10 +47,10 @@ tag `v0.4.0` is pushed, and the book repository's blocked task has been told.
    `make format` exits 0 (it runs `tools/check_changelog.py`).
 2. **[HOST, maintainer] Commit** the two files, signed.
 3. **[HOST, maintainer] `make test-all-dims`** on that commit (about 1.5 hours). It
-   generates 𝒢₁ to 𝒢₅, type-checks them, runs the suite and writes a stamp for the
-   tree. **`make release` does not run these tests.** It only reads the stamp and stops
-   with an error when the stamp is missing or is for another tree, so this step cannot
-   be skipped. Not run on `d60f523a` or later as of 2026-12-31.
+   generates 𝒢₁ to 𝒢₅, type-checks them, runs the suite and writes a stamp for the tree.
+   **`make release` does not run these tests.** It only reads the stamp and stops with
+   an error when the stamp is missing or is for another tree, so this step cannot be
+   skipped. Not run on `d60f523a` or later as of 2026-12-31.
 4. **[HOST, maintainer] `make release`.** It builds the sdist and wheel with all five
    dimensions, uploads to PyPI, and tags `v0.4.0`. PyPI rejects a version number that
    was ever used, so a failed upload after a partial one needs 0.4.1.
