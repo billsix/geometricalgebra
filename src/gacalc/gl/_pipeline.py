@@ -263,6 +263,50 @@ class Pipeline:
     u_viewport: int = -1
 
 
+def compile_program(
+    vert: str,
+    frag: str,
+    geom: Optional[str] = None,
+    project: Optional[str] = None,
+    *,
+    shader_dir: str,
+) -> int:
+    """Compile a vert+frag (and optional geom) program from shader files in
+    ``shader_dir`` -- usually :data:`gacalc.gl.SHADER_DIR`, the shared shaders,
+    or a program's own directory for shaders of its own.  The resulting program
+    is registered for cleanup.
+
+    ``project`` names a ``project_*.glsl`` snippet whose source is appended to
+    the vertex shader before compiling -- this supplies the body of the
+    forward-declared ``vec4 project(vec4)`` that ``per_vertex_color.vert`` /
+    ``uniform_color.vert`` call.  GLSL 330 has no ``#include``, so this string
+    concatenation is how each demo's projection animation is injected into the
+    two shared vertex shaders."""
+
+    def _read_shader(name: str, shader_dir: str) -> str:
+        with open(os.path.join(shader_dir, name), "r") as f:
+            return f.read()
+
+    vsrc: str = _read_shader(vert, shader_dir)
+    if project is not None:
+        vsrc = vsrc + "\n" + _read_shader(project, shader_dir)
+    vs: int = shaders.compileShader(vsrc, GL.GL_VERTEX_SHADER)
+    fs: int = shaders.compileShader(
+        _read_shader(frag, shader_dir),
+        GL.GL_FRAGMENT_SHADER,
+    )
+    if geom is None:
+        prog: int = shaders.compileProgram(vs, fs)
+    else:
+        gs: int = shaders.compileShader(
+            _read_shader(geom, shader_dir),
+            GL.GL_GEOMETRY_SHADER,
+        )
+        prog = shaders.compileProgram(vs, gs, fs)
+    all_programs.append(prog)
+    return prog
+
+
 def build_pipeline(
     vert: str,
     frag: str,
@@ -284,49 +328,6 @@ def build_pipeline(
     frustum-animation uniforms
     (``field_of_view`` / ``aspect_ratio`` / ``near_z`` / ``far_z`` / ``time``);
     ``screenspace`` -> ``u_thickness`` / ``u_viewport_size``."""
-
-    def compile_program(
-        vert: str,
-        frag: str,
-        geom: Optional[str] = None,
-        project: Optional[str] = None,
-        *,
-        shader_dir: str,
-    ) -> int:
-        """Compile a vert+frag (and optional geom) program from shader files in
-        ``shader_dir`` -- usually :data:`gacalc.gl.SHADER_DIR`, the shared shaders,
-        or a program's own directory for shaders of its own.  The resulting program
-        is registered for cleanup.
-
-        ``project`` names a ``project_*.glsl`` snippet whose source is appended to
-        the vertex shader before compiling -- this supplies the body of the
-        forward-declared ``vec4 project(vec4)`` that ``per_vertex_color.vert`` /
-        ``uniform_color.vert`` call.  GLSL 330 has no ``#include``, so this string
-        concatenation is how each demo's projection animation is injected into the
-        two shared vertex shaders."""
-
-        def _read_shader(name: str, shader_dir: str) -> str:
-            with open(os.path.join(shader_dir, name), "r") as f:
-                return f.read()
-
-        vsrc: str = _read_shader(vert, shader_dir)
-        if project is not None:
-            vsrc = vsrc + "\n" + _read_shader(project, shader_dir)
-        vs: int = shaders.compileShader(vsrc, GL.GL_VERTEX_SHADER)
-        fs: int = shaders.compileShader(
-            _read_shader(frag, shader_dir),
-            GL.GL_FRAGMENT_SHADER,
-        )
-        if geom is None:
-            prog: int = shaders.compileProgram(vs, fs)
-        else:
-            gs: int = shaders.compileShader(
-                _read_shader(geom, shader_dir),
-                GL.GL_GEOMETRY_SHADER,
-            )
-            prog = shaders.compileProgram(vs, gs, fs)
-        all_programs.append(prog)
-        return prog
 
     def u(name: str, enabled: bool) -> int:
         return GL.glGetUniformLocation(prog, name) if enabled else -1

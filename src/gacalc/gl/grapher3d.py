@@ -48,7 +48,7 @@ import sympy
 import gacalc.gl.matrix_stack as ms
 from gacalc import g2, g3
 from gacalc.base import Real, basis_label
-from gacalc.gl import SHADER_DIR, cayley_gl
+from gacalc.gl import SHADER_DIR, cayley_gl, shader_pipelines
 from gacalc.gl import _pipeline as _p
 from gacalc.gl import labels as _labels
 
@@ -571,26 +571,15 @@ def open_pane(
         GL.glEnable(GL.GL_DEPTH_TEST)
         GL.glDisable(GL.GL_LINE_SMOOTH)
 
-    line_pipeline: _p.Pipeline = _p.build_pipeline(
-        "uniform_color.vert",
-        "passthrough.frag",
-        shader_dir=SHADER_DIR,
-        color=True,
+    line_pipeline: shader_pipelines.UniformColorPipeline = (
+        shader_pipelines.build_uniform_color_pipeline(SHADER_DIR)
     )
-    surface_pipeline: _p.Pipeline = _p.build_pipeline(
-        "per_vertex_color.vert",
-        "passthrough.frag",
-        shader_dir=SHADER_DIR,
-        per_vertex_color=True,
+    surface_pipeline: shader_pipelines.PerVertexColorPipeline = (
+        shader_pipelines.build_per_vertex_color_pipeline(SHADER_DIR)
     )
-    lit_pipeline: _p.Pipeline = _p.build_pipeline(
-        "lit_surface.vert",
-        "lit_surface.frag",
-        shader_dir=SHADER_DIR,
+    lit_pipeline: shader_pipelines.LitSurfacePipeline = (
+        shader_pipelines.build_lit_surface_pipeline(SHADER_DIR)
     )
-    u_light: int = GL.glGetUniformLocation(lit_pipeline.program, "light_direction")
-    u_material: int = GL.glGetUniformLocation(lit_pipeline.program, "material_color")
-    u_shininess: int = GL.glGetUniformLocation(lit_pipeline.program, "shininess")
     # Runtime TeX billboard labels (no-op if texExpToPng is not on PATH).
     label_renderer: _labels.LabelRenderer = _labels.LabelRenderer(SHADER_DIR)
 
@@ -646,7 +635,7 @@ def open_pane(
                 ),
                 _p.AttribSpec(
                     vbo=normal_vbo,
-                    location=GL.glGetAttribLocation(lit_pipeline.program, "normal_in"),
+                    location=lit_pipeline.attr_normal,
                     size=3,
                     layout=(0, 0),
                 ),
@@ -737,9 +726,12 @@ def open_pane(
         GL.glUseProgram(lit_pipeline.program)
         GL.glBindVertexArray(meshes.lit_vao)
         _p.set_uniforms(lit_pipeline.u_m, lit_pipeline.u_v, lit_pipeline.u_p)
-        GL.glUniform3f(u_light, *light_vector(view.light_azimuth, view.light_elevation))
-        GL.glUniform3f(u_material, *surfaces[view.current].color)
-        GL.glUniform1f(u_shininess, view.shininess)
+        GL.glUniform3f(
+            lit_pipeline.u_light_direction,
+            *light_vector(view.light_azimuth, view.light_elevation),
+        )
+        GL.glUniform3f(lit_pipeline.u_material_color, *surfaces[view.current].color)
+        GL.glUniform1f(lit_pipeline.u_shininess, view.shininess)
         GL.glDrawArrays(GL.GL_TRIANGLES, 0, meshes.solid_count)
 
     def draw_solid() -> None:

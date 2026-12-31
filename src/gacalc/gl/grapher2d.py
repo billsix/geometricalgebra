@@ -57,7 +57,7 @@ import OpenGL.GL as GL
 
 import gacalc.gl.matrix_stack as ms
 from gacalc.base import basis_label
-from gacalc.gl import SHADER_DIR, cayley_gl
+from gacalc.gl import SHADER_DIR, cayley_gl, shader_pipelines
 from gacalc.gl import _pipeline as _p
 from gacalc.gl import labels as _labels
 
@@ -398,11 +398,8 @@ def open_pane(
         GL.glEnable(GL.GL_BLEND)
         GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
 
-    line_pipeline: _p.Pipeline = _p.build_pipeline(
-        "uniform_color.vert",
-        "passthrough.frag",
-        shader_dir=SHADER_DIR,
-        color=True,
+    line_pipeline: shader_pipelines.UniformColorPipeline = (
+        shader_pipelines.build_uniform_color_pipeline(SHADER_DIR)
     )
     # Runtime TeX billboard labels (no-op if texExpToPng is not on PATH).
     label_renderer: _labels.LabelRenderer = _labels.LabelRenderer(SHADER_DIR)
