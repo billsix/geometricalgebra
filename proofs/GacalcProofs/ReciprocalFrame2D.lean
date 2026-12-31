@@ -62,7 +62,7 @@ noncomputable def invPeel (a1 a2 y : G2) : G2 :=
 /-- `|a ∧ b|²` of two coordinate vectors is the squared signed area. -/
 theorem normSq_wedge_vec (p q r t : ℝ) :
     normSq (wedge (vec p q) (vec r t)) = (p * t - q * r) ^ 2 := by
-  simp only [normSq, mul, reverse, wedge_table, vec]; ring
+  simp only [normSq, mul, reverse_table, wedge_table, vec]; ring
 
 /-- A nonzero signed area makes the first vector nonzero. -/
 theorem sumSq_ne_zero_of_area {p q r t : ℝ} (hd : p * t - q * r ≠ 0) : p ^ 2 + q ^ 2 ≠ 0 := by
@@ -74,18 +74,18 @@ theorem sumSq_ne_zero_of_area {p q r t : ℝ} (hd : p * t - q * r ≠ 0) : p ^ 2
 theorem recip1_vec {p q r t : ℝ} (hd : p * t - q * r ≠ 0) :
     recip1 (vec p q) (vec r t) = vec (t / (p * t - q * r)) (-r / (p * t - q * r)) := by
   simp only [recip1, inverse, normSq_wedge_vec]
-  ext <;> simp only [mul, smul, reverse, wedge_table, vec] <;> field_simp <;> ring
+  ext <;> simp only [mul, smul, reverse_table, wedge_table, vec] <;> field_simp <;> ring
 
 theorem recip2_vec {p q r t : ℝ} (hd : p * t - q * r ≠ 0) :
     recip2 (vec p q) (vec r t) = vec (-q / (p * t - q * r)) (p / (p * t - q * r)) := by
   simp only [recip2, inverse, normSq_wedge_vec]
-  ext <;> simp only [mul, smul, reverse, wedge_table, vec] <;> field_simp <;> ring
+  ext <;> simp only [mul, smul, reverse_table, wedge_table, vec] <;> field_simp <;> ring
 
 theorem reject_vec {p q r t : ℝ} (hn : p ^ 2 + q ^ 2 ≠ 0) :
     reject (vec p q) (vec r t)
       = vec (-(q * (p * t - q * r)) / (p ^ 2 + q ^ 2)) (p * (p * t - q * r) / (p ^ 2 + q ^ 2)) := by
   simp only [reject, inverse, normSq_vec]
-  ext <;> simp only [mul, smul, reverse, wedge_table, vec] <;> field_simp <;> ring
+  ext <;> simp only [mul, smul, reverse_table, wedge_table, vec] <;> field_simp <;> ring
 
 theorem normSq_reject_vec {p q r t : ℝ} (hn : p ^ 2 + q ^ 2 ≠ 0) :
     normSq (reject (vec p q) (vec r t)) = (p * t - q * r) ^ 2 / (p ^ 2 + q ^ 2) := by
@@ -385,7 +385,7 @@ theorem hestenes_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   have hn : p ^ 2 + q ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
   rw [reject_vec hn, normSq_vec]
-  ext <;> simp only [mul, reverse, wedge_table, smul, vec] <;> field_simp <;> ring
+  ext <;> simp only [mul, reverse_table, wedge_table, smul, vec] <;> field_simp <;> ring
 
 -- twin: GacalcProofs.G2.hestenes_inverse_second
 /-- **`a₁⁻¹*(a₁ ∧ a₂) = w₂`**, exactly. -/
@@ -395,6 +395,6 @@ theorem hestenes_inverse_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   have hn : p ^ 2 + q ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
   rw [reject_vec hn, inverse, normSq_vec]
-  ext <;> simp only [mul, reverse, wedge_table, smul, vec] <;> field_simp <;> ring
+  ext <;> simp only [mul, reverse_table, wedge_table, smul, vec] <;> field_simp <;> ring
 
 end GacalcProofs.G2

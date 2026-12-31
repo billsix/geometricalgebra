@@ -67,7 +67,7 @@ theorem lagrange_property {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     scalarProduct a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [scalarProduct, normSq, wedge_table, mul, reverse, has, ha12, hbs, hb12]
+  simp only [scalarProduct, normSq, wedge_table, mul, reverse_table, has, ha12, hbs, hb12]
   linear_combination (-1 : ℝ) * GacalcProofs.lagrange_2d a.c1 a.c2 b.c1 b.c2
 
 /-- `cos` from the inner product (2D). -/

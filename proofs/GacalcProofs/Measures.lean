@@ -67,7 +67,7 @@ theorem normSq_wedge_eq_signedArea_sq {a b : G2} (ha : IsVector a) (hb : IsVecto
     normSq (wedge a b) = signedArea a b ^ 2 := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [normSq, signedArea, wedge_table, mul, reverse, has, ha12, hbs, hb12]; ring
+  simp only [normSq, signedArea, wedge_table, mul, reverse_table, has, ha12, hbs, hb12]; ring
 
 /-- `area² = signedArea²` — so `area = |signedArea| = |det[a,b]|`. -/
 theorem area_sq_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :

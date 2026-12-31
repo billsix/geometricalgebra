@@ -271,11 +271,16 @@ are for the 44 modules of `GacalcProofs` from nothing (`rm -rf proofs/.lake/buil
 | -- | -- | -- | -- |
 | before (milestone 4) |  |  | 92 s |
 | `G1` unrolled | 3, in 1 file | 1 | 70 s |
+| `G2` unrolled | 39, in 14 files | 0 | 71 s |
 
 - **`G1`:** the one proof that broke is `reverse_reverse`, which was `ext <;> rfl` and
   is `simp only [reverse_table]` now: the unrolled sum is not the coordinate form by
   `rfl`, since `a.s + 0` is not `a.s` by computation in `ℝ`. `G1` has no bridge from
   `Gn`.
+- **`G2`:** nothing broke. `toG2_reverse` names `G2.reverse_table` in its `simp` list
+  where it named `G2.reverse`, and is otherwise the proof it was; the script made that
+  change with the others. `G2.reverse_reverse` already unfolded the definition through a
+  lemma list.
 - **A mistake while measuring, repaired:** the first baseline ran `lake clean`, which in
   this Lake version removes the built files of every package, Mathlib included, and the
   build began compiling Mathlib. The agent stopped that container and copied the image's

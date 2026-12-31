@@ -48,7 +48,7 @@ theorem norm_toE {a : G2} (ha : IsVector a) : ‖toE a‖ = magnitude a := by
   obtain ⟨has, ha12⟩ := ha
   rw [EuclideanSpace.norm_eq, magnitude]
   congr 1
-  simp [toE, Fin.sum_univ_two, normSq, mul, reverse, has, ha12]; ring
+  simp [toE, Fin.sum_univ_two, normSq, mul, reverse_table, has, ha12]; ring
 
 /-- Symmetry of the dot, proved by citing Mathlib's `real_inner_comm` through the bridge. It repeats
     `scalarProduct_comm` on purpose: the same fact reached through Mathlib's inner product. -/

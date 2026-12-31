@@ -72,7 +72,7 @@ theorem toG2_one : toG2 (1 : Gn 2) = G2.one := by
 
 /-- The reverse: `(−1)^(r*(r−1)/2)` on grade `r` is the sign pattern written out in `G2.lean`. -/
 theorem toG2_reverse (A : Gn 2) : toG2 (reverse A) = G2.reverse (toG2 A) := by
-  ext <;> simp [toG2, G2.reverse, reverse, show sign (∅ : Blade 2) (∅ : Blade 2) = 1 from by decide, show sign ({0} : Blade 2) ({0} : Blade 2) = 1 from by decide, show sign ({1} : Blade 2) ({1} : Blade 2) = 1 from by decide, show sign ({0, 1} : Blade 2) ({0, 1} : Blade 2) = -1 from by decide]
+  ext <;> simp [toG2, G2.reverse_table, reverse, show sign (∅ : Blade 2) (∅ : Blade 2) = 1 from by decide, show sign ({0} : Blade 2) ({0} : Blade 2) = 1 from by decide, show sign ({1} : Blade 2) ({1} : Blade 2) = 1 from by decide, show sign ({0, 1} : Blade 2) ({0, 1} : Blade 2) = -1 from by decide]
 
 /-- `G2.lean` takes the plain-number part of `A*A~`, 𝒢ₙ of `A~*A`; they are the same number. -/
 theorem toG2_normSq (A : Gn 2) : G2.normSq (toG2 A) = normSq A := by

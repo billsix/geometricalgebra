@@ -35,7 +35,7 @@ noncomputable def cliffordConjugate (a : G2) : G2 := ⟨a.s, -a.c1, -a.c2, -a.c1
 /-- The conjugate is the reverse of the grade involution. -/
 theorem cliffordConjugate_eq_reverse_gradeInvolution (a : G2) :
     cliffordConjugate a = reverse (gradeInvolution a) := by
-  ext <;> simp [cliffordConjugate, reverse, gradeInvolution]
+  ext <;> simp [cliffordConjugate, reverse_table, gradeInvolution]
 
 /-- The scalar `A*Ā`, the denominator of the general inverse. -/
 noncomputable def conjNorm (a : G2) : ℝ := (mul a (cliffordConjugate a)).s
@@ -68,14 +68,14 @@ theorem generalInverse_mul {a : G2} (h : conjNorm a ≠ 0) : mul (generalInverse
 /-- For a vector, `A*Ā = −|A|²`. -/
 theorem conjNorm_of_isVector {a : G2} (ha : IsVector a) : conjNorm a = -normSq a := by
   obtain ⟨hs, h12⟩ := ha
-  simp only [conjNorm, normSq, mul, cliffordConjugate, reverse, hs, h12]; ring
+  simp only [conjNorm, normSq, mul, cliffordConjugate, reverse_table, hs, h12]; ring
 
 /-- For a vector the general inverse is the familiar `Ã / |A|²`. -/
 theorem generalInverse_eq_inverse_of_isVector {a : G2} (ha : IsVector a) :
     generalInverse a = inverse a := by
   rw [generalInverse, inverse, conjNorm_of_isVector ha]
   obtain ⟨hs, h12⟩ := ha
-  ext <;> simp only [smul, cliffordConjugate, reverse, hs, h12, one_div, inv_neg] <;> ring
+  ext <;> simp only [smul, cliffordConjugate, reverse_table, hs, h12, one_div, inv_neg] <;> ring
 
 end GacalcProofs.G2
 

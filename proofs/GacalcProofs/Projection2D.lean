@@ -46,6 +46,6 @@ theorem wedge_I_eq_zero {a : G2} (ha : IsVector a) : wedge a I = (⟨0, 0, 0, 0�
     the plane, so nothing is rejected. `reject I₂ v = (v ∧ I₂) I₂⁻¹ = 0`. -/
 theorem reject_from_I_eq_zero {a : G2} (ha : IsVector a) : reject I a = (⟨0, 0, 0, 0⟩ : G2) := by
   rw [reject, wedge_I_eq_zero ha]
-  ext <;> simp only [mul, inverse, smul, reverse, normSq, I, e_12] <;> ring
+  ext <;> simp only [mul, inverse, smul, reverse_table, normSq, I, e_12] <;> ring
 
 end GacalcProofs.G2

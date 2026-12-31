@@ -175,14 +175,21 @@ noncomputable def dot (a b : G2) : G2 := inner a b
     vectors. -/
 noncomputable def scalarProduct (a b : G2) : ℝ := (mul a b).s
 
-/-- Reverse `R̃` — reverses the order of the vector factors in each blade. Per grade k the
-    sign is (−1)^(k(k−1)/2): k=0,1 → +, k=2 → −, so in 𝒢₂ it negates the grade-2 (e₁*e₂)
-    coefficient and fixes grades 0 and 1. (Used by the versor/rotor sandwich.) -/
-noncomputable def reverse (a : G2) : G2 := ⟨a.s, a.c1, a.c2, -a.c12⟩
+/-- The reverse `ã` in 𝒢₂: the grade-`r` part takes the sign `(−1)^(r*(r−1)/2)`, since
+    putting the `r` vector factors of a blade in the opposite order takes `r*(r−1)/2` swaps (H&S
+    p. 5; `tasks/sources/hestenes-sobczyk.toml`, entry `reverse-sign-by-grade`). Written out for
+    the grades 0 to 2: `⟨a⟩₀ + ⟨a⟩₁ − ⟨a⟩₂`. -/
+noncomputable def reverse (a : G2) : G2 :=
+  add (add (rVectorPart 0 a) (rVectorPart 1 a)) (neg (rVectorPart 2 a))
+
+/-- `reverse` in coordinates: what the signed sum of grade parts comes to, blade by blade.
+    Only the coefficient of `e₁*e₂` changes sign. -/
+theorem reverse_table (a : G2) : reverse a = ⟨a.s, a.c1, a.c2, -a.c12⟩ := by
+  simp only [reverse, rVectorPart, add, neg, smul, one, e_1, e_2, e_12]; ext <;> ring
 
 /-- Reverse is an involution: `R̃̃ = R`. -/
 theorem reverse_reverse (a : G2) : reverse (reverse a) = a := by
-  simp only [reverse]; ext <;> ring
+  simp only [reverse_table]; ext <;> ring
 
 /-- The **squared magnitude** `|A|² = ⟨A Ã⟩₀` (Hestenes p.13 eq 1.49, gacalc `magnitude_squared`). -/
 noncomputable def normSq (a : G2) : ℝ := (mul a (reverse a)).s
@@ -284,7 +291,7 @@ theorem one_smul (a : G2) : smul 1 a = a := by simp only [smul]; ext <;> ring
 /-- `normSq a = Σ (component)²` — the scalar part of `a ã` is positive-definite (every blade's reverse
     sign cancels its square's sign). -/
 theorem normSq_eq_sum_sq (a : G2) : normSq a = a.s ^ 2 + a.c1 ^ 2 + a.c2 ^ 2 + a.c12 ^ 2 := by
-  simp only [normSq, mul, reverse]; ring
+  simp only [normSq, mul, reverse_table]; ring
 
 theorem normSq_nonneg (a : G2) : 0 ≤ normSq a := by
   rw [normSq_eq_sum_sq]; positivity
@@ -299,7 +306,7 @@ theorem magnitude_ne_zero_of_normSq_ne_zero {a : G2} (h : normSq a ≠ 0) : magn
 
 /-- **Leaf:** `|a|² = a₁² + a₂²` on a coordinate vector. -/
 theorem normSq_vec (a1 a2 : ℝ) : normSq (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := by
-  simp only [normSq, mul, reverse, vec]; ring
+  simp only [normSq, mul, reverse_table, vec]; ring
 
 /-- Every element is the linear combination of the basis blades with its coefficients:
     `g = s*1 + c1*e₁ + c2*e₂ + c12*e₁*e₂`. This is the bridge between the coefficient
@@ -544,7 +551,7 @@ theorem isVector_dual {a : G2} (ha : IsVector a) : IsVector (dual a) := by
 /-- **The dual of a vector has the same length** (𝒢₂): `|v*|² = |v|²` — the quarter turn keeps lengths. -/
 theorem normSq_dual_of_isVector {a : G2} (ha : IsVector a) : normSq (dual a) = normSq a := by
   obtain ⟨hs, h12⟩ := ha
-  simp only [normSq, dual, I_inv, mul, reverse, hs, h12]
+  simp only [normSq, dual, I_inv, mul, reverse_table, hs, h12]
   ring
 
 /-! ### Reverse is an anti-automorphism, and reverses a product of vectors -/
@@ -552,16 +559,16 @@ theorem normSq_dual_of_isVector {a : G2} (ha : IsVector a) : normSq (dual a) = n
 /-- **Reverse is an anti-automorphism:** `(a b)~ = b~ a~`. General (no evenness needed) — the
     2D twin of `GacalcProofs.G3.reverse_mul`. -/
 theorem reverse_mul (a b : G2) : reverse (mul a b) = mul (reverse b) (reverse a) := by
-  simp only [reverse, mul]; ext <;> ring
+  simp only [reverse_table, mul]; ext <;> ring
 
 /-- `reverse` fixes a coordinate vector (grade 1): the grade-2 part it flips is absent. -/
 theorem reverse_vec (x y : ℝ) : reverse (vec x y) = vec x y := by
-  simp only [reverse, vec]; ext <;> ring
+  simp only [reverse_table, vec]; ext <;> ring
 
 /-- `reverse` fixes any grade-1 element (the `IsVector` form of `reverse_vec`). -/
 theorem reverse_of_isVector {a : G2} (ha : IsVector a) : reverse a = a := by
   obtain ⟨_, h12⟩ := ha
-  simp only [reverse]; ext <;> simp [h12]
+  simp only [reverse_table]; ext <;> simp [h12]
 
 /-- **Reverse reverses a product of vectors:** `(a b)~ = b a` for vectors `a, b` (2D). Corollary of
     the anti-automorphism `reverse_mul` and `reverse` fixing a vector (`reverse_of_isVector`). -/
@@ -572,14 +579,14 @@ theorem reverse_mul_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :
 /-- `a · a = |a|²` for a vector `a` (2D twin of `G3.scalarProduct_self_vec_eq_normSq`). -/
 theorem scalarProduct_self_vec_eq_normSq {a : G2} (ha : IsVector a) : scalarProduct a a = normSq a := by
   obtain ⟨has, ha12⟩ := ha
-  simp only [scalarProduct, normSq, mul, reverse, has, ha12]
+  simp only [scalarProduct, normSq, mul, reverse_table, has, ha12]
   ring
 
 /-- A vector squares to its squared magnitude: `a*a = |a|²*1` (2D twin of `G3.mul_vec_self`). -/
 theorem mul_vec_self {a : G2} (ha : IsVector a) :
     mul a a = scalar (normSq a) := by
   obtain ⟨has, ha12⟩ := ha
-  simp only [mul, normSq, reverse, scalar, has, ha12]
+  simp only [mul, normSq, reverse_table, scalar, has, ha12]
   ext <;> ring
 
 /-- **Pythagoras for vectors**: if `u·v = 0` then `|u + v|² = |u|² + |v|²`. Multiply out

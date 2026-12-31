@@ -169,7 +169,7 @@ theorem proj_onto_x_axis (m : ℝ) (hm : m ≠ 0) (v : G2) : proj (vec m 0) v = 
 theorem reject_onto_x_axis (m : ℝ) (hm : m ≠ 0) {v : G2} (hv : IsVector v) :
     reject (vec m 0) v = vec 0 v.c2 := by
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [reject, inverse, normSq, reverse, mul, wedge_table, smul, vec, hvs, hv12]
+  simp only [reject, inverse, normSq, reverse_table, mul, wedge_table, smul, vec, hvs, hv12]
   ext <;> simp only <;> field_simp <;> ring
 
 /-! ### The natural-basis projection equals the Hestenes projection
