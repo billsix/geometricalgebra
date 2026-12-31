@@ -139,6 +139,42 @@ class DynamicLines:
     count: int
 
 
+@dataclasses.dataclass(frozen=True)
+class LayerTools:
+    """What :func:`run` lends a :class:`Layer`: the plotted functions, the view,
+    and the grapher's own mesh helpers, so a layer draws with the grapher's
+    pipeline in the grapher's plot coordinates."""
+
+    functions: typing.Sequence[PlottedFunction]
+    view: View2D
+    #: Upload a vertex array (plot coordinates, z = 0) as a new mesh.
+    build_mesh: typing.Callable[[np.ndarray], DynamicLines]
+    #: Replace a mesh's vertices.
+    update_mesh: typing.Callable[[DynamicLines, np.ndarray], None]
+    #: Draw a mesh in one colour with the given primitive (``GL.GL_LINES``, ...).
+    draw_mesh: typing.Callable[[DynamicLines, Color, int], None]
+    #: Draw a ``GL_TRIANGLES`` mesh in one colour, blended over what is already
+    #: drawn with the given opacity (0 invisible, 1 opaque).
+    draw_mesh_translucent: typing.Callable[[DynamicLines, Color, float], None]
+
+
+@dataclasses.dataclass(frozen=True)
+class Layer:
+    """Something a caller draws on top of the grapher: three functions, usually
+    closures that share the layer's state.
+
+    ``setup`` runs once, when the window and the GL context exist.  ``draw`` runs
+    each frame after the backdrop and before the curves, with the plot's view on
+    the matrix stack and the depth test off, so what a layer draws last is on top;
+    it takes the framebuffer's width and height.  ``windows`` runs each frame
+    where the menu bar is drawn, and draws the layer's ImGui windows; it must not
+    call GL."""
+
+    setup: typing.Callable[[LayerTools], None]
+    draw: typing.Callable[[int, int], None]
+    windows: typing.Callable[[], None]
+
+
 # ---------------------------------------------------------------------------
 # Geometry builders -- plain numpy float arrays of GL_LINES / GL_LINE_STRIP
 # vertices in plot coordinates (z = 0).
@@ -303,8 +339,12 @@ def build_origin_dot() -> np.ndarray:
 def run(
     functions: typing.Sequence[PlottedFunction],
     title: str = "2D Graphing Calculator",
+    layers: typing.Sequence[Layer] = (),
 ) -> None:
     """Open a window plotting ``functions`` and run until it is closed.
+
+    Each of ``layers`` draws on top of the backdrop and under the curves, and may
+    add ImGui windows (see :class:`Layer`).
 
     Controls: arrows pan, ``-`` / ``=`` and the mouse wheel zoom, left-drag
     pans, ``G`` cycles the backdrop (grid, axes, origin + e1/e2), ``L`` toggles
@@ -430,6 +470,31 @@ def run(
         GL.glUniform3f(line_pipeline.u_color, *color)
         _p.set_uniforms(line_pipeline.u_m, line_pipeline.u_v, line_pipeline.u_p)
         GL.glDrawArrays(mode, 0, count)
+
+    def draw_mesh(mesh: DynamicLines, color: Color, mode: int) -> None:
+        draw_lines(mesh.vao, mesh.count, color, mode)
+
+    def draw_mesh_translucent(mesh: DynamicLines, color: Color, alpha: float) -> None:
+        """Blend the mesh over the frame by a constant factor (the line shader
+        writes an opaque colour), then put back the blend the smooth lines and
+        the label pass rely on."""
+        GL.glBlendColor(0.0, 0.0, 0.0, alpha)
+        GL.glBlendFunc(GL.GL_CONSTANT_ALPHA, GL.GL_ONE_MINUS_CONSTANT_ALPHA)
+        draw_lines(mesh.vao, mesh.count, color, GL.GL_TRIANGLES)
+        GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
+
+    layer: Layer
+    for layer in layers:
+        layer.setup(
+            LayerTools(
+                functions=functions,
+                view=view,
+                build_mesh=build_dynamic_lines,
+                update_mesh=update_dynamic_lines,
+                draw_mesh=draw_mesh,
+                draw_mesh_translucent=draw_mesh_translucent,
+            ),
+        )
 
     def apply_ortho_view(w: int, h: int) -> None:
         """Set the plot->NDC ortho edge from the current pan/zoom (the Cayley
@@ -660,6 +725,13 @@ def run(
         # curve right where a sin/cos peak runs along the y=1 grid line.  Clear
         # depth after the backdrop so the plotted curves always draw over it.
         GL.glClear(GL.GL_DEPTH_BUFFER_BIT)
+        # Layers draw with the depth test off, so their own draw order decides
+        # what is on top and the depth buffer is still clear for the curves.
+        GL.glDisable(GL.GL_DEPTH_TEST)
+        layer: Layer
+        for layer in layers:
+            layer.draw(w, h)
+        GL.glEnable(GL.GL_DEPTH_TEST)
         pf: PlottedFunction
         lines: DynamicLines
         for pf, lines in zip(functions, curve_lines, strict=True):
@@ -676,6 +748,8 @@ def run(
     while not glfw.window_should_close(window):
         t_prev = cayley_gl.begin_frame(impl, t_prev)
         imgui_menubar()
+        for layer in layers:
+            layer.windows()
         w: int
         h: int
         w, h = cayley_gl.clear_viewport(window)
