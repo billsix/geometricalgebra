@@ -21,11 +21,11 @@ Usage (inside the container, with DISPLAY set to an Xvfb)::
 
 ``shot`` runs the real :func:`gacalc.gl.grapher2d.run` on the runner's functions,
 with the integral layer (``layer``, the default) or without it (``plain``), TeX
-labels off, and on frame 6 reads the framebuffer with ``glReadPixels`` (a
-screenshot of an llvmpipe window is black), writes the PNG and closes the window.
-``scene`` (the default) reads before Dear ImGui is drawn, so the picture has no
-menu bar and no ImGui windows; ``imgui`` reads after it, just before the buffers
-swap, so it has them.
+labels off and no saved window layout, and on frame 6 reads the framebuffer with
+``glReadPixels`` (a screenshot of an llvmpipe window is black), writes the PNG
+and closes the window.  ``scene`` (the default) reads before Dear ImGui is drawn,
+so the picture has no menu bar and no ImGui windows; ``imgui`` reads after it,
+just before the buffers swap, so it has them.
 
 ``diff`` prints how many pixels differ between two such pictures and the box that
 holds them, in pixels from the top left.
@@ -34,8 +34,10 @@ holds them, in pixels from the top left.
 import dataclasses
 import importlib.machinery
 import importlib.util
+import os
 import pathlib
 import sys
+import tempfile
 import types
 import typing
 
@@ -86,6 +88,10 @@ def shot(out_path: pathlib.Path, with_layer: bool, with_imgui: bool) -> None:
     assert example_spec is not None and example_spec.loader is not None
     example: types.ModuleType = importlib.util.module_from_spec(example_spec)
     example_spec.loader.exec_module(example)
+    # Dear ImGui reads and writes imgui.ini in the working directory: run in an
+    # empty one, so a layout saved by an earlier run does not move the windows.
+    out_path = out_path.resolve()
+    os.chdir(tempfile.mkdtemp(prefix="integral-probe-"))
 
     @dataclasses.dataclass
     class ProbeView(grapher2d.View2D):

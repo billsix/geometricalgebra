@@ -20,7 +20,10 @@ part (where the height is read, the width, the height, the area), and
 vertex arrays, so what a table lists is what a plot draws.
 
 :func:`layer` makes the :class:`gacalc.gl.grapher2d.Layer` that draws them under
-a plotted function.  A runner adds it to the grapher::
+a plotted function and lists them in an ImGui window: the controls (which
+function, ``a``, ``b``, ``n``, where in each part the height is read), a table
+with one row per rectangle (its width, its height, its area), and the sum over
+the whole interval.  A runner adds it to the grapher::
 
     grapher2d.run(FUNCTIONS, layers=[integral_approximation.layer()])
 
@@ -29,12 +32,16 @@ The window, the view, panning and zooming are the grapher's own.
 
 import dataclasses
 import math
+import types
 import typing
 
 import numpy as np
 import OpenGL.GL as GL
 
-from gacalc.gl import grapher2d
+from gacalc.gl import cayley_gl, grapher2d
+
+# imgui via cayley_gl so glfw + OpenGL.GL import before imgui_bundle.
+imgui: types.ModuleType = cayley_gl.imgui
 
 
 def partition(lo: float, hi: float, n: int) -> tuple[float, ...]:
@@ -213,6 +220,34 @@ def build_rectangle_outline(terms: typing.Sequence[RectangleTerm]) -> np.ndarray
 #: How opaque the rectangles' fill is: the grid and the axes show through it.
 FILL_ALPHA: float = 0.35
 
+#: The most parts the window's slider offers.
+MAX_PARTS: int = 200
+
+#: The window's width when it first opens, in pixels.
+WINDOW_WIDTH: float = 460.0
+
+#: How many rows of the table show before it scrolls.
+VISIBLE_ROWS: int = 12
+
+#: The table's columns: the term's number, where its height is read, its width,
+#: its height, its area.
+COLUMN_TITLES: tuple[str, ...] = ("i", "x_i", "dx", "f(x_i)", "f(x_i) * dx")
+
+
+def format_number(value: float) -> str:
+    """A number as the window prints it: six significant digits, and
+    ``undefined`` for a value a function does not have.
+
+    >>> format_number(0.375)
+    '0.375'
+    >>> format_number(2.0 / 3.0)
+    '0.666667'
+    >>> format_number(math.nan)
+    'undefined'
+    """
+    return "undefined" if math.isnan(value) else f"{value:.6g}"
+
+
 #: Everything the terms depend on: ``(a, b, n, fraction, function_index, revision)``.
 TermsKey: typing.TypeAlias = tuple[float, float, int, float, int, int]
 
@@ -242,13 +277,21 @@ class _Drawn:
     uploaded_key: TermsKey | None = None
 
 
-def layer(state: IntegralState | None = None) -> grapher2d.Layer:
+def layer(
+    state: IntegralState | None = None,
+    window_title: str = "Integral approximation",
+    show_controls: bool = True,
+) -> grapher2d.Layer:
     """The layer that draws the rectangle approximation of one of the grapher's
-    functions: filled rectangles the grid shows through, and their edges, in the
-    function's colour.
+    functions (filled rectangles the grid shows through, and their edges, in the
+    function's colour) and lists its terms and their sum in an ImGui window.
 
     Args:
         state: what to show; a fresh :class:`IntegralState` when omitted.
+        window_title: the ImGui window's title (and its identity: two layers in
+            one program need two titles).
+        show_controls: False leaves the controls out of the window, for a caller
+            that sets ``state`` itself.
 
     Returns:
         grapher2d.Layer: pass it in ``grapher2d.run``'s ``layers``.
@@ -318,7 +361,106 @@ def layer(state: IntegralState | None = None) -> grapher2d.Layer:
         if drawn.outline.count:
             drawn.tools.draw_mesh(drawn.outline, color, GL.GL_LINES)
 
+    def draw_controls() -> None:
+        """Which function, the interval, the number of parts, the sample point."""
+        if drawn is None:
+            return
+        index: int
+        plotted: grapher2d.PlottedFunction
+        for index, plotted in enumerate(drawn.tools.functions):
+            # labels come from the caller: two functions may share one
+            imgui.push_id(index)
+            if imgui.radio_button(plotted.label, index == shown.function_index):
+                shown.function_index = index
+            imgui.pop_id()
+        _, shown.a = imgui.input_float("a", shown.a, 0.1, 1.0, "%.3f")
+        _, shown.b = imgui.input_float("b", shown.b, 0.1, 1.0, "%.3f")
+        parts: int
+        _, parts = imgui.slider_int("n", shown.n, 1, MAX_PARTS)
+        # a typed-in value can be outside the slider's range
+        shown.n = max(1, min(parts, MAX_PARTS))
+        _, shown.fraction = imgui.slider_float(
+            "sample point",
+            shown.fraction,
+            0.0,
+            1.0,
+        )
+        if imgui.small_button("left"):
+            shown.fraction = 0.0
+        imgui.same_line()
+        if imgui.small_button("midpoint"):
+            shown.fraction = 0.5
+        imgui.same_line()
+        if imgui.small_button("right"):
+            shown.fraction = 1.0
+
+    def draw_terms(current: tuple[RectangleTerm, ...]) -> None:
+        """The width, then one row per rectangle, then the sum."""
+        width: float = (shown.b - shown.a) / shown.n
+        imgui.text(f"dx = (b - a) / n = {format_number(width)}")
+        flags: int = (
+            imgui.TableFlags_.borders.value
+            | imgui.TableFlags_.row_bg.value
+            | imgui.TableFlags_.scroll_y.value
+        )
+        table_height: float = (
+            VISIBLE_ROWS + 1
+        ) * imgui.get_text_line_height_with_spacing()
+        if imgui.begin_table(
+            "terms",
+            len(COLUMN_TITLES),
+            flags,
+            imgui.ImVec2(0.0, table_height),
+        ):
+            imgui.table_setup_scroll_freeze(0, 1)  # the header row stays put
+            title: str
+            for title in COLUMN_TITLES:
+                imgui.table_setup_column(title)
+            imgui.table_headers_row()
+            # only the rows in view are submitted
+            clipper: typing.Any = imgui.ListClipper()
+            clipper.begin(len(current))
+            while clipper.step():
+                i: int
+                for i in range(clipper.display_start, clipper.display_end):
+                    term: RectangleTerm = current[i]
+                    imgui.table_next_row()
+                    cell: str
+                    for cell in (
+                        str(i),
+                        format_number(term.sample_x),
+                        format_number(term.width),
+                        format_number(term.height),
+                        format_number(term.area),
+                    ):
+                        imgui.table_next_column()
+                        imgui.text(cell)
+            imgui.end_table()
+        imgui.separator()
+        imgui.text(
+            f"sum of f(x_i) * dx, i = 0 .. {shown.n - 1}  =  "
+            f"{format_number(rectangle_sum(current))}",
+        )
+
     def windows() -> None:
-        pass  # this layer has no ImGui window
+        if drawn is None:
+            return
+        first_use: int = imgui.Cond_.first_use_ever.value
+        display_width: float = imgui.get_io().display_size.x
+        imgui.set_next_window_pos(
+            imgui.ImVec2(max(0.0, display_width - WINDOW_WIDTH - 20.0), 40.0),
+            first_use,
+        )
+        imgui.set_next_window_size(imgui.ImVec2(WINDOW_WIDTH, 0.0), first_use)
+        expanded: bool
+        expanded, _ = imgui.begin(window_title)
+        if expanded:
+            if show_controls:
+                draw_controls()
+                imgui.separator()
+            # after the controls, so the table shows this frame's choices
+            draw_terms(current_terms())
+        # end() pairs with begin() whether or not the window is expanded
+        imgui.end()
 
     return grapher2d.Layer(setup=setup, draw=draw, windows=windows)

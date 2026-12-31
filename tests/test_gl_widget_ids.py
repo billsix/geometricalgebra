@@ -22,6 +22,7 @@ The frame is drawn without a window or a GL context: only the widget IDs are
 read, and nothing is rendered.
 """
 
+import typing
 from collections.abc import Iterator
 
 import pytest
@@ -30,7 +31,13 @@ from gacalc.cayley import cayleyscene
 
 imgui = pytest.importorskip("imgui_bundle.imgui")
 
-from gacalc.gl import cayley_gl  # noqa: E402  (after the importorskip)
+import numpy as np  # noqa: E402
+
+from gacalc.gl import (  # noqa: E402  (after the importorskip)
+    cayley_gl,
+    grapher2d,
+    integral_approximation,
+)
 
 
 @pytest.fixture
@@ -40,6 +47,8 @@ def frame() -> Iterator[None]:
     io: imgui.IO = imgui.get_io()
     io.display_size = imgui.ImVec2(800, 600)
     io.delta_time = 1.0 / 60.0
+    # no settings file: a saved window layout would be read by the next real run
+    io.set_ini_filename("")
     # no renderer uploads the font texture, so say one would on request
     io.backend_flags |= imgui.BackendFlags_.renderer_has_textures.value
     imgui.new_frame()
@@ -105,3 +114,56 @@ def test_a_group_keeps_its_id_from_frame_to_frame(
         ],
     )
     assert tree_node_ids(monkeypatch, scene) == tree_node_ids(monkeypatch, scene)
+
+
+def integral_layer_for(
+    functions: typing.Sequence[grapher2d.PlottedFunction],
+) -> grapher2d.Layer:
+    """The integral layer, set up with mesh helpers that call no GL."""
+
+    def no_mesh(verts: np.ndarray) -> grapher2d.DynamicLines:
+        return grapher2d.DynamicLines(vao=0, vbo=0, count=0)
+
+    layer: grapher2d.Layer = integral_approximation.layer()
+    layer.setup(
+        grapher2d.LayerTools(
+            functions=functions,
+            view=grapher2d.View2D(),
+            build_mesh=no_mesh,
+            update_mesh=lambda mesh, verts: None,
+            draw_mesh=lambda mesh, color, mode: None,
+            draw_mesh_translucent=lambda mesh, color, alpha: None,
+        ),
+    )
+    return layer
+
+
+def test_integral_window_functions_with_one_label_get_different_ids(
+    frame: None,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The integral layer's window lists the plotted functions by their labels,
+    which the caller writes.  Its window is drawn here with no GL context."""
+
+    def twin(slope: float) -> grapher2d.PlottedFunction:
+        return grapher2d.PlottedFunction(
+            fn=lambda x: slope * x,
+            label="line",
+            color=(1.0, 1.0, 1.0),
+            latex="x",
+        )
+
+    layer: grapher2d.Layer = integral_layer_for([twin(1.0), twin(2.0)])
+    ids: list[int] = []
+    draw_radio_button: typing.Callable[[str, bool], bool] = imgui.radio_button
+
+    def watched(label: str, active: bool) -> bool:
+        pressed: bool = draw_radio_button(label, active)
+        ids.append(imgui.get_item_id())
+        return pressed
+
+    with monkeypatch.context() as patch:
+        patch.setattr(imgui, "radio_button", watched)
+        layer.windows()
+    assert len(ids) == 2
+    assert len(set(ids)) == 2

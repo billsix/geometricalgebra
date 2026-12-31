@@ -400,7 +400,7 @@ is filled in when the milestone is reached.
 3. **Rectangles under the curve.** The layer and the runner
    `examples/integral_approximation.py`, no window of values yet. Check: the render
    probe's picture with the layer differs from the one without, inside `[a, b]` only.
-   Commit:
+   Commit: `f1a83c1a`.
 4. **The window of values.** Controls, the table, the sum. Check: the widget-ID test;
    the probe's picture shows the window. Commit:
 5. **A selected row.** Click a row, its rectangle is brighter. Check: the probe with a
