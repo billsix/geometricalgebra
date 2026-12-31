@@ -10,10 +10,10 @@ under the maintainer's review); waits on the maintainer's go-ahead
 
 **Started:** 2026-12-30
 
-**Depends on:** `tasks/integral-approximation-grapher.md` (the one-variable case, a
-layer on the real `grapher2d`). It is built, commits `f434bbed` to `e16c5da8` on this
-branch, and this document was brought up to date with it on 2026-12-31: read "What the
-one-variable work established" below before the plan.
+**Depends on:** `tasks/archive/2026/12/31/integral-approximation-grapher.md` (the
+one-variable case, a layer on the real `grapher2d`). It is built, commits `f434bbed` to
+`e16c5da8` on this branch, and this document was brought up to date with it on
+2026-12-31: read "What the one-variable work established" below before the plan.
 
 ## BLUF
 
@@ -174,7 +174,7 @@ model should not repeat the mistake: the acceptance test is "does the left pane 
 like `grapher2d` and the right like `grapher3d`", not "does a new split window draw
 something".
 
-## Approach (rewritten 2026-12-31, after `tasks/integral-approximation-grapher.md` was designed)
+## Approach (rewritten 2026-12-31, after `tasks/archive/2026/12/31/integral-approximation-grapher.md` was designed)
 
 This replaces the first handoff's "Suggested approach". It was written from the
 one-variable task's design and corrected once that task was built (2026-12-31); the next
@@ -440,7 +440,8 @@ limit slider changes the limit every frame: integrate when the slider is release
 
 Each step ends with `make test` and `make format` green and is its own commit.
 
-01. Done 2026-12-31: `tasks/integral-approximation-grapher.md`, whole.
+01. Done 2026-12-31: `tasks/archive/2026/12/31/integral-approximation-grapher.md`,
+    whole.
 02. `grapher3d.run(..., layers=())`: `Layer` and `LayerTools` for 3D, mirroring 2D's.
     Check: the `grapher3d` render probe gives the same PNG with no layers.
 03. The prism layer and its "Prisms" window, tried in a full-window `grapher3d` through
@@ -503,9 +504,10 @@ of "Outer sum" changes "Inner sum" and brightens a row of prisms; the three sums
 2. Readouts live in ImGui windows showing the parts and their summations, not TeX
    billboards and not only in the menubar.
 3. (William Emerison Six <billsix@gmail.com>, 2026-12-31) The one-variable case comes
-   first, as its own task, `tasks/integral-approximation-grapher.md`: a 2D grapher that
-   shows the rectangles and an ImGui window of each rectangle's width, height and area
-   and the sum over the interval. This task takes its design from that one.
+   first, as its own task, `tasks/archive/2026/12/31/integral-approximation-grapher.md`:
+   a 2D grapher that shows the rectangles and an ImGui window of each rectangle's width,
+   height and area and the sum over the interval. This task takes its design from that
+   one.
 4. (Same day.) Both task documents are to hold plenty of detail, and no implementation
    starts until the maintainer says so.
 
