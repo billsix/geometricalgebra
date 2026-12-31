@@ -10,22 +10,26 @@
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
 # Lesser General Public License (the LICENSE file in this repository)
 # for more details.
-"""Render one frame of the double-integral grapher's parts headless, as a PNG.
+"""Render one frame of the double-integral grapher headless, as a PNG.
 
 Usage (inside the container, with DISPLAY set to an Xvfb)::
 
     PROBE=tools/double_integral_render_probe.py
-    python $PROBE shot OUT.png [prisms|plain] [scene|imgui] [surface=K]
+    python $PROBE shot OUT.png [scene|imgui] [surface=K] [select=I] \\
+        [no-prisms] [no-rectangles]
     python $PROBE diff A.png B.png
 
-``shot`` runs the real :func:`gacalc.gl.grapher3d.run` on the runner's
-integrands, with the prism layer (``prisms``, the default) or without it
-(``plain``), TeX labels off and no saved window layout, and saves frame 6.
+``shot`` runs the real :func:`gacalc.gl.double_integral.run` on the runner's
+integrands, TeX labels off and no saved window layout, and saves frame 6.
 ``scene`` (the default) leaves Dear ImGui out of the picture, ``imgui`` has it.
-``surface=K`` shows integrand ``K``.
+``surface=K`` shows integrand ``K``; ``select=I`` selects outer term ``I``, as a
+click on its row does; ``no-prisms`` and ``no-rectangles`` leave out the right
+pane's prisms and the left pane's rectangles.
 
 ``diff`` prints how many pixels differ between two such pictures and the box that
-holds them, in pixels from the top left.
+holds them, in pixels from the top left.  A picture with and one without a
+pane's layer must differ only inside that pane: the left pane is the left 40%
+of the columns.
 """
 
 import dataclasses
@@ -36,39 +40,44 @@ import typing
 
 import render_probe_common
 
-from gacalc.gl import double_integral, grapher3d
+from gacalc.gl import double_integral, grapher2d, grapher3d, integral_approximation
 
 
 def shot(
     out_path: pathlib.Path,
-    with_prisms: bool,
     with_imgui: bool,
     surface_index: int,
+    selected_term: int | None,
+    with_prisms: bool,
+    with_rectangles: bool,
 ) -> None:
-    """Run the 3D grapher on the runner's integrands and save one frame."""
+    """Run the double-integral grapher and save one frame."""
     example: types.ModuleType = render_probe_common.load_example("double_integral")
 
     @dataclasses.dataclass
-    class ProbeView(grapher3d.View3D):
-        """The grapher's view state, on the chosen surface, TeX labels off."""
+    class ProbeView3D(grapher3d.View3D):
+        """The 3D pane's view state, on the chosen surface, TeX labels off."""
 
         current: int = surface_index
         show_labels: bool = False
 
-    grapher3d.View3D = ProbeView  # ty: ignore[invalid-assignment]
+    @dataclasses.dataclass
+    class ProbeView2D(grapher2d.View2D):
+        """The 2D pane's view state, with the TeX labels off."""
+
+        show_labels: bool = False
+
+    grapher3d.View3D = ProbeView3D  # ty: ignore[invalid-assignment]
+    grapher2d.View2D = ProbeView2D  # ty: ignore[invalid-assignment]
     render_probe_common.capture_frame(out_path, with_imgui)
-    grapher3d.run(
-        [
-            grapher3d.Surface(
-                fn=integrand.fn,
-                label=integrand.label,
-                color=integrand.color,
-                latex=integrand.latex,
-            )
-            for integrand in example.INTEGRANDS
-        ],
+    double_integral.run(
+        example.INTEGRANDS,
         title="probe",
-        layers=[double_integral.prism_layer()] if with_prisms else [],
+        state=double_integral.DoubleIntegralState(show_prisms=with_prisms),
+        outer_state=integral_approximation.IntegralState(
+            selected_term=selected_term,
+            show_rectangles=with_rectangles,
+        ),
     )
 
 
@@ -78,7 +87,6 @@ def main(arguments: typing.Sequence[str]) -> None:
         case ["shot", out, *modes]:
             shot(
                 out_path=pathlib.Path(out),
-                with_prisms="plain" not in modes,
                 with_imgui="imgui" in modes,
                 surface_index=next(
                     (
@@ -88,6 +96,9 @@ def main(arguments: typing.Sequence[str]) -> None:
                     ),
                     0,
                 ),
+                selected_term=render_probe_common.selected_term(modes),
+                with_prisms="no-prisms" not in modes,
+                with_rectangles="no-rectangles" not in modes,
             )
         case ["diff", first, second]:
             render_probe_common.diff(pathlib.Path(first), pathlib.Path(second))

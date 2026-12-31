@@ -1007,6 +1007,30 @@ def run_panes(
     shutdown()
 
 
+def place_next_window(anchor: tuple[float, float], width: float) -> None:
+    """Give the next ImGui window the place and width it first opens with.
+
+    ``anchor`` says which part of the display the window goes to, and which part
+    of the window goes there: ``(0, 0)`` puts its top left corner at the top left
+    (under the menu bar), ``(1, 1)`` its bottom right corner at the bottom right,
+    ``(0.5, 1)`` the middle of its bottom edge at the middle of the bottom.  A
+    window the user has moved stays where it was put.
+    """
+    margin: float = 20.0
+    top: float = 40.0  # below the menu bar
+    display: imgui.ImVec2 = imgui.get_io().display_size
+    first_use: int = imgui.Cond_.first_use_ever.value
+    imgui.set_next_window_pos(
+        imgui.ImVec2(
+            margin + (display.x - 2.0 * margin) * anchor[0],
+            top + (display.y - top - margin) * anchor[1],
+        ),
+        first_use,
+        imgui.ImVec2(anchor[0], anchor[1]),
+    )
+    imgui.set_next_window_size(imgui.ImVec2(width, 0.0), first_use)
+
+
 def whole_framebuffer(w: int, h: int) -> typing.Sequence[Rect]:
     """The layout of a window with one pane.
 

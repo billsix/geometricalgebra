@@ -274,6 +274,8 @@ class IntegralState:
     revision: int = 0
     #: The term whose row is selected in the table, or None.
     selected_term: int | None = None
+    #: Whether the rectangles are drawn (the window shows either way).
+    show_rectangles: bool = True
 
 
 @dataclasses.dataclass
@@ -294,6 +296,7 @@ def layer(
     state: IntegralState | None = None,
     window_title: str = "Integral approximation",
     show_controls: bool = True,
+    window_anchor: tuple[float, float] | None = None,
 ) -> grapher2d.Layer:
     """The layer that draws the rectangle approximation of one of the grapher's
     functions (filled rectangles the grid shows through, and their edges, in the
@@ -305,6 +308,8 @@ def layer(
             one program need two titles).
         show_controls: False leaves the controls out of the window, for a caller
             that sets ``state`` itself.
+        window_anchor: where the window first opens
+            (``cayley_gl.place_next_window``); the top right when omitted.
 
     Returns:
         grapher2d.Layer: pass it in ``grapher2d.run``'s ``layers``.
@@ -368,7 +373,7 @@ def layer(
             drawn.tools.update_mesh(mesh, verts)
 
     def draw(w: int, h: int) -> None:
-        if drawn is None:
+        if drawn is None or not shown.show_rectangles:
             return
         current: tuple[RectangleTerm, ...] = current_terms()
         if terms_key != drawn.uploaded_key:
@@ -499,13 +504,16 @@ def layer(
     def windows() -> None:
         if drawn is None:
             return
-        first_use: int = imgui.Cond_.first_use_ever.value
-        display_width: float = imgui.get_io().display_size.x
-        imgui.set_next_window_pos(
-            imgui.ImVec2(max(0.0, display_width - WINDOW_WIDTH - 20.0), 40.0),
-            first_use,
-        )
-        imgui.set_next_window_size(imgui.ImVec2(WINDOW_WIDTH, 0.0), first_use)
+        if window_anchor is None:
+            first_use: int = imgui.Cond_.first_use_ever.value
+            display_width: float = imgui.get_io().display_size.x
+            imgui.set_next_window_pos(
+                imgui.ImVec2(max(0.0, display_width - WINDOW_WIDTH - 20.0), 40.0),
+                first_use,
+            )
+            imgui.set_next_window_size(imgui.ImVec2(WINDOW_WIDTH, 0.0), first_use)
+        else:
+            cayley_gl.place_next_window(window_anchor, WINDOW_WIDTH)
         expanded: bool
         expanded, _ = imgui.begin(window_title)
         if expanded:
