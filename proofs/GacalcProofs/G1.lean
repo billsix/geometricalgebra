@@ -117,8 +117,17 @@ theorem inner_table (a b : G1) : inner a b = ⟨a.c1 * b.c1, 0⟩ := by
     vectors it is the number `scalarProduct a b` as a scalar (`inner_vec`). -/
 noncomputable def dot (a b : G1) : G1 := inner a b
 
-/-- The reverse: grades 0 and 1 both have sign `+`, so it is the identity. -/
-def reverse (a : G1) : G1 := ⟨a.s, a.c1⟩
+/-- The reverse `ã` in 𝒢₁: the grade-`r` part takes the sign `(−1)^(r*(r−1)/2)`, since
+    putting the `r` vector factors of a blade in the opposite order takes `r*(r−1)/2` swaps (H&S
+    p. 5; `tasks/sources/hestenes-sobczyk.toml`, entry `reverse-sign-by-grade`). Written out for
+    the grades 0 to 1: `⟨a⟩₀ + ⟨a⟩₁`. Both signs are `+`, so it is the identity (`reverse_table`). -/
+noncomputable def reverse (a : G1) : G1 :=
+  add (rVectorPart 0 a) (rVectorPart 1 a)
+
+/-- `reverse` in coordinates: what the signed sum of grade parts comes to, blade by blade.
+    Every coefficient stays: in 𝒢₁ the reverse changes nothing. -/
+theorem reverse_table (a : G1) : reverse a = ⟨a.s, a.c1⟩ := by
+  simp only [reverse, rVectorPart, add]; ext <;> ring
 
 /-! ### Magnitude (squared is the primitive) -/
 
@@ -146,7 +155,8 @@ theorem I_sq : mul I I = one := e_1_sq
 theorem I_sq_eq_sign : (mul I I).s = (-1 : ℝ) ^ (1 * (1 - 1) / 2) := by
   simp only [mul, I, e_1]; norm_num
 theorem I_mul_I_inv : mul I I_inv = one := e_1_sq
-theorem reverse_reverse (a : G1) : reverse (reverse a) = a := by ext <;> rfl
+theorem reverse_reverse (a : G1) : reverse (reverse a) = a := by
+  simp only [reverse_table]
 
 /-! ### Commutativity and the algebra laws -/
 
@@ -228,7 +238,7 @@ theorem vec_mul_eq_scalarProduct_add_wedge {a b : G1} (ha : IsVector a) (hb : Is
   simp only [add, smul, zero, one]; ext <;> ring
 
 /-- `|x|²` of the vector `x e₁` is `x²`. -/
-theorem normSq_vec (x : ℝ) : normSq (vec x) = x ^ 2 := by simp only [normSq, mul, reverse, vec]; ring
+theorem normSq_vec (x : ℝ) : normSq (vec x) = x ^ 2 := by simp only [normSq, mul, reverse_table, vec]; ring
 
 /-- `|x e₁| = |x|`. -/
 theorem magnitude_vec (x : ℝ) : magnitude (vec x) = |x| := by
@@ -243,10 +253,10 @@ theorem dual_vec {a : G1} (ha : IsVector a) : dual a = smul a.c1 one := by
 theorem mul_vec_inverse_self {a : G1} (ha : IsVector a) (han : normSq a ≠ 0) :
     mul a (inverse a) = one := by
   unfold IsVector at ha
-  have hn : normSq a = a.c1 ^ 2 := by simp only [normSq, mul, reverse, ha]; ring
+  have hn : normSq a = a.c1 ^ 2 := by simp only [normSq, mul, reverse_table, ha]; ring
   rw [hn] at han
   have hc : a.c1 ≠ 0 := fun h => han (by rw [h]; ring)
-  simp only [inverse, hn, mul, smul, reverse, one, ha]
+  simp only [inverse, hn, mul, smul, reverse_table, one, ha]
   ext
   · field_simp [hc]
     ring

@@ -11,7 +11,8 @@
 # the project's own words, describing what the citing method computes.
 # - PAGES: confirmed against the maintainer's hardcover copy on 2026-12-30, except
 #   parity (page 8) and eq-3-1 / eq-3-2 (page 27), which are still as cited in
-#   the code and unverified. Grades are introduced on page 3; the r-vector part
+#   the code and unverified, and reverse-sign-by-grade (page 5, added 2026-12-31
+#   for the Lean proofs, its page taken from the reverse entry). Grades are introduced on page 3; the r-vector part
 #   and homogeneity are on page 4. Equation numbers are bare listings, as lesson
 #   numbers are for pearson-geo.
 # - BANNER: authors and title from the code's citations; publisher, year and
@@ -53,6 +54,14 @@ page_verified = true
 title = "the reverse"
 summary = "reversing the order of the basis vectors in each blade"
 note = "Cited in src/gacalc/base.py:2730 (reverse). Confirmed against the maintainer's copy on 2026-12-30."
+
+[[entries]]
+id = "reverse-sign-by-grade"
+page = 5
+page_verified = false
+title = "the reverse of a grade-r part: its sign"
+summary = "the reverse multiplies the grade-r part of a multivector by a sign that depends only on r, the parity of r(r-1)/2"
+note = "Cited in proofs/GacalcProofs/G1.lean, G2.lean and G3.lean (reverse, written as the signed sum of grade parts). The page is the one src/gacalc/base.py cites for reverse (page 5, with equation 1.19); that this statement is on that page, and its equation number, are not verified against the maintainer's copy."
 
 # --------------------------------------------------------------------------- page 6
 

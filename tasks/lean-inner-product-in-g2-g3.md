@@ -250,3 +250,41 @@ and a bivector `B` (`IsVector a`, `IsBivector B`), `inner_vb a B = inner a B`.
 
 - **Checks:** `proofs/check.sh` exit 0, 1436 declarations (1435 before);
   `tools/check_lean_arch_doc_names.py` and `entrypoint/format.sh` exit 0.
+
+### Milestone 5: `reverse` (2026-12-31)
+
+`reverse a` is the signed sum of the grade parts, `⟨a⟩₀ + ⟨a⟩₁ − ⟨a⟩₂ − ⟨a⟩₃` cut off at
+the algebra's top grade, written with `add`, `neg` and `rVectorPart`; the coordinate
+form that was the definition is the theorem `reverse_table` below it. One script,
+`tasks/adhoc/lean-inner-product-in-g2-g3/unroll_reverse.py`, run once for each algebra,
+rewrites the definition and repoints the lemma lists; it reads which namespace a proof
+is in, so `G1`, `G2` and `G3` are three commits (the wedge's script could not split `G2`
+from `G3`).
+
+**How it was measured.** Not in a second copy of `proofs/`: its `.lake` holds 7.7 GB of
+built Mathlib. The working tree, uncommitted, was the scratch copy, one algebra at a
+time: run the script, build, count what fails, repair, and only then commit. Build times
+are for the 44 modules of `GacalcProofs` from nothing (`rm -rf proofs/.lake/build`, then
+`lake build --wfail`, in the container), Mathlib already built.
+
+| State | Lemma-list elements repointed | Proofs that broke after that | Build, 44 modules |
+| -- | -- | -- | -- |
+| before (milestone 4) |  |  | 92 s |
+| `G1` unrolled | 3, in 1 file | 1 | 70 s |
+
+- **`G1`:** the one proof that broke is `reverse_reverse`, which was `ext <;> rfl` and
+  is `simp only [reverse_table]` now: the unrolled sum is not the coordinate form by
+  `rfl`, since `a.s + 0` is not `a.s` by computation in `ℝ`. `G1` has no bridge from
+  `Gn`.
+- **A mistake while measuring, repaired:** the first baseline ran `lake clean`, which in
+  this Lake version removes the built files of every package, Mathlib included, and the
+  build began compiling Mathlib. The agent stopped that container and copied the image's
+  baked `.lake` (`/opt/gacalc-proofs/.lake`) back over `proofs/.lake`, the same copy
+  `proofs/check.sh` makes on a fresh checkout. Nothing tracked was touched. To time a
+  build from nothing, remove `proofs/.lake/build` only.
+- **The citation.** `src/gacalc/base.py` cites H&S page 5, equation 1.19, for `reverse`,
+  and the outline's entry `reverse` has that page confirmed. That the sign by grade is
+  stated on that page, and under which equation number, is not confirmed by anything in
+  the repository, so the outline has a new entry, `reverse-sign-by-grade`, with
+  `page_verified = false`, and the Lean doc comments cite the page through it and give
+  no equation number.
