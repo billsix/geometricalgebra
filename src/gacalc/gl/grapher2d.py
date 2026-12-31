@@ -336,45 +336,54 @@ def build_origin_dot() -> np.ndarray:
 # ---------------------------------------------------------------------------
 
 
-def run(
+def open_pane(
+    window: "GLFWWindow",
+    imguiio: "cayley_gl.imgui.IO",
     functions: typing.Sequence[PlottedFunction],
-    title: str = "2D Graphing Calculator",
     layers: typing.Sequence[Layer] = (),
-) -> None:
-    """Open a window plotting ``functions`` and run until it is closed.
+    view_state: View2D | None = None,
+    controls_menu: str = "Controls",
+) -> cayley_gl.Pane:
+    """The 2D grapher for ``functions``, as a pane of a window that is already
+    open: everything :func:`run` shows, drawn into whatever rectangle its
+    ``frame`` is given.
 
-    Each of ``layers`` draws on top of the backdrop and under the curves, and may
-    add ImGui windows (see :class:`Layer`).
+    Args:
+        window: the GLFW window, from ``cayley_gl.setup``.
+        imguiio: its ImGui IO.
+        functions: what to plot.
+        layers: drawn on top of the backdrop and under the curves; each may add
+            ImGui windows (see :class:`Layer`).
+        view_state: the pan, zoom and draw modes to use and to change; a fresh
+            :class:`View2D` when omitted.
+        controls_menu: the label of the pane's menu, for a window whose panes
+            would otherwise have two menus of one name.
 
-    Controls: arrows pan, ``-`` / ``=`` and the mouse wheel zoom, left-drag
-    pans, ``G`` cycles the backdrop (grid, axes, origin + e1/e2), ``L`` toggles
-    the TeX labels, ``0`` resets the view, F11 toggles fullscreen and Esc quits.
+    Returns:
+        cayley_gl.Pane: pass it to ``cayley_gl.run_panes``.
     """
 
     def build_basis_shaft(dx: float, dy: float) -> np.ndarray:
         """The shaft of the unit basis vector along (dx, dy) (GL_LINES)."""
         return np.array([0.0, 0.0, 0.0, dx, dy, 0.0], dtype=np.float32)
 
-    view: View2D = View2D()
-    win_state: cayley_gl.WindowState = cayley_gl.WindowState()
+    view: View2D = view_state if view_state is not None else View2D()
     #: Previous cursor position while a left-drag pan is in progress (else None).
     mouse_prev: tuple[float, float] | None = None
 
-    window: "GLFWWindow"
-    impl: "cayley_gl.GlfwRenderer"
-    imguiio: "cayley_gl.imgui.IO"
-    window, impl, imguiio = cayley_gl.setup(title)
-    GL.glClearColor(0.07, 0.07, 0.09, 1.0)
+    def set_gl_state() -> None:
+        """The GL state this pane draws with; another pane may have left its own.
 
-    # Anti-alias the lines.  A curve is thousands of tiny GL_LINE_STRIP
-    # segments; where it runs near-horizontal (the sin/cos peaks and troughs)
-    # those sub-pixel segments drop out under GL's diamond-exit rule and the
-    # curve looks dashed.  Smooth-line coverage, blended in, fills those gaps
-    # and softens every edge.
-    GL.glEnable(GL.GL_LINE_SMOOTH)
-    GL.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_NICEST)
-    GL.glEnable(GL.GL_BLEND)
-    GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
+        Anti-alias the lines.  A curve is thousands of tiny GL_LINE_STRIP
+        segments; where it runs near-horizontal (the sin/cos peaks and troughs)
+        those sub-pixel segments drop out under GL's diamond-exit rule and the
+        curve looks dashed.  Smooth-line coverage, blended in, fills those gaps
+        and softens every edge."""
+        GL.glEnable(GL.GL_DEPTH_TEST)
+        GL.glEnable(GL.GL_LINE_SMOOTH)
+        GL.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_NICEST)
+        GL.glEnable(GL.GL_BLEND)
+        GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
 
     line_pipeline: _p.Pipeline = _p.build_pipeline(
         "uniform_color.vert",
@@ -496,10 +505,12 @@ def run(
             ),
         )
 
-    def apply_ortho_view(w: int, h: int) -> None:
+    def apply_ortho_view(rect: cayley_gl.Rect) -> None:
         """Set the plot->NDC ortho edge from the current pan/zoom (the Cayley
         edge, realised onto the projection stack)."""
-        GL.glViewport(0, 0, w, h)
+        w: int = rect[2]
+        h: int = rect[3]
+        GL.glViewport(*rect)
         aspect: float = float(w) / float(h) if h else 1.0
         half_w: float = view.half_height * aspect
         ms.set_to_identity_matrix(ms.MatrixStack.model)
@@ -549,23 +560,12 @@ def run(
             view.center_y += (pos[1] - mouse_prev[1]) * world_per_px
         mouse_prev = pos if down else None
 
-    def install_scroll_zoom() -> None:
-        """Mouse wheel scales the zoom (half_height); imgui's own scroll
-        callback still runs first."""
-        # None is glfw's documented "clear and return the previous callback"
-        # value; the stub types it as the callback, hence the suppression.
-        prev_cb: list[typing.Any] = [glfw.set_scroll_callback(window, None)]  # ty: ignore[invalid-argument-type]
-
-        def scroll_cb(win: "GLFWWindow", x_off: float, y_off: float) -> None:
-            if prev_cb[0] is not None:
-                prev_cb[0](win, x_off, y_off)
-            if not imguiio.want_capture_mouse:
-                view.half_height = min(
-                    PLOT_HALF_RANGE,
-                    max(0.25, view.half_height * 0.9**y_off),
-                )
-
-        glfw.set_scroll_callback(window, scroll_cb)
+    def on_scroll(y_off: float) -> None:
+        """The mouse wheel scales the zoom (half_height)."""
+        view.half_height = min(
+            PLOT_HALF_RANGE,
+            max(0.25, view.half_height * 0.9**y_off),
+        )
 
     def reset_view() -> None:
         view.center_x = 0.0
@@ -593,17 +593,8 @@ def run(
         draw_lines(e2_shaft.vao, e2_shaft.count, E2_COLOR, GL.GL_LINES)
         draw_lines(e2_head.vao, e2_head.count, E2_COLOR, GL.GL_TRIANGLES)
 
-    def imgui_menubar() -> None:
-        if not imgui.begin_main_menu_bar():
-            return
-        if imgui.begin_menu("File", True):
-            cayley_gl.menu_action(
-                "Quit",
-                "Esc",
-                lambda: glfw.set_window_should_close(window, True),
-            )
-            imgui.end_menu()
-        if imgui.begin_menu("Controls", True):
+    def menus() -> None:
+        if imgui.begin_menu(controls_menu, True):
             _, view.center_x = imgui.slider_float(
                 "X center",
                 view.center_x,
@@ -654,24 +645,8 @@ def run(
                 selected=view.show_labels,
             )
             imgui.end_menu()
-        if imgui.begin_menu("View", True):
-            cayley_gl.menu_action(
-                "Fullscreen",
-                "F11",
-                lambda: cayley_gl.toggle_fullscreen(window, win_state),
-                selected=win_state.fullscreen,
-            )
-            imgui.end_menu()
-        imgui.end_main_menu_bar()
 
-    def on_key(
-        window: "GLFWWindow",
-        key: int,
-        scancode: int,
-        action: int,
-        mods: int,
-    ) -> None:
-        cayley_gl.common_key(window, win_state, key, action)
+    def on_key(key: int, action: int) -> None:
         if action != glfw.PRESS:
             return
         match key:
@@ -682,7 +657,7 @@ def run(
             case glfw.KEY_L:
                 toggle_labels()
             case _:
-                pass  # every other key is handled by common_key or ignored
+                pass  # every other key is the window's (Esc, F11) or ignored
 
     def draw_labels(w: int, h: int) -> None:
         """Billboard LaTeX captions: one per curve (anchored on the curve, right
@@ -707,12 +682,19 @@ def run(
         )
         label_renderer.end()
 
-    def frame(w: int, h: int) -> None:
-        handle_pan_zoom_keys()
-        mouse_pan(h)
+    def frame(rect: cayley_gl.Rect, has_cursor: bool) -> None:
+        nonlocal mouse_prev
+        w: int = rect[2]
+        h: int = rect[3]
+        set_gl_state()
+        if has_cursor:
+            handle_pan_zoom_keys()
+            mouse_pan(h)
+        else:
+            mouse_prev = None  # a drag that is not this pane's
         rebuild_grid_if_needed()
         rebuild_curves_if_needed(w, h)
-        apply_ortho_view(w, h)
+        apply_ortho_view(rect)
         if view.backdrop == Backdrop.GRID:
             draw_lines(grid_lines.vao, grid_lines.count, GRID_COLOR, GL.GL_LINES)
         if view.backdrop in (Backdrop.GRID, Backdrop.AXES):
@@ -724,7 +706,11 @@ def run(
         # pixel has equal depth and is rejected -- which punches holes in a
         # curve right where a sin/cos peak runs along the y=1 grid line.  Clear
         # depth after the backdrop so the plotted curves always draw over it.
+        # glClear ignores the viewport: the scissor keeps it to this pane.
+        GL.glEnable(GL.GL_SCISSOR_TEST)
+        GL.glScissor(*rect)
         GL.glClear(GL.GL_DEPTH_BUFFER_BIT)
+        GL.glDisable(GL.GL_SCISSOR_TEST)
         # Layers draw with the depth test off, so their own draw order decides
         # what is on top and the depth buffer is still clear for the curves.
         GL.glDisable(GL.GL_DEPTH_TEST)
@@ -739,22 +725,51 @@ def run(
         if view.show_labels and label_renderer.available:
             draw_labels(w, h)
 
-    install_scroll_zoom()
-    # The event loop.  The key callback goes in after cayley_gl.setup created
-    # the GlfwRenderer, so it replaces imgui's key handling.  The menubar is
-    # drawn after begin_frame and before the clear.
-    glfw.set_key_callback(window, on_key)
-    t_prev: float = glfw.get_time()
-    while not glfw.window_should_close(window):
-        t_prev = cayley_gl.begin_frame(impl, t_prev)
-        imgui_menubar()
+    def windows() -> None:
+        layer: Layer
         for layer in layers:
             layer.windows()
-        w: int
-        h: int
-        w, h = cayley_gl.clear_viewport(window)
-        frame(w, h)
-        cayley_gl.end_frame(window, impl)
-    # Release the label textures while the GL context still exists.
-    label_renderer.cleanup()
-    cayley_gl.shutdown()
+
+    def invalidate() -> None:
+        """Sample the curves again next frame: a plotted function's meaning
+        changed, and the samples are otherwise kept until the view moves."""
+        nonlocal curve_build_key
+        curve_build_key = None
+
+    return cayley_gl.Pane(
+        frame=frame,
+        menus=menus,
+        windows=windows,
+        on_key=on_key,
+        on_scroll=on_scroll,
+        invalidate=invalidate,
+        # release the label textures while the GL context still exists
+        cleanup=label_renderer.cleanup,
+    )
+
+
+def run(
+    functions: typing.Sequence[PlottedFunction],
+    title: str = "2D Graphing Calculator",
+    layers: typing.Sequence[Layer] = (),
+) -> None:
+    """Open a window plotting ``functions`` and run until it is closed.
+
+    Each of ``layers`` draws on top of the backdrop and under the curves, and may
+    add ImGui windows (see :class:`Layer`).
+
+    Controls: arrows pan, ``-`` / ``=`` and the mouse wheel zoom, left-drag
+    pans, ``G`` cycles the backdrop (grid, axes, origin + e1/e2), ``L`` toggles
+    the TeX labels, ``0`` resets the view, F11 toggles fullscreen and Esc quits.
+    """
+    window: "GLFWWindow"
+    impl: "cayley_gl.GlfwRenderer"
+    imguiio: "cayley_gl.imgui.IO"
+    window, impl, imguiio = cayley_gl.setup(title)
+    cayley_gl.run_panes(
+        window,
+        impl,
+        imguiio,
+        [open_pane(window, imguiio, functions, layers)],
+        cayley_gl.whole_framebuffer,
+    )
