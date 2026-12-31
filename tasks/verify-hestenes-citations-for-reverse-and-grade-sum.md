@@ -5,8 +5,9 @@
 **Blocked on:** the maintainer's answer on which page equation 1.9 is printed (citation
 1 is settled)
 
-**Recheck:** `grep -n -A4 'id = "sum-of-grade-parts"' tasks/sources/hestenes-sobczyk.toml`;
-cleared when the entry exists with `page_verified = true`
+**Recheck:**
+`grep -n -A4 'id = "sum-of-grade-parts"' tasks/sources/hestenes-sobczyk.toml`; cleared
+when the entry exists with `page_verified = true`
 
 **Priority:** 8
 
@@ -108,5 +109,5 @@ and `page_verified = true`. **Owed:** "eq. 1.19" in the doc comments of `reverse
 
 ## Question for the maintainer
 
-1. Equation 1.9, the sum of the grade parts (`A = ⟨A⟩₀ + ⟨A⟩₁ + …`): is it on (a) page 3,
-   as given earlier, or (b) page 5?
+1. Equation 1.9, the sum of the grade parts (`A = ⟨A⟩₀ + ⟨A⟩₁ + …`): is it on (a) page
+   3, as given earlier, or (b) page 5?
