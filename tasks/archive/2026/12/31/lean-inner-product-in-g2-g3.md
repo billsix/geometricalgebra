@@ -5,7 +5,7 @@
 **Source:** `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`,
 "Decisions", answers 4, 6 and 7
 
-**Followed by:** `tasks/lean-mul-as-the-sum-over-basis-blades.md`,
+**Followed by:** `tasks/archive/2026/12/31/lean-mul-as-the-sum-over-basis-blades.md`,
 `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`
 
 ## What was done
@@ -40,8 +40,8 @@ Where the two operations differ (Python, checked in the docstrings' examples):
 - `signedArea`, `signedVolume`, `signed_sin_between`, the contractions and `proj` were
   left alone; `inner_vb` got one theorem tying it to `inner`.
 - `mul` was to stay a table. The maintainer replaced that the same day, while this work
-  ran: `tasks/lean-mul-as-the-sum-over-basis-blades.md` rewrites it. Nothing here
-  touched `mul`.
+  ran: `tasks/archive/2026/12/31/lean-mul-as-the-sum-over-basis-blades.md` rewrites it.
+  Nothing here touched `mul`.
 
 ## The rule: an unrolled definition comes with its proof down to coordinates
 

@@ -223,7 +223,7 @@ comment beside it is the basis product it uses, `e₂*e₁ = −e₁₂`. It is 
 - **Build time** did not change: the 44 modules build from nothing in about 70 s, and
   `G3.lean` in under 6 s.
 
-Record: `tasks/lean-mul-as-the-sum-over-basis-blades.md`.
+Record: `tasks/archive/2026/12/31/lean-mul-as-the-sum-over-basis-blades.md`.
 
 The four ways a definition is written:
 

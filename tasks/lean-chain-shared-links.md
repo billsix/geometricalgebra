@@ -102,9 +102,9 @@ it; it is the line a student most needs to see before either definition.
   over both sums (Mathlib's `Finset.sum_mul` and `Finset.mul_sum`, one group).
 - **`G1`, `G2`, `G3`:** the same, written out as nested `add` in the grouping `wedge`
   and `inner` use (by `r`, then by `s`), stated below `mul_add` and `add_mul`, which it
-  needs (`tasks/lean-mul-as-the-sum-over-basis-blades.md`, done first, rewrites their
-  proofs coordinate by coordinate). A chain: the decomposition on each factor, then "the
-  product distributes" (`mul_add`, `add_mul`).
+  needs (`tasks/archive/2026/12/31/lean-mul-as-the-sum-over-basis-blades.md`, done
+  first, rewrites their proofs coordinate by coordinate). A chain: the decomposition on
+  each factor, then "the product distributes" (`mul_add`, `add_mul`).
 - **What it then gives, each one more step** (state them here only if a chain in
   `tasks/lean-chains-grade-part-outer-wedge-dot.md` asks; otherwise leave them to that
   task): `wedge A B` and `inner A B` are that sum with `rVectorPart (r + s)` and

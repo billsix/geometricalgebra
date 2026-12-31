@@ -70,10 +70,10 @@ outside our control.
   `inner_table`; `dot` is a spelling of `inner`; `reverse` is the signed sum of grade
   parts with `reverse_table`. Proof gate: 1439 declarations.
 - [x] **2. `mul` as the sum over basis blades, and distributivity shown.**
-  `tasks/lean-mul-as-the-sum-over-basis-blades.md`. `mul` is 4, 16 and 64 terms with the
-  basis product beside each; `mul_table` is the table; the laws of the product name the
-  law of the real numbers they rest on. Two proofs were repaired by hand. Proof gate:
-  1442 declarations.
+  `tasks/archive/2026/12/31/lean-mul-as-the-sum-over-basis-blades.md`. `mul` is 4, 16
+  and 64 terms with the basis product beside each; `mul_table` is the table; the laws of
+  the product name the law of the real numbers they rest on. Two proofs were repaired by
+  hand. Proof gate: 1442 declarations.
 - [ ] **3. The shared links.** `tasks/lean-chain-shared-links.md`: the sum of the grade
   parts (`A = ⟨A⟩₀ + ⟨A⟩₁ + …`, facing that way, in all four algebras, `G1` included),
   the product expanded by grades (`A * B = Σ_r Σ_s ⟨A⟩_r * ⟨B⟩_s`), and

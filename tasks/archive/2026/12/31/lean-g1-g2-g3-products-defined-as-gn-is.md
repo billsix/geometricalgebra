@@ -33,7 +33,7 @@ are the maintainer's (William Emerison Six <billsix@gmail.com>, 2026-12-31).
    over pairs of basis blades, written out, with `mul_table` as the theorem.** The agent
    had recommended (3a) by counting the theorems that unfold `mul`, the mistake it made
    on `dot` and `reverse`; it withdrew that, and the maintainer agreed. Task:
-   `tasks/lean-mul-as-the-sum-over-basis-blades.md`.
+   `tasks/archive/2026/12/31/lean-mul-as-the-sum-over-basis-blades.md`.
 4. **`reverse` is unrolled** (4b): a signed sum of grade parts, as `wedge` is a sum of
    them. The recommendation had been to leave it; the maintainer's reason is the same
    rule as for `wedge`: a definition reads as Hestenes' formula with the grades filled

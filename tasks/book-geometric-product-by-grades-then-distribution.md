@@ -9,7 +9,7 @@
 **Created:** 2026-12-31
 
 **Depends on:** `tasks/lean-chain-shared-links.md` (the two Lean theorems the page
-cites), `tasks/lean-mul-as-the-sum-over-basis-blades.md`
+cites), `tasks/archive/2026/12/31/lean-mul-as-the-sum-over-basis-blades.md`
 
 ## BLUF
 
@@ -39,7 +39,8 @@ below passes; the 𝒢₃ page follows when Part II's page is written.
 - **Lean twins, not written yet:** the decomposition `A = ⟨A⟩₀ + ⟨A⟩₁ + ⟨A⟩₂` and the
   expanded product `A * B = Σ_r Σ_s ⟨A⟩_r * ⟨B⟩_s` are planned in
   `tasks/lean-chain-shared-links.md`; the sum over basis blades and `mul_table` in
-  `tasks/lean-mul-as-the-sum-over-basis-blades.md`. Their names are fixed there.
+  `tasks/archive/2026/12/31/lean-mul-as-the-sum-over-basis-blades.md`. Their names are
+  fixed there.
 - **Rules for a page and its notebook:** `tasks/reference/book-outline.md`,
   `tasks/reference/book-notebook-teaching-style.md`,
   `tasks/reference/math-notation-for-readers.md`, `CLAUDE.md` ("Book: one name per
