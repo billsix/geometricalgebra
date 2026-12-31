@@ -148,6 +148,35 @@ All by William Emerison Six <billsix@gmail.com>, 2026-12-31; the full records ar
   session committing on the branch at the same time (use plain commits by path, never
   `--amend`, or wait).
 
+## Where a less capable model should stop and ask
+
+Written by the session that handed this over, for whichever model continues. These are
+the places where a plausible-looking result can be wrong without any gate saying so.
+
+- **Never change what a theorem states to make it build.** The proof gate catches
+  `sorry` and new axioms; it does not catch a weakened statement, an added hypothesis or
+  a deleted theorem. After every milestone the declaration count must be the old count
+  plus the theorems the milestone added, and `git diff` of the Lean files must show no
+  existing `theorem` line changed except by a planned rename. If a proof will not go
+  through after three honest attempts, restore the file, write down the goal Lean
+  printed, and stop.
+- **Step 2, milestone 1** asks for a judgment: is repairing the proofs that unfold `mul`
+  mechanical? If more than a handful per algebra need hand repair, stop and report.
+  `mul_assoc` in `G3` may stay a one-line leaf; say so with the measured build time.
+- **Steps 5 and 7 are the hard Lean.** Step 5 writes `calc` chains where each step is
+  one group of facts; a step closed by `simp` with a long list, or by `ring` doing more
+  than collecting, breaks the rule while still building. Step 7 defines operations in
+  `Gn` over finite sums for any `n`; it has an open question and no measured cost. Do
+  one operation, show the maintainer, then continue.
+- **Step 8 and every recommendation:** before recommending, open the Python source and
+  the book page and ask what a student reads. Three recommendations on this work were
+  wrong because they counted the cost of a change instead
+  (`tasks/reference/lean-for-gacalc.md`).
+- **Step 10 is a draft for the maintainer to revise.** Do not call it done, and do not
+  restyle the pages around it.
+- **Do not skip the per-task close-out** (done-record and voice in one commit, the
+  archive move in the next) or run two writers on the branch at once.
+
 ## Known flaws to clean up on this branch
 
 - **Commit `02459701`** ("docs: mul is to be rewritten too…") also carries a two-line
