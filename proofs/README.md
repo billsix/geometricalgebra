@@ -25,10 +25,10 @@ implementation.
 
   - *Algebras:* `G1.lean` (𝒢₁ for teaching: `I² = +1`, commutative, every vector pair
     parallel so `u*v = u·v`), `G2.lean`, `G3.lean` — coordinate structs; the product
-    (𝒢₃'s table transcribed verbatim from gacalc's `Gn` oracle by
+    `mul` (the sum over every pair of basis blades, its terms the output of
     `tools/derive_lean_algebra.py`); `wedge`, `inner` (with `dot`, the same operation)
-    and `reverse`, each Hestenes' formula with the grades written out, and below each a
-    `_table` theorem that proves its coordinate form; the basis blades as genuine
+    and `reverse`, each Hestenes' formula with the grades written out; below each of the
+    four a `_table` theorem that proves its coordinate form; the basis blades as genuine
     elements with their multiplication table, `I² = −1`, `scalarProduct` (the scalar
     part of the product, Python's `scalar_product`), `dual = A*I⁻¹`,
     `normSq`/`magnitude`, the **algebra laws stated with each algebra** (associativity,

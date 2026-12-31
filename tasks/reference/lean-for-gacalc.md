@@ -42,8 +42,8 @@ What follows from that:
   the same formula with the grades filled in, which is the definition in `G1`, `G2` or
   `G3`; and the coordinate form, proved equal by a `_table` theorem. The bridge
   (`toG2_…`) joins the first two.
-- **"Extra" equalities are kept and wanted.** `wedge_table`, `inner_table` and
-  `reverse_table` prove nothing a mathematician needs. They are the lines a student
+- **"Extra" equalities are kept and wanted.** `mul_table`, `wedge_table`, `inner_table`
+  and `reverse_table` prove nothing a mathematician needs. They are the lines a student
   needs, and they are written as chains, not closed in one line.
 - **Readable beats short, and beats cheap.** Two recommendations of 2026-12-31 were
   wrong for missing this: to keep `dot` as the name of the scalar product because a
@@ -296,7 +296,7 @@ Mathlib version resolution is lake's own, not hand-picked):
     `axiom`, and `native_decide`'s `Lean.ofReduceBool`.
 
   The script runs every step and propagates any failure (never `set -e`), and it is
-  portable (container + host). The axioms step takes about 3 minutes.
+  portable (container + host). The axioms step takes about 4 seconds.
 
   **Build time (measured 2026-12-01, 24 cores, Lean v4.34.1):** a clean `lake build` of
   the whole `GacalcProofs` library, from an empty `proofs/.lake/build` with Mathlib

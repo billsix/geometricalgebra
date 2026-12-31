@@ -49,12 +49,11 @@ frame and general-n files landed.
 every dimension, next to the hand-written `G1`/`G2`/`G3` (which stay as they are; the
 maintainer's decisions, William Emerison Six <billsix@gmail.com>, 2026-12-17). The
 maintainer reopened how `G1`/`G2`/`G3` define their products on 2026-12-31; the
-inventory and measurements are in the section after this one. Three definitions in `G1`,
-`G2` and `G3` are Hestenes' formula with the grades filled in since 2026-12-31, `wedge`,
-`inner` and `reverse`, and the coordinate form of each is a theorem (`wedge_table`,
-`inner_table`, `reverse_table`); the two subsections on them are there. `mul` is still a
-table; writing it as the sum over pairs of basis blades, with `mul_table` as the
-theorem, is approved and not started (`tasks/lean-mul-as-the-sum-over-basis-blades.md`).
+inventory and measurements are in the section after this one. Four definitions in `G1`,
+`G2` and `G3` are written as the general formula with the dimension filled in: `mul` as
+the sum over pairs of basis blades, and `wedge`, `inner` and `reverse` as sums over
+grades. The coordinate form of each is a theorem (`mul_table`, `wedge_table`,
+`inner_table`, `reverse_table`); the three subsections on them are there.
 
 - **Representation.** A basis blade is a set of indices, `Gn.Blade n = Finset (Fin n)`,
   and a multivector is its coefficient function, `Gn n = Gn.Blade n → ℝ`. The product of
@@ -185,10 +184,46 @@ The three product names mean in Lean what they mean in Python (`src/gacalc/base.
 - **The rule** (the maintainer, William Emerison Six <billsix@gmail.com>, 2026-12-31):
   the definition in `G1`, `G2` or `G3` is the general formula with the grades filled in,
   and a theorem then proves that this written-out form equals the coordinate form. The
-  coordinate table is a result a student can check, never the definition. `mul` is the
-  one definition still to be rewritten to it
-  (`tasks/lean-mul-as-the-sum-over-basis-blades.md`). Record, with what was measured:
-  `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`.
+  coordinate table is a result a student can check, never the definition. `mul` follows
+  it with basis blades in place of grades (the next subsection). Record, with what was
+  measured: `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`.
+
+### `mul` is the sum over pairs of basis blades (2026-12-31)
+
+In `G1.lean`, `G2.lean` and `G3.lean`, `mul a b` is what a student gets by writing both
+factors in the basis and distributing: 4, 16 and 64 terms, one for each pair of blades,
+ordered by the blade of `a` and then the blade of `b`. A term is the product of the two
+coefficients times the blade the pair comes to, `smul (-(a.c2 * b.c1)) e_12`, and the
+comment beside it is the basis product it uses, `e₂*e₁ = −e₁₂`. It is `Gn`'s product
+(`Gn.mul_apply`) with the dimension fixed.
+
+- **The terms are the output of `tools/derive_lean_algebra.py <n> --lean-mul`,** never
+  typed by hand.
+- **`mul_table`, directly below, proves the coefficient table.** Each coefficient is one
+  case under a comment that lists the pairs of blades landing on it, closed by `ring`.
+  The table is the one that used to be the definition, so `toG2_mul` and `toG3_mul` tie
+  the sum to `Gn` through it.
+- **A proof in coordinates names `mul_table`, never `mul`,** in `simp only [...]`:
+  unfolding `mul` itself gives the 64-term sum in `G3`. A script changed 237 list
+  elements.
+- **`congr 1` on `smul k (mul a b) = smul k (mul c d)` runs out of heartbeats in `G3`,**
+  since it tries `rfl` on the two products first. Write `refine congrArg (smul _) ?_`.
+  Two proofs in `ProjectionRotation3D.lean` needed it; they were the only ones changed
+  by hand.
+- **The laws of the product show their reason.** `mul_add`, `add_mul`, `mul_sub`,
+  `sub_mul`, `smul_mul`, `mul_smul`, `neg_mul`, `mul_neg` and `mul_assoc` go to
+  coordinates by `mul_table`, then rewrite with the one law of the real numbers they
+  rest on (`_root_.mul_add`, …), then reorder the terms with `abel`. `abel` knows
+  nothing about `*`, so a proof that ends with it has named every fact about `*` that it
+  uses. `mul_assoc` in `G3` is written the same way.
+- **Not every basis product is a theorem.** The definition's comments show all 16 and
+  64; as theorems `G2` states 7 (every pair but those with `1`, and `e₁₂*e₁` and
+  `e₁₂*e₂`) and `G3` states 11, in "The geometric-product multiplication table", below
+  the laws. Add one when a chain cites it.
+- **Build time** did not change: the 44 modules build from nothing in about 70 s, and
+  `G3.lean` in under 6 s.
+
+Record: `tasks/lean-mul-as-the-sum-over-basis-blades.md`.
 
 The four ways a definition is written:
 
@@ -212,7 +247,7 @@ tracked files, made with a throwaway script, and is not a build result.
 | the structure, `zero`, `one`, `e_1`…`e_123`, `I`, `I_inv` | (d) | `Gn n`, `0`, `1`, `e S`, `I`; no `I_inv` | `toG2`/`ofG2`, `toG3`/`ofG3`, `toG2_one`, `toG3_one`; none for a basis blade, `I` or `G1` | not counted |
 | `vec`, `scalar` (`G2`, `G3`), `bivector`, `trivector` (`G3`) | (d) | `vec` (from `Fin n → ℝ`); a number is `k • 1` | none | `vec` 114, `scalar` 34 |
 | `add`, `sub`, `neg`, `smul` | (b), one line per field | `+`, `-`, `•` of the function type | `toG2_add`/`_sub`/`_neg`/`_smul` and the `toG3_` four, all `rfl` | 134, 55, 29, 196 |
-| `mul` | (b): the sum over blades `∑ S, sign S (S ∆ C) * A S * B (S ∆ C)`, multiplied out | the `Mul` instance | `toG2_mul`, `toG3_mul`, all multivectors | 224 |
+| `mul` | (a) since 2026-12-31: the sum over pairs of blades, one term each, the table a theorem (`mul_table`) | the `Mul` instance | `toG2_mul`, `toG3_mul`, all multivectors | 224 |
 | `wedge` | (a) since 2026-12-31: `Gn.outer` (H&S eq. 1.22) with the grades filled in, the table a theorem (`wedge_table`); the name is `Gn`'s vector-only one | `outer` (all grades), `wedge` (two vectors) | `toG2_wedge`, `toG3_wedge`, under `IsVector` only | 85 |
 | `scalarProduct` | (a): `(mul a b).s`, the scalar product `⟨A*B⟩₀` of any two multivectors (H&S eq. 1.44), Python's `scalar_product`; its name was `dot` until 2026-12-31 | `scalarProduct`, the same formula `(a*b) ∅` | `toG2_scalarProduct`, `toG3_scalarProduct`, all multivectors | 61 |
 | `inner`, `dot` | (a) since 2026-12-31: `Gn.inner` (H&S eq. 1.21) with the grades filled in, the table a theorem (`inner_table`); `dot` is `inner` by definition, as in Python | `inner`, `dot` | none yet | not counted |
@@ -250,8 +285,8 @@ tracked files, made with a throwaway script, and is not a build result.
 
 What the two tables say:
 
-- Three definitions are a table of a rule that `Gn` states (`wedge` and `reverse` were
-  two more until 2026-12-31): `mul`, `rVectorPart`, and the two sign maps of
+- Two kinds of definition are a table of a rule that `Gn` states (`mul`, `wedge` and
+  `reverse` were three more until 2026-12-31): `rVectorPart`, and the two sign maps of
   `GeneralInverse.lean`. `mul` is the root: 224 theorems unfold it, and
   `toG2_mul`/`toG3_mul` already tie it to the rule.
 - Five are narrower than they need to be: the contractions (grades as arguments),
@@ -324,9 +359,9 @@ shape (A) outside `G2.lean`; `inner` as a definition inside `G2.lean`.
 The proofs split into two layers, and keeping the split clean is what makes them short:
 
 - **Leaf lemmas** connect a definition to the 8-field coordinate representation. Proved
-  *once* by `ext <;> ring` (or `field_simp`): the multiplication table,
-  `mul_assoc`/distributivity/`smul` laws (stated with each algebra in
-  `G2.lean`/`G3.lean`), the `scalarProduct`/`wedge` bilinearity lemmas,
+  *once* by `ext <;> ring` (or `field_simp`): the multiplication table, the laws of the
+  product (stated with each algebra in `G2.lean`/`G3.lean`; their proofs show the law of
+  the real numbers each rests on), the `scalarProduct`/`wedge` bilinearity lemmas,
   `normSq_evenVersor`, `mul_reverse_self_of_isEvenVersor` (`R R̃ = normSq·1`, for every
   even versor, so the from-vectors versor needs only `isEvenVersor_versorFromVectors`),
   `normSq_mul` (multiplicative). These are the bridge; there is nothing below them.

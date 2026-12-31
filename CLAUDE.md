@@ -615,9 +615,9 @@ containerized `make` target over a "run it on your host" instruction.
   declarations in that order (`tasks/reference/algebra-teaching-order.md`).
   **`scalarProduct`, `inner` and `dot` mean in Lean what `scalar_product`,
   `inner_product` and `dot` mean in Python** (`dot` is `inner`; a number from two
-  vectors is `scalarProduct`). `wedge`, `inner` and `reverse` are written out over the
-  grades, each with a `_table` theorem that proves its coordinate form, and a proof in
-  coordinates names the `_table` theorem
+  vectors is `scalarProduct`). `mul` is written out over pairs of basis blades, and
+  `wedge`, `inner` and `reverse` over the grades, each with a `_table` theorem that
+  proves its coordinate form, and a proof in coordinates names the `_table` theorem
   (`tasks/reference/lean-ga-proof-architecture.md`, "How each definition is written,
   against `Gn`").
 

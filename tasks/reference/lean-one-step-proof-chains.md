@@ -71,7 +71,7 @@ cites it as a term. A **leaf** is a fact a student would accept as "multiply it 
 stated on its own with a name; a leaf may be proved any way that works (`ext <;> ring`,
 `decide`, `simp`), and a chain may cite it. **A `_table` theorem is not a leaf.** It
 proves that a definition written as the general formula with the grades filled in
-(`wedge`, `inner`, `reverse`) equals its coordinate form, which is the proof the
+(`mul`, `wedge`, `inner`, `reverse`) equals its coordinate form, which is the proof the
 maintainer asked for, so it is written as a chain down to the fields. At the bottom of
 such a chain the two sides are structures; comparing them field by field is one allowed
 last step, `G2.ext` (or `G1.ext`, `G3.ext`) applied as a term to the field equalities,
@@ -243,7 +243,7 @@ the symbolic end does not exist, so a chain cannot start in `Gn`.
 
 | Result | `Gn` statement | Coordinate statement | Links | State |
 | -- | -- | -- | -- | -- |
-| the geometric product | `mul_apply` (the definition) | `G2.mul`, `G3.mul` (tables) | `toG2_mul`, `toG3_mul` | exists as table proofs; rewriting them as chains is restyling. `G1`: no bridge |
+| the geometric product | `mul_apply` (the definition) | `G2.mul`, `G3.mul` (sums over pairs of blades; `mul_table`) | `toG2_mul`, `toG3_mul` | the definition is the general sum with `n` filled in, and `mul_table` collects it by coefficient; the links exist as table proofs. `G1`: no bridge |
 | the grade part | `gradePart` | `rVectorPart` (`GradeProjection.lean`) | `toG2_gradePart` | link built in scratch only |
 | the outer product, any grades | `outer` | `G2.wedge`, `G3.wedge` | `toG2_outer` | link built in scratch only, for `n = 2` |
 | the wedge of two vectors | `outer_vec`, `wedge` | `G2.wedge` on vectors | the worked chain | compiled in scratch, `n = 2` |
