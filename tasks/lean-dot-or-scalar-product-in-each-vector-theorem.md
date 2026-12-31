@@ -90,3 +90,9 @@ form), counts by class, a recommendation, and follow-on tasks marked
 
 None until the investigation reports. It will end with at least: which of forms (i),
 (ii) and (iii) is the house form for a statement about two vectors.
+
+One carried here from `tasks/lean-inner-product-in-g2-g3.md`, which raised it and did
+not answer it: `Gn.wedge` is defined for two vectors only (`gradePart 2 (a * b)`), while
+`Gn.outer` is the general operation, as `Gn.inner` is for the name `dot`. Should
+`Gn.wedge` be made a spelling of `Gn.outer`, as `Gn.dot` was made a spelling of
+`Gn.inner`? In `G1`, `G2` and `G3` `wedge` already is the general operation.
