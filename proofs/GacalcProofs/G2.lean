@@ -138,6 +138,7 @@ noncomputable def mul (a b : G2) : G2 :=
       (smul (a.c12 * b.c2) e_1))  -- e₁₂*e₂ = e₁
       (smul (-(a.c12 * b.c12)) one))  -- e₁₂*e₁₂ = −1
 
+-- twin: GacalcProofs.G2.mul_table
 /-- `mul` in coordinates: the terms of the sum collected blade by blade. The same table
     gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). -/
 theorem mul_table (a b : G2) : mul a b =
@@ -169,6 +170,7 @@ noncomputable def rVectorPart (r : ℕ) (a : G2) : G2 :=
   | 2 => smul a.c12 e_12
   | _ => ⟨0, 0, 0, 0⟩
 
+-- twin: GacalcProofs.G2.eq_sum_rVectorPart
 -- chain
 /-- **A multivector is the sum of its grade parts** (H&S eq. 1.9): `a = ⟨a⟩₀ + ⟨a⟩₁ + ⟨a⟩₂`. The first
     step of every calculation that breaks a product down by grades. -/
@@ -243,6 +245,7 @@ noncomputable def wedge (a b : G2) : G2 :=
       (rVectorPart (2 + 1) (mul (rVectorPart 2 a) (rVectorPart 1 b))))
       (rVectorPart (2 + 2) (mul (rVectorPart 2 a) (rVectorPart 2 b))))
 
+-- twin: GacalcProofs.G2.wedge_table
 -- chain
 /-- `wedge` in coordinates: what the sum over grades comes to, blade by blade. The same table
     gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). -/
@@ -315,6 +318,7 @@ noncomputable def inner (a b : G2) : G2 :=
     (add (rVectorPart 1 (mul (rVectorPart 2 a) (rVectorPart 1 b)))
       (rVectorPart 0 (mul (rVectorPart 2 a) (rVectorPart 2 b))))
 
+-- twin: GacalcProofs.G2.inner_table
 -- chain
 /-- `inner` in coordinates: what the sum over grades comes to, blade by blade. The same table
     gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). -/
@@ -376,6 +380,7 @@ noncomputable def scalarProduct (a b : G2) : ℝ := (mul a b).s
 noncomputable def reverse (a : G2) : G2 :=
   add (add (rVectorPart 0 a) (rVectorPart 1 a)) (neg (rVectorPart 2 a))
 
+-- twin: GacalcProofs.G2.reverse_table
 -- chain
 /-- `reverse` in coordinates: what the signed sum of grade parts comes to, blade by blade.
     Only the coefficient of `e₁*e₂` changes sign. -/
@@ -472,6 +477,7 @@ theorem add_mul (a b c : G2) : mul (add a b) c = add (mul a c) (mul b c) := by
   -- the same products on both sides, in another order: `+` is commutative and associative
   all_goals abel
 
+-- twin: GacalcProofs.G2.mul_eq_sum_rVectorPart_mul
 -- chain
 /-- **The product, expanded by grades:** `a*b = Σ_r Σ_s ⟨a⟩_r*⟨b⟩_s`, nine terms. `wedge` keeps
     the grade `r + s` of each term, and `inner` the grade `|r−s|` of the terms with `r` and `s`
@@ -742,6 +748,7 @@ theorem wedge_antisymm {a b : G2} (ha : IsVector a) (hb : IsVector b) :
   rw [eq_vec_of_isVector ha, eq_vec_of_isVector hb]
   simp only [wedge_table, vec, neg]; ext <;> ring
 
+-- twin: GacalcProofs.G2.inner_vec
 /-- **For two vectors Hestenes' inner product is the scalar product**, as a scalar of the algebra:
     `a·b = ⟨a*b⟩₀`. The only term of the sum over grades that a vector has is `r = s = 1`, the
     grade-0 part of `a*b`. The 𝒢₂ form of `Gn.inner_vec`. -/

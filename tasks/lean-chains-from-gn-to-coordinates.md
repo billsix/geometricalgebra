@@ -1,6 +1,6 @@
 # Lean chains from `Gn` to coordinates: the umbrella, and where the work stands
 
-**Status:** in progress on branch `lean-chains-from-gn-to-coordinates` (7 of 10 steps
+**Status:** in progress on branch `lean-chains-from-gn-to-coordinates` (8 of 10 steps
 done)
 
 **Priority:** 3
@@ -98,7 +98,9 @@ outside our control.
 - [ ] **8. Investigation: `dot` or `scalarProduct` in each vector theorem.**
   `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`. It ends in findings and
   questions for the maintainer, not in changes.
-- [ ] **9. Python twins.** `tasks/python-twins-for-the-unrolled-lean-definitions.md`.
+- [x] **9. Python twins.** `tasks/python-twins-for-the-unrolled-lean-definitions.md`:
+  every `_table` theorem, the two expansions by grades, and the main results of
+  `GnOperations.lean`.
 - [ ] **10. The book.** `tasks/book-geometric-product-by-grades-then-distribution.md`
   (the agent drafts the 𝒢₂ page section and notebook, the maintainer revises), then
   `tasks/book-pages-for-chains-from-gn-to-coordinates.md` (an appendix, one page per

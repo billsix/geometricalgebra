@@ -182,6 +182,7 @@ theorem proj_plane_perp_normal_scalarProduct (a b c : G3)
     later "contraction." Correct as an inner product only for the vector·bivector grade pair. -/
 noncomputable def inner_vb (a b : G3) : G3 := vec (mul a b).c1 (mul a b).c2 (mul a b).c3
 
+-- twin: GacalcProofs.G3.inner_vb_eq_inner
 /-- **`inner_vb` is Hestenes' inner product on its grade pair:** for a vector `a` and a bivector
     `B`, `inner_vb a B = inner a B`. Of the nine terms of `inner`, only `r = 1`, `s = 2` is not zero
     here, and it is the grade-1 part of `a*B`. -/

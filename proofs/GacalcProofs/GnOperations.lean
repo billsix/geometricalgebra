@@ -70,6 +70,7 @@ theorem mul_inverse_vec {a : Gn n} (ha : IsVector a) (h : normSq a ≠ 0) : a * 
     -- 1 times a multivector is itself
     _ = 1 := one_smul _ _
 
+-- twin: GacalcProofs.Gn.project_vec
 -- chain
 /-- **The projection of a vector on a vector**, from `(b·a)*a⁻¹` to `(b·a / |a|²)*a`. -/
 theorem project_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
@@ -88,6 +89,7 @@ theorem project_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
     -- multiplying by a reciprocal is dividing
     _ = (scalarProduct b a / normSq a) • a := by rw [mul_one_div]
 
+-- twin: GacalcProofs.Gn.project_add_reject
 -- chain
 /-- **A vector is its projection plus its rejection**: `b = b*(a*a⁻¹)`, and `b*a` is the inner
     product plus the outer one. -/
@@ -114,6 +116,7 @@ theorem reject_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h : normSq 
     reject a b = b - (scalarProduct b a / normSq a) • a := by
   rw [← project_vec ha hb]; exact eq_sub_of_add_eq' (project_add_reject ha hb h)
 
+-- twin: GacalcProofs.Gn.reflect_vec
 -- chain
 /-- **The reflection of a vector across a vector** is twice the projection minus the vector. -/
 theorem reflect_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h : normSq a ≠ 0) :
@@ -627,6 +630,7 @@ theorem dual_coords {a : Gn 3} (ha : IsVector a) :
         + a ({1} : Blade 3) • e₁₃
         + (-a ({2} : Blade 3)) • e₁₂ := by module
 
+-- twin: GacalcProofs.Gn.Dim3.dual_outer_coords
 -- chain
 /-- **The dual of the outer product of two vectors is the cross product**, in coordinates. -/
 theorem dual_outer_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
