@@ -22,14 +22,16 @@ tracked them since. Done means each is proved, or declined with a reason recorde
 The list, from the source task:
 
 - the general `outer` has no associativity theorem;
-- `dual(n)` for general `n` and `bases(n)` have no theorem;
+- `bases(n)` has no theorem;
 - "the angle is 0 or π exactly when the vectors are parallel" and "π/2 exactly when
   `a · b = 0`" are not stated, and the triangle angle is not tied to the turning angle
   `|β − α|` of `proofs/GacalcProofs/Rotation2D.lean`'s `uvec`.
 
-Two items of the source list were done on 2026-12-31 and are not above: the bridge from
-`outer` to `G1.wedge`, `G2.wedge` and `G3.wedge` for all multivectors, and the bridge to
-`G1` (`tasks/archive/2026/12/31/lean-bridges-from-gn-for-all-grades-and-g1.md`).
+Three items of the source list were done on 2026-12-31 and are not above: the bridge
+from `outer` to `G1.wedge`, `G2.wedge` and `G3.wedge` for all multivectors, the bridge
+to `G1` (`tasks/archive/2026/12/31/lean-bridges-from-gn-for-all-grades-and-g1.md`), and
+`dual` for general `n`
+(`tasks/archive/2026/12/31/lean-gn-definitions-for-dual-inverse-projection.md`).
 
 Read first: `tasks/reference/lean-for-gacalc.md`, `lean-ga-proof-architecture.md`, and
 the four-part test for keeping a theorem in

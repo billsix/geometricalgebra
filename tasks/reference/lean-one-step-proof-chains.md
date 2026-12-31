@@ -56,6 +56,9 @@ fact. Each `calc` step is an equality, and its justification is one of:
    - the sign the reverse gives a grade (`reverse_sign_0`, …);
    - the grade part is linear (`gradePart_add`, `gradePart_smul`, `gradePart_neg`);
    - the grade of a basis blade (`gradePart_e_of_card`, `gradePart_e_of_card_ne`);
+   - two vectors: which number, multivector or part an operation gives (`inner_vec`,
+     `outer_vec`, `project_vec`, `reject_vec`);
+   - the basis blades times the pseudoscalar (`e1_mul_e12`, …);
    - change of representation (`toG2_add`, `toG2_smul`, `toG2_mul`, `toG2_gradePart`,
      `toG2_e12`).
 4. `by ring` or `by module`, only on the step that collects real-number or vector-space
@@ -125,6 +128,12 @@ and the grade-`s` part of `b` multiplied out, one for each pair of grades: 4, 9 
 of them. The chain is then the definition, the products, the one grade kept of each, the
 sum coefficient by coefficient, adding 0, and the table's order. The same six steps
 serve all three algebras.
+
+**The operations built on the products,** in `GnOperations.lean`: for vectors in any
+dimension, without coordinates (`inverse_vec`, `mul_inverse_vec`, `project_vec`,
+`project_add_reject`, `reflect_vec`, `sandwich_vec`); across to `G2` and `G3`; and to
+coordinates at `n = 2` and `n = 3` (`project_coords`, `reject_coords`, `reflect_coords`,
+`dual_coords`, and `dual_outer_coords`, which ends in the cross product).
 
 **`mul_table` is a leaf,** the one exception among the tables: `mul` is already a sum
 over basis blades, and writing its fields out before collecting them would take 64 terms
@@ -198,8 +207,7 @@ symmetric differences, a `simp only` with the four signs, then `push_cast; ring`
 
 ## Which results can have a chain, in teaching order
 
-"Links" names what connects the `Gn` statement to the coordinate one. "Blocked" means
-the symbolic end does not exist, so a chain cannot start in `Gn`.
+"Links" names what connects the `Gn` statement to the coordinate one.
 
 | Result | `Gn` statement | Coordinate statement | Links | State |
 | -- | -- | -- | -- | -- |
@@ -216,15 +224,13 @@ the symbolic end does not exist, so a chain cannot start in `Gn`.
 | Lagrange, Cauchy–Schwarz | `Gn.lagrange`, `abs_scalarProduct_le` | `lagrange_2d`, `lagrange_property` | the dot and wedge links | after those |
 | the angle's cosine and sine | `scalarProduct_eq_magnitude_mul_cos`, `magnitude_wedge_eq_magnitude_mul_sin` | `cos_between`, `sin_between` | `cos_between_toG2`, `sin_between_toG2` and the `toG3` pair | exist, as `rw` then `field_simp` |
 | area, volume | `wedgeList`, `magnitude_wedgeList_cons` | `Measures.area`, `volume` | `wedgeVec_eq_outer`, then the outer link | after the outer link |
-| the dual | none | `G1`/`G2`/`G3` `dual` | — | blocked |
-| the inverse of a vector, of a versor | none (`vec_mul_self` only) | `Sandwich.inverse`, `G1.inverse` | — | blocked |
-| projection, rejection | none (`GnAngle.lean` has the decomposition inside `IsAngleBetween`, no operation) | `proj`, `reject`, `project_onto` | — | blocked |
-| reflection, the rotation sandwich | none | `reflectVec`, `sandwich` | — | blocked |
-| the cross product | none; it exists in 𝒢₃ only | `Cross.cross` | — | starts at `G3`, not `Gn` |
+| the dual | `dual` | `dual` in `G1`, `G2`, `G3` | `toG2_dual` and its twins; `dual_coords`, `dual_outer_coords` | chains to coordinates, `n = 2, 3` |
+| the inverse of a vector, of a versor | `inverse`, `inverse_vec`, `mul_inverse_vec` | `Sandwich.inverse`, `G1.inverse` | `toG2_inverse` and its twins | chains, every `n` for a vector; a versor's inverse has no chain |
+| projection, rejection | `project`, `reject`, `project_vec`, `project_add_reject` | `proj`, `reject`, `project_onto` | `toG2_project`, `toG2_reject`, `toG3_project_plane`; `project_coords`, `reject_coords` | chains to coordinates for vectors, `n = 2, 3` |
+| reflection, the rotation sandwich | `reflect`, `sandwich`, `reflect_vec`, `sandwich_vec` | `reflectVec`, `sandwich` | `toG2_reflect`, `toG2_sandwich`; `reflect_coords` | chains to coordinates for a reflection; the sandwich by a versor has its bridge and no coordinate chain |
+| the cross product | `dual (outer a b)` at `n = 3` | `Cross.cross` | `dual_outer_coords` | chain, `n = 3` |
 
-A chain does not have to start in `Gn`. `G2.e_12_sq` starts and ends in `G2`. For the
-blocked rows a chain inside `G2` or `G3`, from the operation's definition there to its
-coordinate formula, is available now.
+A chain does not have to start in `Gn`: `G2.e_12_sq` starts and ends in `G2`.
 
 ## Measurements
 

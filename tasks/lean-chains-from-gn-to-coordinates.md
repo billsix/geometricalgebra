@@ -1,6 +1,6 @@
 # Lean chains from `Gn` to coordinates: the umbrella, and where the work stands
 
-**Status:** in progress on branch `lean-chains-from-gn-to-coordinates` (6 of 10 steps
+**Status:** in progress on branch `lean-chains-from-gn-to-coordinates` (7 of 10 steps
 done)
 
 **Priority:** 3
@@ -89,9 +89,12 @@ outside our control.
 - [x] **6. The check tool.**
   `tasks/archive/2026/12/31/lean-check-one-step-proofs-tool.md`: a report,
   `tools/check_one_step_proofs.py`, and a test that the tree's 42 chains pass it.
-- [ ] **7. The remaining operations defined in `Gn` first.**
-  `tasks/archive/2026/12/31/lean-gn-definitions-for-dual-inverse-projection.md` (one
-  open question, in the task).
+- [x] **7. The remaining operations defined in `Gn` first.**
+  `tasks/archive/2026/12/31/lean-gn-definitions-for-dual-inverse-projection.md`: the
+  inverse, projection, rejection, reflection, sandwich and dual, with their bridges and
+  chains. Its open question is now
+  `tasks/lean-g2-g3-operations-as-the-general-formula.md`. Proof gate: 1658
+  declarations.
 - [ ] **8. Investigation: `dot` or `scalarProduct` in each vector theorem.**
   `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`. It ends in findings and
   questions for the maintainer, not in changes.

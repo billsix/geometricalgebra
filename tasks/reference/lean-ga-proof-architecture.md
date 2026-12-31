@@ -252,8 +252,8 @@ tracked files, made with a throwaway script, and is not a build result.
 | `inner`, `dot` | (a) since 2026-12-31: `Gn.inner` (H&S eq. 1.21) with the grades filled in, the table a theorem (`inner_table`); `dot` is `inner` by definition, as in Python | `inner`, `dot` | `toG1_inner`, `toG2_inner`, `toG3_inner`, and `toG1_dot`, `toG2_dot`, `toG3_dot`, all multivectors | not counted |
 | `reverse` | (a) since 2026-12-31: the grade parts summed with the sign `(−1)^(r*(r−1)/2)` on each, the table a theorem (`reverse_table`) | `reverse` (`sign S S * A S`, a sign for each blade) | `toG1_reverse`, `toG2_reverse`, `toG3_reverse` | 101, through `reverse_table` |
 | `normSq`, `magnitude` | (a), `(mul a (reverse a)).s` and its root | the same, with the factors in the other order | `toG2_normSq`, `toG2_magnitude` and the `toG1_` and `toG3_` two | 58, 40 |
-| `dual` | (a), `mul a I_inv` | none | none | 20 |
-| `G1.inverse` | (a) | none | none | counted with `Sandwich.inverse` |
+| `dual` | (a), `mul a I_inv` | `dual` (`GnOperations.lean`) | `toG1_dual`, `toG2_dual`, `toG3_dual` | 20 |
+| `G1.inverse` | (a) | `inverse` (`GnOperations.lean`) | `toG1_inverse` | counted with `Sandwich.inverse` |
 | `IsVector`, `IsBivector`, `IsTrivector` | (d), field equations | `IsVector` (`∀ S, S.card ≠ 1 → a S = 0`) | `isVector_toG1`, `isVector_toG2`, `isVector_toG3`, and back, `isVector_ofG1`, `isVector_ofG2`, `isVector_ofG3` | 4 (340 theorems take `IsVector` as a hypothesis and destructure it) |
 
 ### The files built on them
@@ -265,13 +265,13 @@ tracked files, made with a throwaway script, and is not a build result.
 | `leftContraction`, `rightContraction` (`G3`) | `Contractions.lean` | (c): the two grades are arguments | none | 4, 3 |
 | `area`, `volume` | `Measures.lean` | (a), `magnitude (wedge …)` | `magnitude (wedgeList …)` | 6, 2 |
 | `signedArea`, `signedVolume`, `signed_sin_between` | `Measures.lean`, `Cross.lean`, `TrigEquiv.lean` | (c): one field of a wedge (`.c12`, `.c123`) | none | 2, 2, — |
-| `cross` | `Cross.lean` | (a), `dual (wedge a b)` | none | 4 |
-| `inverse`, `sandwich`, `IsRotor` | `Sandwich.lean` | (a) | none | 53, 24, — |
+| `cross` | `Cross.lean` | (a), `dual (wedge a b)` | none; `Gn.Dim3.dual_outer_coords` is its coordinate formula from `dual (outer a b)` | 4 |
+| `inverse`, `sandwich`, `IsRotor` | `Sandwich.lean` | (a) | `toG2_inverse`, `toG2_sandwich` and the `toG3_` two, from `Gn.inverse` and `Gn.sandwich`; none for `IsRotor` | 53, 24, — |
 | `evenVersor`, `IsEvenVersor` | `Sandwich.lean` | (d) | none | — |
-| `proj` | `Projection2D.lean`, `Projection3D.lean` | (c): the vector formula `(b·a / a·a) * a`, where Hestenes has `(A·B)*B⁻¹` | none | 28 |
-| `reject`, `project_onto`, `proj_plane` | the same two | (a), `(a∧B)*B⁻¹` and `(a·B)*B⁻¹` | none | 15, 5, — |
+| `proj` | `Projection2D.lean`, `Projection3D.lean` | (c): the vector formula `(b·a / a·a) * a`, where Hestenes has `(A·B)*B⁻¹` | `toG2_project`, `toG3_project`, for vectors, from `Gn.project`, which is `(A·B)*B⁻¹` | 28 |
+| `reject`, `project_onto`, `proj_plane` | the same two | (a), `(a∧B)*B⁻¹` and `(a·B)*B⁻¹` | `toG2_reject`, `toG3_reject`, all multivectors; `toG3_project_plane` for `project_onto`; none for `proj_plane` | 15, 5, — |
 | `inner_vb` | `Projection3D.lean` | (c): three fields of `mul a b`, the vector-with-bivector case of the inner product | `inner` | 8 |
-| `reflectVec`, `reflectPlane` | `Reflect.lean` | (a) | none | 8, — |
+| `reflectVec`, `reflectPlane` | `Reflect.lean` | (a) | `toG2_reflect`, `toG3_reflect`, `toG3_reflect_plane`, from `Gn.reflect` | 8, — |
 | `cos_between`, `sin_between` | `Trig.lean` | (a) | theorems, not definitions (`GnAngle.lean`) | 24, 9 |
 | `bisector`, `versorFromVectors`, `normalize`, `rotorSandwich`, `rotorFromVectors`, `normalizeVec`, `projRotation`, `halfwayVectorNormalized`, `planeRotor`, `unitPlane`, `segmentMidpoint` | `Versor2D`, `Rotation3D`, `Rotor`, `ProjectionRotation2D`/`3D`, `HalfwayVector`, `PlaneRotation3D`, `GeometryObjects2D` | (a) | none | `versorFromVectors` 15, `bisector` 9, the rest 5 or fewer |
 | `recip1`…`recip3`, `vol3`, `comb`, `frameMap`, `invReciprocal`, `peelLast`/`Mid`/`First`, `invPeel` | `ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean` | (a) | none | not counted |
@@ -1361,6 +1361,14 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   `ofG2_toG2`); and `Trig.lean`'s numbers are the triangle angle's: `cos_between_toG2`,
   `sin_between_toG2`, `cos_between_toG3`, `sin_between_toG3`.
 
+- `GnOperations.lean` — the inverse, projection, rejection, reflection, sandwich and
+  dual of 𝒢ₙ, each defined by the book's formula. For vectors in any dimension:
+  `mul_inverse_vec`, `project_vec` (`(b·a / |a|²)*a`), `project_add_reject`,
+  `reflect_vec`, and `sandwich_vec` (the sandwich by a vector is the reflection across
+  it). Then the bridges (`toG2_inverse`, `toG2_project`, …) and, at `n = 2` and `n = 3`,
+  the coordinate formulas: `project_coords`, `reject_coords`, `reflect_coords`,
+  `dual_coords`, and `dual_outer_coords`, the cross product.
+
 - `GnMathlibBridge.lean` — `isAngleBetween_iff_angle` (the triangle angle is Mathlib's
   `InnerProductGeometry.angle`), and `ofClifford` with `ofClifford_bijective` (`Gn n` is
   Mathlib's `CliffordAlgebra` of the quadratic form `Q`, the sum of squares).
@@ -1456,7 +1464,7 @@ angle theorem landed 2026-10-05 (`PlaneRotation3D.lean`), the frames on 2026-11-
 | `Frame.coefficients`, `iter(frame)` | HAS | n = 2, 3: `frame_coefficients_triangular`, `rebuild_second`, `rebuild_third`; the squared lengths `normSq_reject_mul`, `normSq_reject_line_mul`, `normSq_reject_plane_mul`, `prod_normSq_orthogonal`; the peel's `(w·y)/(w·v)` coordinates `peel*_eq_coordinate` (ReciprocalFrame2D/3D) |
 | `are_linearly_independent`, `is_frame` | HAS | two vectors: `wedge_eq_zero_iff_parallel` (Predicates2D/3D); three in 𝒢₃, for a nondegenerate plane: `vol3_eq_zero_iff_inPlane` (ReciprocalFrame3D) |
 | `prefix_blades` | plumbing — no theorem | the prefix wedges `a₁`, `a₁ ∧ a₂`, `vol3` appear inside the theorems above |
-| `gn.py` | PARTIAL | the algebra itself, for every `n`: the product, `e` (`basis_vector` and every blade), `I` with `I_sq` (`unit_pseudoscalar(n)` and its square), `reverse`, `gradePart` (Gn.lean), equal to `G1`/`G2`/`G3` at n = 1, 2, 3 (GnG2G3). No theorem: `dual(n)` for general `n`, `bases(n)`; `symbolic_multivector` is plumbing |
+| `gn.py` | PARTIAL | the algebra itself, for every `n`: the product, `e` (`basis_vector` and every blade), `I` with `I_sq` (`unit_pseudoscalar(n)` and its square), `reverse`, `gradePart` (Gn.lean), equal to `G1`/`G2`/`G3` at n = 1, 2, 3 (GnG2G3). `dual(n)` is `Gn.dual`. No theorem: `bases(n)`; `symbolic_multivector` is plumbing |
 
 ### Which rotation development backs which book page and Python function
 

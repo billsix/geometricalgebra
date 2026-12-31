@@ -1,70 +1,45 @@
-# Lean: define the dual, inverse, projection, rejection, reflection and sandwich in `Gn`
+# Lean: the dual, inverse, projection, rejection, reflection and sandwich in `Gn`
 
-**Status:** approved in direction (William Emerison Six <billsix@gmail.com>,
-2026-12-31), not started; each operation is a step of its own
+**Done:** 2026-12-31, on branch `lean-chains-from-gn-to-coordinates` (approved in
+direction by William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
-**Priority:** 6
-
-**Difficulty:** 7
-
-**Created:** 2026-12-31
+**Part of:** `tasks/lean-chains-from-gn-to-coordinates.md`, step 7
 
 **Source:** `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`,
 "Decisions", answer 6
 
-**Depends on:** `tasks/archive/2026/12/31/lean-chain-shared-links.md`,
-`tasks/archive/2026/12/31/lean-bridges-from-gn-for-all-grades-and-g1.md`,
-`tasks/archive/2026/12/31/lean-chains-grade-part-outer-wedge-dot.md` (the first chains,
-which set the pattern)
+## What was done
 
-## BLUF
+Six operations that `G2` and `G3` had and `Gn` did not are defined in
+`proofs/GacalcProofs/GnOperations.lean`, each by the formula Python uses:
 
-Six results are stated in `G2` and `G3` and have no statement in `Gn`, so a chain for
-them cannot start from the symbolic algebra. Define each in `Gn`, state the bridge to
-`G2` and `G3`, and write the chain from the `Gn` definition to the coordinate formula.
-One operation at a time, each ending in a commit. Done when all six have a `Gn`
-definition, the two bridges and a chain for `n = 2` and `n = 3`, and `make lean` passes.
+| Operation | Definition | For vectors, any `n` |
+| -- | -- | -- |
+| `inverse A` | `Ã / \|A\|²` | `a⁻¹ = a / \|a\|²`; `a*a⁻¹ = 1` |
+| `project B A` | `(A·B)*B⁻¹` | `(b·a / \|a\|²)*a` |
+| `reject B A` | `(A∧B)*B⁻¹` | what the projection leaves |
+| `reflect B A` | projection minus rejection | twice the projection minus the vector |
+| `sandwich R A` | `R*A*R⁻¹` | by a vector, the reflection across it |
+| `dual A` | `A*I⁻¹` | — |
 
-## Context
+Each crosses to `G2` and `G3` (the inverse and the dual to `G1` too), and at `n = 2` and
+`n = 3` the projection, rejection, reflection and dual have chains to coordinates. At
+`n = 3` the dual of the outer product of two vectors comes out as the cross product.
 
-Read first: `tasks/reference/lean-one-step-proof-chains.md` (the rule, and the table
-"Which results can have a chain", whose blocked rows these are);
-`tasks/reference/lean-ga-proof-architecture.md`, "How each definition is written,
-against `Gn`"; `tasks/lean-theorems-left-unstated-2026-12-19.md` (it lists `dual` for
-general `n`); `src/gacalc/base.py` for how Python defines each (`dual`, `inverse`,
-`project`, `reject`, `reflect`, the versor sandwich), with its Hestenes citation;
-`CLAUDE.md`, "Assessment / known issues" (the inverse is scoped to blades and versors).
+**What is not there:** a coordinate chain for the sandwich by a versor (its result is
+the rotation formula, which `Sandwich.lean` and `Rotation3D.lean` reach in their own
+way), and a chain for the inverse of a versor.
 
-The rule this serves: a definition in `G2` or `G3` is the general formula with the
-grades filled in, and a theorem proves it equal to coordinates
-(`tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`, "The rule").
+**The open question** was whether the `G2` and `G3` definitions should be rewritten as
+the general formulas. The recommendation was to leave them until some operations were
+done, and the agent left all of them; nothing here depends on the answer. It moved, with
+what was learned, to `tasks/lean-g2-g3-operations-as-the-general-formula.md`.
 
-Nothing here was built or measured. The order below is by how little each needs.
+The proof gate went from 1592 declarations to 1658. No existing definition or statement
+changed.
 
-## Steps
+## Milestones
 
-1. **The sandwich**, `R * A * reverse R`: a definition by operations `Gn` has. Bridge:
-   `toG2_mul` and `toG2_reverse`.
-2. **The inverse of a vector**, `a / (a * a)`, then of a blade or versor,
-   `reverse A / |A|²`, with the hypothesis that `|A|² ≠ 0`. Not the general inverse.
-3. **Reflection** in a vector, from the product and the inverse.
-4. **Projection and rejection** of a vector on a vector, `(a · b) * b⁻¹` and
-   `(a ∧ b) * b⁻¹`, then onto a blade if `G3`'s `project_onto` is to be reached.
-5. **The dual**, `A * I⁻¹` with `I = e univ`.
-
-For each: the `Gn` definition with its page in Hestenes; `toG2_…` and `toG3_…`; whether
-the `G2`/`G3` definition should itself be rewritten as the general formula with the
-grades filled in, with a `_table` theorem (ask the maintainer per operation: the
-narrower definitions were left alone on 2026-12-31, and this would reopen that for the
-operation at hand); the chain.
-
-## Open questions
-
-1. When an operation here gets a `Gn` definition, should its `G2`/`G3` definition (a)
-   stay as it is, tied by the bridge, or (b) be rewritten as the general formula with a
-   `_table` theorem? Recommended: (a) until the first two are done, then decide from
-   what they cost.
-
-## Not in this task
-
-The general multivector inverse (`GeneralInverse.lean`); any change to the Python.
+1. The definitions, bridges and chains: `d7e200c3`. The plan had one commit for each
+   operation; they built together in one file at the first attempt, so there was one.
+2. This record, and the reference documents in one voice.
