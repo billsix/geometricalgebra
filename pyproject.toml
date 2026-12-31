@@ -1,6 +1,6 @@
 [project]
 name = "gacalc"
-version = "0.3.0"
+version = "0.4.0"
 authors = [{name="William Emerison Six", email="billsix@gmail.com"}]
 description = "Geometric Algebra"
 readme = "README.md"

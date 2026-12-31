@@ -12,6 +12,8 @@ the `git log` and `tasks/archive/` for the older history.
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-12-31
+
 ### Changed
 
 - **`gacalc.gl.grapher3d` plots in a right-handed system.** The plot's `e_2` (domain
