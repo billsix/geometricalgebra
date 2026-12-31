@@ -17,7 +17,7 @@ theorem lagrange_property {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     dot a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [dot, normSq, wedge, mul, reverse, ha12, ha13, ha23, ha123,
+  simp only [dot, normSq, wedge_table, mul, reverse, ha12, ha13, ha23, ha123,
              hbs, hb12, hb13, hb23, hb123]
   linear_combination (-1 : ℝ) * GacalcProofs.lagrange_3d a.c1 a.c2 a.c3 b.c1 b.c2 b.c3
 
@@ -67,7 +67,7 @@ theorem lagrange_property {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     dot a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [dot, normSq, wedge, mul, reverse, has, ha12, hbs, hb12]
+  simp only [dot, normSq, wedge_table, mul, reverse, has, ha12, hbs, hb12]
   linear_combination (-1 : ℝ) * GacalcProofs.lagrange_2d a.c1 a.c2 b.c1 b.c2
 
 /-- `cos` from the inner product (2D). -/

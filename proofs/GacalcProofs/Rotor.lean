@@ -128,7 +128,7 @@ theorem normSq_versorFromVectors_eq {a b : G2} (ha : IsVector a) (hb : IsVector 
       = (magnitude a * magnitude b + dot a b) ^ 2 + normSq (wedge a b) := by
   obtain ⟨ha_s, ha_c12⟩ := ha
   obtain ⟨hb_s, hb_c12⟩ := hb
-  simp only [normSq, versorFromVectors, add, mul, smul, one, reverse, dot, wedge, ha_s, ha_c12, hb_s,
+  simp only [normSq, versorFromVectors, add, mul, smul, one, reverse, dot, wedge_table, ha_s, ha_c12, hb_s,
     hb_c12]
   ring
 

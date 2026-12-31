@@ -67,7 +67,7 @@ theorem wedge_eq_det {a b : G2} (ha : IsVector a) (hb : IsVector b) :
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
   rw [Matrix.det_fin_two_of]
-  simp only [wedge, has, ha12, hbs, hb12]; ring
+  simp only [wedge_table, has, ha12, hbs, hb12]; ring
 
 end G2
 
@@ -108,21 +108,21 @@ theorem wedge_c12_eq_det {a b : G3} (ha : IsVector a) (hb : IsVector b) :
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   rw [Matrix.det_fin_two_of]
-  simp only [wedge, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]; ring
+  simp only [wedge_table, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]; ring
 
 theorem wedge_c13_eq_det {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     (wedge a b).c13 = Matrix.det !![a.c1, a.c3; b.c1, b.c3] := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   rw [Matrix.det_fin_two_of]
-  simp only [wedge, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]; ring
+  simp only [wedge_table, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]; ring
 
 theorem wedge_c23_eq_det {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     (wedge a b).c23 = Matrix.det !![a.c2, a.c3; b.c2, b.c3] := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   rw [Matrix.det_fin_two_of]
-  simp only [wedge, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]; ring
+  simp only [wedge_table, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]; ring
 
 /-- **The from-scratch cross product IS Mathlib's `crossProduct`** (`⨯₃`), for vectors. -/
 theorem toF_cross {a b : G3} (ha : IsVector a) (hb : IsVector b) :

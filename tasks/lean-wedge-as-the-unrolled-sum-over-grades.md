@@ -61,8 +61,8 @@ under that permission, for the maintainer to overrule:
 Questions 3, 4, 6 and 7 of the source task, and all eight of
 `tasks/lean-one-step-chain-from-gn-to-coordinates.md`, are not answered; the other
 follow-on tasks stay proposed. The work is on its own branch,
-`lean-wedge-as-the-unrolled-sum`, on top of `double-integral-grapher`, so it can be
-left unmerged.
+`lean-wedge-as-the-unrolled-sum`, on top of `double-integral-grapher`, so it can be left
+unmerged.
 
 ## Plan
 

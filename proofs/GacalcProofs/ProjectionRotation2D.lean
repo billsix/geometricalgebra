@@ -41,7 +41,7 @@ theorem reject_plane_eq_zero {f t v : G2} (hf : IsVector f) (ht : IsVector t) (h
   obtain ⟨hvs, hv12⟩ := hv
   rw [reject]
   have hz : wedge v (wedge f t) = (⟨0, 0, 0, 0⟩ : G2) := by
-    simp only [wedge, hfs, hf12, hts, ht12, hvs, hv12]; ext <;> ring
+    simp only [wedge_table, hfs, hf12, hts, ht12, hvs, hv12]; ext <;> ring
   rw [hz]; simp only [mul]; ext <;> ring
 
 /-- **General rotation from projection/rejection** (mirrors `G3.projRotation` and

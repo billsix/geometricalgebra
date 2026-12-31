@@ -42,7 +42,7 @@ noncomputable def signed_sin_between (a b : G2) : ℝ :=
 theorem signed_sin_between_uvec (α β : ℝ) :
     signed_sin_between (uvec α) (uvec β) = sin (β - α) := by
   rw [signed_sin_between, magnitude_uvec α, magnitude_uvec β, mul_one, div_one]
-  simp only [uvec_eq_vec, G2.wedge, G2.vec, sin_sub]
+  simp only [uvec_eq_vec, G2.wedge_table, G2.vec, sin_sub]
   ring
 
 /-- **The unsigned `sin_between` is the absolute value of the signed sine** (coordinate leaf). In 𝒢₂
@@ -56,7 +56,7 @@ theorem sin_between_eq_abs_signed_vec_coord (a1 a2 b1 b2 : ℝ) :
       = |(G2.wedge (G2.vec a1 a2) (G2.vec b1 b2)).c12| := by
     have hnsq : G2.normSq (G2.wedge (G2.vec a1 a2) (G2.vec b1 b2))
         = (G2.wedge (G2.vec a1 a2) (G2.vec b1 b2)).c12 ^ 2 := by
-      simp only [G2.normSq, G2.wedge, G2.vec, G2.mul, G2.reverse]; ring
+      simp only [G2.normSq, G2.wedge_table, G2.vec, G2.mul, G2.reverse]; ring
     rw [G2.magnitude, hnsq, Real.sqrt_sq_eq_abs]
   rw [G2.sin_between, hw, signed_sin_between, abs_div, abs_of_nonneg hden]
 

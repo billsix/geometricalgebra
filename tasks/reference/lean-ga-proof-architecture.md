@@ -49,8 +49,11 @@ frame and general-n files landed.
 every dimension, next to the hand-written `G1`/`G2`/`G3` (which stay as they are; the
 maintainer's decisions, William Emerison Six <billsix@gmail.com>, 2026-12-17). The
 maintainer reopened how `G1`/`G2`/`G3` define their products on 2026-12-31; the
-inventory and measurements are in the section after this one, and no new decision is
-recorded yet.
+inventory and measurements are in the section after this one. One thing changed on
+2026-12-31: `wedge` in `G1`, `G2` and `G3` is now H&S eq. 1.22 with the grades filled
+in, and its old table is the theorem `wedge_table` (see "`wedge` is the sum over grades,
+written out" there). `mul`, `reverse` and `dot` are as they were, and no decision on
+them is recorded yet.
 
 - **Representation.** A basis blade is a set of indices, `Gn.Blade n = Finset (Fin n)`,
   and a multivector is its coefficient function, `Gn n = Gn.Blade n → ℝ`. The product of
@@ -107,7 +110,33 @@ Made for `tasks/lean-g1-g2-g3-products-defined-as-gn-is.md`, at commit `e226e125
 classifies every `def` of `proofs/GacalcProofs/` outside the `Gn*.lean` files by how it
 is written, and records what was measured when the wedge was redefined in a scratch
 copy. The decision "the hand-written `G1`/`G2`/`G3` stay as they are" (2026-12-17) is
-reopened by that task and not yet replaced; when the maintainer decides, record it here.
+reopened by that task. It is replaced for `wedge` only (next subsection); the rows below
+are the inventory as it was read, with the `wedge` and `rVectorPart` rows brought up to
+date.
+
+### `wedge` is the sum over grades, written out (2026-12-31)
+
+In `G1.lean`, `G2.lean` and `G3.lean`, `wedge a b` is the nested `add` of
+`rVectorPart (r + s) (mul (rVectorPart r a) (rVectorPart s b))` for every `r` and `s`
+from 0 to the top grade (4, 9 and 16 terms), grouped by `r` the way a double sum
+unrolls, with the grade written as `(1 + 2)` and not `3`. A term whose `r + s` is above
+the top grade is a grade part the algebra does not have; it is written anyway, so that
+the definition is the whole sum and nothing is left out by a judgment the reader cannot
+see.
+
+- **`rVectorPart` is defined above `wedge`** in each of the three files (`G1` has one
+  now); `evenPart`, `oddPart` and the grade-part theorems stay in
+  `GradeProjection.lean`.
+- **The coefficient table is the theorem `wedge_table`,** directly below the definition,
+  proved by unfolding the sum and `ext <;> ring`. A proof that needs coordinates names
+  `wedge_table` in its lemma list where it used to name `wedge` (88 elements in 24
+  files, changed by a script; no other proof changed).
+- **A new proof about `wedge` in coordinates writes `wedge_table`, never `wedge`,** in
+  `simp only [...]`: unfolding `wedge` itself gives the sixteen-term sum.
+- **Decided by** the agent under the maintainer's conditional permission of 2026-12-31
+  (William Emerison Six <billsix@gmail.com>), for him to overrule; record and the
+  wording of the permission:
+  `tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`.
 
 The four ways a definition is written:
 
@@ -132,7 +161,7 @@ tracked files, made with a throwaway script, and is not a build result.
 | `vec`, `scalar` (`G2`, `G3`), `bivector`, `trivector` (`G3`) | (d) | `vec` (from `Fin n → ℝ`); a number is `k • 1` | none | `vec` 114, `scalar` 34 |
 | `add`, `sub`, `neg`, `smul` | (b), one line per field | `+`, `-`, `•` of the function type | `toG2_add`/`_sub`/`_neg`/`_smul` and the `toG3_` four, all `rfl` | 134, 55, 29, 196 |
 | `mul` | (b): the sum over blades `∑ S, sign S (S ∆ C) * A S * B (S ∆ C)`, multiplied out | the `Mul` instance | `toG2_mul`, `toG3_mul`, all multivectors | 224 |
-| `wedge` | (b): `Gn.outer` (H&S eq. 1.22) multiplied out; the name is `Gn`'s vector-only one | `outer` (all grades), `wedge` (two vectors) | `toG2_wedge`, `toG3_wedge`, under `IsVector` only | 85 |
+| `wedge` | (a) since 2026-12-31: `Gn.outer` (H&S eq. 1.22) with the grades filled in, the table a theorem (`wedge_table`); the name is `Gn`'s vector-only one | `outer` (all grades), `wedge` (two vectors) | `toG2_wedge`, `toG3_wedge`, under `IsVector` only | 85 |
 | `dot` | (c): `(mul a b).s`, the scalar product `⟨A*B⟩₀` of any two multivectors under the vector name | `dot`, the same formula `(a*b) ∅` | `toG2_dot`, `toG3_dot`, all multivectors | 61 |
 | Hestenes' inner product | absent | `inner` (H&S eq. 1.21) | none | — |
 | `reverse` | (b): the sign `(−1)^(r*(r−1)/2)` written per field | `reverse` (`sign S S * A S`) | `toG2_reverse`, `toG3_reverse` | 101 |
@@ -145,7 +174,7 @@ tracked files, made with a throwaway script, and is not a build result.
 
 | Definition | File | Written | `Gn` has | Unfolded by |
 | -- | -- | -- | -- | -- |
-| `rVectorPart` (`G2`, `G3`; none for `G1`) | `GradeProjection.lean` | (b): a `match` on `r`, the grade part per field; defined after the products that Hestenes defines with it | `gradePart` | 12 |
+| `rVectorPart` (`G1`, `G2`, `G3`) | `G1.lean`, `G2.lean`, `G3.lean`, above `wedge` | (b): a `match` on `r`, the grade part per field | `gradePart` | 12 |
 | `evenPart`, `oddPart` | `GradeProjection.lean` | (a) | none (`involute` only) | 2, 2 |
 | `leftContraction`, `rightContraction` (`G3`) | `Contractions.lean` | (c): the two grades are arguments | none | 4, 3 |
 | `area`, `volume` | `Measures.lean` | (a), `magnitude (wedge …)` | `magnitude (wedgeList …)` | 6, 2 |
@@ -169,9 +198,10 @@ tracked files, made with a throwaway script, and is not a build result.
 
 What the two tables say:
 
-- Five definitions are a table of a rule that `Gn` states: `mul`, `wedge`, `reverse`,
-  `rVectorPart`, and the two sign maps of `GeneralInverse.lean`. `mul` is the root: 224
-  theorems unfold it, and `toG2_mul`/`toG3_mul` already tie it to the rule.
+- Four definitions are a table of a rule that `Gn` states (`wedge` was the fifth until
+  2026-12-31): `mul`, `reverse`, `rVectorPart`, and the two sign maps of
+  `GeneralInverse.lean`. `mul` is the root: 224 theorems unfold it, and
+  `toG2_mul`/`toG3_mul` already tie it to the rule.
 - Six are narrower than they need to be: `dot` (a name), the contractions (grades as
   arguments), `signedArea`/`signedVolume`/`signed_sin_between` (a field read),
   `inner_vb` and `proj` (one grade case of a general operation), `conjNorm`.
@@ -829,10 +859,10 @@ In **Python** (`base.py`) the products ARE grade projections of the geometric pr
 `outer_product = (a*b).r_vector_part(r+s)`, `scalar_product = ⟨a*b⟩₀`. The rank/grade
 *is* the definition. In **Lean** we mostly read a raw coordinate field instead:
 `dot := (mul a b).s`, `normSq := (mul a (reverse a)).s`, `signedArea := (mul … ).c12`,
-`signedVolume := (wedge … ).c123`, and `wedge` is a standalone coordinate formula — even
-though the grade-projection operator **`rVectorPart` already exists**
-(`GradeProjection.lean`, G2 & G3; with `evenPart`/`oddPart`, `rVectorPart_idem`,
-`rVectorPart_complete`) and is already how `Contractions.lean` defines
+`signedVolume := (wedge … ).c123` — even though the grade-projection operator
+**`rVectorPart` already exists** (`G1.lean`/`G2.lean`/`G3.lean`; with
+`evenPart`/`oddPart`, `rVectorPart_idem`, `rVectorPart_complete` in
+`GradeProjection.lean`) and is already how `Contractions.lean` defines
 `leftContraction`/`rightContraction`.
 
 Only **1-dimensional grades** are a single coordinate, so only these reads are a

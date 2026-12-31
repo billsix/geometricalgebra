@@ -96,7 +96,7 @@ theorem toG2_wedge {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
   have hbc12 : b ({0, 1} : Blade 2) = 0 := hb _ (by decide)
   have hc12 := congrArg G2.c12 (toG2_mul a b)
   simp only [toG2, G2.mul, has, hac12, hbs, hbc12] at hc12
-  ext <;> simp [toG2, G2.wedge, wedge, gradePart, has, hac12, hbs, hbc12, hc12,
+  ext <;> simp [toG2, G2.wedge_table, wedge, gradePart, has, hac12, hbs, hbc12, hc12,
     show (∅ : Blade 2).card = 0 from by decide, show ({0} : Blade 2).card = 1 from by decide, show ({1} : Blade 2).card = 1 from by decide, show ({0, 1} : Blade 2).card = 2 from by decide]
 
 /-- **`Trig.lean`'s cosine is the cosine of the right triangle's angle**, at `n = 2`. -/
@@ -234,7 +234,7 @@ theorem toG3_wedge {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
   have hc13 := congrArg G3.c13 (toG3_mul a b)
   have hc23 := congrArg G3.c23 (toG3_mul a b)
   simp only [toG3, G3.mul, has, hac12, hac13, hac23, hac123, hbs, hbc12, hbc13, hbc23, hbc123] at hc12 hc13 hc23
-  ext <;> simp [toG3, G3.wedge, wedge, gradePart, has, hac12, hac13, hac23, hac123, hbs, hbc12, hbc13, hbc23, hbc123, hc12, hc13, hc23,
+  ext <;> simp [toG3, G3.wedge_table, wedge, gradePart, has, hac12, hac13, hac23, hac123, hbs, hbc12, hbc13, hbc23, hbc123, hc12, hc13, hc23,
     show (∅ : Blade 3).card = 0 from by decide, show ({0} : Blade 3).card = 1 from by decide, show ({1} : Blade 3).card = 1 from by decide, show ({2} : Blade 3).card = 1 from by decide, show ({0, 1} : Blade 3).card = 2 from by decide, show ({0, 2} : Blade 3).card = 2 from by decide, show ({1, 2} : Blade 3).card = 2 from by decide, show ({0, 1, 2} : Blade 3).card = 3 from by decide]
 
 /-- **`Trig.lean`'s cosine is the cosine of the right triangle's angle**, at `n = 3`. -/

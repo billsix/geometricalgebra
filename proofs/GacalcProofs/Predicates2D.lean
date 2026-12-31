@@ -35,7 +35,7 @@ theorem parallel_of_wedge_eq_zero {a b : G2} (ha : IsVector a) (hb : IsVector b)
   obtain ⟨hbs, hb12⟩ := hb
   have h12 : a.c1 * b.c2 - a.c2 * b.c1 = 0 := by
     have hc := congrArg G2.c12 h
-    simp only [wedge, ha12, hbs, has, hb12] at hc
+    simp only [wedge_table, ha12, hbs, has, hb12] at hc
     linear_combination hc
   by_cases h1 : a.c1 = 0
   · by_cases h2 : a.c2 = 0

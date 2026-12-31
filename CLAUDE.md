@@ -494,9 +494,8 @@ named):
   applies to the **Lean proofs** (`proofs/`) as much as the Python. Where a definition
   dispatches on structure (a grade/`n`, a constructor, a tag), write a `match` with a
   mandatory-feeling default rather than an `if`/`elif` chain; the Lean grade projection
-  `rVectorPart` (`proofs/GacalcProofs/GradeProjection.lean`) is the model. Caveat:
-  `match` earns its keep on *structural* patterns — don't convert a two-branch boolean
-  guard into one.
+  `rVectorPart` (`proofs/GacalcProofs/G3.lean`) is the model. Caveat: `match` earns its
+  keep on *structural* patterns — don't convert a two-branch boolean guard into one.
 - Conditional refactoring worked examples:
   `tasks/reference/conditional-refactoring-rules.md`. Type-annotation exemptions
   catalogue: `tasks/reference/type-annotation-exemptions.md` (re-run

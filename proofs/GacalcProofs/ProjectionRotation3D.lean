@@ -55,7 +55,7 @@ theorem wedge_vec_wedge_self {f t : G3} (hf : IsVector f) (ht : IsVector t) :
     wedge f (wedge f t) = zero := by
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
-  simp only [wedge, vec, zero]; ext <;> ring
+  simp only [wedge_table, vec, zero]; ext <;> ring
 
 /-- **The rejection of `f` from the `f∧t` plane is zero** — `f` lies in the plane. -/
 theorem reject_in_plane_self {f t : G3} (hf : IsVector f) (ht : IsVector t) :
@@ -72,7 +72,7 @@ theorem inner_vb_mul_reverse_self {f t : G3} (hf : IsVector f) (ht : IsVector t)
       = smul (normSq (wedge f t)) f := by
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
-  simp only [inner_vb, wedge, reverse, mul, smul, vec, normSq]
+  simp only [inner_vb, wedge_table, reverse, mul, smul, vec, normSq]
   ext <;> ring
 
 /-- **The projection of `f` onto the `f∧t` plane is `f`** (for a nondegenerate plane `|f∧t|² ≠ 0`). -/
@@ -166,7 +166,7 @@ theorem project_perp_reject {B v : G3} (hB : IsBivector B) (hv : IsVector v) (hn
   have hd := normSq_biv p q r
   rw [hd] at hn
   simp only [project_onto, reject, inner_vb, inverse, hd]
-  simp only [mul, reverse, smul, wedge, vec, bivector, zero]
+  simp only [mul, reverse, smul, wedge_table, vec, bivector, zero]
   field_simp [hn]
   ring
 
@@ -200,13 +200,13 @@ theorem inplane_perp_reject {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv
     obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
     obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
     rw [project_onto_eq_smul]
-    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [smul, mul, inner_vb, reverse, wedge, vec] <;> ring
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [smul, mul, inner_vb, reverse, wedge_table, vec] <;> ring
   have hRv : IsVector (reject (wedge f t) v) := by
     obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
     obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
     obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
     rw [reject_eq_smul]
-    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [smul, mul, reverse, wedge, vec] <;> ring
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [smul, mul, reverse, wedge_table, vec] <;> ring
   obtain ⟨hRf, hRt, -⟩ := reject_plane_perp hf ht hv hn
   have hPR : dot (project_onto (wedge f t) v) (reject (wedge f t) v) = 0 := by
     have h := project_perp_reject (isBivector_wedge hf ht) hv hn
@@ -331,7 +331,7 @@ theorem versor_mul_project_eq {f t v : G3} (hf : IsVector f) (ht : IsVector t) (
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
   obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
-  simp only [versorFromVectors, inner_vb, wedge, mul, reverse, add, smul, one, vec]
+  simp only [versorFromVectors, inner_vb, wedge_table, mul, reverse, add, smul, one, vec]
   ext <;> ring
 
 /-- **The perpendicular (reject) part commutes with the versor:** `R Rⱼ = Rⱼ R` for
@@ -349,7 +349,7 @@ theorem versor_mul_reject_comm {f t v : G3} (hf : IsVector f) (ht : IsVector t) 
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
   obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
-  simp only [versorFromVectors, wedge, mul, reverse, add, smul, one, vec]
+  simp only [versorFromVectors, wedge_table, mul, reverse, add, smul, one, vec]
   ext <;> ring
 
 /-- **`f̂ t̂ = R̃*R⁻¹`:** the one-sided unit-vector product equals the reverse-times-inverse of the
@@ -378,7 +378,7 @@ theorem normSq_versorFromVectors_eq {a b : G3} (ha : IsVector a) (hb : IsVector 
       = (magnitude a * magnitude b + dot a b) ^ 2 + normSq (wedge a b) := by
   obtain ⟨ha_s, ha_c12, ha_c13, ha_c23, ha_c123⟩ := ha
   obtain ⟨hb_s, hb_c12, hb_c13, hb_c23, hb_c123⟩ := hb
-  simp only [normSq, versorFromVectors, add, mul, smul, one, reverse, dot, wedge, ha_s, ha_c12, ha_c13,
+  simp only [normSq, versorFromVectors, add, mul, smul, one, reverse, dot, wedge_table, ha_s, ha_c12, ha_c13,
     ha_c23, ha_c123, hb_s, hb_c12, hb_c13, hb_c23, hb_c123]
   ring
 

@@ -81,7 +81,7 @@ theorem mul_reject_antisymm {a b : G2} (ha : IsVector a) (hb : IsVector b) (han 
   rw [mul_reject_eq_wedge hb ha hbn, mul_reject_eq_wedge ha hb han]
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [wedge, neg]
+  simp only [wedge_table, neg]
   ext <;> simp only [has, ha12, hbs, hb12] <;> ring
 
 /-- **The product splits along and across `a`:** `a*b = a*proj_a b + a*rej_a b`, which is
@@ -102,7 +102,7 @@ theorem rotPlane_fromTo_eq_vec_mul {a b v : G2} (ha : IsVector a) (hb : IsVector
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [rotPlane, normalizeVec, smul, mul, dot, wedge, has, ha12, hbs, hb12, hvs, hv12]
+  simp only [rotPlane, normalizeVec, smul, mul, dot, wedge_table, has, ha12, hbs, hb12, hvs, hv12]
   ext <;> simp only <;> field_simp <;> ring
 
 /-! ### Step 3: the rotation from `a` to `b`, defined for every vector, from projection -/

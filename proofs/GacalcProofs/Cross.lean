@@ -28,7 +28,7 @@ noncomputable def cross (a b : G3) : G3 := dual (wedge a b)
 theorem cross_vec (a1 a2 a3 b1 b2 b3 : ℝ) :
     cross (vec a1 a2 a3) (vec b1 b2 b3)
       = vec (a2 * b3 - a3 * b2) (a3 * b1 - a1 * b3) (a1 * b2 - a2 * b1) := by
-  simp only [cross, dual, I_inv, wedge, mul, vec]; ext <;> ring
+  simp only [cross, dual, I_inv, wedge_table, mul, vec]; ext <;> ring
 
 -- twin: GacalcProofs.G3.isVector_cross
 /-- **The cross product of two vectors is a vector** (grade 1): the dual of the bivector `a ∧ b`. -/
@@ -36,7 +36,7 @@ theorem isVector_cross {a b : G3} (ha : IsVector a) (hb : IsVector b) : IsVector
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp only [cross, dual, I_inv, wedge, mul, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23,
+    simp only [cross, dual, I_inv, wedge_table, mul, has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23,
       hb123] <;> ring
 
 /-- **The cross product is anticommutative:** `a × b = −(b × a)`, for vectors (the wedge is
@@ -69,7 +69,7 @@ noncomputable def signedVolume (a b c : G3) : ℝ := (wedge (wedge a b) c).c123
 
 /-- **The wedge is associative** (3D): `(a ∧ b) ∧ c = a ∧ (b ∧ c)`, for every `a`, `b`, `c`. -/
 theorem wedge_assoc (a b c : G3) : wedge (wedge a b) c = wedge a (wedge b c) := by
-  ext <;> simp only [wedge] <;> ring
+  ext <;> simp only [wedge_table] <;> ring
 
 /-- **The plain-number part of a dual is the pseudoscalar coefficient**: `⟨A I⁻¹⟩₀ = A.c123`, because
     only `e₁₂₃` times `I⁻¹` is a plain number. -/

@@ -119,7 +119,7 @@ theorem rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivector i) (hu :
   obtain ⟨his, hi1, hi2, hi3, hi123⟩ := hi
   obtain ⟨hvs, hv12, hv13, hv23, hv123⟩ := hv
   simp only [rotorSandwich, planeRotor, reject, project_onto, inverse, hu, div_one, hc, hs]
-  simp only [mul, add, smul, reverse, wedge, inner_vb, vec, one, his, hi1, hi2, hi3, hi123, hvs, hv12,
+  simp only [mul, add, smul, reverse, wedge_table, inner_vb, vec, one, his, hi1, hi2, hi3, hi123, hvs, hv12,
     hv13, hv23, hv123]
   ext
   · ring

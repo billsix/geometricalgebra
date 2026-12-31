@@ -109,12 +109,40 @@ noncomputable def mul (a b : G2) : G2 where
   c2  := a.s * b.c2 + a.c2 * b.s + a.c1 * b.c12 - a.c12 * b.c1
   c12 := a.s * b.c12 + a.c12 * b.s + a.c1 * b.c2 - a.c2 * b.c1
 
-/-- The outer (wedge) product in 𝒢₂. -/
-noncomputable def wedge (a b : G2) : G2 where
-  s := a.s * b.s
-  c1 := a.c1 * b.s + a.s * b.c1
-  c2 := a.c2 * b.s + a.s * b.c2
-  c12 := a.c1 * b.c2 - a.c2 * b.c1 + a.c12 * b.s + a.s * b.c12
+/-- Grade-r projection `⟨a⟩_r` on 𝒢₂ (grades 0,1,2; higher r gives 0), as the linear
+    combination of the grade-r basis blades (the `e_*` constants) rather than a positional
+    struct literal — the Lean mirror of gacalc's "build from the basis constants". -/
+noncomputable def rVectorPart (r : ℕ) (a : G2) : G2 :=
+  match r with
+  | 0 => smul a.s one
+  | 1 => add (smul a.c1 e_1) (smul a.c2 e_2)
+  | 2 => smul a.c12 e_12
+  | _ => ⟨0, 0, 0, 0⟩
+
+/-- The outer (wedge) product of any two multivectors of 𝒢₂ (H&S eq. 1.22):
+    `⟨⟨a⟩_r * ⟨b⟩_s⟩_(r+s)` summed over the grades `r` and `s` from 0 to 2, written
+    out. A term with `r + s` above 2 is a grade part that 𝒢₂ does not have, so it is
+    zero. This is `Gn.outer` with the dimension fixed. -/
+noncomputable def wedge (a b : G2) : G2 :=
+  add
+    (add (add (add (rVectorPart (0 + 0) (mul (rVectorPart 0 a) (rVectorPart 0 b)))
+      (rVectorPart (0 + 1) (mul (rVectorPart 0 a) (rVectorPart 1 b))))
+      (rVectorPart (0 + 2) (mul (rVectorPart 0 a) (rVectorPart 2 b))))
+    (add (add (rVectorPart (1 + 0) (mul (rVectorPart 1 a) (rVectorPart 0 b)))
+      (rVectorPart (1 + 1) (mul (rVectorPart 1 a) (rVectorPart 1 b))))
+      (rVectorPart (1 + 2) (mul (rVectorPart 1 a) (rVectorPart 2 b)))))
+    (add (add (rVectorPart (2 + 0) (mul (rVectorPart 2 a) (rVectorPart 0 b)))
+      (rVectorPart (2 + 1) (mul (rVectorPart 2 a) (rVectorPart 1 b))))
+      (rVectorPart (2 + 2) (mul (rVectorPart 2 a) (rVectorPart 2 b))))
+
+/-- `wedge` as a table of coefficients: what the sum over grades comes to, blade by blade.
+    The same table gacalc's `Gn` computes. Proofs that need coordinates rewrite with this. -/
+theorem wedge_table (a b : G2) : wedge a b =
+    { s := a.s * b.s,
+      c1 := a.c1 * b.s + a.s * b.c1,
+      c2 := a.c2 * b.s + a.s * b.c2,
+      c12 := a.c1 * b.c2 - a.c2 * b.c1 + a.c12 * b.s + a.s * b.c12 } := by
+  simp only [wedge, rVectorPart, mul, add, smul, one, e_1, e_2, e_12]; ext <;> ring
 
 /-- The scalar product `a·b = ⟨a b⟩₀` in 𝒢₂ (scalar part of the geometric product): Python's
     `scalar_product`. It equals the book's dot product, the Euclidean `a₁*b₁ + a₂*b₂`, only on two
@@ -365,38 +393,38 @@ theorem dot_vec (a1 a2 b1 b2 : ℝ) : dot (vec a1 a2) (vec b1 b2) = a1 * b1 + a2
 
 /-- The wedge distributes over subtraction on the right (2D). -/
 theorem wedge_sub_right (a u w : G2) : wedge a (sub u w) = sub (wedge a u) (wedge a w) := by
-  simp only [wedge, sub]; ext <;> ring
+  simp only [wedge_table, sub]; ext <;> ring
 
 /-- The wedge distributes over addition on the right (2D). -/
 theorem wedge_add_right (a u w : G2) : wedge a (add u w) = add (wedge a u) (wedge a w) := by
-  simp only [wedge, add]; ext <;> ring
+  simp only [wedge_table, add]; ext <;> ring
 
 /-- The wedge pulls out a scalar on the right (2D). -/
 theorem wedge_smul_right (k : ℝ) (a u : G2) : wedge a (smul k u) = smul k (wedge a u) := by
-  simp only [wedge, smul]; ext <;> ring
+  simp only [wedge_table, smul]; ext <;> ring
 
 /-- The wedge distributes over subtraction on the left (2D). -/
 theorem wedge_sub_left (u w a : G2) : wedge (sub u w) a = sub (wedge u a) (wedge w a) := by
-  simp only [wedge, sub]; ext <;> ring
+  simp only [wedge_table, sub]; ext <;> ring
 
 /-- The wedge distributes over addition on the left (2D). -/
 theorem wedge_add_left (u w a : G2) : wedge (add u w) a = add (wedge u a) (wedge w a) := by
-  simp only [wedge, add]; ext <;> ring
+  simp only [wedge_table, add]; ext <;> ring
 
 /-- The wedge pulls out a scalar on the left (2D). -/
 theorem wedge_smul_left (k : ℝ) (u a : G2) : wedge (smul k u) a = smul k (wedge u a) := by
-  simp only [wedge, smul]; ext <;> ring
+  simp only [wedge_table, smul]; ext <;> ring
 
 /-- `a ∧ a = 0` for a vector `a` (2D). -/
 theorem wedge_self_vec {a : G2} (ha : IsVector a) : wedge a a = (⟨0, 0, 0, 0⟩ : G2) := by
   obtain ⟨has, _⟩ := ha
-  simp only [wedge, has]; ext <;> ring
+  simp only [wedge_table, has]; ext <;> ring
 
 /-- **The wedge of vectors is antisymmetric:** `a∧b = −(b∧a)` (2D), for vectors `a`, `b`. -/
 theorem wedge_antisymm {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     wedge a b = neg (wedge b a) := by
   rw [eq_vec_of_isVector ha, eq_vec_of_isVector hb]
-  simp only [wedge, vec, neg]; ext <;> ring
+  simp only [wedge_table, vec, neg]; ext <;> ring
 
 /-- **The fundamental identity `a b = a·b + a∧b`, for arbitrary vectors** (2D): for grade-1 `a`, `b`,
     the geometric product splits into its scalar (inner) part `a·b` and its pseudoscalar (outer) part
@@ -405,7 +433,7 @@ theorem mul_eq_dot_add_wedge {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     mul a b = add (scalar (dot a b)) (wedge a b) := by
   obtain ⟨_, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [mul, wedge, scalar, dot, add]
+  simp only [mul, wedge_table, scalar, dot, add]
   ext <;> simp only [ha12, hbs, hb12] <;> ring
 
 /-- **Orthogonal vectors' geometric product is their wedge** (2D, arbitrary vectors): `a·b = 0 ⟹ a b = a∧b`. -/
@@ -443,7 +471,7 @@ theorem wedge_isVector_isBivector_eq_zero {a B : G2} (ha : IsVector a) (hB : IsB
     wedge a B = (⟨0, 0, 0, 0⟩ : G2) := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hBs, hB1, hB2⟩ := hB
-  simp only [wedge, has, ha12, hBs, hB1, hB2]; ext <;> ring
+  simp only [wedge_table, has, ha12, hBs, hB1, hB2]; ext <;> ring
 
 /-! ### Duals and the pseudoscalar -/
 
