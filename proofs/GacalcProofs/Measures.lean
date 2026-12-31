@@ -27,7 +27,7 @@ theorem normSq_wedge3_eq_signedVolume_sq {a b c : G3}
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   obtain ⟨hcs, hc12, hc13, hc23, hc123⟩ := hc
-  simp only [normSq, signedVolume, wedge, mul, reverse,
+  simp only [normSq, signedVolume, wedge_table, mul, reverse,
     has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123, hcs, hc12, hc13, hc23, hc123]
   ring
 
@@ -59,7 +59,7 @@ theorem signedArea_eq {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     signedArea a b = a.c1 * b.c2 - a.c2 * b.c1 := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [signedArea, wedge, has, ha12, hbs, hb12]; ring
+  simp only [signedArea, wedge_table, has, ha12, hbs, hb12]; ring
 
 /-- The bivector `a∧b` carries only the `e₁₂` coefficient, so `|a∧b|² = signedArea²` (the 2D twin of
     `G3.normSq_wedge3_eq_signedVolume_sq`). -/
@@ -67,7 +67,7 @@ theorem normSq_wedge_eq_signedArea_sq {a b : G2} (ha : IsVector a) (hb : IsVecto
     normSq (wedge a b) = signedArea a b ^ 2 := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [normSq, signedArea, wedge, mul, reverse, has, ha12, hbs, hb12]; ring
+  simp only [normSq, signedArea, wedge_table, mul, reverse, has, ha12, hbs, hb12]; ring
 
 /-- `area² = signedArea²` — so `area = |signedArea| = |det[a,b]|`. -/
 theorem area_sq_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :

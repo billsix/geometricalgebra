@@ -83,7 +83,7 @@ noncomputable def crossSq (p1 p2 p3 r1 r2 r3 : ℝ) : ℝ :=
 theorem normSq_vol3_vec (p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ) :
     normSq (vol3 (vec p1 p2 p3) (vec r1 r2 r3) (vec t1 t2 t3))
       = det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 ^ 2 := by
-  simp only [vol3, normSq, mul, reverse, wedge, vec, det3]; ring
+  simp only [vol3, normSq, mul, reverse, wedge_table, vec, det3]; ring
 
 theorem det3_ne_zero_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ}
     (hA : normSq (vol3 (vec p1 p2 p3) (vec r1 r2 r3) (vec t1 t2 t3)) ≠ 0) :
@@ -128,7 +128,7 @@ theorem recip1_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ} (hD : det3 p1 p2 p3 r1 r2 
           ((r3 * t1 - r1 * t3) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3)
           ((r1 * t2 - r2 * t1) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3) := by
   simp only [recip1, inverse, normSq_vol3_vec]
-  ext <;> simp only [vol3, mul, smul, reverse, wedge, vec] <;> field_simp <;>
+  ext <;> simp only [vol3, mul, smul, reverse, wedge_table, vec] <;> field_simp <;>
     (try simp only [det3]) <;> ring
 
 theorem recip2_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ} (hD : det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 ≠ 0) :
@@ -137,7 +137,7 @@ theorem recip2_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ} (hD : det3 p1 p2 p3 r1 r2 
           ((t3 * p1 - t1 * p3) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3)
           ((t1 * p2 - t2 * p1) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3) := by
   simp only [recip2, inverse, normSq_vol3_vec]
-  ext <;> simp only [vol3, mul, smul, reverse, wedge, vec] <;> field_simp <;>
+  ext <;> simp only [vol3, mul, smul, reverse, wedge_table, vec] <;> field_simp <;>
     (try simp only [det3]) <;> ring
 
 theorem recip3_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ} (hD : det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 ≠ 0) :
@@ -146,7 +146,7 @@ theorem recip3_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ} (hD : det3 p1 p2 p3 r1 r2 
           ((p3 * r1 - p1 * r3) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3)
           ((p1 * r2 - p2 * r1) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3) := by
   simp only [recip3, inverse, normSq_vol3_vec]
-  ext <;> simp only [vol3, mul, smul, reverse, wedge, vec] <;> field_simp <;>
+  ext <;> simp only [vol3, mul, smul, reverse, wedge_table, vec] <;> field_simp <;>
     (try simp only [det3]) <;> ring
 
 /-- The rejection of `a₃` from the plane `a₁ ∧ a₂`: `(det/|c|²)*c`, with `c = a₁ × a₂`. -/
@@ -156,7 +156,7 @@ theorem reject_plane_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ} (hC : crossSq p1 p2 
           (det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 * (p3 * r1 - p1 * r3) / crossSq p1 p2 p3 r1 r2 r3)
           (det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 * (p1 * r2 - p2 * r1) / crossSq p1 p2 p3 r1 r2 r3) := by
   simp only [reject, inverse, normSq_wedge_vec3]
-  ext <;> simp only [mul, smul, reverse, wedge, vec] <;> field_simp <;>
+  ext <;> simp only [mul, smul, reverse, wedge_table, vec] <;> field_simp <;>
     (try simp only [det3, crossSq]) <;> ring
 
 /-- The rejection of `a₂` from `a₁`: `a₂ − ((a₁·a₂)/|a₁|²)*a₁`. -/
@@ -166,7 +166,7 @@ theorem reject_line_vec {p1 p2 p3 r1 r2 r3 : ℝ} (hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2
           (r2 - (p1 * r1 + p2 * r2 + p3 * r3) / (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) * p2)
           (r3 - (p1 * r1 + p2 * r2 + p3 * r3) / (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) * p3) := by
   simp only [reject, inverse, normSq_vec]
-  ext <;> simp only [mul, smul, reverse, wedge, vec] <;> field_simp <;> ring
+  ext <;> simp only [mul, smul, reverse, wedge_table, vec] <;> field_simp <;> ring
 
 theorem normSq_reject_plane_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ}
     (hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0) :
@@ -641,7 +641,7 @@ theorem hestenes_second {a1 a2 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   have hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
   rw [reject_line_vec hn, normSq_vec]
-  ext <;> simp only [mul, reverse, wedge, smul, vec] <;> field_simp <;> ring
+  ext <;> simp only [mul, reverse, wedge_table, smul, vec] <;> field_simp <;> ring
 
 -- twin: GacalcProofs.G3.hestenes_inverse_second
 /-- **`a₁⁻¹*(a₁ ∧ a₂) = w₂`**, exactly. -/
@@ -651,7 +651,7 @@ theorem hestenes_inverse_second {a1 a2 : G3} (ha1 : IsVector a1) (ha2 : IsVector
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   have hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
   rw [reject_line_vec hn, inverse, normSq_vec]
-  ext <;> simp only [mul, reverse, wedge, smul, vec] <;> field_simp <;> ring
+  ext <;> simp only [mul, reverse, wedge_table, smul, vec] <;> field_simp <;> ring
 
 -- twin: GacalcProofs.G3.hestenes_third
 /-- **`c₃ = (a₁ ∧ a₂)˜*(a₁ ∧ a₂ ∧ a₃) = |a₁ ∧ a₂|²*w₃`.** -/
@@ -664,7 +664,7 @@ theorem hestenes_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
   have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
   rw [reject_plane_vec hC, normSq_wedge_vec3]
-  ext <;> simp only [vol3, mul, reverse, wedge, smul, vec] <;> field_simp <;>
+  ext <;> simp only [vol3, mul, reverse, wedge_table, smul, vec] <;> field_simp <;>
     (try simp only [det3, crossSq]) <;> ring
 
 -- twin: GacalcProofs.G3.hestenes_inverse_third
@@ -677,7 +677,7 @@ theorem hestenes_inverse_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVect
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
   have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
   rw [reject_plane_vec hC, inverse, normSq_wedge_vec3]
-  ext <;> simp only [vol3, mul, reverse, wedge, smul, vec] <;> field_simp <;>
+  ext <;> simp only [vol3, mul, reverse, wedge_table, smul, vec] <;> field_simp <;>
     (try simp only [det3, crossSq]) <;> ring
 
 /-! ### Linear independence of three vectors (`are_linearly_independent`, `is_frame`) -/
@@ -685,7 +685,7 @@ theorem hestenes_inverse_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVect
 /-- The volume trivector of three coordinate vectors is the signed volume times `e₁₂₃`. -/
 theorem vol3_c123_vec (p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ) :
     (vol3 (vec p1 p2 p3) (vec r1 r2 r3) (vec t1 t2 t3)).c123 = det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 := by
-  simp only [vol3, wedge, vec, det3]; ring
+  simp only [vol3, wedge_table, vec, det3]; ring
 
 -- twin: GacalcProofs.G3.vol3_eq_zero_of_inPlane
 /-- **A vector in the plane of `a₁, a₂` has zero volume with them:**
@@ -694,7 +694,7 @@ theorem vol3_eq_zero_of_inPlane {a1 a2 : G3} (ha1 : IsVector a1) (ha2 : IsVector
     vol3 a1 a2 (add (smul x a1) (smul y a2)) = zero := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
-  ext <;> simp only [vol3, wedge, add, smul, vec, zero] <;> ring
+  ext <;> simp only [vol3, wedge_table, add, smul, vec, zero] <;> ring
 
 -- twin: GacalcProofs.G3.inPlane_of_vol3_eq_zero
 /-- **Zero volume puts `a₃` in the plane** (the converse, for a nondegenerate plane): if

@@ -34,13 +34,13 @@ theorem wedge_scaleNonUniform (m₁ m₂ : ℝ) {u v : G2} (hu : IsVector u) (hv
     wedge (scaleNonUniform m₁ m₂ u) (scaleNonUniform m₁ m₂ v) = smul (m₁ * m₂) (wedge u v) := by
   obtain ⟨hus, hu12⟩ := hu
   obtain ⟨hvs, hv12⟩ := hv
-  ext <;> simp only [wedge, scaleNonUniform, smul, hus, hu12, hvs, hv12] <;> ring
+  ext <;> simp only [wedge_table, scaleNonUniform, smul, hus, hu12, hvs, hv12] <;> ring
 
 -- twin: GacalcProofs.G2.wedge_smul_smul
 /-- **An even stretch multiplies a wedge by the square of the stretch**:
     `(m*u) ∧ (m*v) = (m*m)*(u ∧ v)`, the volume change of `S_m`. -/
 theorem wedge_smul_smul (m : ℝ) (u v : G2) :
     wedge (smul m u) (smul m v) = smul (m * m) (wedge u v) := by
-  ext <;> simp only [wedge, smul] <;> ring
+  ext <;> simp only [wedge_table, smul] <;> ring
 
 end GacalcProofs.G2

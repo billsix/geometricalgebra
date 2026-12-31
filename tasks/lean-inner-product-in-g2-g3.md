@@ -11,8 +11,11 @@
 **Source:** `tasks/lean-g1-g2-g3-products-defined-as-gn-is.md`, "Findings (2026-12-31)"
 and its open questions 6 and 7
 
-**Depends on:** `tasks/lean-wedge-as-the-unrolled-sum-over-grades.md` (it puts
-`rVectorPart` inside `G2.lean` and `G3.lean`)
+**Depends on:** `tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`
+(it puts `rVectorPart` inside `G2.lean` and `G3.lean`)
+
+**Its prerequisite is met:** done 2026-12-31 on branch `lean-wedge-as-the-unrolled-sum`:
+`rVectorPart` is above `wedge` in `G2.lean` and `G3.lean`.
 
 ## BLUF
 

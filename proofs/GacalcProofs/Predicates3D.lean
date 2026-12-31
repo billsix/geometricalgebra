@@ -26,7 +26,7 @@ theorem perp_iff_mul_eq_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     simp only [dot]
     rw [hs]
     -- (a ∧ b).s = a.s*b.s (the outer product keeps the scalar×scalar part); a.s = 0 for a vector.
-    simp only [wedge]
+    simp only [wedge_table]
     rw [ha.1, MulZeroClass.zero_mul]
 
 /-- **A vector is parallel to its scalar multiples**: `a ∧ (k·a) = 0` — the correct geometric
@@ -49,15 +49,15 @@ theorem parallel_of_wedge_eq_zero {a b : G3} (ha : IsVector a) (hb : IsVector b)
   -- The three bivector components of `a ∧ b = 0`.
   have h12 : a.c1 * b.c2 - a.c2 * b.c1 = 0 := by
     have hc := congrArg G3.c12 h
-    simp only [wedge, zero, ha12, hbs, has, hb12] at hc
+    simp only [wedge_table, zero, ha12, hbs, has, hb12] at hc
     linear_combination hc
   have h13 : a.c1 * b.c3 - a.c3 * b.c1 = 0 := by
     have hc := congrArg G3.c13 h
-    simp only [wedge, zero, ha13, hbs, has, hb13] at hc
+    simp only [wedge_table, zero, ha13, hbs, has, hb13] at hc
     linear_combination hc
   have h23 : a.c2 * b.c3 - a.c3 * b.c2 = 0 := by
     have hc := congrArg G3.c23 h
-    simp only [wedge, zero, ha23, hbs, has, hb23] at hc
+    simp only [wedge_table, zero, ha23, hbs, has, hb23] at hc
     linear_combination hc
   -- Divide by a nonzero component of `a`; the equations give the other components.
   by_cases h1 : a.c1 = 0

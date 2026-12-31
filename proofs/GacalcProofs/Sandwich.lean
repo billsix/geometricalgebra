@@ -237,7 +237,7 @@ theorem wedge_reverse_sandwich {R : G2} (hR : IsEvenVersor R) {u v : G2} :
     wedge (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R))
       = smul (normSq R) (mul (mul R (wedge u v)) (reverse R)) := by
   obtain ⟨hR1, hR2⟩ := hR
-  simp only [normSq, wedge, mul, reverse, smul, hR1, hR2]
+  simp only [normSq, wedge_table, mul, reverse, smul, hR1, hR2]
   ext <;> ring
 
 /-- **The sandwich preserves the outer product** (object form, 2D outermorphism):
@@ -256,7 +256,7 @@ theorem sandwich_preserves_wedge {R : G2} (hR : IsEvenVersor R) {u v : G2} :
 theorem normSq_reverse_sandwich_wedge {R : G2} (hR : IsEvenVersor R) {u v : G2} :
     normSq (mul (mul R (wedge u v)) (reverse R)) = normSq R ^ 2 * normSq (wedge u v) := by
   obtain ⟨hR1, hR2⟩ := hR
-  simp only [normSq, wedge, mul, reverse, hR1, hR2]
+  simp only [normSq, wedge_table, mul, reverse, hR1, hR2]
   ring
 
 /-- **The sandwich preserves the wedge's squared magnitude** (object form, 2D): `|R*(u∧v)*R⁻¹|² = |u∧v|²`
@@ -530,7 +530,7 @@ theorem wedge_reverse_sandwich {R : G3} (hR : IsEvenVersor R) {u v : G3} :
     wedge (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R))
       = smul (normSq R) (mul (mul R (wedge u v)) (reverse R)) := by
   obtain ⟨hR1, hR2, hR3, hR123⟩ := hR
-  simp only [normSq, wedge, mul, reverse, smul, hR1, hR2, hR3, hR123]
+  simp only [normSq, wedge_table, mul, reverse, smul, hR1, hR2, hR3, hR123]
   ext <;> ring
 
 /-- **The sandwich preserves the outer product** (object form, the *outermorphism* property):
@@ -554,7 +554,7 @@ theorem sandwich_preserves_wedge {R : G3} (hR : IsEvenVersor R) {u v : G3} :
 theorem normSq_reverse_sandwich_wedge {R : G3} (hR : IsEvenVersor R) {u v : G3} :
     normSq (mul (mul R (wedge u v)) (reverse R)) = normSq R ^ 2 * normSq (wedge u v) := by
   obtain ⟨hR1, hR2, hR3, hR123⟩ := hR
-  simp only [normSq, wedge, mul, reverse, hR1, hR2, hR3, hR123]
+  simp only [normSq, wedge_table, mul, reverse, hR1, hR2, hR3, hR123]
   ring
 
 /-- **The sandwich preserves the wedge's squared magnitude** (object form): `|R (u∧v) R⁻¹|² = |u∧v|²` — a

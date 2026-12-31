@@ -194,7 +194,7 @@ theorem mul_biv_eq_inner_add_wedge {a B : G3} (ha : IsVector a) (hB : IsBivector
     mul a B = add (inner_vb a B) (wedge a B) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
-  ext <;> simp only [mul, inner_vb, vec, wedge, add, has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3,
+  ext <;> simp only [mul, inner_vb, vec, wedge_table, add, has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3,
     hB123] <;> ring
 
 -- twin: GacalcProofs.G3.project_add_reject
@@ -222,7 +222,7 @@ theorem reject_eq_proj_normal {B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0
     simp only [dot, dual, I_inv, mul, hBs, hB1, hB2, hB3, hB123]; ring
   rw [hd1] at hBn
   simp only [reject, inverse, proj, hd1, hd2]
-  simp only [dual, I_inv, wedge, mul, reverse, smul, dot, hBs, hB1, hB2, hB3, hB123,
+  simp only [dual, I_inv, wedge_table, mul, reverse, smul, dot, hBs, hB1, hB2, hB3, hB123,
              hcs]
   ext <;> field_simp [hBn] <;> ring
 

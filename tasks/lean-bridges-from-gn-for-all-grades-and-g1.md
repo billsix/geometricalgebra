@@ -11,8 +11,13 @@
 **Source:** `tasks/lean-g1-g2-g3-products-defined-as-gn-is.md`, "Findings (2026-12-31)",
 "The missing bridges"
 
-**Depends on:** `tasks/lean-wedge-as-the-unrolled-sum-over-grades.md` (for the short
-proofs), `tasks/lean-inner-product-in-g2-g3.md` (for `toG2_inner`, `toG3_inner`)
+**Depends on:** `tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`
+(for the short proofs), `tasks/lean-inner-product-in-g2-g3.md` (for `toG2_inner`,
+`toG3_inner`)
+
+**Its prerequisite is met:** done 2026-12-31 on branch `lean-wedge-as-the-unrolled-sum`:
+`wedge` is the unrolled sum with every term, and `rVectorPart` is in `G1.lean`,
+`G2.lean` and `G3.lean`.
 
 ## BLUF
 

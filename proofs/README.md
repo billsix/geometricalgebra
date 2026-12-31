@@ -32,8 +32,10 @@ implementation.
     (associativity, two-sided distributivity, identity, scalar laws, ⊥ vectors
     anticommute), the grade predicates `IsVector`/`IsBivector`/`IsTrivector`;
     `Lagrange.lean` (the real-number Lagrange identity 2D/3D); `GradeProjection.lean`
-    (`rVectorPart`/`evenPart`/`oddPart`, idempotent + complete); `Contractions.lean`
-    (Taylor's left/right contraction, grade 0 included, vs Hestenes — 𝒢₃).
+    (`evenPart`/`oddPart` and the laws of the grade part `rVectorPart`, idempotent +
+    complete; `rVectorPart` itself is defined in each algebra's file, above `wedge`,
+    which is the sum over grades written out); `Contractions.lean` (Taylor's left/right
+    contraction, grade 0 included, vs Hestenes — 𝒢₃).
   - *Angles and trig:* `Rotation2D.lean` (2D from sin/cos: the product enacts rotation
     one-sided by the full-angle `fullAngleRotor`, unit-vector product = that rotor of
     the angle; the half-angle `rotor` sandwich `R v R̃`, proven equal to the one-sided
