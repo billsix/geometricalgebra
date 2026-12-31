@@ -106,13 +106,13 @@ them is recorded yet.
 
 ## How each definition is written, against `Gn` (inventory, 2026-12-31)
 
-Made for `tasks/lean-g1-g2-g3-products-defined-as-gn-is.md`, at commit `e226e125`. It
-classifies every `def` of `proofs/GacalcProofs/` outside the `Gn*.lean` files by how it
-is written, and records what was measured when the wedge was redefined in a scratch
-copy. The decision "the hand-written `G1`/`G2`/`G3` stay as they are" (2026-12-17) is
-reopened by that task. It is replaced for `wedge` only (next subsection); the rows below
-are the inventory as it was read, with the `wedge` and `rVectorPart` rows brought up to
-date.
+Made for `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`, at
+commit `e226e125`. It classifies every `def` of `proofs/GacalcProofs/` outside the
+`Gn*.lean` files by how it is written, and records what was measured when the wedge was
+redefined in a scratch copy. The decision "the hand-written `G1`/`G2`/`G3` stay as they
+are" (2026-12-17) is reopened by that task. It is replaced for `wedge` only (next
+subsection); the rows below are the inventory as it was read, with the `wedge` and
+`rVectorPart` rows brought up to date.
 
 ### `wedge` is the sum over grades, written out (2026-12-31)
 

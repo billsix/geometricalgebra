@@ -9,9 +9,9 @@ questions", at the end)
 
 **Created:** 2026-12-31
 
-**Depends on:** `tasks/lean-g1-g2-g3-products-defined-as-gn-is.md` (what the definitions
-in `G1`/`G2`/`G3` are decides what the first links of each chain look like; do that
-investigation first, or the two together)
+**Depends on:** `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`
+(what the definitions in `G1`/`G2`/`G3` are decides what the first links of each chain
+look like; do that investigation first, or the two together)
 
 ## BLUF
 
@@ -39,7 +39,7 @@ Read first:
 - `CLAUDE.md`: "Every piece of math comes in three forms", "Book: one name per
   operation, every version an equation, simple versions first", "Coordinates only when
   needed".
-- `tasks/lean-g1-g2-g3-products-defined-as-gn-is.md`, whole.
+- `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`, whole.
 
 ### How the proofs read today (read 2026-12-31, at commit `0cd059c2`)
 
@@ -198,12 +198,12 @@ the next proof written will be `ext <;> ring` again.
 ## Findings (2026-12-31)
 
 Done at commit `e226e125`, after the investigation in
-`tasks/lean-g1-g2-g3-products-defined-as-gn-is.md`. The rule, the chain as it compiled,
-the shared links, the list of results and the measurements are in the new reference
-document `tasks/reference/lean-one-step-proof-chains.md`; this section says what was
-done and what is recommended. The Lean was built in the project's container in one
-scratch file under `proofs/GacalcProofs/` that imported `GacalcProofs.GnG2G3`, deleted
-afterwards; no tracked `.lean` file changed.
+`tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`. The rule, the
+chain as it compiled, the shared links, the list of results and the measurements are in
+the new reference document `tasks/reference/lean-one-step-proof-chains.md`; this section
+says what was done and what is recommended. The Lean was built in the project's
+container in one scratch file under `proofs/GacalcProofs/` that imported
+`GacalcProofs.GnG2G3`, deleted afterwards; no tracked `.lean` file changed.
 
 ### What was tried
 

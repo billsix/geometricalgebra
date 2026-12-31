@@ -300,7 +300,8 @@ These are options, not decisions; the questions are in the task.
 
 - `tasks/lean-one-step-chain-from-gn-to-coordinates.md`: the investigation, its
   recommendation and the open questions.
-- `tasks/lean-g1-g2-g3-products-defined-as-gn-is.md`: what `wedge` is defined as decides
-  the last link of this chain. With the nine-term definition measured there
-  (`toG2_outer9`), the bridge for all multivectors is the definition, the sum written
-  out and three rewrites, and the leaf at the end of `toG2_outer_vec` is not needed.
+- `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`: what `wedge` is
+  defined as decides the last link of this chain. With the nine-term definition measured
+  there (`toG2_outer9`), the bridge for all multivectors is the definition, the sum
+  written out and three rewrites, and the leaf at the end of `toG2_outer_vec` is not
+  needed.

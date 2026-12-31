@@ -8,8 +8,8 @@
 
 **Created:** 2026-12-31
 
-**Source:** `tasks/lean-g1-g2-g3-products-defined-as-gn-is.md`, "Findings (2026-12-31)",
-"The missing bridges"
+**Source:** `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`,
+"Findings (2026-12-31)", "The missing bridges"
 
 **Depends on:** `tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`
 (for the short proofs), `tasks/lean-inner-product-in-g2-g3.md` (for `toG2_inner`,
