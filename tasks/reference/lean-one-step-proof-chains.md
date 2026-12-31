@@ -2,9 +2,9 @@
 
 **What this is:** what is known about writing a Lean proof as a chain of single
 substitutions that runs from a symbolic statement in `proofs/GacalcProofs/Gn.lean` to
-the coordinate implementation in `G1.lean`, `G2.lean` or `G3.lean`. It holds a proposed
-rule, one chain that compiled, the facts every chain shares, the list of results with
-the state of each link, and the measurements. Written 2026-12-31 from the investigation
+the coordinate implementation in `G1.lean`, `G2.lean` or `G3.lean`. It holds the rule,
+the chains in the tree, the facts every chain shares, the list of results with the state
+of each link, and the measurements. Written 2026-12-31 from the investigation
 `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`, at commit
 `e226e125`.
 
@@ -42,14 +42,18 @@ fact. Each `calc` step is an equality, and its justification is one of:
    met so far:
    - write a sum out (`sum_range_three`);
    - a vector's other grade parts are 0 (`gradePart_of_isVector_of_ne`);
-   - arithmetic with 0 (`zero_mul`, `mul_zero`, `gradePart_zero`, `add_zero`,
-     `zero_add`);
+   - arithmetic with 0 and 1 (`zero_mul`, `mul_zero`, `mul_one`, `one_smul`,
+     `neg_one_smul`, `smul_zero`, `neg_zero`, `gradePart_zero`, `add_zero`, `zero_add`);
    - a vector is its own grade-1 part (`gradePart_one_of_isVector`);
    - a vector in coordinates (`vector_eq_coords`);
    - the product distributes (`add_mul`, `mul_add`);
    - numbers move to the front (`smul_mul_smul_comm`);
    - the products of the basis vectors (`e1_mul_e1`, `e1_mul_e2`, `e2_mul_e1`,
      `e2_mul_e2`);
+   - the products of the grade parts (`mul_grades_0_1`, …);
+   - a grade part as a list of coefficients (`rVectorPart_0`, …, `rVectorPart_above`);
+   - the coefficient of `1` in a basis blade (`one_apply_empty`, `e_apply_empty`);
+   - the sign the reverse gives a grade (`reverse_sign_0`, …);
    - the grade part is linear (`gradePart_add`, `gradePart_smul`, `gradePart_neg`);
    - the grade of a basis blade (`gradePart_e_of_card`, `gradePart_e_of_card_ne`);
    - change of representation (`toG2_add`, `toG2_smul`, `toG2_mul`, `toG2_gradePart`,
@@ -71,7 +75,7 @@ cites it as a term. A **leaf** is a fact a student would accept as "multiply it 
 stated on its own with a name; a leaf may be proved any way that works (`ext <;> ring`,
 `decide`, `simp`), and a chain may cite it. **A `_table` theorem is not a leaf.** It
 proves that a definition written as the general formula with the grades filled in
-(`mul`, `wedge`, `inner`, `reverse`) equals its coordinate form, which is the proof the
+(`wedge`, `inner`, `reverse`) equals its coordinate form, which is the proof the
 maintainer asked for, so it is written as a chain down to the fields. At the bottom of
 such a chain the two sides are structures; comparing them field by field is one allowed
 last step, `G2.ext` (or `G1.ext`, `G3.ext`) applied as a term to the field equalities,
@@ -84,108 +88,47 @@ Each step is an equality, so the chain read from the bottom up is the proof that
 coordinate formula implements the definition. No second proof is needed for that
 direction.
 
-## The worked chain, as it compiled
+## The chains in the tree
 
-The wedge of two vectors of the plane, from H&S eq. 1.22 to `G2.wedge`'s `c12` entry.
-Built 2026-12-31 in a scratch file that imported `GacalcProofs.GnG2G3`; the file is not
-in the tree. `e₁`, `e₂`, `e₁₂` are local notation for `e {0}`, `e {1}`, `e {0, 1}` in
-`Gn 2`.
+Every one is marked `-- chain`; `git grep -A3 -- '-- chain' proofs` lists them.
 
-```lean
-/-- Sub-chain: the grade-2 part of the product of two coordinate vectors. -/
-theorem gradePart_two_mul_coords (x₁ x₂ y₁ y₂ : ℝ) :
-    gradePart 2 ((x₁ • e₁ + x₂ • e₂) * (y₁ • e₁ + y₂ • e₂)) = (x₁ * y₂ - x₂ * y₁) • e₁₂ := by
-  calc gradePart 2 ((x₁ • e₁ + x₂ • e₂) * (y₁ • e₁ + y₂ • e₂))
-    -- the product distributes over the sums
-      = gradePart 2 (x₁ • e₁ * (y₁ • e₁) + x₁ • e₁ * (y₂ • e₂)
-          + (x₂ • e₂ * (y₁ • e₁) + x₂ • e₂ * (y₂ • e₂))) := by
-        rw [add_mul, mul_add, mul_add]
-    -- numbers move to the front
-    _ = gradePart 2 ((x₁ * y₁) • (e₁ * e₁) + (x₁ * y₂) • (e₁ * e₂)
-          + ((x₂ * y₁) • (e₂ * e₁) + (x₂ * y₂) • (e₂ * e₂))) := by
-        rw [smul_mul_smul_comm, smul_mul_smul_comm, smul_mul_smul_comm, smul_mul_smul_comm]
-    -- the products of the basis vectors
-    _ = gradePart 2 ((x₁ * y₁) • 1 + (x₁ * y₂) • e₁₂
-          + ((x₂ * y₁) • -e₁₂ + (x₂ * y₂) • 1)) := by
-        rw [e1_mul_e1, e1_mul_e2, e2_mul_e1, e2_mul_e2]
-    -- the grade part of a sum, term by term
-    _ = (x₁ * y₁) • gradePart 2 1 + (x₁ * y₂) • gradePart 2 e₁₂
-          + ((x₂ * y₁) • -gradePart 2 e₁₂ + (x₂ * y₂) • gradePart 2 1) := by
-        simp only [gradePart_add, gradePart_smul, gradePart_neg]
-    -- keep grade 2: `1` has grade 0, `e₁*e₂` has grade 2
-    _ = (x₁ * y₁) • 0 + (x₁ * y₂) • e₁₂ + ((x₂ * y₁) • -e₁₂ + (x₂ * y₂) • 0) := by
-        rw [← e_empty, gradePart_e_of_card_ne (by decide), gradePart_e_of_card (by decide)]
-    -- collect
-    _ = (x₁ * y₂ - x₂ * y₁) • e₁₂ := by module
+**On the `Gn` side,** in `GnG2G3.lean`, namespaces `Gn.Dim1`, `Gn.Dim2` and `Gn.Dim3`:
 
-/-- The wedge of two vectors of the plane, from Hestenes' definition to coordinates. -/
-theorem outer_vec_coords {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
-    outer a b
-      = (a ({0} : Blade 2) * b ({1} : Blade 2) - a ({1} : Blade 2) * b ({0} : Blade 2)) • e₁₂ := by
-  have ha0 : gradePart 0 a = 0 := gradePart_of_isVector_of_ne ha (by decide)
-  have ha2 : gradePart 2 a = 0 := gradePart_of_isVector_of_ne ha (by decide)
-  have hb0 : gradePart 0 b = 0 := gradePart_of_isVector_of_ne hb (by decide)
-  have hb2 : gradePart 2 b = 0 := gradePart_of_isVector_of_ne hb (by decide)
-  calc outer a b
-    -- the definition of the outer product, H&S eq. 1.22, at n = 2
-      = ∑ r ∈ range 3, ∑ s ∈ range 3, gradePart (r + s) (gradePart r a * gradePart s b) := rfl
-    -- the sum written out
-    _ = gradePart (0 + 0) (gradePart 0 a * gradePart 0 b)
-          + gradePart (0 + 1) (gradePart 0 a * gradePart 1 b)
-          + gradePart (0 + 2) (gradePart 0 a * gradePart 2 b)
-        + (gradePart (1 + 0) (gradePart 1 a * gradePart 0 b)
-          + gradePart (1 + 1) (gradePart 1 a * gradePart 1 b)
-          + gradePart (1 + 2) (gradePart 1 a * gradePart 2 b))
-        + (gradePart (2 + 0) (gradePart 2 a * gradePart 0 b)
-          + gradePart (2 + 1) (gradePart 2 a * gradePart 1 b)
-          + gradePart (2 + 2) (gradePart 2 a * gradePart 2 b)) := by
-        rw [sum_range_three, sum_range_three, sum_range_three, sum_range_three]
-    -- a and b are vectors: their grade-0 and grade-2 parts are 0
-    _ = gradePart (0 + 0) (0 * 0)
-          + gradePart (0 + 1) (0 * gradePart 1 b)
-          + gradePart (0 + 2) (0 * 0)
-        + (gradePart (1 + 0) (gradePart 1 a * 0)
-          + gradePart (1 + 1) (gradePart 1 a * gradePart 1 b)
-          + gradePart (1 + 2) (gradePart 1 a * 0))
-        + (gradePart (2 + 0) (0 * 0)
-          + gradePart (2 + 1) (0 * gradePart 1 b)
-          + gradePart (2 + 2) (0 * 0)) := by
-        rw [ha0, ha2, hb0, hb2]
-    -- a product with 0 is 0, its grade part is 0, and adding 0 changes nothing
-    _ = gradePart (1 + 1) (gradePart 1 a * gradePart 1 b) := by
-        simp only [zero_mul, mul_zero, gradePart_zero, add_zero, zero_add]
-    -- a vector is its own grade-1 part
-    _ = gradePart 2 (a * b) := by
-        rw [gradePart_one_of_isVector ha, gradePart_one_of_isVector hb]
-    -- n = 2: a vector in coordinates
-    _ = gradePart 2 ((a ({0} : Blade 2) • e₁ + a ({1} : Blade 2) • e₂)
-          * (b ({0} : Blade 2) • e₁ + b ({1} : Blade 2) • e₂)) := by
-        rw [← vector_eq_coords ha, ← vector_eq_coords hb]
-    -- the sub-chain above
-    _ = (a ({0} : Blade 2) * b ({1} : Blade 2) - a ({1} : Blade 2) * b ({0} : Blade 2)) • e₁₂ :=
-        gradePart_two_mul_coords _ _ _ _
+| Theorem | From | To |
+| -- | -- | -- |
+| `mul_coords` | the product of two vectors written in the basis | a number and a multiple of each `eᵢ*eⱼ` |
+| `gradePart_two_mul_coords` | the grade-2 part of that product | the multiples of `eᵢ*eⱼ` |
+| `outer_vec_coords` | `outer a b`, H&S eq. 1.22 | the same multiples of `eᵢ*eⱼ` |
+| `scalarProduct_coords` | `scalarProduct a b`, H&S eq. 1.44 | `a₁*b₁ + a₂*b₂` |
+| `inner_vec_coords` | `inner a b` | that number times `1` |
 
-/-- The last link: across `toG2`, onto the coefficient struct of `G2.lean`. -/
-theorem toG2_outer_vec {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
-    toG2 (outer a b) = G2.wedge (toG2 a) (toG2 b) := by
-  calc toG2 (outer a b)
-      = toG2 ((a ({0} : Blade 2) * b ({1} : Blade 2)
-          - a ({1} : Blade 2) * b ({0} : Blade 2)) • e₁₂) := by rw [outer_vec_coords ha hb]
-    _ = G2.smul (a ({0} : Blade 2) * b ({1} : Blade 2) - a ({1} : Blade 2) * b ({0} : Blade 2))
-          (toG2 e₁₂) := rfl
-    _ = G2.smul ((toG2 a).c1 * (toG2 b).c2 - (toG2 a).c2 * (toG2 b).c1) G2.e_12 := by
-        rw [toG2_e12]; rfl
-    _ = G2.wedge (toG2 a) (toG2 b) := by
-        ext <;> simp [G2.wedge, G2.smul, G2.e_12, toG2, ha (∅ : Blade 2) (by decide),
-          ha ({0, 1} : Blade 2) (by decide), hb (∅ : Blade 2) (by decide),
-          hb ({0, 1} : Blade 2) (by decide)]
-```
+All four that follow `mul_coords` cite it, so the student multiplies two vectors out
+once and reads the scalar product and the wedge off the result. 𝒢₁ has no wedge of two
+vectors, so `Dim1` has the first, fourth and fifth only.
 
-The last step of `toG2_outer_vec` breaks the rule on purpose (`ext <;> simp`): it is
-where the chain meets `G2.wedge`'s coefficient table, and under today's definition
-nothing shorter connects the two. It is the leaf "the wedge of two `G2` vectors has
-`c12 = a₁*b₂ − a₂*b₁` and nothing else", which `G2.lean` does not state (`G3.lean` has
-`wedge_vec_eq_biv`; `G2.lean` has no twin of it).
+**Across to `G2.lean` and its siblings:** `toG2_outer_coords`, `toG2_mul_of_vectors`
+(`a*b = a·b + a∧b`), `toG2_reverse`, `toG2_outer`, `toG2_inner`, and the same names for
+`G3`; `G1` has the last three.
+
+**Inside each algebra's file:** `eq_sum_rVectorPart`, `mul_eq_sum_rVectorPart_mul`, and
+the coordinate tables `wedge_table`, `inner_table` and `reverse_table`. The first two
+tables rest on leaves named `mul_grades_r_s`, the product of the grade-`r` part of `a`
+and the grade-`s` part of `b` multiplied out, one for each pair of grades: 4, 9 and 16
+of them. The chain is then the definition, the products, the one grade kept of each, the
+sum coefficient by coefficient, adding 0, and the table's order. The same six steps
+serve all three algebras.
+
+**`mul_table` is a leaf,** the one exception among the tables: `mul` is already a sum
+over basis blades, and writing its fields out before collecting them would take 64 terms
+in each of the eight fields of `G3`.
+
+### The first chain, built as an experiment
+
+The wedge of two vectors of the plane was built in a scratch file on 2026-12-31, before
+the shared links were in the tree, to find out what Lean requires. It held the
+distributing steps in `gradePart_two_mul_coords` and ended in `toG2_outer_vec`, whose
+last step was an `ext <;> simp`; the chains above need no such step. The next section
+and "Measurements" are about that file.
 
 ### The sketch against what Lean required
 
@@ -252,14 +195,14 @@ the symbolic end does not exist, so a chain cannot start in `Gn`.
 
 | Result | `Gn` statement | Coordinate statement | Links | State |
 | -- | -- | -- | -- | -- |
-| the geometric product | `mul_apply` (the definition) | `G2.mul`, `G3.mul` (sums over pairs of blades; `mul_table`) | `toG2_mul`, `toG3_mul` | the definition is the general sum with `n` filled in, and `mul_table` collects it by coefficient; the links exist as table proofs. `G1`: no bridge |
-| the grade part | `gradePart` | `rVectorPart` (`GradeProjection.lean`) | `toG2_gradePart` | link built in scratch only |
-| the outer product, any grades | `outer` | `G2.wedge`, `G3.wedge` | `toG2_outer` | link built in scratch only, for `n = 2` |
-| the wedge of two vectors | `outer_vec`, `wedge` | `G2.wedge` on vectors | the worked chain | compiled in scratch, `n = 2` |
-| the dot of two vectors | `scalarProduct`, `scalarProduct_vec` (`∑ i, x i * y i`) | `G2.scalarProduct_vec`, `G3.scalarProduct_vec` | `toG2_scalarProduct`; `toG2 (vec x)` missing | one link missing |
-| the inner product, any grades | `inner`; `inner_vec` | none: `G2`/`G3` have no `inner` | `toG2_inner` | needs the definition (the other task) |
-| `a*b = a·b + a∧b` | `Gn.mul_eq_scalarProduct_add_wedge` | `G2.mul_eq_scalarProduct_add_wedge`, `G3.mul_eq_scalarProduct_add_wedge` | `toG2_mul`, `toG2_scalarProduct`, `toG2_wedge`, `toG2_add`, `toG2_one`; `ofG2` with the converse of `isVector_toG2` missing | one link missing; then the `G2` theorem follows from the `Gn` one in about six rewrites |
-| the reverse | `reverse`, `reverse_mul` | `G2.reverse`, `reverse_mul` | `toG2_reverse` | link exists |
+| the geometric product | `mul_apply` (the definition) | `G1.mul`, `G2.mul`, `G3.mul` (sums over pairs of blades; `mul_table`) | `toG1_mul`, `toG2_mul`, `toG3_mul` | the links exist as table proofs; on two vectors, the chain `mul_coords` |
+| the grade part | `gradePart` | `rVectorPart` | `toG2_gradePart` and its twins | link exists |
+| the outer product, any grades | `outer` | `wedge`, `wedge_table` | `toG2_outer` and its twins | chains, `n = 1, 2, 3` |
+| the wedge of two vectors | `outer_vec`, `wedge` | `G2.wedge` on vectors | `outer_vec_coords`, `toG2_outer_coords` | chains, `n = 2, 3` |
+| the scalar product of two vectors | `scalarProduct`, `scalarProduct_vec` (`∑ i, x i * y i`) | `G2.scalarProduct_vec`, `G3.scalarProduct_vec` | `scalarProduct_coords`, `toG2_scalarProduct` | chains, `n = 1, 2, 3` |
+| the inner product, any grades | `inner`; `inner_vec` | `inner`, `inner_table` | `toG2_inner`, `inner_vec_coords` | chains, `n = 1, 2, 3` |
+| `a*b = a·b + a∧b` | `Gn.mul_eq_scalarProduct_add_wedge` | `G2.mul_eq_scalarProduct_add_wedge`, `G3.mul_eq_scalarProduct_add_wedge` | `toG2_mul_of_vectors`, `toG3_mul_of_vectors` | chains across, `n = 2, 3`; the `G2` and `G3` theorems keep their own coordinate proofs |
+| the reverse | `reverse`, `reverse_eq_sum_gradePart`, `reverse_mul` | `reverse`, `reverse_table`, `reverse_mul` | `toG2_reverse` and its twins | chains, `n = 1, 2, 3` |
 | `\|A\|²`, the magnitude | `normSq`, `normSq_eq_sum` | `G2.normSq`, `normSq_eq_sum_sq` | `toG2_normSq`, `toG2_magnitude` | links exist, and `toG2_normSq` is already four rewrites |
 | `I²` | `Gn.I_sq` | `G1.I_sq`, `G2.I_sq`, `G3.I_sq` | `toG2 I = G2.I` missing | one link missing |
 | Lagrange, Cauchy–Schwarz | `Gn.lagrange`, `abs_scalarProduct_le` | `lagrange_2d`, `lagrange_property` | the dot and wedge links | after those |
@@ -300,8 +243,8 @@ one by one.
 The chain is long to read: the three theorems are 82 lines against 21 for the two they
 would replace.
 
-A second and third chain were not built. The claim that build time does not matter rests
-on this one chain and on the size of the numbers.
+The chains since then bear it out: `GnG2G3.lean`, which holds most of them, builds in
+8.5 s, against 8.2 s before them.
 
 ## Where chains live, and the other two forms
 
@@ -313,11 +256,9 @@ chains stay a Lean matter, was withdrawn the same day, since the chains are how 
 book's proofs are drafted: `tasks/reference/lean-for-gacalc.md`, "What these proofs are
 for").
 
-- **Placement.** A chain from `Gn` to `G2` needs both. Today `Gn.lean` imports only
-  Mathlib, and `GnG2G3.lean` imports `GnAngle` and `Trig` (so `G2`, `G3`). The shared
-  links that speak only of `Gn` fit in `Gn.lean` (sections 5 and 6); the `n = 2` facts
-  and the chains fit in `GnG2G3.lean`, or in one file per dimension split out of it.
-  Nothing has to move ahead of `G2.lean`.
+- **Placement.** A chain from `Gn` to `G2` needs both, and `GnG2G3.lean` imports both.
+  It is the longest file of the library; one file per dimension is the natural split if
+  it grows further.
 - **One name per statement.** Where a theorem with the chain's statement exists
   (`toG2_wedge`), the chain replaces its proof. `outer_vec_coords` and
   `gradePart_two_mul_coords` are new statements, not second names for old ones.
@@ -331,6 +272,4 @@ for").
   investigation, its recommendation and the open questions.
 - `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`: what `wedge` is
   defined as decides the last link of this chain. With the nine-term definition measured
-  there (`toG2_outer9`), the bridge for all multivectors is the definition, the sum
-  written out and three rewrites, and the leaf at the end of `toG2_outer_vec` is not
-  needed.
+  there, the bridge for all multivectors (`toG2_outer`) needs no coordinates.
