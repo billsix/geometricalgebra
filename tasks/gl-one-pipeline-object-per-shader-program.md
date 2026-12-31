@@ -1,7 +1,8 @@
 # OpenGL programs: one pipeline object per shader program
 
-**Status:** open — the study is done (Study findings); three questions from it wait for
-the maintainer (Open questions, at the end); the conversion is not started
+**Status:** open — the study is done and its three questions are answered (Decisions
+from the study, at the end); the conversion of `grapher2d`, `grapher3d` and `labels` is
+not started
 
 **Priority:** 5
 
@@ -212,20 +213,17 @@ The agent's recommendation, which he took.
   object.
 - The sandbox document: its own task, named under "Related".
 
-## Open questions
+## Decisions from the study (William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
-1. Should `cayley_gl`'s five pipelines be converted in this task (which changes
-   `github.com/billsix/Programming3DComputerGraphics`'s `mvpvisualization/` programs in
-   step, and needs a gacalc release they can pin), or should this task stop at
-   `grapher2d`, `grapher3d` and `labels`, which only gacalc uses, and leave `cayley_gl`
-   to a second task? Recommended: stop at the three; they hold the loose locations the
-   pattern fixes, and `cayley_gl`'s one-class shape is what the other repository depends
-   on.
-2. Should the module other repositories import be given a public name
-   (`gacalc.gl.pipeline`, with `_pipeline` kept as an alias for a release)? Recommended:
-   yes, in the second task, since a private name with an outside consumer is the thing
-   that makes this change risky.
-3. Should a task be added in github.com/billsix/Programming3DComputerGraphics to bring
-   its single-program demos (22a, 23, 24) to the pattern, and to say the pattern's name
-   in the book's prose? Recommended: yes, as `proposed`; you decide there, since it
-   changes what the reader sees.
+All three were the agent's recommendations, which he took.
+
+1. **This task stops at `grapher2d`, `grapher3d` and `labels`.** `cayley_gl`'s five
+   pipelines, and the shared `Pipeline` class they use, are left to a second task,
+   because github.com/billsix/Programming3DComputerGraphics imports that class.
+   Milestone 5 above is therefore not part of this task; write the second task when this
+   one's milestone 4 is reached, from what the first three conversions taught.
+2. **The module gets a public name in that second task:** `gacalc.gl.pipeline`, with
+   `_pipeline` kept as an alias for one release.
+3. **github.com/billsix/Programming3DComputerGraphics gets a proposed task** to bring
+   its single-program demos (22a, 23, 24) to the pattern and to name the pattern in the
+   book's prose: `tasks/pipeline-object-in-the-single-program-demos.md` there.

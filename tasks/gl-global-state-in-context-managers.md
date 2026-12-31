@@ -1,7 +1,8 @@
 # OpenGL calls that change global state go in context managers
 
-**Status:** open — the study is done by reading (Study findings; the Dear ImGui point is
-left); three questions from it wait for the maintainer (at the end); no code is changed
+**Status:** open — the study is done by reading and its questions are answered
+(Decisions from the study, at the end); left to check: what Dear ImGui's renderer saves
+and restores; no code is changed
 
 **Priority:** 5
 
@@ -208,18 +209,22 @@ Both were the agent's recommendations, which he took.
    introduces the context managers, so the reader sees the call a manager wraps before
    the manager. Which chapter is for the study to propose (point 6).
 
-## Open questions (from the study)
+## Decisions from the study (William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
-1. Should the context managers be written once, in gacalc (`gacalc.gl.gl_state`), and
-   imported by github.com/billsix/Programming3DComputerGraphics's demos, or written in
-   each repository? Recommended: once, in gacalc; the later demos already import
-   `gacalc.gl`. The cost is that a book demo's reader must open a second repository to
-   see what `use_program` does.
-2. Should the three demos that call `glBindVertexArray(0)` (`demo22a`, `demo23`,
-   `demo24`) be fixed now, as a small task of their own in
-   github.com/billsix/Programming3DComputerGraphics, before this task reaches them?
-   Recommended: yes; it is a three-file fix and does not need the managers.
-3. Should the managers be classes with `__enter__` / `__exit__` (212 ns a block, can
-   refuse to nest) or `contextlib.contextmanager` functions (735 ns, the form
-   `push_transformation` has and the shorter one to read)? Recommended: the
-   `contextmanager` form; the time is not felt, and the book already teaches that form.
+All three were the agent's recommendations, which he took.
+
+1. **The context managers are written once, in gacalc** (`gacalc.gl.gl_state`), and
+   github.com/billsix/Programming3DComputerGraphics's demos import them, as its later
+   demos already import `gacalc.gl`. Known cost: a reader of a book demo opens a second
+   repository to see what `use_program` does; the book's prose should show the manager's
+   few lines where it introduces it. The work is done in
+   github.com/billsix/geometricalgebra first, released, and then used in
+   github.com/billsix/Programming3DComputerGraphics.
+2. **The `glBindVertexArray(0)` calls in `demo22a`, `demo23` and `demo24` are fixed
+   first,** as a small task of their own in
+   github.com/billsix/Programming3DComputerGraphics:
+   `tasks/demos-22a-23-24-unbind-the-vertex-array.md` there.
+3. **The managers are `contextlib.contextmanager` functions,** the form
+   `mathutils.push_transformation` has. The 0.5 microseconds a block that a class would
+   save is not felt, and the book already teaches this form. The rule "blocks of one
+   kind do not nest" is stated in the docstrings and not checked at run time.
