@@ -115,6 +115,64 @@ class SurfaceMeshes:
     solid_normal_vbo: int
 
 
+@dataclasses.dataclass
+class LineMesh:
+    """A layer's GL_LINES mesh; ``count`` is in vertices."""
+
+    vao: int
+    vbo: int
+    count: int
+
+
+@dataclasses.dataclass
+class ColoredMesh:
+    """A layer's GL_TRIANGLES mesh with a colour per vertex; ``count`` is in
+    vertices."""
+
+    vao: int
+    position_vbo: int
+    color_vbo: int
+    count: int
+
+
+@dataclasses.dataclass(frozen=True)
+class LayerTools:
+    """What :func:`run` lends a :class:`Layer`: the surfaces, the view, and mesh
+    helpers that draw with the grapher's own pipelines, in the grapher's world
+    coordinates (domain x -> world x, domain y -> world z, height -> world y)."""
+
+    surfaces: typing.Sequence[Surface]
+    view: View3D
+    #: Upload GL_LINES vertices as a new mesh.
+    build_lines: typing.Callable[[np.ndarray], LineMesh]
+    #: Replace a line mesh's vertices.
+    update_lines: typing.Callable[[LineMesh, np.ndarray], None]
+    #: Draw a line mesh in one colour.
+    draw_lines: typing.Callable[[LineMesh, Color], None]
+    #: Upload GL_TRIANGLES positions and their per-vertex colours as a new mesh.
+    build_colored: typing.Callable[[np.ndarray, np.ndarray], ColoredMesh]
+    #: Replace a coloured mesh's positions and colours.
+    update_colored: typing.Callable[[ColoredMesh, np.ndarray, np.ndarray], None]
+    #: Draw a coloured mesh, unlit.
+    draw_colored: typing.Callable[[ColoredMesh], None]
+
+
+@dataclasses.dataclass(frozen=True)
+class Layer:
+    """Something a caller draws in the 3D grapher's scene: three functions,
+    usually closures that share the layer's state.
+
+    ``setup`` runs once, when the window and the GL context exist.  ``draw`` runs
+    each frame after the axes, the solid and the wireframe and before the labels,
+    with the orbit view on the matrix stack and the depth test on; it takes the
+    framebuffer's width and height.  ``windows`` runs each frame where the menu
+    bar is drawn, and draws the layer's ImGui windows; it must not call GL."""
+
+    setup: typing.Callable[[LayerTools], None]
+    draw: typing.Callable[[int, int], None]
+    windows: typing.Callable[[], None]
+
+
 # ---------------------------------------------------------------------------
 # Height-field geometry.  Domain x -> world x, domain y -> world z (ground
 # plane), height f(x, y) -> world y (up).
@@ -442,9 +500,13 @@ def build_axes() -> np.ndarray:
 def run(
     surfaces: typing.Sequence[Surface],
     title: str = "3D Graphing Calculator",
+    layers: typing.Sequence[Layer] = (),
 ) -> None:
     """Open a window plotting ``surfaces``, one at a time, and run until the
     window is closed.
+
+    Each of ``layers`` draws in the scene after the surface and may add ImGui
+    windows (see :class:`Layer`).
 
     Controls: left-drag / arrows orbit, the mouse wheel zooms, the Surface
     menu picks the function, ``W`` / ``S`` toggle the wireframe and the solid
@@ -646,6 +708,85 @@ def run(
         )
         GL.glDrawArrays(GL.GL_TRIANGLES, 0, meshes.solid_count)
 
+    def build_line_mesh(verts: np.ndarray) -> LineMesh:
+        vao: int
+        vbo: int
+        count: int
+        vao, vbo, count = dynamic_lines(verts)
+        return LineMesh(vao=vao, vbo=vbo, count=count)
+
+    def update_line_mesh(mesh: LineMesh, verts: np.ndarray) -> None:
+        mesh.count = reupload(mesh.vbo, verts) // _p.floats_per_vertex
+
+    def draw_line_mesh(mesh: LineMesh, color: Color) -> None:
+        if mesh.count:
+            draw_lines(mesh.vao, mesh.count, color)
+
+    def build_colored_mesh(positions: np.ndarray, colors: np.ndarray) -> ColoredMesh:
+        pos: np.ndarray = np.ascontiguousarray(positions, dtype=np.float32)
+        position_vbo: int = _p.make_vbo(pos, usage=GL.GL_DYNAMIC_DRAW)
+        color_vbo: int = _p.make_vbo(
+            np.ascontiguousarray(colors, dtype=np.float32),
+            usage=GL.GL_DYNAMIC_DRAW,
+        )
+        vao: int = _p.make_vao(
+            [
+                _p.AttribSpec(
+                    vbo=position_vbo,
+                    location=surface_pipeline.attr_position,
+                    size=_p.floats_per_vertex,
+                    layout=(0, 0),
+                ),
+                _p.AttribSpec(
+                    vbo=color_vbo,
+                    location=surface_pipeline.attr_color,
+                    size=3,
+                    layout=(0, 0),
+                ),
+            ],
+        )
+        return ColoredMesh(
+            vao=vao,
+            position_vbo=position_vbo,
+            color_vbo=color_vbo,
+            count=pos.size // _p.floats_per_vertex,
+        )
+
+    def update_colored_mesh(
+        mesh: ColoredMesh,
+        positions: np.ndarray,
+        colors: np.ndarray,
+    ) -> None:
+        reupload(mesh.color_vbo, colors)
+        mesh.count = reupload(mesh.position_vbo, positions) // _p.floats_per_vertex
+
+    def draw_colored_mesh(mesh: ColoredMesh) -> None:
+        if not mesh.count:
+            return
+        GL.glUseProgram(surface_pipeline.program)
+        GL.glBindVertexArray(mesh.vao)
+        _p.set_uniforms(
+            surface_pipeline.u_m,
+            surface_pipeline.u_v,
+            surface_pipeline.u_p,
+        )
+        GL.glDrawArrays(GL.GL_TRIANGLES, 0, mesh.count)
+
+    layer: Layer
+    for layer in layers:
+        layer.setup(
+            LayerTools(
+                surfaces=surfaces,
+                view=view,
+                build_lines=build_line_mesh,
+                update_lines=update_line_mesh,
+                draw_lines=draw_line_mesh,
+                build_colored=build_colored_mesh,
+                update_colored=update_colored_mesh,
+                draw_colored=draw_colored_mesh,
+            ),
+        )
+
     def select(index: int) -> None:
         view.current = index
 
@@ -793,6 +934,9 @@ def run(
                 draw_solid()
         if view.show_wireframe:
             draw_lines(meshes.wire_vao, meshes.wire_count, surfaces[view.current].color)
+        layer: Layer
+        for layer in layers:
+            layer.draw(w, h)
         if view.show_labels and label_renderer.available:
             draw_labels(w, h)
 
@@ -804,6 +948,8 @@ def run(
     while not glfw.window_should_close(window):
         t_prev = cayley_gl.begin_frame(impl, t_prev)
         imgui_menubar()
+        for layer in layers:
+            layer.windows()
         w: int
         h: int
         w, h = cayley_gl.clear_viewport(window)
