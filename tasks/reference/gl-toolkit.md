@@ -99,6 +99,29 @@ imports them, so `import gacalc` stays numpy + sympy only.
 - **`-1` means "uniform/attribute not present".** Justify each check on its own: gating
   one uniform's use on another's presence caused a real bug (`cayley_gl` documents it).
 
+- **One pipeline object per shader program** (`gacalc.gl.shader_pipelines`, and
+  `labels.BillboardPipeline`). A pipeline object is a frozen dataclass named for its
+  program that holds the program and the locations of that program's own uniforms
+  (`u_…`) and attributes (`attr_…`), and nothing else:
+
+  - **No vertex arrays.** One program draws many meshes (`LayerTools.build_mesh`), so a
+    mesh is passed to the draw routine, not kept with the program.
+  - **No field that another program has.** A draw routine that reaches for a uniform its
+    program lacks is then an attribute error to `ty`; in a shared class with optional
+    fields the value is `-1` and OpenGL ignores the call without a word.
+  - **A builder function per program** (`build_lit_surface_pipeline(shader_dir)`) that
+    compiles it with `_pipeline.compile_program` and looks up every location once.
+  - **No base class.** `_pipeline.set_uniforms(u_m, u_v, u_p)` takes the three locations
+    as integers, so nothing needs "any pipeline" as a type.
+
+  The pattern is github.com/billsix/Programming3DComputerGraphics's, from its demo 21 on
+  (`TrianglePipeline`, `GroundPipeline`); its book uses "pipeline" in prose only for the
+  fixed-function and the transformation pipeline, and explains this pattern in a comment
+  above `TrianglePipeline`. Still in the older shape: `cayley_gl`'s five programs, which
+  share `_pipeline.Pipeline` (one class, fields that are `-1` where a program lacks
+  them), because that repository's `mvpvisualization` programs import it
+  (`tasks/gl-pipeline-objects-in-cayley-gl.md`).
+
 - **GL constants are not `int`.** PyOpenGL constants subclass `int` at run time, but the
   type checker sees `OpenGL.constant.Constant`, so enum/bitfield parameters use
   `_pipeline.GLenum` (`int | Constant`), never a `# ty: ignore`.

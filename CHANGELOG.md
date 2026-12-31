@@ -23,6 +23,13 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Added
 
+- `gacalc.gl.shader_pipelines`: one frozen class and one builder for each shader program
+  the graphers draw with (`UniformColorPipeline`, `PerVertexColorPipeline`,
+  `LitSurfacePipeline`), and `gacalc.gl.labels.BillboardPipeline`. Each holds its
+  program and that program's own uniform and attribute locations.
+  `gacalc.gl._pipeline.compile_program` is a module-level function. `_pipeline.Pipeline`
+  and `build_pipeline` are unchanged.
+
 - `gacalc.gl.grapher2d.run` takes `layers`: a `Layer` draws on top of the plot with the
   grapher's own mesh helpers (`LayerTools`) and may add ImGui windows.
 
