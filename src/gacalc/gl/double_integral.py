@@ -50,6 +50,7 @@ from gacalc.base import Real
 from gacalc.gl import SHADER_DIR, cayley_gl
 from gacalc.gl import _pipeline as _p
 from gacalc.gl import labels as _labels
+from gacalc.gl.integral_approximation import partition
 
 if typing.TYPE_CHECKING:
     from glfw import _GLFWwindowPointerT
@@ -121,16 +122,6 @@ class View:
 # ---------------------------------------------------------------------------
 # Pure core: partition, rectangle sum, discrete reduced values, SymPy.
 # ---------------------------------------------------------------------------
-
-
-def partition(lo: float, hi: float, n: int) -> tuple[float, ...]:
-    """The ``n + 1`` equally spaced edges from ``lo`` to ``hi``.
-
-    >>> partition(0.0, 1.0, 4)
-    (0.0, 0.25, 0.5, 0.75, 1.0)
-    """
-    step: float = (hi - lo) / n
-    return tuple(lo + i * step for i in range(n + 1))
 
 
 def _value_at(fn: typing.Callable[[Real, Real], Real], x: float, y: float) -> float:
