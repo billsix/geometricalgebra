@@ -610,9 +610,16 @@ containerized `make` target over a "run it on your host" instruction.
   proven, and the program decisions; the original umbrella is archived at
   `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`). **The `G1`/`G2`/`G3`
   files are ordered to mirror how algebra is taught** — the vector-space ops
-  (`add`/`sub`/`neg`/`smul`) before the product (`mul`/`wedge`/`dot`), and each
-  algebra's laws stated with it (no shared `AlgebraLaws` file); keep new declarations in
-  that order (`tasks/reference/algebra-teaching-order.md`).
+  (`add`/`sub`/`neg`/`smul`) before the product (`mul`/`wedge`/`inner`/`scalarProduct`),
+  and each algebra's laws stated with it (no shared `AlgebraLaws` file); keep new
+  declarations in that order (`tasks/reference/algebra-teaching-order.md`).
+  **`scalarProduct`, `inner` and `dot` mean in Lean what `scalar_product`,
+  `inner_product` and `dot` mean in Python** (`dot` is `inner`; a number from two
+  vectors is `scalarProduct`). `wedge`, `inner` and `reverse` are written out over the
+  grades, each with a `_table` theorem that proves its coordinate form, and a proof in
+  coordinates names the `_table` theorem
+  (`tasks/reference/lean-ga-proof-architecture.md`, "How each definition is written,
+  against `Gn`").
 
 - **`make image`** then **`make shell`** — containerized dev; Jupyter on port 8888.
   **`make update-emacs-packages`** — refresh the vendored Emacs packages
@@ -760,9 +767,9 @@ When a result is **presented to a student** (book, notebook, docstring, or a pro
 them is 0" (perpendicular) / "the sine is 0" (parallel) / "area = |a| * |b| * sin(θ)"
 are things a geometry-trig student can picture and draw; dot/wedge is the algebra
 underneath. **Keep dot/wedge as the primitive and layer the trig phrasing on top** (e.g.
-a `cos_between … = 0` corollary resting on a `dot … = 0` lemma), never trading the
-robust, √/division-free primitive for a trig form whose only effect is to add `√`/`0÷0`
-noise. Within reason; use discretion. Record:
+a `cos_between … = 0` corollary resting on a `scalarProduct … = 0` lemma), never trading
+the robust, √/division-free primitive for a trig form whose only effect is to add
+`√`/`0÷0` noise. Within reason; use discretion. Record:
 `tasks/archive/2026/10/03/prefer-sine-cosine-presentation.md`; the follow-up corollaries
 (both deferred items built 2026-10-09):
 `tasks/archive/2026/10/09/prefer-sine-cosine-presentation-followups.md`.

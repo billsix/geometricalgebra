@@ -135,8 +135,8 @@ noncomputable def wedge (a b : G2) : G2 :=
       (rVectorPart (2 + 1) (mul (rVectorPart 2 a) (rVectorPart 1 b))))
       (rVectorPart (2 + 2) (mul (rVectorPart 2 a) (rVectorPart 2 b))))
 
-/-- `wedge` as a table of coefficients: what the sum over grades comes to, blade by blade.
-    The same table gacalc's `Gn` computes. Proofs that need coordinates rewrite with this. -/
+/-- `wedge` in coordinates: what the sum over grades comes to, blade by blade. The same table
+    gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). -/
 theorem wedge_table (a b : G2) : wedge a b =
     { s := a.s * b.s,
       c1 := a.c1 * b.s + a.s * b.c1,
@@ -146,8 +146,10 @@ theorem wedge_table (a b : G2) : wedge a b =
 
 /-- Hestenes' inner product of any two multivectors of 𝒢₂ (H&S eq. 1.21):
     `⟨⟨a⟩_r * ⟨b⟩_s⟩_|r−s|` summed over the grades `r` and `s` from 1 to 2, written out
-    (four terms). The sum starts at grade 1 because the inner product with a grade-0 part is
-    zero. This is `Gn.inner` with the dimension fixed, and Python's `inner_product`. -/
+    (four terms). Each term takes the grade-`r` part of `a` and the grade-`s` part of `b`,
+    multiplies them, and keeps the part of grade `|r−s|`, the lowest grade that product can
+    have. The sum starts at grade 1 because the inner product with a grade-0 part is zero.
+    This is `Gn.inner` with the dimension fixed, and Python's `inner_product`. -/
 noncomputable def inner (a b : G2) : G2 :=
   add
     (add (rVectorPart 0 (mul (rVectorPart 1 a) (rVectorPart 1 b)))
@@ -155,9 +157,8 @@ noncomputable def inner (a b : G2) : G2 :=
     (add (rVectorPart 1 (mul (rVectorPart 2 a) (rVectorPart 1 b)))
       (rVectorPart 0 (mul (rVectorPart 2 a) (rVectorPart 2 b))))
 
-/-- `inner` as a table of coefficients: what the sum over grades comes to, blade by blade.
-    The same table gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). Proofs that need
-    coordinates rewrite with this. -/
+/-- `inner` in coordinates: what the sum over grades comes to, blade by blade. The same table
+    gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). -/
 theorem inner_table (a b : G2) : inner a b =
     { s := a.c1 * b.c1 - a.c12 * b.c12 + a.c2 * b.c2,
       c1 := a.c12 * b.c2 - a.c2 * b.c12,

@@ -49,11 +49,11 @@ frame and general-n files landed.
 every dimension, next to the hand-written `G1`/`G2`/`G3` (which stay as they are; the
 maintainer's decisions, William Emerison Six <billsix@gmail.com>, 2026-12-17). The
 maintainer reopened how `G1`/`G2`/`G3` define their products on 2026-12-31; the
-inventory and measurements are in the section after this one. One thing changed on
-2026-12-31: `wedge` in `G1`, `G2` and `G3` is now H&S eq. 1.22 with the grades filled
-in, and its old table is the theorem `wedge_table` (see "`wedge` is the sum over grades,
-written out" there). `mul`, `reverse` and `scalarProduct` are as they were, and no
-decision on them is recorded yet.
+inventory and measurements are in the section after this one. Three definitions in `G1`,
+`G2` and `G3` are Hestenes' formula with the grades filled in since 2026-12-31, `wedge`,
+`inner` and `reverse`, and the coordinate form of each is a theorem (`wedge_table`,
+`inner_table`, `reverse_table`); the two subsections on them are there. `mul` stays a
+table, by the maintainer's decision of the same day.
 
 - **Representation.** A basis blade is a set of indices, `Gn.Blade n = Finset (Fin n)`,
   and a multivector is its coefficient function, `Gn n = Gn.Blade n → ℝ`. The product of
@@ -110,9 +110,9 @@ Made for `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`, 
 commit `e226e125`. It classifies every `def` of `proofs/GacalcProofs/` outside the
 `Gn*.lean` files by how it is written, and records what was measured when the wedge was
 redefined in a scratch copy. The decision "the hand-written `G1`/`G2`/`G3` stay as they
-are" (2026-12-17) is reopened by that task. It is replaced for `wedge` only (next
-subsection); the rows below are the inventory as it was read, with the `wedge` and
-`rVectorPart` rows brought up to date.
+are" (2026-12-17) is reopened by that task. It is replaced for `wedge`, `inner`, `dot`,
+`scalarProduct` and `reverse` (the next two subsections); the rows below are the
+inventory as it was read, with those rows and `rVectorPart`'s brought up to date.
 
 ### `wedge` is the sum over grades, written out (2026-12-31)
 
@@ -138,6 +138,56 @@ see.
   wording of the permission:
   `tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`.
 
+### `scalarProduct`, `inner`, `dot` and `reverse` (2026-12-31)
+
+The three product names mean in Lean what they mean in Python (`src/gacalc/base.py`), in
+`G1`, `G2`, `G3` and `Gn`:
+
+| Lean | Python | What it is | Its value |
+| -- | -- | -- | -- |
+| `scalarProduct a b` | `scalar_product` | `(mul a b).s`, the scalar part of the product (H&S eq. 1.44) | a real number |
+| `inner a b` | `inner_product` | H&S eq. 1.21, the sum over the grades from 1 up | a multivector |
+| `dot a b` | `dot` | `inner a b`, by definition | a multivector |
+
+- **`dot` was the name of `(mul a b).s` until 2026-12-31.** Every theorem that said
+  `dot` then says `scalarProduct` now, with the proof it had, and 53 theorem names
+  changed with it (`mul_eq_scalarProduct_add_wedge`, `scalarProduct_comm`,
+  `toG2_scalarProduct`). No theorem is stated with the new `dot` yet; which ones should
+  be is `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
+- **`inner` is the sum over grades, written out:** the nested `add` of
+  `rVectorPart |r − s| (mul (rVectorPart r a) (rVectorPart s b))` for `r` and `s` from 1
+  to the top grade (one term in `G1`, four in `G2`, nine in `G3`), grouped by `r`, the
+  grade `|r − s|` written as the numeral it comes to. The sum starts at 1 because the
+  inner product with a grade-0 part is zero, as in `Gn.inner`. `inner_table`, directly
+  below, proves it equal to its coefficients; the tables are the output of
+  `tools/derive_lean_algebra.py`.
+- **`inner_vec`** (`G1`, `G2`, `G3`): for two vectors, `inner a b` is
+  `scalar (scalarProduct a b)` (`smul (scalarProduct a b) one` in `G1`, which has no
+  `scalar` constructor). **`inner_vb_eq_inner`** (`Projection3D.lean`): `inner_vb` is
+  `inner` for a vector and a bivector.
+- **`reverse` is the signed sum of the grade parts, written out:**
+  `add (add (add (rVectorPart 0 a) (rVectorPart 1 a)) (neg (rVectorPart 2 a))) (neg (rVectorPart 3 a))`
+  in `G3`, cut off at grade 2 in `G2` and grade 1 in `G1`. `reverse_table`, directly
+  below, proves it equal to the coordinate form that used to be the definition. The sign
+  by grade is cited from `tasks/sources/hestenes-sobczyk.toml`, entry
+  `reverse-sign-by-grade`, whose page is not verified.
+- **A proof in coordinates names `inner_table` or `reverse_table`, never `inner` or
+  `reverse`,** in `simp only [...]`, as for `wedge`. For `reverse` a script changed 99
+  list elements; one proof, `G1.reverse_reverse`, was repaired by hand, and the build
+  time did not change.
+- **Inside `namespace G2` or `G3` a bare `inner` is this definition.** Mathlib's inner
+  product is written `Inner.inner` there (`MathlibBridge.lean`).
+- **Links from `Gn`:** `toG2_scalarProduct`, `toG3_scalarProduct`, `toG2_reverse` and
+  `toG3_reverse` exist. None exists for `inner` yet
+  (`tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`), and `Gn.reverse` is a sign
+  for each blade, not a sum over grades.
+- **The rule** (the maintainer, William Emerison Six <billsix@gmail.com>, 2026-12-31):
+  the definition in `G1`, `G2` or `G3` is the general formula with the grades filled in,
+  and a theorem then proves that this written-out form equals the coordinate form. The
+  coordinate table is a result a student can check, never the definition. `mul` is the
+  exception he kept. Record, with what was measured:
+  `tasks/lean-inner-product-in-g2-g3.md`.
+
 The four ways a definition is written:
 
 - **(a) as stated**: written the way Hestenes and `Gn` state it, from other operations.
@@ -162,9 +212,9 @@ tracked files, made with a throwaway script, and is not a build result.
 | `add`, `sub`, `neg`, `smul` | (b), one line per field | `+`, `-`, `•` of the function type | `toG2_add`/`_sub`/`_neg`/`_smul` and the `toG3_` four, all `rfl` | 134, 55, 29, 196 |
 | `mul` | (b): the sum over blades `∑ S, sign S (S ∆ C) * A S * B (S ∆ C)`, multiplied out | the `Mul` instance | `toG2_mul`, `toG3_mul`, all multivectors | 224 |
 | `wedge` | (a) since 2026-12-31: `Gn.outer` (H&S eq. 1.22) with the grades filled in, the table a theorem (`wedge_table`); the name is `Gn`'s vector-only one | `outer` (all grades), `wedge` (two vectors) | `toG2_wedge`, `toG3_wedge`, under `IsVector` only | 85 |
-| `scalarProduct` | (c): `(mul a b).s`, the scalar product `⟨A*B⟩₀` of any two multivectors under the vector name | `scalarProduct`, the same formula `(a*b) ∅` | `toG2_scalarProduct`, `toG3_scalarProduct`, all multivectors | 61 |
-| Hestenes' inner product | absent | `inner` (H&S eq. 1.21) | none | — |
-| `reverse` | (b): the sign `(−1)^(r*(r−1)/2)` written per field | `reverse` (`sign S S * A S`) | `toG2_reverse`, `toG3_reverse` | 101 |
+| `scalarProduct` | (a): `(mul a b).s`, the scalar product `⟨A*B⟩₀` of any two multivectors (H&S eq. 1.44), Python's `scalar_product`; its name was `dot` until 2026-12-31 | `scalarProduct`, the same formula `(a*b) ∅` | `toG2_scalarProduct`, `toG3_scalarProduct`, all multivectors | 61 |
+| `inner`, `dot` | (a) since 2026-12-31: `Gn.inner` (H&S eq. 1.21) with the grades filled in, the table a theorem (`inner_table`); `dot` is `inner` by definition, as in Python | `inner`, `dot` | none yet | not counted |
+| `reverse` | (a) since 2026-12-31: the grade parts summed with the sign `(−1)^(r*(r−1)/2)` on each, the table a theorem (`reverse_table`) | `reverse` (`sign S S * A S`, a sign for each blade) | `toG2_reverse`, `toG3_reverse` | 101, through `reverse_table` |
 | `normSq`, `magnitude` | (a), `(mul a (reverse a)).s` and its root | the same, with the factors in the other order | `toG2_normSq`, `toG2_magnitude` and the `toG3_` two | 58, 40 |
 | `dual` | (a), `mul a I_inv` | none | none | 20 |
 | `G1.inverse` | (a) | none | none | counted with `Sandwich.inverse` |
@@ -198,13 +248,14 @@ tracked files, made with a throwaway script, and is not a build result.
 
 What the two tables say:
 
-- Four definitions are a table of a rule that `Gn` states (`wedge` was the fifth until
-  2026-12-31): `mul`, `reverse`, `rVectorPart`, and the two sign maps of
+- Three definitions are a table of a rule that `Gn` states (`wedge` and `reverse` were
+  two more until 2026-12-31): `mul`, `rVectorPart`, and the two sign maps of
   `GeneralInverse.lean`. `mul` is the root: 224 theorems unfold it, and
   `toG2_mul`/`toG3_mul` already tie it to the rule.
-- Six are narrower than they need to be: `scalarProduct` (a name), the contractions
-  (grades as arguments), `signedArea`/`signedVolume`/`signed_sin_between` (a field
-  read), `inner_vb` and `proj` (one grade case of a general operation), `conjNorm`.
+- Five are narrower than they need to be: the contractions (grades as arguments),
+  `signedArea`/`signedVolume`/`signed_sin_between` (a field read), `inner_vb` and `proj`
+  (one grade case of a general operation; `inner_vb_eq_inner` ties the first to
+  `inner`), `conjNorm`. `scalarProduct` was the sixth while its name was `dot`.
 - Everything else is either written from other operations, as Hestenes writes it, or is
   coordinates on purpose. So a change to `wedge`, and a new `inner`, reach the (a) rows
   through their definitions with no edit to those definitions.
@@ -961,17 +1012,18 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   (<https://en.wikipedia.org/wiki/Lagrange%27s_identity>)
   (`|a|² * |b|² = (a·b)² + |a∧b|²`).
 
-- `G2.lean` / `G3.lean` — the algebras: product/wedge/reverse, basis elements,
-  multiplication table (2D also `e₁ * e₁₂ = e₂`, `e₂ * e₁₂ = −e₁`), `I² = −1` (3D
-  `I_mul_comm`: `I` commutes with everything), dot, dual (2D `isVector_dual`,
-  `normSq_dual_of_isVector`), `I⁻¹`; `normSq`/`magnitude` (+ `normSq_vec`, and
-  `normSq_wedge_vec` in `G3`); `scalarProduct_self_vec_eq_normSq` in both; `G3` also the
-  fundamental identity `a*b = a·b + a∧b` (`mul_eq_scalarProduct_add_wedge`),
-  `mul_eq_wedge_of_perp`, and the object-form
-  `scalarProduct_is_sym_part`/`wedge_is_antisym_part` (dot and wedge as the two parts of
-  the product); both have `I_sq_eq_sign` (the pseudoscalar sign for r = 2, 3) and
-  `vec_anticomm_perp` (the same short proof in both: each product is its wedge, and the
-  wedge is antisymmetric).
+- `G2.lean` / `G3.lean` — the algebras: the product, `wedge`, `inner` (and `dot`, the
+  same operation) and `reverse`, those three each written out over the grades with a
+  `_table` theorem, `scalarProduct`, basis elements, multiplication table (2D also
+  `e₁ * e₁₂ = e₂`, `e₂ * e₁₂ = −e₁`), `I² = −1` (3D `I_mul_comm`: `I` commutes with
+  everything), dual (2D `isVector_dual`, `normSq_dual_of_isVector`), `I⁻¹`;
+  `normSq`/`magnitude` (+ `normSq_vec`, and `normSq_wedge_vec` in `G3`);
+  `scalarProduct_self_vec_eq_normSq` in both; `G3` also the fundamental identity
+  `a*b = a·b + a∧b` (`mul_eq_scalarProduct_add_wedge`), `mul_eq_wedge_of_perp`, and the
+  object-form `scalarProduct_is_sym_part`/`wedge_is_antisym_part` (dot and wedge as the
+  two parts of the product); both have `I_sq_eq_sign` (the pseudoscalar sign for r = 2,
+  3\) and `vec_anticomm_perp` (the same short proof in both: each product is its wedge,
+  and the wedge is antisymmetric).
 
 - `G1.lean` — the 1D teaching twin (`I² = +1`, commutative, every vector pair parallel).
   Its vector theorems (`vec_mul`, `wedge_vec`, `vec_mul_eq_scalarProduct_add_wedge`,
@@ -1293,7 +1345,7 @@ reciprocal frame (2026-11-07, `ReciprocalFrame2D/3D.lean`), and the rest of `fra
 Every public math method in `src/gacalc/{base,vectorcalc,measure}.py` against the
 theorems in `proofs/GacalcProofs/*.lean`, read from the actual theorem statements. HAS =
 a theorem states the operation's defining property; PARTIAL = only a special case or an
-adjacent fact; NONE = no theorem. Counts: **29 HAS, 2 PARTIAL, 0 NONE** of 31 rows — for
+adjacent fact; NONE = no theorem. Counts: **31 HAS, 1 PARTIAL, 0 NONE** of 32 rows — for
 vector operands in n ∈ {2, 3} unless a row says every `n`; the general-grade forms are
 the PARTIAL rows. (The audit that produced this table and the seven gap tasks it filed
 are archived under `tasks/archive/2026/10/01/` and `10/02/`.) The modules outside this
@@ -1303,16 +1355,16 @@ table are in the subsection that follows it.
 | -- | -- | -- |
 | `magnitude` / `magnitude_squared` | HAS | `magnitude`, `normSq`, `normSq_vec`, `magnitude_sq_vec`, `normSq_wedge_vec`, `normSq_mul`, `magnitude_sandwich` (G2/G3, Sandwich); = Mathlib's norm: `norm_toE` (MathlibBridge) |
 | `normalize` | HAS | `normalizeVec` (the definition, in `ProjectionRotation2D`/`ProjectionRotation3D`); unit length for any multivector: `Rotor.normalize`, `normSq_normalize`, `isRotor_normalize` |
-| `inner_product` (general graded) | PARTIAL | only vector·bivector `inner_vb` (Projection3D.lean); the general `⟨AB⟩_{\|r−s\|}` is defined for every `n` (`Gn.inner`, Gn.lean) with theorems for vectors only (`inner_vec`) |
-| `a.dot(b)` | HAS | `scalarProduct`/`scalarProduct_vec`/`scalarProduct_comm` + bilinearity, `scalarProduct_is_sym_part` (object form in both G2 and G3); = Mathlib's `inner`: `scalarProduct_eq_inner`, with `scalarProduct_comm_of_inner` and Cauchy–Schwarz `abs_scalarProduct_le_magnitude_mul` by citation (MathlibBridge) |
+| `inner_product` (general graded) | HAS | `inner`, the general `⟨AB⟩_{\|r−s\|}` with the grades written out, and its coordinates `inner_table` (G1/G2/G3); two vectors: `inner_vec`; a vector and a bivector: `inner_vb_eq_inner` (Projection3D.lean); every `n`: `Gn.inner` (Gn.lean), with a theorem for vectors only (`Gn.inner_vec`) and no bridge to `G2`/`G3` yet |
+| `dot` | HAS | `dot`, by definition `inner` (G1/G2/G3/Gn), as Python's `dot` returns `inner_product`; the theorems are the `inner_product` row's |
 | `outer_product` / `wedge` | HAS | `wedge`, `wedge_vec_eq_biv`, `wedge_antisymm`, full bilinearity, `wedge_is_antisym_part` (G2/G3); = determinant / minors: `wedge_eq_det`, `wedge_c12/c13/c23_eq_det` (MathlibBridge) |
-| `scalar_product` | HAS | the scalar part `⟨AB⟩₀`; vector case via `scalarProduct` / `scalarProduct_is_sym_part` |
+| `scalar_product` | HAS | `scalarProduct`, the scalar part `⟨AB⟩₀`; for vectors `scalarProduct_vec`/`scalarProduct_comm` + bilinearity, `scalarProduct_is_sym_part` (object form in both G2 and G3); = Mathlib's `inner`: `scalarProduct_eq_inner`, with `scalarProduct_comm_of_inner` and Cauchy–Schwarz `abs_scalarProduct_le_magnitude_mul` by citation (MathlibBridge) |
 | `left_contraction` | HAS | `leftContraction_vec_vec` (= dot), `leftContraction_scalar_vec` (grade-0 inclusion), `leftContraction_eq_zero_of_lt` (zero when `m < k`, as Python), `leftContraction_same_grade` (Contractions.lean) |
 | `right_contraction` | HAS | `rightContraction_vec_vec`, `rightContraction_eq_zero_of_lt`, `rightContraction_same_grade` (Contractions.lean) |
 | `r_vector_part` | HAS | `rVectorPart`, `rVectorPart_idem`, `rVectorPart_complete` (GradeProjection.lean) |
 | `is_orthogonal_to` | HAS | `perp_iff_mul_eq_wedge` (`a·b=0 ⟺ ab=a∧b`) (Predicates3D.lean) |
 | `is_parallel_to` | HAS | `wedge_eq_zero_iff_parallel` (for vectors with `a ≠ 0`: `a ∧ b = 0 ⟺ ∃ k, b = k*a`), from `wedge_parallel_smul` and its converse `parallel_of_wedge_eq_zero`, in Predicates3D.lean and Predicates2D.lean (2026-11-08); Python `is_parallel_to` uses the wedge-zero form |
-| `reverse` | HAS | `reverse_reverse`, `reverse_mul` (anti-automorphism), `reverse_vec`, `reverse_of_isVector`, `reverse_mul_vec` |
+| `reverse` | HAS | `reverse` (the signed sum of grade parts) and its coordinates `reverse_table` (G1/G2/G3), `reverse_reverse`, `reverse_mul` (anti-automorphism), `reverse_vec`, `reverse_of_isVector`, `reverse_mul_vec` |
 | `inverse` | PARTIAL | blade/versor cases: `mul_vec_inverse_self` (G2, G3), `mul_biv_inverse_self`, `mul_triv_inverse_self`, `mul_inverse_self_of_isEvenVersor` (the from-vectors versor is even: `isEvenVersor_versorFromVectors`), `inverse_mul`; general mixed-grade 𝒢₂/𝒢₃ in `GeneralInverse.lean` (`mul_generalInverse`, `generalInverse_mul`; Python does not implement it) |
 | `dual` | HAS | G2 `dual_vec`, `isVector_dual`, `normSq_dual_of_isVector`, `dual_perp_scalarProduct` (Predicates2D); G3 `dual`, `dual_vec` (Cross.lean), `dual_wedge_perp_left`/`_right` (cosine forms in StudentTrigForms), `dual_wedge_perp_left_scalarProduct`/`_right_scalarProduct` (Projection3D) |
 | `even_part` | HAS | `evenPart`, `even_add_odd` (GradeProjection.lean) |

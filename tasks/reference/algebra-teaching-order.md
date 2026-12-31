@@ -138,7 +138,9 @@ it rests on. Since 2026-11-09 the G2/G3 laws follow Part II's order: addition fi
 `mul_sub`, distributivity last), then the scalar laws. `G2` gained `zero`, and `G3`'s
 `dot` moved into its product section, as in `G2`. Laws that had lived in other files
 moved in: `G2.sub_mul` (from `NaturalBasis2D`), and `G3.zero_mul`/`add_zero`/`zero_add`
-(from `ProjectionRotation3D`).
+(from `ProjectionRotation3D`). Since 2026-12-31 the product section of each file holds
+`mul`, `rVectorPart`, `wedge`, `inner` with `dot`, `scalarProduct` and `reverse`; the
+`dot` this section names is today's `scalarProduct`, renamed that day.
 
 What changed (a pure relocation — no statement, proof, or name altered; `make lean`
 green before and after, the 232-declaration set byte-identical):

@@ -20,22 +20,25 @@ implementation.
   `lake-manifest.json` (the exact Mathlib revision). `.lake/` is build output + the
   fetched Mathlib — gitignored, never committed.
 
-- **What's here** (42 modules under `GacalcProofs/`, grouped; every file is 𝒢₂+𝒢₃ unless
+- **What's here** (44 modules under `GacalcProofs/`, grouped; every file is 𝒢₂+𝒢₃ unless
   noted):
 
   - *Algebras:* `G1.lean` (𝒢₁ for teaching: `I² = +1`, commutative, every vector pair
-    parallel so `u*v = u·v`), `G2.lean`, `G3.lean` — coordinate structs;
-    product/wedge/reverse (𝒢₃'s transcribed verbatim from gacalc's `Gn` oracle by
-    `tools/derive_lean_algebra.py`), the basis blades as genuine elements with their
-    multiplication table, `I² = −1`, `scalarProduct` (the scalar part of the product),
-    `dual = A*I⁻¹`, `normSq`/`magnitude`, the **algebra laws stated with each algebra**
-    (associativity, two-sided distributivity, identity, scalar laws, ⊥ vectors
-    anticommute), the grade predicates `IsVector`/`IsBivector`/`IsTrivector`;
-    `Lagrange.lean` (the real-number Lagrange identity 2D/3D); `GradeProjection.lean`
-    (`evenPart`/`oddPart` and the laws of the grade part `rVectorPart`, idempotent +
-    complete; `rVectorPart` itself is defined in each algebra's file, above `wedge`,
-    which is the sum over grades written out); `Contractions.lean` (Taylor's left/right
-    contraction, grade 0 included, vs Hestenes — 𝒢₃).
+    parallel so `u*v = u·v`), `G2.lean`, `G3.lean` — coordinate structs; the product
+    (𝒢₃'s table transcribed verbatim from gacalc's `Gn` oracle by
+    `tools/derive_lean_algebra.py`); `wedge`, `inner` (with `dot`, the same operation)
+    and `reverse`, each Hestenes' formula with the grades written out, and below each a
+    `_table` theorem that proves its coordinate form; the basis blades as genuine
+    elements with their multiplication table, `I² = −1`, `scalarProduct` (the scalar
+    part of the product, Python's `scalar_product`), `dual = A*I⁻¹`,
+    `normSq`/`magnitude`, the **algebra laws stated with each algebra** (associativity,
+    two-sided distributivity, identity, scalar laws, ⊥ vectors anticommute), the grade
+    predicates `IsVector`/`IsBivector`/`IsTrivector`; `Lagrange.lean` (the real-number
+    Lagrange identity 2D/3D); `GradeProjection.lean` (`evenPart`/`oddPart` and the laws
+    of the grade part `rVectorPart`, idempotent + complete; `rVectorPart` itself is
+    defined in each algebra's file, above `wedge`, which is the sum over grades written
+    out); `Contractions.lean` (Taylor's left/right contraction, grade 0 included, vs
+    Hestenes — 𝒢₃).
   - *Angles and trig:* `Rotation2D.lean` (2D from sin/cos: the product enacts rotation
     one-sided by the full-angle `fullAngleRotor`, unit-vector product = that rotor of
     the angle; the half-angle `rotor` sandwich `R v R̃`, proven equal to the one-sided

@@ -303,3 +303,50 @@ are for the 44 modules of `GacalcProofs` from nothing (`rm -rf proofs/.lake/buil
   the repository, so the outline has a new entry, `reverse-sign-by-grade`, with
   `page_verified = false`, and the Lean doc comments cite the page through it and give
   no equation number.
+
+### Milestone 6: the documents (2026-12-31)
+
+- **`tasks/reference/lean-ga-proof-architecture.md`:** a new subsection,
+  "`scalarProduct`, `inner`, `dot` and `reverse` (2026-12-31)", next to the wedge's,
+  with the table of the three names against Python's and the rule; the inventory rows
+  for `scalarProduct`, `inner`/`dot` and `reverse` (all (a) now); "What the two tables
+  say" (three tables of a rule, five narrower definitions); the coverage map's
+  `inner_product` row (HAS, no longer PARTIAL), a `dot` row that says what `dot` is, the
+  `scalar_product` row with the theorems that were listed under `dot`, and
+  `reverse_table` in the `reverse` row; its count line (31 HAS, 1 PARTIAL, of 32 rows;
+  it said 29 and 2 of 31, one row short of the table).
+- **`proofs/README.md`:** the algebra files' entry names `inner`, `dot` and the three
+  `_table` theorems; the module count is 44 (it said 42).
+- **`CLAUDE.md`:** the `make lean` entry says what the three names mean and that
+  `wedge`, `inner` and `reverse` are written out with a `_table` theorem each; the
+  sine/cosine section's example names `scalarProduct`. The section the maintainer's
+  session added the same day, "What the Lean proofs are for", was read first and not
+  edited.
+- **`tasks/reference/algebra-teaching-order.md`:** one sentence on what the product
+  section holds now.
+- **Doc comments,** read against that `CLAUDE.md` section: `inner`'s says in a sentence
+  what one term of the sum does; the three `_table` theorems' say what they state (the
+  coordinate form, from the oracle) and no longer present themselves as an aid for other
+  proofs; `G3.lean`'s header says which formulas are transcribed tables and which are
+  written out.
+- **`CHANGELOG.md`: no entry.** It records what a consumer of the Python package would
+  see; the wedge's change the same day has none, and nothing here changes the Python.
+- **Another open task's fact:** `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`
+  said the names would change; it says they have.
+- **Checks:** `proofs/check.sh` exit 0, 1439 declarations on the three standard axioms;
+  `tools/check_lean_arch_doc_names.py` and `entrypoint/format.sh` exit 0.
+
+### Not done, and left for the maintainer
+
+- **No book page or notebook** shows `inner_table`, `inner_vec` or `reverse_table`. The
+  rule "every piece of math comes in three forms" is for new results when asked; this
+  task asked for the Lean. The page for a chain is the chain tasks' subject.
+- **No bridge `toG2_inner`/`toG3_inner`,** as the task says
+  (`tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`).
+- **`make ci-local` and the Python suite were not run.** The Python changes are comments
+  and docstrings that cite a renamed theorem, and one added line in
+  `tools/derive_lean_algebra.py`; `entrypoint/format.sh` (ruff and ty) passed on them.
+- **The two scripts stay** under `tasks/adhoc/lean-inner-product-in-g2-g3/` until this
+  task is archived; both are one-shot.
+- **The open question in this task** (whether `Gn.wedge` should be treated as `Gn.dot`
+  was) is still open.

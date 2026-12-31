@@ -42,10 +42,11 @@ Built in a scratch file on 2026-12-31 and deleted: `toG2_gradePart`
 `toG2_outer` was: `show` the definition of `outer` at `n = 2`; write both sums out;
 `simp only [toG2_add, toG2_gradePart, toG2_mul]`; `rfl`. 279 heartbeats.
 
-**Names after `tasks/lean-inner-product-in-g2-g3.md`:** today's `dot` is
-`scalarProduct`, so the bridge is `toG2_scalarProduct` and the `G1` one
-`toG1_scalarProduct`; `dot` is `inner`, so `toG2_dot` follows from `toG2_inner`.
-`reverse` is unrolled, so `toG1_reverse` is proved against that form.
+**Names since `tasks/lean-inner-product-in-g2-g3.md` (its six milestones were committed
+on 2026-12-31):** what was `dot` is `scalarProduct`, so the bridge is
+`toG2_scalarProduct` and the `G1` one `toG1_scalarProduct`; `dot` is `inner`, so
+`toG2_dot` follows from `toG2_inner`. `reverse` is unrolled, so `toG1_reverse` is proved
+against that form.
 
 ## Plan
 
