@@ -242,7 +242,7 @@ maintainer, William Emerison Six <billsix@gmail.com>, 2026-12-31).
 - **A theorem's statement keeps `add`** whatever its length (`eq_sum_rVectorPart`,
   `eq_smul_basis`), since other proofs rewrite with it.
 
-Record: `tasks/lean-sum-of-a-list-of-terms.md`.
+Record: `tasks/archive/2026/12/31/lean-sum-of-a-list-of-terms.md`.
 
 The four ways a definition is written:
 
