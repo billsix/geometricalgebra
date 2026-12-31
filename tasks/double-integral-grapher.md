@@ -1,8 +1,6 @@
 # Double-integral grapher: discrete prisms, ImGui approximations, SymPy exact
 
-**Status:** open — first pass built, architecture does not match the maintainer's
-intent; approach and plan rewritten 2026-12-31; its prerequisite is built (2026-12-31,
-under the maintainer's review); waits on the maintainer's go-ahead
+**Status:** in progress — the maintainer gave the go-ahead 2026-12-31; milestones below
 
 **Priority:** 4
 
@@ -471,6 +469,36 @@ Acceptance, by hand on a display (the maintainer's): in the left pane, drag pans
 wheel zooms, `G` cycles the backdrop, and none of it moves the right pane; in the right
 pane, drag orbits and the wheel zooms, and none of it moves the left; a click on a row
 of "Outer sum" changes "Inner sum" and brightens a row of prisms; the three sums agree.
+
+## Milestones
+
+The plan's steps as working states (go-ahead: William Emerison Six <billsix@gmail.com>,
+2026-12-31). Each is a tree in which every program that ran before still runs and one
+more thing can be seen, with its check, and ends in one unsigned commit; the commit is
+filled in when the milestone is reached. The first pass's `double_integral.run` stays
+runnable until milestone 5 replaces it.
+
+1. **A layer can draw on the 3D grapher** (plan step 02).
+   `grapher3d.run(..., layers=())`, `Layer`, `LayerTools`. Check: the `grapher3d` render
+   probe's picture is byte-identical before and after, lit and unlit. Commit:
+2. **Prisms under the surface, in the full-window 3D grapher** (step 03). A prism layer
+   and its "Prisms" window; a new render probe with `diff`. Check: with and without the
+   layer, the pictures differ; the widget-ID test. Commit:
+3. **The 2D grapher as a pane** (step 04). `Pane` and `Rect`; `grapher2d.open_pane`,
+   with `run` rebuilt on it. Check: both 2D runners run under Xvfb and the one-variable
+   probe's three pictures are byte-identical before and after. Commit:
+4. **The 3D grapher as a pane** (step 05). Check: the `grapher3d` probe's pictures are
+   byte-identical before and after. Commit:
+5. **Both graphers in one window** (steps 06 and 07). `double_integral.run` owns two
+   panes: on the left the exact and the discrete reduced functions with the outer-sum
+   layer, on the right the surface with the prism layer. The first pass's `run` and its
+   builders are deleted. Check: the probe's picture has drawing in each pane, and
+   turning one layer off changes pixels only inside its own pane. Commit:
+6. **The parts and their sums** (step 08). The "Double integral" and "Inner sum"
+   windows; a selected outer row lists its inner sum and brightens its prisms. Check: a
+   test that the three sums agree; widget-ID tests; the with-ImGui picture. Commit:
+7. **Documents and the whole gate** (steps 09 and 10). Check: `make format`, the suite,
+   `make ci-local`. Commit:
 
 ## Notes
 
