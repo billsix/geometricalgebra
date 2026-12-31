@@ -1,6 +1,7 @@
 # Lean: `wedge` in `G1`/`G2`/`G3` as Hestenes' sum over grades, written out
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress — started 2026-12-31 under the maintainer's conditional
+permission (see "Go-ahead")
 
 **Priority:** 5
 
@@ -37,6 +38,31 @@ deleted; the steps are written out here so they can be redone.
 **Waits on the maintainer's answers** to questions 1 and 2 of the source task (the
 shape, and six or nine terms in `G2`). The plan below is for the recommended answers:
 nested `add`, every term of the double sum.
+
+## Go-ahead
+
+The maintainer (William Emerison Six <billsix@gmail.com>, 2026-12-31) went to bed with
+this permission: "If you look at them, and you think that you understand my tasking well
+enough, that basically I'm not using lean the way I think it's normally intended, but
+I'm using it to prove everything ourselves, every step of the way, then I give you
+permission to go ahead and implement the task after the investigation is complete."
+
+The agent took it for this task only, and took the recommended answers to the four
+questions of the source task that this task depends on. They are the agent's choices
+under that permission, for the maintainer to overrule:
+
+- **Question 1, the shape: (a)** the sum unrolled as nested `add`. His request named
+  "loop unrolling" first and a bounded summation second.
+- **Question 2, the terms: (a)** every term of the double sum (4 in `G1`, 9 in `G2`, 16
+  in `G3`), so that nothing is left out by a judgment the reader cannot see.
+- **Question 5, the name: (a)** `wedge` is kept.
+- **Question 8:** yes.
+
+Questions 3, 4, 6 and 7 of the source task, and all eight of
+`tasks/lean-one-step-chain-from-gn-to-coordinates.md`, are not answered; the other
+follow-on tasks stay proposed. The work is on its own branch,
+`lean-wedge-as-the-unrolled-sum`, on top of `double-integral-grapher`, so it can be
+left unmerged.
 
 ## Plan
 
