@@ -34,6 +34,7 @@ doctested; :func:`run` opens the window.
 
 import dataclasses
 import enum
+import functools
 import math
 import types
 import typing
@@ -860,6 +861,64 @@ def bounds_of(shown: DoubleIntegralState) -> tuple[Bound, Bound, Bound, Bound]:
     return (shown.region.lower, shown.region.upper, shown.c, shown.d)
 
 
+def choose_region(shown: DoubleIntegralState, region: Region | None) -> None:
+    """Integrate over ``region`` from now on (None: the rectangle again): the
+    order of integration becomes the region's, and the outer interval its own.
+
+    >>> shown: DoubleIntegralState = DoubleIntegralState()
+    >>> triangle: Region = Region(
+    ...     label="right of x = y",
+    ...     lower=lambda y: y,
+    ...     upper=lambda y: 2 + 0 * y,
+    ...     outer_low=0.0,
+    ...     outer_high=1.5,
+    ...     inner=InnerVariable.X,
+    ... )
+    >>> choose_region(shown, triangle)
+    >>> shown.inner, shown.c, shown.d
+    (<InnerVariable.X: 'x'>, 0.0, 1.5)
+    """
+    shown.region = region
+    if region is None:
+        return
+    shown.inner = region.inner
+    if region.inner is InnerVariable.Y:
+        shown.a, shown.b = region.outer_low, region.outer_high
+    else:
+        shown.c, shown.d = region.outer_low, region.outer_high
+
+
+def other_description(
+    region: Region,
+    regions: typing.Sequence[Region],
+) -> Region | None:
+    """The same region described for the other order of integration: the one
+    ``region`` names, or the one of ``regions`` that names ``region``."""
+    if region.other_order is not None:
+        return region.other_order
+    return next((each for each in regions if each.other_order is region), None)
+
+
+@functools.cache
+def region_limits_text(region: Region) -> tuple[str, str]:
+    """The region's two curves as plain text, ``(lower, upper)``.  SymPy reads
+    each curve once per region, so a window may ask every frame.
+
+    >>> region_limits_text(
+    ...     Region("between", lambda x: x * x, lambda x: 2 * x, 0.0, 2.0)
+    ... )
+    ('x^2', '2 * x')
+    """
+    other: sympy.Symbol = sympy.Symbol(
+        "x" if region.inner is InnerVariable.Y else "y",
+        real=True,
+    )
+    return (
+        _plain(sympy.sympify(region.lower(other))),
+        _plain(sympy.sympify(region.upper(other))),
+    )
+
+
 @dataclasses.dataclass(frozen=True)
 class PrismTerm:
     """One prism of the approximation: one term of the double sum."""
@@ -1008,6 +1067,8 @@ class _PrismsDrawn:
     #: The section of the surface the selected outer part's inner sum runs
     #: along.
     section: grapher3d.LineMesh
+    #: A curved region's boundary on the ground.
+    outline: grapher3d.LineMesh
     #: The prisms and the selection the meshes were built from.
     uploaded_key: tuple[PrismKey, InnerVariable, int | None, int | None] | None = None
 
@@ -1287,6 +1348,71 @@ def build_section(
     return in_world(np.asarray(verts, dtype=np.float32))
 
 
+#: The colour of a curved region's outline on the ground.
+REGION_OUTLINE_COLOR: Color = (1.0, 0.45, 0.75)
+
+#: Straight segments along each of the region's two curves.
+OUTLINE_SEGMENTS: int = 64
+
+
+def build_region_outline(
+    a: Bound,
+    b: Bound,
+    c: Bound,
+    d: Bound,
+    segments: int = OUTLINE_SEGMENTS,
+) -> np.ndarray:
+    """The boundary of the region on the ground, as ``GL_LINES`` vertices in
+    world coordinates: its two curves across the outer interval, and the two
+    straight ends that close it.
+
+    The prisms stand on parts cut at each outer part's sample point, so they
+    step along this outline and do not follow it.
+
+    The triangle under ``y = x`` for ``x`` from 0 to 2, each curve as one
+    segment: two curves and two ends (one end has no length):
+
+    >>> lines: np.ndarray = build_region_outline(
+    ...     0.0, 2.0, lambda x: 0 * x, lambda x: x, 1
+    ... )
+    >>> lines.reshape(-1, 2, 3).tolist()[1]   # the line y = x, y on world -z
+    [[0.0, 0.0, 0.0], [2.0, 0.0, -2.0]]
+    >>> len(lines) // 6
+    4
+    """
+    x_fixed: bool = _is_number(a) and _is_number(b)
+    low: float
+    high: float
+    low, high = (_fixed(a), _fixed(b)) if x_fixed else (_fixed(c), _fixed(d))
+    curves: tuple[Bound, Bound] = (c, d) if x_fixed else (a, b)
+
+    def point(outer_value: float, curve: Bound) -> tuple[float, float, float]:
+        inner_value: float = bound_at(curve, outer_value)
+        return (
+            (outer_value, 0.0, inner_value)
+            if x_fixed
+            else (inner_value, 0.0, outer_value)
+        )
+
+    outer_values: list[float] = [
+        low + (high - low) * step / segments for step in range(segments + 1)
+    ]
+    verts: list[float] = []
+    curve: Bound
+    for curve in curves:
+        along: list[tuple[float, float, float]] = [
+            point(outer_value, curve) for outer_value in outer_values
+        ]
+        start: tuple[float, float, float]
+        end: tuple[float, float, float]
+        for start, end in zip(along, along[1:]):
+            verts.extend([*start, *end])
+    outer_value: float
+    for outer_value in (low, high):
+        verts.extend([*point(outer_value, curves[0]), *point(outer_value, curves[1])])
+    return in_world(np.asarray(verts, dtype=np.float32))
+
+
 #: How far the selected outer part's prisms are lightened toward white.
 SELECTED_LIGHTEN: float = 0.55
 
@@ -1392,6 +1518,7 @@ def prism_layer(
             edges=tools.build_lines(np.zeros(6, dtype=np.float32)),
             selected_edges=tools.build_lines(np.zeros(6, dtype=np.float32)),
             section=tools.build_lines(np.zeros(6, dtype=np.float32)),
+            outline=tools.build_lines(np.zeros(6, dtype=np.float32)),
         )
 
     def draw(w: int, h: int) -> None:
@@ -1461,6 +1588,11 @@ def prism_layer(
                     shown.fraction_y,
                 ),
             )
+            if shown.region is not None:
+                drawn.tools.update_lines(
+                    drawn.outline,
+                    build_region_outline(*bounds_of(shown)),
+                )
             drawn.uploaded_key = key
         # the edges lie in the faces' planes: push the faces' depth back a
         # little, so that every edge in front wins its depth test whole
@@ -1468,6 +1600,8 @@ def prism_layer(
             GL.glPolygonOffset(1.0, 1.0)
             drawn.tools.draw_colored(drawn.solid)
         drawn.tools.draw_lines(drawn.edges, PRISM_EDGE_COLOR)
+        if shown.region is not None:
+            drawn.tools.draw_lines(drawn.outline, REGION_OUTLINE_COLOR)
         if selected is not None:
             # the section runs through the prisms, and the selected prism may
             # stand behind taller ones: both are drawn over everything, so that
@@ -1655,6 +1789,7 @@ def draw_problem_window(
     window_anchor: tuple[float, float],
     selection: Selection | None = None,
     formula_text: typing.Sequence[str] = (),
+    regions: typing.Sequence[Region] = (),
 ) -> None:
     """The "Double integral" ImGui window: the controls for ``shown``, then the
     parts (``dx``, ``dy``, ``dx * dy``), the sum of the prisms, the exact value
@@ -1668,7 +1803,15 @@ def draw_problem_window(
         selection: what is picked out; the window says it in words.
         formula_text: the continuous problem as plain text lines, for an
             image that cannot typeset it on the grid; empty for none.
+        regions: the regions bounded by curves that the window offers beside
+            the rectangle; none for a window on rectangles only.
     """
+
+    def choose(region: Region | None) -> None:
+        choose_region(shown, region)
+        if selection is not None:
+            # the parts are other parts over another region
+            selection.select(None, None)
 
     def sample_point(name: str, fraction: float) -> float:
         """A sample-fraction slider and its three buttons."""
@@ -1690,16 +1833,69 @@ def draw_problem_window(
     expanded: bool
     expanded, _ = imgui.begin("Double integral")
     if expanded:
-        if imgui.radio_button("dy, then dx", shown.inner is InnerVariable.Y):
-            shown.inner = InnerVariable.Y
-        imgui.same_line()
-        if imgui.radio_button("dx, then dy", shown.inner is InnerVariable.X):
-            shown.inner = InnerVariable.X
+        if regions:
+            if imgui.begin_combo(
+                "region",
+                "rectangle" if shown.region is None else shown.region.label,
+            ):
+                if imgui.selectable("rectangle", shown.region is None)[0]:
+                    choose(None)
+                index: int
+                region: Region
+                for index, region in enumerate(regions):
+                    # two regions may carry one label
+                    imgui.push_id(index)
+                    if imgui.selectable(region.label, region is shown.region)[0]:
+                        choose(region)
+                    imgui.pop_id()
+                imgui.end_combo()
+        # a region is written for one order of integration; the other order is
+        # offered only where its author described the region that way too
+        other_way: Region | None = (
+            None if shown.region is None else other_description(shown.region, regions)
+        )
+        variable: InnerVariable
+        order: str
+        for variable, order in (
+            (InnerVariable.Y, "dy, then dx"),
+            (InnerVariable.X, "dx, then dy"),
+        ):
+            if variable is InnerVariable.X:
+                imgui.same_line()
+            imgui.begin_disabled(
+                shown.region is not None
+                and variable is not shown.inner
+                and other_way is None,
+            )
+            if imgui.radio_button(order, shown.inner is variable) and (
+                shown.inner is not variable
+            ):
+                if shown.region is None:
+                    shown.inner = variable
+                else:
+                    choose(other_way)
+            imgui.end_disabled()
         # a typed number is taken when the field is left, not at each keystroke:
         # every change of a limit makes SymPy integrate again
         on_enter: int = imgui.InputTextFlags_.enter_returns_true.value
         name: str
+        curved: dict[str, str] = {}
+        if shown.region is not None:
+            inner_is_y: bool = shown.region.inner is InnerVariable.Y
+            curved = dict(
+                zip(
+                    ("c", "d") if inner_is_y else ("a", "b"),
+                    region_limits_text(shown.region),
+                    strict=True,
+                ),
+            )
         for name in ("a", "b", "c", "d"):
+            if name in curved:
+                # a curve is picked with its region, not typed
+                imgui.text(
+                    f"{name}({'x' if name in ('c', 'd') else 'y'}) = {curved[name]}",
+                )
+                continue
             changed: bool
             value: float
             changed, value = imgui.input_float(
@@ -1720,13 +1916,7 @@ def draw_problem_window(
         shown.fraction_x = sample_point("x", shown.fraction_x)
         shown.fraction_y = sample_point("y", shown.fraction_y)
         imgui.separator()
-        width_x: float = (shown.b - shown.a) / shown.nx
-        width_y: float = (shown.d - shown.c) / shown.ny
-        imgui.text(f"dx = (b - a) / nx = {format_number(width_x)}")
-        imgui.text(f"dy = (d - c) / ny = {format_number(width_y)}")
-        imgui.text(f"dx * dy = {format_number(width_x * width_y)}")
-        imgui.separator()
-        approximation: float = rectangle_sum(
+        terms: tuple[PrismTerm, ...] = prism_terms(
             fn,
             *bounds_of(shown),
             shown.nx,
@@ -1734,6 +1924,18 @@ def draw_problem_window(
             shown.fraction_x,
             shown.fraction_y,
         )
+        if shown.region is None:
+            width_x: float = (shown.b - shown.a) / shown.nx
+            width_y: float = (shown.d - shown.c) / shown.ny
+            imgui.text(f"dx = (b - a) / nx = {format_number(width_x)}")
+            imgui.text(f"dy = (d - c) / ny = {format_number(width_y)}")
+            imgui.text(f"dx * dy = {format_number(width_x * width_y)}")
+        else:
+            line: str
+            for line in region_width_lines(shown.region.inner, terms):
+                imgui.text(line)
+        imgui.separator()
+        approximation: float = prism_sum(terms)
         imgui.text(
             f"sum of f(x_i, y_j) * dx * dy  =  {format_number(approximation)}",
         )
@@ -1746,11 +1948,53 @@ def draw_problem_window(
         imgui.text_wrapped(describe_selection(shown, fn, selection))
         if formula_text:
             imgui.separator()
-            line: str
             for line in formula_text:
                 imgui.text_wrapped(line)
     # end() pairs with begin() whether or not the window is expanded
     imgui.end()
+
+
+def region_width_lines(
+    inner: InnerVariable,
+    terms: typing.Sequence[PrismTerm],
+) -> tuple[str, str, str]:
+    """What the "Double integral" window says of the parts' widths over a
+    region bounded by curves: the outer width is one number, the inner width
+    is read from the curves at each outer part, so it is a range.
+
+    >>> f: typing.Callable[[Real, Real], Real] = lambda x, y: x * y
+    >>> terms: tuple[PrismTerm, ...] = prism_terms(
+    ...     f, 0.0, 2.0, lambda x: 0 * x, lambda x: x, 2, 2, 0.5, 0.5
+    ... )
+    >>> for line in region_width_lines(InnerVariable.Y, terms):
+    ...     print(line)
+    dx = (b - a) / nx = 1
+    dy = (d(x_i) - c(x_i)) / ny: from 0.25 to 0.75
+    dx * dy: from 0.25 to 0.75
+    """
+    inner_is_y: bool = inner is InnerVariable.Y
+    outer_widths: list[float] = [
+        term.width_x if inner_is_y else term.width_y for term in terms
+    ]
+    inner_widths: list[float] = [
+        term.width_y if inner_is_y else term.width_x for term in terms
+    ]
+    areas: list[float] = [term.width_x * term.width_y for term in terms]
+
+    def span(values: typing.Sequence[float]) -> str:
+        return f"from {format_number(min(values))} to {format_number(max(values))}"
+
+    outer_line: str = (
+        f"dx = (b - a) / nx = {format_number(outer_widths[0])}"
+        if inner_is_y
+        else f"dy = (d - c) / ny = {format_number(outer_widths[0])}"
+    )
+    inner_line: str = (
+        f"dy = (d(x_i) - c(x_i)) / ny: {span(inner_widths)}"
+        if inner_is_y
+        else f"dx = (b(y_j) - a(y_j)) / nx: {span(inner_widths)}"
+    )
+    return (outer_line, inner_line, f"dx * dy: {span(areas)}")
 
 
 def inner_sum_terms(
@@ -1979,6 +2223,7 @@ def run(
     state: DoubleIntegralState | None = None,
     outer_state: integral_approximation.IntegralState | None = None,
     selection: Selection | None = None,
+    regions: typing.Sequence[Region] = (),
 ) -> None:
     """Open a window on the double integral of each of ``surfaces`` over a
     rectangle, as a sum of prisms, and run until it is closed.
@@ -1999,6 +2244,8 @@ def run(
             rectangles show); its limits and count are overwritten from ``state``.
         selection: what is picked out in every window, to use and to change;
             nothing when omitted.
+        regions: regions bounded by curves, offered beside the rectangle in
+            the "Double integral" window; ``state.region`` is the one in use.
     """
     shown: DoubleIntegralState = state if state is not None else DoubleIntegralState()
     # the discrete reduced function is the second of the left pane's two curves
@@ -2181,6 +2428,7 @@ def run(
             formula_text=(
                 formulas.text if formulas is not None and not labels.AVAILABLE else ()
             ),
+            regions=regions,
         )
         # after the controls, so that this frame's panes draw this frame's problem
         sync()

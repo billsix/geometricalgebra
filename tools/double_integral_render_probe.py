@@ -16,7 +16,7 @@ Usage (inside the container, with DISPLAY set to an Xvfb)::
 
     PROBE=tools/double_integral_render_probe.py
     python $PROBE shot OUT.png [scene|imgui] [surface=K] [select=I[,J]] \\
-        [no-prisms] [no-rectangles]
+        [no-prisms] [no-rectangles] [region=K[x]]
     python $PROBE diff A.png B.png
 
 ``shot`` runs the real :func:`gacalc.gl.double_integral.run` on the runner's
@@ -27,7 +27,9 @@ click on its row of "Outer sum" does, and ``select=I,J`` the prism at inner part
 ``J`` of it, as a click in "Prisms" does; ``no-prisms`` and ``no-rectangles``
 leave out the right pane's prisms and the left pane's rectangles; ``labels``
 turns the TeX labels on (an image with ``texExpToPng``), which draws the
-continuous case's formulas on the left pane.
+continuous case's formulas on the left pane.  ``region=K`` integrates over the
+runner's region ``K`` in place of the rectangle, and ``region=Kx`` over that
+region's description for the other order of integration.
 
 ``diff`` prints how many pixels differ between two such pictures and the box that
 holds them, in pixels from the top left.  A picture with and one without a
@@ -54,6 +56,7 @@ def shot(
     with_prisms: bool,
     with_rectangles: bool,
     with_labels: bool = False,
+    region: str = "",
 ) -> None:
     """Run the double-integral grapher and save one frame."""
     example: types.ModuleType = render_probe_common.load_example("double_integral")
@@ -73,15 +76,25 @@ def shot(
 
     grapher3d.View3D = ProbeView3D  # ty: ignore[invalid-assignment]
     grapher2d.View2D = ProbeView2D  # ty: ignore[invalid-assignment]
+    state: double_integral.DoubleIntegralState = double_integral.DoubleIntegralState(
+        show_prisms=with_prisms,
+    )
+    if region:
+        chosen: double_integral.Region = example.REGIONS[int(region.removesuffix("x"))]
+        double_integral.choose_region(
+            state,
+            chosen.other_order if region.endswith("x") else chosen,
+        )
     render_probe_common.capture_frame(out_path, with_imgui)
     double_integral.run(
         example.INTEGRANDS,
         title="probe",
-        state=double_integral.DoubleIntegralState(show_prisms=with_prisms),
+        state=state,
         outer_state=integral_approximation.IntegralState(
             show_rectangles=with_rectangles,
         ),
         selection=double_integral.Selection(outer=selected[0], inner=selected[1]),
+        regions=example.REGIONS,
     )
 
 
@@ -122,6 +135,14 @@ def main(arguments: typing.Sequence[str]) -> None:
                 with_prisms="no-prisms" not in modes,
                 with_rectangles="no-rectangles" not in modes,
                 with_labels="labels" in modes,
+                region=next(
+                    (
+                        mode.removeprefix("region=")
+                        for mode in modes
+                        if mode.startswith("region=")
+                    ),
+                    "",
+                ),
             )
         case ["diff", first, second]:
             render_probe_common.diff(pathlib.Path(first), pathlib.Path(second))

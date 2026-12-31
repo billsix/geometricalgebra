@@ -11,7 +11,8 @@
 # Lesser General Public License (the LICENSE file in this repository)
 # for more details.
 
-"""Integrate functions of two variables over a rectangle, as sums of prisms.
+"""Integrate functions of two variables over a rectangle, or over a region
+bounded by curves, as sums of prisms.
 
 Run it with ``python examples/double_integral.py`` (needs the ``gl`` extra and a
 display; ``make shell`` provides both).  Each integrand below is ordinary Python
@@ -20,6 +21,11 @@ Surface menu switches between them.  The window is
 :func:`gacalc.gl.double_integral.run`: the 3D grapher with the prisms on the
 right, and on the left the 2D grapher with the inner integral and the outer
 sum's rectangles.
+
+A region is written the way an iterated integral describes it: the interval of
+the outer variable, and the two curves the inner variable runs between, each an
+ordinary function of the outer variable.  The "Double integral" window's region
+list switches between the rectangle and them.
 """
 
 from gacalc.base import Real
@@ -64,5 +70,66 @@ INTEGRANDS: list[grapher3d.Surface] = [
     ),
 ]
 
+
+def the_x_axis(x: Real) -> Real:
+    """y = 0."""
+    return 0 * x
+
+
+def the_line(x: Real) -> Real:
+    """y = x."""
+    return x
+
+
+def the_line_from_y(y: Real) -> Real:
+    """x = y: the same line, read as x from y."""
+    return y
+
+
+def the_right_edge(y: Real) -> Real:
+    """x = 2."""
+    return 2 + 0 * y
+
+
+def parabola_up(x: Real) -> Real:
+    """y = x²."""
+    return x * x
+
+
+def parabola_down(x: Real) -> Real:
+    """y = 2 - x²."""
+    return 2 - x * x
+
+
+REGIONS: list[double_integral.Region] = [
+    double_integral.Region(
+        label="triangle: 0 <= y <= x, 0 <= x <= 2",
+        lower=the_x_axis,
+        upper=the_line,
+        outer_low=0.0,
+        outer_high=2.0,
+        # the same triangle with x innermost: y <= x <= 2, 0 <= y <= 2
+        other_order=double_integral.Region(
+            label="triangle: y <= x <= 2, 0 <= y <= 2",
+            lower=the_line_from_y,
+            upper=the_right_edge,
+            outer_low=0.0,
+            outer_high=2.0,
+            inner=double_integral.InnerVariable.X,
+        ),
+    ),
+    double_integral.Region(
+        label="between parabolas: x² <= y <= 2 - x², -1 <= x <= 1",
+        lower=parabola_up,
+        upper=parabola_down,
+        outer_low=-1.0,
+        outer_high=1.0,
+    ),
+]
+
 if __name__ == "__main__":
-    double_integral.run(INTEGRANDS, title="gacalc: double integral grapher")
+    double_integral.run(
+        INTEGRANDS,
+        title="gacalc: double integral grapher",
+        regions=REGIONS,
+    )
