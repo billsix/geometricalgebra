@@ -95,11 +95,12 @@ Context above, which was written from counts alone.
   same stated reason: `demo21.py` creates `_default_vao`, binds it, and says "we never
   call `glBindVertexArray(0)`", because a macOS Core Profile context forbids vertex
   array 0. gacalc's `_pipeline.setup_window` has the same lines.
-- **Three later demos break that rule.** `demo22a.py`, `demo23.py` and `demo24.py` call
-  `glBindVertexArray(0)` after their draws (six, six and three times). On macOS the next
-  attribute or draw call made before another bind is an error. Nobody has reported it
-  failing; it has not been run on a Mac for this study. A context manager whose default
-  is the default vertex array removes these by construction.
+- **Three later demos broke that rule until 2026-12-31.** `demo22a.py`, `demo23.py` and
+  `demo24.py` bound vertex array 0 after their draws; each now keeps a `default_vao` and
+  binds it instead (github.com/billsix/Programming3DComputerGraphics
+  `tasks/archive/2026/12/31/demos-22a-23-24-unbind-the-vertex-array.md`). Not yet run on
+  a Mac. A context manager whose default is the default vertex array removes these by
+  construction.
 
 **The study points.**
 
@@ -223,7 +224,7 @@ All three were the agent's recommendations, which he took.
 2. **The `glBindVertexArray(0)` calls in `demo22a`, `demo23` and `demo24` are fixed
    first,** as a small task of their own in
    github.com/billsix/Programming3DComputerGraphics:
-   `tasks/demos-22a-23-24-unbind-the-vertex-array.md` there.
+   `tasks/archive/2026/12/31/demos-22a-23-24-unbind-the-vertex-array.md` there.
 3. **The managers are `contextlib.contextmanager` functions,** the form
    `mathutils.push_transformation` has. The 0.5 microseconds a block that a class would
    save is not felt, and the book already teaches this form. The rule "blocks of one
