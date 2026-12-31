@@ -276,29 +276,33 @@ class StandardObjects:
         vao: GLHandle
         n: VertexCount
         vao, n = self.meshes[name]
-        GL.glUseProgram(self.triangle_pipeline.program)
-        GL.glBindVertexArray(vao)
-        _p.set_uniforms(
-            self.triangle_pipeline.u_m,
-            self.triangle_pipeline.u_v,
-            self.triangle_pipeline.u_p,
-        )
-        self._anim(self.triangle_pipeline, time)
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, n)
+        with (
+            gl_state.use_program(self.triangle_pipeline.program),
+            gl_state.bound_vertex_array(vao),
+        ):
+            _p.set_uniforms(
+                self.triangle_pipeline.u_m,
+                self.triangle_pipeline.u_v,
+                self.triangle_pipeline.u_p,
+            )
+            self._anim(self.triangle_pipeline, time)
+            GL.glDrawArrays(GL.GL_TRIANGLES, 0, n)
 
     def draw_ground(self) -> None:
         vao: GLHandle
         n: VertexCount
         vao, n = self.ground
-        GL.glUseProgram(self.ground_pipeline.program)
-        GL.glBindVertexArray(vao)
-        GL.glUniform3f(self.ground_pipeline.u_color, 0.1, 0.1, 0.1)
-        _p.set_uniforms(
-            self.ground_pipeline.u_m,
-            self.ground_pipeline.u_v,
-            self.ground_pipeline.u_p,
-        )
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, n)
+        with (
+            gl_state.use_program(self.ground_pipeline.program),
+            gl_state.bound_vertex_array(vao),
+        ):
+            GL.glUniform3f(self.ground_pipeline.u_color, 0.1, 0.1, 0.1)
+            _p.set_uniforms(
+                self.ground_pipeline.u_m,
+                self.ground_pipeline.u_v,
+                self.ground_pipeline.u_p,
+            )
+            GL.glDrawArrays(GL.GL_TRIANGLES, 0, n)
 
     def _emit_axis(self, r: float, g: float, b: float, grayed: bool) -> None:
         GL.glUniform3f(
@@ -314,43 +318,47 @@ class StandardObjects:
         GL.glDrawArrays(GL.GL_TRIANGLES, 0, self.axis[1])
 
     def draw_axis(self, grayed: bool = False) -> None:
-        GL.glUseProgram(self.axis_pipeline.program)
-        GL.glBindVertexArray(self.axis[0])
-        with ms.push_matrix(ms.MatrixStack.model):
-            with ms.push_matrix(ms.MatrixStack.model):
-                ms.rotate_z(ms.MatrixStack.model, math.radians(-90.0))
-                self._emit_axis(1.0, 0.0, 0.0, grayed)
-            with ms.push_matrix(ms.MatrixStack.model):
-                ms.rotate_y(ms.MatrixStack.model, math.radians(90.0))
-                ms.rotate_z(ms.MatrixStack.model, math.radians(90.0))
-                self._emit_axis(0.0, 0.0, 1.0, grayed)
-            self._emit_axis(0.0, 1.0, 0.0, grayed)
-            GL.glBindVertexArray(self.sphere[0])
-            GL.glUniform3f(
-                self.axis_pipeline.u_color,
-                *((0.5, 0.5, 0.5) if grayed else (1.0, 1.0, 1.0)),
-            )
-            _p.set_uniforms(
-                self.axis_pipeline.u_m,
-                self.axis_pipeline.u_v,
-                self.axis_pipeline.u_p,
-            )
-            self._anim(self.axis_pipeline)
-            GL.glDrawArrays(GL.GL_TRIANGLES, 0, self.sphere[1])
+        with (
+            gl_state.use_program(self.axis_pipeline.program),
+            ms.push_matrix(ms.MatrixStack.model),
+        ):
+            with gl_state.bound_vertex_array(self.axis[0]):
+                with ms.push_matrix(ms.MatrixStack.model):
+                    ms.rotate_z(ms.MatrixStack.model, math.radians(-90.0))
+                    self._emit_axis(1.0, 0.0, 0.0, grayed)
+                with ms.push_matrix(ms.MatrixStack.model):
+                    ms.rotate_y(ms.MatrixStack.model, math.radians(90.0))
+                    ms.rotate_z(ms.MatrixStack.model, math.radians(90.0))
+                    self._emit_axis(0.0, 0.0, 1.0, grayed)
+                self._emit_axis(0.0, 1.0, 0.0, grayed)
+            with gl_state.bound_vertex_array(self.sphere[0]):
+                GL.glUniform3f(
+                    self.axis_pipeline.u_color,
+                    *((0.5, 0.5, 0.5) if grayed else (1.0, 1.0, 1.0)),
+                )
+                _p.set_uniforms(
+                    self.axis_pipeline.u_m,
+                    self.axis_pipeline.u_v,
+                    self.axis_pipeline.u_p,
+                )
+                self._anim(self.axis_pipeline)
+                GL.glDrawArrays(GL.GL_TRIANGLES, 0, self.sphere[1])
 
     def draw_cube(self) -> None:
         vao: GLHandle
         n: VertexCount
         vao, n = self.cube
-        GL.glUseProgram(self.cube_pipeline.program)
-        GL.glBindVertexArray(vao)
-        GL.glUniform3f(self.cube_pipeline.u_color, 1.0, 1.0, 1.0)
-        _p.set_uniforms(
-            self.cube_pipeline.u_m,
-            self.cube_pipeline.u_v,
-            self.cube_pipeline.u_p,
-        )
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, n)
+        with (
+            gl_state.use_program(self.cube_pipeline.program),
+            gl_state.bound_vertex_array(vao),
+        ):
+            GL.glUniform3f(self.cube_pipeline.u_color, 1.0, 1.0, 1.0)
+            _p.set_uniforms(
+                self.cube_pipeline.u_m,
+                self.cube_pipeline.u_v,
+                self.cube_pipeline.u_p,
+            )
+            GL.glDrawArrays(GL.GL_TRIANGLES, 0, n)
 
     def _draw_volume(
         self,
@@ -364,14 +372,14 @@ class StandardObjects:
         vao: GLHandle
         n: VertexCount
         vao, n, _vbo = self.volume_geo
-        GL.glUseProgram(p.program)
-        GL.glBindVertexArray(vao)
-        GL.glUniform3f(p.u_color, 1.0, 1.0, 1.0)
-        _p.set_uniforms(p.u_m, p.u_v, p.u_p)
-        GL.glUniform1f(p.u_time, time)
-        GL.glUniform1f(p.u_thickness, thickness)
-        GL.glUniform2f(p.u_viewport, w, h)
-        GL.glDrawArrays(GL.GL_LINES, 0, n)
+        # the caller made p.program current: blocks of one kind do not nest
+        with gl_state.bound_vertex_array(vao):
+            GL.glUniform3f(p.u_color, 1.0, 1.0, 1.0)
+            _p.set_uniforms(p.u_m, p.u_v, p.u_p)
+            GL.glUniform1f(p.u_time, time)
+            GL.glUniform1f(p.u_thickness, thickness)
+            GL.glUniform2f(p.u_viewport, w, h)
+            GL.glDrawArrays(GL.GL_LINES, 0, n)
 
     def draw_frustum(self, time: float, thickness: float, w: int, h: int) -> None:
         """Draw the PERSPECTIVE frustum outline, using its fov, aspect, near
@@ -379,12 +387,12 @@ class StandardObjects:
         assert self.volume_pipeline is not None
         assert self.frustum is not None
         p: _p.Pipeline = self.volume_pipeline
-        GL.glUseProgram(p.program)
-        GL.glUniform1f(p.u_fov, self.frustum.field_of_view)
-        GL.glUniform1f(p.u_aspect, self.frustum.aspect_ratio)
-        GL.glUniform1f(p.u_near, self.frustum.near_z)
-        GL.glUniform1f(p.u_far, self.frustum.far_z)
-        self._draw_volume(p, time, thickness, w, h)
+        with gl_state.use_program(p.program):
+            GL.glUniform1f(p.u_fov, self.frustum.field_of_view)
+            GL.glUniform1f(p.u_aspect, self.frustum.aspect_ratio)
+            GL.glUniform1f(p.u_near, self.frustum.near_z)
+            GL.glUniform1f(p.u_far, self.frustum.far_z)
+            self._draw_volume(p, time, thickness, w, h)
 
     def draw_rect_prism(self, time: float, thickness: float, w: int, h: int) -> None:
         """Draw the ORTHOGRAPHIC box outline.  The ortho squash shaders ignore
@@ -394,12 +402,12 @@ class StandardObjects:
         assert self.volume_pipeline is not None
         assert self.rect_prism is not None
         p: _p.Pipeline = self.volume_pipeline
-        GL.glUseProgram(p.program)
-        GL.glUniform1f(p.u_fov, PIPELINE_FOV)
-        GL.glUniform1f(p.u_aspect, PIPELINE_ASPECT)
-        GL.glUniform1f(p.u_near, self.rect_prism.near_z)
-        GL.glUniform1f(p.u_far, self.rect_prism.far_z)
-        self._draw_volume(p, time, thickness, w, h)
+        with gl_state.use_program(p.program):
+            GL.glUniform1f(p.u_fov, PIPELINE_FOV)
+            GL.glUniform1f(p.u_aspect, PIPELINE_ASPECT)
+            GL.glUniform1f(p.u_near, self.rect_prism.near_z)
+            GL.glUniform1f(p.u_far, self.rect_prism.far_z)
+            self._draw_volume(p, time, thickness, w, h)
 
     def rebuild_frustum(self) -> None:
         """Re-upload the perspective frustum edges after its FOV/aspect/near/far

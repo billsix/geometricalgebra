@@ -175,7 +175,7 @@ def setup_window(
     GL.glClearColor(13.0 / 255.0, 64.0 / 255.0, 5.0 / 255.0, 1.0)
     GL.glClearDepth(1.0)
     GL.glDepthFunc(GL.GL_LESS)
-    GL.glEnable(GL.GL_DEPTH_TEST)
+    GL.glEnable(GL.GL_DEPTH_TEST)  # gl-state: the window's default, set once
 
     return window, impl, imguiio
 
