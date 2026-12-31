@@ -32,11 +32,11 @@ Decided while doing the work:
 
 ## Milestones
 
-1. to 3. `sum` in the three files; `mul` as a list of lists, printed by the tool; the
-   other definitions of four or more terms. Commit `e820bf9c`. They were planned as
-   three commits and made as one, since one script rewrote the files together. Checked:
-   `proofs/check.sh` passed (1667 declarations), `python tools/check_one_step_proofs.py`
-   read 68 chains and printed no row, the tool's output for `n = 1, 2, 3` equaled the
-   text in the files, and a comparison of every theorem in the four files found no
-   changed statement.
-2. This rewrite.
+- **1 to 3:** `sum` in the three files; `mul` as a list of lists, printed by the tool;
+  the other definitions of four or more terms. Commit `e820bf9c`. They were planned as
+  three commits and made as one, since one script rewrote the files together. Checked:
+  `proofs/check.sh` passed (1667 declarations), `python tools/check_one_step_proofs.py`
+  read 68 chains and printed no row, the tool's output for `n = 1, 2, 3` equaled the
+  text in the files, and a comparison of every theorem in the four files found no
+  changed statement.
+- **4:** this rewrite.
