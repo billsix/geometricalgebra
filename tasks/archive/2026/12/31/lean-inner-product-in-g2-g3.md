@@ -115,9 +115,10 @@ every one states a fact about `(mul a b).s`, so none was left out.
   `entrypoint/format.sh` exit 0. The script was run with the sandbox's Python (it
   rewrites text and imports nothing of the project); the gates ran in the project's
   container through `make shell-exec`.
-- **Another open task's facts:** `tasks/lean-chains-grade-part-outer-wedge-dot.md` named
-  `toG2_dot`, `G2.dot_vec` and `mul_eq_dot_add_wedge` in its plan; they were given the
-  new names there.
+- **Another open task's facts:**
+  `tasks/archive/2026/12/31/lean-chains-grade-part-outer-wedge-dot.md` named `toG2_dot`,
+  `G2.dot_vec` and `mul_eq_dot_add_wedge` in its plan; they were given the new names
+  there.
 
 ### Milestone 2: `inner` (`3c0e2870`)
 

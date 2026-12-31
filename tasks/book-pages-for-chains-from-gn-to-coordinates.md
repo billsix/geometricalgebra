@@ -13,7 +13,8 @@ the agent withdrew
 **Source:** `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`,
 "What to investigate" 5 and open question 8
 
-**Depends on:** `tasks/lean-chains-grade-part-outer-wedge-dot.md` (the first chains)
+**Depends on:** `tasks/archive/2026/12/31/lean-chains-grade-part-outer-wedge-dot.md`
+(the first chains)
 
 ## BLUF
 

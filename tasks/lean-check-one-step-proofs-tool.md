@@ -13,7 +13,7 @@
 
 **Depends on:** the maintainer's answers to questions 1 and 2 there (what a step may
 hold); at least one chain in the tree
-(`tasks/lean-chains-grade-part-outer-wedge-dot.md`)
+(`tasks/archive/2026/12/31/lean-chains-grade-part-outer-wedge-dot.md`)
 
 ## BLUF
 

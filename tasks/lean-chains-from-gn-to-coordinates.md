@@ -82,10 +82,10 @@ outside our control.
   `tasks/archive/2026/12/31/lean-bridges-from-gn-for-all-grades-and-g1.md`: the grade
   part and the outer and inner products for all multivectors, every bridge for `G1`, and
   a vector carried back to `Gn`. Proof gate: 1536 declarations.
-- [x] **5. The first chains.** `tasks/lean-chains-grade-part-outer-wedge-dot.md`: the
-  product of two vectors in coordinates, and from it the outer, scalar and inner
-  products; the reverse; `a*b = a·b + a∧b`; and the `_table` theorems. Proof gate: 1592
-  declarations.
+- [x] **5. The first chains.**
+  `tasks/archive/2026/12/31/lean-chains-grade-part-outer-wedge-dot.md`: the product of
+  two vectors in coordinates, and from it the outer, scalar and inner products; the
+  reverse; `a*b = a·b + a∧b`; and the `_table` theorems. Proof gate: 1592 declarations.
 - [ ] **6. The check tool.** `tasks/lean-check-one-step-proofs-tool.md` (a report, not a
   gate).
 - [ ] **7. The remaining operations defined in `Gn` first.**

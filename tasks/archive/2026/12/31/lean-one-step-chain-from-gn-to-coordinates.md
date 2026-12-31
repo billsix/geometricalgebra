@@ -128,7 +128,7 @@ anything on the book or notebook side.
 Follow-on tasks written, each `proposed — needs go-ahead`:
 
 - `tasks/archive/2026/12/31/lean-chain-shared-links.md`
-- `tasks/lean-chains-grade-part-outer-wedge-dot.md`
+- `tasks/archive/2026/12/31/lean-chains-grade-part-outer-wedge-dot.md`
 - `tasks/lean-check-one-step-proofs-tool.md`
 - `tasks/book-pages-for-chains-from-gn-to-coordinates.md`
 
