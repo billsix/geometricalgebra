@@ -1,7 +1,6 @@
 # Book: explain the geometric product by grade parts first, then distribution
 
-**Status:** proposed — the maintainer asked for it (William Emerison Six
-<billsix@gmail.com>, 2026-12-31); one question open
+**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-31), not started
 
 **Priority:** 5
 
@@ -46,6 +45,13 @@ below passes; the 𝒢₃ page follows when Part II's page is written.
   `tasks/reference/math-notation-for-readers.md`, `CLAUDE.md` ("Book: one name per
   operation…", "Every piece of math comes in three forms").
 
+## Decision (William Emerison Six <billsix@gmail.com>, 2026-12-31)
+
+**The agent drafts the page section and the notebook, and the maintainer revises.** The
+draft is written once the Lean theorems it cites exist, is staged or committed as a
+draft, and is not called done until he has read it; the checklist below is run on the
+draft and again after his revision.
+
 ## The explanation, in order
 
 For 𝒢₂, with `A = α + a + β * e_1 * e_2` (a scalar, a vector, a bivector):
@@ -81,9 +87,3 @@ For 𝒢₃ the table is 4 by 4, sixteen cells holding sixty-four basis products
   (`python tools/check_proof_graph.py`).
 - `make docs` builds, with no overflow reported.
 - The 𝒢₃ page is either written the same way or named here as still owed.
-
-## Open questions
-
-1. Who writes the prose: (a) the agent drafts the page section and the notebook once the
-   Lean theorems exist, and the maintainer revises, or (b) the maintainer writes it, and
-   the agent only runs the checklist above against what he wrote? Recommended: (a).
