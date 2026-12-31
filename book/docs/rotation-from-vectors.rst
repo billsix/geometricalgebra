@@ -44,7 +44,7 @@ and the cosine and sine appeared on their own as :math:`\hat{\mathbf{a}} \cdot \
 \wedge \hat{\mathbf{b}}`. (The Lean proofs state this as ``uvec_mul_uvec`` in
 ``proofs/GacalcProofs/Rotation2D.lean`` — the product of the unit vectors at angles :math:`\alpha`
 and :math:`\beta` is the full-angle rotor for :math:`\beta - \alpha` — with the scalar and bivector
-parts named ``uvec_dot`` and ``uvec_wedge``.)
+parts named ``uvec_scalarProduct`` and ``uvec_wedge``.)
 
 And this rotor carries :math:`\hat{\mathbf{a}}` to :math:`\hat{\mathbf{b}}` by a single multiplication. Right-multiply
 :math:`\hat{\mathbf{a}}` by it, and use associativity together with the one fact that a unit vector squares to

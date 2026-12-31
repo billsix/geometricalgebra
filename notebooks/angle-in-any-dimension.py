@@ -45,7 +45,7 @@
 
 # %%
 # twin: GacalcProofs.Gn.existsUnique_angle
-# twin: GacalcProofs.Gn.dot_eq_magnitude_mul_cos
+# twin: GacalcProofs.Gn.scalarProduct_eq_magnitude_mul_cos
 # twin: GacalcProofs.Gn.magnitude_wedge_eq_magnitude_mul_sin
 import sympy
 
@@ -228,7 +228,7 @@ show_equal(
 )
 
 # %% [markdown]
-# Four and five are two cases. The Lean theorems `dot_eq_magnitude_mul_cos` and
-# `magnitude_wedge_eq_magnitude_mul_sin`, in `proofs/GacalcProofs/GnAngle.lean`, prove
-# both formulas for every number of coordinates at once, and `existsUnique_angle`
+# Four and five are two cases. The Lean theorems `scalarProduct_eq_magnitude_mul_cos`
+# and `magnitude_wedge_eq_magnitude_mul_sin`, in `proofs/GacalcProofs/GnAngle.lean`,
+# prove both formulas for every number of coordinates at once, and `existsUnique_angle`
 # proves that two nonzero vectors always have exactly one such angle.

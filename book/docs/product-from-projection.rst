@@ -112,7 +112,7 @@ That is
 
    \vec{\mathbf{a}} * \vec{\mathbf{b}} = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}},
 
-the identity the rest of the book leans on. (In Lean it is ``mul_eq_dot_add_wedge`` in
+the identity the rest of the book leans on. (In Lean it is ``mul_eq_scalarProduct_add_wedge`` in
 ``proofs/GacalcProofs/G2.lean``.) The projection and the rejection were in the product all along;
 the product just keeps them together, one as a number and one as an area.
 

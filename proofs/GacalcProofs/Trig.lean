@@ -14,15 +14,15 @@ namespace GacalcProofs.G3
 
 /-- **Lagrange, as a property** (object form): `(a·b)² + |a∧b|² = |a|²*|b|²` for vectors `a`, `b`. -/
 theorem lagrange_property {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    dot a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
+    scalarProduct a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [dot, normSq, wedge_table, mul, reverse, ha12, ha13, ha23, ha123,
+  simp only [scalarProduct, normSq, wedge_table, mul, reverse, ha12, ha13, ha23, ha123,
              hbs, hb12, hb13, hb23, hb123]
   linear_combination (-1 : ℝ) * GacalcProofs.lagrange_3d a.c1 a.c2 a.c3 b.c1 b.c2 b.c3
 
 /-- `cos` of the angle between two vectors, from the inner product: `(a·b)/(|a|*|b|)`. -/
-noncomputable def cos_between (a b : G3) : ℝ := dot a b / (magnitude a * magnitude b)
+noncomputable def cos_between (a b : G3) : ℝ := scalarProduct a b / (magnitude a * magnitude b)
 
 /-- `sin` of the angle between two vectors, from the outer product: `|a∧b|/(|a|*|b|)` (≥ 0). -/
 noncomputable def sin_between (a b : G3) : ℝ := magnitude (wedge a b) / (magnitude a * magnitude b)
@@ -44,7 +44,7 @@ theorem cos_sq_add_sin_sq {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b)
 theorem sandwich_preserves_cos {R : G3} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G3} :
     cos_between (sandwich R u) (sandwich R v) = cos_between u v := by
   simp only [cos_between]
-  rw [sandwich_preserves_dot hR hr, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
+  rw [sandwich_preserves_scalarProduct hR hr, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
 
 /-- **A rotation preserves the sine of the angle**: `sin(R*u*R⁻¹, R*v*R⁻¹) = sin(u, v)` for an even
     versor `R` with `|R|² ≠ 0` and ANY `u`, `v` (meaningful for vectors). The numerator `|u∧v|` is preserved by the
@@ -64,14 +64,14 @@ namespace GacalcProofs.G2
 
 /-- **Lagrange, as a property** (object form, 2D): `(a·b)² + |a∧b|² = |a|²*|b|²` for vectors `a`, `b`. -/
 theorem lagrange_property {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    dot a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
+    scalarProduct a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [dot, normSq, wedge_table, mul, reverse, has, ha12, hbs, hb12]
+  simp only [scalarProduct, normSq, wedge_table, mul, reverse, has, ha12, hbs, hb12]
   linear_combination (-1 : ℝ) * GacalcProofs.lagrange_2d a.c1 a.c2 b.c1 b.c2
 
 /-- `cos` from the inner product (2D). -/
-noncomputable def cos_between (a b : G2) : ℝ := dot a b / (magnitude a * magnitude b)
+noncomputable def cos_between (a b : G2) : ℝ := scalarProduct a b / (magnitude a * magnitude b)
 
 /-- `sin` from the outer product (2D). -/
 noncomputable def sin_between (a b : G2) : ℝ := magnitude (wedge a b) / (magnitude a * magnitude b)
@@ -91,7 +91,7 @@ theorem cos_sq_add_sin_sq {a b : G2} (ha_isv : IsVector a) (hb_isv : IsVector b)
 theorem sandwich_preserves_cos {R : G2} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G2} :
     cos_between (sandwich R u) (sandwich R v) = cos_between u v := by
   simp only [cos_between]
-  rw [sandwich_preserves_dot hR hr, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
+  rw [sandwich_preserves_scalarProduct hR hr, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
 
 /-- **A rotation preserves the sine of the angle** (2D): `sin(R*u*R⁻¹, R*v*R⁻¹) = sin(u, v)` for an
     even versor `R` with `|R|² ≠ 0` and ANY `u`, `v` (meaningful for vectors). -/

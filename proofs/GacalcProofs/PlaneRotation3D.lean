@@ -158,7 +158,7 @@ theorem cos_between_rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivec
     rotorSandwich_planeRotor θ hi hu hv, hin, hproj, div_eq_iff hvn]
   obtain ⟨his, hi1, hi2, hi3, hi123⟩ := hi
   obtain ⟨hvs, hv12, hv13, hv23, hv123⟩ := hv
-  simp only [dot, normSq, add, zero, smul, inner_vb, mul, vec, reverse, his, hi1, hi2, hi3, hi123, hvs,
+  simp only [scalarProduct, normSq, add, zero, smul, inner_vb, mul, vec, reverse, his, hi1, hi2, hi3, hi123, hvs,
     hv12, hv13, hv23, hv123]
   ring
 

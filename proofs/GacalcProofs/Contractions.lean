@@ -46,18 +46,18 @@ theorem rightContraction_same_grade (k : ℕ) (a b : G3) :
 
 /-- For two vectors (grade 1 each) the **left** contraction is the scalar dot `⟨ab⟩₀`. -/
 theorem leftContraction_vec_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    leftContraction 1 1 a b = scalar (dot a b) := by
+    leftContraction 1 1 a b = scalar (scalarProduct a b) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [leftContraction, Nat.le_refl, ↓reduceIte, rVectorPart, mul, scalar, dot, zero,
+  simp only [leftContraction, Nat.le_refl, ↓reduceIte, rVectorPart, mul, scalar, scalarProduct, zero,
     has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]
 
 /-- For two vectors the **right** contraction is likewise the scalar dot `⟨ab⟩₀`. -/
 theorem rightContraction_vec_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    rightContraction 1 1 a b = scalar (dot a b) := by
+    rightContraction 1 1 a b = scalar (scalarProduct a b) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [rightContraction, Nat.le_refl, ↓reduceIte, rVectorPart, mul, scalar, dot, zero,
+  simp only [rightContraction, Nat.le_refl, ↓reduceIte, rVectorPart, mul, scalar, scalarProduct, zero,
     has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123]
 
 /-- **Grade-0 inclusion — the Taylor-vs-Hestenes difference.** A *scalar* `α` (grade 0) left-contracted

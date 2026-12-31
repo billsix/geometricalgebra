@@ -358,13 +358,13 @@ m.dual()
 # \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}) = \vec{\mathbf{a}} \wedge
 # \vec{\mathbf{b}}$$
 #
-# The Lean theorems are `G3.mul_proj_eq_dot` and `G3.mul_eq_proj_dot_add_reject_wedge`.
-# Take
+# The Lean theorems are `G3.mul_proj_eq_scalarProduct` and
+# `G3.mul_eq_proj_scalarProduct_add_reject_wedge`. Take
 # $\vec{\mathbf{a}} = 1 * \vec{\mathbf{e}}_1 + 2 * \vec{\mathbf{e}}_2 + 2 * \vec{\mathbf{e}}_3$,
 
 # %%
-# twin: GacalcProofs.G3.mul_proj_eq_dot
-# twin: GacalcProofs.G3.mul_eq_proj_dot_add_reject_wedge
+# twin: GacalcProofs.G3.mul_proj_eq_scalarProduct
+# twin: GacalcProofs.G3.mul_eq_proj_scalarProduct_add_reject_wedge
 a_num: G = 1 * e_1 + 2 * e_2 + 2 * e_3
 a_num
 

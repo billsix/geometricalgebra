@@ -39,14 +39,14 @@ theorem normSq_ne_zero_of_wedge_left {f t : G3} (hf : IsVector f) (ht : IsVector
     (hpn : normSq (wedge f t) ≠ 0) : normSq f ≠ 0 := fun h0 => by
   have hl := lagrange_property hf ht
   rw [h0] at hl
-  exact hpn (le_antisymm (by nlinarith [sq_nonneg (dot f t)]) (normSq_nonneg (wedge f t)))
+  exact hpn (le_antisymm (by nlinarith [sq_nonneg (scalarProduct f t)]) (normSq_nonneg (wedge f t)))
 
 /-- The same for the second vector of the plane. -/
 theorem normSq_ne_zero_of_wedge_right {f t : G3} (hf : IsVector f) (ht : IsVector t)
     (hpn : normSq (wedge f t) ≠ 0) : normSq t ≠ 0 := fun h0 => by
   have hl := lagrange_property hf ht
   rw [h0] at hl
-  exact hpn (le_antisymm (by nlinarith [sq_nonneg (dot f t)]) (normSq_nonneg (wedge f t)))
+  exact hpn (le_antisymm (by nlinarith [sq_nonneg (scalarProduct f t)]) (normSq_nonneg (wedge f t)))
 
 /-! ### `from` lies in the `from ∧ to` plane -/
 
@@ -175,12 +175,12 @@ theorem project_perp_reject {B v : G3} (hB : IsBivector B) (hv : IsVector v) (hn
 theorem scalar_mul_four_vectors {x y z w : G3} (hx : IsVector x) (hy : IsVector y) (hz : IsVector z)
     (hw : IsVector w) :
     (mul (mul (mul x y) z) (reverse w)).s
-      = dot x y * dot z w - dot x z * dot y w + dot x w * dot y z := by
+      = scalarProduct x y * scalarProduct z w - scalarProduct x z * scalarProduct y w + scalarProduct x w * scalarProduct y z := by
   obtain ⟨x1, x2, x3, rfl⟩ := exists_vec hx
   obtain ⟨y1, y2, y3, rfl⟩ := exists_vec hy
   obtain ⟨z1, z2, z3, rfl⟩ := exists_vec hz
   obtain ⟨w1, w2, w3, rfl⟩ := exists_vec hw
-  simp only [dot, mul, reverse, vec]
+  simp only [scalarProduct, mul, reverse, vec]
   ring
 
 /-- **Orthogonality core (`√`-free):** the *un-normalized* rotated in-plane vector
@@ -208,10 +208,10 @@ theorem inplane_perp_reject {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv
     rw [reject_eq_smul]
     refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [smul, mul, reverse, wedge_table, vec] <;> ring
   obtain ⟨hRf, hRt, -⟩ := reject_plane_perp hf ht hv hn
-  have hPR : dot (project_onto (wedge f t) v) (reject (wedge f t) v) = 0 := by
+  have hPR : scalarProduct (project_onto (wedge f t) v) (reject (wedge f t) v) = 0 := by
     have h := project_perp_reject (isBivector_wedge hf ht) hv hn
     rwa [reverse_of_isVector hRv] at h
-  rw [scalar_mul_four_vectors hPv hf ht hRv, dot_comm t, dot_comm f, hRf, hRt, hPR]
+  rw [scalar_mul_four_vectors hPv hf ht hRv, scalarProduct_comm t, scalarProduct_comm f, hRf, hRt, hPR]
   ring
 
 /-- **Plane Pythagoras:** `|project_B v|² + |reject_B v|² = |v|²` for a nondegenerate plane `B`. The
@@ -375,10 +375,10 @@ theorem fhat_that_eq_reverse_mul_inverse {f t : G3} (hf : IsVector f) (ht : IsVe
     `|a|*|b| + a·b` plus the bivector `b∧a`, so `|versorFromVectors a b|² = (|a|*|b| + a·b)² + |a∧b|²`. -/
 theorem normSq_versorFromVectors_eq {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     normSq (versorFromVectors a b)
-      = (magnitude a * magnitude b + dot a b) ^ 2 + normSq (wedge a b) := by
+      = (magnitude a * magnitude b + scalarProduct a b) ^ 2 + normSq (wedge a b) := by
   obtain ⟨ha_s, ha_c12, ha_c13, ha_c23, ha_c123⟩ := ha
   obtain ⟨hb_s, hb_c12, hb_c13, hb_c23, hb_c123⟩ := hb
-  simp only [normSq, versorFromVectors, add, mul, smul, one, reverse, dot, wedge_table, ha_s, ha_c12, ha_c13,
+  simp only [normSq, versorFromVectors, add, mul, smul, one, reverse, scalarProduct, wedge_table, ha_s, ha_c12, ha_c13,
     ha_c23, ha_c123, hb_s, hb_c12, hb_c13, hb_c23, hb_c123]
   ring
 
@@ -390,7 +390,7 @@ theorem normSq_versorFromVectors_eq {a b : G3} (ha : IsVector a) (hb : IsVector 
     (Normalizing the versor in Python needs exactly this identity.) -/
 theorem normSq_versorFromVectors {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     normSq (versorFromVectors a b)
-      = 2 * magnitude a * magnitude b * (magnitude a * magnitude b + dot a b) := by
+      = 2 * magnitude a * magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
   have hl := lagrange_property ha hb
   rw [← magnitude_sq_eq_normSq a, ← magnitude_sq_eq_normSq b] at hl
   rw [normSq_versorFromVectors_eq ha hb]
@@ -399,7 +399,7 @@ theorem normSq_versorFromVectors {a b : G3} (ha : IsVector a) (hb : IsVector b) 
 /-- The from-vectors versor is nonzero when `a`, `b` are nonzero and not antiparallel — the geometric
     reading of the `normSq (versorFromVectors a b) ≠ 0` guard carried by the whole chain. -/
 theorem normSq_versorFromVectors_ne_zero {a b : G3} (ha : IsVector a) (hb : IsVector b)
-    (hna : normSq a ≠ 0) (hnb : normSq b ≠ 0) (h : magnitude a * magnitude b + dot a b ≠ 0) :
+    (hna : normSq a ≠ 0) (hnb : normSq b ≠ 0) (h : magnitude a * magnitude b + scalarProduct a b ≠ 0) :
     normSq (versorFromVectors a b) ≠ 0 := by
   rw [normSq_versorFromVectors ha hb]
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero (magnitude_ne_zero_of_normSq_ne_zero hna))
@@ -408,20 +408,20 @@ theorem normSq_versorFromVectors_ne_zero {a b : G3} (ha : IsVector a) (hb : IsVe
 /-- **A nondegenerate plane keeps the versor nonzero:** `|f∧t|² ≠ 0` gives `|f|*|t| + f·t ≠ 0`. By Lagrange,
     `(f·t)² + |f∧t|² = |f|²*|t|²`; were `f·t = −|f|*|t|`, the two squares would be equal and `|f∧t|²` would
     be `0`. -/
-theorem magnitude_mul_add_dot_ne_zero_of_wedge {f t : G3} (hf : IsVector f) (ht : IsVector t)
-    (hpn : normSq (wedge f t) ≠ 0) : magnitude f * magnitude t + dot f t ≠ 0 := by
+theorem magnitude_mul_add_scalarProduct_ne_zero_of_wedge {f t : G3} (hf : IsVector f) (ht : IsVector t)
+    (hpn : normSq (wedge f t) ≠ 0) : magnitude f * magnitude t + scalarProduct f t ≠ 0 := by
   intro h
   have hl := lagrange_property hf ht
   have hm : (magnitude f * magnitude t) ^ 2 = normSq f * normSq t := by
     rw [mul_pow, magnitude_sq_eq_normSq, magnitude_sq_eq_normSq]
-  have hd : dot f t = -(magnitude f * magnitude t) := by linarith
+  have hd : scalarProduct f t = -(magnitude f * magnitude t) := by linarith
   rw [hd] at hl
   exact hpn (by linear_combination hl - hm)
 
 /-- **Route-equivalence (route P = route V):** the projection-formula rotation equals the versor
     sandwich, `projRotation f t v = sandwich (versorFromVectors f t) v`, for nonzero vectors `f`, `t`, a
     nondegenerate plane (`|f∧t|² ≠ 0`, which keeps the versor nonzero:
-    `magnitude_mul_add_dot_ne_zero_of_wedge`) and any vector `v`. Structural: split `v = project + reject`, send the in-plane part
+    `magnitude_mul_add_scalarProduct_ne_zero_of_wedge`) and any vector `v`. Structural: split `v = project + reject`, send the in-plane part
     through `R*P*R⁻¹ = P (R̃*R⁻¹) = P f̂ t̂` (anticommutation + `f̂ t̂ = R̃*R⁻¹`) and fix the ⊥ part
     `R Rⱼ R⁻¹ = Rⱼ` (commutation). This is the projection-formula sibling of `sandwich_carries_from_to`
     (route V), confirming the Python `transforms.projection_rotation` docstring's "both agree." -/
@@ -431,7 +431,7 @@ theorem projRotation_eq_sandwich {f t v : G3} (hf : IsVector f) (ht : IsVector t
   have hfn := normSq_ne_zero_of_wedge_left hf ht hpn
   have htn := normSq_ne_zero_of_wedge_right hf ht hpn
   have hrn : normSq (versorFromVectors f t) ≠ 0 :=
-    normSq_versorFromVectors_ne_zero hf ht hfn htn (magnitude_mul_add_dot_ne_zero_of_wedge hf ht hpn)
+    normSq_versorFromVectors_ne_zero hf ht hfn htn (magnitude_mul_add_scalarProduct_ne_zero_of_wedge hf ht hpn)
   have hAt := fhat_that_eq_reverse_mul_inverse hf ht hfn htn hrn
   -- In-plane: `sandwich R P = P f̂ t̂`.
   have hI : sandwich (versorFromVectors f t) (project_onto (wedge f t) v)

@@ -72,10 +72,10 @@ theorem rotorSandwich_normalize (R v : G2) : rotorSandwich (normalize R) v = san
     GacalcProofs.G2.smul_smul, hk, GacalcProofs.G2.mul_smul (1 / normSq R) (mul R v) (reverse R)]
 
 /-- The rotor sandwich preserves the dot product (for a rotor) — via the bridge to the versor result. -/
-theorem rotorSandwich_preserves_dot {R : G2} (hR : IsRotor R) {u v : G2} :
-    dot (rotorSandwich R u) (rotorSandwich R v) = dot u v := by
+theorem rotorSandwich_preserves_scalarProduct {R : G2} (hR : IsRotor R) {u v : G2} :
+    scalarProduct (rotorSandwich R u) (rotorSandwich R v) = scalarProduct u v := by
   rw [← sandwich_eq_rotorSandwich_of_isRotor hR, ← sandwich_eq_rotorSandwich_of_isRotor hR,
-    sandwich_preserves_dot hR.1 (normSq_ne_zero_of_isRotor hR)]
+    sandwich_preserves_scalarProduct hR.1 (normSq_ne_zero_of_isRotor hR)]
 
 /-- The rotor sandwich preserves the squared magnitude (for a rotor). -/
 theorem rotorSandwich_preserves_normSq {R : G2} (hR : IsRotor R) {v : G2} :
@@ -125,10 +125,10 @@ theorem rotorSandwich_rotorFromVectors_carries_from_to {a b : G2} (ha : IsVector
     `|a|*|b| + a·b` plus the bivector `b∧a`, so `|versorFromVectors a b|² = (|a|*|b| + a·b)² + |a∧b|²`. -/
 theorem normSq_versorFromVectors_eq {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     normSq (versorFromVectors a b)
-      = (magnitude a * magnitude b + dot a b) ^ 2 + normSq (wedge a b) := by
+      = (magnitude a * magnitude b + scalarProduct a b) ^ 2 + normSq (wedge a b) := by
   obtain ⟨ha_s, ha_c12⟩ := ha
   obtain ⟨hb_s, hb_c12⟩ := hb
-  simp only [normSq, versorFromVectors, add, mul, smul, one, reverse, dot, wedge_table, ha_s, ha_c12, hb_s,
+  simp only [normSq, versorFromVectors, add, mul, smul, one, reverse, scalarProduct, wedge_table, ha_s, ha_c12, hb_s,
     hb_c12]
   ring
 
@@ -140,7 +140,7 @@ theorem normSq_versorFromVectors_eq {a b : G2} (ha : IsVector a) (hb : IsVector 
     (Normalizing the versor in Python needs exactly this identity.) -/
 theorem normSq_versorFromVectors {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     normSq (versorFromVectors a b)
-      = 2 * magnitude a * magnitude b * (magnitude a * magnitude b + dot a b) := by
+      = 2 * magnitude a * magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
   have hl := lagrange_property ha hb
   rw [← magnitude_sq_eq_normSq a, ← magnitude_sq_eq_normSq b] at hl
   rw [normSq_versorFromVectors_eq ha hb]
@@ -149,7 +149,7 @@ theorem normSq_versorFromVectors {a b : G2} (ha : IsVector a) (hb : IsVector b) 
 /-- The from-vectors versor is nonzero when `a`, `b` are nonzero and not antiparallel — the geometric
     reading of the `normSq (versorFromVectors a b) ≠ 0` guard carried by the whole chain. -/
 theorem normSq_versorFromVectors_ne_zero {a b : G2} (ha : IsVector a) (hb : IsVector b)
-    (hna : normSq a ≠ 0) (hnb : normSq b ≠ 0) (h : magnitude a * magnitude b + dot a b ≠ 0) :
+    (hna : normSq a ≠ 0) (hnb : normSq b ≠ 0) (h : magnitude a * magnitude b + scalarProduct a b ≠ 0) :
     normSq (versorFromVectors a b) ≠ 0 := by
   rw [normSq_versorFromVectors ha hb]
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero (magnitude_ne_zero_of_normSq_ne_zero hna))
@@ -204,10 +204,10 @@ theorem rotorSandwich_normalize (R v : G3) : rotorSandwich (normalize R) v = san
     GacalcProofs.G3.smul_smul, hk, GacalcProofs.G3.mul_smul (1 / normSq R) (mul R v) (reverse R)]
 
 /-- The rotor sandwich preserves the dot product (for a rotor) — via the bridge to the versor result. -/
-theorem rotorSandwich_preserves_dot {R : G3} (hR : IsRotor R) {u v : G3} :
-    dot (rotorSandwich R u) (rotorSandwich R v) = dot u v := by
+theorem rotorSandwich_preserves_scalarProduct {R : G3} (hR : IsRotor R) {u v : G3} :
+    scalarProduct (rotorSandwich R u) (rotorSandwich R v) = scalarProduct u v := by
   rw [← sandwich_eq_rotorSandwich_of_isRotor hR, ← sandwich_eq_rotorSandwich_of_isRotor hR,
-    sandwich_preserves_dot hR.1 (normSq_ne_zero_of_isRotor hR)]
+    sandwich_preserves_scalarProduct hR.1 (normSq_ne_zero_of_isRotor hR)]
 
 /-- The rotor sandwich preserves the squared magnitude (for a rotor). -/
 theorem rotorSandwich_preserves_normSq {R : G3} (hR : IsRotor R) {v : G3} :

@@ -44,18 +44,18 @@ batch also holds the inner product and the reverse.
    `outer_vec_coords` in `GnG2G3.lean` from the reference document. Re-prove
    `toG2_wedge` as a chain: `outer_vec` (backwards), `toG2_outer`, and nothing else.
    Mark each with `-- chain` on the line above.
-2. **The dot of two vectors, `n = 2`**: from `dot a b = (a * b) ∅` through
+2. **The dot of two vectors, `n = 2`**: from `scalarProduct a b = (a * b) ∅` through
    `vector_eq_coords`, the basis products and the coefficient of `1`, to
-   `a₁*b₁ + a₂*b₂`; then `toG2_dot` and `G2.dot_vec`.
-3. **`a*b = a·b + a∧b`, `n = 2`**: `G2.mul_eq_dot_add_wedge` proved from
-   `Gn.mul_eq_dot_add_wedge` by `ofG2`, `toG2_mul`, `toG2_add`, `toG2_dot`, `toG2_outer`
-   and `toG2_ofG2`. `G2.lean` cannot import `Gn.lean`, so the chain is a theorem in
-   `GnG2G3.lean` with the same statement under a `Gn`-side name only if the maintainer
-   accepts a second name; otherwise state it as
-   `toG2 (a * b) = G2.add (G2.scalar (dot a b)) (G2.wedge (toG2 a) (toG2 b))`, which is
-   a new statement. The agent chose the new statement, as `toG2_mul_of_vectors` or a
-   name in that style, and left `G2.mul_eq_dot_add_wedge` and its proof alone; the
-   maintainer may ask for the other.
+   `a₁*b₁ + a₂*b₂`; then `toG2_scalarProduct` and `G2.scalarProduct_vec`.
+3. **`a*b = a·b + a∧b`, `n = 2`**: `G2.mul_eq_scalarProduct_add_wedge` proved from
+   `Gn.mul_eq_scalarProduct_add_wedge` by `ofG2`, `toG2_mul`, `toG2_add`,
+   `toG2_scalarProduct`, `toG2_outer` and `toG2_ofG2`. `G2.lean` cannot import
+   `Gn.lean`, so the chain is a theorem in `GnG2G3.lean` with the same statement under a
+   `Gn`-side name only if the maintainer accepts a second name; otherwise state it as
+   `toG2 (a * b) = G2.add (G2.scalar (scalarProduct a b)) (G2.wedge (toG2 a) (toG2 b))`,
+   which is a new statement. The agent chose the new statement, as `toG2_mul_of_vectors`
+   or a name in that style, and left `G2.mul_eq_scalarProduct_add_wedge` and its proof
+   alone; the maintainer may ask for the other.
 4. **The inner product and the reverse, `n = 2`**: `toG2_inner` and `toG2_reverse` as
    chains (the reverse from `reverse_eq_sum_gradePart`), and the dot of two vectors
    again from `inner`, ending through `inner_vec`.

@@ -100,9 +100,9 @@ theorem rotPlane_sub (c s : ℝ) (u v : G2) :
 
 /-- **`rotPlane` preserves the dot product** when `c² + s² = 1` (it is a rotation): the cross terms
     cancel and `(c²+s²)` scales the in-plane part back to itself. -/
-theorem rotPlane_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G2) :
-    dot (rotPlane c s u) (rotPlane c s v) = dot u v := by
-  simp only [dot, rotPlane, mul]
+theorem rotPlane_preserves_scalarProduct (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G2) :
+    scalarProduct (rotPlane c s u) (rotPlane c s v) = scalarProduct u v := by
+  simp only [scalarProduct, rotPlane, mul]
   linear_combination (u.c1 * v.c1 + u.c2 * v.c2) * hcs
 
 /-! ### Projection and rejection are equivariant under the plane rotation
@@ -116,7 +116,7 @@ theorem rotPlane_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G2) 
 theorem proj_rotPlane_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (a b : G2) :
     proj (rotPlane c s a) (rotPlane c s b) = rotPlane c s (proj a b) := by
   simp only [proj, rotPlane_smul]
-  rw [rotPlane_preserves_dot c s hcs b a, rotPlane_preserves_dot c s hcs a a]
+  rw [rotPlane_preserves_scalarProduct c s hcs b a, rotPlane_preserves_scalarProduct c s hcs a a]
 
 /-- The **vector rejection** (perpendicular component) `b − proj_a b`. For a vector `a` with
     `a·a ≠ 0` this equals the Hestenes rejection `(b∧a)a⁻¹` (`reject_vec_eq`). -/
@@ -160,7 +160,7 @@ theorem rotPlane_inv (c s s' : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (h : s' + s = 0) (
     multivector `v` and `m ≠ 0` — the elementary step done along `e₁`, where no product is
     needed to project. -/
 theorem proj_onto_x_axis (m : ℝ) (hm : m ≠ 0) (v : G2) : proj (vec m 0) v = vec v.c1 0 := by
-  simp only [proj, dot, mul, smul, vec]
+  simp only [proj, scalarProduct, mul, smul, vec]
   ext <;> field_simp <;> ring
 
 /-- **Rejection from the x-axis is "keep the y-component":** `reject (m*e₁) v = (0, v₂)` for a
@@ -247,10 +247,10 @@ theorem reject_vec_eq_coord (a1 a2 b1 b2 : ℝ) (ha : a1 ^ 2 + a2 ^ 2 ≠ 0) :
     reject (vec a1 a2) (vec b1 b2)
       = sub (vec b1 b2) (proj (vec a1 a2) (vec b1 b2)) := by
   have hnorm : normSq (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := normSq_vec a1 a2
-  have hdaa : dot (vec a1 a2) (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := by rw [dot_vec]; ring
+  have hdaa : scalarProduct (vec a1 a2) (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := by rw [scalarProduct_vec]; ring
   have hsplit : wedge (vec b1 b2) (vec a1 a2)
-      = sub (mul (vec b1 b2) (vec a1 a2)) (scalar (dot (vec b1 b2) (vec a1 a2))) := by
-    rw [mul_eq_dot_add_wedge (isVector_vec b1 b2) (isVector_vec a1 a2)]
+      = sub (mul (vec b1 b2) (vec a1 a2)) (scalar (scalarProduct (vec b1 b2) (vec a1 a2))) := by
+    rw [mul_eq_scalarProduct_add_wedge (isVector_vec b1 b2) (isVector_vec a1 a2)]
     simp only [sub, add, scalar]; ext <;> ring
   have hinv : mul (vec a1 a2) (inverse (vec a1 a2)) = one := by
     rw [inverse, reverse_vec, mul_smul, hnorm,
@@ -279,11 +279,11 @@ theorem reject_vec_eq {a b : G2} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha
 /-- **The projection and the rejection meet at a right angle** (𝒢₂): `proj_a b · reject_a b = 0`, for
     vectors with `|a|² ≠ 0`. The projection is a number times `a`, and the rejection is ⊥ `a`. -/
 theorem proj_perp_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
-    dot (proj a b) (reject a b) = 0 := by
-  have hdaa : dot a a ≠ 0 := by rw [dot_self_vec_eq_normSq ha]; exact han
-  rw [reject_vec_eq ha hb han, dot_comm]
-  show dot (sub b (proj a b)) (smul _ a) = 0
-  rw [dot_smul_right, reject_perp_dot a b hdaa, MulZeroClass.mul_zero]
+    scalarProduct (proj a b) (reject a b) = 0 := by
+  have hdaa : scalarProduct a a ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq ha]; exact han
+  rw [reject_vec_eq ha hb han, scalarProduct_comm]
+  show scalarProduct (sub b (proj a b)) (smul _ a) = 0
+  rw [scalarProduct_smul_right, reject_perp_scalarProduct a b hdaa, MulZeroClass.mul_zero]
 
 -- twin: GacalcProofs.G2.normSq_eq_proj_add_reject
 /-- **Pythagoras for the two parts of a vector** (𝒢₂; the book's `eq-pythagoras`):

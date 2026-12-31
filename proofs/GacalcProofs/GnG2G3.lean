@@ -81,8 +81,8 @@ theorem toG2_normSq (A : Gn 2) : G2.normSq (toG2 A) = normSq A := by
 theorem toG2_magnitude (A : Gn 2) : G2.magnitude (toG2 A) = magnitude A := by
   rw [G2.magnitude, toG2_normSq]; rfl
 
-theorem toG2_dot (a b : Gn 2) : G2.dot (toG2 a) (toG2 b) = dot a b := by
-  rw [G2.dot, ← toG2_mul]; rfl
+theorem toG2_scalarProduct (a b : Gn 2) : G2.scalarProduct (toG2 a) (toG2 b) = scalarProduct a b := by
+  rw [G2.scalarProduct, ← toG2_mul]; rfl
 
 theorem isVector_toG2 {a : Gn 2} (ha : IsVector a) : G2.IsVector (toG2 a) :=
   ⟨ha _ (by decide), ha _ (by decide)⟩
@@ -104,8 +104,8 @@ theorem cos_between_toG2 {a b : Gn 2} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 
     (h : IsAngleBetween θ a b) : G2.cos_between (toG2 a) (toG2 b) = Real.cos θ := by
   have hma := (magnitude_pos ha0).ne'
   have hmb := (magnitude_pos hb0).ne'
-  rw [G2.cos_between, toG2_dot, toG2_magnitude, toG2_magnitude,
-    dot_eq_magnitude_mul_cos ha ha0 h]
+  rw [G2.cos_between, toG2_scalarProduct, toG2_magnitude, toG2_magnitude,
+    scalarProduct_eq_magnitude_mul_cos ha ha0 h]
   field_simp
 
 /-- **`Trig.lean`'s sine is the sine of the right triangle's angle**, at `n = 2`. -/
@@ -211,8 +211,8 @@ theorem toG3_normSq (A : Gn 3) : G3.normSq (toG3 A) = normSq A := by
 theorem toG3_magnitude (A : Gn 3) : G3.magnitude (toG3 A) = magnitude A := by
   rw [G3.magnitude, toG3_normSq]; rfl
 
-theorem toG3_dot (a b : Gn 3) : G3.dot (toG3 a) (toG3 b) = dot a b := by
-  rw [G3.dot, ← toG3_mul]; rfl
+theorem toG3_scalarProduct (a b : Gn 3) : G3.scalarProduct (toG3 a) (toG3 b) = scalarProduct a b := by
+  rw [G3.scalarProduct, ← toG3_mul]; rfl
 
 theorem isVector_toG3 {a : Gn 3} (ha : IsVector a) : G3.IsVector (toG3 a) :=
   ⟨ha _ (by decide), ha _ (by decide), ha _ (by decide), ha _ (by decide), ha _ (by decide)⟩
@@ -242,8 +242,8 @@ theorem cos_between_toG3 {a b : Gn 3} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 
     (h : IsAngleBetween θ a b) : G3.cos_between (toG3 a) (toG3 b) = Real.cos θ := by
   have hma := (magnitude_pos ha0).ne'
   have hmb := (magnitude_pos hb0).ne'
-  rw [G3.cos_between, toG3_dot, toG3_magnitude, toG3_magnitude,
-    dot_eq_magnitude_mul_cos ha ha0 h]
+  rw [G3.cos_between, toG3_scalarProduct, toG3_magnitude, toG3_magnitude,
+    scalarProduct_eq_magnitude_mul_cos ha ha0 h]
   field_simp
 
 /-- **`Trig.lean`'s sine is the sine of the right triangle's angle**, at `n = 3`. -/

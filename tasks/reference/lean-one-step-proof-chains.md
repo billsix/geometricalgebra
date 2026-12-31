@@ -229,7 +229,7 @@ file; none is in the tree.
 | linearity of the grade part | `gradePart_add`, `gradePart_smul`, `gradePart_neg` | no (`gradePart_zero` only) | built |
 | the grade of a blade | `gradePart_e_of_card`, `gradePart_e_of_card_ne` | no | built |
 | linearity of the reverse | `Gn.reverse_sub`, `Gn.reverse_smul`, `Gn.reverse_one` | yes; no `reverse_add` | yes |
-| change of representation | `toG2_add`/`_sub`/`_neg`/`_smul` (`rfl`), `toG2_mul`, `toG2_one`, `toG2_reverse`, `toG2_normSq`, `toG2_magnitude`, `toG2_dot`, and the `toG3_` set | yes | yes, each by `rw` |
+| change of representation | `toG2_add`/`_sub`/`_neg`/`_smul` (`rfl`), `toG2_mul`, `toG2_one`, `toG2_reverse`, `toG2_normSq`, `toG2_magnitude`, `toG2_scalarProduct`, and the `toG3_` set | yes | yes, each by `rw` |
 | change of representation | `toG2_gradePart`, `toG2_outer`, `toG2_inner`, `toG2` of a basis blade (`toG2_e12`), `toG2 (Gn.vec x)`, the converse of `isVector_toG2`, every `toG3_` twin, all of `G1` | no | `toG2_gradePart`, `toG2_outer`, `toG2_inner`, `toG2_e12` built |
 
 `toG2_mul` and `toG3_mul` are usable as one step and are themselves close to chains
@@ -247,14 +247,14 @@ the symbolic end does not exist, so a chain cannot start in `Gn`.
 | the grade part | `gradePart` | `rVectorPart` (`GradeProjection.lean`) | `toG2_gradePart` | link built in scratch only |
 | the outer product, any grades | `outer` | `G2.wedge`, `G3.wedge` | `toG2_outer` | link built in scratch only, for `n = 2` |
 | the wedge of two vectors | `outer_vec`, `wedge` | `G2.wedge` on vectors | the worked chain | compiled in scratch, `n = 2` |
-| the dot of two vectors | `dot`, `dot_vec` (`∑ i, x i * y i`) | `G2.dot_vec`, `G3.dot_vec` | `toG2_dot`; `toG2 (vec x)` missing | one link missing |
+| the dot of two vectors | `scalarProduct`, `scalarProduct_vec` (`∑ i, x i * y i`) | `G2.scalarProduct_vec`, `G3.scalarProduct_vec` | `toG2_scalarProduct`; `toG2 (vec x)` missing | one link missing |
 | the inner product, any grades | `inner`; `inner_vec` | none: `G2`/`G3` have no `inner` | `toG2_inner` | needs the definition (the other task) |
-| `a*b = a·b + a∧b` | `Gn.mul_eq_dot_add_wedge` | `G2.mul_eq_dot_add_wedge`, `G3.mul_eq_dot_add_wedge` | `toG2_mul`, `toG2_dot`, `toG2_wedge`, `toG2_add`, `toG2_one`; `ofG2` with the converse of `isVector_toG2` missing | one link missing; then the `G2` theorem follows from the `Gn` one in about six rewrites |
+| `a*b = a·b + a∧b` | `Gn.mul_eq_scalarProduct_add_wedge` | `G2.mul_eq_scalarProduct_add_wedge`, `G3.mul_eq_scalarProduct_add_wedge` | `toG2_mul`, `toG2_scalarProduct`, `toG2_wedge`, `toG2_add`, `toG2_one`; `ofG2` with the converse of `isVector_toG2` missing | one link missing; then the `G2` theorem follows from the `Gn` one in about six rewrites |
 | the reverse | `reverse`, `reverse_mul` | `G2.reverse`, `reverse_mul` | `toG2_reverse` | link exists |
 | `\|A\|²`, the magnitude | `normSq`, `normSq_eq_sum` | `G2.normSq`, `normSq_eq_sum_sq` | `toG2_normSq`, `toG2_magnitude` | links exist, and `toG2_normSq` is already four rewrites |
 | `I²` | `Gn.I_sq` | `G1.I_sq`, `G2.I_sq`, `G3.I_sq` | `toG2 I = G2.I` missing | one link missing |
-| Lagrange, Cauchy–Schwarz | `Gn.lagrange`, `abs_dot_le` | `lagrange_2d`, `lagrange_property` | the dot and wedge links | after those |
-| the angle's cosine and sine | `dot_eq_magnitude_mul_cos`, `magnitude_wedge_eq_magnitude_mul_sin` | `cos_between`, `sin_between` | `cos_between_toG2`, `sin_between_toG2` and the `toG3` pair | exist, as `rw` then `field_simp` |
+| Lagrange, Cauchy–Schwarz | `Gn.lagrange`, `abs_scalarProduct_le` | `lagrange_2d`, `lagrange_property` | the dot and wedge links | after those |
+| the angle's cosine and sine | `scalarProduct_eq_magnitude_mul_cos`, `magnitude_wedge_eq_magnitude_mul_sin` | `cos_between`, `sin_between` | `cos_between_toG2`, `sin_between_toG2` and the `toG3` pair | exist, as `rw` then `field_simp` |
 | area, volume | `wedgeList`, `magnitude_wedgeList_cons` | `Measures.area`, `volume` | `wedgeVec_eq_outer`, then the outer link | after the outer link |
 | the dual | none | `G1`/`G2`/`G3` `dual` | — | blocked |
 | the inverse of a vector, of a versor | none (`vec_mul_self` only) | `Sandwich.inverse`, `G1.inverse` | — | blocked |

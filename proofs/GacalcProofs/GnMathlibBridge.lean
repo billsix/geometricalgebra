@@ -31,8 +31,8 @@ theorem isAngleBetween_iff_angle {x y : EuclideanSpace ℝ (Fin n)} (hx : x ≠ 
   have hy0 : vec y ≠ 0 := fun h => hy (by ext i; simpa using congrFun h {i})
   obtain ⟨φ, hφ, huniq⟩ := existsUnique_angle (isVector_vec x) (isVector_vec y) hx0 hy0
   have hang : φ = InnerProductGeometry.angle x y := by
-    have h1 := dot_eq_magnitude_mul_cos (isVector_vec x) hx0 hφ
-    rw [magnitude_vec, magnitude_vec, dot_vec] at h1
+    have h1 := scalarProduct_eq_magnitude_mul_cos (isVector_vec x) hx0 hφ
+    rw [magnitude_vec, magnitude_vec, scalarProduct_vec] at h1
     have h2 : (Inner.inner ℝ x y : ℝ) = ∑ i, x i * y i := by simp [PiLp.inner_apply, mul_comm]
     have h3 : Real.cos φ = Real.cos (InnerProductGeometry.angle x y) := by
       rw [InnerProductGeometry.cos_angle]

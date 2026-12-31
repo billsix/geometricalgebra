@@ -9,7 +9,7 @@ import GacalcProofs.Versor2D
     * the **property form** (`GacalcProofs.G2.cos_between` / `sin_between`, Trig.lean) — sin/cos read
       off the inner/outer products, `cos(θ) = (a·b)/(|a|*|b|)`, `sin(θ) = |a∧b|/(|a|*|b|)` (the latter
       UNSIGNED, the Python `abs_sin`); and
-    * the **angle form** (`uvec_dot` / `uvec_wedge`, Rotation2D.lean) — for unit vectors at angles
+    * the **angle form** (`uvec_scalarProduct` / `uvec_wedge`, Rotation2D.lean) — for unit vectors at angles
       `α, β`, `(uvec α · uvec β) = cos(β−α)` and `(uvec α ∧ uvec β).c12 = sin(β−α)`.
 
     It also gives the **signed** 2D sine (the Python `g2.Vector.sine`, `(a∧b).c12 / (|a|*|b|)`) a Lean
@@ -18,18 +18,18 @@ import GacalcProofs.Versor2D
 
     The *fixed-grade = graded-part* half of Phase 4 needs no new theorem here: that dot is the grade-0
     part and wedge the grade-2 part of the product is already
-    `GacalcProofs.G2.mul_eq_dot_add_wedge`. See `tasks/reference/lean-ga-proof-architecture.md`. -/
+    `GacalcProofs.G2.mul_eq_scalarProduct_add_wedge`. See `tasks/reference/lean-ga-proof-architecture.md`. -/
 
 namespace GacalcProofs
 
 open Real
 
 /-- **`cos_between` of two unit vectors is the angle cosine** — ties the property-form
-    `G2.cos_between` to the angle form `uvec_dot`. -/
+    `G2.cos_between` to the angle form `uvec_scalarProduct`. -/
 theorem cos_between_uvec (α β : ℝ) :
     G2.cos_between (uvec α) (uvec β) = cos (β - α) := by
-  simp only [G2.cos_between, magnitude_uvec, mul_one, div_one, G2.dot]
-  exact uvec_dot α β
+  simp only [G2.cos_between, magnitude_uvec, mul_one, div_one, G2.scalarProduct]
+  exact uvec_scalarProduct α β
 
 /-- The **signed** 2D sine of the angle from `a` to `b` (the Python `g2.Vector.sine`): the e₁₂
     coefficient of the wedge over the magnitudes. Sign = turn direction (swapping `a`, `b` negates it);

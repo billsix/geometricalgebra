@@ -38,14 +38,14 @@ theorem even_add_odd (a : G2) : add (evenPart a) (oddPart a) = a := by
 
     Python defines the products AS grade projections of the geometric product
     (`inner_product = ⟨a*b⟩_|r−s|`, `outer_product = ⟨a*b⟩_(r+s)`, `scalar_product = ⟨a*b⟩₀`); the Lean
-    `dot`/`wedge` are coordinate-level for speed. These bridges record that the coordinate forms ARE the
+    `scalarProduct`/`wedge` are coordinate-level for speed. These bridges record that the coordinate forms ARE the
     grade projections. See `tasks/reference/lean-ga-proof-architecture.md` → "Scalars into the algebra". -/
 
-/-- **Lean's `dot` is the grade-0 part of the geometric product** — Python's
-    `scalar_product = ⟨a*b⟩₀`: `scalar (a·b) = ⟨a b⟩₀`. (`dot` reads `(a b).s`; this names it as a grade
+/-- **Lean's `scalarProduct` is the grade-0 part of the geometric product** — Python's
+    `scalar_product = ⟨a*b⟩₀`: `scalar (a·b) = ⟨a b⟩₀`. (`scalarProduct` reads `(a b).s`; this names it as a grade
     projection.) Holds for all multivectors; it is the book's dot product only for two vectors. -/
-theorem dot_eq_rVectorPart_zero (a b : G2) : scalar (dot a b) = rVectorPart 0 (mul a b) := by
-  simp only [scalar, dot, rVectorPart, smul, one]; ext <;> ring
+theorem scalarProduct_eq_rVectorPart_zero (a b : G2) : scalar (scalarProduct a b) = rVectorPart 0 (mul a b) := by
+  simp only [scalar, scalarProduct, rVectorPart, smul, one]; ext <;> ring
 
 /-- **The wedge of two vectors is the grade-2 part of their geometric product** — Python's
     `outer_product = ⟨a*b⟩_(r+s)` with `r = s = 1`: `a∧b = ⟨a b⟩₂` for vectors. -/
@@ -81,11 +81,11 @@ theorem even_add_odd (a : G3) : add (evenPart a) (oddPart a) = a := by
 
 /-! ### dot and wedge as grade projections (the Python `r_vector_part` view) — see the G2 note above -/
 
-/-- **Lean's `dot` is the grade-0 part of the geometric product** (3D) — Python
+/-- **Lean's `scalarProduct` is the grade-0 part of the geometric product** (3D) — Python
     `scalar_product = ⟨a*b⟩₀`: `scalar (a·b) = ⟨a b⟩₀`. Holds for all multivectors; it is the book's dot
     product only for two vectors. -/
-theorem dot_eq_rVectorPart_zero (a b : G3) : scalar (dot a b) = rVectorPart 0 (mul a b) := by
-  simp only [scalar, dot, rVectorPart, zero]
+theorem scalarProduct_eq_rVectorPart_zero (a b : G3) : scalar (scalarProduct a b) = rVectorPart 0 (mul a b) := by
+  simp only [scalar, scalarProduct, rVectorPart, zero]
 
 /-- **The wedge of two vectors is the grade-2 part of their geometric product** (3D) — Python
     `outer_product = ⟨a*b⟩_(r+s)` with `r = s = 1`: `a∧b = ⟨a b⟩₂` for vectors. -/

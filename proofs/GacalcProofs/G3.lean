@@ -163,7 +163,7 @@ theorem wedge_table (a b : G3) : wedge a b =
 
 /-- The scalar product ⟨A B⟩₀ — the scalar part of the geometric product: Python's `scalar_product`.
     It equals the book's dot product, the Euclidean `a₁*b₁ + a₂*b₂ + a₃*b₃`, only on two vectors. -/
-noncomputable def dot (a b : G3) : ℝ := (mul a b).s
+noncomputable def scalarProduct (a b : G3) : ℝ := (mul a b).s
 
 /-- Reverse `R̃` — grade sign (−1)^(k(k−1)/2): grades 0,1 fixed, grades 2,3 negated
     (transcribed from gacalc; matches the G2 reverse pattern extended to grade 3). -/
@@ -361,37 +361,37 @@ theorem reverse_reverse (a : G3) : reverse (reverse a) = a := by
 /-! ### Inner-product (dot) leaf lemmas — bilinearity and the coordinate form -/
 
 /-- **The scalar product is symmetric:** `a·b = b·a` (the scalar part of a product is symmetric). -/
-theorem dot_comm (a b : G3) : dot a b = dot b a := by simp only [dot, mul]; ring
+theorem scalarProduct_comm (a b : G3) : scalarProduct a b = scalarProduct b a := by simp only [scalarProduct, mul]; ring
 
-/-- `dot` distributes over addition on the left. -/
-theorem dot_add_left (u w v : G3) : dot (add u w) v = dot u v + dot w v := by
-  simp only [dot, mul, add]; ring
+/-- `scalarProduct` distributes over addition on the left. -/
+theorem scalarProduct_add_left (u w v : G3) : scalarProduct (add u w) v = scalarProduct u v + scalarProduct w v := by
+  simp only [scalarProduct, mul, add]; ring
 
-/-- `dot` distributes over subtraction on the left (it is bilinear). -/
-theorem dot_sub_left (u w v : G3) : dot (sub u w) v = dot u v - dot w v := by
-  simp only [dot, mul, sub]; ring
+/-- `scalarProduct` distributes over subtraction on the left (it is bilinear). -/
+theorem scalarProduct_sub_left (u w v : G3) : scalarProduct (sub u w) v = scalarProduct u v - scalarProduct w v := by
+  simp only [scalarProduct, mul, sub]; ring
 
-/-- `dot` pulls out a scalar on the left. -/
-theorem dot_smul_left (k : ℝ) (u v : G3) : dot (smul k u) v = k * dot u v := by
-  simp only [dot, mul, smul]; ring
+/-- `scalarProduct` pulls out a scalar on the left. -/
+theorem scalarProduct_smul_left (k : ℝ) (u v : G3) : scalarProduct (smul k u) v = k * scalarProduct u v := by
+  simp only [scalarProduct, mul, smul]; ring
 
-/-- `dot` distributes over addition on the right (bilinear on the right too). -/
-theorem dot_add_right (u v w : G3) : dot u (add v w) = dot u v + dot u w := by
-  simp only [dot, mul, add]; ring
+/-- `scalarProduct` distributes over addition on the right (bilinear on the right too). -/
+theorem scalarProduct_add_right (u v w : G3) : scalarProduct u (add v w) = scalarProduct u v + scalarProduct u w := by
+  simp only [scalarProduct, mul, add]; ring
 
-/-- `dot` distributes over subtraction on the right. -/
-theorem dot_sub_right (u v w : G3) : dot u (sub v w) = dot u v - dot u w := by
-  simp only [dot, mul, sub]; ring
+/-- `scalarProduct` distributes over subtraction on the right. -/
+theorem scalarProduct_sub_right (u v w : G3) : scalarProduct u (sub v w) = scalarProduct u v - scalarProduct u w := by
+  simp only [scalarProduct, mul, sub]; ring
 
-/-- `dot` pulls out a scalar on the right. -/
-theorem dot_smul_right (k : ℝ) (u v : G3) : dot u (smul k v) = k * dot u v := by
-  simp only [dot, mul, smul]; ring
+/-- `scalarProduct` pulls out a scalar on the right. -/
+theorem scalarProduct_smul_right (k : ℝ) (u v : G3) : scalarProduct u (smul k v) = k * scalarProduct u v := by
+  simp only [scalarProduct, mul, smul]; ring
 
 /-- **Leaf:** the dot product on coordinate vectors is the Euclidean dot `a₁*b₁ + a₂*b₂ + a₃*b₃`. Reuse
     this named lemma instead of re-deriving it inline. -/
-theorem dot_vec (a1 a2 a3 b1 b2 b3 : ℝ) :
-    dot (vec a1 a2 a3) (vec b1 b2 b3) = a1 * b1 + a2 * b2 + a3 * b3 := by
-  simp only [dot, mul, vec]; ring
+theorem scalarProduct_vec (a1 a2 a3 b1 b2 b3 : ℝ) :
+    scalarProduct (vec a1 a2 a3) (vec b1 b2 b3) = a1 * b1 + a2 * b2 + a3 * b3 := by
+  simp only [scalarProduct, mul, vec]; ring
 
 /-! ### Outer-product (wedge) leaf lemmas — bilinearity and the coordinate forms -/
 
@@ -514,20 +514,20 @@ def IsTrivector (T : G3) : Prop :=
     not tied to coordinate literals): for any grade-1 `a`, `b`, the geometric product splits into its
     scalar (inner) part `a·b` and its bivector (outer) part `a∧b`. The master rewrite that turns a
     geometric product of vectors into inner + outer, coordinate-free at the call site. -/
-theorem mul_eq_dot_add_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    mul a b = add (scalar (dot a b)) (wedge a b) := by
+theorem mul_eq_scalarProduct_add_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    mul a b = add (scalar (scalarProduct a b)) (wedge a b) := by
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [mul, wedge_table, scalar, zero, dot, add]
+  simp only [mul, wedge_table, scalar, zero, scalarProduct, add]
   ext <;> simp only [ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123] <;> ring
 
 /-- **Orthogonal vectors' geometric product is their wedge:** for vectors with `a·b = 0`,
     `a*b = a∧b`. A corollary of the split: orthogonality kills the scalar part, leaving only the
     bivector. This is what turns `a*(b − proj_a b)` into the plane bivector `a∧b`, the step that
     reduces the 3D versor sandwich to 2D. -/
-theorem mul_eq_wedge_of_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (h : dot a b = 0) :
+theorem mul_eq_wedge_of_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (h : scalarProduct a b = 0) :
     mul a b = wedge a b := by
-  rw [mul_eq_dot_add_wedge ha hb, h]
+  rw [mul_eq_scalarProduct_add_wedge ha hb, h]
   simp only [scalar, zero, add]; ext <;> ring
 
 /-- **The wedge of vectors is antisymmetric:** `a∧b = −(b∧a)`. -/
@@ -538,9 +538,9 @@ theorem wedge_antisymm {a b : G3} (ha : IsVector a) (hb : IsVector b) :
 
 /-- **Orthogonal vectors anticommute:** if `a·b = 0` then `a*b = −(b*a)`. A corollary of
     `mul_eq_wedge_of_perp` (`a*b = a∧b`) plus the antisymmetry of the wedge. -/
-theorem vec_anticomm_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (h : dot a b = 0) :
+theorem vec_anticomm_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (h : scalarProduct a b = 0) :
     mul a b = neg (mul b a) := by
-  have hba : dot b a = 0 := by rw [dot_comm b a]; exact h
+  have hba : scalarProduct b a = 0 := by rw [scalarProduct_comm b a]; exact h
   rw [mul_eq_wedge_of_perp ha hb h, mul_eq_wedge_of_perp hb ha hba, wedge_antisymm ha hb]
 
 /-- `a ∧ a = 0` for a vector `a`. -/
@@ -550,9 +550,9 @@ theorem wedge_self_vec {a : G3} (ha : IsVector a) : wedge a a = zero := by
   ext <;> ring
 
 /-- `a · a = |a|²` for a vector `a`. -/
-theorem dot_self_vec_eq_normSq {a : G3} (ha : IsVector a) : dot a a = normSq a := by
+theorem scalarProduct_self_vec_eq_normSq {a : G3} (ha : IsVector a) : scalarProduct a a = normSq a := by
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
-  simp only [dot, normSq, mul, reverse, ha12, ha13, ha23, ha123]
+  simp only [scalarProduct, normSq, mul, reverse, ha12, ha13, ha23, ha123]
   ring
 
 /-- `a a = |a|²*1` for a vector `a`. -/
@@ -563,33 +563,33 @@ theorem mul_vec_self {a : G3} (ha : IsVector a) : mul a a = scalar (normSq a) :=
 
 /-- **Pythagoras for vectors**: if `u·v = 0` then `|u + v|² = |u|² + |v|²`. Multiply out
     `(u + v)·(u + v)`; the two cross terms are `u·v = 0`. -/
-theorem normSq_add_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : dot u v = 0) :
+theorem normSq_add_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
     normSq (add u v) = normSq u + normSq v := by
-  rw [← dot_self_vec_eq_normSq (hu.add hv), dot_add_left, dot_add_right, dot_add_right, dot_comm v u,
-    h, dot_self_vec_eq_normSq hu, dot_self_vec_eq_normSq hv]
+  rw [← scalarProduct_self_vec_eq_normSq (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
+    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
   ring
 
 /-- **Pythagoras with one leg flipped**: if `u·v = 0` then `|u − v|² = |u|² + |v|²` too. Turning a leg
     around does not change the hypotenuse. -/
-theorem normSq_sub_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : dot u v = 0) :
+theorem normSq_sub_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
     normSq (sub u v) = normSq u + normSq v := by
-  rw [← dot_self_vec_eq_normSq (hu.sub hv), dot_sub_left, dot_sub_right, dot_sub_right, dot_comm v u,
-    h, dot_self_vec_eq_normSq hu, dot_self_vec_eq_normSq hv]
+  rw [← scalarProduct_self_vec_eq_normSq (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
+    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
   ring
 
 /-- **The dot product is the symmetric part of the geometric product** (3D): `½(ab + ba) = (a·b)*1`
     for vectors. Split both products: the dot is the same in either order and the wedge changes sign,
     so adding them keeps the dot twice and cancels the wedge. -/
-theorem dot_is_sym_part {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    smul (1 / 2) (add (mul a b) (mul b a)) = scalar (dot a b) := by
-  rw [mul_eq_dot_add_wedge ha hb, mul_eq_dot_add_wedge hb ha, dot_comm b a, wedge_antisymm hb ha]
+theorem scalarProduct_is_sym_part {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    smul (1 / 2) (add (mul a b) (mul b a)) = scalar (scalarProduct a b) := by
+  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
   ext <;> simp only [smul, add, neg, scalar, zero] <;> ring
 
 /-- **The wedge product is the antisymmetric part of the geometric product** (3D): `½(ab − ba) = a∧b`
     for vectors. The same split: subtracting cancels the dot and keeps the wedge twice. -/
 theorem wedge_is_antisym_part {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     smul (1 / 2) (sub (mul a b) (mul b a)) = wedge a b := by
-  rw [mul_eq_dot_add_wedge ha hb, mul_eq_dot_add_wedge hb ha, dot_comm b a, wedge_antisymm hb ha]
+  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
   ext <;> simp only [smul, sub, add, neg, scalar, zero] <;> ring
 
 end G3

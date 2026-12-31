@@ -27,7 +27,7 @@ implementation.
     parallel so `u*v = u·v`), `G2.lean`, `G3.lean` — coordinate structs;
     product/wedge/reverse (𝒢₃'s transcribed verbatim from gacalc's `Gn` oracle by
     `tools/derive_lean_algebra.py`), the basis blades as genuine elements with their
-    multiplication table, `I² = −1`, `dot` (the scalar part of the product),
+    multiplication table, `I² = −1`, `scalarProduct` (the scalar part of the product),
     `dual = A*I⁻¹`, `normSq`/`magnitude`, the **algebra laws stated with each algebra**
     (associativity, two-sided distributivity, identity, scalar laws, ⊥ vectors
     anticommute), the grade predicates `IsVector`/`IsBivector`/`IsTrivector`;
@@ -119,10 +119,10 @@ implementation.
     angle's); `GnMathlibBridge.lean` (the triangle angle is Mathlib's `angle`, and 𝒢ₙ is
     Mathlib's `CliffordAlgebra`).
   - *Bridges to Mathlib:* `MathlibBridge.lean` — the from-scratch objects ARE the
-    standard ones: `dot` is `inner` on `EuclideanSpace` (so `real_inner_comm` and
-    Cauchy–Schwarz apply: `abs_dot_le_magnitude_mul`), the wedge is the `2×2`
-    determinant / the three minors, the dual of the 3D wedge is `crossProduct`, the
-    signed volume is `Matrix.det`, and `rot θ` (and the 2D rotor sandwich) is
+    standard ones: `scalarProduct` is `inner` on `EuclideanSpace` (so `real_inner_comm`
+    and Cauchy–Schwarz apply: `abs_scalarProduct_le_magnitude_mul`), the wedge is the
+    `2×2` determinant / the three minors, the dual of the 3D wedge is `crossProduct`,
+    the signed volume is `Matrix.det`, and `rot θ` (and the 2D rotor sandwich) is
     `Orientation.rotation θ` on ℂ (`toC` reads a 𝒢₂ vector's `c1`/`c2`). The basis
     blades are modelled as algebra *elements* (as in Mathlib `CliffordAlgebra` / pygae
     lean-ga), not real fields — see `tasks/reference/lean-for-gacalc.md`. What each

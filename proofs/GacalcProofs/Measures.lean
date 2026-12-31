@@ -7,7 +7,7 @@ import GacalcProofs.Cross
 
     gacalc's named measures (`measure.py`): `area a b = |a∧b|`, `volume a b c = |a∧b∧c|`, and the 2D
     `signed_area` = the oriented wedge coefficient. `signed_volume` is already covered
-    (`Cross.dot_cross_eq_signedVolume = det[a,b,c]`). Kept squared to avoid `√`. The general `content`
+    (`Cross.scalarProduct_cross_eq_signedVolume = det[a,b,c]`). Kept squared to avoid `√`. The general `content`
     (`|a₁∧…∧aₖ|`, arbitrary `k`) waits on the general-`Gn` Lean layer; here area/volume are its `k=2,3`
     instances. -/
 namespace GacalcProofs

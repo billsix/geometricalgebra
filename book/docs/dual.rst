@@ -68,7 +68,7 @@ The dot product is zero and neither length is, so :math:`\cos(\theta) = 0` and
 a vector, and which part of a product is the plain number. That is why it carries over to space
 (:doc:`dual-3d`), where the quarter-turn picture does not.
 
-The Lean proofs state the dot-product form as ``dual_perp_dot`` in
+The Lean proofs state the dot-product form as ``dual_perp_scalarProduct`` in
 ``proofs/GacalcProofs/Predicates2D.lean`` and the cosine form as ``dual_perp`` in
 ``proofs/GacalcProofs/StudentTrigForms.lean``. The companion notebook computes each line of the
 proof with symbolic coordinates.

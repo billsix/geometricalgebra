@@ -108,11 +108,12 @@ noncomputable def normSq (a : G1) : ℝ := (mul a (reverse a)).s
 
 noncomputable def magnitude (a : G1) : ℝ := Real.sqrt (normSq a)
 
-/-! ### The scalar product (dot), the dual, and the inverse -/
+/-! ### The scalar product, the dual, and the inverse -/
 
-/-- The dot (scalar part of the product), `normSq = ⟨a ã⟩`, and the magnitude — the same three
-    definitions as in `G2`/`G3`. -/
-noncomputable def dot (a b : G1) : ℝ := (mul a b).s
+/-- The scalar product `⟨a*b⟩₀` in 𝒢₁ (H&S eq. 1.44), the scalar part of the geometric product:
+    Python's `scalar_product`. On two vectors it is the dot product as a number. The same
+    definition as in `G2`/`G3`. -/
+noncomputable def scalarProduct (a b : G1) : ℝ := (mul a b).s
 
 noncomputable def dual (a : G1) : G1 := mul a I_inv
 
@@ -182,9 +183,9 @@ theorem eq_vec_of_isVector {a : G1} (ha : IsVector a) : a = vec a.c1 := by
 /-- **The product of two vectors is a pure scalar**, `(x e₁)(y e₁) = xy` — there is no wedge part, so
     the product is the dot product times `1`. -/
 theorem vec_mul {a b : G1} (ha : IsVector a) (hb : IsVector b) :
-    mul a b = smul (dot a b) one := by
+    mul a b = smul (scalarProduct a b) one := by
   unfold IsVector at ha hb
-  simp only [mul, smul, dot, one, ha, hb]; ext <;> ring
+  simp only [mul, smul, scalarProduct, one, ha, hb]; ext <;> ring
 
 /-- **Any two 1D vectors are parallel:** their wedge is zero. -/
 theorem wedge_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : wedge a b = zero := by
@@ -192,11 +193,11 @@ theorem wedge_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : wedge a b = z
   simp only [wedge_table, zero, ha, hb]; ext <;> ring
 
 /-- The dot product of two vectors is the product of their coordinates, `(x e₁)·(y e₁) = x y`. -/
-theorem dot_vec (x y : ℝ) : dot (vec x) (vec y) = x * y := by simp only [dot, mul, vec]; ring
+theorem scalarProduct_vec (x y : ℝ) : scalarProduct (vec x) (vec y) = x * y := by simp only [scalarProduct, mul, vec]; ring
 
 /-- The fundamental identity `u v = u·v + u∧v`, degenerate: the wedge term is `0`. -/
-theorem vec_mul_eq_dot_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) :
-    mul a b = add (smul (dot a b) one) (wedge a b) := by
+theorem vec_mul_eq_scalarProduct_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) :
+    mul a b = add (smul (scalarProduct a b) one) (wedge a b) := by
   rw [wedge_vec ha hb, vec_mul ha hb]
   simp only [add, smul, zero, one]; ext <;> ring
 

@@ -18,12 +18,12 @@ namespace GacalcProofs.G3
     gacalc `is_orthogonal_to`) iff `a b = a ∧ b`. Forward is `mul_eq_wedge_of_perp`; backward reads
     the scalar part (`(a b).s = a·b`, `(a ∧ b).s = 0`). -/
 theorem perp_iff_mul_eq_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    dot a b = 0 ↔ mul a b = wedge a b := by
+    scalarProduct a b = 0 ↔ mul a b = wedge a b := by
   constructor
   · exact mul_eq_wedge_of_perp ha hb
   · intro h
     have hs : (mul a b).s = (wedge a b).s := by rw [h]
-    simp only [dot]
+    simp only [scalarProduct]
     rw [hs]
     -- (a ∧ b).s = a.s*b.s (the outer product keeps the scalar×scalar part); a.s = 0 for a vector.
     simp only [wedge_table]

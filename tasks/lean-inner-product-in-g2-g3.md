@@ -151,3 +151,49 @@ Restating any vector theorem with the new `dot`
 (`tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`); rewriting `mul`;
 restating the contractions, `signedArea` or `proj`; the bridge `toG2_inner`
 (`tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`); any change to the Python.
+
+## What was done
+
+Kept as the work goes; the newest milestone is last.
+
+### Milestone 1: the rename (2026-12-31)
+
+`dot` is `scalarProduct` in `G1`, `G2`, `G3` and `Gn`, and 53 theorem names that had
+`dot` as one of their underscore-separated parts have `scalarProduct` there (54 declared
+names with the definition; `toG2_dot` is `toG2_scalarProduct`, `mul_eq_dot_add_wedge` is
+`mul_eq_scalarProduct_add_wedge`). The list was read: every one states a fact about
+`(mul a b).s`, so none was left out.
+
+- **The codemod** is
+  `tasks/adhoc/lean-inner-product-in-g2-g3/rename_dot_to_scalar_product.py`. In Lean
+  code it renames every identifier part that is exactly `dot`; in a Lean comment it
+  renames a name with an underscore anywhere and the bare `dot` only inside inline code,
+  so "the dot product" in a sentence stays. Outside the proofs it renames the 53
+  compound names wherever they are cited and the qualified `G2.dot` forms, and, in
+  `tasks/reference/lean-ga-proof-architecture.md` and
+  `tasks/reference/lean-one-step-proof-chains.md` only, the bare `dot` in inline code.
+  It skips `tasks/archive/`, `tasks/review/`, `CHANGELOG.md` and the open tasks.
+- **Counts:** 989 occurrences in 35 Lean files; 242 outside the proofs, in 38 files (12
+  book pages and the proof graph, 11 notebooks, 4 test files, `src/gacalc/frame.py`,
+  `CLAUDE.md`, `proofs/README.md`, 6 reference documents).
+- **Idempotent:** a second run changed nothing (`git diff | sha1sum` equal before and
+  after). The script is written for the tree before milestone 3: run after a new `dot`
+  exists, it would rename that too.
+- **By hand, after the script:** two inline-code spans that wrap over a line in
+  `StudentTrigForms.lean`'s header; two bare `dot` in `proofs/README.md`; the doc
+  comments of `G1.scalarProduct` and `Gn.scalarProduct`, which called the definition the
+  dot product; `dot(dual B)(dual B)` in the architecture document; three docstring lines
+  in `src/gacalc/frame.py` rewrapped to 88 columns; eight notebook paragraphs rewrapped
+  by `tools/check_notebook_prose_width.py --fix`. The coverage map's row for Python's
+  `dot` is labeled `a.dot(b)` until milestone 6 rewrites it.
+- **No proof differs except by the name:** with `scalarProduct` replaced by `dot` in the
+  new files, `diff` against the commit before shows only the two rewritten doc comments
+  and `G1`'s section heading.
+- **Checks:** `proofs/check.sh` exit 0, 1419 declarations on the three standard axioms
+  (1419 before); `python tools/check_lean_arch_doc_names.py` exit 0;
+  `entrypoint/format.sh` exit 0. The script was run with the sandbox's Python (it
+  rewrites text and imports nothing of the project); the gates ran in the project's
+  container through `make shell-exec`.
+- **Another open task's facts:** `tasks/lean-chains-grade-part-outer-wedge-dot.md` named
+  `toG2_dot`, `G2.dot_vec` and `mul_eq_dot_add_wedge` in its plan; they carry the new
+  names there now.

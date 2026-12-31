@@ -37,7 +37,7 @@ theorem magnitude_pos_of_normSq_ne_zero {v : G2} (h : normSq v ≠ 0) : 0 < magn
 /-- Rescaling the second vector by a positive number does not change the cosine. -/
 theorem cos_between_smul_right_of_pos {k : ℝ} (hk : 0 < k) (a v : G2) :
     cos_between a (smul k v) = cos_between a v := by
-  rw [cos_between, cos_between, dot_smul_right, magnitude_smul_of_nonneg hk.le,
+  rw [cos_between, cos_between, scalarProduct_smul_right, magnitude_smul_of_nonneg hk.le,
     show magnitude a * (k * magnitude v) = k * (magnitude a * magnitude v) by ring]
   exact mul_div_mul_left _ _ hk.ne'
 
@@ -117,7 +117,7 @@ theorem magnitude_pos_of_normSq_ne_zero {v : G3} (h : normSq v ≠ 0) : 0 < magn
 /-- Rescaling the second vector by a positive number does not change the cosine. -/
 theorem cos_between_smul_right_of_pos {k : ℝ} (hk : 0 < k) (a v : G3) :
     cos_between a (smul k v) = cos_between a v := by
-  rw [cos_between, cos_between, dot_smul_right, magnitude_smul_of_nonneg hk.le,
+  rw [cos_between, cos_between, scalarProduct_smul_right, magnitude_smul_of_nonneg hk.le,
     show magnitude a * (k * magnitude v) = k * (magnitude a * magnitude v) by ring]
   exact mul_div_mul_left _ _ hk.ne'
 

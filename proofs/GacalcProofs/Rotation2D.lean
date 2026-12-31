@@ -185,7 +185,7 @@ theorem uvec_mul_uvec (α β : ℝ) : G2.mul (uvec α) (uvec β) = fullAngleRoto
 
 /-- Reading off the scalar part: the **dot product** of two unit vectors is the
     cosine of the angle between them. -/
-theorem uvec_dot (α β : ℝ) : (G2.mul (uvec α) (uvec β)).s = cos (β - α) := by
+theorem uvec_scalarProduct (α β : ℝ) : (G2.mul (uvec α) (uvec β)).s = cos (β - α) := by
   rw [uvec_mul_uvec]; simp only [fullAngleRotor, G2.add, G2.smul, G2.one, G2.e_12]; ring
 
 /-- Reading off the e₁*e₂ part: the **wedge product** of two unit vectors is the sine
