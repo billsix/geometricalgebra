@@ -45,6 +45,7 @@ import sympy
 from gacalc.base import Real
 from gacalc.gl import (
     cayley_gl,
+    gl_state,
     grapher2d,
     grapher3d,
     integral_approximation,
@@ -1356,20 +1357,21 @@ def prism_layer(
             drawn.uploaded_key = key
         # the edges lie in the faces' planes: push the faces' depth back a
         # little, so that every edge in front wins its depth test whole
-        GL.glEnable(GL.GL_POLYGON_OFFSET_FILL)
-        GL.glPolygonOffset(1.0, 1.0)
-        drawn.tools.draw_colored(drawn.solid)
-        GL.glDisable(GL.GL_POLYGON_OFFSET_FILL)
+        with gl_state.enabled(GL.GL_POLYGON_OFFSET_FILL):
+            GL.glPolygonOffset(1.0, 1.0)
+            drawn.tools.draw_colored(drawn.solid)
         drawn.tools.draw_lines(drawn.edges, PRISM_EDGE_COLOR)
         if selected is not None:
             # the section runs through the prisms, and the selected prism may
             # stand behind taller ones: both are drawn over everything, so that
             # they show from any side
-            GL.glDisable(GL.GL_DEPTH_TEST)
-            drawn.tools.draw_lines(drawn.section, SECTION_COLOR)
-            if selected_inner is not None:
-                drawn.tools.draw_lines(drawn.selected_edges, SELECTED_EDGE_COLOR)
-            GL.glEnable(GL.GL_DEPTH_TEST)
+            with gl_state.disabled(GL.GL_DEPTH_TEST):
+                drawn.tools.draw_lines(drawn.section, SECTION_COLOR)
+                if selected_inner is not None:
+                    drawn.tools.draw_lines(
+                        drawn.selected_edges,
+                        SELECTED_EDGE_COLOR,
+                    )
 
     def windows() -> None:
         if drawn is None:

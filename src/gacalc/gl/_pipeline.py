@@ -65,6 +65,7 @@ from OpenGL.constant import Constant
 
 import gacalc.gl.matrix_stack as ms
 from gacalc.g3 import Vector, e_1, e_2, e_3
+from gacalc.gl import gl_state
 from gacalc.vectorcalc import cross
 
 if typing.TYPE_CHECKING:
@@ -161,8 +162,7 @@ def setup_window(
     # VAOs override-bind when they need a specific layout, and we
     # never call glBindVertexArray(0).  Mesa and NVIDIA tolerate the
     # spec violation silently; Apple's driver does not.
-    _default_vao: int = GL.glGenVertexArrays(1)
-    GL.glBindVertexArray(_default_vao)
+    gl_state.make_default_vertex_array()
 
     impl: "GlfwRenderer" = GlfwRenderer(window)
     if not impl:
@@ -404,9 +404,8 @@ def make_vbo(data: ndarray, usage: GLenum = GL.GL_STATIC_DRAW) -> int:
     data = np.ascontiguousarray(data, dtype=np.float32)
     vbo: int = GL.glGenBuffers(1)
     all_vbos.append(vbo)
-    GL.glBindBuffer(GL.GL_ARRAY_BUFFER, vbo)
-    GL.glBufferData(GL.GL_ARRAY_BUFFER, data.nbytes, data, usage)
-    GL.glBindBuffer(GL.GL_ARRAY_BUFFER, 0)
+    with gl_state.bound_buffer(GL.GL_ARRAY_BUFFER, vbo):
+        GL.glBufferData(GL.GL_ARRAY_BUFFER, data.nbytes, data, usage)
     return vbo
 
 
@@ -415,22 +414,22 @@ def make_vao(attribs: typing.Sequence[AttribSpec]) -> int:
     handle is registered into ``all_vaos`` for cleanup."""
     vao: int = GL.glGenVertexArrays(1)
     all_vaos.append(vao)
-    GL.glBindVertexArray(vao)
     a: AttribSpec
     stride: int
     offset: int
-    for a in attribs:
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, a.vbo)
-        GL.glEnableVertexAttribArray(a.location)
-        stride, offset = a.layout
-        GL.glVertexAttribPointer(
-            a.location,
-            a.size,
-            GL.GL_FLOAT,
-            False,
-            stride,
-            ctypes.c_void_p(offset),
-        )
+    with gl_state.bound_vertex_array(vao):
+        for a in attribs:
+            stride, offset = a.layout
+            with gl_state.bound_buffer(GL.GL_ARRAY_BUFFER, a.vbo):
+                GL.glEnableVertexAttribArray(a.location)
+                GL.glVertexAttribPointer(
+                    a.location,
+                    a.size,
+                    GL.GL_FLOAT,
+                    False,
+                    stride,
+                    ctypes.c_void_p(offset),
+                )
     return vao
 
 

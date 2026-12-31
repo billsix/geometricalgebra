@@ -26,6 +26,7 @@ is a no-op -- the program runs unchanged, just without labels. gacalc's image
 builds ``texExpToPng`` when ``USE_TEX_LABELS=1``, the Makefile's default.
 """
 
+import contextlib
 import ctypes
 import dataclasses
 import hashlib
@@ -39,6 +40,8 @@ import numpy as np
 import OpenGL.GL as GL
 from OpenGL.GL import shaders as gl_shaders
 from PIL import Image
+
+from gacalc.gl import gl_state
 
 #: The texExpToPng executable, or None if it is not installed.
 TEXEXP: str | None = shutil.which("texExpToPng")
@@ -119,10 +122,7 @@ class LabelRenderer:
     _vp: np.ndarray
     _vw: float
     _vh: float
-    _prev_vao: int
-    _prev_array_buffer: int
-    _prev_blend: bool
-    _prev_depth: bool
+    _label_pass: contextlib.ExitStack
 
     def __init__(
         self,
@@ -142,33 +142,34 @@ class LabelRenderer:
         self._pipeline = build_billboard_pipeline(shader_dir)
         self._vao = GL.glGenVertexArrays(1)
         self._vbo = GL.glGenBuffers(1)
-        GL.glBindVertexArray(self._vao)
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, self._vbo)
-        GL.glBufferData(
-            GL.GL_ARRAY_BUFFER,
-            _VERTS * _FLOATS_PER_VERT * 4,
-            None,
-            GL.GL_DYNAMIC_DRAW,
-        )
         stride: int = _FLOATS_PER_VERT * 4
         loc: int
         size: int
         off: int
-        for loc, size, off in (
-            (self._pipeline.attr_center, 3, 0),
-            (self._pipeline.attr_offset, 2, 3),
-            (self._pipeline.attr_uv, 2, 5),
+        with (
+            gl_state.bound_vertex_array(self._vao),
+            gl_state.bound_buffer(GL.GL_ARRAY_BUFFER, self._vbo),
         ):
-            GL.glEnableVertexAttribArray(loc)
-            GL.glVertexAttribPointer(
-                loc,
-                size,
-                GL.GL_FLOAT,
-                GL.GL_FALSE,
-                stride,
-                ctypes.c_void_p(off * 4),
+            GL.glBufferData(
+                GL.GL_ARRAY_BUFFER,
+                _VERTS * _FLOATS_PER_VERT * 4,
+                None,
+                GL.GL_DYNAMIC_DRAW,
             )
-        GL.glBindVertexArray(0)
+            for loc, size, off in (
+                (self._pipeline.attr_center, 3, 0),
+                (self._pipeline.attr_offset, 2, 3),
+                (self._pipeline.attr_uv, 2, 5),
+            ):
+                GL.glEnableVertexAttribArray(loc)
+                GL.glVertexAttribPointer(
+                    loc,
+                    size,
+                    GL.GL_FLOAT,
+                    GL.GL_FALSE,
+                    stride,
+                    ctypes.c_void_p(off * 4),
+                )
 
     def _texture_for(self, latex: str) -> Label | None:
         if latex in self._tex_cache:
@@ -224,23 +225,23 @@ class LabelRenderer:
         height: int = img.size[1]
         data: bytes = img.tobytes()
         tex: int = GL.glGenTextures(1)
-        GL.glBindTexture(GL.GL_TEXTURE_2D, tex)
-        GL.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR)
-        GL.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_MAG_FILTER, GL.GL_LINEAR)
-        GL.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_S, GL.GL_CLAMP_TO_EDGE)
-        GL.glTexParameteri(GL.GL_TEXTURE_2D, GL.GL_TEXTURE_WRAP_T, GL.GL_CLAMP_TO_EDGE)
-        GL.glTexImage2D(
-            GL.GL_TEXTURE_2D,
-            0,
-            GL.GL_RGBA8,
-            width,
-            height,
-            0,
-            GL.GL_RGBA,
-            GL.GL_UNSIGNED_BYTE,
-            data,
-        )
-        GL.glBindTexture(GL.GL_TEXTURE_2D, 0)
+        target: int = GL.GL_TEXTURE_2D
+        with gl_state.bound_texture(target, tex):
+            GL.glTexParameteri(target, GL.GL_TEXTURE_MIN_FILTER, GL.GL_LINEAR)
+            GL.glTexParameteri(target, GL.GL_TEXTURE_MAG_FILTER, GL.GL_LINEAR)
+            GL.glTexParameteri(target, GL.GL_TEXTURE_WRAP_S, GL.GL_CLAMP_TO_EDGE)
+            GL.glTexParameteri(target, GL.GL_TEXTURE_WRAP_T, GL.GL_CLAMP_TO_EDGE)
+            GL.glTexImage2D(
+                target,
+                0,
+                GL.GL_RGBA8,
+                width,
+                height,
+                0,
+                GL.GL_RGBA,
+                GL.GL_UNSIGNED_BYTE,
+                data,
+            )
         return (tex, width, height)
 
     def begin(
@@ -262,24 +263,23 @@ class LabelRenderer:
         )
         self._vw = float(viewport[0])
         self._vh = float(viewport[1])
-        GL.glUseProgram(self._pipeline.program)
+        # A label pass is a begin() and an end() around the caller's draw()
+        # calls, so its state is entered here and left in end().  The blend and
+        # depth capabilities go back to what the caller had: grapher2d keeps
+        # GL_BLEND on for line smoothing and grapher3d keeps GL_DEPTH_TEST on.
+        self._label_pass = contextlib.ExitStack()
+        self._label_pass.enter_context(gl_state.use_program(self._pipeline.program))
+        self._label_pass.enter_context(gl_state.enabled(GL.GL_BLEND))
+        self._label_pass.enter_context(gl_state.disabled(GL.GL_DEPTH_TEST))
+        self._label_pass.enter_context(gl_state.bound_vertex_array(self._vao))
+        self._label_pass.enter_context(
+            gl_state.bound_buffer(GL.GL_ARRAY_BUFFER, self._vbo),
+        )
         GL.glUniformMatrix4fv(self._pipeline.u_v, 1, GL.GL_TRUE, self._view)
         GL.glUniformMatrix4fv(self._pipeline.u_p, 1, GL.GL_TRUE, self._proj)
-        GL.glActiveTexture(GL.GL_TEXTURE0)
+        # the texture of each label is bound to unit 0 in draw()
         GL.glUniform1i(self._pipeline.u_tex, 0)
-        # Save the caller's blend/depth enable state so end() restores exactly
-        # what was set: grapher2d keeps GL_BLEND on for line smoothing and
-        # grapher3d keeps GL_DEPTH_TEST on, so forcing a fixed state in end()
-        # would silently break the next frame's rendering.
-        self._prev_blend = bool(GL.glIsEnabled(GL.GL_BLEND))
-        self._prev_depth = bool(GL.glIsEnabled(GL.GL_DEPTH_TEST))
-        GL.glEnable(GL.GL_BLEND)
         GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
-        GL.glDisable(GL.GL_DEPTH_TEST)
-        # Save the caller's bindings so end() can restore them.
-        self._prev_vao = int(GL.glGetIntegerv(GL.GL_VERTEX_ARRAY_BINDING))
-        self._prev_array_buffer = int(GL.glGetIntegerv(GL.GL_ARRAY_BUFFER_BINDING))
-        GL.glBindVertexArray(self._vao)
 
     def size(self, latex: str) -> tuple[int, int] | None:
         """``(width, height)`` of the typeset image of ``latex`` in its own
@@ -342,26 +342,16 @@ class LabelRenderer:
         v: float
         for i, (off_x, off_y, u, v) in enumerate(corners):
             buf[i] = (c[0], c[1], c[2], off_x, off_y, u, v)
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, self._vbo)
         GL.glBufferSubData(GL.GL_ARRAY_BUFFER, 0, buf.nbytes, buf)
-        GL.glBindTexture(GL.GL_TEXTURE_2D, tex_id)
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, _VERTS)
+        with gl_state.bound_texture(GL.GL_TEXTURE_2D, tex_id):
+            GL.glDrawArrays(GL.GL_TRIANGLES, 0, _VERTS)
 
     def end(self) -> None:
-        """End a label pass: restore the caller's bindings and GL state."""
+        """End a label pass: its program, vertex array and buffer are unbound
+        and the blend and depth capabilities are as begin() found them."""
         if not self.available:
             return
-        GL.glBindVertexArray(self._prev_vao)
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, self._prev_array_buffer)
-        GL.glBindTexture(GL.GL_TEXTURE_2D, 0)
-        if self._prev_blend:
-            GL.glEnable(GL.GL_BLEND)
-        else:
-            GL.glDisable(GL.GL_BLEND)
-        if self._prev_depth:
-            GL.glEnable(GL.GL_DEPTH_TEST)
-        else:
-            GL.glDisable(GL.GL_DEPTH_TEST)
+        self._label_pass.close()
 
     def cleanup(self) -> None:
         """Delete the GL resources and the temp PNG cache dir."""

@@ -35,6 +35,7 @@ The geometry builders are plain numpy and need no GL context; only :func:`run`
 opens a window.
 """
 
+import contextlib
 import dataclasses
 import math
 import types
@@ -48,7 +49,7 @@ import sympy
 import gacalc.gl.matrix_stack as ms
 from gacalc import g2, g3
 from gacalc.base import Real, basis_label
-from gacalc.gl import SHADER_DIR, cayley_gl, shader_pipelines
+from gacalc.gl import SHADER_DIR, cayley_gl, gl_state, shader_pipelines
 from gacalc.gl import _pipeline as _p
 from gacalc.gl import labels as _labels
 
@@ -565,11 +566,16 @@ def open_pane(
     # e_1 runs to the lower left, e_2 to the lower right, e_3 up
     camera: _p.Camera = cayley_gl.make_camera(r=22.0, rot_y=math.radians(135.0))
 
-    def set_gl_state() -> None:
-        """The GL state this pane draws with; another pane may have left its
-        own (the 2D grapher smooths its lines)."""
-        GL.glEnable(GL.GL_DEPTH_TEST)
-        GL.glDisable(GL.GL_LINE_SMOOTH)
+    @contextlib.contextmanager
+    def pane_gl_state() -> typing.Generator[None]:
+        """The GL state this pane draws with, for the length of its frame:
+        depth-tested, lines not smoothed.  Afterwards each capability is as
+        the pane found it."""
+        with (
+            gl_state.enabled(GL.GL_DEPTH_TEST),
+            gl_state.disabled(GL.GL_LINE_SMOOTH),
+        ):
+            yield
 
     line_pipeline: shader_pipelines.UniformColorPipeline = (
         shader_pipelines.build_uniform_color_pipeline(SHADER_DIR)
@@ -652,9 +658,8 @@ def open_pane(
 
     def reupload(vbo: int, verts: np.ndarray) -> int:
         data: np.ndarray = np.ascontiguousarray(verts, dtype=np.float32)
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, vbo)
-        GL.glBufferData(GL.GL_ARRAY_BUFFER, data.nbytes, data, GL.GL_DYNAMIC_DRAW)
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, 0)
+        with gl_state.bound_buffer(GL.GL_ARRAY_BUFFER, vbo):
+            GL.glBufferData(GL.GL_ARRAY_BUFFER, data.nbytes, data, GL.GL_DYNAMIC_DRAW)
         return data.size
 
     def build_meshes() -> SurfaceMeshes:
@@ -716,33 +721,42 @@ def open_pane(
         built_key = key
 
     def draw_lines(vao: int, count: int, color: Color) -> None:
-        GL.glUseProgram(line_pipeline.program)
-        GL.glBindVertexArray(vao)
-        GL.glUniform3f(line_pipeline.u_color, *color)
-        _p.set_uniforms(line_pipeline.u_m, line_pipeline.u_v, line_pipeline.u_p)
-        GL.glDrawArrays(GL.GL_LINES, 0, count)
+        with (
+            gl_state.use_program(line_pipeline.program),
+            gl_state.bound_vertex_array(vao),
+        ):
+            GL.glUniform3f(line_pipeline.u_color, *color)
+            _p.set_uniforms(line_pipeline.u_m, line_pipeline.u_v, line_pipeline.u_p)
+            GL.glDrawArrays(GL.GL_LINES, 0, count)
 
     def draw_lit_solid() -> None:
-        GL.glUseProgram(lit_pipeline.program)
-        GL.glBindVertexArray(meshes.lit_vao)
-        _p.set_uniforms(lit_pipeline.u_m, lit_pipeline.u_v, lit_pipeline.u_p)
-        GL.glUniform3f(
-            lit_pipeline.u_light_direction,
-            *light_vector(view.light_azimuth, view.light_elevation),
-        )
-        GL.glUniform3f(lit_pipeline.u_material_color, *surfaces[view.current].color)
-        GL.glUniform1f(lit_pipeline.u_shininess, view.shininess)
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, meshes.solid_count)
+        with (
+            gl_state.use_program(lit_pipeline.program),
+            gl_state.bound_vertex_array(meshes.lit_vao),
+        ):
+            _p.set_uniforms(lit_pipeline.u_m, lit_pipeline.u_v, lit_pipeline.u_p)
+            GL.glUniform3f(
+                lit_pipeline.u_light_direction,
+                *light_vector(view.light_azimuth, view.light_elevation),
+            )
+            GL.glUniform3f(
+                lit_pipeline.u_material_color,
+                *surfaces[view.current].color,
+            )
+            GL.glUniform1f(lit_pipeline.u_shininess, view.shininess)
+            GL.glDrawArrays(GL.GL_TRIANGLES, 0, meshes.solid_count)
 
     def draw_solid() -> None:
-        GL.glUseProgram(surface_pipeline.program)
-        GL.glBindVertexArray(meshes.solid_vao)
-        _p.set_uniforms(
-            surface_pipeline.u_m,
-            surface_pipeline.u_v,
-            surface_pipeline.u_p,
-        )
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, meshes.solid_count)
+        with (
+            gl_state.use_program(surface_pipeline.program),
+            gl_state.bound_vertex_array(meshes.solid_vao),
+        ):
+            _p.set_uniforms(
+                surface_pipeline.u_m,
+                surface_pipeline.u_v,
+                surface_pipeline.u_p,
+            )
+            GL.glDrawArrays(GL.GL_TRIANGLES, 0, meshes.solid_count)
 
     def build_line_mesh(verts: np.ndarray) -> LineMesh:
         vao: int
@@ -799,14 +813,16 @@ def open_pane(
     def draw_colored_mesh(mesh: ColoredMesh) -> None:
         if not mesh.count:
             return
-        GL.glUseProgram(surface_pipeline.program)
-        GL.glBindVertexArray(mesh.vao)
-        _p.set_uniforms(
-            surface_pipeline.u_m,
-            surface_pipeline.u_v,
-            surface_pipeline.u_p,
-        )
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, mesh.count)
+        with (
+            gl_state.use_program(surface_pipeline.program),
+            gl_state.bound_vertex_array(mesh.vao),
+        ):
+            _p.set_uniforms(
+                surface_pipeline.u_m,
+                surface_pipeline.u_v,
+                surface_pipeline.u_p,
+            )
+            GL.glDrawArrays(GL.GL_TRIANGLES, 0, mesh.count)
 
     layer: Layer
     for layer in layers:
@@ -936,28 +952,30 @@ def open_pane(
         nonlocal mouse_prev
         w: int = rect[2]
         h: int = rect[3]
-        set_gl_state()
-        rebuild_meshes_if_needed()
-        # the arrow keys and a drag orbit only the pane that has the cursor
-        mouse_prev = (
-            cayley_gl.orbit_input(window, imguiio, camera, mouse_prev)
-            if has_cursor
-            else None
-        )
-        cayley_gl.setup_orbit_view(camera, w, h)
-        draw_lines(axes_vao, axes_count, AXIS_COLOR)
-        if view.show_solid:
-            if view.lit:
-                draw_lit_solid()
-            else:
-                draw_solid()
-        if view.show_wireframe:
-            draw_lines(meshes.wire_vao, meshes.wire_count, surfaces[view.current].color)
-        layer: Layer
-        for layer in layers:
-            layer.draw(w, h)
-        if view.show_labels and label_renderer.available:
-            draw_labels(w, h)
+        with pane_gl_state():
+            rebuild_meshes_if_needed()
+            # the arrow keys and a drag orbit only the pane that has the cursor
+            mouse_prev = (
+                cayley_gl.orbit_input(window, imguiio, camera, mouse_prev)
+                if has_cursor
+                else None
+            )
+            cayley_gl.setup_orbit_view(camera, w, h)
+            draw_lines(axes_vao, axes_count, AXIS_COLOR)
+            if view.show_solid:
+                if view.lit:
+                    draw_lit_solid()
+                else:
+                    draw_solid()
+            if view.show_wireframe:
+                draw_lines(
+                    meshes.wire_vao, meshes.wire_count, surfaces[view.current].color
+                )
+            layer: Layer
+            for layer in layers:
+                layer.draw(w, h)
+            if view.show_labels and label_renderer.available:
+                draw_labels(w, h)
 
     def on_scroll(y_off: float) -> None:
         """The mouse wheel moves the camera in and out."""

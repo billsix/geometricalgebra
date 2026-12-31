@@ -45,6 +45,7 @@ The geometry builders are plain numpy and need no GL context; only :func:`run`
 opens a window.
 """
 
+import contextlib
 import dataclasses
 import enum
 import math
@@ -57,7 +58,7 @@ import OpenGL.GL as GL
 
 import gacalc.gl.matrix_stack as ms
 from gacalc.base import basis_label
-from gacalc.gl import SHADER_DIR, cayley_gl, shader_pipelines
+from gacalc.gl import SHADER_DIR, cayley_gl, gl_state, shader_pipelines
 from gacalc.gl import _pipeline as _p
 from gacalc.gl import labels as _labels
 
@@ -384,19 +385,20 @@ def open_pane(
     #: Previous cursor position while a left-drag pan is in progress (else None).
     mouse_prev: tuple[float, float] | None = None
 
-    def set_gl_state() -> None:
-        """The GL state this pane draws with; another pane may have left its own.
+    @contextlib.contextmanager
+    def pane_gl_state() -> typing.Generator[None]:
+        """The GL state this pane draws with, for the length of its frame;
+        afterwards each capability is as the pane found it.
 
         Anti-alias the lines.  A curve is thousands of tiny GL_LINE_STRIP
         segments; where it runs near-horizontal (the sin/cos peaks and troughs)
         those sub-pixel segments drop out under GL's diamond-exit rule and the
         curve looks dashed.  Smooth-line coverage, blended in, fills those gaps
         and softens every edge."""
-        GL.glEnable(GL.GL_DEPTH_TEST)
-        GL.glEnable(GL.GL_LINE_SMOOTH)
-        GL.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_NICEST)
-        GL.glEnable(GL.GL_BLEND)
-        GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
+        with gl_state.enabled(GL.GL_DEPTH_TEST, GL.GL_LINE_SMOOTH, GL.GL_BLEND):
+            GL.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_NICEST)
+            GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
+            yield
 
     line_pipeline: shader_pipelines.UniformColorPipeline = (
         shader_pipelines.build_uniform_color_pipeline(SHADER_DIR)
@@ -425,14 +427,13 @@ def open_pane(
 
     def update_dynamic_lines(lines: DynamicLines, verts: np.ndarray) -> None:
         contiguous: np.ndarray = np.ascontiguousarray(verts, dtype=np.float32)
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, lines.vbo)
-        GL.glBufferData(
-            GL.GL_ARRAY_BUFFER,
-            contiguous.nbytes,
-            contiguous,
-            GL.GL_DYNAMIC_DRAW,
-        )
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, 0)
+        with gl_state.bound_buffer(GL.GL_ARRAY_BUFFER, lines.vbo):
+            GL.glBufferData(
+                GL.GL_ARRAY_BUFFER,
+                contiguous.nbytes,
+                contiguous,
+                GL.GL_DYNAMIC_DRAW,
+            )
         lines.count = contiguous.size // _p.floats_per_vertex
 
     grid_lines: DynamicLines = build_dynamic_lines(build_grid(view.tick_spacing))
@@ -484,11 +485,13 @@ def open_pane(
         curve_build_key = key
 
     def draw_lines(vao: int, count: int, color: Color, mode: int) -> None:
-        GL.glUseProgram(line_pipeline.program)
-        GL.glBindVertexArray(vao)
-        GL.glUniform3f(line_pipeline.u_color, *color)
-        _p.set_uniforms(line_pipeline.u_m, line_pipeline.u_v, line_pipeline.u_p)
-        GL.glDrawArrays(mode, 0, count)
+        with (
+            gl_state.use_program(line_pipeline.program),
+            gl_state.bound_vertex_array(vao),
+        ):
+            GL.glUniform3f(line_pipeline.u_color, *color)
+            _p.set_uniforms(line_pipeline.u_m, line_pipeline.u_v, line_pipeline.u_p)
+            GL.glDrawArrays(mode, 0, count)
 
     def draw_mesh(mesh: DynamicLines, color: Color, mode: int) -> None:
         draw_lines(mesh.vao, mesh.count, color, mode)
@@ -725,44 +728,42 @@ def open_pane(
         nonlocal mouse_prev
         w: int = rect[2]
         h: int = rect[3]
-        set_gl_state()
-        if has_cursor:
-            handle_pan_zoom_keys()
-            mouse_pan(h)
-        else:
-            mouse_prev = None  # a drag that is not this pane's
-        rebuild_grid_if_needed()
-        rebuild_curves_if_needed(w, h)
-        apply_ortho_view(rect)
-        if view.backdrop == Backdrop.GRID:
-            draw_lines(grid_lines.vao, grid_lines.count, GRID_COLOR, GL.GL_LINES)
-        if view.backdrop in (Backdrop.GRID, Backdrop.AXES):
-            draw_lines(axis_lines.vao, axis_lines.count, AXIS_COLOR, GL.GL_LINES)
-        if view.backdrop == Backdrop.BASIS:
-            draw_basis_frame()
-        # The shared GL setup leaves depth-testing on (GL_LESS) and everything
-        # here is at z=0, so a curve pixel landing on an already-drawn backdrop
-        # pixel has equal depth and is rejected -- which punches holes in a
-        # curve right where a sin/cos peak runs along the y=1 grid line.  Clear
-        # depth after the backdrop so the plotted curves always draw over it.
-        # glClear ignores the viewport: the scissor keeps it to this pane.
-        GL.glEnable(GL.GL_SCISSOR_TEST)
-        GL.glScissor(*rect)
-        GL.glClear(GL.GL_DEPTH_BUFFER_BIT)
-        GL.glDisable(GL.GL_SCISSOR_TEST)
-        # Layers draw with the depth test off, so their own draw order decides
-        # what is on top and the depth buffer is still clear for the curves.
-        GL.glDisable(GL.GL_DEPTH_TEST)
-        layer: Layer
-        for layer in layers:
-            layer.draw(w, h)
-        GL.glEnable(GL.GL_DEPTH_TEST)
-        pf: PlottedFunction
-        lines: DynamicLines
-        for pf, lines in zip(functions, curve_lines, strict=True):
-            draw_lines(lines.vao, lines.count, pf.color, GL.GL_LINE_STRIP)
-        if view.show_labels and label_renderer.available:
-            draw_labels(w, h)
+        with pane_gl_state():
+            if has_cursor:
+                handle_pan_zoom_keys()
+                mouse_pan(h)
+            else:
+                mouse_prev = None  # a drag that is not this pane's
+            rebuild_grid_if_needed()
+            rebuild_curves_if_needed(w, h)
+            apply_ortho_view(rect)
+            if view.backdrop == Backdrop.GRID:
+                draw_lines(grid_lines.vao, grid_lines.count, GRID_COLOR, GL.GL_LINES)
+            if view.backdrop in (Backdrop.GRID, Backdrop.AXES):
+                draw_lines(axis_lines.vao, axis_lines.count, AXIS_COLOR, GL.GL_LINES)
+            if view.backdrop == Backdrop.BASIS:
+                draw_basis_frame()
+            # The shared GL setup leaves depth-testing on (GL_LESS) and everything
+            # here is at z=0, so a curve pixel landing on an already-drawn backdrop
+            # pixel has equal depth and is rejected -- which punches holes in a
+            # curve right where a sin/cos peak runs along the y=1 grid line.  Clear
+            # depth after the backdrop so the plotted curves always draw over it.
+            # glClear ignores the viewport: the scissor keeps it to this pane.
+            with gl_state.enabled(GL.GL_SCISSOR_TEST):
+                GL.glScissor(*rect)
+                GL.glClear(GL.GL_DEPTH_BUFFER_BIT)
+            # Layers draw with the depth test off, so their own draw order decides
+            # what is on top and the depth buffer is still clear for the curves.
+            layer: Layer
+            with gl_state.disabled(GL.GL_DEPTH_TEST):
+                for layer in layers:
+                    layer.draw(w, h)
+            pf: PlottedFunction
+            lines: DynamicLines
+            for pf, lines in zip(functions, curve_lines, strict=True):
+                draw_lines(lines.vao, lines.count, pf.color, GL.GL_LINE_STRIP)
+            if view.show_labels and label_renderer.available:
+                draw_labels(w, h)
 
     def windows() -> None:
         layer: Layer

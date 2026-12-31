@@ -1,8 +1,7 @@
 # OpenGL calls that change global state go in context managers
 
-**Status:** open — the study is done by reading and its questions are answered
-(Decisions from the study, at the end); left to check: what Dear ImGui's renderer saves
-and restores; no code is changed
+**Status:** in progress — started 2026-12-31 under the maintainer's overnight go-ahead;
+milestones at the end
 
 **Priority:** 5
 
@@ -26,8 +25,8 @@ github.com/billsix/runCrushInContainer,
 `tasks/opengl-pipeline-objects-and-state-context-managers.md` (the document, the last
 part of this work).
 
-**Depends on:** `tasks/gl-one-pipeline-object-per-shader-program.md` is better done
-first: a program's context manager reads naturally beside its pipeline object.
+**Depends on:** `tasks/archive/2026/12/31/gl-one-pipeline-object-per-shader-program.md`,
+done 2026-12-31: a program's context manager reads beside its pipeline object.
 
 ## BLUF
 
@@ -229,3 +228,48 @@ All three were the agent's recommendations, which he took.
    `mathutils.push_transformation` has. The 0.5 microseconds a block that a class would
    save is not felt, and the book already teaches this form. The rule "blocks of one
    kind do not nest" is stated in the docstrings and not checked at run time.
+
+## Milestones (2026-12-31)
+
+Each ends in a commit whose second paragraph names it. The check for every one that
+changes drawing code: lint, types, the GL tests, and nine pictures of the graphers and
+the double integral (`tools/*_render_probe.py` under a private Xvfb), byte-identical to
+the ones taken before the task.
+
+1. **Dear ImGui's renderer, read** (the study's point 5). In the image,
+   `imgui_bundle/python_backends/opengl_backend_programmable.py` saves the current
+   program, active texture unit, array buffer, element buffer and vertex array before it
+   draws and puts each back after, and saves and restores the capabilities it sets
+   (blend, cull face, depth test, scissor test) through `get_common_gl_state` /
+   `restore_common_gl_state`. So it is unaffected by what a frame leaves current, and
+   leaves a frame's state as it found it.
+2. **`gacalc.gl.gl_state` and the graphers.** `use_program`, `bound_vertex_array`,
+   `bound_buffer`, `bound_texture`, `bound_framebuffer`, `enabled`, `disabled`,
+   `make_default_vertex_array`; tests against a recorder; `_pipeline`'s buffer and
+   vertex-array helpers, `grapher2d`, `grapher3d`, `labels`, `double_integral` and the
+   pane loop converted.
+3. **`cayley_gl`'s draw routines.**
+4. **The check** that no wrapped call is left outside `gl_state.py`, as a `make format`
+   step.
+5. **Documents:** `tasks/reference/gl-toolkit.md`, `CLAUDE.md`, `CHANGELOG.md`, and what
+   the sandbox document task and the book's task need to know.
+
+### What milestone 2 decided
+
+- **A capability goes back to what it was, not to off.** The decision "back to the
+  default" was made for bindings. A capability has no one default here: `grapher2d`
+  draws with blending on and `grapher3d` with it off, and the label renderer, which both
+  call, must leave each as it found it. `enabled` and `disabled` therefore read
+  `glIsEnabled` once on entry. This is the agent's choice, made while the maintainer was
+  away.
+- **A pane's frame state is one block.** `set_gl_state()` at the top of each pane's
+  frame became `with pane_gl_state():` around the frame, so a pane no longer leaves line
+  smoothing or blending on for the next pane.
+- **`bound_texture` takes the unit** and ends with `GL_TEXTURE0` active, so
+  `glActiveTexture` needs no manager of its own.
+- **The label pass is a `begin()` and an `end()`,** not one block, because the callers
+  draw labels between them. It keeps its managers in a `contextlib.ExitStack` that
+  `end()` closes. It no longer reads the caller's vertex array and array buffer with
+  `glGetIntegerv`: both go back to the defaults.
+- **Parameter types are `int`,** which is what PyOpenGL's stubs declare for the targets
+  and capabilities.

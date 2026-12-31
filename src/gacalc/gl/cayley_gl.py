@@ -57,6 +57,7 @@ from imgui_bundle import imgui, imgui_ctx  # noqa: F401  (re-exported for demos)
 import gacalc.gl.matrix_stack as ms
 from gacalc.cayley import cayleyscene
 from gacalc.gl import _pipeline as _p
+from gacalc.gl import gl_state
 
 if typing.TYPE_CHECKING:
     # glfw's stubs type every window parameter as `_GLFWwindowPointerT`.  The
@@ -408,14 +409,13 @@ class StandardObjects:
         verts: np.ndarray = frustum_lines(self.frustum)
         vbo: GLHandle
         _vao, _n, vbo = self.volume_geo
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, vbo)
-        GL.glBufferData(
-            GL.GL_ARRAY_BUFFER,
-            _p.glfloat_size * verts.size,
-            verts,
-            GL.GL_STATIC_DRAW,
-        )
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, 0)
+        with gl_state.bound_buffer(GL.GL_ARRAY_BUFFER, vbo):
+            GL.glBufferData(
+                GL.GL_ARRAY_BUFFER,
+                _p.glfloat_size * verts.size,
+                verts,
+                GL.GL_STATIC_DRAW,
+            )
 
 
 def build_standard(
@@ -996,10 +996,9 @@ def run_panes(
         for index, (pane, rect) in enumerate(zip(panes, rects, strict=True)):
             # glClear ignores the viewport: the scissor keeps it to this pane
             GL.glViewport(*rect)
-            GL.glEnable(GL.GL_SCISSOR_TEST)
-            GL.glScissor(*rect)
-            GL.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT)
-            GL.glDisable(GL.GL_SCISSOR_TEST)
+            with gl_state.enabled(GL.GL_SCISSOR_TEST):
+                GL.glScissor(*rect)
+                GL.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT)
             pane.frame(rect, index == active)
         end_frame(window, impl)
     for pane in panes:
