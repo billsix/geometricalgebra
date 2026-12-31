@@ -31,11 +31,13 @@ imgui = pytest.importorskip("imgui_bundle.imgui")
 
 from gacalc.gl import (  # noqa: E402  (after the importorskip)
     double_integral,
+    grapher3d,
     integral_approximation,
 )
 from gacalc.gl.double_integral import (  # noqa: E402
     DoubleIntegralState,
     InnerVariable,
+    Selection,
 )
 
 
@@ -189,6 +191,168 @@ def test_the_windows_draw_without_a_gl_context(
     double_integral.draw_inner_sum_window(
         shown,
         bowl,
-        selected_outer=99,
+        Selection(outer=99),
         window_anchor=(0.5, 1.0),
     )
+
+
+def prism_layer_for(
+    shown: DoubleIntegralState,
+    selection: Selection,
+) -> grapher3d.Layer:
+    """The prism layer on one surface, set up with mesh helpers that call no GL."""
+    layer: grapher3d.Layer = double_integral.prism_layer(shown, selection=selection)
+    layer.setup(
+        grapher3d.LayerTools(
+            surfaces=[
+                grapher3d.Surface(
+                    fn=bowl,
+                    label="bowl",
+                    color=(0.5, 0.5, 0.5),
+                    latex="f",
+                ),
+            ],
+            view=grapher3d.View3D(),
+            build_lines=lambda verts: grapher3d.LineMesh(vao=0, vbo=0, count=0),
+            update_lines=lambda mesh, verts: None,
+            draw_lines=lambda mesh, color: None,
+            build_colored=lambda positions, colors: grapher3d.ColoredMesh(
+                vao=0,
+                position_vbo=0,
+                color_vbo=0,
+                count=0,
+            ),
+            update_colored=lambda mesh, positions, colors: None,
+            draw_colored=lambda mesh: None,
+        ),
+    )
+    return layer
+
+
+class Table:
+    """Stands in for ``double_integral.draw_terms_table``: records what a window
+    asked it to draw, and answers with the row a test wants clicked.
+
+    The real table submits only the rows in view, and on a window's first frame
+    that is one or two, so a test of which rows are selected reads the request.
+    """
+
+    def __init__(
+        self, monkeypatch: pytest.MonkeyPatch, click: int | None = None
+    ) -> None:
+        self.rows: int = 0
+        self.selected_row: int | None = None
+        self.marked_rows: list[int] = []
+
+        def record(
+            table_id: str,
+            columns: typing.Sequence[str],
+            rows: typing.Sequence[typing.Sequence[str]],
+            selected_row: int | None,
+            marked_rows: typing.Container[int],
+            scroll_to: int | None,
+        ) -> int | None:
+            self.rows = len(rows)
+            self.selected_row = selected_row
+            self.marked_rows = [row for row in range(len(rows)) if row in marked_rows]
+            return click
+
+        monkeypatch.setattr(double_integral, "draw_terms_table", record)
+
+
+@pytest.mark.parametrize(
+    ("inner", "selected_row", "marked_rows"),
+    [
+        (InnerVariable.Y, 2 * 3 + 1, [6, 7, 8]),
+        (InnerVariable.X, 1 * 3 + 2, [2, 5, 8]),
+    ],
+)
+def test_the_prisms_table_shows_the_selection(
+    frame: None,
+    monkeypatch: pytest.MonkeyPatch,
+    inner: InnerVariable,
+    selected_row: int,
+    marked_rows: typing.Sequence[int],
+) -> None:
+    """With outer part 2 and inner part 1 selected, "Prisms" draws that prism's
+    row selected and tints the rows of the whole outer part."""
+    shown: DoubleIntegralState = DoubleIntegralState(nx=3, ny=3, inner=inner)
+    layer: grapher3d.Layer = prism_layer_for(shown, Selection(outer=2, inner=1))
+    table: Table = Table(monkeypatch)
+    layer.windows()
+    assert table.rows == 9
+    assert table.selected_row == selected_row
+    assert table.marked_rows == list(marked_rows)
+
+
+def test_a_click_in_the_prisms_table_selects_that_prism(
+    frame: None,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Row 7 of 3 by 3 parts is ``i = 2, j = 1``: with ``dx, then dy`` its outer
+    part is ``j`` and its inner part ``i``.  A second click clears it."""
+    shown: DoubleIntegralState = DoubleIntegralState(nx=3, ny=3, inner=InnerVariable.X)
+    selection: Selection = Selection()
+    layer: grapher3d.Layer = prism_layer_for(shown, selection)
+    Table(monkeypatch, click=7)
+    layer.windows()
+    assert (selection.outer, selection.inner) == (1, 2)
+    assert selection.source == "Prisms"
+    layer.windows()
+    assert (selection.outer, selection.inner) == (None, None)
+
+
+def test_the_inner_sum_window_shows_and_takes_the_selection(
+    frame: None,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """ "Inner sum" draws the selected inner part's row selected; a click on
+    another row selects it in the same outer part, and a click on the selected
+    row leaves the outer part selected by itself."""
+    shown: DoubleIntegralState = DoubleIntegralState()
+    selection: Selection = Selection(outer=2, inner=1)
+    table: Table = Table(monkeypatch, click=3)
+    double_integral.draw_inner_sum_window(shown, bowl, selection, (0.5, 1.0))
+    assert (table.rows, table.selected_row) == (4, 1)
+    assert (selection.outer, selection.inner) == (2, 3)
+    double_integral.draw_inner_sum_window(shown, bowl, selection, (0.5, 1.0))
+    assert (selection.outer, selection.inner) == (2, None)
+
+
+def test_rows_with_one_first_cell_get_different_ids(
+    frame: None,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Rows of a table may begin with the same cell (every row of "Prisms" in
+    one outer part begins with the same ``i``): each is still its own widget.
+    The table is drawn twice, since on a window's first frame it has no height
+    yet and submits one row."""
+    ids: list[int] = []
+    draw_selectable: typing.Callable[..., tuple[bool, bool]] = imgui.selectable
+
+    def watched(label: str, selected: bool, flags: int) -> tuple[bool, bool]:
+        result: tuple[bool, bool] = draw_selectable(label, selected, flags)
+        ids.append(imgui.get_item_id())
+        return result
+
+    monkeypatch.setattr(imgui, "selectable", watched)
+
+    def draw() -> None:
+        imgui.begin("table")
+        double_integral.draw_terms_table(
+            "rows",
+            ("i", "value"),
+            [("0", str(row)) for row in range(6)],
+            None,
+            frozenset({2}),
+            None,
+        )
+        imgui.end()
+
+    draw()
+    imgui.end_frame()
+    imgui.new_frame()
+    ids.clear()
+    draw()
+    assert len(ids) == 6
+    assert len(set(ids)) == 6

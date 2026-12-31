@@ -15,16 +15,17 @@
 Usage (inside the container, with DISPLAY set to an Xvfb)::
 
     PROBE=tools/double_integral_render_probe.py
-    python $PROBE shot OUT.png [scene|imgui] [surface=K] [select=I] \\
+    python $PROBE shot OUT.png [scene|imgui] [surface=K] [select=I[,J]] \\
         [no-prisms] [no-rectangles]
     python $PROBE diff A.png B.png
 
 ``shot`` runs the real :func:`gacalc.gl.double_integral.run` on the runner's
 integrands, TeX labels off and no saved window layout, and saves frame 6.
 ``scene`` (the default) leaves Dear ImGui out of the picture, ``imgui`` has it.
-``surface=K`` shows integrand ``K``; ``select=I`` selects outer term ``I``, as a
-click on its row does; ``no-prisms`` and ``no-rectangles`` leave out the right
-pane's prisms and the left pane's rectangles.
+``surface=K`` shows integrand ``K``; ``select=I`` selects outer part ``I``, as a
+click on its row of "Outer sum" does, and ``select=I,J`` the prism at inner part
+``J`` of it, as a click in "Prisms" does; ``no-prisms`` and ``no-rectangles``
+leave out the right pane's prisms and the left pane's rectangles.
 
 ``diff`` prints how many pixels differ between two such pictures and the box that
 holds them, in pixels from the top left.  A picture with and one without a
@@ -47,7 +48,7 @@ def shot(
     out_path: pathlib.Path,
     with_imgui: bool,
     surface_index: int,
-    selected_term: int | None,
+    selected: tuple[int | None, int | None],
     with_prisms: bool,
     with_rectangles: bool,
 ) -> None:
@@ -75,10 +76,28 @@ def shot(
         title="probe",
         state=double_integral.DoubleIntegralState(show_prisms=with_prisms),
         outer_state=integral_approximation.IntegralState(
-            selected_term=selected_term,
             show_rectangles=with_rectangles,
         ),
+        selection=double_integral.Selection(outer=selected[0], inner=selected[1]),
     )
+
+
+def selected_parts(modes: typing.Sequence[str]) -> tuple[int | None, int | None]:
+    """The ``(outer, inner)`` parts a ``select=I`` or ``select=I,J`` mode names.
+
+    >>> selected_parts(["imgui", "select=2"])
+    (2, None)
+    >>> selected_parts(["select=2,1"])
+    (2, 1)
+    >>> selected_parts(["imgui"])
+    (None, None)
+    """
+    mode: str
+    for mode in modes:
+        if mode.startswith("select="):
+            parts: list[str] = mode.removeprefix("select=").split(",")
+            return (int(parts[0]), int(parts[1]) if len(parts) > 1 else None)
+    return (None, None)
 
 
 def main(arguments: typing.Sequence[str]) -> None:
@@ -96,7 +115,7 @@ def main(arguments: typing.Sequence[str]) -> None:
                     ),
                     0,
                 ),
-                selected_term=render_probe_common.selected_term(modes),
+                selected=selected_parts(modes),
                 with_prisms="no-prisms" not in modes,
                 with_rectangles="no-rectangles" not in modes,
             )

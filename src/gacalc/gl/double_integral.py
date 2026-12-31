@@ -644,6 +644,153 @@ class _PrismsDrawn:
     uploaded_key: tuple[PrismKey, InnerVariable, int | None] | None = None
 
 
+@dataclasses.dataclass
+class Selection:
+    """What is picked out in every window and both panes: an outer part, and
+    inside it at most one inner part (one prism).
+
+    A click in any table changes it through :meth:`select`, which also records
+    which window the click was in, so that the other tables can scroll to the
+    rows it selected and the clicked one stays where it is.
+
+    >>> selection: Selection = Selection()
+    >>> selection.select(2, 1, source="Prisms")
+    >>> selection.outer, selection.inner
+    (2, 1)
+    >>> selection.wants_scroll("Prisms"), selection.wants_scroll("Inner sum")
+    (False, True)
+    >>> selection.wants_scroll("Inner sum")
+    False
+    """
+
+    outer: int | None = None
+    inner: int | None = None
+    #: How many times the selection has changed.
+    revision: int = 0
+    #: The window whose table made the last change ("" for none of them).
+    source: str = ""
+    #: For each window, the revision it has scrolled to.
+    scrolled: dict[str, int] = dataclasses.field(default_factory=dict)
+
+    def select(self, outer: int | None, inner: int | None, source: str = "") -> None:
+        """Set the selection, as a click in the window ``source`` does."""
+        self.outer = outer
+        self.inner = inner if outer is not None else None
+        self.revision += 1
+        self.source = source
+
+    def wants_scroll(self, window: str) -> bool:
+        """True once after each change, for every window but the one whose table
+        made it: that window's table should scroll to the selected rows."""
+        fresh: bool = self.scrolled.get(window, 0) != self.revision
+        self.scrolled[window] = self.revision
+        return fresh and self.source != window
+
+
+def draw_terms_table(
+    table_id: str,
+    columns: typing.Sequence[str],
+    rows: typing.Sequence[typing.Sequence[str]],
+    selected_row: int | None,
+    marked_rows: typing.Container[int],
+    scroll_to: int | None,
+) -> int | None:
+    """One of the windows' tables of terms: a header, then a row for each of
+    ``rows``, each row one thing to click.  Calls no GL.
+
+    Args:
+        table_id: the table's name inside its window.
+        columns: the header cells.
+        rows: the cells of each row; the first names the row.
+        selected_row: the row drawn selected, or None.
+        marked_rows: rows drawn with a tinted background (the rest of what is
+            selected: the other prisms of the selected outer part).
+        scroll_to: the row to bring into view this frame, or None.
+
+    Returns:
+        int | None: the row clicked this frame, or None.
+    """
+    clicked_row: int | None = None
+    flags: int = (
+        imgui.TableFlags_.borders.value
+        | imgui.TableFlags_.row_bg.value
+        | imgui.TableFlags_.scroll_y.value
+    )
+    table_height: float = (VISIBLE_ROWS + 1) * imgui.get_text_line_height_with_spacing()
+    if imgui.begin_table(
+        table_id,
+        len(columns),
+        flags,
+        imgui.ImVec2(0.0, table_height),
+    ):
+        imgui.table_setup_scroll_freeze(0, 1)  # the header row stays put
+        title: str
+        for title in columns:
+            imgui.table_setup_column(title)
+        imgui.table_headers_row()
+        marked_color: int = imgui.get_color_u32(imgui.Col_.header.value, 0.45)
+        # only the rows in view are submitted
+        clipper: typing.Any = imgui.ListClipper()
+        clipper.begin(len(rows))
+        while clipper.step():
+            row: int
+            for row in range(clipper.display_start, clipper.display_end):
+                imgui.table_next_row()
+                if row in marked_rows:
+                    imgui.table_set_bg_color(
+                        imgui.TableBgTarget_.row_bg1.value,
+                        marked_color,
+                    )
+                imgui.table_next_column()
+                # rows repeat their first cell (i is 0 for a whole outer part),
+                # and one label twice in a scope loses clicks: the row number
+                # is the widget's identity
+                imgui.push_id(row)
+                clicked: bool
+                clicked, _ = imgui.selectable(
+                    rows[row][0],
+                    row == selected_row,
+                    imgui.SelectableFlags_.span_all_columns.value,
+                )
+                imgui.pop_id()
+                if clicked:
+                    clicked_row = row
+                cell: str
+                for cell in rows[row][1:]:
+                    imgui.table_next_column()
+                    imgui.text(cell)
+        if scroll_to is not None and clipper.items_height > 0.0:
+            # every row has one height, known once the clipper has measured one
+            imgui.set_scroll_y(
+                max(0.0, (scroll_to - VISIBLE_ROWS // 2) * clipper.items_height),
+            )
+        imgui.end_table()
+    return clicked_row
+
+
+def prism_row(
+    nx: int, ny: int, inner: InnerVariable, outer_index: int, inner_index: int
+) -> int:
+    """The row of the "Prisms" table (and the index into :func:`prism_terms`)
+    of the prism at outer part ``outer_index``, inner part ``inner_index``.
+
+    The table runs with ``i`` outermost.  In 3 by 4 parts:
+
+    >>> prism_row(3, 4, InnerVariable.Y, 2, 1)   # i = 2, j = 1
+    9
+    >>> prism_row(3, 4, InnerVariable.X, 2, 1)   # j = 2, i = 1
+    6
+    """
+    i: int
+    j: int
+    i, j = (
+        (outer_index, inner_index)
+        if inner is InnerVariable.Y
+        else (inner_index, outer_index)
+    )
+    return i * ny + j
+
+
 #: How far the selected outer part's prisms are lightened toward white.
 SELECTED_LIGHTEN: float = 0.55
 
@@ -678,16 +825,11 @@ def lighten_outer_part(
     return by_cell.reshape(-1)
 
 
-def no_selection() -> int | None:
-    """The outer part a prism layer picks out when no one says: none."""
-    return None
-
-
 def prism_layer(
     state: DoubleIntegralState | None = None,
     window_title: str = "Prisms",
     window_anchor: tuple[float, float] = (0.0, 0.0),
-    selected_outer: typing.Callable[[], int | None] = no_selection,
+    selection: Selection | None = None,
 ) -> grapher3d.Layer:
     """The layer that draws the prism approximation of the 3D grapher's current
     surface over ``[a, b] x [c, d]``, and lists the prisms and their sum in an
@@ -698,14 +840,16 @@ def prism_layer(
         window_title: the ImGui window's title (and its identity).
         window_anchor: where the window first opens
             (``cayley_gl.place_next_window``).
-        selected_outer: called each frame for the outer part whose prisms
-            are drawn lighter (the row selected in the outer sum's table),
-            or None.
+        selection: what is picked out, to show and to change: the selected
+            outer part's prisms are drawn lighter and its rows are tinted,
+            and a click on a row selects that prism.  The layer's own
+            when omitted.
 
     Returns:
         grapher3d.Layer: pass it in ``grapher3d.run``'s ``layers``.
     """
     shown: DoubleIntegralState = state if state is not None else DoubleIntegralState()
+    picked: Selection = selection if selection is not None else Selection()
     drawn: _PrismsDrawn | None = None
     terms: tuple[PrismTerm, ...] = ()
     terms_key: PrismKey | None = None
@@ -762,7 +906,7 @@ def prism_layer(
         if drawn is None or not shown.show_prisms:
             return
         n_outer: int = shown.nx if shown.inner is InnerVariable.Y else shown.ny
-        selected: int | None = selected_outer()
+        selected: int | None = picked.outer
         if selected is not None and not 0 <= selected < n_outer:
             selected = None
         key: tuple[PrismKey, InnerVariable, int | None] = (
@@ -826,47 +970,71 @@ def prism_layer(
         expanded, _ = imgui.begin(window_title)
         if expanded:
             current: tuple[PrismTerm, ...] = current_terms()
-            flags: int = (
-                imgui.TableFlags_.borders.value
-                | imgui.TableFlags_.row_bg.value
-                | imgui.TableFlags_.scroll_y.value
+            inner_is_y: bool = shown.inner is InnerVariable.Y
+            n_outer: int = shown.nx if inner_is_y else shown.ny
+            n_inner: int = shown.ny if inner_is_y else shown.nx
+            outer_index: int | None = (
+                picked.outer
+                if picked.outer is not None and 0 <= picked.outer < n_outer
+                else None
             )
-            table_height: float = (
-                VISIBLE_ROWS + 1
-            ) * imgui.get_text_line_height_with_spacing()
-            if imgui.begin_table(
+            inner_index: int | None = (
+                picked.inner
+                if outer_index is not None
+                and picked.inner is not None
+                and 0 <= picked.inner < n_inner
+                else None
+            )
+            # the rows of the selected outer part, and of those the selected prism
+            marked: frozenset[int] = (
+                frozenset()
+                if outer_index is None
+                else frozenset(
+                    prism_row(shown.nx, shown.ny, shown.inner, outer_index, part)
+                    for part in range(n_inner)
+                )
+            )
+            selected_row: int | None = (
+                None
+                if outer_index is None or inner_index is None
+                else prism_row(
+                    shown.nx, shown.ny, shown.inner, outer_index, inner_index
+                )
+            )
+            first_row: int | None = (
+                selected_row if selected_row is not None else min(marked, default=None)
+            )
+            clicked_row: int | None = draw_terms_table(
                 "prisms",
-                len(PRISM_COLUMNS),
-                flags,
-                imgui.ImVec2(0.0, table_height),
-            ):
-                imgui.table_setup_scroll_freeze(0, 1)  # the header row stays put
-                title: str
-                for title in PRISM_COLUMNS:
-                    imgui.table_setup_column(title)
-                imgui.table_headers_row()
-                # only the rows in view are submitted
-                clipper: typing.Any = imgui.ListClipper()
-                clipper.begin(len(current))
-                while clipper.step():
-                    row: int
-                    for row in range(clipper.display_start, clipper.display_end):
-                        term: PrismTerm = current[row]
-                        imgui.table_next_row()
-                        cell: str
-                        for cell in (
-                            str(term.i),
-                            str(term.j),
-                            format_number(term.sample_x),
-                            format_number(term.sample_y),
-                            format_number(term.width_x),
-                            format_number(term.width_y),
-                            format_number(term.height),
-                            format_number(term.volume),
-                        ):
-                            imgui.table_next_column()
-                            imgui.text(cell)
-                imgui.end_table()
+                PRISM_COLUMNS,
+                [
+                    (
+                        str(term.i),
+                        str(term.j),
+                        format_number(term.sample_x),
+                        format_number(term.sample_y),
+                        format_number(term.width_x),
+                        format_number(term.width_y),
+                        format_number(term.height),
+                        format_number(term.volume),
+                    )
+                    for term in current
+                ],
+                selected_row,
+                marked,
+                first_row if picked.wants_scroll(window_title) else None,
+            )
+            if clicked_row is not None:
+                if clicked_row == selected_row:
+                    # a second click on the selected prism clears the selection
+                    picked.select(None, None, source=window_title)
+                else:
+                    clicked: PrismTerm = current[clicked_row]
+                    picked.select(
+                        clicked.i if inner_is_y else clicked.j,
+                        clicked.j if inner_is_y else clicked.i,
+                        source=window_title,
+                    )
             imgui.separator()
             imgui.text(
                 f"sum of f(x_i, y_j) * dx * dy  =  {format_number(prism_sum(current))}",
@@ -880,6 +1048,9 @@ def prism_layer(
 # ---------------------------------------------------------------------------
 # The program: the 2D grapher and the 3D grapher side by side in one window.
 # ---------------------------------------------------------------------------
+
+#: The title of the outer sum's window.
+OUTER_SUM_WINDOW: str = "Outer sum"
 
 #: The colour of the exact reduced function's curve in the left pane.
 EXACT_COLOR: Color = (0.95, 0.85, 0.35)
@@ -959,16 +1130,18 @@ def draw_problem_window(
     fn: typing.Callable[[Real, Real], Real],
     exact: float | None,
     window_anchor: tuple[float, float],
+    selection: Selection | None = None,
 ) -> None:
     """The "Double integral" ImGui window: the controls for ``shown``, then the
     parts (``dx``, ``dy``, ``dx * dy``), the sum of the prisms, the exact value
-    and their difference.  Calls no GL.
+    and their difference, and what is selected.  Calls no GL.
 
     Args:
         shown: the problem; the controls change it.
         fn: the integrand.
         exact: the integral's exact value, or None when SymPy has none.
         window_anchor: where the window first opens.
+        selection: what is picked out; the window says it in words.
     """
 
     def sample_point(name: str, fraction: float) -> float:
@@ -1046,6 +1219,8 @@ def draw_problem_window(
         else:
             imgui.text(f"exact value, from SymPy  =  {format_number(exact)}")
             imgui.text(f"sum - exact  =  {format_number(approximation - exact)}")
+        imgui.separator()
+        imgui.text_wrapped(describe_selection(shown, fn, selection))
     # end() pairs with begin() whether or not the window is expanded
     imgui.end()
 
@@ -1105,23 +1280,101 @@ def inner_sum_terms(
     )
 
 
+def selected_parts(
+    shown: DoubleIntegralState,
+    selection: Selection | None,
+) -> tuple[int | None, int | None]:
+    """``(outer, inner)``: the selection, with a part that the partition no
+    longer has read as None (and no inner part without an outer one).
+
+    >>> selected_parts(DoubleIntegralState(nx=4, ny=4), Selection(outer=2, inner=1))
+    (2, 1)
+    >>> selected_parts(DoubleIntegralState(nx=2, ny=4), Selection(outer=2, inner=1))
+    (None, None)
+    >>> selected_parts(DoubleIntegralState(nx=4, ny=1), Selection(outer=2, inner=1))
+    (2, None)
+    """
+    if selection is None or selection.outer is None:
+        return (None, None)
+    inner_is_y: bool = shown.inner is InnerVariable.Y
+    n_outer: int = shown.nx if inner_is_y else shown.ny
+    n_inner: int = shown.ny if inner_is_y else shown.nx
+    if not 0 <= selection.outer < n_outer:
+        return (None, None)
+    if selection.inner is None or not 0 <= selection.inner < n_inner:
+        return (selection.outer, None)
+    return (selection.outer, selection.inner)
+
+
+def describe_selection(
+    shown: DoubleIntegralState,
+    fn: typing.Callable[[Real, Real], Real],
+    selection: Selection | None,
+) -> str:
+    """What is selected, in the tables' terms, as one line of text.
+
+    >>> f: typing.Callable[[Real, Real], Real] = lambda x, y: x * y
+    >>> shown: DoubleIntegralState = DoubleIntegralState()
+    >>> describe_selection(shown, f, None)
+    'selected: nothing (click a row of any table)'
+    >>> describe_selection(shown, f, Selection(outer=2))
+    'selected: outer part 2, x_i = 1:  inner sum = 1.5,  inner sum * dx = 0.75'
+    >>> describe_selection(shown, f, Selection(outer=2, inner=1))
+    'selected: x_i = 1, y_j = 0.5:  f = 0.5,  f * dx * dy = 0.125'
+    """
+    outer_index: int | None
+    inner_index: int | None
+    outer_index, inner_index = selected_parts(shown, selection)
+    if outer_index is None:
+        return "selected: nothing (click a row of any table)"
+    inner_is_y: bool = shown.inner is InnerVariable.Y
+    outer_name: str
+    inner_name: str
+    outer_name, inner_name = ("x_i", "y_j") if inner_is_y else ("y_j", "x_i")
+    outer_width_name: str = "dx" if inner_is_y else "dy"
+    outer_width: float = (
+        (shown.b - shown.a) / shown.nx if inner_is_y else (shown.d - shown.c) / shown.ny
+    )
+    outer_value: float
+    terms: tuple[integral_approximation.RectangleTerm, ...]
+    outer_value, terms = inner_sum_terms(shown, fn, outer_index)
+    if inner_index is None:
+        inner_sum: float = integral_approximation.rectangle_sum(terms)
+        return (
+            f"selected: outer part {outer_index}, "
+            f"{outer_name} = {format_number(outer_value)}:  "
+            f"inner sum = {format_number(inner_sum)},  "
+            f"inner sum * {outer_width_name} = {format_number(inner_sum * outer_width)}"
+        )
+    term: integral_approximation.RectangleTerm = terms[inner_index]
+    return (
+        f"selected: {outer_name} = {format_number(outer_value)}, "
+        f"{inner_name} = {format_number(term.sample_x)}:  "
+        f"f = {format_number(term.height)},  "
+        f"f * dx * dy = {format_number(term.area * outer_width)}"
+    )
+
+
+INNER_SUM_WINDOW: str = "Inner sum"
+
+
 def draw_inner_sum_window(
     shown: DoubleIntegralState,
     fn: typing.Callable[[Real, Real], Real],
-    selected_outer: int | None,
+    selection: Selection,
     window_anchor: tuple[float, float],
 ) -> None:
     """The "Inner sum" ImGui window: the inner sum of one outer part, term by
     term, and its total, which is that part's height in the outer sum.  Shows
-    the selected outer part, or the first when none is selected.  Calls no GL.
+    the selected outer part, or the first when none is selected.  A click on a
+    row selects that inner part (one prism); a second click on it leaves the
+    outer part selected by itself.  Calls no GL.
     """
     inner_is_y: bool = shown.inner is InnerVariable.Y
-    n_outer: int = shown.nx if inner_is_y else shown.ny
-    outer_index: int = (
-        selected_outer
-        if selected_outer is not None and 0 <= selected_outer < n_outer
-        else 0
-    )
+    selected_outer: int | None
+    selected_inner: int | None
+    selected_outer, selected_inner = selected_parts(shown, selection)
+    outer_index: int = selected_outer if selected_outer is not None else 0
     outer_value: float
     terms: tuple[integral_approximation.RectangleTerm, ...]
     outer_value, terms = inner_sum_terms(shown, fn, outer_index)
@@ -1130,58 +1383,42 @@ def draw_inner_sum_window(
     inner_name: str
     outer_name, inner_name = ("x_i", "y_j") if inner_is_y else ("y_j", "x_i")
     width_name: str = "dy" if inner_is_y else "dx"
-    columns: tuple[str, ...] = (
-        "j" if inner_is_y else "i",
-        inner_name,
-        width_name,
-        "f(x_i, y_j)",
-        f"f(x_i, y_j) * {width_name}",
-    )
     cayley_gl.place_next_window(window_anchor, 460.0)
     expanded: bool
-    expanded, _ = imgui.begin("Inner sum")
+    expanded, _ = imgui.begin(INNER_SUM_WINDOW)
     if expanded:
         imgui.text(
             f"outer part {outer_index}:  {outer_name} = {format_number(outer_value)}",
         )
-        flags: int = (
-            imgui.TableFlags_.borders.value
-            | imgui.TableFlags_.row_bg.value
-            | imgui.TableFlags_.scroll_y.value
-        )
-        table_height: float = (
-            VISIBLE_ROWS + 1
-        ) * imgui.get_text_line_height_with_spacing()
-        if imgui.begin_table(
+        clicked_row: int | None = draw_terms_table(
             "inner terms",
-            len(columns),
-            flags,
-            imgui.ImVec2(0.0, table_height),
-        ):
-            imgui.table_setup_scroll_freeze(0, 1)  # the header row stays put
-            title: str
-            for title in columns:
-                imgui.table_setup_column(title)
-            imgui.table_headers_row()
-            # only the rows in view are submitted
-            clipper: typing.Any = imgui.ListClipper()
-            clipper.begin(len(terms))
-            while clipper.step():
-                row: int
-                for row in range(clipper.display_start, clipper.display_end):
-                    term: integral_approximation.RectangleTerm = terms[row]
-                    imgui.table_next_row()
-                    cell: str
-                    for cell in (
-                        str(row),
-                        format_number(term.sample_x),
-                        format_number(term.width),
-                        format_number(term.height),
-                        format_number(term.area),
-                    ):
-                        imgui.table_next_column()
-                        imgui.text(cell)
-            imgui.end_table()
+            (
+                "j" if inner_is_y else "i",
+                inner_name,
+                width_name,
+                "f(x_i, y_j)",
+                f"f(x_i, y_j) * {width_name}",
+            ),
+            [
+                (
+                    str(row),
+                    format_number(term.sample_x),
+                    format_number(term.width),
+                    format_number(term.height),
+                    format_number(term.area),
+                )
+                for row, term in enumerate(terms)
+            ],
+            selected_inner,
+            frozenset(),
+            selected_inner if selection.wants_scroll(INNER_SUM_WINDOW) else None,
+        )
+        if clicked_row is not None:
+            selection.select(
+                outer_index,
+                None if clicked_row == selected_inner else clicked_row,
+                source=INNER_SUM_WINDOW,
+            )
         imgui.separator()
         imgui.text(
             f"sum of f(x_i, y_j) * {width_name}  =  "
@@ -1208,6 +1445,7 @@ def run(
     title: str = "Double integral",
     state: DoubleIntegralState | None = None,
     outer_state: integral_approximation.IntegralState | None = None,
+    selection: Selection | None = None,
 ) -> None:
     """Open a window on the double integral of each of ``surfaces`` over a
     rectangle, as a sum of prisms, and run until it is closed.
@@ -1226,6 +1464,8 @@ def run(
             to change; a fresh :class:`DoubleIntegralState` when omitted.
         outer_state: the outer sum's state (which row is selected, whether its
             rectangles show); its limits and count are overwritten from ``state``.
+        selection: what is picked out in every window, to use and to change;
+            nothing when omitted.
     """
     shown: DoubleIntegralState = state if state is not None else DoubleIntegralState()
     # the discrete reduced function is the second of the left pane's two curves
@@ -1239,6 +1479,10 @@ def run(
     exact: typing.Callable[[float], float] | None = None
     exact_total: float | None = None
     synced_key: ProblemKey | None = None
+    picked: Selection = selection if selection is not None else Selection()
+    #: The outer sum's selected term as this function last set it: a
+    #: different value there is a click in the outer sum's table.
+    outer_term_set: int | None = None
 
     def exact_reduced(outer_value: float) -> float:
         return math.nan if exact is None else exact(outer_value)
@@ -1287,7 +1531,7 @@ def run(
         layers=[
             integral_approximation.layer(
                 outer,
-                window_title="Outer sum",
+                window_title=OUTER_SUM_WINDOW,
                 show_controls=False,
                 window_anchor=(0.0, 1.0),
             ),
@@ -1302,7 +1546,7 @@ def run(
             prism_layer(
                 shown,
                 window_anchor=(1.0, 1.0),
-                selected_outer=lambda: outer.selected_term,
+                selection=picked,
             ),
         ],
         view_state=surface_view,
@@ -1313,6 +1557,7 @@ def run(
         """Bring the left pane up to date with the problem, when it changed:
         the outer sum's limits, the exact reduced function, the curves."""
         nonlocal exact, exact_total, synced_key
+        previous: ProblemKey | None = synced_key
         key: ProblemKey = (
             surface_view.current,
             shown.a,
@@ -1341,6 +1586,9 @@ def run(
                 shown.ny,
                 shown.fraction_y,
             )
+        if previous is not None and previous[7] is not shown.inner:
+            # the parts mean something else in the other order
+            picked.select(None, None)
         # the layer keys its terms on the limits, not on what the curve means
         outer.revision += 1
         exact = exact_reduced_function(
@@ -1363,16 +1611,27 @@ def run(
         synced_key = key
 
     def windows() -> None:
+        nonlocal outer_term_set
         fn: typing.Callable[[Real, Real], Real] = surfaces[surface_view.current].fn
-        draw_problem_window(shown, fn, exact_total, window_anchor=(0.0, 0.0))
-        # after the controls, so that this frame's panes draw this frame's problem
-        sync()
-        draw_inner_sum_window(
+        if outer.selected_term != outer_term_set:
+            # a click in the outer sum's table, which knows nothing of prisms
+            picked.select(outer.selected_term, None, source=OUTER_SUM_WINDOW)
+        draw_problem_window(
             shown,
             fn,
-            outer.selected_term,
-            window_anchor=(0.42, 1.0),
+            exact_total,
+            window_anchor=(0.0, 0.0),
+            selection=picked,
         )
+        # after the controls, so that this frame's panes draw this frame's problem
+        sync()
+        draw_inner_sum_window(shown, fn, picked, window_anchor=(0.42, 1.0))
+        # the outer sum's table shows the outer part, and scrolls to one
+        # selected in another window
+        outer_term_set, _ = selected_parts(shown, picked)
+        outer.selected_term = outer_term_set
+        if picked.wants_scroll(OUTER_SUM_WINDOW):
+            outer.scroll_to_selected = True
 
     cayley_gl.run_panes(
         window,

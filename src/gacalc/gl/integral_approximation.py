@@ -276,6 +276,9 @@ class IntegralState:
     selected_term: int | None = None
     #: Whether the rectangles are drawn (the window shows either way).
     show_rectangles: bool = True
+    #: Set by a caller that selected a term itself: the table scrolls to the
+    #: selected row once, and clears this.
+    scroll_to_selected: bool = False
 
 
 @dataclasses.dataclass
@@ -494,6 +497,18 @@ def layer(
                     ):
                         imgui.table_next_column()
                         imgui.text(cell)
+            if shown.scroll_to_selected and clipper.items_height > 0.0:
+                # every row has one height, known once the clipper has
+                # measured one
+                if shown.selected_term is not None:
+                    imgui.set_scroll_y(
+                        max(
+                            0.0,
+                            (shown.selected_term - VISIBLE_ROWS // 2)
+                            * clipper.items_height,
+                        ),
+                    )
+                shown.scroll_to_selected = False
             imgui.end_table()
         imgui.separator()
         imgui.text(
