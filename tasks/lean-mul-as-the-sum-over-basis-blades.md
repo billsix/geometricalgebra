@@ -70,10 +70,14 @@ add (add (add (smul (a.s * b.s) one) (smul (a.s * b.c1) e_1)) …)
     … (smul (a.c1 * b.c2) e_12) … (smul (-(a.c2 * b.c1)) e_12) … (smul (-(a.c12 * b.c12)) one)
 ```
 
-**Group the terms by the grades of the two factors** (scalar with scalar, scalar with
-vector, … bivector with bivector: nine groups in `G2`, sixteen in `G3`), the order the
-book will teach (`tasks/book-geometric-product-by-grades-then-distribution.md`): grade
-parts first, then the basis inside each group.
+**The order of the terms is free.** The maintainer wants the product *explained* by
+grade parts before distribution, in the book
+(`tasks/book-geometric-product-by-grades-then-distribution.md`) and by the expanded
+product theorem (`tasks/lean-chain-shared-links.md`); he does not require it to be
+*defined* that way ("maybe it doesn't have to be defined that way, but at least
+explained", William Emerison Six <billsix@gmail.com>, 2026-12-31). Grouping the terms by
+the grades of the two factors costs nothing where the blade order already does it (`s`,
+`e_1`, `e_2`, `e_12`), so prefer it, and do not bend the definition to get it.
 
 The definition cannot say `mul e_1 e_2` inside itself, so each term already holds the
 blade the pair comes to. The basis-product theorems (`e_1_mul_e_2 : mul e_1 e_2 = e_12`)
