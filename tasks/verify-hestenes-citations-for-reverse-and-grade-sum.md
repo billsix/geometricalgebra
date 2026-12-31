@@ -2,12 +2,11 @@
 
 **Status:** blocked
 
-**Blocked on:** the maintainer reading two equations in his hardcover copy (five
-minutes)
+**Blocked on:** the maintainer's answer on which page equation 1.9 is printed (citation
+1 is settled)
 
-**Recheck:**
-`grep -n -A3 'id = "reverse-sign-by-grade"' tasks/sources/hestenes-sobczyk.toml`;
-cleared when it shows `page_verified = true`
+**Recheck:** `grep -n -A4 'id = "sum-of-grade-parts"' tasks/sources/hestenes-sobczyk.toml`;
+cleared when the entry exists with `page_verified = true`
 
 **Priority:** 8
 
@@ -90,10 +89,24 @@ of them carries the page and number he read.
    theorems once `tasks/lean-chain-shared-links.md` has stated them: page and number.
 4. `/source-coverage hestenes-sobczyk` for the two entries; the format gate; one commit.
 
-## Questions for the maintainer
+## Answers (William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
-1. On page 5, what is the number of the equation with the exponent `r(r − 1)/2`, and is
-   it on page 5?
-2. Is `src/gacalc/base.py`'s "page 5, equation 1.19" for `reverse` the equation that
-   reverses a product of vectors, or something else?
-3. Which page is equation 1.9 printed on, and does it state the sum of the grade parts?
+1. **The sign by grade is equation 1.19, on page 5.** It is part of the definition of
+   the reverse; the maintainer does not think the formula is discussed on its own. The
+   agent's guess of 1.20 was wrong.
+2. **`src/gacalc/base.py`'s "page 5, equation 1.19" for `reverse` is right** and needs
+   no change: it is that same equation.
+3. **Not settled.** Asked which page equation 1.9 is printed on, the maintainer answered
+   "page 5". He had given the sum of the grade parts as "page 3 equation 1.9" earlier
+   the same day, and equations 1.9 and 1.19 on one page would be unusual, so the answer
+   may have been about 1.19. Asked again below; nothing is recorded as verified for
+   citation 2.
+
+**Done for citation 1:** the outline entry `reverse-sign-by-grade` carries number 1.19
+and `page_verified = true`. **Owed:** "eq. 1.19" in the doc comments of `reverse` in
+`G1.lean`, `G2.lean` and `G3.lean`, added when no other work is editing those files.
+
+## Question for the maintainer
+
+1. Equation 1.9, the sum of the grade parts (`A = ⟨A⟩₀ + ⟨A⟩₁ + …`): is it on (a) page 3,
+   as given earlier, or (b) page 5?

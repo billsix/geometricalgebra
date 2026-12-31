@@ -1,7 +1,7 @@
 # Python twins for the Lean theorems about the unrolled definitions
 
-**Status:** proposed — needs go-ahead (asked for by William Emerison Six
-<billsix@gmail.com>, 2026-12-31)
+**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-31), not started; done on the Lean branch, after the Lean
+tasks
 
 **Priority:** 5
 
