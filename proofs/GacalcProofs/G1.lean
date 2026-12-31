@@ -192,16 +192,33 @@ theorem reverse_reverse (a : G1) : reverse (reverse a) = a := by
 /-- **𝒢₁ is commutative** (it is ℝ ⊕ ℝe₁ with `e₁² = 1`; no anticommuting pair exists). -/
 theorem mul_comm (a b : G1) : mul a b = mul b a := by simp only [mul_table]; ext <;> ring
 
-theorem mul_assoc (a b c : G1) : mul (mul a b) c = mul a (mul b c) := by simp only [mul_table]; ext <;> ring
+theorem mul_assoc (a b c : G1) : mul (mul a b) c = mul a (mul b c) := by
+  -- both sides in coordinates
+  simp only [mul_table]
+  -- one coefficient at a time: `*` on real numbers is distributive, which writes each side as a
+  -- sum of products of three numbers, and associative, (x*y)*z = x*(y*z)
+  ext <;> simp only [_root_.mul_add, _root_.add_mul, _root_.mul_assoc]
+  -- the same products on both sides, in another order: `+` is commutative and associative
+  all_goals abel
 
 theorem one_mul (a : G1) : mul one a = a := by simp only [mul_table, one]; ext <;> ring
 
 theorem mul_add (a b c : G1) : mul a (add b c) = add (mul a b) (mul a c) := by
-  simp only [mul_table, add]; ext <;> ring
+  -- both sides in coordinates
+  simp only [mul_table, add]
+  -- one coefficient at a time: `*` on real numbers is distributive over `+`, x*(y + z) = x*y + x*z
+  ext <;> simp only [_root_.mul_add]
+  -- the same products on both sides, in another order: `+` is commutative and associative
+  all_goals abel
 
 /-- The product **distributes over addition on the right**. -/
 theorem add_mul (a b c : G1) : mul (add a b) c = add (mul a c) (mul b c) := by
-  simp only [mul_table, add]; ext <;> ring
+  -- both sides in coordinates
+  simp only [mul_table, add]
+  -- one coefficient at a time: `*` on real numbers is distributive over `+`, (x + y)*z = x*z + y*z
+  ext <;> simp only [_root_.add_mul]
+  -- the same products on both sides, in another order: `+` is commutative and associative
+  all_goals abel
 
 /-- `one` is a **right identity**. -/
 theorem mul_one (a : G1) : mul a one = a := by simp only [mul_table, one]; ext <;> ring
@@ -211,11 +228,19 @@ theorem zero_mul (a : G1) : mul zero a = zero := by simp only [mul_table, zero];
 
 /-- A scalar pulls out of the **left** factor. -/
 theorem smul_mul (k : ℝ) (a b : G1) : mul (smul k a) b = smul k (mul a b) := by
-  simp only [mul_table, smul]; ext <;> ring
+  -- both sides in coordinates
+  simp only [mul_table, smul]
+  -- one coefficient at a time: `*` on real numbers is associative, (k*x)*y = k*(x*y), and
+  -- distributive, so `k` multiplies each product of the sum
+  ext <;> simp only [_root_.mul_add, _root_.mul_assoc]
 
 /-- A scalar pulls out of the **right** factor. -/
 theorem mul_smul (k : ℝ) (a b : G1) : mul a (smul k b) = smul k (mul a b) := by
-  simp only [mul_table, smul]; ext <;> ring
+  -- both sides in coordinates
+  simp only [mul_table, smul]
+  -- one coefficient at a time: `*` on real numbers is commutative and associative, x*(k*y) = k*(x*y), and
+  -- distributive, so `k` multiplies each product of the sum
+  ext <;> simp only [_root_.mul_add, _root_.mul_left_comm]
 
 /-- Scalar multiples compose: `k • (m • a) = (k·m) • a`. -/
 theorem smul_smul (k m : ℝ) (a : G1) : smul k (smul m a) = smul (k * m) a := by

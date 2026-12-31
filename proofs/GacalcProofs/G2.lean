@@ -250,9 +250,11 @@ noncomputable def magnitude (a : G2) : ℝ := Real.sqrt (normSq a)
     (`tasks/reference/algebra-teaching-order.md`): addition first (commutative, associative, the
     identity `zero`, the inverse `neg`), then the geometric product (associative, the identity `one`,
     `zero` annihilates, then distributivity over addition and subtraction, which links the two
-    operations), then the scalar laws. Each is a polynomial identity in the coordinate fields, so the
-    proof is `ext <;> ring`. The GA-specific `vec_anticomm_perp` (orthogonal vectors
-    anticommute) is stated further down, beside the wedge/anticommutativity material it rests on. -/
+    operations), then the scalar laws. Each is a fact about the coefficients, one real number at a
+    time. The laws of the product show which law of the real numbers they rest on: the product
+    distributes because `*` on real numbers does. The short ones are left to `ring`. The
+    GA-specific `vec_anticomm_perp` (orthogonal vectors anticommute) is stated further down,
+    beside the wedge/anticommutativity material it rests on. -/
 
 /-- Addition is **commutative**. -/
 theorem add_comm (a b : G2) : add a b = add b a := by simp only [add]; ext <;> ring
@@ -274,7 +276,13 @@ theorem add_neg_cancel (a : G2) : add a (neg a) = zero := by
 -- twin: GacalcProofs.G2.mul_assoc
 /-- The geometric product is **associative**. -/
 theorem mul_assoc (a b c : G2) : mul (mul a b) c = mul a (mul b c) := by
-  simp only [mul_table]; ext <;> ring
+  -- both sides in coordinates
+  simp only [mul_table]
+  -- one coefficient at a time: `*` on real numbers is distributive, which writes each side as a
+  -- sum of products of three numbers, and associative, (x*y)*z = x*(y*z)
+  ext <;> simp only [_root_.mul_add, _root_.add_mul, _root_.mul_sub, _root_.sub_mul, _root_.mul_assoc]
+  -- the same products on both sides, in another order: `+` is commutative and associative
+  all_goals abel
 
 /-- `one` is a **left identity**. -/
 theorem one_mul (a : G2) : mul one a = a := by simp only [mul_table, one]; ext <;> ring
@@ -288,27 +296,57 @@ theorem zero_mul (a : G2) : mul zero a = zero := by simp only [mul_table, zero];
 -- twin: GacalcProofs.G2.mul_add
 /-- The product **distributes over addition on the left**. -/
 theorem mul_add (a b c : G2) : mul a (add b c) = add (mul a b) (mul a c) := by
-  simp only [mul_table, add]; ext <;> ring
+  -- both sides in coordinates
+  simp only [mul_table, add]
+  -- one coefficient at a time: `*` on real numbers is distributive over `+`, x*(y + z) = x*y + x*z
+  ext <;> simp only [_root_.mul_add]
+  -- the same products on both sides, in another order: `+` is commutative and associative
+  all_goals abel
 
 /-- The product **distributes over addition on the right**. -/
 theorem add_mul (a b c : G2) : mul (add a b) c = add (mul a c) (mul b c) := by
-  simp only [mul_table, add]; ext <;> ring
+  -- both sides in coordinates
+  simp only [mul_table, add]
+  -- one coefficient at a time: `*` on real numbers is distributive over `+`, (x + y)*z = x*z + y*z
+  ext <;> simp only [_root_.add_mul]
+  -- the same products on both sides, in another order: `+` is commutative and associative
+  all_goals abel
 
 /-- The product **distributes over subtraction on the right**. -/
 theorem sub_mul (a b c : G2) : mul (sub a b) c = sub (mul a c) (mul b c) := by
-  simp only [mul_table, sub]; ext <;> ring
+  -- both sides in coordinates
+  simp only [mul_table, sub]
+  -- one coefficient at a time: `*` on real numbers is distributive over `−`, (x − y)*z = x*z − y*z
+  ext <;> simp only [_root_.sub_mul]
+  -- the same products on both sides, in another order: `+` is commutative and associative
+  all_goals abel
 
 /-- The product **distributes over subtraction on the left**. -/
 theorem mul_sub (a b c : G2) : mul a (sub b c) = sub (mul a b) (mul a c) := by
-  simp only [mul_table, sub]; ext <;> ring
+  -- both sides in coordinates
+  simp only [mul_table, sub]
+  -- one coefficient at a time: `*` on real numbers is distributive over `−`, x*(y − z) = x*y − x*z
+  ext <;> simp only [_root_.mul_sub]
+  -- the same products on both sides, in another order: `+` is commutative and associative
+  all_goals abel
 
 /-- A minus sign pulls out of the **left** factor. -/
 theorem neg_mul (a b : G2) : mul (neg a) b = neg (mul a b) := by
-  simp only [mul_table, neg]; ext <;> ring
+  -- both sides in coordinates
+  simp only [mul_table, neg]
+  -- one coefficient at a time: a minus sign comes out of a product of real numbers, (−x)*y = −(x*y)
+  ext <;> simp only [_root_.neg_mul]
+  -- and out of the sum of them
+  all_goals abel
 
 /-- A minus sign pulls out of the **right** factor. -/
 theorem mul_neg (a b : G2) : mul a (neg b) = neg (mul a b) := by
-  simp only [mul_table, neg]; ext <;> ring
+  -- both sides in coordinates
+  simp only [mul_table, neg]
+  -- one coefficient at a time: a minus sign comes out of a product of real numbers, x*(−y) = −(x*y)
+  ext <;> simp only [_root_.mul_neg]
+  -- and out of the sum of them
+  all_goals abel
 
 /-- Two minus signs cancel: `−(−a) = a`. -/
 theorem neg_neg (a : G2) : neg (neg a) = a := by
@@ -316,11 +354,19 @@ theorem neg_neg (a : G2) : neg (neg a) = a := by
 
 /-- A scalar pulls out of the **left** factor. -/
 theorem smul_mul (k : ℝ) (a b : G2) : mul (smul k a) b = smul k (mul a b) := by
-  simp only [mul_table, smul]; ext <;> ring
+  -- both sides in coordinates
+  simp only [mul_table, smul]
+  -- one coefficient at a time: `*` on real numbers is associative, (k*x)*y = k*(x*y), and
+  -- distributive, so `k` multiplies each product of the sum
+  ext <;> simp only [_root_.mul_add, _root_.mul_sub, _root_.mul_assoc]
 
 /-- A scalar pulls out of the **right** factor. -/
 theorem mul_smul (k : ℝ) (a b : G2) : mul a (smul k b) = smul k (mul a b) := by
-  simp only [mul_table, smul]; ext <;> ring
+  -- both sides in coordinates
+  simp only [mul_table, smul]
+  -- one coefficient at a time: `*` on real numbers is commutative and associative, x*(k*y) = k*(x*y), and
+  -- distributive, so `k` multiplies each product of the sum
+  ext <;> simp only [_root_.mul_add, _root_.mul_sub, _root_.mul_left_comm]
 
 /-- Scalar multiples compose: `k • (m • a) = (k·m) • a`. -/
 theorem smul_smul (k m : ℝ) (a : G2) : smul k (smul m a) = smul (k * m) a := by
