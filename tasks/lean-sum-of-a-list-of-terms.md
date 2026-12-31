@@ -1,107 +1,42 @@
-# Lean: write a long sum as the sum of a list, not as nested `add`s
+# Lean: a sum of many terms is a list, not nested `add`s
 
-**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>,
-2026-12-31), on the branch `lean-sum-of-a-list`
+**Source:** the maintainer's request and sketch (William Emerison Six
+<billsix@gmail.com>, 2026-12-31): `sum [x, y, z, w]` in place of
+`add (add (add x y) z) w`, whose parentheses a student has to count.
 
-**Priority:** 5
+`G1`, `G2` and `G3` each gained `sum`, with `sum_nil` and `sum_cons`, both true by
+`rfl`. `mul` became a list of lists, one inner list for each blade of `a`; `wedge`,
+`inner` and `G3`'s `reverse` became lists. The chains that prove their coordinate
+tables, and the ones that link them to `Gn`, go through the lists.
+`tools/derive_lean_algebra.py --lean-mul` prints the list form of `mul`.
 
-**Difficulty:** 4
-
-**Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-31, with this
-sketch:
-
-```lean
-def sum (terms : List M) : M :=
-  terms.foldl add zero -- Assumes you have a `zero : M` element
-
--- Usage:
-sum [
-  smul (a.s * b.s) one,
-  smul (a.s * b.c1) e_1,
-  smul (a.s * b.c2) e_2,
-  smul (a.s * b.c12) e_12
-]
-```
-
-## BLUF
-
-`G1.lean`, `G2.lean` and `G3.lean` write a sum of many terms as
-`add (add (add … ) … ) …`, so the reader counts parentheses to see a plain list of
-terms. Give each algebra a `sum : List G → G` and write those sums as `sum [ …, …, … ]`.
-Done means `mul` in all three files, and the other definitions the first milestone
-selects, read as lists of terms, and `make lean` passes with no theorem's statement
-changed.
-
-## Context (read first)
-
-- `CLAUDE.md`, "What the Lean proofs are for": a definition is judged by whether a
-  student can read it.
-- `tasks/reference/lean-one-step-proof-chains.md` (the rule for a proof chain) and
-  `tasks/reference/lean-ga-proof-architecture.md`, "How each definition is written,
-  against `Gn`".
-- `mul` in `proofs/GacalcProofs/G2.lean`: 16 terms in four groups, one group for each
-  basis blade of `a`, with a comment beside each term. In `G3.lean` it has 64 terms in
-  eight groups. These terms are printed by
-  `python tools/derive_lean_algebra.py N --lean-mul`, so the tool changes too.
-- `wedge`, `inner` and `reverse` there are sums over the grades, also nested `add`s.
-  Lines holding nested `add`s: 62 in `G3.lean`, 38 in `G2.lean`, 4 in `G1.lean`, and a
-  few in a dozen other files (a rough search).
-
-## What was tried (2026-12-31, scratch files checked with `lake env lean`)
-
-`mul` was rewritten as a list and its `mul_table` proved again. The proof is today's,
-with `sum`, `zero` and the fold's name (`List.foldl` or `List.foldr`) added to its
-`simp only`.
-
-| Form | 𝒢₂ | 𝒢₃ |
-| -- | -- | -- |
-| one flat list, `foldl` or `foldr` | proved | fails: `maximum recursion depth has been reached` |
-| the same, with `set_option maxRecDepth 4000` | not needed | proved |
-| a list of lists, `sum [sum [ … ], sum [ … ], …]`, one inner list for each blade of `a` | not tried | proved, no option needed |
-
-The two rules a reader would use to unroll a sum:
-
-- With `foldr`, `sum [] = zero` and `sum (x :: xs) = add x (sum xs)` are both `rfl`.
-- With `foldl`, `sum [] = zero` is `rfl`. The other was left unproved: it needs `add` to
-  be associative and an induction on the list.
-
-## Recommended form
-
-```lean
-/-- The sum of a list of multivectors: `sum [x, y, z]` is `x + (y + (z + 0))`. -/
-noncomputable def sum (terms : List G2) : G2 := terms.foldr add zero
-```
-
-- **`foldr`, where the sketch has `foldl`.** The value is the same. `foldr` makes the
-  unrolling rule true by definition, so a chain can cite it with `rfl`.
-- **A list of lists for `mul`,** so the grouping by the blades of `a`, and its comments,
-  stay as they are.
-- **One definition in each of the three files,** as `add` and `zero` are.
-
-## Milestones
-
-1. `sum`, `sum_nil` and `sum_cons` are in `G1`, `G2` and `G3`, beside `add`, and `mul`
-   in `G2` is a list of lists. Check: `make lean` passes, and `git diff` shows no
-   changed theorem statement. This entry then lists the other definitions to convert.
-2. `mul` in `G1` and `G3`, and `tools/derive_lean_algebra.py --lean-mul` prints the list
-   form. Check: `make lean`, and the tool's output equals the text in the files.
-3. The definitions listed in milestone 1. Check: `make lean`, and
-   `python tools/check_one_step_proofs.py` reports no more rows than before.
-4. The voice rewrite of this document, and the reference documents that show `mul`'s
-   form.
-
-## Watch for
-
-- **Proofs that name `add` after unfolding a definition** need `sum` and `List.foldr` in
-  the same `simp only`, and leave an `add … zero` at the end of each list. In a chain
-  that shows as a step, "adding 0 changes nothing"; the check tool's table of fact
-  groups needs `sum` in it.
-- **A sum of two or three terms** may read better as `add`. Convert where the
-  parentheses are what is hard to read.
-- **Nothing checks for a weakened statement** (`tasks/reference/lean-for-gacalc.md`), so
-  read the diff of every theorem's statement.
+The rules that came out of it are in `tasks/reference/lean-ga-proof-architecture.md`, "A
+sum of four or more terms is a list".
 
 ## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
-1. `sum` is a `foldr`, so that its unrolling rule is true by definition.
-2. Only sums of four terms or more change; a sum of two or three keeps `add`.
+1. `sum` is a `foldr` and not the sketch's `foldl`, so that its unrolling rule is true
+   by definition.
+2. Only sums of four terms or more changed; a sum of two or three keeps `add`.
+
+Decided while doing the work:
+
+- **Theorem statements kept `add`,** the long ones included (`eq_sum_rVectorPart` and
+  `eq_smul_basis` in `G3`), since other proofs rewrite with them.
+- **The step checker gained one group, "a sum as a list"**, which holds `sum_cons`,
+  `sum_nil`, `add_assoc`, `add_zero`, `zero_add` and `neg_zero`. Writing a sum as a
+  list, or adding one up, is one idea to a student; split by the older groups it would
+  have repeated a sum of up to sixteen terms for the sake of a `+ 0`.
+- **`mul` is not one flat list:** in `G3`, 64 terms in one list reach Lean's recursion
+  limit.
+
+## Milestones
+
+1. to 3. `sum` in the three files; `mul` as a list of lists, printed by the tool; the
+   other definitions of four or more terms. Commit `e820bf9c`. They were planned as
+   three commits and made as one, since one script rewrote the files together. Checked:
+   `proofs/check.sh` passed (1667 declarations), `python tools/check_one_step_proofs.py`
+   read 68 chains and printed no row, the tool's output for `n = 1, 2, 3` equaled the
+   text in the files, and a comparison of every theorem in the four files found no
+   changed statement.
+2. This rewrite.
