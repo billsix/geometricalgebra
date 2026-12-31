@@ -133,7 +133,9 @@ need:
   package data (`gacalc.gl.SHADER_DIR`), and the graphing calculators `grapher2d` /
   `grapher3d` (`run(functions)` / `run(surfaces)`; numpy geometry builders at module
   level, the window and loop inside `run`; `grapher3d`'s solid is lit per fragment,
-  Blinn-Phong, with normals from sympy's derivatives of the surface function). Runners
+  Blinn-Phong, with normals from sympy's derivatives of the surface function; a caller
+  adds drawing and ImGui windows to `grapher2d` with `layers`, as
+  `integral_approximation` does for the rectangle approximation of an integral). Runners
   live in `examples/` (outside pytest's `testpaths`, so a test run never opens a window;
   `format.sh` type-checks them). Import order, Wayland's `PYGLFW_LIBRARY`, headless runs
   and the GL conventions: `tasks/reference/gl-toolkit.md`.

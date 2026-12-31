@@ -404,7 +404,7 @@ is filled in when the milestone is reached.
 4. **The window of values.** Controls, the table, the sum. Check: the widget-ID test;
    the probe's picture shows the window. Commit: `301663f2`.
 5. **A selected row.** Click a row, its rectangle is brighter. Check: the probe with a
-   term selected. Commit:
+   term selected. Commit: `863bff22`.
 6. **Documents.** gl-toolkit.md, `CHANGELOG.md`, `CLAUDE.md`. Check: `make format`,
    `make test`. Commit:
 7. **`tasks/double-integral-grapher.md` reconciled** (Design, step 6). Commit:

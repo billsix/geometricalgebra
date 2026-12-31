@@ -119,7 +119,7 @@ imports them, so `import gacalc` stays numpy + sympy only.
   rule in full: github.com/billsix/runClaudeInContainer
   `tasks/reference/imgui-native-and-webassembly.md`, "Widget IDs: when to push one".
 
-## The graphing calculators (`gacalc.gl.grapher2d`, `grapher3d`, `double_integral`)
+## The graphing calculators (`gacalc.gl.grapher2d`, `grapher3d`, `integral_approximation`, `double_integral`)
 
 - **Shape.** The authored data types (`PlottedFunction`, `Surface`), view state and
   numpy geometry builders are module-level and doctested. `run(functions)` /
@@ -162,6 +162,44 @@ imports them, so `import gacalc` stays numpy + sympy only.
 - **Checking them headless:** run each runner under Xvfb with `timeout -s KILL 12`. Exit
   137 with no traceback means it opened the window and drew frames for the whole run
   (2026-11-13, both runners).
+- **2D: a caller adds to the grapher with layers, never by copying it.**
+  `grapher2d.run(functions, title, layers=())` takes `Layer`s: three functions each.
+  `setup(tools)` runs once the GL context exists and receives `LayerTools` (the plotted
+  functions, the view, and the grapher's `build_mesh`, `update_mesh`, `draw_mesh` and
+  `draw_mesh_translucent`). `draw(w, h)` runs each frame after the backdrop and before
+  the curves, in plot coordinates, with the depth test off, so a layer's own draw order
+  decides what is on top. `windows()` runs each frame beside the menu bar and draws the
+  layer's ImGui windows; it calls no GL, so a test can run it without a window
+  (`tests/test_gl_widget_ids.py`). A layer is usually a function that returns the three
+  as closures over its state (`integral_approximation.layer`).
+- **2D: a translucent fill uses a constant blend factor.** The shared line shader writes
+  `vec4(color, 1.0)`, so `draw_mesh_translucent` sets `glBlendColor` and
+  `GL_CONSTANT_ALPHA` for its one draw and puts `GL_SRC_ALPHA` back (the smooth lines
+  and the label pass need it). Works under Mesa llvmpipe.
+- **Integral approximation (`gacalc.gl.integral_approximation`).** The numbers are pure
+  functions: `rectangle_terms(fn, a, b, n, fraction)` gives one `RectangleTerm` per
+  part, `rectangle_sum` adds the areas, and the two builders make the fill and the edges
+  from the same terms, so the table and the picture cannot disagree. `fraction` is where
+  in each part the height is read (0 the edge nearer `a`, 1/2 the midpoint, 1 the far
+  edge). A value the function does not have is NaN: no rectangle, `undefined` in the
+  table and in the sum. `b < a` gives negative widths. `layer(state)` draws them and the
+  "Integral approximation" window (controls, a row per rectangle, the sum; a clicked
+  row's rectangle is drawn again on top). The terms are computed again only when
+  `(a, b, n, fraction, function_index, revision)` changes; a caller whose `fn` reads
+  other state adds 1 to `revision`. Runner: `examples/integral_approximation.py`.
+- **Rendering the integral approximation headless, with or without Dear ImGui:**
+  `python tools/integral_approximation_render_probe.py shot OUT.png [layer|plain] [scene|imgui] [select=I]`
+  runs the real `grapher2d.run` under Xvfb and reads the framebuffer on frame 6. `scene`
+  reads before `imgui.render()`, so the picture has no menu bar and no windows; `imgui`
+  reads after the ImGui draw and before the buffers swap, so it has them. Its
+  `diff A.png B.png` prints how many pixels differ and the box that holds them, which
+  checks a change by where it is: the layer changed columns 959..1095 and rows 417..540
+  of a 1920x1080 picture, exactly `[0, 2]` wide and the tallest rectangle high.
+- **`imgui.ini` moves windows between runs.** Dear ImGui saves window positions in
+  `imgui.ini` in the working directory (gitignored here) and reads it at the next start,
+  where it overrides a `first_use_ever` position. A picture taken for a check must not
+  depend on it: the probe runs in an empty directory, and a test's context calls
+  `io.set_ini_filename("")`.
 - **Double integral: split viewport.** `gacalc.gl.double_integral.run(integrands)` draws
   two panes side by side: the left pane (40% of the width) is an ortho view, auto-fit to
   the outer variable's range and the reduced function's range, showing rectangles for

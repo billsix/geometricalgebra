@@ -14,6 +14,12 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Added
 
+- `gacalc.gl.grapher2d.run` takes `layers`: a `Layer` draws on top of the plot with the
+  grapher's own mesh helpers (`LayerTools`) and may add ImGui windows.
+- `gacalc.gl.integral_approximation`: the rectangle approximation of an integral
+  (`rectangle_terms`, `rectangle_sum`) and `layer()`, which draws the rectangles under a
+  plotted function and lists each one's width, height and area, and their sum, in an
+  ImGui window. Run it with `python examples/integral_approximation.py`.
 - A double-integral grapher, `gacalc.gl.double_integral.run(integrands)`: a
   split-viewport window showing a rectangle Riemann sum as prisms over `[a, b] × [c, d]`
   beside the reduced inner-sum rectangles, with the exact value from sympy. Run it with
