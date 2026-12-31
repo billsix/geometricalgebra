@@ -98,8 +98,9 @@ outside our control.
 - [ ] **8. Investigation: `dot` or `scalarProduct` in each vector theorem.**
   `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`. It ends in findings and
   questions for the maintainer, not in changes.
-- [x] **9. Python twins.** `tasks/python-twins-for-the-unrolled-lean-definitions.md`:
-  every `_table` theorem, the two expansions by grades, and the main results of
+- [x] **9. Python twins.**
+  `tasks/archive/2026/12/31/python-twins-for-the-unrolled-lean-definitions.md`: every
+  `_table` theorem, the two expansions by grades, and the main results of
   `GnOperations.lean`.
 - [ ] **10. The book.** `tasks/book-geometric-product-by-grades-then-distribution.md`
   (the agent drafts the 𝒢₂ page section and notebook, the maintainer revises), then
