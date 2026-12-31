@@ -312,7 +312,7 @@ noncomputable def scalarProduct (a b : G3) : ℝ := (mul a b).s
 
 /-- The reverse `ã` in 𝒢₃: the grade-`r` part takes the sign `(−1)^(r*(r−1)/2)`, since
     putting the `r` vector factors of a blade in the opposite order takes `r*(r−1)/2` swaps (H&S
-    p. 5; `tasks/sources/hestenes-sobczyk.toml`, entry `reverse-sign-by-grade`). Written out for
+    eq. 1.19, p. 5; `tasks/sources/hestenes-sobczyk.toml`, entry `reverse-sign-by-grade`). Written out for
     the grades 0 to 3: `⟨a⟩₀ + ⟨a⟩₁ − ⟨a⟩₂ − ⟨a⟩₃`. -/
 noncomputable def reverse (a : G3) : G3 :=
   add (add (add (rVectorPart 0 a) (rVectorPart 1 a)) (neg (rVectorPart 2 a))) (neg (rVectorPart 3 a))
