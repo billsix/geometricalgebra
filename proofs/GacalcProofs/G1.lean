@@ -73,8 +73,36 @@ theorem add_neg_cancel (a : G1) : add a (neg a) = zero := by
 
 /-! ### The geometric product, the wedge, the inner product and the dot -/
 
-/-- The Euclidean geometric product in 𝒢₁ (`e₁² = 1`), as emitted by `derive_lean_algebra.py 1`. -/
-noncomputable def mul (a b : G1) : G1 := ⟨a.c1 * b.c1 + a.s * b.s, a.c1 * b.s + a.s * b.c1⟩
+/-- The geometric product of any two multivectors of 𝒢₁: write `a` and `b` in the basis,
+    distribute, and replace each product of two basis blades by the blade it comes to, with
+    its sign. That is four terms, one for each pair of blades, by the blade of `a` and then
+    the blade of `b`; the comment beside a term is the basis product it uses. This is the
+    product of `Gn` (`Gn.mul_apply`) with the dimension fixed. The terms are the output of
+    `tools/derive_lean_algebra.py 1 --lean-mul`. -/
+noncomputable def mul (a b : G1) : G1 :=
+  add
+    -- `a.s*1` times each term of `b`
+    (add
+      (smul (a.s * b.s) one)  -- 1*1 = 1
+      (smul (a.s * b.c1) e_1))  -- 1*e₁ = e₁
+    -- `a.c1*e₁` times each term of `b`
+    (add
+      (smul (a.c1 * b.s) e_1)  -- e₁*1 = e₁
+      (smul (a.c1 * b.c1) one))  -- e₁*e₁ = 1
+
+/-- `mul` in coordinates: the terms of the sum collected blade by blade. The same table
+    gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). -/
+theorem mul_table (a b : G1) : mul a b =
+    ⟨a.c1 * b.c1 + a.s * b.s, a.c1 * b.s + a.s * b.c1⟩ := by
+  -- each basis blade is a list of coefficients, one of them 1 and the others 0
+  simp only [mul, add, smul, one, e_1]
+  -- collect (ring: + and * are commutative and associative, * is distributive over +,
+  -- and a term on another blade is multiplied by 0)
+  ext
+  · -- the coefficient of 1, from 1*1 and e₁*e₁
+    ring
+  · -- the coefficient of e₁, from 1*e₁ and e₁*1
+    ring
 
 /-- Grade-r projection `⟨a⟩_r` on 𝒢₁ (grades 0 and 1; higher r gives 0). -/
 noncomputable def rVectorPart (r : ℕ) (a : G1) : G1 :=
@@ -97,7 +125,7 @@ noncomputable def wedge (a b : G1) : G1 :=
 /-- `wedge` in coordinates: what the sum over grades comes to, blade by blade. The same table
     gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). -/
 theorem wedge_table (a b : G1) : wedge a b = ⟨a.s * b.s, a.c1 * b.s + a.s * b.c1⟩ := by
-  simp only [wedge, rVectorPart, mul, add]; ext <;> ring
+  simp only [wedge, rVectorPart, mul_table, add]; ext <;> ring
 
 /-- Hestenes' inner product of any two multivectors of 𝒢₁ (H&S eq. 1.21):
     `⟨⟨a⟩_r * ⟨b⟩_s⟩_|r−s|` summed over the grades `r` and `s` from 1 to 1, written out
@@ -111,7 +139,7 @@ noncomputable def inner (a b : G1) : G1 :=
 /-- `inner` in coordinates: what the sum over grades comes to, blade by blade. The same table
     gacalc's `Gn` computes (`tools/derive_lean_algebra.py`). -/
 theorem inner_table (a b : G1) : inner a b = ⟨a.c1 * b.c1, 0⟩ := by
-  simp only [inner, rVectorPart, mul]; ext <;> ring
+  simp only [inner, rVectorPart, mul_table]; ext <;> ring
 
 /-- The dot product `a·b` of any two multivectors of 𝒢₁: a spelling of `inner`, as
     Python's `dot` is a spelling of `inner_product`. Its value is a multivector; for two
@@ -149,12 +177,12 @@ noncomputable def inverse (a : G1) : G1 := smul (1 / normSq a) (reverse a)
 
 /-! ### The multiplication table and the pseudoscalar sign (I² = +1) -/
 
-theorem e_1_sq : mul e_1 e_1 = one := by simp only [mul, e_1, one]; ext <;> ring
+theorem e_1_sq : mul e_1 e_1 = one := by simp only [mul_table, e_1, one]; ext <;> ring
 
 /-- **`I² = +1` in 𝒢₁** — the contrast with `G2.I_sq`/`G3.I_sq` (`−1`): `(−1)^{r(r−1)/2} = +1` for `r = 1`. -/
 theorem I_sq : mul I I = one := e_1_sq
 theorem I_sq_eq_sign : (mul I I).s = (-1 : ℝ) ^ (1 * (1 - 1) / 2) := by
-  simp only [mul, I, e_1]; norm_num
+  simp only [mul_table, I, e_1]; norm_num
 theorem I_mul_I_inv : mul I I_inv = one := e_1_sq
 theorem reverse_reverse (a : G1) : reverse (reverse a) = a := by
   simp only [reverse_table]
@@ -162,32 +190,32 @@ theorem reverse_reverse (a : G1) : reverse (reverse a) = a := by
 /-! ### Commutativity and the algebra laws -/
 
 /-- **𝒢₁ is commutative** (it is ℝ ⊕ ℝe₁ with `e₁² = 1`; no anticommuting pair exists). -/
-theorem mul_comm (a b : G1) : mul a b = mul b a := by simp only [mul]; ext <;> ring
+theorem mul_comm (a b : G1) : mul a b = mul b a := by simp only [mul_table]; ext <;> ring
 
-theorem mul_assoc (a b c : G1) : mul (mul a b) c = mul a (mul b c) := by simp only [mul]; ext <;> ring
+theorem mul_assoc (a b c : G1) : mul (mul a b) c = mul a (mul b c) := by simp only [mul_table]; ext <;> ring
 
-theorem one_mul (a : G1) : mul one a = a := by simp only [mul, one]; ext <;> ring
+theorem one_mul (a : G1) : mul one a = a := by simp only [mul_table, one]; ext <;> ring
 
 theorem mul_add (a b c : G1) : mul a (add b c) = add (mul a b) (mul a c) := by
-  simp only [mul, add]; ext <;> ring
+  simp only [mul_table, add]; ext <;> ring
 
 /-- The product **distributes over addition on the right**. -/
 theorem add_mul (a b c : G1) : mul (add a b) c = add (mul a c) (mul b c) := by
-  simp only [mul, add]; ext <;> ring
+  simp only [mul_table, add]; ext <;> ring
 
 /-- `one` is a **right identity**. -/
-theorem mul_one (a : G1) : mul a one = a := by simp only [mul, one]; ext <;> ring
+theorem mul_one (a : G1) : mul a one = a := by simp only [mul_table, one]; ext <;> ring
 
 /-- `zero` **annihilates** from the left: `0*a = 0`. -/
-theorem zero_mul (a : G1) : mul zero a = zero := by simp only [mul, zero]; ext <;> ring
+theorem zero_mul (a : G1) : mul zero a = zero := by simp only [mul_table, zero]; ext <;> ring
 
 /-- A scalar pulls out of the **left** factor. -/
 theorem smul_mul (k : ℝ) (a b : G1) : mul (smul k a) b = smul k (mul a b) := by
-  simp only [mul, smul]; ext <;> ring
+  simp only [mul_table, smul]; ext <;> ring
 
 /-- A scalar pulls out of the **right** factor. -/
 theorem mul_smul (k : ℝ) (a b : G1) : mul a (smul k b) = smul k (mul a b) := by
-  simp only [mul, smul]; ext <;> ring
+  simp only [mul_table, smul]; ext <;> ring
 
 /-- Scalar multiples compose: `k • (m • a) = (k·m) • a`. -/
 theorem smul_smul (k m : ℝ) (a : G1) : smul k (smul m a) = smul (k * m) a := by
@@ -214,7 +242,7 @@ theorem eq_vec_of_isVector {a : G1} (ha : IsVector a) : a = vec a.c1 := by
 theorem vec_mul {a b : G1} (ha : IsVector a) (hb : IsVector b) :
     mul a b = smul (scalarProduct a b) one := by
   unfold IsVector at ha hb
-  simp only [mul, smul, scalarProduct, one, ha, hb]; ext <;> ring
+  simp only [mul_table, smul, scalarProduct, one, ha, hb]; ext <;> ring
 
 /-- **Any two 1D vectors are parallel:** their wedge is zero. -/
 theorem wedge_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : wedge a b = zero := by
@@ -222,7 +250,7 @@ theorem wedge_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : wedge a b = z
   simp only [wedge_table, zero, ha, hb]; ext <;> ring
 
 /-- The dot product of two vectors is the product of their coordinates, `(x e₁)·(y e₁) = x y`. -/
-theorem scalarProduct_vec (x y : ℝ) : scalarProduct (vec x) (vec y) = x * y := by simp only [scalarProduct, mul, vec]; ring
+theorem scalarProduct_vec (x y : ℝ) : scalarProduct (vec x) (vec y) = x * y := by simp only [scalarProduct, mul_table, vec]; ring
 
 /-- **For two vectors Hestenes' inner product is the scalar product**, as a scalar of the algebra:
     `a·b = ⟨a*b⟩₀`. The only term of the sum over grades that a vector has is `r = s = 1`, the
@@ -230,7 +258,7 @@ theorem scalarProduct_vec (x y : ℝ) : scalarProduct (vec x) (vec y) = x * y :=
 theorem inner_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) :
     inner a b = smul (scalarProduct a b) one := by
   unfold IsVector at ha hb
-  simp only [inner_table, smul, scalarProduct, mul, one, ha, hb]; ext <;> ring
+  simp only [inner_table, smul, scalarProduct, mul_table, one, ha, hb]; ext <;> ring
 
 /-- The fundamental identity `u v = u·v + u∧v`, degenerate: the wedge term is `0`. -/
 theorem vec_mul_eq_scalarProduct_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) :
@@ -239,7 +267,7 @@ theorem vec_mul_eq_scalarProduct_add_wedge {a b : G1} (ha : IsVector a) (hb : Is
   simp only [add, smul, zero, one]; ext <;> ring
 
 /-- `|x|²` of the vector `x e₁` is `x²`. -/
-theorem normSq_vec (x : ℝ) : normSq (vec x) = x ^ 2 := by simp only [normSq, mul, reverse_table, vec]; ring
+theorem normSq_vec (x : ℝ) : normSq (vec x) = x ^ 2 := by simp only [normSq, mul_table, reverse_table, vec]; ring
 
 /-- `|x e₁| = |x|`. -/
 theorem magnitude_vec (x : ℝ) : magnitude (vec x) = |x| := by
@@ -248,16 +276,16 @@ theorem magnitude_vec (x : ℝ) : magnitude (vec x) = |x| := by
 /-- The dual of a vector is a scalar (grade `1 ↦ 0`): `(x e₁) I⁻¹ = x`. -/
 theorem dual_vec {a : G1} (ha : IsVector a) : dual a = smul a.c1 one := by
   unfold IsVector at ha
-  simp only [dual, mul, I_inv, e_1, smul, one, ha]; ext <;> ring
+  simp only [dual, mul_table, I_inv, e_1, smul, one, ha]; ext <;> ring
 
 /-- A nonzero vector times its inverse is `1`. -/
 theorem mul_vec_inverse_self {a : G1} (ha : IsVector a) (han : normSq a ≠ 0) :
     mul a (inverse a) = one := by
   unfold IsVector at ha
-  have hn : normSq a = a.c1 ^ 2 := by simp only [normSq, mul, reverse_table, ha]; ring
+  have hn : normSq a = a.c1 ^ 2 := by simp only [normSq, mul_table, reverse_table, ha]; ring
   rw [hn] at han
   have hc : a.c1 ≠ 0 := fun h => han (by rw [h]; ring)
-  simp only [inverse, hn, mul, smul, reverse_table, one, ha]
+  simp only [inverse, hn, mul_table, smul, reverse_table, one, ha]
   ext
   · field_simp [hc]
     ring
