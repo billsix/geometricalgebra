@@ -14,8 +14,9 @@
 """The double integral of ``f(x, y)`` over a rectangle, as a sum of prisms: the
 2D grapher and the 3D grapher side by side, each with a layer added.
 
-The right pane is :mod:`gacalc.gl.grapher3d` plotting ``f`` (domain ``x`` to
-world ``x``, domain ``y`` to world ``z``, height to world ``y``), with
+The right pane is :mod:`gacalc.gl.grapher3d` plotting ``f`` in its right-handed
+plot (domain ``x`` to world ``x``, domain ``y`` to world minus ``z``, height to
+world ``y``: :func:`in_world`), with
 :func:`prism_layer` drawing one constant-height prism per cell of the partition
 of ``[a, b] x [c, d]``; a negative height goes down from the ground.
 
@@ -340,6 +341,21 @@ def exact_value(
         return (None, total)
 
 
+def in_world(points: np.ndarray) -> np.ndarray:
+    """Flat ``(x, height, y)`` triples of the plot, as OpenGL world vertices.
+
+    The builders below write a point as the plot's ``x``, its height and its
+    ``y``; the 3D grapher's world has the plot's ``y`` on world **minus** z
+    (:func:`gacalc.gl.grapher3d.world_point`), which keeps the plot right-handed.
+
+    >>> in_world(np.array([1.0, 3.0, 2.0, 0.0, 0.0, 0.0], dtype=np.float32)).tolist()
+    [1.0, 3.0, -2.0, 0.0, 0.0, 0.0]
+    """
+    world: np.ndarray = points.astype(np.float32)
+    world[2::3] = 0.0 - world[2::3]
+    return world
+
+
 def build_prisms(
     fn: typing.Callable[[Real, Real], Real],
     a: float,
@@ -421,7 +437,7 @@ def build_prisms(
                 emit(x1, h, z1, SIDE_SHADE)
                 emit(x0, h, z0, SIDE_SHADE)
     return (
-        np.array(positions, dtype=np.float32),
+        in_world(np.array(positions, dtype=np.float32)),
         np.array(colors, dtype=np.float32),
     )
 
@@ -487,7 +503,7 @@ def build_prism_wireframe(
                 )
             for x, z in corners:
                 verts.extend([x, 0.0, z, x, h, z])
-    return np.array(verts, dtype=np.float32)
+    return in_world(np.array(verts, dtype=np.float32))
 
 
 # ---------------------------------------------------------------------------
@@ -828,8 +844,8 @@ def color_prism(colors: np.ndarray, index: int, color: Color) -> np.ndarray:
 
 def build_prism_edges(term: PrismTerm, a: float, c: float) -> np.ndarray:
     """The twelve edges of one prism of the partition that starts at ``(a, c)``,
-    as ``GL_LINES`` vertices in world coordinates (domain ``x`` to world ``x``,
-    height to world ``y``, domain ``y`` to world ``z``).
+    as ``GL_LINES`` vertices in world coordinates (:func:`in_world`: domain ``x``
+    to world ``x``, height to world ``y``, domain ``y`` to world minus ``z``).
 
     >>> f: typing.Callable[[Real, Real], Real] = lambda x, y: x + y
     >>> term: PrismTerm = prism_terms(f, 0.0, 2.0, 0.0, 2.0, 2, 2, 1.0, 1.0)[3]
@@ -860,7 +876,7 @@ def _box_edges(x0: float, x1: float, z0: float, z1: float, height: float) -> np.
         verts.extend([x, 0.0, z, next_x, 0.0, next_z])
         verts.extend([x, height, z, next_x, height, next_z])
         verts.extend([x, 0.0, z, x, height, z])
-    return np.asarray(verts, dtype=np.float32)
+    return in_world(np.asarray(verts, dtype=np.float32))
 
 
 def build_section(
@@ -887,7 +903,7 @@ def build_section(
     >>> inner: InnerVariable = InnerVariable.Y
     >>> lines: np.ndarray = build_section(f, 0.0, 2.0, 0.0, 2.0, inner, 1.0, 2)
     >>> lines.reshape(-1, 2, 3)[:2].tolist()
-    [[[1.0, 1.0, 0.0], [1.0, 2.0, 1.0]], [[1.0, 2.0, 1.0], [1.0, 3.0, 2.0]]]
+    [[[1.0, 1.0, 0.0], [1.0, 2.0, -1.0]], [[1.0, 2.0, -1.0], [1.0, 3.0, -2.0]]]
     >>> len(lines) // 6   # two of the curve, the ground line, two uprights
     5
     """
@@ -919,7 +935,7 @@ def build_section(
     verts.extend([*point(low, on_ground=True), *point(high, on_ground=True)])
     verts.extend([*point(low, on_ground=True), *curve[0]])
     verts.extend([*point(high, on_ground=True), *curve[-1]])
-    return np.asarray(verts, dtype=np.float32)
+    return in_world(np.asarray(verts, dtype=np.float32))
 
 
 #: How far the selected outer part's prisms are lightened toward white.
