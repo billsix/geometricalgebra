@@ -161,9 +161,9 @@ All by William Emerison Six <billsix@gmail.com>, 2026-12-31; the full records ar
 
 ## Questions still with the maintainer
 
-1. `tasks/verify-hestenes-citations-for-reverse-and-grade-sum.md`: is equation 1.9 (the
-   sum of the grade parts) on (a) page 3, as he first said, or (b) page 5, as he
-   answered when asked?
+1. Answered 2026-12-31: equation 1.9, the sum of the grade parts, is on page 3 (the
+   outline entry `sum-of-grade-parts`); the reverse's sign by grade is equation 1.19 on
+   page 5.
 2. `tasks/lean-gn-definitions-for-dual-inverse-projection.md`: its one question.
 3. Not Lean, same repository: `tasks/gl-pipeline-objects-in-cayley-gl.md` (two) and
    `tasks/screenshot-option-in-the-graphers.md` (one).
