@@ -1,6 +1,6 @@
 # Lean chains from `Gn` to coordinates: the umbrella, and where the work stands
 
-**Status:** in progress on branch `lean-chains-from-gn-to-coordinates` (3 of 10 steps
+**Status:** in progress on branch `lean-chains-from-gn-to-coordinates` (4 of 10 steps
 done)
 
 **Priority:** 3
@@ -78,7 +78,9 @@ outside our control.
   the sum of the grade parts and the product expanded by grades in all four algebras,
   the reverse by grades in `Gn` for every `n`, and the small facts a chain cites. Proof
   gate: 1497 declarations.
-- [ ] **4. Bridges.** `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`.
+- [x] **4. Bridges.** `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`: the grade
+  part and the outer and inner products for all multivectors, every bridge for `G1`, and
+  a vector carried back to `Gn`. Proof gate: 1536 declarations.
 - [ ] **5. The first chains.** `tasks/lean-chains-grade-part-outer-wedge-dot.md`,
   including the `_table` theorems rewritten as chains. Each step's comment is the
   sentence a page would print beside it.

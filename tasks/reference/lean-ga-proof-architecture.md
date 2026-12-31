@@ -77,20 +77,19 @@ grades. The coordinate form of each is a theorem (`mul_table`, `wedge_table`,
   uses the dot or the wedge, so the two formulas are theorems. Not chosen: rotating onto
   `e₁`, which needs a chain of `n`-dimensional rotations, and the law of cosines, which
   follows from this definition.
-- **Bridges.** `toG2`/`toG3` (and back, `ofG2`/`ofG3`) carry the sum, the product, the
-  reverse, the squared length and, for vectors, the dot and the wedge to the
-  hand-written structs, and show that `Trig.lean`'s `cos_between`/`sin_between` are the
-  cosine and sine of the triangle angle. The product tables in `GnG2G3.lean` are long
-  and mechanical (an 8 by 8 table for `G3`); they were written out once and have no
-  generator. `GnMathlibBridge.lean` shows the triangle angle is Mathlib's
-  `InnerProductGeometry.angle` and that `Gn n` is Mathlib's `CliffordAlgebra` of the sum
-  of squares.
-- **Not proved.** The general `outer` is bridged to `G3.wedge` for vectors only; `outer`
-  has no associativity theorem, and the wedge of a list is `outer` applied again for one
-  step only (`wedgeVec_eq_outer`). The Hestenes `inner` and `outer` are defined for all
-  grades and have theorems for vectors only. No angle between a vector and a
-  `k`-dimensional subspace is defined (its height is:
-  `exists_height_magnitude_wedgeList`). `G1` has no bridge.
+- **Bridges.** `toG1`/`toG2`/`toG3` (and back, `ofG1`/`ofG2`/`ofG3`) carry the sum, the
+  product, the reverse, the squared length, the grade part and the outer, inner and
+  scalar products of any two multivectors to the hand-written structs, and show that
+  `Trig.lean`'s `cos_between`/`sin_between` are the cosine and sine of the triangle
+  angle. The product tables in `GnG2G3.lean` are long and mechanical (an 8 by 8 table
+  for `G3`); they were written out once and have no generator. `GnMathlibBridge.lean`
+  shows the triangle angle is Mathlib's `InnerProductGeometry.angle` and that `Gn n` is
+  Mathlib's `CliffordAlgebra` of the sum of squares.
+- **Not proved.** `outer` has no associativity theorem, and the wedge of a list is
+  `outer` applied again for one step only (`wedgeVec_eq_outer`). The Hestenes `inner`
+  and `outer` are defined for all grades and have theorems for vectors only. No angle
+  between a vector and a `k`-dimensional subspace is defined (its height is:
+  `exists_height_magnitude_wedgeList`).
 - **Prior work.** John Harrison's HOL Light has the same construction: coefficients
   indexed by subsets of `1..N`, the product by symmetric difference, the sign by
   counting out-of-order pairs
@@ -178,10 +177,9 @@ The three product names mean in Lean what they mean in Python (`src/gacalc/base.
 - **Inside `namespace G2` or `G3` a bare `inner` is this definition.** Mathlib's inner
   product is written `Inner.inner` there (`MathlibBridge.lean`).
 - **Links from `Gn`:** `toG2_scalarProduct`, `toG3_scalarProduct`, `toG2_reverse` and
-  `toG3_reverse` exist. None exists for `inner` yet
-  (`tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`), and `Gn.reverse` is a sign
-  for each blade; `Gn.reverse_eq_sum_gradePart` states it as the signed sum over grades,
-  for every `n`.
+  `toG3_reverse`, `toG2_inner` and `toG3_inner`, and the `toG1_` set. `Gn.reverse` is a
+  sign for each blade; `Gn.reverse_eq_sum_gradePart` states it as the signed sum over
+  grades, for every `n`.
 - **The rule** (the maintainer, William Emerison Six <billsix@gmail.com>, 2026-12-31):
   the definition in `G1`, `G2` or `G3` is the general formula with the grades filled in,
   and a theorem then proves that this written-out form equals the coordinate form. The
@@ -245,18 +243,18 @@ tracked files, made with a throwaway script, and is not a build result.
 
 | Definition (`G1`, `G2`, `G3`) | Written | `Gn` has | Bridge in `GnG2G3.lean` | Unfolded by |
 | -- | -- | -- | -- | -- |
-| the structure, `zero`, `one`, `e_1`…`e_123`, `I`, `I_inv` | (d) | `Gn n`, `0`, `1`, `e S`, `I`; no `I_inv` | `toG2`/`ofG2`, `toG3`/`ofG3`, `toG2_one`, `toG3_one`; none for a basis blade, `I` or `G1` | not counted |
-| `vec`, `scalar` (`G2`, `G3`), `bivector`, `trivector` (`G3`) | (d) | `vec` (from `Fin n → ℝ`); a number is `k • 1` | none | `vec` 114, `scalar` 34 |
-| `add`, `sub`, `neg`, `smul` | (b), one line per field | `+`, `-`, `•` of the function type | `toG2_add`/`_sub`/`_neg`/`_smul` and the `toG3_` four, all `rfl` | 134, 55, 29, 196 |
-| `mul` | (a) since 2026-12-31: the sum over pairs of blades, one term each, the table a theorem (`mul_table`) | the `Mul` instance | `toG2_mul`, `toG3_mul`, all multivectors | 224 |
-| `wedge` | (a) since 2026-12-31: `Gn.outer` (H&S eq. 1.22) with the grades filled in, the table a theorem (`wedge_table`); the name is `Gn`'s vector-only one | `outer` (all grades), `wedge` (two vectors) | `toG2_wedge`, `toG3_wedge`, under `IsVector` only | 85 |
-| `scalarProduct` | (a): `(mul a b).s`, the scalar product `⟨A*B⟩₀` of any two multivectors (H&S eq. 1.44), Python's `scalar_product`; its name was `dot` until 2026-12-31 | `scalarProduct`, the same formula `(a*b) ∅` | `toG2_scalarProduct`, `toG3_scalarProduct`, all multivectors | 61 |
-| `inner`, `dot` | (a) since 2026-12-31: `Gn.inner` (H&S eq. 1.21) with the grades filled in, the table a theorem (`inner_table`); `dot` is `inner` by definition, as in Python | `inner`, `dot` | none yet | not counted |
-| `reverse` | (a) since 2026-12-31: the grade parts summed with the sign `(−1)^(r*(r−1)/2)` on each, the table a theorem (`reverse_table`) | `reverse` (`sign S S * A S`, a sign for each blade) | `toG2_reverse`, `toG3_reverse` | 101, through `reverse_table` |
-| `normSq`, `magnitude` | (a), `(mul a (reverse a)).s` and its root | the same, with the factors in the other order | `toG2_normSq`, `toG2_magnitude` and the `toG3_` two | 58, 40 |
+| the structure, `zero`, `one`, `e_1`…`e_123`, `I`, `I_inv` | (d) | `Gn n`, `0`, `1`, `e S`, `I`; no `I_inv` | `toG2`/`ofG2`, `toG3`/`ofG3`, `toG1`/`ofG1`; `toG2_one`; `toG2_e1`…`toG2_e12` for the basis blades, and the `toG1_`, `toG3_` twins; none for `I` | not counted |
+| `vec`, `scalar` (`G2`, `G3`), `bivector`, `trivector` (`G3`) | (d) | `vec` (from `Fin n → ℝ`); a number is `k • 1` | `toG1_vec`, `toG2_vec`, `toG3_vec`; none for the others | `vec` 114, `scalar` 34 |
+| `add`, `sub`, `neg`, `smul` | (b), one line per field | `+`, `-`, `•` of the function type | `toG2_add`/`_sub`/`_neg`/`_smul` and the `toG1_` and `toG3_` four, all `rfl` | 134, 55, 29, 196 |
+| `mul` | (a) since 2026-12-31: the sum over pairs of blades, one term each, the table a theorem (`mul_table`) | the `Mul` instance | `toG1_mul`, `toG2_mul`, `toG3_mul`, all multivectors | 224 |
+| `wedge` | (a) since 2026-12-31: `Gn.outer` (H&S eq. 1.22) with the grades filled in, the table a theorem (`wedge_table`); the name is `Gn`'s vector-only one | `outer` (all grades), `wedge` (two vectors) | `toG1_outer`, `toG2_outer`, `toG3_outer`, all multivectors; `toG2_wedge`, `toG3_wedge` for two vectors | 85 |
+| `scalarProduct` | (a): `(mul a b).s`, the scalar product `⟨A*B⟩₀` of any two multivectors (H&S eq. 1.44), Python's `scalar_product`; its name was `dot` until 2026-12-31 | `scalarProduct`, the same formula `(a*b) ∅` | `toG1_scalarProduct`, `toG2_scalarProduct`, `toG3_scalarProduct`, all multivectors | 61 |
+| `inner`, `dot` | (a) since 2026-12-31: `Gn.inner` (H&S eq. 1.21) with the grades filled in, the table a theorem (`inner_table`); `dot` is `inner` by definition, as in Python | `inner`, `dot` | `toG1_inner`, `toG2_inner`, `toG3_inner`, and `toG1_dot`, `toG2_dot`, `toG3_dot`, all multivectors | not counted |
+| `reverse` | (a) since 2026-12-31: the grade parts summed with the sign `(−1)^(r*(r−1)/2)` on each, the table a theorem (`reverse_table`) | `reverse` (`sign S S * A S`, a sign for each blade) | `toG1_reverse`, `toG2_reverse`, `toG3_reverse` | 101, through `reverse_table` |
+| `normSq`, `magnitude` | (a), `(mul a (reverse a)).s` and its root | the same, with the factors in the other order | `toG2_normSq`, `toG2_magnitude` and the `toG1_` and `toG3_` two | 58, 40 |
 | `dual` | (a), `mul a I_inv` | none | none | 20 |
 | `G1.inverse` | (a) | none | none | counted with `Sandwich.inverse` |
-| `IsVector`, `IsBivector`, `IsTrivector` | (d), field equations | `IsVector` (`∀ S, S.card ≠ 1 → a S = 0`) | `isVector_toG2`, `isVector_toG3` (one direction) | 4 (340 theorems take `IsVector` as a hypothesis and destructure it) |
+| `IsVector`, `IsBivector`, `IsTrivector` | (d), field equations | `IsVector` (`∀ S, S.card ≠ 1 → a S = 0`) | `isVector_toG1`, `isVector_toG2`, `isVector_toG3`, and back, `isVector_ofG1`, `isVector_ofG2`, `isVector_ofG3` | 4 (340 theorems take `IsVector` as a hypothesis and destructure it) |
 
 ### The files built on them
 
@@ -338,7 +336,8 @@ Shape (B) across the whole library, in a scratch copy of all 43 files:
   per-file times was 218.5 s against 204.9 s. `G2` 4.7 s against 4.2 s, `G3` 6.2 s
   against 5.6 s.
 
-The bridges, built in a scratch file after `GnG2G3.lean` (none exists in the tree):
+The bridges as they were measured, in a scratch file. The ones in `GnG2G3.lean` are
+chains in the shape of the last row, for all three algebras:
 
 | Theorem | Statement | Proof | Heartbeats (`#count_heartbeats`; the limit is 200000) |
 | -- | -- | -- | -- |
@@ -351,9 +350,7 @@ The last row is the reason the shape of the definition matters to the chain task
 (`tasks/reference/lean-one-step-proof-chains.md`): when the fixed-dimension definition
 is the general one with the sum written out, the bridge is three rewrites.
 
-Not built: the same four shapes for `G3` and `G1` separately (only (B), in the
-whole-library copy); `toG3_gradePart`, `toG3_outer`, `toG3_inner`; any `G1` bridge;
-shape (A) outside `G2.lean`; `inner` as a definition inside `G2.lean`.
+Not built: shape (A) outside `G2.lean`.
 
 ## The key technique: leaf vs structural (the maintainer's "magnitude-squared" insight)
 
@@ -1356,12 +1353,13 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   the part along each vector in turn (`exists_span_add_perp`,
   `exists_height_magnitude_wedgeList`).
 
-- `GnG2G3.lean` — 𝒢ₙ at `n = 2, 3` is the hand-written algebra: `toG2`/`toG3` carry the
-  product (`toG2_mul`, `toG3_mul`), the sum, `toG2_reverse`, `toG2_normSq`, and for
-  vectors `toG2_scalarProduct` and `toG2_wedge` (the same names for `G3`); `ofG2`/`ofG3`
-  are the inverses (`toG2_ofG2`, `ofG2_toG2`); and `Trig.lean`'s numbers are the
-  triangle angle's: `cos_between_toG2`, `sin_between_toG2`, `cos_between_toG3`,
-  `sin_between_toG3`.
+- `GnG2G3.lean` — 𝒢ₙ at `n = 1, 2, 3` is the hand-written algebra: `toG1`/`toG2`/`toG3`
+  carry the product (`toG2_mul`), the sum, `toG2_reverse`, `toG2_normSq`,
+  `toG2_scalarProduct`, `toG2_gradePart`, `toG2_outer` and `toG2_inner` for all
+  multivectors, and `toG2_wedge` for two vectors (the same names for `G1`, which has no
+  `toG1_wedge`, and `G3`); `ofG1`/`ofG2`/`ofG3` are the inverses (`toG2_ofG2`,
+  `ofG2_toG2`); and `Trig.lean`'s numbers are the triangle angle's: `cos_between_toG2`,
+  `sin_between_toG2`, `cos_between_toG3`, `sin_between_toG3`.
 
 - `GnMathlibBridge.lean` — `isAngleBetween_iff_angle` (the triangle angle is Mathlib's
   `InnerProductGeometry.angle`), and `ofClifford` with `ofClifford_bijective` (`Gn n` is
@@ -1458,7 +1456,7 @@ angle theorem landed 2026-10-05 (`PlaneRotation3D.lean`), the frames on 2026-11-
 | `Frame.coefficients`, `iter(frame)` | HAS | n = 2, 3: `frame_coefficients_triangular`, `rebuild_second`, `rebuild_third`; the squared lengths `normSq_reject_mul`, `normSq_reject_line_mul`, `normSq_reject_plane_mul`, `prod_normSq_orthogonal`; the peel's `(w·y)/(w·v)` coordinates `peel*_eq_coordinate` (ReciprocalFrame2D/3D) |
 | `are_linearly_independent`, `is_frame` | HAS | two vectors: `wedge_eq_zero_iff_parallel` (Predicates2D/3D); three in 𝒢₃, for a nondegenerate plane: `vol3_eq_zero_iff_inPlane` (ReciprocalFrame3D) |
 | `prefix_blades` | plumbing — no theorem | the prefix wedges `a₁`, `a₁ ∧ a₂`, `vol3` appear inside the theorems above |
-| `gn.py` | PARTIAL | the algebra itself, for every `n`: the product, `e` (`basis_vector` and every blade), `I` with `I_sq` (`unit_pseudoscalar(n)` and its square), `reverse`, `gradePart` (Gn.lean), equal to `G2`/`G3` at n = 2, 3 (GnG2G3). No theorem: `dual(n)` for general `n`, `bases(n)`, the bridge to `G1`; `symbolic_multivector` is plumbing |
+| `gn.py` | PARTIAL | the algebra itself, for every `n`: the product, `e` (`basis_vector` and every blade), `I` with `I_sq` (`unit_pseudoscalar(n)` and its square), `reverse`, `gradePart` (Gn.lean), equal to `G1`/`G2`/`G3` at n = 1, 2, 3 (GnG2G3). No theorem: `dual(n)` for general `n`, `bases(n)`; `symbolic_multivector` is plumbing |
 
 ### Which rotation development backs which book page and Python function
 

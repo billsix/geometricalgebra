@@ -118,9 +118,9 @@ implementation.
     theorems, and exactly one such angle exists — the book page
     `book/docs/angle-in-any-dimension.rst`); `GnWedgeList.lean` (the wedge of `k`
     vectors: base times height, and the height always exists); `GnG2G3.lean` (at
-    `n = 2, 3` it is `G2`/`G3`, and `Trig.lean`'s cosine and sine are the triangle
-    angle's); `GnMathlibBridge.lean` (the triangle angle is Mathlib's `angle`, and 𝒢ₙ is
-    Mathlib's `CliffordAlgebra`).
+    `n = 1, 2, 3` it is `G1`/`G2`/`G3`, and `Trig.lean`'s cosine and sine are the
+    triangle angle's); `GnMathlibBridge.lean` (the triangle angle is Mathlib's `angle`,
+    and 𝒢ₙ is Mathlib's `CliffordAlgebra`).
   - *Bridges to Mathlib:* `MathlibBridge.lean` — the from-scratch objects ARE the
     standard ones: `scalarProduct` is `inner` on `EuclideanSpace` (so `real_inner_comm`
     and Cauchy–Schwarz apply: `abs_scalarProduct_le_magnitude_mul`), the wedge is the

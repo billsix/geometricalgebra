@@ -224,22 +224,22 @@ are in each algebra's own file.
 | a multivector is the sum of its grade parts (H&S eq. 1.9) | `Gn.eq_sum_gradePart`; `eq_sum_rVectorPart` | `Gn.lean`; `G1`/`G2`/`G3.lean`, below `rVectorPart` |
 | the product, expanded by grades | `Gn.mul_eq_sum_gradePart_mul`; `mul_eq_sum_rVectorPart_mul` | `Gn.lean`; `G1`/`G2`/`G3.lean`, below `mul_add` and `add_mul` |
 | write a sum out | `Gn.sum_range_two`, `sum_range_three`, `sum_range_four` | `GnG2G3.lean` |
-| specialize `n` over blades | `Gn.sum_blade2`, `sum_blade3`, `univ_blade2`, `univ_blade3` | `GnG2G3.lean` |
+| specialize `n` over blades | `Gn.sum_blade1`, `sum_blade2`, `sum_blade3`, `univ_blade1`, `univ_blade2`, `univ_blade3` | `GnG2G3.lean` |
 | a vector's grade parts | `Gn.gradePart_one_of_isVector`, `gradePart_of_isVector_of_ne` | `Gn.lean`; `gradePart_vec` holds both in one `if` and is a `simp` lemma, not a step |
-| a vector in coordinates | `Gn.Dim2.vector_eq_coords`, `Gn.Dim3.vector_eq_coords` | `GnG2G3.lean` |
+| a vector in coordinates | `Gn.Dim1.vector_eq_coords`, and the same in `Dim2` and `Dim3` | `GnG2G3.lean` |
 | the basis products | `Gn.Dim2.e1_mul_e1`, `e1_mul_e2`, …; `Gn.Dim3.e1_mul_e1`, …; `Gn.e_empty : e ∅ = 1` | `GnG2G3.lean`; `Gn.e_mul_e` is the general rule and needs two `decide` facts and a cast |
 | linearity of the product | `add_mul`, `mul_add`, `smul_mul_smul_comm` | Mathlib, through `Gn`'s `Ring` and `Algebra` instances |
 | linearity of the grade part | `Gn.gradePart_add`, `gradePart_smul`, `gradePart_neg` | `Gn.lean` |
 | the grade of a blade | `Gn.gradePart_e_of_card`, `gradePart_e_of_card_ne` | `Gn.lean` |
 | linearity of the reverse | `Gn.reverse_add`, `reverse_sub`, `reverse_smul`, `reverse_one` | `Gn.lean` |
 | the reverse by grades (H&S eq. 1.19) | `Gn.reverse_eq_sum_gradePart` | `Gn.lean` |
-| change of representation | `Gn.toG2_add`/`_sub`/`_neg`/`_smul` (`rfl`), `toG2_mul`, `toG2_one`, `toG2_reverse`, `toG2_normSq`, `toG2_magnitude`, `toG2_scalarProduct`, `toG2_e1`, `toG2_e2`, `toG2_e12`, `toG2_vec`, and the `toG3_` set | `GnG2G3.lean` |
-| change of representation, missing | `toG2_gradePart`, `toG2_outer`, `toG2_inner`, the converse of `isVector_toG2`, their `toG3_` twins, all of `G1` | `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md` |
+| change of representation | `Gn.toG2_add`/`_sub`/`_neg`/`_smul` (`rfl`), `toG2_mul`, `toG2_one`, `toG2_reverse`, `toG2_normSq`, `toG2_magnitude`, `toG2_scalarProduct`, `toG2_gradePart`, `toG2_outer`, `toG2_inner`, `toG2_dot`, `toG2_e1`, `toG2_e2`, `toG2_e12`, `toG2_vec`, `isVector_toG2`, `isVector_ofG2`, and the `toG1_` and `toG3_` sets | `GnG2G3.lean` |
 
-**`Gn.Dim2` and `Gn.Dim3`** are namespaces for the facts whose names would collide: the
-basis products and `vector_eq_coords` have the same name in each. Opening one also turns
-on its notation for the basis blades (`e₁`, `e₂`, `e₁₂` in `Dim2`; `e₁` to `e₁₂₃` in
-`Dim3`), so a chain reads as the page does. Open one at a time.
+**`Gn.Dim1`, `Gn.Dim2` and `Gn.Dim3`** are namespaces for the facts whose names would
+collide: the basis products and `vector_eq_coords` have the same name in each. Opening
+one also turns on its notation for the basis blades (`e₁` in `Dim1`; `e₁`, `e₂`, `e₁₂`
+in `Dim2`; `e₁` to `e₁₂₃` in `Dim3`), so a chain reads as the page does. Open one at a
+time.
 
 `toG2_mul` and `toG3_mul` are usable as one step and are themselves close to chains
 already: each coefficient is `rw [mul_apply, sum_blade2]`, a `simp only` with the four
