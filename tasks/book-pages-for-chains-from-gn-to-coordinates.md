@@ -9,8 +9,8 @@ stay a Lean matter for now)
 
 **Created:** 2026-12-31
 
-**Source:** `tasks/lean-one-step-chain-from-gn-to-coordinates.md`, "What to investigate"
-5 and open question 8
+**Source:** `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`,
+"What to investigate" 5 and open question 8
 
 **Depends on:** the maintainer's answer to that question 8 (it recommends that the
 chains stay a Lean matter for now; this task exists for the other two answers);

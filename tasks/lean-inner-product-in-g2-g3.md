@@ -97,7 +97,8 @@ all three build:
 Read together, the three give the sequence the chain task wants: `Gn`'s definition, the
 same formula with the grades filled in, the coordinates. How many steps the `_table`
 proof may take in one line (`wedge_table` is one `simp only` and `ext <;> ring`) is
-question 3 of `tasks/lean-one-step-chain-from-gn-to-coordinates.md`, not decided here.
+question 3 of `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`,
+not decided here.
 
 ## Milestones
 

@@ -8,8 +8,8 @@
 
 **Created:** 2026-12-31
 
-**Source:** `tasks/lean-one-step-chain-from-gn-to-coordinates.md`, "Findings
-(2026-12-31)"
+**Source:** `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`,
+"Findings (2026-12-31)"
 
 **Next:** `tasks/lean-chains-grade-part-outer-wedge-dot.md`
 

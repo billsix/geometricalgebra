@@ -8,8 +8,8 @@
 
 **Created:** 2026-12-31
 
-**Source:** `tasks/lean-one-step-chain-from-gn-to-coordinates.md`, "Findings
-(2026-12-31)" and its open questions 1 to 5
+**Source:** `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`,
+"Findings (2026-12-31)" and its open questions 1 to 5
 
 **Depends on:** `tasks/lean-chain-shared-links.md`,
 `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`; better after

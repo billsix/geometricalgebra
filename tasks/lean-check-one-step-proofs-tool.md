@@ -8,8 +8,8 @@
 
 **Created:** 2026-12-31
 
-**Source:** `tasks/lean-one-step-chain-from-gn-to-coordinates.md`, "Findings
-(2026-12-31)", recommendation 7 and open question 7
+**Source:** `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`,
+"Findings (2026-12-31)", recommendation 7 and open question 7
 
 **Depends on:** the maintainer's answers to questions 1 and 2 there (what a step may
 hold); at least one chain in the tree

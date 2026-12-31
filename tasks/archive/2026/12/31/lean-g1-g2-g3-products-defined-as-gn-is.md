@@ -5,7 +5,7 @@
 **Created:** 2026-12-31
 
 **Next:** `tasks/lean-inner-product-in-g2-g3.md` (the work the answers give), then
-`tasks/lean-one-step-chain-from-gn-to-coordinates.md`
+`tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`
 
 ## What this was
 
@@ -128,7 +128,7 @@ Reasons, each from a measurement:
 - The cost is known and small: one new theorem per algebra, 88 one-word edits, no proof
   rewritten, build time unchanged.
 - It makes the bridge to `Gn` a proof by rewriting, which is what
-  `tasks/lean-one-step-chain-from-gn-to-coordinates.md` wants.
+  `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md` wants.
 - It needs no instance. `G1`/`G2`/`G3` keep writing `add`, `mul`, `smul`, as the
   architecture document records.
 

@@ -5,7 +5,8 @@ substitutions that runs from a symbolic statement in `proofs/GacalcProofs/Gn.lea
 the coordinate implementation in `G1.lean`, `G2.lean` or `G3.lean`. It holds a proposed
 rule, one chain that compiled, the facts every chain shares, the list of results with
 the state of each link, and the measurements. Written 2026-12-31 from the investigation
-`tasks/lean-one-step-chain-from-gn-to-coordinates.md`, at commit `e226e125`.
+`tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`, at commit
+`e226e125`.
 
 **Status of the rule:** adopted (William Emerison Six <billsix@gmail.com>, 2026-12-31),
 with the choices listed in the archived task's "Decisions". A chain theorem is marked
@@ -313,8 +314,8 @@ the book gets no pages for chains for now.
 
 ## Cross-links
 
-- `tasks/lean-one-step-chain-from-gn-to-coordinates.md`: the investigation, its
-  recommendation and the open questions.
+- `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`: the
+  investigation, its recommendation and the open questions.
 - `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`: what `wedge` is
   defined as decides the last link of this chain. With the nine-term definition measured
   there (`toG2_outer9`), the bridge for all multivectors is the definition, the sum
