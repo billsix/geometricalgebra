@@ -169,8 +169,8 @@ The three product names mean in Lean what they mean in Python (`src/gacalc/base.
   `add (add (add (rVectorPart 0 a) (rVectorPart 1 a)) (neg (rVectorPart 2 a))) (neg (rVectorPart 3 a))`
   in `G3`, cut off at grade 2 in `G2` and grade 1 in `G1`. `reverse_table`, directly
   below, proves it equal to the coordinate form that used to be the definition. The sign
-  by grade is cited from `tasks/sources/hestenes-sobczyk.toml`, entry
-  `reverse-sign-by-grade`, whose page is not verified.
+  by grade is H&S eq. 1.19, page 5 (`tasks/sources/hestenes-sobczyk.toml`, entry
+  `reverse-sign-by-grade`).
 - **A proof in coordinates names `inner_table` or `reverse_table`, never `inner` or
   `reverse`,** in `simp only [...]`, as for `wedge`. For `reverse` a script changed 99
   list elements; one proof, `G1.reverse_reverse`, was repaired by hand, and the build

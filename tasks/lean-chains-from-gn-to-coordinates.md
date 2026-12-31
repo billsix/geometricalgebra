@@ -1,6 +1,6 @@
 # Lean chains from `Gn` to coordinates: the umbrella, and where the work stands
 
-**Status:** in progress on branch `lean-chains-from-gn-to-coordinates` (1 of 10 steps
+**Status:** in progress on branch `lean-chains-from-gn-to-coordinates` (2 of 10 steps
 done)
 
 **Priority:** 3
@@ -69,10 +69,11 @@ outside our control.
   product and is renamed `scalarProduct`; `inner` is Hestenes' sum over grades with
   `inner_table`; `dot` is a spelling of `inner`; `reverse` is the signed sum of grade
   parts with `reverse_table`. Proof gate: 1439 declarations.
-- [ ] **2. `mul` as the sum over basis blades, and distributivity shown.**
-  `tasks/lean-mul-as-the-sum-over-basis-blades.md`. Milestone 1 is a measurement; stop
-  and report if the repair of the roughly 224 dependent proofs is not mechanical. State
-  at hand-over: see "State at hand-over" below.
+- [x] **2. `mul` as the sum over basis blades, and distributivity shown.**
+  `tasks/lean-mul-as-the-sum-over-basis-blades.md`. `mul` is 4, 16 and 64 terms with the
+  basis product beside each; `mul_table` is the table; the laws of the product name the
+  law of the real numbers they rest on. Two proofs were repaired by hand. Proof gate:
+  1442 declarations.
 - [ ] **3. The shared links.** `tasks/lean-chain-shared-links.md`: the sum of the grade
   parts (`A = ⟨A⟩₀ + ⟨A⟩₁ + …`, facing that way, in all four algebras, `G1` included),
   the product expanded by grades (`A * B = Σ_r Σ_s ⟨A⟩_r * ⟨B⟩_s`), and
@@ -114,7 +115,7 @@ All by William Emerison Six <billsix@gmail.com>, 2026-12-31; the full records ar
 
 - A definition in `G1`/`G2`/`G3` is the general formula with the grades filled in, and
   comes with a `_table` theorem proving it equal to coordinates and a bridge from `Gn`.
-  This now covers `wedge`, `inner`, `reverse` and (step 2) `mul`.
+  This covers `mul`, `wedge`, `inner` and `reverse`.
 - An equality a mathematician would call redundant is wanted. Judge a definition by
   whether a student can read it, never by how many theorems a change touches.
 - The product is to be **explained** by grade parts before distribution (the book, and
@@ -126,27 +127,17 @@ All by William Emerison Six <billsix@gmail.com>, 2026-12-31; the full records ar
   in `GnG2G3.lean`.
 - Every chain gets a book page and a notebook; pages read from coordinates up.
 
-## State at hand-over (2026-12-31)
+## State
 
-- **Branch:** 30-odd unsigned commits ahead of `master` (`d60f523a`); the tree is clean.
-  Nothing is pushed.
-- **Step 1** is archived. The proof gate was run again by the main session on its
-  result: exit 0, 1439 declarations on the three standard axioms.
-- **Step 2 has not started.** No Lean file is changed, nothing is built or measured, and
-  there is no script yet. `tasks/lean-mul-as-the-sum-over-basis-blades.md`, "What was
-  done", holds what a reading of the tree found (every proof unfolds `mul` through a
-  lemma list; `G2` states 7 basis products and `G3` 11, in a later section) and the plan
-  (the working tree as scratch copy, a codemod modeled on `unroll_reverse.py` as it was
-  at commit `327a5f32`, a `--lean-mul` option for the oracle). Start at its milestone 1.
+Updated at each step's end; the milestones' commits are in the step tasks.
+
+- **Branch:** unsigned commits ahead of `master` (`d60f523a`). Nothing is pushed.
 - **Not run on this branch:** the Python test suite and `make ci-local`. The Python
-  changes so far are comments and docstrings citing renamed theorems and one added line
-  in `tools/derive_lean_algebra.py`.
+  changes so far are comments and docstrings citing renamed theorems, and
+  `tools/derive_lean_algebra.py` (its doctests pass).
+- **The proof gate is quick now:** the axioms step takes 4 s, down from 91 s, so all of
+  `proofs/check.sh` takes under two minutes.
 - **Image:** `localhost/gacalc:latest` is the full image (Lean included).
-- **How the work was run:** the main session briefed one background subagent with the
-  step task's path and the rules above; the subagent committed per milestone and kept
-  the task's "What was done" section. That worked; the one collision came from the main
-  session committing on the branch at the same time (use plain commits by path, never
-  `--amend`, or wait).
 
 ## Where a less capable model should stop and ask
 
@@ -160,9 +151,6 @@ the places where a plausible-looking result can be wrong without any gate saying
   existing `theorem` line changed except by a planned rename. If a proof will not go
   through after three honest attempts, restore the file, write down the goal Lean
   printed, and stop.
-- **Step 2, milestone 1** asks for a judgment: is repairing the proofs that unfold `mul`
-  mechanical? If more than a handful per algebra need hand repair, stop and report.
-  `mul_assoc` in `G3` may stay a one-line leaf; say so with the measured build time.
 - **Steps 5 and 7 are the hard Lean.** Step 5 writes `calc` chains where each step is
   one group of facts; a step closed by `simp` with a long list, or by `ring` doing more
   than collecting, breaks the rule while still building. Step 7 defines operations in
@@ -182,9 +170,6 @@ the places where a plausible-looking result can be wrong without any gate saying
 - **Commit `02459701`** ("docs: mul is to be rewritten too…") also carries a two-line
   change to `tasks/release-0.4.0-with-gl-state.md` that its message does not mention: an
   `--amend` by one writer landed on the other's commit. Content is right; left as it is.
-- **Owed doc comments:** "eq. 1.19" (Hestenes and Sobczyk p. 5, read from the
-  maintainer's copy) in the doc comments of `reverse` in `G1.lean`, `G2.lean` and
-  `G3.lean`.
 - **No Python twin, page or notebook** exists yet for `wedge_table`, `inner_table`,
   `inner_vec`, `reverse_table` or `inner_vb_eq_inner` (steps 9 and 10).
 
