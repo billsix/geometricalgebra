@@ -71,6 +71,9 @@ noncomputable def e (S : Blade n) : Gn n := fun T => if T = S then 1 else 0
 
 noncomputable instance : One (Gn n) := ⟨e ∅⟩
 
+/-- The scalar unit is the blade of no vectors. -/
+theorem e_empty : (e ∅ : Gn n) = 1 := rfl
+
 theorem one_apply (S : Blade n) : (1 : Gn n) S = if S = ∅ then 1 else 0 := rfl
 
 /-! ## 2. The sign rule, and why the product is associative -/
@@ -236,6 +239,9 @@ theorem reverse_mul (A B : Gn n) : reverse (A * B) = reverse B * reverse A := by
       = sign S (S ∆ C) * sign S S * sign (S ∆ C) (S ∆ C) := by exact_mod_cast hs
   linear_combination (A (S ∆ C) * B S) * hs'
 
+theorem reverse_add (A B : Gn n) : reverse (A + B) = reverse A + reverse B := by
+  ext S; simp only [reverse, add_apply]; ring
+
 theorem reverse_sub (A B : Gn n) : reverse (A - B) = reverse A - reverse B := by
   ext S; simp only [reverse, sub_apply]; ring
 
@@ -318,13 +324,61 @@ noncomputable def gradePart (r : ℕ) (A : Gn n) : Gn n := fun S => if S.card = 
 @[simp] theorem gradePart_zero (r : ℕ) : gradePart r (0 : Gn n) = 0 := by
   ext S; simp [gradePart]
 
-/-- A multivector is the sum of its grades. -/
-theorem sum_gradePart (A : Gn n) : ∑ r ∈ range (n + 1), gradePart r A = A := by
+/-! The grade part is linear: it passes through a sum, a numerical factor and a minus sign. -/
+
+theorem gradePart_add (r : ℕ) (A B : Gn n) :
+    gradePart r (A + B) = gradePart r A + gradePart r B := by
+  ext S; by_cases h : S.card = r <;> simp [gradePart, h]
+theorem gradePart_smul (r : ℕ) (k : ℝ) (A : Gn n) :
+    gradePart r (k • A) = k • gradePart r A := by
+  ext S; by_cases h : S.card = r <;> simp [gradePart, h]
+theorem gradePart_neg (r : ℕ) (A : Gn n) : gradePart r (-A) = -gradePart r A := by
+  ext S; by_cases h : S.card = r <;> simp [gradePart, h]
+
+/-- A basis blade of `r` vectors is its own grade-`r` part … -/
+theorem gradePart_e_of_card {r : ℕ} {S : Blade n} (h : S.card = r) : gradePart r (e S) = e S := by
+  ext T; by_cases hT : T = S
+  · subst hT; simp [gradePart, h]
+  · simp [gradePart, e, hT]
+
+/-- … and has no part of any other grade. -/
+theorem gradePart_e_of_card_ne {r : ℕ} {S : Blade n} (h : S.card ≠ r) : gradePart r (e S) = 0 := by
+  ext T; by_cases hT : T = S
+  · subst hT; simp [gradePart, h]
+  · simp [gradePart, e, hT]
+
+/-- **A multivector is the sum of its grade parts** (H&S eq. 1.9), `A = ⟨A⟩₀ + ⟨A⟩₁ + … + ⟨A⟩ₙ`: the
+    first step of every calculation that breaks a product down by grades. -/
+theorem eq_sum_gradePart (A : Gn n) : A = ∑ r ∈ range (n + 1), gradePart r A := by
   ext S
   have happ : (∑ r ∈ range (n + 1), gradePart r A) S = ∑ r ∈ range (n + 1), gradePart r A S :=
     Finset.sum_apply S _ _
   have hS : S.card < n + 1 := Nat.lt_succ_of_le (by simpa using Finset.card_le_univ S)
   rw [happ]; simp [gradePart, hS]
+
+/-- **The reverse is the signed sum of the grade parts:** grade `r` takes `(−1)^(r*(r−1)/2)`
+    (H&S eq. 1.19). `G1.reverse`, `G2.reverse` and `G3.reverse` are this sum written out. -/
+theorem reverse_eq_sum_gradePart (A : Gn n) :
+    reverse A = ∑ r ∈ range (n + 1), ((-1 : ℝ) ^ (r * (r - 1) / 2)) • gradePart r A := by
+  ext S
+  have happ : (∑ r ∈ range (n + 1), ((-1 : ℝ) ^ (r * (r - 1) / 2)) • gradePart r A) S
+      = ∑ r ∈ range (n + 1), (-1 : ℝ) ^ (r * (r - 1) / 2) * gradePart r A S :=
+    Finset.sum_apply S _ _
+  have hS : S.card < n + 1 := Nat.lt_succ_of_le (by simpa using Finset.card_le_univ S)
+  rw [happ, reverse, sign_self, Nat.choose_two_right]; simp [gradePart, hS]
+
+-- chain
+/-- **The product, expanded by grades:** `A*B = Σ_r Σ_s ⟨A⟩_r*⟨B⟩_s`. The inner and the outer
+    product below are this sum with one grade kept of each term. -/
+theorem mul_eq_sum_gradePart_mul (A B : Gn n) :
+    A * B = ∑ r ∈ range (n + 1), ∑ s ∈ range (n + 1), gradePart r A * gradePart s B := by
+  calc A * B
+    -- each factor is the sum of its grade parts (H&S eq. 1.9)
+    _ = (∑ r ∈ range (n + 1), gradePart r A) * ∑ s ∈ range (n + 1), gradePart s B := by
+        rw [← eq_sum_gradePart A, ← eq_sum_gradePart B]
+    -- the product distributes over both sums
+    _ = ∑ r ∈ range (n + 1), ∑ s ∈ range (n + 1), gradePart r A * gradePart s B := by
+        rw [Finset.sum_mul_sum]
 
 /-- A vector: only grade 1. -/
 def IsVector (a : Gn n) : Prop := ∀ S, S.card ≠ 1 → a S = 0
@@ -431,6 +485,15 @@ theorem gradePart_vec {a : Gn n} (ha : IsVector a) (r : ℕ) :
   · by_cases hS : S.card = r
     · simp [gradePart, hS, hr, ha S (by omega)]
     · simp [gradePart, hS, hr]
+
+/-- A vector is its own grade-1 part … -/
+theorem gradePart_one_of_isVector {a : Gn n} (ha : IsVector a) : gradePart 1 a = a := by
+  rw [gradePart_vec ha, ite_eq_left rfl]
+
+/-- … and its other grade parts are 0. -/
+theorem gradePart_of_isVector_of_ne {a : Gn n} (ha : IsVector a) {r : ℕ} (hr : r ≠ 1) :
+    gradePart r a = 0 := by
+  rw [gradePart_vec ha, ite_eq_right hr]
 
 /-- `scalarProduct` and `wedge` ARE Hestenes' general products, on vectors. -/
 theorem outer_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : outer a b = wedge a b := by

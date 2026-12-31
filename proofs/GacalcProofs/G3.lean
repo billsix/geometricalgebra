@@ -230,6 +230,25 @@ noncomputable def rVectorPart (r : ℕ) (a : G3) : G3 :=
   | 3 => ⟨0, 0, 0, 0, 0, 0, 0, a.c123⟩
   | _ => ⟨0, 0, 0, 0, 0, 0, 0, 0⟩
 
+-- chain
+/-- **A multivector is the sum of its grade parts** (H&S eq. 1.9): `a = ⟨a⟩₀ + ⟨a⟩₁ + ⟨a⟩₂ + ⟨a⟩₃`. The first
+    step of every calculation that breaks a product down by grades. -/
+theorem eq_sum_rVectorPart (a : G3) :
+    a = add (add (add (rVectorPart 0 a) (rVectorPart 1 a)) (rVectorPart 2 a)) (rVectorPart 3 a) := by
+  calc a
+    -- a multivector is its eight coefficients
+    _ = ⟨a.s, a.c1, a.c2, a.c3, a.c12, a.c13, a.c23, a.c123⟩ := rfl
+    -- adding 0 changes nothing
+    _ = ⟨a.s + 0 + 0 + 0, 0 + a.c1 + 0 + 0, 0 + a.c2 + 0 + 0, 0 + a.c3 + 0 + 0,
+          0 + 0 + a.c12 + 0, 0 + 0 + a.c13 + 0, 0 + 0 + a.c23 + 0, 0 + 0 + 0 + a.c123⟩ := by
+        simp only [_root_.add_zero, _root_.zero_add]
+    -- the same coefficients as four multivectors, one for each grade
+    _ = add (add (add ⟨a.s, 0, 0, 0, 0, 0, 0, 0⟩ ⟨0, a.c1, a.c2, a.c3, 0, 0, 0, 0⟩)
+          ⟨0, 0, 0, 0, a.c12, a.c13, a.c23, 0⟩) ⟨0, 0, 0, 0, 0, 0, 0, a.c123⟩ := rfl
+    -- each is a grade part of `a`
+    _ = add (add (add (rVectorPart 0 a) (rVectorPart 1 a)) (rVectorPart 2 a)) (rVectorPart 3 a) :=
+        rfl
+
 /-- The outer (wedge) product of any two multivectors of 𝒢₃ (H&S eq. 1.22):
     `⟨⟨a⟩_r * ⟨b⟩_s⟩_(r+s)` summed over the grades `r` and `s` from 0 to 3, written
     out. A term with `r + s` above 3 is a grade part that 𝒢₃ does not have, so it is
@@ -397,6 +416,44 @@ theorem add_mul (a b c : G3) : mul (add a b) c = add (mul a c) (mul b c) := by
   ext <;> simp only [_root_.add_mul]
   -- the same products on both sides, in another order: `+` is commutative and associative
   all_goals abel
+
+-- chain
+/-- **The product, expanded by grades:** `a*b = Σ_r Σ_s ⟨a⟩_r*⟨b⟩_s`, sixteen terms. `wedge` keeps
+    the grade `r + s` of each term, and `inner` the grade `|r−s|` of the terms with `r` and `s`
+    from 1 up. This is `Gn.mul_eq_sum_gradePart_mul` with the dimension fixed. -/
+theorem mul_eq_sum_rVectorPart_mul (a b : G3) :
+    mul a b =
+      add (add (add
+        (add (add (add (mul (rVectorPart 0 a) (rVectorPart 0 b))
+          (mul (rVectorPart 0 a) (rVectorPart 1 b)))
+          (mul (rVectorPart 0 a) (rVectorPart 2 b)))
+          (mul (rVectorPart 0 a) (rVectorPart 3 b)))
+        (add (add (add (mul (rVectorPart 1 a) (rVectorPart 0 b))
+          (mul (rVectorPart 1 a) (rVectorPart 1 b)))
+          (mul (rVectorPart 1 a) (rVectorPart 2 b)))
+          (mul (rVectorPart 1 a) (rVectorPart 3 b))))
+        (add (add (add (mul (rVectorPart 2 a) (rVectorPart 0 b))
+          (mul (rVectorPart 2 a) (rVectorPart 1 b)))
+          (mul (rVectorPart 2 a) (rVectorPart 2 b)))
+          (mul (rVectorPart 2 a) (rVectorPart 3 b))))
+        (add (add (add (mul (rVectorPart 3 a) (rVectorPart 0 b))
+          (mul (rVectorPart 3 a) (rVectorPart 1 b)))
+          (mul (rVectorPart 3 a) (rVectorPart 2 b)))
+          (mul (rVectorPart 3 a) (rVectorPart 3 b))) := by
+  calc mul a b
+    -- each factor is the sum of its grade parts
+    _ = mul (add (add (add (rVectorPart 0 a) (rVectorPart 1 a)) (rVectorPart 2 a)) (rVectorPart 3 a))
+          (add (add (add (rVectorPart 0 b) (rVectorPart 1 b)) (rVectorPart 2 b)) (rVectorPart 3 b)) := by
+        rw [← eq_sum_rVectorPart a, ← eq_sum_rVectorPart b]
+    -- the product distributes over the sum on the left …
+    _ = add (add (add
+          (mul (rVectorPart 0 a) (add (add (add (rVectorPart 0 b) (rVectorPart 1 b)) (rVectorPart 2 b)) (rVectorPart 3 b)))
+          (mul (rVectorPart 1 a) (add (add (add (rVectorPart 0 b) (rVectorPart 1 b)) (rVectorPart 2 b)) (rVectorPart 3 b))))
+          (mul (rVectorPart 2 a) (add (add (add (rVectorPart 0 b) (rVectorPart 1 b)) (rVectorPart 2 b)) (rVectorPart 3 b))))
+          (mul (rVectorPart 3 a) (add (add (add (rVectorPart 0 b) (rVectorPart 1 b)) (rVectorPart 2 b)) (rVectorPart 3 b))) := by
+        simp only [add_mul]
+    -- … and over the sum on the right
+    _ = _ := by simp only [mul_add]
 
 /-- The product **distributes over subtraction on the right**. -/
 theorem sub_mul (a b c : G3) : mul (sub a b) c = sub (mul a c) (mul b c) := by

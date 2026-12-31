@@ -6,8 +6,8 @@ import GacalcProofs.G3
     The grade-r selector `⟨a⟩_r` keeps the grade-r coefficients and zeros the rest (gacalc
     `r_vector_part`, base.py); it is defined in `G2.lean` and `G3.lean`, above the wedge that is
     written with it; `even_part`/`odd_part` sum the even/odd grade parts
-    (base.py). The projection laws — idempotence, completeness (the parts reassemble the
-    whole), and even+odd = whole — are coordinate leaves. "Obvious by construction," but named here so
+    (base.py). The projection laws — idempotence and even+odd = whole — are coordinate
+    leaves; that the parts add up to the whole is `eq_sum_rVectorPart`, below `rVectorPart`. "Obvious by construction," but named here so
     the contraction/inner-product proofs can lean on them. -/
 namespace GacalcProofs
 
@@ -24,11 +24,6 @@ theorem rVectorPart_idem (r : ℕ) (a : G2) :
     rVectorPart r (rVectorPart r a) = rVectorPart r a := by
   rcases r with _ | _ | _ | n <;>
     simp only [rVectorPart, add, smul, one, e_1, e_2, e_12] <;> ext <;> ring
-
-/-- **Completeness:** `⟨a⟩₀ + ⟨a⟩₁ + ⟨a⟩₂ = a`. -/
-theorem rVectorPart_complete (a : G2) :
-    add (add (rVectorPart 0 a) (rVectorPart 1 a)) (rVectorPart 2 a) = a := by
-  simp only [rVectorPart, add, smul, one, e_1, e_2, e_12]; ext <;> ring
 
 /-- **Even + odd = whole:** `even_part a + odd_part a = a`. -/
 theorem even_add_odd (a : G2) : add (evenPart a) (oddPart a) = a := by
@@ -69,11 +64,6 @@ noncomputable def oddPart (a : G3) : G3 := add (rVectorPart 1 a) (rVectorPart 3 
 theorem rVectorPart_idem (r : ℕ) (a : G3) :
     rVectorPart r (rVectorPart r a) = rVectorPart r a := by
   rcases r with _ | _ | _ | _ | n <;> rfl
-
-/-- **Completeness:** `⟨a⟩₀ + ⟨a⟩₁ + ⟨a⟩₂ + ⟨a⟩₃ = a`. -/
-theorem rVectorPart_complete (a : G3) :
-    add (add (add (rVectorPart 0 a) (rVectorPart 1 a)) (rVectorPart 2 a)) (rVectorPart 3 a) = a := by
-  simp only [rVectorPart, add]; ext <;> ring
 
 /-- **Even + odd = whole:** `even_part a + odd_part a = a`. -/
 theorem even_add_odd (a : G3) : add (evenPart a) (oddPart a) = a := by

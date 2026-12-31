@@ -23,6 +23,17 @@ namespace GacalcProofs
 
 namespace Gn
 
+/-! A sum over the grades of 𝒢₁, 𝒢₂ and 𝒢₃, written out. -/
+
+theorem sum_range_two {M : Type*} [AddCommMonoid M] (f : ℕ → M) : ∑ r ∈ range 2, f r = f 0 + f 1 := by
+  simp [Finset.sum_range_succ]
+theorem sum_range_three {M : Type*} [AddCommMonoid M] (f : ℕ → M) :
+    ∑ r ∈ range 3, f r = f 0 + f 1 + f 2 := by
+  simp [Finset.sum_range_succ]
+theorem sum_range_four {M : Type*} [AddCommMonoid M] (f : ℕ → M) :
+    ∑ r ∈ range 4, f r = f 0 + f 1 + f 2 + f 3 := by
+  simp [Finset.sum_range_succ]
+
 /-- The 4 blades of 𝒢₂, listed. -/
 theorem univ_blade2 : (univ : Finset (Blade 2)) = {(∅ : Blade 2), ({0} : Blade 2), ({1} : Blade 2), ({0, 1} : Blade 2)} := by decide
 
@@ -132,6 +143,56 @@ theorem ofG2_toG2 (A : Gn 2) : ofG2 (toG2 A) = A := by
   rw [univ_blade2] at hS
   simp only [Finset.mem_insert, Finset.mem_singleton] at hS
   rcases hS with rfl | rfl | rfl | rfl <;> simp (decide := true) [toG2, ofG2]
+
+/-! ### Named facts for the chains at `n = 2`: the basis blades, and a vector in coordinates -/
+
+namespace Dim2
+
+scoped notation "e₁" => e ({0} : Blade 2)
+scoped notation "e₂" => e ({1} : Blade 2)
+scoped notation "e₁₂" => e ({0, 1} : Blade 2)
+
+/-! The products of the basis vectors. -/
+
+theorem e1_mul_e1 : e₁ * e₁ = 1 := by
+  rw [e_mul_e, show sign ({0} : Blade 2) {0} = 1 from by decide,
+    show ({0} : Blade 2) ∆ {0} = ∅ from by decide, e_empty]; norm_num
+theorem e1_mul_e2 : e₁ * e₂ = e₁₂ := by
+  rw [e_mul_e, show sign ({0} : Blade 2) {1} = 1 from by decide,
+    show ({0} : Blade 2) ∆ {1} = {0, 1} from by decide]; norm_num
+theorem e2_mul_e1 : e₂ * e₁ = -e₁₂ := by
+  rw [e_mul_e, show sign ({1} : Blade 2) {0} = -1 from by decide,
+    show ({1} : Blade 2) ∆ {0} = {0, 1} from by decide]; norm_num
+theorem e2_mul_e2 : e₂ * e₂ = 1 := by
+  rw [e_mul_e, show sign ({1} : Blade 2) {1} = 1 from by decide,
+    show ({1} : Blade 2) ∆ {1} = ∅ from by decide, e_empty]; norm_num
+
+/-- A vector of 𝒢₂ in coordinates. -/
+theorem vector_eq_coords {a : Gn 2} (ha : IsVector a) :
+    a = a ({0} : Blade 2) • e₁ + a ({1} : Blade 2) • e₂ := by
+  ext S
+  have hS := Finset.mem_univ S
+  rw [univ_blade2] at hS
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hS
+  rcases hS with rfl | rfl | rfl | rfl <;>
+    simp (decide := true) [e, ha (∅ : Blade 2) (by decide), ha ({0, 1} : Blade 2) (by decide)]
+
+end Dim2
+
+/-! `toG2` of each basis blade, and of a vector given by its coordinates. -/
+
+theorem toG2_e1 : toG2 (e ({0} : Blade 2)) = G2.e_1 := by
+  ext <;> simp (decide := true) [toG2, e, G2.e_1]
+theorem toG2_e2 : toG2 (e ({1} : Blade 2)) = G2.e_2 := by
+  ext <;> simp (decide := true) [toG2, e, G2.e_2]
+theorem toG2_e12 : toG2 (e ({0, 1} : Blade 2)) = G2.e_12 := by
+  ext <;> simp (decide := true) [toG2, e, G2.e_12]
+theorem toG2_vec (x : Fin 2 → ℝ) : toG2 (vec x) = G2.vec (x 0) (x 1) := by
+  ext
+  · exact isVector_vec x _ (by decide)
+  · exact vec_singleton x 0
+  · exact vec_singleton x 1
+  · exact isVector_vec x _ (by decide)
 
 /-- The 8 blades of 𝒢₃, listed. -/
 theorem univ_blade3 : (univ : Finset (Blade 3)) = {(∅ : Blade 3), ({0} : Blade 3), ({1} : Blade 3), ({2} : Blade 3), ({0, 1} : Blade 3), ({0, 2} : Blade 3), ({1, 2} : Blade 3), ({0, 1, 2} : Blade 3)} := by decide
@@ -270,6 +331,87 @@ theorem ofG3_toG3 (A : Gn 3) : ofG3 (toG3 A) = A := by
   rw [univ_blade3] at hS
   simp only [Finset.mem_insert, Finset.mem_singleton] at hS
   rcases hS with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp (decide := true) [toG3, ofG3]
+
+/-! ### Named facts for the chains at `n = 3`: the basis blades, and a vector in coordinates -/
+
+namespace Dim3
+
+scoped notation "e₁" => e ({0} : Blade 3)
+scoped notation "e₂" => e ({1} : Blade 3)
+scoped notation "e₃" => e ({2} : Blade 3)
+scoped notation "e₁₂" => e ({0, 1} : Blade 3)
+scoped notation "e₁₃" => e ({0, 2} : Blade 3)
+scoped notation "e₂₃" => e ({1, 2} : Blade 3)
+scoped notation "e₁₂₃" => e ({0, 1, 2} : Blade 3)
+
+/-! The products of the basis vectors. -/
+
+theorem e1_mul_e1 : e₁ * e₁ = 1 := by
+  rw [e_mul_e, show sign ({0} : Blade 3) {0} = 1 from by decide,
+    show ({0} : Blade 3) ∆ {0} = ∅ from by decide, e_empty]; norm_num
+theorem e1_mul_e2 : e₁ * e₂ = e₁₂ := by
+  rw [e_mul_e, show sign ({0} : Blade 3) {1} = 1 from by decide,
+    show ({0} : Blade 3) ∆ {1} = {0, 1} from by decide]; norm_num
+theorem e1_mul_e3 : e₁ * e₃ = e₁₃ := by
+  rw [e_mul_e, show sign ({0} : Blade 3) {2} = 1 from by decide,
+    show ({0} : Blade 3) ∆ {2} = {0, 2} from by decide]; norm_num
+theorem e2_mul_e1 : e₂ * e₁ = -e₁₂ := by
+  rw [e_mul_e, show sign ({1} : Blade 3) {0} = -1 from by decide,
+    show ({1} : Blade 3) ∆ {0} = {0, 1} from by decide]; norm_num
+theorem e2_mul_e2 : e₂ * e₂ = 1 := by
+  rw [e_mul_e, show sign ({1} : Blade 3) {1} = 1 from by decide,
+    show ({1} : Blade 3) ∆ {1} = ∅ from by decide, e_empty]; norm_num
+theorem e2_mul_e3 : e₂ * e₃ = e₂₃ := by
+  rw [e_mul_e, show sign ({1} : Blade 3) {2} = 1 from by decide,
+    show ({1} : Blade 3) ∆ {2} = {1, 2} from by decide]; norm_num
+theorem e3_mul_e1 : e₃ * e₁ = -e₁₃ := by
+  rw [e_mul_e, show sign ({2} : Blade 3) {0} = -1 from by decide,
+    show ({2} : Blade 3) ∆ {0} = {0, 2} from by decide]; norm_num
+theorem e3_mul_e2 : e₃ * e₂ = -e₂₃ := by
+  rw [e_mul_e, show sign ({2} : Blade 3) {1} = -1 from by decide,
+    show ({2} : Blade 3) ∆ {1} = {1, 2} from by decide]; norm_num
+theorem e3_mul_e3 : e₃ * e₃ = 1 := by
+  rw [e_mul_e, show sign ({2} : Blade 3) {2} = 1 from by decide,
+    show ({2} : Blade 3) ∆ {2} = ∅ from by decide, e_empty]; norm_num
+
+/-- A vector of 𝒢₃ in coordinates. -/
+theorem vector_eq_coords {a : Gn 3} (ha : IsVector a) :
+    a = a ({0} : Blade 3) • e₁ + a ({1} : Blade 3) • e₂ + a ({2} : Blade 3) • e₃ := by
+  ext S
+  have hS := Finset.mem_univ S
+  rw [univ_blade3] at hS
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hS
+  rcases hS with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp (decide := true) [e, ha (∅ : Blade 3) (by decide), ha ({0, 1} : Blade 3) (by decide), ha ({0, 2} : Blade 3) (by decide), ha ({1, 2} : Blade 3) (by decide), ha ({0, 1, 2} : Blade 3) (by decide)]
+
+end Dim3
+
+/-! `toG3` of each basis blade, and of a vector given by its coordinates. -/
+
+theorem toG3_e1 : toG3 (e ({0} : Blade 3)) = G3.e_1 := by
+  ext <;> simp (decide := true) [toG3, e, G3.e_1]
+theorem toG3_e2 : toG3 (e ({1} : Blade 3)) = G3.e_2 := by
+  ext <;> simp (decide := true) [toG3, e, G3.e_2]
+theorem toG3_e3 : toG3 (e ({2} : Blade 3)) = G3.e_3 := by
+  ext <;> simp (decide := true) [toG3, e, G3.e_3]
+theorem toG3_e12 : toG3 (e ({0, 1} : Blade 3)) = G3.e_12 := by
+  ext <;> simp (decide := true) [toG3, e, G3.e_12]
+theorem toG3_e13 : toG3 (e ({0, 2} : Blade 3)) = G3.e_13 := by
+  ext <;> simp (decide := true) [toG3, e, G3.e_13]
+theorem toG3_e23 : toG3 (e ({1, 2} : Blade 3)) = G3.e_23 := by
+  ext <;> simp (decide := true) [toG3, e, G3.e_23]
+theorem toG3_e123 : toG3 (e ({0, 1, 2} : Blade 3)) = G3.e_123 := by
+  ext <;> simp (decide := true) [toG3, e, G3.e_123]
+theorem toG3_vec (x : Fin 3 → ℝ) : toG3 (vec x) = G3.vec (x 0) (x 1) (x 2) := by
+  ext
+  · exact isVector_vec x _ (by decide)
+  · exact vec_singleton x 0
+  · exact vec_singleton x 1
+  · exact vec_singleton x 2
+  · exact isVector_vec x _ (by decide)
+  · exact isVector_vec x _ (by decide)
+  · exact isVector_vec x _ (by decide)
+  · exact isVector_vec x _ (by decide)
 
 end Gn
 
