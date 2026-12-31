@@ -1,6 +1,6 @@
 # Lean: the missing bridges from `Gn` (grade part, outer, inner, all of `G1`)
 
-**Status:** proposed — needs go-ahead
+**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-31), not started
 
 **Priority:** 6
 
@@ -41,6 +41,11 @@ Built in a scratch file on 2026-12-31 and deleted: `toG2_gradePart`
 `toG2_outer` and `toG2_inner`. With `wedge` defined as the nine-term sum the proof of
 `toG2_outer` was: `show` the definition of `outer` at `n = 2`; write both sums out;
 `simp only [toG2_add, toG2_gradePart, toG2_mul]`; `rfl`. 279 heartbeats.
+
+**Names after `tasks/lean-inner-product-in-g2-g3.md`:** today's `dot` is
+`scalarProduct`, so the bridge is `toG2_scalarProduct` and the `G1` one
+`toG1_scalarProduct`; `dot` is `inner`, so `toG2_dot` follows from `toG2_inner`.
+`reverse` is unrolled, so `toG1_reverse` is proved against that form.
 
 ## Plan
 

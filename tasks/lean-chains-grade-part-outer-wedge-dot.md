@@ -1,6 +1,6 @@
 # Lean: the first chains from `Gn` to coordinates (grade part, outer, wedge, dot)
 
-**Status:** proposed — needs go-ahead
+**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-31), not started
 
 **Priority:** 6
 
@@ -33,9 +33,10 @@ the wedge chain for `n = 2` exactly as it compiled on 2026-12-31 (three theorems
 deleted, so copy them from the document), and the table "Which results can have a
 chain".
 
-**Waits on the maintainer's answers** to questions 1 to 5 of the source task: what one
-step may hold, whether `ring` may close a chain, where chains live, and which results
-come first. The plan is for the recommended answers.
+**The maintainer's answers** (the source task's "Decisions"): a step holds one group of
+facts; `ring` or `module` may close a chain, with the comment the rule requires; a chain
+replaces the proof of the existing theorem; the `_table` theorems become chains; the
+batch also holds the inner product and the reverse.
 
 ## Plan
 
@@ -52,11 +53,21 @@ come first. The plan is for the recommended answers.
    `GnG2G3.lean` with the same statement under a `Gn`-side name only if the maintainer
    accepts a second name; otherwise state it as
    `toG2 (a * b) = G2.add (G2.scalar (dot a b)) (G2.wedge (toG2 a) (toG2 b))`, which is
-   a new statement. Ask before choosing.
-4. The same three for `n = 3`, then `n = 1`.
-5. Record, per chain, the steps Lean forced apart and the ones it let pass, in the
+   a new statement. The agent chose the new statement, as `toG2_mul_of_vectors` or a
+   name in that style, and left `G2.mul_eq_dot_add_wedge` and its proof alone; the
+   maintainer may ask for the other.
+4. **The inner product and the reverse, `n = 2`**: `toG2_inner` and `toG2_reverse` as
+   chains (the reverse from `reverse_eq_sum_gradePart`), and the dot of two vectors
+   again from `inner`, ending through `inner_vec`.
+5. **The `_table` theorems** (`wedge_table`, `inner_table`, `reverse_table`) in
+   `G2.lean`, as chains down to the fields, by the reference document's rule for them.
+   They cite nothing from `Gn`, so they stay in `G2.lean`. Measure the first one before
+   writing the rest; if a chain for `wedge_table` runs past about 40 steps, split it
+   into one sub-chain per term of the sum, each its own theorem.
+6. The same for `n = 3`, then `n = 1`.
+7. Record, per chain, the steps Lean forced apart and the ones it let pass, in the
    reference document, as the 2026-12-31 table does for the wedge.
-6. `make lean`. No `twin:` tag changes unless a theorem's name changes.
+8. `make lean`. No `twin:` tag changes unless a theorem's name changes.
 
 ## Not in this task
 

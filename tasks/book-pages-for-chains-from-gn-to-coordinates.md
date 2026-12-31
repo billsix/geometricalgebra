@@ -1,6 +1,7 @@
 # Book and notebooks: pages for the chains from the definition to coordinates
 
-**Status:** proposed — needs go-ahead
+**Status:** parked (William Emerison Six <billsix@gmail.com>, 2026-12-31: the chains
+stay a Lean matter for now)
 
 **Priority:** 8
 

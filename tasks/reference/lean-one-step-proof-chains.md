@@ -7,9 +7,9 @@ rule, one chain that compiled, the facts every chain shares, the list of results
 the state of each link, and the measurements. Written 2026-12-31 from the investigation
 `tasks/lean-one-step-chain-from-gn-to-coordinates.md`, at commit `e226e125`.
 
-**Status of the rule:** proposed. The maintainer has not yet chosen among the options in
-that task's "Open questions"; nothing in the committed proofs follows it yet. Update
-this document in place when the choices are made.
+**Status of the rule:** adopted (William Emerison Six <billsix@gmail.com>, 2026-12-31),
+with the choices listed in the archived task's "Decisions". A chain theorem is marked
+`-- chain` on the line above it.
 
 Companion documents: `tasks/reference/lean-ga-proof-architecture.md` (the corpus, and
 the section "How each definition is written, against `Gn`", which this one builds on),
@@ -28,7 +28,7 @@ notebook).
   `Gn.outer_vec` (a case split and seven `simp` calls) and `Gn.toG2_wedge` (one
   `ext <;> simp` with thirteen facts). Neither shows an intermediate expression.
 
-## The rule (proposed)
+## The rule
 
 A **chain theorem** is one whose proof is a single `calc` block, optionally preceded by
 `have name : statement := term` lines that give a short name to an instance of a cited
@@ -54,14 +54,27 @@ fact. Each `calc` step is an equality, and its justification is one of:
    - change of representation (`toG2_add`, `toG2_smul`, `toG2_mul`, `toG2_gradePart`,
      `toG2_e12`).
 4. `by ring` or `by module`, only on the step that collects real-number or vector-space
-   arithmetic at the bottom of a chain.
+   arithmetic at the bottom of a chain. `ring` proves an equation from the laws of a
+   commutative ring alone, so it stands for the named steps a student would write: `+`
+   and `*` are commutative and associative, `*` distributes over `+`, 0 and 1, negation.
+   `module` stands for the vector-space laws in the same way. **The comment above such a
+   step says so**, with the words `commutative`, `associative` and `distributive` for
+   `ring`, and `vector-space laws` for `module`; the check tool reads for those words.
+   For example:
+   `-- real arithmetic (ring: + and * are commutative and associative, * is distributive over +)`.
 
 Every step carries a comment on the line above it that says the idea in words. A step
 that needs more than one group is split in two. A step that is hard (a sum over all
 blades, the sign rule) is its own named theorem with its own chain, and the outer chain
 cites it as a term. A **leaf** is a fact a student would accept as "multiply it out",
 stated on its own with a name; a leaf may be proved any way that works (`ext <;> ring`,
-`decide`, `simp`), and a chain may cite it.
+`decide`, `simp`), and a chain may cite it. **A `_table` theorem is not a leaf.** It
+proves that a definition written as the general formula with the grades filled in
+(`wedge`, `inner`, `reverse`) equals its coordinate form, which is the proof the
+maintainer asked for, so it is written as a chain down to the fields. At the bottom of
+such a chain the two sides are structures; comparing them field by field is one allowed
+last step, `G2.ext` (or `G1.ext`, `G3.ext`) applied as a term to the field equalities,
+each of which is `rfl` or a `ring` step with its comment.
 
 Banned in a chain theorem: `simp` without `only`, `ext`, `norm_num`, `decide`, `omega`,
 `linarith`, `field_simp`, `<;>`, and any tactic outside the `calc`.
@@ -282,7 +295,9 @@ on this one chain and on the size of the numbers.
 
 ## Where chains live, and the other two forms
 
-These are options, not decisions; the questions are in the task.
+Decided 2026-12-31: links that speak only of `Gn` go in `Gn.lean`; the facts for one `n`
+and the chains go in `GnG2G3.lean`; a chain replaces the proof of the existing theorem;
+the book gets no pages for chains for now.
 
 - **Placement.** A chain from `Gn` to `G2` needs both. Today `Gn.lean` imports only
   Mathlib, and `GnG2G3.lean` imports `GnAngle` and `Trig` (so `G2`, `G3`). The shared

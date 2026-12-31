@@ -1,6 +1,6 @@
 # Lean: the shared links every chain from `Gn` to coordinates cites
 
-**Status:** proposed — needs go-ahead
+**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-31), not started
 
 **Priority:** 6
 
@@ -42,9 +42,20 @@ In `Gn.lean`, for every `n`:
 | `gradePart_of_isVector_of_ne (ha : IsVector a) (hr : r ≠ 1) : gradePart r a = 0` | `rw [gradePart_vec ha, ite_eq_right hr]`; the same check |
 | `e_empty : (e ∅ : Gn n) = 1` | `rfl` |
 | `reverse_add` | as `reverse_sub` |
+| `reverse_eq_sum_gradePart` | not built; see below |
 
-In `GnG2G3.lean` (or one file per dimension, if the maintainer prefers), for `n = 2`,
-then `n = 3`, then `n = 1`:
+**The reverse by grades** (the maintainer's answer 9a). `Gn.reverse` is
+`fun S => (sign S S : ℝ) * A S`, a sign for each blade. State that it is the signed sum
+of grade parts,
+`reverse A = ∑ r ∈ range (n + 1), ((-1 : ℝ) ^ (r * (r - 1) / 2)) • gradePart r A`, so
+that the unrolled `G2.reverse` and `G3.reverse` read as this with the grades filled in.
+It needs `sign S S = (-1) ^ (S.card * (S.card - 1) / 2)`, which is not in the tree; look
+for it in `Gn.lean` section 3 before proving it. If the general `n` does not go through
+in a day's work, state it for `n = 2` and `n = 3` (the blades are finitely many, so
+`decide` on the signs), say so in the reference document, and leave the general one in
+`tasks/lean-theorems-left-unstated-2026-12-19.md`.
+
+In `GnG2G3.lean`, for `n = 2`, then `n = 3`, then `n = 1`:
 
 | Fact | Proof that built (`n = 2`) |
 | -- | -- |

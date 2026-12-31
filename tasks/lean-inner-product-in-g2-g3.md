@@ -1,6 +1,6 @@
 # Lean: `scalarProduct`, `inner` and `dot` named as Python names them, and `reverse` unrolled
 
-**Status:** proposed — decisions recorded 2026-12-31, needs go-ahead to start
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
 **Priority:** 5
 

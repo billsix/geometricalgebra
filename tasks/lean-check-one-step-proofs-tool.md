@@ -1,6 +1,6 @@
 # A report that checks the one-step rule on Lean chain proofs
 
-**Status:** proposed — needs go-ahead
+**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-31), not started
 
 **Priority:** 7
 
@@ -44,7 +44,10 @@ are, and 6 use `calc`.
    - the names in one `rw`/`simp only` list all belong to one group, from a table of
      groups in the tool (the reference document's list is the first version); a name in
      no group is reported so the table grows by decision;
-   - `ring`/`module` only on the last step of a `calc`;
+   - `ring`/`module` only on the last step of a `calc`, and the comment above that step
+     holds the words `commutative`, `associative` and `distributive` (for `ring`) or
+     `vector-space laws` (for `module`): the maintainer's answer 2;
+   - a `_table` chain may end with the structure's `ext` lemma applied as a term;
    - a `--` comment on the line above each step;
    - none of `simp` without `only`, `ext`, `norm_num`, `decide`, `omega`, `linarith`,
      `field_simp`, `<;>`.
