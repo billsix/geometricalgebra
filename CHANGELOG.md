@@ -14,6 +14,70 @@ the `git log` and `tasks/archive/` for the older history.
 
 ### Changed
 
+- **`gacalc.gl.grapher3d` plots in a right-handed system.** The plot's `e_2` (domain
+  `y`) is on OpenGL's world `-z`; it was on `+z`, which mirrored every surface against
+  its axis labels (`e_1 × e_2` pointed down). The starting camera is turned to match
+  (`e_1` lower left, `e_2` lower right, `e_3` up), and the light's azimuth is measured
+  in the plot's axes. A `Layer` that builds its own vertices must place them with the
+  new `grapher3d.world_point(x, y, height)`.
+
+- **`gacalc.gl` leaves no program, mesh or texture current after it draws.** Every draw
+  routine of `cayley_gl.StandardObjects`, the graphers and `labels.LabelRenderer` now
+  ends with program 0, the window's default vertex array, buffer 0 and texture 0
+  current, where it used to leave its own. Code that called `glUniform*` after one of
+  them, counting on its program still being current, must make the program current
+  itself (`with gl_state.use_program(...)`). `LabelRenderer.end()` puts the vertex array
+  and array buffer back to those defaults, not to what `begin()` found.
+
+### Added
+
+- `gacalc.gl.shader_pipelines`: one frozen class and one builder for each shader program
+  the graphers draw with (`UniformColorPipeline`, `PerVertexColorPipeline`,
+  `LitSurfacePipeline`), and `gacalc.gl.labels.BillboardPipeline`. Each holds its
+  program and that program's own uniform and attribute locations.
+  `gacalc.gl._pipeline.compile_program` is a module-level function. `_pipeline.Pipeline`
+  and `build_pipeline` are unchanged.
+
+- `gacalc.gl.gl_state`: context managers that set OpenGL state for a block and put it
+  back when the block ends (`use_program`, `bound_vertex_array`, `bound_buffer`,
+  `bound_texture`, `bound_framebuffer`, `enabled`, `disabled`), and
+  `make_default_vertex_array` / `set_default_vertex_array` for the vertex array a
+  core-profile window keeps bound.
+
+- `gacalc.gl.grapher2d.run` takes `layers`: a `Layer` draws on top of the plot with the
+  grapher's own mesh helpers (`LayerTools`) and may add ImGui windows.
+
+- `gacalc.gl.integral_approximation`: the rectangle approximation of an integral
+  (`rectangle_terms`, `rectangle_sum`) and `layer()`, which draws the rectangles under a
+  plotted function and lists each one's width, height and area, and their sum, in an
+  ImGui window. Run it with `python examples/integral_approximation.py`.
+
+- `gacalc.gl.grapher3d.run` takes `layers` too (`grapher3d.Layer`, `LayerTools`): a
+  layer draws in the 3D scene and may add ImGui windows.
+
+- `grapher2d.open_pane` and `grapher3d.open_pane` return a grapher as a
+  `cayley_gl.Pane`, and `cayley_gl.run_panes` runs a window made of several, each in its
+  own rectangle with its own pan, orbit and zoom.
+
+- `gacalc.gl.double_integral.run(surfaces)`: the double integral of `f(x, y)` over a
+  rectangle as a sum of prisms. The 3D grapher shows the prisms under the surface; the
+  2D grapher beside it shows the inner integral, exact and as a sum, with the outer
+  sum's rectangles. ImGui windows list `dx`, `dy`, `dx * dy`, every prism, the outer and
+  inner sums, the total and SymPy's exact value; a click on a row of any table selects
+  that part or prism in every window and in both panes. The left pane also typesets the
+  continuous problem (the iterated integral, the reduced function and their values). Run
+  it with `python examples/double_integral.py`.
+
+- `gacalc.gl.double_integral.run(surfaces, regions=[...])`: the same over a region
+  bounded by curves, `y` between two functions of `x` or `x` between two functions of
+  `y` (`double_integral.Region`). The prisms fill the region, its boundary is drawn on
+  the ground, the formulas carry the curved limits, and a third pane shows the region
+  and the prisms' cells from above.
+
+- `gacalc.gl.grapher2d.LayerTools.draw_pinned_labels`, `gacalc.gl.labels`'
+  `LabelRenderer.size` and the `anchor` argument of `LabelRenderer.draw`: typeset lines
+  pinned to a corner of a pane.
+
 - **Breaking:** `Gn` is immutable (a frozen dataclass, as the generated classes are).
   Assigning to `coefficient_of_blade` raises `dataclasses.FrozenInstanceError`; build a
   new value instead. The module constants (`gn.e_1` … `gn.e_10`, `zero`, `one`) can no

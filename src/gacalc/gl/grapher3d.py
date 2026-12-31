@@ -35,6 +35,7 @@ The geometry builders are plain numpy and need no GL context; only :func:`run`
 opens a window.
 """
 
+import contextlib
 import dataclasses
 import math
 import types
@@ -48,7 +49,7 @@ import sympy
 import gacalc.gl.matrix_stack as ms
 from gacalc import g2, g3
 from gacalc.base import Real, basis_label
-from gacalc.gl import SHADER_DIR, cayley_gl
+from gacalc.gl import SHADER_DIR, cayley_gl, gl_state, shader_pipelines
 from gacalc.gl import _pipeline as _p
 from gacalc.gl import labels as _labels
 
@@ -115,10 +116,94 @@ class SurfaceMeshes:
     solid_normal_vbo: int
 
 
+@dataclasses.dataclass
+class LineMesh:
+    """A layer's GL_LINES mesh; ``count`` is in vertices."""
+
+    vao: int
+    vbo: int
+    count: int
+
+
+@dataclasses.dataclass
+class ColoredMesh:
+    """A layer's GL_TRIANGLES mesh with a colour per vertex; ``count`` is in
+    vertices."""
+
+    vao: int
+    position_vbo: int
+    color_vbo: int
+    count: int
+
+
+@dataclasses.dataclass(frozen=True)
+class LayerTools:
+    """What :func:`run` lends a :class:`Layer`: the surfaces, the view, and mesh
+    helpers that draw with the grapher's own pipelines, in the grapher's world
+    coordinates (:func:`world_point`: domain x -> world x, domain y -> world -z,
+    height -> world y)."""
+
+    surfaces: typing.Sequence[Surface]
+    view: View3D
+    #: Upload GL_LINES vertices as a new mesh.
+    build_lines: typing.Callable[[np.ndarray], LineMesh]
+    #: Replace a line mesh's vertices.
+    update_lines: typing.Callable[[LineMesh, np.ndarray], None]
+    #: Draw a line mesh in one colour.
+    draw_lines: typing.Callable[[LineMesh, Color], None]
+    #: Upload GL_TRIANGLES positions and their per-vertex colours as a new mesh.
+    build_colored: typing.Callable[[np.ndarray, np.ndarray], ColoredMesh]
+    #: Replace a coloured mesh's positions and colours.
+    update_colored: typing.Callable[[ColoredMesh, np.ndarray, np.ndarray], None]
+    #: Draw a coloured mesh, unlit.
+    draw_colored: typing.Callable[[ColoredMesh], None]
+
+
+@dataclasses.dataclass(frozen=True)
+class Layer:
+    """Something a caller draws in the 3D grapher's scene: three functions,
+    usually closures that share the layer's state.
+
+    ``setup`` runs once, when the window and the GL context exist.  ``draw`` runs
+    each frame after the axes, the solid and the wireframe and before the labels,
+    with the orbit view on the matrix stack and the depth test on; it takes the
+    framebuffer's width and height.  ``windows`` runs each frame where the menu
+    bar is drawn, and draws the layer's ImGui windows; it must not call GL."""
+
+    setup: typing.Callable[[LayerTools], None]
+    draw: typing.Callable[[int, int], None]
+    windows: typing.Callable[[], None]
+
+
 # ---------------------------------------------------------------------------
-# Height-field geometry.  Domain x -> world x, domain y -> world z (ground
-# plane), height f(x, y) -> world y (up).
+# Height-field geometry.  Domain x -> world x, domain y -> world -z (ground
+# plane), height f(x, y) -> world y (up): see world_point.
 # ---------------------------------------------------------------------------
+
+
+def world_point(x: float, y: float, height: float) -> tuple[float, float, float]:
+    """Where the plot's point ``x * e_1 + y * e_2 + height * e_3`` is in
+    OpenGL's world: ``e_1`` is world x, ``e_3`` is world y (up) and ``e_2`` is
+    world **minus** z.
+
+    OpenGL's world is right-handed with y up, so the two ground directions
+    that make the plot right-handed (``e_1 x e_2 = e_3``) are world x and
+    world -z:
+
+    >>> first: g3.Vector = sum_of_world(world_point(1.0, 0.0, 0.0))
+    >>> second: g3.Vector = sum_of_world(world_point(0.0, 1.0, 0.0))
+    >>> third: g3.Vector = sum_of_world(world_point(0.0, 0.0, 1.0))
+    >>> first.cross(second) == third
+    True
+    >>> world_point(1.0, 2.0, 3.0)
+    (1.0, 3.0, -2.0)
+    """
+    return (x, height, 0.0 - y)
+
+
+def sum_of_world(point: tuple[float, float, float]) -> g3.Vector:
+    """A world point as a vector of G3 (world x, y, z on ``e_1, e_2, e_3``)."""
+    return point[0] * g3.e_1 + point[1] * g3.e_2 + point[2] * g3.e_3
 
 
 def _axis_count(step: float) -> int:
@@ -154,8 +239,8 @@ def build_wireframe(surface: Surface, dx: float, dy: float) -> np.ndarray:
 
     def height(i: int, j: int) -> tuple[float, float, float]:
         x: float = -DOMAIN_HALF + i * (2.0 * DOMAIN_HALF) / nx
-        z: float = -DOMAIN_HALF + j * (2.0 * DOMAIN_HALF) / ny
-        return x, float(surface.fn(x, z)), z
+        y: float = -DOMAIN_HALF + j * (2.0 * DOMAIN_HALF) / ny
+        return world_point(x, y, float(surface.fn(x, y)))
 
     i: int
     j: int
@@ -214,11 +299,11 @@ def build_solid(
         row: list[tuple[float, float, float]] = []
         for j in range(ny + 1):
             x: float = -DOMAIN_HALF + i * (2.0 * DOMAIN_HALF) / nx
-            z: float = -DOMAIN_HALF + j * (2.0 * DOMAIN_HALF) / ny
-            y: float = float(surface.fn(x, z))
-            lo = min(lo, y)
-            hi = max(hi, y)
-            row.append((x, y, z))
+            y: float = -DOMAIN_HALF + j * (2.0 * DOMAIN_HALF) / ny
+            height: float = float(surface.fn(x, y))
+            lo = min(lo, height)
+            hi = max(hi, height)
+            row.append(world_point(x, y, height))
         grid.append(row)
     span: float = hi - lo if hi > lo else 1.0
 
@@ -311,26 +396,31 @@ def surface_normal(
 ) -> g3.Vector:
     """The unit normal of the height field at domain point ``(x, y)``, pointing up.
 
-    The height field is the world point ``(x, f(x, y), y)`` (domain y is world z),
-    so its tangents are ``(1, df/dx, 0)`` along world x and ``(0, df/dy, 1)``
-    along world z, and the normal is their cross product,
-    ``(-df/dx, 1, -df/dy)``, normalized.  The tilted plane ``f(x, y) = x`` leans
-    its normal away from the rising side:
+    The height field is the world point ``(x, f(x, y), -y)``
+    (:func:`world_point`), so its tangents are ``(1, df/dx, 0)`` along domain
+    x and ``(0, df/dy, -1)`` along domain y, and the normal is their cross
+    product, ``(-df/dx, 1, df/dy)``, normalized.  The tilted plane
+    ``f(x, y) = x`` leans its normal away from the rising side, and a plane that
+    also rises along domain y leans it toward world +z as well:
 
     >>> rising: g2.Vector = 1.0 * g2.e_1 + 0.0 * g2.e_2
     >>> n: g3.Vector = surface_normal(lambda x, y: rising, 0.0, 0.0)
     >>> [round(float(c), 4) for c in n]
     [-0.7071, 0.7071, 0.0]
+    >>> both: g2.Vector = 1.0 * g2.e_1 + 1.0 * g2.e_2
+    >>> [round(float(c), 4) for c in surface_normal(lambda x, y: both, 0.0, 0.0)]
+    [-0.5774, 0.5774, 0.5774]
     >>> level: g2.Vector = 0.0 * g2.e_1 + 0.0 * g2.e_2
-    >>> [round(float(c), 4) for c in surface_normal(lambda x, y: level, 1.0, 2.0)]
-    [0.0, 1.0, 0.0]
+    >>> up: g3.Vector = surface_normal(lambda x, y: level, 1.0, 2.0)
+    >>> up == 1.0 * g3.e_2
+    True
     """
     slope: g2.Vector = gradient(x, y)
     df_dx: float = float(slope.coefficient(g2.e_1))
     df_dy: float = float(slope.coefficient(g2.e_2))
     along_x: g3.Vector = 1.0 * g3.e_1 + df_dx * g3.e_2 + 0.0 * g3.e_3
-    along_z: g3.Vector = 0.0 * g3.e_1 + df_dy * g3.e_2 + 1.0 * g3.e_3
-    return along_z.cross(along_x).normalize()
+    along_y: g3.Vector = 0.0 * g3.e_1 + df_dy * g3.e_2 + -1.0 * g3.e_3
+    return along_x.cross(along_y).normalize()
 
 
 def build_normals(surface: Surface, dx: float, dy: float) -> np.ndarray:
@@ -376,20 +466,25 @@ def build_normals(surface: Surface, dx: float, dy: float) -> np.ndarray:
 def light_vector(azimuth: float, elevation: float) -> g3.Vector:
     """The unit world-space direction toward the light, from two angles in degrees.
 
-    The azimuth turns about the up (y) axis from +z toward +x; the elevation
-    lifts the light above the ground plane:
+    The angles are measured in the plot's axes (:func:`world_point`): the
+    azimuth turns about the up axis ``e_3`` from the plot's ``+e_2`` toward its
+    ``+e_1``; the elevation lifts the light above the ground plane:
 
-    >>> [round(float(c), 4) for c in light_vector(0.0, 90.0)]
+    >>> [round(float(c), 4) + 0.0 for c in light_vector(0.0, 90.0)]
     [0.0, 1.0, 0.0]
-    >>> [round(float(c), 4) for c in light_vector(90.0, 0.0)]
+    >>> [round(float(c), 4) + 0.0 for c in light_vector(90.0, 0.0)]
     [1.0, 0.0, 0.0]
+    >>> [round(float(c), 4) + 0.0 for c in light_vector(0.0, 0.0)]   # the plot's +e_2
+    [0.0, 0.0, -1.0]
     """
     a: float = math.radians(azimuth)
     e: float = math.radians(elevation)
-    return (
-        math.cos(e) * math.sin(a) * g3.e_1
-        + math.sin(e) * g3.e_2
-        + math.cos(e) * math.cos(a) * g3.e_3
+    return sum_of_world(
+        world_point(
+            math.cos(e) * math.sin(a),
+            math.cos(e) * math.cos(a),
+            math.sin(e),
+        ),
     )
 
 
@@ -439,52 +534,58 @@ def build_axes() -> np.ndarray:
 # ---------------------------------------------------------------------------
 
 
-def run(
+def open_pane(
+    window: "GLFWWindow",
+    imguiio: "cayley_gl.imgui.IO",
     surfaces: typing.Sequence[Surface],
-    title: str = "3D Graphing Calculator",
-) -> None:
-    """Open a window plotting ``surfaces``, one at a time, and run until the
-    window is closed.
+    layers: typing.Sequence[Layer] = (),
+    view_state: View3D | None = None,
+    controls_menu: str = "Controls",
+) -> cayley_gl.Pane:
+    """The 3D grapher for ``surfaces``, as a pane of a window that is already
+    open: everything :func:`run` shows, drawn into whatever rectangle its
+    ``frame`` is given.
 
-    Controls: left-drag / arrows orbit, the mouse wheel zooms, the Surface
-    menu picks the function, ``W`` / ``S`` toggle the wireframe and the solid
-    mesh, ``T`` toggles the lighting, the Light menu sets the light's
-    direction and the highlight's sharpness, ``L`` toggles the TeX labels, F11
-    toggles fullscreen and Esc quits.
+    Args:
+        window: the GLFW window, from ``cayley_gl.setup``.
+        imguiio: its ImGui IO.
+        surfaces: what to plot, one at a time.
+        layers: drawn in the scene after the surface; each may add ImGui
+            windows (see :class:`Layer`).
+        view_state: which surface is shown and the draw modes, to use and to
+            change; a fresh :class:`View3D` when omitted.
+        controls_menu: the label of the pane's Controls menu, for a window
+            whose panes would otherwise have two menus of one name.
+
+    Returns:
+        cayley_gl.Pane: pass it to ``cayley_gl.run_panes``.
     """
-    view: View3D = View3D()
-    win_state: cayley_gl.WindowState = cayley_gl.WindowState()
+    view: View3D = view_state if view_state is not None else View3D()
     mouse_prev: tuple[float, float] | None = None
+    # over the quadrant where e_1 and e_2 are both positive (world +x, -z):
+    # e_1 runs to the lower left, e_2 to the lower right, e_3 up
+    camera: _p.Camera = cayley_gl.make_camera(r=22.0, rot_y=math.radians(135.0))
 
-    window: "GLFWWindow"
-    impl: "cayley_gl.GlfwRenderer"
-    imguiio: "cayley_gl.imgui.IO"
-    window, impl, imguiio = cayley_gl.setup(title)
-    GL.glClearColor(0.07, 0.07, 0.09, 1.0)
-    GL.glEnable(GL.GL_DEPTH_TEST)
-    camera: _p.Camera = cayley_gl.make_camera(r=22.0)
-    cayley_gl.install_scroll(window, imguiio, camera)
+    @contextlib.contextmanager
+    def pane_gl_state() -> typing.Generator[None]:
+        """The GL state this pane draws with, for the length of its frame:
+        depth-tested, lines not smoothed.  Afterwards each capability is as
+        the pane found it."""
+        with (
+            gl_state.enabled(GL.GL_DEPTH_TEST),
+            gl_state.disabled(GL.GL_LINE_SMOOTH),
+        ):
+            yield
 
-    line_pipeline: _p.Pipeline = _p.build_pipeline(
-        "uniform_color.vert",
-        "passthrough.frag",
-        shader_dir=SHADER_DIR,
-        color=True,
+    line_pipeline: shader_pipelines.UniformColorPipeline = (
+        shader_pipelines.build_uniform_color_pipeline(SHADER_DIR)
     )
-    surface_pipeline: _p.Pipeline = _p.build_pipeline(
-        "per_vertex_color.vert",
-        "passthrough.frag",
-        shader_dir=SHADER_DIR,
-        per_vertex_color=True,
+    surface_pipeline: shader_pipelines.PerVertexColorPipeline = (
+        shader_pipelines.build_per_vertex_color_pipeline(SHADER_DIR)
     )
-    lit_pipeline: _p.Pipeline = _p.build_pipeline(
-        "lit_surface.vert",
-        "lit_surface.frag",
-        shader_dir=SHADER_DIR,
+    lit_pipeline: shader_pipelines.LitSurfacePipeline = (
+        shader_pipelines.build_lit_surface_pipeline(SHADER_DIR)
     )
-    u_light: int = GL.glGetUniformLocation(lit_pipeline.program, "light_direction")
-    u_material: int = GL.glGetUniformLocation(lit_pipeline.program, "material_color")
-    u_shininess: int = GL.glGetUniformLocation(lit_pipeline.program, "shininess")
     # Runtime TeX billboard labels (no-op if texExpToPng is not on PATH).
     label_renderer: _labels.LabelRenderer = _labels.LabelRenderer(SHADER_DIR)
 
@@ -540,7 +641,7 @@ def run(
                 ),
                 _p.AttribSpec(
                     vbo=normal_vbo,
-                    location=GL.glGetAttribLocation(lit_pipeline.program, "normal_in"),
+                    location=lit_pipeline.attr_normal,
                     size=3,
                     layout=(0, 0),
                 ),
@@ -557,9 +658,8 @@ def run(
 
     def reupload(vbo: int, verts: np.ndarray) -> int:
         data: np.ndarray = np.ascontiguousarray(verts, dtype=np.float32)
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, vbo)
-        GL.glBufferData(GL.GL_ARRAY_BUFFER, data.nbytes, data, GL.GL_DYNAMIC_DRAW)
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, 0)
+        with gl_state.bound_buffer(GL.GL_ARRAY_BUFFER, vbo):
+            GL.glBufferData(GL.GL_ARRAY_BUFFER, data.nbytes, data, GL.GL_DYNAMIC_DRAW)
         return data.size
 
     def build_meshes() -> SurfaceMeshes:
@@ -600,7 +700,7 @@ def run(
     axes_count: int
     axes_vao, axes_count = _p.make_lines_vao(build_axes(), line_pipeline.attr_position)
     # (current, dx, dy) the meshes were last built at -- rebuild when it changes.
-    built_key: tuple[int, float, float] = (view.current, view.dx, view.dy)
+    built_key: tuple[int, float, float] | None = (view.current, view.dx, view.dy)
 
     def rebuild_meshes_if_needed() -> None:
         nonlocal built_key
@@ -621,30 +721,123 @@ def run(
         built_key = key
 
     def draw_lines(vao: int, count: int, color: Color) -> None:
-        GL.glUseProgram(line_pipeline.program)
-        GL.glBindVertexArray(vao)
-        GL.glUniform3f(line_pipeline.u_color, *color)
-        _p.set_uniforms(line_pipeline.u_m, line_pipeline.u_v, line_pipeline.u_p)
-        GL.glDrawArrays(GL.GL_LINES, 0, count)
+        with (
+            gl_state.use_program(line_pipeline.program),
+            gl_state.bound_vertex_array(vao),
+        ):
+            GL.glUniform3f(line_pipeline.u_color, *color)
+            _p.set_uniforms(line_pipeline.u_m, line_pipeline.u_v, line_pipeline.u_p)
+            GL.glDrawArrays(GL.GL_LINES, 0, count)
 
     def draw_lit_solid() -> None:
-        GL.glUseProgram(lit_pipeline.program)
-        GL.glBindVertexArray(meshes.lit_vao)
-        _p.set_uniforms(lit_pipeline.u_m, lit_pipeline.u_v, lit_pipeline.u_p)
-        GL.glUniform3f(u_light, *light_vector(view.light_azimuth, view.light_elevation))
-        GL.glUniform3f(u_material, *surfaces[view.current].color)
-        GL.glUniform1f(u_shininess, view.shininess)
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, meshes.solid_count)
+        with (
+            gl_state.use_program(lit_pipeline.program),
+            gl_state.bound_vertex_array(meshes.lit_vao),
+        ):
+            _p.set_uniforms(lit_pipeline.u_m, lit_pipeline.u_v, lit_pipeline.u_p)
+            GL.glUniform3f(
+                lit_pipeline.u_light_direction,
+                *light_vector(view.light_azimuth, view.light_elevation),
+            )
+            GL.glUniform3f(
+                lit_pipeline.u_material_color,
+                *surfaces[view.current].color,
+            )
+            GL.glUniform1f(lit_pipeline.u_shininess, view.shininess)
+            GL.glDrawArrays(GL.GL_TRIANGLES, 0, meshes.solid_count)
 
     def draw_solid() -> None:
-        GL.glUseProgram(surface_pipeline.program)
-        GL.glBindVertexArray(meshes.solid_vao)
-        _p.set_uniforms(
-            surface_pipeline.u_m,
-            surface_pipeline.u_v,
-            surface_pipeline.u_p,
+        with (
+            gl_state.use_program(surface_pipeline.program),
+            gl_state.bound_vertex_array(meshes.solid_vao),
+        ):
+            _p.set_uniforms(
+                surface_pipeline.u_m,
+                surface_pipeline.u_v,
+                surface_pipeline.u_p,
+            )
+            GL.glDrawArrays(GL.GL_TRIANGLES, 0, meshes.solid_count)
+
+    def build_line_mesh(verts: np.ndarray) -> LineMesh:
+        vao: int
+        vbo: int
+        count: int
+        vao, vbo, count = dynamic_lines(verts)
+        return LineMesh(vao=vao, vbo=vbo, count=count)
+
+    def update_line_mesh(mesh: LineMesh, verts: np.ndarray) -> None:
+        mesh.count = reupload(mesh.vbo, verts) // _p.floats_per_vertex
+
+    def draw_line_mesh(mesh: LineMesh, color: Color) -> None:
+        if mesh.count:
+            draw_lines(mesh.vao, mesh.count, color)
+
+    def build_colored_mesh(positions: np.ndarray, colors: np.ndarray) -> ColoredMesh:
+        pos: np.ndarray = np.ascontiguousarray(positions, dtype=np.float32)
+        position_vbo: int = _p.make_vbo(pos, usage=GL.GL_DYNAMIC_DRAW)
+        color_vbo: int = _p.make_vbo(
+            np.ascontiguousarray(colors, dtype=np.float32),
+            usage=GL.GL_DYNAMIC_DRAW,
         )
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, meshes.solid_count)
+        vao: int = _p.make_vao(
+            [
+                _p.AttribSpec(
+                    vbo=position_vbo,
+                    location=surface_pipeline.attr_position,
+                    size=_p.floats_per_vertex,
+                    layout=(0, 0),
+                ),
+                _p.AttribSpec(
+                    vbo=color_vbo,
+                    location=surface_pipeline.attr_color,
+                    size=3,
+                    layout=(0, 0),
+                ),
+            ],
+        )
+        return ColoredMesh(
+            vao=vao,
+            position_vbo=position_vbo,
+            color_vbo=color_vbo,
+            count=pos.size // _p.floats_per_vertex,
+        )
+
+    def update_colored_mesh(
+        mesh: ColoredMesh,
+        positions: np.ndarray,
+        colors: np.ndarray,
+    ) -> None:
+        reupload(mesh.color_vbo, colors)
+        mesh.count = reupload(mesh.position_vbo, positions) // _p.floats_per_vertex
+
+    def draw_colored_mesh(mesh: ColoredMesh) -> None:
+        if not mesh.count:
+            return
+        with (
+            gl_state.use_program(surface_pipeline.program),
+            gl_state.bound_vertex_array(mesh.vao),
+        ):
+            _p.set_uniforms(
+                surface_pipeline.u_m,
+                surface_pipeline.u_v,
+                surface_pipeline.u_p,
+            )
+            GL.glDrawArrays(GL.GL_TRIANGLES, 0, mesh.count)
+
+    layer: Layer
+    for layer in layers:
+        layer.setup(
+            LayerTools(
+                surfaces=surfaces,
+                view=view,
+                build_lines=build_line_mesh,
+                update_lines=update_line_mesh,
+                draw_lines=draw_line_mesh,
+                build_colored=build_colored_mesh,
+                update_colored=update_colored_mesh,
+                draw_colored=draw_colored_mesh,
+            ),
+        )
 
     def select(index: int) -> None:
         view.current = index
@@ -661,16 +854,7 @@ def run(
     def toggle_labels() -> None:
         view.show_labels = not view.show_labels
 
-    def imgui_menubar() -> None:
-        if not imgui.begin_main_menu_bar():
-            return
-        if imgui.begin_menu("File", True):
-            cayley_gl.menu_action(
-                "Quit",
-                "Esc",
-                lambda: glfw.set_window_should_close(window, True),
-            )
-            imgui.end_menu()
+    def menus() -> None:
         if imgui.begin_menu("Surface", True):
             idx: int
             surface: Surface
@@ -686,7 +870,7 @@ def run(
                 )
                 imgui.pop_id()
             imgui.end_menu()
-        if imgui.begin_menu("Controls", True):
+        if imgui.begin_menu(controls_menu, True):
             _, view.dx = imgui.slider_float("Grid step dx", view.dx, 0.2, 2.0)
             _, view.dy = imgui.slider_float("Grid step dy", view.dy, 0.2, 2.0)
             cayley_gl.menu_action(
@@ -729,24 +913,8 @@ def run(
                 256.0,
             )
             imgui.end_menu()
-        if imgui.begin_menu("View", True):
-            cayley_gl.menu_action(
-                "Fullscreen",
-                "F11",
-                lambda: cayley_gl.toggle_fullscreen(window, win_state),
-                selected=win_state.fullscreen,
-            )
-            imgui.end_menu()
-        imgui.end_main_menu_bar()
 
-    def on_key(
-        window: "GLFWWindow",
-        key: int,
-        scancode: int,
-        action: int,
-        mods: int,
-    ) -> None:
-        cayley_gl.common_key(window, win_state, key, action)
+    def on_key(key: int, action: int) -> None:
         if action != glfw.PRESS:
             return
         match key:
@@ -759,11 +927,11 @@ def run(
             case glfw.KEY_L:
                 toggle_labels()
             case _:
-                pass  # every other key is handled by common_key or ignored
+                pass  # every other key is the window's (Esc, F11) or ignored
 
     def draw_labels(w: int, h: int) -> None:
         """Billboard LaTeX labels: the x/y/z axis tips (domain x -> world x,
-        domain y -> world z, height -> world y) and the current surface's
+        domain y -> world -z, height -> world y) and the current surface's
         equation above the plot."""
         v_m: np.ndarray = ms.get_current_matrix(ms.MatrixStack.view)
         p_m: np.ndarray = ms.get_current_matrix(ms.MatrixStack.projection)
@@ -772,7 +940,7 @@ def run(
             basis_label(index=1, default="x"), (AXIS_LENGTH + 0.4, 0.0, 0.0)
         )
         label_renderer.draw(
-            basis_label(index=2, default="y"), (0.0, 0.0, AXIS_LENGTH + 0.4)
+            basis_label(index=2, default="y"), (0.0, 0.0, -(AXIS_LENGTH + 0.4))
         )
         label_renderer.draw(
             basis_label(index=3, default="z"), (0.0, AXIS_LENGTH + 0.4, 0.0)
@@ -780,35 +948,86 @@ def run(
         label_renderer.draw(surfaces[view.current].latex, (0.0, AXIS_LENGTH + 1.6, 0.0))
         label_renderer.end()
 
-    def frame(w: int, h: int) -> None:
+    def frame(rect: cayley_gl.Rect, has_cursor: bool) -> None:
         nonlocal mouse_prev
-        rebuild_meshes_if_needed()
-        mouse_prev = cayley_gl.orbit_input(window, imguiio, camera, mouse_prev)
-        cayley_gl.setup_orbit_view(camera, w, h)
-        draw_lines(axes_vao, axes_count, AXIS_COLOR)
-        if view.show_solid:
-            if view.lit:
-                draw_lit_solid()
-            else:
-                draw_solid()
-        if view.show_wireframe:
-            draw_lines(meshes.wire_vao, meshes.wire_count, surfaces[view.current].color)
-        if view.show_labels and label_renderer.available:
-            draw_labels(w, h)
+        w: int = rect[2]
+        h: int = rect[3]
+        with pane_gl_state():
+            rebuild_meshes_if_needed()
+            # the arrow keys and a drag orbit only the pane that has the cursor
+            mouse_prev = (
+                cayley_gl.orbit_input(window, imguiio, camera, mouse_prev)
+                if has_cursor
+                else None
+            )
+            cayley_gl.setup_orbit_view(camera, w, h)
+            draw_lines(axes_vao, axes_count, AXIS_COLOR)
+            if view.show_solid:
+                if view.lit:
+                    draw_lit_solid()
+                else:
+                    draw_solid()
+            if view.show_wireframe:
+                draw_lines(
+                    meshes.wire_vao, meshes.wire_count, surfaces[view.current].color
+                )
+            layer: Layer
+            for layer in layers:
+                layer.draw(w, h)
+            if view.show_labels and label_renderer.available:
+                draw_labels(w, h)
 
-    # The event loop.  The key callback goes in after cayley_gl.setup created
-    # the GlfwRenderer, so it replaces imgui's key handling.  The menubar is
-    # drawn after begin_frame and before the clear.
-    glfw.set_key_callback(window, on_key)
-    t_prev: float = glfw.get_time()
-    while not glfw.window_should_close(window):
-        t_prev = cayley_gl.begin_frame(impl, t_prev)
-        imgui_menubar()
-        w: int
-        h: int
-        w, h = cayley_gl.clear_viewport(window)
-        frame(w, h)
-        cayley_gl.end_frame(window, impl)
-    # Release the label textures while the GL context still exists.
-    label_renderer.cleanup()
-    cayley_gl.shutdown()
+    def on_scroll(y_off: float) -> None:
+        """The mouse wheel moves the camera in and out."""
+        camera.r = max(3.0, camera.r - y_off * math.log(camera.r))
+
+    def windows() -> None:
+        layer: Layer
+        for layer in layers:
+            layer.windows()
+
+    def invalidate() -> None:
+        """Build the surface's meshes again next frame."""
+        nonlocal built_key
+        built_key = None
+
+    return cayley_gl.Pane(
+        frame=frame,
+        menus=menus,
+        windows=windows,
+        on_key=on_key,
+        on_scroll=on_scroll,
+        invalidate=invalidate,
+        # release the label textures while the GL context still exists
+        cleanup=label_renderer.cleanup,
+    )
+
+
+def run(
+    surfaces: typing.Sequence[Surface],
+    title: str = "3D Graphing Calculator",
+    layers: typing.Sequence[Layer] = (),
+) -> None:
+    """Open a window plotting ``surfaces``, one at a time, and run until the
+    window is closed.
+
+    Each of ``layers`` draws in the scene after the surface and may add ImGui
+    windows (see :class:`Layer`).
+
+    Controls: left-drag / arrows orbit, the mouse wheel zooms, the Surface
+    menu picks the function, ``W`` / ``S`` toggle the wireframe and the solid
+    mesh, ``T`` toggles the lighting, the Light menu sets the light's
+    direction and the highlight's sharpness, ``L`` toggles the TeX labels, F11
+    toggles fullscreen and Esc quits.
+    """
+    window: "GLFWWindow"
+    impl: "cayley_gl.GlfwRenderer"
+    imguiio: "cayley_gl.imgui.IO"
+    window, impl, imguiio = cayley_gl.setup(title)
+    cayley_gl.run_panes(
+        window,
+        impl,
+        imguiio,
+        [open_pane(window, imguiio, surfaces, layers)],
+        cayley_gl.whole_framebuffer,
+    )

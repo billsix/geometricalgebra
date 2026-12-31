@@ -14,10 +14,11 @@
 """Render one frame of the 3D grapher's solid surface headless and save it as a PNG.
 
 Usage (inside the container, with DISPLAY set to an Xvfb):
-    python tools/grapher3d_render_probe.py OUT.png [lit|unlit] [SURFACE_INDEX]
+    python tools/grapher3d_render_probe.py OUT.png [lit|unlit] [SURFACE_INDEX] [labels]
 
 Runs the real :func:`gacalc.gl.grapher3d.run`, with the solid surface switched on
 (and the lighting set as asked) and the Controls state untouched otherwise.
+``labels`` turns the TeX labels on, which needs an image with ``texExpToPng``.
 After a few frames it reads the framebuffer with ``glReadPixels`` (a screenshot of
 an llvmpipe window is black), writes the PNG and closes the window.
 """
@@ -38,7 +39,12 @@ from PIL import Image
 from gacalc.gl import cayley_gl, grapher3d
 
 
-def main(out_path: pathlib.Path, lit: bool, surface_index: int) -> None:
+def main(
+    out_path: pathlib.Path,
+    lit: bool,
+    surface_index: int,
+    labels: bool = False,
+) -> None:
     """Run the grapher with the solid on, and save frame 6 as ``out_path``."""
     repo_root: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
     example_spec: importlib.machinery.ModuleSpec | None = (
@@ -52,6 +58,7 @@ def main(out_path: pathlib.Path, lit: bool, surface_index: int) -> None:
     example_spec.loader.exec_module(example)
 
     start_lit: bool = lit
+    start_labels: bool = labels
 
     @dataclasses.dataclass
     class ProbeView(grapher3d.View3D):
@@ -60,7 +67,7 @@ def main(out_path: pathlib.Path, lit: bool, surface_index: int) -> None:
         current: int = surface_index
         show_solid: bool = True
         show_wireframe: bool = False
-        show_labels: bool = False
+        show_labels: bool = start_labels
         lit: bool = start_lit
         dx: float = 0.3
         dy: float = 0.3
@@ -106,4 +113,5 @@ if __name__ == "__main__":
         out_path=pathlib.Path(sys.argv[1]),
         lit=len(sys.argv) < 3 or sys.argv[2] == "lit",
         surface_index=int(sys.argv[3]) if len(sys.argv) > 3 else 0,
+        labels=len(sys.argv) > 4 and sys.argv[4] == "labels",
     )

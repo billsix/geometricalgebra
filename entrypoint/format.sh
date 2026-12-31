@@ -42,6 +42,9 @@ python tools/check_notebook_prose_width.py || status=1
 # sympy symbols summed by hand, unless a coordinate is used by name (CLAUDE.md,
 # "Conventions the agent must obey"); the checker exits 1 on one with no reason to stay.
 python tools/find_hand_built_symbolic.py || status=1
+# OpenGL bindings and capabilities are set through gacalc.gl.gl_state's context
+# managers (tasks/reference/gl-toolkit.md); the checker exits 1 on a direct call.
+python tools/check_gl_state_calls.py || status=1
 # The repo's Markdown (mdformat, configured by the root .mdformat.toml).
 bash entrypoint/format-markdown.sh || status=1
 exit $status

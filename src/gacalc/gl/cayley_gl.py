@@ -57,6 +57,7 @@ from imgui_bundle import imgui, imgui_ctx  # noqa: F401  (re-exported for demos)
 import gacalc.gl.matrix_stack as ms
 from gacalc.cayley import cayleyscene
 from gacalc.gl import _pipeline as _p
+from gacalc.gl import gl_state
 
 if typing.TYPE_CHECKING:
     # glfw's stubs type every window parameter as `_GLFWwindowPointerT`.  The
@@ -275,29 +276,33 @@ class StandardObjects:
         vao: GLHandle
         n: VertexCount
         vao, n = self.meshes[name]
-        GL.glUseProgram(self.triangle_pipeline.program)
-        GL.glBindVertexArray(vao)
-        _p.set_uniforms(
-            self.triangle_pipeline.u_m,
-            self.triangle_pipeline.u_v,
-            self.triangle_pipeline.u_p,
-        )
-        self._anim(self.triangle_pipeline, time)
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, n)
+        with (
+            gl_state.use_program(self.triangle_pipeline.program),
+            gl_state.bound_vertex_array(vao),
+        ):
+            _p.set_uniforms(
+                self.triangle_pipeline.u_m,
+                self.triangle_pipeline.u_v,
+                self.triangle_pipeline.u_p,
+            )
+            self._anim(self.triangle_pipeline, time)
+            GL.glDrawArrays(GL.GL_TRIANGLES, 0, n)
 
     def draw_ground(self) -> None:
         vao: GLHandle
         n: VertexCount
         vao, n = self.ground
-        GL.glUseProgram(self.ground_pipeline.program)
-        GL.glBindVertexArray(vao)
-        GL.glUniform3f(self.ground_pipeline.u_color, 0.1, 0.1, 0.1)
-        _p.set_uniforms(
-            self.ground_pipeline.u_m,
-            self.ground_pipeline.u_v,
-            self.ground_pipeline.u_p,
-        )
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, n)
+        with (
+            gl_state.use_program(self.ground_pipeline.program),
+            gl_state.bound_vertex_array(vao),
+        ):
+            GL.glUniform3f(self.ground_pipeline.u_color, 0.1, 0.1, 0.1)
+            _p.set_uniforms(
+                self.ground_pipeline.u_m,
+                self.ground_pipeline.u_v,
+                self.ground_pipeline.u_p,
+            )
+            GL.glDrawArrays(GL.GL_TRIANGLES, 0, n)
 
     def _emit_axis(self, r: float, g: float, b: float, grayed: bool) -> None:
         GL.glUniform3f(
@@ -313,43 +318,47 @@ class StandardObjects:
         GL.glDrawArrays(GL.GL_TRIANGLES, 0, self.axis[1])
 
     def draw_axis(self, grayed: bool = False) -> None:
-        GL.glUseProgram(self.axis_pipeline.program)
-        GL.glBindVertexArray(self.axis[0])
-        with ms.push_matrix(ms.MatrixStack.model):
-            with ms.push_matrix(ms.MatrixStack.model):
-                ms.rotate_z(ms.MatrixStack.model, math.radians(-90.0))
-                self._emit_axis(1.0, 0.0, 0.0, grayed)
-            with ms.push_matrix(ms.MatrixStack.model):
-                ms.rotate_y(ms.MatrixStack.model, math.radians(90.0))
-                ms.rotate_z(ms.MatrixStack.model, math.radians(90.0))
-                self._emit_axis(0.0, 0.0, 1.0, grayed)
-            self._emit_axis(0.0, 1.0, 0.0, grayed)
-            GL.glBindVertexArray(self.sphere[0])
-            GL.glUniform3f(
-                self.axis_pipeline.u_color,
-                *((0.5, 0.5, 0.5) if grayed else (1.0, 1.0, 1.0)),
-            )
-            _p.set_uniforms(
-                self.axis_pipeline.u_m,
-                self.axis_pipeline.u_v,
-                self.axis_pipeline.u_p,
-            )
-            self._anim(self.axis_pipeline)
-            GL.glDrawArrays(GL.GL_TRIANGLES, 0, self.sphere[1])
+        with (
+            gl_state.use_program(self.axis_pipeline.program),
+            ms.push_matrix(ms.MatrixStack.model),
+        ):
+            with gl_state.bound_vertex_array(self.axis[0]):
+                with ms.push_matrix(ms.MatrixStack.model):
+                    ms.rotate_z(ms.MatrixStack.model, math.radians(-90.0))
+                    self._emit_axis(1.0, 0.0, 0.0, grayed)
+                with ms.push_matrix(ms.MatrixStack.model):
+                    ms.rotate_y(ms.MatrixStack.model, math.radians(90.0))
+                    ms.rotate_z(ms.MatrixStack.model, math.radians(90.0))
+                    self._emit_axis(0.0, 0.0, 1.0, grayed)
+                self._emit_axis(0.0, 1.0, 0.0, grayed)
+            with gl_state.bound_vertex_array(self.sphere[0]):
+                GL.glUniform3f(
+                    self.axis_pipeline.u_color,
+                    *((0.5, 0.5, 0.5) if grayed else (1.0, 1.0, 1.0)),
+                )
+                _p.set_uniforms(
+                    self.axis_pipeline.u_m,
+                    self.axis_pipeline.u_v,
+                    self.axis_pipeline.u_p,
+                )
+                self._anim(self.axis_pipeline)
+                GL.glDrawArrays(GL.GL_TRIANGLES, 0, self.sphere[1])
 
     def draw_cube(self) -> None:
         vao: GLHandle
         n: VertexCount
         vao, n = self.cube
-        GL.glUseProgram(self.cube_pipeline.program)
-        GL.glBindVertexArray(vao)
-        GL.glUniform3f(self.cube_pipeline.u_color, 1.0, 1.0, 1.0)
-        _p.set_uniforms(
-            self.cube_pipeline.u_m,
-            self.cube_pipeline.u_v,
-            self.cube_pipeline.u_p,
-        )
-        GL.glDrawArrays(GL.GL_TRIANGLES, 0, n)
+        with (
+            gl_state.use_program(self.cube_pipeline.program),
+            gl_state.bound_vertex_array(vao),
+        ):
+            GL.glUniform3f(self.cube_pipeline.u_color, 1.0, 1.0, 1.0)
+            _p.set_uniforms(
+                self.cube_pipeline.u_m,
+                self.cube_pipeline.u_v,
+                self.cube_pipeline.u_p,
+            )
+            GL.glDrawArrays(GL.GL_TRIANGLES, 0, n)
 
     def _draw_volume(
         self,
@@ -363,14 +372,14 @@ class StandardObjects:
         vao: GLHandle
         n: VertexCount
         vao, n, _vbo = self.volume_geo
-        GL.glUseProgram(p.program)
-        GL.glBindVertexArray(vao)
-        GL.glUniform3f(p.u_color, 1.0, 1.0, 1.0)
-        _p.set_uniforms(p.u_m, p.u_v, p.u_p)
-        GL.glUniform1f(p.u_time, time)
-        GL.glUniform1f(p.u_thickness, thickness)
-        GL.glUniform2f(p.u_viewport, w, h)
-        GL.glDrawArrays(GL.GL_LINES, 0, n)
+        # the caller made p.program current: blocks of one kind do not nest
+        with gl_state.bound_vertex_array(vao):
+            GL.glUniform3f(p.u_color, 1.0, 1.0, 1.0)
+            _p.set_uniforms(p.u_m, p.u_v, p.u_p)
+            GL.glUniform1f(p.u_time, time)
+            GL.glUniform1f(p.u_thickness, thickness)
+            GL.glUniform2f(p.u_viewport, w, h)
+            GL.glDrawArrays(GL.GL_LINES, 0, n)
 
     def draw_frustum(self, time: float, thickness: float, w: int, h: int) -> None:
         """Draw the PERSPECTIVE frustum outline, using its fov, aspect, near
@@ -378,12 +387,12 @@ class StandardObjects:
         assert self.volume_pipeline is not None
         assert self.frustum is not None
         p: _p.Pipeline = self.volume_pipeline
-        GL.glUseProgram(p.program)
-        GL.glUniform1f(p.u_fov, self.frustum.field_of_view)
-        GL.glUniform1f(p.u_aspect, self.frustum.aspect_ratio)
-        GL.glUniform1f(p.u_near, self.frustum.near_z)
-        GL.glUniform1f(p.u_far, self.frustum.far_z)
-        self._draw_volume(p, time, thickness, w, h)
+        with gl_state.use_program(p.program):
+            GL.glUniform1f(p.u_fov, self.frustum.field_of_view)
+            GL.glUniform1f(p.u_aspect, self.frustum.aspect_ratio)
+            GL.glUniform1f(p.u_near, self.frustum.near_z)
+            GL.glUniform1f(p.u_far, self.frustum.far_z)
+            self._draw_volume(p, time, thickness, w, h)
 
     def draw_rect_prism(self, time: float, thickness: float, w: int, h: int) -> None:
         """Draw the ORTHOGRAPHIC box outline.  The ortho squash shaders ignore
@@ -393,12 +402,12 @@ class StandardObjects:
         assert self.volume_pipeline is not None
         assert self.rect_prism is not None
         p: _p.Pipeline = self.volume_pipeline
-        GL.glUseProgram(p.program)
-        GL.glUniform1f(p.u_fov, PIPELINE_FOV)
-        GL.glUniform1f(p.u_aspect, PIPELINE_ASPECT)
-        GL.glUniform1f(p.u_near, self.rect_prism.near_z)
-        GL.glUniform1f(p.u_far, self.rect_prism.far_z)
-        self._draw_volume(p, time, thickness, w, h)
+        with gl_state.use_program(p.program):
+            GL.glUniform1f(p.u_fov, PIPELINE_FOV)
+            GL.glUniform1f(p.u_aspect, PIPELINE_ASPECT)
+            GL.glUniform1f(p.u_near, self.rect_prism.near_z)
+            GL.glUniform1f(p.u_far, self.rect_prism.far_z)
+            self._draw_volume(p, time, thickness, w, h)
 
     def rebuild_frustum(self) -> None:
         """Re-upload the perspective frustum edges after its FOV/aspect/near/far
@@ -408,14 +417,13 @@ class StandardObjects:
         verts: np.ndarray = frustum_lines(self.frustum)
         vbo: GLHandle
         _vao, _n, vbo = self.volume_geo
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, vbo)
-        GL.glBufferData(
-            GL.GL_ARRAY_BUFFER,
-            _p.glfloat_size * verts.size,
-            verts,
-            GL.GL_STATIC_DRAW,
-        )
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, 0)
+        with gl_state.bound_buffer(GL.GL_ARRAY_BUFFER, vbo):
+            GL.glBufferData(
+                GL.GL_ARRAY_BUFFER,
+                _p.glfloat_size * verts.size,
+                verts,
+                GL.GL_STATIC_DRAW,
+            )
 
 
 def build_standard(
@@ -824,3 +832,216 @@ def framebuffer_grid_lines(
         for sy in (-half_h, half_h):
             verts.extend([sx, sy, z_front, sx, sy, z_back])
     return np.array(verts, dtype=np.float32)
+
+
+# ---------------------------------------------------------------------------
+# Panes.  A grapher is a pane: it draws into a rectangle of the framebuffer it
+# is given, and the owner of the window runs the loop.  One pane over the whole
+# framebuffer is a grapher by itself; two share a window.
+# ---------------------------------------------------------------------------
+
+#: A rectangle of the framebuffer, in pixels, origin at the bottom left (GL's):
+#: ``(x, y, width, height)``.
+Rect: typing.TypeAlias = tuple[int, int, int, int]
+
+#: The colour every pane is cleared to.
+PANE_CLEAR_COLOR: tuple[float, float, float, float] = (0.07, 0.07, 0.09, 1.0)
+
+
+@dataclasses.dataclass(frozen=True)
+class Pane:
+    """A grapher that draws into a rectangle it is given: a handful of
+    functions, usually closures over the grapher's state."""
+
+    #: Draw one frame into the rectangle (already cleared, the viewport set).
+    #: The bool says whether this pane has the cursor: only then does it read
+    #: the mouse and the held keys.
+    frame: typing.Callable[[Rect, bool], None]
+    #: This grapher's own menus, drawn inside the window's menu bar.
+    menus: typing.Callable[[], None]
+    #: Its layers' ImGui windows.  Calls no GL.
+    windows: typing.Callable[[], None]
+    #: A key event: ``(key, action)``.
+    on_key: typing.Callable[[int, int], None]
+    #: The mouse wheel moved by this many steps while this pane had the cursor.
+    on_scroll: typing.Callable[[float], None]
+    #: Rebuild whatever was computed from state outside the grapher's own view
+    #: (a plotted function whose meaning changed).
+    invalidate: typing.Callable[[], None]
+    #: Release what must be released while the GL context still exists.
+    cleanup: typing.Callable[[], None]
+
+
+def rect_contains(rect: Rect, x: float, y: float) -> bool:
+    """Whether the framebuffer point ``(x, y)`` (origin bottom left) is in ``rect``.
+
+    >>> rect_contains((100, 0, 50, 80), 120.0, 10.0)
+    True
+    >>> rect_contains((100, 0, 50, 80), 150.0, 10.0)
+    False
+    """
+    return rect[0] <= x < rect[0] + rect[2] and rect[1] <= y < rect[1] + rect[3]
+
+
+def run_panes(
+    window: "GLFWWindow",
+    impl: "GlfwRenderer",
+    imguiio: imgui.IO,
+    panes: typing.Sequence[Pane],
+    layout: typing.Callable[[int, int], typing.Sequence[Rect]],
+    windows: typing.Callable[[], None] | None = None,
+) -> None:
+    """Run the window's loop until it is closed, then clean up.
+
+    Each frame: one menu bar (File, each pane's menus, View), the panes' ImGui
+    windows and the owner's (``windows``), then each pane drawn into its
+    rectangle.  ``layout`` gives the rectangles for a framebuffer of a given
+    width and height, one per pane.
+
+    Input goes to one pane, the active one: the pane under the cursor, or the
+    last one that was while the cursor is over none.  A drag belongs to the pane
+    it started in, so the active pane does not change while the left button is
+    held.  Key events go to every pane.
+    """
+    win_state: WindowState = WindowState()
+    active: int = 0
+    was_down: bool = False
+    rects: typing.Sequence[Rect] = ()
+
+    def pane_under_cursor() -> int | None:
+        """The pane whose rectangle holds the cursor, or None."""
+        window_w: int
+        window_h: int
+        window_w, window_h = glfw.get_window_size(window)
+        fb_w: int
+        fb_h: int
+        fb_w, fb_h = glfw.get_framebuffer_size(window)
+        if not window_w or not window_h:
+            return None
+        cursor: tuple[float, float] = glfw.get_cursor_pos(window)
+        # window coordinates have their origin at the top left; a rectangle's
+        # is at the bottom left, in framebuffer pixels
+        x: float = cursor[0] * fb_w / window_w
+        y: float = fb_h - cursor[1] * fb_h / window_h
+        index: int
+        rect: Rect
+        for index, rect in enumerate(rects):
+            if rect_contains(rect, x, y):
+                return index
+        return None
+
+    def on_key(
+        window: "GLFWWindow",
+        key: int,
+        scancode: int,
+        action: int,
+        mods: int,
+    ) -> None:
+        common_key(window, win_state, key, action)
+        pane: Pane
+        for pane in panes:
+            pane.on_key(key, action)
+
+    # None is glfw's documented "clear and return the previous callback" value;
+    # the stub types it as the callback, hence the suppression.
+    prev_scroll: list[typing.Any] = [glfw.set_scroll_callback(window, None)]  # ty: ignore[invalid-argument-type]
+
+    def on_scroll(win: "GLFWWindow", x_off: float, y_off: float) -> None:
+        # imgui's own scroll callback runs first
+        if prev_scroll[0] is not None:
+            prev_scroll[0](win, x_off, y_off)
+        if not imguiio.want_capture_mouse:
+            panes[active].on_scroll(y_off)
+
+    def menubar() -> None:
+        if not imgui.begin_main_menu_bar():
+            return
+        if imgui.begin_menu("File", True):
+            menu_action(
+                "Quit",
+                "Esc",
+                lambda: glfw.set_window_should_close(window, True),
+            )
+            imgui.end_menu()
+        pane: Pane
+        for pane in panes:
+            pane.menus()
+        if imgui.begin_menu("View", True):
+            menu_action(
+                "Fullscreen",
+                "F11",
+                lambda: toggle_fullscreen(window, win_state),
+                selected=win_state.fullscreen,
+            )
+            imgui.end_menu()
+        imgui.end_main_menu_bar()
+
+    GL.glClearColor(*PANE_CLEAR_COLOR)
+    glfw.set_scroll_callback(window, on_scroll)
+    # The key callback goes in after setup created the GlfwRenderer, so it
+    # replaces imgui's key handling.
+    glfw.set_key_callback(window, on_key)
+    t_prev: float = glfw.get_time()
+    while not glfw.window_should_close(window):
+        t_prev = begin_frame(impl, t_prev)
+        menubar()
+        pane: Pane
+        for pane in panes:
+            pane.windows()
+        if windows is not None:
+            windows()
+        w: int
+        h: int
+        w, h = glfw.get_framebuffer_size(window)
+        rects = layout(w, h)
+        down: bool = glfw.get_mouse_button(window, glfw.MOUSE_BUTTON_LEFT) == glfw.PRESS
+        under: int | None = pane_under_cursor()
+        if under is not None and not (down and was_down):
+            active = under
+        was_down = down
+        index: int
+        rect: Rect
+        for index, (pane, rect) in enumerate(zip(panes, rects, strict=True)):
+            # glClear ignores the viewport: the scissor keeps it to this pane
+            GL.glViewport(*rect)
+            with gl_state.enabled(GL.GL_SCISSOR_TEST):
+                GL.glScissor(*rect)
+                GL.glClear(GL.GL_COLOR_BUFFER_BIT | GL.GL_DEPTH_BUFFER_BIT)
+            pane.frame(rect, index == active)
+        end_frame(window, impl)
+    for pane in panes:
+        pane.cleanup()
+    shutdown()
+
+
+def place_next_window(anchor: tuple[float, float], width: float) -> None:
+    """Give the next ImGui window the place and width it first opens with.
+
+    ``anchor`` says which part of the display the window goes to, and which part
+    of the window goes there: ``(0, 0)`` puts its top left corner at the top left
+    (under the menu bar), ``(1, 1)`` its bottom right corner at the bottom right,
+    ``(0.5, 1)`` the middle of its bottom edge at the middle of the bottom.  A
+    window the user has moved stays where it was put.
+    """
+    margin: float = 20.0
+    top: float = 40.0  # below the menu bar
+    display: imgui.ImVec2 = imgui.get_io().display_size
+    first_use: int = imgui.Cond_.first_use_ever.value
+    imgui.set_next_window_pos(
+        imgui.ImVec2(
+            margin + (display.x - 2.0 * margin) * anchor[0],
+            top + (display.y - top - margin) * anchor[1],
+        ),
+        first_use,
+        imgui.ImVec2(anchor[0], anchor[1]),
+    )
+    imgui.set_next_window_size(imgui.ImVec2(width, 0.0), first_use)
+
+
+def whole_framebuffer(w: int, h: int) -> typing.Sequence[Rect]:
+    """The layout of a window with one pane.
+
+    >>> whole_framebuffer(800, 600)
+    [(0, 0, 800, 600)]
+    """
+    return [(0, 0, w, h)]

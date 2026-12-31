@@ -65,6 +65,7 @@ from OpenGL.constant import Constant
 
 import gacalc.gl.matrix_stack as ms
 from gacalc.g3 import Vector, e_1, e_2, e_3
+from gacalc.gl import gl_state
 from gacalc.vectorcalc import cross
 
 if typing.TYPE_CHECKING:
@@ -161,8 +162,7 @@ def setup_window(
     # VAOs override-bind when they need a specific layout, and we
     # never call glBindVertexArray(0).  Mesa and NVIDIA tolerate the
     # spec violation silently; Apple's driver does not.
-    _default_vao: int = GL.glGenVertexArrays(1)
-    GL.glBindVertexArray(_default_vao)
+    gl_state.make_default_vertex_array()
 
     impl: "GlfwRenderer" = GlfwRenderer(window)
     if not impl:
@@ -175,7 +175,7 @@ def setup_window(
     GL.glClearColor(13.0 / 255.0, 64.0 / 255.0, 5.0 / 255.0, 1.0)
     GL.glClearDepth(1.0)
     GL.glDepthFunc(GL.GL_LESS)
-    GL.glEnable(GL.GL_DEPTH_TEST)
+    GL.glEnable(GL.GL_DEPTH_TEST)  # gl-state: the window's default, set once
 
     return window, impl, imguiio
 
@@ -263,6 +263,50 @@ class Pipeline:
     u_viewport: int = -1
 
 
+def compile_program(
+    vert: str,
+    frag: str,
+    geom: Optional[str] = None,
+    project: Optional[str] = None,
+    *,
+    shader_dir: str,
+) -> int:
+    """Compile a vert+frag (and optional geom) program from shader files in
+    ``shader_dir`` -- usually :data:`gacalc.gl.SHADER_DIR`, the shared shaders,
+    or a program's own directory for shaders of its own.  The resulting program
+    is registered for cleanup.
+
+    ``project`` names a ``project_*.glsl`` snippet whose source is appended to
+    the vertex shader before compiling -- this supplies the body of the
+    forward-declared ``vec4 project(vec4)`` that ``per_vertex_color.vert`` /
+    ``uniform_color.vert`` call.  GLSL 330 has no ``#include``, so this string
+    concatenation is how each demo's projection animation is injected into the
+    two shared vertex shaders."""
+
+    def _read_shader(name: str, shader_dir: str) -> str:
+        with open(os.path.join(shader_dir, name), "r") as f:
+            return f.read()
+
+    vsrc: str = _read_shader(vert, shader_dir)
+    if project is not None:
+        vsrc = vsrc + "\n" + _read_shader(project, shader_dir)
+    vs: int = shaders.compileShader(vsrc, GL.GL_VERTEX_SHADER)
+    fs: int = shaders.compileShader(
+        _read_shader(frag, shader_dir),
+        GL.GL_FRAGMENT_SHADER,
+    )
+    if geom is None:
+        prog: int = shaders.compileProgram(vs, fs)
+    else:
+        gs: int = shaders.compileShader(
+            _read_shader(geom, shader_dir),
+            GL.GL_GEOMETRY_SHADER,
+        )
+        prog = shaders.compileProgram(vs, gs, fs)
+    all_programs.append(prog)
+    return prog
+
+
 def build_pipeline(
     vert: str,
     frag: str,
@@ -284,49 +328,6 @@ def build_pipeline(
     frustum-animation uniforms
     (``field_of_view`` / ``aspect_ratio`` / ``near_z`` / ``far_z`` / ``time``);
     ``screenspace`` -> ``u_thickness`` / ``u_viewport_size``."""
-
-    def compile_program(
-        vert: str,
-        frag: str,
-        geom: Optional[str] = None,
-        project: Optional[str] = None,
-        *,
-        shader_dir: str,
-    ) -> int:
-        """Compile a vert+frag (and optional geom) program from shader files in
-        ``shader_dir`` -- usually :data:`gacalc.gl.SHADER_DIR`, the shared shaders,
-        or a program's own directory for shaders of its own.  The resulting program
-        is registered for cleanup.
-
-        ``project`` names a ``project_*.glsl`` snippet whose source is appended to
-        the vertex shader before compiling -- this supplies the body of the
-        forward-declared ``vec4 project(vec4)`` that ``per_vertex_color.vert`` /
-        ``uniform_color.vert`` call.  GLSL 330 has no ``#include``, so this string
-        concatenation is how each demo's projection animation is injected into the
-        two shared vertex shaders."""
-
-        def _read_shader(name: str, shader_dir: str) -> str:
-            with open(os.path.join(shader_dir, name), "r") as f:
-                return f.read()
-
-        vsrc: str = _read_shader(vert, shader_dir)
-        if project is not None:
-            vsrc = vsrc + "\n" + _read_shader(project, shader_dir)
-        vs: int = shaders.compileShader(vsrc, GL.GL_VERTEX_SHADER)
-        fs: int = shaders.compileShader(
-            _read_shader(frag, shader_dir),
-            GL.GL_FRAGMENT_SHADER,
-        )
-        if geom is None:
-            prog: int = shaders.compileProgram(vs, fs)
-        else:
-            gs: int = shaders.compileShader(
-                _read_shader(geom, shader_dir),
-                GL.GL_GEOMETRY_SHADER,
-            )
-            prog = shaders.compileProgram(vs, gs, fs)
-        all_programs.append(prog)
-        return prog
 
     def u(name: str, enabled: bool) -> int:
         return GL.glGetUniformLocation(prog, name) if enabled else -1
@@ -403,9 +404,8 @@ def make_vbo(data: ndarray, usage: GLenum = GL.GL_STATIC_DRAW) -> int:
     data = np.ascontiguousarray(data, dtype=np.float32)
     vbo: int = GL.glGenBuffers(1)
     all_vbos.append(vbo)
-    GL.glBindBuffer(GL.GL_ARRAY_BUFFER, vbo)
-    GL.glBufferData(GL.GL_ARRAY_BUFFER, data.nbytes, data, usage)
-    GL.glBindBuffer(GL.GL_ARRAY_BUFFER, 0)
+    with gl_state.bound_buffer(GL.GL_ARRAY_BUFFER, vbo):
+        GL.glBufferData(GL.GL_ARRAY_BUFFER, data.nbytes, data, usage)
     return vbo
 
 
@@ -414,22 +414,22 @@ def make_vao(attribs: typing.Sequence[AttribSpec]) -> int:
     handle is registered into ``all_vaos`` for cleanup."""
     vao: int = GL.glGenVertexArrays(1)
     all_vaos.append(vao)
-    GL.glBindVertexArray(vao)
     a: AttribSpec
     stride: int
     offset: int
-    for a in attribs:
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, a.vbo)
-        GL.glEnableVertexAttribArray(a.location)
-        stride, offset = a.layout
-        GL.glVertexAttribPointer(
-            a.location,
-            a.size,
-            GL.GL_FLOAT,
-            False,
-            stride,
-            ctypes.c_void_p(offset),
-        )
+    with gl_state.bound_vertex_array(vao):
+        for a in attribs:
+            stride, offset = a.layout
+            with gl_state.bound_buffer(GL.GL_ARRAY_BUFFER, a.vbo):
+                GL.glEnableVertexAttribArray(a.location)
+                GL.glVertexAttribPointer(
+                    a.location,
+                    a.size,
+                    GL.GL_FLOAT,
+                    False,
+                    stride,
+                    ctypes.c_void_p(offset),
+                )
     return vao
 
 

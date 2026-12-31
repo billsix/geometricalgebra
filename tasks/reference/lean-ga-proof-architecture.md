@@ -47,7 +47,10 @@ frame and general-n files landed.
 
 `proofs/GacalcProofs/Gn.lean` and the four `Gn*.lean` files beside it hold one type for
 every dimension, next to the hand-written `G1`/`G2`/`G3` (which stay as they are; the
-maintainer's decisions, William Emerison Six <billsix@gmail.com>, 2026-12-17).
+maintainer's decisions, William Emerison Six <billsix@gmail.com>, 2026-12-17). The
+maintainer reopened how `G1`/`G2`/`G3` define their products on 2026-12-31; the
+inventory and measurements are in the section after this one, and no new decision is
+recorded yet.
 
 - **Representation.** A basis blade is a set of indices, `Gn.Blade n = Finset (Fin n)`,
   and a multivector is its coefficient function, `Gn n = Gn.Blade n → ℝ`. The product of
@@ -97,6 +100,141 @@ maintainer's decisions, William Emerison Six <billsix@gmail.com>, 2026-12-17).
   dot formula is true by definition there. "Clifford Analysis in Lean"
   (<https://zenodo.org/records/25070339>, version 0.5.0, 2026-12-11) describes a Lean 4
   library with a monomial basis and multiplication table; only its description was read.
+
+## How each definition is written, against `Gn` (inventory, 2026-12-31)
+
+Made for `tasks/lean-g1-g2-g3-products-defined-as-gn-is.md`, at commit `e226e125`. It
+classifies every `def` of `proofs/GacalcProofs/` outside the `Gn*.lean` files by how it
+is written, and records what was measured when the wedge was redefined in a scratch
+copy. The decision "the hand-written `G1`/`G2`/`G3` stay as they are" (2026-12-17) is
+reopened by that task and not yet replaced; when the maintainer decides, record it here.
+
+The four ways a definition is written:
+
+- **(a) as stated**: written the way Hestenes and `Gn` state it, from other operations.
+- **(b) table**: a coefficient table that is the unrolled form of a rule `Gn` states.
+- **(c) narrower**: more specific than it needs to be for another reason (grades passed
+  in by the caller, one field read, a vector-only formula for a multivector operation,
+  one name for a different operation).
+- **(d) coordinates on purpose**: constructors, basis constants, predicates as field
+  equations, the natural-basis rotations, the maps into Mathlib.
+
+"Unfolded by" counts the theorems (of 888) whose proof names the definition in a
+`simp`/`rw` lemma list or an `unfold`, so the proof depends on the definition's body;
+`G2`/`G3`/`G1` namesakes are counted together. The count is a text match over the
+tracked files, made with a throwaway script, and is not a build result.
+
+### The algebra files
+
+| Definition (`G1`, `G2`, `G3`) | Written | `Gn` has | Bridge in `GnG2G3.lean` | Unfolded by |
+| -- | -- | -- | -- | -- |
+| the structure, `zero`, `one`, `e_1`…`e_123`, `I`, `I_inv` | (d) | `Gn n`, `0`, `1`, `e S`, `I`; no `I_inv` | `toG2`/`ofG2`, `toG3`/`ofG3`, `toG2_one`, `toG3_one`; none for a basis blade, `I` or `G1` | not counted |
+| `vec`, `scalar` (`G2`, `G3`), `bivector`, `trivector` (`G3`) | (d) | `vec` (from `Fin n → ℝ`); a number is `k • 1` | none | `vec` 114, `scalar` 34 |
+| `add`, `sub`, `neg`, `smul` | (b), one line per field | `+`, `-`, `•` of the function type | `toG2_add`/`_sub`/`_neg`/`_smul` and the `toG3_` four, all `rfl` | 134, 55, 29, 196 |
+| `mul` | (b): the sum over blades `∑ S, sign S (S ∆ C) * A S * B (S ∆ C)`, multiplied out | the `Mul` instance | `toG2_mul`, `toG3_mul`, all multivectors | 224 |
+| `wedge` | (b): `Gn.outer` (H&S eq. 1.22) multiplied out; the name is `Gn`'s vector-only one | `outer` (all grades), `wedge` (two vectors) | `toG2_wedge`, `toG3_wedge`, under `IsVector` only | 85 |
+| `dot` | (c): `(mul a b).s`, the scalar product `⟨A*B⟩₀` of any two multivectors under the vector name | `dot`, the same formula `(a*b) ∅` | `toG2_dot`, `toG3_dot`, all multivectors | 61 |
+| Hestenes' inner product | absent | `inner` (H&S eq. 1.21) | none | — |
+| `reverse` | (b): the sign `(−1)^(r*(r−1)/2)` written per field | `reverse` (`sign S S * A S`) | `toG2_reverse`, `toG3_reverse` | 101 |
+| `normSq`, `magnitude` | (a), `(mul a (reverse a)).s` and its root | the same, with the factors in the other order | `toG2_normSq`, `toG2_magnitude` and the `toG3_` two | 58, 40 |
+| `dual` | (a), `mul a I_inv` | none | none | 20 |
+| `G1.inverse` | (a) | none | none | counted with `Sandwich.inverse` |
+| `IsVector`, `IsBivector`, `IsTrivector` | (d), field equations | `IsVector` (`∀ S, S.card ≠ 1 → a S = 0`) | `isVector_toG2`, `isVector_toG3` (one direction) | 4 (340 theorems take `IsVector` as a hypothesis and destructure it) |
+
+### The files built on them
+
+| Definition | File | Written | `Gn` has | Unfolded by |
+| -- | -- | -- | -- | -- |
+| `rVectorPart` (`G2`, `G3`; none for `G1`) | `GradeProjection.lean` | (b): a `match` on `r`, the grade part per field; defined after the products that Hestenes defines with it | `gradePart` | 12 |
+| `evenPart`, `oddPart` | `GradeProjection.lean` | (a) | none (`involute` only) | 2, 2 |
+| `leftContraction`, `rightContraction` (`G3`) | `Contractions.lean` | (c): the two grades are arguments | none | 4, 3 |
+| `area`, `volume` | `Measures.lean` | (a), `magnitude (wedge …)` | `magnitude (wedgeList …)` | 6, 2 |
+| `signedArea`, `signedVolume`, `signed_sin_between` | `Measures.lean`, `Cross.lean`, `TrigEquiv.lean` | (c): one field of a wedge (`.c12`, `.c123`) | none | 2, 2, — |
+| `cross` | `Cross.lean` | (a), `dual (wedge a b)` | none | 4 |
+| `inverse`, `sandwich`, `IsRotor` | `Sandwich.lean` | (a) | none | 53, 24, — |
+| `evenVersor`, `IsEvenVersor` | `Sandwich.lean` | (d) | none | — |
+| `proj` | `Projection2D.lean`, `Projection3D.lean` | (c): the vector formula `(b·a / a·a) * a`, where Hestenes has `(A·B)*B⁻¹` | none | 28 |
+| `reject`, `project_onto`, `proj_plane` | the same two | (a), `(a∧B)*B⁻¹` and `(a·B)*B⁻¹` | none | 15, 5, — |
+| `inner_vb` | `Projection3D.lean` | (c): three fields of `mul a b`, the vector-with-bivector case of the inner product | `inner` | 8 |
+| `reflectVec`, `reflectPlane` | `Reflect.lean` | (a) | none | 8, — |
+| `cos_between`, `sin_between` | `Trig.lean` | (a) | theorems, not definitions (`GnAngle.lean`) | 24, 9 |
+| `bisector`, `versorFromVectors`, `normalize`, `rotorSandwich`, `rotorFromVectors`, `normalizeVec`, `projRotation`, `halfwayVectorNormalized`, `planeRotor`, `unitPlane`, `segmentMidpoint` | `Versor2D`, `Rotation3D`, `Rotor`, `ProjectionRotation2D`/`3D`, `HalfwayVector`, `PlaneRotation3D`, `GeometryObjects2D` | (a) | none | `versorFromVectors` 15, `bisector` 9, the rest 5 or fewer |
+| `recip1`…`recip3`, `vol3`, `comb`, `frameMap`, `invReciprocal`, `peelLast`/`Mid`/`First`, `invPeel` | `ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean` | (a) | none | not counted |
+| `det3`, `crossSq` | `ReciprocalFrame3D.lean` | (d), real-number helpers | — | — |
+| `gradeInvolution`, `cliffordConjugate` | `GeneralInverse.lean` | (b): a sign per field | `involute`; no Clifford conjugate | 4, 10 |
+| `conjNorm`, `conjProduct`, `generalInverse` | `GeneralInverse.lean` | `conjNorm` (c), an `.s` read; the others (a) | none | 4, —, — |
+| `expBivector`, `expBivector12`, `expBivectorGeneral`, `rotor`, `fullAngleRotor`, `fullAngleRotorFromTo`, `uvec`, `polar`, `rot` | `Exp.lean`, `Rotation2D.lean` | (d): built from angles and coordinates | none | not counted |
+| `rotPlane`, `rot90`, `rotXY`, `rotXZ`, `rotYZ`, `alignNB`, `unalignNB`, `projectNB`, `rejectNB`, `rejectNBByRotation`, `vecReject`, `xyMagnitude`, `xyCos`, `xySin`, `reduceToPlane`, `unreduceToPlane`, `rotateFromToProj`, `scaleNonUniform` | `NaturalBasis2D`, `NaturalBasis`, `CrossNaturalBasis`, `Bootstrap2D`, `VolumeChange2D` | (d): the natural-basis theme works in coordinates by design | none | not counted |
+| `toE`, `toF`, `toC` | `MathlibBridge.lean` | (d) | — | — |
+
+What the two tables say:
+
+- Five definitions are a table of a rule that `Gn` states: `mul`, `wedge`, `reverse`,
+  `rVectorPart`, and the two sign maps of `GeneralInverse.lean`. `mul` is the root: 224
+  theorems unfold it, and `toG2_mul`/`toG3_mul` already tie it to the rule.
+- Six are narrower than they need to be: `dot` (a name), the contractions (grades as
+  arguments), `signedArea`/`signedVolume`/`signed_sin_between` (a field read),
+  `inner_vb` and `proj` (one grade case of a general operation), `conjNorm`.
+- Everything else is either written from other operations, as Hestenes writes it, or is
+  coordinates on purpose. So a change to `wedge`, and a new `inner`, reach the (a) rows
+  through their definitions with no edit to those definitions.
+- `Gn` lacks a counterpart for `dual`, the inverse, the contractions, projection,
+  rejection, reflection and the sandwich. A chain from `Gn` to coordinates for one of
+  those needs the `Gn` definition first.
+
+### Measurements: the wedge redefined in a scratch copy (2026-12-31)
+
+All builds ran in the project's container (`make shell-exec`), on scratch copies under
+`proofs/GacalcProofs/` that were deleted afterwards. Times are one run each on a machine
+that another job was also using, so a difference of a few seconds means nothing.
+
+The four shapes, on `G2.lean` alone (540 lines; its copy builds in 4 to 5 s once Mathlib
+is in the page cache, and took 498 s the first time, reading 7 GB from disk):
+
+| Shape | Builds | Proofs in `G2.lean` that break | Smallest repair |
+| -- | -- | -- | -- |
+| (A) `∑ r ∈ Finset.range 3, ∑ s ∈ Finset.range 3, …` | yes | 10 | `Add`, `Zero` and `AddCommMonoid G2` instances (`nsmul := nsmulRec`), placed after the four addition laws, so `wedge` moves below them; `add_def`/`zero_def` (`rfl`); `wedge_table`; then `wedge` → `wedge_table` in 10 lemma lists |
+| (B) the six terms with `r + s ≤ 2` as nested `add` | yes | 10 | `rVectorPart` moved above `wedge`; `wedge_table`, proved by `simp only [wedge, rVectorPart, mul, add, smul, one, e_1, e_2, e_12]; ext <;> ring`; then the same 10 one-word edits |
+| (C) `toG2 (Gn.outer (ofG2 a) (ofG2 b))` | as a second definition in a file after `GnG2G3.lean` | not measured as the definition | needs `Gn.lean` and the bridge before `G2.lean`'s products, which the present import graph forbids (`GnG2G3` imports `Trig`, which imports `G2`) |
+| (D) the table stays, `wedge_eq_sum_of_grades` added | yes | 0 | none |
+
+The 10 that break under (A) and (B) are exactly the 10 whose proof says
+`simp only [wedge, …]`. With that word replaced by `wedge_table` all 10 pass with no
+other change. Mathlib's `eqns` attribute (`attribute [eqns wedge_table] wedge`) was
+tried as a way to leave the proofs untouched: the attribute is accepted and
+`simp only [wedge]` still unfolds to the sum, so the same 10 break. A `@[simp]` on
+`wedge_table` does not help either, because these proofs use `simp only`.
+
+Shape (B) across the whole library, in a scratch copy of all 43 files:
+
+- `rVectorPart` moved from `GradeProjection.lean` into `G2.lean` and `G3.lean`, and one
+  written for `G1`; `wedge` as the unrolled sum in all three (3, 6 and 10 terms);
+  `wedge_table` in all three.
+- One mechanical edit: in every lemma list, the element `wedge` (or `G2.wedge`,
+  `G3.wedge`) became `wedge_table`. 88 lists changed, in 24 files. In the `Gn*.lean`
+  files only the qualified `G2.wedge`/`G3.wedge` were changed, since a bare `wedge`
+  there is `Gn.wedge`.
+- Result: all 43 files built, 0 errors, 0 warnings, with no other edit to any proof.
+- Time: 69 s wall for the 43 files against 67 s for an unchanged copy; the sum of the
+  per-file times was 218.5 s against 204.9 s. `G2` 4.7 s against 4.2 s, `G3` 6.2 s
+  against 5.6 s.
+
+The bridges, built in a scratch file after `GnG2G3.lean` (none exists in the tree):
+
+| Theorem | Statement | Proof | Heartbeats (`#count_heartbeats`; the limit is 200000) |
+| -- | -- | -- | -- |
+| `toG2_gradePart` | `toG2 (gradePart r A) = G2.rVectorPart r (toG2 A)` | cases on `r`, then `ext <;> simp` | 5630 |
+| `toG2_outer` | `toG2 (outer A B) = G2.wedge (toG2 A) (toG2 B)`, all multivectors, against today's table | two `simp only`, then `ext <;> ring` | 3346 |
+| `toG2_inner` | `toG2 (inner A B)` is the four-term unrolled sum over `r, s ∈ {1, 2}` | the same shape | 4682 |
+| `toG2_outer9` | the same as `toG2_outer`, against a `wedge` written as all nine terms grouped as `∑` unrolls | the definition, the sum written out, `simp only [toG2_add, toG2_gradePart, toG2_mul]`, `rfl`; no coordinates | 279 |
+
+The last row is the reason the shape of the definition matters to the chain task
+(`tasks/reference/lean-one-step-proof-chains.md`): when the fixed-dimension definition
+is the general one with the sum written out, the bridge is three rewrites.
+
+Not built: the same four shapes for `G3` and `G1` separately (only (B), in the
+whole-library copy); `toG3_gradePart`, `toG3_outer`, `toG3_inner`; any `G1` bridge;
+shape (A) outside `G2.lean`; `inner` as a definition inside `G2.lean`.
 
 ## The key technique: leaf vs structural (the maintainer's "magnitude-squared" insight)
 

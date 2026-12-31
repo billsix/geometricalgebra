@@ -45,6 +45,7 @@ The geometry builders are plain numpy and need no GL context; only :func:`run`
 opens a window.
 """
 
+import contextlib
 import dataclasses
 import enum
 import math
@@ -57,7 +58,7 @@ import OpenGL.GL as GL
 
 import gacalc.gl.matrix_stack as ms
 from gacalc.base import basis_label
-from gacalc.gl import SHADER_DIR, cayley_gl
+from gacalc.gl import SHADER_DIR, cayley_gl, gl_state, shader_pipelines
 from gacalc.gl import _pipeline as _p
 from gacalc.gl import labels as _labels
 
@@ -94,6 +95,14 @@ class PlottedFunction:
 # ---------------------------------------------------------------------------
 
 PLOT_HALF_RANGE: float = 50.0  # grid/axes span [-50, 50] in x and y
+
+# Pinned labels (LayerTools.draw_pinned_labels), in pixels: where the first
+# line's top left corner is (under the menu bar), the first line's height (the
+# others are drawn at its scale), and the space between lines.
+PINNED_LABEL_LEFT: float = 24.0
+PINNED_LABEL_TOP: float = 44.0
+PINNED_LABEL_HEIGHT: float = 46.0
+PINNED_LABEL_GAP: float = 10.0
 TICK_LENGTH: float = 0.15  # half-length of an axis tick mark, world units
 
 GRID_COLOR: Color = (0.16, 0.16, 0.2)
@@ -137,6 +146,47 @@ class DynamicLines:
     vao: int
     vbo: int
     count: int
+
+
+@dataclasses.dataclass(frozen=True)
+class LayerTools:
+    """What :func:`run` lends a :class:`Layer`: the plotted functions, the view,
+    and the grapher's own mesh helpers, so a layer draws with the grapher's
+    pipeline in the grapher's plot coordinates."""
+
+    functions: typing.Sequence[PlottedFunction]
+    view: View2D
+    #: Upload a vertex array (plot coordinates, z = 0) as a new mesh.
+    build_mesh: typing.Callable[[np.ndarray], DynamicLines]
+    #: Replace a mesh's vertices.
+    update_mesh: typing.Callable[[DynamicLines, np.ndarray], None]
+    #: Draw a mesh in one colour with the given primitive (``GL.GL_LINES``, ...).
+    draw_mesh: typing.Callable[[DynamicLines, Color, int], None]
+    #: Draw a ``GL_TRIANGLES`` mesh in one colour, blended over what is already
+    #: drawn with the given opacity (0 invisible, 1 opaque).
+    draw_mesh_translucent: typing.Callable[[DynamicLines, Color, float], None]
+    #: Typeset LaTeX lines, one under the other, from the pane's top left
+    #: corner, for a pane ``w`` by ``h`` pixels.  They are pinned to the
+    #: screen: panning and zooming do not move them.  Draws nothing while
+    #: the labels are switched off or the image has no ``texExpToPng``.
+    draw_pinned_labels: typing.Callable[[typing.Sequence[str], int, int], None]
+
+
+@dataclasses.dataclass(frozen=True)
+class Layer:
+    """Something a caller draws on top of the grapher: three functions, usually
+    closures that share the layer's state.
+
+    ``setup`` runs once, when the window and the GL context exist.  ``draw`` runs
+    each frame after the backdrop and before the curves, with the plot's view on
+    the matrix stack and the depth test off, so what a layer draws last is on top;
+    it takes the framebuffer's width and height.  ``windows`` runs each frame
+    where the menu bar is drawn, and draws the layer's ImGui windows; it must not
+    call GL."""
+
+    setup: typing.Callable[[LayerTools], None]
+    draw: typing.Callable[[int, int], None]
+    windows: typing.Callable[[], None]
 
 
 # ---------------------------------------------------------------------------
@@ -300,47 +350,58 @@ def build_origin_dot() -> np.ndarray:
 # ---------------------------------------------------------------------------
 
 
-def run(
+def open_pane(
+    window: "GLFWWindow",
+    imguiio: "cayley_gl.imgui.IO",
     functions: typing.Sequence[PlottedFunction],
-    title: str = "2D Graphing Calculator",
-) -> None:
-    """Open a window plotting ``functions`` and run until it is closed.
+    layers: typing.Sequence[Layer] = (),
+    view_state: View2D | None = None,
+    controls_menu: str = "Controls",
+) -> cayley_gl.Pane:
+    """The 2D grapher for ``functions``, as a pane of a window that is already
+    open: everything :func:`run` shows, drawn into whatever rectangle its
+    ``frame`` is given.
 
-    Controls: arrows pan, ``-`` / ``=`` and the mouse wheel zoom, left-drag
-    pans, ``G`` cycles the backdrop (grid, axes, origin + e1/e2), ``L`` toggles
-    the TeX labels, ``0`` resets the view, F11 toggles fullscreen and Esc quits.
+    Args:
+        window: the GLFW window, from ``cayley_gl.setup``.
+        imguiio: its ImGui IO.
+        functions: what to plot.
+        layers: drawn on top of the backdrop and under the curves; each may add
+            ImGui windows (see :class:`Layer`).
+        view_state: the pan, zoom and draw modes to use and to change; a fresh
+            :class:`View2D` when omitted.
+        controls_menu: the label of the pane's menu, for a window whose panes
+            would otherwise have two menus of one name.
+
+    Returns:
+        cayley_gl.Pane: pass it to ``cayley_gl.run_panes``.
     """
 
     def build_basis_shaft(dx: float, dy: float) -> np.ndarray:
         """The shaft of the unit basis vector along (dx, dy) (GL_LINES)."""
         return np.array([0.0, 0.0, 0.0, dx, dy, 0.0], dtype=np.float32)
 
-    view: View2D = View2D()
-    win_state: cayley_gl.WindowState = cayley_gl.WindowState()
+    view: View2D = view_state if view_state is not None else View2D()
     #: Previous cursor position while a left-drag pan is in progress (else None).
     mouse_prev: tuple[float, float] | None = None
 
-    window: "GLFWWindow"
-    impl: "cayley_gl.GlfwRenderer"
-    imguiio: "cayley_gl.imgui.IO"
-    window, impl, imguiio = cayley_gl.setup(title)
-    GL.glClearColor(0.07, 0.07, 0.09, 1.0)
+    @contextlib.contextmanager
+    def pane_gl_state() -> typing.Generator[None]:
+        """The GL state this pane draws with, for the length of its frame;
+        afterwards each capability is as the pane found it.
 
-    # Anti-alias the lines.  A curve is thousands of tiny GL_LINE_STRIP
-    # segments; where it runs near-horizontal (the sin/cos peaks and troughs)
-    # those sub-pixel segments drop out under GL's diamond-exit rule and the
-    # curve looks dashed.  Smooth-line coverage, blended in, fills those gaps
-    # and softens every edge.
-    GL.glEnable(GL.GL_LINE_SMOOTH)
-    GL.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_NICEST)
-    GL.glEnable(GL.GL_BLEND)
-    GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
+        Anti-alias the lines.  A curve is thousands of tiny GL_LINE_STRIP
+        segments; where it runs near-horizontal (the sin/cos peaks and troughs)
+        those sub-pixel segments drop out under GL's diamond-exit rule and the
+        curve looks dashed.  Smooth-line coverage, blended in, fills those gaps
+        and softens every edge."""
+        with gl_state.enabled(GL.GL_DEPTH_TEST, GL.GL_LINE_SMOOTH, GL.GL_BLEND):
+            GL.glHint(GL.GL_LINE_SMOOTH_HINT, GL.GL_NICEST)
+            GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
+            yield
 
-    line_pipeline: _p.Pipeline = _p.build_pipeline(
-        "uniform_color.vert",
-        "passthrough.frag",
-        shader_dir=SHADER_DIR,
-        color=True,
+    line_pipeline: shader_pipelines.UniformColorPipeline = (
+        shader_pipelines.build_uniform_color_pipeline(SHADER_DIR)
     )
     # Runtime TeX billboard labels (no-op if texExpToPng is not on PATH).
     label_renderer: _labels.LabelRenderer = _labels.LabelRenderer(SHADER_DIR)
@@ -366,14 +427,13 @@ def run(
 
     def update_dynamic_lines(lines: DynamicLines, verts: np.ndarray) -> None:
         contiguous: np.ndarray = np.ascontiguousarray(verts, dtype=np.float32)
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, lines.vbo)
-        GL.glBufferData(
-            GL.GL_ARRAY_BUFFER,
-            contiguous.nbytes,
-            contiguous,
-            GL.GL_DYNAMIC_DRAW,
-        )
-        GL.glBindBuffer(GL.GL_ARRAY_BUFFER, 0)
+        with gl_state.bound_buffer(GL.GL_ARRAY_BUFFER, lines.vbo):
+            GL.glBufferData(
+                GL.GL_ARRAY_BUFFER,
+                contiguous.nbytes,
+                contiguous,
+                GL.GL_DYNAMIC_DRAW,
+            )
         lines.count = contiguous.size // _p.floats_per_vertex
 
     grid_lines: DynamicLines = build_dynamic_lines(build_grid(view.tick_spacing))
@@ -425,16 +485,74 @@ def run(
         curve_build_key = key
 
     def draw_lines(vao: int, count: int, color: Color, mode: int) -> None:
-        GL.glUseProgram(line_pipeline.program)
-        GL.glBindVertexArray(vao)
-        GL.glUniform3f(line_pipeline.u_color, *color)
-        _p.set_uniforms(line_pipeline.u_m, line_pipeline.u_v, line_pipeline.u_p)
-        GL.glDrawArrays(mode, 0, count)
+        with (
+            gl_state.use_program(line_pipeline.program),
+            gl_state.bound_vertex_array(vao),
+        ):
+            GL.glUniform3f(line_pipeline.u_color, *color)
+            _p.set_uniforms(line_pipeline.u_m, line_pipeline.u_v, line_pipeline.u_p)
+            GL.glDrawArrays(mode, 0, count)
 
-    def apply_ortho_view(w: int, h: int) -> None:
+    def draw_mesh(mesh: DynamicLines, color: Color, mode: int) -> None:
+        draw_lines(mesh.vao, mesh.count, color, mode)
+
+    def draw_mesh_translucent(mesh: DynamicLines, color: Color, alpha: float) -> None:
+        """Blend the mesh over the frame by a constant factor (the line shader
+        writes an opaque colour), then put back the blend the smooth lines and
+        the label pass rely on."""
+        GL.glBlendColor(0.0, 0.0, 0.0, alpha)
+        GL.glBlendFunc(GL.GL_CONSTANT_ALPHA, GL.GL_ONE_MINUS_CONSTANT_ALPHA)
+        draw_lines(mesh.vao, mesh.count, color, GL.GL_TRIANGLES)
+        GL.glBlendFunc(GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA)
+
+    def draw_pinned_labels(lines: typing.Sequence[str], w: int, h: int) -> None:
+        if not (view.show_labels and label_renderer.available) or not w or not h:
+            return
+        # with identity matrices a label's point is in normalized device
+        # coordinates: (-1, 1) is the pane's top left corner
+        identity: np.ndarray = np.identity(4, dtype=np.float32)
+        label_renderer.begin(identity, identity, (w, h))
+        # one scale for every line, set by the first: the glyphs of a line with
+        # tall fractions are then the size of the others', and the line is taller
+        scale: float | None = None
+        down: float = PINNED_LABEL_TOP
+        latex: str
+        for latex in lines:
+            size: tuple[int, int] | None = label_renderer.size(latex)
+            if size is None:
+                continue
+            if scale is None:
+                scale = PINNED_LABEL_HEIGHT / size[1]
+            height_px: float = size[1] * scale
+            label_renderer.draw(
+                latex,
+                (-1.0 + 2.0 * PINNED_LABEL_LEFT / w, 1.0 - 2.0 * down / h, 0.0),
+                height_px=height_px,
+                anchor=(0.0, 1.0),
+            )
+            down += height_px + PINNED_LABEL_GAP
+        label_renderer.end()
+
+    layer: Layer
+    for layer in layers:
+        layer.setup(
+            LayerTools(
+                functions=functions,
+                view=view,
+                build_mesh=build_dynamic_lines,
+                update_mesh=update_dynamic_lines,
+                draw_mesh=draw_mesh,
+                draw_mesh_translucent=draw_mesh_translucent,
+                draw_pinned_labels=draw_pinned_labels,
+            ),
+        )
+
+    def apply_ortho_view(rect: cayley_gl.Rect) -> None:
         """Set the plot->NDC ortho edge from the current pan/zoom (the Cayley
         edge, realised onto the projection stack)."""
-        GL.glViewport(0, 0, w, h)
+        w: int = rect[2]
+        h: int = rect[3]
+        GL.glViewport(*rect)
         aspect: float = float(w) / float(h) if h else 1.0
         half_w: float = view.half_height * aspect
         ms.set_to_identity_matrix(ms.MatrixStack.model)
@@ -484,23 +602,12 @@ def run(
             view.center_y += (pos[1] - mouse_prev[1]) * world_per_px
         mouse_prev = pos if down else None
 
-    def install_scroll_zoom() -> None:
-        """Mouse wheel scales the zoom (half_height); imgui's own scroll
-        callback still runs first."""
-        # None is glfw's documented "clear and return the previous callback"
-        # value; the stub types it as the callback, hence the suppression.
-        prev_cb: list[typing.Any] = [glfw.set_scroll_callback(window, None)]  # ty: ignore[invalid-argument-type]
-
-        def scroll_cb(win: "GLFWWindow", x_off: float, y_off: float) -> None:
-            if prev_cb[0] is not None:
-                prev_cb[0](win, x_off, y_off)
-            if not imguiio.want_capture_mouse:
-                view.half_height = min(
-                    PLOT_HALF_RANGE,
-                    max(0.25, view.half_height * 0.9**y_off),
-                )
-
-        glfw.set_scroll_callback(window, scroll_cb)
+    def on_scroll(y_off: float) -> None:
+        """The mouse wheel scales the zoom (half_height)."""
+        view.half_height = min(
+            PLOT_HALF_RANGE,
+            max(0.25, view.half_height * 0.9**y_off),
+        )
 
     def reset_view() -> None:
         view.center_x = 0.0
@@ -528,17 +635,8 @@ def run(
         draw_lines(e2_shaft.vao, e2_shaft.count, E2_COLOR, GL.GL_LINES)
         draw_lines(e2_head.vao, e2_head.count, E2_COLOR, GL.GL_TRIANGLES)
 
-    def imgui_menubar() -> None:
-        if not imgui.begin_main_menu_bar():
-            return
-        if imgui.begin_menu("File", True):
-            cayley_gl.menu_action(
-                "Quit",
-                "Esc",
-                lambda: glfw.set_window_should_close(window, True),
-            )
-            imgui.end_menu()
-        if imgui.begin_menu("Controls", True):
+    def menus() -> None:
+        if imgui.begin_menu(controls_menu, True):
             _, view.center_x = imgui.slider_float(
                 "X center",
                 view.center_x,
@@ -589,24 +687,8 @@ def run(
                 selected=view.show_labels,
             )
             imgui.end_menu()
-        if imgui.begin_menu("View", True):
-            cayley_gl.menu_action(
-                "Fullscreen",
-                "F11",
-                lambda: cayley_gl.toggle_fullscreen(window, win_state),
-                selected=win_state.fullscreen,
-            )
-            imgui.end_menu()
-        imgui.end_main_menu_bar()
 
-    def on_key(
-        window: "GLFWWindow",
-        key: int,
-        scancode: int,
-        action: int,
-        mods: int,
-    ) -> None:
-        cayley_gl.common_key(window, win_state, key, action)
+    def on_key(key: int, action: int) -> None:
         if action != glfw.PRESS:
             return
         match key:
@@ -617,7 +699,7 @@ def run(
             case glfw.KEY_L:
                 toggle_labels()
             case _:
-                pass  # every other key is handled by common_key or ignored
+                pass  # every other key is the window's (Esc, F11) or ignored
 
     def draw_labels(w: int, h: int) -> None:
         """Billboard LaTeX captions: one per curve (anchored on the curve, right
@@ -642,45 +724,92 @@ def run(
         )
         label_renderer.end()
 
-    def frame(w: int, h: int) -> None:
-        handle_pan_zoom_keys()
-        mouse_pan(h)
-        rebuild_grid_if_needed()
-        rebuild_curves_if_needed(w, h)
-        apply_ortho_view(w, h)
-        if view.backdrop == Backdrop.GRID:
-            draw_lines(grid_lines.vao, grid_lines.count, GRID_COLOR, GL.GL_LINES)
-        if view.backdrop in (Backdrop.GRID, Backdrop.AXES):
-            draw_lines(axis_lines.vao, axis_lines.count, AXIS_COLOR, GL.GL_LINES)
-        if view.backdrop == Backdrop.BASIS:
-            draw_basis_frame()
-        # The shared GL setup leaves depth-testing on (GL_LESS) and everything
-        # here is at z=0, so a curve pixel landing on an already-drawn backdrop
-        # pixel has equal depth and is rejected -- which punches holes in a
-        # curve right where a sin/cos peak runs along the y=1 grid line.  Clear
-        # depth after the backdrop so the plotted curves always draw over it.
-        GL.glClear(GL.GL_DEPTH_BUFFER_BIT)
-        pf: PlottedFunction
-        lines: DynamicLines
-        for pf, lines in zip(functions, curve_lines, strict=True):
-            draw_lines(lines.vao, lines.count, pf.color, GL.GL_LINE_STRIP)
-        if view.show_labels and label_renderer.available:
-            draw_labels(w, h)
+    def frame(rect: cayley_gl.Rect, has_cursor: bool) -> None:
+        nonlocal mouse_prev
+        w: int = rect[2]
+        h: int = rect[3]
+        with pane_gl_state():
+            if has_cursor:
+                handle_pan_zoom_keys()
+                mouse_pan(h)
+            else:
+                mouse_prev = None  # a drag that is not this pane's
+            rebuild_grid_if_needed()
+            rebuild_curves_if_needed(w, h)
+            apply_ortho_view(rect)
+            if view.backdrop == Backdrop.GRID:
+                draw_lines(grid_lines.vao, grid_lines.count, GRID_COLOR, GL.GL_LINES)
+            if view.backdrop in (Backdrop.GRID, Backdrop.AXES):
+                draw_lines(axis_lines.vao, axis_lines.count, AXIS_COLOR, GL.GL_LINES)
+            if view.backdrop == Backdrop.BASIS:
+                draw_basis_frame()
+            # The shared GL setup leaves depth-testing on (GL_LESS) and everything
+            # here is at z=0, so a curve pixel landing on an already-drawn backdrop
+            # pixel has equal depth and is rejected -- which punches holes in a
+            # curve right where a sin/cos peak runs along the y=1 grid line.  Clear
+            # depth after the backdrop so the plotted curves always draw over it.
+            # glClear ignores the viewport: the scissor keeps it to this pane.
+            with gl_state.enabled(GL.GL_SCISSOR_TEST):
+                GL.glScissor(*rect)
+                GL.glClear(GL.GL_DEPTH_BUFFER_BIT)
+            # Layers draw with the depth test off, so their own draw order decides
+            # what is on top and the depth buffer is still clear for the curves.
+            layer: Layer
+            with gl_state.disabled(GL.GL_DEPTH_TEST):
+                for layer in layers:
+                    layer.draw(w, h)
+            pf: PlottedFunction
+            lines: DynamicLines
+            for pf, lines in zip(functions, curve_lines, strict=True):
+                draw_lines(lines.vao, lines.count, pf.color, GL.GL_LINE_STRIP)
+            if view.show_labels and label_renderer.available:
+                draw_labels(w, h)
 
-    install_scroll_zoom()
-    # The event loop.  The key callback goes in after cayley_gl.setup created
-    # the GlfwRenderer, so it replaces imgui's key handling.  The menubar is
-    # drawn after begin_frame and before the clear.
-    glfw.set_key_callback(window, on_key)
-    t_prev: float = glfw.get_time()
-    while not glfw.window_should_close(window):
-        t_prev = cayley_gl.begin_frame(impl, t_prev)
-        imgui_menubar()
-        w: int
-        h: int
-        w, h = cayley_gl.clear_viewport(window)
-        frame(w, h)
-        cayley_gl.end_frame(window, impl)
-    # Release the label textures while the GL context still exists.
-    label_renderer.cleanup()
-    cayley_gl.shutdown()
+    def windows() -> None:
+        layer: Layer
+        for layer in layers:
+            layer.windows()
+
+    def invalidate() -> None:
+        """Sample the curves again next frame: a plotted function's meaning
+        changed, and the samples are otherwise kept until the view moves."""
+        nonlocal curve_build_key
+        curve_build_key = None
+
+    return cayley_gl.Pane(
+        frame=frame,
+        menus=menus,
+        windows=windows,
+        on_key=on_key,
+        on_scroll=on_scroll,
+        invalidate=invalidate,
+        # release the label textures while the GL context still exists
+        cleanup=label_renderer.cleanup,
+    )
+
+
+def run(
+    functions: typing.Sequence[PlottedFunction],
+    title: str = "2D Graphing Calculator",
+    layers: typing.Sequence[Layer] = (),
+) -> None:
+    """Open a window plotting ``functions`` and run until it is closed.
+
+    Each of ``layers`` draws on top of the backdrop and under the curves, and may
+    add ImGui windows (see :class:`Layer`).
+
+    Controls: arrows pan, ``-`` / ``=`` and the mouse wheel zoom, left-drag
+    pans, ``G`` cycles the backdrop (grid, axes, origin + e1/e2), ``L`` toggles
+    the TeX labels, ``0`` resets the view, F11 toggles fullscreen and Esc quits.
+    """
+    window: "GLFWWindow"
+    impl: "cayley_gl.GlfwRenderer"
+    imguiio: "cayley_gl.imgui.IO"
+    window, impl, imguiio = cayley_gl.setup(title)
+    cayley_gl.run_panes(
+        window,
+        impl,
+        imguiio,
+        [open_pane(window, imguiio, functions, layers)],
+        cayley_gl.whole_framebuffer,
+    )
