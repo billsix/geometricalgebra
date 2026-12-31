@@ -1,62 +1,123 @@
-# Lean: Hestenes' inner product in `G2` and `G3`, as the sum over grades written out
+# Lean: `scalarProduct`, `inner` and `dot` named as Python names them, and `reverse` unrolled
 
-**Status:** proposed — needs go-ahead
+**Status:** proposed — decisions recorded 2026-12-31, needs go-ahead to start
 
-**Priority:** 6
+**Priority:** 5
 
-**Difficulty:** 4
+**Difficulty:** 6
 
-**Created:** 2026-12-31
+**Created:** 2026-12-31 (rewritten the same day, after the maintainer's answers)
 
-**Source:** `tasks/lean-g1-g2-g3-products-defined-as-gn-is.md`, "Findings (2026-12-31)"
-and its open questions 6 and 7
+**Source:** `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`,
+"Decisions", answers 4, 6 and 7
 
-**Depends on:** `tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`
-(it puts `rVectorPart` inside `G2.lean` and `G3.lean`)
-
-**Its prerequisite is met:** done 2026-12-31 on branch `lean-wedge-as-the-unrolled-sum`:
-`rVectorPart` is above `wedge` in `G2.lean` and `G3.lean`.
+**Next:** `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`
 
 ## BLUF
 
-`G2` and `G3` have no inner product: `dot` is the scalar product `⟨A*B⟩₀`, and the one
-general-grade case in use is `Projection3D.lean`'s `inner_vb`. Add `inner` (H&S eq.
-1.21) to both as the unrolled sum, in the form the wedge takes after its task, with the
-theorems that tie it to `dot` and to `inner_vb`. Done when `make lean` passes and the
-coverage map's `inner_product` row no longer says PARTIAL for `n = 2, 3`.
+Lean's `dot` in `G1`, `G2`, `G3` and `Gn` is `(mul a b).s`, which is Python's
+`scalar_product`, not Python's `dot`. Rename it `scalarProduct`; add Hestenes' `inner`
+(H&S eq. 1.21) to `G1`, `G2` and `G3` as the sum over grades written out; make `dot` a
+spelling of `inner`, as `MultiVectorBase.dot` is; and write `reverse` as a signed sum of
+grade parts. Done when `make lean` passes, the three names mean in Lean what they mean
+in Python, and the documents that cite the old names are corrected.
 
 ## Context
 
-Read first: `proofs/GacalcProofs/Gn.lean` (`inner`, `inner_vec`);
-`tasks/reference/lean-ga-proof-architecture.md`, "How each definition is written,
-against `Gn`" and "Hestenes projection / rejection"; `CLAUDE.md`, "Dot product for
-vectors, scalar product only where it is meant";
-`tasks/reference/contraction-and-dot-definitions.md`.
+Read first:
 
-`Gn.inner` sums `⟨⟨A⟩_r * ⟨B⟩_s⟩_|r−s|` over the grades and gives 0 when either grade is
-0\. In `G2` that leaves four terms (`r, s ∈ {1, 2}`), in `G3` nine. The four-term form
-was built in a scratch file on 2026-12-31 as `innerUnrolled`, with the bridge
-`toG2 (Gn.inner A B) = innerUnrolled (toG2 A) (toG2 B)`; the file was deleted.
+- `src/gacalc/base.py`: `inner_product` (H&S p. 6, eq. 1.21), `dot` (returns
+  `self.inner_product(rhs)`), `scalar_product` (H&S p. 13, eq. 1.44, returns a `Real`).
+- `proofs/GacalcProofs/Gn.lean`: `inner`, `inner_vec`, `dot`, `reverse`.
+- `proofs/GacalcProofs/G2.lean` and `G3.lean`: `rVectorPart`, `wedge`, `wedge_table`
+  (the model for an unrolled definition with its table kept as a theorem), `dot`,
+  `reverse`.
+- `tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`: how the
+  wedge was done, its codemod and what it measured.
+- `tasks/reference/lean-ga-proof-architecture.md`, "How each definition is written,
+  against `Gn`" and "`wedge` is the sum over grades, written out".
+- `tasks/reference/contraction-and-dot-definitions.md`; `CLAUDE.md`, "Dot product for
+  vectors, scalar product only where it is meant" and "Prefer `match` / total dispatch".
 
-**Waits on the maintainer's answer** to question 6 of the source task (keep the name
-`dot`, or rename it). The plan is for the recommended answer: `dot` keeps its name.
+Where the two operations differ (Python, checked in the docstrings' examples):
 
-## Plan
+| Operands | `dot` (= `inner_product`) | `scalar_product` |
+| -- | -- | -- |
+| `e_1`, `e_1` | `1` | `1` |
+| `e_1`, `e_1 * e_2` | `e_2` | `0` |
+| two scalars `2`, `3` | `0` | `6` |
 
-1. `G2.inner`, `G3.inner`: nested `add` of
+Counted on 2026-12-31: 181 theorems mention `dot` and 89 theorem names contain it; 61
+theorems unfold `dot` and 101 unfold `reverse`. `Gn.inner` gives 0 when either grade is
+0, so the written-out sum runs over `r` and `s` from 1 to the top grade: one term in
+`G1`, four in `G2`, nine in `G3`. The four-term form was built in a scratch file as
+`innerUnrolled`, with the bridge to `Gn.inner`; the file was deleted.
+
+`reverse` today: `G1` is `⟨a.s, a.c1⟩`; `G3` is
+`⟨a.s, a.c1, a.c2, a.c3, -a.c12, -a.c13, -a.c23, -a.c123⟩`; `Gn` is
+`fun S => (sign S S : ℝ) * A S`, a sign for each blade. No unrolled `reverse` has been
+built, and what breaks was not measured.
+
+## Decisions (the maintainer's, William Emerison Six <billsix@gmail.com>, 2026-12-31)
+
+- `dot` is not kept as the name of `(mul a b).s`. That is `scalarProduct`.
+- `inner` is added, and `dot` is a spelling of it.
+- A theorem about vectors that says `dot` today says `scalarProduct` after this task,
+  with its proof untouched. Whether it should say the new `dot` is the next task's
+  question, not this one's.
+- `reverse` is unrolled.
+- `mul` stays a table. `signedArea`, `signedVolume`, `signed_sin_between`, the
+  contractions and `proj` are left alone; `inner_vb` gets one theorem tying it to
+  `inner`.
+
+## Milestones
+
+Each ends in a commit and passes `proofs/check.sh` (through `make shell-exec`).
+
+1. **Rename, nothing else.** `dot` becomes `scalarProduct` in `G1`, `G2`, `G3` and `Gn`,
+   in every statement and lemma list, and a theorem name that contains `dot` and states
+   a fact about it takes `scalarProduct` in its place (`dot_comm` becomes
+   `scalarProduct_comm`). A codemod under `tasks/adhoc/`, idempotent, matching whole
+   words; its second run changes nothing. Read the list of renamed theorem names before
+   committing: a name where `dot` means something else stays. The `twin:` tags, the
+   architecture document, and the book pages, notebooks and tests that cite a renamed
+   theorem follow in the same commit (`tools/check_lean_arch_doc_names.py` lists stale
+   names). Check: the declaration count is unchanged and no proof body differs except by
+   the name.
+2. **`inner`.** In each of `G1`, `G2`, `G3`, below `rVectorPart`: nested `add` of
    `rVectorPart |r − s| (mul (rVectorPart r a) (rVectorPart s b))` for `r` and `s` from
-   1 to the top grade, each term with its `r = …, s = …` comment. `G1`: one term; add it
-   only if the bridge task wants it.
-2. `inner_vec {a b} (ha : IsVector a) (hb : IsVector b) : inner a b = scalar (dot a b)`,
-   as `Gn.inner_vec` has.
-3. `G3`: `inner_vb a B = inner a B` for a vector `a` and a bivector `B`; `inner_vb` and
-   `project_onto` keep their definitions.
-4. Correct the doc comments of `dot` in `G1`/`G2`/`G3`: "the scalar product `⟨A*B⟩₀`;
-   the dot product on two vectors", and name `inner`.
-5. `make lean`; the coverage map and the inventory table in
-   `tasks/reference/lean-ga-proof-architecture.md`.
+   1 to the top grade, grouped as the double sum unrolls, each grade written as a
+   numeral. `inner_table` states its coefficients.
+3. **`dot`.** `def dot (a b) := inner a b`, with a doc comment saying it is Python's
+   `dot`.
+   `inner_vec {a b} (ha : IsVector a) (hb : IsVector b) : inner a b = scalar (scalarProduct a b)`,
+   as `Gn.inner_vec` has, and the same in `Gn` if `Gn.dot` is to mean `Gn.inner` there
+   too.
+4. **`inner_vb`.** In `G3`: `inner_vb a B = inner a B` for a vector `a` and a bivector
+   `B`. `inner_vb` and `project_onto` keep their definitions.
+5. **`reverse`, measured first.** In a scratch copy, write `reverse` as
+   `add (add (add (rVectorPart 0 a) (rVectorPart 1 a)) (neg (rVectorPart 2 a))) (neg (rVectorPart 3 a))`
+   in `G3` (grades 0 to 2 in `G2`, 0 to 1 in `G1`), keep the old line as the theorem
+   `reverse_table`, and repoint the lemma lists as the wedge's codemod did. Record how
+   many proofs break and the build time against an unchanged copy. Then make the change,
+   `G1`, `G2`, `G3`, a commit each. Cite Hestenes' statement of the reverse by grade
+   from `tasks/sources/hestenes-sobczyk.toml`; add the entry if the outline lacks it,
+   with the page marked unverified.
+6. **Documents.** The inventory table and coverage map in
+   `tasks/reference/lean-ga-proof-architecture.md` (the `inner_product` row no longer
+   PARTIAL for `n = 2, 3`), `proofs/README.md`, the doc comments, and `CLAUDE.md` where
+   it names a Lean definition.
+
+## Open questions
+
+None blocks a go-ahead. One the work will raise, for the maintainer if the answer is not
+plain from the files: whether `Gn.wedge` (two vectors only, `gradePart 2 (a * b)`)
+should be treated as `Gn.dot` is here, since `Gn.outer` is the general operation. It is
+not in this task.
 
 ## Not in this task
 
-Renaming `dot`; restating the contractions, `signedArea` or `proj`; the bridge
-`toG2_inner` (it is in `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`).
+Restating any vector theorem with the new `dot`
+(`tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`); rewriting `mul`;
+restating the contractions, `signedArea` or `proj`; the bridge `toG2_inner`
+(`tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`); any change to the Python.
