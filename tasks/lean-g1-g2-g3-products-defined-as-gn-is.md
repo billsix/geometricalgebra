@@ -378,9 +378,9 @@ it in the same pass. The narrower definitions (`signedArea`, the contractions,
 
 **Order of work**, as three follow-on tasks, each `proposed — needs go-ahead`:
 
-1. `tasks/lean-wedge-as-the-unrolled-sum-over-grades.md`: `rVectorPart` into the three
-   algebra files, `wedge` unrolled, `wedge_table`, the 88 edits. `G1`, then `G2`, then
-   `G3`, a commit each.
+1. `tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`:
+   `rVectorPart` into the three algebra files, `wedge` unrolled, `wedge_table`, the 88
+   edits. `G1`, then `G2`, then `G3`, a commit each.
 2. `tasks/lean-inner-product-in-g2-g3.md`: `inner` as the unrolled sum, `inner_vec`, and
    `inner_vb` tied to it.
 3. `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`: the table above.
@@ -392,6 +392,12 @@ general rule and `tools/gen_specialized.py` writes the unrolled closed forms int
 ## Open questions
 
 Each can be answered by its number and a letter. The recommended letter is marked.
+
+**Questions 1, 2, 5 and 8 were answered by the agent on 2026-12-31,** under the
+maintainer's conditional permission of that night, with the recommended letters (1a, 2a,
+5a, 8 yes), and the wedge was redefined:
+`tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`. The maintainer
+may overrule any of them. Questions 3, 4, 6 and 7 are open.
 
 1. The shape of `wedge` in `G1`/`G2`/`G3`: (a) the sum unrolled as nested `add`
    (recommended), (b) `∑ r ∈ Finset.range 3, …` with `Add`, `Zero` and `AddCommMonoid`
@@ -414,5 +420,6 @@ Each can be answered by its number and a letter. The recommended letter is marke
    contractions' grade arguments, `proj`): (a) left alone, apart from one theorem tying
    `inner_vb` to the new `inner` (recommended), or (b) a further task that restates each
    through `rVectorPart` and `inner`?
-8. Go-ahead for `tasks/lean-wedge-as-the-unrolled-sum-over-grades.md`, in the shape your
-   answers to 1 and 2 give: yes or no?
+8. Go-ahead for
+   `tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`, in the
+   shape your answers to 1 and 2 give: yes or no?

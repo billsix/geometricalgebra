@@ -1,43 +1,27 @@
 # Lean: `wedge` in `G1`/`G2`/`G3` as Hestenes' sum over grades, written out
 
-**Status:** in progress — started 2026-12-31 under the maintainer's conditional
-permission (see "Go-ahead")
-
-**Priority:** 5
-
-**Difficulty:** 4
-
-**Created:** 2026-12-31
+**Done:** 2026-12-31, on branch `lean-wedge-as-the-unrolled-sum` (on top of
+`double-integral-grapher`)
 
 **Source:** `tasks/lean-g1-g2-g3-products-defined-as-gn-is.md`, "Findings (2026-12-31)"
 and its open questions 1, 2, 5 and 8
 
-**Next:** `tasks/lean-inner-product-in-g2-g3.md`,
+**Followed by (proposed):** `tasks/lean-inner-product-in-g2-g3.md`,
 `tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`
 
-## BLUF
+## What was done
 
-Replace the coefficient-table definition of `wedge` in `proofs/GacalcProofs/G1.lean`,
-`G2.lean` and `G3.lean` by H&S eq. 1.22 with the grades filled in: the sum of
-`⟨⟨a⟩_r * ⟨b⟩_s⟩_(r+s)` written out as nested `add`. The old table becomes the theorem
-`wedge_table`, and the 88 lemma lists that name `wedge` name `wedge_table` instead. Done
-when `make lean` passes and no proof other than those lists changed.
+`wedge` in `proofs/GacalcProofs/G1.lean`, `G2.lean` and `G3.lean` is H&S eq. 1.22 with
+the grades filled in: the nested `add` of
+`rVectorPart (r + s) (mul (rVectorPart r a) (rVectorPart s b))` for every `r` and `s`
+from 0 to the top grade (4, 9 and 16 terms), grouped by `r`, the grade written as
+`(1 + 2)`. `rVectorPart` was moved from `GradeProjection.lean` to above `wedge` in
+`G2.lean` and `G3.lean`, and one was written for `G1`. The old coefficient table is the
+theorem `wedge_table` directly below each definition, and 88 lemma-list elements in 23
+files name `wedge_table` where they named `wedge`. No other proof changed.
 
-## Context
-
-Read first: `tasks/reference/lean-ga-proof-architecture.md`, the section "How each
-definition is written, against `Gn` (inventory, 2026-12-31)" and its "Measurements";
-`tasks/reference/algebra-teaching-order.md`; `proofs/GacalcProofs/Gn.lean` section 5
-(`gradePart`, `outer`).
-
-This was measured on a scratch copy of all 43 files on 2026-12-31, at commit `e226e125`:
-with the steps below, the whole library built with 0 errors and 0 warnings and no other
-edit, in 69 s against 67 s unchanged. The scratch copy and the script that made it were
-deleted; the steps are written out here so they can be redone.
-
-**Waits on the maintainer's answers** to questions 1 and 2 of the source task (the
-shape, and six or nine terms in `G2`). The plan below is for the recommended answers:
-nested `add`, every term of the double sum.
+What is true now is in `tasks/reference/lean-ga-proof-architecture.md`, "`wedge` is the
+sum over grades, written out".
 
 ## Go-ahead
 
@@ -64,49 +48,32 @@ follow-on tasks stay proposed. The work is on its own branch,
 `lean-wedge-as-the-unrolled-sum`, on top of `double-integral-grapher`, so it can be left
 unmerged.
 
-## Plan
+## What differed from the plan
 
-One commit per algebra, `G1` first.
+- **`G2` and `G3` are one commit, not two.** Twelve files hold proofs about both, and
+  both name a bare `wedge`; splitting them needed the script to track namespaces for no
+  gain a reader would see. `G1` is its own commit.
+- **Every term was built, in all three algebras.** The investigation had built the
+  six-term form across the library and the nine-term form in a spike only. The table
+  proofs the plan gave worked unchanged for 4, 9 and 16 terms: `simp only` reduces
+  `rVectorPart (2 + 2)` to the zero branch.
+- **`GradeProjection.lean` keeps its `G2`/`G3` theorems;** only the two definitions
+  moved.
 
-1. **Move the grade part ahead of the products.** Cut `rVectorPart` for `G2` and for
-   `G3` out of `proofs/GacalcProofs/GradeProjection.lean` and paste each, unchanged,
-   above `wedge` in `G2.lean` and `G3.lean` (after `mul`, which it does not need, and
-   after `smul`, `add`, `one` and the basis constants, which the `G2` one uses). Write
-   one for `G1`: `| 0 => ⟨a.s, 0⟩ | 1 => ⟨0, a.c1⟩ | _ => ⟨0, 0⟩`. `evenPart`, `oddPart`
-   and the grade-part theorems stay in `GradeProjection.lean`.
-2. **Redefine `wedge`** as the nested `add` of
-   `rVectorPart (r + s) (mul (rVectorPart r a) (rVectorPart s b))` for `r` and `s` from
-   0 to the top grade, grouped by `r` the way a double sum unrolls
-   (`(t00 + t01 + t02) + (t10 + t11 + t12) + (t20 + t21 + t22)` in `G2`). The source
-   task shows the `G2` definition in full. Keep the `r = …, s = …` reading visible:
-   write the grade as `(1 + 2)`, not `3`.
-3. **State the old table as a theorem**, directly below:
-   `theorem wedge_table (a b : G2) : wedge a b = ⟨a.s * b.s, …⟩`, the right-hand side
-   being the old definition's four fields in order. Proof measured for the six-term
-   form:
-   `simp only [wedge, rVectorPart, mul, add, smul, one, e_1, e_2, e_12]; ext <;> ring`
-   (for `G1` and `G3`, whose `rVectorPart` is struct literals:
-   `simp only [wedge, rVectorPart, mul, add]; ext <;> ring`). The nine-term form was
-   built only through the `∑` spike, where the same `simp only` reduced
-   `rVectorPart (1 + 2)` and `rVectorPart (2 + 2)`; expect it to work and check.
-4. **Point the proofs at the table.** In every tactic lemma list (`simp only […]`,
-   `simp […]`, `rw […]`), an element that is exactly `wedge`, or `wedge` qualified by a
-   namespace (`G2.wedge`), becomes `wedge_table` with the same qualifier. An occurrence
-   that is applied to arguments (`normSq_nonneg (wedge a b)`) is not an element and does
-   not change. In the `Gn*.lean` files change only the qualified `G1.`/`G2.`/
-   `G3.wedge`: a bare `wedge` there is `Gn.wedge`. Counted on 2026-12-31: 88 lists in 24
-   files. Write the edit as a script under `tasks/adhoc/` and run it once per commit,
-   restricted to that algebra's namespace where a file holds both `G2` and `G3`.
-5. **Doc comments.** `wedge`'s comment in each file says it is the outer product of any
-   two multivectors, H&S eq. 1.22, and names `Gn.outer`. `G3.wedge`'s "transcribed from
-   gacalc's `Gn`" moves to `wedge_table`.
-6. **Gate and documents.** `make lean`. Then
-   `tasks/reference/lean-ga-proof-architecture.md`: the inventory rows for `wedge` and
-   `rVectorPart`, the section "dot/wedge/measures and `rVectorPart`" (its alternative
-   (b) is now what was done, for `wedge`), and the sentence "the hand-written
-   `G1`/`G2`/`G3` stay as they are", with the new decision and its date.
-   `python tools/check_lean_arch_doc_names.py` afterwards.
+## Checks
 
-## Not in this task
+- Before any edit: `proofs/check.sh` exit 0, 1411 declarations on the three standard
+  axioms.
+- After: `proofs/check.sh` exit 0 (`lake build --wfail`, 8968 jobs, no warning; no
+  `sorry`; no new `set_option`; 1419 declarations on the three standard axioms).
+- The edit was one script, run once per commit; a second run of either mode changed
+  nothing. It is deleted with this record's archive commit (it is in the history at
+  `a59053f8`, `tasks/adhoc/lean-wedge-as-the-unrolled-sum-over-grades/unroll_wedge.py`).
+- `python tools/check_lean_arch_doc_names.py` and `entrypoint/format.sh`: exit 0.
+- Not run: `make ci-local` (it would rebuild the image without the cache); the Python
+  suite, which no file of this task touches.
 
-`mul`, `reverse`, `dot`, a new `inner`, any rename, the bridges to `Gn`.
+## Commits
+
+`3ac6a769` (the go-ahead), `7aa2b53e` (`G1`), `a59053f8` (`G2` and `G3`, the documents),
+then this record.
