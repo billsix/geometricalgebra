@@ -1,8 +1,8 @@
 # Double-integral grapher: discrete prisms, ImGui approximations, SymPy exact
 
-**Status:** built, milestones 1 to 6 committed and 7 (documents, the whole gate) in
-progress; waits for the maintainer's look on a real display before the done-record
-rewrite and the archive move (see "What was built" at the end)
+**Status:** in progress: milestones 1 to 7 are built and committed; the maintainer
+reviewed it 2026-12-31 and asked for more ("Follow-up asked for at review", at the end):
+milestones 8 to 11, approved, not started
 
 **Priority:** 4
 
@@ -581,3 +581,174 @@ in its own pane; the selection changes both; the sums in the windows agree (2.25
 arrow keys move; a drag that starts in one pane and crosses the split; typing a limit
 and pressing Enter; clicking a row of "Outer sum"; the sliders; `dx, then dy`; the TeX
 labels in each pane (the probe turns them off); fullscreen and a resized window.
+
+## Follow-up asked for at review (2026-12-31): every window highlights, and the formulas
+
+The maintainer (William Emerison Six <billsix@gmail.com>, 2026-12-31) looked at the
+program and asked for two more things before the task closes. Both are approved, with
+the two decisions at the end; **neither is started.**
+
+### What he asked for
+
+1. "I like that one of the imgui windows highlights stuff, but I'd like the others to
+   also." Today only a click on a row of "Outer sum" selects anything.
+2. "I'd like for the symbolic formulas to be on the left hand 2d grid, done for the
+   continuous case, so that the student can see what is being integrated … the function
+   could be an integral with an interval based off of formula, for when we make the
+   regions more complicated, like from a curve in 2d space."
+
+### Read first
+
+- `tasks/reference/gl-toolkit.md`: "A window is a list of panes", "A caller adds to a
+  grapher with layers", "Double integral", and the TeX billboard section.
+- `src/gacalc/gl/double_integral.py`: `prism_layer` (its `selected_outer` parameter and
+  `lighten_outer_part`), `draw_inner_sum_window`, `run` (its `sync` and `windows`).
+- `src/gacalc/gl/integral_approximation.py`: the table in `layer` (the one
+  `imgui.selectable` call that sets `IntegralState.selected_term`).
+- `src/gacalc/gl/grapher2d.py`: `draw_labels` inside `open_pane`, which draws each
+  `PlottedFunction.latex` with `label_renderer.draw(latex, position)`.
+- `src/gacalc/gl/labels.py`: `LabelRenderer` (shells out to `texExpToPng`, one texture
+  per distinct string, `available` False when the tool is missing).
+- `CLAUDE.md`, "Math notation for readers": `*` for every product, `f(x)` for
+  application, vectors as `\vec{\mathbf{a}}`.
+
+### Part A: one selection, shown by every window and both panes
+
+**The selection is one prism at most:** an outer part and, inside it, an inner part.
+Selecting only an outer part (as today) is the case with no inner part.
+
+- **State.** A `Selection` dataclass in `double_integral.py`, `outer: int | None` and
+  `inner: int | None`, owned by `run` and handed to each window and layer.
+  `IntegralState.selected_term` stays the outer sum's own field; `sync` copies between
+  the two so that `integral_approximation.layer` needs no knowledge of prisms. A
+  selection that a changed `nx`, `ny` or inner variable puts out of range is cleared
+  (the 2D layer does this for its own term already).
+- **Clicks that select.**
+  - "Outer sum" row `i`: outer `i`, inner cleared (as today).
+  - "Inner sum" row `j`: inner `j`, in the outer part the window is showing.
+  - "Prisms" row `(i, j)`: both. With `dy, then dx` the outer part is `i`; with
+    `dx, then dy` it is `j`.
+  - A click on the selected row again clears it, as the 2D layer's table does.
+- **What shows it.**
+  - "Outer sum": the selected row (today).
+  - "Inner sum": the row of the selected inner part.
+  - "Prisms": every row of the selected outer part in the table's row-highlight color,
+    the one selected prism's row selected.
+  - Left pane: the outer part's rectangle (today).
+  - Right pane: the outer part's prisms lightened (today), and the one selected prism
+    drawn in a contrasting color with its edges in white.
+  - "Double integral": one line under the sums, naming the selection in the table's
+    terms (`x_2 = 1, y_1 = 0.5: f = 0.5, f * dx * dy = 0.125`).
+- **A table scrolls to a selection made elsewhere.** A click in "Outer sum" may select
+  rows of "Prisms" that are out of view: the frame after the selection changes, each
+  table that did not take the click calls `imgui.set_scroll_here_y` on its first
+  selected row. Both tables use `ListClipper`, so the row must be submitted that frame
+  (`clipper.include_item_by_index`).
+- **Rows are `imgui.selectable` spanning all columns**, each under `push_id(row)`: the
+  row labels repeat (`0`, `0.5`), and the same label twice in one scope loses clicks.
+- **The slice the inner sum is taken along, in the 3D scene.** With an outer part
+  selected, `prism_layer` also draws the plane section at that part's sample point: the
+  curve `f(x_i, y)` across the region as a line, standing on the ground line under it.
+  That curve is what the "Inner sum" window approximates, and its area is the height of
+  the selected rectangle on the left. A translucent fill is not drawn: the 3D grapher's
+  layer tools have no blended draw, and the prisms already fill the part.
+
+### Part B: the formulas of the continuous case, on the 2D grid
+
+What the student should read off the left pane, as typeset math (TeX billboards, the
+graphers' existing label mechanism), is the thing being approximated:
+
+- the iterated integral, with its limits:
+  `\int_{a}^{b} \int_{c}^{d} f(x, y) \, dy \, dx`, with the integrand written out
+  (`x * y`), and its value;
+- the reduced function the left pane plots:
+  `g(x) = \int_{c}^{d} f(x, y) \, dy = <closed form>`;
+- the outer integral of it: `\int_{a}^{b} g(x) \, dx = <value>`.
+
+With `dx, then dy` the roles swap (`g(y)`, the inner limits `a`, `b`).
+
+- **Where.** `g`'s caption on its curve becomes the full `g(x) = …` line (today it is
+  the letter `g`), and the other two lines are a block pinned to the pane's top left
+  corner in screen space, so panning and zooming do not move it. `G`, the inner sum,
+  keeps a caption that says it is the sum (`G(x) = \sum_j f(x, y_j) * dy`), so the two
+  curves are told apart by what they are.
+- **How.** A second 2D layer in `double_integral.py`, `formula_layer`, not a change to
+  the grapher's own label pass. `grapher2d.LayerTools` gains the pane's `LabelRenderer`
+  (or a `draw_label(latex, anchor)` helper), and `PlottedFunction.latex` for `g` is
+  replaced when the problem changes. `PlottedFunction` is frozen, and `draw_labels`
+  reads each caption from the `functions` sequence every frame, so the owner passes a
+  list and puts a `dataclasses.replace(...)` copy in place; say in `open_pane`'s
+  docstring that the sequence is read each frame.
+- **The LaTeX comes from SymPy, once per change of the problem**, at the same point
+  `sync` already calls `_reduced_expression`. `sympy.latex(expr, mul_symbol=" * ")`
+  gives the explicit star the notation rule wants; check what it does to powers, `\sqrt`
+  and a gacalc magnitude (the cone), and to a rational limit such as `1/2`
+  (`sympy.Rational(str(value))` is exact, so `0.5` prints as `\frac{1}{2}`).
+- **Cost.** Each distinct string is one `texExpToPng` run (a LaTeX process). Dragging a
+  limit would start one per frame: build the strings only when the value is committed
+  (Enter, or the slider released, `imgui.is_item_deactivated_after_edit`), and keep
+  showing the last picture until then.
+- **Where `texExpToPng` is missing** (`MINIMAL_IMAGE=1`, `USE_TEX_LABELS=0`): the same
+  three lines as plain text in the "Double integral" window (`sympy.pretty` or the LaTeX
+  source), so the lean image still shows what is integrated. With the tool present the
+  window does not repeat them.
+- **When SymPy has no closed form:** the integral is still shown, unevaluated, with "no
+  closed form" in place of the right-hand side. That is the honest picture, and it is
+  the case where the approximation is all the student has.
+
+### The region described by formulas (the shape to build toward)
+
+His second point looks ahead: a region bounded by curves, where the inner limits depend
+on the outer variable, `\int_{a}^{b} \int_{c(x)}^{d(x)} f(x, y) \, dy \, dx`. The
+rectangle is the case where `c` and `d` are constants. So that Part B does not have to
+be redone:
+
+- **`_reduced_expression` and the formula builder take the inner limits as SymPy
+  expressions in the outer symbol**, not floats. The rectangle passes constants. The
+  printed limits are then whatever the expressions are.
+- **The numbers stay floats in this task.** `DoubleIntegralState` keeps `a, b, c, d`.
+  Nothing in the prisms, the tables or the sums changes for Part B.
+- **What a curved region will need later** (recorded so the next task starts from it,
+  and none of it built here): the inner limits authored as ordinary Python functions of
+  the outer variable, as the integrands are (`lambda x: x * x`), so SymPy can read them;
+  `dy` then differs from one outer part to the next (the "Prisms" table already has a
+  `dy` column per row, the "Double integral" window's single `dy` line does not);
+  `prism_terms`, `reduced_at` and `inner_sum_terms` take the limits at each outer sample
+  point; the region's outline drawn on the ground in the 3D pane, and the two limit
+  curves `c(x)`, `d(x)` drawn somewhere a student can see them (a third, top-down 2D
+  pane is the natural place, since the left pane's vertical axis is `g`, not `y`);
+  swapping the order of integration needs the region described the other way round,
+  which SymPy cannot always do.
+
+### Milestones 8 to 11
+
+Same rules as milestones 1 to 7: one unsigned commit each, the format gate and the
+milestone's own check before it, the non-slow suite at the last.
+
+08. **One selection for all four windows.** `Selection`; clicks in "Inner sum" and
+    "Prisms"; the highlighted rows; the line in "Double integral"; scrolling to a
+    selection made elsewhere. Check: no-GL tests that draw the windows with a selection
+    set and read which rows are selected (the widget-ID tests' way); the probe's
+    `select=I` grows a `select=I,J`, and the with-ImGui picture shows the rows.
+09. **The selected prism and the slice in the 3D scene.** Check: the probe's `diff`
+    between `select=2` and `select=2,1` changes pixels in the right pane only; a doctest
+    for the slice's vertices.
+10. **The continuous case's formulas on the 2D grid.** `formula_layer`, the LaTeX
+    builder with limits as expressions, the plain-text fallback. Check: doctests of the
+    LaTeX strings for the three example integrands in both orders (this is where a wrong
+    limit or a missing `*` shows); a probe picture with labels on, in the full image;
+    the lean image's window text in a no-GL test.
+11. **Documents and the whole gate.** `tasks/reference/gl-toolkit.md`, `CHANGELOG.md`,
+    the "owed to a person at a display" list above, `make ci-local`.
+
+### Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-31)
+
+Both were the agent's recommendations, which he took.
+
+1. **Regions bounded by curves are a follow-on task,**
+   `tasks/double-integral-over-a-region-bounded-by-curves.md`. This task only shapes the
+   formula code for them (limits as expressions). Why: a curved region changes the
+   prisms, every table and the sums, and wants a third pane.
+2. **The formula block is pinned to the left pane's top left corner,** in screen space,
+   not in an ImGui window: he asked for it on the grid. The cost is that it can cover
+   the curve until the student pans.
