@@ -27,6 +27,7 @@ builds ``texExpToPng`` when ``USE_TEX_LABELS=1``, the Makefile's default.
 """
 
 import ctypes
+import dataclasses
 import hashlib
 import os
 import shutil
@@ -51,6 +52,47 @@ _VERTS: int = 6  # two triangles
 Label: typing.TypeAlias = tuple[int, int, int]
 
 
+@dataclasses.dataclass(frozen=True)
+class BillboardPipeline:
+    """``billboard.vert`` + ``billboard.frag``: a textured quad that faces the
+    camera, placed by its center in the world and sized in pixels.  It has a
+    view and a projection matrix and no model matrix."""
+
+    program: int
+    u_v: int
+    u_p: int
+    u_tex: int
+    attr_center: int
+    attr_offset: int
+    attr_uv: int
+
+
+def build_billboard_pipeline(shader_dir: str) -> BillboardPipeline:
+    """Compile the program from ``shader_dir`` and look up its locations.
+
+    The program is the label renderer's to delete (``LabelRenderer.cleanup``);
+    it is not in :data:`gacalc.gl._pipeline.all_programs`.
+    """
+
+    def read(name: str) -> str:
+        with open(os.path.join(shader_dir, name)) as f:
+            return f.read()
+
+    program: int = gl_shaders.compileProgram(
+        gl_shaders.compileShader(read("billboard.vert"), GL.GL_VERTEX_SHADER),
+        gl_shaders.compileShader(read("billboard.frag"), GL.GL_FRAGMENT_SHADER),
+    )
+    return BillboardPipeline(
+        program=program,
+        u_v=GL.glGetUniformLocation(program, "vMatrix"),
+        u_p=GL.glGetUniformLocation(program, "pMatrix"),
+        u_tex=GL.glGetUniformLocation(program, "tex"),
+        attr_center=GL.glGetAttribLocation(program, "center"),
+        attr_offset=GL.glGetAttribLocation(program, "offset"),
+        attr_uv=GL.glGetAttribLocation(program, "uv"),
+    )
+
+
 class LabelRenderer:
     """Generates and draws TeX billboard labels; every method is a no-op when
     texExpToPng is absent.
@@ -69,10 +111,7 @@ class LabelRenderer:
     _fg: str
     _tex_cache: dict[str, Label | None]
     _cachedir: str | None
-    _program: int
-    _u_v: int
-    _u_p: int
-    _u_tex: int
+    _pipeline: BillboardPipeline
     _vao: int
     _vbo: int
     _view: np.ndarray
@@ -100,10 +139,7 @@ class LabelRenderer:
         if not self.available:
             return
         self._cachedir = tempfile.mkdtemp(prefix="gacalc_grapher_labels_")
-        self._program = self._compile(shader_dir)
-        self._u_v = GL.glGetUniformLocation(self._program, "vMatrix")
-        self._u_p = GL.glGetUniformLocation(self._program, "pMatrix")
-        self._u_tex = GL.glGetUniformLocation(self._program, "tex")
+        self._pipeline = build_billboard_pipeline(shader_dir)
         self._vao = GL.glGenVertexArrays(1)
         self._vbo = GL.glGenBuffers(1)
         GL.glBindVertexArray(self._vao)
@@ -118,7 +154,11 @@ class LabelRenderer:
         loc: int
         size: int
         off: int
-        for loc, size, off in ((0, 3, 0), (1, 2, 3), (2, 2, 5)):
+        for loc, size, off in (
+            (self._pipeline.attr_center, 3, 0),
+            (self._pipeline.attr_offset, 2, 3),
+            (self._pipeline.attr_uv, 2, 5),
+        ):
             GL.glEnableVertexAttribArray(loc)
             GL.glVertexAttribPointer(
                 loc,
@@ -129,18 +169,6 @@ class LabelRenderer:
                 ctypes.c_void_p(off * 4),
             )
         GL.glBindVertexArray(0)
-
-    def _compile(self, shader_dir: str) -> int:
-        def read(name: str) -> str:
-            with open(os.path.join(shader_dir, name)) as f:
-                return f.read()
-
-        vs: int = gl_shaders.compileShader(read("billboard.vert"), GL.GL_VERTEX_SHADER)
-        fs: int = gl_shaders.compileShader(
-            read("billboard.frag"),
-            GL.GL_FRAGMENT_SHADER,
-        )
-        return gl_shaders.compileProgram(vs, fs)
 
     def _texture_for(self, latex: str) -> Label | None:
         if latex in self._tex_cache:
@@ -234,11 +262,11 @@ class LabelRenderer:
         )
         self._vw = float(viewport[0])
         self._vh = float(viewport[1])
-        GL.glUseProgram(self._program)
-        GL.glUniformMatrix4fv(self._u_v, 1, GL.GL_TRUE, self._view)
-        GL.glUniformMatrix4fv(self._u_p, 1, GL.GL_TRUE, self._proj)
+        GL.glUseProgram(self._pipeline.program)
+        GL.glUniformMatrix4fv(self._pipeline.u_v, 1, GL.GL_TRUE, self._view)
+        GL.glUniformMatrix4fv(self._pipeline.u_p, 1, GL.GL_TRUE, self._proj)
         GL.glActiveTexture(GL.GL_TEXTURE0)
-        GL.glUniform1i(self._u_tex, 0)
+        GL.glUniform1i(self._pipeline.u_tex, 0)
         # Save the caller's blend/depth enable state so end() restores exactly
         # what was set: grapher2d keeps GL_BLEND on for line smoothing and
         # grapher3d keeps GL_DEPTH_TEST on, so forcing a fixed state in end()
@@ -346,7 +374,7 @@ class LabelRenderer:
                     GL.glDeleteTextures([entry[0]])
             GL.glDeleteBuffers(1, [self._vbo])
             GL.glDeleteVertexArrays(1, [self._vao])
-            GL.glDeleteProgram(self._program)
+            GL.glDeleteProgram(self._pipeline.program)
         except Exception:
             pass  # the GL context may already be gone at shutdown
         if self._cachedir:

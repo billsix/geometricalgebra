@@ -1,4 +1,4 @@
-"""The per-program pipeline classes of ``gacalc.gl.shader_pipelines``.
+"""The per-program pipeline classes of ``gacalc.gl.shader_pipelines`` and ``labels``.
 
 No window is opened.  What can be checked without one: each class is frozen,
 has no default (so no location can be the silent ``-1`` of "this program has no
@@ -24,12 +24,13 @@ import re
 
 import pytest
 
-from gacalc.gl import SHADER_DIR, shader_pipelines
+from gacalc.gl import SHADER_DIR, labels, shader_pipelines
 
 type PipelineClass = (
     type[shader_pipelines.UniformColorPipeline]
     | type[shader_pipelines.PerVertexColorPipeline]
     | type[shader_pipelines.LitSurfacePipeline]
+    | type[labels.BillboardPipeline]
 )
 #: A pipeline class, its shader files, and the GLSL name behind each field.
 type Case = tuple[PipelineClass, tuple[str, ...], dict[str, str]]
@@ -57,6 +58,18 @@ CASES: list[Case] = [
             "u_shininess": "shininess",
             "attr_position": "position",
             "attr_normal": "normal_in",
+        },
+    ),
+    (
+        labels.BillboardPipeline,
+        ("billboard.vert", "billboard.frag"),
+        {
+            "u_v": "vMatrix",
+            "u_p": "pMatrix",
+            "u_tex": "tex",
+            "attr_center": "center",
+            "attr_offset": "offset",
+            "attr_uv": "uv",
         },
     ),
 ]
