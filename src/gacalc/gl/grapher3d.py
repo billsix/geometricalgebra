@@ -139,7 +139,8 @@ class ColoredMesh:
 class LayerTools:
     """What :func:`run` lends a :class:`Layer`: the surfaces, the view, and mesh
     helpers that draw with the grapher's own pipelines, in the grapher's world
-    coordinates (domain x -> world x, domain y -> world z, height -> world y)."""
+    coordinates (:func:`world_point`: domain x -> world x, domain y -> world -z,
+    height -> world y)."""
 
     surfaces: typing.Sequence[Surface]
     view: View3D
@@ -174,9 +175,34 @@ class Layer:
 
 
 # ---------------------------------------------------------------------------
-# Height-field geometry.  Domain x -> world x, domain y -> world z (ground
-# plane), height f(x, y) -> world y (up).
+# Height-field geometry.  Domain x -> world x, domain y -> world -z (ground
+# plane), height f(x, y) -> world y (up): see world_point.
 # ---------------------------------------------------------------------------
+
+
+def world_point(x: float, y: float, height: float) -> tuple[float, float, float]:
+    """Where the plot's point ``x * e_1 + y * e_2 + height * e_3`` is in
+    OpenGL's world: ``e_1`` is world x, ``e_3`` is world y (up) and ``e_2`` is
+    world **minus** z.
+
+    OpenGL's world is right-handed with y up, so the two ground directions
+    that make the plot right-handed (``e_1 x e_2 = e_3``) are world x and
+    world -z:
+
+    >>> first: g3.Vector = sum_of_world(world_point(1.0, 0.0, 0.0))
+    >>> second: g3.Vector = sum_of_world(world_point(0.0, 1.0, 0.0))
+    >>> third: g3.Vector = sum_of_world(world_point(0.0, 0.0, 1.0))
+    >>> first.cross(second) == third
+    True
+    >>> world_point(1.0, 2.0, 3.0)
+    (1.0, 3.0, -2.0)
+    """
+    return (x, height, 0.0 - y)
+
+
+def sum_of_world(point: tuple[float, float, float]) -> g3.Vector:
+    """A world point as a vector of G3 (world x, y, z on ``e_1, e_2, e_3``)."""
+    return point[0] * g3.e_1 + point[1] * g3.e_2 + point[2] * g3.e_3
 
 
 def _axis_count(step: float) -> int:
@@ -212,8 +238,8 @@ def build_wireframe(surface: Surface, dx: float, dy: float) -> np.ndarray:
 
     def height(i: int, j: int) -> tuple[float, float, float]:
         x: float = -DOMAIN_HALF + i * (2.0 * DOMAIN_HALF) / nx
-        z: float = -DOMAIN_HALF + j * (2.0 * DOMAIN_HALF) / ny
-        return x, float(surface.fn(x, z)), z
+        y: float = -DOMAIN_HALF + j * (2.0 * DOMAIN_HALF) / ny
+        return world_point(x, y, float(surface.fn(x, y)))
 
     i: int
     j: int
@@ -272,11 +298,11 @@ def build_solid(
         row: list[tuple[float, float, float]] = []
         for j in range(ny + 1):
             x: float = -DOMAIN_HALF + i * (2.0 * DOMAIN_HALF) / nx
-            z: float = -DOMAIN_HALF + j * (2.0 * DOMAIN_HALF) / ny
-            y: float = float(surface.fn(x, z))
-            lo = min(lo, y)
-            hi = max(hi, y)
-            row.append((x, y, z))
+            y: float = -DOMAIN_HALF + j * (2.0 * DOMAIN_HALF) / ny
+            height: float = float(surface.fn(x, y))
+            lo = min(lo, height)
+            hi = max(hi, height)
+            row.append(world_point(x, y, height))
         grid.append(row)
     span: float = hi - lo if hi > lo else 1.0
 
@@ -369,26 +395,31 @@ def surface_normal(
 ) -> g3.Vector:
     """The unit normal of the height field at domain point ``(x, y)``, pointing up.
 
-    The height field is the world point ``(x, f(x, y), y)`` (domain y is world z),
-    so its tangents are ``(1, df/dx, 0)`` along world x and ``(0, df/dy, 1)``
-    along world z, and the normal is their cross product,
-    ``(-df/dx, 1, -df/dy)``, normalized.  The tilted plane ``f(x, y) = x`` leans
-    its normal away from the rising side:
+    The height field is the world point ``(x, f(x, y), -y)``
+    (:func:`world_point`), so its tangents are ``(1, df/dx, 0)`` along domain
+    x and ``(0, df/dy, -1)`` along domain y, and the normal is their cross
+    product, ``(-df/dx, 1, df/dy)``, normalized.  The tilted plane
+    ``f(x, y) = x`` leans its normal away from the rising side, and a plane that
+    also rises along domain y leans it toward world +z as well:
 
     >>> rising: g2.Vector = 1.0 * g2.e_1 + 0.0 * g2.e_2
     >>> n: g3.Vector = surface_normal(lambda x, y: rising, 0.0, 0.0)
     >>> [round(float(c), 4) for c in n]
     [-0.7071, 0.7071, 0.0]
+    >>> both: g2.Vector = 1.0 * g2.e_1 + 1.0 * g2.e_2
+    >>> [round(float(c), 4) for c in surface_normal(lambda x, y: both, 0.0, 0.0)]
+    [-0.5774, 0.5774, 0.5774]
     >>> level: g2.Vector = 0.0 * g2.e_1 + 0.0 * g2.e_2
-    >>> [round(float(c), 4) for c in surface_normal(lambda x, y: level, 1.0, 2.0)]
-    [0.0, 1.0, 0.0]
+    >>> up: g3.Vector = surface_normal(lambda x, y: level, 1.0, 2.0)
+    >>> up == 1.0 * g3.e_2
+    True
     """
     slope: g2.Vector = gradient(x, y)
     df_dx: float = float(slope.coefficient(g2.e_1))
     df_dy: float = float(slope.coefficient(g2.e_2))
     along_x: g3.Vector = 1.0 * g3.e_1 + df_dx * g3.e_2 + 0.0 * g3.e_3
-    along_z: g3.Vector = 0.0 * g3.e_1 + df_dy * g3.e_2 + 1.0 * g3.e_3
-    return along_z.cross(along_x).normalize()
+    along_y: g3.Vector = 0.0 * g3.e_1 + df_dy * g3.e_2 + -1.0 * g3.e_3
+    return along_x.cross(along_y).normalize()
 
 
 def build_normals(surface: Surface, dx: float, dy: float) -> np.ndarray:
@@ -434,20 +465,25 @@ def build_normals(surface: Surface, dx: float, dy: float) -> np.ndarray:
 def light_vector(azimuth: float, elevation: float) -> g3.Vector:
     """The unit world-space direction toward the light, from two angles in degrees.
 
-    The azimuth turns about the up (y) axis from +z toward +x; the elevation
-    lifts the light above the ground plane:
+    The angles are measured in the plot's axes (:func:`world_point`): the
+    azimuth turns about the up axis ``e_3`` from the plot's ``+e_2`` toward its
+    ``+e_1``; the elevation lifts the light above the ground plane:
 
-    >>> [round(float(c), 4) for c in light_vector(0.0, 90.0)]
+    >>> [round(float(c), 4) + 0.0 for c in light_vector(0.0, 90.0)]
     [0.0, 1.0, 0.0]
-    >>> [round(float(c), 4) for c in light_vector(90.0, 0.0)]
+    >>> [round(float(c), 4) + 0.0 for c in light_vector(90.0, 0.0)]
     [1.0, 0.0, 0.0]
+    >>> [round(float(c), 4) + 0.0 for c in light_vector(0.0, 0.0)]   # the plot's +e_2
+    [0.0, 0.0, -1.0]
     """
     a: float = math.radians(azimuth)
     e: float = math.radians(elevation)
-    return (
-        math.cos(e) * math.sin(a) * g3.e_1
-        + math.sin(e) * g3.e_2
-        + math.cos(e) * math.cos(a) * g3.e_3
+    return sum_of_world(
+        world_point(
+            math.cos(e) * math.sin(a),
+            math.cos(e) * math.cos(a),
+            math.sin(e),
+        ),
     )
 
 
@@ -525,7 +561,9 @@ def open_pane(
     """
     view: View3D = view_state if view_state is not None else View3D()
     mouse_prev: tuple[float, float] | None = None
-    camera: _p.Camera = cayley_gl.make_camera(r=22.0)
+    # over the quadrant where e_1 and e_2 are both positive (world +x, -z):
+    # e_1 runs to the lower left, e_2 to the lower right, e_3 up
+    camera: _p.Camera = cayley_gl.make_camera(r=22.0, rot_y=math.radians(135.0))
 
     def set_gl_state() -> None:
         """The GL state this pane draws with; another pane may have left its
@@ -885,7 +923,7 @@ def open_pane(
 
     def draw_labels(w: int, h: int) -> None:
         """Billboard LaTeX labels: the x/y/z axis tips (domain x -> world x,
-        domain y -> world z, height -> world y) and the current surface's
+        domain y -> world -z, height -> world y) and the current surface's
         equation above the plot."""
         v_m: np.ndarray = ms.get_current_matrix(ms.MatrixStack.view)
         p_m: np.ndarray = ms.get_current_matrix(ms.MatrixStack.projection)
@@ -894,7 +932,7 @@ def open_pane(
             basis_label(index=1, default="x"), (AXIS_LENGTH + 0.4, 0.0, 0.0)
         )
         label_renderer.draw(
-            basis_label(index=2, default="y"), (0.0, 0.0, AXIS_LENGTH + 0.4)
+            basis_label(index=2, default="y"), (0.0, 0.0, -(AXIS_LENGTH + 0.4))
         )
         label_renderer.draw(
             basis_label(index=3, default="z"), (0.0, AXIS_LENGTH + 0.4, 0.0)
