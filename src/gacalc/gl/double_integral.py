@@ -47,10 +47,10 @@ import sympy
 
 import gacalc.gl.matrix_stack as ms
 from gacalc.base import Real
-from gacalc.gl import SHADER_DIR, cayley_gl
+from gacalc.gl import SHADER_DIR, cayley_gl, grapher3d
 from gacalc.gl import _pipeline as _p
 from gacalc.gl import labels as _labels
-from gacalc.gl.integral_approximation import partition
+from gacalc.gl.integral_approximation import format_number, partition
 
 if typing.TYPE_CHECKING:
     from glfw import _GLFWwindowPointerT
@@ -760,6 +760,332 @@ def build_left_axes(lo: float, hi: float, lo_y: float, hi_y: float) -> np.ndarra
         ],
         dtype=np.float32,
     )
+
+
+# ---------------------------------------------------------------------------
+# The prism layer: the prisms drawn in the 3D grapher, and their table.
+# ---------------------------------------------------------------------------
+
+#: The colour of the prisms' edges.
+PRISM_EDGE_COLOR: Color = (0.93, 0.93, 0.96)
+
+#: The most parts per direction the windows offer.
+MAX_PARTS: int = 50
+
+#: How many rows of a table show before it scrolls.
+VISIBLE_ROWS: int = 12
+
+#: The "Prisms" table's columns: the cell, where its height is read, its two
+#: widths, its height, its volume.
+PRISM_COLUMNS: tuple[str, ...] = (
+    "i",
+    "j",
+    "x_i",
+    "y_j",
+    "dx",
+    "dy",
+    "f(x_i, y_j)",
+    "f(x_i, y_j) * dx * dy",
+)
+
+
+@dataclasses.dataclass
+class DoubleIntegralState:
+    """The problem: the rectangle ``[a, b] x [c, d]``, the partition, where in
+    each cell the height is read, and which variable is integrated first.  The
+    integrand is the 3D grapher's current surface."""
+
+    a: float = 0.0
+    b: float = 2.0
+    c: float = 0.0
+    d: float = 2.0
+    nx: int = 4
+    ny: int = 4
+    inner: InnerVariable = InnerVariable.Y
+    fraction_x: float = 0.0  # 0 the edge nearer a, 1/2 the midpoint, 1 the far edge
+    fraction_y: float = 0.0
+    show_prisms: bool = True
+
+
+@dataclasses.dataclass(frozen=True)
+class PrismTerm:
+    """One prism of the approximation: one term of the double sum."""
+
+    i: int  # the cell's place along x
+    j: int  # the cell's place along y
+    sample_x: float  # where the height is read
+    sample_y: float
+    width_x: float  # dx
+    width_y: float  # dy
+    height: float  # f(sample_x, sample_y)
+    volume: float  # height * width_x * width_y
+
+
+def prism_terms(
+    fn: typing.Callable[[Real, Real], Real],
+    a: float,
+    b: float,
+    c: float,
+    d: float,
+    nx: int,
+    ny: int,
+    fx: float = 0.0,
+    fy: float = 0.0,
+) -> tuple[PrismTerm, ...]:
+    """The ``nx * ny`` prisms approximating the integral of ``fn`` over
+    ``[a, b] x [c, d]``, ``i`` outermost, in the order :func:`build_prisms` draws
+    them.
+
+    For ``f(x, y) = x * y`` on the unit square in 2 by 2 parts, read at the
+    midpoints:
+
+    >>> f: typing.Callable[[Real, Real], Real] = lambda x, y: x * y
+    >>> terms: tuple[PrismTerm, ...]
+    >>> terms = prism_terms(f, 0.0, 1.0, 0.0, 1.0, 2, 2, 0.5, 0.5)
+    >>> [(term.i, term.j) for term in terms]
+    [(0, 0), (0, 1), (1, 0), (1, 1)]
+    >>> [term.height for term in terms]
+    [0.0625, 0.1875, 0.1875, 0.5625]
+    >>> [term.volume for term in terms]
+    [0.015625, 0.046875, 0.046875, 0.140625]
+    """
+    xs: tuple[float, ...] = partition(a, b, nx)
+    ys: tuple[float, ...] = partition(c, d, ny)
+    width_x: float = (b - a) / nx
+    width_y: float = (d - c) / ny
+    terms: list[PrismTerm] = []
+    i: int
+    for i in range(nx):
+        j: int
+        for j in range(ny):
+            sample_x: float = xs[i] + fx * width_x
+            sample_y: float = ys[j] + fy * width_y
+            height: float = _value_at(fn, sample_x, sample_y)
+            terms.append(
+                PrismTerm(
+                    i=i,
+                    j=j,
+                    sample_x=sample_x,
+                    sample_y=sample_y,
+                    width_x=width_x,
+                    width_y=width_y,
+                    height=height,
+                    volume=height * width_x * width_y,
+                ),
+            )
+    return tuple(terms)
+
+
+def prism_sum(terms: typing.Sequence[PrismTerm]) -> float:
+    """The sum of the prisms' volumes: the approximation of the double integral.
+
+    The integral of ``x * y`` over the unit square is ``1/4``, and the midpoints
+    give exactly that; it is the same number :func:`rectangle_sum` computes:
+
+    >>> f: typing.Callable[[Real, Real], Real] = lambda x, y: x * y
+    >>> prism_sum(prism_terms(f, 0.0, 1.0, 0.0, 1.0, 2, 2, 0.5, 0.5))
+    0.25
+    >>> rectangle_sum(f, 0.0, 1.0, 0.0, 1.0, 2, 2, 0.5, 0.5)
+    0.25
+    """
+    return math.fsum(term.volume for term in terms)
+
+
+#: Everything the prisms depend on: the surface's index, then the state's fields.
+PrismKey: typing.TypeAlias = tuple[
+    int,
+    float,
+    float,
+    float,
+    float,
+    int,
+    int,
+    float,
+    float,
+]
+
+
+@dataclasses.dataclass
+class _PrismsDrawn:
+    """The 3D grapher's tools and the prism layer's meshes, from ``setup`` on."""
+
+    tools: grapher3d.LayerTools
+    solid: grapher3d.ColoredMesh
+    edges: grapher3d.LineMesh
+    uploaded_key: PrismKey | None = None
+
+
+def prism_layer(
+    state: DoubleIntegralState | None = None,
+    window_title: str = "Prisms",
+) -> grapher3d.Layer:
+    """The layer that draws the prism approximation of the 3D grapher's current
+    surface over ``[a, b] x [c, d]``, and lists the prisms and their sum in an
+    ImGui window.
+
+    Args:
+        state: what to show; a fresh :class:`DoubleIntegralState` when omitted.
+        window_title: the ImGui window's title (and its identity).
+
+    Returns:
+        grapher3d.Layer: pass it in ``grapher3d.run``'s ``layers``.
+    """
+    shown: DoubleIntegralState = state if state is not None else DoubleIntegralState()
+    drawn: _PrismsDrawn | None = None
+    terms: tuple[PrismTerm, ...] = ()
+    terms_key: PrismKey | None = None
+
+    def current_key(tools: grapher3d.LayerTools) -> PrismKey:
+        return (
+            tools.view.current,
+            shown.a,
+            shown.b,
+            shown.c,
+            shown.d,
+            shown.nx,
+            shown.ny,
+            shown.fraction_x,
+            shown.fraction_y,
+        )
+
+    def current_terms() -> tuple[PrismTerm, ...]:
+        """The terms for ``shown`` and the current surface, computed again only
+        when one of them has changed.  Calls no GL."""
+        nonlocal terms, terms_key
+        if drawn is None:
+            return ()
+        key: PrismKey = current_key(drawn.tools)
+        if key != terms_key:
+            terms = prism_terms(
+                drawn.tools.surfaces[drawn.tools.view.current].fn,
+                shown.a,
+                shown.b,
+                shown.c,
+                shown.d,
+                shown.nx,
+                shown.ny,
+                shown.fraction_x,
+                shown.fraction_y,
+            )
+            terms_key = key
+        return terms
+
+    def setup(tools: grapher3d.LayerTools) -> None:
+        nonlocal drawn
+        # placeholders (one degenerate triangle, one degenerate edge); the first
+        # frame uploads the real prisms
+        drawn = _PrismsDrawn(
+            tools=tools,
+            solid=tools.build_colored(
+                np.zeros(9, dtype=np.float32),
+                np.zeros(9, dtype=np.float32),
+            ),
+            edges=tools.build_lines(np.zeros(6, dtype=np.float32)),
+        )
+
+    def draw(w: int, h: int) -> None:
+        if drawn is None or not shown.show_prisms:
+            return
+        key: PrismKey = current_key(drawn.tools)
+        if key != drawn.uploaded_key:
+            surface: grapher3d.Surface = drawn.tools.surfaces[drawn.tools.view.current]
+            positions: np.ndarray
+            colors: np.ndarray
+            positions, colors = build_prisms(
+                surface.fn,
+                shown.a,
+                shown.b,
+                shown.c,
+                shown.d,
+                shown.nx,
+                shown.ny,
+                shown.fraction_x,
+                shown.fraction_y,
+                surface.color,
+            )
+            drawn.tools.update_colored(drawn.solid, positions, colors)
+            drawn.tools.update_lines(
+                drawn.edges,
+                build_prism_wireframe(
+                    surface.fn,
+                    shown.a,
+                    shown.b,
+                    shown.c,
+                    shown.d,
+                    shown.nx,
+                    shown.ny,
+                    shown.fraction_x,
+                    shown.fraction_y,
+                ),
+            )
+            drawn.uploaded_key = key
+        # the edges lie in the faces' planes: push the faces' depth back a
+        # little, so that every edge in front wins its depth test whole
+        GL.glEnable(GL.GL_POLYGON_OFFSET_FILL)
+        GL.glPolygonOffset(1.0, 1.0)
+        drawn.tools.draw_colored(drawn.solid)
+        GL.glDisable(GL.GL_POLYGON_OFFSET_FILL)
+        drawn.tools.draw_lines(drawn.edges, PRISM_EDGE_COLOR)
+
+    def windows() -> None:
+        if drawn is None:
+            return
+        first_use: int = imgui.Cond_.first_use_ever.value
+        imgui.set_next_window_pos(imgui.ImVec2(20.0, 40.0), first_use)
+        imgui.set_next_window_size(imgui.ImVec2(720.0, 0.0), first_use)
+        expanded: bool
+        expanded, _ = imgui.begin(window_title)
+        if expanded:
+            current: tuple[PrismTerm, ...] = current_terms()
+            flags: int = (
+                imgui.TableFlags_.borders.value
+                | imgui.TableFlags_.row_bg.value
+                | imgui.TableFlags_.scroll_y.value
+            )
+            table_height: float = (
+                VISIBLE_ROWS + 1
+            ) * imgui.get_text_line_height_with_spacing()
+            if imgui.begin_table(
+                "prisms",
+                len(PRISM_COLUMNS),
+                flags,
+                imgui.ImVec2(0.0, table_height),
+            ):
+                imgui.table_setup_scroll_freeze(0, 1)  # the header row stays put
+                title: str
+                for title in PRISM_COLUMNS:
+                    imgui.table_setup_column(title)
+                imgui.table_headers_row()
+                # only the rows in view are submitted
+                clipper: typing.Any = imgui.ListClipper()
+                clipper.begin(len(current))
+                while clipper.step():
+                    row: int
+                    for row in range(clipper.display_start, clipper.display_end):
+                        term: PrismTerm = current[row]
+                        imgui.table_next_row()
+                        cell: str
+                        for cell in (
+                            str(term.i),
+                            str(term.j),
+                            format_number(term.sample_x),
+                            format_number(term.sample_y),
+                            format_number(term.width_x),
+                            format_number(term.width_y),
+                            format_number(term.height),
+                            format_number(term.volume),
+                        ):
+                            imgui.table_next_column()
+                            imgui.text(cell)
+                imgui.end_table()
+            imgui.separator()
+            imgui.text(
+                f"sum of f(x_i, y_j) * dx * dy  =  {format_number(prism_sum(current))}",
+            )
+        # end() pairs with begin() whether or not the window is expanded
+        imgui.end()
+
+    return grapher3d.Layer(setup=setup, draw=draw, windows=windows)
 
 
 # ---------------------------------------------------------------------------

@@ -10,7 +10,6 @@
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
 # Lesser General Public License (the LICENSE file in this repository)
 # for more details.
-
 """Render one frame of the integral-approximation grapher headless, as a PNG.
 
 Usage (inside the container, with DISPLAY set to an Xvfb)::
@@ -33,48 +32,14 @@ holds them, in pixels from the top left.
 """
 
 import dataclasses
-import importlib.machinery
-import importlib.util
-import os
 import pathlib
 import sys
-import tempfile
 import types
 import typing
 
-import glfw
-import numpy as np
-import OpenGL.GL as GL
-from PIL import Image
+import render_probe_common
 
-from gacalc.gl import cayley_gl, grapher2d, integral_approximation
-
-#: The frame that is captured: the first few frames of an ImGui program are not
-#: settled (windows take their first size on the second).
-CAPTURED_FRAME: int = 6
-
-
-def read_framebuffer(window: typing.Any) -> np.ndarray:
-    """The back buffer as rows of RGB pixels, top row first."""
-    width: int
-    height: int
-    width, height = glfw.get_framebuffer_size(window)
-    # rows are packed with no padding, whatever the width
-    GL.glPixelStorei(GL.GL_PACK_ALIGNMENT, 1)
-    raw: bytes = GL.glReadPixels(
-        0,
-        0,
-        width,
-        height,
-        GL.GL_RGB,
-        GL.GL_UNSIGNED_BYTE,
-    )
-    bottom_up: np.ndarray = np.frombuffer(raw, dtype=np.uint8).reshape(
-        height,
-        width,
-        3,
-    )
-    return np.flipud(bottom_up)
+from gacalc.gl import grapher2d, integral_approximation
 
 
 def shot(
@@ -83,21 +48,10 @@ def shot(
     with_imgui: bool,
     selected_term: int | None,
 ) -> None:
-    """Run the grapher and save frame ``CAPTURED_FRAME`` as ``out_path``."""
-    repo_root: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
-    example_spec: importlib.machinery.ModuleSpec | None = (
-        importlib.util.spec_from_file_location(
-            "integral_approximation_example",
-            repo_root / "examples" / "integral_approximation.py",
-        )
+    """Run the grapher and save one frame as ``out_path``."""
+    example: types.ModuleType = render_probe_common.load_example(
+        "integral_approximation",
     )
-    assert example_spec is not None and example_spec.loader is not None
-    example: types.ModuleType = importlib.util.module_from_spec(example_spec)
-    example_spec.loader.exec_module(example)
-    # Dear ImGui reads and writes imgui.ini in the working directory: run in an
-    # empty one, so a layout saved by an earlier run does not move the windows.
-    out_path = out_path.resolve()
-    os.chdir(tempfile.mkdtemp(prefix="integral-probe-"))
 
     @dataclasses.dataclass
     class ProbeView(grapher2d.View2D):
@@ -106,31 +60,7 @@ def shot(
         show_labels: bool = False
 
     grapher2d.View2D = ProbeView  # ty: ignore[invalid-assignment]
-    frames: list[int] = [0]
-
-    def save(window: typing.Any) -> None:
-        image: np.ndarray = read_framebuffer(window)
-        Image.fromarray(image).save(out_path)
-        lit_pixels: int = int((image.sum(axis=2) > 60).sum())
-        sys.stdout.write(
-            f"wrote {out_path} ({image.shape[1]}x{image.shape[0]}), "
-            f"{lit_pixels} non-dark pixels\n",
-        )
-        glfw.set_window_should_close(window, True)
-
-    def end_frame(window: typing.Any, impl: typing.Any) -> None:
-        """``cayley_gl.end_frame``, with the capture before or after ImGui is drawn."""
-        frames[0] += 1
-        capture: bool = frames[0] == CAPTURED_FRAME
-        if capture and not with_imgui:
-            save(window)
-        cayley_gl.imgui.render()
-        impl.render(cayley_gl.imgui.get_draw_data())
-        if capture and with_imgui:
-            save(window)
-        glfw.swap_buffers(window)
-
-    cayley_gl.end_frame = end_frame  # ty: ignore[invalid-assignment]
+    render_probe_common.capture_frame(out_path, with_imgui)
     grapher2d.run(
         example.FUNCTIONS,
         title="probe",
@@ -144,27 +74,6 @@ def shot(
     )
 
 
-def diff(first_path: pathlib.Path, second_path: pathlib.Path) -> None:
-    """Print the number of pixels that differ and the box that holds them."""
-    first: np.ndarray = np.asarray(Image.open(first_path).convert("RGB")).astype(int)
-    second: np.ndarray = np.asarray(Image.open(second_path).convert("RGB")).astype(int)
-    if first.shape != second.shape:
-        sys.stdout.write(f"sizes differ: {first.shape} and {second.shape}\n")
-        return
-    differs: np.ndarray = np.abs(first - second).sum(axis=2) > 0
-    count: int = int(differs.sum())
-    if count == 0:
-        sys.stdout.write("0 pixels differ\n")
-        return
-    rows: np.ndarray = np.flatnonzero(differs.any(axis=1))
-    columns: np.ndarray = np.flatnonzero(differs.any(axis=0))
-    sys.stdout.write(
-        f"{count} pixels differ, in columns {columns[0]}..{columns[-1]} "
-        f"and rows {rows[0]}..{rows[-1]} of a "
-        f"{first.shape[1]}x{first.shape[0]} picture\n",
-    )
-
-
 def main(arguments: typing.Sequence[str]) -> None:
     """Run the subcommand named by ``arguments[0]``."""
     match arguments:
@@ -173,17 +82,10 @@ def main(arguments: typing.Sequence[str]) -> None:
                 out_path=pathlib.Path(out),
                 with_layer="plain" not in modes,
                 with_imgui="imgui" in modes,
-                selected_term=next(
-                    (
-                        int(mode.removeprefix("select="))
-                        for mode in modes
-                        if mode.startswith("select=")
-                    ),
-                    None,
-                ),
+                selected_term=render_probe_common.selected_term(modes),
             )
         case ["diff", first, second]:
-            diff(pathlib.Path(first), pathlib.Path(second))
+            render_probe_common.diff(pathlib.Path(first), pathlib.Path(second))
         case _:
             sys.stdout.write(__doc__ or "")
             sys.exit(2)

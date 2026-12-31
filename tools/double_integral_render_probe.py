@@ -10,96 +10,91 @@
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
 # Lesser General Public License (the LICENSE file in this repository)
 # for more details.
+"""Render one frame of the double-integral grapher's parts headless, as a PNG.
 
-"""Render one frame of the double integral grapher's split panes headless.
+Usage (inside the container, with DISPLAY set to an Xvfb)::
 
-Usage (inside the container, with DISPLAY set to an Xvfb):
-    python tools/double_integral_render_probe.py OUT.png [INTEGRAND_INDEX]
+    PROBE=tools/double_integral_render_probe.py
+    python $PROBE shot OUT.png [prisms|plain] [scene|imgui] [surface=K]
+    python $PROBE diff A.png B.png
 
-Runs the real :func:`gacalc.gl.double_integral.run`, with the prisms on
-and the TeX labels off.  After a few frames it reads the framebuffer with
-``glReadPixels`` (a screenshot of an llvmpipe window is black), writes the
-PNG and closes the window.
+``shot`` runs the real :func:`gacalc.gl.grapher3d.run` on the runner's
+integrands, with the prism layer (``prisms``, the default) or without it
+(``plain``), TeX labels off and no saved window layout, and saves frame 6.
+``scene`` (the default) leaves Dear ImGui out of the picture, ``imgui`` has it.
+``surface=K`` shows integrand ``K``.
+
+``diff`` prints how many pixels differ between two such pictures and the box that
+holds them, in pixels from the top left.
 """
 
 import dataclasses
-import importlib.machinery
-import importlib.util
 import pathlib
 import sys
 import types
 import typing
 
-import glfw
-import numpy as np
-import OpenGL.GL as GL
-from PIL import Image
+import render_probe_common
 
-from gacalc.gl import cayley_gl, double_integral
+from gacalc.gl import double_integral, grapher3d
 
 
-def main(out_path: pathlib.Path, integrand_index: int) -> None:
-    """Run the grapher with the prisms on, and save frame 6 as ``out_path``."""
-    repo_root: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
-    example_spec: importlib.machinery.ModuleSpec | None = (
-        importlib.util.spec_from_file_location(
-            "double_integral_example",
-            repo_root / "examples" / "double_integral.py",
-        )
-    )
-    assert example_spec is not None and example_spec.loader is not None
-    example: types.ModuleType = importlib.util.module_from_spec(example_spec)
-    example_spec.loader.exec_module(example)
+def shot(
+    out_path: pathlib.Path,
+    with_prisms: bool,
+    with_imgui: bool,
+    surface_index: int,
+) -> None:
+    """Run the 3D grapher on the runner's integrands and save one frame."""
+    example: types.ModuleType = render_probe_common.load_example("double_integral")
 
     @dataclasses.dataclass
-    class ProbeView(double_integral.View):
-        """The grapher's view state, starting with the prisms on."""
+    class ProbeView(grapher3d.View3D):
+        """The grapher's view state, on the chosen surface, TeX labels off."""
 
-        current: int = integrand_index
-        show_prisms: bool = True
-        show_surface: bool = False
+        current: int = surface_index
         show_labels: bool = False
-        nx: int = 4
-        ny: int = 4
 
-    double_integral.View = ProbeView  # ty: ignore[invalid-assignment]
-    real_end_frame: typing.Callable[..., None] = cayley_gl.end_frame
-    frames: list[int] = [0]
+    grapher3d.View3D = ProbeView  # ty: ignore[invalid-assignment]
+    render_probe_common.capture_frame(out_path, with_imgui)
+    grapher3d.run(
+        [
+            grapher3d.Surface(
+                fn=integrand.fn,
+                label=integrand.label,
+                color=integrand.color,
+                latex=integrand.latex,
+            )
+            for integrand in example.INTEGRANDS
+        ],
+        title="probe",
+        layers=[double_integral.prism_layer()] if with_prisms else [],
+    )
 
-    def end_frame(window: typing.Any, impl: typing.Any) -> None:
-        frames[0] += 1
-        if frames[0] == 6:
-            width: int
-            height: int
-            width, height = glfw.get_framebuffer_size(window)
-            GL.glPixelStorei(GL.GL_PACK_ALIGNMENT, 1)
-            raw: bytes = GL.glReadPixels(
-                0,
-                0,
-                width,
-                height,
-                GL.GL_RGB,
-                GL.GL_UNSIGNED_BYTE,
-            )
-            image: np.ndarray = np.frombuffer(raw, dtype=np.uint8).reshape(
-                height,
-                width,
-                3,
-            )
-            Image.fromarray(np.flipud(image)).save(out_path)
-            lit_pixels: int = int((image.sum(axis=2) > 60).sum())
-            sys.stdout.write(
-                f"wrote {out_path} ({width}x{height}), {lit_pixels} non-dark pixels\n"
-            )
-            glfw.set_window_should_close(window, True)
-        real_end_frame(window, impl)
 
-    cayley_gl.end_frame = end_frame  # ty: ignore[invalid-assignment]
-    double_integral.run(example.INTEGRANDS, title="probe")
+def main(arguments: typing.Sequence[str]) -> None:
+    """Run the subcommand named by ``arguments[0]``."""
+    match arguments:
+        case ["shot", out, *modes]:
+            shot(
+                out_path=pathlib.Path(out),
+                with_prisms="plain" not in modes,
+                with_imgui="imgui" in modes,
+                surface_index=next(
+                    (
+                        int(mode.removeprefix("surface="))
+                        for mode in modes
+                        if mode.startswith("surface=")
+                    ),
+                    0,
+                ),
+            )
+        case ["diff", first, second]:
+            render_probe_common.diff(pathlib.Path(first), pathlib.Path(second))
+        case _:
+            sys.stdout.write(__doc__ or "")
+            sys.exit(2)
 
 
 if __name__ == "__main__":
-    main(
-        out_path=pathlib.Path(sys.argv[1]),
-        integrand_index=int(sys.argv[2]) if len(sys.argv) > 2 else 0,
-    )
+    main(sys.argv[1:])
