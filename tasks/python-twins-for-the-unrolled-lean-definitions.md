@@ -16,16 +16,17 @@ formula with the grades filled in, and proves each equal to its coordinates. Non
 those theorems has its symbolic-Python twin, the second of the three forms `CLAUDE.md`
 asks of every result. Write one test per theorem in `tests/test_lean_twins.py`, each
 computing the same identity with symbolic coefficients and carrying the same `twin:`
-comment as the Lean. Done when every theorem in the table has a twin test that passes
-in `make test`, and `git grep 'twin: GacalcProofs.G2.inner_table'` finds both sides.
+comment as the Lean. Done when every theorem in the table has a twin test that passes in
+`make test`, and `git grep 'twin: GacalcProofs.G2.inner_table'` finds both sides.
 
 ## Context
 
 - **The rule:** `CLAUDE.md`, "Every piece of math comes in three forms", and
   `tasks/reference/lean-python-notebook-workflow.md` (the `twin:` convention; "verify,
   don't derive").
-- **The model:** `tests/test_lean_twins.py`. Each test has `# twin: <qualified Lean
-  name>` above it, and the Lean theorem has the same comment above it.
+- **The model:** `tests/test_lean_twins.py`. Each test has
+  `# twin: <qualified Lean name>` above it, and the Lean theorem has the same comment
+  above it.
 - **Why they are missing:** the Lean work of 2026-12-31
   (`tasks/archive/2026/12/31/lean-wedge-as-the-unrolled-sum-over-grades.md`, and the
   inner-product task archived the same day) changed no Python, and its record lists the
@@ -53,8 +54,8 @@ in `make test`, and `git grep 'twin: GacalcProofs.G2.inner_table'` finds both si
 
 `A_r` is `A.r_vector_part(r)`, with `A` and `B` general symbolic elements.
 
-**Later theorems join the table as they are written** (each task says where): the sum
-of the grade parts and the expanded product (`tasks/lean-chain-shared-links.md`), and
+**Later theorems join the table as they are written** (each task says where): the sum of
+the grade parts and the expanded product (`tasks/lean-chain-shared-links.md`), and
 `mul_table` and the distributive laws
 (`tasks/lean-mul-as-the-sum-over-basis-blades.md`). Whoever finishes one of those tasks
 adds its rows here, or its twins directly.

@@ -8,10 +8,10 @@
 
 **Created:** 2026-12-31
 
-**Depends on:** `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md` (finished
-first: both rewrite `G1.lean`, `G2.lean` and `G3.lean`). **Before:**
-`tasks/lean-chain-shared-links.md`, whose expanded product is stated below `mul_add` and
-`add_mul`.
+**Depends on:** `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md` (done
+2026-12-31; it came first because both rewrite `G1.lean`, `G2.lean` and `G3.lean`).
+**Before:** `tasks/lean-chain-shared-links.md`, whose expanded product is stated below
+`mul_add` and `add_mul`.
 
 ## BLUF
 

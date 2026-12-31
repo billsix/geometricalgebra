@@ -5,14 +5,16 @@
 **Blocked on:** the maintainer reading two equations in his hardcover copy (five
 minutes)
 
-**Recheck:** `grep -n -A3 'id = "reverse-sign-by-grade"' tasks/sources/hestenes-sobczyk.toml`;
+**Recheck:**
+`grep -n -A3 'id = "reverse-sign-by-grade"' tasks/sources/hestenes-sobczyk.toml`;
 cleared when it shows `page_verified = true`
 
 **Priority:** 8
 
 **Difficulty:** 1
 
-**Created:** 2026-12-31 (asked for by William Emerison Six <billsix@gmail.com>, 2026-12-31)
+**Created:** 2026-12-31 (asked for by William Emerison Six <billsix@gmail.com>,
+2026-12-31)
 
 ## BLUF
 
@@ -44,8 +46,8 @@ of them carries the page and number he read.
   `⟨Ã⟩_r = (-1)^(r * (r - 1) / 2) * ⟨A⟩_r`. So grades 0 and 1 keep their sign, grades 2
   and 3 change it, grades 4 and 5 keep it.
 - **Why it matters:** `reverse` in `proofs/GacalcProofs/G1.lean`, `G2.lean` and
-  `G3.lean` is now defined as exactly this, written out:
-  `⟨a⟩₀ + ⟨a⟩₁ − ⟨a⟩₂ − ⟨a⟩₃`. The definition's doc comment cites the book for it.
+  `G3.lean` is now defined as exactly this, written out: `⟨a⟩₀ + ⟨a⟩₁ − ⟨a⟩₂ − ⟨a⟩₃`.
+  The definition's doc comment cites the book for it.
 - **What is cited today:** the outline entry `reverse-sign-by-grade`, page 5,
   `page_verified = false`, no equation number. The page was copied from the entry
   `reverse` (page 5, verified), because `src/gacalc/base.py`'s `reverse` docstring says
@@ -62,9 +64,9 @@ of them carries the page and number he read.
 
 ## Citation 2: a multivector is the sum of its grade parts
 
-- **What the equation states, in this project's notation:** `A = ⟨A⟩₀ + ⟨A⟩₁ + ⟨A⟩₂ +
-  …`, the sum over every grade `r` of the grade-`r` part. - **Why it matters:** it is
-  the first step of every chain that breaks a product down
+- **What the equation states, in this project's notation:**
+  `A = ⟨A⟩₀ + ⟨A⟩₁ + ⟨A⟩₂ + …`, the sum over every grade `r` of the grade-`r` part. -
+  **Why it matters:** it is the first step of every chain that breaks a product down
   (`tasks/lean-chain-shared-links.md`), and the book page on the product starts from it
   (`tasks/book-geometric-product-by-grades-then-distribution.md`). - **What is cited
   today:** the maintainer gave it as "page 3 equation 1.9" in conversation on

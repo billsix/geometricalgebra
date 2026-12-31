@@ -48,8 +48,9 @@ In `Gn.lean`, for every `n`:
 `fun S => (sign S S : ℝ) * A S`, a sign for each blade. State that it is the signed sum
 of grade parts,
 `reverse A = ∑ r ∈ range (n + 1), ((-1 : ℝ) ^ (r * (r - 1) / 2)) • gradePart r A`, so
-that the unrolled `G2.reverse` and `G3.reverse` read as this with the grades filled in.
-It needs `sign S S = (-1) ^ (S.card * (S.card - 1) / 2)`, which is not in the tree; look
+that the unrolled `G1.reverse`, `G2.reverse` and `G3.reverse` (written as that sum since
+2026-12-31, each with its `reverse_table`) read as this with the grades filled in. It
+needs `sign S S = (-1) ^ (S.card * (S.card - 1) / 2)`, which is not in the tree; look
 for it in `Gn.lean` section 3 before proving it. If the general `n` does not go through
 in a day's work, state it for `n = 2` and `n = 3` (the blades are finitely many, so
 `decide` on the signs), say so in the reference document, and leave the general one in

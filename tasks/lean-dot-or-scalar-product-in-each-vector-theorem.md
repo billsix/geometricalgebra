@@ -12,8 +12,9 @@
 2026-12-31), after answer 6 of
 `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`
 
-**Depends on:** `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md` (it renames
-today's `dot` to `scalarProduct` and adds `inner` and the new `dot`)
+**Depends on:** `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md` (done
+2026-12-31: it renamed what was `dot` to `scalarProduct` and added `inner` and the new
+`dot`)
 
 ## BLUF
 
