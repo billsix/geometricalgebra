@@ -1,16 +1,20 @@
+import GacalcProofs.G1
 import GacalcProofs.GnAngle
 import GacalcProofs.Trig
 
-/-! # The hand-written 𝒢₂ and 𝒢₃ are 𝒢ₙ at `n = 2` and `n = 3`
+/-! # The hand-written 𝒢₁, 𝒢₂ and 𝒢₃ are 𝒢ₙ at `n = 1`, `n = 2` and `n = 3`
 
-    `toG2` and `toG3` read a `Gn 2` or `Gn 3` as the coefficient structures of `G2.lean` and
-    `G3.lean`, and `ofG2` and `ofG3` go back. Each operation of 𝒢ₙ becomes the one written out there:
+    `toG1`, `toG2` and `toG3` read a `Gn 1`, `Gn 2` or `Gn 3` as the coefficient structures of
+    `G1.lean`, `G2.lean` and `G3.lean`, and `ofG1`, `ofG2` and `ofG3` go back. Each operation of 𝒢ₙ
+    becomes the one written out there, for all multivectors:
 
-    * the product (`toG2_mul`, `toG3_mul`; the two proofs are tables, each coefficient of the
-      product, one line per blade);
+    * the product (`toG2_mul`; the three proofs are tables, each coefficient of the product, one
+      line per blade);
     * the sum, difference, negative and scalar multiple, `1`, and the reverse;
-    * `|A|²`, the magnitude, and the dot product;
-    * the wedge of two vectors (`toG2_wedge`, `toG3_wedge`).
+    * `|A|²`, the magnitude, and the scalar product;
+    * the grade part, and the outer and inner products (`toG2_gradePart`, `toG2_outer`,
+      `toG2_inner`), whose definitions in `G2.lean` are Hestenes' sums with the grades filled in;
+    * the wedge of two vectors (`toG2_wedge`), which is the outer product of them.
 
     So `Trig.lean`'s `cos_between` and `sin_between`, which are defined as `a·b / (|a|*|b|)` and
     `|a∧b| / (|a|*|b|)`, are the cosine and sine of the right triangle's angle of `GnAngle.lean`
@@ -33,6 +37,178 @@ theorem sum_range_three {M : Type*} [AddCommMonoid M] (f : ℕ → M) :
 theorem sum_range_four {M : Type*} [AddCommMonoid M] (f : ℕ → M) :
     ∑ r ∈ range 4, f r = f 0 + f 1 + f 2 + f 3 := by
   simp [Finset.sum_range_succ]
+
+/-! ### 𝒢₁ -/
+
+/-- The 2 blades of 𝒢₁, listed. -/
+theorem univ_blade1 : (univ : Finset (Blade 1)) = {(∅ : Blade 1), ({0} : Blade 1)} := by decide
+
+/-- A sum over the blades of 𝒢₁, written out. -/
+theorem sum_blade1 (f : Blade 1 → ℝ) : ∑ S, f S = f (∅ : Blade 1) + f ({0} : Blade 1) := by
+  rw [univ_blade1, Finset.sum_insert (by decide), Finset.sum_singleton]
+
+/-- Read a `Gn 1` as the hand-written `G1`. -/
+def toG1 (A : Gn 1) : GacalcProofs.G1 := ⟨A (∅ : Blade 1), A ({0} : Blade 1)⟩
+
+/-- **The general product at `n = 1` is the product written out in `G1.lean`.** -/
+theorem toG1_mul (A B : Gn 1) : toG1 (A * B) = GacalcProofs.G1.mul (toG1 A) (toG1 B) := by
+  have h0 : (A * B) (∅ : Blade 1) = A (∅ : Blade 1) * B (∅ : Blade 1) + A ({0} : Blade 1) * B ({0} : Blade 1) := by
+    rw [mul_apply, sum_blade1]
+    simp only [show (∅ : Blade 1) ∆ (∅ : Blade 1) = (∅ : Blade 1) from by decide, show ({0} : Blade 1) ∆ (∅ : Blade 1) = ({0} : Blade 1) from by decide]
+    simp only [show sign (∅ : Blade 1) (∅ : Blade 1) = 1 from by decide, show sign ({0} : Blade 1) ({0} : Blade 1) = 1 from by decide]
+    push_cast; ring
+  have h1 : (A * B) ({0} : Blade 1) = A (∅ : Blade 1) * B ({0} : Blade 1) + A ({0} : Blade 1) * B (∅ : Blade 1) := by
+    rw [mul_apply, sum_blade1]
+    simp only [show (∅ : Blade 1) ∆ ({0} : Blade 1) = ({0} : Blade 1) from by decide, show ({0} : Blade 1) ∆ ({0} : Blade 1) = (∅ : Blade 1) from by decide]
+    simp only [show sign (∅ : Blade 1) ({0} : Blade 1) = 1 from by decide, show sign ({0} : Blade 1) (∅ : Blade 1) = 1 from by decide]
+    push_cast; ring
+  ext <;> simp only [toG1, GacalcProofs.G1.mul_table, h0, h1] <;> ring
+
+theorem toG1_add (A B : Gn 1) : toG1 (A + B) = G1.add (toG1 A) (toG1 B) := rfl
+theorem toG1_sub (A B : Gn 1) : toG1 (A - B) = G1.sub (toG1 A) (toG1 B) := rfl
+theorem toG1_neg (A : Gn 1) : toG1 (-A) = G1.neg (toG1 A) := rfl
+theorem toG1_smul (k : ℝ) (A : Gn 1) : toG1 (k • A) = G1.smul k (toG1 A) := rfl
+
+theorem toG1_one : toG1 (1 : Gn 1) = G1.one := by
+  ext <;> simp [toG1, G1.one, one_apply]
+
+/-- The reverse changes nothing in 𝒢₁, as `G1.reverse_table` says. -/
+theorem toG1_reverse (A : Gn 1) : toG1 (reverse A) = G1.reverse (toG1 A) := by
+  ext <;> simp [toG1, G1.reverse_table, reverse, show sign (∅ : Blade 1) (∅ : Blade 1) = 1 from by decide,
+    show sign ({0} : Blade 1) ({0} : Blade 1) = 1 from by decide]
+
+/-- `G1.lean` takes the plain-number part of `A*A~`, 𝒢ₙ of `A~*A`; they are the same number. -/
+theorem toG1_normSq (A : Gn 1) : G1.normSq (toG1 A) = normSq A := by
+  rw [normSq, scalar_mul_comm, G1.normSq, ← toG1_reverse, ← toG1_mul]; rfl
+
+theorem toG1_magnitude (A : Gn 1) : G1.magnitude (toG1 A) = magnitude A := by
+  rw [G1.magnitude, toG1_normSq]; rfl
+
+theorem toG1_scalarProduct (a b : Gn 1) : G1.scalarProduct (toG1 a) (toG1 b) = scalarProduct a b := by
+  rw [G1.scalarProduct, ← toG1_mul]; rfl
+
+theorem isVector_toG1 {a : Gn 1} (ha : IsVector a) : G1.IsVector (toG1 a) :=
+  ha _ (by decide)
+
+/-- The grade part: the coefficients on the blades of `r` basis vectors, as `G1.lean` lists them. -/
+theorem toG1_gradePart (r : ℕ) (A : Gn 1) :
+    toG1 (gradePart r A) = G1.rVectorPart r (toG1 A) := by
+  rcases r with _ | _ | r <;> ext <;> simp [toG1, gradePart, G1.rVectorPart,
+    show (∅ : Blade 1).card = 0 from by decide,
+    show ({0} : Blade 1).card = 1 from by decide]
+
+-- chain
+/-- **The outer product of any two multivectors of 𝒢₁** (H&S eq. 1.22) is `G1.wedge`: the double
+    sum over grades, written out, is its definition. -/
+theorem toG1_outer (A B : Gn 1) : toG1 (outer A B) = G1.wedge (toG1 A) (toG1 B) := by
+  calc toG1 (outer A B)
+    -- the definition of the outer product at `n = 1`
+    _ = toG1 (∑ r ∈ range 2, ∑ s ∈ range 2, gradePart (r + s) (gradePart r A * gradePart s B)) := rfl
+    -- the sum written out, four terms
+    _ = toG1 ((gradePart (0 + 0) (gradePart 0 A * gradePart 0 B) + gradePart (0 + 1) (gradePart 0 A * gradePart 1 B))
+          + (gradePart (1 + 0) (gradePart 1 A * gradePart 0 B) + gradePart (1 + 1) (gradePart 1 A * gradePart 1 B))) := by
+        rw [sum_range_two, sum_range_two, sum_range_two]
+    -- sums, grade parts and products become those of `G1.lean`
+    _ = G1.add
+          (G1.add (G1.rVectorPart (0 + 0) (G1.mul (G1.rVectorPart 0 (toG1 A)) (G1.rVectorPart 0 (toG1 B))))
+            (G1.rVectorPart (0 + 1) (G1.mul (G1.rVectorPart 0 (toG1 A)) (G1.rVectorPart 1 (toG1 B)))))
+          (G1.add (G1.rVectorPart (1 + 0) (G1.mul (G1.rVectorPart 1 (toG1 A)) (G1.rVectorPart 0 (toG1 B))))
+            (G1.rVectorPart (1 + 1) (G1.mul (G1.rVectorPart 1 (toG1 A)) (G1.rVectorPart 1 (toG1 B))))) := by
+        simp only [toG1_add, toG1_gradePart, toG1_mul]
+    -- which is the definition of the wedge there
+    _ = G1.wedge (toG1 A) (toG1 B) := rfl
+
+-- chain
+/-- **The inner product of any two multivectors of 𝒢₁** (H&S eq. 1.21) is `G1.inner`: the double
+    sum over grades, written out from grade 1, is its definition. -/
+theorem toG1_inner (A B : Gn 1) : toG1 (inner A B) = G1.inner (toG1 A) (toG1 B) := by
+  calc toG1 (inner A B)
+    -- the definition of the inner product at `n = 1`
+    _ = toG1 (∑ r ∈ range 2, ∑ s ∈ range 2, if r = 0 ∨ s = 0 then 0 else
+          gradePart (max r s - min r s) (gradePart r A * gradePart s B)) := rfl
+    -- the sum written out, four terms
+    _ = toG1 (((if 0 = 0 ∨ 0 = 0 then 0 else
+              gradePart (max 0 0 - min 0 0) (gradePart 0 A * gradePart 0 B)) + (if 0 = 0 ∨ 1 = 0 then 0 else
+              gradePart (max 0 1 - min 0 1) (gradePart 0 A * gradePart 1 B)))
+          + ((if 1 = 0 ∨ 0 = 0 then 0 else
+              gradePart (max 1 0 - min 1 0) (gradePart 1 A * gradePart 0 B)) + (if 1 = 0 ∨ 1 = 0 then 0 else
+              gradePart (max 1 1 - min 1 1) (gradePart 1 A * gradePart 1 B)))) := by
+        rw [sum_range_two, sum_range_two, sum_range_two]
+    -- a term with a grade 0 is 0, and `|r − s|` is a number
+    _ = toG1 ((0 + 0)
+          + (0 + gradePart 0 (gradePart 1 A * gradePart 1 B))) := rfl
+    -- adding 0 changes nothing: one term is left
+    _ = toG1 ((gradePart 0 (gradePart 1 A * gradePart 1 B))) := by
+        simp only [add_zero, zero_add]
+    -- grade parts and products become those of `G1.lean`
+    _ = G1.rVectorPart 0 (G1.mul (G1.rVectorPart 1 (toG1 A)) (G1.rVectorPart 1 (toG1 B))) := by
+        simp only [toG1_gradePart, toG1_mul]
+    -- which is the definition of the inner product there
+    _ = G1.inner (toG1 A) (toG1 B) := rfl
+
+theorem toG1_dot (A B : Gn 1) : toG1 (dot A B) = G1.dot (toG1 A) (toG1 B) := toG1_inner A B
+
+/-- Write a hand-written `G1` as a `Gn 1`. -/
+noncomputable def ofG1 (a : G1) : Gn 1 := fun S => if S = (∅ : Blade 1) then a.s else a.c1
+
+/-- Every `G1` is a `Gn 1` read by `toG1` … -/
+theorem toG1_ofG1 (a : G1) : toG1 (ofG1 a) = a := by
+  ext <;> simp (decide := true) [toG1, ofG1]
+
+/-- … and exactly one. -/
+theorem ofG1_toG1 (A : Gn 1) : ofG1 (toG1 A) = A := by
+  ext S
+  have hS := Finset.mem_univ S
+  rw [univ_blade1] at hS
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hS
+  rcases hS with rfl | rfl <;> simp (decide := true) [toG1, ofG1]
+
+/-- A vector of `G1.lean` is a vector of 𝒢ₙ: the converse of `isVector_toG1`. -/
+theorem isVector_ofG1 {a : G1} (ha : G1.IsVector a) : IsVector (ofG1 a) := by
+  unfold G1.IsVector at ha
+  intro S hS
+  have hS' := Finset.mem_univ S
+  rw [univ_blade1] at hS'
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hS'
+  rcases hS' with rfl | rfl <;>
+    first
+    | exact absurd (by decide) hS
+    | simpa (decide := true) [ofG1] using ha
+
+/-! ### Named facts for the chains at `n = 1`: the basis blades, and a vector in coordinates -/
+
+namespace Dim1
+
+scoped notation "e₁" => e ({0} : Blade 1)
+
+/-! The products of the basis vectors. -/
+
+theorem e1_mul_e1 : e₁ * e₁ = 1 := by
+  rw [e_mul_e, show sign ({0} : Blade 1) {0} = 1 from by decide,
+    show ({0} : Blade 1) ∆ {0} = ∅ from by decide, e_empty]; norm_num
+
+/-- A vector of 𝒢₁ in coordinates. -/
+theorem vector_eq_coords {a : Gn 1} (ha : IsVector a) :
+    a = a ({0} : Blade 1) • e₁ := by
+  ext S
+  have hS := Finset.mem_univ S
+  rw [univ_blade1] at hS
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hS
+  rcases hS with rfl | rfl <;>
+    simp (decide := true) [e, ha (∅ : Blade 1) (by decide)]
+
+end Dim1
+
+/-! `toG1` of each basis blade, and of a vector given by its coordinates. -/
+
+theorem toG1_e1 : toG1 (e ({0} : Blade 1)) = G1.e_1 := by
+  ext <;> simp (decide := true) [toG1, e, G1.e_1]
+theorem toG1_vec (x : Fin 1 → ℝ) : toG1 (vec x) = G1.vec (x 0) := by
+  ext
+  · exact isVector_vec x _ (by decide)
+  · exact vec_singleton x 0
+
+/-! ### 𝒢₂ -/
 
 /-- The 4 blades of 𝒢₂, listed. -/
 theorem univ_blade2 : (univ : Finset (Blade 2)) = {(∅ : Blade 2), ({0} : Blade 2), ({1} : Blade 2), ({0, 1} : Blade 2)} := by decide
@@ -98,17 +274,107 @@ theorem toG2_scalarProduct (a b : Gn 2) : G2.scalarProduct (toG2 a) (toG2 b) = s
 theorem isVector_toG2 {a : Gn 2} (ha : IsVector a) : G2.IsVector (toG2 a) :=
   ⟨ha _ (by decide), ha _ (by decide)⟩
 
-/-- The wedge of two vectors, the grade-2 part of `a*b`, is the wedge written out in `G2.lean`. -/
+/-- The grade part: the coefficients on the blades of `r` basis vectors, as `G2.lean` lists them. -/
+theorem toG2_gradePart (r : ℕ) (A : Gn 2) :
+    toG2 (gradePart r A) = G2.rVectorPart r (toG2 A) := by
+  rcases r with _ | _ | _ | r <;> ext <;> simp [toG2, gradePart, G2.rVectorPart, G2.add, G2.smul, G2.one, G2.e_1, G2.e_2, G2.e_12,
+    show (∅ : Blade 2).card = 0 from by decide,
+    show ({0} : Blade 2).card = 1 from by decide,
+    show ({1} : Blade 2).card = 1 from by decide,
+    show ({0, 1} : Blade 2).card = 2 from by decide]
+
+-- chain
+/-- **The outer product of any two multivectors of 𝒢₂** (H&S eq. 1.22) is `G2.wedge`: the double
+    sum over grades, written out, is its definition. -/
+theorem toG2_outer (A B : Gn 2) : toG2 (outer A B) = G2.wedge (toG2 A) (toG2 B) := by
+  calc toG2 (outer A B)
+    -- the definition of the outer product at `n = 2`
+    _ = toG2 (∑ r ∈ range 3, ∑ s ∈ range 3, gradePart (r + s) (gradePart r A * gradePart s B)) := rfl
+    -- the sum written out, nine terms
+    _ = toG2 ((gradePart (0 + 0) (gradePart 0 A * gradePart 0 B)
+              + gradePart (0 + 1) (gradePart 0 A * gradePart 1 B)
+              + gradePart (0 + 2) (gradePart 0 A * gradePart 2 B))
+          + (gradePart (1 + 0) (gradePart 1 A * gradePart 0 B)
+              + gradePart (1 + 1) (gradePart 1 A * gradePart 1 B)
+              + gradePart (1 + 2) (gradePart 1 A * gradePart 2 B))
+          + (gradePart (2 + 0) (gradePart 2 A * gradePart 0 B)
+              + gradePart (2 + 1) (gradePart 2 A * gradePart 1 B)
+              + gradePart (2 + 2) (gradePart 2 A * gradePart 2 B))) := by
+        rw [sum_range_three, sum_range_three, sum_range_three, sum_range_three]
+    -- sums, grade parts and products become those of `G2.lean`
+    _ = G2.add (G2.add
+          (G2.add (G2.add (G2.rVectorPart (0 + 0) (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 0 (toG2 B))))
+            (G2.rVectorPart (0 + 1) (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 1 (toG2 B)))))
+            (G2.rVectorPart (0 + 2) (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 2 (toG2 B)))))
+          (G2.add (G2.add (G2.rVectorPart (1 + 0) (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 0 (toG2 B))))
+            (G2.rVectorPart (1 + 1) (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 1 (toG2 B)))))
+            (G2.rVectorPart (1 + 2) (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 2 (toG2 B))))))
+          (G2.add (G2.add (G2.rVectorPart (2 + 0) (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 0 (toG2 B))))
+            (G2.rVectorPart (2 + 1) (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 1 (toG2 B)))))
+            (G2.rVectorPart (2 + 2) (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 2 (toG2 B))))) := by
+        simp only [toG2_add, toG2_gradePart, toG2_mul]
+    -- which is the definition of the wedge there
+    _ = G2.wedge (toG2 A) (toG2 B) := rfl
+
+-- chain
+/-- **The inner product of any two multivectors of 𝒢₂** (H&S eq. 1.21) is `G2.inner`: the double
+    sum over grades, written out from grade 1, is its definition. -/
+theorem toG2_inner (A B : Gn 2) : toG2 (inner A B) = G2.inner (toG2 A) (toG2 B) := by
+  calc toG2 (inner A B)
+    -- the definition of the inner product at `n = 2`
+    _ = toG2 (∑ r ∈ range 3, ∑ s ∈ range 3, if r = 0 ∨ s = 0 then 0 else
+          gradePart (max r s - min r s) (gradePart r A * gradePart s B)) := rfl
+    -- the sum written out, nine terms
+    _ = toG2 (((if 0 = 0 ∨ 0 = 0 then 0 else
+              gradePart (max 0 0 - min 0 0) (gradePart 0 A * gradePart 0 B))
+              + (if 0 = 0 ∨ 1 = 0 then 0 else
+              gradePart (max 0 1 - min 0 1) (gradePart 0 A * gradePart 1 B))
+              + (if 0 = 0 ∨ 2 = 0 then 0 else
+              gradePart (max 0 2 - min 0 2) (gradePart 0 A * gradePart 2 B)))
+          + ((if 1 = 0 ∨ 0 = 0 then 0 else
+              gradePart (max 1 0 - min 1 0) (gradePart 1 A * gradePart 0 B))
+              + (if 1 = 0 ∨ 1 = 0 then 0 else
+              gradePart (max 1 1 - min 1 1) (gradePart 1 A * gradePart 1 B))
+              + (if 1 = 0 ∨ 2 = 0 then 0 else
+              gradePart (max 1 2 - min 1 2) (gradePart 1 A * gradePart 2 B)))
+          + ((if 2 = 0 ∨ 0 = 0 then 0 else
+              gradePart (max 2 0 - min 2 0) (gradePart 2 A * gradePart 0 B))
+              + (if 2 = 0 ∨ 1 = 0 then 0 else
+              gradePart (max 2 1 - min 2 1) (gradePart 2 A * gradePart 1 B))
+              + (if 2 = 0 ∨ 2 = 0 then 0 else
+              gradePart (max 2 2 - min 2 2) (gradePart 2 A * gradePart 2 B)))) := by
+        rw [sum_range_three, sum_range_three, sum_range_three, sum_range_three]
+    -- a term with a grade 0 is 0, and `|r − s|` is a number
+    _ = toG2 ((0
+              + 0
+              + 0)
+          + (0
+              + gradePart 0 (gradePart 1 A * gradePart 1 B)
+              + gradePart 1 (gradePart 1 A * gradePart 2 B))
+          + (0
+              + gradePart 1 (gradePart 2 A * gradePart 1 B)
+              + gradePart 0 (gradePart 2 A * gradePart 2 B))) := rfl
+    -- adding 0 changes nothing: four terms are left
+    _ = toG2 ((gradePart 0 (gradePart 1 A * gradePart 1 B) + gradePart 1 (gradePart 1 A * gradePart 2 B))
+          + (gradePart 1 (gradePart 2 A * gradePart 1 B) + gradePart 0 (gradePart 2 A * gradePart 2 B))) := by
+        simp only [add_zero, zero_add]
+    -- sums, grade parts and products become those of `G2.lean`
+    _ = G2.add
+          (G2.add (G2.rVectorPart 0 (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 1 (toG2 B))))
+            (G2.rVectorPart 1 (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 2 (toG2 B)))))
+          (G2.add (G2.rVectorPart 1 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 1 (toG2 B))))
+            (G2.rVectorPart 0 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 2 (toG2 B))))) := by
+        simp only [toG2_add, toG2_gradePart, toG2_mul]
+    -- which is the definition of the inner product there
+    _ = G2.inner (toG2 A) (toG2 B) := rfl
+
+theorem toG2_dot (A B : Gn 2) : toG2 (dot A B) = G2.dot (toG2 A) (toG2 B) := toG2_inner A B
+
+/-- The wedge of two vectors, the grade-2 part of `a*b`, is the wedge written out in `G2.lean`:
+    on two vectors the outer product has that one term (`outer_vec`). -/
 theorem toG2_wedge {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
     toG2 (wedge a b) = G2.wedge (toG2 a) (toG2 b) := by
-  have has : a (∅ : Blade 2) = 0 := ha _ (by decide)
-  have hac12 : a ({0, 1} : Blade 2) = 0 := ha _ (by decide)
-  have hbs : b (∅ : Blade 2) = 0 := hb _ (by decide)
-  have hbc12 : b ({0, 1} : Blade 2) = 0 := hb _ (by decide)
-  have hc12 := congrArg G2.c12 (toG2_mul a b)
-  simp only [toG2, G2.mul_table, has, hac12, hbs, hbc12] at hc12
-  ext <;> simp [toG2, G2.wedge_table, wedge, gradePart, has, hac12, hbs, hbc12, hc12,
-    show (∅ : Blade 2).card = 0 from by decide, show ({0} : Blade 2).card = 1 from by decide, show ({1} : Blade 2).card = 1 from by decide, show ({0, 1} : Blade 2).card = 2 from by decide]
+  rw [← outer_vec ha hb, toG2_outer]
 
 /-- **`Trig.lean`'s cosine is the cosine of the right triangle's angle**, at `n = 2`. -/
 theorem cos_between_toG2 {a b : Gn 2} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (hb0 : b ≠ 0)
@@ -143,6 +409,19 @@ theorem ofG2_toG2 (A : Gn 2) : ofG2 (toG2 A) = A := by
   rw [univ_blade2] at hS
   simp only [Finset.mem_insert, Finset.mem_singleton] at hS
   rcases hS with rfl | rfl | rfl | rfl <;> simp (decide := true) [toG2, ofG2]
+
+/-- A vector of `G2.lean` is a vector of 𝒢ₙ: the converse of `isVector_toG2`. -/
+theorem isVector_ofG2 {a : G2} (ha : G2.IsVector a) : IsVector (ofG2 a) := by
+  obtain ⟨hs, h12⟩ := ha
+  intro S hS
+  have hS' := Finset.mem_univ S
+  rw [univ_blade2] at hS'
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hS'
+  rcases hS' with rfl | rfl | rfl | rfl <;>
+    first
+    | exact absurd (by decide) hS
+    | simpa (decide := true) [ofG2] using hs
+    | simpa (decide := true) [ofG2] using h12
 
 /-! ### Named facts for the chains at `n = 2`: the basis blades, and a vector in coordinates -/
 
@@ -193,6 +472,8 @@ theorem toG2_vec (x : Fin 2 → ℝ) : toG2 (vec x) = G2.vec (x 0) (x 1) := by
   · exact vec_singleton x 0
   · exact vec_singleton x 1
   · exact isVector_vec x _ (by decide)
+
+/-! ### 𝒢₃ -/
 
 /-- The 8 blades of 𝒢₃, listed. -/
 theorem univ_blade3 : (univ : Finset (Blade 3)) = {(∅ : Blade 3), ({0} : Blade 3), ({1} : Blade 3), ({2} : Blade 3), ({0, 1} : Blade 3), ({0, 2} : Blade 3), ({1, 2} : Blade 3), ({0, 1, 2} : Blade 3)} := by decide
@@ -278,25 +559,155 @@ theorem toG3_scalarProduct (a b : Gn 3) : G3.scalarProduct (toG3 a) (toG3 b) = s
 theorem isVector_toG3 {a : Gn 3} (ha : IsVector a) : G3.IsVector (toG3 a) :=
   ⟨ha _ (by decide), ha _ (by decide), ha _ (by decide), ha _ (by decide), ha _ (by decide)⟩
 
-/-- The wedge of two vectors, the grade-2 part of `a*b`, is the wedge written out in `G3.lean`. -/
+/-- The grade part: the coefficients on the blades of `r` basis vectors, as `G3.lean` lists them. -/
+theorem toG3_gradePart (r : ℕ) (A : Gn 3) :
+    toG3 (gradePart r A) = G3.rVectorPart r (toG3 A) := by
+  rcases r with _ | _ | _ | _ | r <;> ext <;> simp [toG3, gradePart, G3.rVectorPart,
+    show (∅ : Blade 3).card = 0 from by decide,
+    show ({0} : Blade 3).card = 1 from by decide,
+    show ({1} : Blade 3).card = 1 from by decide,
+    show ({2} : Blade 3).card = 1 from by decide,
+    show ({0, 1} : Blade 3).card = 2 from by decide,
+    show ({0, 2} : Blade 3).card = 2 from by decide,
+    show ({1, 2} : Blade 3).card = 2 from by decide,
+    show ({0, 1, 2} : Blade 3).card = 3 from by decide]
+
+-- chain
+/-- **The outer product of any two multivectors of 𝒢₃** (H&S eq. 1.22) is `G3.wedge`: the double
+    sum over grades, written out, is its definition. -/
+theorem toG3_outer (A B : Gn 3) : toG3 (outer A B) = G3.wedge (toG3 A) (toG3 B) := by
+  calc toG3 (outer A B)
+    -- the definition of the outer product at `n = 3`
+    _ = toG3 (∑ r ∈ range 4, ∑ s ∈ range 4, gradePart (r + s) (gradePart r A * gradePart s B)) := rfl
+    -- the sum written out, sixteen terms
+    _ = toG3 ((gradePart (0 + 0) (gradePart 0 A * gradePart 0 B)
+              + gradePart (0 + 1) (gradePart 0 A * gradePart 1 B)
+              + gradePart (0 + 2) (gradePart 0 A * gradePart 2 B)
+              + gradePart (0 + 3) (gradePart 0 A * gradePart 3 B))
+          + (gradePart (1 + 0) (gradePart 1 A * gradePart 0 B)
+              + gradePart (1 + 1) (gradePart 1 A * gradePart 1 B)
+              + gradePart (1 + 2) (gradePart 1 A * gradePart 2 B)
+              + gradePart (1 + 3) (gradePart 1 A * gradePart 3 B))
+          + (gradePart (2 + 0) (gradePart 2 A * gradePart 0 B)
+              + gradePart (2 + 1) (gradePart 2 A * gradePart 1 B)
+              + gradePart (2 + 2) (gradePart 2 A * gradePart 2 B)
+              + gradePart (2 + 3) (gradePart 2 A * gradePart 3 B))
+          + (gradePart (3 + 0) (gradePart 3 A * gradePart 0 B)
+              + gradePart (3 + 1) (gradePart 3 A * gradePart 1 B)
+              + gradePart (3 + 2) (gradePart 3 A * gradePart 2 B)
+              + gradePart (3 + 3) (gradePart 3 A * gradePart 3 B))) := by
+        rw [sum_range_four, sum_range_four, sum_range_four, sum_range_four, sum_range_four]
+    -- sums, grade parts and products become those of `G3.lean`
+    _ = G3.add (G3.add (G3.add
+          (G3.add (G3.add (G3.add (G3.rVectorPart (0 + 0) (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 0 (toG3 B))))
+            (G3.rVectorPart (0 + 1) (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 1 (toG3 B)))))
+            (G3.rVectorPart (0 + 2) (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 2 (toG3 B)))))
+            (G3.rVectorPart (0 + 3) (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 3 (toG3 B)))))
+          (G3.add (G3.add (G3.add (G3.rVectorPart (1 + 0) (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 0 (toG3 B))))
+            (G3.rVectorPart (1 + 1) (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 1 (toG3 B)))))
+            (G3.rVectorPart (1 + 2) (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 2 (toG3 B)))))
+            (G3.rVectorPart (1 + 3) (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 3 (toG3 B))))))
+          (G3.add (G3.add (G3.add (G3.rVectorPart (2 + 0) (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 0 (toG3 B))))
+            (G3.rVectorPart (2 + 1) (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 1 (toG3 B)))))
+            (G3.rVectorPart (2 + 2) (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 2 (toG3 B)))))
+            (G3.rVectorPart (2 + 3) (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 3 (toG3 B))))))
+          (G3.add (G3.add (G3.add (G3.rVectorPart (3 + 0) (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 0 (toG3 B))))
+            (G3.rVectorPart (3 + 1) (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 1 (toG3 B)))))
+            (G3.rVectorPart (3 + 2) (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 2 (toG3 B)))))
+            (G3.rVectorPart (3 + 3) (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 3 (toG3 B))))) := by
+        simp only [toG3_add, toG3_gradePart, toG3_mul]
+    -- which is the definition of the wedge there
+    _ = G3.wedge (toG3 A) (toG3 B) := rfl
+
+-- chain
+/-- **The inner product of any two multivectors of 𝒢₃** (H&S eq. 1.21) is `G3.inner`: the double
+    sum over grades, written out from grade 1, is its definition. -/
+theorem toG3_inner (A B : Gn 3) : toG3 (inner A B) = G3.inner (toG3 A) (toG3 B) := by
+  calc toG3 (inner A B)
+    -- the definition of the inner product at `n = 3`
+    _ = toG3 (∑ r ∈ range 4, ∑ s ∈ range 4, if r = 0 ∨ s = 0 then 0 else
+          gradePart (max r s - min r s) (gradePart r A * gradePart s B)) := rfl
+    -- the sum written out, sixteen terms
+    _ = toG3 (((if 0 = 0 ∨ 0 = 0 then 0 else
+              gradePart (max 0 0 - min 0 0) (gradePart 0 A * gradePart 0 B))
+              + (if 0 = 0 ∨ 1 = 0 then 0 else
+              gradePart (max 0 1 - min 0 1) (gradePart 0 A * gradePart 1 B))
+              + (if 0 = 0 ∨ 2 = 0 then 0 else
+              gradePart (max 0 2 - min 0 2) (gradePart 0 A * gradePart 2 B))
+              + (if 0 = 0 ∨ 3 = 0 then 0 else
+              gradePart (max 0 3 - min 0 3) (gradePart 0 A * gradePart 3 B)))
+          + ((if 1 = 0 ∨ 0 = 0 then 0 else
+              gradePart (max 1 0 - min 1 0) (gradePart 1 A * gradePart 0 B))
+              + (if 1 = 0 ∨ 1 = 0 then 0 else
+              gradePart (max 1 1 - min 1 1) (gradePart 1 A * gradePart 1 B))
+              + (if 1 = 0 ∨ 2 = 0 then 0 else
+              gradePart (max 1 2 - min 1 2) (gradePart 1 A * gradePart 2 B))
+              + (if 1 = 0 ∨ 3 = 0 then 0 else
+              gradePart (max 1 3 - min 1 3) (gradePart 1 A * gradePart 3 B)))
+          + ((if 2 = 0 ∨ 0 = 0 then 0 else
+              gradePart (max 2 0 - min 2 0) (gradePart 2 A * gradePart 0 B))
+              + (if 2 = 0 ∨ 1 = 0 then 0 else
+              gradePart (max 2 1 - min 2 1) (gradePart 2 A * gradePart 1 B))
+              + (if 2 = 0 ∨ 2 = 0 then 0 else
+              gradePart (max 2 2 - min 2 2) (gradePart 2 A * gradePart 2 B))
+              + (if 2 = 0 ∨ 3 = 0 then 0 else
+              gradePart (max 2 3 - min 2 3) (gradePart 2 A * gradePart 3 B)))
+          + ((if 3 = 0 ∨ 0 = 0 then 0 else
+              gradePart (max 3 0 - min 3 0) (gradePart 3 A * gradePart 0 B))
+              + (if 3 = 0 ∨ 1 = 0 then 0 else
+              gradePart (max 3 1 - min 3 1) (gradePart 3 A * gradePart 1 B))
+              + (if 3 = 0 ∨ 2 = 0 then 0 else
+              gradePart (max 3 2 - min 3 2) (gradePart 3 A * gradePart 2 B))
+              + (if 3 = 0 ∨ 3 = 0 then 0 else
+              gradePart (max 3 3 - min 3 3) (gradePart 3 A * gradePart 3 B)))) := by
+        rw [sum_range_four, sum_range_four, sum_range_four, sum_range_four, sum_range_four]
+    -- a term with a grade 0 is 0, and `|r − s|` is a number
+    _ = toG3 ((0 + 0 + 0 + 0)
+          + (0
+              + gradePart 0 (gradePart 1 A * gradePart 1 B)
+              + gradePart 1 (gradePart 1 A * gradePart 2 B)
+              + gradePart 2 (gradePart 1 A * gradePart 3 B))
+          + (0
+              + gradePart 1 (gradePart 2 A * gradePart 1 B)
+              + gradePart 0 (gradePart 2 A * gradePart 2 B)
+              + gradePart 1 (gradePart 2 A * gradePart 3 B))
+          + (0
+              + gradePart 2 (gradePart 3 A * gradePart 1 B)
+              + gradePart 1 (gradePart 3 A * gradePart 2 B)
+              + gradePart 0 (gradePart 3 A * gradePart 3 B))) := rfl
+    -- adding 0 changes nothing: nine terms are left
+    _ = toG3 ((gradePart 0 (gradePart 1 A * gradePart 1 B)
+              + gradePart 1 (gradePart 1 A * gradePart 2 B)
+              + gradePart 2 (gradePart 1 A * gradePart 3 B))
+          + (gradePart 1 (gradePart 2 A * gradePart 1 B)
+              + gradePart 0 (gradePart 2 A * gradePart 2 B)
+              + gradePart 1 (gradePart 2 A * gradePart 3 B))
+          + (gradePart 2 (gradePart 3 A * gradePart 1 B)
+              + gradePart 1 (gradePart 3 A * gradePart 2 B)
+              + gradePart 0 (gradePart 3 A * gradePart 3 B))) := by
+        simp only [add_zero, zero_add]
+    -- sums, grade parts and products become those of `G3.lean`
+    _ = G3.add (G3.add
+          (G3.add (G3.add (G3.rVectorPart 0 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 1 (toG3 B))))
+            (G3.rVectorPart 1 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 2 (toG3 B)))))
+            (G3.rVectorPart 2 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 3 (toG3 B)))))
+          (G3.add (G3.add (G3.rVectorPart 1 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 1 (toG3 B))))
+            (G3.rVectorPart 0 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 2 (toG3 B)))))
+            (G3.rVectorPart 1 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 3 (toG3 B))))))
+          (G3.add (G3.add (G3.rVectorPart 2 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 1 (toG3 B))))
+            (G3.rVectorPart 1 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 2 (toG3 B)))))
+            (G3.rVectorPart 0 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 3 (toG3 B))))) := by
+        simp only [toG3_add, toG3_gradePart, toG3_mul]
+    -- which is the definition of the inner product there
+    _ = G3.inner (toG3 A) (toG3 B) := rfl
+
+theorem toG3_dot (A B : Gn 3) : toG3 (dot A B) = G3.dot (toG3 A) (toG3 B) := toG3_inner A B
+
+/-- The wedge of two vectors, the grade-2 part of `a*b`, is the wedge written out in `G3.lean`:
+    on two vectors the outer product has that one term (`outer_vec`). -/
 theorem toG3_wedge {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
     toG3 (wedge a b) = G3.wedge (toG3 a) (toG3 b) := by
-  have has : a (∅ : Blade 3) = 0 := ha _ (by decide)
-  have hac12 : a ({0, 1} : Blade 3) = 0 := ha _ (by decide)
-  have hac13 : a ({0, 2} : Blade 3) = 0 := ha _ (by decide)
-  have hac23 : a ({1, 2} : Blade 3) = 0 := ha _ (by decide)
-  have hac123 : a ({0, 1, 2} : Blade 3) = 0 := ha _ (by decide)
-  have hbs : b (∅ : Blade 3) = 0 := hb _ (by decide)
-  have hbc12 : b ({0, 1} : Blade 3) = 0 := hb _ (by decide)
-  have hbc13 : b ({0, 2} : Blade 3) = 0 := hb _ (by decide)
-  have hbc23 : b ({1, 2} : Blade 3) = 0 := hb _ (by decide)
-  have hbc123 : b ({0, 1, 2} : Blade 3) = 0 := hb _ (by decide)
-  have hc12 := congrArg G3.c12 (toG3_mul a b)
-  have hc13 := congrArg G3.c13 (toG3_mul a b)
-  have hc23 := congrArg G3.c23 (toG3_mul a b)
-  simp only [toG3, G3.mul_table, has, hac12, hac13, hac23, hac123, hbs, hbc12, hbc13, hbc23, hbc123] at hc12 hc13 hc23
-  ext <;> simp [toG3, G3.wedge_table, wedge, gradePart, has, hac12, hac13, hac23, hac123, hbs, hbc12, hbc13, hbc23, hbc123, hc12, hc13, hc23,
-    show (∅ : Blade 3).card = 0 from by decide, show ({0} : Blade 3).card = 1 from by decide, show ({1} : Blade 3).card = 1 from by decide, show ({2} : Blade 3).card = 1 from by decide, show ({0, 1} : Blade 3).card = 2 from by decide, show ({0, 2} : Blade 3).card = 2 from by decide, show ({1, 2} : Blade 3).card = 2 from by decide, show ({0, 1, 2} : Blade 3).card = 3 from by decide]
+  rw [← outer_vec ha hb, toG3_outer]
 
 /-- **`Trig.lean`'s cosine is the cosine of the right triangle's angle**, at `n = 3`. -/
 theorem cos_between_toG3 {a b : Gn 3} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (hb0 : b ≠ 0)
@@ -331,6 +742,22 @@ theorem ofG3_toG3 (A : Gn 3) : ofG3 (toG3 A) = A := by
   rw [univ_blade3] at hS
   simp only [Finset.mem_insert, Finset.mem_singleton] at hS
   rcases hS with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp (decide := true) [toG3, ofG3]
+
+/-- A vector of `G3.lean` is a vector of 𝒢ₙ: the converse of `isVector_toG3`. -/
+theorem isVector_ofG3 {a : G3} (ha : G3.IsVector a) : IsVector (ofG3 a) := by
+  obtain ⟨hs, h12, h13, h23, h123⟩ := ha
+  intro S hS
+  have hS' := Finset.mem_univ S
+  rw [univ_blade3] at hS'
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hS'
+  rcases hS' with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    first
+    | exact absurd (by decide) hS
+    | simpa (decide := true) [ofG3] using hs
+    | simpa (decide := true) [ofG3] using h12
+    | simpa (decide := true) [ofG3] using h13
+    | simpa (decide := true) [ofG3] using h23
+    | simpa (decide := true) [ofG3] using h123
 
 /-! ### Named facts for the chains at `n = 3`: the basis blades, and a vector in coordinates -/
 
