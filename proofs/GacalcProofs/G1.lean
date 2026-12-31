@@ -76,8 +76,28 @@ theorem add_neg_cancel (a : G1) : add a (neg a) = zero := by
 /-- The Euclidean geometric product in 𝒢₁ (`e₁² = 1`), as emitted by `derive_lean_algebra.py 1`. -/
 noncomputable def mul (a b : G1) : G1 := ⟨a.c1 * b.c1 + a.s * b.s, a.c1 * b.s + a.s * b.c1⟩
 
-/-- The outer product in 𝒢₁ (grade 0 kept, as in gacalc): there is no grade 2, so vector∧vector is 0. -/
-noncomputable def wedge (a b : G1) : G1 := ⟨a.s * b.s, a.c1 * b.s + a.s * b.c1⟩
+/-- Grade-r projection `⟨a⟩_r` on 𝒢₁ (grades 0 and 1; higher r gives 0). -/
+noncomputable def rVectorPart (r : ℕ) (a : G1) : G1 :=
+  match r with
+  | 0 => ⟨a.s, 0⟩
+  | 1 => ⟨0, a.c1⟩
+  | _ => ⟨0, 0⟩
+
+/-- The outer (wedge) product of any two multivectors of 𝒢₁ (H&S eq. 1.22):
+    `⟨⟨a⟩_r * ⟨b⟩_s⟩_(r+s)` summed over the grades `r` and `s` from 0 to 1, written
+    out. A term with `r + s` above 1 is a grade part that 𝒢₁ does not have, so it is
+    zero. This is `Gn.outer` with the dimension fixed. -/
+noncomputable def wedge (a b : G1) : G1 :=
+  add
+    (add (rVectorPart (0 + 0) (mul (rVectorPart 0 a) (rVectorPart 0 b)))
+      (rVectorPart (0 + 1) (mul (rVectorPart 0 a) (rVectorPart 1 b))))
+    (add (rVectorPart (1 + 0) (mul (rVectorPart 1 a) (rVectorPart 0 b)))
+      (rVectorPart (1 + 1) (mul (rVectorPart 1 a) (rVectorPart 1 b))))
+
+/-- `wedge` as a table of coefficients: what the sum over grades comes to, blade by blade.
+    The same table gacalc's `Gn` computes. Proofs that need coordinates rewrite with this. -/
+theorem wedge_table (a b : G1) : wedge a b = ⟨a.s * b.s, a.c1 * b.s + a.s * b.c1⟩ := by
+  simp only [wedge, rVectorPart, mul, add]; ext <;> ring
 
 /-- The reverse: grades 0 and 1 both have sign `+`, so it is the identity. -/
 def reverse (a : G1) : G1 := ⟨a.s, a.c1⟩
@@ -169,7 +189,7 @@ theorem vec_mul {a b : G1} (ha : IsVector a) (hb : IsVector b) :
 /-- **Any two 1D vectors are parallel:** their wedge is zero. -/
 theorem wedge_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : wedge a b = zero := by
   unfold IsVector at ha hb
-  simp only [wedge, zero, ha, hb]; ext <;> ring
+  simp only [wedge_table, zero, ha, hb]; ext <;> ring
 
 /-- The dot product of two vectors is the product of their coordinates, `(x e₁)·(y e₁) = x y`. -/
 theorem dot_vec (x y : ℝ) : dot (vec x) (vec y) = x * y := by simp only [dot, mul, vec]; ring
