@@ -32,8 +32,7 @@ tag `v0.4.0` is pushed, and the book repository's blocked task has been told.
   the minor number moves.
 - **Why it waited.** The release could have been cut from `master` at `d60f523a`, from a
   second checkout; the maintainer chose to hold it until the Lean work is merged, so one
-  release carries both. The Lean branch changes no version line and no changelog entry
-  of its own so far; if it adds one, it goes under `[Unreleased]` before step 1.
+  release carries both. The Lean branch changes no version line and no changelog entry.
 - **How a release is made:** `CLAUDE.md`, "Dev workflow" (`make dist`, `make release`),
   and the rules on versions and changelogs in the versioning-and-changelogs.md reference
   document of github.com/billsix/runClaudeInContainer.

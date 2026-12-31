@@ -51,4 +51,4 @@ no workflow). After 0.2.0 is on PyPI, Programming3DComputerGraphics's blocked ta
 be rechecked.
 
 As of 2026-12-26 the repository has no `v0.2.0` tag (0.3.0 is tagged); that is
-`tasks/tag-0.2.0-or-correct-the-changelog.md`.
+`tasks/archive/2026/12/31/tag-0.2.0-or-correct-the-changelog.md`.

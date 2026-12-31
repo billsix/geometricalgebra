@@ -3,7 +3,7 @@
 **Done:** 2026-12-31, on branch `lean-chains-from-gn-to-coordinates` (approved by
 William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
-**Part of:** `tasks/lean-chains-from-gn-to-coordinates.md`, step 5
+**Part of:** `tasks/archive/2026/12/31/lean-chains-from-gn-to-coordinates.md`, step 5
 
 **Source:** `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`,
 "Findings (2026-12-31)" and its open questions 1 to 5

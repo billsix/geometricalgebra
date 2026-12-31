@@ -3,7 +3,7 @@
 **Done:** 2026-12-31, on branch `lean-chains-from-gn-to-coordinates` (approved by
 William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
-**Part of:** `tasks/lean-chains-from-gn-to-coordinates.md`, step 4
+**Part of:** `tasks/archive/2026/12/31/lean-chains-from-gn-to-coordinates.md`, step 4
 
 **Source:** `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`,
 "Findings (2026-12-31)", "The missing bridges"

@@ -1,6 +1,7 @@
 # Lean: should `proj` and its companions in `G2`/`G3` be the general formulas?
 
-**Status:** proposed — needs go-ahead (one question)
+**Status:** proposed — needs go-ahead (one question, left for a later session with a
+more capable model, Fable; William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
 **Priority:** 7
 

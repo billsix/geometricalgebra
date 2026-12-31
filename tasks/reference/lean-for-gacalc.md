@@ -441,6 +441,17 @@ The deeper technical version (grade predicates vs nonzero guards vs meaning gate
 how to classify a failed delete-and-rebuild) is the "Hypotheses" section of
 `tasks/reference/lean-ga-proof-architecture.md`.
 
+## Two things no gate catches
+
+- **A changed statement.** `proofs/check.sh` fails on a `sorry`, a warning or a new
+  axiom. It passes when a theorem was deleted, or given a weaker statement or one more
+  hypothesis to make it build. After changing proofs, read `git diff` of the Lean files
+  for `theorem` lines that changed, and compare the declaration count the gate prints
+  with the count before.
+- **`lake clean` deletes Mathlib's built files too** in this version of Lake. To time a
+  clean build, remove `proofs/.lake/build` only. If Mathlib is lost, copy the image's
+  `/opt/gacalc-proofs/.lake` over `proofs/.lake`.
+
 ## Where to learn more
 
 - **Mathematics in Lean** (the standard tutorial book) and **Theorem Proving in Lean 4**

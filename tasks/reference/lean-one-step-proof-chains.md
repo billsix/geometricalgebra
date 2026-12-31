@@ -20,14 +20,13 @@ notebook).
 
 ## Where the proofs stand
 
-- 888 theorems in `proofs/GacalcProofs/`. 330 `ext <;>` proofs. 6 proofs use `calc`, one
-  per file in `G2.lean` (`e_12_sq`), `G3.lean`, `Gn.lean` (`normSq_mul_vec`),
-  `GnWedgeList.lean`, `ProjectionRotation3D.lean` and `ReciprocalFrame2D.lean`.
-  `G2.e_12_sq` is the model already in the tree: four lines, each with a comment that
-  says what the step does.
-- The path from `Gn.outer` to `G2.wedge` for two vectors is two theorems today:
-  `Gn.outer_vec` (a case split and seven `simp` calls) and `Gn.toG2_wedge` (one
-  `ext <;> simp` with thirteen facts). Neither shows an intermediate expression.
+- 1118 theorems in the 44 files of `proofs/GacalcProofs/`, 68 of them chains
+  (2026-12-31; `python tools/check_one_step_proofs.py` counts the chains). Before the
+  chains, 6 proofs used `calc`; `G2.e_12_sq`, four lines with a comment above each, was
+  the model for them.
+- Beside the chain `outer_vec_coords`, the short proofs of the same path stay:
+  `Gn.outer_vec` (a case split) and `Gn.toG2_wedge` (one `ext <;> simp`). Neither shows
+  an intermediate expression; the chains cite the second.
 
 ## The rule
 
@@ -243,8 +242,8 @@ reports in the unit of `maxHeartbeats`, whose default limit is 200000.
 | `outer_vec_coords` (chain, 7 steps) | 1864 |
 | `toG2_outer_vec` (chain, 4 steps) | 2046 |
 | the three together | 7965 |
-| `Gn.outer_vec` as it is today (copied under another name) | 1452 |
-| `Gn.toG2_wedge` as it is today (copied) | 2127 |
+| `Gn.outer_vec` (copied under another name) | 1452 |
+| `Gn.toG2_wedge` (copied) | 2127 |
 | the two together | 3579 |
 
 The chain costs 2.2 times the heartbeats of the two proofs it would replace, and both
@@ -264,8 +263,9 @@ The chains since then bear it out: `GnG2G3.lean`, which holds most of them, buil
 
 Decided 2026-12-31: links that speak only of `Gn` go in `Gn.lean`; the facts for one `n`
 and the chains go in `GnG2G3.lean`; a chain replaces the proof of the existing theorem;
-each chain gets a book page and a notebook
-(`tasks/book-pages-for-chains-from-gn-to-coordinates.md`; the first answer, that the
+each chain gets a book page and a notebook (drafted for the wedge:
+`book/docs/wedge-from-the-definition.rst`;
+`tasks/book-pages-for-chains-from-gn-to-coordinates.md`; the first answer, that the
 chains stay a Lean matter, was withdrawn the same day, since the chains are how the
 book's proofs are drafted: `tasks/reference/lean-for-gacalc.md`, "What these proofs are
 for").
