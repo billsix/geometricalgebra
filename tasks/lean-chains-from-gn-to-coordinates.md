@@ -90,8 +90,8 @@ outside our control.
   `tasks/archive/2026/12/31/lean-check-one-step-proofs-tool.md`: a report,
   `tools/check_one_step_proofs.py`, and a test that the tree's 42 chains pass it.
 - [ ] **7. The remaining operations defined in `Gn` first.**
-  `tasks/lean-gn-definitions-for-dual-inverse-projection.md` (one open question, in the
-  task).
+  `tasks/archive/2026/12/31/lean-gn-definitions-for-dual-inverse-projection.md` (one
+  open question, in the task).
 - [ ] **8. Investigation: `dot` or `scalarProduct` in each vector theorem.**
   `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`. It ends in findings and
   questions for the maintainer, not in changes.
@@ -183,6 +183,7 @@ the places where a plausible-looking result can be wrong without any gate saying
 1. Answered 2026-12-31: equation 1.9, the sum of the grade parts, is on page 3 (the
    outline entry `sum-of-grade-parts`); the reverse's sign by grade is equation 1.19 on
    page 5.
-2. `tasks/lean-gn-definitions-for-dual-inverse-projection.md`: its one question.
+2. `tasks/archive/2026/12/31/lean-gn-definitions-for-dual-inverse-projection.md`: its
+   one question.
 3. Not Lean, same repository: `tasks/gl-pipeline-objects-in-cayley-gl.md` (two) and
    `tasks/screenshot-option-in-the-graphers.md` (one).

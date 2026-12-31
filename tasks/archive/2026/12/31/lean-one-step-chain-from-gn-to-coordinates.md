@@ -35,7 +35,8 @@ recommended letter as the question stood after its rewording.
 5. **The first batch** (5a): grade part, outer product, inner product, reverse, the
    wedge and dot of two vectors, and `a*b = a·b + a∧b`, for `n = 2`, then 3, then 1.
 6. **The results with no statement in `Gn` are defined in `Gn` first** (6b), one
-   operation at a time: `tasks/lean-gn-definitions-for-dual-inverse-projection.md`.
+   operation at a time:
+   `tasks/archive/2026/12/31/lean-gn-definitions-for-dual-inverse-projection.md`.
 7. **The check is a report tool** (7a):
    `tasks/archive/2026/12/31/lean-check-one-step-proofs-tool.md`.
 8. **The chains stay a Lean matter for now** (8a), **changed the same day to: each chain
