@@ -402,7 +402,7 @@ is filled in when the milestone is reached.
    probe's picture with the layer differs from the one without, inside `[a, b]` only.
    Commit: `f1a83c1a`.
 4. **The window of values.** Controls, the table, the sum. Check: the widget-ID test;
-   the probe's picture shows the window. Commit:
+   the probe's picture shows the window. Commit: `301663f2`.
 5. **A selected row.** Click a row, its rectangle is brighter. Check: the probe with a
    term selected. Commit:
 6. **Documents.** gl-toolkit.md, `CHANGELOG.md`, `CLAUDE.md`. Check: `make format`,

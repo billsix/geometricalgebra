@@ -23,7 +23,8 @@ vertex arrays, so what a table lists is what a plot draws.
 a plotted function and lists them in an ImGui window: the controls (which
 function, ``a``, ``b``, ``n``, where in each part the height is read), a table
 with one row per rectangle (its width, its height, its area), and the sum over
-the whole interval.  A runner adds it to the grapher::
+the whole interval.  Clicking a row picks out its rectangle in the plot.  A
+runner adds it to the grapher::
 
     grapher2d.run(FUNCTIONS, layers=[integral_approximation.layer()])
 
@@ -248,6 +249,12 @@ def format_number(value: float) -> str:
     return "undefined" if math.isnan(value) else f"{value:.6g}"
 
 
+#: How opaque the selected rectangle's fill is.
+SELECTED_ALPHA: float = 0.8
+
+#: The colour of the selected rectangle's edges.
+SELECTED_OUTLINE: grapher2d.Color = (1.0, 1.0, 1.0)
+
 #: Everything the terms depend on: ``(a, b, n, fraction, function_index, revision)``.
 TermsKey: typing.TypeAlias = tuple[float, float, int, float, int, int]
 
@@ -265,6 +272,8 @@ class IntegralState:
     #: A caller adds 1 when a plotted function's meaning changes (its ``fn`` reads
     #: state that changed), so that the terms are computed again.
     revision: int = 0
+    #: The term whose row is selected in the table, or None.
+    selected_term: int | None = None
 
 
 @dataclasses.dataclass
@@ -274,7 +283,11 @@ class _Drawn:
     tools: grapher2d.LayerTools
     fill: grapher2d.DynamicLines
     outline: grapher2d.DynamicLines
+    selected_fill: grapher2d.DynamicLines
+    selected_outline: grapher2d.DynamicLines
     uploaded_key: TermsKey | None = None
+    #: The terms and the selection the two ``selected`` meshes were built from.
+    uploaded_selection: tuple[TermsKey | None, int | None] | None = None
 
 
 def layer(
@@ -326,6 +339,11 @@ def layer(
                 shown.fraction,
             )
             terms_key = key
+        # a selection past the last term (n was lowered) is no selection
+        if shown.selected_term is not None and not (
+            0 <= shown.selected_term < len(terms)
+        ):
+            shown.selected_term = None
         return terms
 
     def setup(tools: grapher2d.LayerTools) -> None:
@@ -336,6 +354,8 @@ def layer(
             tools=tools,
             fill=tools.build_mesh(np.zeros(9, dtype=np.float32)),
             outline=tools.build_mesh(np.zeros(6, dtype=np.float32)),
+            selected_fill=tools.build_mesh(np.zeros(9, dtype=np.float32)),
+            selected_outline=tools.build_mesh(np.zeros(6, dtype=np.float32)),
         )
 
     def upload(mesh: grapher2d.DynamicLines, verts: np.ndarray) -> None:
@@ -360,6 +380,30 @@ def layer(
             drawn.tools.draw_mesh_translucent(drawn.fill, color, FILL_ALPHA)
         if drawn.outline.count:
             drawn.tools.draw_mesh(drawn.outline, color, GL.GL_LINES)
+        # the selected rectangle again, on top: a denser fill and white edges
+        selection: tuple[TermsKey | None, int | None] = (
+            terms_key,
+            shown.selected_term,
+        )
+        if selection != drawn.uploaded_selection:
+            picked: tuple[RectangleTerm, ...] = (
+                () if shown.selected_term is None else (current[shown.selected_term],)
+            )
+            upload(drawn.selected_fill, build_rectangle_fill(picked))
+            upload(drawn.selected_outline, build_rectangle_outline(picked))
+            drawn.uploaded_selection = selection
+        if drawn.selected_fill.count:
+            drawn.tools.draw_mesh_translucent(
+                drawn.selected_fill,
+                color,
+                SELECTED_ALPHA,
+            )
+        if drawn.selected_outline.count:
+            drawn.tools.draw_mesh(
+                drawn.selected_outline,
+                SELECTED_OUTLINE,
+                GL.GL_LINES,
+            )
 
     def draw_controls() -> None:
         """Which function, the interval, the number of parts, the sample point."""
@@ -425,9 +469,19 @@ def layer(
                 for i in range(clipper.display_start, clipper.display_end):
                     term: RectangleTerm = current[i]
                     imgui.table_next_row()
+                    imgui.table_next_column()
+                    # the whole row is the thing to click; a second click
+                    # on the selected row clears the selection
+                    clicked: bool
+                    clicked, _ = imgui.selectable(
+                        str(i),
+                        i == shown.selected_term,
+                        imgui.SelectableFlags_.span_all_columns.value,
+                    )
+                    if clicked:
+                        shown.selected_term = None if i == shown.selected_term else i
                     cell: str
                     for cell in (
-                        str(i),
                         format_number(term.sample_x),
                         format_number(term.width),
                         format_number(term.height),

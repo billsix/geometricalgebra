@@ -16,7 +16,7 @@
 Usage (inside the container, with DISPLAY set to an Xvfb)::
 
     PROBE=tools/integral_approximation_render_probe.py
-    python $PROBE shot OUT.png [layer|plain] [scene|imgui]
+    python $PROBE shot OUT.png [layer|plain] [scene|imgui] [select=I]
     python $PROBE diff A.png B.png
 
 ``shot`` runs the real :func:`gacalc.gl.grapher2d.run` on the runner's functions,
@@ -25,7 +25,8 @@ labels off and no saved window layout, and on frame 6 reads the framebuffer with
 ``glReadPixels`` (a screenshot of an llvmpipe window is black), writes the PNG
 and closes the window.  ``scene`` (the default) reads before Dear ImGui is drawn,
 so the picture has no menu bar and no ImGui windows; ``imgui`` reads after it,
-just before the buffers swap, so it has them.
+just before the buffers swap, so it has them.  ``select=I`` selects term ``I``,
+as a click on its row does.
 
 ``diff`` prints how many pixels differ between two such pictures and the box that
 holds them, in pixels from the top left.
@@ -76,7 +77,12 @@ def read_framebuffer(window: typing.Any) -> np.ndarray:
     return np.flipud(bottom_up)
 
 
-def shot(out_path: pathlib.Path, with_layer: bool, with_imgui: bool) -> None:
+def shot(
+    out_path: pathlib.Path,
+    with_layer: bool,
+    with_imgui: bool,
+    selected_term: int | None,
+) -> None:
     """Run the grapher and save frame ``CAPTURED_FRAME`` as ``out_path``."""
     repo_root: pathlib.Path = pathlib.Path(__file__).resolve().parents[1]
     example_spec: importlib.machinery.ModuleSpec | None = (
@@ -128,7 +134,13 @@ def shot(out_path: pathlib.Path, with_layer: bool, with_imgui: bool) -> None:
     grapher2d.run(
         example.FUNCTIONS,
         title="probe",
-        layers=[integral_approximation.layer()] if with_layer else [],
+        layers=[
+            integral_approximation.layer(
+                integral_approximation.IntegralState(selected_term=selected_term),
+            ),
+        ]
+        if with_layer
+        else [],
     )
 
 
@@ -161,6 +173,14 @@ def main(arguments: typing.Sequence[str]) -> None:
                 out_path=pathlib.Path(out),
                 with_layer="plain" not in modes,
                 with_imgui="imgui" in modes,
+                selected_term=next(
+                    (
+                        int(mode.removeprefix("select="))
+                        for mode in modes
+                        if mode.startswith("select=")
+                    ),
+                    None,
+                ),
             )
         case ["diff", first, second]:
             diff(pathlib.Path(first), pathlib.Path(second))
