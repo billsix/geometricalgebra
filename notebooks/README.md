@@ -97,6 +97,12 @@ is not on PyPI.
 | `displayvectorcalc.py` | Vector calculus in 𝒢₃ — i, j, k and the cross product |
 | `displayproofs.py` | Proofs you can check, term by term |
 
+## Appendix — From coordinates to the definition
+
+| Notebook | Book page |
+| -- | -- |
+| `wedge-from-the-definition.py` | The Wedge, from Coordinates to the Definition |
+
 ## Appendix — Reference notebooks
 
 | Notebook | Operation |

@@ -140,7 +140,7 @@ sympy.simplify(sympy.sympify(cross.dot(q).scalar_part()))
 # signed volume of the box the three span,
 # $\vec{\mathbf{w}} \cdot (\vec{\mathbf{p}} \times \vec{\mathbf{q}}) = \det(\vec{\mathbf{p}}, \vec{\mathbf{q}}, \vec{\mathbf{w}})$,
 # which gacalc also computes as `p.signed_volume(q, w)`. Proof:
-# `dot_cross_eq_signedVolume` in `proofs/GacalcProofs/Cross.lean`.
+# `scalarProduct_cross_eq_signedVolume` in `proofs/GacalcProofs/Cross.lean`.
 
 # %%
 w: g3.Vector = g3.G.symbolic_vector(prefix="w")

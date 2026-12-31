@@ -65,10 +65,10 @@ theorem rotPlane_conj_collapse (ca sa c2 s2 : ℝ) (h : ca ^ 2 + sa ^ 2 = 1) (v 
     `e₁` axis (`alignNB a`) gives the vector whose coordinates are `(a·b)/|a|` and `(a∧b)/|a|` — so its
     *unit* coordinates (divide by `|b'| = |b|`) are the `(cos, sin)` that step 2 reads off. -/
 theorem bprime_coords {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    alignNB a b = vec (dot a b / magnitude a) ((wedge a b).c12 / magnitude a) := by
+    alignNB a b = vec (scalarProduct a b / magnitude a) ((wedge a b).c12 / magnitude a) := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [alignNB, rotPlane, vec, dot, wedge_table, mul, has, ha12, hbs, hb12]
+  simp only [alignNB, rotPlane, vec, scalarProduct, wedge_table, mul_table, has, ha12, hbs, hb12]
   ext <;> simp only <;> ring
 
 /-- **The three-step construction collapses to a single plane rotation** — the punchline. Align `a`
@@ -91,14 +91,14 @@ theorem rotateFromTo_collapse {a : G2} (ha : IsVector a) (hma : magnitude a ≠ 
 theorem rotateFromTo_carries {a b : G2} (ha : IsVector a) (hb : IsVector b)
     (hma : magnitude a ≠ 0) (hmb : magnitude b ≠ 0) :
     unalignNB a
-        (rotPlane (dot a b / (magnitude a * magnitude b))
+        (rotPlane (scalarProduct a b / (magnitude a * magnitude b))
           ((wedge a b).c12 / (magnitude a * magnitude b)) (alignNB a a))
       = smul (magnitude a / magnitude b) b := by
   have hma2 : magnitude a ^ 2 = a.c1 ^ 2 + a.c2 ^ 2 := magnitude_sq_of_isVector ha
   rw [rotateFromTo_collapse ha hma]
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [rotPlane, smul, dot, wedge_table, mul, has, ha12, hbs, hb12]
+  simp only [rotPlane, smul, scalarProduct, wedge_table, mul_table, has, ha12, hbs, hb12]
   ext
   · simp
   · field_simp

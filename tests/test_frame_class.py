@@ -126,8 +126,8 @@ def frame_3d_coefficients(frame_3d: Frame) -> tuple[tuple[Real, ...], ...]:
 # --- The representation: orthogonal set + triangular coefficients ---------
 
 
-# twin: GacalcProofs.G2.dot_reject_self
-# twin: GacalcProofs.G3.dot_reject_plane_reject_line
+# twin: GacalcProofs.G2.scalarProduct_reject_self
+# twin: GacalcProofs.G3.scalarProduct_reject_plane_reject_line
 @pytest.mark.parametrize(
     "frame_name",
     ["frame_2d", pytest.param("frame_3d", marks=pytest.mark.slow)],

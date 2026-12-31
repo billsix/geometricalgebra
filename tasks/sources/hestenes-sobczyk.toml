@@ -11,8 +11,9 @@
 # the project's own words, describing what the citing method computes.
 # - PAGES: confirmed against the maintainer's hardcover copy on 2026-12-30, except
 #   parity (page 8) and eq-3-1 / eq-3-2 (page 27), which are still as cited in
-#   the code and unverified. Grades are introduced on page 3; the r-vector part
-#   and homogeneity are on page 4. Equation numbers are bare listings, as lesson
+#   the code and unverified. reverse-sign-by-grade (page 5, eq. 1.19) was read
+#   from his copy on 2026-12-31. Grades are introduced on page 3; the r-vector
+#   part and homogeneity are on page 4. Equation numbers are bare listings, as lesson
 #   numbers are for pearson-geo.
 # - BANNER: authors and title from the code's citations; publisher, year and
 #   ISBN as read from the maintainer's hardcover copy on 2026-12-30 (D. Reidel
@@ -34,6 +35,17 @@ isbn = "90-277-1673-0"
 licence = "all rights reserved"
 entered = 2026-12-30
 
+# --------------------------------------------------------------------------- page 3
+
+[[entries]]
+id = "sum-of-grade-parts"
+number = "1.9"
+page = 3
+page_verified = true
+title = "a multivector is the sum of its grade parts"
+summary = "every multivector is the sum, over the grades, of its part of each grade"
+note = "Equation 1.9 on page 3, read from the maintainer's copy on 2026-12-31. The first step of every chain that breaks a product down by grades; cited by Gn.eq_sum_gradePart and by eq_sum_rVectorPart in G1, G2 and G3."
+
 # --------------------------------------------------------------------------- page 4
 
 [[entries]]
@@ -53,6 +65,15 @@ page_verified = true
 title = "the reverse"
 summary = "reversing the order of the basis vectors in each blade"
 note = "Cited in src/gacalc/base.py:2730 (reverse). Confirmed against the maintainer's copy on 2026-12-30."
+
+[[entries]]
+id = "reverse-sign-by-grade"
+number = "1.19"
+page = 5
+page_verified = true
+title = "the reverse of a grade-r part: its sign"
+summary = "the reverse multiplies the grade-r part of a multivector by a sign that depends only on r, the parity of r(r-1)/2"
+note = "Cited in proofs/GacalcProofs/G1.lean, G2.lean and G3.lean (reverse, written as the signed sum of grade parts). Equation 1.19 on page 5, read from the maintainer's copy on 2026-12-31: the sign is part of the definition of the reverse there and is not discussed on its own, so this is the same equation src/gacalc/base.py cites for reverse."
 
 # --------------------------------------------------------------------------- page 6
 

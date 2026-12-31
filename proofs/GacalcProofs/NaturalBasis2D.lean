@@ -51,14 +51,14 @@ noncomputable def rot90 (v : G2) : G2 := vec (-v.c2) v.c1
     vector a quarter turn. -/
 theorem rot90_eq_mul_e12 {v : G2} (hv : IsVector v) : rot90 v = mul v e_12 := by
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [rot90, vec, mul, e_12, hvs, hv12]
+  simp only [rot90, vec, mul_table, e_12, hvs, hv12]
   ext <;> simp only <;> ring
 
 /-- **An output along `e₁`, multiplied on the right by `e₁*e₂`, points along `e₂`** (the book's
     `eq-turned-output`, `book/docs/plotting-a-table.rst`): `(y*e₁)*(e₁*e₂) = y*e₂`. The two equal unit
     vectors side by side multiply to `1`. `y` is a genuine scalar, the output's number. -/
 theorem smul_e1_mul_e12 (y : ℝ) : mul (smul y e_1) e_12 = smul y e_2 := by
-  simp only [mul, smul, e_1, e_2, e_12]
+  simp only [mul_table, smul, e_1, e_2, e_12]
   ext <;> simp only <;> ring
 
 -- twin: GacalcProofs.G2.plotted_point_eq
@@ -72,14 +72,14 @@ theorem plotted_point_eq (x y : ℝ) :
 /-- **The side matters:** multiplying the output on the left, `(e₁*e₂)*(y*e₁)`, turns it the other way,
     to `(−y)*e₂`, so the plotted graph comes out upside down. -/
 theorem e12_mul_smul_e1 (y : ℝ) : mul e_12 (smul y e_1) = smul (-y) e_2 := by
-  simp only [mul, smul, e_1, e_2, e_12]
+  simp only [mul_table, smul, e_1, e_2, e_12]
   ext <;> simp only <;> ring
 
 /-- **Two quarter turns are a half turn:** for a vector `v`, `(v*(e₁*e₂))*(e₁*e₂) = −v`
     (the book's `(e₁*e₂)*(e₁*e₂) = −1`). -/
 theorem mul_e12_twice {v : G2} (hv : IsVector v) : mul (mul v e_12) e_12 = neg v := by
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [mul, neg, e_12, hvs, hv12]
+  simp only [mul_table, neg, e_12, hvs, hv12]
   ext <;> simp only <;> ring
 
 /-- **`rotPlane` is the book's blend** (`eq-rotate-formula`, `book/docs/proof-rotate.rst`): on a vector,
@@ -100,9 +100,9 @@ theorem rotPlane_sub (c s : ℝ) (u v : G2) :
 
 /-- **`rotPlane` preserves the dot product** when `c² + s² = 1` (it is a rotation): the cross terms
     cancel and `(c²+s²)` scales the in-plane part back to itself. -/
-theorem rotPlane_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G2) :
-    dot (rotPlane c s u) (rotPlane c s v) = dot u v := by
-  simp only [dot, rotPlane, mul]
+theorem rotPlane_preserves_scalarProduct (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G2) :
+    scalarProduct (rotPlane c s u) (rotPlane c s v) = scalarProduct u v := by
+  simp only [scalarProduct, rotPlane, mul_table]
   linear_combination (u.c1 * v.c1 + u.c2 * v.c2) * hcs
 
 /-! ### Projection and rejection are equivariant under the plane rotation
@@ -116,7 +116,7 @@ theorem rotPlane_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G2) 
 theorem proj_rotPlane_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (a b : G2) :
     proj (rotPlane c s a) (rotPlane c s b) = rotPlane c s (proj a b) := by
   simp only [proj, rotPlane_smul]
-  rw [rotPlane_preserves_dot c s hcs b a, rotPlane_preserves_dot c s hcs a a]
+  rw [rotPlane_preserves_scalarProduct c s hcs b a, rotPlane_preserves_scalarProduct c s hcs a a]
 
 /-- The **vector rejection** (perpendicular component) `b − proj_a b`. For a vector `a` with
     `a·a ≠ 0` this equals the Hestenes rejection `(b∧a)a⁻¹` (`reject_vec_eq`). -/
@@ -160,7 +160,7 @@ theorem rotPlane_inv (c s s' : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (h : s' + s = 0) (
     multivector `v` and `m ≠ 0` — the elementary step done along `e₁`, where no product is
     needed to project. -/
 theorem proj_onto_x_axis (m : ℝ) (hm : m ≠ 0) (v : G2) : proj (vec m 0) v = vec v.c1 0 := by
-  simp only [proj, dot, mul, smul, vec]
+  simp only [proj, scalarProduct, mul_table, smul, vec]
   ext <;> field_simp <;> ring
 
 /-- **Rejection from the x-axis is "keep the y-component":** `reject (m*e₁) v = (0, v₂)` for a
@@ -169,7 +169,7 @@ theorem proj_onto_x_axis (m : ℝ) (hm : m ≠ 0) (v : G2) : proj (vec m 0) v = 
 theorem reject_onto_x_axis (m : ℝ) (hm : m ≠ 0) {v : G2} (hv : IsVector v) :
     reject (vec m 0) v = vec 0 v.c2 := by
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [reject, inverse, normSq, reverse, mul, wedge_table, smul, vec, hvs, hv12]
+  simp only [reject, inverse, normSq, reverse_table, mul_table, wedge_table, smul, vec, hvs, hv12]
   ext <;> simp only <;> field_simp <;> ring
 
 /-! ### The natural-basis projection equals the Hestenes projection
@@ -247,15 +247,15 @@ theorem reject_vec_eq_coord (a1 a2 b1 b2 : ℝ) (ha : a1 ^ 2 + a2 ^ 2 ≠ 0) :
     reject (vec a1 a2) (vec b1 b2)
       = sub (vec b1 b2) (proj (vec a1 a2) (vec b1 b2)) := by
   have hnorm : normSq (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := normSq_vec a1 a2
-  have hdaa : dot (vec a1 a2) (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := by rw [dot_vec]; ring
+  have hdaa : scalarProduct (vec a1 a2) (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := by rw [scalarProduct_vec]; ring
   have hsplit : wedge (vec b1 b2) (vec a1 a2)
-      = sub (mul (vec b1 b2) (vec a1 a2)) (scalar (dot (vec b1 b2) (vec a1 a2))) := by
-    rw [mul_eq_dot_add_wedge (isVector_vec b1 b2) (isVector_vec a1 a2)]
+      = sub (mul (vec b1 b2) (vec a1 a2)) (scalar (scalarProduct (vec b1 b2) (vec a1 a2))) := by
+    rw [mul_eq_scalarProduct_add_wedge (isVector_vec b1 b2) (isVector_vec a1 a2)]
     simp only [sub, add, scalar]; ext <;> ring
   have hinv : mul (vec a1 a2) (inverse (vec a1 a2)) = one := by
     rw [inverse, reverse_vec, mul_smul, hnorm,
         show mul (vec a1 a2) (vec a1 a2) = smul (a1 ^ 2 + a2 ^ 2) one by
-          simp only [mul, vec, smul, one]; ext <;> ring,
+          simp only [mul_table, vec, smul, one]; ext <;> ring,
         smul_smul, one_div_mul_cancel ha, one_smul]
   rw [reject, hsplit, sub_mul, mul_assoc, hinv, mul_one, scalar_mul]
   congr 1
@@ -279,11 +279,11 @@ theorem reject_vec_eq {a b : G2} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha
 /-- **The projection and the rejection meet at a right angle** (𝒢₂): `proj_a b · reject_a b = 0`, for
     vectors with `|a|² ≠ 0`. The projection is a number times `a`, and the rejection is ⊥ `a`. -/
 theorem proj_perp_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
-    dot (proj a b) (reject a b) = 0 := by
-  have hdaa : dot a a ≠ 0 := by rw [dot_self_vec_eq_normSq ha]; exact han
-  rw [reject_vec_eq ha hb han, dot_comm]
-  show dot (sub b (proj a b)) (smul _ a) = 0
-  rw [dot_smul_right, reject_perp_dot a b hdaa, MulZeroClass.mul_zero]
+    scalarProduct (proj a b) (reject a b) = 0 := by
+  have hdaa : scalarProduct a a ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq ha]; exact han
+  rw [reject_vec_eq ha hb han, scalarProduct_comm]
+  show scalarProduct (sub b (proj a b)) (smul _ a) = 0
+  rw [scalarProduct_smul_right, reject_perp_scalarProduct a b hdaa, MulZeroClass.mul_zero]
 
 -- twin: GacalcProofs.G2.normSq_eq_proj_add_reject
 /-- **Pythagoras for the two parts of a vector** (𝒢₂; the book's `eq-pythagoras`):
@@ -319,7 +319,7 @@ theorem mul_eq_magnitude_smul_alignNB {a b : G2} (hav : IsVector a) (hbv : IsVec
     mul b a = smul (magnitude b) (add (scalar (alignNB b a).c1) (smul (alignNB b a).c2 e_12)) := by
   obtain ⟨has, ha12⟩ := hav
   obtain ⟨hbs, hb12⟩ := hbv
-  ext <;> simp only [mul, alignNB, rotPlane, smul, add, scalar, e_12, has, ha12, hbs, hb12]
+  ext <;> simp only [mul_table, alignNB, rotPlane, smul, add, scalar, e_12, has, ha12, hbs, hb12]
   · field_simp; ring
   · ring
   · ring

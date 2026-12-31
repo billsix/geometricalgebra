@@ -86,7 +86,7 @@ and :math:`\vec{\mathbf{a}}^k` is perpendicular to that face (theorem 2), so the
 divided by itself: a parallelotope's volume is its face times the height of the remaining
 vector above it. The sign :math:`(-1)^{k-1}` is the one that makes this :math:`+1` rather
 than :math:`-1`. Lean proves all four cases in the plane and all nine in space, each as
-``dot_recip_kronecker``.
+``scalarProduct_recip_kronecker``.
 
 Theorem 4: reconstruction (eq 3.4)
 ----------------------------------
@@ -157,7 +157,7 @@ it. Then
 face of :math:`\vec{\mathbf{a}}_n`, so it is an :math:`\vec{\mathbf{m}}` for theorem 5. Its height:
 :math:`\vec{\mathbf{a}}_n` is :math:`\vec{\mathbf{w}}_n` plus a part inside the face, so
 :math:`\vec{\mathbf{w}}_n \cdot \vec{\mathbf{a}}_n = \vec{\mathbf{w}}_n \cdot \vec{\mathbf{w}}_n = |\vec{\mathbf{w}}_n|^2`. Lean:
-``dot_reject_self`` and ``recip2_eq_reject_div`` (plane); ``reject_plane_facts``,
+``scalarProduct_reject_self`` and ``recip2_eq_reject_div`` (plane); ``reject_plane_facts``,
 ``reject_line_facts`` and ``recip3_eq_reject_div`` (space).
 
 Theorem 7: two inverses of the frame's map

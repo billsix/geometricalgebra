@@ -86,13 +86,14 @@ a.dot(b)
 # %% [markdown]
 # It is the plain-number part of the product:
 # $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \langle \vec{\mathbf{a}} * \vec{\mathbf{b}} \rangle_0$.
-# Proof: `dot_eq_rVectorPart_zero` in `proofs/GacalcProofs/GradeProjection.lean`.
+# Proof: `scalarProduct_eq_rVectorPart_zero` in
+# `proofs/GacalcProofs/GradeProjection.lean`.
 
 # %% [markdown]
 # It is also $\vec{\mathbf{a}}$ times the projection of $\vec{\mathbf{b}}$ onto
 # $\vec{\mathbf{a}}$:
 # $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$.
-# Proof: `mul_proj_eq_dot` in `proofs/GacalcProofs/Bootstrap2D.lean`.
+# Proof: `mul_proj_eq_scalarProduct` in `proofs/GacalcProofs/Bootstrap2D.lean`.
 
 # %% [markdown]
 # The values used to draw the figures of the plane. Change them and rerun.
@@ -213,7 +214,7 @@ p.dot(q)
 
 # %% [markdown]
 # As in the plane, it is the plain-number part of the product. Proof:
-# `dot_eq_rVectorPart_zero` in `proofs/GacalcProofs/GradeProjection.lean`.
+# `scalarProduct_eq_rVectorPart_zero` in `proofs/GacalcProofs/GradeProjection.lean`.
 
 # %% [markdown]
 # ### A vector and a bivector

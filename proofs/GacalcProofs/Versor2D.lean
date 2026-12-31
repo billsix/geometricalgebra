@@ -40,7 +40,7 @@ theorem magnitude_sq_vec (a1 a2 : ℝ) : magnitude (vec a1 a2) ^ 2 = a1 ^ 2 + a2
 theorem vec_mul_mul_self {a b : G2} (ha : IsVector a) :
     mul (mul b a) a = smul (normSq a) b := by
   rw [mul_assoc, mul_vec_self ha]
-  simp only [mul, scalar, smul]; ext <;> ring
+  simp only [mul_table, scalar, smul]; ext <;> ring
 
 /-- **A vector times itself inside a product:** `a (a b) = |a|²*b` (2D). -/
 theorem vec_mul_self_mul {a b : G2} (ha : IsVector a) :

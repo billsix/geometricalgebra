@@ -117,10 +117,12 @@ instead of printing `0`.
 **Why "checked by Lean", not "transcribed from Lean"** (the finding of
 `tasks/archive/2026/11/18/investigate-lean-to-python-proof-notebooks.md`):
 
-- The `G2`/`G3` laws are proved by `simp only [mul, …]; ext <;> ring`. `ring` decides
-  the goal by normalizing both sides to one canonical polynomial form: a single
-  reflection step, not a chain of rewrites. There is no human-readable trace to extract,
-  and tracing options print tactic internals, not algebra.
+- Most coordinate facts are proved by `simp only [mul_table, …]; ext <;> ring` (the laws
+  of the product name the law of the real numbers they rest on, one coefficient at a
+  time, and still leave the reordering to a tactic). `ring` decides the goal by
+  normalizing both sides to one canonical polynomial form: a single reflection step, not
+  a chain of rewrites. There is no human-readable trace to extract, and tracing options
+  print tactic internals, not algebra.
 - The notebook therefore regenerates the reasoning `ring` hides (multiply out from the
   same definitions, then match terms) and cites the theorem that certifies it.
 - Transcribing would mean re-proving each law in `calc` style and writing a

@@ -118,7 +118,7 @@ a * b
 # %% [markdown]
 # The plain number is the dot product and the other part is the wedge:
 # $\vec{\mathbf{a}} * \vec{\mathbf{b}} = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.
-# Proof: `mul_eq_dot_add_wedge` in `proofs/GacalcProofs/G2.lean`.
+# Proof: `mul_eq_scalarProduct_add_wedge` in `proofs/GacalcProofs/G2.lean`.
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.
@@ -230,8 +230,8 @@ q
 p * q
 
 # %% [markdown]
-# As in the plane, it is the dot product plus the wedge. Proof: `mul_eq_dot_add_wedge`
-# in `proofs/GacalcProofs/G3.lean`.
+# As in the plane, it is the dot product plus the wedge. Proof:
+# `mul_eq_scalarProduct_add_wedge` in `proofs/GacalcProofs/G3.lean`.
 
 # %% [markdown]
 # The unit of volume commutes with every vector, so with every multivector:

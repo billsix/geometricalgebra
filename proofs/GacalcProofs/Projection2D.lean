@@ -14,10 +14,10 @@ namespace GacalcProofs.G2
 /-- Vector projection of `b` onto the vector `a`: `proj_a b = (b·a / a·a)·a` (Hestenes `(A·B)B⁻¹`
     for a vector `B`).
 
-    The denominator is the self-inner-product `a·a` (Hestenes `dot`), **not** `normSq a`. They agree
+    The denominator is the self-inner-product `a·a` (Hestenes `scalarProduct`), **not** `normSq a`. They agree
     for a vector (`a·a = |a|²`), but this def is general in `a : G2`, where `a·a ≠ normSq a` on grade ≥ 2
     (`normSq` uses the reverse). Do NOT tighten the denominator to `normSq a`. (Same call as 3D `proj`.) -/
-noncomputable def proj (a b : G2) : G2 := smul (dot b a / dot a a) a
+noncomputable def proj (a b : G2) : G2 := smul (scalarProduct b a / scalarProduct a a) a
 
 /-- The projection onto a vector is a vector: a number times `a`. -/
 theorem isVector_proj {a : G2} (ha : IsVector a) (b : G2) : IsVector (proj a b) := ha.smul _
@@ -26,13 +26,13 @@ theorem isVector_proj {a : G2} (ha : IsVector a) (b : G2) : IsVector (proj a b) 
 noncomputable def reject (awayFrom a : G2) : G2 := mul (wedge a awayFrom) (inverse awayFrom)
 
 /-- **The rejection is ⊥ the vector** (2D): `(b − proj_a b) · a = 0` for `a·a ≠ 0`. Structural, via the
-    `dot` bilinearity lemmas — the exact shape of the 3D `reject_perp_dot`, and general in `a, b`.
+    `scalarProduct` bilinearity lemmas — the exact shape of the 3D `reject_perp_scalarProduct`, and general in `a, b`.
 
-    The hypothesis is the **general** `dot a a ≠ 0`, deliberately not `normSq a ≠ 0`: it holds for any
+    The hypothesis is the **general** `scalarProduct a a ≠ 0`, deliberately not `normSq a ≠ 0`: it holds for any
     `a : G2`, and for a non-vector `a` the two differ (see `proj`). Do NOT tighten it to `normSq`. -/
-theorem reject_perp_dot (a b : G2) (ha : dot a a ≠ 0) :
-    dot (sub b (proj a b)) a = 0 := by
-  rw [dot_sub_left, proj, dot_smul_left]
+theorem reject_perp_scalarProduct (a b : G2) (ha : scalarProduct a a ≠ 0) :
+    scalarProduct (sub b (proj a b)) a = 0 := by
+  rw [scalarProduct_sub_left, proj, scalarProduct_smul_left]
   field_simp
   ring
 
@@ -46,6 +46,6 @@ theorem wedge_I_eq_zero {a : G2} (ha : IsVector a) : wedge a I = (⟨0, 0, 0, 0�
     the plane, so nothing is rejected. `reject I₂ v = (v ∧ I₂) I₂⁻¹ = 0`. -/
 theorem reject_from_I_eq_zero {a : G2} (ha : IsVector a) : reject I a = (⟨0, 0, 0, 0⟩ : G2) := by
   rw [reject, wedge_I_eq_zero ha]
-  ext <;> simp only [mul, inverse, smul, reverse, normSq, I, e_12] <;> ring
+  ext <;> simp only [mul_table, inverse, smul, reverse_table, normSq, I, e_12] <;> ring
 
 end GacalcProofs.G2

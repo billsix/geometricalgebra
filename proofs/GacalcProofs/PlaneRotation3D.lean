@@ -119,7 +119,7 @@ theorem rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivector i) (hu :
   obtain ⟨his, hi1, hi2, hi3, hi123⟩ := hi
   obtain ⟨hvs, hv12, hv13, hv23, hv123⟩ := hv
   simp only [rotorSandwich, planeRotor, reject, project_onto, inverse, hu, div_one, hc, hs]
-  simp only [mul, add, smul, reverse, wedge_table, inner_vb, vec, one, his, hi1, hi2, hi3, hi123, hvs, hv12,
+  simp only [mul_table, add, smul, reverse_table, wedge_table, inner_vb, vec, one, his, hi1, hi2, hi3, hi123, hvs, hv12,
     hv13, hv23, hv123]
   ext
   · ring
@@ -158,7 +158,7 @@ theorem cos_between_rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivec
     rotorSandwich_planeRotor θ hi hu hv, hin, hproj, div_eq_iff hvn]
   obtain ⟨his, hi1, hi2, hi3, hi123⟩ := hi
   obtain ⟨hvs, hv12, hv13, hv23, hv123⟩ := hv
-  simp only [dot, normSq, add, zero, smul, inner_vb, mul, vec, reverse, his, hi1, hi2, hi3, hi123, hvs,
+  simp only [scalarProduct, normSq, add, zero, smul, inner_vb, mul_table, vec, reverse_table, his, hi1, hi2, hi3, hi123, hvs,
     hv12, hv13, hv23, hv123]
   ring
 
@@ -172,7 +172,7 @@ theorem rotorSandwich_planeRotor_fixes_normal (θ k : ℝ) {i : G3} (hi : IsBive
   have hcs : cos (θ / 2) ^ 2 + sin (θ / 2) ^ 2 = 1 := Real.cos_sq_add_sin_sq (θ / 2)
   have hpqr := sum_sq_of_unit_bivector hi hu
   obtain ⟨his, hi1, hi2, hi3, hi123⟩ := hi
-  simp only [rotorSandwich, planeRotor, mul, add, smul, reverse, vec, one, his, hi1, hi2, hi3, hi123]
+  simp only [rotorSandwich, planeRotor, mul_table, add, smul, reverse_table, vec, one, his, hi1, hi2, hi3, hi123]
   ext
   · ring
   · linear_combination (k * i.c23) * hcs + (k * i.c23 * sin (θ / 2) ^ 2) * hpqr

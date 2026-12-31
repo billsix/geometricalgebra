@@ -42,7 +42,7 @@
 import sympy
 from IPython.display import display
 
-from gacalc.base import Real
+from gacalc.base import MultiVectorBase, Real
 from gacalc.epixscene.figures import defining_g2 as figures
 from gacalc.g2 import Bivector, G, Scalar, Vector, Versor, e_1, e_2, e_12
 from gacalc.nbdisplay import (
@@ -102,6 +102,41 @@ A: G = G.symbolic_multivector(n=2, prefix="a")
 A
 
 # %% [markdown]
+# ## Every element is the sum of its grade parts
+#
+# The **grade** of a blade is how many arrows it is made of: $1$ has grade 0,
+# $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$ grade 1, $\mathbf{e}_{12}$ grade 2.
+# `r_vector_part(r)` picks out $\langle A \rangle_r$, the grade-$r$ part of $A$. Its
+# plain number (grade 0),
+
+# %%
+A.r_vector_part(0)
+
+# %% [markdown]
+# its vector part (grade 1),
+
+# %%
+A.r_vector_part(1)
+
+# %% [markdown]
+# and its plane part (grade 2):
+
+# %%
+A.r_vector_part(2)
+
+# %% [markdown]
+# The three parts add back up to $A$:
+
+# %%
+# twin: GacalcProofs.G2.eq_sum_rVectorPart
+show_equal(
+    r"\langle A \rangle_0 + \langle A \rangle_1 + \langle A \rangle_2",
+    A.r_vector_part(0) + A.r_vector_part(1) + A.r_vector_part(2),
+    A,
+    "A",
+)
+
+# %% [markdown]
 # ## Adding and subtracting: collect like blades
 #
 # Addition works the way you already know from collecting like terms, $2x + 3y + 5x =
@@ -143,11 +178,93 @@ a - b
 1 + 1 * e_1
 
 # %% [markdown]
-# ## Multiplying: three rules
+# ## Multiplying: nine parts
 #
 # You know how to multiply $(x + 2)(x + 3)$: multiply everything by everything and add
-# up the pieces. Multiplying in 𝒢₂ is the same, with two new rules for the blades and
-# one familiar one for the numbers.
+# up the pieces. An element of 𝒢₂ has three parts, so a product of two elements has
+# nine. Here is a second general element, to multiply $A$ by:
+
+# %%
+B: G = G.symbolic_multivector(n=2, prefix="b")
+B
+
+# %% [markdown]
+# Take the nine one row at a time, and predict what kind of element each is. **The plain
+# number of $A$ times each part of $B$** only scales it: a scalar,
+
+# %%
+A.r_vector_part(0) * B.r_vector_part(0)
+
+# %% [markdown]
+# a vector,
+
+# %%
+A.r_vector_part(0) * B.r_vector_part(1)
+
+# %% [markdown]
+# and a bivector:
+
+# %%
+A.r_vector_part(0) * B.r_vector_part(2)
+
+# %% [markdown]
+# **The vector part of $A$ times each part of $B$.** The plain number scales the vector:
+
+# %%
+A.r_vector_part(1) * B.r_vector_part(0)
+
+# %% [markdown]
+# The vector gives a plain number and a plane part, the dot product and the wedge:
+
+# %%
+A.r_vector_part(1) * B.r_vector_part(1)
+
+# %% [markdown]
+# The plane part turns the vector a quarter turn and scales it, so the result is a
+# vector:
+
+# %%
+A.r_vector_part(1) * B.r_vector_part(2)
+
+# %% [markdown]
+# **The plane part of $A$ times each part of $B$.** The plain number scales it:
+
+# %%
+A.r_vector_part(2) * B.r_vector_part(0)
+
+# %% [markdown]
+# The vector is turned again, the other way:
+
+# %%
+A.r_vector_part(2) * B.r_vector_part(1)
+
+# %% [markdown]
+# And a plane part times a plane part is a plain number, with a minus sign:
+
+# %%
+A.r_vector_part(2) * B.r_vector_part(2)
+
+# %% [markdown]
+# Added up, the nine are the product:
+
+# %%
+# twin: GacalcProofs.G2.mul_eq_sum_rVectorPart_mul
+nine_parts: list[MultiVectorBase] = [
+    A.r_vector_part(r) * B.r_vector_part(s) for r in range(3) for s in range(3)
+]
+show_equal(
+    r"\sum_{r, s} \langle A \rangle_r * \langle B \rangle_s",
+    sum(nine_parts, start=G.zero()),
+    A * B,
+    "A * B",
+)
+
+# %% [markdown]
+# ## Inside one part: three rules
+#
+# Each of the nine was worked out by multiplying everything by everything once more,
+# over the basis blades, with two new rules for the blades and one familiar one for the
+# numbers.
 #
 # **Rule 1: a unit arrow times itself is $1$.** Predict the result before running the
 # cell.
@@ -211,6 +328,16 @@ e_2 * e_1
 e_2 * e_1 * e_2
 
 # %% [markdown]
+# ### All sixteen at once
+#
+# Four blades times four blades is sixteen products. Here they are for $A * B$, each
+# cleaned up by the three rules, then collected blade by blade:
+
+# %%
+# twin: GacalcProofs.G2.mul_table
+show_mult(A, B)
+
+# %% [markdown]
 # ### Two payoffs
 #
 # **A vector times itself is its squared length**, the Pythagorean theorem: the cross
@@ -251,26 +378,25 @@ show_mult(a, a)
 e_1 * (e_2 * e_1)
 
 # %% [markdown]
-# They agree, and they agree for every three elements of 𝒢₂, not just blades. Three
-# general elements, every coefficient a symbol:
+# They agree, and they agree for every three elements of 𝒢₂, not just blades. With
+# $B$ from above and two more general elements:
 
 # %%
-B_1: G = G.symbolic_multivector(n=2, prefix="b")
 C: G = G.symbolic_multivector(n=2, prefix="c")
 D: G = G.symbolic_multivector(n=2, prefix="d")
-(B_1 * C) * D
+(B * C) * D
 
 # %% [markdown]
 # grouped the other way:
 
 # %%
-B_1 * (C * D)
+B * (C * D)
 
 # %% [markdown]
 # They are equal:
 
 # %%
-show_equal((B_1 * C) * D, B_1 * (C * D))
+show_equal((B * C) * D, B * (C * D))
 
 # %% [markdown]
 # So we may write a product of several elements with no parentheses at all. (Lean proves
@@ -299,8 +425,8 @@ type(a).__name__
 # A **bivector**, grade 2:
 
 # %%
-B: Bivector = 2 * e_12
-type(B).__name__
+P: Bivector = 2 * e_12
+type(P).__name__
 
 # %% [markdown]
 # A **versor**, a scalar plus a bivector:
@@ -352,7 +478,7 @@ type(a * (e_1 * e_2)).__name__
 # $(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = -1$:
 
 # %%
-type(B * B).__name__
+type(P * P).__name__
 
 # %% [markdown]
 # A versor times a vector is a vector: this is how a versor rotates.
@@ -371,32 +497,6 @@ type(R * R).__name__
 
 # %%
 type(a + s).__name__
-
-# %% [markdown]
-# ## Reading off the parts: grades
-#
-# The **grade** of a blade is how many arrows it is made of: $1$ has grade 0,
-# $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$ grade 1, $\mathbf{e}_{12}$ grade 2.
-# `r_vector_part(r)` picks out the grade-$r$ part of any element. For the general
-# element $A$: its plain number (grade 0),
-
-# %%
-A.r_vector_part(0)
-
-# %% [markdown]
-# its vector part (grade 1),
-
-# %%
-A.r_vector_part(1)
-
-# %% [markdown]
-# and its plane part (grade 2):
-
-# %%
-A.r_vector_part(2)
-
-# %% [markdown]
-# The parts add back up to $A$.
 
 # %% [markdown]
 # ## How the blades resolve when we plot

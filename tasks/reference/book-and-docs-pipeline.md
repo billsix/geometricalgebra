@@ -496,10 +496,13 @@ the PDF build dies with `LaTeX Error: Unknown graphics extension: .svg`. Note: a
   the page. `entrypoint/docs.sh` runs it after `make latexpdf`, copies the PDF and log
   to `output/gacalc/` either way, and then **fails the build** (exit 1) if the check
   found one, so a new long value is caught when it is added. Run it on the host after a
-  build with `python tools/check_math_overflow.py`. Gap: a cell of a `list-table` with
-  `:class: longtable` is set in a `varwidth` box whose `.tex` lines do not name the
-  table, so a too-wide cell counts as text and does not fail the build (an inline
-  literal such as a long Lean name ran 30 pt into the next column unreported,
+  build with `python tools/check_math_overflow.py`. The row can name the wrong thing: a
+  too-wide *paragraph* just below an equation is listed as that equation (a long Lean
+  theorem name in code font cannot be broken across lines; put such names in a list).
+  `Overfull \hbox` in the log is followed by the text that did not fit. Gap: a cell of a
+  `list-table` with `:class: longtable` is set in a `varwidth` box whose `.tex` lines do
+  not name the table, so a too-wide cell counts as text and does not fail the build (an
+  inline literal such as a long Lean name ran 30 pt into the next column unreported,
   2026-12-22). Check a new table's rows in the log's `Overfull \hbox` lines by hand.
 
 ## Notebook PDF export (nbconvert — separate from the Sphinx PDF)

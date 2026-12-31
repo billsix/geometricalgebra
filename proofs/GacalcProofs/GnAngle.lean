@@ -24,13 +24,13 @@ variable {n : ℕ}
 def Perp (u w : Gn n) : Prop := normSq (u + w) = normSq u + normSq w
 
 /-- Perpendicular in that sense is `u·w = 0`. -/
-theorem perp_iff_dot_eq_zero {u w : Gn n} (hu : IsVector u) (hw : IsVector w) :
-    Perp u w ↔ dot u w = 0 := by
-  have h : normSq (u + w) = normSq u + 2 * dot u w + normSq w := by
+theorem perp_iff_scalarProduct_eq_zero {u w : Gn n} (hu : IsVector u) (hw : IsVector w) :
+    Perp u w ↔ scalarProduct u w = 0 := by
+  have h : normSq (u + w) = normSq u + 2 * scalarProduct u w + normSq w := by
     have h1 : (u + w) * (u + w) = u * u + (u * w + w * u) + w * w := by noncomm_ring
-    have h2 : dot (u + w) (u + w) = dot u u + (dot u w + dot w u) + dot w w := by
-      simp only [dot, h1, add_apply]
-    rw [← dot_self (hu.add hw), h2, dot_comm hw hu, dot_self hu, dot_self hw]; ring
+    have h2 : scalarProduct (u + w) (u + w) = scalarProduct u u + (scalarProduct u w + scalarProduct w u) + scalarProduct w w := by
+      simp only [scalarProduct, h1, add_apply]
+    rw [← scalarProduct_self (hu.add hw), h2, scalarProduct_comm hw hu, scalarProduct_self hu, scalarProduct_self hw]; ring
   rw [Perp, h]; constructor <;> intro h' <;> linarith
 
 /-- **`θ` is the angle between `a` and `b`**, as a geometry class says it: drop the perpendicular `r`
@@ -49,16 +49,16 @@ theorem IsAngleBetween.isVector_right {a b : Gn n} {θ : ℝ} (ha : IsVector a)
   obtain ⟨r, hr, -, hsplit, -⟩ := h.triangle
   rw [hsplit]; exact (ha.smul _).add hr
 
--- twin: GacalcProofs.Gn.dot_eq_magnitude_mul_cos
+-- twin: GacalcProofs.Gn.scalarProduct_eq_magnitude_mul_cos
 /-- **`a·b = |a|*|b|*cos(θ)`, in every dimension.** Dot both sides of `b = (|b|*cos(θ)/|a|)*a + r` with
     `a`: the part across contributes nothing. -/
-theorem dot_eq_magnitude_mul_cos {a b : Gn n} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0)
-    (h : IsAngleBetween θ a b) : dot a b = magnitude a * magnitude b * Real.cos θ := by
+theorem scalarProduct_eq_magnitude_mul_cos {a b : Gn n} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0)
+    (h : IsAngleBetween θ a b) : scalarProduct a b = magnitude a * magnitude b * Real.cos θ := by
   obtain ⟨r, hr, hperp, hsplit, -⟩ := h.triangle
   have hm := (magnitude_pos ha0).ne'
-  have hd : dot a b = magnitude b * Real.cos θ / magnitude a * magnitude a ^ 2 := by
+  have hd : scalarProduct a b = magnitude b * Real.cos θ / magnitude a * magnitude a ^ 2 := by
     nth_rewrite 1 [hsplit]
-    rw [dot_add_right, dot_smul_right, (perp_iff_dot_eq_zero ha hr).mp hperp, dot_self ha,
+    rw [scalarProduct_add_right, scalarProduct_smul_right, (perp_iff_scalarProduct_eq_zero ha hr).mp hperp, scalarProduct_self ha,
       magnitude_sq, add_zero]
   rw [hd]; field_simp
 
@@ -71,7 +71,7 @@ theorem magnitude_wedge_eq_magnitude_mul_sin {a b : Gn n} {θ : ℝ} (ha : IsVec
     magnitude (wedge a b) = magnitude a * magnitude b * Real.sin θ := by
   obtain ⟨r, hr, hperp, hsplit, hlen⟩ := h.triangle
   have hw : wedge a b = a * r := by
-    rw [mul_eq_dot_add_wedge ha hr, (perp_iff_dot_eq_zero ha hr).mp hperp, zero_smul, zero_add]
+    rw [mul_eq_scalarProduct_add_wedge ha hr, (perp_iff_scalarProduct_eq_zero ha hr).mp hperp, zero_smul, zero_add]
     nth_rewrite 1 [hsplit]
     rw [wedge_add_right, wedge_smul_right, wedge_self ha, smul_zero, zero_add]
   rw [hw, magnitude_mul_vec a hr, hlen]; ring
@@ -83,37 +83,37 @@ theorem existsUnique_angle {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (ha0
   have hma := magnitude_pos ha0
   have hmb := magnitude_pos hb0
   have hab := mul_pos hma hmb
-  have hcs := abs_le.mp (abs_dot_le ha hb)
-  set c : ℝ := dot a b / (magnitude a * magnitude b) with hc
+  have hcs := abs_le.mp (abs_scalarProduct_le ha hb)
+  set c : ℝ := scalarProduct a b / (magnitude a * magnitude b) with hc
   have hc1 : -1 ≤ c := by rw [hc, le_div_iff₀ hab]; linarith
   have hc2 : c ≤ 1 := by rw [hc, div_le_iff₀ hab]; linarith
   have hcos : Real.cos (Real.arccos c) = c := Real.cos_arccos hc1 hc2
-  have hd : dot a b = magnitude a * magnitude b * c := by rw [hc]; field_simp
+  have hd : scalarProduct a b = magnitude a * magnitude b * c := by rw [hc]; field_simp
   refine ⟨Real.arccos c, ⟨Real.arccos_nonneg c, Real.arccos_le_pi c, ?_⟩, ?_⟩
   · set k : ℝ := magnitude b * c / magnitude a with hk
     have hr : IsVector (b - k • a) := hb.sub (ha.smul k)
-    have hkd : k * normSq a = dot a b := by rw [hd, hk, ← magnitude_sq]; field_simp
+    have hkd : k * normSq a = scalarProduct a b := by rw [hd, hk, ← magnitude_sq]; field_simp
     refine ⟨b - k • a, hr, ?_, ?_, ?_⟩
-    · rw [perp_iff_dot_eq_zero ha hr, dot_sub_right, dot_smul_right, dot_self ha, hkd, sub_self]
+    · rw [perp_iff_scalarProduct_eq_zero ha hr, scalarProduct_sub_right, scalarProduct_smul_right, scalarProduct_self ha, hkd, sub_self]
     · rw [hcos, ← hk]; abel
     · have hs : 0 ≤ Real.sin (Real.arccos c) :=
         Real.sin_nonneg_of_nonneg_of_le_pi (Real.arccos_nonneg c) (Real.arccos_le_pi c)
       have hperp : Perp (k • a) (b - k • a) := by
-        rw [perp_iff_dot_eq_zero (ha.smul k) hr, dot_comm (ha.smul k) hr, dot_smul_right,
-          dot_comm hr ha, dot_sub_right, dot_smul_right, dot_self ha, hkd, sub_self, mul_zero]
+        rw [perp_iff_scalarProduct_eq_zero (ha.smul k) hr, scalarProduct_comm (ha.smul k) hr, scalarProduct_smul_right,
+          scalarProduct_comm hr ha, scalarProduct_sub_right, scalarProduct_smul_right, scalarProduct_self ha, hkd, sub_self, mul_zero]
       have hpyth : normSq b = normSq (k • a) + normSq (b - k • a) := by
         rw [← hperp]; congr 1; abel
       have hka : normSq (k • a) = (magnitude b * c) ^ 2 := by
         have : normSq (k • a) = k ^ 2 * normSq a := by
-          rw [← dot_self (ha.smul k), dot_smul_right, dot_comm (ha.smul k) ha, dot_smul_right,
-            dot_self ha]; ring
+          rw [← scalarProduct_self (ha.smul k), scalarProduct_smul_right, scalarProduct_comm (ha.smul k) ha, scalarProduct_smul_right,
+            scalarProduct_self ha]; ring
         rw [this, hk, ← magnitude_sq a]; field_simp
       rw [← sq_eq_sq₀ (magnitude_nonneg _) (mul_nonneg hmb.le hs), mul_pow, Real.sin_sq, hcos,
         magnitude_sq, magnitude_sq]
       rw [hka, mul_pow, magnitude_sq] at hpyth
       linarith
   · intro φ hφ
-    have h1 := dot_eq_magnitude_mul_cos ha ha0 hφ
+    have h1 := scalarProduct_eq_magnitude_mul_cos ha ha0 hφ
     have h2 : Real.cos φ = Real.cos (Real.arccos c) := by
       rw [hcos]; rw [hd] at h1; exact (mul_left_cancel₀ hab.ne' h1).symm
     exact Real.injOn_cos ⟨hφ.nonneg, hφ.le_pi⟩ ⟨Real.arccos_nonneg c, Real.arccos_le_pi c⟩ h2

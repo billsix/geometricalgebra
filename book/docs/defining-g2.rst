@@ -53,6 +53,20 @@ invertible vectors a versor. In the plane, this page's versors are the products 
 vectors: every nonzero scalar-plus-bivector is a product of two vectors, and a product of an odd
 number of vectors is a vector.)
 
+Every element is the sum of its three grade parts. Write :math:`\langle A \rangle_r` for the part of
+:math:`A` made of the blades of grade :math:`r` (:doc:`dual` used :math:`\langle X \rangle_0`, the
+plain-number part). Then
+
+.. twin: GacalcProofs.G2.eq_sum_rVectorPart
+
+.. math::
+   :label: eq-g2-grade-parts
+
+   A = \langle A \rangle_0 + \langle A \rangle_1 + \langle A \rangle_2,
+
+a scalar plus a vector plus a bivector. That is the whole element, in three pieces that each have a
+name and a picture. (Lean: ``eq_sum_rVectorPart`` in ``proofs/GacalcProofs/G2.lean``.)
+
 Adding and subtracting
 ----------------------
 
@@ -63,22 +77,116 @@ simplify, any more than :math:`x + y` does.
 Multiplying
 -----------
 
-Multiply everything by everything, as with :math:`(x + 2)(x + 3)`, and clean up with three rules:
+Multiply everything by everything, as with :math:`(x + 2)(x + 3)`. An element of the plane has three
+parts by :eq:`eq-g2-grade-parts`, so a product of two of them has nine:
+
+.. twin: GacalcProofs.G2.mul_eq_sum_rVectorPart_mul
+
+.. math::
+   :label: eq-g2-product-by-grades
+
+   \begin{aligned}
+   A * B
+     &= (\langle A \rangle_0 + \langle A \rangle_1 + \langle A \rangle_2)
+        * (\langle B \rangle_0 + \langle B \rangle_1 + \langle B \rangle_2) \\
+     &= \langle A \rangle_0 * \langle B \rangle_0 + \langle A \rangle_0 * \langle B \rangle_1
+        + \langle A \rangle_0 * \langle B \rangle_2 \\
+     &\quad + \langle A \rangle_1 * \langle B \rangle_0 + \langle A \rangle_1 * \langle B \rangle_1
+        + \langle A \rangle_1 * \langle B \rangle_2 \\
+     &\quad + \langle A \rangle_2 * \langle B \rangle_0 + \langle A \rangle_2 * \langle B \rangle_1
+        + \langle A \rangle_2 * \langle B \rangle_2.
+   \end{aligned}
+
+(Lean: ``mul_eq_sum_rVectorPart_mul`` in ``proofs/GacalcProofs/G2.lean``.) We have met all nine, and
+each is a kind of element we can name:
+
+.. list-table::
+   :header-rows: 1
+   :stub-columns: 1
+
+   * - times
+     - scalar :math:`\langle B \rangle_0`
+     - vector :math:`\langle B \rangle_1`
+     - bivector :math:`\langle B \rangle_2`
+   * - scalar :math:`\langle A \rangle_0`
+     - a scalar
+     - a vector
+     - a bivector
+   * - vector :math:`\langle A \rangle_1`
+     - a vector
+     - a scalar plus a bivector
+     - a vector
+   * - bivector :math:`\langle A \rangle_2`
+     - a bivector
+     - a vector
+     - a scalar
+
+The first row and the first column only scale. A vector times a vector is the dot product plus the
+wedge (:doc:`product-from-projection`). A vector times a bivector is the vector turned a quarter turn
+and scaled (:doc:`geometric-product`). A bivector times a bivector is a scalar, since
+:math:`(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = -1`.
+
+The rows and columns also answer what kind a product of versors is. A versor has a scalar and a
+bivector and no vector, so a versor times a vector is a vector, which is how a versor rotates, and a
+versor times a versor is a versor.
+
+Inside one part: three rules
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To work out one of the nine in numbers, multiply everything by everything again, this time over the
+basis blades, and clean up with three rules:
 
 1. A unit arrow times itself is one: :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1 = \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_2 = 1`.
 2. Swapping two different arrows flips the sign:
    :math:`\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1 = -\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 = -\mathbf{e}_{12}`.
 3. Plain numbers slide to the front and multiply as usual.
 
+The middle one, a vector times a vector, holds four products of blades:
+
+.. math::
+   :label: eq-g2-vector-times-vector
+
+   \begin{aligned}
+   \vec{\mathbf{a}} * \vec{\mathbf{b}}
+     &= (a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2) * (b_1 * \vec{\mathbf{e}}_1 + b_2 * \vec{\mathbf{e}}_2) \\
+     &= a_1 * b_1 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1 + a_1 * b_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 \\
+     &\quad + a_2 * b_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1 + a_2 * b_2 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_2 \\
+     &= (a_1 * b_1 + a_2 * b_2) + (a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
+   \end{aligned}
+
+A scalar or a bivector is a multiple of one blade and a vector is a sum of two, so the nine parts hold
+:math:`1 + 2 + 1 + 2 + 4 + 2 + 1 + 2 + 1 = 16` products of blades: the four blades times the four
+blades.
+
+The whole product, blade by blade
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Do the same in the other eight parts and collect like blades. With
+:math:`A = \alpha + \vec{\mathbf{a}} + \beta * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` and
+:math:`B = \gamma + \vec{\mathbf{b}} + \delta * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`,
+
+.. twin: GacalcProofs.G2.mul_table
+
+.. math::
+   :label: eq-g2-product-table
+
+   \begin{aligned}
+   A * B &= (\alpha * \gamma + a_1 * b_1 + a_2 * b_2 - \beta * \delta) \\
+     &\quad + (\alpha * b_1 + a_1 * \gamma - a_2 * \delta + \beta * b_2) * \vec{\mathbf{e}}_1 \\
+     &\quad + (\alpha * b_2 + a_2 * \gamma + a_1 * \delta - \beta * b_1) * \vec{\mathbf{e}}_2 \\
+     &\quad + (\alpha * \delta + \beta * \gamma + a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
+   \end{aligned}
+
+(Lean: ``mul_table`` in ``proofs/GacalcProofs/G2.lean``.) This is what gacalc computes. It is not a
+formula to remember: the nine parts of :eq:`eq-g2-product-by-grades` say what each term is for.
+
+Grouping does not matter
+~~~~~~~~~~~~~~~~~~~~~~~~
+
 The product is associative: how a product of several elements is grouped does not change the
 answer, even though the order of factors does. Two consequences we have already used:
 a vector times itself is its squared length (the Pythagorean theorem), and
 :math:`(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = -1`.
-
-The kind of a product follows from the rules. A vector times a vector is a versor (the dot product
-plus the wedge); a vector times :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` is a vector, turned a quarter turn; a
-bivector times a bivector is a scalar; a versor times a vector is a vector, which is how a versor
-rotates.
 
 Resolving the blades to plot
 ----------------------------

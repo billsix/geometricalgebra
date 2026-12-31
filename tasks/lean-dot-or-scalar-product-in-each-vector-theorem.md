@@ -1,0 +1,100 @@
+# Lean: for each theorem about vectors, is the dot product or the scalar product meant?
+
+**Status:** proposed — needs go-ahead (an investigation; it changes no theorem)
+
+**Priority:** 6
+
+**Difficulty:** 5
+
+**Created:** 2026-12-31
+
+**Source:** the maintainer's request (William Emerison Six <billsix@gmail.com>,
+2026-12-31), after answer 6 of
+`tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`
+
+**Depends on:** `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md` (done
+2026-12-31: it renamed what was `dot` to `scalarProduct` and added `inner` and the new
+`dot`)
+
+## BLUF
+
+After the rename, about 181 theorems say `scalarProduct a b` where they said `dot a b`.
+That was the cheap, proof-preserving choice "for now". Most are about two vectors, where
+the two operations agree in value and differ in type: `scalarProduct` gives a real
+number, `dot` (Hestenes' inner product) gives a multivector. This task decides, theorem
+by theorem, which operation the statement means, and ends with a table, a recommendation
+and follow-on tasks. Done when the maintainer has the table and has answered its
+questions.
+
+## Context
+
+Read first:
+
+- `src/gacalc/base.py`: `dot`, `inner_product`, `scalar_product`.
+- `CLAUDE.md`, "Dot product for vectors, scalar product only where it is meant": in
+  Python a number from two vectors is written `a.dot(b).scalar_part()`, and
+  `scalar_product` is used only where Hestenes defines a result with it.
+- `proofs/GacalcProofs/G2.lean`, `G3.lean`, `Gn.lean` after the rename: `scalarProduct`,
+  `inner`, `dot`, `inner_vec`.
+- `tasks/reference/lean-python-notebook-workflow.md`: the `twin:` tags that pair a Lean
+  theorem with its Python test and notebook.
+- `tasks/reference/lean-ga-proof-architecture.md`, "Coordinates only when needed", and
+  `CLAUDE.md`, "Presenting to students: prefer sine/cosine over dot/wedge".
+
+The difficulty is the type. Python's rule reads the number out of the multivector with
+`.scalar_part()`. A Lean statement such as `scalarProduct a b = 0` (perpendicular) has
+three candidate forms:
+
+- (i) left as it is, with `scalarProduct`;
+- (ii) `dot a b = zero`, an equation between multivectors;
+- (iii) `(dot a b).s = 0`, the number read out, as the Python twin writes it.
+
+Each of (ii) and (iii) is one rewrite with `inner_vec` away from (i), given `IsVector`
+hypotheses. A theorem that today holds for all multivectors (it has no `IsVector`
+hypothesis) would gain hypotheses under (ii) or (iii), or stop being true.
+
+**The test for each theorem is what the book's page says to the student.** The proofs
+are drafts of the book's proofs (`tasks/reference/lean-for-gacalc.md`, "What these
+proofs are for"). Where the page writes `a · b`, the Lean statement should say `dot`,
+whatever a rewrite costs; where Hestenes and the page write the scalar product,
+`scalarProduct`.
+
+## What to investigate
+
+1. **List them.** Every theorem that mentions `scalarProduct`, with its file, whether
+   its operands are known vectors (an `IsVector` hypothesis, a `vec` literal, a
+   `Frame`), and whether it unfolds the definition or only uses lemmas about it. Save
+   the discovery command and its output under `tasks/adhoc/`.
+2. **Classify each** by what the statement means, from three sources: its Python twin
+   (does the test or notebook write `dot(...).scalar_part()` or `scalar_product`?), the
+   book page that cites it, and Hestenes (does he define the result with `∗`, eq. 1.44,
+   or with `·`?). Classes: the dot product of two vectors is meant; the scalar product
+   is meant (norms, `normSq`, a definition Hestenes writes with `∗`); true for all
+   multivectors and used that way; undecided.
+3. **Build one of each form** in a scratch file for a small sample (a perpendicularity
+   lemma, a norm, a reciprocal-frame identity from `ReciprocalFrame3D.lean`, the file
+   with the most uses): forms (ii) and (iii), with the proof. Record what each proof
+   costs and how the statement reads next to its book page.
+4. **Downstream.** Which theorems feed a real-number computation (`field_simp`,
+   `Real.sqrt`, an angle) where a multivector-valued `dot` would have to be read back
+   out on every line.
+5. **The primitives.** Whether `normSq`, `cos_between` and the like are defined through
+   `scalarProduct` (with the reverse, as Hestenes does) or should name `dot`.
+
+## Deliverable
+
+A table in `tasks/reference/lean-ga-proof-architecture.md` (theorem, class, recommended
+form), counts by class, a recommendation, and follow-on tasks marked
+`proposed — needs go-ahead`. No tracked `.lean` file changes.
+
+## Open questions
+
+None until the investigation reports. It will end with at least: which of forms (i),
+(ii) and (iii) is the house form for a statement about two vectors.
+
+One carried here from `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`, which
+raised it and did not answer it: `Gn.wedge` is defined for two vectors only
+(`gradePart 2 (a * b)`), while `Gn.outer` is the general operation, as `Gn.inner` is for
+the name `dot`. Should `Gn.wedge` be made a spelling of `Gn.outer`, as `Gn.dot` was made
+a spelling of `Gn.inner`? In `G1`, `G2` and `G3` `wedge` already is the general
+operation.

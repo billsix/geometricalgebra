@@ -3,11 +3,11 @@
 **Done:** 2026-12-31, on branch `lean-wedge-as-the-unrolled-sum` (on top of
 `double-integral-grapher`)
 
-**Source:** `tasks/lean-g1-g2-g3-products-defined-as-gn-is.md`, "Findings (2026-12-31)"
-and its open questions 1, 2, 5 and 8
+**Source:** `tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md`,
+"Findings (2026-12-31)" and its open questions 1, 2, 5 and 8
 
-**Followed by (proposed):** `tasks/lean-inner-product-in-g2-g3.md`,
-`tasks/lean-bridges-from-gn-for-all-grades-and-g1.md`
+**Followed by (proposed):** `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`,
+`tasks/archive/2026/12/31/lean-bridges-from-gn-for-all-grades-and-g1.md`
 
 ## What was done
 
@@ -43,8 +43,8 @@ under that permission, for the maintainer to overrule:
 - **Question 8:** yes.
 
 Questions 3, 4, 6 and 7 of the source task, and all eight of
-`tasks/lean-one-step-chain-from-gn-to-coordinates.md`, are not answered; the other
-follow-on tasks stay proposed. The work is on its own branch,
+`tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`, are not
+answered; the other follow-on tasks stay proposed. The work is on its own branch,
 `lean-wedge-as-the-unrolled-sum`, on top of `double-integral-grapher`, so it can be left
 unmerged.
 

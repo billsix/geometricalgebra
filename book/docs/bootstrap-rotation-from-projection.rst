@@ -116,7 +116,7 @@ Lean, in ``proofs/GacalcProofs/Bootstrap2D.lean``: the definition
 :eq:`eq-bootstrap-rotation-from-to` is the ``rotPlane`` of ``rotPlane_fromTo_eq_vec_mul``,
 and ``rotPlane_fromTo_eq_rotateFromToProj`` identifies it with ``rotateFromToProj``, whose
 theorems give the rest: ``rotateFromToProj_eq_unalign_align`` (the composition),
-``rotateFromToProj_preserves_dot`` (lengths and angles), ``rotateFromToProj_smul_smul`` (only
+``rotateFromToProj_preserves_scalarProduct`` (lengths and angles), ``rotateFromToProj_smul_smul`` (only
 directions matter) and ``rotateFromToProj_normalize`` (:math:`\hat{\mathbf{a}} \mapsto \hat{\mathbf{b}}`). The
 coordinate counterparts are in ``proofs/GacalcProofs/RotateFromTo2D.lean``:
 ``bprime_coords`` (the first triangle), ``rotPlane_comp`` / ``rotPlane_comm`` (plane

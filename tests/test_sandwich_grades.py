@@ -25,7 +25,7 @@ rejection). Because reflecting across a line in 3-D is a 180° rotation about th
 line, it is proper and leaves the pseudoscalar fixed.
 
 These are the runnable twin of ``proofs/GacalcProofs/Sandwich.lean``'s
-``sandwich_fixes_own_bivector`` / ``sandwich_preserves_dot`` / grade coverage.
+``sandwich_fixes_own_bivector`` / ``sandwich_preserves_scalarProduct`` / grade coverage.
 """
 
 from types import ModuleType
@@ -57,7 +57,7 @@ def _quarter_turn_e12_3d() -> MultiVectorBase:
 # --- Versor sandwich on VECTOR operands keeps their dot product ---------------
 
 
-# twin: GacalcProofs.G3.sandwich_preserves_dot
+# twin: GacalcProofs.G3.sandwich_preserves_scalarProduct
 def test_versor_sandwich_preserves_the_dot_product_3d() -> None:
     """A rotation keeps lengths and angles: ``(R a R⁻¹) · (R b R⁻¹) = a · b``, for
     general symbolic vectors and a versor with whole-number coordinates."""
@@ -74,7 +74,7 @@ def test_versor_sandwich_preserves_the_dot_product_3d() -> None:
     assert difference == 0
 
 
-# twin: GacalcProofs.G2.sandwich_preserves_dot
+# twin: GacalcProofs.G2.sandwich_preserves_scalarProduct
 def test_versor_sandwich_preserves_the_dot_product_2d() -> None:
     """The same in the plane."""
     a: g2.Vector = g2.G.symbolic_vector(prefix="a")

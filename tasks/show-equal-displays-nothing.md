@@ -31,7 +31,7 @@ the sentence above promised an equality. Decide what such a call should show, ma
 
   - `notebooks/angle-in-any-dimension.py` line 117,
     `show_equal(hypotenuse_squared, legs_squared)` (eight symbols, four dimensions);
-  - `notebooks/defining-g2.py` 273;
+  - `notebooks/defining-g2.py`, `show_equal((B * C) * D, B * (C * D))`;
   - `notebooks/displayg3.py` 210;
   - `notebooks/everything-in-2d.py`, two calls under the half-angle versor:
     `show_equal(R * x * R.reverse(), G.from_real(h.magnitude_squared()) * rotation)` and

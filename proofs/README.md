@@ -20,22 +20,25 @@ implementation.
   `lake-manifest.json` (the exact Mathlib revision). `.lake/` is build output + the
   fetched Mathlib — gitignored, never committed.
 
-- **What's here** (42 modules under `GacalcProofs/`, grouped; every file is 𝒢₂+𝒢₃ unless
+- **What's here** (44 modules under `GacalcProofs/`, grouped; every file is 𝒢₂+𝒢₃ unless
   noted):
 
   - *Algebras:* `G1.lean` (𝒢₁ for teaching: `I² = +1`, commutative, every vector pair
-    parallel so `u*v = u·v`), `G2.lean`, `G3.lean` — coordinate structs;
-    product/wedge/reverse (𝒢₃'s transcribed verbatim from gacalc's `Gn` oracle by
-    `tools/derive_lean_algebra.py`), the basis blades as genuine elements with their
-    multiplication table, `I² = −1`, `dot` (the scalar part of the product),
-    `dual = A*I⁻¹`, `normSq`/`magnitude`, the **algebra laws stated with each algebra**
-    (associativity, two-sided distributivity, identity, scalar laws, ⊥ vectors
-    anticommute), the grade predicates `IsVector`/`IsBivector`/`IsTrivector`;
-    `Lagrange.lean` (the real-number Lagrange identity 2D/3D); `GradeProjection.lean`
-    (`evenPart`/`oddPart` and the laws of the grade part `rVectorPart`, idempotent +
-    complete; `rVectorPart` itself is defined in each algebra's file, above `wedge`,
-    which is the sum over grades written out); `Contractions.lean` (Taylor's left/right
-    contraction, grade 0 included, vs Hestenes — 𝒢₃).
+    parallel so `u*v = u·v`), `G2.lean`, `G3.lean` — coordinate structs; the product
+    `mul` (the sum over every pair of basis blades, its terms the output of
+    `tools/derive_lean_algebra.py`); `wedge`, `inner` (with `dot`, the same operation)
+    and `reverse`, each Hestenes' formula with the grades written out; below each of the
+    four a `_table` theorem that proves its coordinate form; the basis blades as genuine
+    elements with their multiplication table, `I² = −1`, `scalarProduct` (the scalar
+    part of the product, Python's `scalar_product`), `dual = A*I⁻¹`,
+    `normSq`/`magnitude`, the **algebra laws stated with each algebra** (associativity,
+    two-sided distributivity, identity, scalar laws, ⊥ vectors anticommute), the grade
+    predicates `IsVector`/`IsBivector`/`IsTrivector`; `Lagrange.lean` (the real-number
+    Lagrange identity 2D/3D); `GradeProjection.lean` (`evenPart`/`oddPart` and the laws
+    of the grade part `rVectorPart`, idempotent + complete; `rVectorPart` itself is
+    defined in each algebra's file, above `wedge`, which is the sum over grades written
+    out); `Contractions.lean` (Taylor's left/right contraction, grade 0 included, vs
+    Hestenes — 𝒢₃).
   - *Angles and trig:* `Rotation2D.lean` (2D from sin/cos: the product enacts rotation
     one-sided by the full-angle `fullAngleRotor`, unit-vector product = that rotor of
     the angle; the half-angle `rotor` sandwich `R v R̃`, proven equal to the one-sided
@@ -115,14 +118,15 @@ implementation.
     theorems, and exactly one such angle exists — the book page
     `book/docs/angle-in-any-dimension.rst`); `GnWedgeList.lean` (the wedge of `k`
     vectors: base times height, and the height always exists); `GnG2G3.lean` (at
-    `n = 2, 3` it is `G2`/`G3`, and `Trig.lean`'s cosine and sine are the triangle
-    angle's); `GnMathlibBridge.lean` (the triangle angle is Mathlib's `angle`, and 𝒢ₙ is
-    Mathlib's `CliffordAlgebra`).
+    `n = 1, 2, 3` it is `G1`/`G2`/`G3`, and `Trig.lean`'s cosine and sine are the
+    triangle angle's); `GnOperations.lean` (the inverse, projection, rejection,
+    reflection, sandwich and dual for any `n`); `GnMathlibBridge.lean` (the triangle
+    angle is Mathlib's `angle`, and 𝒢ₙ is Mathlib's `CliffordAlgebra`).
   - *Bridges to Mathlib:* `MathlibBridge.lean` — the from-scratch objects ARE the
-    standard ones: `dot` is `inner` on `EuclideanSpace` (so `real_inner_comm` and
-    Cauchy–Schwarz apply: `abs_dot_le_magnitude_mul`), the wedge is the `2×2`
-    determinant / the three minors, the dual of the 3D wedge is `crossProduct`, the
-    signed volume is `Matrix.det`, and `rot θ` (and the 2D rotor sandwich) is
+    standard ones: `scalarProduct` is `inner` on `EuclideanSpace` (so `real_inner_comm`
+    and Cauchy–Schwarz apply: `abs_scalarProduct_le_magnitude_mul`), the wedge is the
+    `2×2` determinant / the three minors, the dual of the 3D wedge is `crossProduct`,
+    the signed volume is `Matrix.det`, and `rot θ` (and the 2D rotor sandwich) is
     `Orientation.rotation θ` on ℂ (`toC` reads a 𝒢₂ vector's `c1`/`c2`). The basis
     blades are modelled as algebra *elements* (as in Mathlib `CliffordAlgebra` / pygae
     lean-ga), not real fields — see `tasks/reference/lean-for-gacalc.md`. What each

@@ -8,7 +8,7 @@ import GacalcProofs.Rotation3D
     The scale-invariant sandwich `R*v*R⁻¹` (with `R⁻¹ = R̃ / |R|²`) by an even versor `R` — the
     rotations of the plane — preserves the dot product, hence lengths and angles. Proved here in 𝒢₂
     for a general even versor (`evenVersor s c = s + c*e₁₂`, the elements of 𝒢₂'s even subalgebra ≅ ℂ),
-    and in 𝒢₃ for an even versor of that algebra, in the same shape. Uses the magnitude-squared (`dot`)
+    and in 𝒢₃ for an even versor of that algebra, in the same shape. Uses the magnitude-squared (`scalarProduct`)
     form throughout to stay `√`-free. -/
 namespace GacalcProofs.G2
 
@@ -38,31 +38,31 @@ theorem isEvenVersor_evenVersor (s c : ℝ) : IsEvenVersor (evenVersor s c) := �
 
 /-- `|evenVersor s c|² = s² + c²`. -/
 theorem normSq_evenVersor (s c : ℝ) : normSq (evenVersor s c) = s ^ 2 + c ^ 2 := by
-  simp only [normSq, evenVersor, mul, reverse]; ring
+  simp only [normSq, evenVersor, mul_table, reverse_table]; ring
 
 /-- `|a|² = a · ã`: `normSq` is the scalar part of `a ã`, i.e. the dot with the reverse (definitional). -/
-theorem normSq_eq_dot_reverse (a : G2) : normSq a = dot a (reverse a) := rfl
+theorem normSq_eq_scalarProduct_reverse (a : G2) : normSq a = scalarProduct a (reverse a) := rfl
 
 /-- `R*R̃ = |R|²*1` for an even versor `R` (object form) (2D): `R*R̃` is a pure scalar. Leaf, `ext <;> ring`. -/
 theorem mul_reverse_self_of_isEvenVersor {R : G2} (hR : IsEvenVersor R) :
     mul R (reverse R) = smul (normSq R) one := by
   obtain ⟨hR1, hR2⟩ := hR
-  simp only [normSq, mul, reverse, one, smul, hR1, hR2]
+  simp only [normSq, mul_table, reverse_table, one, smul, hR1, hR2]
   ext <;> ring
 
 /-- `R̃*R = |R|²*1` for an even versor `R` (2D) — the same scalar from the other side. -/
 theorem reverse_mul_self_of_isEvenVersor {R : G2} (hR : IsEvenVersor R) :
     mul (reverse R) R = smul (normSq R) one := by
   obtain ⟨hR1, hR2⟩ := hR
-  simp only [normSq, mul, reverse, one, smul, hR1, hR2]
+  simp only [normSq, mul_table, reverse_table, one, smul, hR1, hR2]
   ext <;> ring
 
 /-- **Conjugation by an even versor scales the scalar part:** `⟨R*X*R̃⟩₀ = |R|²*⟨X⟩₀` for ANY `X` (2D).
-    The scalar part of a product is cyclic (`dot_comm` moves `R̃` to the front), then `R̃*R = |R|²*1`. -/
-theorem dot_reverse_conj {R : G2} (hR : IsEvenVersor R) (X : G2) :
-    dot (mul R X) (reverse R) = normSq R * X.s := by
-  rw [dot_comm]
-  simp only [dot]
+    The scalar part of a product is cyclic (`scalarProduct_comm` moves `R̃` to the front), then `R̃*R = |R|²*1`. -/
+theorem scalarProduct_reverse_conj {R : G2} (hR : IsEvenVersor R) (X : G2) :
+    scalarProduct (mul R X) (reverse R) = normSq R * X.s := by
+  rw [scalarProduct_comm]
+  simp only [scalarProduct]
   rw [← GacalcProofs.G2.mul_assoc, reverse_mul_self_of_isEvenVersor hR, GacalcProofs.G2.smul_mul,
       GacalcProofs.G2.one_mul]
   simp only [smul]
@@ -70,44 +70,44 @@ theorem dot_reverse_conj {R : G2} (hR : IsEvenVersor R) (X : G2) :
 /-- **The reverse sandwich scales the dot product by `|R|⁴`** (2D): `(R*u*R̃) · (R*v*R̃) = |R|⁴*(u · v)` for an
     even versor `R` and ANY `u`, `v` — no grade hypothesis, because the proof never looks at `u` or `v`:
     `(R*u*R̃)(R*v*R̃) = R u (R̃*R) v R̃ = |R|²*R (u v) R̃` by associativity and `R̃*R = |R|²*1`, then
-    `dot_reverse_conj` on `X = u v`. The dot leaf behind `sandwich_preserves_dot`. -/
-theorem dot_reverse_sandwich {R : G2} (hR : IsEvenVersor R) {u v : G2} :
-    dot (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R)) = normSq R ^ 2 * dot u v := by
+    `scalarProduct_reverse_conj` on `X = u v`. The dot leaf behind `sandwich_preserves_scalarProduct`. -/
+theorem scalarProduct_reverse_sandwich {R : G2} (hR : IsEvenVersor R) {u v : G2} :
+    scalarProduct (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R)) = normSq R ^ 2 * scalarProduct u v := by
   have h : mul (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R))
       = smul (normSq R) (mul (mul R (mul u v)) (reverse R)) := by
     simp only [GacalcProofs.G2.mul_assoc]
     rw [← GacalcProofs.G2.mul_assoc (reverse R) R, reverse_mul_self_of_isEvenVersor hR,
         GacalcProofs.G2.smul_mul, GacalcProofs.G2.one_mul, GacalcProofs.G2.mul_smul,
         GacalcProofs.G2.mul_smul]
-  have h2 : dot (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R))
-      = normSq R * dot (mul R (mul u v)) (reverse R) := by
-    simp only [dot]; rw [h]; simp only [smul]
-  rw [h2, dot_reverse_conj hR]
-  simp only [dot]; ring
+  have h2 : scalarProduct (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R))
+      = normSq R * scalarProduct (mul R (mul u v)) (reverse R) := by
+    simp only [scalarProduct]; rw [h]; simp only [smul]
+  rw [h2, scalarProduct_reverse_conj hR]
+  simp only [scalarProduct]; ring
 
--- twin: GacalcProofs.G2.sandwich_preserves_dot
+-- twin: GacalcProofs.G2.sandwich_preserves_scalarProduct
 /-- **The sandwich preserves the dot product** (object form, hence angles, 2D): for an even versor `R`
     with `|R|² ≠ 0` and ANY `u`, `v` (stated for vectors in the book; the identity needs no grade),
     `(R*u*R⁻¹) · (R*v*R⁻¹) = u · v`. Structural: pull the inverse's `1/|R|²` out of each factor
-    (`mul_smul`), collect through the bilinear dot (`dot_smul_left/right`), apply
-    `dot_reverse_sandwich`, then cancel. -/
-theorem sandwich_preserves_dot {R : G2} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G2} :
-    dot (sandwich R u) (sandwich R v) = dot u v := by
+    (`mul_smul`), collect through the bilinear dot (`scalarProduct_smul_left/right`), apply
+    `scalarProduct_reverse_sandwich`, then cancel. -/
+theorem sandwich_preserves_scalarProduct {R : G2} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G2} :
+    scalarProduct (sandwich R u) (sandwich R v) = scalarProduct u v := by
   simp only [sandwich, inverse, GacalcProofs.G2.mul_smul]
-  rw [dot_smul_left, dot_smul_right, dot_reverse_sandwich hR]
+  rw [scalarProduct_smul_left, scalarProduct_smul_right, scalarProduct_reverse_sandwich hR]
   field_simp [hr]
 
 /-- `normSq` of a scalar multiple: `|k•a|² = k²|a|²` (2D). -/
 theorem normSq_smul (k : ℝ) (a : G2) : normSq (smul k a) = k ^ 2 * normSq a := by
-  simp only [normSq, smul, reverse, mul]; ring
+  simp only [normSq, smul, reverse_table, mul_table]; ring
 
 /-- `|ã|² = |a|²` — the reverse preserves `normSq` (the scalar part is symmetric). -/
 theorem normSq_reverse (a : G2) : normSq (reverse a) = normSq a := by
-  rw [normSq_eq_dot_reverse, reverse_reverse, dot_comm]; rfl
+  rw [normSq_eq_scalarProduct_reverse, reverse_reverse, scalarProduct_comm]; rfl
 
 /-- The reverse pulls out scalars. -/
 theorem reverse_smul (k : ℝ) (a : G2) : reverse (smul k a) = smul k (reverse a) := by
-  simp only [reverse, smul]; ext <;> ring
+  simp only [reverse_table, smul]; ext <;> ring
 
 -- twin: GacalcProofs.G2.mul_vec_inverse_self
 /-- **A nonzero vector times its inverse is `1`** (𝒢₂): `a*a⁻¹ = 1`, because `a⁻¹ = ã/|a|² = a/|a|²` and
@@ -183,11 +183,11 @@ theorem sandwich_inverse_sandwich {R : G2} (hR : IsEvenVersor R) (hr : normSq R 
 /-- **The reverse sandwich scales the norm by `|R|⁴`** (2D): `|R*v*R̃|² = |R|⁴ |v|²` for an even versor
     `R` and ANY `v` (the versor norm is multiplicative through the reverse sandwich). Structural: `|X|²`
     is `X · X̃`, the reverse is an anti-automorphism (`R*v*R̃` reverses to `R ṽ R̃`), so this is
-    `dot_reverse_sandwich` at `u = v`, `v = ṽ`. -/
+    `scalarProduct_reverse_sandwich` at `u = v`, `v = ṽ`. -/
 theorem normSq_reverse_sandwich {R : G2} (hR : IsEvenVersor R) {v : G2} :
     normSq (mul (mul R v) (reverse R)) = normSq R ^ 2 * normSq v := by
-  rw [normSq_eq_dot_reverse (mul (mul R v) (reverse R)), reverse_mul, reverse_mul, reverse_reverse,
-      ← GacalcProofs.G2.mul_assoc, dot_reverse_sandwich hR, normSq_eq_dot_reverse v]
+  rw [normSq_eq_scalarProduct_reverse (mul (mul R v) (reverse R)), reverse_mul, reverse_mul, reverse_reverse,
+      ← GacalcProofs.G2.mul_assoc, scalarProduct_reverse_sandwich hR, normSq_eq_scalarProduct_reverse v]
 
 /-- **The sandwich preserves the squared magnitude** (object form, 2D): `|R*v*R⁻¹|² = |v|²` for ANY `v`. -/
 theorem sandwich_preserves_normSq {R : G2} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {v : G2} :
@@ -208,7 +208,7 @@ theorem isEvenVersor_versorFromVectors {a b : G2} (ha : IsVector a) (hb : IsVect
   obtain ⟨ha_s, ha_c12⟩ := ha
   obtain ⟨hb_s, hb_c12⟩ := hb
   refine ⟨?_, ?_⟩ <;>
-    simp only [versorFromVectors, add, mul, smul, one, ha_s, ha_c12, hb_s, hb_c12] <;> ring
+    simp only [versorFromVectors, add, mul_table, smul, one, ha_s, ha_c12, hb_s, hb_c12] <;> ring
 
 /-- **The versor from `a, b` carries `a` to `b`** in 𝒢₂: `R*a*R⁻¹ = (|a|/|b|)*b` (angle-free) — the
     2D twin of `Rotation3D`'s `sandwich_carries_from_to`, same assembly. In 𝒢₂ the plane is the whole
@@ -237,7 +237,7 @@ theorem wedge_reverse_sandwich {R : G2} (hR : IsEvenVersor R) {u v : G2} :
     wedge (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R))
       = smul (normSq R) (mul (mul R (wedge u v)) (reverse R)) := by
   obtain ⟨hR1, hR2⟩ := hR
-  simp only [normSq, wedge_table, mul, reverse, smul, hR1, hR2]
+  simp only [normSq, wedge_table, mul_table, reverse_table, smul, hR1, hR2]
   ext <;> ring
 
 /-- **The sandwich preserves the outer product** (object form, 2D outermorphism):
@@ -256,7 +256,7 @@ theorem sandwich_preserves_wedge {R : G2} (hR : IsEvenVersor R) {u v : G2} :
 theorem normSq_reverse_sandwich_wedge {R : G2} (hR : IsEvenVersor R) {u v : G2} :
     normSq (mul (mul R (wedge u v)) (reverse R)) = normSq R ^ 2 * normSq (wedge u v) := by
   obtain ⟨hR1, hR2⟩ := hR
-  simp only [normSq, wedge_table, mul, reverse, hR1, hR2]
+  simp only [normSq, wedge_table, mul_table, reverse_table, hR1, hR2]
   ring
 
 /-- **The sandwich preserves the wedge's squared magnitude** (object form, 2D): `|R*(u∧v)*R⁻¹|² = |u∧v|²`
@@ -301,18 +301,18 @@ theorem isEvenVersor_evenVersor (s c12 c13 c23 : ℝ) :
 /-- `|evenVersor s c₁₂ c₁₃ c₂₃|² = s² + c₁₂² + c₁₃² + c₂₃²`. -/
 theorem normSq_evenVersor (s c12 c13 c23 : ℝ) :
     normSq (evenVersor s c12 c13 c23) = s ^ 2 + c12 ^ 2 + c13 ^ 2 + c23 ^ 2 := by
-  simp only [normSq, evenVersor, mul, reverse]; ring
+  simp only [normSq, evenVersor, mul_table, reverse_table]; ring
 
 /-- **Leaf:** `|B|² = p² + q² + r²` for a bivector `B = p*e₁₂ + q*e₁₃ + r*e₂₃`. Reuse instead of
     re-deriving inline. -/
 theorem normSq_biv (p q r : ℝ) : normSq (bivector p q r) = p ^ 2 + q ^ 2 + r ^ 2 := by
-  simp only [normSq, bivector, zero, mul, reverse]; ring
+  simp only [normSq, bivector, zero, mul_table, reverse_table]; ring
 
 /-- `T T̃ = |T|²*1` for a trivector (pseudoscalar) `T` (object form). -/
 theorem mul_triv_reverse_self {T : G3} (hT : IsTrivector T) :
     mul T (reverse T) = smul (normSq T) one := by
   obtain ⟨hTs, _, _, _, hT12, hT13, hT23⟩ := hT
-  simp only [normSq, mul, reverse, one, smul, hTs, hT12, hT13, hT23]
+  simp only [normSq, mul_table, reverse_table, one, smul, hTs, hT12, hT13, hT23]
   ext <;> ring
 
 /-- `T T⁻¹ = 1` for a trivector `T` with `|T|² ≠ 0` (object form). -/
@@ -323,31 +323,31 @@ theorem mul_triv_inverse_self {T : G3} (hT : IsTrivector T) (hTn : normSq T ≠ 
 
 /-- **Reverse is an anti-automorphism:** `(a b)~ = b~ a~`. General (no evenness needed). -/
 theorem reverse_mul (a b : G3) : reverse (mul a b) = mul (reverse b) (reverse a) := by
-  simp only [reverse, mul]; ext <;> ring
+  simp only [reverse_table, mul_table]; ext <;> ring
 
 /-- `|a|² = a · ã`: `normSq` is the scalar part of `a ã`, i.e. the dot with the reverse (definitional). -/
-theorem normSq_eq_dot_reverse (a : G3) : normSq a = dot a (reverse a) := rfl
+theorem normSq_eq_scalarProduct_reverse (a : G3) : normSq a = scalarProduct a (reverse a) := rfl
 
 /-- `R*R̃ = |R|²*1` for an even versor `R` (object form): `R*R̃` is a pure scalar. Leaf, `ext <;> ring`. -/
 theorem mul_reverse_self_of_isEvenVersor {R : G3} (hR : IsEvenVersor R) :
     mul R (reverse R) = smul (normSq R) one := by
   obtain ⟨hR1, hR2, hR3, hR123⟩ := hR
-  simp only [normSq, mul, reverse, one, smul, hR1, hR2, hR3, hR123]
+  simp only [normSq, mul_table, reverse_table, one, smul, hR1, hR2, hR3, hR123]
   ext <;> ring
 
 /-- `R̃*R = |R|²*1` for an even versor `R` — the same scalar from the other side. -/
 theorem reverse_mul_self_of_isEvenVersor {R : G3} (hR : IsEvenVersor R) :
     mul (reverse R) R = smul (normSq R) one := by
   obtain ⟨hR1, hR2, hR3, hR123⟩ := hR
-  simp only [normSq, mul, reverse, one, smul, hR1, hR2, hR3, hR123]
+  simp only [normSq, mul_table, reverse_table, one, smul, hR1, hR2, hR3, hR123]
   ext <;> ring
 
 /-- **Conjugation by an even versor scales the scalar part:** `⟨R*X*R̃⟩₀ = |R|²*⟨X⟩₀` for ANY `X`.
-    The scalar part of a product is cyclic (`dot_comm` moves `R̃` to the front), then `R̃*R = |R|²*1`. -/
-theorem dot_reverse_conj {R : G3} (hR : IsEvenVersor R) (X : G3) :
-    dot (mul R X) (reverse R) = normSq R * X.s := by
-  rw [dot_comm]
-  simp only [dot]
+    The scalar part of a product is cyclic (`scalarProduct_comm` moves `R̃` to the front), then `R̃*R = |R|²*1`. -/
+theorem scalarProduct_reverse_conj {R : G3} (hR : IsEvenVersor R) (X : G3) :
+    scalarProduct (mul R X) (reverse R) = normSq R * X.s := by
+  rw [scalarProduct_comm]
+  simp only [scalarProduct]
   rw [← GacalcProofs.G3.mul_assoc, reverse_mul_self_of_isEvenVersor hR, GacalcProofs.G3.smul_mul,
       GacalcProofs.G3.one_mul]
   simp only [smul]
@@ -355,31 +355,31 @@ theorem dot_reverse_conj {R : G3} (hR : IsEvenVersor R) (X : G3) :
 /-- **The reverse sandwich scales the dot product by `|R|⁴`**: `(R*u*R̃) · (R*v*R̃) = |R|⁴*(u · v)` for an
     even versor `R` and ANY `u`, `v` — no grade hypothesis, because the proof never looks at `u` or `v`:
     `(R*u*R̃)(R*v*R̃) = R u (R̃*R) v R̃ = |R|²*R (u v) R̃` by associativity and `R̃*R = |R|²*1`, then
-    `dot_reverse_conj` on `X = u v`. The dot leaf behind `sandwich_preserves_dot`. -/
-theorem dot_reverse_sandwich {R : G3} (hR : IsEvenVersor R) {u v : G3} :
-    dot (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R)) = normSq R ^ 2 * dot u v := by
+    `scalarProduct_reverse_conj` on `X = u v`. The dot leaf behind `sandwich_preserves_scalarProduct`. -/
+theorem scalarProduct_reverse_sandwich {R : G3} (hR : IsEvenVersor R) {u v : G3} :
+    scalarProduct (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R)) = normSq R ^ 2 * scalarProduct u v := by
   have h : mul (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R))
       = smul (normSq R) (mul (mul R (mul u v)) (reverse R)) := by
     simp only [GacalcProofs.G3.mul_assoc]
     rw [← GacalcProofs.G3.mul_assoc (reverse R) R, reverse_mul_self_of_isEvenVersor hR,
         GacalcProofs.G3.smul_mul, GacalcProofs.G3.one_mul, GacalcProofs.G3.mul_smul,
         GacalcProofs.G3.mul_smul]
-  have h2 : dot (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R))
-      = normSq R * dot (mul R (mul u v)) (reverse R) := by
-    simp only [dot]; rw [h]; simp only [smul]
-  rw [h2, dot_reverse_conj hR]
-  simp only [dot]; ring
+  have h2 : scalarProduct (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R))
+      = normSq R * scalarProduct (mul R (mul u v)) (reverse R) := by
+    simp only [scalarProduct]; rw [h]; simp only [smul]
+  rw [h2, scalarProduct_reverse_conj hR]
+  simp only [scalarProduct]; ring
 
--- twin: GacalcProofs.G3.sandwich_preserves_dot
+-- twin: GacalcProofs.G3.sandwich_preserves_scalarProduct
 /-- **The sandwich preserves the dot product** (object form, hence angles): for an even versor `R` with
     `|R|² ≠ 0` and ANY `u`, `v` (stated for vectors in the book; the identity needs no grade),
     `(R*u*R⁻¹) · (R*v*R⁻¹) = u · v`. Structural: pull the inverse's `1/|R|²` out of each factor
-    (`mul_smul`), collect through the bilinear dot (`dot_smul_left/right`), apply
-    `dot_reverse_sandwich`, then cancel `(1/|R|²)²*|R|⁴ = 1`. -/
-theorem sandwich_preserves_dot {R : G3} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G3} :
-    dot (sandwich R u) (sandwich R v) = dot u v := by
+    (`mul_smul`), collect through the bilinear dot (`scalarProduct_smul_left/right`), apply
+    `scalarProduct_reverse_sandwich`, then cancel `(1/|R|²)²*|R|⁴ = 1`. -/
+theorem sandwich_preserves_scalarProduct {R : G3} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G3} :
+    scalarProduct (sandwich R u) (sandwich R v) = scalarProduct u v := by
   simp only [sandwich, inverse, GacalcProofs.G3.mul_smul]
-  rw [dot_smul_left, dot_smul_right, dot_reverse_sandwich hR]
+  rw [scalarProduct_smul_left, scalarProduct_smul_right, scalarProduct_reverse_sandwich hR]
   field_simp [hr]
 
 /-- The from-vectors versor `b*a + |a|*|b|` is even (𝒢₃), so `R*R̃ = |R|²*1` and `R*R⁻¹ = 1` follow from the
@@ -389,13 +389,13 @@ theorem isEvenVersor_versorFromVectors {a b : G3} (ha : IsVector a) (hb : IsVect
   obtain ⟨ha_s, ha_c12, ha_c13, ha_c23, ha_c123⟩ := ha
   obtain ⟨hb_s, hb_c12, hb_c13, hb_c23, hb_c123⟩ := hb
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-    simp only [versorFromVectors, add, mul, smul, one, ha_s, ha_c12, ha_c13, ha_c23, ha_c123,
+    simp only [versorFromVectors, add, mul_table, smul, one, ha_s, ha_c12, ha_c13, ha_c23, ha_c123,
       hb_s, hb_c12, hb_c13, hb_c23, hb_c123] <;> ring
 
 theorem mul_biv_reverse_self {B : G3} (hB : IsBivector B) :
     mul B (reverse B) = smul (normSq B) one := by
   obtain ⟨_, hB1, hB2, hB3, hB123⟩ := hB
-  simp only [normSq, mul, reverse, one, smul, hB1, hB2, hB3, hB123]
+  simp only [normSq, mul_table, reverse_table, one, smul, hB1, hB2, hB3, hB123]
   ext <;> ring
 
 theorem mul_biv_inverse_self {B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0) :
@@ -429,15 +429,15 @@ theorem sandwich_carries_from_to {a b : G3} (ha : IsVector a) (hb : IsVector b)
 
 /-- `normSq` of a scalar multiple: `|k•a|² = k²|a|²`. -/
 theorem normSq_smul (k : ℝ) (a : G3) : normSq (smul k a) = k ^ 2 * normSq a := by
-  simp only [normSq, smul, reverse, mul]; ring
+  simp only [normSq, smul, reverse_table, mul_table]; ring
 
 /-- `|ã|² = |a|²` — the reverse preserves `normSq` (the scalar part is symmetric). -/
 theorem normSq_reverse (a : G3) : normSq (reverse a) = normSq a := by
-  rw [normSq_eq_dot_reverse, reverse_reverse, dot_comm]; rfl
+  rw [normSq_eq_scalarProduct_reverse, reverse_reverse, scalarProduct_comm]; rfl
 
 /-- The reverse pulls out scalars. -/
 theorem reverse_smul (k : ℝ) (a : G3) : reverse (smul k a) = smul k (reverse a) := by
-  simp only [reverse, smul]; ext <;> ring
+  simp only [reverse_table, smul]; ext <;> ring
 
 /-- **The inverse is an involution:** `(a⁻¹)⁻¹ = a` for `|a|² ≠ 0`. -/
 theorem inverse_inverse {a : G3} (ha : normSq a ≠ 0) : inverse (inverse a) = a := by
@@ -503,11 +503,11 @@ theorem sandwich_inverse_sandwich {R : G3} (hR : IsEvenVersor R) (hr : normSq R 
 /-- **The reverse sandwich scales the norm by `|R|⁴`**: `|R*v*R̃|² = |R|⁴ |v|²` for an even versor
     `R` and ANY `v` (the versor norm is multiplicative through the reverse sandwich). Structural: `|X|²`
     is `X · X̃`, the reverse is an anti-automorphism (`R*v*R̃` reverses to `R ṽ R̃`), so this is
-    `dot_reverse_sandwich` at `u = v`, `v = ṽ`. -/
+    `scalarProduct_reverse_sandwich` at `u = v`, `v = ṽ`. -/
 theorem normSq_reverse_sandwich {R : G3} (hR : IsEvenVersor R) {v : G3} :
     normSq (mul (mul R v) (reverse R)) = normSq R ^ 2 * normSq v := by
-  rw [normSq_eq_dot_reverse (mul (mul R v) (reverse R)), reverse_mul, reverse_mul, reverse_reverse,
-      ← GacalcProofs.G3.mul_assoc, dot_reverse_sandwich hR, normSq_eq_dot_reverse v]
+  rw [normSq_eq_scalarProduct_reverse (mul (mul R v) (reverse R)), reverse_mul, reverse_mul, reverse_reverse,
+      ← GacalcProofs.G3.mul_assoc, scalarProduct_reverse_sandwich hR, normSq_eq_scalarProduct_reverse v]
 
 /-- **The sandwich preserves the squared magnitude** (object form): `|R*v*R⁻¹|² = |v|²` for ANY `v` — the
     inverse sandwich is an isometry. Structural: factor the inverse's scalar (`mul_smul`), scale by
@@ -530,13 +530,13 @@ theorem wedge_reverse_sandwich {R : G3} (hR : IsEvenVersor R) {u v : G3} :
     wedge (mul (mul R u) (reverse R)) (mul (mul R v) (reverse R))
       = smul (normSq R) (mul (mul R (wedge u v)) (reverse R)) := by
   obtain ⟨hR1, hR2, hR3, hR123⟩ := hR
-  simp only [normSq, wedge_table, mul, reverse, smul, hR1, hR2, hR3, hR123]
+  simp only [normSq, wedge_table, mul_table, reverse_table, smul, hR1, hR2, hR3, hR123]
   ext <;> ring
 
 /-- **The sandwich preserves the outer product** (object form, the *outermorphism* property):
     `(R*u*R⁻¹) ∧ (R*v*R⁻¹) = R (u ∧ v) R⁻¹` for an even versor `R` with `|R|² ≠ 0` and ANY `u`, `v`.
     Since it is multiplicative and grade-preserving, it carries the plane bivector `u ∧ v` intact
-    (orientation included) — the outer-product analogue of `sandwich_preserves_dot`, and the leaf behind
+    (orientation included) — the outer-product analogue of `sandwich_preserves_scalarProduct`, and the leaf behind
     sine / oriented-angle preservation. Structural: pull the inverse's `1/|R|²` out of each factor
     (`mul_smul`), collect the scalars through the bilinear wedge, apply `wedge_reverse_sandwich`, then
     `(1/|R|²)²*|R|² = 1/|R|²`. -/
@@ -554,7 +554,7 @@ theorem sandwich_preserves_wedge {R : G3} (hR : IsEvenVersor R) {u v : G3} :
 theorem normSq_reverse_sandwich_wedge {R : G3} (hR : IsEvenVersor R) {u v : G3} :
     normSq (mul (mul R (wedge u v)) (reverse R)) = normSq R ^ 2 * normSq (wedge u v) := by
   obtain ⟨hR1, hR2, hR3, hR123⟩ := hR
-  simp only [normSq, wedge_table, mul, reverse, hR1, hR2, hR3, hR123]
+  simp only [normSq, wedge_table, mul_table, reverse_table, hR1, hR2, hR3, hR123]
   ring
 
 /-- **The sandwich preserves the wedge's squared magnitude** (object form): `|R (u∧v) R⁻¹|² = |u∧v|²` — a
@@ -585,7 +585,7 @@ theorem sandwich_evenVersor_vec_isVector {R : G3} (hR : IsEvenVersor R) {v : G3}
     IsVector (sandwich R v) := by
   rw [eq_evenVersor_of_isEvenVersor hR, eq_vec_of_isVector hv]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp only [sandwich, inverse, evenVersor, mul, reverse, smul, vec] <;> ring
+    simp only [sandwich, inverse, evenVersor, mul_table, reverse_table, smul, vec] <;> ring
 
 /-- **The from-vectors versor is an even versor** — `versorFromVectors a b = evenVersor …`, its scalar
     part `b*a + |a|*|b|` and its bivector part `b∧a`. This bridge lets the general `evenVersor` results
@@ -594,7 +594,7 @@ theorem versorFromVectors_eq_evenVersor (a1 a2 a3 b1 b2 b3 : ℝ) :
     versorFromVectors (vec a1 a2 a3) (vec b1 b2 b3)
       = evenVersor (b1 * a1 + b2 * a2 + b3 * a3 + magnitude (vec a1 a2 a3) * magnitude (vec b1 b2 b3))
           (b1 * a2 - b2 * a1) (b1 * a3 - b3 * a1) (b2 * a3 - b3 * a2) := by
-  simp only [versorFromVectors, evenVersor, mul, add, smul, one, vec]; ext <;> ring
+  simp only [versorFromVectors, evenVersor, mul_table, add, smul, one, vec]; ext <;> ring
 
 /-- **What commutes with a rotation is fixed by it:** if `R x = x R` then `R x R⁻¹ = x`, because `x`
     rides through `R R⁻¹ = 1`. Needs `|R|² ≠ 0` so the inverse exists. -/
@@ -606,13 +606,13 @@ theorem sandwich_of_commute {R x : G3} (hR : IsEvenVersor R) (hr : normSq R ≠ 
     `R B = s B + B B = B R`. -/
 theorem evenVersor_mul_bivector_comm (s p q t : ℝ) :
     mul (evenVersor s p q t) (bivector p q t) = mul (bivector p q t) (evenVersor s p q t) := by
-  simp only [evenVersor, bivector, zero, mul]; ext <;> ring
+  simp only [evenVersor, bivector, zero, mul_table]; ext <;> ring
 
 /-- An even versor commutes with the normal `n = t*e₁ − q*e₂ + p*e₃` to its plane (the dual of its
     plane bivector). -/
 theorem evenVersor_mul_normal_comm (s p q t : ℝ) :
     mul (evenVersor s p q t) (vec t (-q) p) = mul (vec t (-q) p) (evenVersor s p q t) := by
-  simp only [evenVersor, vec, mul]; ext <;> ring
+  simp only [evenVersor, vec, mul_table]; ext <;> ring
 
 -- twin: GacalcProofs.G3.sandwich_fixes_own_bivector
 /-- **A rotation fixes its own plane bivector** (orientation preserved): for an even versor
@@ -642,7 +642,7 @@ theorem sandwich_fixes_own_normal {R : G3} (hR : IsEvenVersor R) (hr : normSq R 
     it flips are absent from a vector. -/
 theorem reverse_of_isVector {a : G3} (ha : IsVector a) : reverse a = a := by
   obtain ⟨_, h12, h13, h23, h123⟩ := ha
-  simp only [reverse]; ext <;> simp [h12, h13, h23, h123]
+  simp only [reverse_table]; ext <;> simp [h12, h13, h23, h123]
 
 /-- **Reverse reverses a product of three vectors:** `(a b c)~ = c b a` for vectors `a, b, c` (3D).
     Corollary of `reverse_mul` applied twice, `reverse_of_isVector`, and associativity
@@ -659,7 +659,7 @@ theorem normSq_mul {R1 R2 : G3} (h1 : IsEvenVersor R1) (h2 : IsEvenVersor R2) :
     normSq (mul R1 R2) = normSq R1 * normSq R2 := by
   obtain ⟨a1, a2, a3, a123⟩ := h1
   obtain ⟨b1, b2, b3, b123⟩ := h2
-  simp only [normSq, mul, reverse, a1, a2, a3, a123, b1, b2, b3, b123]
+  simp only [normSq, mul_table, reverse_table, a1, a2, a3, a123, b1, b2, b3, b123]
   ring
 
 /-- **Inverse of a product:** `(R₁ R₂)⁻¹ = R₂⁻¹ R₁⁻¹` for even versors, with no nonzero guard (at

@@ -7,7 +7,7 @@ import GacalcProofs.Cross
 
     gacalc's named measures (`measure.py`): `area a b = |a∧b|`, `volume a b c = |a∧b∧c|`, and the 2D
     `signed_area` = the oriented wedge coefficient. `signed_volume` is already covered
-    (`Cross.dot_cross_eq_signedVolume = det[a,b,c]`). Kept squared to avoid `√`. The general `content`
+    (`Cross.scalarProduct_cross_eq_signedVolume = det[a,b,c]`). Kept squared to avoid `√`. The general `content`
     (`|a₁∧…∧aₖ|`, arbitrary `k`) waits on the general-`Gn` Lean layer; here area/volume are its `k=2,3`
     instances. -/
 namespace GacalcProofs
@@ -27,7 +27,7 @@ theorem normSq_wedge3_eq_signedVolume_sq {a b c : G3}
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   obtain ⟨hcs, hc12, hc13, hc23, hc123⟩ := hc
-  simp only [normSq, signedVolume, wedge_table, mul, reverse,
+  simp only [normSq, signedVolume, wedge_table, mul_table, reverse_table,
     has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123, hcs, hc12, hc13, hc23, hc123]
   ring
 
@@ -67,7 +67,7 @@ theorem normSq_wedge_eq_signedArea_sq {a b : G2} (ha : IsVector a) (hb : IsVecto
     normSq (wedge a b) = signedArea a b ^ 2 := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [normSq, signedArea, wedge_table, mul, reverse, has, ha12, hbs, hb12]; ring
+  simp only [normSq, signedArea, wedge_table, mul_table, reverse_table, has, ha12, hbs, hb12]; ring
 
 /-- `area² = signedArea²` — so `area = |signedArea| = |det[a,b]|`. -/
 theorem area_sq_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :

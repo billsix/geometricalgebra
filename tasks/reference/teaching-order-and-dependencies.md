@@ -86,6 +86,8 @@ From the toctrees in `book/docs/index.rst` and each page's own toctree:
   Step 3 rotation from one vector to another, from projection → Step 4 product from
   projection → Step 5 projection through the product → Step 6 rotation through the
   product.
+- **Appendix, from coordinates to the definition:** `wedge-from-the-definition`, which
+  uses `defining-g2`'s product by grades. Nothing in Parts I to III uses it.
 
 ## Keeping the graph true
 

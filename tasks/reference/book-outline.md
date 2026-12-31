@@ -30,6 +30,14 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
   page. A table with a row per operation: its name, its form in every dimension 𝒢ₙ, and
   the gacalc call. Each name links to that operation's reference notebook in the
   appendix. When an operation is added, add its row and its notebook together.
+- **Appendix — From coordinates to the definition** (William Emerison Six
+  <billsix@gmail.com>, 2026-12-31; draft): one page per Lean chain, today
+  `wedge-from-the-definition`. A page starts at the calculation in coordinates the
+  student knows and ends at Hestenes' one line, so it is the Lean chain read from its
+  last step to its first, and its `aligned` block has one `&=` line per idea, with the
+  words of the Lean step's comment at the right. The Lean stays as written, from the
+  definition down. The notebook computes the same lines in the same order. Parts I to
+  III do not use these pages.
 - **Appendix — Reference notebooks** (last; not lessons): eighteen notebooks,
   `notebooks/reference-<operation>.py`, one operation each: geometric product, grade
   projection, reverse, magnitude, inverse, dot product, wedge product, cross product,
@@ -52,7 +60,7 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
 - **In the PDF** every page of a toctree is a chapter, and the reference notebooks are
   lettered appendices: the two headings on the root page are rubrics, not sections
   (under a section, every page became a section of that one chapter), and a raw
-  `\appendix` precedes the last toctree.
+  `\appendix` precedes the two appendix toctrees.
 - **Part I — The plane:** hook, the preview `notebooks/preview-moving-a-triangle` (a
   notebook that is a page by itself), canonical-form, notation, one-dimension,
   multiplication, trigonometry, sets, vectors-as-number-lines, vector-addition,

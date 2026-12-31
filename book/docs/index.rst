@@ -136,6 +136,12 @@ draws every result separately, with the comparisons as well, and lists what each
    \appendix
 
 .. toctree::
+   :maxdepth: 2
+   :caption: Appendix — From coordinates to the definition
+
+   wedge-from-the-definition
+
+.. toctree::
    :maxdepth: 1
    :caption: Appendix — Reference notebooks
 

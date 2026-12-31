@@ -74,7 +74,7 @@ def test_the_two_legs_and_b_are_a_right_triangle(n: int) -> None:
     )
 
 
-# twin: GacalcProofs.Gn.dot_eq_magnitude_mul_cos
+# twin: GacalcProofs.Gn.scalarProduct_eq_magnitude_mul_cos
 @in_four_and_five_dimensions
 def test_dot_is_length_times_reach_along(n: int) -> None:
     """``|a|² * p = (a · b) * a``, for the leg ``p`` along ``a``.

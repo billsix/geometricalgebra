@@ -610,9 +610,16 @@ containerized `make` target over a "run it on your host" instruction.
   proven, and the program decisions; the original umbrella is archived at
   `tasks/archive/2026/10/04/investigate-lean-proofs-for-ga.md`). **The `G1`/`G2`/`G3`
   files are ordered to mirror how algebra is taught** — the vector-space ops
-  (`add`/`sub`/`neg`/`smul`) before the product (`mul`/`wedge`/`dot`), and each
-  algebra's laws stated with it (no shared `AlgebraLaws` file); keep new declarations in
-  that order (`tasks/reference/algebra-teaching-order.md`).
+  (`add`/`sub`/`neg`/`smul`) before the product (`mul`/`wedge`/`inner`/`scalarProduct`),
+  and each algebra's laws stated with it (no shared `AlgebraLaws` file); keep new
+  declarations in that order (`tasks/reference/algebra-teaching-order.md`).
+  **`scalarProduct`, `inner` and `dot` mean in Lean what `scalar_product`,
+  `inner_product` and `dot` mean in Python** (`dot` is `inner`; a number from two
+  vectors is `scalarProduct`). `mul` is written out over pairs of basis blades, and
+  `wedge`, `inner` and `reverse` over the grades, each with a `_table` theorem that
+  proves its coordinate form, and a proof in coordinates names the `_table` theorem
+  (`tasks/reference/lean-ga-proof-architecture.md`, "How each definition is written,
+  against `Gn`").
 
 - **`make image`** then **`make shell`** — containerized dev; Jupyter on port 8888.
   **`make update-emacs-packages`** — refresh the vendored Emacs packages
@@ -760,9 +767,9 @@ When a result is **presented to a student** (book, notebook, docstring, or a pro
 them is 0" (perpendicular) / "the sine is 0" (parallel) / "area = |a| * |b| * sin(θ)"
 are things a geometry-trig student can picture and draw; dot/wedge is the algebra
 underneath. **Keep dot/wedge as the primitive and layer the trig phrasing on top** (e.g.
-a `cos_between … = 0` corollary resting on a `dot … = 0` lemma), never trading the
-robust, √/division-free primitive for a trig form whose only effect is to add `√`/`0÷0`
-noise. Within reason; use discretion. Record:
+a `cos_between … = 0` corollary resting on a `scalarProduct … = 0` lemma), never trading
+the robust, √/division-free primitive for a trig form whose only effect is to add
+`√`/`0÷0` noise. Within reason; use discretion. Record:
 `tasks/archive/2026/10/03/prefer-sine-cosine-presentation.md`; the follow-up corollaries
 (both deferred items built 2026-10-09):
 `tasks/archive/2026/10/09/prefer-sine-cosine-presentation-followups.md`.
@@ -870,13 +877,42 @@ take free scalars and build `vec a1 a2 a3` inside, and it has no separate scalar
 object theorems share it. Shared computation is shared through object theorems. Genuine
 scalars stay scalar (angles, a rotation's cosine and sine, a multiple `k`, pure-real
 identities such as `lagrange_2d`), and so do the definitional `vec`-literal leaves
-(`normSq_vec`, `dot_vec`). Carry only the hypotheses the proof uses, decided by
-**delete-and-rebuild** and never by reading the body: `field_simp` and `simp` use a
+(`normSq_vec`, `scalarProduct_vec`). Carry only the hypotheses the proof uses, decided
+by **delete-and-rebuild** and never by reading the body: `field_simp` and `simp` use a
 `_ ≠ 0` hypothesis from context without naming it.
 
 The rule in full, the per-theorem A/B/C judgment, the nonzero-guard convention for angle
 theorems and the recipes: `tasks/reference/lean-ga-proof-architecture.md` ("Coordinates
 only when needed").
+
+## What the Lean proofs are for: drafting the book's proofs, step by step
+
+The Lean in `proofs/` is not written the way mathematicians write Lean, short and
+general. **It is how the book's proofs get written** (William Emerison Six
+<billsix@gmail.com>, 2026-12-31). The reader is a high school or early college student
+who knows coordinates; Hestenes' notation is compact and grade-independent, and the
+student cannot yet see what it stands for. So a proof runs from Hestenes' formula, to
+the same formula with the grades filled in, to coordinates, by one substitution a
+student can follow at a time, and Lean guarantees each step.
+
+- **An equality a mathematician would call redundant is the product.** A theorem that a
+  written-out sum equals its coordinate table (`wedge_table`) is the line the student
+  needs. Never drop or shorten one because a shorter proof exists.
+- **A definition in `G1`/`G2`/`G3` reads as Hestenes' formula with the grades filled
+  in,** and a name means in Lean what it means in Python and in the book. Judge a
+  definition by whether the student can read it, not by what a change would cost.
+- **Coordinate-free is the destination.** The verbose proofs are there so that the
+  compact form, when it arrives, is a relief and not a mystery. Each step is an
+  equality, so a chain Lean writes from the definition down, the book can walk from
+  coordinates up.
+- **A chain belongs on a page.** It is a draft of a book proof, so it gets its page and
+  notebook ("Every piece of math comes in three forms", below).
+
+A chain is marked `-- chain`, and `python tools/check_one_step_proofs.py` lists each
+step that breaks the rule (a report; a test asserts that the tree's chains have none).
+
+Detail: `tasks/reference/lean-for-gacalc.md` ("What these proofs are for");
+`tasks/reference/lean-one-step-proof-chains.md` (the rule for a chain).
 
 ## Every piece of math comes in three forms: Lean, symbolic Python, prose + LaTeX
 
