@@ -281,9 +281,45 @@ Follow-on tasks written, each `proposed — needs go-ahead`:
 - `tasks/lean-check-one-step-proofs-tool.md`
 - `tasks/book-pages-for-chains-from-gn-to-coordinates.md`
 
+## What the maintainer's later answers mean for the questions (2026-12-31)
+
+After this investigation the maintainer answered the questions of
+`tasks/archive/2026/12/31/lean-g1-g2-g3-products-defined-as-gn-is.md` and stated a rule
+(William Emerison Six <billsix@gmail.com>, 2026-12-31), recorded in
+`tasks/lean-inner-product-in-g2-g3.md`, "The rule":
+
+- A definition in `G1`, `G2` or `G3` is the general formula with the grades filled in. A
+  theorem, `<name>_table`, then proves that written-out form equal to the coordinate
+  form. The coordinate table is a result, never the definition.
+- `reverse` is unrolled as `wedge` was. `dot` is renamed `scalarProduct`; `inner` is
+  added; `dot` becomes a spelling of `inner`, as in Python.
+
+So a chain's links are already declarations in the files: `Gn`'s definition, the bridge
+(`toG2_…`), the unrolled definition, and the `_table` theorem. What that changes below:
+
+- **Question 3.** The `_table` theorems are the proof the rule asks for, "unrolled
+  equals coordinates", and `wedge_table` is one line today (`simp only […]` and
+  `ext <;> ring`). The question now has a third option, (c): the `_table` theorems
+  become chains a student can read, and the other leaves stay. The recommendation moves
+  from (a) to (c).
+- **Question 4.** It supports (a): the links sit next to the definitions, so no new
+  files are needed.
+- **Question 5.** The first batch gains `inner` and `reverse`, and the "dot of two
+  vectors" chain starts from `inner` and ends through `inner_vec`.
+- **Question 6.** The rule assumes a general formula exists to fill the grades into. For
+  the dual, the inverse, projection, rejection, reflection and the sandwich, `Gn` states
+  none. That leans toward (b), and the recommendation moves from (a) to (b), one
+  operation at a time, each its own task. Its cost was not measured.
+- **A gap.** `Gn.reverse` is a sign for each blade (`sign S S`), not a sum over grades,
+  so the unrolled `G3.reverse` does not read as `Gn.reverse` with the grades filled in.
+  A `Gn` theorem stating the reverse by grades would close it; it is the new question 9.
+
+Questions 1, 2, 7 and 8 are unaffected.
+
 ## Open questions
 
 Each can be answered by its number and a letter. The recommended letter is marked.
+Questions 3, 5 and 6 were reworded on 2026-12-31 for the section above, and 9 was added.
 
 1. What one step may hold: (a) the names of one group of facts, such as "arithmetic with
    0" or "the product distributes" (recommended; the wedge chain is 13 steps and 4 for
@@ -293,20 +329,26 @@ Each can be answered by its number and a letter. The recommended letter is marke
    `module` allowed as the one collecting step (recommended), or (b) named steps there
    too (commutativity, distributivity)?
 3. The existing `ext <;> ring` proofs: (a) each stays as a leaf when it states one named
-   fact a student would accept as "multiply it out" (recommended), or (b) leaves are
-   also rewritten as chains down to arithmetic on the fields?
+   fact a student would accept as "multiply it out", (b) every leaf is rewritten as a
+   chain down to arithmetic on the fields, or (c) the `_table` theorems (`wedge_table`,
+   `inner_table`, `reverse_table`) become chains and the other leaves stay
+   (recommended)?
 4. Where a chain goes: (a) it replaces the proof of the existing theorem, and the facts
    for one `n` live in `GnG2G3.lean` (recommended), or (b) new files beside the old
    ones, such as `GnToG2Wedge.lean`, with the present proofs kept?
-5. The first batch: (a) grade part, outer product, wedge and dot of two vectors, and
-   `a*b = a·b + a∧b`, for `n = 2`, then `n = 3`, then `n = 1` (recommended), or (b)
-   every unblocked row of the reference document's table planned before any is written?
+5. The first batch: (a) grade part, outer product, inner product, reverse, the wedge and
+   dot of two vectors, and `a*b = a·b + a∧b`, for `n = 2`, then `n = 3`, then `n = 1`
+   (recommended), or (b) every unblocked row of the reference document's table planned
+   before any is written?
 6. The results with no statement in `Gn` (dual, inverse, projection, rejection,
    reflection, sandwich): (a) chains inside `G2`/`G3` only, from each definition to its
-   coordinate formula (recommended), or (b) define each in `Gn` first so the chain
-   starts there?
+   coordinate formula, or (b) define each in `Gn` first so the chain starts there, one
+   operation at a time (recommended; cost not measured)?
 7. The check: (a) build `tools/check_one_step_proofs.py` as a report over theorems
    marked `-- chain` (recommended), or (b) no tool, the rule kept by review?
 8. The book: (a) the chains stay a Lean matter for now (recommended), (b) an appendix of
    pages "from the definition to coordinates", one per chain, each with a notebook, or
    (c) such pages inside Part IV?
+9. `Gn.reverse`: (a) keep its definition by blade sign and add a theorem stating it as a
+   signed sum of grade parts, which the unrolled `G2.reverse`/`G3.reverse` then match
+   (recommended), or (b) leave `Gn` as it is and link through `toG2_reverse` alone?
