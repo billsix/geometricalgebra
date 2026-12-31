@@ -1,6 +1,8 @@
 # Double-integral grapher: discrete prisms, ImGui approximations, SymPy exact
 
-**Status:** in progress — the maintainer gave the go-ahead 2026-12-31; milestones below
+**Status:** built, milestones 1 to 6 committed and 7 (documents, the whole gate) in
+progress; waits for the maintainer's look on a real display before the done-record
+rewrite and the archive move (see "What was built" at the end)
 
 **Priority:** 4
 
@@ -481,22 +483,24 @@ runnable until milestone 5 replaces it.
 1. **A layer can draw on the 3D grapher** (plan step 02).
    `grapher3d.run(..., layers=())`, `Layer`, `LayerTools`. Check: the `grapher3d` render
    probe's picture is byte-identical before and after, lit and unlit. Commit:
+   `34e7ea37`.
 2. **Prisms under the surface, in the full-window 3D grapher** (step 03). A prism layer
    and its "Prisms" window; a new render probe with `diff`. Check: with and without the
-   layer, the pictures differ; the widget-ID test. Commit:
+   layer, the pictures differ; the widget-ID test. Commit: `ae38848f`.
 3. **The 2D grapher as a pane** (step 04). `Pane` and `Rect`; `grapher2d.open_pane`,
    with `run` rebuilt on it. Check: both 2D runners run under Xvfb and the one-variable
-   probe's three pictures are byte-identical before and after. Commit:
+   probe's three pictures are byte-identical before and after. Commit: `a42256f6`.
 4. **The 3D grapher as a pane** (step 05). Check: the `grapher3d` probe's pictures are
-   byte-identical before and after. Commit:
+   byte-identical before and after. Commit: `779b746e`.
 5. **Both graphers in one window** (steps 06 and 07). `double_integral.run` owns two
    panes: on the left the exact and the discrete reduced functions with the outer-sum
    layer, on the right the surface with the prism layer. The first pass's `run` and its
    builders are deleted. Check: the probe's picture has drawing in each pane, and
-   turning one layer off changes pixels only inside its own pane. Commit:
+   turning one layer off changes pixels only inside its own pane. Commit: `65af2716`.
 6. **The parts and their sums** (step 08). The "Double integral" and "Inner sum"
    windows; a selected outer row lists its inner sum and brightens its prisms. Check: a
    test that the three sums agree; widget-ID tests; the with-ImGui picture. Commit:
+   `12508114`.
 7. **Documents and the whole gate** (steps 09 and 10). Check: `make format`, the suite,
    `make ci-local`. Commit:
 
@@ -543,3 +547,37 @@ Agent's choices in "Approach", open to correction: the split stays at 40%; the l
 plots both the exact and the discrete reduced function; `Integrand` is replaced by
 `grapher3d.Surface`; the surface is chosen in `grapher3d`'s own Surface menu; `nx` and
 `ny` run 1 to 50; SymPy integrates when a slider is released.
+
+## What was built (2026-12-31)
+
+`python examples/double_integral.py` opens one window: the 2D grapher on the left, the
+3D grapher on the right, and four ImGui windows ("Double integral", "Outer sum", "Inner
+sum", "Prisms"). How it is put together is in `tasks/reference/gl-toolkit.md` ("A window
+is a list of panes", "Double integral"); each milestone's commit message says what
+worked at that point and how to see it.
+
+Built differently from the Approach above:
+
+- **The shared loop is `cayley_gl.run_panes`,** not a loop in `double_integral.run`.
+  Both graphers' own `run` use it with one pane, so the single-grapher programs and the
+  two-pane program run the same code.
+- **`sync` runs once a frame, after the controls and before the panes draw,** in place
+  of a callback from each control.
+- **The selection is read, not pushed:** `prism_layer` takes a `selected_outer` function
+  and the owner hands it `lambda: outer.selected_term`.
+- **A typed limit is taken on Enter** (`enter_returns_true`), where the plan said "when
+  the field is left".
+- **Windows are placed by `cayley_gl.place_next_window(anchor, width)`,** which closed
+  the gap the one-variable work left (its window opened at a fixed place).
+- **Not built:** a `g`/`G` legend beyond the 2D grapher's own function list, and any
+  save of the layout.
+
+Checked headless (Xvfb, software GL): the five pictures of the graphers by themselves
+are byte-identical to the ones taken before milestone 1; each layer changes pixels only
+in its own pane; the selection changes both; the sums in the windows agree (2.25 for
+`x * y`, 7 for the bowl, at the defaults); `tests/test_gl_double_integral.py`.
+
+**Not checked, and owed to a person at a display:** which pane a drag, the wheel and the
+arrow keys move; a drag that starts in one pane and crosses the split; typing a limit
+and pressing Enter; clicking a row of "Outer sum"; the sliders; `dx, then dy`; the TeX
+labels in each pane (the probe turns them off); fullscreen and a resized window.

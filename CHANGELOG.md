@@ -16,16 +16,25 @@ the `git log` and `tasks/archive/` for the older history.
 
 - `gacalc.gl.grapher2d.run` takes `layers`: a `Layer` draws on top of the plot with the
   grapher's own mesh helpers (`LayerTools`) and may add ImGui windows.
+
 - `gacalc.gl.integral_approximation`: the rectangle approximation of an integral
   (`rectangle_terms`, `rectangle_sum`) and `layer()`, which draws the rectangles under a
   plotted function and lists each one's width, height and area, and their sum, in an
   ImGui window. Run it with `python examples/integral_approximation.py`.
-- A double-integral grapher, `gacalc.gl.double_integral.run(integrands)`: a
-  split-viewport window showing a rectangle Riemann sum as prisms over `[a, b] × [c, d]`
-  beside the reduced inner-sum rectangles, with the exact value from sympy. Run it with
-  `python examples/double_integral.py`.
 
-### Changed
+- `gacalc.gl.grapher3d.run` takes `layers` too (`grapher3d.Layer`, `LayerTools`): a
+  layer draws in the 3D scene and may add ImGui windows.
+
+- `grapher2d.open_pane` and `grapher3d.open_pane` return a grapher as a
+  `cayley_gl.Pane`, and `cayley_gl.run_panes` runs a window made of several, each in its
+  own rectangle with its own pan, orbit and zoom.
+
+- `gacalc.gl.double_integral.run(surfaces)`: the double integral of `f(x, y)` over a
+  rectangle as a sum of prisms. The 3D grapher shows the prisms under the surface; the
+  2D grapher beside it shows the inner integral, exact and as a sum, with the outer
+  sum's rectangles. ImGui windows list `dx`, `dy`, `dx * dy`, every prism, the outer and
+  inner sums, the total and SymPy's exact value. Run it with
+  `python examples/double_integral.py`.
 
 - **Breaking:** `Gn` is immutable (a frozen dataclass, as the generated classes are).
   Assigning to `coefficient_of_blade` raises `dataclasses.FrozenInstanceError`; build a

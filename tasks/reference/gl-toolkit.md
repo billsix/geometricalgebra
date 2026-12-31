@@ -122,11 +122,37 @@ imports them, so `import gacalc` stays numpy + sympy only.
 ## The graphing calculators (`gacalc.gl.grapher2d`, `grapher3d`, `integral_approximation`, `double_integral`)
 
 - **Shape.** The authored data types (`PlottedFunction`, `Surface`), view state and
-  numpy geometry builders are module-level and doctested. `run(functions)` /
-  `run(surfaces)` opens the window and owns everything GL: pipelines, meshes, input
-  handlers and the loop, as nested functions that close over the run's state (`nonlocal`
-  for the few values they rebind). A runner (`examples/`, or modelviewprojection's) is a
-  function list plus one `run` call.
+  numpy geometry builders are module-level and doctested. Each grapher's
+  `open_pane(window, imguiio, functions_or_surfaces, layers, view_state, controls_menu)`
+  owns everything GL (pipelines, meshes, input handlers) as nested functions that close
+  over the pane's state (`nonlocal` for the few values they rebind), and returns a
+  `cayley_gl.Pane`. `run(functions)` / `run(surfaces)` is `cayley_gl.setup`, one pane
+  over the whole framebuffer, and `cayley_gl.run_panes`. A runner (`examples/`, or
+  modelviewprojection's) is a function list plus one `run` call.
+- **A window is a list of panes (`cayley_gl.run_panes`).** A `Pane` is seven functions:
+  `frame(rect, has_cursor)`, `menus()`, `windows()`, `on_key(key, action)`,
+  `on_scroll(y_off)`, `invalidate()`, `cleanup()`. A `Rect` is `(x, y, w, h)` in
+  framebuffer pixels from the bottom left. Each frame `run_panes` draws one menu bar
+  (File, each pane's menus, View), the panes' ImGui windows and the owner's, then for
+  each pane sets `glViewport` to its rectangle and clears it. Rules a pane follows:
+  - **It sets the GL state it draws with, every frame** (`set_gl_state`): the 2D grapher
+    turns line smoothing and blending on, the 3D grapher turns smoothing off, and each
+    would otherwise inherit the other's.
+  - **A clear is scissored to the rectangle.** `glClear` ignores the viewport, so an
+    unscissored clear in one pane erases the others (the 2D grapher's depth clear after
+    its backdrop is one).
+  - **It sizes everything from `rect`**, never from the window: the ortho view, the
+    aspect ratio, the label pass.
+  - **It reads the mouse only when `has_cursor`.** The active pane is the one under the
+    cursor, and it does not change while the left button is held, so a drag that leaves
+    its pane keeps going. Keys go to every pane; the wheel goes to the active pane,
+    unless Dear ImGui wants the mouse.
+  - **Two panes' menus need different names**, or Dear ImGui merges them: `open_pane`
+    takes `controls_menu`.
+- **`cayley_gl.place_next_window(anchor, width)`** says where an ImGui window first
+  opens: `(0, 0)` the top left under the menu bar, `(1, 1)` the bottom right. A layer
+  that draws a window takes a `window_anchor`, so a program with several windows places
+  each. A window the user has moved stays where it was put.
 - **2D: resample per pixel column.** Curves are resampled across the visible x range,
   one sample per pixel column, whenever the view pans or zooms. A fixed sample set over
   a fixed range cannot stay smooth when zoomed in and also avoid dropped sub-pixel
@@ -162,16 +188,27 @@ imports them, so `import gacalc` stays numpy + sympy only.
 - **Checking them headless:** run each runner under Xvfb with `timeout -s KILL 12`. Exit
   137 with no traceback means it opened the window and drew frames for the whole run
   (2026-11-13, both runners).
-- **2D: a caller adds to the grapher with layers, never by copying it.**
-  `grapher2d.run(functions, title, layers=())` takes `Layer`s: three functions each.
-  `setup(tools)` runs once the GL context exists and receives `LayerTools` (the plotted
-  functions, the view, and the grapher's `build_mesh`, `update_mesh`, `draw_mesh` and
-  `draw_mesh_translucent`). `draw(w, h)` runs each frame after the backdrop and before
-  the curves, in plot coordinates, with the depth test off, so a layer's own draw order
-  decides what is on top. `windows()` runs each frame beside the menu bar and draws the
-  layer's ImGui windows; it calls no GL, so a test can run it without a window
-  (`tests/test_gl_widget_ids.py`). A layer is usually a function that returns the three
-  as closures over its state (`integral_approximation.layer`).
+- **A caller adds to a grapher with layers, never by copying it.**
+  `grapher2d.run(functions, title, layers=())` and
+  `grapher3d.run(surfaces, title, layers=())` (and both `open_pane`s) take `Layer`s:
+  three functions each. `setup(tools)` runs once the GL context exists and receives that
+  grapher's `LayerTools`. `draw(w, h)` runs each frame. `windows()` runs each frame
+  beside the menu bar and draws the layer's ImGui windows; it calls no GL, so a test can
+  run it without a window (`tests/test_gl_widget_ids.py`,
+  `tests/test_gl_double_integral.py`). A layer is usually a function that returns the
+  three as closures over its state (`integral_approximation.layer`,
+  `double_integral.prism_layer`).
+  - **2D:** the tools are the plotted functions, the view, and `build_mesh`,
+    `update_mesh`, `draw_mesh`, `draw_mesh_translucent`. `draw` runs after the backdrop
+    and before the curves, in plot coordinates, with the depth test off, so a layer's
+    own draw order decides what is on top.
+  - **3D:** the tools are the surfaces, the view, and `build_lines` / `update_lines` /
+    `draw_lines` (unlit line segments) and `build_colored` / `update_colored` /
+    `draw_colored` (triangles with a color per vertex). `draw` runs after the surface
+    and its wireframe and before the labels, in world coordinates, with the depth test
+    on. Faces with their own edges drawn over them need `glPolygonOffset(1, 1)` under
+    `GL_POLYGON_OFFSET_FILL` on the faces, or the edges tie with them in depth and break
+    up.
 - **2D: a translucent fill uses a constant blend factor.** The shared line shader writes
   `vec4(color, 1.0)`, so `draw_mesh_translucent` sets `glBlendColor` and
   `GL_CONSTANT_ALPHA` for its one draw and puts `GL_SRC_ALPHA` back (the smooth lines
@@ -200,28 +237,49 @@ imports them, so `import gacalc` stays numpy + sympy only.
   where it overrides a `first_use_ever` position. A picture taken for a check must not
   depend on it: the probe runs in an empty directory, and a test's context calls
   `io.set_ini_filename("")`.
-- **Double integral: split viewport.** `gacalc.gl.double_integral.run(integrands)` draws
-  two panes side by side: the left pane (40% of the width) is an ortho view, auto-fit to
-  the outer variable's range and the reduced function's range, showing rectangles for
-  the inner sums; the right pane is the usual orbit perspective over the rectangle
-  `[a, b] × [c, d]`, domain `x` to world `x`, domain `y` to world `z`, height `f` to
-  world `y`. Each pane sets its own `glViewport` and clears color and depth before
-  drawing, with the matrix stack reset between panes, because
-  `cayley_gl.setup_ortho_2d_view` is a centered letterboxed viewport, not a split. Orbit
-  dragging is gated to right-pane pixels; arrow keys still steer both. Label passes run
-  per pane, each with that pane's own viewport size.
-- **Double integral: prisms and sampling.** Prisms are 10 triangles per cell (top face
-  plus four sides, bottom omitted, sides shaded darker); negative heights extend
-  downward from the ground. The sample fraction along each cell defaults to 0, the
-  left/beginning endpoint, in both directions; `1/2` gives the midpoint. The inner
-  variable is selectable (`dy` then `dx`, or `dx` then `dy`). The exact value comes from
-  cached sympy inner-then-outer integration with bounds converted through
-  `sympy.Rational(str(value))` so decimal limits stay exact, falling back to the
-  unevaluated `Integral` when `integrate` fails.
+- **Double integral (`gacalc.gl.double_integral`): the two graphers in one window.**
+  `run(surfaces)` opens a `grapher3d` pane on the right (60% of the width) and a
+  `grapher2d` pane on the left, and adds a layer to each; it draws nothing itself.
+  - **Right:** `prism_layer` draws one prism per cell of the partition of
+    `[a, b] × [c, d]` (domain `x` to world `x`, domain `y` to world `z`, height to world
+    `y`; a negative height goes down from the ground) and the "Prisms" window, a row per
+    prism.
+  - **Left:** two curves of the outer variable: `g`, the inner integral, exact, from
+    SymPy (`exact_reduced_function`), and `G`, the inner sum (`reduced_at`).
+    `integral_approximation.layer` stands the outer sum's rectangles under `G` and lists
+    them in "Outer sum". The gap between `g` and `G` is the inner sums' error.
+  - **The owner's windows:** "Double integral" (the controls; `dx`, `dy`, `dx * dy`; the
+    sum, the exact value, their difference) and "Inner sum" (the inner terms of one
+    outer part). Both are module-level functions that call no GL.
+  - **One selection:** a click on a row of "Outer sum" sets
+    `IntegralState.selected_term`. The 2D layer picks out that rectangle, `prism_layer`
+    reads it through its `selected_outer` function and lightens that part's prisms, and
+    "Inner sum" lists it.
+  - **`sync`, once a frame after the controls and before the panes draw,** compares the
+    problem (surface, limits, counts, sample points, inner variable) with the one last
+    seen. On a change it sets the outer sum's limits, bumps `IntegralState.revision`,
+    recomputes the exact function and value, and calls the left pane's `invalidate`.
+  - **Three sums must agree:** the prisms' (`prism_sum`), the cells' (`rectangle_sum`),
+    and the outer sum of inner sums; `tests/test_gl_double_integral.py` checks them for
+    both inner variables.
+- **Double integral: SymPy integrates only when the problem changes.**
+  `_reduced_expression` caches inner-then-outer integration, with bounds converted
+  through `sympy.Rational(str(value))` so decimal limits stay exact, and falls back to
+  the unevaluated `Integral` when `integrate` fails (the window then says so, and `g` is
+  not drawn). `exact_reduced_function` compiles the reduced expression once with
+  `sympy.lambdify`, so the grapher's per-pixel-column sampling does arithmetic only. A
+  typed limit is taken on Enter, not per keystroke: the cone example takes 1.2 s to
+  integrate.
 - **Rendering the double integral headless:**
-  `python tools/double_integral_render_probe.py OUT.png [INTEGRAND_INDEX]` runs the real
-  `run` under Xvfb with prisms on and labels off, reads the framebuffer with
-  `glReadPixels` and writes a PNG, reporting the count of non-dark pixels.
+  `python tools/double_integral_render_probe.py shot OUT.png [scene|imgui] [surface=K] [select=I] [no-prisms] [no-rectangles]`
+  runs the real `double_integral.run`, and `diff A.png B.png` works as the one-variable
+  probe's does. A change that belongs to one pane must stay in it: at 1920 wide the
+  split is column 768; leaving out the prisms changed columns 1256..1431 only, leaving
+  out the rectangles columns 384..519 only, and selecting an outer part changed pixels
+  in both. The probes share `tools/render_probe_common.py`.
+- **What a headless picture does not check:** which pane a drag, the wheel or the arrow
+  keys move, and anything typed or clicked in a window. Those need a person at a
+  display.
 
 ## TeX billboard labels (`gacalc.gl.labels`)
 

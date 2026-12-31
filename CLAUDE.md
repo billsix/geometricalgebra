@@ -134,11 +134,13 @@ need:
   `grapher3d` (`run(functions)` / `run(surfaces)`; numpy geometry builders at module
   level, the window and loop inside `run`; `grapher3d`'s solid is lit per fragment,
   Blinn-Phong, with normals from sympy's derivatives of the surface function; a caller
-  adds drawing and ImGui windows to `grapher2d` with `layers`, as
-  `integral_approximation` does for the rectangle approximation of an integral). Runners
-  live in `examples/` (outside pytest's `testpaths`, so a test run never opens a window;
-  `format.sh` type-checks them). Import order, Wayland's `PYGLFW_LIBRARY`, headless runs
-  and the GL conventions: `tasks/reference/gl-toolkit.md`.
+  adds drawing and ImGui windows to either with `layers`, never by copying the grapher,
+  as `integral_approximation` does for the rectangle approximation of an integral; each
+  is also a pane, `open_pane`, and `cayley_gl.run_panes` puts several in one window, as
+  `double_integral` does with both). Runners live in `examples/` (outside pytest's
+  `testpaths`, so a test run never opens a window; `format.sh` type-checks them). Import
+  order, Wayland's `PYGLFW_LIBRARY`, headless runs and the GL conventions:
+  `tasks/reference/gl-toolkit.md`.
 - `src/gacalc/nbdisplay.py` — display-only notebook helpers (sympy + IPython, no
   matplotlib): `show_mult(a, b)`, the term-by-term product table and its sum;
   `show_equal(*steps)`, a chain `left = … = right` as a written proof has it (each step
