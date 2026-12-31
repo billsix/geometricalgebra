@@ -1,6 +1,7 @@
 # Lean: write a long sum as the sum of a list, not as nested `add`s
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>,
+2026-12-31), on the branch `lean-sum-of-a-list`
 
 **Priority:** 5
 
@@ -100,8 +101,7 @@ noncomputable def sum (terms : List G2) : G2 := terms.foldr add zero
 - **Nothing checks for a weakened statement** (`tasks/reference/lean-for-gacalc.md`), so
   read the diff of every theorem's statement.
 
-## Open questions
+## Decisions (William Emerison Six <billsix@gmail.com>, 2026-12-31)
 
-1. `foldr` where your sketch has `foldl`? Recommended: `foldr`, for the reason above.
-2. Should sums of two or three terms change too? Recommended: no, only sums of four
-   terms or more.
+1. `sum` is a `foldr`, so that its unrolling rule is true by definition.
+2. Only sums of four terms or more change; a sum of two or three keeps `add`.
