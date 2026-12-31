@@ -70,6 +70,21 @@ imports them, so `import gacalc` stays numpy + sympy only.
 
 ## Conventions the code relies on
 
+- **A math demo draws a right-handed math coordinate system, not a graphics one**
+  (William Emerison Six <billsix@gmail.com>, 2026-12-31). In a 3D plot `e_3` is up and
+  `e_1 × e_2 = e_3`. OpenGL's world is right-handed with `y` up, so `grapher3d` puts
+  `e_1` on world `x`, `e_3` on world `y` and `e_2` on world **minus** `z`; putting `e_2`
+  on world `+z` mirrors the plot (`x × z = -y`), which is the fault the labels showed
+  until 2026-12-31. One function states the mapping,
+  `grapher3d.world_point(x, y, height)`, with a doctest that `e_1 × e_2 = e_3`; every
+  builder of plot geometry goes through it (a layer's flat vertex arrays through
+  `double_integral.in_world`), and the light's angles are measured in the plot's axes.
+  The starting camera (`rot_y = 135°`) looks from the quadrant where `e_1` and `e_2` are
+  positive: `e_1` to the lower left, `e_2` to the lower right, `e_3` up. `cayley_gl`'s
+  scenes draw `g3` vectors with `e_1, e_2, e_3` on world `x, y, z`, which is
+  right-handed already, and the 2D grapher has `x` right and `y` up. Clip space after
+  the projection is left-handed; nothing a demo labels is in it.
+
 - **Matrices are row-major, `M @ column_vector`.** The transpose happens exactly at the
   `glUniformMatrix4fv` boundary (`GL_TRUE`). Do not "fix" that flag.
 
@@ -241,9 +256,8 @@ imports them, so `import gacalc` stays numpy + sympy only.
   `run(surfaces)` opens a `grapher3d` pane on the right (60% of the width) and a
   `grapher2d` pane on the left, and adds a layer to each; it draws nothing itself.
   - **Right:** `prism_layer` draws one prism per cell of the partition of
-    `[a, b] × [c, d]` (domain `x` to world `x`, domain `y` to world `z`, height to world
-    `y`; a negative height goes down from the ground) and the "Prisms" window, a row per
-    prism.
+    `[a, b] × [c, d]` (in the 3D grapher's right-handed plot, through `in_world`; a
+    negative height goes down from the ground) and the "Prisms" window, a row per prism.
   - **Left:** two curves of the outer variable: `g`, the inner integral, exact, from
     SymPy (`exact_reduced_function`), and `G`, the inner sum (`reduced_at`).
     `integral_approximation.layer` stands the outer sum's rectangles under `G` and lists

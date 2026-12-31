@@ -53,8 +53,8 @@ pattern).
   `LabelRenderer`; the maintainer now wants ImGui windows instead (see Decisions).
 - No double-integral, Riemann-sum, or midpoint precedent exists in the repo. The math is
   new but elementary; the split-screen frame is the hard part.
-- World mapping matches `grapher3d`: domain `x` to world `x`, domain `y` to world `z`,
-  height `f` to world `y`.
+- World mapping matches `grapher3d`: domain `x` to world `x`, domain `y` to world minus
+  `z` (right-handed since 2026-12-31, `grapher3d.world_point`), height `f` to world `y`.
 
 ## Goal
 

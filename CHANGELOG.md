@@ -12,6 +12,15 @@ the `git log` and `tasks/archive/` for the older history.
 
 ## [Unreleased]
 
+### Changed
+
+- **`gacalc.gl.grapher3d` plots in a right-handed system.** The plot's `e_2` (domain
+  `y`) is on OpenGL's world `-z`; it was on `+z`, which mirrored every surface against
+  its axis labels (`e_1 × e_2` pointed down). The starting camera is turned to match
+  (`e_1` lower left, `e_2` lower right, `e_3` up), and the light's azimuth is measured
+  in the plot's axes. A `Layer` that builds its own vertices must place them with the
+  new `grapher3d.world_point(x, y, height)`.
+
 ### Added
 
 - `gacalc.gl.grapher2d.run` takes `layers`: a `Layer` draws on top of the plot with the
