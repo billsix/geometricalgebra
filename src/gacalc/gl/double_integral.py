@@ -640,8 +640,13 @@ class _PrismsDrawn:
     tools: grapher3d.LayerTools
     solid: grapher3d.ColoredMesh
     edges: grapher3d.LineMesh
+    #: The edges of the one selected prism.
+    selected_edges: grapher3d.LineMesh
+    #: The section of the surface the selected outer part's inner sum runs
+    #: along.
+    section: grapher3d.LineMesh
     #: The prisms and the selection the meshes were built from.
-    uploaded_key: tuple[PrismKey, InnerVariable, int | None] | None = None
+    uploaded_key: tuple[PrismKey, InnerVariable, int | None, int | None] | None = None
 
 
 @dataclasses.dataclass
@@ -791,6 +796,132 @@ def prism_row(
     return i * ny + j
 
 
+#: The colour of the one selected prism, and of its edges.
+SELECTED_PRISM_COLOR: Color = (1.0, 0.62, 0.2)
+SELECTED_EDGE_COLOR: Color = (1.0, 1.0, 1.0)
+
+#: The colour of the section the selected outer part's inner sum runs along.
+SECTION_COLOR: Color = (1.0, 0.9, 0.3)
+
+#: How many segments the section's curve is drawn with.
+SECTION_SEGMENTS: int = 64
+
+
+def color_prism(colors: np.ndarray, index: int, color: Color) -> np.ndarray:
+    """A copy of :func:`build_prisms`'s colours with prism ``index`` (its place in
+    :func:`prism_terms`) in ``color``: the top as given, the sides darker by
+    ``SIDE_SHADE``, as every prism is shaded.
+
+    >>> black: np.ndarray = np.zeros(2 * 30 * 3, dtype=np.float32)
+    >>> lit: np.ndarray = color_prism(black, 1, (1.0, 0.5, 0.0)).reshape(2, 30, 3)
+    >>> float(lit[0].max()), lit[1, 0].tolist()
+    (0.0, [1.0, 0.5, 0.0])
+    >>> [round(part, 3) for part in lit[1, 6].tolist()]
+    [0.65, 0.325, 0.0]
+    """
+    # build_prisms writes 30 vertices a prism: 6 of the top, then 24 of the sides
+    by_prism: np.ndarray = colors.reshape(-1, 30, 3).copy()
+    by_prism[index, :6] = color
+    by_prism[index, 6:] = np.asarray(color, dtype=np.float32) * SIDE_SHADE
+    return by_prism.reshape(-1)
+
+
+def build_prism_edges(term: PrismTerm, a: float, c: float) -> np.ndarray:
+    """The twelve edges of one prism of the partition that starts at ``(a, c)``,
+    as ``GL_LINES`` vertices in world coordinates (domain ``x`` to world ``x``,
+    height to world ``y``, domain ``y`` to world ``z``).
+
+    >>> f: typing.Callable[[Real, Real], Real] = lambda x, y: x + y
+    >>> term: PrismTerm = prism_terms(f, 0.0, 2.0, 0.0, 2.0, 2, 2, 1.0, 1.0)[3]
+    >>> edges: np.ndarray = build_prism_edges(term, 0.0, 0.0).reshape(12, 2, 3)
+    >>> [float(edges[:, :, 0].min()), float(edges[:, :, 0].max())]
+    [1.0, 2.0]
+    >>> float(edges[:, :, 1].max())
+    4.0
+    """
+    x0: float = a + term.i * term.width_x
+    z0: float = c + term.j * term.width_y
+    return _box_edges(x0, x0 + term.width_x, z0, z0 + term.width_y, term.height)
+
+
+def _box_edges(x0: float, x1: float, z0: float, z1: float, height: float) -> np.ndarray:
+    """The twelve edges of the box over ``[x0, x1] x [z0, z1]`` from the ground
+    to ``height``, as ``GL_LINES`` vertices."""
+    corners: list[tuple[float, float]] = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
+    verts: list[float] = []
+    k: int
+    for k in range(4):
+        x: float
+        z: float
+        x, z = corners[k]
+        next_x: float
+        next_z: float
+        next_x, next_z = corners[(k + 1) % 4]
+        verts.extend([x, 0.0, z, next_x, 0.0, next_z])
+        verts.extend([x, height, z, next_x, height, next_z])
+        verts.extend([x, 0.0, z, x, height, z])
+    return np.asarray(verts, dtype=np.float32)
+
+
+def build_section(
+    fn: typing.Callable[[Real, Real], Real],
+    a: float,
+    b: float,
+    c: float,
+    d: float,
+    inner: InnerVariable,
+    outer_value: float,
+    segments: int = SECTION_SEGMENTS,
+) -> np.ndarray:
+    """The plane section of the surface at one value of the outer variable, as
+    ``GL_LINES`` vertices: the curve ``f`` traces across the inner interval, the
+    ground line under it, and the two uprights that close it.
+
+    The area inside is the inner integral there, which the inner sum of that
+    outer part approximates.
+
+    For ``f(x, y) = x + y`` at ``x = 1``, across ``y`` from 0 to 2, in two
+    segments: the curve rises from 1 to 3.
+
+    >>> f: typing.Callable[[Real, Real], Real] = lambda x, y: x + y
+    >>> inner: InnerVariable = InnerVariable.Y
+    >>> lines: np.ndarray = build_section(f, 0.0, 2.0, 0.0, 2.0, inner, 1.0, 2)
+    >>> lines.reshape(-1, 2, 3)[:2].tolist()
+    [[[1.0, 1.0, 0.0], [1.0, 2.0, 1.0]], [[1.0, 2.0, 1.0], [1.0, 3.0, 2.0]]]
+    >>> len(lines) // 6   # two of the curve, the ground line, two uprights
+    5
+    """
+    low: float
+    high: float
+    low, high = (c, d) if inner is InnerVariable.Y else (a, b)
+
+    def point(inner_value: float, on_ground: bool) -> tuple[float, float, float]:
+        x: float
+        y: float
+        x, y = (
+            (outer_value, inner_value)
+            if inner is InnerVariable.Y
+            else (inner_value, outer_value)
+        )
+        return (x, 0.0 if on_ground else _value_at(fn, x, y), y)
+
+    inner_values: list[float] = [
+        low + (high - low) * step / segments for step in range(segments + 1)
+    ]
+    curve: list[tuple[float, float, float]] = [
+        point(inner_value, on_ground=False) for inner_value in inner_values
+    ]
+    verts: list[float] = []
+    start: tuple[float, float, float]
+    end: tuple[float, float, float]
+    for start, end in zip(curve, curve[1:]):
+        verts.extend([*start, *end])
+    verts.extend([*point(low, on_ground=True), *point(high, on_ground=True)])
+    verts.extend([*point(low, on_ground=True), *curve[0]])
+    verts.extend([*point(high, on_ground=True), *curve[-1]])
+    return np.asarray(verts, dtype=np.float32)
+
+
 #: How far the selected outer part's prisms are lightened toward white.
 SELECTED_LIGHTEN: float = 0.55
 
@@ -900,19 +1031,21 @@ def prism_layer(
                 np.zeros(9, dtype=np.float32),
             ),
             edges=tools.build_lines(np.zeros(6, dtype=np.float32)),
+            selected_edges=tools.build_lines(np.zeros(6, dtype=np.float32)),
+            section=tools.build_lines(np.zeros(6, dtype=np.float32)),
         )
 
     def draw(w: int, h: int) -> None:
         if drawn is None or not shown.show_prisms:
             return
-        n_outer: int = shown.nx if shown.inner is InnerVariable.Y else shown.ny
-        selected: int | None = picked.outer
-        if selected is not None and not 0 <= selected < n_outer:
-            selected = None
-        key: tuple[PrismKey, InnerVariable, int | None] = (
+        selected: int | None
+        selected_inner: int | None
+        selected, selected_inner = selected_parts(shown, picked)
+        key: tuple[PrismKey, InnerVariable, int | None, int | None] = (
             current_key(drawn.tools),
             shown.inner,
             selected,
+            selected_inner,
         )
         if key != drawn.uploaded_key:
             surface: grapher3d.Surface = drawn.tools.surfaces[drawn.tools.view.current]
@@ -938,6 +1071,31 @@ def prism_layer(
                     shown.inner,
                     selected,
                 )
+                drawn.tools.update_lines(
+                    drawn.section,
+                    build_section(
+                        surface.fn,
+                        shown.a,
+                        shown.b,
+                        shown.c,
+                        shown.d,
+                        shown.inner,
+                        inner_sum_terms(shown, surface.fn, selected)[0],
+                    ),
+                )
+            if selected is not None and selected_inner is not None:
+                index: int = prism_row(
+                    shown.nx,
+                    shown.ny,
+                    shown.inner,
+                    selected,
+                    selected_inner,
+                )
+                colors = color_prism(colors, index, SELECTED_PRISM_COLOR)
+                drawn.tools.update_lines(
+                    drawn.selected_edges,
+                    build_prism_edges(current_terms()[index], shown.a, shown.c),
+                )
             drawn.tools.update_colored(drawn.solid, positions, colors)
             drawn.tools.update_lines(
                 drawn.edges,
@@ -961,6 +1119,15 @@ def prism_layer(
         drawn.tools.draw_colored(drawn.solid)
         GL.glDisable(GL.GL_POLYGON_OFFSET_FILL)
         drawn.tools.draw_lines(drawn.edges, PRISM_EDGE_COLOR)
+        if selected is not None:
+            # the section runs through the prisms, and the selected prism may
+            # stand behind taller ones: both are drawn over everything, so that
+            # they show from any side
+            GL.glDisable(GL.GL_DEPTH_TEST)
+            drawn.tools.draw_lines(drawn.section, SECTION_COLOR)
+            if selected_inner is not None:
+                drawn.tools.draw_lines(drawn.selected_edges, SELECTED_EDGE_COLOR)
+            GL.glEnable(GL.GL_DEPTH_TEST)
 
     def windows() -> None:
         if drawn is None:
