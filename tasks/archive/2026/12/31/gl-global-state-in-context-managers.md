@@ -111,5 +111,5 @@ The agent's, made during the work while the maintainer was away, for him to over
 
 ## Commits
 
-`157e2e70` (the module, the graphers, the labels), `effe7a84` (the `cayley_gl` conversion
-and the check), then this record with the documents.
+`157e2e70` (the module, the graphers, the labels), `effe7a84` (the `cayley_gl`
+conversion and the check), then this record with the documents.

@@ -68,6 +68,12 @@ the `git log` and `tasks/archive/` for the older history.
   continuous problem (the iterated integral, the reduced function and their values). Run
   it with `python examples/double_integral.py`.
 
+- `gacalc.gl.double_integral.run(surfaces, regions=[...])`: the same over a region
+  bounded by curves, `y` between two functions of `x` or `x` between two functions of
+  `y` (`double_integral.Region`). The prisms fill the region, its boundary is drawn on
+  the ground, the formulas carry the curved limits, and a third pane shows the region
+  and the prisms' cells from above.
+
 - `gacalc.gl.grapher2d.LayerTools.draw_pinned_labels`, `gacalc.gl.labels`'
   `LabelRenderer.size` and the `anchor` argument of `LabelRenderer.draw`: typeset lines
   pinned to a corner of a pane.

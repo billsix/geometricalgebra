@@ -354,6 +354,42 @@ imports them, so `import gacalc` stays numpy + sympy only.
   - **Three sums must agree:** the prisms' (`prism_sum`), the cells' (`rectangle_sum`),
     and the outer sum of inner sums; `tests/test_gl_double_integral.py` checks them for
     both inner variables.
+- **Double integral over a region bounded by curves.** `run(surfaces, regions=[...])`
+  offers each `Region` beside the rectangle, in the "Double integral" window's region
+  list.
+  - **A limit is a number or a function of the other variable** (`Bound`): every
+    function that takes `a, b, c, d` takes either, read with `bound_at(bound, other)` as
+    a number and `bound_expression(bound, symbol)` as SymPy. Only one pair may be
+    functions, and the outer pair is numbers. The functions are ordinary Python with no
+    `float` casts, so one definition serves the sums and SymPy.
+  - **A `Region`** is a label, the outer interval, the two curves (`lower`, `upper`),
+    the variable they bound (`inner`), and optionally the same region described for the
+    other order (`other_order`). `DoubleIntegralState.region` is the one in use, None
+    for the rectangle; `bounds_of(state)` gives the four limits, and
+    `choose_region(state, region)` switches (it sets the order and the outer interval).
+  - **`prism_terms` is the one place that cuts a region into cells.** It reads the inner
+    limits at each outer part's sample point, so an outer part's prisms share one inner
+    width and the prisms step along the boundary. A `PrismTerm` carries its cell
+    (`x0, x1, y0, y1`); the sums and every mesh are built from the terms.
+  - **The window:** the curved limits are shown as formulas, not typed
+    (`region_limits_text`, cached per region); the widths are a range
+    (`region_width_lines`); the order of integration is the region's, and the other
+    radio button is enabled only where `other_description` finds a second description.
+  - **In the 3D pane** the region's boundary is drawn on the ground
+    (`build_region_outline`).
+  - **A third pane, between the two, shows the region from above** (`region_layer` on a
+    `grapher2d` pane with no functions): the cells the prisms stand on
+    (`build_footprints`), the boundary over them, the selected outer part brighter, the
+    selected prism's cell orange. It is in the `x, y` plane for either order. The layout
+    is `three_pane_layout` (30%, 18%, the rest); a run with no regions keeps the two
+    panes.
+  - **Checked without a window:** for three regions the prisms' sum, the outer sum of
+    inner sums and the sum of the discrete reduced values agree with a double loop
+    written in the test, and the exact value is the one SymPy gives the integral written
+    out there.
+  - **Known flaws:** in the three-pane layout the left pane is narrow enough that its
+    vertical axis label sits on the first formula line; and with the sample point at an
+    end where the two curves meet, that part's prisms have no width.
 - **Double integral: SymPy integrates only when the problem changes.**
   `_reduced_expression` caches inner-then-outer integration, with bounds converted
   through `sympy.Rational(str(value))` so decimal limits stay exact, and falls back to
@@ -363,7 +399,7 @@ imports them, so `import gacalc` stays numpy + sympy only.
   typed limit is taken on Enter, not per keystroke: the cone example takes 1.2 s to
   integrate.
 - **Rendering the double integral headless:**
-  `python tools/double_integral_render_probe.py shot OUT.png [scene|imgui] [surface=K] [select=I[,J]] [no-prisms] [no-rectangles] [labels]`
+  `python tools/double_integral_render_probe.py shot OUT.png [scene|imgui] [surface=K] [select=I[,J]] [no-prisms] [no-rectangles] [labels] [region=K[x]] [regions]`
   runs the real `double_integral.run`, and `diff A.png B.png` works as the one-variable
   probe's does. A change that belongs to one pane must stay in it: at 1920 wide the
   split is column 768; leaving out the prisms changed columns 1256..1431 only, leaving
