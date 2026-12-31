@@ -182,6 +182,16 @@ theorem proj_plane_perp_normal_scalarProduct (a b c : G3)
     later "contraction." Correct as an inner product only for the vector·bivector grade pair. -/
 noncomputable def inner_vb (a b : G3) : G3 := vec (mul a b).c1 (mul a b).c2 (mul a b).c3
 
+/-- **`inner_vb` is Hestenes' inner product on its grade pair:** for a vector `a` and a bivector
+    `B`, `inner_vb a B = inner a B`. Of the nine terms of `inner`, only `r = 1`, `s = 2` is not zero
+    here, and it is the grade-1 part of `a*B`. -/
+theorem inner_vb_eq_inner {a B : G3} (ha : IsVector a) (hB : IsBivector B) :
+    inner_vb a B = inner a B := by
+  obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
+  obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
+  simp only [inner_vb, inner_table, vec, mul, has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3, hB123]
+  ext <;> ring
+
 /-- **Hestenes projection onto a bivector (plane):** `project_B A = (A · B) B⁻¹` — the in-plane
     component of the vector `A` (gacalc `project`, base.py; H&S p.18), using the grade-1 inner
     product `inner_vb` and the blade inverse. The bivector counterpart of `proj` (onto a vector). -/

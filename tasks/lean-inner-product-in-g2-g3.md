@@ -240,3 +240,13 @@ of two vectors.
   `dot`.
 - **Checks:** `proofs/check.sh` exit 0, 1435 declarations (1428 before);
   `tools/check_lean_arch_doc_names.py` and `entrypoint/format.sh` exit 0.
+
+### Milestone 4: `inner_vb` (2026-12-31)
+
+`inner_vb_eq_inner` in `Projection3D.lean`, directly below `inner_vb`: for a vector `a`
+and a bivector `B` (`IsVector a`, `IsBivector B`), `inner_vb a B = inner a B`.
+`inner_vb` and `project_onto` keep their definitions, and no proof that unfolds
+`inner_vb` changed.
+
+- **Checks:** `proofs/check.sh` exit 0, 1436 declarations (1435 before);
+  `tools/check_lean_arch_doc_names.py` and `entrypoint/format.sh` exit 0.
