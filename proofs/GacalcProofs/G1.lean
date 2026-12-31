@@ -71,7 +71,7 @@ theorem zero_add (a : G1) : add zero a = a := by simp only [add, zero]; ext <;> 
 theorem add_neg_cancel (a : G1) : add a (neg a) = zero := by
   simp only [add, neg, zero]; ext <;> ring
 
-/-! ### The geometric product and the wedge -/
+/-! ### The geometric product, the wedge, the inner product and the dot -/
 
 /-- The Euclidean geometric product in 𝒢₁ (`e₁² = 1`), as emitted by `derive_lean_algebra.py 1`. -/
 noncomputable def mul (a b : G1) : G1 := ⟨a.c1 * b.c1 + a.s * b.s, a.c1 * b.s + a.s * b.c1⟩
@@ -111,6 +111,11 @@ noncomputable def inner (a b : G1) : G1 :=
     coordinates rewrite with this. -/
 theorem inner_table (a b : G1) : inner a b = ⟨a.c1 * b.c1, 0⟩ := by
   simp only [inner, rVectorPart, mul]; ext <;> ring
+
+/-- The dot product `a·b` of any two multivectors of 𝒢₁: a spelling of `inner`, as
+    Python's `dot` is a spelling of `inner_product`. Its value is a multivector; for two
+    vectors it is the number `scalarProduct a b` as a scalar (`inner_vec`). -/
+noncomputable def dot (a b : G1) : G1 := inner a b
 
 /-- The reverse: grades 0 and 1 both have sign `+`, so it is the identity. -/
 def reverse (a : G1) : G1 := ⟨a.s, a.c1⟩
@@ -191,7 +196,7 @@ theorem eq_vec_of_isVector {a : G1} (ha : IsVector a) : a = vec a.c1 := by
   · exact ha
   · rfl
 
-/-! ### Vectors: products, wedge, dot, magnitude, dual, and the vector inverse -/
+/-! ### Vectors: products, wedge, scalar product, magnitude, dual, and the vector inverse -/
 
 /-- **The product of two vectors is a pure scalar**, `(x e₁)(y e₁) = xy` — there is no wedge part, so
     the product is the dot product times `1`. -/
@@ -207,6 +212,14 @@ theorem wedge_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : wedge a b = z
 
 /-- The dot product of two vectors is the product of their coordinates, `(x e₁)·(y e₁) = x y`. -/
 theorem scalarProduct_vec (x y : ℝ) : scalarProduct (vec x) (vec y) = x * y := by simp only [scalarProduct, mul, vec]; ring
+
+/-- **For two vectors Hestenes' inner product is the scalar product**, as a scalar of the algebra:
+    `a·b = ⟨a*b⟩₀`. The only term of the sum over grades that a vector has is `r = s = 1`, the
+    grade-0 part of `a*b`. The 𝒢₁ form of `Gn.inner_vec`. -/
+theorem inner_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) :
+    inner a b = smul (scalarProduct a b) one := by
+  unfold IsVector at ha hb
+  simp only [inner_table, smul, scalarProduct, mul, one, ha, hb]; ext <;> ring
 
 /-- The fundamental identity `u v = u·v + u∧v`, degenerate: the wedge term is `0`. -/
 theorem vec_mul_eq_scalarProduct_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) :

@@ -218,3 +218,25 @@ same one line `wedge_table` uses (`simp only […]; ext <;> ring`).
   that pins the Lean tables' coefficients against `Gn` is not in this task.
 - **Checks:** `proofs/check.sh` exit 0, 1428 declarations (1419 before);
   `tools/check_lean_arch_doc_names.py` and `entrypoint/format.sh` exit 0.
+
+### Milestone 3: `dot` (2026-12-31)
+
+`dot a b := inner a b` is in `G1.lean`, `G2.lean`, `G3.lean` and `Gn.lean`, below
+`inner_table` (in `Gn`, below `outer`), with a doc comment saying it is Python's `dot`.
+`inner_vec` is in each of `G1`, `G2` and `G3`, above the theorem that splits a product
+of two vectors.
+
+- **`Gn.dot` means `Gn.inner` too.** After milestone 1 nothing was named `Gn.dot`, so
+  the new definition broke no bridge and no proof; `Gn.inner_vec` was already there.
+- **`G1.inner_vec` reads `inner a b = smul (scalarProduct a b) one`,** not
+  `scalar (scalarProduct a b)`: `G1` has no `scalar` constructor, its own `vec_mul` is
+  written with `smul … one`, and that is also the shape of `Gn.inner_vec`
+  (`scalarProduct a b • 1`). `G2` and `G3` use `scalar`, as the task wrote it.
+- **No theorem is stated with the new `dot`.** It has a definition and nothing else;
+  which vector theorems should name it is
+  `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
+- **Section headings** that called the scalar product "the dot" in `G1.lean` and
+  `G3.lean` name the scalar product; the product sections' headings list `inner` and
+  `dot`.
+- **Checks:** `proofs/check.sh` exit 0, 1435 declarations (1428 before);
+  `tools/check_lean_arch_doc_names.py` and `entrypoint/format.sh` exit 0.

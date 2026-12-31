@@ -86,7 +86,7 @@ noncomputable def smul (r : ℝ) (a : G3) : G3 :=
   ⟨r * a.s, r * a.c1, r * a.c2, r * a.c3,
    r * a.c12, r * a.c13, r * a.c23, r * a.c123⟩
 
-/-! ### The geometric product, the wedge, and the dot -/
+/-! ### The geometric product, the wedge, the inner product and the dot, and the scalar product -/
 
 /-- The Euclidean geometric product in 𝒢₃ (transcribed from gacalc's `Gn` via
     `tools/derive_lean_algebra.py`). `noncomputable` (ℝ field ops). -/
@@ -194,6 +194,11 @@ theorem inner_table (a b : G3) : inner a b =
       c23 := a.c1 * b.c123 + a.c123 * b.c1,
       c123 := 0 } := by
   simp only [inner, rVectorPart, mul, add]; ext <;> ring
+
+/-- The dot product `a·b` of any two multivectors of 𝒢₃: a spelling of `inner`, as
+    Python's `dot` is a spelling of `inner_product`. Its value is a multivector; for two
+    vectors it is the number `scalarProduct a b` as a scalar (`inner_vec`). -/
+noncomputable def dot (a b : G3) : G3 := inner a b
 
 /-- The scalar product ⟨A B⟩₀ — the scalar part of the geometric product: Python's `scalar_product`.
     It equals the book's dot product, the Euclidean `a₁*b₁ + a₂*b₂ + a₃*b₃`, only on two vectors. -/
@@ -392,7 +397,7 @@ theorem I_sq_eq_sign : (mul I I).s = (-1 : ℝ) ^ (3 * (3 - 1) / 2) := by
 theorem reverse_reverse (a : G3) : reverse (reverse a) = a := by
   simp only [reverse]; ext <;> ring
 
-/-! ### Inner-product (dot) leaf lemmas — bilinearity and the coordinate form -/
+/-! ### Scalar-product leaf lemmas — bilinearity and the coordinate form -/
 
 /-- **The scalar product is symmetric:** `a·b = b·a` (the scalar part of a product is symmetric). -/
 theorem scalarProduct_comm (a b : G3) : scalarProduct a b = scalarProduct b a := by simp only [scalarProduct, mul]; ring
@@ -543,6 +548,16 @@ def IsTrivector (T : G3) : Prop :=
   T.s = 0 ∧ T.c1 = 0 ∧ T.c2 = 0 ∧ T.c3 = 0 ∧ T.c12 = 0 ∧ T.c13 = 0 ∧ T.c23 = 0
 
 /-! ### Object-form facts: the split, antisymmetry, self-products, and dot/wedge as the two parts -/
+
+/-- **For two vectors Hestenes' inner product is the scalar product**, as a scalar of the algebra:
+    `a·b = ⟨a*b⟩₀`. The only term of the sum over grades that a vector has is `r = s = 1`, the
+    grade-0 part of `a*b`. The 𝒢₃ form of `Gn.inner_vec`. -/
+theorem inner_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    inner a b = scalar (scalarProduct a b) := by
+  obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
+  obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
+  simp only [inner_table, scalar, zero, scalarProduct, mul, has, ha12, ha13, ha23, ha123, hbs, hb12,
+    hb13, hb23, hb123]; ext <;> ring
 
 /-- **The fundamental identity `a b = a·b + a∧b`, for arbitrary vectors** (Hestenes' defining relation,
     not tied to coordinate literals): for any grade-1 `a`, `b`, the geometric product splits into its

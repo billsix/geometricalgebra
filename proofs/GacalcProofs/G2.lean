@@ -99,7 +99,7 @@ noncomputable def neg (a : G2) : G2 := ⟨-a.s, -a.c1, -a.c2, -a.c12⟩
 /-- Scalar multiple. -/
 noncomputable def smul (r : ℝ) (a : G2) : G2 := ⟨r * a.s, r * a.c1, r * a.c2, r * a.c12⟩
 
-/-! ### The geometric product, the wedge, and the dot -/
+/-! ### The geometric product, the wedge, the inner product and the dot, and the scalar product -/
 
 /-- The Euclidean geometric product in 𝒢₂ (from the table e₁²=e₂²=1, e₁*e₂=−e₂*e₁,
     (e₁*e₂)²=−1). `noncomputable` because `ℝ`'s field ops are. -/
@@ -164,6 +164,11 @@ theorem inner_table (a b : G2) : inner a b =
       c2 := a.c1 * b.c12 - a.c12 * b.c1,
       c12 := 0 } := by
   simp only [inner, rVectorPart, mul, add, smul, one, e_1, e_2, e_12]; ext <;> ring
+
+/-- The dot product `a·b` of any two multivectors of 𝒢₂: a spelling of `inner`, as
+    Python's `dot` is a spelling of `inner_product`. Its value is a multivector; for two
+    vectors it is the number `scalarProduct a b` as a scalar (`inner_vec`). -/
+noncomputable def dot (a b : G2) : G2 := inner a b
 
 /-- The scalar product `a·b = ⟨a b⟩₀` in 𝒢₂ (scalar part of the geometric product): Python's
     `scalar_product`. It equals the book's dot product, the Euclidean `a₁*b₁ + a₂*b₂`, only on two
@@ -446,6 +451,15 @@ theorem wedge_antisymm {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     wedge a b = neg (wedge b a) := by
   rw [eq_vec_of_isVector ha, eq_vec_of_isVector hb]
   simp only [wedge_table, vec, neg]; ext <;> ring
+
+/-- **For two vectors Hestenes' inner product is the scalar product**, as a scalar of the algebra:
+    `a·b = ⟨a*b⟩₀`. The only term of the sum over grades that a vector has is `r = s = 1`, the
+    grade-0 part of `a*b`. The 𝒢₂ form of `Gn.inner_vec`. -/
+theorem inner_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :
+    inner a b = scalar (scalarProduct a b) := by
+  obtain ⟨has, ha12⟩ := ha
+  obtain ⟨hbs, hb12⟩ := hb
+  simp only [inner_table, scalar, scalarProduct, mul, has, ha12, hbs, hb12]; ext <;> ring
 
 /-- **The fundamental identity `a b = a·b + a∧b`, for arbitrary vectors** (2D): for grade-1 `a`, `b`,
     the geometric product splits into its scalar (inner) part `a·b` and its pseudoscalar (outer) part

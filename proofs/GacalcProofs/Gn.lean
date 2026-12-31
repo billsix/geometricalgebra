@@ -346,6 +346,10 @@ noncomputable def inner (A B : Gn n) : Gn n :=
 noncomputable def outer (A B : Gn n) : Gn n :=
   ∑ r ∈ range (n + 1), ∑ s ∈ range (n + 1), gradePart (r + s) (gradePart r A * gradePart s B)
 
+/-- The dot product `A·B` of any two multivectors: a spelling of `inner`, as Python's `dot` is a
+    spelling of `inner_product`. For two vectors it is `scalarProduct a b • 1` (`inner_vec`). -/
+noncomputable def dot (A B : Gn n) : Gn n := inner A B
+
 /-- The scalar product `⟨A*B⟩₀` (H&S eq. 1.44), the plain-number part of `a*b`: Python's
     `scalar_product`. On two vectors it is the dot product as a number. -/
 noncomputable def scalarProduct (a b : Gn n) : ℝ := (a * b) ∅
