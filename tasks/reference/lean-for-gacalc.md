@@ -12,6 +12,56 @@ plan and open decisions are in the task
 program completed. Sections marked *(spike-confirmed)* were run in this repo's
 container; the rest is general Lean 4 knowledge.
 
+## What these proofs are for (read this before judging any of them)
+
+The maintainer uses Lean differently from how mathematicians use it, and said so in
+these words (William Emerison Six <billsix@gmail.com>, 2026-12-31):
+
+> I'm probably using Lean differently than mathematicians use it. I assume they use it
+> for concise proofs, that they can verify and share with others. I'm using it because
+> I'm trying to teach geometric algebra to high school students, so my purpose is going
+> from Hestenes' concise notation (which is beautiful and compact, and
+> grade-independent) to something that a high schooler, or early college student can
+> comprehend: grade dependent, unrolled calculations that they can see. I expect the
+> student to be mainly familiar with coordinates from high school geometry, and I want
+> to lead them to coordinate free representations as an end goal, but I'm wanting us to
+> use Lean as a way to make those connections, and frankly, to help me write proofs in
+> the book, so I'm content with "extra" stuff being proved equal ("extra" meaning from a
+> mathematician's point of view). Part of me also wants to make the proofs in the book
+> understandable but verbose, and lead the students to the coordinate free definitions,
+> and make them feel relief in that they understand what's being represented, and no
+> longer have to deal with the verbosity.
+
+What follows from that:
+
+- **The proofs are drafts of the book's proofs.** A chain of one-step equalities is
+  written so that each `calc` step can become one `&=` line of a page and one step of a
+  notebook's `show_equal`, with the step's comment as the sentence beside it. Lean's job
+  is to guarantee that every line the book prints is true.
+- **Three links, each a declaration.** Hestenes' statement in `Gn` (a sum over grades);
+  the same formula with the grades filled in, which is the definition in `G1`, `G2` or
+  `G3`; and the coordinate form, proved equal by a `_table` theorem. The bridge
+  (`toG2_…`) joins the first two.
+- **"Extra" equalities are kept and wanted.** `wedge_table`, `inner_table` and
+  `reverse_table` prove nothing a mathematician needs. They are the lines a student
+  needs, and they are written as chains, not closed in one line.
+- **Readable beats short, and beats cheap.** Two recommendations of 2026-12-31 were
+  wrong for missing this: to keep `dot` as the name of the scalar product because a
+  rename touched 181 theorems, and to leave `reverse` as one line of signs because it
+  was already short. A mathematician's library would do both. Here the name has to mean
+  what the student was taught, and the definition has to read as the formula.
+- **Two directions, one chain.** The book teaches from the plane upward, coordinates
+  first, and ends at the coordinate-free form. A Lean chain is most easily written from
+  the definition down. Every step is an equality, so the page reads the same chain from
+  the bottom: here is the calculation you know; here is what it is called; here is the
+  one line that says all of it.
+- **The verbosity has a purpose.** The student works through the long form once, sees
+  that the compact form says the same thing, and from then on uses the compact form. The
+  long form is not repeated for its own sake, and a later chapter may cite it.
+
+This sits beside the three-forms rule in `CLAUDE.md`: a chain without its page and
+notebook is half of the work.
+
 ## The one thing to understand first: what a Lean proof does and does NOT check
 
 A Lean proof checks that a piece of **mathematics** is correct — that a statement

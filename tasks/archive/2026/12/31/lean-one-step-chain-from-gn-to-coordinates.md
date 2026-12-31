@@ -37,8 +37,12 @@ recommended letter as the question stood after its rewording.
 6. **The results with no statement in `Gn` are defined in `Gn` first** (6b), one
    operation at a time: `tasks/lean-gn-definitions-for-dual-inverse-projection.md`.
 7. **The check is a report tool** (7a): `tasks/lean-check-one-step-proofs-tool.md`.
-8. **The chains stay a Lean matter for now** (8a).
-   `tasks/book-pages-for-chains-from-gn-to-coordinates.md` is parked.
+8. **The chains stay a Lean matter for now** (8a), **changed the same day to: each chain
+   gets its book page and notebook.** The agent's recommendation of (a) treated the
+   pages as an optional extra. The maintainer then said what the Lean is for (to help
+   him write the book's proofs for students; `tasks/reference/lean-for-gacalc.md`, "What
+   these proofs are for"), the agent withdrew the recommendation, and he agreed.
+   `tasks/book-pages-for-chains-from-gn-to-coordinates.md` is approved.
 9. **`Gn.reverse` keeps its definition and gains a theorem stating it by grades** (9a):
    in `tasks/lean-chain-shared-links.md`.
 

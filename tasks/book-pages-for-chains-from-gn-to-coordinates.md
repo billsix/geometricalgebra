@@ -1,9 +1,10 @@
 # Book and notebooks: pages for the chains from the definition to coordinates
 
-**Status:** parked (William Emerison Six <billsix@gmail.com>, 2026-12-31: the chains
-stay a Lean matter for now)
+**Status:** approved (William Emerison Six <billsix@gmail.com>, 2026-12-31), not
+started; it was parked for a few hours the same day on the agent's recommendation, which
+the agent withdrew
 
-**Priority:** 8
+**Priority:** 5
 
 **Difficulty:** 6
 
@@ -12,9 +13,8 @@ stay a Lean matter for now)
 **Source:** `tasks/archive/2026/12/31/lean-one-step-chain-from-gn-to-coordinates.md`,
 "What to investigate" 5 and open question 8
 
-**Depends on:** the maintainer's answer to that question 8 (it recommends that the
-chains stay a Lean matter for now; this task exists for the other two answers);
-`tasks/lean-chains-grade-part-outer-wedge-dot.md`
+**Depends on:** `tasks/lean-chains-grade-part-outer-wedge-dot.md` (the first chains);
+the maintainer's answers to the two questions at the end
 
 ## BLUF
 
@@ -23,6 +23,14 @@ Give each Lean chain from `Gn` to coordinates its other two forms: a book page w
 `show_equal` has one step per line. Done when the wedge chain has a page and a notebook
 that match its Lean proof step for step, and the place of such pages in the book is
 recorded in `tasks/reference/book-outline.md`.
+
+## Why this is not optional
+
+The chains exist to help the maintainer write the book's proofs for a student who knows
+coordinates and is being led to the coordinate-free form
+(`tasks/reference/lean-for-gacalc.md`, "What these proofs are for"). A chain with no
+page is a draft nobody reads. `CLAUDE.md`'s three-forms rule already said that a result
+comes as Lean, symbolic Python and prose; the chains are no exception.
 
 ## Context
 
@@ -39,8 +47,8 @@ without breaking "every construction uses only results taught before it".
 
 ## Plan
 
-1. Record the maintainer's choice of place: an appendix "From the definition to
-   coordinates", or pages inside Part IV beside `notebooks/displaymv.py`'s material.
+1. Record the maintainer's choice of place and of direction (the two questions at the
+   end).
 2. Decide how a step is marked across the three forms. Proposed: the Lean step's
    comment, the page's right-hand text and the notebook step's label are the same
    sentence, and the page cites the Lean theorem by name; no per-step tag.
@@ -52,3 +60,15 @@ without breaking "every construction uses only results taught before it".
 ## Not in this task
 
 Any Lean; chains other than the first.
+
+## Open questions
+
+1. Where do the pages go: (a) an appendix, "From the definition to coordinates", one
+   page per chain, cited from the page that first teaches the operation, or (b) inside
+   Part IV, beside the material of `notebooks/displaymv.py`? Recommended: (a); Parts I
+   to III stay free of anything the reader has not been taught, and each page there can
+   point forward to its chain.
+2. Which way does a page read: (a) from coordinates up, starting at the calculation the
+   student knows and ending at Hestenes' one line (the chain read from the bottom), or
+   (b) from the definition down, as the Lean is written? Recommended: (a); it is the
+   order in which the student is led, and the compact form arrives last, as the relief.

@@ -52,6 +52,12 @@ Each of (ii) and (iii) is one rewrite with `inner_vec` away from (i), given `IsV
 hypotheses. A theorem that today holds for all multivectors (it has no `IsVector`
 hypothesis) would gain hypotheses under (ii) or (iii), or stop being true.
 
+**The test for each theorem is what the book's page says to the student.** The proofs
+are drafts of the book's proofs (`tasks/reference/lean-for-gacalc.md`, "What these
+proofs are for"). Where the page writes `a · b`, the Lean statement should say `dot`,
+whatever a rewrite costs; where Hestenes and the page write the scalar product,
+`scalarProduct`.
+
 ## What to investigate
 
 1. **List them.** Every theorem that mentions `scalarProduct`, with its file, whether

@@ -878,6 +878,32 @@ The rule in full, the per-theorem A/B/C judgment, the nonzero-guard convention f
 theorems and the recipes: `tasks/reference/lean-ga-proof-architecture.md` ("Coordinates
 only when needed").
 
+## What the Lean proofs are for: drafting the book's proofs, step by step
+
+The Lean in `proofs/` is not written the way mathematicians write Lean, short and
+general. **It is how the book's proofs get written** (William Emerison Six
+<billsix@gmail.com>, 2026-12-31). The reader is a high school or early college student
+who knows coordinates; Hestenes' notation is compact and grade-independent, and the
+student cannot yet see what it stands for. So a proof runs from Hestenes' formula, to
+the same formula with the grades filled in, to coordinates, by one substitution a
+student can follow at a time, and Lean guarantees each step.
+
+- **An equality a mathematician would call redundant is the product.** A theorem that a
+  written-out sum equals its coordinate table (`wedge_table`) is the line the student
+  needs. Never drop or shorten one because a shorter proof exists.
+- **A definition in `G1`/`G2`/`G3` reads as Hestenes' formula with the grades filled
+  in,** and a name means in Lean what it means in Python and in the book. Judge a
+  definition by whether the student can read it, not by what a change would cost.
+- **Coordinate-free is the destination.** The verbose proofs are there so that the
+  compact form, when it arrives, is a relief and not a mystery. Each step is an
+  equality, so a chain Lean writes from the definition down, the book can walk from
+  coordinates up.
+- **A chain belongs on a page.** It is a draft of a book proof, so it gets its page and
+  notebook ("Every piece of math comes in three forms", below).
+
+Detail: `tasks/reference/lean-for-gacalc.md` ("What these proofs are for");
+`tasks/reference/lean-one-step-proof-chains.md` (the rule for a chain).
+
 ## Every piece of math comes in three forms: Lean, symbolic Python, prose + LaTeX
 
 **Standing default (William Emerison Six <billsix@gmail.com>, 2026-10-09):** whenever

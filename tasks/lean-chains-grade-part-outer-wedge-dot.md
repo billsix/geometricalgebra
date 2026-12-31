@@ -69,6 +69,11 @@ batch also holds the inner product and the reverse.
    reference document, as the 2026-12-31 table does for the wedge.
 8. `make lean`. No `twin:` tag changes unless a theorem's name changes.
 
+**Write each step's comment as the sentence a page would print beside it**: the pages
+and notebooks are written from these chains
+(`tasks/book-pages-for-chains-from-gn-to-coordinates.md`), and the student reading them
+knows coordinates and not the general notation.
+
 ## Not in this task
 
 Reverse, `|A|²`, `I²`, Lagrange, the measures (the next group); the results with no

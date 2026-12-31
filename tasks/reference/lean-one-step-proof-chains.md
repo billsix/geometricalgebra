@@ -298,7 +298,11 @@ on this one chain and on the size of the numbers.
 
 Decided 2026-12-31: links that speak only of `Gn` go in `Gn.lean`; the facts for one `n`
 and the chains go in `GnG2G3.lean`; a chain replaces the proof of the existing theorem;
-the book gets no pages for chains for now.
+each chain gets a book page and a notebook
+(`tasks/book-pages-for-chains-from-gn-to-coordinates.md`; the first answer, that the
+chains stay a Lean matter, was withdrawn the same day, since the chains are how the
+book's proofs are drafted: `tasks/reference/lean-for-gacalc.md`, "What these proofs are
+for").
 
 - **Placement.** A chain from `Gn` to `G2` needs both. Today `Gn.lean` imports only
   Mathlib, and `GnG2G3.lean` imports `GnAngle` and `Trig` (so `G2`, `G3`). The shared
