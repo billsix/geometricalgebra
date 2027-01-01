@@ -93,7 +93,7 @@ and `python tools/check_one_step_proofs.py` finds no fault.
   `frameMap`, `invReciprocal`, `peelLast`, `peelMid`, `peelFirst`
   (`ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean`). Each takes any multivector, so
   re-spelling it with `(dot …).s` would change its value off the vectors. Question 2,
-  and `tasks/lean-gn-definition-for-each-python-operation.md`.
+  and `tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md`.
 - **About 30 wrappers** `((dot_eq_zero_iff …).mp …)` and `.mpr` that the codemod left
   where a proof hands a fact from one restated theorem to another. They are correct;
   where both ends now say `dot`, the pair can be removed by hand.
@@ -133,5 +133,5 @@ Judgment calls made while the maintainer was away, 2027-01-01:
    `Gn` reads as `G2` and `G3` do.
 2. For `frameMap`, `invReciprocal` and the peel, which are defined on all of `G2` and
    `G3` with formulas the book gives for vectors: (a) leave them until
-   `tasks/lean-gn-definition-for-each-python-operation.md` decides each, or (b) re-spell
-   them now with `(dot …).s`? The recommendation is (a).
+   `tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md` decides
+   each, or (b) re-spell them now with `(dot …).s`? The recommendation is (a).

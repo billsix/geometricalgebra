@@ -26,7 +26,7 @@ or end of the identifier, an underscore or a dot, so ``proj`` is found in
 
 Not touched: ``tasks/archive``, ``tasks/review`` and ``CHANGELOG.md`` (records of the
 past), ``tasks/adhoc/*/data`` (snapshots), the vendored Emacs tree, this directory, and
-the two task documents that tell of the renaming.
+the task document that tells of the renaming.
 
 Usage: ``python3 rename_lean_name.py OLD NEW [--only PATH_PREFIX ...] [--dry-run]``
 """
@@ -45,8 +45,7 @@ EXCLUDED_PREFIXES: tuple[str, ...] = (
     "tasks/review/",
     "entrypoint/",
     "CHANGELOG.md",
-    "tasks/adhoc/lean-gn-definition-for-each-python-operation/",
-    "tasks/lean-gn-definition-for-each-python-operation.md",
+    "tasks/adhoc/lean-audit-g1-g2-g3-against-gn/",
     "tasks/lean-audit-g1-g2-g3-against-gn.md",
 )
 

@@ -1,7 +1,8 @@
 # Lean: audit every definition of `G1`, `G2` and `G3` against `Gn` and Hestenes
 
 **Status:** go-ahead given (William Emerison Six <billsix@gmail.com>, 2027-01-01);
-starts when `tasks/lean-gn-definition-for-each-python-operation.md` is done
+starts when `tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md`
+is done
 
 **Priority:** 6
 
@@ -11,8 +12,9 @@ starts when `tasks/lean-gn-definition-for-each-python-operation.md` is done
 
 **Source:** the maintainer's request of 2027-01-01
 
-**Depends on:** `tasks/lean-gn-definition-for-each-python-operation.md` (it gives every
-operation its `Gn` definition and its ties; this audit compares against them)
+**Depends on:**
+`tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md` (it gives
+every operation its `Gn` definition and its ties; this audit compares against them)
 
 ## BLUF
 
@@ -51,7 +53,8 @@ Read first: `tasks/reference/lean-ga-proof-architecture.md` ("How each definitio
 written, against `Gn`", and its table of each definition against its tie; "Dot or scalar
 product in a statement about two vectors"); `tasks/reference/lean-for-gacalc.md`;
 `tasks/reference/lean-one-step-proof-chains.md`; the record of
-`tasks/lean-gn-definition-for-each-python-operation.md` and its operation map.
+`tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md` and its
+operation map.
 
 ## Plan
 
@@ -116,4 +119,5 @@ exits 0; `python tools/check_one_step_proofs.py` finds no fault.
 
 ## Open questions
 
-None. It depends on `tasks/lean-gn-definition-for-each-python-operation.md`.
+None. It depends on
+`tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md`.
