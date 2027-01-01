@@ -1,6 +1,6 @@
 # Lean: each Python operation, its `Gn` definition and its coordinate forms
 
-**As of:** 2027-01-01, after milestone 4 of the task named next; first read from
+**As of:** 2027-01-01, after milestone 5 of the task named next; first read from
 `src/gacalc/` and `proofs/GacalcProofs/` at the start of
 `tasks/lean-gn-definition-for-each-python-operation.md`. That task fills the gaps this
 table lists and updates the rows as it goes; the rules are in
@@ -77,10 +77,10 @@ operations whose coordinate forms are in files those two do not import).
 | `signed_content`, `signed_area`, `signed_volume` |  | `signedContent` (`GnWedgeList.lean`), `signedArea` (`Gn 2`), `signedVolume` (`Gn 3`): the coefficient on the pseudoscalar | — / `signedArea` / `signedVolume` (the field `.c12`, `.c123`) | `toG2_signedArea`, `toG3_signedVolume`, all | complete |
 | `cross` (`G3` only) |  | `cross` (`Gn 3`, `GnOperations.lean`) | — / — / `cross` (`Cross.lean`) | `toG3_cross`, all | complete |
 | `bivector_from_vectors` |  | `wedge` | `wedge` | as `wedge` | complete |
-| `halfway_vector`, `halfway_to` |  | none | — / `bisector` (`Versor2D.lean`, `Rotation3D.lean`) | none | no `Gn`; name: `bisector` against `halfway_vector` |
-| `halfway_vector_normalized` |  | none | — / `halfwayVectorNormalized` | none | no `Gn` |
-| `versor_from_vectors` |  | none | — / `versorFromVectors` | none | no `Gn` |
-| `rotor_from_vectors` |  | none | — / `rotorFromVectors` (`Rotor.lean`) | none | no `Gn` |
+| `halfway_vector`, `halfway_to` |  | `halfwayVector` (`GnOperations.lean`) | — / `bisector` (`Versor2D.lean`, `Rotation3D.lean`) | `toG2_halfwayVector`, `toG3_halfwayVector`, all | name: `bisector` against `halfway_vector` |
+| `halfway_vector_normalized` |  | `halfwayVectorNormalized` | — / `halfwayVectorNormalized` | `toG2_halfwayVectorNormalized`, `toG3_halfwayVectorNormalized`, all | complete |
+| `versor_from_vectors` |  | `versorFromVectors` | — / `versorFromVectors` | `toG2_versorFromVectors`, `toG3_versorFromVectors`, all | complete |
+| `rotor_from_vectors` |  | `rotorFromVectors` | — / `rotorFromVectors` (`Rotor.lean`) | `toG2_rotorFromVectors`, `toG3_rotorFromVectors`, all | complete |
 | `exp` |  | none | — / `expBivector` and two more (`Exp.lean`), from an angle and coordinates | none | no `Gn`; the coordinate forms are not the Python formula |
 | `plane_of_rotation`, `angle`, `conjugate` |  | none | none; `unitPlane` (`G3`) is `i(a, b)` | none | no Lean definition |
 | `unit_pseudoscalar_squared` |  | a theorem, not a definition | theorems | — | not a definition |
@@ -116,8 +116,7 @@ same name.
 - **No tie is narrower than its two ends.** `toG2_project`, `toG3_project`,
   `toG2_reflect` and `toG3_reflect` carried two `IsVector` hypotheses until 2027-01-01,
   though both ends were `(A·B)*B⁻¹`; they are stated for every multivector now.
-- **No `Gn` definition** for 6 groups: the contractions, the grade predicates, the
-  halfway vector and its unit form, the versor and the rotor from two vectors, the
+- **No `Gn` definition** for 4 groups: the contractions, the grade predicates, the
   exponential, the reciprocal frame, and the frame map with its inverses.
 - **Names that differ from Python's:** `cos_between` (`cosine`), `sin_between`
   (`abs_sin`), `bisector` (`halfway_vector`), `proj`/`project_onto` (`project`),

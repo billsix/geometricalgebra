@@ -3,6 +3,7 @@ import GacalcProofs.GradeProjection
 import GacalcProofs.Rotor
 import GacalcProofs.Measures
 import GacalcProofs.Cross
+import GacalcProofs.HalfwayVector
 
 /-! # Each operation of `Gn`, tied to its coordinate form in `G1.lean`, `G2.lean`, `G3.lean`
 
@@ -222,6 +223,120 @@ theorem toG3_cross (a b : Gn 3) : toG3 (cross a b) = G3.cross (toG3 a) (toG3 b) 
     _ = G3.dual (G3.wedge (toG3 a) (toG3 b)) := by rw [toG3_outer]
     -- which is the definition of the cross product there
     _ = G3.cross (toG3 a) (toG3 b) := rfl
+
+/-! ## The halfway vector, the versor and the rotor from two vectors -/
+
+-- chain
+/-- The halfway vector crosses to `G2.bisector`. -/
+theorem toG2_halfwayVector (a b : Gn 2) : toG2 (halfwayVector a b) = G2.bisector (toG2 a) (toG2 b) := by
+  calc toG2 (halfwayVector a b)
+    -- the definition, and a sum of multiples becomes one of `G2.lean`
+    _ = G2.add (G2.smul (magnitude b) (toG2 a)) (G2.smul (magnitude a) (toG2 b)) := rfl
+    -- each magnitude is the magnitude there
+    _ = G2.add (G2.smul (G2.magnitude (toG2 b)) (toG2 a)) (G2.smul (G2.magnitude (toG2 a)) (toG2 b)) := by
+        rw [toG2_magnitude, toG2_magnitude]
+    -- which is the definition of the halfway vector there
+    _ = G2.bisector (toG2 a) (toG2 b) := rfl
+
+-- chain
+/-- The unit halfway vector crosses to `G2.halfwayVectorNormalized`. -/
+theorem toG2_halfwayVectorNormalized (a b : Gn 2) :
+    toG2 (halfwayVectorNormalized a b) = G2.halfwayVectorNormalized (toG2 a) (toG2 b) := by
+  calc toG2 (halfwayVectorNormalized a b)
+    -- the definition: the halfway vector, normalized
+    _ = toG2 (normalize (halfwayVector a b)) := rfl
+    -- `normalize` becomes that of `G2`
+    _ = G2.normalize (toG2 (halfwayVector a b)) := by rw [toG2_normalize]
+    -- and the halfway vector the one there
+    _ = G2.normalize (G2.bisector (toG2 a) (toG2 b)) := by rw [toG2_halfwayVector]
+    -- which is the definition there
+    _ = G2.halfwayVectorNormalized (toG2 a) (toG2 b) := rfl
+
+-- chain
+/-- The versor from two vectors crosses to `G2.versorFromVectors`. -/
+theorem toG2_versorFromVectors (a b : Gn 2) :
+    toG2 (versorFromVectors a b) = G2.versorFromVectors (toG2 a) (toG2 b) := by
+  calc toG2 (versorFromVectors a b)
+    -- the definition, and a sum and a multiple become those of `G2.lean`
+    _ = G2.add (toG2 (b * a)) (G2.smul (magnitude a * magnitude b) (toG2 1)) := rfl
+    -- the product becomes the product there, and 1 is `one`
+    _ = G2.add (G2.mul (toG2 b) (toG2 a)) (G2.smul (magnitude a * magnitude b) G2.one) := by
+        rw [toG2_mul, toG2_one]
+    -- each magnitude is the magnitude there
+    _ = G2.add (G2.mul (toG2 b) (toG2 a)) (G2.smul (G2.magnitude (toG2 a) * G2.magnitude (toG2 b)) G2.one) := by
+        rw [toG2_magnitude, toG2_magnitude]
+    -- which is the definition of the versor there
+    _ = G2.versorFromVectors (toG2 a) (toG2 b) := rfl
+
+-- chain
+/-- The rotor from two vectors crosses to `G2.rotorFromVectors`. -/
+theorem toG2_rotorFromVectors (a b : Gn 2) :
+    toG2 (rotorFromVectors a b) = G2.rotorFromVectors (toG2 a) (toG2 b) := by
+  calc toG2 (rotorFromVectors a b)
+    -- the definition: the versor, normalized
+    _ = toG2 (normalize (versorFromVectors a b)) := rfl
+    -- `normalize` becomes that of `G2`
+    _ = G2.normalize (toG2 (versorFromVectors a b)) := by rw [toG2_normalize]
+    -- and the versor the one there
+    _ = G2.normalize (G2.versorFromVectors (toG2 a) (toG2 b)) := by rw [toG2_versorFromVectors]
+    -- which is the definition of the rotor there
+    _ = G2.rotorFromVectors (toG2 a) (toG2 b) := rfl
+
+-- chain
+/-- The halfway vector crosses to `G3.bisector`. -/
+theorem toG3_halfwayVector (a b : Gn 3) : toG3 (halfwayVector a b) = G3.bisector (toG3 a) (toG3 b) := by
+  calc toG3 (halfwayVector a b)
+    -- the definition, and a sum of multiples becomes one of `G3.lean`
+    _ = G3.add (G3.smul (magnitude b) (toG3 a)) (G3.smul (magnitude a) (toG3 b)) := rfl
+    -- each magnitude is the magnitude there
+    _ = G3.add (G3.smul (G3.magnitude (toG3 b)) (toG3 a)) (G3.smul (G3.magnitude (toG3 a)) (toG3 b)) := by
+        rw [toG3_magnitude, toG3_magnitude]
+    -- which is the definition of the halfway vector there
+    _ = G3.bisector (toG3 a) (toG3 b) := rfl
+
+-- chain
+/-- The unit halfway vector crosses to `G3.halfwayVectorNormalized`. -/
+theorem toG3_halfwayVectorNormalized (a b : Gn 3) :
+    toG3 (halfwayVectorNormalized a b) = G3.halfwayVectorNormalized (toG3 a) (toG3 b) := by
+  calc toG3 (halfwayVectorNormalized a b)
+    -- the definition: the halfway vector, normalized
+    _ = toG3 (normalize (halfwayVector a b)) := rfl
+    -- `normalize` becomes that of `G3`
+    _ = G3.normalize (toG3 (halfwayVector a b)) := by rw [toG3_normalize]
+    -- and the halfway vector the one there
+    _ = G3.normalize (G3.bisector (toG3 a) (toG3 b)) := by rw [toG3_halfwayVector]
+    -- which is the definition there
+    _ = G3.halfwayVectorNormalized (toG3 a) (toG3 b) := rfl
+
+-- chain
+/-- The versor from two vectors crosses to `G3.versorFromVectors`. -/
+theorem toG3_versorFromVectors (a b : Gn 3) :
+    toG3 (versorFromVectors a b) = G3.versorFromVectors (toG3 a) (toG3 b) := by
+  calc toG3 (versorFromVectors a b)
+    -- the definition, and a sum and a multiple become those of `G3.lean`
+    _ = G3.add (toG3 (b * a)) (G3.smul (magnitude a * magnitude b) (toG3 1)) := rfl
+    -- the product becomes the product there, and 1 is `one`
+    _ = G3.add (G3.mul (toG3 b) (toG3 a)) (G3.smul (magnitude a * magnitude b) G3.one) := by
+        rw [toG3_mul, toG3_one]
+    -- each magnitude is the magnitude there
+    _ = G3.add (G3.mul (toG3 b) (toG3 a)) (G3.smul (G3.magnitude (toG3 a) * G3.magnitude (toG3 b)) G3.one) := by
+        rw [toG3_magnitude, toG3_magnitude]
+    -- which is the definition of the versor there
+    _ = G3.versorFromVectors (toG3 a) (toG3 b) := rfl
+
+-- chain
+/-- The rotor from two vectors crosses to `G3.rotorFromVectors`. -/
+theorem toG3_rotorFromVectors (a b : Gn 3) :
+    toG3 (rotorFromVectors a b) = G3.rotorFromVectors (toG3 a) (toG3 b) := by
+  calc toG3 (rotorFromVectors a b)
+    -- the definition: the versor, normalized
+    _ = toG3 (normalize (versorFromVectors a b)) := rfl
+    -- `normalize` becomes that of `G3`
+    _ = G3.normalize (toG3 (versorFromVectors a b)) := by rw [toG3_normalize]
+    -- and the versor the one there
+    _ = G3.normalize (G3.versorFromVectors (toG3 a) (toG3 b)) := by rw [toG3_versorFromVectors]
+    -- which is the definition of the rotor there
+    _ = G3.rotorFromVectors (toG3 a) (toG3 b) := rfl
 
 end Gn
 

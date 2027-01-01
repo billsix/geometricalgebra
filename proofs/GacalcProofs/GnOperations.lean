@@ -85,6 +85,27 @@ noncomputable def signedVolume (a b c : Gn 3) : ℝ := outer (outer a b) c univ
     `vectorcalc.cross`; its coordinate form is `G3.cross` (`toG3_cross`). -/
 noncomputable def cross (a b : Gn 3) : Gn 3 := dual (outer a b)
 
+/-- The vector halfway between `a` and `b`: `h = |b|*a + |a|*b`, which makes equal angles with
+    both. gacalc's `halfway_vector`; its coordinate forms are `G2.bisector` and `G3.bisector`
+    (`toG2_halfwayVector`, `toG3_halfwayVector`). -/
+noncomputable def halfwayVector (a b : Gn n) : Gn n := magnitude b • a + magnitude a • b
+
+/-- The unit vector halfway between `a` and `b`. gacalc's `halfway_vector_normalized`; its
+    coordinate forms are `G2.halfwayVectorNormalized` and `G3.halfwayVectorNormalized`
+    (`toG2_halfwayVectorNormalized`, `toG3_halfwayVectorNormalized`). -/
+noncomputable def halfwayVectorNormalized (a b : Gn n) : Gn n := normalize (halfwayVector a b)
+
+/-- The versor taking `fromV` toward `toV`: `R = toV*fromV + |fromV|*|toV|`. gacalc's
+    `versor_from_vectors`; its coordinate forms are `G2.versorFromVectors` and
+    `G3.versorFromVectors` (`toG2_versorFromVectors`, `toG3_versorFromVectors`). -/
+noncomputable def versorFromVectors (fromV toV : Gn n) : Gn n :=
+  toV * fromV + (magnitude fromV * magnitude toV) • 1
+
+/-- The rotor taking `a` toward `b`: the versor of the two, normalized. gacalc's
+    `rotor_from_vectors`; its coordinate forms are `G2.rotorFromVectors` and `G3.rotorFromVectors`
+    (`toG2_rotorFromVectors`, `toG3_rotorFromVectors`). -/
+noncomputable def rotorFromVectors (a b : Gn n) : Gn n := normalize (versorFromVectors a b)
+
 /-! ## 2. For vectors, without coordinates -/
 
 -- chain
