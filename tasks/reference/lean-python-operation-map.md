@@ -1,0 +1,124 @@
+# Lean: each Python operation, its `Gn` definition and its coordinate forms
+
+**As of:** 2027-01-01, read from `src/gacalc/` and `proofs/GacalcProofs/` at the start
+of `tasks/lean-gn-definition-for-each-python-operation.md`. That task fills the gaps
+this table lists and updates the rows as it goes; the rules are in
+`tasks/reference/lean-ga-proof-architecture.md`.
+
+One row per operation the Python offers on a multivector of any dimension (the methods
+of `MultiVectorBase` in `src/gacalc/base.py`, and the functions of `measure.py`,
+`frame.py` and `vectorcalc.py`). Display helpers, constructors of symbols, guards
+(`require_…`) and the float-tolerance helpers are not operations of the algebra and have
+no row.
+
+**How to read a row.** "H&S" is the page and equation of Hestenes and Sobczyk that the
+Python docstring cites. "`Gn`" is the definition in the general algebra. "`G1`", "`G2`",
+"`G3`" are the coordinate definitions (`—` where the file has none). "Tie" is the
+theorem that says the coordinate definition is the `Gn` one carried by `toG1`, `toG2`,
+`toG3`; "all" means it is stated for every multivector, "vectors" that it carries
+`IsVector` hypotheses. "State" is one of:
+
+- **complete**: a `Gn` definition, and a tie for every multivector to each coordinate
+  definition that exists;
+- **no `Gn`**: the coordinate definitions exist and `Gn` has none;
+- **tie for vectors only**: both ends are general and the tie is narrower than they are;
+- **name**: the Lean name differs from the Python name;
+- **coordinates**: a field read or a coordinate construction on purpose, with the
+  reason.
+
+## The algebra
+
+| Python | H&S | `Gn` | `G1` / `G2` / `G3` | Tie | State |
+| -- | -- | -- | -- | -- | -- |
+| `zero`, `one` |  | `0`, `1` | `zero`, `one` in each | `toG1_one`, `toG2_one`, `toG3_one`; zero by `rfl` | complete |
+| `basis_vector`, `bases` |  | `e S` | `e_1` … `e_123` | `toG1_e1`, `toG2_e1` … `toG3_e123` | complete |
+| `unit_pseudoscalar` |  | `I` | `I`, `I_inv` in each | `toG1_I`, `toG2_I`, `toG3_I`, and `_inverse_I` | complete |
+| `+`, `-`, unary `-`, a number times |  | the function type's | `add`, `sub`, `neg`, `smul` | `toG1_add` … `toG3_smul`, all | complete |
+| `*` (geometric product) |  | the `Mul` instance | `mul` | `toG1_mul`, `toG2_mul`, `toG3_mul`, all | complete |
+| `r_vector_part` |  | `gradePart` | `rVectorPart` | `toG1_gradePart`, `toG2_gradePart`, `toG3_gradePart`, all | name: `gradePart` and `rVectorPart` against `r_vector_part` |
+| `scalar_part` |  | none; written `A ∅` | the field `.s` | none | no `Gn` |
+| `even_part`, `odd_part` |  | none (`involute` only) | — / `evenPart`, `oddPart` (`GradeProjection.lean`) | none | no `Gn` |
+| `reverse` | p. 5, 1.19 | `reverse` | `reverse` | `toG1_reverse`, `toG2_reverse`, `toG3_reverse`, all | complete |
+| `outer_product`, `wedge` | p. 6, 1.22a | `outer`, `wedge` | `wedge` | `toG1_outer`, `toG2_outer`, `toG3_outer`, `toG2_wedge`, `toG3_wedge`, all; no `toG1_wedge` | complete but for `toG1_wedge`; name: Lean has no `outer` in coordinates |
+| `inner_product`, `dot` | p. 6, 1.21a | `inner`, `dot` | `inner`, `dot` | `toG1_inner` … `toG3_dot`, all | complete |
+| `scalar_product` | p. 13, 1.44 | `scalarProduct` | `scalarProduct` | `toG1_scalarProduct`, `toG2_…`, `toG3_…`, all | complete |
+| `left_contraction`, `right_contraction` | (Taylor 2021 p. 103) | none | — / — / `leftContraction`, `rightContraction` with the two grades as arguments (`Contractions.lean`) | none | no `Gn`; the `G3` form is narrower (grades passed in) and `G2` has none |
+| `magnitude_squared`, `magnitude` | p. 13, 1.49 | `normSq`, `magnitude` | `normSq`, `magnitude` | `toG1_normSq` … `toG3_magnitude`, all | name: `normSq` against `magnitude_squared`; the coordinate forms write `A*Ã` where H&S and `Gn` write `Ã*A` |
+| `normalize` |  | none | — / `normalize` (`Rotor.lean`), and a second copy `normalizeVec` (`ProjectionRotation2D.lean`, `3D`) | none | no `Gn`; two names for one formula |
+| `inverse` |  | `inverse` | `inverse` (`G1.lean`, `Sandwich.lean`) | `toG1_inverse`, `toG2_inverse`, `toG3_inverse`, all | complete |
+| `dual` |  | `dual` | `dual` | `toG1_dual`, `toG2_dual`, `toG3_dual`, all | complete |
+| `is_vector`, `is_bivector`, `is_trivector`, `is_scalar`, `is_homogeneous_of_grade_r`, `is_r_vector` |  | `IsVector` only | `IsVector`; `IsBivector` (`G2`, `G3`); `IsTrivector` (`G3`) | `isVector_toG1`, `isVector_toG2`, `isVector_toG3` and back | no `Gn` for the grades other than 1 |
+
+## Angles, projection, reflection
+
+| Python | H&S | `Gn` | `G1` / `G2` / `G3` | Tie | State |
+| -- | -- | -- | -- | -- | -- |
+| `cosine` | p. 14, 1.53b | `cos_between` (`GnAngle.lean`) | — / `cos_between` (`Trig.lean`) | `toG2_cos_between`, `toG3_cos_between`, all | name: `cos_between` against `cosine` |
+| `abs_sin` |  | none; the sine of `IsAngleBetween` is a theorem | — / `sin_between` (`Trig.lean`) | none (`sin_between_toG2` is about the angle, for vectors) | no `Gn`; name: `sin_between` against `abs_sin` |
+| `is_orthogonal_to` |  | `Perp` (the Pythagorean form) | theorems only (`perp_iff_mul_eq_wedge`) | none | coordinates: a predicate, stated as theorems |
+| `is_parallel_to` |  | none | theorems only (`wedge_eq_zero_iff_parallel`) | none | coordinates: a predicate, stated as theorems |
+| `project` |  | `project` | — / `proj`, and `project_onto` (`G3`) | `toG2_project`, `toG3_project`, vectors; `toG3_project_plane`, all | tie for vectors only; name: `proj` and `project_onto` are both `project` |
+| `reject` |  | `reject` | — / `reject` | `toG2_reject`, `toG3_reject`, all | complete |
+| `reflect` |  | `reflect` | — / `reflectVec`, and `reflectPlane` (`G3`) | `toG2_reflect`, `toG3_reflect`, vectors; `toG3_reflect_plane`, all | tie for vectors only; name: `reflectVec` and `reflectPlane` are both `reflect` |
+| `sandwich` |  | `sandwich` | — / `sandwich` (`Sandwich.lean`) | `toG2_sandwich`, `toG3_sandwich`, all | complete |
+| (none: `R*v*R̃`) |  | none | — / `rotorSandwich` (`Rotor.lean`) | none | a Lean helper: the sandwich of a rotor, with the reverse for the inverse |
+
+## Measures, the cross product, rotations
+
+| Python | H&S | `Gn` | `G1` / `G2` / `G3` | Tie | State |
+| -- | -- | -- | -- | -- | -- |
+| `outer_product_of_vectors` |  | `wedgeList` | none; written `wedge (wedge a b) c` | none | no coordinate form; no tie |
+| `content`, `area`, `volume` |  | none; written `magnitude (wedgeList …)` | — / `area` / `area`, `volume` (`Measures.lean`) | none | no `Gn` |
+| `signed_content`, `signed_area`, `signed_volume` |  | none | — / `signedArea` / `signedVolume` (a field of the wedge) | none | no `Gn`; coordinates: the coefficient on the pseudoscalar |
+| `cross` (`G3` only) |  | none; `Gn.Dim3.dual_outer_coords` is its coordinates | — / — / `cross` (`Cross.lean`) | none | no `Gn` (in `Gn 3`) |
+| `bivector_from_vectors` |  | `wedge` | `wedge` | as `wedge` | complete |
+| `halfway_vector`, `halfway_to` |  | none | — / `bisector` (`Versor2D.lean`, `Rotation3D.lean`) | none | no `Gn`; name: `bisector` against `halfway_vector` |
+| `halfway_vector_normalized` |  | none | — / `halfwayVectorNormalized` | none | no `Gn` |
+| `versor_from_vectors` |  | none | — / `versorFromVectors` | none | no `Gn` |
+| `rotor_from_vectors` |  | none | — / `rotorFromVectors` (`Rotor.lean`) | none | no `Gn` |
+| `exp` |  | none | — / `expBivector` and two more (`Exp.lean`), from an angle and coordinates | none | no `Gn`; the coordinate forms are not the Python formula |
+| `plane_of_rotation`, `angle`, `conjugate` |  | none | none; `unitPlane` (`G3`) is `i(a, b)` | none | no Lean definition |
+| `unit_pseudoscalar_squared` |  | a theorem, not a definition | theorems | — | not a definition |
+
+## Frames
+
+| Python | H&S | `Gn` | `G1` / `G2` / `G3` | Tie | State |
+| -- | -- | -- | -- | -- | -- |
+| `reciprocal_frame` | p. 28, 3.7 | none | — / `recip1`, `recip2` / `recip1`, `recip2`, `recip3` | none | no `Gn` |
+| `prefix_blades`, `all_wedged_except_the_kth` | p. 27, 3.1 | `wedgeList` of a prefix | written out | none | no `Gn` name |
+| `make_orthogonal_frame` and its two Hestenes forms | p. 27 | none | `reject` of each vector, written out | none | no `Gn` |
+| `Frame.to_invertible_function` (`forward`, the two inverses) |  | none | — / `frameMap`, `invReciprocal`, `peelLast`, `peelMid`, `peelFirst`, `invPeel` | none | no `Gn`; defined on every multivector with formulas the book gives for vectors |
+| `are_linearly_independent`, `is_frame` | p. 27 | none (`wedgeList … ≠ 0` in statements) | `normSq (wedge a1 a2) ≠ 0` in statements | none | a predicate, stated as hypotheses |
+
+## Lean definitions with no Python operation
+
+The natural-basis constructions (`rotPlane`, `rot90`, `rotXY`, `rotXZ`, `rotYZ`,
+`alignNB`, `unalignNB`, `projectNB`, `rejectNB`, `rejectNBByRotation`, `vecReject`,
+`reduceToPlane`, `rotateFromToProj`) are the book's bootstrap and are in coordinates on
+purpose (`tasks/reference/reduction-to-natural-basis.md`); Python has their twins in
+`naturalbasis.py`. `proj_plane` and `inner_vb` (`Projection3D.lean`), `projRotation`,
+`planeRotor`, `segmentMidpoint`, `comb`, `vol3`, `evenVersor`, `IsEvenVersor`,
+`IsRotor`, the angle-built rotations of `Rotation2D.lean`, the general inverse of
+`GeneralInverse.lean`, `scaleNonUniform`, and the Mathlib bridges are Lean's own
+helpers. `Gn` has `involute`, `Perp`, `wedgeVec` and `vec` with no Python method of the
+same name.
+
+## What the table says
+
+- **Complete:** the algebra itself (the product, the sums, `reverse`, the inner, outer
+  and scalar products, the magnitude, the inverse, the dual), and `reject`, `sandwich`
+  and the cosine.
+- **The tie is narrower than its two ends** for `project` and `reflect` on vectors:
+  `Gn.project` and `G2.proj` are both `(A·B)*B⁻¹` since 2027-01-01, and
+  `toG2_project`/`toG3_project` still carry two `IsVector` hypotheses.
+- **No `Gn` definition** for 14 groups: the scalar part, the even and odd parts, the
+  contractions, `normalize`, the grade predicates, the sine, the measures and the signed
+  measures, the cross product, the halfway vector and its unit form, the versor and the
+  rotor from two vectors, the exponential, the reciprocal frame, and the frame map with
+  its inverses.
+- **Names that differ from Python's:** `cos_between` (`cosine`), `sin_between`
+  (`abs_sin`), `bisector` (`halfway_vector`), `proj`/`project_onto` (`project`),
+  `reflectVec`/`reflectPlane` (`reflect`), `normSq` (`magnitude_squared`),
+  `gradePart`/`rVectorPart` (`r_vector_part`), `normalizeVec` (`normalize`).
+- **`G1`** has the algebra and its ties, and none of the operations of the later files;
+  `toG1_wedge` is the one tie missing for a definition it does have.
