@@ -58,41 +58,62 @@ product in a statement about two vectors"); `tasks/reference/lean-for-gacalc.md`
    `proofs/GacalcProofs/` (`git grep -n "^noncomputable def\|^def "`), with the file and
    the namespace. On 2027-01-01 that is 23 in `G1.lean`, 26 in `G2.lean`, 33 in
    `G3.lean`, and those of the files built on them.
+
 2. **For each, one row:** the Hestenes and Sobczyk page and equation (from the Python
    docstring of the same operation, which cites it, or from the book); the `Gn`
    definition; the tie theorem (`toG2_…`, `toG3_…`) and whether it is stated for every
    multivector or carries hypotheses; and a verdict:
+
    - **same**: the tie holds for every argument, with no hypothesis;
    - **narrower**: the tie needs `IsVector` or another hypothesis, so the definition
      differs from `Gn` off that set;
    - **no tie**: nothing connects it to `Gn`;
+   - **as Hestenes, for vectors** (or for the kind of argument Hestenes states it for):
+     the formula is the book's and the book gives no wider one;
    - **not in Hestenes**: a helper of this project (say which, and what it is for).
+
 3. **Check a verdict by trying the tie, never by reading.** For "same", the `toG2_`
    theorem must build with no hypothesis. For a suspected "narrower", evaluate both
    sides on a non-vector (a bivector, a mixed multivector) in Lean or in Python and
    record the two values.
+
 4. **Repair each "narrower" and "no tie"** as `proj` and `cos_between` were: the
    definition becomes the general formula, the former formula becomes a theorem with its
    hypotheses, and the tie is proved for every multivector. One commit per definition,
    with the statements that changed listed.
+
 5. **The theorems.** For each theorem of `G1`, `G2` and `G3` that has a counterpart in
    `Gn`, check that the statements agree after `toG2`/`toG3`; list those with no `Gn`
    counterpart.
+
 6. **The record:** `tasks/review/<YYYY>/<MM>/<DD>/lean-g1-g2-g3-against-gn.md`, frozen
    and dated, with the table and the counts by verdict; the rules that come out of it go
    to `tasks/reference/lean-ga-proof-architecture.md`.
+
+7. **The tie check:** a script in `tools/` that lists each definition of the `G2` and
+   `G3` namespaces with no `toG2_`/`toG3_` theorem naming it, less an exemption list
+   kept beside it with a reason per entry. A report: it prints and exits 0. Say in
+   `tasks/reference/lean-ga-proof-architecture.md` how to run it.
 
 Write the `## Milestones` list when the table of step 2 exists and says how many repairs
 there are. Checks: `make shell-exec CMD="bash proofs/check.sh"` prints `[lean] OK` and
 exits 0; `python tools/check_one_step_proofs.py` finds no fault.
 
+## Decisions
+
+1. **A definition that Hestenes gives only for vectors (or only for some other kind of
+   argument) stays as it is,** with its doc comment saying what it is defined for, and
+   is listed in the record. Where the formula in Hestenes is stated for vectors, or for
+   any one type, that is what the proof is about (William Emerison Six
+   <billsix@gmail.com>, 2027-01-01, taking the recommendation). Its verdict in the table
+   is "as Hestenes, for vectors", not "narrower": "narrower" is for a definition whose
+   Hestenes formula covers more than the Lean one does.
+2. **A check is added that lists each `G2`/`G3` definition with no `toG2_`/`toG3_`
+   tie,** with a list of exemptions beside it, as a report first and not yet a failure
+   of `make lean` (William Emerison Six <billsix@gmail.com>, 2027-01-01, taking the
+   recommendation). It is step 7 of the plan.
+
 ## Open questions
 
-1. When a definition is "narrower" and Hestenes gives no formula beyond vectors (an
-   operation the book defines only for vectors), should it (a) stay, with its doc
-   comment saying it is defined for vectors, or (b) be given a type that admits only
-   vectors? The recommendation is (a), listed in the record so each is the maintainer's
-   decision.
-2. Should a check be added to `make lean` that fails when a `G2`/`G3` definition has no
-   `toG2_`/`toG3_` tie (a list of exemptions beside it)? The recommendation is yes, as a
-   report first, since it is what would have caught `cos_between`.
+None. The task still needs its go-ahead, and it depends on
+`tasks/lean-gn-definition-for-each-python-operation.md`.
