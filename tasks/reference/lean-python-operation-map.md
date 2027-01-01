@@ -92,8 +92,8 @@ operations whose coordinate forms are in files those two do not import).
 | -- | -- | -- | -- | -- | -- |
 | `reciprocal_frame` | p. 28, 3.7 | `reciprocalVector` of a list and an index, with `outerList` (`GnOperations.lean`) | — / `recip1`, `recip2` / `recip1`, `recip2`, `recip3` | `toG2_recip1`, `toG2_recip2`, `toG3_recip1`, `toG3_recip2`, `toG3_recip3`, all | complete |
 | `prefix_blades`, `all_wedged_except_the_kth` | p. 27, 3.1 | `outerList` of a prefix, or of the list with one vector erased (`GnOperations.lean`) | written out | by `rfl`, inside the `toG2_recip1` … `toG3_recip3` chains | complete; no definition of their own in the coordinate files |
-| `make_orthogonal_frame` and its two Hestenes forms | p. 27 | none | `reject` of each vector, written out | none | no `Gn` |
-| `Frame.to_invertible_function` (`forward`, the two inverses) |  | `frameMap`, `invReciprocal` of a frame `Fin n → Gn n`; none for the peel | — / `frameMap`, `invReciprocal`, `peelLast`, `peelMid`, `peelFirst`, `invPeel` | `toG2_frameMap`, `toG2_invReciprocal`, `toG3_frameMap`, `toG3_invReciprocal`, all | the peel inverse has no `Gn` form; it needs the orthogonal frame in `Gn` first |
+| `make_orthogonal_frame` and its two Hestenes forms | p. 27, 3.1–3.2 | `orthogonalFrame` (one at a time), `orthogonalVector` (the span at once), `orthogonalVectorHestenes`, `orthogonalVectorHestenesInverse` | `reject` of each vector, written out | `toG2_orthogonalFrame`, `toG3_orthogonalFrame`, `toG2_orthogonalVector_one`, `toG3_orthogonalVector_one`, `toG3_orthogonalVector_two`, and the same for the Hestenes forms, all | complete |
+| `Frame.to_invertible_function` (`forward`, the two inverses) |  | `frameMap`, `invReciprocal`, `invPeel` of a frame `Fin n → Gn n`, `peelCoordinates` of a list | — / `frameMap`, `invReciprocal`, `peelLast`, `peelMid`, `peelFirst`, `invPeel` | `toG2_frameMap`, `toG2_invReciprocal`, `toG3_frameMap`, `toG3_invReciprocal`, `toG2_invPeel`, `toG3_invPeel`, `peelCoordinates_eq_peel_toG2`, `peelCoordinates_eq_peel_toG3`, all | complete |
 | `are_linearly_independent`, `is_frame` | p. 27 | none (`wedgeList … ≠ 0` in statements) | `magnitudeSquared (wedge a1 a2) ≠ 0` in statements | none | a predicate, stated as hypotheses |
 
 ## Lean definitions with no Python operation
@@ -125,18 +125,13 @@ one line as the definition later; the theorem is then what shows the two agree.
 
 ## What the table says
 
-- **`project` differs from Python's** on a scalar part and on a grade above the blade's,
-  in `Gn`, `G2` and `G3` alike; the ties hold, and the formula is the open question of
-  `tasks/lean-audit-g1-g2-g3-against-gn.md` (record:
-  `tasks/review/2027/01/01/lean-g1-g2-g3-against-gn.md`, finding 1).
-- **Complete:** every operation but the ones the next items name: a `Gn` definition, and
-  a tie to each coordinate form that exists.
+- **Complete:** every operation but the two the third item names: a `Gn` definition, and
+  a tie to each coordinate form that exists. `python tools/check_lean_gn_ties.py` counts
+  the coordinate definitions with no tie and no exemption; there are none.
 - **No tie is narrower than its two ends:** where both definitions take every
   multivector, so does the theorem that ties them.
-- **No `Gn` definition** for 2 groups: the orthogonal frame (`make_orthogonal_frame` and
-  its two Hestenes forms), and the peel inverse of a frame's map, which is built on it.
-  `is_r_vector` (homogeneous of some one grade) and the scalar case of `exp` have no
-  Lean form at all.
+- **No Lean form at all** for `is_r_vector` (homogeneous of some one grade) and the
+  scalar case of `exp`.
 - **Names:** each Lean definition has its Python name in the casing of the Lean files
   (`absSin` for `abs_sin`, `magnitudeSquared` for `magnitude_squared`).
 - **`G1`** has the algebra and its ties, and none of the operations of the later files.

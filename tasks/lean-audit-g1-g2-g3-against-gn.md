@@ -133,8 +133,12 @@ and `python tools/check_one_step_proofs.py` (no fault); for 1 and 2 also
    `195 definitions read, 7 with no tie and no exemption` (`maxGrade` is new in `G2` and
    `G3`), and 0 of 25. `G2.projRotation` is written with `project` as `G3.projRotation`
    is, so its theorems take a plane that is not degenerate, as the 3D ones do and as
-   Python's `projection_rotation` requires.
-5. **The peel inverse** (decision 4): the orthogonal frame in `Gn` first.
+   Python's `projection_rotation` requires. Commit: `19da869f`.
+5. **The peel inverse** (decision 4): the orthogonal frame in `Gn` first. Check: the
+   report's count falls to 0. Reached 2027-01-01:
+   `195 definitions read, 0 with no tie and no exemption`. In 𝒢₃, rejecting one vector
+   at a time is proved equal to rejecting the plane
+   (`G3.reject_reject_eq_reject_wedge`).
 6. **The theorems** (step 5 of the plan): for each theorem of `G1`, `G2` and `G3` with a
    theorem of the same name in `Gn` (9, 31 and 31 of them), the two statements compared;
    the rest listed by file.

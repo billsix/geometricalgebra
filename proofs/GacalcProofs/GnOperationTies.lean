@@ -911,6 +911,117 @@ theorem toG3_rotorSandwich (R A : Gn 3) :
     -- which is the definition there
     _ = G3.rotorSandwich (toG3 R) (toG3 A) := rfl
 
+/-! ## The orthogonal frame, and the inverse by peeling -/
+
+/-- The orthogonal frame of 2 vectors in `G2`. -/
+theorem toG2_orthogonalFrame (a1 a2 : Gn 2) :
+    (orthogonalFrame [a1, a2]).map toG2 = [toG2 a1, G2.reject (toG2 a1) (toG2 a2)] := by
+  simp [orthogonalFrame, toG2_reject]
+
+/-- The orthogonal frame of 3 vectors in `G3`: the third is rejected from the first two in turn. -/
+theorem toG3_orthogonalFrame (a1 a2 a3 : Gn 3) :
+    (orthogonalFrame [a1, a2, a3]).map toG3 =
+      [toG3 a1, G3.reject (toG3 a1) (toG3 a2),
+        G3.reject (G3.reject (toG3 a1) (toG3 a2)) (G3.reject (toG3 a1) (toG3 a3))] := by
+  simp [orthogonalFrame, toG3_reject]
+
+/-- The second orthogonal vector of a frame of 2. -/
+theorem toG2_orthogonalVector_one (a1 a2 : Gn 2) :
+    toG2 (orthogonalVector [a1, a2] 1) = G2.reject (toG2 a1) (toG2 a2) := toG2_reject a1 a2
+
+/-- The second orthogonal vector of a frame of 3. -/
+theorem toG3_orthogonalVector_one (a1 a2 a3 : Gn 3) :
+    toG3 (orthogonalVector [a1, a2, a3] 1) = G3.reject (toG3 a1) (toG3 a2) := toG3_reject a1 a2
+
+/-- The third orthogonal vector of a frame of 3: the plane of the first two is rejected. -/
+theorem toG3_orthogonalVector_two (a1 a2 a3 : Gn 3) :
+    toG3 (orthogonalVector [a1, a2, a3] 2) =
+      G3.reject (G3.wedge (toG3 a1) (toG3 a2)) (toG3 a3) := by
+  rw [show orthogonalVector [a1, a2, a3] 2 = reject (outer a1 a2) a3 from rfl, toG3_reject, toG3_outer]
+
+/-- Hestenes' second vector of a frame of 2, the left side of `G2.hestenes_second`. -/
+theorem toG2_orthogonalVectorHestenes_one (a1 a2 : Gn 2) :
+    toG2 (orthogonalVectorHestenes [a1, a2] 1) =
+      G2.mul (G2.reverse (toG2 a1)) (G2.wedge (toG2 a1) (toG2 a2)) := by
+  rw [show orthogonalVectorHestenes [a1, a2] 1 = reverse a1 * outer a1 a2 from rfl, toG2_mul,
+    toG2_reverse, toG2_outer]
+
+/-- Hestenes' third vector of a frame of 3, the left side of `G3.hestenes_third`. -/
+theorem toG3_orthogonalVectorHestenes_two (a1 a2 a3 : Gn 3) :
+    toG3 (orthogonalVectorHestenes [a1, a2, a3] 2) =
+      G3.mul (G3.reverse (G3.wedge (toG3 a1) (toG3 a2))) (G3.vol3 (toG3 a1) (toG3 a2) (toG3 a3)) := by
+  rw [show orthogonalVectorHestenes [a1, a2, a3] 2
+      = reverse (outer a1 a2) * outer (outer a1 a2) a3 from rfl, toG3_mul, toG3_reverse, toG3_outer,
+    toG3_outer, toG3_outer, G3.vol3]
+
+/-- The second vector with the inverse, of a frame of 2, the left side of
+    `G2.hestenes_inverse_second`. -/
+theorem toG2_orthogonalVectorHestenesInverse_one (a1 a2 : Gn 2) :
+    toG2 (orthogonalVectorHestenesInverse [a1, a2] 1) =
+      G2.mul (G2.inverse (toG2 a1)) (G2.wedge (toG2 a1) (toG2 a2)) := by
+  rw [show orthogonalVectorHestenesInverse [a1, a2] 1 = inverse a1 * outer a1 a2 from rfl, toG2_mul,
+    toG2_inverse, toG2_outer]
+
+/-- The third vector with the inverse, of a frame of 3, the left side of
+    `G3.hestenes_inverse_third`. -/
+theorem toG3_orthogonalVectorHestenesInverse_two (a1 a2 a3 : Gn 3) :
+    toG3 (orthogonalVectorHestenesInverse [a1, a2, a3] 2) =
+      G3.mul (G3.inverse (G3.wedge (toG3 a1) (toG3 a2))) (G3.vol3 (toG3 a1) (toG3 a2) (toG3 a3)) := by
+  rw [show orthogonalVectorHestenesInverse [a1, a2, a3] 2
+      = inverse (outer a1 a2) * outer (outer a1 a2) a3 from rfl, toG3_mul, toG3_inverse, toG3_outer,
+    toG3_outer, toG3_outer, G3.vol3]
+
+/-- **The peel's coordinates in 𝒢₂** are `G2.peelFirst` and `G2.peelLast`. -/
+theorem peelCoordinates_eq_peel_toG2 (a1 a2 y : Gn 2) :
+    peelCoordinates [a1, a2] 2 y =
+      [G2.peelFirst (toG2 a1) (toG2 a2) (toG2 y), G2.peelLast (toG2 a1) (toG2 a2) (toG2 y)] := by
+  have h2 : scalarProduct (orthogonalVector [a1, a2] 1) y / magnitudeSquared (orthogonalVector [a1, a2] 1)
+      = G2.peelLast (toG2 a1) (toG2 a2) (toG2 y) := by
+    rw [G2.peelLast, ← toG2_orthogonalVector_one, toG2_scalarProduct, toG2_magnitudeSquared]
+  have h1 : scalarProduct a1 (y - G2.peelLast (toG2 a1) (toG2 a2) (toG2 y) • a2) / magnitudeSquared a1
+      = G2.peelFirst (toG2 a1) (toG2 a2) (toG2 y) := by
+    rw [G2.peelFirst, ← toG2_smul, ← toG2_sub, toG2_scalarProduct, toG2_magnitudeSquared]
+  rw [← h1, ← h2]
+  rfl
+
+/-- **The peel's coordinates in 𝒢₃** are `G3.peelFirst`, `G3.peelMid` and `G3.peelLast`. -/
+theorem peelCoordinates_eq_peel_toG3 (a1 a2 a3 y : Gn 3) :
+    peelCoordinates [a1, a2, a3] 3 y =
+      [G3.peelFirst (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y),
+        G3.peelMid (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y),
+        G3.peelLast (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y)] := by
+  have h3 : scalarProduct (orthogonalVector [a1, a2, a3] 2) y
+        / magnitudeSquared (orthogonalVector [a1, a2, a3] 2)
+      = G3.peelLast (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) := by
+    rw [G3.peelLast, ← toG3_orthogonalVector_two, toG3_scalarProduct, toG3_magnitudeSquared]
+  have h2 : scalarProduct (orthogonalVector [a1, a2, a3] 1)
+          (y - G3.peelLast (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) • a3)
+        / magnitudeSquared (orthogonalVector [a1, a2, a3] 1)
+      = G3.peelMid (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) := by
+    rw [G3.peelMid, ← toG3_orthogonalVector_one a1 a2 a3, ← toG3_smul, ← toG3_sub, toG3_scalarProduct,
+      toG3_magnitudeSquared]
+  have h1 : scalarProduct a1 (y - G3.peelLast (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) • a3
+          - G3.peelMid (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) • a2) / magnitudeSquared a1
+      = G3.peelFirst (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) := by
+    rw [G3.peelFirst, ← toG3_smul, ← toG3_sub, ← toG3_smul, ← toG3_sub, toG3_scalarProduct,
+      toG3_magnitudeSquared]
+  rw [← h1, ← h2, ← h3]
+  rfl
+
+/-- The inverse by peeling crosses to `G2.invPeel`. -/
+theorem toG2_invPeel (a1 a2 y : Gn 2) :
+    toG2 (invPeel ![a1, a2] y) = G2.invPeel (toG2 a1) (toG2 a2) (toG2 y) := by
+  rw [invPeel, Fin.sum_univ_two, show List.ofFn ![a1, a2] = [a1, a2] from rfl, peelCoordinates_eq_peel_toG2,
+    G2.invPeel, ← toG2_e1, ← toG2_e2]
+  rfl
+
+/-- The inverse by peeling crosses to `G3.invPeel`. -/
+theorem toG3_invPeel (a1 a2 a3 y : Gn 3) :
+    toG3 (invPeel ![a1, a2, a3] y) = G3.invPeel (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) := by
+  rw [invPeel, Fin.sum_univ_three, show List.ofFn ![a1, a2, a3] = [a1, a2, a3] from rfl,
+    peelCoordinates_eq_peel_toG3, G3.invPeel, G3.comb, ← toG3_e1, ← toG3_e2, ← toG3_e3]
+  rfl
+
 /-! ## What is built on the projection -/
 
 -- chain

@@ -182,6 +182,52 @@ noncomputable def frameMap (a : Fin n → Gn n) (x : Gn n) : Gn n :=
 noncomputable def invReciprocal (a : Fin n → Gn n) (y : Gn n) : Gn n :=
   ∑ i : Fin n, scalarProduct (reciprocalVector (List.ofFn a) i) y • e {i}
 
+/-- **The orthogonal frame, one vector at a time** (H&S p. 27): keep the first vector, reject it out of
+    every later one, and do the same to what is left. gacalc's `make_orthogonal_frame`. Of two vectors
+    it is `a₁` and the rejection of `a₂` from `a₁`, of three also the rejection of `a₃` from the two
+    (`toG2_orthogonalFrame`, `toG3_orthogonalFrame`). -/
+noncomputable def orthogonalFrame : List (Gn n) → List (Gn n)
+  | [] => []
+  | v :: rest => v :: orthogonalFrame (rest.map (reject v))
+termination_by vs => vs.length
+decreasing_by simp
+
+/-- **The `k`-th vector of the orthogonal frame, in one step:** the `k`-th vector of the frame with the
+    span of all the earlier ones rejected, `k` counted from 0; the first vector is kept. This is the
+    `w_k` of gacalc's peel inverse. In 𝒢₃ rejecting the span and rejecting one vector at a time agree
+    (`G3.reject_reject_eq_reject_wedge`). -/
+noncomputable def orthogonalVector (vs : List (Gn n)) : ℕ → Gn n
+  | 0 => vs.getD 0 0
+  | k + 1 => reject (outerList (vs.take (k + 1))) (vs.getD (k + 1) 0)
+
+/-- **Hestenes' form of the orthogonal frame** (H&S p. 27, eqs. 3.1 and 3.2): with `Aₖ = a₁∧…∧aₖ`, the
+    vector `cₖ = Ãₖ₋₁*Aₖ`, here with `k` counted from 0. It has the direction of `orthogonalVector` and
+    is `|Aₖ₋₁|²` times as long (`G2.hestenes_second`, `G3.hestenes_second`, `G3.hestenes_third`).
+    gacalc's `make_orthogonal_frame_hestenes`. -/
+noncomputable def orthogonalVectorHestenes (vs : List (Gn n)) (k : ℕ) : Gn n :=
+  reverse (outerList (vs.take k)) * outerList (vs.take (k + 1))
+
+/-- Hestenes' form with the inverse in place of the reverse, `cₖ = Aₖ₋₁⁻¹*Aₖ`: the length is right too
+    (`G2.hestenes_inverse_second`, `G3.hestenes_inverse_second`, `G3.hestenes_inverse_third`).
+    gacalc's `make_orthogonal_frame_hestenes_inverse`. -/
+noncomputable def orthogonalVectorHestenesInverse (vs : List (Gn n)) (k : ℕ) : Gn n :=
+  inverse (outerList (vs.take k)) * outerList (vs.take (k + 1))
+
+/-- **The coordinates of `y` in the first `k` vectors of a frame, by peeling:** the last of the
+    orthogonal vectors, `w`, is perpendicular to every earlier frame vector, so the last coordinate is
+    `x = (w∗y)/|w|²`; take `x*aₖ` away from `y` and read the others the same way. -/
+noncomputable def peelCoordinates (vs : List (Gn n)) : ℕ → Gn n → List ℝ
+  | 0, _ => []
+  | k + 1, y =>
+    let x : ℝ := scalarProduct (orthogonalVector vs k) y / magnitudeSquared (orthogonalVector vs k)
+    peelCoordinates vs k (y - x • vs.getD k 0) ++ [x]
+
+/-- The inverse of the map of a frame, by peeling: `Σ xᵢ*eᵢ` with the `xᵢ` of `peelCoordinates`.
+    gacalc's `InverseMethod.PEEL`; its coordinate forms are `G2.invPeel` and `G3.invPeel`
+    (`toG2_invPeel`, `toG3_invPeel`). -/
+noncomputable def invPeel (a : Fin n → Gn n) (y : Gn n) : Gn n :=
+  ∑ i : Fin n, (peelCoordinates (List.ofFn a) n y).getD i 0 • e {i}
+
 /-- **The exponential of a blade of negative square** (a bivector, or the pseudoscalar of 𝒢₃):
     `cos(|A|) + sin(|A|)*Â`, written `cos(|A|) + (sin(|A|)/|A|)*A`. gacalc's `exp` computes this
     for such a blade and raises for a blade of positive square. Its coordinate forms are
