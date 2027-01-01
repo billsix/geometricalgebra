@@ -42,6 +42,28 @@ noncomputable def reflect (across A : Gn n) : Gn n := project across A - reject 
     `n − r`. -/
 noncomputable def dual (A : Gn n) : Gn n := A * inverse I
 
+/-- The scalar part `⟨A⟩₀`: the coefficient on the empty blade. gacalc's `scalar_part`; in
+    `G1.lean`, `G2.lean` and `G3.lean` it is the field `.s` (`toG1_scalarPart`, `toG2_scalarPart`,
+    `toG3_scalarPart`). -/
+noncomputable def scalarPart (A : Gn n) : ℝ := A ∅
+
+/-- The scalar product is the scalar part of the product (H&S eq. 1.44). -/
+theorem scalarProduct_eq_scalarPart_mul (A B : Gn n) : scalarProduct A B = scalarPart (A * B) := rfl
+
+/-- The even part `A⁺ = ⟨A⟩₀ + ⟨A⟩₂ + …`: the sum of the even-grade parts. gacalc's `even_part`;
+    its coordinate forms are `G2.evenPart` and `G3.evenPart` (`toG2_evenPart`, `toG3_evenPart`). -/
+noncomputable def evenPart (A : Gn n) : Gn n :=
+  ∑ r ∈ range (n + 1), if Even r then gradePart r A else 0
+
+/-- The odd part `A⁻ = ⟨A⟩₁ + ⟨A⟩₃ + …`: the sum of the odd-grade parts. gacalc's `odd_part`; its
+    coordinate forms are `G2.oddPart` and `G3.oddPart` (`toG2_oddPart`, `toG3_oddPart`). -/
+noncomputable def oddPart (A : Gn n) : Gn n :=
+  ∑ r ∈ range (n + 1), if Even r then 0 else gradePart r A
+
+/-- `normalize A = A/|A|`: `A` rescaled to magnitude 1. gacalc's `normalize`; its coordinate forms
+    are `G2.normalize` and `G3.normalize` (`toG2_normalize`, `toG3_normalize`). -/
+noncomputable def normalize (A : Gn n) : Gn n := (1 / magnitude A) • A
+
 /-! ## 2. For vectors, without coordinates -/
 
 -- chain

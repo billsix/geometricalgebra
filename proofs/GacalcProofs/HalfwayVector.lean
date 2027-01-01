@@ -10,7 +10,7 @@ import GacalcProofs.RightTriangle
 
     * `magnitude_halfwayVectorNormalized`: its length is 1;
     * `cos_between_halfwayVectorNormalized`: it makes equal angles with `a` and `b`;
-    * `halfwayVectorNormalized_eq_normalizeVec_add`: it is `â + b̂` normalized, the form a
+    * `halfwayVectorNormalized_eq_normalize_add`: it is `â + b̂` normalized, the form a
       shader writes, `normalize(L + V)`.
 
     Each needs a halfway direction to exist: `a` and `b` nonzero and not opposite, stated
@@ -20,13 +20,13 @@ namespace GacalcProofs.G2
 
 /-- The **unit halfway vector** of `a` and `b`: `bisector a b` rescaled to length 1
     (`base.py` `halfway_vector_normalized`). -/
-noncomputable def halfwayVectorNormalized (a b : G2) : G2 := normalizeVec (bisector a b)
+noncomputable def halfwayVectorNormalized (a b : G2) : G2 := normalize (bisector a b)
 
 /-- A normalized vector has length 1. -/
-theorem magnitude_normalizeVec {v : G2} (h : normSq v ≠ 0) : magnitude (normalizeVec v) = 1 := by
+theorem magnitude_normalize {v : G2} (h : normSq v ≠ 0) : magnitude (normalize v) = 1 := by
   have hm := magnitude_ne_zero_of_normSq_ne_zero h
   have hnn : 0 ≤ 1 / magnitude v := by unfold magnitude; positivity
-  rw [normalizeVec, magnitude_smul_of_nonneg hnn]
+  rw [normalize, magnitude_smul_of_nonneg hnn]
   exact one_div_mul_cancel hm
 
 /-- A nonzero vector has positive length. -/
@@ -45,7 +45,7 @@ theorem cos_between_smul_right_of_pos {k : ℝ} (hk : 0 < k) (a v : G2) :
 /-- **The unit halfway vector has length 1.** -/
 theorem magnitude_halfwayVectorNormalized {a b : G2} (h : normSq (bisector a b) ≠ 0) :
     magnitude (halfwayVectorNormalized a b) = 1 :=
-  magnitude_normalizeVec h
+  magnitude_normalize h
 
 -- twin: GacalcProofs.G2.cos_between_halfwayVectorNormalized
 /-- **The unit halfway vector is halfway:** it makes the same angle with `a` as with `b`,
@@ -56,28 +56,28 @@ theorem cos_between_halfwayVectorNormalized {a b : G2} (ha : IsVector a) (hb : I
   have hk : 0 < 1 / magnitude (bisector a b) := by
     have := magnitude_pos_of_normSq_ne_zero h
     positivity
-  rw [halfwayVectorNormalized, normalizeVec, cos_between_smul_right_of_pos hk,
+  rw [halfwayVectorNormalized, normalize, cos_between_smul_right_of_pos hk,
     cos_between_smul_right_of_pos hk]
   exact cos_between_bisector ha hb han hbn
 
 /-- The halfway vector is `|a|*|b|` times the sum of the two unit vectors. -/
-theorem bisector_eq_smul_add_normalizeVec {a b : G2} (han : normSq a ≠ 0) (hbn : normSq b ≠ 0) :
-    bisector a b = smul (magnitude a * magnitude b) (add (normalizeVec a) (normalizeVec b)) := by
+theorem bisector_eq_smul_add_normalize {a b : G2} (han : normSq a ≠ 0) (hbn : normSq b ≠ 0) :
+    bisector a b = smul (magnitude a * magnitude b) (add (normalize a) (normalize b)) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
-  simp only [bisector, normalizeVec, smul, add]
+  simp only [bisector, normalize, smul, add]
   ext <;> simp only <;> field_simp
 
--- twin: GacalcProofs.G2.halfwayVectorNormalized_eq_normalizeVec_add
+-- twin: GacalcProofs.G2.halfwayVectorNormalized_eq_normalize_add
 /-- **The shader's form:** the unit halfway vector is `â + b̂` normalized, `normalize(L + V)`
     for unit `L` and `V`. -/
-theorem halfwayVectorNormalized_eq_normalizeVec_add {a b : G2} (han : normSq a ≠ 0)
-    (hbn : normSq b ≠ 0) (h : normSq (add (normalizeVec a) (normalizeVec b)) ≠ 0) :
-    halfwayVectorNormalized a b = normalizeVec (add (normalizeVec a) (normalizeVec b)) := by
+theorem halfwayVectorNormalized_eq_normalize_add {a b : G2} (han : normSq a ≠ 0)
+    (hbn : normSq b ≠ 0) (h : normSq (add (normalize a) (normalize b)) ≠ 0) :
+    halfwayVectorNormalized a b = normalize (add (normalize a) (normalize b)) := by
   have hk : 0 < magnitude a * magnitude b :=
     mul_pos (magnitude_pos_of_normSq_ne_zero han) (magnitude_pos_of_normSq_ne_zero hbn)
-  rw [halfwayVectorNormalized, bisector_eq_smul_add_normalizeVec han hbn]
-  exact normalizeVec_smul_of_pos hk (magnitude_ne_zero_of_normSq_ne_zero h)
+  rw [halfwayVectorNormalized, bisector_eq_smul_add_normalize han hbn]
+  exact normalize_smul_of_pos hk (magnitude_ne_zero_of_normSq_ne_zero h)
 
 end GacalcProofs.G2
 
@@ -89,24 +89,24 @@ theorem magnitude_smul_of_nonneg {k : ℝ} (hk : 0 ≤ k) (a : G3) :
   unfold magnitude
   rw [normSq_smul, Real.sqrt_mul (sq_nonneg k), Real.sqrt_sq hk]
 
-/-- Rescaling by a positive number does not change the direction: `normalizeVec (k*a) = â`. -/
-theorem normalizeVec_smul_of_pos {k : ℝ} (hk : 0 < k) {a : G3} (hma : magnitude a ≠ 0) :
-    normalizeVec (smul k a) = normalizeVec a := by
+/-- Rescaling by a positive number does not change the direction: `normalize (k*a) = â`. -/
+theorem normalize_smul_of_pos {k : ℝ} (hk : 0 < k) {a : G3} (hma : magnitude a ≠ 0) :
+    normalize (smul k a) = normalize a := by
   have hk' : k ≠ 0 := hk.ne'
-  unfold normalizeVec
+  unfold normalize
   rw [magnitude_smul_of_nonneg hk.le]
   simp only [smul]
   ext <;> simp only <;> field_simp
 
 /-- The **unit halfway vector** of `a` and `b`: `bisector a b` rescaled to length 1
     (`base.py` `halfway_vector_normalized`); Blinn-Phong's `H` for `L` and `V`. -/
-noncomputable def halfwayVectorNormalized (a b : G3) : G3 := normalizeVec (bisector a b)
+noncomputable def halfwayVectorNormalized (a b : G3) : G3 := normalize (bisector a b)
 
 /-- A normalized vector has length 1. -/
-theorem magnitude_normalizeVec {v : G3} (h : normSq v ≠ 0) : magnitude (normalizeVec v) = 1 := by
+theorem magnitude_normalize {v : G3} (h : normSq v ≠ 0) : magnitude (normalize v) = 1 := by
   have hm := magnitude_ne_zero_of_normSq_ne_zero h
   have hnn : 0 ≤ 1 / magnitude v := by unfold magnitude; positivity
-  rw [normalizeVec, magnitude_smul_of_nonneg hnn]
+  rw [normalize, magnitude_smul_of_nonneg hnn]
   exact one_div_mul_cancel hm
 
 /-- A nonzero vector has positive length. -/
@@ -125,7 +125,7 @@ theorem cos_between_smul_right_of_pos {k : ℝ} (hk : 0 < k) (a v : G3) :
 /-- **The unit halfway vector has length 1.** -/
 theorem magnitude_halfwayVectorNormalized {a b : G3} (h : normSq (bisector a b) ≠ 0) :
     magnitude (halfwayVectorNormalized a b) = 1 :=
-  magnitude_normalizeVec h
+  magnitude_normalize h
 
 -- twin: GacalcProofs.G3.cos_between_halfwayVectorNormalized
 /-- **The unit halfway vector is halfway:** it makes the same angle with `a` as with `b`,
@@ -136,27 +136,27 @@ theorem cos_between_halfwayVectorNormalized {a b : G3} (ha : IsVector a) (hb : I
   have hk : 0 < 1 / magnitude (bisector a b) := by
     have := magnitude_pos_of_normSq_ne_zero h
     positivity
-  rw [halfwayVectorNormalized, normalizeVec, cos_between_smul_right_of_pos hk,
+  rw [halfwayVectorNormalized, normalize, cos_between_smul_right_of_pos hk,
     cos_between_smul_right_of_pos hk]
   exact cos_between_bisector ha hb han hbn
 
 /-- The halfway vector is `|a|*|b|` times the sum of the two unit vectors. -/
-theorem bisector_eq_smul_add_normalizeVec {a b : G3} (han : normSq a ≠ 0) (hbn : normSq b ≠ 0) :
-    bisector a b = smul (magnitude a * magnitude b) (add (normalizeVec a) (normalizeVec b)) := by
+theorem bisector_eq_smul_add_normalize {a b : G3} (han : normSq a ≠ 0) (hbn : normSq b ≠ 0) :
+    bisector a b = smul (magnitude a * magnitude b) (add (normalize a) (normalize b)) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
-  simp only [bisector, normalizeVec, smul, add]
+  simp only [bisector, normalize, smul, add]
   ext <;> simp only <;> field_simp
 
--- twin: GacalcProofs.G3.halfwayVectorNormalized_eq_normalizeVec_add
+-- twin: GacalcProofs.G3.halfwayVectorNormalized_eq_normalize_add
 /-- **The shader's form:** the unit halfway vector is `â + b̂` normalized, `normalize(L + V)`
     for unit `L` and `V`. -/
-theorem halfwayVectorNormalized_eq_normalizeVec_add {a b : G3} (han : normSq a ≠ 0)
-    (hbn : normSq b ≠ 0) (h : normSq (add (normalizeVec a) (normalizeVec b)) ≠ 0) :
-    halfwayVectorNormalized a b = normalizeVec (add (normalizeVec a) (normalizeVec b)) := by
+theorem halfwayVectorNormalized_eq_normalize_add {a b : G3} (han : normSq a ≠ 0)
+    (hbn : normSq b ≠ 0) (h : normSq (add (normalize a) (normalize b)) ≠ 0) :
+    halfwayVectorNormalized a b = normalize (add (normalize a) (normalize b)) := by
   have hk : 0 < magnitude a * magnitude b :=
     mul_pos (magnitude_pos_of_normSq_ne_zero han) (magnitude_pos_of_normSq_ne_zero hbn)
-  rw [halfwayVectorNormalized, bisector_eq_smul_add_normalizeVec han hbn]
-  exact normalizeVec_smul_of_pos hk (magnitude_ne_zero_of_normSq_ne_zero h)
+  rw [halfwayVectorNormalized, bisector_eq_smul_add_normalize han hbn]
+  exact normalize_smul_of_pos hk (magnitude_ne_zero_of_normSq_ne_zero h)
 
 end GacalcProofs.G3

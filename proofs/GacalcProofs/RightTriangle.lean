@@ -29,10 +29,10 @@ namespace GacalcProofs.G2
     unit vector along `a` — the adjacent leg of the right triangle. -/
 theorem proj_eq_magnitude_mul_cos {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0)
     (hbn : normSq b ≠ 0) :
-    proj a b = smul (magnitude b * cos_between a b) (normalizeVec a) := by
+    proj a b = smul (magnitude b * cos_between a b) (normalize a) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
-  rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalizeVec, smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
+  rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalize, smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
     cos_between_vec ha hb, dot_s_vec ha hb, scalarProduct_comm b a]
   congr 1; field_simp
 
@@ -105,10 +105,10 @@ namespace GacalcProofs.G3
 /-- **The projection reaches `|b|*cos(θ)` along `a`** (𝒢₃): `proj_a b = (|b|*cos(θ))*â`, as in 𝒢₂. -/
 theorem proj_eq_magnitude_mul_cos {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0)
     (hbn : normSq b ≠ 0) :
-    proj a b = smul (magnitude b * cos_between a b) (normalizeVec a) := by
+    proj a b = smul (magnitude b * cos_between a b) (normalize a) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
-  rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalizeVec, smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
+  rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalize, smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
     cos_between_vec ha hb, dot_s_vec ha hb, scalarProduct_comm b a]
   congr 1; field_simp
 

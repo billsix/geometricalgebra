@@ -76,7 +76,7 @@ and names its coordinate forms, and each coordinate definition's doc comment nam
 2. **The ties that are narrower than their two ends:** `toG2_project`, `toG3_project`,
    `toG2_reflect` and `toG3_reflect` for every multivector, and `toG1_wedge`.
 3. **The parts of a multivector:** `Gn.scalarPart`, `Gn.evenPart`, `Gn.oddPart` and
-   `Gn.normalize`, with their ties; `normalizeVec` becomes `normalize`.
+   `Gn.normalize`, with their ties; `normalize` becomes `normalize`.
 4. **The sine and the measures:** `Gn.abs_sin` (for `sin_between`), `Gn.area`,
    `Gn.volume`, `Gn.content`, the signed measures, and `cross` in `Gn 3`, with their
    ties.

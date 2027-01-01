@@ -23,14 +23,15 @@ import GacalcProofs.Trig
     a general rotation agree (route P here vs route V there). -/
 namespace GacalcProofs.G3
 
-/-- Normalize a vector to unit length: `v̂ = (1/|v|)*v` (the 𝒢₃ twin of `ProjectionRotation2D.normalizeVec`). -/
-noncomputable def normalizeVec (a : G3) : G3 := smul (1 / magnitude a) a
+/-- `normalize A = A/|A|`, gacalc's `MultiVectorBase.normalize`, for any multivector; for a vector it
+    is the unit vector `v̂`. It is `Gn.normalize` in coordinates (`Gn.toG3_normalize`). -/
+noncomputable def normalize (a : G3) : G3 := smul (1 / magnitude a) a
 
 /-- **General rotation from projection/rejection** (mirrors `transforms.projection_rotation`):
     `projRotation f t v = (project_{f∧t} v) · f̂ · t̂ + reject_{f∧t} v` — turn the in-plane part of `v`
     through the from→to angle, leave the perpendicular part fixed. -/
 noncomputable def projRotation (f t v : G3) : G3 :=
-  add (mul (mul (project_onto (wedge f t) v) (normalizeVec f)) (normalizeVec t))
+  add (mul (mul (project_onto (wedge f t) v) (normalize f)) (normalize t))
       (reject (wedge f t) v)
 
 /-- **A nondegenerate plane has a nonzero first vector:** `|f∧t|² ≠ 0` forces `|f|² ≠ 0`, because Lagrange's
@@ -105,7 +106,7 @@ theorem projRotation_carries_from_to {f t : G3} (hf : IsVector f) (ht : IsVector
   have hfn := normSq_ne_zero_of_wedge_left hf ht hpn
   have htn := normSq_ne_zero_of_wedge_right hf ht hpn
   rw [projRotation, project_onto_in_plane_self hf ht hpn, reject_in_plane_self hf ht, add_zero]
-  simp only [normalizeVec, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul,
+  simp only [normalize, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul,
     GacalcProofs.G3.smul_smul]
   rw [mul_vec_self hf, GacalcProofs.G3.scalar_mul, GacalcProofs.G3.smul_smul]
   congr 1
@@ -246,12 +247,12 @@ theorem projRotation_isometry {f t v : G3} (hf : IsVector f) (ht : IsVector t) (
   set P := project_onto (wedge f t) v with hP
   set Rj := reject (wedge f t) v with hRj
   -- Pull the two unit factors' scalars out of the in-plane term.
-  have hin : mul (mul P (normalizeVec f)) (normalizeVec t)
+  have hin : mul (mul P (normalize f)) (normalize t)
       = smul (1 / magnitude t * (1 / magnitude f)) (mul (mul P f) t) := by
-    simp only [normalizeVec, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul,
+    simp only [normalize, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul,
       GacalcProofs.G3.smul_smul]
   -- The in-plane term ⊥ the rejection (normalized core = scalar · un-normalized core = scalar · 0).
-  have horth : (mul (mul (mul P (normalizeVec f)) (normalizeVec t)) (reverse Rj)).s = 0 := by
+  have horth : (mul (mul (mul P (normalize f)) (normalize t)) (reverse Rj)).s = 0 := by
     rw [hin, GacalcProofs.G3.smul_mul]
     simp only [smul]
     rw [hP, hRj, inplane_perp_reject hf ht hv hpn]
@@ -283,10 +284,10 @@ theorem projRotation_isometry {f t v : G3} (hf : IsVector f) (ht : IsVector t) (
 
 /-- **The normalized to-vector times the versor is the half-angle bisector:** `t̂ R = h`. From
     `t R = |t|*h` (`from_mul_versor_eq_bisector`), scaled by `1/|t|`. -/
-theorem normalizeVec_to_mul_versor_eq_bisector {f t : G3} (ht : IsVector t)
+theorem normalize_to_mul_versor_eq_bisector {f t : G3} (ht : IsVector t)
     (htn : magnitude t ≠ 0) :
-    mul (normalizeVec t) (versorFromVectors f t) = bisector f t := by
-  rw [normalizeVec, GacalcProofs.G3.smul_mul, from_mul_versor_eq_bisector ht,
+    mul (normalize t) (versorFromVectors f t) = bisector f t := by
+  rw [normalize, GacalcProofs.G3.smul_mul, from_mul_versor_eq_bisector ht,
       GacalcProofs.G3.smul_smul, one_div_mul_cancel htn, GacalcProofs.G3.one_smul]
 
 /-- **The from-vector times the bisector is the (scaled) reverse versor:** `f h = |f|*R̃`. The
@@ -312,12 +313,12 @@ theorem vec_mul_bisector_eq {f t : G3} (hf : IsVector f) (ht : IsVector t) :
 /-- **`f̂ t̂ R = R̃`** — the key alignment identity: the product of the two unit vectors, times the
     versor, is the reverse versor. Assembled from `t̂ R = h` and `f̂ h = R̃` (via `f h = |f|*R̃`), with
     the `1/|f|`, `1/|t|` cancelling against the bisector scalings — no coordinate `√` expanded. -/
-theorem normalizeVec_mul_versor_eq_reverse {f t : G3} (hf : IsVector f) (ht : IsVector t)
+theorem normalize_mul_versor_eq_reverse {f t : G3} (hf : IsVector f) (ht : IsVector t)
     (hfn : magnitude f ≠ 0) (htn : magnitude t ≠ 0) :
-    mul (mul (normalizeVec f) (normalizeVec t)) (versorFromVectors f t)
+    mul (mul (normalize f) (normalize t)) (versorFromVectors f t)
       = reverse (versorFromVectors f t) := by
-  rw [GacalcProofs.G3.mul_assoc, normalizeVec_to_mul_versor_eq_bisector ht htn,
-      normalizeVec, GacalcProofs.G3.smul_mul, vec_mul_bisector_eq hf ht,
+  rw [GacalcProofs.G3.mul_assoc, normalize_to_mul_versor_eq_bisector ht htn,
+      normalize, GacalcProofs.G3.smul_mul, vec_mul_bisector_eq hf ht,
       GacalcProofs.G3.smul_smul, one_div_mul_cancel hfn, GacalcProofs.G3.one_smul]
 
 /-- **In-plane vectors anticommute through the versor:** `R P = P R̃` for `P = project_{f∧t} v` (in the
@@ -361,16 +362,16 @@ theorem versor_mul_reject_comm {f t v : G3} (hf : IsVector f) (ht : IsVector t) 
     versor, from `f̂ t̂ R = R̃` and `R*R⁻¹ = 1`. -/
 theorem fhat_that_eq_reverse_mul_inverse {f t : G3} (hf : IsVector f) (ht : IsVector t)
     (hfn : normSq f ≠ 0) (htn : normSq t ≠ 0) (hr : normSq (versorFromVectors f t) ≠ 0) :
-    mul (normalizeVec f) (normalizeVec t)
+    mul (normalize f) (normalize t)
       = mul (reverse (versorFromVectors f t)) (inverse (versorFromVectors f t)) := by
-  have hA := normalizeVec_mul_versor_eq_reverse hf ht (magnitude_ne_zero_of_normSq_ne_zero hfn)
+  have hA := normalize_mul_versor_eq_reverse hf ht (magnitude_ne_zero_of_normSq_ne_zero hfn)
     (magnitude_ne_zero_of_normSq_ne_zero htn)
-  calc mul (normalizeVec f) (normalizeVec t)
-      = mul (mul (normalizeVec f) (normalizeVec t))
+  calc mul (normalize f) (normalize t)
+      = mul (mul (normalize f) (normalize t))
             (mul (versorFromVectors f t) (inverse (versorFromVectors f t))) := by
           rw [mul_inverse_self_of_isEvenVersor (isEvenVersor_versorFromVectors hf ht) hr,
             GacalcProofs.G3.mul_one]
-    _ = mul (mul (mul (normalizeVec f) (normalizeVec t)) (versorFromVectors f t))
+    _ = mul (mul (mul (normalize f) (normalize t)) (versorFromVectors f t))
             (inverse (versorFromVectors f t)) := (GacalcProofs.G3.mul_assoc _ _ _).symm
     _ = mul (reverse (versorFromVectors f t)) (inverse (versorFromVectors f t)) := by rw [hA]
 
@@ -446,7 +447,7 @@ theorem projRotation_eq_sandwich {f t v : G3} (hf : IsVector f) (ht : IsVector t
   have hAt := fhat_that_eq_reverse_mul_inverse hf ht hfn htn hrn
   -- In-plane: `sandwich R P = P f̂ t̂`.
   have hI : sandwich (versorFromVectors f t) (project_onto (wedge f t) v)
-      = mul (mul (project_onto (wedge f t) v) (normalizeVec f)) (normalizeVec t) := by
+      = mul (mul (project_onto (wedge f t) v) (normalize f)) (normalize t) := by
     symm
     rw [GacalcProofs.G3.mul_assoc, hAt, ← GacalcProofs.G3.mul_assoc,
         ← versor_mul_project_eq hf ht hv]

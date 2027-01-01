@@ -83,13 +83,13 @@ below say what was converted and what is left; "Left on `_coord` bridges" in the
 
 These proofs are **not polynomial**, so `obtain`-getters + `ring` doesn't close them:
 
-- **sqrt / `magnitude` / `normalizeVec`.** `magnitude a = √(normSq a)`,
-  `normalizeVec a = (1/|a|)·a`, and G2 `versorFromVectors` is built from them. `ring`
-  can't reason about `√`; these need `Real.sq_sqrt` and nonnegativity side-conditions.
-  There is currently **no object `normSq_nonneg` and no object `magnitude_sq`** (only
-  the coordinate `magnitude_sq_vec`); `Normalize.lean` already has the object
-  `normSq_normalizeVec`/`magnitude_normalizeVec` as the model — that's the prerequisite
-  (see below).
+- **sqrt / `magnitude` / `normalize`.** `magnitude a = √(normSq a)`,
+  `normalize a = (1/|a|)·a`, and G2 `versorFromVectors` is built from them. `ring` can't
+  reason about `√`; these need `Real.sq_sqrt` and nonnegativity side-conditions. There
+  is currently **no object `normSq_nonneg` and no object `magnitude_sq`** (only the
+  coordinate `magnitude_sq_vec`); `Normalize.lean` already has the object
+  `normSq_normalize`/`magnitude_normalize` as the model — that's the prerequisite (see
+  below).
 - **divide-by-`normSq(a∧b)` (degree blowup).** The plane-projection family
   (`reject`/`project_onto` onto `wedge a b`) divides by `normSq(a∧b)`, which is
   **quadratic** in `a,b`; `field_simp` on it cross-multiplies to degree-8 and times out.
@@ -133,7 +133,7 @@ after `magnitude`) so every module can use them; `R⁻¹ = R̃` for rotors is
 
 **Remaining (the open part of this task):** the `ProjectionRotation3D` scaffold
 (`projRotation_*_coord`, `key_reverse_sq_coord`,
-`fhat_that_eq_reverse_mul_inverse_coord`, `normalizeVec_*_coord`,
+`fhat_that_eq_reverse_mul_inverse_coord`, `normalize_*_coord`,
 `vec_mul_bisector_eq_coord`, the plane-projection `_coord`s — these divide by
 `normSq (f ∧ t)`, the blow-up tier); `Sandwich`
 `sandwich_fixes_own_bivector/normal_coord`, `sandwich_comp_coord`, the 𝒢₃
@@ -147,11 +147,11 @@ below.
 
 ## Prerequisite (done — see the work record)
 
-Add an **object `magnitude`/`normalizeVec` lemma layer** so the sqrt tier has
-getter-native tools: `normSq_nonneg {a} : 0 ≤ normSq a` (or per-grade),
+Add an **object `magnitude`/`normalize` lemma layer** so the sqrt tier has getter-native
+tools: `normSq_nonneg {a} : 0 ≤ normSq a` (or per-grade),
 `magnitude_sq {a} (ha : IsVector a) : magnitude a ^ 2 = normSq a` as an object lemma
-(shaped like the existing `Normalize.magnitude_normalizeVec`), `R⁻¹ = R̃` for unit
-versors (a one-liner on `mul_reverse_self_of_isEvenVersor`; see
+(shaped like the existing `Normalize.magnitude_normalize`), `R⁻¹ = R̃` for unit versors
+(a one-liner on `mul_reverse_self_of_isEvenVersor`; see
 `tasks/archive/2026/10/05/lean-unit-versors-rotors-sandwich-with-reverse.md` Q3), etc.
 Without these the conversions below just re-derive sqrt facts inline each time.
 
@@ -161,7 +161,7 @@ Without these the conversions below just re-derive sqrt facts inline each time.
 (Projection3D — structural Hestenes split), CrossNaturalBasis's cos/sin-parameterized
 equivariance (if desired), and the two `ProjectionRotation2D/3D` files' scaffold +
 capstones (`key_reverse_sq`, `fhat_that_eq_reverse_mul_inverse`,
-`magnitude_sq_of_normSq`, `normalizeVec_*`, the bisector lemmas,
+`magnitude_sq_of_normSq`, `normalize_*`, the bisector lemmas,
 `projRotation_eq_sandwich`/`_isometry`). Plus the Sandwich delicate capstones still on
 their bridge (`sandwich_carries_from_to` G2+G3, `sandwich_fixes_own_bivector`/`_normal`,
 `sandwich_comp`).
@@ -197,7 +197,7 @@ ProjectionRotation\*); **Projection3D** `reject_vec_eq_coord`,
 `rotation_fixes_normal_coord`; **TrigEquiv** `sin_between_eq_abs_signed_vec_coord`; and
 the whole **ProjectionRotation2D/3D** scaffold (`key_reverse_sq_coord`,
 `fhat_that_eq_reverse_mul_inverse_coord`, `magnitude_sq_of_normSq_coord`,
-`projRotation_*_coord`, `normalizeVec_*_coord`, `vec_mul_bisector_eq_coord`, the
+`projRotation_*_coord`, `normalize_*_coord`, `vec_mul_bisector_eq_coord`, the
 plane-projection `_coord`, etc.) plus the form-D `vec`-literal bridges kept by Decision
 1\.
 

@@ -28,8 +28,9 @@ namespace GacalcProofs.G2
 
 open Real
 
-/-- Normalize a vector to unit length: `v̂ = (1/|v|)*v` (the 𝒢₂ twin of `ProjectionRotation3D.normalizeVec`). -/
-noncomputable def normalizeVec (a : G2) : G2 := smul (1 / magnitude a) a
+/-- `normalize A = A/|A|`, gacalc's `MultiVectorBase.normalize`, for any multivector; for a vector it
+    is the unit vector `v̂`. It is `Gn.normalize` in coordinates (`Gn.toG2_normalize`). -/
+noncomputable def normalize (a : G2) : G2 := smul (1 / magnitude a) a
 
 /-- **The rejection of a vector from the `f∧t` plane is zero** (2D): the plane is the whole space, so a
     vector has no perpendicular component. Generalizes `Projection2D.reject_from_I_eq_zero` from `I₂` to
@@ -50,16 +51,16 @@ theorem reject_plane_eq_zero {f t v : G2} (hf : IsVector f) (ht : IsVector t) (h
     construction, the 2D echo of `project_add_reject`); the ⊥ term is kept explicit even though it is
     `0` in 𝒢₂, to make the parallel with 3D visible. -/
 noncomputable def projRotation (f t v : G2) : G2 :=
-  add (mul (mul (sub v (reject (wedge f t) v)) (normalizeVec f)) (normalizeVec t))
+  add (mul (mul (sub v (reject (wedge f t) v)) (normalize f)) (normalize t))
       (reject (wedge f t) v)
 
 /-- **The rotation collapses to the rotor action** `v ↦ v · f̂ · t̂` in 𝒢₂ — the perpendicular term is
     zero (`reject_plane_eq_zero`) and the projection is `v`. This is the degenerate base case of the 3D
     construction. -/
 theorem projRotation_eq_vec_mul {f t v : G2} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v) :
-    projRotation f t v = mul (mul v (normalizeVec f)) (normalizeVec t) := by
+    projRotation f t v = mul (mul v (normalize f)) (normalize t) := by
   rw [projRotation, reject_plane_eq_zero hf ht hv]
-  simp only [sub, add, mul_table, normalizeVec, smul]; ext <;> ring
+  simp only [sub, add, mul_table, normalize, smul]; ext <;> ring
 
 /-! ### Carries from → to -/
 
@@ -70,7 +71,7 @@ theorem projRotation_carries_from_to {f t : G2} (hf : IsVector f) (ht : IsVector
     (hfn : normSq f ≠ 0) (htn : normSq t ≠ 0) :
     projRotation f t f = smul (magnitude f / magnitude t) t := by
   rw [projRotation_eq_vec_mul hf ht hf]
-  simp only [normalizeVec, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_mul,
+  simp only [normalize, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_mul,
     GacalcProofs.G2.smul_smul]
   rw [mul_vec_self hf, GacalcProofs.G2.scalar_mul, GacalcProofs.G2.smul_smul]
   congr 1
@@ -96,7 +97,7 @@ theorem projRotation_isometry {f t v : G2} (hf : IsVector f) (ht : IsVector t) (
     (hfn : normSq f ≠ 0) (htn : normSq t ≠ 0) :
     normSq (projRotation f t v) = normSq v := by
   rw [projRotation_eq_vec_mul hf ht hv]
-  simp only [normalizeVec, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_mul,
+  simp only [normalize, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_mul,
     GacalcProofs.G2.smul_smul, normSq_smul]
   rw [normSq_mul_three_vec hv ht]
   have hmf := magnitude_ne_zero_of_normSq_ne_zero hfn
@@ -151,7 +152,7 @@ theorem key_reverse_sq {f t : G2} (hf : IsVector f) (ht : IsVector t) :
     Derived from `key_reverse_sq` by clearing the two nonzero scalars `|f|*|t|` and `|R|²`. -/
 theorem fhat_that_eq_reverse_mul_inverse {f t : G2} (hf : IsVector f) (ht : IsVector t)
     (hfn : normSq f ≠ 0) (htn : normSq t ≠ 0) (hr : normSq (versorFromVectors f t) ≠ 0) :
-    mul (normalizeVec f) (normalizeVec t)
+    mul (normalize f) (normalize t)
       = mul (reverse (versorFromVectors f t)) (inverse (versorFromVectors f t)) := by
   have hmf := magnitude_ne_zero_of_normSq_ne_zero hfn
   have hmt := magnitude_ne_zero_of_normSq_ne_zero htn
@@ -163,7 +164,7 @@ theorem fhat_that_eq_reverse_mul_inverse {f t : G2} (hf : IsVector f) (ht : IsVe
     rw [GacalcProofs.G2.smul_smul, GacalcProofs.G2.smul_smul, one_div_mul_cancel hK,
       GacalcProofs.G2.one_smul] at hc
     exact hc
-  rw [normalizeVec, normalizeVec, inverse]
+  rw [normalize, normalize, inverse]
   simp only [GacalcProofs.G2.smul_mul, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_smul]
   rw [hXeq, GacalcProofs.G2.smul_smul]
   congr 1

@@ -160,8 +160,8 @@ def test_unit_halfway_vector_makes_equal_angles(
     assert is_zero(a.cosine(H) - b.cosine(H))
 
 
-# twin: GacalcProofs.G2.halfwayVectorNormalized_eq_normalizeVec_add
-# twin: GacalcProofs.G3.halfwayVectorNormalized_eq_normalizeVec_add
+# twin: GacalcProofs.G2.halfwayVectorNormalized_eq_normalize_add
+# twin: GacalcProofs.G3.halfwayVectorNormalized_eq_normalize_add
 @LIGHT_AND_EYE
 def test_unit_halfway_vector_is_the_normalized_sum_of_unit_vectors(
     a: MultiVectorBase, b: MultiVectorBase

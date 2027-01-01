@@ -355,7 +355,7 @@ part (`projRotation_perp`), closing the arc. Its two deep properties:
   core about the bivector `t∧f`. Three structural lemmas carry it:
   `versor_mul_project_eq` (in-plane `P` anticommutes, `R P = P R̃`),
   `versor_mul_reject_comm` (the ⊥ part commutes, so the sandwich fixes it), and
-  `normalizeVec_mul_versor_eq_reverse` (`f̂ t̂ = R̃ * R⁻¹`, from the bisector identities
+  `normalize_mul_versor_eq_reverse` (`f̂ t̂ = R̃ * R⁻¹`, from the bisector identities
   `t̂ R = h`, `f̂ h = R̃` in `Rotation3D.lean`).
 
 **2D specialization — the degenerate base case** (`ProjectionRotation2D.lean`): the same

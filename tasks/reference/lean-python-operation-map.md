@@ -1,8 +1,9 @@
 # Lean: each Python operation, its `Gn` definition and its coordinate forms
 
-**As of:** 2027-01-01, read from `src/gacalc/` and `proofs/GacalcProofs/` at the start
-of `tasks/lean-gn-definition-for-each-python-operation.md`. That task fills the gaps
-this table lists and updates the rows as it goes; the rules are in
+**As of:** 2027-01-01, after milestone 3 of the task named next; first read from
+`src/gacalc/` and `proofs/GacalcProofs/` at the start of
+`tasks/lean-gn-definition-for-each-python-operation.md`. That task fills the gaps this
+table lists and updates the rows as it goes; the rules are in
 `tasks/reference/lean-ga-proof-architecture.md`.
 
 One row per operation the Python offers on a multivector of any dimension (the methods
@@ -26,6 +27,10 @@ theorem that says the coordinate definition is the `Gn` one carried by `toG1`, `
 - **coordinates**: a field read or a coordinate construction on purpose, with the
   reason.
 
+The ties are in `GnG2G3.lean` (the algebra), `GnOperations.lean` (the inverse, the dual,
+the sandwich, projection, rejection, reflection) and `GnOperationTies.lean` (the
+operations whose coordinate forms are in files those two do not import).
+
 ## The algebra
 
 | Python | H&S | `Gn` | `G1` / `G2` / `G3` | Tie | State |
@@ -36,15 +41,15 @@ theorem that says the coordinate definition is the `Gn` one carried by `toG1`, `
 | `+`, `-`, unary `-`, a number times |  | the function type's | `add`, `sub`, `neg`, `smul` | `toG1_add` … `toG3_smul`, all | complete |
 | `*` (geometric product) |  | the `Mul` instance | `mul` | `toG1_mul`, `toG2_mul`, `toG3_mul`, all | complete |
 | `r_vector_part` |  | `gradePart` | `rVectorPart` | `toG1_gradePart`, `toG2_gradePart`, `toG3_gradePart`, all | name: `gradePart` and `rVectorPart` against `r_vector_part` |
-| `scalar_part` |  | none; written `A ∅` | the field `.s` | none | no `Gn` |
-| `even_part`, `odd_part` |  | none (`involute` only) | — / `evenPart`, `oddPart` (`GradeProjection.lean`) | none | no `Gn` |
+| `scalar_part` |  | `scalarPart` (`GnOperations.lean`) | the field `.s` | `toG1_scalarPart`, `toG2_scalarPart`, `toG3_scalarPart`, all | complete |
+| `even_part`, `odd_part` |  | `evenPart`, `oddPart` (`GnOperations.lean`) | — / `evenPart`, `oddPart` (`GradeProjection.lean`) | `toG2_evenPart`, `toG2_oddPart`, `toG3_evenPart`, `toG3_oddPart`, all | complete |
 | `reverse` | p. 5, 1.19 | `reverse` | `reverse` | `toG1_reverse`, `toG2_reverse`, `toG3_reverse`, all | complete |
 | `outer_product`, `wedge` | p. 6, 1.22a | `outer`, `wedge` | `wedge` | `toG1_outer`, `toG2_outer`, `toG3_outer`, `toG1_wedge`, `toG2_wedge`, `toG3_wedge`, all | complete; name: Lean has no `outer` in coordinates |
 | `inner_product`, `dot` | p. 6, 1.21a | `inner`, `dot` | `inner`, `dot` | `toG1_inner` … `toG3_dot`, all | complete |
 | `scalar_product` | p. 13, 1.44 | `scalarProduct` | `scalarProduct` | `toG1_scalarProduct`, `toG2_…`, `toG3_…`, all | complete |
 | `left_contraction`, `right_contraction` | (Taylor 2021 p. 103) | none | — / — / `leftContraction`, `rightContraction` with the two grades as arguments (`Contractions.lean`) | none | no `Gn`; the `G3` form is narrower (grades passed in) and `G2` has none |
 | `magnitude_squared`, `magnitude` | p. 13, 1.49 | `normSq`, `magnitude` | `normSq`, `magnitude` | `toG1_normSq` … `toG3_magnitude`, all | name: `normSq` against `magnitude_squared`; the coordinate forms write `A*Ã` where H&S and `Gn` write `Ã*A` |
-| `normalize` |  | none | — / `normalize` (`Rotor.lean`), and a second copy `normalizeVec` (`ProjectionRotation2D.lean`, `3D`) | none | no `Gn`; two names for one formula |
+| `normalize` |  | `normalize` (`GnOperations.lean`) | — / `normalize` (`ProjectionRotation2D.lean`, `ProjectionRotation3D.lean`) | `toG2_normalize`, `toG3_normalize`, all | complete |
 | `inverse` |  | `inverse` | `inverse` (`G1.lean`, `Sandwich.lean`) | `toG1_inverse`, `toG2_inverse`, `toG3_inverse`, all | complete |
 | `dual` |  | `dual` | `dual` | `toG1_dual`, `toG2_dual`, `toG3_dual`, all | complete |
 | `is_vector`, `is_bivector`, `is_trivector`, `is_scalar`, `is_homogeneous_of_grade_r`, `is_r_vector` |  | `IsVector` only | `IsVector`; `IsBivector` (`G2`, `G3`); `IsTrivector` (`G3`) | `isVector_toG1`, `isVector_toG2`, `isVector_toG3` and back | no `Gn` for the grades other than 1 |
@@ -111,15 +116,14 @@ same name.
 - **No tie is narrower than its two ends.** `toG2_project`, `toG3_project`,
   `toG2_reflect` and `toG3_reflect` carried two `IsVector` hypotheses until 2027-01-01,
   though both ends were `(A·B)*B⁻¹`; they are stated for every multivector now.
-- **No `Gn` definition** for 14 groups: the scalar part, the even and odd parts, the
-  contractions, `normalize`, the grade predicates, the sine, the measures and the signed
-  measures, the cross product, the halfway vector and its unit form, the versor and the
-  rotor from two vectors, the exponential, the reciprocal frame, and the frame map with
-  its inverses.
+- **No `Gn` definition** for 10 groups: the contractions, the grade predicates, the
+  sine, the measures and the signed measures, the cross product, the halfway vector and
+  its unit form, the versor and the rotor from two vectors, the exponential, the
+  reciprocal frame, and the frame map with its inverses.
 - **Names that differ from Python's:** `cos_between` (`cosine`), `sin_between`
   (`abs_sin`), `bisector` (`halfway_vector`), `proj`/`project_onto` (`project`),
   `reflectVec`/`reflectPlane` (`reflect`), `normSq` (`magnitude_squared`),
-  `gradePart`/`rVectorPart` (`r_vector_part`), `normalizeVec` (`normalize`).
+  `gradePart`/`rVectorPart` (`r_vector_part`).
 - **`G1`** has the algebra and its ties, and none of the operations of the later files.
 - **`G3.project_onto` is `G3.proj` with another name:** both are
   `mul (inner b a) (inverse a)`, and each has its own tie to `Gn.project`.

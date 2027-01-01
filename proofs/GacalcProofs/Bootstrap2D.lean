@@ -97,12 +97,12 @@ theorem mul_eq_mul_proj_add_mul_reject {a b : G2} (ha : IsVector a) (hb : IsVect
 theorem rotPlane_fromTo_eq_vec_mul {a b v : G2} (ha : IsVector a) (hb : IsVector b)
     (hv : IsVector v) (hma : magnitude a ≠ 0) (hmb : magnitude b ≠ 0) :
     rotPlane ((dot a b).s / (magnitude a * magnitude b)) ((wedge a b).c12 / (magnitude a * magnitude b)) v
-      = mul v (mul (normalizeVec a) (normalizeVec b)) := by
+      = mul v (mul (normalize a) (normalize b)) := by
   rw [dot_s_vec ha hb]
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [rotPlane, normalizeVec, smul, mul_table, scalarProduct, wedge_table, has, ha12, hbs, hb12, hvs, hv12]
+  simp only [rotPlane, normalize, smul, mul_table, scalarProduct, wedge_table, has, ha12, hbs, hb12, hvs, hv12]
   ext <;> simp only <;> field_simp <;> ring
 
 /-! ### Step 3: the rotation from `a` to `b`, defined for every vector, from projection -/
@@ -112,7 +112,7 @@ theorem rotPlane_fromTo_eq_vec_mul {a b v : G2} (ha : IsVector a) (hb : IsVector
     rejection. Rebuild them along and across `b`: `x*b̂ + y*b̂⊥`, with `b̂⊥ = rot90 b̂` the quarter turn
     of the unit vector along `b`. Only the directions `â`, `b̂` enter. -/
 noncomputable def rotateFromToProj (a b v : G2) : G2 :=
-  add (smul (alignNB a v).c1 (normalizeVec b)) (smul (alignNB a v).c2 (rot90 (normalizeVec b)))
+  add (smul (alignNB a v).c1 (normalize b)) (smul (alignNB a v).c2 (rot90 (normalize b)))
 
 /-- The rotation from `a` to `b` sends every multivector to a vector, when `b` is one: its value
     is a number times `b`'s unit vector plus a number times that vector's quarter turn. -/
@@ -126,18 +126,18 @@ theorem rotateFromToProj_eq_unalign_align {a b v : G2} (hb : IsVector b) (hv : I
     rotateFromToProj a b v = unalignNB b (alignNB a v) := by
   obtain ⟨hbs, hb12⟩ := hb
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [rotateFromToProj, unalignNB, alignNB, rotPlane, normalizeVec, smul, add, rot90, vec,
+  simp only [rotateFromToProj, unalignNB, alignNB, rotPlane, normalize, smul, add, rot90, vec,
     hbs, hb12, hvs, hv12]
   ext <;> simp only <;> ring
 
 /-- **It is the one-sided product:** `rotateFromToProj a b v = v*(â*b̂)`. -/
 theorem rotateFromToProj_eq_vec_mul {a b v : G2} (ha : IsVector a) (hb : IsVector b)
     (hv : IsVector v) :
-    rotateFromToProj a b v = mul v (mul (normalizeVec a) (normalizeVec b)) := by
+    rotateFromToProj a b v = mul v (mul (normalize a) (normalize b)) := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [rotateFromToProj, alignNB, rotPlane, normalizeVec, smul, add, rot90, vec, mul_table,
+  simp only [rotateFromToProj, alignNB, rotPlane, normalize, smul, add, rot90, vec, mul_table,
     has, ha12, hbs, hb12, hvs, hv12]
   ext <;> simp only <;> ring
 
@@ -168,11 +168,11 @@ theorem magnitude_smul_of_nonneg {k : ℝ} (hk : 0 ≤ k) (a : G2) :
   unfold magnitude
   rw [normSq_smul, Real.sqrt_mul (sq_nonneg k), Real.sqrt_sq hk]
 
-/-- Rescaling by a positive number does not change the direction: `normalizeVec (k*a) = â`. -/
-theorem normalizeVec_smul_of_pos {k : ℝ} (hk : 0 < k) {a : G2} (hma : magnitude a ≠ 0) :
-    normalizeVec (smul k a) = normalizeVec a := by
+/-- Rescaling by a positive number does not change the direction: `normalize (k*a) = â`. -/
+theorem normalize_smul_of_pos {k : ℝ} (hk : 0 < k) {a : G2} (hma : magnitude a ≠ 0) :
+    normalize (smul k a) = normalize a := by
   have hk' : k ≠ 0 := hk.ne'
-  unfold normalizeVec
+  unfold normalize
   rw [magnitude_smul_of_nonneg hk.le]
   simp only [smul]
   ext <;> simp only <;> field_simp
@@ -183,23 +183,23 @@ theorem rotateFromToProj_smul_smul {a b v : G2} {k m : ℝ} (hk : 0 < k) (hm : 0
     (hma : magnitude a ≠ 0) (hmb : magnitude b ≠ 0) :
     rotateFromToProj (smul k a) (smul m b) v = rotateFromToProj a b v := by
   rw [rotateFromToProj_eq_vec_mul (isVector_smul_of_isVector k ha) (isVector_smul_of_isVector m hb) hv,
-    rotateFromToProj_eq_vec_mul ha hb hv, normalizeVec_smul_of_pos hk hma,
-    normalizeVec_smul_of_pos hm hmb]
+    rotateFromToProj_eq_vec_mul ha hb hv, normalize_smul_of_pos hk hma,
+    normalize_smul_of_pos hm hmb]
 
 /-- **It carries `â` to `b̂`:** `a`'s direction lands on `b`'s. -/
 theorem rotateFromToProj_normalize {a b : G2} (ha : IsVector a) (hma : magnitude a ≠ 0) :
-    rotateFromToProj a b (normalizeVec a) = normalizeVec b := by
-  have hx : (alignNB a (normalizeVec a)).c1 = 1 := by
-    have e : (alignNB a (normalizeVec a)).c1 = (a.c1 ^ 2 + a.c2 ^ 2) / magnitude a ^ 2 := by
-      simp only [alignNB, rotPlane, normalizeVec, smul]
+    rotateFromToProj a b (normalize a) = normalize b := by
+  have hx : (alignNB a (normalize a)).c1 = 1 := by
+    have e : (alignNB a (normalize a)).c1 = (a.c1 ^ 2 + a.c2 ^ 2) / magnitude a ^ 2 := by
+      simp only [alignNB, rotPlane, normalize, smul]
       ring
     rw [e, ← magnitude_sq_of_isVector ha]
     exact div_self (pow_ne_zero 2 hma)
-  have hy : (alignNB a (normalizeVec a)).c2 = 0 := by
-    simp only [alignNB, rotPlane, normalizeVec, smul]
+  have hy : (alignNB a (normalize a)).c2 = 0 := by
+    simp only [alignNB, rotPlane, normalize, smul]
     ring
   simp only [rotateFromToProj, hx, hy]
-  simp only [normalizeVec, smul, add, rot90, vec]
+  simp only [normalize, smul, add, rot90, vec]
   ext <;> simp only <;> ring
 
 /-- **The book's definition and `rotateFromToProj` are the same map.** Step 1's blend with the

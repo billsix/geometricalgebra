@@ -293,7 +293,7 @@ tracked files, made with a throwaway script, and is not a build result.
 | `inner_vb` | `Projection3D.lean` | (c): three fields of `mul a b`, the vector-with-bivector case of the inner product | `inner` | 8 |
 | `reflectVec`, `reflectPlane` | `Reflect.lean` | (a) | `toG2_reflect`, `toG3_reflect`, `toG3_reflect_plane`, from `Gn.reflect` | 8, — |
 | `cos_between`, `sin_between` | `Trig.lean` | (a) | `toG2_cos_between`, `toG3_cos_between`, from `Gn.cos_between`; the sine: theorems, not a definition (`GnAngle.lean`) | 24, 9 |
-| `bisector`, `versorFromVectors`, `normalize`, `rotorSandwich`, `rotorFromVectors`, `normalizeVec`, `projRotation`, `halfwayVectorNormalized`, `planeRotor`, `unitPlane`, `segmentMidpoint` | `Versor2D`, `Rotation3D`, `Rotor`, `ProjectionRotation2D`/`3D`, `HalfwayVector`, `PlaneRotation3D`, `GeometryObjects2D` | (a) | none | `versorFromVectors` 15, `bisector` 9, the rest 5 or fewer |
+| `bisector`, `versorFromVectors`, `normalize`, `rotorSandwich`, `rotorFromVectors`, `normalize`, `projRotation`, `halfwayVectorNormalized`, `planeRotor`, `unitPlane`, `segmentMidpoint` | `Versor2D`, `Rotation3D`, `Rotor`, `ProjectionRotation2D`/`3D`, `HalfwayVector`, `PlaneRotation3D`, `GeometryObjects2D` | (a) | none | `versorFromVectors` 15, `bisector` 9, the rest 5 or fewer |
 | `recip1`…`recip3`, `vol3`, `comb`, `frameMap`, `invReciprocal`, `peelLast`/`Mid`/`First`, `invPeel` | `ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean` | (a) | none | not counted |
 | `det3`, `crossSq` | `ReciprocalFrame3D.lean` | (d), real-number helpers | — | — |
 | `gradeInvolution`, `cliffordConjugate` | `GeneralInverse.lean` | (b): a sign per field | `involute`; no Clifford conjugate | 4, 10 |
@@ -668,7 +668,7 @@ earlier statement-lift task). It was a cascade-aware, bottom-up incremental swee
 outcome:** every *polynomial*-proof theorem is now object-in / getters-in-body
 (Sandwich, Reflect, G3 self-products, Projection2D, Projection3D 3/4, Trig
 `lagrange_property`, the pure-poly ProjectionRotation scaffold); the **coordinate core
-is retained by decision** for the non-polynomial tier — sqrt/`magnitude`/ `normalizeVec`
+is retained by decision** for the non-polynomial tier — sqrt/`magnitude`/ `normalize`
 proofs, the divide-by-`normSq(a∧b)` degree-blowup plane projections, the cos/sin/angle
 and literal-then-instantiate exceptions, and the delicate `calc`/`set` capstones
 (`projRotation_eq_sandwich`/ `_isometry`, bisector machinery, `reject_vec_eq`,
@@ -1292,7 +1292,7 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   `projRotation_eq_sandwich` (`projRotation f t v = sandwich (versorFromVectors f t) v`,
   route P = route V; it still takes `|R|² ≠ 0`), with `versor_mul_project_eq` (in-plane
   `R P = P R̃`), `versor_mul_reject_comm` (⊥ `R Rⱼ = Rⱼ R`),
-  `normalizeVec_mul_versor_eq_reverse`/`vec_mul_bisector_eq`/`normalizeVec_to_mul_versor_eq_bisector`
+  `normalize_mul_versor_eq_reverse`/`vec_mul_bisector_eq`/`normalize_to_mul_versor_eq_bisector`
   and `fhat_that_eq_reverse_mul_inverse` (`f̂ t̂ = R̃ * R⁻¹`). No `_coord` theorem is
   left; the heavy leaves substitute `f = vec a₁ a₂ a₃` in their bodies. √-free: `R`'s
   scalar `|f| * |t| * 1` is handled abstractly via `R * R⁻¹ = 1`.
@@ -1321,7 +1321,7 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
       hypotheses);
     - `_preserves_scalarProduct` (via `rotPlane_preserves_dot` twice);
     - `_smul_smul` (positive rescaling of `a`, `b` changes nothing, through
-      `normalizeVec_smul_of_pos`);
+      `normalize_smul_of_pos`);
     - `_normalize` (`â ↦ b̂`).
   - The supporting lemmas `cs_unit_unalign`, `isVector_smul_of_isVector` and
     `magnitude_smul_of_nonneg`.
@@ -1475,6 +1475,12 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   the coordinate formulas: `project_coords`, `reject_coords`, `reflect_coords`,
   `dual_coords`, and `dual_outer_coords`, the cross product.
 
+- `GnOperationTies.lean` — the ties of the operations whose coordinate forms are in
+  files that `GnG2G3.lean` and `GnOperations.lean` do not import: `toG2_scalarPart`,
+  `toG2_evenPart`, `toG2_oddPart`, `toG2_normalize` and their `toG1_` and `toG3_` twins,
+  each for every multivector. The table of every operation and its tie:
+  `tasks/reference/lean-python-operation-map.md`.
+
 - `GnMathlibBridge.lean` — `isAngleBetween_iff_angle` (the triangle angle is Mathlib's
   `InnerProductGeometry.angle`), and `ofClifford` with `ofClifford_bijective` (`Gn n` is
   Mathlib's `CliffordAlgebra` of the quadratic form `Q`, the sum of squares).
@@ -1504,7 +1510,7 @@ table are in the subsection that follows it.
 | Method (`base.py` unless noted) | Coverage | Theorem(s) / file — or task |
 | -- | -- | -- |
 | `magnitude` / `magnitude_squared` | HAS | `magnitude`, `normSq`, `normSq_vec`, `magnitude_sq_vec`, `normSq_wedge_vec`, `normSq_mul`, `magnitude_sandwich` (G2/G3, Sandwich); = Mathlib's norm: `norm_toE` (MathlibBridge) |
-| `normalize` | HAS | `normalizeVec` (the definition, in `ProjectionRotation2D`/`ProjectionRotation3D`); unit length for any multivector: `Rotor.normalize`, `normSq_normalize`, `isRotor_normalize` |
+| `normalize` | HAS | `normalize` (the definition, in `ProjectionRotation2D`/`ProjectionRotation3D`); unit length for any multivector: `Rotor.normalize`, `normSq_normalize`, `isRotor_normalize` |
 | `inner_product` (general graded) | HAS | `inner`, the general `⟨AB⟩_{\|r−s\|}` with the grades written out, and its coordinates `inner_table` (G1/G2/G3); two vectors: `inner_vec`; a vector and a bivector: `inner_vb_eq_inner` (Projection3D.lean); every `n`: `Gn.inner` (Gn.lean), with a theorem for vectors only (`Gn.inner_vec`) and no bridge to `G2`/`G3` yet |
 | `dot` | HAS | `dot`, by definition `inner` (G1/G2/G3/Gn), as Python's `dot` returns `inner_product`; the theorems are the `inner_product` row's |
 | `outer_product` / `wedge` | HAS | `wedge`, `wedge_vec_eq_biv`, `wedge_antisymm`, full bilinearity, `wedge_is_antisym_part` (G2/G3); = determinant / minors: `wedge_eq_det`, `wedge_c12/c13/c23_eq_det` (MathlibBridge) |
@@ -1525,7 +1531,7 @@ table are in the subsection that follows it.
 | `reject` / `rejected_away_from` | HAS | `reject`, `reject_perp`, `reject_vec_eq`, `project_add_reject`, `proj_perp_reject`, `normSq_eq_proj_add_reject` (Pythagoras; G2 in NaturalBasis2D, G3 in Projection3D) |
 | `reflect` / `reflected_across` | HAS | `reflectVec` (= proj − reject), `reflectVec_eq`, `reflectVec_eq_sandwich` (`d * v * d⁻¹`), `normSq_reflectVec` (isometry), `reflectVec_twice`, in 𝒢₂ and 𝒢₃; 𝒢₂ `reflectVec_eq_align_flip` (rotate, flip, rotate back); the plane: `biv_sandwich_eq_normal_sandwich`, `reflectPlane`, `reflectPlane_eq_neg_reflectVec_dual`, `normSq_reflectPlane` (Reflect.lean) |
 | `versor_from_vectors` | HAS | `versorFromVectors`, `isEvenVersor_versorFromVectors` (then the general even-versor lemmas `mul_reverse_self_of_isEvenVersor`/`mul_inverse_self_of_isEvenVersor`), `sandwich_carries_from_to`, `bisector` (Rotation3D/Sandwich); `normSq_versorFromVectors` (Lagrange closed form), `rotorFromVectors` = its normalization, `isRotor_rotorFromVectors`, `rotorSandwich_rotorFromVectors(_eq_projRotation/_carries_from_to)`, 2D `rotorFromVectors_uvec = rotor (β−α)` (Rotor.lean) |
-| `halfway_vector`, `halfway_vector_normalized` (`halfway_to`, `halfway_to_normalized`) | HAS | `bisector` (Versor2D/Rotation3D), `cos_between_bisector` (RightTriangle); at length 1 `halfwayVectorNormalized`, `magnitude_halfwayVectorNormalized`, `cos_between_halfwayVectorNormalized`, `halfwayVectorNormalized_eq_normalizeVec_add` (HalfwayVector.lean, 𝒢₂ and 𝒢₃) |
+| `halfway_vector`, `halfway_vector_normalized` (`halfway_to`, `halfway_to_normalized`) | HAS | `bisector` (Versor2D/Rotation3D), `cos_between_bisector` (RightTriangle); at length 1 `halfwayVectorNormalized`, `magnitude_halfwayVectorNormalized`, `cos_between_halfwayVectorNormalized`, `halfwayVectorNormalized_eq_normalize_add` (HalfwayVector.lean, 𝒢₂ and 𝒢₃) |
 | `bivector_from_vectors` | HAS | the raw wedge `a∧b`: `wedge`, `wedge_vec_eq_biv` |
 | `sandwich` | HAS | `sandwich`, `sandwich_preserves_scalarProduct`/`_normSq`/`_wedge`/`_cos`/`_sin` (any `u`, `v`), `sandwich_comp`, `sandwich_inverse_sandwich` (Sandwich); the 2D rotor sandwich = `Orientation.rotation`: `rotor_sandwich_eq_rotation` (MathlibBridge); `IsRotor` (unit versor): `inverse_eq_reverse_of_isRotor`, `sandwich_eq_reverse_sandwich_of_isRotor` (`R * v * R⁻¹ = R * v * R̃`), `Rotation2D.sandwich_rotor_eq_rot`; the reverse sandwich as an operation: `Rotor.rotorSandwich`, bridge `rotorSandwich_normalize` (`(R/\|R\|) v (R/\|R\|)~ = R * v * R⁻¹`), `rotorSandwich_preserves_scalarProduct/normSq/magnitude` |
 | `exp` | HAS | `expBivector`/`expBivectorGeneral` (= `cos\|B\|+sin\|B\| * B̂`), `normSq_expBivectorGeneral` = 1, `isRotor_expBivector*` (`IsRotor`), and the half-angle rotor as an exponential: `rotor_eq_expBivector`, `planeRotor_eq_expBivectorGeneral` (Exp.lean) |
@@ -1585,7 +1591,7 @@ any of them (checked against the book's citations and the Lean files on 2026-11-
 | **Rotation from projection, step by step** `rotateFromToProj` (`Bootstrap2D.lean`) | `rotateFromToProj_eq_vec_mul`, `_eq_unalign_align`, `_preserves_scalarProduct`, `_normalize`, `rotPlane_fromTo_eq_vec_mul` | `bootstrap-rotation-from-projection.rst`, `bootstrap-rotation-from-product.rst`, `rotation-from-vectors.rst` | `naturalbasis.rotation_from_to` |
 | **Projection rotation** `projRotation f t v` (`ProjectionRotation2D.lean`, `ProjectionRotation3D.lean`) | `projRotation_carries_from_to`, `projRotation_isometry`, `projRotation_eq_sandwich`; 2D `projRotation_eq_vec_mul` | `rotation-from-vectors.rst`, `bootstrap-rotation-from-product.rst` | `transforms.projection_rotation` |
 | **Versor and rotor from vectors** `versorFromVectors`, `rotorFromVectors`, `sandwich` (`Versor2D.lean`, `Rotation3D.lean`, `Sandwich.lean`, `Rotor.lean`) | `versor_mul_from_eq_bisector`, `sandwich_carries_from_to`, `normSq_versorFromVectors`, `isRotor_rotorFromVectors`, `rotorSandwich_rotorFromVectors_carries_from_to`; 2D `rotorFromVectors_uvec` | `rotation-from-vectors.rst`, `bootstrap-rotation-from-product.rst`; `rotate.rst` names only `versor_rotation` | `MultiVectorBase.versor_from_vectors`, `rotor_from_vectors`, `transforms.versor_rotation` |
-| **The halfway vector** `bisector` (`Versor2D.lean`, `Rotation3D.lean`), at length 1 `halfwayVectorNormalized` (`HalfwayVector.lean`) | `cos_between_bisector`, `magnitude_halfwayVectorNormalized`, `cos_between_halfwayVectorNormalized`, `halfwayVectorNormalized_eq_normalizeVec_add` (the shader's `normalize(L + V)`) | `rotation-from-vectors.rst`, `bootstrap-rotation-from-product.rst` (the unnormalized `h` only) | `MultiVectorBase.halfway_vector`, `halfway_vector_normalized`, `halfway_to`, `halfway_to_normalized` |
+| **The halfway vector** `bisector` (`Versor2D.lean`, `Rotation3D.lean`), at length 1 `halfwayVectorNormalized` (`HalfwayVector.lean`) | `cos_between_bisector`, `magnitude_halfwayVectorNormalized`, `cos_between_halfwayVectorNormalized`, `halfwayVectorNormalized_eq_normalize_add` (the shader's `normalize(L + V)`) | `rotation-from-vectors.rst`, `bootstrap-rotation-from-product.rst` (the unnormalized `h` only) | `MultiVectorBase.halfway_vector`, `halfway_vector_normalized`, `halfway_to`, `halfway_to_normalized` |
 | **Half-angle plane rotor** `planeRotor θ i` (`PlaneRotation3D.lean`) | `isRotor_planeRotor`, `rotorSandwich_planeRotor` (`R * v * R̃ = v⊥ + cos(θ) * v∥ + sin(θ) * (v ⌋ i)`), `unitPlane`, `isRotor_planeRotor_unitPlane`; `planeRotor_eq_expBivectorGeneral` | no page cites it by name (`geometric-product.rst` mentions `plane_rotation`) | `transforms.plane_rotation`, `transforms.bivector_rotation` |
 
 The bridges that make them one rotation, each stated and proved:

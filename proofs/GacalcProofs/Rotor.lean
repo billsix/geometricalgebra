@@ -27,11 +27,8 @@ namespace GacalcProofs
 
 namespace G2
 
-/-! ### `normalize` for any multivector, and normalizing a versor gives a rotor -/
-
-/-- `normalize A = A / |A|` — gacalc's `MultiVectorBase.normalize`, for any multivector (the vector case
-    is `normalizeVec`). -/
-noncomputable def normalize (a : G2) : G2 := smul (1 / magnitude a) a
+/-! ### Normalizing a versor gives a rotor (`normalize` is defined in `ProjectionRotation2D.lean` and
+    `ProjectionRotation3D.lean`) -/
 
 /-- A normalized nonzero multivector has unit squared magnitude. -/
 theorem normSq_normalize {a : G2} (h : normSq a ≠ 0) : normSq (normalize a) = 1 := by
@@ -176,11 +173,8 @@ end G2
 
 namespace G3
 
-/-! ### `normalize` for any multivector, and normalizing a versor gives a rotor -/
-
-/-- `normalize A = A / |A|` — gacalc's `MultiVectorBase.normalize`, for any multivector (the vector case
-    is `normalizeVec`). -/
-noncomputable def normalize (a : G3) : G3 := smul (1 / magnitude a) a
+/-! ### Normalizing a versor gives a rotor (`normalize` is defined in `ProjectionRotation2D.lean` and
+    `ProjectionRotation3D.lean`) -/
 
 /-- A normalized nonzero multivector has unit squared magnitude. -/
 theorem normSq_normalize {a : G3} (h : normSq a ≠ 0) : normSq (normalize a) = 1 := by
