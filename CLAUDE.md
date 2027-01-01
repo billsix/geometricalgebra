@@ -614,8 +614,12 @@ containerized `make` target over a "run it on your host" instruction.
   and each algebra's laws stated with it (no shared `AlgebraLaws` file); keep new
   declarations in that order (`tasks/reference/algebra-teaching-order.md`).
   **`scalarProduct`, `inner` and `dot` mean in Lean what `scalar_product`,
-  `inner_product` and `dot` mean in Python** (`dot` is `inner`; a number from two
-  vectors is `scalarProduct`). `mul` is written out over pairs of basis blades, and
+  `inner_product` and `dot` mean in Python** (`dot` is `inner`). **A statement about two
+  vectors is written with `dot`:** `dot a b` where the product is a multivector or is
+  compared with zero, `(dot a b).s` where the number enters arithmetic; `scalarProduct`
+  is for its own laws and for a statement where the scalar product is the operation
+  meant (`tasks/reference/lean-ga-proof-architecture.md`, "Dot or scalar product in a
+  statement about two vectors"). `mul` is written out over pairs of basis blades, and
   `wedge`, `inner` and `reverse` over the grades, each with a `_table` theorem that
   proves its coordinate form, and a proof in coordinates names the `_table` theorem
   (`tasks/reference/lean-ga-proof-architecture.md`, "How each definition is written,

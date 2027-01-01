@@ -1,6 +1,6 @@
 # Lean: `Gn.wedge` as a spelling of `Gn.outer`
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-01)
 
 **Priority:** 7
 
@@ -45,6 +45,13 @@ the old definition, and the rows of the architecture document. Check:
 `make shell-exec CMD="bash proofs/check.sh"` prints `[lean] OK` and exits 0, and
 `python tools/check_one_step_proofs.py` finds no fault.
 
+## Decisions
+
+1. **`Gn.wedge` becomes a spelling of `Gn.outer`,** as `Gn.dot` is of `Gn.inner`
+   (William Emerison Six <billsix@gmail.com>, 2027-01-01, taking the recommendation;
+   answer 4 of
+   `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`).
+
 ## Open questions
 
-None of its own: it waits for question 4 of the investigation.
+None.

@@ -430,13 +430,19 @@ The three forms a statement can take:
   those that use the product in arithmetic. 12 more have uses of both kinds and take
   (ii) and (iii) use by use.
 
-**The recommendation, not yet decided by the maintainer:** form (ii) where the product
-is a multivector or is compared with zero, form (iii) where the number enters
-arithmetic, form (i) for the three classes that are about the scalar product. A proof
-under form (iii) starts with `rw [dot_s_vec ha hb]` and then runs as it does now, so the
-116 theorems that use the product as a number (34 of them through `field_simp`) keep
-their proofs. Three links carry every restatement and are not in the library yet:
-`dot_vec` (`dot a b = scalar (scalarProduct a b)`), `dot_s_vec`
+**The rule (William Emerison Six <billsix@gmail.com>, 2027-01-01):** a statement about
+two vectors is written with `dot`: form (ii) where the product is a multivector or is
+compared with zero, form (iii) where the number enters arithmetic. Form (i),
+`scalarProduct`, is for the three classes that are about the scalar product: its laws,
+its links to `dot` and to coordinates, and a statement whose operand is a product or a
+reverse. A theorem restated this way is renamed if its name contains `scalarProduct`
+(`cross_perp_left_scalarProduct` becomes `cross_perp_left_dot`), with its `twin:` tags
+and the book's citations. A theorem about vectors carries the `IsVector` hypotheses that
+`dot` needs; one that a caller uses on a non-vector keeps form (i). A proof under form
+(iii) starts with `rw [dot_s_vec ha hb]` and then runs as it does now, so the 116
+theorems that use the product as a number (34 of them through `field_simp`) keep their
+proofs. Three links carry every restatement and are not in the library yet: `dot_vec`
+(`dot a b = scalar (scalarProduct a b)`), `dot_s_vec`
 (`(dot a b).s = scalarProduct a b`) and `dot_eq_zero_iff`; a sample of 16 restatements
 built with them.
 

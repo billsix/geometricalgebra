@@ -1,6 +1,6 @@
 # Lean: vector hypotheses for 21 theorems about vectors that have none
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-01)
 
 **Priority:** 7
 
@@ -62,6 +62,14 @@ decision in this document, and for those that change, add the hypotheses and res
 the form the investigation's question 1 settled. Check:
 `make shell-exec CMD="bash proofs/check.sh"` prints `[lean] OK` and exits 0.
 
+## Decisions
+
+1. **A theorem of the 21 gains `IsVector` hypotheses where every caller already has
+   vectors;** one that some caller uses on a non-vector keeps form (i) and is listed
+   here (William Emerison Six <billsix@gmail.com>, 2027-01-01, taking the
+   recommendation; answer 3 of
+   `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`).
+
 ## Open questions
 
-None of its own: it waits for question 3 of the investigation.
+None.

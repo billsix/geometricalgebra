@@ -1,6 +1,6 @@
 # Lean: restate the theorems about two vectors with `dot`
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-01)
 
 **Priority:** 7
 
@@ -64,6 +64,16 @@ order, so every milestone is a tree that builds:
    `python tools/check_lean_arch_doc_names.py`.
 7. **One voice.**
 
+## Decisions
+
+1. **The house form:** `dot a b` where the product is a multivector or is compared with
+   zero, `(dot a b).s` where the number enters arithmetic (William Emerison Six
+   <billsix@gmail.com>, 2027-01-01, taking the recommendation; answer 1 of
+   `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`).
+2. **A restated theorem whose name contains `scalarProduct` is renamed to say `dot`,**
+   in the commit that restates it, with its `twin:` tags and the book's citations
+   (William Emerison Six <billsix@gmail.com>, 2027-01-01; answer 2 of the same).
+
 ## Open questions
 
-None of its own: it waits for questions 1 and 2 of the investigation.
+None.

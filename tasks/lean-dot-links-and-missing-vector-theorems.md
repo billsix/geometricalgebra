@@ -1,6 +1,6 @@
 # Lean: the links from `dot` to `scalarProduct`, and the missing `isVector_` theorems
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-01)
 
 **Priority:** 6
 
@@ -56,6 +56,11 @@ The check of each is `make shell-exec CMD="bash proofs/check.sh"`: `[lean] OK`, 
    missing its theorem. Check: the format gate and
    `python tools/check_lean_arch_doc_names.py`.
 5. **One voice.**
+
+## Decisions
+
+1. **Go ahead** (William Emerison Six <billsix@gmail.com>, 2027-01-01). The task has no
+   question of its own.
 
 ## Open questions
 
