@@ -82,20 +82,23 @@ and names its coordinate forms, and each coordinate definition's doc comment nam
    ties.
 5. **The halfway vector, the versor and the rotor from two vectors** in `Gn`, with their
    ties.
-6. **The grade predicates** (`Gn.IsRVector`, with `IsVector`, `IsBivector` and
-   `IsTrivector` as its cases) **and the contractions** (`Gn.leftContraction`,
-   `Gn.rightContraction` for every multivector; `G2` and `G3` forms that take no grade
-   arguments), with their ties.
-7. **Frames:** the reciprocal frame and the frame map in `Gn`, with their ties; and
+6. **The grade predicates:** `Gn.IsRVector`, with `IsScalar`, `IsBivector` and
+   `IsTrivector` as its cases and `IsVector` as its grade 1, with their ties.
+7. **The contractions:** `Gn.leftContraction` and `Gn.rightContraction` for every
+   multivector; `G2` and `G3` forms that take no grade arguments, each the sum over
+   the grades written out, with a tie as `toG2_inner` has. Split from milestone 6 on
+   2027-01-01: the predicates are three short ties, and each contraction needs a
+   written-out sum of 9 (`G2`) and 16 (`G3`) terms, a chain of about sixty lines for
+   each of the four ties, and the seven theorems of `Contractions.lean` restated.
+8. **Frames:** the reciprocal frame and the frame map in `Gn`, with their ties; and
    `Gn.exp`.
-8. **The names:** each Lean name that differs from the Python name is renamed, one
+9. **The names:** each Lean name that differs from the Python name is renamed, one
    commit per name, with its uses, `twin:` tags, book pages and documents (the list is
    in the map, "Names that differ from Python's").
-9. **One voice:** this document as a done-record, and the reference documents read
+10. **One voice:** this document as a done-record, and the reference documents read
    through.
 
-If a milestone's ties turn out to need more than a day (7 is the likely one: it needs
-`toG2` of a `wedgeList`), it is split in a `tasks:` commit that says why.
+If a milestone's ties turn out to need more than a day (8 is the likely one: it needs `toG2` of a `wedgeList`), it is split in a `tasks:` commit that says why.
 
 ## Decisions
 
