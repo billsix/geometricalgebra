@@ -1,6 +1,6 @@
 # Lean: a `Gn` definition for each Python operation, tied to `G1`, `G2` and `G3`
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-01)
 
 **Priority:** 6
 
@@ -88,19 +88,25 @@ Checks: `make shell-exec CMD="bash proofs/check.sh"` prints `[lean] OK` and exit
 `python tools/check_one_step_proofs.py` finds no fault;
 `python tools/check_lean_arch_doc_names.py` exits 0.
 
+## Decisions
+
+1. **`G1.lean` is tied to `Gn` by a new `toG1` with its `toG1_` theorems,** after `G2`
+   and `G3` are complete (William Emerison Six <billsix@gmail.com>, 2027-01-01, taking
+   the recommendation).
+2. **`G4` and `G5` are out of scope:** `Gn` covers them, and a coordinate file for each
+   would be generated work with no reader (William Emerison Six <billsix@gmail.com>,
+   2027-01-01, taking the recommendation).
+3. **An operation the book defines only on vectors** (the reciprocal frame's `frameMap`,
+   the peel) **gets the general formula where Hestenes has one; otherwise the definition
+   stays,** and its doc comment says it is meaningful for vectors (William Emerison Six
+   <billsix@gmail.com>, 2027-01-01, taking the recommendation). See also decision 1 of
+   `tasks/lean-audit-g1-g2-g3-against-gn.md`: where the formula in Hestenes is stated
+   for vectors, that is what the proof is about.
+4. **Where the Lean name differs from the Python name for the same operation**
+   (`cos_between` against `cosine`), **the Lean definition is renamed to the Python
+   name,** one commit per name (William Emerison Six <billsix@gmail.com>, 2027-01-01,
+   taking the recommendation).
+
 ## Open questions
 
-1. Should `G1.lean` be tied to `Gn` by a new `toG1` with its `toG1_` theorems? The
-   recommendation is yes, after `G2` and `G3` are complete, since nothing ties it now.
-2. Are `G4` and `G5` in scope? They exist in Python (`g4.py`, `g5.py`) and have no Lean
-   file. The recommendation is no: `Gn` covers them, and a coordinate file for each
-   would be generated work with no reader.
-3. For an operation defined only on vectors in the book (the reciprocal frame's
-   `frameMap`, the peel), is the wanted repair (a) a general formula from Hestenes, or
-   (b) a definition whose argument is typed as a vector? The recommendation is (a) where
-   Hestenes has one, and otherwise to keep the definition and say in its doc comment
-   that it is meaningful for vectors.
-4. Where the Lean name differs from the Python name for the same operation
-   (`cos_between` against `cosine`), should the Lean definition be renamed to the Python
-   name? The recommendation is yes, as its own commit per name, since `CLAUDE.md` says a
-   name means in Lean what it means in Python.
+None.

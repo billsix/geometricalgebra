@@ -1,6 +1,7 @@
 # Lean: audit every definition of `G1`, `G2` and `G3` against `Gn` and Hestenes
 
-**Status:** proposed — needs go-ahead
+**Status:** go-ahead given (William Emerison Six <billsix@gmail.com>, 2027-01-01);
+starts when `tasks/lean-gn-definition-for-each-python-operation.md` is done
 
 **Priority:** 6
 
@@ -115,5 +116,4 @@ exits 0; `python tools/check_one_step_proofs.py` finds no fault.
 
 ## Open questions
 
-None. The task still needs its go-ahead, and it depends on
-`tasks/lean-gn-definition-for-each-python-operation.md`.
+None. It depends on `tasks/lean-gn-definition-for-each-python-operation.md`.
