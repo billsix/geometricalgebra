@@ -101,13 +101,16 @@ The natural-basis constructions (`rotPlane`, `rot90`, `rotXY`, `rotXZ`, `rotYZ`,
 `alignNB`, `unalignNB`, `projectNB`, `rejectNB`, `rejectNBByRotation`, `vecReject`,
 `reduceToPlane`, `rotateFromToProj`) are the book's bootstrap and are in coordinates on
 purpose (`tasks/reference/reduction-to-natural-basis.md`); Python has their twins in
-`naturalbasis.py`. `project_plane` and `inner_vb` (`Projection3D.lean`), `projRotation`,
-`planeRotor`, `segmentMidpoint`, `comb`, `vol3`, `evenVersor`, `IsEvenVersor`,
-`IsRotor`, the angle-built rotations of `Rotation2D.lean`, the general inverse of
+`naturalbasis.py`. `project_plane` (`Projection3D.lean`), `projRotation`,
+`segmentMidpoint`, `comb`, `vol3`, `evenVersor`, `IsEvenVersor`, `IsRotor`, the
+angle-built rotations of `Rotation2D.lean`, the general inverse of
 `GeneralInverse.lean`, `scaleNonUniform`, and the Mathlib bridges are Lean's own
 helpers. `Gn` has `involute` (the grade involution; `G2.involute` and `G3.involute` in
 `GeneralInverse.lean`, tied by `toG2_involute` and `toG3_involute`), `Perp`, `wedgeVec`
 and `vec` with no Python method of the same name.
+
+`unitPlane` and `planeRotor` are defined in `Gn` and in `G3` (`toG3_unitPlane`,
+`toG3_planeRotor`); Python builds both inside `plane_rotation`.
 
 ## What the table says
 

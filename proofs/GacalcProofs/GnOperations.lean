@@ -164,6 +164,16 @@ noncomputable def invReciprocal (a : Fin n → Gn n) (y : Gn n) : Gn n :=
 noncomputable def expBlade (A : Gn n) : Gn n :=
   Real.cos (magnitude A) • 1 + (Real.sin (magnitude A) / magnitude A) • A
 
+/-- The unit bivector of the plane through `a` and `b`: `i = (a∧b)/|a∧b|`. gacalc's `cls.i(a, b)`;
+    its coordinate form is `G3.unitPlane` (`toG3_unitPlane`). -/
+noncomputable def unitPlane (a b : Gn n) : Gn n := normalize (outer a b)
+
+/-- **The half-angle rotor** of the angle `θ` in the plane of the unit bivector `i`:
+    `R = cos(θ/2) − sin(θ/2)*i`, the rotor that gacalc's `plane_rotation` and `bivector_rotation`
+    build. Its coordinate form is `G3.planeRotor` (`toG3_planeRotor`). -/
+noncomputable def planeRotor (θ : ℝ) (i : Gn n) : Gn n :=
+  Real.cos (θ / 2) • 1 + (-Real.sin (θ / 2)) • i
+
 /-! ## 2. For vectors, without coordinates -/
 
 -- chain

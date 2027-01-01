@@ -122,6 +122,7 @@ and `python tools/check_one_step_proofs.py` finds no fault.
    (decision 1). So the 14 theorems of `Gn` under "What is left" whose product is a
    number keep their form; of those, one compared with zero is still to be restated with
    `dot`. `G1`, `G2` and `G3` follow (decision 5).
+
 5. **`G1`, `G2` and `G3` write that number as `scalarProduct a b` too,** in place of
    `(dot a b).s`, so that the four algebras read alike (William Emerison Six
    <billsix@gmail.com>, 2027-01-01, taking the recommendation). This replaces the second

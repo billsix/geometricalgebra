@@ -22,8 +22,8 @@ namespace GacalcProofs.G3
     p. 18), as `Gn.project` and Python's `project` write it, with Hestenes' inner product `inner`
     and the blade inverse. Onto a vector `a`, for a vector `b`, it is the number `b·a / a·a` times
     `a` (`project_vec_eq`), which lies along `a`. Onto a plane `B`, for a vector `a`, it is the
-    component of `a` in the plane, and the inner product is the grade-1 part of the product,
-    `inner_vb` (`project_vb_eq`). -/
+    component of `a` in the plane, and the inner product is the grade-1 part of the product
+    (`inner_eq_rVectorPart_one`). -/
 noncomputable def project (a b : G3) : G3 := mul (inner b a) (inverse a)
 
 /-- **Projection through the product** (3D twin of `Bootstrap2D.proj_eq_scalarProduct_mul_inverse`): for
@@ -210,40 +210,35 @@ theorem project_plane_perp_normal_dot {a b c : G3} (ha : IsVector a) (hb : IsVec
 
 /-! ### Hestenes projection onto a plane, via the graded inner product -/
 
-/-- **Hestenes inner product, grade-1 case** `⟨A B⟩₁` — for a vector `A` and a bivector `B`, the
-    grade-1 (vector) part of the geometric product `A B`. This is Hestenes' inner product `A · B` for
-    this grade pair (*Clifford Algebra to Geometric Calculus*, 1984) — the "vector into the plane"
-    component. It is **not** the scalar `scalarProduct` (which is `⟨A B⟩₀`, identically 0 here) and **not** the
-    later "contraction." Correct as an inner product only for the vector·bivector grade pair. -/
-noncomputable def inner_vb (a b : G3) : G3 := vec (mul a b).c1 (mul a b).c2 (mul a b).c3
-
--- twin: GacalcProofs.G3.inner_vb_eq_inner
-/-- **`inner_vb` is Hestenes' inner product on its grade pair:** for a vector `a` and a bivector
-    `B`, `inner_vb a B = inner a B`. Of the nine terms of `inner`, only `r = 1`, `s = 2` is not zero
-    here, and it is the grade-1 part of `a*B`. -/
-theorem inner_vb_eq_inner {a B : G3} (ha : IsVector a) (hB : IsBivector B) :
-    inner_vb a B = inner a B := by
+-- twin: GacalcProofs.G3.inner_eq_rVectorPart_one
+/-- **The inner product of a vector and a plane is the grade-1 part of their product:** for a vector
+    `a` and a bivector `B`, `a·B = ⟨a*B⟩₁`. Of the nine terms of `inner`, only `r = 1`, `s = 2` is not
+    zero here. It is a vector, where the scalar product `⟨a*B⟩₀` of the two is 0. -/
+theorem inner_eq_rVectorPart_one {a B : G3} (ha : IsVector a) (hB : IsBivector B) :
+    inner a B = rVectorPart 1 (mul a B) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
-  simp only [inner_vb, inner_table, vec, mul_table, has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3, hB123]
+  simp only [inner_table, rVectorPart, mul_table, has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3, hB123]
   ext <;> ring
 
-/-- **The projection of a vector onto a plane, with the grade-1 inner product:**
-    `project_B a = ⟨a*B⟩₁*B⁻¹`, for a vector `a` and a bivector `B` (`inner_vb_eq_inner`). The
-    proofs that go to coordinates rewrite with this, since `inner_vb` unfolds to three
-    components. -/
-theorem project_vb_eq {B a : G3} (ha : IsVector a) (hB : IsBivector B) :
-    project B a = mul (inner_vb a B) (inverse B) := by
-  rw [project, inner_vb_eq_inner ha hB]
+/-- The inner product of a vector and a plane is a vector. -/
+theorem isVector_inner_of_isBivector {a B : G3} (ha : IsVector a) (hB : IsBivector B) :
+    IsVector (inner a B) := by
+  rw [inner_eq_rVectorPart_one ha hB]; exact ⟨rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **A vector times a plane splits into two parts**, `a B = (a·B) + a∧B`: the vector `inner_vb a B`
+/-- **The projection of a vector onto a plane** is Hestenes' `(a·B)*B⁻¹` (H&S eq. 2.9c), for a vector
+    `a` and a bivector `B`. -/
+theorem project_vb_eq {B a : G3} (_ha : IsVector a) (_hB : IsBivector B) :
+    project B a = mul (inner a B) (inverse B) := rfl
+
+/-- **A vector times a plane splits into two parts**, `a B = (a·B) + a∧B`: the vector `a·B`
     inside the plane and the volume `a ∧ B` sticking out of it. The plane companion of
     `mul_eq_dot_add_wedge`. -/
 theorem mul_biv_eq_inner_add_wedge {a B : G3} (ha : IsVector a) (hB : IsBivector B) :
-    mul a B = add (inner_vb a B) (wedge a B) := by
+    mul a B = add (inner a B) (wedge a B) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
-  ext <;> simp only [mul_table, inner_vb, vec, wedge_table, add, has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3,
+  ext <;> simp only [mul_table, inner_table, wedge_table, add, has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3,
     hB123] <;> ring
 
 -- twin: GacalcProofs.G3.project_add_reject

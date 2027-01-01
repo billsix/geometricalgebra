@@ -819,6 +819,54 @@ theorem toG3_expBlade {B : Gn 3} (hB : IsBivector B) :
     rw [← toG3_magnitude, G3.magnitude, hsq]
   rw [expBlade, hmag, toG3_add, toG3_smul, toG3_smul, toG3_one, G3.expBivectorGeneral, ← hcoords]
 
+/-- The exponential of `θ*e₁₂` in 𝒢₃ crosses to `G3.expBivector12 θ`. Its magnitude is `|θ|`, and
+    the sign of `θ` cancels between `sin(|θ|)` and `|θ|`. -/
+theorem toG3_expBlade_e12 (θ : ℝ) :
+    toG3 (expBlade (θ • e ({0, 1} : Blade 3))) = G3.expBivector12 θ := by
+  have hmag : magnitude (θ • e ({0, 1} : Blade 3)) = |θ| := by
+    rw [← toG3_magnitude, toG3_smul, toG3_e12, G3.magnitude, ← Real.sqrt_sq_eq_abs]
+    congr 1
+    simp [G3.magnitudeSquared, G3.smul, G3.e_12, G3.mul_table, G3.reverse_table]
+    ring
+  rw [expBlade, hmag, toG3_add, toG3_smul, toG3_smul, toG3_smul, toG3_one, toG3_e12, Real.cos_abs]
+  rcases eq_or_ne θ 0 with rfl | hθ
+  · ext <;> simp [G3.expBivector12, G3.add, G3.smul, G3.one, G3.e_12]
+  · have h : Real.sin |θ| / |θ| * θ = Real.sin θ := by
+      rcases abs_cases θ with ⟨h, _⟩ | ⟨h, _⟩ <;> rw [h]
+      · field_simp
+      · rw [Real.sin_neg]
+        field_simp
+    ext <;> simp [G3.expBivector12, G3.add, G3.smul, G3.one, G3.e_12, h]
+
+/-! ## The unit bivector of a plane, and its half-angle rotor -/
+
+-- chain
+/-- The unit bivector of the plane of two vectors crosses to `G3.unitPlane`. -/
+theorem toG3_unitPlane (a b : Gn 3) : toG3 (unitPlane a b) = G3.unitPlane (toG3 a) (toG3 b) := by
+  calc toG3 (unitPlane a b)
+    -- the definition: the wedge, normalized
+    _ = toG3 (normalize (outer a b)) := rfl
+    -- `normalize` becomes that of `G3`
+    _ = G3.normalize (toG3 (outer a b)) := by rw [toG3_normalize]
+    -- and the outer product the wedge of `G3`
+    _ = G3.normalize (G3.wedge (toG3 a) (toG3 b)) := by rw [toG3_outer]
+    -- which is the definition there
+    _ = G3.unitPlane (toG3 a) (toG3 b) := rfl
+
+-- chain
+/-- The half-angle rotor of a plane crosses to `G3.planeRotor`. -/
+theorem toG3_planeRotor (θ : ℝ) (i : Gn 3) : toG3 (planeRotor θ i) = G3.planeRotor θ (toG3 i) := by
+  calc toG3 (planeRotor θ i)
+    -- the definition
+    _ = toG3 (Real.cos (θ / 2) • 1 + (-Real.sin (θ / 2)) • i) := rfl
+    -- a sum and its multiples become those of `G3`
+    _ = G3.add (G3.smul (Real.cos (θ / 2)) (toG3 1)) (G3.smul (-Real.sin (θ / 2)) (toG3 i)) := rfl
+    -- and so does 1
+    _ = G3.add (G3.smul (Real.cos (θ / 2)) G3.one) (G3.smul (-Real.sin (θ / 2)) (toG3 i)) := by
+        rw [toG3_one]
+    -- which is the definition there
+    _ = G3.planeRotor θ (toG3 i) := rfl
+
 /-! ## The grade involution and the rotor sandwich -/
 
 /-- The grade involution crosses to `G2.involute`: a sign on the two vector coefficients. -/

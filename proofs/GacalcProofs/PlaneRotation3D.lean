@@ -15,7 +15,7 @@ import GacalcProofs.Rotor
 
         R*v*R̃  =  v⊥  +  cos(θ)*v∥  +  sin(θ)*(v ⌋ i),
 
-    where `v ⌋ i = inner_vb v i` is `v∥` turned a quarter turn in the plane (for `i = e₁₂`,
+    where `v ⌋ i = v·i` (`inner v i`) is `v∥` turned a quarter turn in the plane (for `i = e₁₂`,
     `(x, y, z) ⌋ e₁₂ = (−y, x, 0)`). So the perpendicular part is fixed and the in-plane part rotates by
     the full angle θ, orientation included — the 3D analogue of `Rotation2D.sandwich_rotor`
     (`R*v*R̃ = rot θ v`), whose `rot θ v = cos(θ)*v + sin(θ)*(v*e₁₂)` is the `v⊥ = 0` case. Corollaries:
@@ -35,7 +35,8 @@ open Real
 
 /-- gacalc's half-angle rotor for angle θ in the plane of the unit bivector `i`:
     `R = cos(θ/2)*1 − sin(θ/2)*i` — what `transforms._unit_bivector_rotor_factory`'s `rotor_for` builds
-    (`Rotation2D.rotor θ` is the `i = e₁₂` case). -/
+    (`Rotation2D.rotor θ` is the `i = e₁₂` case). It is `Gn.planeRotor` in coordinates
+    (`Gn.toG3_planeRotor`). -/
 noncomputable def planeRotor (θ : ℝ) (i : G3) : G3 :=
   add (smul (cos (θ / 2)) one) (smul (-(sin (θ / 2))) i)
 
@@ -71,7 +72,8 @@ theorem isRotor_planeRotor (θ : ℝ) {i : G3} (hi : IsBivector i) (hu : magnitu
 /-! ### The plane of two vectors: `normalize (a ∧ b)` is a unit bivector -/
 
 /-- The unit bivector of the plane through `a` and `b`: `i = (1/|a∧b|)*(a∧b)` — gacalc's `cls.i(a, b)`,
-    the plane `plane_rotation(a, b)` rotates in. -/
+    the plane `plane_rotation(a, b)` rotates in. It is `Gn.unitPlane` in coordinates
+    (`Gn.toG3_unitPlane`). -/
 noncomputable def unitPlane (a b : G3) : G3 := smul (1 / magnitude (wedge a b)) (wedge a b)
 
 /-- `unitPlane a b` is a bivector. -/
@@ -105,7 +107,7 @@ theorem isRotor_planeRotor_unitPlane (θ : ℝ) {a b : G3} (ha : IsVector a) (hb
 theorem rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivector i) (hu : magnitudeSquared i = 1)
     (hv : IsVector v) :
     rotorSandwich (planeRotor θ i) v
-      = add (reject i v) (add (smul (cos θ) (project i v)) (smul (sin θ) (inner_vb v i))) := by
+      = add (reject i v) (add (smul (cos θ) (project i v)) (smul (sin θ) (inner v i))) := by
   have hc : cos θ = cos (θ / 2) ^ 2 - sin (θ / 2) ^ 2 := by
     have h2 := cos_two_mul (θ / 2)
     rw [show (2 : ℝ) * (θ / 2) = θ by ring] at h2
@@ -120,7 +122,7 @@ theorem rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivector i) (hu :
   obtain ⟨his, hi1, hi2, hi3, hi123⟩ := hi
   obtain ⟨hvs, hv12, hv13, hv23, hv123⟩ := hv
   simp only [rotorSandwich, planeRotor, reject, inverse, hu, div_one, hc, hs]
-  simp only [mul_table, add, smul, reverse_table, wedge_table, inner_vb, vec, one, his, hi1, hi2, hi3, hi123, hvs, hv12,
+  simp only [mul_table, add, smul, reverse_table, wedge_table, inner_table, one, his, hi1, hi2, hi3, hi123, hvs, hv12,
     hv13, hv23, hv123]
   ext
   · ring
@@ -158,9 +160,9 @@ theorem cosine_rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivector i
   rw [cosine, reverse_of_isVector (isVector_rotorSandwich (isRotor_planeRotor θ hi hu) hv),
     rotorSandwich_preserves_magnitude (isRotor_planeRotor θ hi hu), hmag,
     rotorSandwich_planeRotor θ hi hu hv, hin, hproj, div_eq_iff hvn]
-  obtain ⟨his, hi1, hi2, hi3, hi123⟩ := hi
+  obtain ⟨_, hi1, hi2, hi3, hi123⟩ := hi
   obtain ⟨hvs, hv12, hv13, hv23, hv123⟩ := hv
-  simp only [scalarProduct, magnitudeSquared, add, zero, smul, inner_vb, mul_table, vec, reverse_table, his, hi1, hi2, hi3, hi123, hvs,
+  simp only [scalarProduct, magnitudeSquared, add, zero, smul, inner_table, mul_table, reverse_table, hi1, hi2, hi3, hi123, hvs,
     hv12, hv13, hv23, hv123]
   ring
 

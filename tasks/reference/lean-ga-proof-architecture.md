@@ -162,8 +162,8 @@ The three product names mean in Lean what they mean in Python (`src/gacalc/base.
   `tools/derive_lean_algebra.py`.
 - **`inner_vec`** (`G1`, `G2`, `G3`): for two vectors, `inner a b` is
   `scalar (scalarProduct a b)` (`smul (scalarProduct a b) one` in `G1`, which has no
-  `scalar` constructor). **`inner_vb_eq_inner`** (`Projection3D.lean`): `inner_vb` is
-  `inner` for a vector and a bivector.
+  `scalar` constructor). **`inner_eq_rVectorPart_one`** (`Projection3D.lean`): for a
+  vector and a bivector, `inner a B` is the grade-1 part of `mul a B`.
 - **`reverse` is the signed sum of the grade parts, written out:**
   `sum [rVectorPart 0 a, rVectorPart 1 a, neg (rVectorPart 2 a), neg (rVectorPart 3 a)]`
   in `G3`; in `G2` and `G1`, where it has three terms and two, with `add`.
@@ -289,8 +289,7 @@ tracked files, made with a throwaway script, and is not a build result.
 | `inverse`, `sandwich`, `IsRotor` | `Sandwich.lean` | (a) | `toG2_inverse`, `toG2_sandwich` and the `toG3_` two, from `Gn.inverse` and `Gn.sandwich`; none for `IsRotor` | 53, 24, — |
 | `evenVersor`, `IsEvenVersor` | `Sandwich.lean` | (d) | none | — |
 | `project` | `Projection2D.lean`, `Projection3D.lean` | (a), `(b·a)*a⁻¹` with `inner`; for two vectors it is `(b·a / a·a) * a` (`project_vec_eq`) | `toG2_project`, `toG3_project`, all multivectors, from `Gn.project`, which is `(A·B)*B⁻¹` | 4; 36 proofs rewrite with `project_vec_eq` |
-| `reject`, `project`, `project_plane` | the same two | (a), `(a∧B)*B⁻¹` and `(a·B)*B⁻¹` with `inner`; for a vector and a bivector `project` has `inner_vb` (`project_vb_eq`) | `toG2_reject`, `toG3_reject`, `toG3_project` for `project`, all three for all multivectors; none for `project_plane` | 15, 1, — |
-| `inner_vb` | `Projection3D.lean` | (c): three fields of `mul a b`, the vector-with-bivector case of the inner product | `inner` | 8 |
+| `reject`, `project`, `project_plane` | the same two | (a), `(a∧B)*B⁻¹` and `(a·B)*B⁻¹` with `inner`; for a vector and a bivector the inner product is the grade-1 part of the product (`inner_eq_rVectorPart_one`) | `toG2_reject`, `toG3_reject`, `toG3_project` for `project`, all three for all multivectors; none for `project_plane` | 15, 1, — |
 | `reflect` | `Reflect.lean` | (a) | `toG2_reflect`, `toG3_reflect`, from `Gn.reflect` | 8, — |
 | `cosine`, `absSin` | `Trig.lean` | (a) | `toG2_cosine`, `toG3_cosine`, from `Gn.cosine`; the sine: theorems, not a definition (`GnAngle.lean`) | 24, 9 |
 | `halfwayVector`, `versorFromVectors`, `normalize`, `rotorSandwich`, `rotorFromVectors`, `normalize`, `projRotation`, `halfwayVectorNormalized`, `planeRotor`, `unitPlane`, `segmentMidpoint` | `Versor2D`, `Rotation3D`, `Rotor`, `ProjectionRotation2D`/`3D`, `HalfwayVector`, `PlaneRotation3D`, `GeometryObjects2D` | (a) | none | `versorFromVectors` 15, `halfwayVector` 9, the rest 5 or fewer |
@@ -308,9 +307,8 @@ What the two tables say:
   `reverse` were three more until 2026-12-31): `rVectorPart`, and the two sign maps of
   `GeneralInverse.lean`. `mul` is the root: 224 theorems unfold it, and
   `toG2_mul`/`toG3_mul` already tie it to the rule.
-- Four are narrower than they need to be: the contractions (grades as arguments),
-  `signedArea`/`signedVolume`/`signed_absSin` (a field read), `inner_vb` (one grade case
-  of a general operation; `inner_vb_eq_inner` ties it to `inner`), `conjNorm`.
+- Three are narrower than they need to be: the contractions (grades as arguments),
+  `signedArea`/`signedVolume`/`signed_absSin` (a field read), `conjNorm`.
 - `project` is the formula of `Gn.project`, `(A·B)*B⁻¹` with `inner`. A proof about
   vectors rewrites with `project_vec_eq` (`project a b = (b·a / a·a) * a`, both vectors)
   or `project_vb_eq` (a vector and a bivector) before it does anything else, so every
@@ -622,7 +620,7 @@ attempt to normalize the versor lacked. 2D coda:
 sandwich is `rot (β − α)`. **The 3D angle theorem (`PlaneRotation3D.lean`,
 2026-10-05):** for a unit bivector `i` and `planeRotor θ i = cos(θ/2) − sin(θ/2) * i` (a
 rotor),
-`rotorSandwich_planeRotor : R * v * R̃ = reject i v + cos(θ) * project i v + sin(θ) * inner_vb v i`
+`rotorSandwich_planeRotor : R * v * R̃ = reject i v + cos(θ) * project i v + sin(θ) * inner v i`
 for every vector `v` — the perpendicular part fixed, the in-plane part rotated by θ with
 orientation. Proven as a coordinate leaf: each vector component is a polynomial identity
 modulo `cos²(θ/2) + sin²(θ/2) = 1` and `|i|² = 1`, closed by `linear_combination` with
@@ -1019,13 +1017,13 @@ with the fix that does work:
 
 - **Two `simp`-set gotchas in `obtain`-getter proofs** (both bit the Projection3D
   bivector conversions): **(a)** when a def in the goal *constructs* a `vec` (e.g.
-  `inner_vb a b = vec (mul a b).c1 …`), the proof reads back `(vec …).c12`/`.c23` etc.,
-  so **`vec` must be in the `simp only [...]` set** or those projections don't reduce to
-  `0` (leftover `(vec …).c12` in the goal). **(b)** when the RHS is a bare object
-  (`… = a`), `a`'s non-vector components (`a.s`, `a.c12`, …) appear only **after `ext`**
-  splits the goal — so the grade-predicate zero-substitution must be **repeated after
-  `ext`**: `ext <;> simp only [has, ha12, …] <;> field_simp [hdd] <;> ring` (a pre-`ext`
-  `simp` with the zeros misses the RHS). Worked: `Projection3D.project_add_reject`.
+  `vecReject`), the proof reads back `(vec …).c12`/`.c23` etc., so **`vec` must be in
+  the `simp only [...]` set** or those projections don't reduce to `0` (leftover
+  `(vec …).c12` in the goal). **(b)** when the RHS is a bare object (`… = a`), `a`'s
+  non-vector components (`a.s`, `a.c12`, …) appear only **after `ext`** splits the goal
+  — so the grade-predicate zero-substitution must be **repeated after `ext`**:
+  `ext <;> simp only [has, ha12, …] <;> field_simp [hdd] <;> ring` (a pre-`ext` `simp`
+  with the zeros misses the RHS). Worked: `Projection3D.project_add_reject`.
 
 ### A law never takes a Mathlib name; a statement about grades uses the grade parts (2027-01-01)
 
@@ -1170,11 +1168,12 @@ shows the normal-based plane projection equals the Hestenes form. The blade inve
 
 **Terminology (maintainer, 2026-09-29):** the `·` here is **Hestenes' inner product**
 `A·B = ⟨AB⟩_{|r−s|}` (defined for all grades in *Clifford Algebra to Geometric
-Calculus*, 1984) — for a vector·bivector it is the grade-1 part (`inner_vb`, a vector),
-NOT the scalar `scalarProduct` (grade 0, which is 0 here). It is **not** the "left/right
-contraction," a later, slightly different notion (Lounesto; Dorst–Fontijne–Mann); the
-two coincide for vector·bivector, hence are easy to conflate. gacalc's `<`/`>` *are*
-genuine contractions (Taylor 2021) — a separate, intentional part of the library.
+Calculus*, 1984) — for a vector·bivector it is the grade-1 part
+(`inner_eq_rVectorPart_one`, a vector), NOT the scalar `scalarProduct` (grade 0, which
+is 0 here). It is **not** the "left/right contraction," a later, slightly different
+notion (Lounesto; Dorst–Fontijne–Mann); the two coincide for vector·bivector, hence are
+easy to conflate. gacalc's `<`/`>` *are* genuine contractions (Taylor 2021) — a
+separate, intentional part of the library.
 
 ## Magnitude (Hestenes)
 
@@ -1555,7 +1554,7 @@ table are in the subsection that follows it.
 | -- | -- | -- |
 | `magnitude` / `magnitude_squared` | HAS | `magnitude`, `magnitudeSquared`, `magnitudeSquared_vec`, `magnitude_sq_vec`, `magnitudeSquared_wedge_vec`, `magnitudeSquared_mul`, `magnitude_sandwich` (G2/G3, Sandwich); = Mathlib's norm: `norm_toE` (MathlibBridge) |
 | `normalize` | HAS | `normalize` (the definition, in `ProjectionRotation2D`/`ProjectionRotation3D`); unit length for any multivector: `Rotor.normalize`, `magnitudeSquared_normalize`, `isRotor_normalize` |
-| `inner_product` (general graded) | HAS | `inner`, the general `⟨AB⟩_{\|r−s\|}` with the grades written out, and its coordinates `inner_table` (G1/G2/G3); two vectors: `inner_vec`; a vector and a bivector: `inner_vb_eq_inner` (Projection3D.lean); every `n`: `Gn.inner` (Gn.lean), with a theorem for vectors only (`Gn.inner_vec`) and no bridge to `G2`/`G3` yet |
+| `inner_product` (general graded) | HAS | `inner`, the general `⟨AB⟩_{\|r−s\|}` with the grades written out, and its coordinates `inner_table` (G1/G2/G3); two vectors: `inner_vec`; a vector and a bivector: `inner_eq_rVectorPart_one` (Projection3D.lean); every `n`: `Gn.inner` (Gn.lean), with a theorem for vectors only (`Gn.inner_vec`) and no bridge to `G2`/`G3` yet |
 | `dot` | HAS | `dot`, by definition `inner` (G1/G2/G3/Gn), as Python's `dot` returns `inner_product`; the theorems are the `inner_product` row's |
 | `outer_product` / `wedge` | HAS | `wedge`, `wedge_vec_eq_biv`, `wedge_antisymm`, full bilinearity, `wedge_is_antisym_part` (G2/G3); = determinant / minors: `wedge_eq_det`, `wedge_c12/c13/c23_eq_det` (MathlibBridge) |
 | `scalar_product` | HAS | `scalarProduct`, the scalar part `⟨AB⟩₀`; for vectors `scalarProduct_vec`/`scalarProduct_comm` + bilinearity, `dot_is_sym_part` (object form in both G2 and G3); = Mathlib's `inner`: `scalarProduct_eq_inner`, with `scalarProduct_comm_of_inner` and Cauchy–Schwarz `abs_dot_le_magnitude_mul` by citation (MathlibBridge) |

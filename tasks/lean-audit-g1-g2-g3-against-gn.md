@@ -116,7 +116,8 @@ and `python tools/check_one_step_proofs.py` (no fault); for 1 and 2 also
    `194 definitions read, 20 with no tie and no exemption`. Commit: `dedaca1d`.
 2. **The definitions with no tie that do not depend on `project`:** a `Gn` form and ties
    for `unitPlane`, `planeRotor` and `expBivector12`; `inner_vb` removed, its uses
-   written with `inner`. Check: the report's count falls by 4.
+   written with `inner`. Check: the report's count falls by 4. Reached 2027-01-01:
+   `193 definitions read, 16 with no tie and no exemption`.
 3. **The even versor and the rotor:** `Gn.IsEven` (`evenPart R = R`) and `Gn.IsRotor`,
    tied to `IsEvenVersor` and `IsRotor` of `G2` and `G3` by `iff` theorems, with the doc
    comments saying that even and versor are the same thing only up to 𝒢₃; `evenVersor`
