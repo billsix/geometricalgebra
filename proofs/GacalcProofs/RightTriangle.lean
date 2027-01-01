@@ -19,7 +19,7 @@ import GacalcProofs.ReciprocalFrame3D
     * `absSin_eq_reject_div` — `sin(θ)` is the other leg over the hypotenuse;
     * `area_eq_base_mul_height`, `volume_eq_base_mul_height` — `|a∧b|` is the base `|a|` times the height
       `|reject_a b|`, and the same one dimension up;
-    * `cosine_bisector` — `|b|*a + |a|*b` makes equal angles with `a` and `b`;
+    * `cosine_halfwayVector` — `|b|*a + |a|*b` makes equal angles with `a` and `b`;
     * `eq_add_proj_of_perp` (𝒢₂) — in an orthogonal frame the coordinates are projections. -/
 
 namespace GacalcProofs.G2
@@ -55,20 +55,20 @@ theorem absSin_eq_reject_div {a b : G2} (ha : IsVector a) (hb : IsVector b)
   rw [absSin, h]
   exact mul_div_mul_left _ _ (magnitude_ne_zero_of_magnitudeSquared_ne_zero han)
 
--- twin: GacalcProofs.G2.cosine_bisector
+-- twin: GacalcProofs.G2.cosine_halfwayVector
 /-- **The bisector bisects** (𝒢₂; `bootstrap-rotation-from-product.rst`): `h = |b|*a + |a|*b` makes the
     same angle with `a` as with `b`. Both `a·h` and `b·h` are the vector's own length times
     `|a|*|b| + a·b`, and dividing by that length leaves the same number. -/
-theorem cosine_bisector {a b : G2} (ha : IsVector a) (hb : IsVector b)
+theorem cosine_halfwayVector {a b : G2} (ha : IsVector a) (hb : IsVector b)
     (han : magnitudeSquared a ≠ 0) (hbn : magnitudeSquared b ≠ 0) :
-    cosine a (bisector a b) = cosine b (bisector a b) := by
+    cosine a (halfwayVector a b) = cosine b (halfwayVector a b) := by
   have hma := magnitude_ne_zero_of_magnitudeSquared_ne_zero han
   have hmb := magnitude_ne_zero_of_magnitudeSquared_ne_zero hbn
-  have e1 : scalarProduct a (bisector a b) = magnitude a * (magnitude a * magnitude b + scalarProduct a b) := by
-    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha,
+  have e1 : scalarProduct a (halfwayVector a b) = magnitude a * (magnitude a * magnitude b + scalarProduct a b) := by
+    rw [halfwayVector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha,
       ← magnitude_sq_eq_magnitudeSquared a]; ring
-  have e2 : scalarProduct b (bisector a b) = magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
-    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec hb hb, dot_self_vec_eq_magnitudeSquared hb,
+  have e2 : scalarProduct b (halfwayVector a b) = magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
+    rw [halfwayVector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec hb hb, dot_self_vec_eq_magnitudeSquared hb,
       ← magnitude_sq_eq_magnitudeSquared b, scalarProduct_comm b a]; ring
   rw [cosine, cosine, reverse_of_isVector ha, reverse_of_isVector hb, e1, e2, mul_div_mul_left _ _ hma, mul_div_mul_left _ _ hmb]
 
@@ -143,19 +143,19 @@ theorem volume_eq_base_mul_height {a b c : G3} (ha : IsVector a) (hb : IsVector 
   rw [volume, magnitude, ← h, Real.sqrt_mul (magnitudeSquared_nonneg _), mul_comm]
   rfl
 
--- twin: GacalcProofs.G3.cosine_bisector
+-- twin: GacalcProofs.G3.cosine_halfwayVector
 /-- **The bisector bisects** (𝒢₃): `h = |b|*a + |a|*b` makes the same angle with `a` as with `b`, by the
     same computation as in 𝒢₂. -/
-theorem cosine_bisector {a b : G3} (ha : IsVector a) (hb : IsVector b)
+theorem cosine_halfwayVector {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (han : magnitudeSquared a ≠ 0) (hbn : magnitudeSquared b ≠ 0) :
-    cosine a (bisector a b) = cosine b (bisector a b) := by
+    cosine a (halfwayVector a b) = cosine b (halfwayVector a b) := by
   have hma := magnitude_ne_zero_of_magnitudeSquared_ne_zero han
   have hmb := magnitude_ne_zero_of_magnitudeSquared_ne_zero hbn
-  have e1 : scalarProduct a (bisector a b) = magnitude a * (magnitude a * magnitude b + scalarProduct a b) := by
-    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha,
+  have e1 : scalarProduct a (halfwayVector a b) = magnitude a * (magnitude a * magnitude b + scalarProduct a b) := by
+    rw [halfwayVector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha,
       ← magnitude_sq_eq_magnitudeSquared a]; ring
-  have e2 : scalarProduct b (bisector a b) = magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
-    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec hb hb, dot_self_vec_eq_magnitudeSquared hb,
+  have e2 : scalarProduct b (halfwayVector a b) = magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
+    rw [halfwayVector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec hb hb, dot_self_vec_eq_magnitudeSquared hb,
       ← magnitude_sq_eq_magnitudeSquared b, scalarProduct_comm b a]; ring
   rw [cosine, cosine, reverse_of_isVector ha, reverse_of_isVector hb, e1, e2, mul_div_mul_left _ _ hma, mul_div_mul_left _ _ hmb]
 

@@ -231,8 +231,8 @@ theorem toG3_cross (a b : Gn 3) : toG3 (cross a b) = G3.cross (toG3 a) (toG3 b) 
 /-! ## The halfway vector, the versor and the rotor from two vectors -/
 
 -- chain
-/-- The halfway vector crosses to `G2.bisector`. -/
-theorem toG2_halfwayVector (a b : Gn 2) : toG2 (halfwayVector a b) = G2.bisector (toG2 a) (toG2 b) := by
+/-- The halfway vector crosses to `G2.halfwayVector`. -/
+theorem toG2_halfwayVector (a b : Gn 2) : toG2 (halfwayVector a b) = G2.halfwayVector (toG2 a) (toG2 b) := by
   calc toG2 (halfwayVector a b)
     -- the definition, and a sum of multiples becomes one of `G2.lean`
     _ = G2.add (G2.smul (magnitude b) (toG2 a)) (G2.smul (magnitude a) (toG2 b)) := rfl
@@ -240,7 +240,7 @@ theorem toG2_halfwayVector (a b : Gn 2) : toG2 (halfwayVector a b) = G2.bisector
     _ = G2.add (G2.smul (G2.magnitude (toG2 b)) (toG2 a)) (G2.smul (G2.magnitude (toG2 a)) (toG2 b)) := by
         rw [toG2_magnitude, toG2_magnitude]
     -- which is the definition of the halfway vector there
-    _ = G2.bisector (toG2 a) (toG2 b) := rfl
+    _ = G2.halfwayVector (toG2 a) (toG2 b) := rfl
 
 -- chain
 /-- The unit halfway vector crosses to `G2.halfwayVectorNormalized`. -/
@@ -252,7 +252,7 @@ theorem toG2_halfwayVectorNormalized (a b : Gn 2) :
     -- `normalize` becomes that of `G2`
     _ = G2.normalize (toG2 (halfwayVector a b)) := by rw [toG2_normalize]
     -- and the halfway vector the one there
-    _ = G2.normalize (G2.bisector (toG2 a) (toG2 b)) := by rw [toG2_halfwayVector]
+    _ = G2.normalize (G2.halfwayVector (toG2 a) (toG2 b)) := by rw [toG2_halfwayVector]
     -- which is the definition there
     _ = G2.halfwayVectorNormalized (toG2 a) (toG2 b) := rfl
 
@@ -287,8 +287,8 @@ theorem toG2_rotorFromVectors (a b : Gn 2) :
     _ = G2.rotorFromVectors (toG2 a) (toG2 b) := rfl
 
 -- chain
-/-- The halfway vector crosses to `G3.bisector`. -/
-theorem toG3_halfwayVector (a b : Gn 3) : toG3 (halfwayVector a b) = G3.bisector (toG3 a) (toG3 b) := by
+/-- The halfway vector crosses to `G3.halfwayVector`. -/
+theorem toG3_halfwayVector (a b : Gn 3) : toG3 (halfwayVector a b) = G3.halfwayVector (toG3 a) (toG3 b) := by
   calc toG3 (halfwayVector a b)
     -- the definition, and a sum of multiples becomes one of `G3.lean`
     _ = G3.add (G3.smul (magnitude b) (toG3 a)) (G3.smul (magnitude a) (toG3 b)) := rfl
@@ -296,7 +296,7 @@ theorem toG3_halfwayVector (a b : Gn 3) : toG3 (halfwayVector a b) = G3.bisector
     _ = G3.add (G3.smul (G3.magnitude (toG3 b)) (toG3 a)) (G3.smul (G3.magnitude (toG3 a)) (toG3 b)) := by
         rw [toG3_magnitude, toG3_magnitude]
     -- which is the definition of the halfway vector there
-    _ = G3.bisector (toG3 a) (toG3 b) := rfl
+    _ = G3.halfwayVector (toG3 a) (toG3 b) := rfl
 
 -- chain
 /-- The unit halfway vector crosses to `G3.halfwayVectorNormalized`. -/
@@ -308,7 +308,7 @@ theorem toG3_halfwayVectorNormalized (a b : Gn 3) :
     -- `normalize` becomes that of `G3`
     _ = G3.normalize (toG3 (halfwayVector a b)) := by rw [toG3_normalize]
     -- and the halfway vector the one there
-    _ = G3.normalize (G3.bisector (toG3 a) (toG3 b)) := by rw [toG3_halfwayVector]
+    _ = G3.normalize (G3.halfwayVector (toG3 a) (toG3 b)) := by rw [toG3_halfwayVector]
     -- which is the definition there
     _ = G3.halfwayVectorNormalized (toG3 a) (toG3 b) := rfl
 

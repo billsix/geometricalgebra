@@ -14,7 +14,7 @@ import GacalcProofs.G2
     along the normal. So 2D isolates "the rotation itself"; 3D adds "and the orthogonal complement is
     untouched."
 
-    Mirrors `Rotation3D.lean`: `bisector`, `versorFromVectors`, and `versor_mul_from_eq_bisector`
+    Mirrors `Rotation3D.lean`: `halfwayVector`, `versorFromVectors`, and `versor_mul_from_eq_halfwayVector`
     (`R*a = |a|*h`). Terminology: versor, not rotor (un-normalized; applied by `R*v*R⁻¹`). -/
 namespace GacalcProofs.G2
 
@@ -22,7 +22,7 @@ open Real
 
 /-- The **half-angle (bisector) vector** of `from`/`to`: `h = |to|*from + |from|*to`
     (`base.py` `halfway_vector`; at length 1, `HalfwayVector.lean`). -/
-noncomputable def bisector (fromV toV : G2) : G2 :=
+noncomputable def halfwayVector (fromV toV : G2) : G2 :=
   add (smul (magnitude toV) fromV) (smul (magnitude fromV) toV)
 
 /-- The **half-angle versor** taking `from` toward `to`: `R = to*from + |from|*|to|` (scalar +
@@ -48,20 +48,20 @@ theorem vec_mul_self_mul {a b : G2} (ha : IsVector a) :
   rw [← mul_assoc, mul_vec_self ha, scalar_mul]
 
 /-- **The half-angle versor times the from-vector is the (scaled) bisector**: `R*a = |a|*h`,
-    the 2D twin of `Rotation3D.versor_mul_from_eq_bisector`, by the same reason: `R a = (b a) a +
+    the 2D twin of `Rotation3D.versor_mul_from_eq_halfwayVector`, by the same reason: `R a = (b a) a +
     |a||b| a` and `(b a) a = |a|² b`. -/
-theorem versor_mul_from_eq_bisector {fromV toV : G2} (hf : IsVector fromV) :
-    mul (versorFromVectors fromV toV) fromV = smul (magnitude fromV) (bisector fromV toV) := by
-  rw [versorFromVectors, add_mul, vec_mul_mul_self hf, smul_mul, one_mul, bisector,
+theorem versor_mul_from_eq_halfwayVector {fromV toV : G2} (hf : IsVector fromV) :
+    mul (versorFromVectors fromV toV) fromV = smul (magnitude fromV) (halfwayVector fromV toV) := by
+  rw [versorFromVectors, add_mul, vec_mul_mul_self hf, smul_mul, one_mul, halfwayVector,
     ← magnitude_sq_eq_magnitudeSquared fromV]
   simp only [smul, add]; ext <;> ring
 
 /-- Companion identity: `b*R = |b|*h` (multiplying the versor on the LEFT by the to-vector),
-    the 2D twin of `Rotation3D.from_mul_versor_eq_bisector`. With `R*a = |a|*h` it drives the
+    the 2D twin of `Rotation3D.from_mul_versor_eq_halfwayVector`. With `R*a = |a|*h` it drives the
     "carries a to b" capstone. -/
-theorem from_mul_versor_eq_bisector {fromV toV : G2} (ht : IsVector toV) :
-    mul toV (versorFromVectors fromV toV) = smul (magnitude toV) (bisector fromV toV) := by
-  rw [versorFromVectors, mul_add, vec_mul_self_mul ht, mul_smul, mul_one, bisector,
+theorem from_mul_versor_eq_halfwayVector {fromV toV : G2} (ht : IsVector toV) :
+    mul toV (versorFromVectors fromV toV) = smul (magnitude toV) (halfwayVector fromV toV) := by
+  rw [versorFromVectors, mul_add, vec_mul_self_mul ht, mul_smul, mul_one, halfwayVector,
     ← magnitude_sq_eq_magnitudeSquared toV]
   simp only [smul, add]; ext <;> ring
 

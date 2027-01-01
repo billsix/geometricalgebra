@@ -11,14 +11,14 @@ import GacalcProofs.G3
 
     The pieces (write `a = from`, `b = to`, both vectors):
 
-      * **The half-angle (bisector) vector** `h = |b|*a + |a|*b` (`bisector`): scale each
+      * **The half-angle (bisector) vector** `h = |b|*a + |a|*b` (`halfwayVector`): scale each
         input by the *other's* magnitude and add. Both summands have length `|a|*|b|`, so `h`
         sits the same angle θ/2 from each of `a` and `b`.
       * **The half-angle versor** `R = b*a + |a|*|b|` (`versorFromVectors`): the geometric
         product of two vectors θ/2 apart is an even-grade versor — here `h*a = |a|*R`, so
         `R` is the bisector times the from-vector (up to the positive scale `|a|`, which
         cancels in the scale-invariant sandwich `R*v*R⁻¹`).
-      * **The nice identity** (`versor_mul_from_eq_bisector`): running that the other way,
+      * **The nice identity** (`versor_mul_from_eq_halfwayVector`): running that the other way,
         `R*a = |a|*h`. The versor built from `a, b`, multiplied by the from-vector `a`,
         yields the (scaled) half-angle bisector vector. The only analytic fact it touches is
         `|a|² = a·a` (`Real.sq_sqrt`); everything else is `ring`.
@@ -58,7 +58,7 @@ open Real
     (`base.py` `halfway_vector`, the `h` of `versor_from_vectors`; at length 1,
     `HalfwayVector.lean`). Uses the general `magnitude = √magnitudeSquared`
     (all grades), which agrees with `√(a·a)` on a vector. -/
-noncomputable def bisector (fromV toV : G3) : G3 :=
+noncomputable def halfwayVector (fromV toV : G3) : G3 :=
   add (smul (magnitude toV) fromV) (smul (magnitude fromV) toV)
 
 /-- The **half-angle versor** taking `from` toward `to`, à la gacalc's `versor_from_vectors`:
@@ -91,25 +91,25 @@ theorem vec_mul_self_mul {a b : G3} (ha : IsVector a) :
 /-! ### The versor–vector identities: `R*a = |a|*h` and `b*R = |b|*h` -/
 
 /-- **The half-angle versor times the from-vector is the (scaled) bisector**:
-    `R*a = |a|*h`, where `R = versorFromVectors a b` and `h = bisector a b`.
+    `R*a = |a|*h`, where `R = versorFromVectors a b` and `h = halfwayVector a b`.
 
     The versor built from `a` and `b`, multiplied (geometric product) by the from-vector
     `a`, yields the half-angle bisector vector `h`, scaled by the positive `|a|` (which
     cancels in the sandwich). The reason is the book's: `R a = (b a) a + |a||b| a`, and
     `(b a) a = |a|² b` because `a a = |a|²`; then `|a|` factors out. -/
-theorem versor_mul_from_eq_bisector {fromV toV : G3} (hf : IsVector fromV) :
-    mul (versorFromVectors fromV toV) fromV = smul (magnitude fromV) (bisector fromV toV) := by
-  rw [versorFromVectors, add_mul, vec_mul_mul_self hf, smul_mul, one_mul, bisector,
+theorem versor_mul_from_eq_halfwayVector {fromV toV : G3} (hf : IsVector fromV) :
+    mul (versorFromVectors fromV toV) fromV = smul (magnitude fromV) (halfwayVector fromV toV) := by
+  rw [versorFromVectors, add_mul, vec_mul_mul_self hf, smul_mul, one_mul, halfwayVector,
     ← magnitude_sq_eq_magnitudeSquared fromV]
   simp only [smul, add]; ext <;> ring
 
 /-- **Companion identity: the to-vector times the versor is the (scaled) bisector**, `b*R = |b|*h`
-    (multiplying `R` on the LEFT by `b`). Symmetric to `versor_mul_from_eq_bisector` (`R*a = |a|*h`).
+    (multiplying `R` on the LEFT by `b`). Symmetric to `versor_mul_from_eq_halfwayVector` (`R*a = |a|*h`).
     Together the pair drives the capstone `R*a*R⁻¹ = (|a|/|b|)*b` (the versor carries `a` to `b`): from
     `R a = |a| h` and `b R = |b| h`, associativity, and `R*R̃ = |R|²`, `R*a*R⁻¹ = (|a|/|b|)*b`. -/
-theorem from_mul_versor_eq_bisector {fromV toV : G3} (ht : IsVector toV) :
-    mul toV (versorFromVectors fromV toV) = smul (magnitude toV) (bisector fromV toV) := by
-  rw [versorFromVectors, mul_add, vec_mul_self_mul ht, mul_smul, mul_one, bisector,
+theorem from_mul_versor_eq_halfwayVector {fromV toV : G3} (ht : IsVector toV) :
+    mul toV (versorFromVectors fromV toV) = smul (magnitude toV) (halfwayVector fromV toV) := by
+  rw [versorFromVectors, mul_add, vec_mul_self_mul ht, mul_smul, mul_one, halfwayVector,
     ← magnitude_sq_eq_magnitudeSquared toV]
   simp only [smul, add]; ext <;> ring
 

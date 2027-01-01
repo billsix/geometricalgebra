@@ -77,7 +77,7 @@ operations whose coordinate forms are in files those two do not import).
 | `signed_content`, `signed_area`, `signed_volume` |  | `signedContent` (`GnWedgeList.lean`), `signedArea` (`Gn 2`), `signedVolume` (`Gn 3`): the coefficient on the pseudoscalar | — / `signedArea` / `signedVolume` (the field `.c12`, `.c123`) | `toG2_signedArea`, `toG3_signedVolume`, all | complete |
 | `cross` (`G3` only) |  | `cross` (`Gn 3`, `GnOperations.lean`) | — / — / `cross` (`Cross.lean`) | `toG3_cross`, all | complete |
 | `bivector_from_vectors` |  | `wedge` | `wedge` | as `wedge` | complete |
-| `halfway_vector`, `halfway_to` |  | `halfwayVector` (`GnOperations.lean`) | — / `bisector` (`Versor2D.lean`, `Rotation3D.lean`) | `toG2_halfwayVector`, `toG3_halfwayVector`, all | name: `bisector` against `halfway_vector` |
+| `halfway_vector`, `halfway_to` |  | `halfwayVector` (`GnOperations.lean`) | — / `halfwayVector` (`Versor2D.lean`, `Rotation3D.lean`) | `toG2_halfwayVector`, `toG3_halfwayVector`, all | complete |
 | `halfway_vector_normalized` |  | `halfwayVectorNormalized` | — / `halfwayVectorNormalized` | `toG2_halfwayVectorNormalized`, `toG3_halfwayVectorNormalized`, all | complete |
 | `versor_from_vectors` |  | `versorFromVectors` | — / `versorFromVectors` | `toG2_versorFromVectors`, `toG3_versorFromVectors`, all | complete |
 | `rotor_from_vectors` |  | `rotorFromVectors` | — / `rotorFromVectors` (`Rotor.lean`) | `toG2_rotorFromVectors`, `toG3_rotorFromVectors`, all | complete |
@@ -120,8 +120,8 @@ same name.
   its two Hestenes forms), and the peel inverse of a frame's map, which is built on it.
   `is_r_vector` (homogeneous of some one grade) and the scalar case of `exp` have no
   Lean form at all.
-- **Names that differ from Python's:** `bisector` (`halfway_vector`),
-  `proj`/`project_onto` (`project`), `reflectVec`/`reflectPlane` (`reflect`).
+- **Names that differ from Python's:** `proj`/`project_onto` (`project`),
+  `reflectVec`/`reflectPlane` (`reflect`).
 - **`G1`** has the algebra and its ties, and none of the operations of the later files.
 - **`G3.project_onto` is `G3.proj` with another name:** both are
   `mul (inner b a) (inverse a)`, and each has its own tie to `Gn.project`.

@@ -137,7 +137,7 @@ every module can use them; `R⁻¹ = R̃` for rotors is
 **Remaining (the open part of this task):** the `ProjectionRotation3D` scaffold
 (`projRotation_*_coord`, `key_reverse_sq_coord`,
 `fhat_that_eq_reverse_mul_inverse_coord`, `normalize_*_coord`,
-`vec_mul_bisector_eq_coord`, the plane-projection `_coord`s — these divide by
+`vec_mul_halfwayVector_eq_coord`, the plane-projection `_coord`s — these divide by
 `magnitudeSquared (f ∧ t)`, the blow-up tier); `Sandwich`
 `sandwich_fixes_own_bivector/normal_coord`, `sandwich_comp_coord`, the 𝒢₃
 `versorFromVectors_mul_reverse/inverse_coord`; `Projection3D` `reject_vec_eq_coord`,
@@ -195,12 +195,12 @@ NaturalBasis, ProjectionRotation\*); **Projection3D** `reject_vec_eq_coord`,
 `project_add_reject_coord`, `reject_eq_proj_normal_coord`,
 `project_eq_sub_reject_coord`; **Trig** `lagrange_property_coord` (G2+G3, feeds
 `cos_sq_add_sin_sq`); **CrossNaturalBasis** `cross_rot{XY,XZ,YZ}_equivariant_coord`;
-**Rotation3D/Versor2D** `versor_mul_from_eq_bisector_coord`,
-`from_mul_versor_eq_bisector_coord`; **RotateComponents** `sandwich_ahat_coord`,
+**Rotation3D/Versor2D** `versor_mul_from_eq_halfwayVector_coord`,
+`from_mul_versor_eq_halfwayVector_coord`; **RotateComponents** `sandwich_ahat_coord`,
 `rotation_fixes_normal_coord`; **TrigEquiv** `absSin_eq_abs_signed_vec_coord`; and the
 whole **ProjectionRotation2D/3D** scaffold (`key_reverse_sq_coord`,
 `fhat_that_eq_reverse_mul_inverse_coord`, `magnitude_sq_of_magnitudeSquared_coord`,
-`projRotation_*_coord`, `normalize_*_coord`, `vec_mul_bisector_eq_coord`, the
+`projRotation_*_coord`, `normalize_*_coord`, `vec_mul_halfwayVector_eq_coord`, the
 plane-projection `_coord`, etc.) plus the form-D `vec`-literal bridges kept by Decision
 1\.
 

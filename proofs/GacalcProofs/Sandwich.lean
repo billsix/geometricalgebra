@@ -217,17 +217,17 @@ theorem isEvenVersor_versorFromVectors {a b : G2} (ha : IsVector a) (hb : IsVect
 theorem sandwich_carries_from_to {a b : G2} (ha : IsVector a) (hb : IsVector b)
     (hbn : magnitude b ≠ 0) (hr : magnitudeSquared (versorFromVectors a b) ≠ 0) :
     sandwich (versorFromVectors a b) a = smul (magnitude a / magnitude b) b := by
-  have hbis : bisector a b = smul (1 / magnitude b) (mul b (versorFromVectors a b)) := by
-    rw [from_mul_versor_eq_bisector hb, GacalcProofs.G2.smul_smul, one_div_mul_cancel hbn,
+  have hbis : halfwayVector a b = smul (1 / magnitude b) (mul b (versorFromVectors a b)) := by
+    rw [from_mul_versor_eq_halfwayVector hb, GacalcProofs.G2.smul_smul, one_div_mul_cancel hbn,
         GacalcProofs.G2.one_smul]
-  have hkey : mul (bisector a b) (inverse (versorFromVectors a b)) = smul (1 / magnitude b) b := by
+  have hkey : mul (halfwayVector a b) (inverse (versorFromVectors a b)) = smul (1 / magnitude b) b := by
     rw [hbis, GacalcProofs.G2.smul_mul, inverse, GacalcProofs.G2.mul_smul,
         GacalcProofs.G2.mul_assoc, mul_reverse_self_of_isEvenVersor (isEvenVersor_versorFromVectors ha hb),
         GacalcProofs.G2.mul_smul,
         GacalcProofs.G2.mul_one, GacalcProofs.G2.smul_smul, GacalcProofs.G2.smul_smul]
     congr 1
     field_simp
-  rw [sandwich, versor_mul_from_eq_bisector ha, GacalcProofs.G2.smul_mul, hkey,
+  rw [sandwich, versor_mul_from_eq_halfwayVector ha, GacalcProofs.G2.smul_mul, hkey,
       GacalcProofs.G2.smul_smul, mul_one_div]
 
 /-- **The reverse-sandwich is an outermorphism up to `|R|²`** (2D): `(R*u*R̃) ∧ (R*v*R̃) = |R|²*R*(u∧v)*R̃`.
@@ -412,11 +412,11 @@ theorem sandwich_carries_from_to {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (hbn : magnitude b ≠ 0) (hr : magnitudeSquared (versorFromVectors a b) ≠ 0) :
     sandwich (versorFromVectors a b) a = smul (magnitude a / magnitude b) b := by
   -- The bisector expressed via `b R` (from `b R = |b|*h`, undone with |b| ≠ 0).
-  have hbis : bisector a b = smul (1 / magnitude b) (mul b (versorFromVectors a b)) := by
-    rw [from_mul_versor_eq_bisector hb, GacalcProofs.G3.smul_smul, one_div_mul_cancel hbn,
+  have hbis : halfwayVector a b = smul (1 / magnitude b) (mul b (versorFromVectors a b)) := by
+    rw [from_mul_versor_eq_halfwayVector hb, GacalcProofs.G3.smul_smul, one_div_mul_cancel hbn,
         GacalcProofs.G3.one_smul]
   -- The heart: h R⁻¹ = (1/|b|)*b, via associativity + R R̃ = |R|² + mul_one.
-  have hkey : mul (bisector a b) (inverse (versorFromVectors a b)) = smul (1 / magnitude b) b := by
+  have hkey : mul (halfwayVector a b) (inverse (versorFromVectors a b)) = smul (1 / magnitude b) b := by
     rw [hbis, GacalcProofs.G3.smul_mul, inverse, GacalcProofs.G3.mul_smul,
         GacalcProofs.G3.mul_assoc, mul_reverse_self_of_isEvenVersor (isEvenVersor_versorFromVectors ha hb),
         GacalcProofs.G3.mul_smul,
@@ -424,7 +424,7 @@ theorem sandwich_carries_from_to {a b : G3} (ha : IsVector a) (hb : IsVector b)
     congr 1
     field_simp
   -- Assemble: sandwich R a = |a|*(h R⁻¹) = |a|*(1/|b|)*b = (|a|/|b|)*b.
-  rw [sandwich, versor_mul_from_eq_bisector ha, GacalcProofs.G3.smul_mul, hkey,
+  rw [sandwich, versor_mul_from_eq_halfwayVector ha, GacalcProofs.G3.smul_mul, hkey,
       GacalcProofs.G3.smul_smul, mul_one_div]
 
 /-- `magnitudeSquared` of a scalar multiple: `|k•a|² = k²|a|²`. -/

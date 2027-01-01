@@ -86,7 +86,7 @@ noncomputable def signedVolume (a b c : Gn 3) : ℝ := outer (outer a b) c univ
 noncomputable def cross (a b : Gn 3) : Gn 3 := dual (outer a b)
 
 /-- The vector halfway between `a` and `b`: `h = |b|*a + |a|*b`, which makes equal angles with
-    both. gacalc's `halfway_vector`; its coordinate forms are `G2.bisector` and `G3.bisector`
+    both. gacalc's `halfway_vector`; its coordinate forms are `G2.halfwayVector` and `G3.halfwayVector`
     (`toG2_halfwayVector`, `toG3_halfwayVector`). -/
 noncomputable def halfwayVector (a b : Gn n) : Gn n := magnitude b • a + magnitude a • b
 

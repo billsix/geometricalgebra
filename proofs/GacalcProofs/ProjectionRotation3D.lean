@@ -283,24 +283,24 @@ theorem projRotation_isometry {f t v : G3} (hf : IsVector f) (ht : IsVector t) (
     the scalar `1`, which is pulled out abstractly via `R*R⁻¹ = 1` rather than expanded. -/
 
 /-- **The normalized to-vector times the versor is the half-angle bisector:** `t̂ R = h`. From
-    `t R = |t|*h` (`from_mul_versor_eq_bisector`), scaled by `1/|t|`. -/
-theorem normalize_to_mul_versor_eq_bisector {f t : G3} (ht : IsVector t)
+    `t R = |t|*h` (`from_mul_versor_eq_halfwayVector`), scaled by `1/|t|`. -/
+theorem normalize_to_mul_versor_eq_halfwayVector {f t : G3} (ht : IsVector t)
     (htn : magnitude t ≠ 0) :
-    mul (normalize t) (versorFromVectors f t) = bisector f t := by
-  rw [normalize, GacalcProofs.G3.smul_mul, from_mul_versor_eq_bisector ht,
+    mul (normalize t) (versorFromVectors f t) = halfwayVector f t := by
+  rw [normalize, GacalcProofs.G3.smul_mul, from_mul_versor_eq_halfwayVector ht,
       GacalcProofs.G3.smul_smul, one_div_mul_cancel htn, GacalcProofs.G3.one_smul]
 
 /-- **The from-vector times the bisector is the (scaled) reverse versor:** `f h = |f|*R̃`. The
     division-free companion to `f̂ h = R̃`. The only analytic fact is `|f|² = f·f` (`magnitude_sq_vec`),
     used on the single scalar component; every other component is pure `ring`. Mirrors
-    `versor_mul_from_eq_bisector`. -/
-theorem vec_mul_bisector_eq {f t : G3} (hf : IsVector f) (ht : IsVector t) :
-    mul f (bisector f t)
+    `versor_mul_from_eq_halfwayVector`. -/
+theorem vec_mul_halfwayVector_eq {f t : G3} (hf : IsVector f) (ht : IsVector t) :
+    mul f (halfwayVector f t)
       = smul (magnitude f)
              (reverse (versorFromVectors f t)) := by
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
-  simp only [bisector, versorFromVectors, reverse_table]
+  simp only [halfwayVector, versorFromVectors, reverse_table]
   set sa := magnitude (vec a1 a2 a3)
   set sb := magnitude (vec b1 b2 b3)
   have hsa : sa ^ 2 = a1 ^ 2 + a2 ^ 2 + a3 ^ 2 := magnitude_sq_vec a1 a2 a3
@@ -317,8 +317,8 @@ theorem normalize_mul_versor_eq_reverse {f t : G3} (hf : IsVector f) (ht : IsVec
     (hfn : magnitude f ≠ 0) (htn : magnitude t ≠ 0) :
     mul (mul (normalize f) (normalize t)) (versorFromVectors f t)
       = reverse (versorFromVectors f t) := by
-  rw [GacalcProofs.G3.mul_assoc, normalize_to_mul_versor_eq_bisector ht htn,
-      normalize, GacalcProofs.G3.smul_mul, vec_mul_bisector_eq hf ht,
+  rw [GacalcProofs.G3.mul_assoc, normalize_to_mul_versor_eq_halfwayVector ht htn,
+      normalize, GacalcProofs.G3.smul_mul, vec_mul_halfwayVector_eq hf ht,
       GacalcProofs.G3.smul_smul, one_div_mul_cancel hfn, GacalcProofs.G3.one_smul]
 
 /-- **In-plane vectors anticommute through the versor:** `R P = P R̃` for `P = project_{f∧t} v` (in the
