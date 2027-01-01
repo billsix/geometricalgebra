@@ -204,13 +204,8 @@ theorem rotYZ_inv (c s s' : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (h : s' + s = 0) (v :
   · rfl
 
 /-! A plane rotation sends a vector to a vector (needed to chain the object-form equivariance
-    lemmas through the composed reduction). -/
-
-theorem isVector_rotXY {v : G3} (hv : IsVector v) (c s : ℝ) : IsVector (rotXY c s v) := by
-  rw [eq_vec_of_isVector hv, rotXY_vec]; exact isVector_vec _ _ _
-
-theorem isVector_rotXZ {v : G3} (hv : IsVector v) (c s : ℝ) : IsVector (rotXZ c s v) := by
-  rw [eq_vec_of_isVector hv, rotXZ_vec]; exact isVector_vec _ _ _
+    lemmas through the composed reduction). `isVector_rotXY` and `isVector_rotXZ` are in
+    `NaturalBasis.lean`, beside those two rotations. -/
 
 theorem isVector_rotYZ {v : G3} (hv : IsVector v) (c s : ℝ) : IsVector (rotYZ c s v) := by
   rw [eq_vec_of_isVector hv, rotYZ_vec]; exact isVector_vec _ _ _

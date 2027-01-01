@@ -31,8 +31,8 @@ theorem reflectVec_eq {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd
 theorem normSq_reflectVec {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd : normSq d ≠ 0) :
     normSq (reflectVec d v) = normSq v := by
   have hr : IsVector (reject d v) := by
-    rw [reject_vec_eq hd_isv hv_isv hd]; exact hv_isv.sub (isVector_proj hd_isv v)
-  rw [reflectVec, normSq_sub_of_perp (isVector_proj hd_isv v) hr (proj_perp_reject hd_isv hv_isv hd)]
+    rw [reject_vec_eq hd_isv hv_isv hd]; exact hv_isv.sub (isVector_proj hd_isv hv_isv)
+  rw [reflectVec, normSq_sub_of_perp (isVector_proj hd_isv hv_isv) hr (proj_perp_reject hd_isv hv_isv hd)]
   exact (normSq_eq_proj_add_reject hd_isv hv_isv hd).symm
 
 -- twin: GacalcProofs.G3.reflectVec_eq_sandwich
@@ -43,14 +43,14 @@ theorem reflectVec_eq_sandwich {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVect
     (hd : normSq d ≠ 0) : reflectVec d v = mul (mul d v) (inverse d) := by
   -- `v` is its part along `d` plus its part across
   have hdd : scalarProduct d d ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
-  have hrv : IsVector (sub v (proj d v)) := hv_isv.sub (isVector_proj hd_isv v)
+  have hrv : IsVector (sub v (proj d v)) := hv_isv.sub (isVector_proj hd_isv hv_isv)
   have hsum : v = add (proj d v) (sub v (proj d v)) := by
     ext <;> simp only [add, sub] <;> ring
   -- the part along commutes with `d`; the part across anticommutes
   have along : mul d (proj d v) = mul (proj d v) d := by
-    rw [proj, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul]
+    rw [proj_vec_eq hd_isv hv_isv, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul]
   have across : mul d (sub v (proj d v)) = neg (mul (sub v (proj d v)) d) :=
-    vec_anticomm_perp hd_isv hrv (by rw [scalarProduct_comm]; exact reject_perp_scalarProduct d v hdd)
+    vec_anticomm_perp hd_isv hrv (by rw [scalarProduct_comm]; exact reject_perp_scalarProduct hd_isv hv_isv hdd)
   -- so `d` moves past both, the across part picks up a sign, and `d*d⁻¹ = 1`
   have key : mul (mul d (add (proj d v) (sub v (proj d v)))) (inverse d)
       = sub (proj d v) (sub v (proj d v)) := by
@@ -64,8 +64,7 @@ theorem reflectVec_eq_sandwich {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVect
 theorem isVector_reflectVec {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) : IsVector (reflectVec d v) := by
   rw [reflectVec_eq hd_isv hv_isv hd]
-  exact (IsVector.smul (IsVector.smul hd_isv _) 2 |>.sub hv_isv |> fun h => by
-    simpa [proj] using h)
+  exact ((isVector_proj hd_isv hv_isv).smul 2).sub hv_isv
 
 -- twin: GacalcProofs.G3.reflectVec_twice
 /-- **Reflecting twice across the same line gives the vector back** (𝒢₃): `reflect_d (reflect_d v) = v`.
@@ -75,24 +74,16 @@ theorem reflectVec_twice {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) : reflectVec d (reflectVec d v) = v := by
   have hdd : scalarProduct d d ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
   have hdp : scalarProduct (proj d v) d = scalarProduct v d := by
-    rw [proj, scalarProduct_smul_left]; field_simp
+    rw [proj_vec_eq hd_isv hv_isv, scalarProduct_smul_left]; field_simp
   have hproj : proj d (sub (smul 2 (proj d v)) v) = proj d v := by
     have e : scalarProduct (sub (smul 2 (proj d v)) v) d = scalarProduct v d := by
       rw [scalarProduct_sub_left, scalarProduct_smul_left, hdp]; ring
-    show smul (scalarProduct (sub (smul 2 (proj d v)) v) d / scalarProduct d d) d = smul (scalarProduct v d / scalarProduct d d) d
-    rw [e]
+    rw [proj_vec_eq hd_isv (((isVector_proj hd_isv hv_isv).smul 2).sub hv_isv), e, proj_vec_eq hd_isv hv_isv]
   rw [reflectVec_eq hd_isv (isVector_reflectVec hd_isv hv_isv hd) hd, reflectVec_eq hd_isv hv_isv hd,
     hproj]
   ext <;> simp only [sub, smul] <;> ring
 
 /-! ## Reflection in a plane, and across the plane's normal -/
-
-/-- **The dual of a plane is a vector**: for a bivector `B`, `dual B = B*I⁻¹` has only grade-1
-    parts. -/
-theorem isVector_dual_of_isBivector {B : G3} (hB : IsBivector B) : IsVector (dual B) := by
-  obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
-    simp only [dual, I_inv, mul_table, hBs, hB1, hB2, hB3, hB123] <;> ring
 
 /-- **A plane's normal is as long as the plane**: `|dual B|² = |B|²`, for a bivector `B`. -/
 theorem normSq_dual_of_isBivector {B : G3} (hB : IsBivector B) : normSq (dual B) = normSq B := by

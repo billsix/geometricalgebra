@@ -18,42 +18,47 @@ import GacalcProofs.Sandwich
         to `c` (`project_add_reject`). -/
 namespace GacalcProofs.G3
 
-/-- Vector projection of `b` onto `a`: `proj_a b = (b·a / a·a)*a`. Lies along `a`.
+/-- The projection of `b` onto `a`, `proj_a b = (b·a)*a⁻¹`: Hestenes' `(A·B)*B⁻¹` (H&S eq. 2.9c,
+    p. 18), as `Gn.project` and Python's `project` write it. For two vectors it is the number
+    `b·a / a·a` times `a` (`proj_vec_eq`), which lies along `a`. -/
+noncomputable def proj (a b : G3) : G3 := mul (inner b a) (inverse a)
 
-    The denominator is the self-inner-product `a·a` (Hestenes `scalarProduct`), **not** `normSq a`. They agree
-    for a vector (`a·a = |a|²`), but this def is stated for a general `a : G3`, where `a·a ≠ normSq a`
-    (they have opposite signs on grade ≥ 2, since `normSq` uses the reverse: `normSq a = ⟨a ã⟩`).
-    Rewriting the denominator to `normSq a` would narrow the def incorrectly — so it stays `scalarProduct a a`. -/
-noncomputable def proj (a b : G3) : G3 := smul (scalarProduct b a / scalarProduct a a) a
-
-/-- The projection onto a vector is a vector: a number times `a`. -/
-theorem isVector_proj {a : G3} (ha : IsVector a) (b : G3) : IsVector (proj a b) := ha.smul _
-
-/-- **Projection through the product** (3D twin of `Bootstrap2D.proj_eq_scalarProduct_mul_inverse`): for a vector
-    `a`, `proj_a b = (b·a)*a⁻¹`: the scalar `b·a` times the inverse of `a`, where `a⁻¹ = ã/|a|²` and `ã = a`
-    for a vector. (Both sides divide by `a·a`, so no nonzero hypothesis is needed in Lean.) -/
-theorem proj_eq_scalarProduct_mul_inverse {a : G3} (ha : IsVector a) (b : G3) :
+/-- **Projection through the product** (3D twin of `Bootstrap2D.proj_eq_scalarProduct_mul_inverse`): for
+    vectors `a` and `b`, `proj_a b = (b·a)*a⁻¹` with `b·a` the number `scalarProduct b a`. The definition
+    of `proj` has the inner product `inner b a`, which for two vectors is that number (`inner_vec`). -/
+theorem proj_eq_scalarProduct_mul_inverse {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     proj a b = mul (scalar (scalarProduct b a)) (inverse a) := by
-  rw [inverse, GacalcProofs.G3.mul_smul, GacalcProofs.G3.scalar_mul, reverse_of_isVector ha,
-    GacalcProofs.G3.smul_smul, proj, scalarProduct_self_vec_eq_normSq ha]
+  rw [proj, inner_vec hb ha]
+
+/-- **The projection of a vector onto a vector is `(b·a / a·a)*a`:** the inner product of two
+    vectors is a number (`inner_vec`), the inverse of a vector is `a / |a|²`, and `|a|² = a·a`.
+    Both sides divide by `a·a`, so no nonzero hypothesis is needed.
+
+    The divisor is written `scalarProduct a a`, the form the proofs that use this theorem
+    rewrite with; for a vector it is `normSq a` (`scalarProduct_self_vec_eq_normSq`). -/
+theorem proj_vec_eq {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    proj a b = smul (scalarProduct b a / scalarProduct a a) a := by
+  rw [proj_eq_scalarProduct_mul_inverse ha hb, GacalcProofs.G3.scalar_mul, inverse, reverse_of_isVector ha,
+    GacalcProofs.G3.smul_smul, scalarProduct_self_vec_eq_normSq ha]
   congr 1
   ring
 
-/-- **The rejection is perpendicular to `a`**: `(b − proj_a b) · a = 0`, for `a·a ≠ 0`.
+/-- The projection of a vector onto a vector is a vector: a number times `a`. -/
+theorem isVector_proj {a b : G3} (ha : IsVector a) (hb : IsVector b) : IsVector (proj a b) := by
+  rw [proj_vec_eq ha hb]; exact ha.smul _
 
-    The hypothesis is the **general** `scalarProduct a a ≠ 0`, deliberately not `normSq a ≠ 0`: this holds for
-    any `a : G3`, and for a non-vector `a` the two differ (see `proj`). Do NOT tighten it to `normSq`. -/
-theorem reject_perp_scalarProduct (a b : G3) (ha : scalarProduct a a ≠ 0) :
-    scalarProduct (sub b (proj a b)) a = 0 := by
-  rw [scalarProduct_sub_left, proj, scalarProduct_smul_left]
+/-- **The rejection is perpendicular to `a`**: `(b − proj_a b) · a = 0`, for vectors with `a·a ≠ 0`. -/
+theorem reject_perp_scalarProduct {a b : G3} (ha : IsVector a) (hb : IsVector b)
+    (haa : scalarProduct a a ≠ 0) : scalarProduct (sub b (proj a b)) a = 0 := by
+  rw [scalarProduct_sub_left, proj_vec_eq ha hb, scalarProduct_smul_left]
   field_simp
   ring
 
-/-- **The wedge sees only the rejection**: for a vector `a`, `a ∧ b = a ∧ (b − proj_a b)`
+/-- **The wedge sees only the rejection**: for vectors, `a ∧ b = a ∧ (b − proj_a b)`
     (the parallel part `proj_a b` wedges to zero, so only the perpendicular part remains). -/
-theorem wedge_reject {a : G3} (ha : IsVector a) (b : G3) :
+theorem wedge_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     wedge a (sub b (proj a b)) = wedge a b := by
-  rw [wedge_sub_right, proj, wedge_smul_right, wedge_self_vec ha]
+  rw [wedge_sub_right, proj_vec_eq ha hb, wedge_smul_right, wedge_self_vec ha]
   simp only [smul, zero, sub]; ext <;> ring
 
 /-- **A vector times a plane that contains it stays in the plane**: `a (a∧b) = |a|²*b − (a·b)*a`, for
@@ -101,12 +106,10 @@ theorem mul_reject_eq_wedge {a b : G3} (hav : IsVector a) (hbv : IsVector b) (ha
   -- parallel part (`wedge_reject`), so the bivector part is `a∧b`.
   have hdaa : scalarProduct a a ≠ 0 := by
     rw [scalarProduct_self_vec_eq_normSq hav]; exact ha
-  have hpv : IsVector (proj a b) := by
-    rw [proj]; exact hav.smul _
-  have hrv : IsVector (sub b (proj a b)) := hbv.sub hpv
+  have hrv : IsVector (sub b (proj a b)) := hbv.sub (isVector_proj hav hbv)
   have hd0 : scalarProduct a (sub b (proj a b)) = 0 := by
-    rw [scalarProduct_comm]; exact reject_perp_scalarProduct a b hdaa
-  rw [mul_eq_scalarProduct_add_wedge hav hrv, wedge_reject hav, hd0]
+    rw [scalarProduct_comm]; exact reject_perp_scalarProduct hav hbv hdaa
+  rw [mul_eq_scalarProduct_add_wedge hav hrv, wedge_reject hav hbv, hd0]
   simp only [scalar, zero, add]; ext <;> ring
 
 /-- **Hestenes rejection** `reject_B A = (A ∧ B) · B⁻¹` — the component of `A` orthogonal to the
@@ -135,9 +138,7 @@ theorem reject_vec_eq {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha
       mul_vec_inverse_self ha_isv ha, GacalcProofs.G3.mul_one, GacalcProofs.G3.scalar_mul]
   -- Left with `b − (b·a)a⁻¹ = b − proj_a b`; the two rejection terms agree once `a⁻¹`'s scalar is folded.
   congr 1
-  rw [proj, inverse, reverse_of_isVector ha_isv, GacalcProofs.G3.smul_smul]
-  congr 1
-  rw [scalarProduct_self_vec_eq_normSq ha_isv]; ring
+  rw [proj_eq_scalarProduct_mul_inverse ha_isv hb_isv, GacalcProofs.G3.scalar_mul]
 
 /-- **The projection and the rejection meet at a right angle**: `proj_a b · reject_a b = 0`, for vectors
     with `|a|² ≠ 0`. The projection is a number times `a`, and the rejection is ⊥ `a`. -/
@@ -145,8 +146,8 @@ theorem proj_perp_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : n
     scalarProduct (proj a b) (reject a b) = 0 := by
   have hdaa : scalarProduct a a ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq ha]; exact han
   rw [reject_vec_eq ha hb han, scalarProduct_comm]
-  show scalarProduct (sub b (proj a b)) (smul _ a) = 0
-  rw [scalarProduct_smul_right, reject_perp_scalarProduct a b hdaa, MulZeroClass.mul_zero]
+  nth_rewrite 2 [proj_vec_eq ha hb]
+  rw [scalarProduct_smul_right, reject_perp_scalarProduct ha hb hdaa, MulZeroClass.mul_zero]
 
 -- twin: GacalcProofs.G3.normSq_eq_proj_add_reject
 /-- **Pythagoras for the two parts of a vector** (𝒢₃; the book's `eq-pythagoras`):
@@ -154,24 +155,32 @@ theorem proj_perp_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : n
     right triangle (`proj_perp_reject`) and `b` is their sum. -/
 theorem normSq_eq_proj_add_reject {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (han : normSq a ≠ 0) : normSq b = normSq (proj a b) + normSq (reject a b) := by
-  have hp : IsVector (proj a b) := isVector_proj ha b
+  have hp : IsVector (proj a b) := isVector_proj ha hb
   have hr : IsVector (reject a b) := by rw [reject_vec_eq ha hb han]; exact hb.sub hp
   have hsum : add (proj a b) (reject a b) = b := by
     rw [reject_vec_eq ha hb han]; ext <;> simp only [add, sub] <;> ring
   rw [← normSq_add_of_perp hp hr (proj_perp_reject ha hb han), hsum]
+
+/-- **The dual of a plane is a vector**: for a bivector `B`, `dual B = B*I⁻¹` has only grade-1
+    parts. -/
+theorem isVector_dual_of_isBivector {B : G3} (hB : IsBivector B) : IsVector (dual B) := by
+  obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp only [dual, I_inv, mul_table, hBs, hB1, hB2, hB3, hB123] <;> ring
 
 /-- **Projection of `c` ONTO the `a∧b` plane** (the book's construction): project `c` away
     from the plane's normal `n = dual(a∧b)` (a vector projection) and subtract — what's
     left lies in the plane. -/
 noncomputable def proj_plane (a b c : G3) : G3 := sub c (proj (dual (wedge a b)) c)
 
-/-- The plane-projection lies in the plane: it is ⊥ the normal `dual(a∧b)` — for a
+/-- The plane-projection lies in the plane: it is ⊥ the normal `dual(a∧b)` — for vectors and a
     nondegenerate plane (`dual(a∧b) · dual(a∧b) ≠ 0`). This is exactly `reject_perp_scalarProduct`
-    applied to the normal. -/
-theorem proj_plane_perp_normal_scalarProduct (a b c : G3)
-    (hn : scalarProduct (dual (wedge a b)) (dual (wedge a b)) ≠ 0) :
+    applied to the normal, which is a vector (`isVector_dual_of_isBivector`). -/
+theorem proj_plane_perp_normal_scalarProduct {a b c : G3} (ha : IsVector a) (hb : IsVector b)
+    (hc : IsVector c) (hn : scalarProduct (dual (wedge a b)) (dual (wedge a b)) ≠ 0) :
     scalarProduct (proj_plane a b c) (dual (wedge a b)) = 0 := by
-  rw [proj_plane]; exact reject_perp_scalarProduct (dual (wedge a b)) c hn
+  rw [proj_plane]
+  exact reject_perp_scalarProduct (isVector_dual_of_isBivector (isBivector_wedge ha hb)) hc hn
 
 /-! ### Hestenes projection onto a plane, via the graded inner product -/
 
@@ -227,12 +236,14 @@ theorem reject_eq_proj_normal {B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0
     reject B c = proj (dual B) c := by
   have hd1 : normSq B = B.c12 ^ 2 + B.c13 ^ 2 + B.c23 ^ 2 := by
     rw [← normSq_biv, ← eq_bivector_of_isBivector hB]
+  -- the normal is a vector, so the projection onto it is a number times it
+  rw [proj_vec_eq (isVector_dual_of_isBivector hB) hc]
   obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
   obtain ⟨hcs, _, _, _, _⟩ := hc
   have hd2 : scalarProduct (dual B) (dual B) = B.c12 ^ 2 + B.c13 ^ 2 + B.c23 ^ 2 := by
     simp only [scalarProduct, dual, I_inv, mul_table, hBs, hB1, hB2, hB3, hB123]; ring
   rw [hd1] at hBn
-  simp only [reject, inverse, proj, hd1, hd2]
+  simp only [reject, inverse, hd1, hd2]
   simp only [dual, I_inv, wedge_table, mul_table, reverse_table, smul, scalarProduct, hBs, hB1, hB2, hB3, hB123,
              hcs]
   ext <;> field_simp [hBn] <;> ring

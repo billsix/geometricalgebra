@@ -292,7 +292,8 @@ theorem toG3_reject (B A : Gn 3) : toG3 (reject B A) = G3.reject (toG3 B) (toG3 
   rw [reject, toG3_mul, toG3_outer, toG3_inverse]; rfl
 
 -- chain
-/-- The projection on a vector crosses to `G3`, where it is written `(b·a / a·a)*a`. -/
+/-- The projection of a vector on a vector crosses to `G3`. Both are `(b·a)*a⁻¹`; the chain
+    goes through the form `(b·a / a·a)*a` that the two have for vectors. -/
 theorem toG3_project {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
     toG3 (project a b) = G3.proj (toG3 a) (toG3 b) := by
   calc toG3 (project a b)
@@ -305,8 +306,8 @@ theorem toG3_project {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
     -- and so do the scalar products
     _ = G3.smul (G3.scalarProduct (toG3 b) (toG3 a) / G3.scalarProduct (toG3 a) (toG3 a)) (toG3 a) := by
         rw [toG3_scalarProduct, toG3_scalarProduct]
-    -- which is the definition there
-    _ = G3.proj (toG3 a) (toG3 b) := rfl
+    -- which is the projection there, for two vectors
+    _ = G3.proj (toG3 a) (toG3 b) := (G3.proj_vec_eq (isVector_toG3 ha) (isVector_toG3 hb)).symm
 
 /-- The reflection across a vector crosses to `G3`. -/
 theorem toG3_reflect {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :

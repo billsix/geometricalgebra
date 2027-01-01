@@ -102,12 +102,12 @@ namespace GacalcProofs.G3
 
 -- twin: GacalcProofs.G3.proj_eq_magnitude_mul_cos
 /-- **The projection reaches `|b|*cos(θ)` along `a`** (𝒢₃): `proj_a b = (|b|*cos(θ))*â`, as in 𝒢₂. -/
-theorem proj_eq_magnitude_mul_cos {a b : G3} (ha : IsVector a) (han : normSq a ≠ 0)
+theorem proj_eq_magnitude_mul_cos {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0)
     (hbn : normSq b ≠ 0) :
     proj a b = smul (magnitude b * cos_between a b) (normalizeVec a) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
-  rw [proj, normalizeVec, smul_smul, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
+  rw [proj_vec_eq ha hb, normalizeVec, smul_smul, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
     cos_between, scalarProduct_comm b a]
   congr 1; field_simp
 
@@ -117,7 +117,7 @@ theorem proj_eq_magnitude_mul_cos {a b : G3} (ha : IsVector a) (han : normSq a �
 theorem area_eq_base_mul_height {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (han : normSq a ≠ 0) : area a b = magnitude a * magnitude (reject a b) := by
   have hr : IsVector (reject a b) := by
-    rw [reject_vec_eq ha hb han]; exact hb.sub (isVector_proj ha b)
+    rw [reject_vec_eq ha hb han]; exact hb.sub (isVector_proj ha hb)
   have hw : wedge a b = mul a (reject a b) := by
     rw [reject_vec_eq ha hb han, mul_reject_eq_wedge ha hb han]
   rw [area, hw, magnitude, normSq_mul_vec hr, Real.sqrt_mul (normSq_nonneg _), mul_comm]

@@ -383,8 +383,8 @@ theorem reject_plane_eq_iterated {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVe
   have hww : scalarProduct (reject (vec p1 p2 p3) (vec r1 r2 r3)) (reject (vec p1 p2 p3) (vec r1 r2 r3))
       = crossSq p1 p2 p3 r1 r2 r3 / (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) := by
     rw [scalarProduct_self_vec_eq_normSq hwv, hw]
-  rw [reject_plane_vec hC]
-  simp only [proj]
+  rw [reject_plane_vec hC, proj_vec_eq (isVector_vec p1 p2 p3) (isVector_vec t1 t2 t3),
+    proj_vec_eq hwv (isVector_vec t1 t2 t3)]
   rw [hww, reject_line_vec hn]
   simp only [scalarProduct_vec]
   simp only [sub, smul, vec]
@@ -591,7 +591,8 @@ theorem rebuild_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
   rw [h33, div_self hw3, reject_plane_eq_iterated ha1 ha2 ha3 hA,
     ← scalarProduct_self_vec_eq_normSq ha1, ← scalarProduct_self_vec_eq_normSq hw2v, scalarProduct_comm a1 a3,
     scalarProduct_comm (reject a1 a2) a3]
-  ext <;> simp only [add, sub, smul, proj] <;> ring
+  rw [proj_vec_eq ha1 ha3, proj_vec_eq hw2v ha3]
+  ext <;> simp only [add, sub, smul] <;> ring
 
 -- twin: GacalcProofs.G3.normSq_reject_line_mul
 /-- **The second squared length is a ratio of areas:** `|w₂|²*|a₁|² = |a₁ ∧ a₂|²`. -/

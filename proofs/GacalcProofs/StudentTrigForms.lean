@@ -91,11 +91,11 @@ theorem cross_perp_right {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (_hab : normSq (wedge a b) ≠ 0) : cos_between (cross a b) b = 0 := by
   simp only [cos_between, cross_perp_right_scalarProduct ha hb, zero_div]
 
-/-- **The rejection is perpendicular to what it was rejected from** (cosine 0), 3D — for `a` with
-    `a·a ≠ 0`. -/
-theorem reject_perp (a b : G3) (ha : scalarProduct a a ≠ 0) :
+/-- **The rejection is perpendicular to what it was rejected from** (cosine 0), 3D — for vectors
+    with `a·a ≠ 0`. -/
+theorem reject_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (haa : scalarProduct a a ≠ 0) :
     cos_between (sub b (proj a b)) a = 0 := by
-  simp only [cos_between, reject_perp_scalarProduct a b ha, zero_div]
+  simp only [cos_between, reject_perp_scalarProduct ha hb haa, zero_div]
 
 /-- **Parallel vectors have sine 0**: `sin(a, k·a) = 0` — the outer product of a (nonzero) vector and
     a scalar multiple of it vanishes, so the sine of the angle between them is 0. -/
@@ -126,11 +126,12 @@ theorem dual_wedge_perp_right {a b : G3} (ha : IsVector a) (hb : IsVector b)
     cos_between (dual (wedge a b)) b = 0 := by
   simp only [cos_between, dual_wedge_perp_right_scalarProduct ha hb, zero_div]
 
-/-- **A projection onto a plane is perpendicular to that plane's normal** (cosine 0). -/
-theorem proj_plane_perp_normal (a b c : G3)
+/-- **A projection onto a plane is perpendicular to that plane's normal** (cosine 0), for
+    vectors. -/
+theorem proj_plane_perp_normal {a b c : G3} (ha : IsVector a) (hb : IsVector b) (hc : IsVector c)
     (hn : scalarProduct (dual (wedge a b)) (dual (wedge a b)) ≠ 0) :
     cos_between (proj_plane a b c) (dual (wedge a b)) = 0 := by
-  simp only [cos_between, proj_plane_perp_normal_scalarProduct a b c hn, zero_div]
+  simp only [cos_between, proj_plane_perp_normal_scalarProduct ha hb hc hn, zero_div]
 
 /-! ### 𝒢₃: recovering dot/wedge from the trig form, and the triple product -/
 
