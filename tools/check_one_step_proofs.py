@@ -50,6 +50,9 @@ PROOFS: pathlib.Path = (
 # is added here by decision, in the group whose sentence it belongs to.
 GROUPS: dict[str, re.Pattern[str]] = {
     "write a sum out": re.compile(r"sum_range_(two|three|four)|sum_blade[123]"),
+    "a sum as a list": re.compile(
+        r"sum_(cons|nil)|add_(assoc|zero)|zero_add|neg_zero",
+    ),
     "arithmetic with 0 and 1": re.compile(
         r"(zero|one|neg_one)_(mul|smul|add)|(mul|smul|add)_(zero|one)"
         r"|neg_zero|gradePart_zero",

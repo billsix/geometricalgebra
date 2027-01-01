@@ -57,6 +57,9 @@ fact. Each `calc` step is an equality, and its justification is one of:
    - the grade of a basis blade (`gradePart_e_of_card`, `gradePart_e_of_card_ne`);
    - two vectors: which number, multivector or part an operation gives (`inner_vec`,
      `outer_vec`, `project_vec`, `reject_vec`);
+   - a sum as a list (`sum_cons`, `sum_nil`, with `add_assoc`, `add_zero`, `zero_add`,
+     `neg_zero`): writing a sum as a list, or adding a list up. How the terms are
+     grouped does not matter, and adding 0 changes nothing;
    - the basis blades times the pseudoscalar (`e1_mul_e12`, …);
    - change of representation (`toG2_add`, `toG2_smul`, `toG2_mul`, `toG2_gradePart`,
      `toG2_e12`).
@@ -125,8 +128,9 @@ the coordinate tables `wedge_table`, `inner_table` and `reverse_table`. The firs
 tables rest on leaves named `mul_grades_r_s`, the product of the grade-`r` part of `a`
 and the grade-`s` part of `b` multiplied out, one for each pair of grades: 4, 9 and 16
 of them. The chain is then the definition, the products, the one grade kept of each, the
-sum coefficient by coefficient, adding 0, and the table's order. The same six steps
-serve all three algebras.
+sum coefficient by coefficient (each coefficient the sum of a list of numbers, except in
+a sum of two or three terms), adding up each list, and the table's order. The same six
+steps serve all three algebras.
 
 **The operations built on the products,** in `GnOperations.lean`: for vectors in any
 dimension, without coordinates (`inverse_vec`, `mul_inverse_vec`, `project_vec`,

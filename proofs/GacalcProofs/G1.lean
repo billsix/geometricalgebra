@@ -54,6 +54,15 @@ noncomputable def sub (a b : G1) : G1 := ⟨a.s - b.s, a.c1 - b.c1⟩
 /-- Componentwise negation. -/
 noncomputable def neg (a : G1) : G1 := ⟨-a.s, -a.c1⟩
 
+/-- The sum of a list of multivectors: `sum [x, y, z]` is `x + (y + (z + 0))`. -/
+noncomputable def sum (terms : List G1) : G1 := terms.foldr add zero
+
+/-- The sum of no terms is `zero`. -/
+theorem sum_nil : sum [] = zero := rfl
+
+/-- The sum of a list is its first term plus the sum of the others. -/
+theorem sum_cons (x : G1) (xs : List G1) : sum (x :: xs) = add x (sum xs) := rfl
+
 /-- Addition is **commutative**. -/
 theorem add_comm (a b : G1) : add a b = add b a := by simp only [add]; ext <;> ring
 
@@ -80,15 +89,15 @@ theorem add_neg_cancel (a : G1) : add a (neg a) = zero := by
     product of `Gn` (`Gn.mul_apply`) with the dimension fixed. The terms are the output of
     `tools/derive_lean_algebra.py 1 --lean-mul`. -/
 noncomputable def mul (a b : G1) : G1 :=
-  add
+  sum [
     -- `a.s*1` times each term of `b`
-    (add
-      (smul (a.s * b.s) one)  -- 1*1 = 1
-      (smul (a.s * b.c1) e_1))  -- 1*e₁ = e₁
+    sum [
+      smul (a.s * b.s) one,  -- 1*1 = 1
+      smul (a.s * b.c1) e_1],  -- 1*e₁ = e₁
     -- `a.c1*e₁` times each term of `b`
-    (add
-      (smul (a.c1 * b.s) e_1)  -- e₁*1 = e₁
-      (smul (a.c1 * b.c1) one))  -- e₁*e₁ = 1
+    sum [
+      smul (a.c1 * b.s) e_1,  -- e₁*1 = e₁
+      smul (a.c1 * b.c1) one]]  -- e₁*e₁ = 1
 
 -- twin: GacalcProofs.G1.mul_table
 /-- `mul` in coordinates: the terms of the sum collected blade by blade. The same table
@@ -96,7 +105,7 @@ noncomputable def mul (a b : G1) : G1 :=
 theorem mul_table (a b : G1) : mul a b =
     ⟨a.c1 * b.c1 + a.s * b.s, a.c1 * b.s + a.s * b.c1⟩ := by
   -- each basis blade is a list of coefficients, one of them 1 and the others 0
-  simp only [mul, add, smul, one, e_1]
+  simp only [mul, sum_cons, sum_nil, add, zero, smul, one, e_1]
   -- collect (ring: + and * are commutative and associative, * is distributive over +,
   -- and a term on another blade is multiplied by 0)
   ext
@@ -153,11 +162,11 @@ theorem mul_grades_1_1 (a b : G1) : mul (rVectorPart 1 a) (rVectorPart 1 b) =
     out. A term with `r + s` above 1 is a grade part that 𝒢₁ does not have, so it is
     zero. This is `Gn.outer` with the dimension fixed. -/
 noncomputable def wedge (a b : G1) : G1 :=
-  add
-    (add (rVectorPart (0 + 0) (mul (rVectorPart 0 a) (rVectorPart 0 b)))
-      (rVectorPart (0 + 1) (mul (rVectorPart 0 a) (rVectorPart 1 b))))
-    (add (rVectorPart (1 + 0) (mul (rVectorPart 1 a) (rVectorPart 0 b)))
-      (rVectorPart (1 + 1) (mul (rVectorPart 1 a) (rVectorPart 1 b))))
+  sum [
+    rVectorPart (0 + 0) (mul (rVectorPart 0 a) (rVectorPart 0 b)),
+    rVectorPart (0 + 1) (mul (rVectorPart 0 a) (rVectorPart 1 b)),
+    rVectorPart (1 + 0) (mul (rVectorPart 1 a) (rVectorPart 0 b)),
+    rVectorPart (1 + 1) (mul (rVectorPart 1 a) (rVectorPart 1 b))]
 
 -- twin: GacalcProofs.G1.wedge_table
 -- chain
@@ -166,32 +175,32 @@ noncomputable def wedge (a b : G1) : G1 :=
 theorem wedge_table (a b : G1) : wedge a b = ⟨a.s * b.s, a.c1 * b.s + a.s * b.c1⟩ := by
   calc wedge a b
     -- the definition: the grade `r + s` part of each product of grade parts
-    _ = add
-      (add (rVectorPart (0 + 0) (mul (rVectorPart 0 a) (rVectorPart 0 b)))
-        (rVectorPart (0 + 1) (mul (rVectorPart 0 a) (rVectorPart 1 b))))
-      (add (rVectorPart (1 + 0) (mul (rVectorPart 1 a) (rVectorPart 0 b)))
-        (rVectorPart (1 + 1) (mul (rVectorPart 1 a) (rVectorPart 1 b)))) := rfl
+    _ = sum [
+        rVectorPart (0 + 0) (mul (rVectorPart 0 a) (rVectorPart 0 b)),
+        rVectorPart (0 + 1) (mul (rVectorPart 0 a) (rVectorPart 1 b)),
+        rVectorPart (1 + 0) (mul (rVectorPart 1 a) (rVectorPart 0 b)),
+        rVectorPart (1 + 1) (mul (rVectorPart 1 a) (rVectorPart 1 b))] := rfl
     -- multiply the grade parts, each product a list of coefficients
-    _ = add
-      (add (rVectorPart 0 ⟨a.s * b.s, 0⟩)
-        (rVectorPart 1 ⟨0, a.s * b.c1⟩))
-      (add (rVectorPart 1 ⟨0, a.c1 * b.s⟩)
-        (rVectorPart 2 ⟨a.c1 * b.c1, 0⟩)) := by
+    _ = sum [
+        rVectorPart 0 ⟨a.s * b.s, 0⟩,
+        rVectorPart 1 ⟨0, a.s * b.c1⟩,
+        rVectorPart 1 ⟨0, a.c1 * b.s⟩,
+        rVectorPart 2 ⟨a.c1 * b.c1, 0⟩] := by
         rw [mul_grades_0_0, mul_grades_0_1, mul_grades_1_0, mul_grades_1_1]
     -- keep the one grade of each product; there is no grade above 1
-    _ = add
-      (add ⟨a.s * b.s, 0⟩
-        ⟨0, a.s * b.c1⟩)
-      (add ⟨0, a.c1 * b.s⟩
-        ⟨0, 0⟩) := by
+    _ = sum [
+        ⟨a.s * b.s, 0⟩,
+        ⟨0, a.s * b.c1⟩,
+        ⟨0, a.c1 * b.s⟩,
+        ⟨0, 0⟩] := by
         simp only [rVectorPart_0, rVectorPart_1, rVectorPart_above]
-    -- add them, coefficient by coefficient
-    _ = ⟨a.s * b.s + 0 + (0 + 0),
-        0 + a.s * b.c1 + (a.c1 * b.s + 0)⟩ := rfl
-    -- adding 0 changes nothing
+    -- add them, coefficient by coefficient: each is the sum of a list of numbers
+    _ = ⟨[a.s * b.s, 0, 0, 0].sum,
+        [0, a.s * b.c1, a.c1 * b.s, 0].sum⟩ := rfl
+    -- add up each list; adding 0 changes nothing
     _ = ⟨a.s * b.s,
         a.s * b.c1 + a.c1 * b.s⟩ := by
-        simp only [_root_.add_zero, _root_.zero_add]
+        simp only [List.sum_cons, List.sum_nil, _root_.add_zero, _root_.zero_add]
     -- the same terms in the table's order (ring: + and * are commutative and associative,
     -- * is distributive over +)
     _ = _ := G1.ext (by ring) (by ring)

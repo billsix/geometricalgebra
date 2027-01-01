@@ -101,15 +101,15 @@ def lean_mul(n: int) -> str:
     the basis product the term rests on beside it.
 
     >>> print(lean_mul(1))
-      add
+      sum [
         -- `a.s*1` times each term of `b`
-        (add
-          (smul (a.s * b.s) one)  -- 1*1 = 1
-          (smul (a.s * b.c1) e_1))  -- 1*e₁ = e₁
+        sum [
+          smul (a.s * b.s) one,  -- 1*1 = 1
+          smul (a.s * b.c1) e_1],  -- 1*e₁ = e₁
         -- `a.c1*e₁` times each term of `b`
-        (add
-          (smul (a.c1 * b.s) e_1)  -- e₁*1 = e₁
-          (smul (a.c1 * b.c1) one))  -- e₁*e₁ = 1
+        sum [
+          smul (a.c1 * b.s) e_1,  -- e₁*1 = e₁
+          smul (a.c1 * b.c1) one]]  -- e₁*e₁ = 1
     """
 
     def field(blade: Blade) -> str:
@@ -119,9 +119,9 @@ def lean_mul(n: int) -> str:
         coefficient: str = f"a.{field(left)} * b.{field(right)}"
         element: str = "e_" + "".join(map(str, blade)) if blade else "one"
         return (
-            f"(smul ({coefficient}) {element})"
+            f"smul ({coefficient}) {element}"
             if sign == 1
-            else f"(smul (-({coefficient})) {element})"
+            else f"smul (-({coefficient})) {element}"
         )
 
     def basis_product(left: Blade, right: Blade, sign: int, blade: Blade) -> str:
@@ -131,33 +131,29 @@ def lean_mul(n: int) -> str:
         )
 
     count: int = 2**n
-    # a sum nested to the left opens every `add` at the top: "add (add (add", and
-    # each summand but the first and the last then closes one
-    opening: str = "add (" * (count - 2) + "add"
 
     def row(index: int, left: Blade) -> str:
         """The term of ``a`` on the blade ``left``, times every term of ``b``."""
         products: list[tuple[Blade, Blade, int, Blade]] = [
             product for product in lean_product_terms(n) if product[0] == left
         ]
-        # a row stands in parentheses, so its last summand closes that one too,
-        # and a row between the first and the last closes one of the outer sum
-        closing: list[str] = ["", *[")"] * (count - 2), ")"]
-        closing[-1] += ")" if 0 < index < count - 1 else ""
+        # a term is followed by a comma, and a row's last one by the row's bracket;
+        # the last row closes the whole sum too
+        after: list[str] = [","] * (count - 1) + ["]," if index < count - 1 else "]]"]
         return "\n".join(
             [
                 f"    -- `a.{field(left)}*{blade_in_words(left)}`"
                 " times each term of `b`",
-                f"    ({opening}",
+                "    sum [",
                 *(
-                    f"      {term(*product)}{closed}  -- {basis_product(*product)}"
-                    for product, closed in zip(products, closing, strict=True)
+                    f"      {term(*product)}{mark}  -- {basis_product(*product)}"
+                    for product, mark in zip(products, after, strict=True)
                 ),
             ]
         )
 
     return "\n".join(
-        [f"  {opening}", *(row(index, left) for index, left in enumerate(blades(n)))]
+        ["  sum [", *(row(index, left) for index, left in enumerate(blades(n)))]
     )
 
 

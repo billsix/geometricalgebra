@@ -153,7 +153,7 @@ The three product names mean in Lean what they mean in Python (`src/gacalc/base.
   changed with it (`mul_eq_scalarProduct_add_wedge`, `scalarProduct_comm`,
   `toG2_scalarProduct`). No theorem is stated with the new `dot` yet; which ones should
   be is `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
-- **`inner` is the sum over grades, written out:** the nested `add` of
+- **`inner` is the sum over grades, written out:** the `sum` of
   `rVectorPart |r − s| (mul (rVectorPart r a) (rVectorPart s b))` for `r` and `s` from 1
   to the top grade (one term in `G1`, four in `G2`, nine in `G3`), grouped by `r`, the
   grade `|r − s|` written as the numeral it comes to. The sum starts at 1 because the
@@ -165,11 +165,11 @@ The three product names mean in Lean what they mean in Python (`src/gacalc/base.
   `scalar` constructor). **`inner_vb_eq_inner`** (`Projection3D.lean`): `inner_vb` is
   `inner` for a vector and a bivector.
 - **`reverse` is the signed sum of the grade parts, written out:**
-  `add (add (add (rVectorPart 0 a) (rVectorPart 1 a)) (neg (rVectorPart 2 a))) (neg (rVectorPart 3 a))`
-  in `G3`, cut off at grade 2 in `G2` and grade 1 in `G1`. `reverse_table`, directly
-  below, proves it equal to the coordinate form that used to be the definition. The sign
-  by grade is H&S eq. 1.19, page 5 (`tasks/sources/hestenes-sobczyk.toml`, entry
-  `reverse-sign-by-grade`).
+  `sum [rVectorPart 0 a, rVectorPart 1 a, neg (rVectorPart 2 a), neg (rVectorPart 3 a)]`
+  in `G3`; in `G2` and `G1`, where it has three terms and two, with `add`.
+  `reverse_table`, directly below, proves it equal to the coordinate form that used to
+  be the definition. The sign by grade is H&S eq. 1.19, page 5
+  (`tasks/sources/hestenes-sobczyk.toml`, entry `reverse-sign-by-grade`).
 - **A proof in coordinates names `inner_table` or `reverse_table`, never `inner` or
   `reverse`,** in `simp only [...]`, as for `wedge`. For `reverse` a script changed 99
   list elements; one proof, `G1.reverse_reverse`, was repaired by hand, and the build
@@ -196,6 +196,8 @@ coefficients times the blade the pair comes to, `smul (-(a.c2 * b.c1)) e_12`, an
 comment beside it is the basis product it uses, `e₂*e₁ = −e₁₂`. It is `Gn`'s product
 (`Gn.mul_apply`) with the dimension fixed.
 
+- **It is a list of lists:** `sum [sum [ … ], … ]`, one inner list for each blade of
+  `a`. One flat list of `G3`'s 64 terms reaches Lean's recursion limit in `mul_table`.
 - **The terms are the output of `tools/derive_lean_algebra.py <n> --lean-mul`,** never
   typed by hand.
 - **`mul_table`, directly below, proves the coefficient table.** Each coefficient is one
@@ -223,6 +225,24 @@ comment beside it is the basis product it uses, `e₂*e₁ = −e₁₂`. It is 
   `G3.lean` in under 6 s.
 
 Record: `tasks/archive/2026/12/31/lean-mul-as-the-sum-over-basis-blades.md`.
+
+### A sum of four or more terms is a list (2026-12-31)
+
+Each of `G1`, `G2` and `G3` has `sum : List G → G`, so `sum [x, y, z]` is
+`x + (y + (z + 0))`. The definitions of `mul`, `wedge`, `inner` and `reverse` use it
+when they have four terms or more, and a sum of two or three is written with `add` (the
+maintainer, William Emerison Six <billsix@gmail.com>, 2026-12-31).
+
+- **It is a `foldr`,** so `sum_nil` and `sum_cons` are true by `rfl`, and a chain's step
+  from a definition to its list is `rfl` too.
+- **A proof that unfolds such a definition** names `sum_cons`, `sum_nil` and `zero`
+  beside `add`; only the `_table` theorems do.
+- **`toG2_outer` and its siblings** turn `Gn`'s nested `+` into the list in one step, by
+  `add_assoc` and `add_zero`.
+- **A theorem's statement keeps `add`** whatever its length (`eq_sum_rVectorPart`,
+  `eq_smul_basis`), since other proofs rewrite with it.
+
+Record: `tasks/archive/2026/12/31/lean-sum-of-a-list-of-terms.md`.
 
 The four ways a definition is written:
 
