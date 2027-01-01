@@ -140,6 +140,12 @@ theorem reject_vec_eq {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha
   congr 1
   rw [proj_eq_scalarProduct_mul_inverse ha_isv hb_isv, GacalcProofs.G3.scalar_mul]
 
+/-- The rejection of a vector from a vector is a vector: the vector minus its projection
+    (`reject_vec_eq`), for `|a|² ≠ 0`. -/
+theorem isVector_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
+    IsVector (reject a b) := by
+  rw [reject_vec_eq ha hb han]; exact hb.sub (isVector_proj ha hb)
+
 /-- **The projection and the rejection meet at a right angle**: `proj_a b · reject_a b = 0`, for vectors
     with `|a|² ≠ 0`. The projection is a number times `a`, and the rejection is ⊥ `a`. -/
 theorem proj_perp_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
@@ -156,7 +162,7 @@ theorem proj_perp_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : n
 theorem normSq_eq_proj_add_reject {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (han : normSq a ≠ 0) : normSq b = normSq (proj a b) + normSq (reject a b) := by
   have hp : IsVector (proj a b) := isVector_proj ha hb
-  have hr : IsVector (reject a b) := by rw [reject_vec_eq ha hb han]; exact hb.sub hp
+  have hr : IsVector (reject a b) := isVector_reject ha hb han
   have hsum : add (proj a b) (reject a b) = b := by
     rw [reject_vec_eq ha hb han]; ext <;> simp only [add, sub] <;> ring
   rw [← normSq_add_of_perp hp hr (proj_perp_reject ha hb han), hsum]
@@ -172,6 +178,12 @@ theorem isVector_dual_of_isBivector {B : G3} (hB : IsBivector B) : IsVector (dua
     from the plane's normal `n = dual(a∧b)` (a vector projection) and subtract — what's
     left lies in the plane. -/
 noncomputable def proj_plane (a b c : G3) : G3 := sub c (proj (dual (wedge a b)) c)
+
+/-- The projection of a vector onto the plane of two vectors is a vector: the vector minus its
+    projection onto the plane's normal. -/
+theorem isVector_proj_plane {a b c : G3} (ha : IsVector a) (hb : IsVector b) (hc : IsVector c) :
+    IsVector (proj_plane a b c) :=
+  hc.sub (isVector_proj (isVector_dual_of_isBivector (isBivector_wedge ha hb)) hc)
 
 /-- The plane-projection lies in the plane: it is ⊥ the normal `dual(a∧b)` — for vectors and a
     nondegenerate plane (`dual(a∧b) · dual(a∧b) ≠ 0`). This is exactly `reject_perp_scalarProduct`

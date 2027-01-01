@@ -18,6 +18,11 @@ namespace GacalcProofs.G2
 /-- The midpoint of the segment from `a` to `b`: `(a + b)/2`, written `½*(a + b)`. -/
 noncomputable def segmentMidpoint (a b : G2) : G2 := smul (1 / 2) (add a b)
 
+/-- The midpoint of two vectors is a vector. -/
+theorem isVector_segmentMidpoint {a b : G2} (ha : IsVector a) (hb : IsVector b) :
+    IsVector (segmentMidpoint a b) :=
+  (ha.add hb).smul _
+
 -- twin: GacalcProofs.G2.segmentMidpoint_eq_segment_half
 /-- **The midpoint is the segment's point at `t = ½`**: `½*(a + b) = a + ½*(b − a)`. -/
 theorem segmentMidpoint_eq_segment_half (a b : G2) :

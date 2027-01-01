@@ -15,27 +15,8 @@ import GacalcProofs.Cross
     costs on top of the proof that exists. -/
 namespace GacalcProofs.G3
 
-/-! ### The three links every restatement goes through -/
-
-/-- For two vectors the dot product is their scalar product, as a scalar. `inner_vec`, under the
-    name `dot`. -/
-theorem dot_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) : dot a b = scalar (scalarProduct a b) :=
-  inner_vec ha hb
-
-/-- The number read out of the dot product of two vectors is their scalar product. -/
-theorem dot_s_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) : (dot a b).s = scalarProduct a b := by
-  rw [dot_vec ha hb]; rfl
-
-/-- The dot product of two vectors is the zero multivector exactly when their scalar product is
-    the number zero. -/
-theorem dot_eq_zero_iff {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    dot a b = zero ↔ scalarProduct a b = 0 := by
-  rw [dot_vec ha hb]
-  constructor
-  · intro h
-    exact congrArg G3.s h
-  · intro h
-    rw [h]; rfl
+/-! The three links every restatement goes through, `dot_vec`, `dot_s_vec` and
+    `dot_eq_zero_iff`, are in `G3.lean`, below `inner_vec`. -/
 
 /-! ### The split `a*b = a·b + a∧b`: the number is made a multivector again -/
 

@@ -30,8 +30,7 @@ theorem reflectVec_eq {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd
     `v`; reflecting flips one leg, and by Pythagoras the hypotenuse keeps its length. -/
 theorem normSq_reflectVec {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd : normSq d ≠ 0) :
     normSq (reflectVec d v) = normSq v := by
-  have hr : IsVector (reject d v) := by
-    rw [reject_vec_eq hd_isv hv_isv hd]; exact hv_isv.sub (isVector_proj hd_isv hv_isv)
+  have hr : IsVector (reject d v) := isVector_reject hd_isv hv_isv hd
   rw [reflectVec, normSq_sub_of_perp (isVector_proj hd_isv hv_isv) hr (proj_perp_reject hd_isv hv_isv hd)]
   exact (normSq_eq_proj_add_reject hd_isv hv_isv hd).symm
 
@@ -187,8 +186,7 @@ theorem reflectVec_eq_sandwich {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVect
     triangle keeps the hypotenuse's length (Pythagoras), as in 𝒢₃. -/
 theorem normSq_reflectVec {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) : normSq (reflectVec d v) = normSq v := by
-  have hr : IsVector (reject d v) := by
-    rw [reject_vec_eq hd_isv hv_isv hd]; exact hv_isv.sub (isVector_proj hd_isv hv_isv)
+  have hr : IsVector (reject d v) := isVector_reject hd_isv hv_isv hd
   rw [reflectVec, normSq_sub_of_perp (isVector_proj hd_isv hv_isv) hr (proj_perp_reject hd_isv hv_isv hd)]
   exact (normSq_eq_proj_add_reject hd_isv hv_isv hd).symm
 

@@ -111,6 +111,12 @@ theorem rotPlane_fromTo_eq_vec_mul {a b v : G2} (ha : IsVector a) (hb : IsVector
 noncomputable def rotateFromToProj (a b v : G2) : G2 :=
   add (smul (alignNB a v).c1 (normalizeVec b)) (smul (alignNB a v).c2 (rot90 (normalizeVec b)))
 
+/-- The rotation from `a` to `b` sends every multivector to a vector, when `b` is one: its value
+    is a number times `b`'s unit vector plus a number times that vector's quarter turn. -/
+theorem isVector_rotateFromToProj (a : G2) {b : G2} (hb : IsVector b) (v : G2) :
+    IsVector (rotateFromToProj a b v) :=
+  ((hb.smul _).smul _).add ((isVector_vec _ _).smul _)
+
 /-- **It is the composition of Step 2's two rotations:** `(R_b^{e₁})⁻¹ ∘ R_a^{e₁}`, turning `a`'s
     frame onto the x-axis and then the x-axis onto `b`'s frame. -/
 theorem rotateFromToProj_eq_unalign_align {a b v : G2} (hb : IsVector b) (hv : IsVector v) :

@@ -47,6 +47,11 @@ noncomputable def recip3 (a1 a2 a3 : G3) : G3 := mul (wedge a1 a2) (inverse (vol
 noncomputable def comb (a1 a2 a3 : G3) (x1 x2 x3 : ℝ) : G3 :=
   add (add (smul x1 a1) (smul x2 a2)) (smul x3 a3)
 
+/-- A combination of three vectors is a vector. -/
+theorem isVector_comb {a1 a2 a3 : G3} (h1 : IsVector a1) (h2 : IsVector a2) (h3 : IsVector a3)
+    (x1 x2 x3 : ℝ) : IsVector (comb a1 a2 a3 x1 x2 x3) :=
+  ((h1.smul x1).add (h2.smul x2)).add (h3.smul x3)
+
 /-- The forward map of `Frame.to_invertible_function`: `f(x) = Σ (x*e_i)*a_i`, sending `e_i ↦ a_i`. -/
 noncomputable def frameMap (a1 a2 a3 x : G3) : G3 := comb a1 a2 a3 (scalarProduct x e_1) (scalarProduct x e_2) (scalarProduct x e_3)
 

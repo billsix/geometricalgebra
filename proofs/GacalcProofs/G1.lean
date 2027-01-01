@@ -412,6 +412,28 @@ theorem inner_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) :
   unfold IsVector at ha hb
   simp only [inner_table, smul, scalarProduct, mul_table, one, ha, hb]; ext <;> ring
 
+/-- **For two vectors the dot product is their scalar product, as a scalar:** `inner_vec` under
+    the name `dot`. A statement about two vectors is written with `dot`; this and the two
+    theorems below are how its proof reaches the number. -/
+theorem dot_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : dot a b = smul (scalarProduct a b) one :=
+  inner_vec ha hb
+
+/-- **The number read out of the dot product of two vectors is their scalar product.** A proof
+    about `(dot a b).s` starts by rewriting with this. -/
+theorem dot_s_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : (dot a b).s = scalarProduct a b := by
+  rw [dot_vec ha hb]; simp only [smul, one, _root_.mul_one]
+
+/-- **The dot product of two vectors is the zero multivector exactly when their scalar product
+    is the number zero.** -/
+theorem dot_eq_zero_iff {a b : G1} (ha : IsVector a) (hb : IsVector b) :
+    dot a b = zero ↔ scalarProduct a b = 0 := by
+  rw [dot_vec ha hb]
+  constructor
+  · intro h
+    simpa only [smul, one, zero, _root_.mul_one] using congrArg G1.s h
+  · intro h
+    rw [h]; ext <;> simp only [smul, one, zero, MulZeroClass.zero_mul]
+
 /-- The fundamental identity `u v = u·v + u∧v`, degenerate: the wedge term is `0`. -/
 theorem vec_mul_eq_scalarProduct_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) :
     mul a b = add (smul (scalarProduct a b) one) (wedge a b) := by

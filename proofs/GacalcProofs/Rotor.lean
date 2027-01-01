@@ -55,6 +55,19 @@ noncomputable def rotorSandwich (R v : G2) : G2 := mul (mul R v) (reverse R)
 theorem sandwich_eq_rotorSandwich_of_isRotor {R : G2} (hR : IsRotor R) (v : G2) :
     sandwich R v = rotorSandwich R v := sandwich_eq_reverse_sandwich_of_isRotor hR v
 
+/-- The sandwich of a vector by an even versor is a vector (2D): the scalar and bivector parts of
+    `R*v*R⁻¹` vanish. -/
+theorem sandwich_evenVersor_vec_isVector {R : G2} (hR : IsEvenVersor R) {v : G2} (hv : IsVector v) :
+    IsVector (sandwich R v) := by
+  rw [eq_evenVersor_of_isEvenVersor hR, eq_vec_of_isVector hv]
+  refine ⟨?_, ?_⟩ <;>
+    simp only [sandwich, inverse, evenVersor, mul_table, reverse_table, smul, vec] <;> ring
+
+/-- The rotor sandwich of a vector is a vector. -/
+theorem isVector_rotorSandwich {R : G2} (hR : IsRotor R) {v : G2} (hv : IsVector v) :
+    IsVector (rotorSandwich R v) := by
+  rw [← sandwich_eq_rotorSandwich_of_isRotor hR]; exact sandwich_evenVersor_vec_isVector hR.1 hv
+
 -- twin: GacalcProofs.G2.rotorSandwich_normalize
 /-- **The bridge:** the rotor sandwich of the *normalized* versor equals the inverse sandwich of the
     un-normalized one, for EVERY `R` and `v`: `(R/|R|)*v*(R/|R|)~ = R*v*R̃ / |R|² = R*v*R⁻¹`. This is
@@ -186,6 +199,11 @@ noncomputable def rotorSandwich (R v : G3) : G3 := mul (mul R v) (reverse R)
 /-- For a rotor the versor sandwich `R*v*R⁻¹` IS the rotor sandwich (`R⁻¹ = R̃`). -/
 theorem sandwich_eq_rotorSandwich_of_isRotor {R : G3} (hR : IsRotor R) (v : G3) :
     sandwich R v = rotorSandwich R v := sandwich_eq_reverse_sandwich_of_isRotor hR v
+
+/-- The rotor sandwich of a vector is a vector. -/
+theorem isVector_rotorSandwich {R : G3} (hR : IsRotor R) {v : G3} (hv : IsVector v) :
+    IsVector (rotorSandwich R v) := by
+  rw [← sandwich_eq_rotorSandwich_of_isRotor hR]; exact sandwich_evenVersor_vec_isVector hR.1 hv
 
 -- twin: GacalcProofs.G3.rotorSandwich_normalize
 /-- **The bridge:** the rotor sandwich of the *normalized* versor equals the inverse sandwich of the

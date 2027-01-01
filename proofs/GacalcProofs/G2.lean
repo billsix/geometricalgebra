@@ -767,6 +767,28 @@ theorem inner_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :
   obtain ⟨hbs, hb12⟩ := hb
   simp only [inner_table, scalar, scalarProduct, mul_table, has, ha12, hbs, hb12]; ext <;> ring
 
+/-- **For two vectors the dot product is their scalar product, as a scalar:** `inner_vec` under
+    the name `dot`. A statement about two vectors is written with `dot`; this and the two
+    theorems below are how its proof reaches the number. -/
+theorem dot_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) : dot a b = scalar (scalarProduct a b) :=
+  inner_vec ha hb
+
+/-- **The number read out of the dot product of two vectors is their scalar product.** A proof
+    about `(dot a b).s` starts by rewriting with this. -/
+theorem dot_s_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) : (dot a b).s = scalarProduct a b := by
+  rw [dot_vec ha hb]; rfl
+
+/-- **The dot product of two vectors is the zero multivector exactly when their scalar product
+    is the number zero.** -/
+theorem dot_eq_zero_iff {a b : G2} (ha : IsVector a) (hb : IsVector b) :
+    dot a b = zero ↔ scalarProduct a b = 0 := by
+  rw [dot_vec ha hb]
+  constructor
+  · intro h
+    exact congrArg G2.s h
+  · intro h
+    rw [h]; rfl
+
 /-- **The fundamental identity `a b = a·b + a∧b`, for arbitrary vectors** (2D): for grade-1 `a`, `b`,
     the geometric product splits into its scalar (inner) part `a·b` and its pseudoscalar (outer) part
     `a∧b`. The 2D twin of the 𝒢₃ `mul_eq_scalarProduct_add_wedge`. -/

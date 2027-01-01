@@ -116,8 +116,7 @@ theorem proj_eq_magnitude_mul_cos {a b : G3} (ha : IsVector a) (hb : IsVector b)
     rejection, and the length of that product is the product of the lengths. -/
 theorem area_eq_base_mul_height {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (han : normSq a ≠ 0) : area a b = magnitude a * magnitude (reject a b) := by
-  have hr : IsVector (reject a b) := by
-    rw [reject_vec_eq ha hb han]; exact hb.sub (isVector_proj ha hb)
+  have hr : IsVector (reject a b) := isVector_reject ha hb han
   have hw : wedge a b = mul a (reject a b) := by
     rw [reject_vec_eq ha hb han, mul_reject_eq_wedge ha hb han]
   rw [area, hw, magnitude, normSq_mul_vec hr, Real.sqrt_mul (normSq_nonneg _), mul_comm]

@@ -279,6 +279,12 @@ theorem reject_vec_eq {a b : G2} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha
   have h := reject_vec_eq_coord a.c1 a.c2 b.c1 b.c2 ha'
   rwa [← eq_vec_of_isVector ha_isv, ← eq_vec_of_isVector hb_isv] at h
 
+/-- The rejection of a vector from a vector is a vector: the vector minus its projection
+    (`reject_vec_eq`), for `|a|² ≠ 0`. -/
+theorem isVector_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
+    IsVector (reject a b) := by
+  rw [reject_vec_eq ha hb han]; exact hb.sub (isVector_proj ha hb)
+
 /-- **The projection and the rejection meet at a right angle** (𝒢₂): `proj_a b · reject_a b = 0`, for
     vectors with `|a|² ≠ 0`. The projection is a number times `a`, and the rejection is ⊥ `a`. -/
 theorem proj_perp_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
@@ -295,7 +301,7 @@ theorem proj_perp_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : n
 theorem normSq_eq_proj_add_reject {a b : G2} (ha : IsVector a) (hb : IsVector b)
     (han : normSq a ≠ 0) : normSq b = normSq (proj a b) + normSq (reject a b) := by
   have hp : IsVector (proj a b) := isVector_proj ha hb
-  have hr : IsVector (reject a b) := by rw [reject_vec_eq ha hb han]; exact hb.sub hp
+  have hr : IsVector (reject a b) := isVector_reject ha hb han
   have hsum : add (proj a b) (reject a b) = b := by
     rw [reject_vec_eq ha hb han]; ext <;> simp only [add, sub] <;> ring
   rw [← normSq_add_of_perp hp hr (proj_perp_reject ha hb han), hsum]
