@@ -9,8 +9,9 @@
 
 **Created:** 2027-01-01
 
-**Depends on:** milestone 4 of `tasks/lean-audit-g1-g2-g3-against-gn.md`, which changes
-the definition of `project` that this is about (reached: `19da869f`)
+**Depends on:** milestone 4 of
+`tasks/archive/2027/01/01/lean-audit-g1-g2-g3-against-gn.md`, which changes the
+definition of `project` that this is about (reached: `19da869f`)
 
 ## BLUF
 

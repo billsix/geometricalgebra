@@ -129,10 +129,10 @@ and `python tools/check_one_step_proofs.py` finds no fault.
    <billsix@gmail.com>, 2027-01-01, taking the recommendation). This replaces the second
    half of decision 1. The names that say `dot` stay, and so does `dot` in a statement
    compared with zero or whose product is a multivector. Not done yet: it comes after
-   `tasks/lean-audit-g1-g2-g3-against-gn.md`, which edits the same files, and
-   `CLAUDE.md` and `tasks/reference/lean-ga-proof-architecture.md` ("Dot or scalar
-   product in a statement about two vectors") state the old form until then. With it,
-   `cosine_vec` of `G2` and `G3` no longer needs its second hypothesis, as
+   `tasks/archive/2027/01/01/lean-audit-g1-g2-g3-against-gn.md`, which edits the same
+   files, and `CLAUDE.md` and `tasks/reference/lean-ga-proof-architecture.md` ("Dot or
+   scalar product in a statement about two vectors") state the old form until then. With
+   it, `cosine_vec` of `G2` and `G3` no longer needs its second hypothesis, as
    `Gn.cosine_vec` does not.
 
 Judgment calls made while the maintainer was away, 2027-01-01:

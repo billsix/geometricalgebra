@@ -486,7 +486,8 @@ namespaces that no theorem of the `Gn` files ties to `Gn` (`--all` lists every o
 its ties); a definition that needs no tie is in `tools/lean_gn_tie_exemptions.toml` with
 its reason. It is a report and exits 0. Each Python operation's `Gn` definition and its
 ties: `tasks/reference/lean-python-operation-map.md`; the audit of every `G1`, `G2` and
-`G3` definition against this rule: `tasks/lean-audit-g1-g2-g3-against-gn.md`.
+`G3` definition against this rule:
+`tasks/archive/2027/01/01/lean-audit-g1-g2-g3-against-gn.md`.
 
 The table of the 82 theorems that have `scalarProduct` in their statement, by class:
 `tasks/reference/lean-scalar-product-statements.md`. The records:
