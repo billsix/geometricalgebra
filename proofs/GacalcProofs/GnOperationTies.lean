@@ -338,6 +338,22 @@ theorem toG3_rotorFromVectors (a b : Gn 3) :
     -- which is the definition of the rotor there
     _ = G3.rotorFromVectors (toG3 a) (toG3 b) := rfl
 
+/-! ## The grade predicates -/
+
+/-- A bivector of `Gn 2` is a bivector of `G2.lean`: the coefficients on the blades of grades 0 and
+    1 are zero. -/
+theorem isBivector_toG2 {B : Gn 2} (hB : IsBivector B) : G2.IsBivector (toG2 B) :=
+  ⟨hB _ (by decide), hB _ (by decide), hB _ (by decide)⟩
+
+/-- A bivector of `Gn 3` is a bivector of `G3.lean`. -/
+theorem isBivector_toG3 {B : Gn 3} (hB : IsBivector B) : G3.IsBivector (toG3 B) :=
+  ⟨hB _ (by decide), hB _ (by decide), hB _ (by decide), hB _ (by decide), hB _ (by decide)⟩
+
+/-- A trivector of `Gn 3` is a trivector of `G3.lean`. -/
+theorem isTrivector_toG3 {T : Gn 3} (hT : IsTrivector T) : G3.IsTrivector (toG3 T) :=
+  ⟨hT _ (by decide), hT _ (by decide), hT _ (by decide), hT _ (by decide), hT _ (by decide),
+    hT _ (by decide), hT _ (by decide)⟩
+
 end Gn
 
 end GacalcProofs

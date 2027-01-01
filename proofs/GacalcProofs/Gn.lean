@@ -389,6 +389,24 @@ theorem mul_eq_sum_gradePart_mul (A B : Gn n) :
 /-- A vector: only grade 1. -/
 def IsVector (a : Gn n) : Prop := ∀ S, S.card ≠ 1 → a S = 0
 
+/-- `A` is homogeneous of grade `r` (an `r`-vector): every coefficient on a blade of another grade
+    is zero. gacalc's `is_homogeneous_of_grade_r`; `0` qualifies for every `r`. -/
+def IsRVector (r : ℕ) (A : Gn n) : Prop := ∀ S, S.card ≠ r → A S = 0
+
+/-- A vector is an `r`-vector of grade 1. -/
+theorem isVector_iff_isRVector_one (a : Gn n) : IsVector a ↔ IsRVector 1 a := Iff.rfl
+
+/-- `A` is a scalar: homogeneous of grade 0. gacalc's `is_scalar`. -/
+def IsScalar (A : Gn n) : Prop := IsRVector 0 A
+
+/-- `B` is a bivector: homogeneous of grade 2. gacalc's `is_bivector`; its coordinate forms are
+    `G2.IsBivector` and `G3.IsBivector` (`isBivector_toG2`, `isBivector_toG3`). -/
+def IsBivector (B : Gn n) : Prop := IsRVector 2 B
+
+/-- `T` is a trivector: homogeneous of grade 3. gacalc's `is_trivector`; its coordinate form is
+    `G3.IsTrivector` (`isTrivector_toG3`). -/
+def IsTrivector (T : Gn n) : Prop := IsRVector 3 T
+
 theorem IsVector.add {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : IsVector (a + b) :=
   fun S hS => by simp [ha S hS, hb S hS]
 theorem IsVector.sub {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : IsVector (a - b) :=
