@@ -236,7 +236,8 @@ and the reciprocal frame's `frameMap`, `invReciprocal`, `peelLast`, `peelMid` an
 - `cos_between a b` is `scalarProduct a b / (magnitude a * magnitude b)`. Its doc
   comment says "from the inner product", and the page writes `a · b`. It is a definition
   about two vectors written with the scalar product.
-- `proj` is rewritten by `tasks/lean-g2-g3-operations-as-the-general-formula.md`, as
+- `proj` is rewritten by
+  `tasks/archive/2027/01/01/lean-g2-g3-operations-as-the-general-formula.md`, as
   `mul (inner b a) (inverse a)`.
 - `normSq a` is `(mul a (reverse a)).s`, and `magnitude` its root. They are written with
   neither name. Hestenes defines the magnitude with the scalar product and the reverse

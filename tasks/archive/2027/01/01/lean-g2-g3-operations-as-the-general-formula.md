@@ -87,4 +87,4 @@ declarations pass the axioms gate at the third), and
    `tasks/reference/reduction-to-natural-basis.md`. Check: the format gate, and
    `python tools/check_lean_arch_doc_names.py` listed none of the new names as absent.
    Commit: `8015cc29`.
-5. **One voice:** this document as a done-record.
+5. **One voice:** this document as a done-record. Commit: `b08691cf`.

@@ -33,7 +33,8 @@ way), and a chain for the inverse of a versor.
 **The open question** was whether the `G2` and `G3` definitions should be rewritten as
 the general formulas. The recommendation was to leave them until some operations were
 done, and the agent left all of them; nothing here depends on the answer. It moved, with
-what was learned, to `tasks/lean-g2-g3-operations-as-the-general-formula.md`.
+what was learned, to
+`tasks/archive/2027/01/01/lean-g2-g3-operations-as-the-general-formula.md`.
 
 The proof gate went from 1592 declarations to 1658. No existing definition or statement
 changed.

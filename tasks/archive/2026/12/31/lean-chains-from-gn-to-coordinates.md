@@ -42,8 +42,8 @@ Each step's commits are in its own record.
   `tasks/archive/2026/12/31/lean-gn-definitions-for-dual-inverse-projection.md`: the
   inverse, projection, rejection, reflection, sandwich and dual, with their bridges and
   chains. Its open question is now
-  `tasks/lean-g2-g3-operations-as-the-general-formula.md`. Proof gate: 1658
-  declarations.
+  `tasks/archive/2027/01/01/lean-g2-g3-operations-as-the-general-formula.md`. Proof
+  gate: 1658 declarations.
 - **9. Python twins.**
   `tasks/archive/2026/12/31/python-twins-for-the-unrolled-lean-definitions.md`: every
   `_table` theorem, the two expansions by grades, and the main results of
@@ -58,7 +58,8 @@ Each step's commits are in its own record.
   maintainer's revision: `tasks/book-geometric-product-by-grades-then-distribution.md`
   and `tasks/book-pages-for-chains-from-gn-to-coordinates.md`.
 - **The question step 7 raised,** whether `proj` in `G2` and `G3` should be defined by
-  the general formula: `tasks/lean-g2-g3-operations-as-the-general-formula.md`.
+  the general formula:
+  `tasks/archive/2027/01/01/lean-g2-g3-operations-as-the-general-formula.md`.
 - **The release** that waited for this branch:
   `tasks/archive/2026/12/31/release-0.4.0-with-gl-state.md`.
 
