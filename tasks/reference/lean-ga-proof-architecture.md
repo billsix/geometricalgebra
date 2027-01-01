@@ -288,8 +288,8 @@ tracked files, made with a throwaway script, and is not a build result.
 | `cross` | `Cross.lean` | (a), `dual (wedge a b)` | none; `Gn.Dim3.dual_outer_coords` is its coordinate formula from `dual (outer a b)` | 4 |
 | `inverse`, `sandwich`, `IsRotor` | `Sandwich.lean` | (a) | `toG2_inverse`, `toG2_sandwich` and the `toG3_` two, from `Gn.inverse` and `Gn.sandwich`; none for `IsRotor` | 53, 24, — |
 | `evenVersor`, `IsEvenVersor` | `Sandwich.lean` | (d) | none | — |
-| `proj` | `Projection2D.lean`, `Projection3D.lean` | (c): the vector formula `(b·a / a·a) * a`, where Hestenes has `(A·B)*B⁻¹` | `toG2_project`, `toG3_project`, for vectors, from `Gn.project`, which is `(A·B)*B⁻¹` | 28 |
-| `reject`, `project_onto`, `proj_plane` | the same two | (a), `(a∧B)*B⁻¹` and `(a·B)*B⁻¹` | `toG2_reject`, `toG3_reject`, all multivectors; `toG3_project_plane` for `project_onto`; none for `proj_plane` | 15, 5, — |
+| `proj` | `Projection2D.lean`, `Projection3D.lean` | (a), `(b·a)*a⁻¹` with `inner`; for two vectors it is `(b·a / a·a) * a` (`proj_vec_eq`) | `toG2_project`, `toG3_project`, for vectors, from `Gn.project`, which is `(A·B)*B⁻¹` | 4; 36 proofs rewrite with `proj_vec_eq` |
+| `reject`, `project_onto`, `proj_plane` | the same two | (a), `(a∧B)*B⁻¹` and `(a·B)*B⁻¹` with `inner`; for a vector and a bivector `project_onto` has `inner_vb` (`project_onto_vb_eq`) | `toG2_reject`, `toG3_reject`, `toG3_project_plane` for `project_onto`, all three for all multivectors; none for `proj_plane` | 15, 1, — |
 | `inner_vb` | `Projection3D.lean` | (c): three fields of `mul a b`, the vector-with-bivector case of the inner product | `inner` | 8 |
 | `reflectVec`, `reflectPlane` | `Reflect.lean` | (a) | `toG2_reflect`, `toG3_reflect`, `toG3_reflect_plane`, from `Gn.reflect` | 8, — |
 | `cos_between`, `sin_between` | `Trig.lean` | (a) | theorems, not definitions (`GnAngle.lean`) | 24, 9 |
@@ -308,10 +308,14 @@ What the two tables say:
   `reverse` were three more until 2026-12-31): `rVectorPart`, and the two sign maps of
   `GeneralInverse.lean`. `mul` is the root: 224 theorems unfold it, and
   `toG2_mul`/`toG3_mul` already tie it to the rule.
-- Five are narrower than they need to be: the contractions (grades as arguments),
-  `signedArea`/`signedVolume`/`signed_sin_between` (a field read), `inner_vb` and `proj`
-  (one grade case of a general operation; `inner_vb_eq_inner` ties the first to
-  `inner`), `conjNorm`. `scalarProduct` was the sixth while its name was `dot`.
+- Four are narrower than they need to be: the contractions (grades as arguments),
+  `signedArea`/`signedVolume`/`signed_sin_between` (a field read), `inner_vb` (one grade
+  case of a general operation; `inner_vb_eq_inner` ties it to `inner`), `conjNorm`.
+- `proj` and `project_onto` are the formula of `Gn.project`, `(A·B)*B⁻¹` with `inner`. A
+  proof about vectors rewrites with `proj_vec_eq` (`proj a b = (b·a / a·a) * a`, both
+  vectors) or `project_onto_vb_eq` (a vector and a bivector) before it does anything
+  else, so every theorem that does so has both `IsVector` hypotheses. Record:
+  `tasks/archive/2027/01/01/lean-g2-g3-operations-as-the-general-formula.md`.
 - Everything else is either written from other operations, as Hestenes writes it, or is
   coordinates on purpose. So a change to `wedge`, and a new `inner`, reach the (a) rows
   through their definitions with no edit to those definitions.
@@ -391,10 +395,11 @@ The proofs split into two layers, and keeping the split clean is what makes them
 
 The **squared magnitude** `normSq = ⟨A Ã⟩` (NOT the `√` magnitude — proofs stay squared
 to avoid `√`) and the `scalarProduct`/`wedge` **bilinearity lemmas** are what enable
-this. Concrete example: G2 `reject_perp` went from a `vec`-form `field_simp` bash to
-`rw [scalarProduct_sub_left, proj, scalarProduct_smul_left]; field_simp; ring` —
-coordinate-free and general in `a, b`. **Write proofs structurally; let only the leaves
-touch coordinates.** (Follow-up audit:
+this. Concrete example: G2 `reject_perp_scalarProduct` went from a `vec`-form
+`field_simp` bash to
+`rw [scalarProduct_sub_left, proj_vec_eq ha hb, scalarProduct_smul_left]; field_simp; ring`
+— coordinate-free, for any two vectors `a`, `b`. **Write proofs structurally; let only
+the leaves touch coordinates.** (Follow-up audit:
 `tasks/archive/2026/09/30/lean-proofs-make-coordinate-free.md`.)
 
 ### Coordinates only when needed: the rule in full
@@ -1225,8 +1230,8 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   the 2D bootstrap) that had no theorem:
 
   - `proj_eq_scalarProduct_mul_inverse` (`proj a b = (b·a)*a⁻¹`, projection of `b` onto
-    `a` through the product, for a vector `a`; no nonzero hypothesis, since both sides
-    divide by `|a|²`).
+    `a` through the product, with `b·a` the number `scalarProduct b a`, for vectors `a`
+    and `b`; it is the definition of `proj` with `inner_vec` applied).
   - Step 3's rotation from `a` to `b` of every vector, `rotateFromToProj a b v`: `v`'s
     coordinates with `a` rotated onto `e₁` (`alignNB a v`) rebuilt along `b̂` and
     `rot90 b̂`. Its theorems:

@@ -102,8 +102,8 @@ The method is valid because **projection and rejection commute with a plane rota
 `proofs/GacalcProofs/NaturalBasis.lean`:
 
 - `proj_rotXY_equivariant` / `proj_rotXZ_equivariant`: `proj (R a) (R b) = R (proj a b)`
-  for a plane rotation `R` (`rotXY`/`rotXZ`, when `cos²(θ) + sin²(θ) = 1`, proved via
-  `rotXY_preserves_scalarProduct`).
+  for vectors `a`, `b` and a plane rotation `R` (`rotXY`/`rotXZ`, when
+  `cos²(θ) + sin²(θ) = 1`, proved via `rotXY_preserves_scalarProduct`).
 - `vecReject_rotXY_equivariant`: the same for the vector rejection `b − proj_a b`.
 
 Equivariance is exactly the statement "doing it in the rotated frame and rotating back =
@@ -271,8 +271,8 @@ green, `sorry`-free).
 - **The derived route equals the canonical one, as one theorem:** `projectNB a b`
   (`alignNB` — the two rotations with `(cos, sin)` read off `b`, `xyMagnitude` — then
   keep the aligned `a`'s x-component, then `unalignNB`) satisfies `projectNB_eq_proj`
-  (`= proj b a`, for any nonzero vector `b`, the `e₃` axis included; `a` any
-  multivector), via `proj_onto_x_axis` (`proj (m·e₁) v = (v₁,0,0)`), `alignNB_self`
+  (`= proj b a`, for a vector `a` and any nonzero vector `b`, the `e₃` axis included),
+  via `proj_onto_x_axis` (`proj (m·e₁) v = (v₁,0,0)`), `alignNB_self`
   (`alignNB b b = |b| * e₁`), the equivariance lemmas, and the inverses
   `rotXY_inv`/`rotXZ_inv` (negated sine undoes a plane rotation).
   `rejectNB = a − projectNB` gives `rejectNB_eq_vecReject` and `rejectNB_eq_reject` (=
@@ -295,12 +295,12 @@ components) with `rotPlane_smul`/`rotPlane_sub` (linearity),
 `rotPlane_inv` (negated sine undoes it), and `proj_onto_x_axis`
 (`proj (m·e₁) v = (v₁,0)`). The derived route equals the canonical one as one theorem:
 `projectNB a b` (`alignNB` → keep the aligned `a`'s x-component → `unalignNB`) satisfies
-**`projectNB_eq_proj`** (`= proj b a`, for a nonzero vector `b`; `a` any multivector),
-with `rejectNB = a − projectNB` giving `rejectNB_eq_vecReject` and
-**`rejectNB_eq_reject`** (= Hestenes `reject b a` for vectors, via the division-free
-structural `reject_vec_eq`). The Python `naturalbasis.project_nb`/`reject_nb` remain
-𝒢₃-only; the 2D case is shown directly against `g2`'s `projected_onto` in the companion
-notebook (a genuine 𝒢₂ `project_nb` is deferred with the rest of the 3D/code work).
+**`projectNB_eq_proj`** (`= proj b a`, for a vector `a` and a nonzero vector `b`), with
+`rejectNB = a − projectNB` giving `rejectNB_eq_vecReject` and **`rejectNB_eq_reject`**
+(= Hestenes `reject b a` for vectors, via the division-free structural `reject_vec_eq`).
+The Python `naturalbasis.project_nb`/`reject_nb` remain 𝒢₃-only; the 2D case is shown
+directly against `g2`'s `projected_onto` in the companion notebook (a genuine 𝒢₂
+`project_nb` is deferred with the rest of the 3D/code work).
 
 **2D — rotate from direction `a` to direction `b`** (`RotateFromTo2D.lean`, the book's
 `proof-rotate-from-a-to-b.rst`): the same natural-basis idea applied to *rotation* —
@@ -320,16 +320,17 @@ rotor) is the later payoff, written up in `book/docs/rotation-from-vectors.rst`
 **The uniform 3-rotation tool** (`CrossNaturalBasis.lean`): `rotYZ` (the third plane
 rotation, e₂ * e₃ about `e₁`) + its toolkit (`rotYZ_apply`/`rotYZ_vec`/`rotYZ_fixes_e1`/
 `rotYZ_aligns_yz`/`rotYZ_inv`, the `rotXY_vec`/`rotXZ_vec` companions, and
-`isVector_rotXY`/`XZ`/`YZ`); `reduceToPlane` (`rotYZ ∘ rotXZ ∘ rotXY`) with
-`reduceToPlane_a_on_e1` (`a ↦ |a| * e₁`) and `reduceToPlane_b_in_plane` (reduced `b` has
-`.c3 = 0` — so **both** vectors are in the e₁ * e₂ plane); equivariance of the cross
-product under all three rotations (`cross_rotXY/XZ/YZ_equivariant`, and for the whole
-reduction `cross_reduceToPlane_equivariant`); the elementary 2-D evaluation in the
-reduced frame, `cross_reduced` (`cross (|a| * e₁) (b₁,b₂,0) = (0,0,|a| * b₂)`); and the
-way back, `unreduceToPlane` with `unreduceToPlane_reduceToPlane`, ending in
-`cross_via_reduction`. The file proves the reduction for the cross product only:
-projection and rejection are reduced in `NaturalBasis.lean` with two rotations
-(`proj_rotXY_equivariant`, `proj_rotXZ_equivariant`, `vecReject_rotXY_equivariant`).
+`isVector_rotYZ`; `isVector_rotXY` and `isVector_rotXZ` are in `NaturalBasis.lean`);
+`reduceToPlane` (`rotYZ ∘ rotXZ ∘ rotXY`) with `reduceToPlane_a_on_e1` (`a ↦ |a| * e₁`)
+and `reduceToPlane_b_in_plane` (reduced `b` has `.c3 = 0` — so **both** vectors are in
+the e₁ * e₂ plane); equivariance of the cross product under all three rotations
+(`cross_rotXY/XZ/YZ_equivariant`, and for the whole reduction
+`cross_reduceToPlane_equivariant`); the elementary 2-D evaluation in the reduced frame,
+`cross_reduced` (`cross (|a| * e₁) (b₁,b₂,0) = (0,0,|a| * b₂)`); and the way back,
+`unreduceToPlane` with `unreduceToPlane_reduceToPlane`, ending in `cross_via_reduction`.
+The file proves the reduction for the cross product only: projection and rejection are
+reduced in `NaturalBasis.lean` with two rotations (`proj_rotXY_equivariant`,
+`proj_rotXZ_equivariant`, `vecReject_rotXY_equivariant`).
 
 **Step 3 — the general rotation from project/reject** (`ProjectionRotation3D.lean`):
 `projRotation f t v = (project_{f∧t} v)·f̂·t̂ + reject_{f∧t} v` (mirrors the Python

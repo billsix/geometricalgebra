@@ -53,10 +53,13 @@ is the Lean gate on the whole tree: `make shell-exec CMD="bash proofs/check.sh"`
 `[lean] OK` and exits 0.
 
 1. **`G2.proj` is `mul (inner b a) (inverse a)`.** A theorem states the former
-   definition, `(b·a / a·a)*a`, for a vector `a`, and the proofs of `G2` that unfolded
-   `proj` use it.
+   definition, `(b·a / a·a)*a`, for two vectors (`proj_vec_eq`), and the proofs of `G2`
+   that unfolded `proj` use it. Commit: `720f8351`.
 2. **`G3.proj` is the same formula,** with its theorem, and the proofs of `G3` follow.
-3. **`G3.project_onto` is written with `inner`** where it had `inner_vb`.
+   Commit: `351ed058`.
+3. **`G3.project_onto` is written with `inner`** where it had `inner_vb`
+   (`project_onto_vb_eq` is the former form, for a vector and a bivector). Commit:
+   `3d208f2a`.
 4. **Documents.** The rows of `tasks/reference/lean-ga-proof-architecture.md` that
    describe `proj` and `project_onto`, and whatever else names the former definitions.
    Check: the format gate, and `python tools/check_lean_arch_doc_names.py` reports no
