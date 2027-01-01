@@ -138,10 +138,13 @@ and `python tools/check_one_step_proofs.py` (no fault); for 1 and 2 also
    report's count falls to 0. Reached 2027-01-01:
    `195 definitions read, 0 with no tie and no exemption`. In 𝒢₃, rejecting one vector
    at a time is proved equal to rejecting the plane
-   (`G3.reject_reject_eq_reject_wedge`).
+   (`G3.reject_reject_eq_reject_wedge`). Commit: `9082fa4b`.
 6. **The theorems** (step 5 of the plan): for each theorem of `G1`, `G2` and `G3` with a
-   theorem of the same name in `Gn` (9, 31 and 31 of them), the two statements compared;
-   the rest listed by file.
+   theorem of the same name in `Gn`, the two statements compared; the rest listed by
+   file. Check: every pair has a verdict in "The theorems", and
+   `theorem_names.py --files` prints the rest. Reached 2027-01-01, with 12, 35 and 36
+   pairs: the 9, 31 and 31 first counted left out the theorems declared `protected` or
+   `@[simp]`.
 7. **One voice:** this document as a done-record, and the reference documents read
    through.
 
@@ -162,6 +165,32 @@ The record has the detail. In short:
 - **26 definitions are stated by the book or Python for one kind of argument** and stay
   (decision 1).
 - **102 are the same as `Gn`** for every argument, and 44 are helpers of this project.
+
+## The theorems
+
+The pairs of milestone 6, 40 names in `Gn`, by what the comparison found:
+
+- **The same statement** with the dimension filled in, for 35 names (an operation, a sum
+  over the grades, a power of −1 or a `∑ i` written out). `wedge_antisymm` has `a` and
+  `b` exchanged and `magnitudeSquared_mul_vec` its two factors, which say the same.
+  `wedge_vec` in `G1` says the wedge is 0, which is the grade-2 part there.
+- **`Gn` was narrower, repaired:** `scalarProduct_comm` asked for two vectors in `Gn`
+  and for nothing in `G2` and `G3`. It holds for all multivectors in all three.
+- **`G2` and `G3` are narrower than `Gn`:** `cosine_vec` asks for two vectors, and in
+  `Gn` only for the first. They need the second because they write the number as
+  `(dot a b).s`; it goes when `tasks/lean-restate-vector-theorems-with-dot.md` writes
+  `scalarProduct a b`.
+- **The same name for two statements:** `project_add_reject` is about a vector blade in
+  `Gn` and about a plane in `G3` (for a vector blade `G3` has `reject_vec_eq`);
+  `reject_vec` and `reverse_vec` are about vectors in `Gn` and about the coordinates of
+  `vec` in `G2` and `G3`. All are true; none was renamed.
+
+The theorems with no theorem of the same name in `Gn`, 38 in `G1`, 294 in `G2` and 422
+in `G3`, are counted by file by `theorem_names.py --files`, and named by
+`theorem_names.py --list G2`. Most are about objects that `Gn` does not have (the
+bootstrap in coordinates, the student's trigonometric forms, the Mathlib bridges) or are
+coordinate steps; the names are what was compared, so a law that `Gn` states under
+another name is among them.
 
 ## Decisions
 

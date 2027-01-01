@@ -473,7 +473,7 @@ theorem mul_eq_inner_sub_outer {a b : Gn n} (ha : IsVector a) (hb : IsVector b) 
     -- the dot product of two vectors is their scalar product, as a scalar
     _ = scalarProduct a b • 1 + wedge a b := by rw [dot_vec ha hb]
     -- the number does not care about the order
-    _ = scalarProduct b a • 1 + wedge a b := by rw [scalarProduct_comm ha hb]
+    _ = scalarProduct b a • 1 + wedge a b := by rw [scalarProduct_comm a b]
     -- the wedge changes sign
     _ = scalarProduct b a • 1 + -wedge b a := by rw [wedge_antisymm hb ha]
     -- the wedge is the outer product

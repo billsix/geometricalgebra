@@ -541,8 +541,8 @@ theorem reverse_mul_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
     reverse (a * b) = b * a := by
   rw [reverse_mul, reverse_vec ha, reverse_vec hb]
 
-theorem scalarProduct_comm {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : scalarProduct a b = scalarProduct b a := by
-  rw [scalarProduct, scalarProduct, ← reverse_mul_vec ha hb]; simp [reverse]
+theorem scalarProduct_comm (a b : Gn n) : scalarProduct a b = scalarProduct b a :=
+  scalar_mul_comm a b
 
 /-- The wedge changes sign when the vectors swap. -/
 theorem wedge_antisymm {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
@@ -554,13 +554,13 @@ theorem wedge_antisymm {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
 /-- **`a·b = ½(ab + ba)`** (H&S). -/
 theorem dot_is_sym_part {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
     (1 / 2 : ℝ) • (a * b + b * a) = dot a b := by
-  rw [dot_vec ha hb, mul_eq_dot_add_wedge ha hb, dot_vec ha hb, mul_eq_dot_add_wedge hb ha, dot_vec hb ha, wedge_antisymm ha hb, scalarProduct_comm hb ha]
+  rw [dot_vec ha hb, mul_eq_dot_add_wedge ha hb, dot_vec ha hb, mul_eq_dot_add_wedge hb ha, dot_vec hb ha, wedge_antisymm ha hb, scalarProduct_comm b a]
   module
 
 /-- **`a∧b = ½(ab − ba)`** (H&S). -/
 theorem wedge_is_antisym_part {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
     (1 / 2 : ℝ) • (a * b - b * a) = wedge a b := by
-  rw [mul_eq_dot_add_wedge ha hb, dot_vec ha hb, mul_eq_dot_add_wedge hb ha, dot_vec hb ha, wedge_antisymm ha hb, scalarProduct_comm hb ha]
+  rw [mul_eq_dot_add_wedge ha hb, dot_vec ha hb, mul_eq_dot_add_wedge hb ha, dot_vec hb ha, wedge_antisymm ha hb, scalarProduct_comm b a]
   module
 
 /-- **`a*a = |a|²`**: a vector times itself is a plain number, since `a∧a = −(a∧a)`. -/

@@ -30,7 +30,7 @@ theorem perp_iff_scalarProduct_eq_zero {u w : Gn n} (hu : IsVector u) (hw : IsVe
     have h1 : (u + w) * (u + w) = u * u + (u * w + w * u) + w * w := by noncomm_ring
     have h2 : scalarProduct (u + w) (u + w) = scalarProduct u u + (scalarProduct u w + scalarProduct w u) + scalarProduct w w := by
       simp only [scalarProduct, h1, add_apply]
-    rw [← scalarProduct_self (hu.add hw), h2, scalarProduct_comm hw hu, scalarProduct_self hu, scalarProduct_self hw]; ring
+    rw [← scalarProduct_self (hu.add hw), h2, scalarProduct_comm w u, scalarProduct_self hu, scalarProduct_self hw]; ring
   rw [Perp, h]; constructor <;> intro h' <;> linarith
 
 /-- **`θ` is the angle between `a` and `b`**, as a geometry class says it: drop the perpendicular `r`
@@ -116,13 +116,13 @@ theorem existsUnique_angle {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (ha0
     · have hs : 0 ≤ Real.sin (Real.arccos c) :=
         Real.sin_nonneg_of_nonneg_of_le_pi (Real.arccos_nonneg c) (Real.arccos_le_pi c)
       have hperp : Perp (k • a) (b - k • a) := by
-        rw [perp_iff_scalarProduct_eq_zero (ha.smul k) hr, scalarProduct_comm (ha.smul k) hr, scalarProduct_smul_right,
-          scalarProduct_comm hr ha, scalarProduct_sub_right, scalarProduct_smul_right, scalarProduct_self ha, hkd, sub_self, mul_zero]
+        rw [perp_iff_scalarProduct_eq_zero (ha.smul k) hr, scalarProduct_comm (k • a) (b - k • a), scalarProduct_smul_right,
+          scalarProduct_comm (b - k • a) a, scalarProduct_sub_right, scalarProduct_smul_right, scalarProduct_self ha, hkd, sub_self, mul_zero]
       have hpyth : magnitudeSquared b = magnitudeSquared (k • a) + magnitudeSquared (b - k • a) := by
         rw [← hperp]; congr 1; abel
       have hka : magnitudeSquared (k • a) = (magnitude b * c) ^ 2 := by
         have : magnitudeSquared (k • a) = k ^ 2 * magnitudeSquared a := by
-          rw [← scalarProduct_self (ha.smul k), scalarProduct_smul_right, scalarProduct_comm (ha.smul k) ha, scalarProduct_smul_right,
+          rw [← scalarProduct_self (ha.smul k), scalarProduct_smul_right, scalarProduct_comm (k • a) a, scalarProduct_smul_right,
             scalarProduct_self ha]; ring
         rw [this, hk, ← magnitude_sq a]; field_simp
       rw [← sq_eq_sq₀ (magnitude_nonneg _) (mul_nonneg hmb.le hs), mul_pow, Real.sin_sq, hcos,

@@ -17,11 +17,12 @@
 A theorem of ``G2`` or ``G3`` that states a law of the algebra usually has a theorem of
 the same name in ``Gn``.  This counts, for each of ``G1``, ``G2`` and ``G3``, the
 theorems whose name is also a theorem of the ``Gn`` namespace, and with ``--list NS``
-prints the names of that namespace that ``Gn`` lacks.  It compares names only; it does
+prints the names of that namespace that ``Gn`` lacks, by file.  With ``--files`` it
+prints, for each file, how many such theorems each namespace has there.  It compares names only; it does
 not compare statements.
 
 Run from the repository root:
-``python tasks/adhoc/lean-audit-g1-g2-g3-against-gn/theorem_names.py [--list G3]``
+``python tasks/adhoc/lean-audit-g1-g2-g3-against-gn/theorem_names.py [--list G3 | --files]``
 """
 
 from __future__ import annotations
@@ -36,13 +37,16 @@ PROOFS: pathlib.Path = REPO / "proofs" / "GacalcProofs"
 
 # `namespace GacalcProofs.G2` or `end G2`, alone on a line; group 1 says which, group 2 the name
 NAMESPACE: re.Pattern[str] = re.compile(r"^(namespace|end)\s+([A-Za-z0-9_.]+)\s*$")
-# a theorem at the start of a line: `theorem wedge_comm (a b : G2) ...`; group 1 is its name
-THEOREM: re.Pattern[str] = re.compile(r"^theorem\s+([A-Za-z0-9_'.]+)")
+# a theorem at the start of a line, perhaps with an attribute or `protected` before it:
+# `theorem wedge_comm (a b : G2)`, `@[simp] theorem zero_apply`, `protected theorem one_mul`;
+# group 1 is its name
+THEOREM: re.Pattern[str] = re.compile(r"^(?:@\[[^\]]*\]\s+)?(?:protected\s+)?theorem\s+([A-Za-z0-9_'.₁₂₃]+)")
 
 
 def main() -> None:
     """Print the counts, or the names one namespace has and ``Gn`` lacks."""
     names: collections.defaultdict[str, set[str]] = collections.defaultdict(set)
+    file_of: dict[tuple[str, str], str] = {}
     path: pathlib.Path
     for path in sorted(PROOFS.glob("*.lean")):
         stack: list[str] = []
@@ -63,9 +67,20 @@ def main() -> None:
             theorem: re.Match[str] | None = THEOREM.match(line)
             if theorem is not None and stack:
                 names[stack[-1]].add(theorem[1])
+                file_of[stack[-1], theorem[1]] = path.name
     if "--list" in sys.argv[1:]:
         wanted: str = sys.argv[sys.argv.index("--list") + 1]
-        print("\n".join(sorted(names[wanted] - names["Gn"])))
+        print("\n".join(sorted(f"{file_of[wanted, name]}: {name}" for name in names[wanted] - names["Gn"])))
+        return
+    if "--files" in sys.argv[1:]:
+        counts: collections.Counter[tuple[str, str]] = collections.Counter(
+            (file_of[namespace, name], namespace)
+            for namespace in ("G1", "G2", "G3")
+            for name in names[namespace] - names["Gn"]
+        )
+        file: str
+        for file in sorted({key[0] for key in counts}):
+            print(f"| `{file}` | " + " | ".join(str(counts[file, g] or "—") for g in ("G1", "G2", "G3")) + " |")
         return
     coordinate: str
     for coordinate in ("G1", "G2", "G3"):
