@@ -1,8 +1,9 @@
 # Lean: restate the theorems about two vectors with `dot`
 
-**Status:** in progress: `G1`, `G2` and `G3` are done; `Gn` keeps `scalarProduct`
-(decision 4); five definitions wait on question 2 below (go-ahead: William Emerison Six
-<billsix@gmail.com>, 2027-01-01)
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>,
+2027-01-01): `G1`, `G2` and `G3` say `dot`, and return to `scalarProduct` for the number
+(decision 5); `Gn` keeps `scalarProduct` (decision 4); five definitions wait on the
+question below
 
 **Priority:** 7
 
@@ -84,7 +85,7 @@ and `python tools/check_one_step_proofs.py` finds no fault.
   `Gn.Dim2.projection_coefficient`, `Gn.Dim3.projection_coefficient`,
   `Gn.perp_mul_wedgeList`, `Gn.exists_span_add_scalarProduct_eq_zero`; and
   `Gn.scalarProduct_eq_magnitude_mul_cos`, `Gn.scalarProduct_eq_zero_of_mem_span` and
-  `Gn.cosine_vec`, which also lack a vector hypothesis on one operand. Question 1.
+  `Gn.cosine_vec`, which also lack a vector hypothesis on one operand. Decision 4.
 - **`G3.scalarProduct_reject_plane_reject_line`** (`ReciprocalFrame3D.lean`): the
   evidence that `reject a1 a2` is a vector needs
   `magnitudeSquared_ne_zero_of_wedge_left`, proved in `ProjectionRotation3D.lean`, which
@@ -93,7 +94,7 @@ and `python tools/check_one_step_proofs.py` finds no fault.
 - **Five definitions** that use `scalarProduct` on what the book takes as vectors:
   `frameMap`, `invReciprocal`, `peelLast`, `peelMid`, `peelFirst`
   (`ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean`). Each takes any multivector, so
-  re-spelling it with `(dot …).s` would change its value off the vectors. Question 2,
+  re-spelling it with `(dot …).s` would change its value off the vectors. Question 1,
   and `tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md`.
 - **About 30 wrappers** `((dot_eq_zero_iff …).mp …)` and `.mpr` that the codemod left
   where a proof hands a fact from one restated theorem to another. They are correct;
@@ -120,8 +121,15 @@ and `python tools/check_one_step_proofs.py` finds no fault.
    statement whose product is a multivector or is compared with zero still says `dot`
    (decision 1). So the 14 theorems of `Gn` under "What is left" whose product is a
    number keep their form; of those, one compared with zero is still to be restated with
-   `dot`. Whether `G2` and `G3`, which write `(dot a b).s` for the number since decision
-   1, should say `scalarProduct a b` too is question 1.
+   `dot`. `G1`, `G2` and `G3` follow (decision 5).
+5. **`G1`, `G2` and `G3` write that number as `scalarProduct a b` too,** in place of
+   `(dot a b).s`, so that the four algebras read alike (William Emerison Six
+   <billsix@gmail.com>, 2027-01-01, taking the recommendation). This replaces the second
+   half of decision 1. The names that say `dot` stay, and so does `dot` in a statement
+   compared with zero or whose product is a multivector. Not done yet: it comes after
+   `tasks/lean-audit-g1-g2-g3-against-gn.md`, which edits the same files, and
+   `CLAUDE.md` and `tasks/reference/lean-ga-proof-architecture.md` ("Dot or scalar
+   product in a statement about two vectors") state the old form until then.
 
 Judgment calls made while the maintainer was away, 2027-01-01:
 
@@ -132,18 +140,11 @@ Judgment calls made while the maintainer was away, 2027-01-01:
 - The four `sandwich_preserves_scalarProduct` and
   `rotorSandwich_preserves_scalarProduct` theorems keep their form: they hold for any
   two multivectors.
-- `Gn.cosine_vec` is stated with `scalarProduct` and a hypothesis on `a` only, until
-  question 1 is answered.
+- `Gn.cosine_vec` is stated with `scalarProduct` and a hypothesis on `a` only.
 
 ## Open questions
 
-1. Decision 4 settles `Gn`. `G1`, `G2` and `G3` write the same number as `(dot a b).s`
-   (decision 1, earlier the same day, about 100 theorems). Should those be changed to
-   `scalarProduct a b` as well, so that all four algebras read alike? The recommendation
-   is yes, for the number form only: `(dot a b).s` was chosen for a reason that no
-   longer holds once `Gn` says `scalarProduct`, and the change is mechanical. The names
-   (`…dot…`) and the forms compared with zero would stay.
-2. For `frameMap`, `invReciprocal` and the peel, which are defined on all of `G2` and
+1. For `frameMap`, `invReciprocal` and the peel, which are defined on all of `G2` and
    `G3` with formulas the book gives for vectors: (a) leave them until
    `tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md` decides
    each, or (b) re-spell them now with `(dot …).s`? The recommendation is (a).
