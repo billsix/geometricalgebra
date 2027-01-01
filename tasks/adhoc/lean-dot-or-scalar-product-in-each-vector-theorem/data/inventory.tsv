@@ -1,12 +1,12 @@
 file	line	namespace	kind	name	twin	isvector_hypotheses	uses_in_hypotheses	hypothesis_operands	uses_in_conclusion	conclusion_operands	proof_unfolds	proof_lemma_mentions
-Bootstrap2D.lean	37	G2	theorem	proj_eq_scalarProduct_mul_inverse		a	0		1	b · a [?b | vector | wrapped]	0	1
-Bootstrap2D.lean	48	G2	theorem	mul_proj_eq_scalarProduct	twin	a,b	0		1	a · b [vector | vector | wrapped]	0	3
-Bootstrap2D.lean	60	G2	theorem	mul_reject_eq_wedge	twin	a,b	0		0		0	3
-Bootstrap2D.lean	71	G2	theorem	mul_proj_symm		a,b	0		0		0	3
-Bootstrap2D.lean	89	G2	theorem	mul_eq_mul_proj_add_mul_reject		a,b	0		0		0	2
-Bootstrap2D.lean	98	G2	theorem	rotPlane_fromTo_eq_vec_mul		a,b,v	0		1	a · b [vector | vector | number]	1	0
-Bootstrap2D.lean	146	G2	theorem	rotateFromToProj_preserves_scalarProduct		a,b,u,w	0		2	(rotateFromToProj a b u) · (rotateFromToProj a b w) [vector, no theorem | vector, no theorem | number]; u · w [vector | vector | number]	0	2
-Bootstrap2D.lean	202	G2	theorem	rotPlane_fromTo_eq_rotateFromToProj		a,b,v	0		1	a · b [vector | vector | number]	0	0
+Bootstrap2D.lean	37	G2	theorem	proj_eq_scalarProduct_mul_inverse		a,b	0		1	b · a [vector | vector | wrapped]	0	0
+Bootstrap2D.lean	45	G2	theorem	mul_proj_eq_scalarProduct	twin	a,b	0		1	a · b [vector | vector | wrapped]	0	3
+Bootstrap2D.lean	57	G2	theorem	mul_reject_eq_wedge	twin	a,b	0		0		0	3
+Bootstrap2D.lean	68	G2	theorem	mul_proj_symm		a,b	0		0		0	3
+Bootstrap2D.lean	86	G2	theorem	mul_eq_mul_proj_add_mul_reject		a,b	0		0		0	2
+Bootstrap2D.lean	95	G2	theorem	rotPlane_fromTo_eq_vec_mul		a,b,v	0		1	a · b [vector | vector | number]	1	0
+Bootstrap2D.lean	143	G2	theorem	rotateFromToProj_preserves_scalarProduct		a,b,u,w	0		2	(rotateFromToProj a b u) · (rotateFromToProj a b w) [vector, no theorem | vector, no theorem | number]; u · w [vector | vector | number]	0	2
+Bootstrap2D.lean	199	G2	theorem	rotPlane_fromTo_eq_rotateFromToProj		a,b,v	0		1	a · b [vector | vector | number]	0	0
 Contractions.lean	48	G3	theorem	leftContraction_vec_vec		a,b	0		1	a · b [vector | vector | wrapped]	1	0
 Contractions.lean	56	G3	theorem	rightContraction_vec_vec		a,b	0		1	a · b [vector | vector | wrapped]	1	0
 Cross.lean	50	G3	theorem	cross_perp_left_scalarProduct		a,b	0		1	(cross a b) · a [vector | vector | zero]	0	1
@@ -96,8 +96,8 @@ GnOperations.lean	96	Gn	theorem	project_add_reject	twin	a,b	0		0		0	1
 GnOperations.lean	115	Gn	theorem	reject_vec		a,b	0		1	b · a [vector | vector | number]	0	0
 GnOperations.lean	122	Gn	theorem	reflect_vec	twin	a,b	0		1	b · a [vector | vector | number]	0	0
 GnOperations.lean	136	Gn	theorem	mul_eq_inner_sub_outer		a,b	0		0		0	2
-GnOperations.lean	238	Gn	theorem	toG2_project		a,b	0		0		0	5
-GnOperations.lean	295	Gn	theorem	toG3_project		a,b	0		0		0	5
+GnOperations.lean	239	Gn	theorem	toG2_project		a,b	0		0		0	5
+GnOperations.lean	297	Gn	theorem	toG3_project		a,b	0		0		0	5
 GnOperations.lean	354	Gn.Dim2	theorem	normSq_coords		a	0		0		0	2
 GnOperations.lean	364	Gn.Dim2	theorem	projection_coefficient		a,b	0		1	b · a [vector | vector | number]	0	1
 GnOperations.lean	376	Gn.Dim2	theorem	project_coords		a,b	0		0		0	0
@@ -127,41 +127,41 @@ MathlibBridge.lean	100	G3	theorem	abs_scalarProduct_le_magnitude_mul		a,b	0		1	a
 MathlibBridge.lean	136	G3	theorem	signedVolume_eq_det		a,b,c	0		0		1	1
 NaturalBasis.lean	71	G3	theorem	rotXY_preserves_scalarProduct			0		2	(rotXY c s u) · (rotXY c s v) [?u | ?v | number]; u · v [?u | ?v | number]	1	0
 NaturalBasis.lean	77	G3	theorem	rotXZ_preserves_scalarProduct			0		2	(rotXZ c s u) · (rotXZ c s v) [?u | ?v | number]; u · v [?u | ?v | number]	1	0
-NaturalBasis.lean	91	G3	theorem	proj_rotXY_equivariant			0		0		0	2
-NaturalBasis.lean	97	G3	theorem	proj_rotXZ_equivariant			0		0		0	2
-NaturalBasis.lean	125	G3	theorem	mul_proj_eq_scalarProduct	twin	a,b	0		1	b · a [vector | vector | wrapped]	0	2
-NaturalBasis.lean	137	G3	theorem	mul_eq_proj_scalarProduct_add_reject_wedge	twin	a,b	0		1	b · a [vector | vector | wrapped]	0	1
-NaturalBasis.lean	282	G3	theorem	proj_onto_x_axis			0		0		1	0
+NaturalBasis.lean	98	G3	theorem	proj_rotXY_equivariant		a,b	0		0		0	2
+NaturalBasis.lean	104	G3	theorem	proj_rotXZ_equivariant		a,b	0		0		0	2
+NaturalBasis.lean	133	G3	theorem	mul_proj_eq_scalarProduct	twin	a,b	0		1	b · a [vector | vector | wrapped]	0	2
+NaturalBasis.lean	145	G3	theorem	mul_eq_proj_scalarProduct_add_reject_wedge	twin	a,b	0		1	b · a [vector | vector | wrapped]	0	1
+NaturalBasis.lean	290	G3	theorem	proj_onto_x_axis		v	0		0		1	0
 NaturalBasis2D.lean	103	G2	theorem	rotPlane_preserves_scalarProduct			0		2	(rotPlane c s u) · (rotPlane c s v) [?u | ?v | number]; u · v [?u | ?v | number]	1	0
-NaturalBasis2D.lean	116	G2	theorem	proj_rotPlane_equivariant			0		0		0	2
-NaturalBasis2D.lean	162	G2	theorem	proj_onto_x_axis			0		0		1	0
-NaturalBasis2D.lean	246	G2	theorem	reject_vec_eq_coord			0		0		0	2
-NaturalBasis2D.lean	281	G2	theorem	proj_perp_reject		a,b	0		1	(proj a b) · (reject a b) [vector | vector, no theorem | zero]	0	4
-PlaneRotation3D.lean	146	G3	theorem	cos_between_rotorSandwich_planeRotor		v	0		0		1	0
+NaturalBasis2D.lean	121	G2	theorem	proj_rotPlane_equivariant		a,b	0		0		0	2
+NaturalBasis2D.lean	167	G2	theorem	proj_onto_x_axis		v	0		0		1	0
+NaturalBasis2D.lean	253	G2	theorem	reject_vec_eq_coord			0		0		0	1
+NaturalBasis2D.lean	284	G2	theorem	proj_perp_reject		a,b	0		1	(proj a b) · (reject a b) [vector | vector, no theorem | zero]	0	4
+PlaneRotation3D.lean	147	G3	theorem	cos_between_rotorSandwich_planeRotor		v	0		0		1	0
 Predicates2D.lean	15	G2	theorem	dual_perp_scalarProduct	twin	v	0		1	(dual v) · v [vector | vector | zero]	1	1
 Predicates3D.lean	20	G3	theorem	perp_iff_mul_eq_wedge		a,b	0		1	a · b [vector | vector | zero]	1	0
-Projection2D.lean	20	G2	def	proj			0		0		0	0
-Projection2D.lean	33	G2	theorem	reject_perp_scalarProduct			1	a · a [?a | ?a | zero]	1	(sub b (proj a b)) · a [?b | ?a | zero]	0	2
-Projection3D.lean	27	G3	def	proj			0		0		0	0
-Projection3D.lean	35	G3	theorem	proj_eq_scalarProduct_mul_inverse		a	0		1	b · a [?b | vector | wrapped]	0	1
-Projection3D.lean	46	G3	theorem	reject_perp_scalarProduct			1	a · a [?a | ?a | zero]	1	(sub b (proj a b)) · a [?b | ?a | zero]	0	2
-Projection3D.lean	61	G3	theorem	mul_wedge_self		a,b	0		1	a · b [vector | vector | number]	0	1
-Projection3D.lean	78	G3	theorem	dual_wedge_perp_left_scalarProduct	twin	a,b	0		1	(dual (wedge a b)) · a [vector | vector | zero]	1	1
-Projection3D.lean	85	G3	theorem	dual_wedge_perp_right_scalarProduct	twin	a,b	0		1	(dual (wedge a b)) · b [vector | vector | zero]	1	1
-Projection3D.lean	97	G3	theorem	mul_reject_eq_wedge		a,b	0		0		0	5
-Projection3D.lean	130	G3	theorem	reject_vec_eq		a,b	0		0		0	2
-Projection3D.lean	144	G3	theorem	proj_perp_reject		a,b	0		1	(proj a b) · (reject a b) [vector | vector, no theorem | zero]	0	4
-Projection3D.lean	171	G3	theorem	proj_plane_perp_normal_scalarProduct			1	(dual (wedge a b)) · (dual (wedge a b)) [?a | ?a | zero]	1	(proj_plane a b c) · (dual (wedge a b)) [?a | ?a | zero]	0	1
-Projection3D.lean	226	G3	theorem	reject_eq_proj_normal		c	0		0		2	0
+Projection2D.lean	25	G2	theorem	proj_vec_eq		a,b	0		2	b · a [vector | vector | number]; a · a [vector | vector | number]	0	1
+Projection2D.lean	42	G2	theorem	reject_perp_scalarProduct		a,b	1	a · a [vector | vector | zero]	1	(sub b (proj a b)) · a [vector | vector | zero]	0	2
+Projection3D.lean	29	G3	theorem	proj_eq_scalarProduct_mul_inverse		a,b	0		1	b · a [vector | vector | wrapped]	0	0
+Projection3D.lean	39	G3	theorem	proj_vec_eq		a,b	0		2	b · a [vector | vector | number]; a · a [vector | vector | number]	0	2
+Projection3D.lean	51	G3	theorem	reject_perp_scalarProduct		a,b	1	a · a [vector | vector | zero]	1	(sub b (proj a b)) · a [vector | vector | zero]	0	2
+Projection3D.lean	66	G3	theorem	mul_wedge_self		a,b	0		1	a · b [vector | vector | number]	0	1
+Projection3D.lean	83	G3	theorem	dual_wedge_perp_left_scalarProduct	twin	a,b	0		1	(dual (wedge a b)) · a [vector | vector | zero]	1	1
+Projection3D.lean	90	G3	theorem	dual_wedge_perp_right_scalarProduct	twin	a,b	0		1	(dual (wedge a b)) · b [vector | vector | zero]	1	1
+Projection3D.lean	102	G3	theorem	mul_reject_eq_wedge		a,b	0		0		0	5
+Projection3D.lean	133	G3	theorem	reject_vec_eq		a,b	0		0		0	2
+Projection3D.lean	145	G3	theorem	proj_perp_reject		a,b	0		1	(proj a b) · (reject a b) [vector | vector, no theorem | zero]	0	4
+Projection3D.lean	179	G3	theorem	proj_plane_perp_normal_scalarProduct		a,b,c	1	(dual (wedge a b)) · (dual (wedge a b)) [vector | vector | zero]	1	(proj_plane a b c) · (dual (wedge a b)) [vector, no theorem | vector | zero]	0	1
+Projection3D.lean	245	G3	theorem	reject_eq_proj_normal		c	0		0		2	0
 ProjectionRotation3D.lean	38	G3	theorem	normSq_ne_zero_of_wedge_left		f,t	0		0		0	0
 ProjectionRotation3D.lean	45	G3	theorem	normSq_ne_zero_of_wedge_right		f,t	0		0		0	0
-ProjectionRotation3D.lean	175	G3	theorem	scalar_mul_four_vectors		w,x,y,z	0		6	x · y [vector | vector | number]; z · w [vector | vector | number]; x · z [vector | vector | number]; y · w [vector | vector | number]; x · w [vector | vector | number]; y · z [vector | vector | number]	1	0
-ProjectionRotation3D.lean	193	G3	theorem	inplane_perp_reject		f,t,v	0		0		0	2
-ProjectionRotation3D.lean	376	G3	theorem	normSq_versorFromVectors_eq		a,b	0		1	a · b [vector | vector | number]	1	0
-ProjectionRotation3D.lean	391	G3	theorem	normSq_versorFromVectors		a,b	0		1	a · b [vector | vector | number]	0	0
-ProjectionRotation3D.lean	401	G3	theorem	normSq_versorFromVectors_ne_zero		a,b	1	a · b [vector | vector | zero]	0		0	0
-ProjectionRotation3D.lean	411	G3	theorem	magnitude_mul_add_scalarProduct_ne_zero_of_wedge		f,t	0		1	f · t [vector | vector | zero]	0	0
-ProjectionRotation3D.lean	428	G3	theorem	projRotation_eq_sandwich		f,t,v	0		0		0	1
+ProjectionRotation3D.lean	177	G3	theorem	scalar_mul_four_vectors		w,x,y,z	0		6	x · y [vector | vector | number]; z · w [vector | vector | number]; x · z [vector | vector | number]; y · w [vector | vector | number]; x · w [vector | vector | number]; y · z [vector | vector | number]	1	0
+ProjectionRotation3D.lean	195	G3	theorem	inplane_perp_reject		f,t,v	0		0		0	2
+ProjectionRotation3D.lean	378	G3	theorem	normSq_versorFromVectors_eq		a,b	0		1	a · b [vector | vector | number]	1	0
+ProjectionRotation3D.lean	393	G3	theorem	normSq_versorFromVectors		a,b	0		1	a · b [vector | vector | number]	0	0
+ProjectionRotation3D.lean	403	G3	theorem	normSq_versorFromVectors_ne_zero		a,b	1	a · b [vector | vector | zero]	0		0	0
+ProjectionRotation3D.lean	413	G3	theorem	magnitude_mul_add_scalarProduct_ne_zero_of_wedge		f,t	0		1	f · t [vector | vector | zero]	0	0
+ProjectionRotation3D.lean	430	G3	theorem	projRotation_eq_sandwich		f,t,v	0		0		0	1
 ReciprocalFrame2D.lean	41	G2	def	frameMap			0		0		0	0
 ReciprocalFrame2D.lean	45	G2	def	invReciprocal			0		0		0	0
 ReciprocalFrame2D.lean	50	G2	def	peelLast			0		0		0	0
@@ -216,13 +216,13 @@ ReciprocalFrame3D.lean	547	G3	theorem	frame_coefficients_triangular	twin	a1,a2,a
 ReciprocalFrame3D.lean	561	G3	theorem	rebuild_second	twin	a1,a2,a3	0		2	a1 · a2 [vector | vector | number]; (reject a1 a2) · a2 [vector, no theorem | vector | number]	0	1
 ReciprocalFrame3D.lean	578	G3	theorem	rebuild_third	twin	a1,a2,a3	0		3	a1 · a3 [vector | vector | number]; (reject a1 a2) · a3 [vector, no theorem | vector | number]; (reject (wedge a1 a2) a3) · a3 [vector, no theorem | vector | number]	0	4
 Reflect.lean	42	G3	theorem	reflectVec_eq_sandwich	twin	d,v	0		0		0	3
-Reflect.lean	74	G3	theorem	reflectVec_twice	twin	d,v	0		0		0	4
-Reflect.lean	174	G2	theorem	reflectVec_eq_sandwich	twin	d,v	0		0		0	3
-Reflect.lean	214	G2	theorem	reflectVec_twice	twin	d,v	0		0		0	4
-RightTriangle.lean	30	G2	theorem	proj_eq_magnitude_mul_cos	twin	a	0		0		0	2
+Reflect.lean	73	G3	theorem	reflectVec_twice	twin	d,v	0		0		0	4
+Reflect.lean	165	G2	theorem	reflectVec_eq_sandwich	twin	d,v	0		0		0	3
+Reflect.lean	203	G2	theorem	reflectVec_twice	twin	d,v	0		0		0	4
+RightTriangle.lean	30	G2	theorem	proj_eq_magnitude_mul_cos	twin	a,b	0		0		0	2
 RightTriangle.lean	62	G2	theorem	cos_between_bisector	twin	a,b	0		0		0	9
 RightTriangle.lean	80	G2	theorem	eq_add_proj_of_perp	twin	u,v,x	1	u · v [vector | vector | zero]	0		0	9
-RightTriangle.lean	105	G3	theorem	proj_eq_magnitude_mul_cos	twin	a	0		0		0	2
+RightTriangle.lean	105	G3	theorem	proj_eq_magnitude_mul_cos	twin	a,b	0		0		0	2
 RightTriangle.lean	149	G3	theorem	cos_between_bisector	twin	a,b	0		0		0	9
 RotateFromTo2D.lean	67	G2	theorem	bprime_coords		a,b	0		1	a · b [vector | vector | number]	1	0
 RotateFromTo2D.lean	91	G2	theorem	rotateFromTo_carries		a,b	0		1	a · b [vector | vector | number]	1	0
@@ -245,20 +245,20 @@ Sandwich.lean	379	G3	theorem	sandwich_preserves_scalarProduct	twin		0		2	(sandwi
 Sandwich.lean	435	G3	theorem	normSq_reverse			0		0		0	2
 Sandwich.lean	507	G3	theorem	normSq_reverse_sandwich			0		0		0	3
 StudentTrigForms.lean	50	G2	theorem	dual_perp	twin	v	0		0		0	1
-StudentTrigForms.lean	56	G2	theorem	reject_perp			1	a · a [?a | ?a | zero]	0		0	1
+StudentTrigForms.lean	56	G2	theorem	reject_perp		a,b	1	a · a [vector | vector | zero]	0		0	1
 StudentTrigForms.lean	62	G2	theorem	scalarProduct_eq_zero_of_cos_between			0		1	a · b [?a | ?b | zero]	0	0
 StudentTrigForms.lean	70	G2	theorem	mul_eq_wedge_of_cos_perp		a,b	0		0		0	1
 StudentTrigForms.lean	84	G3	theorem	cross_perp_left		a,b	0		0		0	1
 StudentTrigForms.lean	90	G3	theorem	cross_perp_right		a,b	0		0		0	1
-StudentTrigForms.lean	96	G3	theorem	reject_perp			1	a · a [?a | ?a | zero]	0		0	1
+StudentTrigForms.lean	96	G3	theorem	reject_perp		a,b	1	a · a [vector | vector | zero]	0		0	1
 StudentTrigForms.lean	118	G3	theorem	dual_wedge_perp_left		a,b	0		0		0	1
 StudentTrigForms.lean	124	G3	theorem	dual_wedge_perp_right		a,b	0		0		0	1
-StudentTrigForms.lean	130	G3	theorem	proj_plane_perp_normal			1	(dual (wedge a b)) · (dual (wedge a b)) [?a | ?a | zero]	0		0	1
-StudentTrigForms.lean	139	G3	theorem	scalarProduct_eq_zero_of_cos_between			0		1	a · b [?a | ?b | zero]	0	0
-StudentTrigForms.lean	146	G3	theorem	mul_eq_wedge_of_cos_perp		a,b	0		0		0	1
-StudentTrigForms.lean	153	G3	theorem	vec_anticomm_cos_perp		a,b	0		0		0	1
-StudentTrigForms.lean	161	G3	theorem	cos_perp_iff_mul_eq_wedge		a,b	0		0		0	1
-StudentTrigForms.lean	176	G3	theorem	volume_eq_mag_mul_cos		a,b,c	0		0		0	1
+StudentTrigForms.lean	131	G3	theorem	proj_plane_perp_normal		a,b,c	1	(dual (wedge a b)) · (dual (wedge a b)) [vector | vector | zero]	0		0	1
+StudentTrigForms.lean	140	G3	theorem	scalarProduct_eq_zero_of_cos_between			0		1	a · b [?a | ?b | zero]	0	0
+StudentTrigForms.lean	147	G3	theorem	mul_eq_wedge_of_cos_perp		a,b	0		0		0	1
+StudentTrigForms.lean	154	G3	theorem	vec_anticomm_cos_perp		a,b	0		0		0	1
+StudentTrigForms.lean	162	G3	theorem	cos_perp_iff_mul_eq_wedge		a,b	0		0		0	1
+StudentTrigForms.lean	177	G3	theorem	volume_eq_mag_mul_cos		a,b,c	0		0		0	1
 Trig.lean	16	G3	theorem	lagrange_property		a,b	0		1	a · b [vector | vector | number]	1	0
 Trig.lean	25	G3	def	cos_between			0		0		0	0
 Trig.lean	44	G3	theorem	sandwich_preserves_cos			0		0		0	1

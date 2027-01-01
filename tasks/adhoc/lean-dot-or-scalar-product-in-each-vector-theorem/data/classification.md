@@ -21,16 +21,11 @@
 | `Gn.scalarProduct_add_right` | `Gn` | 3 number | a law of the scalar product, for all multivectors | (i) stays |
 | `Gn.scalarProduct_sub_right` | `Gn` | 3 number | a law of the scalar product, for all multivectors | (i) stays |
 | `Gn.scalarProduct_smul_right` | `Gn` | 2 number | a law of the scalar product, for all multivectors | (i) stays |
-| `G2.proj_eq_scalarProduct_mul_inverse` | `Bootstrap2D` | 1 wrapped | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `Gn.scalarProduct_eq_magnitude_mul_cos` | `GnAngle` | 1 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `Gn.scalarProduct_eq_zero_of_mem_span` | `GnWedgeList` | 2 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G3.rotXY_preserves_scalarProduct` | `NaturalBasis` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G3.rotXZ_preserves_scalarProduct` | `NaturalBasis` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G2.rotPlane_preserves_scalarProduct` | `NaturalBasis2D` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
-| `G2.reject_perp_scalarProduct` | `Projection2D` | 2 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
-| `G3.proj_eq_scalarProduct_mul_inverse` | `Projection3D` | 1 wrapped | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
-| `G3.reject_perp_scalarProduct` | `Projection3D` | 2 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
-| `G3.proj_plane_perp_normal_scalarProduct` | `Projection3D` | 2 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G2.coord1_of_perp` | `ReciprocalFrame2D` | 2 number, 2 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G2.coord2_of_perp` | `ReciprocalFrame2D` | 2 number, 2 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G2.peelLast_eq_coordinate` | `ReciprocalFrame2D` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
@@ -45,11 +40,9 @@
 | `G3.rotorSandwich_preserves_scalarProduct` | `Rotor` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G2.sandwich_preserves_scalarProduct` | `Sandwich` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G3.sandwich_preserves_scalarProduct` | `Sandwich` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
-| `G2.reject_perp` | `StudentTrigForms` | 1 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G2.scalarProduct_eq_zero_of_cos_between` | `StudentTrigForms` | 1 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
-| `G3.reject_perp` | `StudentTrigForms` | 1 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
-| `G3.proj_plane_perp_normal` | `StudentTrigForms` | 1 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G3.scalarProduct_eq_zero_of_cos_between` | `StudentTrigForms` | 1 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
+| `G2.proj_eq_scalarProduct_mul_inverse` | `Bootstrap2D` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
 | `G2.mul_proj_eq_scalarProduct` | `Bootstrap2D` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
 | `G2.rotPlane_fromTo_eq_vec_mul` | `Bootstrap2D` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G2.rotPlane_fromTo_eq_rotateFromToProj` | `Bootstrap2D` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
@@ -96,6 +89,11 @@
 | `G3.mul_eq_proj_scalarProduct_add_reject_wedge` | `NaturalBasis` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
 | `G2.dual_perp_scalarProduct` | `Predicates2D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.perp_iff_mul_eq_wedge` | `Predicates3D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G2.proj_vec_eq` | `Projection2D` | 2 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `G2.reject_perp_scalarProduct` | `Projection2D` | 2 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.proj_eq_scalarProduct_mul_inverse` | `Projection3D` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.proj_vec_eq` | `Projection3D` | 2 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `G3.reject_perp_scalarProduct` | `Projection3D` | 2 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.mul_wedge_self` | `Projection3D` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G3.dual_wedge_perp_left_scalarProduct` | `Projection3D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.dual_wedge_perp_right_scalarProduct` | `Projection3D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
@@ -122,12 +120,16 @@
 | `G2.normSq_versorFromVectors_eq` | `Rotor` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G2.normSq_versorFromVectors` | `Rotor` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G2.normSq_versorFromVectors_ne_zero` | `Rotor` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G2.reject_perp` | `StudentTrigForms` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.reject_perp` | `StudentTrigForms` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.proj_plane_perp_normal` | `StudentTrigForms` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.lagrange_property` | `Trig` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G2.lagrange_property` | `Trig` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G2.rotateFromToProj_preserves_scalarProduct` | `Bootstrap2D` | 2 number | the dot product of two vectors, one with no theorem that it is a vector | (iii) (dot a b).s |
 | `G2.equidistant_iff_perp_bisector` | `GeometryObjects2D` | 1 zero | the dot product of two vectors, one with no theorem that it is a vector | (ii) dot a b |
 | `G2.proj_perp_reject` | `NaturalBasis2D` | 1 zero | the dot product of two vectors, one with no theorem that it is a vector | (ii) dot a b |
 | `G3.proj_perp_reject` | `Projection3D` | 1 zero | the dot product of two vectors, one with no theorem that it is a vector | (ii) dot a b |
+| `G3.proj_plane_perp_normal_scalarProduct` | `Projection3D` | 2 zero | the dot product of two vectors, one with no theorem that it is a vector | (ii) dot a b |
 | `G2.scalarProduct_reject_self` | `ReciprocalFrame2D` | 1 zero | the dot product of two vectors, one with no theorem that it is a vector | (ii) dot a b |
 | `G2.scalarProduct_reject_second` | `ReciprocalFrame2D` | 1 number | the dot product of two vectors, one with no theorem that it is a vector | (iii) (dot a b).s |
 | `G2.frame_coefficients_triangular` | `ReciprocalFrame2D` | 2 number, 1 zero | the dot product of two vectors, one with no theorem that it is a vector | (ii) where it is a multivector or zero, (iii) where a number |

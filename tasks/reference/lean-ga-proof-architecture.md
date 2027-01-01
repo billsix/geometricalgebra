@@ -402,6 +402,57 @@ this. Concrete example: G2 `reject_perp_scalarProduct` went from a `vec`-form
 the leaves touch coordinates.** (Follow-up audit:
 `tasks/archive/2026/09/30/lean-proofs-make-coordinate-free.md`.)
 
+### Dot or scalar product in a statement about two vectors (2027-01-01)
+
+`scalarProduct a b` is a real number, `(mul a b).s` (Hestenes and Sobczyk eq. 1.44);
+`dot a b`, which is `inner a b`, is a multivector (eq. 1.21). For two vectors they hold
+the same number (`inner_vec`). The book, the Python (`a.dot(b).scalar_part()`, 110
+times, against 19 of `scalar_product(`) and Hestenes (`a · b`, eq. 1.1 to 1.8) all write
+the dot product for two vectors, and the Lean statements write `scalarProduct`: 168
+theorems have it in their statement. Counted on 2027-01-01, by what each means:
+
+| Class | Theorems | Recommended form |
+| -- | -- | -- |
+| The dot product of two vectors is meant | 83 | (ii) or (iii), by use |
+| The same, and one operand has no theorem that it is a vector | 17 | (ii) or (iii), after that theorem exists |
+| About vectors, stated with no vector hypothesis | 21 | stays until its hypotheses are decided |
+| A law of the scalar product, for all multivectors | 21 | (i) stays |
+| The link between the two products | 15 | (i) stays |
+| The scalar product is meant (an operand is a product or a reverse) | 11 | (i) stays |
+
+The three forms a statement can take:
+
+- **(i) `scalarProduct a b`**, as now. 47 theorems keep it: the last three rows.
+- **(ii) `dot a b`**, a multivector: `mul a b = add (dot a b) (wedge a b)`,
+  `dot a b = zero`. It reads as the page does. 45 theorems, those whose every use is
+  compared with zero or wrapped back into a multivector.
+- **(iii) `(dot a b).s`**, the number read out: `(dot a b).s / normSq a`. 43 theorems,
+  those that use the product in arithmetic. 12 more have uses of both kinds and take
+  (ii) and (iii) use by use.
+
+**The recommendation, not yet decided by the maintainer:** form (ii) where the product
+is a multivector or is compared with zero, form (iii) where the number enters
+arithmetic, form (i) for the three classes that are about the scalar product. A proof
+under form (iii) starts with `rw [dot_s_vec ha hb]` and then runs as it does now, so the
+116 theorems that use the product as a number (34 of them through `field_simp`) keep
+their proofs. Three links carry every restatement and are not in the library yet:
+`dot_vec` (`dot a b = scalar (scalarProduct a b)`), `dot_s_vec`
+(`(dot a b).s = scalarProduct a b`) and `dot_eq_zero_iff`; a sample of 16 restatements
+built with them.
+
+What stands in the way of a restatement: both operands must be vectors by a hypothesis
+or a theorem. Six vector-valued operations have no such theorem (`reject`, `proj_plane`,
+`comb`, `segmentMidpoint`, `rotateFromToProj`, `rotorSandwich`), and 21 theorems about
+vectors carry no `IsVector` hypothesis.
+
+The table of all 168: `tasks/reference/lean-scalar-product-statements.md`. The
+investigation, its sample and its closing questions:
+`tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`. The follow-on tasks:
+`tasks/lean-dot-links-and-missing-vector-theorems.md`,
+`tasks/lean-restate-vector-theorems-with-dot.md`,
+`tasks/lean-vector-hypotheses-for-scalar-product-theorems.md` and
+`tasks/lean-gn-wedge-as-a-spelling-of-outer.md`.
+
 ### Coordinates only when needed: the rule in full
 
 Prefer the **object/coordinate-free** form — a vector/multivector over its real

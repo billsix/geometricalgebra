@@ -1,7 +1,7 @@
 # Lean: for each theorem about vectors, is the dot product or the scalar product meant?
 
-**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-01;
-an investigation, it changes no theorem)
+**Status:** findings complete, waiting on the four closing questions (go-ahead: William
+Emerison Six <billsix@gmail.com>, 2027-01-01; an investigation, it changes no theorem)
 
 **Priority:** 6
 
@@ -96,24 +96,31 @@ with its numbers, and ends in a commit.
 1. **The inventory.** Every theorem that mentions `scalarProduct`, with its file,
    whether its operands are known vectors and whether it unfolds the definition. Check:
    `bash tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/discover.sh`
-   exits 0 and its count of theorems is written here.
+   exits 0 and its count of theorems is written here. Commit: `d6842a48`.
 2. **Each theorem has a class.** Check: the classifier prints a class for every row of
    the inventory and no row is left without one; the counts by class are written here.
+   Commit: `e434ba04`.
 3. **One of each form builds.** Forms (ii) and (iii) for the sample, in
    `tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/DotForms.lean`. It is
    tracked there, outside the `GacalcProofs` library, so that the follow-on tasks can
    read the proofs; no tracked file of `proofs/` changes. Check:
    `make shell-exec CMD="cd proofs && lake env lean ../tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/DotForms.lean"`
-   prints nothing from Lean and exits 0.
+   prints nothing from Lean and exits 0. Commit: `7e1c00a9`.
 4. **Downstream uses and the primitives** are read and recorded. Check: the counts are
-   written here.
+   written here. Commit: `41a1b308`.
 5. **The table.** `tasks/reference/lean-ga-proof-architecture.md` holds the table, the
    counts and the recommendation, and the follow-on tasks exist. Check: the format gate,
-   and `python tools/check_lean_arch_doc_names.py` reports no stale name.
+   and `python tools/check_lean_arch_doc_names.py` reports no stale name. The table is
+   in `tasks/reference/lean-scalar-product-statements.md`.
 
 The task stays open after milestone 5 until its closing questions are answered.
 
 ## Findings
+
+Findings 1 to 4 were counted before
+`tasks/archive/2027/01/01/lean-g2-g3-operations-as-the-general-formula.md` changed
+`proj`, and keep the numbers of that tree. Finding 5 has the counts on the tree as the
+branch leaves it, and those are the ones the reference documents carry.
 
 ### 1. The inventory (2027-01-01)
 
@@ -250,14 +257,92 @@ and the reciprocal frame's `frameMap`, `invReciprocal`, `peelLast`, `peelMid` an
 `G2.scalarProduct_comm` and `G3.scalarProduct_comm` hold for all multivectors. It is the
 one law of the 21 that is narrower than its name.
 
+### 5. The counts on the final tree, the table and the recommendation (2027-01-01)
+
+The `proj` task ran between findings 4 and 5 (a judgment of the agent, so that the table
+describes the tree the branch leaves). It added `proj_vec_eq` in `G2` and `G3`, gave
+eight theorems of the inventory their `IsVector` hypotheses, and added
+`isVector_rotPlane`. `inventory.py`'s tables follow (`proj` is a vector when both
+arguments are; `rotPlane` has its theorem), and the three scripts were run again:
+
+|  | Findings 1 to 4 | Now |
+| -- | -- | -- |
+| Lines that mention `scalarProduct` | 746 | 743 |
+| Declarations (theorems, definitions) | 267 (250, 17) | 267 (252, 15) |
+| Theorems with it in the statement | 166 | 168 |
+| of those, with an `IsVector` hypothesis | 109 | 117 |
+| Applications in statements (number, zero, wrapped) | 294 (195, 82, 17) | 298 (199, 82, 17) |
+| The dot product of two vectors is meant | 74 | 83 |
+| The same, one operand with no theorem | 16 | 17 |
+| About vectors, no vector hypothesis | 29 | 21 |
+| Law, link, scalar product meant | 21, 15, 11 | 21, 15, 11 |
+| Form (i), (ii), (iii), both, undecided | 47, 37, 41, 12, 29 | 47, 45, 43, 12, 21 |
+| Use it as a number; divide in the statement | 114; 30 | 116; 32 |
+| Vector-valued operations with no `isVector_` theorem | 7 | 6 |
+
+The definitions that use the product are now five names (`cos_between` and the
+reciprocal frame's four), since `proj` is written with `inner`.
+
+**The deliverable.** The counts, the three forms and the recommendation are in
+`tasks/reference/lean-ga-proof-architecture.md`, "Dot or scalar product in a statement
+about two vectors". The table of all 168 theorems is
+`tasks/reference/lean-scalar-product-statements.md`, a document of its own (a judgment
+of the agent: 168 rows would bury the architecture document's section, and the table is
+regenerated, never edited).
+
+**The recommendation.** For a statement about two vectors:
+
+- **form (ii), `dot a b`,** where the product is a multivector or is compared with zero
+  (45 theorems): the split `a*b = a·b + a∧b`, perpendicularity, the Kronecker rows;
+- **form (iii), `(dot a b).s`,** where the number enters arithmetic (43 theorems): a
+  coordinate, a divisor, a cosine. Its proof starts with `rw [dot_s_vec ha hb]` and then
+  runs as it does now;
+- both, use by use, in the 12 theorems that have uses of each kind;
+- **form (i) stays** for the 47 that are a law, a link or about the scalar product;
+- the definitions `cos_between`, `frameMap`, `invReciprocal` and the three `peel`
+  functions follow form (iii), since each divides by the number.
+
+The reasons: the page, the Python and Hestenes write the dot product for two vectors
+(finding 2); form (ii) alone would make 116 theorems read the number back out on every
+line (finding 4); form (iii) alone keeps `scalar (dot a b).s` where the page has a bare
+`a·b` (finding 3).
+
+**The follow-on tasks,** each `proposed — needs go-ahead`:
+
+1. `tasks/lean-dot-links-and-missing-vector-theorems.md`: the three links and the six
+   missing `isVector_` theorems. It changes no statement and can start at once.
+2. `tasks/lean-restate-vector-theorems-with-dot.md`: the 100 theorems of the first two
+   classes, restated by the table. It waits for question 1 below and for task 1.
+3. `tasks/lean-vector-hypotheses-for-scalar-product-theorems.md`: the 21 theorems about
+   vectors with no vector hypothesis. It waits for question 3.
+4. `tasks/lean-gn-wedge-as-a-spelling-of-outer.md`: the carried question 4.
+
+Checks: the format gate exited 0; `python tools/check_lean_arch_doc_names.py` exited 0
+and lists no name of the new section among those absent from the Lean sources; and
+`DotForms.lean` still builds on the final tree (exit 0, no output).
+
 ## Open questions
 
-None until the investigation reports. It will end with at least: which of forms (i),
-(ii) and (iii) is the house form for a statement about two vectors.
+The findings are in; these four close the task. Each has the agent's recommendation.
 
-One carried here from `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`, which
-raised it and did not answer it: `Gn.wedge` is defined for two vectors only
-(`gradePart 2 (a * b)`), while `Gn.outer` is the general operation, as `Gn.inner` is for
-the name `dot`. Should `Gn.wedge` be made a spelling of `Gn.outer`, as `Gn.dot` was made
-a spelling of `Gn.inner`? In `G1`, `G2` and `G3` `wedge` already is the general
-operation.
+1. **The house form for a statement about two vectors.** Should it be (a) form (ii)
+   `dot a b` where the product is a multivector or compared with zero, and form (iii)
+   `(dot a b).s` where the number enters arithmetic, as finding 5 recommends, or (b)
+   `scalarProduct a b` everywhere, as now? Recommended: (a). It decides whether
+   `tasks/lean-restate-vector-theorems-with-dot.md` is done at all.
+2. **Names.** When a theorem is restated, is a name that contains `scalarProduct`
+   renamed to say `dot` (`cross_perp_left_scalarProduct` → `cross_perp_left_dot`)?
+   Recommended: yes, in the same commit as the restatement, with the `twin:` tags and
+   the book's citations.
+3. **The 21 theorems about vectors with no vector hypothesis** (finding 2's third class;
+   the list is in `tasks/lean-vector-hypotheses-for-scalar-product-theorems.md`). Do
+   they gain `IsVector` hypotheses so that they can be restated? Recommended: yes where
+   every caller already has vectors, and a theorem some caller uses on a non-vector
+   keeps form (i) and is listed.
+4. **`Gn.wedge`,** carried from
+   `tasks/archive/2026/12/31/lean-inner-product-in-g2-g3.md`, which raised it and did
+   not answer it. `Gn.wedge` is defined for two vectors only (`gradePart 2 (a * b)`),
+   while `Gn.outer` is the general operation, as `Gn.inner` is for the name `dot`; in
+   `G1`, `G2` and `G3` `wedge` already is the general operation. Should `Gn.wedge` be
+   made a spelling of `Gn.outer`, as `Gn.dot` was made a spelling of `Gn.inner`?
+   Recommended: yes (`tasks/lean-gn-wedge-as-a-spelling-of-outer.md`).

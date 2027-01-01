@@ -52,7 +52,7 @@ VECTOR_VALUED: dict[str, tuple[int, ...]] = {
     "sub": (0, 1),
     "neg": (0,),
     "smul": (1,),
-    "proj": (0,),
+    "proj": (0, 1),
     "cross": (0, 1),
     # The reciprocal frame takes two vectors in G2 and three in G3: the third position
     # is checked only when the call has a third argument.
@@ -60,6 +60,7 @@ VECTOR_VALUED: dict[str, tuple[int, ...]] = {
     "recip2": (0, 1, 2),
     "recip3": (0, 1, 2),
     "dual": (0,),
+    "rotPlane": (2,),
     "rotXY": (2,),
     "rotXZ": (2,),
     "rotYZ": (2,),
@@ -72,7 +73,6 @@ VECTOR_VALUED_WITHOUT_A_THEOREM: dict[str, tuple[int, ...]] = {
     "proj_plane": (0, 1, 2),
     "comb": (0, 1, 2),
     "segmentMidpoint": (0, 1),
-    "rotPlane": (2,),
     "rotateFromToProj": (0, 1, 2),
     "rotorSandwich": (1,),
 }

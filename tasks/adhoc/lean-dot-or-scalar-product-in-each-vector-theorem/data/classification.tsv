@@ -1,5 +1,5 @@
 file	theorem	class	form	uses	python_twin_writes	book_pages	proof_unfolds
-Bootstrap2D.lean	G2.proj_eq_scalarProduct_mul_inverse	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	1 wrapped		bootstrap-projection-from-product.rst	0
+Bootstrap2D.lean	G2.proj_eq_scalarProduct_mul_inverse	the dot product of two vectors is meant	(ii) dot a b	1 wrapped		bootstrap-projection-from-product.rst	0
 Bootstrap2D.lean	G2.mul_proj_eq_scalarProduct	the dot product of two vectors is meant	(ii) dot a b	1 wrapped	neither	bootstrap-product.rst,projection-rejection-3d.rst,projection.rst	0
 Bootstrap2D.lean	G2.rotPlane_fromTo_eq_vec_mul	the dot product of two vectors is meant	(iii) (dot a b).s	1 number		bootstrap-rotation-from-product.rst,bootstrap-rotation-from-projection.rst	1
 Bootstrap2D.lean	G2.rotateFromToProj_preserves_scalarProduct	the dot product of two vectors, one with no theorem that it is a vector	(iii) (dot a b).s	2 number		bootstrap-rotation-from-projection.rst	0
@@ -95,14 +95,16 @@ NaturalBasis2D.lean	G2.rotPlane_preserves_scalarProduct	about vectors, stated wi
 NaturalBasis2D.lean	G2.proj_perp_reject	the dot product of two vectors, one with no theorem that it is a vector	(ii) dot a b	1 zero			0
 Predicates2D.lean	G2.dual_perp_scalarProduct	the dot product of two vectors is meant	(ii) dot a b	1 zero	neither	dual.rst	1
 Predicates3D.lean	G3.perp_iff_mul_eq_wedge	the dot product of two vectors is meant	(ii) dot a b	1 zero			1
-Projection2D.lean	G2.reject_perp_scalarProduct	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	2 zero		orthogonal.rst	0
-Projection3D.lean	G3.proj_eq_scalarProduct_mul_inverse	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	1 wrapped		bootstrap-projection-from-product.rst	0
-Projection3D.lean	G3.reject_perp_scalarProduct	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	2 zero		orthogonal.rst	0
+Projection2D.lean	G2.proj_vec_eq	the dot product of two vectors is meant	(iii) (dot a b).s	2 number			0
+Projection2D.lean	G2.reject_perp_scalarProduct	the dot product of two vectors is meant	(ii) dot a b	2 zero		orthogonal.rst	0
+Projection3D.lean	G3.proj_eq_scalarProduct_mul_inverse	the dot product of two vectors is meant	(ii) dot a b	1 wrapped		bootstrap-projection-from-product.rst	0
+Projection3D.lean	G3.proj_vec_eq	the dot product of two vectors is meant	(iii) (dot a b).s	2 number			0
+Projection3D.lean	G3.reject_perp_scalarProduct	the dot product of two vectors is meant	(ii) dot a b	2 zero		orthogonal.rst	0
 Projection3D.lean	G3.mul_wedge_self	the dot product of two vectors is meant	(iii) (dot a b).s	1 number			0
 Projection3D.lean	G3.dual_wedge_perp_left_scalarProduct	the dot product of two vectors is meant	(ii) dot a b	1 zero	neither	dual-3d.rst	1
 Projection3D.lean	G3.dual_wedge_perp_right_scalarProduct	the dot product of two vectors is meant	(ii) dot a b	1 zero	neither	dual-3d.rst	1
 Projection3D.lean	G3.proj_perp_reject	the dot product of two vectors, one with no theorem that it is a vector	(ii) dot a b	1 zero			0
-Projection3D.lean	G3.proj_plane_perp_normal_scalarProduct	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	2 zero			0
+Projection3D.lean	G3.proj_plane_perp_normal_scalarProduct	the dot product of two vectors, one with no theorem that it is a vector	(ii) dot a b	2 zero			0
 ProjectionRotation3D.lean	G3.scalar_mul_four_vectors	the dot product of two vectors is meant	(iii) (dot a b).s	6 number			1
 ProjectionRotation3D.lean	G3.normSq_versorFromVectors_eq	the dot product of two vectors is meant	(iii) (dot a b).s	1 number			1
 ProjectionRotation3D.lean	G3.normSq_versorFromVectors	the dot product of two vectors is meant	(iii) (dot a b).s	1 number			0
@@ -158,10 +160,10 @@ Sandwich.lean	G3.normSq_eq_scalarProduct_reverse	the scalar product is meant	(i)
 Sandwich.lean	G3.scalarProduct_reverse_conj	the scalar product is meant	(i) stays	1 number			1
 Sandwich.lean	G3.scalarProduct_reverse_sandwich	the scalar product is meant	(i) stays	2 number			2
 Sandwich.lean	G3.sandwich_preserves_scalarProduct	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	2 number	dot		0
-StudentTrigForms.lean	G2.reject_perp	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	1 zero		orthogonal.rst	0
+StudentTrigForms.lean	G2.reject_perp	the dot product of two vectors is meant	(ii) dot a b	1 zero		orthogonal.rst	0
 StudentTrigForms.lean	G2.scalarProduct_eq_zero_of_cos_between	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	1 zero			0
-StudentTrigForms.lean	G3.reject_perp	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	1 zero		orthogonal.rst	0
-StudentTrigForms.lean	G3.proj_plane_perp_normal	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	1 zero			0
+StudentTrigForms.lean	G3.reject_perp	the dot product of two vectors is meant	(ii) dot a b	1 zero		orthogonal.rst	0
+StudentTrigForms.lean	G3.proj_plane_perp_normal	the dot product of two vectors is meant	(ii) dot a b	1 zero			0
 StudentTrigForms.lean	G3.scalarProduct_eq_zero_of_cos_between	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	1 zero			0
 Trig.lean	G3.lagrange_property	the dot product of two vectors is meant	(iii) (dot a b).s	1 number			1
 Trig.lean	G2.lagrange_property	the dot product of two vectors is meant	(iii) (dot a b).s	1 number			1
