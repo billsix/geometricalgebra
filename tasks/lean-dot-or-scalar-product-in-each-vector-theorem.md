@@ -109,6 +109,34 @@ with its numbers, and ends in a commit.
 
 The task stays open after milestone 5 until its closing questions are answered.
 
+## Findings
+
+### 1. The inventory (2027-01-01)
+
+`bash tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/discover.sh` writes
+`data/mentions.txt` (the `git grep`) and `data/inventory.tsv` (one row per declaration,
+from `inventory.py`) beside itself.
+
+- 746 lines of `proofs/GacalcProofs/*.lean` mention `scalarProduct`, in 267
+  declarations: 250 theorems and 17 definitions.
+- **166 theorems have `scalarProduct` in their statement.** These are the ones to
+  classify. (The BLUF's "about 181" counted lines of statements.) The other 84 theorems
+  and the 17 definitions mention it only in a proof or a body.
+- Of the 166: 109 carry at least one `IsVector` hypothesis, 68 have a proof that unfolds
+  the definition (the bare word in a `simp only` list), and 33 carry a `twin:` tag.
+- By file: `ReciprocalFrame3D` 22, `G2` 16, `G3` 16, `Gn` 15, `ReciprocalFrame2D` 12,
+  `Sandwich` 8, `GnG2G3` 8, `Projection3D` 7, `MathlibBridge` 6, and 20 more files with
+  5 or fewer.
+- The statements hold 294 applications `scalarProduct X Y`. By how the number is used:
+  195 as a number in arithmetic, 82 compared with 0, and 17 made a multivector again
+  (`scalar (scalarProduct a b)`).
+- **An operand that is a vector with no theorem saying so:** `reject`, `proj_plane`,
+  `comb`, `segmentMidpoint`, `rotPlane`, `rotateFromToProj` and `rotorSandwich` have no
+  `isVector_` theorem; the proofs that need the fact derive it inline
+  (`have hr : IsVector (reject a b) := …`, eight times). 33 operands are of this kind.
+  Form (ii) or (iii) needs `IsVector` for both operands to rewrite with `inner_vec`, so
+  those forms need these theorems first.
+
 ## Open questions
 
 None until the investigation reports. It will end with at least: which of forms (i),
