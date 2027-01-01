@@ -911,6 +911,49 @@ theorem toG3_rotorSandwich (R A : Gn 3) :
     -- which is the definition there
     _ = G3.rotorSandwich (toG3 R) (toG3 A) := rfl
 
+/-! ## What is built on the projection -/
+
+-- chain
+/-- The rotation built from projection and rejection crosses to `G2.projRotation`. -/
+theorem toG2_projRotation (f t v : Gn 2) :
+    toG2 (projRotation f t v) = G2.projRotation (toG2 f) (toG2 t) (toG2 v) := by
+  calc toG2 (projRotation f t v)
+    -- the definition, and a sum becomes a sum of `G2.lean`
+    _ = G2.add (toG2 (project (outer f t) v * normalize f * normalize t))
+          (toG2 (reject (outer f t) v)) := rfl
+    -- so do the products
+    _ = G2.add (G2.mul (G2.mul (toG2 (project (outer f t) v)) (toG2 (normalize f))) (toG2 (normalize t)))
+          (toG2 (reject (outer f t) v)) := by rw [toG2_mul, toG2_mul]
+    -- and the projection, the rejection, the unit vectors and the plane
+    _ = G2.projRotation (toG2 f) (toG2 t) (toG2 v) := by
+        rw [toG2_project, toG2_reject, toG2_normalize, toG2_normalize, toG2_outer, G2.projRotation]
+
+-- chain
+/-- The rotation built from projection and rejection crosses to `G3.projRotation`. -/
+theorem toG3_projRotation (f t v : Gn 3) :
+    toG3 (projRotation f t v) = G3.projRotation (toG3 f) (toG3 t) (toG3 v) := by
+  calc toG3 (projRotation f t v)
+    -- the definition, and a sum becomes a sum of `G3.lean`
+    _ = G3.add (toG3 (project (outer f t) v * normalize f * normalize t))
+          (toG3 (reject (outer f t) v)) := rfl
+    -- so do the products
+    _ = G3.add (G3.mul (G3.mul (toG3 (project (outer f t) v)) (toG3 (normalize f))) (toG3 (normalize t)))
+          (toG3 (reject (outer f t) v)) := by rw [toG3_mul, toG3_mul]
+    -- and the projection, the rejection, the unit vectors and the plane
+    _ = G3.projRotation (toG3 f) (toG3 t) (toG3 v) := by
+        rw [toG3_project, toG3_reject, toG3_normalize, toG3_normalize, toG3_outer, G3.projRotation]
+
+-- chain
+/-- The projection onto a plane by its normal crosses to `G3.project_plane`. -/
+theorem toG3_project_plane (a b c : Gn 3) :
+    toG3 (project_plane a b c) = G3.project_plane (toG3 a) (toG3 b) (toG3 c) := by
+  calc toG3 (project_plane a b c)
+    -- the definition, and a difference becomes one of `G3.lean`
+    _ = G3.sub (toG3 c) (toG3 (project (dual (outer a b)) c)) := rfl
+    -- so do the projection, the dual and the plane
+    _ = G3.project_plane (toG3 a) (toG3 b) (toG3 c) := by
+        rw [toG3_project, toG3_dual, toG3_outer, G3.project_plane]
+
 /-! ## The even multivector and the rotor -/
 
 /-- **Even in 𝒢₂:** a multivector is its own even part exactly when `G2.IsEvenVersor` says its odd

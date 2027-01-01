@@ -288,8 +288,8 @@ tracked files, made with a throwaway script, and is not a build result.
 | `cross` | `Cross.lean` | (a), `dual (wedge a b)` | none; `Gn.Dim3.dual_outer_coords` is its coordinate formula from `dual (outer a b)` | 4 |
 | `inverse`, `sandwich`, `IsRotor` | `Sandwich.lean` | (a) | `toG2_inverse`, `toG2_sandwich` and the `toG3_` two, from `Gn.inverse` and `Gn.sandwich`; none for `IsRotor` | 53, 24, — |
 | `evenVersor`, `IsEvenVersor` | `Sandwich.lean` | (d) | none | — |
-| `project` | `Projection2D.lean`, `Projection3D.lean` | (a), `(b·a)*a⁻¹` with `inner`; for two vectors it is `(b·a / a·a) * a` (`project_vec_eq`) | `toG2_project`, `toG3_project`, all multivectors, from `Gn.project`, which is `(A·B)*B⁻¹` | 4; 36 proofs rewrite with `project_vec_eq` |
-| `reject`, `project`, `project_plane` | the same two | (a), `(a∧B)*B⁻¹` and `(a·B)*B⁻¹` with `inner`; for a vector and a bivector the inner product is the grade-1 part of the product (`inner_eq_rVectorPart_one`) | `toG2_reject`, `toG3_reject`, `toG3_project` for `project`, all three for all multivectors; none for `project_plane` | 15, 1, — |
+| `project` | `Projection2D.lean`, `Projection3D.lean` | (a), Hestenes' three cases by grade; for a vector it is `(b·a)*a⁻¹` (`project_of_isVector`), for two vectors `(b·a / a·a) * a` (`project_vec_eq`) | `toG2_project`, `toG3_project`, all multivectors, from `Gn.project` | 4; 36 proofs rewrite with `project_vec_eq` |
+| `reject`, `project`, `project_plane` | the same two | (a), `(a∧B)*B⁻¹`, and the projection `(a·B)*B⁻¹` of a vector with `inner`; for a vector and a bivector the inner product is the grade-1 part of the product (`inner_eq_rVectorPart_one`) | `toG2_reject`, `toG3_reject`, `toG3_project` for `project`, `toG3_project_plane`, all for all multivectors | 15, 1, — |
 | `reflect` | `Reflect.lean` | (a) | `toG2_reflect`, `toG3_reflect`, from `Gn.reflect` | 8, — |
 | `cosine`, `absSin` | `Trig.lean` | (a) | `toG2_cosine`, `toG3_cosine`, from `Gn.cosine`; the sine: theorems, not a definition (`GnAngle.lean`) | 24, 9 |
 | `halfwayVector`, `versorFromVectors`, `normalize`, `rotorSandwich`, `rotorFromVectors`, `normalize`, `projRotation`, `halfwayVectorNormalized`, `planeRotor`, `unitPlane`, `segmentMidpoint` | `Versor2D`, `Rotation3D`, `Rotor`, `ProjectionRotation2D`/`3D`, `HalfwayVector`, `PlaneRotation3D`, `GeometryObjects2D` | (a) | none | `versorFromVectors` 15, `halfwayVector` 9, the rest 5 or fewer |
@@ -309,11 +309,12 @@ What the two tables say:
   `toG2_mul`/`toG3_mul` already tie it to the rule.
 - Three are narrower than they need to be: the contractions (grades as arguments),
   `signedArea`/`signedVolume`/`signed_absSin` (a field read), `conjNorm`.
-- `project` is the formula of `Gn.project`, `(A·B)*B⁻¹` with `inner`. A proof about
-  vectors rewrites with `project_vec_eq` (`project a b = (b·a / a·a) * a`, both vectors)
-  or `project_vb_eq` (a vector and a bivector) before it does anything else, so every
-  theorem that does so has both `IsVector` hypotheses. Record:
-  `tasks/archive/2027/01/01/lean-g2-g3-operations-as-the-general-formula.md`.
+- `project` is `Gn.project` with the grades filled in: the scalar part kept, a part of
+  grade `r` up to the blade's (`maxGrade`) sent to `(A_r·B)*B⁻¹`, a higher one to 0 (H&S
+  eqs. 2.9a to 2.9c). A proof about vectors rewrites with `project_vec_eq`
+  (`project a b = (b·a / a·a) * a`, both vectors) or `project_of_isVector` (a vector and
+  anything) before it does anything else, so it needs that `IsVector` hypothesis.
+  Record: `tasks/archive/2027/01/01/lean-g2-g3-operations-as-the-general-formula.md`.
 - Everything else is either written from other operations, as Hestenes writes it, or is
   coordinates on purpose. So a change to `wedge`, and a new `inner`, reach the (a) rows
   through their definitions with no edit to those definitions.
@@ -472,13 +473,14 @@ vectors. The list and the open questions:
 **A definition that takes every multivector states the formula that is right for every
 multivector** (William Emerison Six <billsix@gmail.com>, 2027-01-01); the form for
 vectors is a theorem with vector hypotheses. `cosine` is `⟨ã b⟩ / (|a| * |b|)` in `Gn`,
-`G2` and `G3`, with `cosine_vec` for vectors, as `project` is `(a·b)*b⁻¹` with
-`project_vec_eq`. **A tie checks a coordinate definition against `Gn`; it does not check
-`Gn`.** `Gn.project`, `G2.project` and `G3.project` agree with each other for every
-multivector and differ from Python's `project` on a scalar part and on a grade above the
-blade's (`tasks/review/2027/01/01/lean-g1-g2-g3-against-gn.md`, finding 1), so a new
-`Gn` definition is read against the body of the Python operation and the page its
-docstring cites, and a difference is tried with numbers, before anything is built on it.
+`G2` and `G3`, with `cosine_vec` for vectors, as `project` is Hestenes' three cases with
+`project_of_isVector` and `project_vec_eq`. **A tie checks a coordinate definition
+against `Gn`; it does not check `Gn`.** While `Gn.project`, `G2.project` and
+`G3.project` were all `(A·B)*B⁻¹` they agreed with each other for every multivector and
+differed from Python's `project` on a scalar part and on a grade above the blade's
+(`tasks/review/2027/01/01/lean-g1-g2-g3-against-gn.md`, finding 1), so a new `Gn`
+definition is read against the body of the Python operation and the page its docstring
+cites, and a difference is tried with numbers, before anything is built on it.
 `python tools/check_lean_gn_ties.py` lists each definition of the `G1`, `G2` and `G3`
 namespaces that no theorem of the `Gn` files ties to `Gn` (`--all` lists every one with
 its ties); a definition that needs no tie is in `tools/lean_gn_tie_exemptions.toml` with
@@ -1341,9 +1343,10 @@ separate, intentional part of the library.
   all of 𝒢₂, so `reject_plane_eq_zero` (`reject = 0`) collapses it to the rotor action
   `v·f̂·t̂` (`projRotation_eq_vec_mul`). Reuses `Versor2D`/`Sandwich`/`Projection2D`
   lemmas and the `G2` algebra laws; the one √ stays confined to `key_reverse_sq`. The 2D
-  isometry needs only `magnitudeSquared f, magnitudeSquared t ≠ 0` (from
-  `magnitudeSquared_mul_three_vec` + unit `f̂`/`t̂`, independent of route-equivalence).
-  Registered via `import` in the root `GacalcProofs.lean`.
+  theorems take the plane hypothesis `magnitudeSquared (f∧t) ≠ 0`, as the 3D ones do
+  (`project_onto_plane_eq_self` needs it, and Python raises for parallel vectors); the
+  isometry comes from `magnitudeSquared_mul_three_vec` + unit `f̂`/`t̂`, independent of
+  route-equivalence. Registered via `import` in the root `GacalcProofs.lean`.
 
 - `Bootstrap2D.lean` — the steps of the book's Part III (`book/docs/bootstrap-*.rst`,
   the 2D bootstrap) that had no theorem:

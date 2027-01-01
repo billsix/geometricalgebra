@@ -18,21 +18,56 @@ import GacalcProofs.Sandwich
         to `c` (`project_add_reject`). -/
 namespace GacalcProofs.G3
 
-/-- The projection of `b` onto `a`, `proj_a b = (b·a)*a⁻¹`: Hestenes' `(A·B)*B⁻¹` (H&S eq. 2.9c,
-    p. 18), as `Gn.project` and Python's `project` write it, with Hestenes' inner product `inner`
-    and the blade inverse. Onto a vector `a`, for a vector `b`, it is the number `b·a / a·a` times
-    `a` (`project_vec_eq`), which lies along `a`. Onto a plane `B`, for a vector `a`, it is the
-    component of `a` in the plane, and the inner product is the grade-1 part of the product
-    (`inner_eq_rVectorPart_one`). -/
-noncomputable def project (a b : G3) : G3 := mul (inner b a) (inverse a)
+/-- The highest grade present in `a`, and 0 for `a = 0`: `Gn.maxGrade` in coordinates
+    (`Gn.toG3_maxGrade`). -/
+noncomputable def maxGrade (a : G3) : ℕ :=
+  if a.c123 ≠ 0 then 3 else if a.c12 ≠ 0 ∨ a.c13 ≠ 0 ∨ a.c23 ≠ 0 then 2
+  else if a.c1 ≠ 0 ∨ a.c2 ≠ 0 ∨ a.c3 ≠ 0 then 1 else 0
+
+/-- **The projection of `b` onto the blade `a`** (H&S p. 18), grade by grade: the scalar part is kept
+    (eq. 2.9b), a part of grade `r` goes to `(⟨b⟩_r·a)*a⁻¹` when `r` is at most the grade of `a`
+    (eq. 2.9c), and to 0 when it is higher. It is `Gn.project` with the grades filled in
+    (`Gn.toG3_project`), and Python's `project`. For a vector `b` it is `(b·a)*a⁻¹`
+    (`project_of_isVector`): onto a vector `a` the number `b·a / a·a` times `a` (`project_vec_eq`),
+    and onto a plane the component of `b` in the plane, with the inner product the grade-1 part of the
+    product (`inner_eq_rVectorPart_one`). -/
+noncomputable def project (a b : G3) : G3 :=
+  sum [
+    rVectorPart 0 b,
+    if 1 ≤ maxGrade a then mul (inner (rVectorPart 1 b) a) (inverse a) else zero,
+    if 2 ≤ maxGrade a then mul (inner (rVectorPart 2 b) a) (inverse a) else zero,
+    if 3 ≤ maxGrade a then mul (inner (rVectorPart 3 b) a) (inverse a) else zero]
+
+/-- **The projection of a vector is `(b·a)*a⁻¹`** (H&S eq. 2.9c): only its grade-1 part is not zero.
+    `a` may be anything: when it has no part above grade 0 both sides are 0. -/
+theorem project_of_isVector {b : G3} (hb : IsVector b) (a : G3) :
+    project a b = mul (inner b a) (inverse a) := by
+  obtain ⟨hs, h12, h13, h23, h123⟩ := hb
+  have h0 : rVectorPart 0 b = zero := by rw [rVectorPart_0, hs]; rfl
+  have h1 : rVectorPart 1 b = b := by rw [rVectorPart_1]; ext <;> simp only [hs, h12, h13, h23, h123]
+  have h2 : rVectorPart 2 b = zero := by rw [rVectorPart_2, h12, h13, h23]; rfl
+  have h3 : rVectorPart 3 b = zero := by rw [rVectorPart_3, h123]; rfl
+  have hz : mul (inner zero a) (inverse a) = zero := by
+    rw [show inner zero a = zero by rw [inner_table]; ext <;> simp [zero], zero_mul]
+  rw [project, h0, h1, h2, h3, hz, ite_self, ite_self, sum_cons, sum_cons, sum_cons, sum_cons, sum_nil,
+    add_zero, add_zero, add_zero, zero_add]
+  by_cases h : 1 ≤ maxGrade a
+  · rw [ite_eq_left h]
+  · rw [ite_eq_right h]
+    have ha : a.c123 = 0 ∧ (a.c12 = 0 ∧ a.c13 = 0 ∧ a.c23 = 0) ∧ a.c1 = 0 ∧ a.c2 = 0 ∧ a.c3 = 0 := by
+      rw [maxGrade] at h
+      split_ifs at h <;> first | omega | simp_all
+    obtain ⟨ha123, ⟨ha12, ha13, ha23⟩, ha1, ha2, ha3⟩ := ha
+    rw [show inner b a = zero by
+      rw [inner_table]; ext <;> simp [zero, ha12, ha13, ha23, ha123, ha1, ha2, ha3], zero_mul]
 
 /-- **Projection through the product** (3D twin of `Bootstrap2D.proj_eq_scalarProduct_mul_inverse`): for
-    vectors `a` and `b`, `proj_a b = (b·a)*a⁻¹` with `b·a` the number `scalarProduct b a`. The definition
-    of `project` has the inner product `inner b a`, which for two vectors is that number (`inner_vec`). -/
+    vectors `a` and `b`, `proj_a b = (b·a)*a⁻¹` with `b·a` the number `scalarProduct b a`. The projection
+    of a vector has the inner product `inner b a` (`project_of_isVector`), which for two vectors is that number (`inner_vec`). -/
 theorem project_eq_dot_mul_inverse {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     project a b = mul (dot b a) (inverse a) := by
   rw [dot_vec hb ha]
-  rw [project, inner_vec hb ha]
+  rw [project_of_isVector hb, inner_vec hb ha]
 
 /-- **The projection of a vector onto a vector is `(b·a / a·a)*a`:** the inner product of two
     vectors is a number (`inner_vec`), the inverse of a vector is `a / |a|²`, and `|a|² = a·a`.
@@ -226,11 +261,6 @@ theorem isVector_inner_of_isBivector {a B : G3} (ha : IsVector a) (hB : IsBivect
     IsVector (inner a B) := by
   rw [inner_eq_rVectorPart_one ha hB]; exact ⟨rfl, rfl, rfl, rfl, rfl⟩
 
-/-- **The projection of a vector onto a plane** is Hestenes' `(a·B)*B⁻¹` (H&S eq. 2.9c), for a vector
-    `a` and a bivector `B`. -/
-theorem project_vb_eq {B a : G3} (_ha : IsVector a) (_hB : IsBivector B) :
-    project B a = mul (inner a B) (inverse B) := rfl
-
 /-- **A vector times a plane splits into two parts**, `a B = (a·B) + a∧B`: the vector `a·B`
     inside the plane and the volume `a ∧ B` sticking out of it. The plane companion of
     `mul_eq_dot_add_wedge`. -/
@@ -247,7 +277,7 @@ theorem mul_biv_eq_inner_add_wedge {a B : G3} (ha : IsVector a) (hB : IsBivector
     plane: `(A B) B⁻¹ = A (B B⁻¹) = A`. -/
 theorem project_add_reject {B : G3} (hB : IsBivector B) (hBn : magnitudeSquared B ≠ 0) {a : G3} (ha : IsVector a) :
     add (project B a) (reject B a) = a := by
-  rw [project_vb_eq ha hB, reject, ← GacalcProofs.G3.add_mul, ← mul_biv_eq_inner_add_wedge ha hB,
+  rw [project_of_isVector ha, reject, ← GacalcProofs.G3.add_mul, ← mul_biv_eq_inner_add_wedge ha hB,
     GacalcProofs.G3.mul_assoc, mul_biv_inverse_self hB hBn, GacalcProofs.G3.mul_one]
 
 /-- `add X Y = Z → X = Z − Y` (componentwise cancellation). -/

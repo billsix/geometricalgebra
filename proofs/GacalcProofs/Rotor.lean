@@ -118,10 +118,10 @@ theorem rotorSandwich_rotorFromVectors (a b v : G2) :
     reverse-sandwich rotor rotation IS `transforms.projection_rotation`, through the versor result
     `projRotation_eq_sandwich`. -/
 theorem rotorSandwich_rotorFromVectors_eq_projRotation {f t v : G2} (hf : IsVector f) (ht : IsVector t)
-    (hv : IsVector v) (hfn : magnitudeSquared f ≠ 0) (htn : magnitudeSquared t ≠ 0)
+    (hv : IsVector v) (hpn : magnitudeSquared (wedge f t) ≠ 0)
     (hr : magnitudeSquared (versorFromVectors f t) ≠ 0) :
     rotorSandwich (rotorFromVectors f t) v = projRotation f t v := by
-  rw [rotorSandwich_rotorFromVectors, projRotation_eq_sandwich hf ht hv hfn htn hr]
+  rw [rotorSandwich_rotorFromVectors, projRotation_eq_sandwich hf ht hv hpn hr]
 
 /-- **The rotor from `a` to `b` carries `a` to `b`** (scaled to `a`'s length): `R̂ a R̂̃ = (|a|/|b|)*b`. -/
 theorem rotorSandwich_rotorFromVectors_carries_from_to {a b : G2} (ha : IsVector a) (hb : IsVector b)

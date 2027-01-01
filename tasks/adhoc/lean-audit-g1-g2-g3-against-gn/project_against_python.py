@@ -14,12 +14,12 @@
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
 """Compare Python's ``project`` with the formula the Lean definitions state.
 
-The Lean ``project`` of ``Gn``, ``G2`` and ``G3`` is ``(A·B)*B⁻¹`` for every ``A``.
-Python's ``MultiVectorBase.project`` works grade by grade: a scalar is kept, a grade
-above the blade's gives zero, and a grade ``r`` from 1 to the blade's gives the
-grade-``r`` part of ``(A_r·B)*B⁻¹``.  This prints, for several ``A`` and blades ``B`` of
-𝒢₃, Python's value, the Lean formula's value, and the value of ``(A⌋B)*B⁻¹`` (the left
-contraction in place of the inner product), and counts where each differs from Python.
+The Lean ``project`` of ``Gn``, ``G2`` and ``G3`` and Python's
+``MultiVectorBase.project`` work grade by grade: the scalar part is kept, a part of
+grade ``r`` from 1 to the blade's goes to ``(A_r·B)*B⁻¹``, and a part above the blade's
+grade goes to zero.  This evaluates, for several ``A`` and blades ``B`` of 𝒢₃, that
+definition as Lean states it, the one line ``(A·B)*B⁻¹`` (right for a vector ``A``), and
+``(A⌋B)*B⁻¹`` (the left contraction), and counts where each differs from Python.
 
 Run in the project's container: ``python tasks/adhoc/lean-audit-g1-g2-g3-against-gn/project_against_python.py``
 """
@@ -52,7 +52,8 @@ def main() -> None:
         "trivector": 4 * e_123,
         "mixed": 5 * one + 3 * e_1 + 4 * e_2 + 5 * e_3 + 2 * e_12 + 3 * e_13 + 7 * e_23 + 4 * e_123,
     }
-    lean_differs: int = 0
+    cases_differ: int = 0
+    one_line_differs: int = 0
     contraction_differs: int = 0
     blade_name: str
     value_name: str
@@ -60,17 +61,24 @@ def main() -> None:
         B: Gn = blades[blade_name]
         A: Gn = values[value_name]
         python: Gn = Gn.project(onto=B)(A)
-        lean: Gn = A.dot(B) * B.inverse()
+        cases: Gn = A.r_vector_part(0)
+        r: int
+        for r in range(1, B.max_grade() + 1):
+            cases += A.r_vector_part(r).dot(B) * B.inverse()
+        one_line: Gn = A.dot(B) * B.inverse()
         contraction: Gn = A.left_contraction(B) * B.inverse()
-        lean_differs += python != lean
+        cases_differ += python != cases
+        one_line_differs += python != one_line
         contraction_differs += python != contraction
-        if python != lean or python != contraction:
+        if python != cases or python != one_line or python != contraction:
             print(f"onto {blade_name}, {value_name}:")
             print(f"    Python          {python}")
-            print(f"    (A·B)*B⁻¹       {lean}")
+            print(f"    Lean, by grade  {cases}")
+            print(f"    (A·B)*B⁻¹       {one_line}")
             print(f"    (A⌋B)*B⁻¹       {contraction}")
     total: int = len(blades) * len(values)
-    print(f"{total} cases: (A·B)*B⁻¹ differs from Python in {lean_differs}, (A⌋B)*B⁻¹ in {contraction_differs}")
+    print(f"{total} cases that differ from Python: Lean by grade {cases_differ}, (A·B)*B⁻¹ {one_line_differs}, "
+          f"(A⌋B)*B⁻¹ {contraction_differs}")
     a: Gn = 3 * e_1 + 4 * e_2 + 5 * e_3
     name: str
     for name in ("reject", "reflect"):

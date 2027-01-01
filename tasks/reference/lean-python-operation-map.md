@@ -61,7 +61,8 @@ operations whose coordinate forms are in files those two do not import).
 | `abs_sin` |  | `absSin` (`GnAngle.lean`) | — / `absSin` (`Trig.lean`) | `toG2_absSin`, `toG3_absSin`, all | complete |
 | `is_orthogonal_to` |  | `Perp` (the Pythagorean form) | theorems only (`perp_iff_mul_eq_wedge`) | none | coordinates: a predicate, stated as theorems |
 | `is_parallel_to` |  | none | theorems only (`wedge_eq_zero_iff_parallel`) | none | coordinates: a predicate, stated as theorems |
-| `project` |  | `project` | — / `project` | `toG2_project`, `toG3_project`, all | complete |
+| `max_grade` |  | `maxGrade` | — / `maxGrade` | `toG2_maxGrade`, `toG3_maxGrade`, all | complete |
+| `project` | p. 18, 2.9a–2.9c | `project` | — / `project` | `toG2_project`, `toG3_project`, all | complete |
 | `reject` |  | `reject` | — / `reject` | `toG2_reject`, `toG3_reject`, all | complete |
 | `reflect` |  | `reflect` | — / `reflect` | `toG2_reflect`, `toG3_reflect`, all | complete |
 | `sandwich` |  | `sandwich` | — / `sandwich` (`Sandwich.lean`) | `toG2_sandwich`, `toG3_sandwich`, all | complete |
@@ -113,6 +114,14 @@ and `vec` with no Python method of the same name.
 `toG3_planeRotor`); Python builds both inside `plane_rotation`. `Gn.IsEven` and
 `Gn.IsRotor` are `IsEvenVersor` and `IsRotor` of `G2` and `G3` for any dimension
 (`isEven_iff_isEvenVersor_toG2`, `isRotor_iff_isRotor_toG2` and the `toG3` two).
+`projRotation` is `transforms.projection_rotation` (`toG2_projRotation`,
+`toG3_projRotation`), and `project_plane` is the projection onto a plane by its normal
+(`toG3_project_plane`).
+
+`project` has a form with no cases, `(A⌋B)*B⁻¹` with the left contraction. It is a
+theorem in `Gn` (`project_eq_leftContraction_mul_inverse`, for a `B` of one grade with
+an inverse), and the definition is the book's three cases. The maintainer may want the
+one line as the definition later; the theorem is then what shows the two agree.
 
 ## What the table says
 

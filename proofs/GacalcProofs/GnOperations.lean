@@ -33,9 +33,21 @@ noncomputable def sandwich (R A : Gn n) : Gn n := R * A * inverse R
     `toG3_rotorSandwich`). -/
 noncomputable def rotorSandwich (R A : Gn n) : Gn n := R * A * reverse R
 
-/-- The projection of `A` onto the blade `B`, `(A·B)*B⁻¹` (H&S eq. 2.9c, p. 18), for an `A` of
-    one grade, no higher than the grade of `B` and not 0: Python's `project`. -/
-noncomputable def project (onto A : Gn n) : Gn n := inner A onto * inverse onto
+/-- The highest grade present in `A`, and 0 for `A = 0`: Python's `max_grade`. Of a blade it is the
+    grade. Its coordinate forms are `G2.maxGrade` and `G3.maxGrade` (`toG2_maxGrade`,
+    `toG3_maxGrade`). -/
+noncomputable def maxGrade (A : Gn n) : ℕ := univ.sup fun S : Blade n => if A S = 0 then 0 else S.card
+
+/-- **The projection of `A` onto the blade `B`** (H&S p. 18), grade by grade: the scalar part is kept
+    (eq. 2.9b); the part of grade `r` goes to `(⟨A⟩_r·B)*B⁻¹` when `r` is at most the grade of `B`
+    (eq. 2.9c); a part of higher grade than `B` has nothing inside it and goes to 0. Python's
+    `project`. For a vector `A` all of it is `(A·B)*B⁻¹` (`project_of_isVector`). Written with the left
+    contraction it needs no cases, `(A⌋B)*B⁻¹` (`project_eq_leftContraction_mul_inverse`). -/
+noncomputable def project (onto A : Gn n) : Gn n :=
+  ∑ r ∈ range (n + 1),
+    if r = 0 then rVectorPart 0 A
+    else if r ≤ maxGrade onto then inner (rVectorPart r A) onto * inverse onto
+    else 0
 
 /-- The rejection of a vector `A` from the blade `B`, `(A∧B)*B⁻¹` (H&S p. 18): Python's `reject`,
     which takes a vector and nothing else. The book states it for a vector, so that is what the
@@ -187,7 +199,136 @@ noncomputable def unitPlane (a b : Gn n) : Gn n := normalize (outer a b)
 noncomputable def planeRotor (θ : ℝ) (i : Gn n) : Gn n :=
   Real.cos (θ / 2) • 1 + (-Real.sin (θ / 2)) • i
 
+/-- **The rotation that takes the direction of `f` to that of `t`**, from projection and rejection:
+    the part of `v` in the plane `f∧t` is multiplied by the two unit vectors, and the part outside is
+    kept. gacalc's `projection_rotation`; its coordinate forms are `G2.projRotation` and
+    `G3.projRotation` (`toG2_projRotation`, `toG3_projRotation`). -/
+noncomputable def projRotation (f t v : Gn n) : Gn n :=
+  project (outer f t) v * normalize f * normalize t + reject (outer f t) v
+
+/-- The projection of `c` onto the plane of `a` and `b` in 𝒢₃, by the plane's normal: `c` less its
+    projection onto `dual (a∧b)`. Its coordinate form is `G3.project_plane`
+    (`toG3_project_plane`), which equals the projection onto the blade `a∧b`
+    (`G3.project_plane_eq_project`). -/
+noncomputable def project_plane (a b c : Gn 3) : Gn 3 := c - project (dual (outer a b)) c
+
 /-! ## 2. For vectors, without coordinates -/
+
+/-- An `r`-vector is its own grade-`r` part, and its other grade parts are 0. -/
+theorem rVectorPart_of_isRVector {r : ℕ} {A : Gn n} (hA : IsRVector r A) (k : ℕ) :
+    rVectorPart k A = if k = r then A else 0 := by
+  ext S
+  by_cases hk : k = r
+  · subst hk
+    by_cases hS : S.card = k <;> simp [rVectorPart, hS, hA S]
+  · by_cases hS : S.card = k
+    · simp [rVectorPart, hS, hk, hA S (by omega)]
+    · simp [rVectorPart, hS, hk]
+
+/-- A grade part above the highest grade is 0. -/
+theorem rVectorPart_of_maxGrade_lt {r : ℕ} {A : Gn n} (h : maxGrade A < r) : rVectorPart r A = 0 := by
+  ext S
+  by_cases hS : S.card = r
+  · by_cases hAS : A S = 0
+    · simp [rVectorPart, hAS]
+    · have hle : (if A S = 0 then 0 else S.card) ≤ maxGrade A :=
+        Finset.le_sup (f := fun S : Blade n => if A S = 0 then 0 else S.card) (Finset.mem_univ S)
+      rw [ite_eq_right hAS] at hle
+      omega
+  · simp [rVectorPart, hS]
+
+/-- The inner product with a multivector that has no part above grade 0 is 0. -/
+theorem inner_of_maxGrade_eq_zero (A : Gn n) {B : Gn n} (h : maxGrade B = 0) : inner A B = 0 := by
+  refine Finset.sum_eq_zero fun r _ => Finset.sum_eq_zero fun s _ => ?_
+  by_cases hs : s = 0
+  · simp [hs]
+  · simp [rVectorPart_of_maxGrade_lt (show maxGrade B < s by omega)]
+
+/-- The inner product of 0 is 0. -/
+theorem zero_inner (B : Gn n) : inner 0 B = 0 := by simp [inner]
+
+/-- An `r`-vector with `r` above the dimension is 0. -/
+theorem eq_zero_of_isRVector_of_lt {r : ℕ} {A : Gn n} (hA : IsRVector r A) (h : n < r) : A = 0 := by
+  ext S
+  have hS : S.card ≤ n := by simpa using Finset.card_le_univ S
+  exact hA S (by omega)
+
+/-- **The projection of an `r`-vector** is one of Hestenes' three cases (H&S eqs. 2.9a to 2.9c). -/
+theorem project_of_isRVector {r : ℕ} {A : Gn n} (hA : IsRVector r A) (B : Gn n) :
+    project B A = if r = 0 then A else if r ≤ maxGrade B then inner A B * inverse B else 0 := by
+  rw [project, Finset.sum_eq_single r]
+  · by_cases hr : r = 0
+    · subst hr; simp [rVectorPart_of_isRVector hA]
+    · simp [rVectorPart_of_isRVector hA, hr]
+  · intro k _ hk
+    by_cases hk0 : k = 0
+    · subst hk0; simp [rVectorPart_of_isRVector hA, hk]
+    · simp [rVectorPart_of_isRVector hA, hk, hk0, zero_inner]
+  · intro hr
+    have h0 : A = 0 := eq_zero_of_isRVector_of_lt hA (by simp at hr; omega)
+    simp [h0, zero_inner]
+
+/-- **The projection of a vector is `(a·B)*B⁻¹`** (H&S eq. 2.9c). `B` may be anything: when it has no
+    part above grade 0 both sides are 0. -/
+theorem project_of_isVector {a : Gn n} (ha : IsVector a) (B : Gn n) :
+    project B a = inner a B * inverse B := by
+  rw [project_of_isRVector (r := 1) ha B, ite_eq_right one_ne_zero]
+  by_cases hB : 1 ≤ maxGrade B
+  · rw [ite_eq_left hB]
+  · rw [ite_eq_right hB, inner_of_maxGrade_eq_zero a (by omega), zero_mul]
+
+/-- A multivector is the sum of its grade parts, so a sum over grades of one of them picks it out:
+    the highest grade of a nonzero `s`-vector is `s`. -/
+theorem maxGrade_of_isRVector {s : ℕ} {B : Gn n} (hB : IsRVector s B) (h0 : B ≠ 0) : maxGrade B = s := by
+  apply le_antisymm
+  · refine Finset.sup_le fun S _ => ?_
+    by_cases hS : S.card = s
+    · split_ifs <;> omega
+    · simp [hB S hS]
+  · obtain ⟨S, hS⟩ : ∃ S, B S ≠ 0 := by
+      by_contra h
+      exact h0 (funext fun S => not_not.mp fun hS => h ⟨S, hS⟩)
+    have hc : S.card = s := not_not.mp fun hne => hS (hB S hne)
+    have hle : (if B S = 0 then 0 else S.card) ≤ maxGrade B :=
+      Finset.le_sup (f := fun S : Blade n => if B S = 0 then 0 else S.card) (Finset.mem_univ S)
+    rwa [ite_eq_right hS, hc] at hle
+
+/-- **The projection with no cases:** `P_B(A) = (A⌋B)*B⁻¹`, for a `B` of one grade that `B⁻¹` inverts
+    (every nonzero blade). The left contraction keeps the scalar part and drops the grades above that
+    of `B` by itself. -/
+theorem project_eq_leftContraction_mul_inverse {s : ℕ} (A : Gn n) {B : Gn n} (hB : IsRVector s B)
+    (hinv : B * inverse B = 1) : project B A = leftContraction A B * inverse B := by
+  have h0 : B ≠ 0 := by
+    rintro rfl
+    rw [zero_mul] at hinv
+    have h := congrFun hinv (∅ : Blade n)
+    simp [one_apply] at h
+  have hs : s ≤ n := by
+    by_contra h
+    exact h0 (eq_zero_of_isRVector_of_lt hB (by omega))
+  rw [project, leftContraction, Finset.sum_mul, maxGrade_of_isRVector hB h0]
+  refine Finset.sum_congr rfl fun r _ => ?_
+  rw [Finset.sum_eq_single s (fun k _ hk => by simp [rVectorPart_of_isRVector hB, hk])
+    (fun h => absurd (Finset.mem_range.mpr (by omega)) h), rVectorPart_of_isRVector hB, ite_eq_left rfl]
+  by_cases hr : r = 0
+  · subst hr
+    have hscalar : rVectorPart 0 A = scalarPart A • (1 : Gn n) := by
+      ext S; by_cases hS : S = ∅ <;> simp [rVectorPart, scalarPart, one_apply, hS]
+    rw [ite_eq_left rfl, ite_eq_left (Nat.zero_le s), hscalar, smul_mul_assoc, one_mul, Nat.sub_zero,
+      rVectorPart_smul, rVectorPart_of_isRVector hB, ite_eq_left rfl, smul_mul_assoc, hinv]
+  · rw [ite_eq_right hr]
+    by_cases hrs : r ≤ s
+    · rw [ite_eq_left hrs, ite_eq_left hrs]
+      congr 1
+      have hAr : IsRVector r (rVectorPart r A) := fun S hS => by simp [rVectorPart, hS]
+      rw [inner, Finset.sum_eq_single r, Finset.sum_eq_single s]
+      · simp [rVectorPart_of_isRVector hB, rVectorPart_of_isRVector hAr, hr,
+          show s ≠ 0 by omega, max_eq_right hrs, min_eq_left hrs]
+      · intro k _ hk; simp [rVectorPart_of_isRVector hB, hk]
+      · intro h; exact absurd (Finset.mem_range.mpr (by omega)) h
+      · intro k _ hk; simp [rVectorPart_of_isRVector hAr, hk]
+      · intro h; exact absurd (Finset.mem_range.mpr (by omega)) h
+    · rw [ite_eq_right hrs, ite_eq_right hrs, zero_mul]
 
 -- chain
 /-- The inverse of a vector is the vector divided by its squared length. -/
@@ -221,8 +362,8 @@ theorem mul_inverse_vec {a : Gn n} (ha : IsVector a) (h : magnitudeSquared a ≠
 theorem project_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
     project a b = (scalarProduct b a / magnitudeSquared a) • a := by
   calc project a b
-    -- the definition
-    _ = inner b a * inverse a := rfl
+    -- the projection of a vector, above
+    _ = inner b a * inverse a := project_of_isVector hb a
     -- the inner product of two vectors is a number
     _ = scalarProduct b a • 1 * inverse a := by rw [inner_vec hb ha]
     -- the inverse of a vector, above
@@ -241,8 +382,8 @@ theorem project_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
 theorem project_add_reject {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h : magnitudeSquared a ≠ 0) :
     project a b + reject a b = b := by
   calc project a b + reject a b
-    -- the definitions
-    _ = inner b a * inverse a + outer b a * inverse a := rfl
+    -- the projection of a vector, above, and the definition of the rejection
+    _ = inner b a * inverse a + outer b a * inverse a := by rw [project_of_isVector hb a, reject]
     -- the product distributes, read from right to left
     _ = (inner b a + outer b a) * inverse a := by rw [← add_mul]
     -- the inner product is the dot product, and the outer product the wedge
@@ -307,8 +448,8 @@ theorem sandwich_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
     _ = (inner b a - outer b a) * inverse a := by rw [mul_eq_inner_sub_outer ha hb]
     -- the product distributes over a difference
     _ = inner b a * inverse a - outer b a * inverse a := sub_mul _ _ _
-    -- the definitions of the projection, the rejection and the reflection
-    _ = reflect a b := rfl
+    -- the projection of a vector, above, and the definitions of the rejection and the reflection
+    _ = reflect a b := by rw [reflect, project_of_isVector hb a, reject]
 
 /-- The reverse of a basis blade is the blade with a sign. -/
 theorem reverse_e (S : Blade n) : reverse (e S) = (sign S S : ℝ) • e S := by
@@ -382,22 +523,46 @@ theorem toG2_sandwich (R A : Gn 2) : toG2 (sandwich R A) = G2.sandwich (toG2 R) 
 theorem toG2_reject (B A : Gn 2) : toG2 (reject B A) = G2.reject (toG2 B) (toG2 A) := by
   rw [reject, toG2_mul, toG2_outer, toG2_inverse]; rfl
 
+/-- The highest grade present is the same number in `G2`. -/
+theorem toG2_maxGrade (A : Gn 2) : G2.maxGrade (toG2 A) = maxGrade A := by
+  rw [maxGrade, univ_blade2, G2.maxGrade]
+  simp only [Finset.sup_insert, Finset.sup_singleton, toG2]
+  simp only [show (∅ : Blade 2).card = 0 from by decide,
+    show ({0} : Blade 2).card = 1 from by decide,
+    show ({1} : Blade 2).card = 1 from by decide,
+    show ({0, 1} : Blade 2).card = 2 from by decide]
+  by_cases h0 : A ({0} : Blade 2) = 0 <;>
+  by_cases h1 : A ({1} : Blade 2) = 0 <;>
+  by_cases h01 : A ({0, 1} : Blade 2) = 0 <;>
+  simp [h0, h1, h01]
+
 -- chain
-/-- The projection crosses to `G2.project`, for all multivectors: the two are the same formula,
-    `(b·a)*a⁻¹`, Hestenes' inner product times the inverse. -/
+/-- The projection crosses to `G2.project`, for all multivectors: Hestenes' three cases in both. -/
 theorem toG2_project (a b : Gn 2) :
     toG2 (project a b) = G2.project (toG2 a) (toG2 b) := by
   calc toG2 (project a b)
-    -- the definition: the inner product times the inverse
-    _ = toG2 (inner b a * inverse a) := rfl
-    -- a product becomes the product of `G2.lean`
-    _ = G2.mul (toG2 (inner b a)) (toG2 (inverse a)) := by rw [toG2_mul]
-    -- and so does the inner product
-    _ = G2.mul (G2.inner (toG2 b) (toG2 a)) (toG2 (inverse a)) := by rw [toG2_inner]
-    -- and the inverse
-    _ = G2.mul (G2.inner (toG2 b) (toG2 a)) (G2.inverse (toG2 a)) := by rw [toG2_inverse]
-    -- which is the definition of the projection there
-    _ = G2.project (toG2 a) (toG2 b) := rfl
+    -- the definition at `n = 2`: the sum over the grades, written out
+    _ = toG2 ((if 0 = 0 then rVectorPart 0 b
+            else if 0 ≤ maxGrade a then inner (rVectorPart 0 b) a * inverse a else 0)
+          + (if 1 = 0 then rVectorPart 0 b
+            else if 1 ≤ maxGrade a then inner (rVectorPart 1 b) a * inverse a else 0)
+          + (if 2 = 0 then rVectorPart 0 b
+            else if 2 ≤ maxGrade a then inner (rVectorPart 2 b) a * inverse a else 0)) := by
+        rw [project, sum_range_three]
+    -- grade 0 is the first case, and no other grade is
+    _ = toG2 (rVectorPart 0 b
+          + (if 1 ≤ maxGrade a then inner (rVectorPart 1 b) a * inverse a else 0)
+          + (if 2 ≤ maxGrade a then inner (rVectorPart 2 b) a * inverse a else 0)) := rfl
+    -- sums, grade parts, products and the highest grade become those of `G2.lean`
+    _ = G2.add (G2.add (G2.rVectorPart 0 (toG2 b))
+          (if 1 ≤ G2.maxGrade (toG2 a) then
+            G2.mul (G2.inner (G2.rVectorPart 1 (toG2 b)) (toG2 a)) (G2.inverse (toG2 a)) else G2.zero))
+          (if 2 ≤ G2.maxGrade (toG2 a) then
+            G2.mul (G2.inner (G2.rVectorPart 2 (toG2 b)) (toG2 a)) (G2.inverse (toG2 a)) else G2.zero) := by
+        simp only [toG2_add, apply_ite toG2, toG2_rVectorPart, toG2_mul, toG2_inner, toG2_inverse,
+          toG2_zero, toG2_maxGrade]
+    -- the same sum, grouped from the right as it is written there
+    _ = G2.project (toG2 a) (toG2 b) := by rw [G2.add_assoc, G2.project]
 
 /-- The reflection crosses to `G2.reflect`, for all multivectors: the projection less the
     rejection, in both. -/
@@ -440,22 +605,61 @@ theorem toG3_sandwich (R A : Gn 3) : toG3 (sandwich R A) = G3.sandwich (toG3 R) 
 theorem toG3_reject (B A : Gn 3) : toG3 (reject B A) = G3.reject (toG3 B) (toG3 A) := by
   rw [reject, toG3_mul, toG3_outer, toG3_inverse]; rfl
 
+/-- The highest grade present is the same number in `G3`. -/
+theorem toG3_maxGrade (A : Gn 3) : G3.maxGrade (toG3 A) = maxGrade A := by
+  rw [maxGrade, univ_blade3, G3.maxGrade]
+  simp only [Finset.sup_insert, Finset.sup_singleton, toG3]
+  simp only [show (∅ : Blade 3).card = 0 from by decide,
+    show ({0} : Blade 3).card = 1 from by decide,
+    show ({1} : Blade 3).card = 1 from by decide,
+    show ({2} : Blade 3).card = 1 from by decide,
+    show ({0, 1} : Blade 3).card = 2 from by decide,
+    show ({0, 2} : Blade 3).card = 2 from by decide,
+    show ({1, 2} : Blade 3).card = 2 from by decide,
+    show ({0, 1, 2} : Blade 3).card = 3 from by decide]
+  by_cases h0 : A ({0} : Blade 3) = 0 <;>
+  by_cases h1 : A ({1} : Blade 3) = 0 <;>
+  by_cases h2 : A ({2} : Blade 3) = 0 <;>
+  by_cases h01 : A ({0, 1} : Blade 3) = 0 <;>
+  by_cases h02 : A ({0, 2} : Blade 3) = 0 <;>
+  by_cases h12 : A ({1, 2} : Blade 3) = 0 <;>
+  by_cases h012 : A ({0, 1, 2} : Blade 3) = 0 <;>
+  simp [h0, h1, h2, h01, h02, h12, h012]
+
 -- chain
-/-- The projection crosses to `G3.project`, for all multivectors: the two are the same formula,
-    `(b·a)*a⁻¹`, Hestenes' inner product times the inverse. -/
+/-- The projection crosses to `G3.project`, for all multivectors: Hestenes' three cases in both. -/
 theorem toG3_project (a b : Gn 3) :
     toG3 (project a b) = G3.project (toG3 a) (toG3 b) := by
   calc toG3 (project a b)
-    -- the definition: the inner product times the inverse
-    _ = toG3 (inner b a * inverse a) := rfl
-    -- a product becomes the product of `G3.lean`
-    _ = G3.mul (toG3 (inner b a)) (toG3 (inverse a)) := by rw [toG3_mul]
-    -- and so does the inner product
-    _ = G3.mul (G3.inner (toG3 b) (toG3 a)) (toG3 (inverse a)) := by rw [toG3_inner]
-    -- and the inverse
-    _ = G3.mul (G3.inner (toG3 b) (toG3 a)) (G3.inverse (toG3 a)) := by rw [toG3_inverse]
-    -- which is the definition of the projection there
-    _ = G3.project (toG3 a) (toG3 b) := rfl
+    -- the definition at `n = 3`: the sum over the grades, written out
+    _ = toG3 ((if 0 = 0 then rVectorPart 0 b
+            else if 0 ≤ maxGrade a then inner (rVectorPart 0 b) a * inverse a else 0)
+          + (if 1 = 0 then rVectorPart 0 b
+            else if 1 ≤ maxGrade a then inner (rVectorPart 1 b) a * inverse a else 0)
+          + (if 2 = 0 then rVectorPart 0 b
+            else if 2 ≤ maxGrade a then inner (rVectorPart 2 b) a * inverse a else 0)
+          + (if 3 = 0 then rVectorPart 0 b
+            else if 3 ≤ maxGrade a then inner (rVectorPart 3 b) a * inverse a else 0)) := by
+        rw [project, sum_range_four]
+    -- grade 0 is the first case, and no other grade is
+    _ = toG3 (rVectorPart 0 b
+          + (if 1 ≤ maxGrade a then inner (rVectorPart 1 b) a * inverse a else 0)
+          + (if 2 ≤ maxGrade a then inner (rVectorPart 2 b) a * inverse a else 0)
+          + (if 3 ≤ maxGrade a then inner (rVectorPart 3 b) a * inverse a else 0)) := rfl
+    -- sums, grade parts, products and the highest grade become those of `G3.lean`
+    _ = G3.add (G3.add (G3.add (G3.rVectorPart 0 (toG3 b))
+          (if 1 ≤ G3.maxGrade (toG3 a) then
+            G3.mul (G3.inner (G3.rVectorPart 1 (toG3 b)) (toG3 a)) (G3.inverse (toG3 a)) else G3.zero))
+          (if 2 ≤ G3.maxGrade (toG3 a) then
+            G3.mul (G3.inner (G3.rVectorPart 2 (toG3 b)) (toG3 a)) (G3.inverse (toG3 a)) else G3.zero))
+          (if 3 ≤ G3.maxGrade (toG3 a) then
+            G3.mul (G3.inner (G3.rVectorPart 3 (toG3 b)) (toG3 a)) (G3.inverse (toG3 a)) else G3.zero) := by
+        simp only [toG3_add, apply_ite toG3, toG3_rVectorPart, toG3_mul, toG3_inner, toG3_inverse,
+          toG3_zero, toG3_maxGrade]
+    -- the same sum as a list: how its terms are grouped does not matter, and a list ends
+    -- by adding 0
+    _ = G3.project (toG3 a) (toG3 b) := by
+        simp only [G3.project, G3.sum_cons, G3.sum_nil, G3.add_assoc, G3.add_zero]
 
 /-- The reflection crosses to `G3.reflect`, for all multivectors: the projection less the
     rejection, in both. -/

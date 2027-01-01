@@ -267,7 +267,7 @@ theorem reject_vec_eq_coord (a1 a2 b1 b2 : ℝ) (ha : a1 ^ 2 + a2 ^ 2 ≠ 0) :
         smul_smul, one_div_mul_cancel ha, one_smul]
   rw [reject, hsplit, sub_mul, mul_assoc, hinv, mul_one, scalar_mul]
   congr 1
-  rw [project, inner_vec (isVector_vec b1 b2) (isVector_vec a1 a2), scalar_mul]
+  rw [project_of_isVector (isVector_vec b1 b2), inner_vec (isVector_vec b1 b2) (isVector_vec a1 a2), scalar_mul]
 
 /-- **Hestenes rejection onto a vector equals the projection-complement** (object form):
     `reject_a b = b − proj_a b`, for a nonzero vector `a` (`|a|² ≠ 0`) and a vector `b`. -/

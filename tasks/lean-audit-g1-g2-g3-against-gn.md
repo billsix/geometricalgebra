@@ -124,10 +124,16 @@ and `python tools/check_one_step_proofs.py` (no fault); for 1 and 2 also
    exempt as a constructor. Check: the report's count falls by 6. Reached 2027-01-01:
    `193 definitions read, 10 with no tie and no exemption`. `Gn.IsRotor` also asks that
    the sandwich take vectors to vectors, which every even multivector of 𝒢₂ and 𝒢₃ does.
+   Commit: `44e4ce85`.
 4. **`project`** in Hestenes' form (decision 3): the definition in `Gn`, `G2` and `G3`,
    the former formula as a theorem with its hypotheses, the ties for every multivector,
    and then `project_plane` and the two `projRotation` definitions, which are built on
-   it.
+   it. Check: the report's count falls by 3, and `project_against_python.py` counts 0 of
+   25 cases in which Lean's `project` differs from Python's. Reached 2027-01-01:
+   `195 definitions read, 7 with no tie and no exemption` (`maxGrade` is new in `G2` and
+   `G3`), and 0 of 25. `G2.projRotation` is written with `project` as `G3.projRotation`
+   is, so its theorems take a plane that is not degenerate, as the 3D ones do and as
+   Python's `projection_rotation` requires.
 5. **The peel inverse** (decision 4): the orthogonal frame in `Gn` first.
 6. **The theorems** (step 5 of the plan): for each theorem of `G1`, `G2` and `G3` with a
    theorem of the same name in `Gn` (9, 31 and 31 of them), the two statements compared;
