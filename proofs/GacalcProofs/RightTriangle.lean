@@ -9,14 +9,14 @@ import GacalcProofs.ReciprocalFrame3D
 
 /-! # The right triangle behind the cosine, the sine and the area
 
-    `Trig.lean` *defines* `cosine a b = ⟨ã b⟩/(|a|*|b|)`, which is `(a·b)/(|a|*|b|)` for vectors, and `sin_between a b = |a∧b|/(|a|*|b|)`.
+    `Trig.lean` *defines* `cosine a b = ⟨ã b⟩/(|a|*|b|)`, which is `(a·b)/(|a|*|b|)` for vectors, and `absSin a b = |a∧b|/(|a|*|b|)`.
     This file shows that those numbers are what a student means by cosine and sine. Drop the
     perpendicular from the tip of `b` to the line of `a`: a right triangle with hypotenuse `b`, one leg
     `proj_a b` along `a` and one leg `reject_a b` across it. Then (the book's
     `product-from-projection.rst`, `eq-angle-measure`):
 
     * `proj_eq_magnitude_mul_cos` — the leg along `a` is `|b|*cos(θ)` times `a`'s unit vector;
-    * `sin_between_eq_reject_div` — `sin(θ)` is the other leg over the hypotenuse;
+    * `absSin_eq_reject_div` — `sin(θ)` is the other leg over the hypotenuse;
     * `area_eq_base_mul_height`, `volume_eq_base_mul_height` — `|a∧b|` is the base `|a|` times the height
       `|reject_a b|`, and the same one dimension up;
     * `cosine_bisector` — `|b|*a + |a|*b` makes equal angles with `a` and `b`;
@@ -45,14 +45,14 @@ theorem area_eq_base_mul_height {a b : G2} (ha : IsVector a) (hb : IsVector b)
   rw [area, magnitude, ← normSq_reject_mul ha hb han, Real.sqrt_mul (normSq_nonneg _), mul_comm]
   rfl
 
--- twin: GacalcProofs.G2.sin_between_eq_reject_div
+-- twin: GacalcProofs.G2.absSin_eq_reject_div
 /-- **The sine is the opposite leg over the hypotenuse** (𝒢₂): `sin(θ) = |reject_a b|/|b|`. Area is base
     times height, and the base cancels. -/
-theorem sin_between_eq_reject_div {a b : G2} (ha : IsVector a) (hb : IsVector b)
-    (han : normSq a ≠ 0) : sin_between a b = magnitude (reject a b) / magnitude b := by
+theorem absSin_eq_reject_div {a b : G2} (ha : IsVector a) (hb : IsVector b)
+    (han : normSq a ≠ 0) : absSin a b = magnitude (reject a b) / magnitude b := by
   have h := area_eq_base_mul_height ha hb han
   rw [area] at h
-  rw [sin_between, h]
+  rw [absSin, h]
   exact mul_div_mul_left _ _ (magnitude_ne_zero_of_normSq_ne_zero han)
 
 -- twin: GacalcProofs.G2.cosine_bisector
@@ -123,13 +123,13 @@ theorem area_eq_base_mul_height {a b : G3} (ha : IsVector a) (hb : IsVector b)
   rw [area, hw, magnitude, normSq_mul_vec hr, Real.sqrt_mul (normSq_nonneg _), mul_comm]
   rfl
 
--- twin: GacalcProofs.G3.sin_between_eq_reject_div
+-- twin: GacalcProofs.G3.absSin_eq_reject_div
 /-- **The sine is the opposite leg over the hypotenuse** (𝒢₃): `sin(θ) = |reject_a b|/|b|`. -/
-theorem sin_between_eq_reject_div {a b : G3} (ha : IsVector a) (hb : IsVector b)
-    (han : normSq a ≠ 0) : sin_between a b = magnitude (reject a b) / magnitude b := by
+theorem absSin_eq_reject_div {a b : G3} (ha : IsVector a) (hb : IsVector b)
+    (han : normSq a ≠ 0) : absSin a b = magnitude (reject a b) / magnitude b := by
   have h := area_eq_base_mul_height ha hb han
   rw [area] at h
-  rw [sin_between, h]
+  rw [absSin, h]
   exact mul_div_mul_left _ _ (magnitude_ne_zero_of_normSq_ne_zero han)
 
 -- twin: GacalcProofs.G3.volume_eq_base_mul_height

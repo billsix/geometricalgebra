@@ -62,9 +62,9 @@ theorem cosine_vec {a : Gn n} (ha : IsVector a) (b : Gn n) :
   rw [cosine, reverse_vec ha]
 
 /-- The unsigned sine of the angle between two multivectors, from the outer product:
-    `|A∧B|/(|A|*|B|)`. gacalc's `abs_sin`; its coordinate forms are `G2.sin_between` and
-    `G3.sin_between` (`toG2_sin_between`, `toG3_sin_between`). -/
-noncomputable def sin_between (A B : Gn n) : ℝ :=
+    `|A∧B|/(|A|*|B|)`. gacalc's `abs_sin`; its coordinate forms are `G2.absSin` and
+    `G3.absSin` (`toG2_absSin`, `toG3_absSin`). -/
+noncomputable def absSin (A B : Gn n) : ℝ :=
   magnitude (outer A B) / (magnitude A * magnitude B)
 
 /-- **`a·b = |a|*|b|*cos(θ)`, in every dimension.** Dot both sides of `b = (|b|*cos(θ)/|a|)*a + r` with

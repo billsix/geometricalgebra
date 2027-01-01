@@ -146,7 +146,7 @@ With two coordinates or three, these are the cosine and sine the earlier chapter
 proofs had defined them as :math:`\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)`
 and :math:`|\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}| / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)`,
 which makes :eq:`eq-angle-dot` and :eq:`eq-angle-wedge` true by definition. Now they are the cosine
-and sine of the triangle's angle (``cosine_toG2``, ``sin_between_toG2`` and the same two for
+and sine of the triangle's angle (``cosine_toG2``, ``absSin_toG2`` and the same two for
 ``G3``, in ``proofs/GacalcProofs/GnG2G3.lean``). Squared and added, the two formulas give
 
 .. math::

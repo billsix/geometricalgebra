@@ -76,8 +76,8 @@ def test_area_is_base_times_height(a: MultiVectorBase, b: MultiVectorBase) -> No
     )
 
 
-# twin: GacalcProofs.G2.sin_between_eq_reject_div
-# twin: GacalcProofs.G3.sin_between_eq_reject_div
+# twin: GacalcProofs.G2.absSin_eq_reject_div
+# twin: GacalcProofs.G3.absSin_eq_reject_div
 @in_plane_and_space
 def test_sine_is_opposite_over_hypotenuse(
     a: MultiVectorBase, b: MultiVectorBase

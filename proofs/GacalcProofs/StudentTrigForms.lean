@@ -11,7 +11,7 @@ import GacalcProofs.G3
 /-! # Student-facing sine/cosine forms
 
     Geometric facts proved elsewhere in dot/wedge terms, **restated through `cosine` /
-    `sin_between`** (`Trig.lean`) the way a geometry/trig student meets them: perpendicular ⇒ the
+    `absSin`** (`Trig.lean`) the way a geometry/trig student meets them: perpendicular ⇒ the
     cosine of the angle is 0; parallel ⇒ the sine is 0; area = |a|*|b|*sin(θ).
 
     **Stated over objects, with a nonzero guard.** Each theorem takes vectors/multivectors
@@ -33,10 +33,10 @@ import GacalcProofs.G3
     `cos(θ) = 0 ⟺ scalarProduct = 0`. With the guard the cosine statement is exactly as strong as the dot
     primitive. Each corollary is proved FROM its dot/wedge fact (the robust primitive); the nonzero
     guard gates applicability to real (nonzero) vectors even though the `zero_div` proof does not
-    consume it (so it is `_`-prefixed). Same story for `sin_between` and parallelism. The Python angle
+    consume it (so it is `_`-prefixed). Same story for `absSin` and parallelism. The Python angle
     methods mirror this by **raising** on a zero operand.
 
-    Collected in ONE file on purpose: `cosine`/`sin_between` sit high in the import graph (above
+    Collected in ONE file on purpose: `cosine`/`absSin` sit high in the import graph (above
     the lemma files such as `Projection2D`, which `Trig` itself imports), so a trig corollary beside
     its primitive would create an import cycle. This file imports the primitives and the trig defs
     together and is imported only by the root. -/
@@ -104,17 +104,17 @@ theorem reject_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (haa : dot a 
 /-- **Parallel vectors have sine 0**: `sin(a, k·a) = 0` — the outer product of a (nonzero) vector and
     a scalar multiple of it vanishes, so the sine of the angle between them is 0. -/
 theorem parallel_smul {a : G3} (ha : IsVector a) (_ha0 : normSq a ≠ 0) (k : ℝ) :
-    sin_between a (smul k a) = 0 := by
+    absSin a (smul k a) = 0 := by
   have hm : magnitude (wedge a (smul k a)) = 0 := by
     rw [wedge_parallel_smul ha k]; simp [magnitude, normSq, mul_table, reverse_table, zero]
-  simp only [sin_between, hm, zero_div]
+  simp only [absSin, hm, zero_div]
 
 /-- **Area = |a|*|b|*sin(θ)** — the student's area-of-a-parallelogram formula, from `area = |a∧b|`
-    and `sin_between = |a∧b| / (|a|*|b|)` (for nonzero `a`, `b`). That the defined sine is the right
-    triangle's, height over hypotenuse, is `sin_between_eq_reject_div` in `RightTriangle.lean`. -/
+    and `absSin = |a∧b| / (|a|*|b|)` (for nonzero `a`, `b`). That the defined sine is the right
+    triangle's, height over hypotenuse, is `absSin_eq_reject_div` in `RightTriangle.lean`. -/
 theorem area_eq_mag_mul_sin (a b : G3) (ha : magnitude a ≠ 0) (hb : magnitude b ≠ 0) :
-    area a b = magnitude a * magnitude b * sin_between a b := by
-  simp only [area, sin_between]
+    area a b = magnitude a * magnitude b * absSin a b := by
+  simp only [area, absSin]
   field_simp
 
 /-- **The plane normal `(a ∧ b)*` is perpendicular to each spanning vector** (cosine 0), left — for

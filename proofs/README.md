@@ -42,7 +42,7 @@ implementation.
   - *Angles and trig:* `Rotation2D.lean` (2D from sin/cos: the product enacts rotation
     one-sided by the full-angle `fullAngleRotor`, unit-vector product = that rotor of
     the angle; the half-angle `rotor` sandwich `R v R̃`, proven equal to the one-sided
-    form and to gacalc's inverse sandwich); `Trig.lean` (`cosine`/`sin_between`,
+    form and to gacalc's inverse sandwich); `Trig.lean` (`cosine`/`absSin`,
     `cos² + sin² = 1`, both preserved by the sandwich); `TrigEquiv.lean` (angle-form
     equivalences, signed sine in 2D); `StudentTrigForms.lean` (the student-facing
     cosine/sine corollaries of the dot/wedge facts); `RightTriangle.lean` (the defined

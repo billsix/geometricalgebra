@@ -80,11 +80,11 @@ grades. The coordinate form of each is a theorem (`mul_table`, `wedge_table`,
 - **Bridges.** `toG1`/`toG2`/`toG3` (and back, `ofG1`/`ofG2`/`ofG3`) carry the sum, the
   product, the reverse, the squared length, the grade part and the outer, inner and
   scalar products of any two multivectors to the hand-written structs, and show that
-  `Trig.lean`'s `cosine`/`sin_between` are the cosine and sine of the triangle angle.
-  The product tables in `GnG2G3.lean` are long and mechanical (an 8 by 8 table for
-  `G3`); they were written out once and have no generator. `GnMathlibBridge.lean` shows
-  the triangle angle is Mathlib's `InnerProductGeometry.angle` and that `Gn n` is
-  Mathlib's `CliffordAlgebra` of the sum of squares.
+  `Trig.lean`'s `cosine`/`absSin` are the cosine and sine of the triangle angle. The
+  product tables in `GnG2G3.lean` are long and mechanical (an 8 by 8 table for `G3`);
+  they were written out once and have no generator. `GnMathlibBridge.lean` shows the
+  triangle angle is Mathlib's `InnerProductGeometry.angle` and that `Gn n` is Mathlib's
+  `CliffordAlgebra` of the sum of squares.
 - **Not proved.** `outer` has no associativity theorem, and the wedge of a list is
   `outer` applied again for one step only (`wedgeVec_eq_outer`). The Hestenes `inner`
   and `outer` are defined for all grades and have theorems for vectors only. No angle
@@ -284,7 +284,7 @@ tracked files, made with a throwaway script, and is not a build result.
 | `evenPart`, `oddPart` | `GradeProjection.lean` | (a) | none (`involute` only) | 2, 2 |
 | `leftContraction`, `rightContraction` (`G2`, `G3`) | `Contractions.lean` | (a): the sum over the grades written out, six terms in `G2` and ten in `G3` | `toG2_leftContraction`, `toG2_rightContraction`, `toG3_leftContraction`, `toG3_rightContraction` | 5, 4 |
 | `area`, `volume` | `Measures.lean` | (a), `magnitude (wedge …)` | `magnitude (wedgeList …)` | 6, 2 |
-| `signedArea`, `signedVolume`, `signed_sin_between` | `Measures.lean`, `Cross.lean`, `TrigEquiv.lean` | (c): one field of a wedge (`.c12`, `.c123`) | none | 2, 2, — |
+| `signedArea`, `signedVolume`, `signed_absSin` | `Measures.lean`, `Cross.lean`, `TrigEquiv.lean` | (c): one field of a wedge (`.c12`, `.c123`) | none | 2, 2, — |
 | `cross` | `Cross.lean` | (a), `dual (wedge a b)` | none; `Gn.Dim3.dual_outer_coords` is its coordinate formula from `dual (outer a b)` | 4 |
 | `inverse`, `sandwich`, `IsRotor` | `Sandwich.lean` | (a) | `toG2_inverse`, `toG2_sandwich` and the `toG3_` two, from `Gn.inverse` and `Gn.sandwich`; none for `IsRotor` | 53, 24, — |
 | `evenVersor`, `IsEvenVersor` | `Sandwich.lean` | (d) | none | — |
@@ -292,7 +292,7 @@ tracked files, made with a throwaway script, and is not a build result.
 | `reject`, `project_onto`, `proj_plane` | the same two | (a), `(a∧B)*B⁻¹` and `(a·B)*B⁻¹` with `inner`; for a vector and a bivector `project_onto` has `inner_vb` (`project_onto_vb_eq`) | `toG2_reject`, `toG3_reject`, `toG3_project_plane` for `project_onto`, all three for all multivectors; none for `proj_plane` | 15, 1, — |
 | `inner_vb` | `Projection3D.lean` | (c): three fields of `mul a b`, the vector-with-bivector case of the inner product | `inner` | 8 |
 | `reflectVec`, `reflectPlane` | `Reflect.lean` | (a) | `toG2_reflect`, `toG3_reflect`, `toG3_reflect_plane`, from `Gn.reflect` | 8, — |
-| `cosine`, `sin_between` | `Trig.lean` | (a) | `toG2_cosine`, `toG3_cosine`, from `Gn.cosine`; the sine: theorems, not a definition (`GnAngle.lean`) | 24, 9 |
+| `cosine`, `absSin` | `Trig.lean` | (a) | `toG2_cosine`, `toG3_cosine`, from `Gn.cosine`; the sine: theorems, not a definition (`GnAngle.lean`) | 24, 9 |
 | `bisector`, `versorFromVectors`, `normalize`, `rotorSandwich`, `rotorFromVectors`, `normalize`, `projRotation`, `halfwayVectorNormalized`, `planeRotor`, `unitPlane`, `segmentMidpoint` | `Versor2D`, `Rotation3D`, `Rotor`, `ProjectionRotation2D`/`3D`, `HalfwayVector`, `PlaneRotation3D`, `GeometryObjects2D` | (a) | none | `versorFromVectors` 15, `bisector` 9, the rest 5 or fewer |
 | `recip1`…`recip3`, `vol3`, `comb`, `frameMap`, `invReciprocal`, `peelLast`/`Mid`/`First`, `invPeel` | `ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean` | (a) | none | not counted |
 | `det3`, `crossSq` | `ReciprocalFrame3D.lean` | (d), real-number helpers | — | — |
@@ -309,8 +309,8 @@ What the two tables say:
   `GeneralInverse.lean`. `mul` is the root: 224 theorems unfold it, and
   `toG2_mul`/`toG3_mul` already tie it to the rule.
 - Four are narrower than they need to be: the contractions (grades as arguments),
-  `signedArea`/`signedVolume`/`signed_sin_between` (a field read), `inner_vb` (one grade
-  case of a general operation; `inner_vb_eq_inner` ties it to `inner`), `conjNorm`.
+  `signedArea`/`signedVolume`/`signed_absSin` (a field read), `inner_vb` (one grade case
+  of a general operation; `inner_vb_eq_inner` ties it to `inner`), `conjNorm`.
 - `proj` and `project_onto` are the formula of `Gn.project`, `(A·B)*B⁻¹` with `inner`. A
   proof about vectors rewrites with `proj_vec_eq` (`proj a b = (b·a / a·a) * a`, both
   vectors) or `project_onto_vb_eq` (a vector and a bivector) before it does anything
@@ -672,22 +672,21 @@ is retained by decision** for the non-polynomial tier — sqrt/`magnitude`/ `nor
 proofs, the divide-by-`normSq(a∧b)` degree-blowup plane projections, the cos/sin/angle
 and literal-then-instantiate exceptions, and the delicate `calc`/`set` capstones
 (`projRotation_eq_sandwich`/ `_isometry`, bisector machinery, `reject_vec_eq`,
-`cos_sq_add_sin_sq`, `sin_between_eq_abs_signed_vec`, CrossNaturalBasis) — those public
+`cos_sq_add_sin_sq`, `absSin_eq_abs_signed_vec`, CrossNaturalBasis) — those public
 statements are already object-in, only their private scaffold stays coordinate. Pushing
 that tier (optional) is `tasks/push-delicate-coordinate-core-tier.md`.
 
-**Nonzero guard for angle/trig theorems.** A theorem stated through `cosine` /
-`sin_between` (or any `/ (|a| * |b|)` quotient) carries nonzero hypotheses —
-`magnitude a ≠ 0`, `magnitude b ≠ 0` (equivalently `normSq a ≠ 0`, or `a ≠ zero`). This
-is what makes the trig form **faithful**: with a nonzero denominator
-`cos(θ) = 0 ⟺ scalarProduct = 0` (and `sin(θ) = 0 ⟺ wedge = 0`), so the `0/0` junk case
-(Lean's `x/0 = 0`) is excluded and the cosine/sine statement is exactly as strong as the
-dot/wedge primitive — not the weaker claim it would be without the guard. The
-`cos(θ) = 0` proof often closes by `zero_div` without consuming the hypothesis, so the
-guard is a "gate for meaning" (name it `_`-prefixed to keep the unused-variable linter
-quiet); it still prevents the theorem from being applied to a zero vector. The Python
-angle methods mirror this by **raising** on a zero operand (the angle is undefined),
-rather than returning `0/0 → 0`.
+**Nonzero guard for angle/trig theorems.** A theorem stated through `cosine` / `absSin`
+(or any `/ (|a| * |b|)` quotient) carries nonzero hypotheses — `magnitude a ≠ 0`,
+`magnitude b ≠ 0` (equivalently `normSq a ≠ 0`, or `a ≠ zero`). This is what makes the
+trig form **faithful**: with a nonzero denominator `cos(θ) = 0 ⟺ scalarProduct = 0` (and
+`sin(θ) = 0 ⟺ wedge = 0`), so the `0/0` junk case (Lean's `x/0 = 0`) is excluded and the
+cosine/sine statement is exactly as strong as the dot/wedge primitive — not the weaker
+claim it would be without the guard. The `cos(θ) = 0` proof often closes by `zero_div`
+without consuming the hypothesis, so the guard is a "gate for meaning" (name it
+`_`-prefixed to keep the unused-variable linter quiet); it still prevents the theorem
+from being applied to a zero vector. The Python angle methods mirror this by **raising**
+on a zero operand (the angle is undefined), rather than returning `0/0 → 0`.
 
 ## File organization & naming
 
@@ -759,7 +758,7 @@ lines only, `make lean` green).
 **Naming: the geometric name is the student-facing (cosine/sine) theorem; the dot/wedge
 form carries a `_scalarProduct` suffix.** Cosine is an implementation detail, so the
 theorem a reader cites is named for the geometry — `dual_perp`, `cross_perp_left`,
-`reject_perp`, `parallel_smul`, … (stated as `cosine … = 0` / `sin_between … = 0`, in
+`reject_perp`, `parallel_smul`, … (stated as `cosine … = 0` / `absSin … = 0`, in
 `StudentTrigForms.lean`) — and the underlying scalar-product fact it rests on is the
 `_scalarProduct` lemma (`dual_perp_dot`, `reject_perp_dot`, `cross_perp_left_dot`, …).
 NOT a `_cos`/`_sin` suffix on the geometric theorem.
@@ -837,7 +836,7 @@ category (2D `G2` + 3D `G3` unless noted):
   `magnitude = √normSq`, all grades; the old vector-only `mag = √(a·a)` was deleted and
   unified into `magnitude` (2026-09-29).
 - **Sin/cos & Lagrange** (`Trig.lean`): `lagrange_property`
-  (`(a·b)²+|a∧b|² = |a|² * |b|²`), `cosine`/`sin_between`, `cos_sq_add_sin_sq`
+  (`(a·b)²+|a∧b|² = |a|² * |b|²`), `cosine`/`absSin`, `cos_sq_add_sin_sq`
   (`cos²(θ) + sin²(θ) = 1`), and `sandwich_preserves_cos` / `sandwich_preserves_sin` — a
   rotation preserves the cosine AND sine, hence the whole angle, coordinate-free (G2 +
   G3).
@@ -1384,18 +1383,18 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   `n = dual B` (`biv_sandwich_eq_normal_sandwich`, from `B = n * I`).
 
 - `RightTriangle.lean` — the numbers `Trig.lean` defines as cosine and sine are the
-  right triangle's (𝒢₂ and 𝒢₃): `proj_eq_magnitude_mul_cos`,
-  `sin_between_eq_reject_div`, `area_eq_base_mul_height`, `cosine_bisector`; in 𝒢₃
-  `volume_eq_base_mul_height`; in 𝒢₂ `eq_add_proj_of_perp` (orthogonal coordinates).
-  Python twins: `tests/test_right_triangle.py` and `notebooks/orthogonal.py`.
+  right triangle's (𝒢₂ and 𝒢₃): `proj_eq_magnitude_mul_cos`, `absSin_eq_reject_div`,
+  `area_eq_base_mul_height`, `cosine_bisector`; in 𝒢₃ `volume_eq_base_mul_height`; in 𝒢₂
+  `eq_add_proj_of_perp` (orthogonal coordinates). Python twins:
+  `tests/test_right_triangle.py` and `notebooks/orthogonal.py`.
 
-- `Trig.lean` — `cosine`/`sin_between`, `lagrange_property` (proved from
-  `Lagrange.lean`'s `lagrange_2d`/`lagrange_3d`), `cos_sq_add_sin_sq`, both preserved by
-  the sandwich (for ANY `u`, `v`). `TrigEquiv.lean` — the angle-form equivalences
-  (`cosine_uvec`, `signed_sin_between`, `sin_between_eq_abs_signed_vec`).
-  `StudentTrigForms.lean` — the cosine-0 / sine-0 / `area = |a| * |b| * sin(θ)`
-  corollaries with `_`-prefixed meaning gates (for a cross product or a plane normal the
-  gate is the nondegenerate plane `normSq (wedge a b) ≠ 0`, so `a ∥ b` is excluded).
+- `Trig.lean` — `cosine`/`absSin`, `lagrange_property` (proved from `Lagrange.lean`'s
+  `lagrange_2d`/`lagrange_3d`), `cos_sq_add_sin_sq`, both preserved by the sandwich (for
+  ANY `u`, `v`). `TrigEquiv.lean` — the angle-form equivalences (`cosine_uvec`,
+  `signed_absSin`, `absSin_eq_abs_signed_vec`). `StudentTrigForms.lean` — the cosine-0 /
+  sine-0 / `area = |a| * |b| * sin(θ)` corollaries with `_`-prefixed meaning gates (for
+  a cross product or a plane normal the gate is the nondegenerate plane
+  `normSq (wedge a b) ≠ 0`, so `a ∥ b` is excluded).
 
 - `GeneralInverse.lean` — the **general multivector inverse** of 𝒢₂ and 𝒢₃ (Hitzer &
   Sangwine 2017). New sign flips `gradeInvolution` / `cliffordConjugate`. In 𝒢₂, `A * Ā`
@@ -1470,7 +1469,7 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   multivectors, and `toG2_wedge`, which is `toG2_outer` under the other name (the same
   names for `G1`, which has no `toG1_wedge`, and `G3`); `ofG1`/`ofG2`/`ofG3` are the
   inverses (`toG2_ofG2`, `ofG2_toG2`); and `Trig.lean`'s numbers are the triangle
-  angle's: `cosine_toG2`, `sin_between_toG2`, `cosine_toG3`, `sin_between_toG3`.
+  angle's: `cosine_toG2`, `absSin_toG2`, `cosine_toG3`, `absSin_toG3`.
 
 - `GnOperations.lean` — the inverse, projection, rejection, reflection, sandwich and
   dual of 𝒢ₙ, each defined by the book's formula. For vectors in any dimension:
@@ -1531,7 +1530,7 @@ table are in the subsection that follows it.
 | `even_part` | HAS | `evenPart`, `even_add_odd` (GradeProjection.lean) |
 | `odd_part` | HAS | `oddPart`, `even_add_odd` (GradeProjection.lean) |
 | `cosine` | HAS | `cosine`, `proj_eq_magnitude_mul_cos` (the adjacent leg), `cosine_bisector` (RightTriangle.lean), `cos_sq_add_sin_sq`, `sandwich_preserves_cos`, `cosine_uvec` (TrigEquiv); every `n`: the cosine of the right-triangle angle, `scalarProduct_eq_magnitude_mul_cos` (GnAngle), equal to `cosine` at n = 2, 3 (`cosine_toG2`, `cosine_toG3`, GnG2G3) |
-| `abs_sin` | HAS | `sin_between`, `sin_between_eq_reject_div` (opposite over hypotenuse, RightTriangle.lean), `sin_between_eq_abs_signed_vec`, `signed_sin_between`(`_uvec`) (TrigEquiv), `sandwich_preserves_sin`; every `n`: `magnitude_wedge_eq_magnitude_mul_sin` (GnAngle), equal to `sin_between` at n = 2, 3 (`sin_between_toG2`, `sin_between_toG3`, GnG2G3) |
+| `abs_sin` | HAS | `absSin`, `absSin_eq_reject_div` (opposite over hypotenuse, RightTriangle.lean), `absSin_eq_abs_signed_vec`, `signed_absSin`(`_uvec`) (TrigEquiv), `sandwich_preserves_sin`; every `n`: `magnitude_wedge_eq_magnitude_mul_sin` (GnAngle), equal to `absSin` at n = 2, 3 (`absSin_toG2`, `absSin_toG3`, GnG2G3) |
 | `project` / `projected_onto` | HAS | `proj`, `project_onto`, `project_add_reject`, `proj_plane_eq_project_onto` (Projection2D/Projection3D) |
 | `reject` / `rejected_away_from` | HAS | `reject`, `reject_perp`, `reject_vec_eq`, `project_add_reject`, `proj_perp_reject`, `normSq_eq_proj_add_reject` (Pythagoras; G2 in NaturalBasis2D, G3 in Projection3D) |
 | `reflect` / `reflected_across` | HAS | `reflectVec` (= proj − reject), `reflectVec_eq`, `reflectVec_eq_sandwich` (`d * v * d⁻¹`), `normSq_reflectVec` (isometry), `reflectVec_twice`, in 𝒢₂ and 𝒢₃; 𝒢₂ `reflectVec_eq_align_flip` (rotate, flip, rotate back); the plane: `biv_sandwich_eq_normal_sandwich`, `reflectPlane`, `reflectPlane_eq_neg_reflectVec_dual`, `normSq_reflectPlane` (Reflect.lean) |

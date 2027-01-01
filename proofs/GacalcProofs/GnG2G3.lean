@@ -16,9 +16,9 @@ import GacalcProofs.Trig
       `toG2_inner`), whose definitions in `G2.lean` are Hestenes' sums with the grades filled in;
     * the wedge of two vectors (`toG2_wedge`), which is the outer product of them.
 
-    So `Trig.lean`'s `cosine` and `sin_between`, which for two vectors are `a·b / (|a|*|b|)` and
+    So `Trig.lean`'s `cosine` and `absSin`, which for two vectors are `a·b / (|a|*|b|)` and
     `|a∧b| / (|a|*|b|)`, are the cosine and sine of the right triangle's angle of `GnAngle.lean`
-    (`cosine_toG2`, `sin_between_toG2`, and the same for `G3`). -/
+    (`cosine_toG2`, `absSin_toG2`, and the same for `G3`). -/
 
 open Finset
 open scoped symmDiff
@@ -521,11 +521,11 @@ theorem cosine_toG2 {a b : Gn 2} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (h
   field_simp
 
 /-- **`Trig.lean`'s sine is the sine of the right triangle's angle**, at `n = 2`. -/
-theorem sin_between_toG2 {a b : Gn 2} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (hb0 : b ≠ 0)
-    (h : IsAngleBetween θ a b) : G2.sin_between (toG2 a) (toG2 b) = Real.sin θ := by
+theorem absSin_toG2 {a b : Gn 2} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (hb0 : b ≠ 0)
+    (h : IsAngleBetween θ a b) : G2.absSin (toG2 a) (toG2 b) = Real.sin θ := by
   have hma := (magnitude_pos ha0).ne'
   have hmb := (magnitude_pos hb0).ne'
-  rw [G2.sin_between, ← toG2_wedge, toG2_magnitude, toG2_magnitude,
+  rw [G2.absSin, ← toG2_wedge, toG2_magnitude, toG2_magnitude,
     toG2_magnitude, magnitude_wedge_eq_magnitude_mul_sin ha h]
   field_simp
 
@@ -1084,11 +1084,11 @@ theorem cosine_toG3 {a b : Gn 3} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (h
   field_simp
 
 /-- **`Trig.lean`'s sine is the sine of the right triangle's angle**, at `n = 3`. -/
-theorem sin_between_toG3 {a b : Gn 3} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (hb0 : b ≠ 0)
-    (h : IsAngleBetween θ a b) : G3.sin_between (toG3 a) (toG3 b) = Real.sin θ := by
+theorem absSin_toG3 {a b : Gn 3} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (hb0 : b ≠ 0)
+    (h : IsAngleBetween θ a b) : G3.absSin (toG3 a) (toG3 b) = Real.sin θ := by
   have hma := (magnitude_pos ha0).ne'
   have hmb := (magnitude_pos hb0).ne'
-  rw [G3.sin_between, ← toG3_wedge, toG3_magnitude, toG3_magnitude,
+  rw [G3.absSin, ← toG3_wedge, toG3_magnitude, toG3_magnitude,
     toG3_magnitude, magnitude_wedge_eq_magnitude_mul_sin ha h]
   field_simp
 

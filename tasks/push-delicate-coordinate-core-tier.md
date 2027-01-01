@@ -57,7 +57,7 @@ still resist").
 **Checked 2026-12-01** (while re-reading every open task against the tree; the first
 count, nine, was wrong, because its pattern also matched names such as
 `peelLast_eq_coordinate`): two `_coord` declarations remain in `proofs/GacalcProofs/`:
-`reject_vec_eq_coord` (`NaturalBasis2D.lean`) and `sin_between_eq_abs_signed_vec_coord`
+`reject_vec_eq_coord` (`NaturalBasis2D.lean`) and `absSin_eq_abs_signed_vec_coord`
 (`TrigEquiv.lean`). The `ProjectionRotation3D` ones that the work records below list as
 remaining no longer exist; what that file still computes in coordinates is in
 `tasks/archive/2026/12/01/lean-proofs-fit-cleanup-leftovers.md`, item 1.
@@ -141,8 +141,8 @@ after `magnitude`) so every module can use them; `R⁻¹ = R̃` for rotors is
 `project_add_reject_coord`, `reject_eq_proj_normal_coord`,
 `project_eq_sub_reject_coord`; `CrossNaturalBasis` `cross_rot*_equivariant_coord`;
 `RotateComponents` `rotation_fixes_normal_coord`; `TrigEquiv`
-`sin_between_eq_abs_signed_vec_coord`; `Versor2D`/`Rotation3D` bisector `_coord`s; the
-`G3` `vec`-literal leaves kept by Decision 1. Regenerate the live list with the command
+`absSin_eq_abs_signed_vec_coord`; `Versor2D`/`Rotation3D` bisector `_coord`s; the `G3`
+`vec`-literal leaves kept by Decision 1. Regenerate the live list with the command
 below.
 
 ## Prerequisite (done — see the work record)
@@ -157,7 +157,7 @@ Without these the conversions below just re-derive sqrt facts inline each time.
 
 ## Targets (apply the recipes from the reference doc once the prereq exists)
 
-`cos_sq_add_sin_sq` (Trig), `sin_between_eq_abs_signed_vec` (TrigEquiv), `reject_vec_eq`
+`cos_sq_add_sin_sq` (Trig), `absSin_eq_abs_signed_vec` (TrigEquiv), `reject_vec_eq`
 (Projection3D — structural Hestenes split), CrossNaturalBasis's cos/sin-parameterized
 equivariance (if desired), and the two `ProjectionRotation2D/3D` files' scaffold +
 capstones (`key_reverse_sq`, `fhat_that_eq_reverse_mul_inverse`,
@@ -194,8 +194,8 @@ ProjectionRotation\*); **Projection3D** `reject_vec_eq_coord`,
 `cos_sq_add_sin_sq`); **CrossNaturalBasis** `cross_rot{XY,XZ,YZ}_equivariant_coord`;
 **Rotation3D/Versor2D** `versor_mul_from_eq_bisector_coord`,
 `from_mul_versor_eq_bisector_coord`; **RotateComponents** `sandwich_ahat_coord`,
-`rotation_fixes_normal_coord`; **TrigEquiv** `sin_between_eq_abs_signed_vec_coord`; and
-the whole **ProjectionRotation2D/3D** scaffold (`key_reverse_sq_coord`,
+`rotation_fixes_normal_coord`; **TrigEquiv** `absSin_eq_abs_signed_vec_coord`; and the
+whole **ProjectionRotation2D/3D** scaffold (`key_reverse_sq_coord`,
 `fhat_that_eq_reverse_mul_inverse_coord`, `magnitude_sq_of_normSq_coord`,
 `projRotation_*_coord`, `normalize_*_coord`, `vec_mul_bisector_eq_coord`, the
 plane-projection `_coord`, etc.) plus the form-D `vec`-literal bridges kept by Decision
@@ -247,8 +247,8 @@ green):**
 
 **What remains (checked against the tree, 2026-12-26).** Two `_coord` declarations:
 `reject_vec_eq_coord` (`proofs/GacalcProofs/NaturalBasis2D.lean`) and
-`sin_between_eq_abs_signed_vec_coord` (`TrigEquiv.lean`). The other bridges this record
-once listed here (the `ProjectionRotation3D` scaffold, the 𝒢₃ versor `_coord`s, the
+`absSin_eq_abs_signed_vec_coord` (`TrigEquiv.lean`). The other bridges this record once
+listed here (the `ProjectionRotation3D` scaffold, the 𝒢₃ versor `_coord`s, the
 `CrossNaturalBasis` equivariance `_coord`s, the bisector `_coord`s) no longer exist;
 what `ProjectionRotation3D.lean` still computes in coordinates is in
 `tasks/archive/2026/12/01/lean-proofs-fit-cleanup-leftovers.md`, item 1. Its slow proofs

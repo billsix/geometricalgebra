@@ -34,17 +34,17 @@ theorem cosine_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) :
   rw [cosine, reverse_of_isVector ha, dot_s_vec ha hb]
 
 /-- `sin` of the angle between two vectors, from the outer product: `|a∧b|/(|a|*|b|)` (≥ 0). -/
-noncomputable def sin_between (a b : G3) : ℝ := magnitude (wedge a b) / (magnitude a * magnitude b)
+noncomputable def absSin (a b : G3) : ℝ := magnitude (wedge a b) / (magnitude a * magnitude b)
 
 /-- **`cos²(θ) + sin²(θ) = 1`** — the Pythagorean identity for the sin/cos read off the inner/outer products,
     a corollary of `lagrange_property`. For nondegenerate vectors (`|a|², |b|² ≠ 0`). -/
 theorem cos_sq_add_sin_sq {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b)
     (ha : normSq a ≠ 0) (hb : normSq b ≠ 0) :
-    cosine a b ^ 2 + sin_between a b ^ 2 = 1 := by
+    cosine a b ^ 2 + absSin a b ^ 2 = 1 := by
   have hla := lagrange_property ha_isv hb_isv
   rw [dot_s_vec ha_isv hb_isv] at hla
   rw [cosine_vec ha_isv hb_isv, dot_s_vec ha_isv hb_isv]
-  simp only [sin_between, magnitude, div_pow, mul_pow, Real.sq_sqrt (normSq_nonneg a),
+  simp only [absSin, magnitude, div_pow, mul_pow, Real.sq_sqrt (normSq_nonneg a),
              Real.sq_sqrt (normSq_nonneg b), Real.sq_sqrt (normSq_nonneg (wedge a b))]
   rw [← add_div, hla]
   exact div_self (mul_ne_zero ha hb)
@@ -66,12 +66,12 @@ theorem sandwich_preserves_cos {R : G3} (hR : IsEvenVersor R) (hr : normSq R ≠
     versor `R` with `|R|² ≠ 0` and ANY `u`, `v` (meaningful for vectors). The numerator `|u∧v|` is preserved by the
     outermorphism + bivector isometry; the denominators by `magnitude_sandwich`. -/
 theorem sandwich_preserves_sin {R : G3} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G3} :
-    sin_between (sandwich R u) (sandwich R v) = sin_between u v := by
+    absSin (sandwich R u) (sandwich R v) = absSin u v := by
   have hnum : magnitude (wedge (sandwich R u) (sandwich R v)) = magnitude (wedge u v) := by
     rw [sandwich_preserves_wedge hR]
     simp only [magnitude]
     rw [sandwich_preserves_normSq_of_wedge hR hr]
-  simp only [sin_between]
+  simp only [absSin]
   rw [hnum, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
 
 end GacalcProofs.G3
@@ -99,16 +99,16 @@ theorem cosine_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :
   rw [cosine, reverse_of_isVector ha, dot_s_vec ha hb]
 
 /-- `sin` from the outer product (2D). -/
-noncomputable def sin_between (a b : G2) : ℝ := magnitude (wedge a b) / (magnitude a * magnitude b)
+noncomputable def absSin (a b : G2) : ℝ := magnitude (wedge a b) / (magnitude a * magnitude b)
 
 /-- **`cos²(θ) + sin²(θ) = 1`** in 𝒢₂, from `lagrange_property`. -/
 theorem cos_sq_add_sin_sq {a b : G2} (ha_isv : IsVector a) (hb_isv : IsVector b)
     (ha : normSq a ≠ 0) (hb : normSq b ≠ 0) :
-    cosine a b ^ 2 + sin_between a b ^ 2 = 1 := by
+    cosine a b ^ 2 + absSin a b ^ 2 = 1 := by
   have hla := lagrange_property ha_isv hb_isv
   rw [dot_s_vec ha_isv hb_isv] at hla
   rw [cosine_vec ha_isv hb_isv, dot_s_vec ha_isv hb_isv]
-  simp only [sin_between, magnitude, div_pow, mul_pow, Real.sq_sqrt (normSq_nonneg a),
+  simp only [absSin, magnitude, div_pow, mul_pow, Real.sq_sqrt (normSq_nonneg a),
              Real.sq_sqrt (normSq_nonneg b), Real.sq_sqrt (normSq_nonneg (wedge a b))]
   rw [← add_div, hla]
   exact div_self (mul_ne_zero ha hb)
@@ -128,12 +128,12 @@ theorem sandwich_preserves_cos {R : G2} (hR : IsEvenVersor R) (hr : normSq R ≠
 /-- **A rotation preserves the sine of the angle** (2D): `sin(R*u*R⁻¹, R*v*R⁻¹) = sin(u, v)` for an
     even versor `R` with `|R|² ≠ 0` and ANY `u`, `v` (meaningful for vectors). -/
 theorem sandwich_preserves_sin {R : G2} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G2} :
-    sin_between (sandwich R u) (sandwich R v) = sin_between u v := by
+    absSin (sandwich R u) (sandwich R v) = absSin u v := by
   have hnum : magnitude (wedge (sandwich R u) (sandwich R v)) = magnitude (wedge u v) := by
     rw [sandwich_preserves_wedge hR]
     simp only [magnitude]
     rw [sandwich_preserves_normSq_of_wedge hR hr]
-  simp only [sin_between]
+  simp only [absSin]
   rw [hnum, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
 
 end GacalcProofs.G2

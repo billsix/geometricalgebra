@@ -134,8 +134,8 @@ theorem toG3_normalize (A : Gn 3) : toG3 (normalize A) = G3.normalize (toG3 A) :
 
 -- chain
 /-- The sine of `Trig.lean` in `G2` is the sine of `Gn`, for any two multivectors. -/
-theorem toG2_sin_between (A B : Gn 2) : G2.sin_between (toG2 A) (toG2 B) = sin_between A B := by
-  calc G2.sin_between (toG2 A) (toG2 B)
+theorem toG2_absSin (A B : Gn 2) : G2.absSin (toG2 A) (toG2 B) = absSin A B := by
+  calc G2.absSin (toG2 A) (toG2 B)
     -- the definition there: the magnitude of the wedge over the two magnitudes
     _ = G2.magnitude (G2.wedge (toG2 A) (toG2 B)) / (G2.magnitude (toG2 A) * G2.magnitude (toG2 B)) := rfl
     -- the wedge there is the outer product, carried across
@@ -145,7 +145,7 @@ theorem toG2_sin_between (A B : Gn 2) : G2.sin_between (toG2 A) (toG2 B) = sin_b
     _ = magnitude (outer A B) / (magnitude A * magnitude B) := by
         rw [toG2_magnitude, toG2_magnitude, toG2_magnitude]
     -- which is the definition of the sine
-    _ = sin_between A B := rfl
+    _ = absSin A B := rfl
 
 -- chain
 /-- The area of `Measures.lean` in `G2` is the area of `Gn`, for any two multivectors. -/
@@ -162,8 +162,8 @@ theorem toG2_area (a b : Gn 2) : G2.area (toG2 a) (toG2 b) = area a b := by
 
 -- chain
 /-- The sine of `Trig.lean` in `G3` is the sine of `Gn`, for any two multivectors. -/
-theorem toG3_sin_between (A B : Gn 3) : G3.sin_between (toG3 A) (toG3 B) = sin_between A B := by
-  calc G3.sin_between (toG3 A) (toG3 B)
+theorem toG3_absSin (A B : Gn 3) : G3.absSin (toG3 A) (toG3 B) = absSin A B := by
+  calc G3.absSin (toG3 A) (toG3 B)
     -- the definition there: the magnitude of the wedge over the two magnitudes
     _ = G3.magnitude (G3.wedge (toG3 A) (toG3 B)) / (G3.magnitude (toG3 A) * G3.magnitude (toG3 B)) := rfl
     -- the wedge there is the outer product, carried across
@@ -173,7 +173,7 @@ theorem toG3_sin_between (A B : Gn 3) : G3.sin_between (toG3 A) (toG3 B) = sin_b
     _ = magnitude (outer A B) / (magnitude A * magnitude B) := by
         rw [toG3_magnitude, toG3_magnitude, toG3_magnitude]
     -- which is the definition of the sine
-    _ = sin_between A B := rfl
+    _ = absSin A B := rfl
 
 -- chain
 /-- The area of `Measures.lean` in `G3` is the area of `Gn`, for any two multivectors. -/
