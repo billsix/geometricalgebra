@@ -238,30 +238,27 @@ theorem toG2_reject (B A : Gn 2) : toG2 (reject B A) = G2.reject (toG2 B) (toG2 
   rw [reject, toG2_mul, toG2_outer, toG2_inverse]; rfl
 
 -- chain
-/-- The projection of a vector on a vector crosses to `G2`. Both are `(b·a)*a⁻¹`; the chain
-    goes through the form `(b·a / a·a)*a` that the two have for vectors. -/
-theorem toG2_project {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
+/-- The projection crosses to `G2.proj`, for all multivectors: the two are the same formula,
+    `(b·a)*a⁻¹`, Hestenes' inner product times the inverse. -/
+theorem toG2_project (a b : Gn 2) :
     toG2 (project a b) = G2.proj (toG2 a) (toG2 b) := by
   calc toG2 (project a b)
-    -- the projection of a vector on a vector
-    _ = toG2 ((scalarProduct b a / normSq a) • a) := by rw [project_vec ha hb]
-    -- the squared length of a vector is its scalar product with itself
-    _ = toG2 ((scalarProduct b a / scalarProduct a a) • a) := by rw [scalarProduct_self ha]
-    -- a multiple becomes one of `G2.lean`
-    _ = G2.smul (scalarProduct b a / scalarProduct a a) (toG2 a) := rfl
-    -- and so do the scalar products
-    _ = G2.smul (G2.scalarProduct (toG2 b) (toG2 a) / G2.scalarProduct (toG2 a) (toG2 a)) (toG2 a) := by
-        rw [toG2_scalarProduct, toG2_scalarProduct]
-    -- each is the number read out of the dot product of the two vectors
-    _ = G2.smul ((G2.dot (toG2 b) (toG2 a)).s / (G2.dot (toG2 a) (toG2 a)).s) (toG2 a) := by
-        rw [G2.dot_s_vec (isVector_toG2 hb) (isVector_toG2 ha), G2.dot_s_vec (isVector_toG2 ha) (isVector_toG2 ha)]
-    -- which is the projection there, for two vectors
-    _ = G2.proj (toG2 a) (toG2 b) := (G2.proj_vec_eq (isVector_toG2 ha) (isVector_toG2 hb)).symm
+    -- the definition: the inner product times the inverse
+    _ = toG2 (inner b a * inverse a) := rfl
+    -- a product becomes the product of `G2.lean`
+    _ = G2.mul (toG2 (inner b a)) (toG2 (inverse a)) := by rw [toG2_mul]
+    -- and so does the inner product
+    _ = G2.mul (G2.inner (toG2 b) (toG2 a)) (toG2 (inverse a)) := by rw [toG2_inner]
+    -- and the inverse
+    _ = G2.mul (G2.inner (toG2 b) (toG2 a)) (G2.inverse (toG2 a)) := by rw [toG2_inverse]
+    -- which is the definition of the projection there
+    _ = G2.proj (toG2 a) (toG2 b) := rfl
 
-/-- The reflection across a vector crosses to `G2`. -/
-theorem toG2_reflect {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
+/-- The reflection crosses to `G2.reflectVec`, for all multivectors: the projection less the
+    rejection, in both. -/
+theorem toG2_reflect (a b : Gn 2) :
     toG2 (reflect a b) = G2.reflectVec (toG2 a) (toG2 b) := by
-  rw [reflect, toG2_sub, toG2_project ha hb, toG2_reject]; rfl
+  rw [reflect, toG2_sub, toG2_project, toG2_reject]; rfl
 
 /-! ## 5. Across to `G3` -/
 
@@ -299,30 +296,27 @@ theorem toG3_reject (B A : Gn 3) : toG3 (reject B A) = G3.reject (toG3 B) (toG3 
   rw [reject, toG3_mul, toG3_outer, toG3_inverse]; rfl
 
 -- chain
-/-- The projection of a vector on a vector crosses to `G3`. Both are `(b·a)*a⁻¹`; the chain
-    goes through the form `(b·a / a·a)*a` that the two have for vectors. -/
-theorem toG3_project {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
+/-- The projection crosses to `G3.proj`, for all multivectors: the two are the same formula,
+    `(b·a)*a⁻¹`, Hestenes' inner product times the inverse. -/
+theorem toG3_project (a b : Gn 3) :
     toG3 (project a b) = G3.proj (toG3 a) (toG3 b) := by
   calc toG3 (project a b)
-    -- the projection of a vector on a vector
-    _ = toG3 ((scalarProduct b a / normSq a) • a) := by rw [project_vec ha hb]
-    -- the squared length of a vector is its scalar product with itself
-    _ = toG3 ((scalarProduct b a / scalarProduct a a) • a) := by rw [scalarProduct_self ha]
-    -- a multiple becomes one of `G3.lean`
-    _ = G3.smul (scalarProduct b a / scalarProduct a a) (toG3 a) := rfl
-    -- and so do the scalar products
-    _ = G3.smul (G3.scalarProduct (toG3 b) (toG3 a) / G3.scalarProduct (toG3 a) (toG3 a)) (toG3 a) := by
-        rw [toG3_scalarProduct, toG3_scalarProduct]
-    -- each is the number read out of the dot product of the two vectors
-    _ = G3.smul ((G3.dot (toG3 b) (toG3 a)).s / (G3.dot (toG3 a) (toG3 a)).s) (toG3 a) := by
-        rw [G3.dot_s_vec (isVector_toG3 hb) (isVector_toG3 ha), G3.dot_s_vec (isVector_toG3 ha) (isVector_toG3 ha)]
-    -- which is the projection there, for two vectors
-    _ = G3.proj (toG3 a) (toG3 b) := (G3.proj_vec_eq (isVector_toG3 ha) (isVector_toG3 hb)).symm
+    -- the definition: the inner product times the inverse
+    _ = toG3 (inner b a * inverse a) := rfl
+    -- a product becomes the product of `G3.lean`
+    _ = G3.mul (toG3 (inner b a)) (toG3 (inverse a)) := by rw [toG3_mul]
+    -- and so does the inner product
+    _ = G3.mul (G3.inner (toG3 b) (toG3 a)) (toG3 (inverse a)) := by rw [toG3_inner]
+    -- and the inverse
+    _ = G3.mul (G3.inner (toG3 b) (toG3 a)) (G3.inverse (toG3 a)) := by rw [toG3_inverse]
+    -- which is the definition of the projection there
+    _ = G3.proj (toG3 a) (toG3 b) := rfl
 
-/-- The reflection across a vector crosses to `G3`. -/
-theorem toG3_reflect {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
+/-- The reflection crosses to `G3.reflectVec`, for all multivectors: the projection less the
+    rejection, in both. -/
+theorem toG3_reflect (a b : Gn 3) :
     toG3 (reflect a b) = G3.reflectVec (toG3 a) (toG3 b) := by
-  rw [reflect, toG3_sub, toG3_project ha hb, toG3_reject]; rfl
+  rw [reflect, toG3_sub, toG3_project, toG3_reject]; rfl
 
 -- chain
 /-- The projection crosses to `G3.project_onto`, for all multivectors: the two have the same

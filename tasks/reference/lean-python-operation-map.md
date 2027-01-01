@@ -39,7 +39,7 @@ theorem that says the coordinate definition is the `Gn` one carried by `toG1`, `
 | `scalar_part` |  | none; written `A ∅` | the field `.s` | none | no `Gn` |
 | `even_part`, `odd_part` |  | none (`involute` only) | — / `evenPart`, `oddPart` (`GradeProjection.lean`) | none | no `Gn` |
 | `reverse` | p. 5, 1.19 | `reverse` | `reverse` | `toG1_reverse`, `toG2_reverse`, `toG3_reverse`, all | complete |
-| `outer_product`, `wedge` | p. 6, 1.22a | `outer`, `wedge` | `wedge` | `toG1_outer`, `toG2_outer`, `toG3_outer`, `toG2_wedge`, `toG3_wedge`, all; no `toG1_wedge` | complete but for `toG1_wedge`; name: Lean has no `outer` in coordinates |
+| `outer_product`, `wedge` | p. 6, 1.22a | `outer`, `wedge` | `wedge` | `toG1_outer`, `toG2_outer`, `toG3_outer`, `toG1_wedge`, `toG2_wedge`, `toG3_wedge`, all | complete; name: Lean has no `outer` in coordinates |
 | `inner_product`, `dot` | p. 6, 1.21a | `inner`, `dot` | `inner`, `dot` | `toG1_inner` … `toG3_dot`, all | complete |
 | `scalar_product` | p. 13, 1.44 | `scalarProduct` | `scalarProduct` | `toG1_scalarProduct`, `toG2_…`, `toG3_…`, all | complete |
 | `left_contraction`, `right_contraction` | (Taylor 2021 p. 103) | none | — / — / `leftContraction`, `rightContraction` with the two grades as arguments (`Contractions.lean`) | none | no `Gn`; the `G3` form is narrower (grades passed in) and `G2` has none |
@@ -57,9 +57,9 @@ theorem that says the coordinate definition is the `Gn` one carried by `toG1`, `
 | `abs_sin` |  | none; the sine of `IsAngleBetween` is a theorem | — / `sin_between` (`Trig.lean`) | none (`sin_between_toG2` is about the angle, for vectors) | no `Gn`; name: `sin_between` against `abs_sin` |
 | `is_orthogonal_to` |  | `Perp` (the Pythagorean form) | theorems only (`perp_iff_mul_eq_wedge`) | none | coordinates: a predicate, stated as theorems |
 | `is_parallel_to` |  | none | theorems only (`wedge_eq_zero_iff_parallel`) | none | coordinates: a predicate, stated as theorems |
-| `project` |  | `project` | — / `proj`, and `project_onto` (`G3`) | `toG2_project`, `toG3_project`, vectors; `toG3_project_plane`, all | tie for vectors only; name: `proj` and `project_onto` are both `project` |
+| `project` |  | `project` | — / `proj`, and `project_onto` (`G3`) | `toG2_project`, `toG3_project`, `toG3_project_plane`, all | complete; name: `proj` and `project_onto` are both `project` |
 | `reject` |  | `reject` | — / `reject` | `toG2_reject`, `toG3_reject`, all | complete |
-| `reflect` |  | `reflect` | — / `reflectVec`, and `reflectPlane` (`G3`) | `toG2_reflect`, `toG3_reflect`, vectors; `toG3_reflect_plane`, all | tie for vectors only; name: `reflectVec` and `reflectPlane` are both `reflect` |
+| `reflect` |  | `reflect` | — / `reflectVec`, and `reflectPlane` (`G3`) | `toG2_reflect`, `toG3_reflect`, `toG3_reflect_plane`, all | complete; name: `reflectVec` and `reflectPlane` are both `reflect` |
 | `sandwich` |  | `sandwich` | — / `sandwich` (`Sandwich.lean`) | `toG2_sandwich`, `toG3_sandwich`, all | complete |
 | (none: `R*v*R̃`) |  | none | — / `rotorSandwich` (`Rotor.lean`) | none | a Lean helper: the sandwich of a rotor, with the reverse for the inverse |
 
@@ -108,9 +108,9 @@ same name.
 - **Complete:** the algebra itself (the product, the sums, `reverse`, the inner, outer
   and scalar products, the magnitude, the inverse, the dual), and `reject`, `sandwich`
   and the cosine.
-- **The tie is narrower than its two ends** for `project` and `reflect` on vectors:
-  `Gn.project` and `G2.proj` are both `(A·B)*B⁻¹` since 2027-01-01, and
-  `toG2_project`/`toG3_project` still carry two `IsVector` hypotheses.
+- **No tie is narrower than its two ends.** `toG2_project`, `toG3_project`,
+  `toG2_reflect` and `toG3_reflect` carried two `IsVector` hypotheses until 2027-01-01,
+  though both ends were `(A·B)*B⁻¹`; they are stated for every multivector now.
 - **No `Gn` definition** for 14 groups: the scalar part, the even and odd parts, the
   contractions, `normalize`, the grade predicates, the sine, the measures and the signed
   measures, the cross product, the halfway vector and its unit form, the versor and the
@@ -120,5 +120,6 @@ same name.
   (`abs_sin`), `bisector` (`halfway_vector`), `proj`/`project_onto` (`project`),
   `reflectVec`/`reflectPlane` (`reflect`), `normSq` (`magnitude_squared`),
   `gradePart`/`rVectorPart` (`r_vector_part`), `normalizeVec` (`normalize`).
-- **`G1`** has the algebra and its ties, and none of the operations of the later files;
-  `toG1_wedge` is the one tie missing for a definition it does have.
+- **`G1`** has the algebra and its ties, and none of the operations of the later files.
+- **`G3.project_onto` is `G3.proj` with another name:** both are
+  `mul (inner b a) (inverse a)`, and each has its own tie to `Gn.project`.

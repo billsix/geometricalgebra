@@ -152,6 +152,12 @@ theorem toG1_outer (A B : Gn 1) : toG1 (outer A B) = G1.wedge (toG1 A) (toG1 B) 
     -- which is the definition of the wedge there
     _ = G1.wedge (toG1 A) (toG1 B) := rfl
 
+/-- **The wedge of any two multivectors of 𝒢₁** is `G1.wedge`: `Gn.wedge` is a spelling of
+    `Gn.outer`. -/
+theorem toG1_wedge (a b : Gn 1) :
+    toG1 (wedge a b) = G1.wedge (toG1 a) (toG1 b) :=
+  toG1_outer a b
+
 -- chain
 /-- **The inner product of any two multivectors of 𝒢₁** (H&S eq. 1.21) is `G1.inner`: the double
     sum over grades, written out from grade 1, is its definition. -/

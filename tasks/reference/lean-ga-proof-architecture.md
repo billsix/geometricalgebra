@@ -288,7 +288,7 @@ tracked files, made with a throwaway script, and is not a build result.
 | `cross` | `Cross.lean` | (a), `dual (wedge a b)` | none; `Gn.Dim3.dual_outer_coords` is its coordinate formula from `dual (outer a b)` | 4 |
 | `inverse`, `sandwich`, `IsRotor` | `Sandwich.lean` | (a) | `toG2_inverse`, `toG2_sandwich` and the `toG3_` two, from `Gn.inverse` and `Gn.sandwich`; none for `IsRotor` | 53, 24, — |
 | `evenVersor`, `IsEvenVersor` | `Sandwich.lean` | (d) | none | — |
-| `proj` | `Projection2D.lean`, `Projection3D.lean` | (a), `(b·a)*a⁻¹` with `inner`; for two vectors it is `(b·a / a·a) * a` (`proj_vec_eq`) | `toG2_project`, `toG3_project`, for vectors, from `Gn.project`, which is `(A·B)*B⁻¹` | 4; 36 proofs rewrite with `proj_vec_eq` |
+| `proj` | `Projection2D.lean`, `Projection3D.lean` | (a), `(b·a)*a⁻¹` with `inner`; for two vectors it is `(b·a / a·a) * a` (`proj_vec_eq`) | `toG2_project`, `toG3_project`, all multivectors, from `Gn.project`, which is `(A·B)*B⁻¹` | 4; 36 proofs rewrite with `proj_vec_eq` |
 | `reject`, `project_onto`, `proj_plane` | the same two | (a), `(a∧B)*B⁻¹` and `(a·B)*B⁻¹` with `inner`; for a vector and a bivector `project_onto` has `inner_vb` (`project_onto_vb_eq`) | `toG2_reject`, `toG3_reject`, `toG3_project_plane` for `project_onto`, all three for all multivectors; none for `proj_plane` | 15, 1, — |
 | `inner_vb` | `Projection3D.lean` | (c): three fields of `mul a b`, the vector-with-bivector case of the inner product | `inner` | 8 |
 | `reflectVec`, `reflectPlane` | `Reflect.lean` | (a) | `toG2_reflect`, `toG3_reflect`, `toG3_reflect_plane`, from `Gn.reflect` | 8, — |
