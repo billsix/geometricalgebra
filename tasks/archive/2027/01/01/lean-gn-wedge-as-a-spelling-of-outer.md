@@ -41,4 +41,4 @@ One work commit and the documents, a task with a plan and no milestones:
   `python tools/check_one_step_proofs.py` read 68 chains and found no fault.
 - The documents (`tasks/reference/lean-ga-proof-architecture.md`,
   `tasks/reference/lean-one-step-proof-chains.md`): `edca4560`.
-- This done-record: VOICE_COMMIT.
+- This done-record: `c230a046`.
