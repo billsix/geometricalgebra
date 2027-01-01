@@ -41,11 +41,11 @@
 #
 # Every step is computed with symbolic coordinates; numbers appear only to draw the
 # figures and in the first product tables. The Lean theorems are
-# `mul_proj_eq_scalarProduct` and `mul_reject_eq_wedge`
+# `mul_project_eq_dot` and `mul_reject_eq_wedge`
 # (`proofs/GacalcProofs/Bootstrap2D.lean`).
 
 # %%
-# twin: GacalcProofs.G2.mul_proj_eq_scalarProduct
+# twin: GacalcProofs.G2.mul_project_eq_dot
 # twin: GacalcProofs.G2.mul_reject_eq_wedge
 import sympy
 

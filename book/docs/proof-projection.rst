@@ -119,9 +119,9 @@ same rotation **backwards**, :math:`(R_{\vec{\mathbf{a}}}^{\vec{\mathbf{e}}_1})^
 The outer map is literally the inner one inverted.
 
 (That is the one fact doing the real work; it is proved once and for all in the library —
-``proj_rotPlane_equivariant`` in ``proofs/GacalcProofs/NaturalBasis2D.lean`` — and the
+``project_rotPlane_equivariant`` in ``proofs/GacalcProofs/NaturalBasis2D.lean`` — and the
 whole rotate / keep-the-first-coordinate / rotate-back procedure is proved equal to the
-geometric-algebra projection there, as the single theorem ``projectNB_eq_proj``. The rejection
+geometric-algebra projection there, as the single theorem ``projectNB_eq_project``. The rejection
 gets the same treatment: ``rejectNB_eq_rotate_keep_rest`` shows that rotate / keep the second coordinate /
 rotate back gives the same vector as the original minus its projection.)
 

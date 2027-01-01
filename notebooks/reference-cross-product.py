@@ -127,7 +127,7 @@ sympy.simplify(sympy.sympify(cross.dot(q).scalar_part()))
 # %% [markdown]
 # Its length is the area of the parallelogram:
 # $|\vec{\mathbf{p}} \times \vec{\mathbf{q}}| = |\vec{\mathbf{p}} \wedge \vec{\mathbf{q}}|$.
-# Proof: `normSq_dual_of_isBivector` in `proofs/GacalcProofs/Reflect.lean`.
+# Proof: `magnitudeSquared_dual_of_isBivector` in `proofs/GacalcProofs/Reflect.lean`.
 
 # %% [markdown]
 # The order matters: $\vec{\mathbf{q}} \times \vec{\mathbf{p}}
@@ -140,7 +140,7 @@ sympy.simplify(sympy.sympify(cross.dot(q).scalar_part()))
 # signed volume of the box the three span,
 # $\vec{\mathbf{w}} \cdot (\vec{\mathbf{p}} \times \vec{\mathbf{q}}) = \det(\vec{\mathbf{p}}, \vec{\mathbf{q}}, \vec{\mathbf{w}})$,
 # which gacalc also computes as `p.signed_volume(q, w)`. Proof:
-# `scalarProduct_cross_eq_signedVolume` in `proofs/GacalcProofs/Cross.lean`.
+# `dot_cross_eq_signedVolume` in `proofs/GacalcProofs/Cross.lean`.
 
 # %%
 w: g3.Vector = g3.G.symbolic_vector(prefix="w")

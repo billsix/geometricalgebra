@@ -18,7 +18,7 @@ import GacalcProofs.NaturalBasis
     The engine is **equivariance**: each operation commutes with each elementary plane rotation
     (`OP (R a) (R b) = R (OP a b)` for `cos²(θ) + sin²(θ) = 1`), which is exactly what licenses "rotate onto
     `e₁`, do the elementary 2-D op, rotate back." Equivariance is proved against the canonical
-    definitions (`proj`, `vecReject = b − proj_a b`, `cross = dual (wedge ..)` / `cross_vec`), so each
+    definitions (`project`, `vecReject = b − proj_a b`, `cross = dual (wedge ..)` / `cross_vec`), so each
     reduced computation equals the canonical result. -/
 namespace GacalcProofs.G3
 
@@ -56,7 +56,7 @@ theorem rotYZ_fixes_e1 (c s m : ℝ) : rotYZ c s (vec m 0 0) = vec m 0 0 := by
 
 /-! ### Projection and rejection are equivariant under the third rotation too
 
-    (`proj_rotXY_equivariant`/`proj_rotXZ_equivariant` and `vecReject_rotXY_equivariant` are in
+    (`project_rotXY_equivariant`/`project_rotXZ_equivariant` and `vecReject_rotXY_equivariant` are in
     `NaturalBasis.lean`; these complete the set so all three ops are equivariant under all three
     rotations — the uniform tool.) -/
 
@@ -182,9 +182,9 @@ theorem cross_reduced (m b1 b2 : ℝ) : cross (vec m 0 0) (vec b1 b2 0) = vec 0 
 
     Assembles the step-lemmas above into the statement that the canonical cross product is
     recovered by reducing both vectors to the `e₁*e₂` plane, crossing there (a pure `e₃` vector),
-    and rotating back — closing the cross arc the way `NaturalBasis.projectNB_eq_proj` caps the
+    and rotating back — closing the cross arc the way `NaturalBasis.projectNB_eq_project` caps the
     project/reject arc. The stated form is over vector OBJECTS (`IsVector`); the reduction angles are
-    introduced inside via `reduceToPlane`, exactly as `projectNB_eq_proj` hides its angles in
+    introduced inside via `reduceToPlane`, exactly as `projectNB_eq_project` hides its angles in
     `alignNB`. -/
 
 /-- A plane rotation about the fixed `e₁` axis is invertible: negate the sine and reapply. The
@@ -204,13 +204,8 @@ theorem rotYZ_inv (c s s' : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (h : s' + s = 0) (v :
   · rfl
 
 /-! A plane rotation sends a vector to a vector (needed to chain the object-form equivariance
-    lemmas through the composed reduction). -/
-
-theorem isVector_rotXY {v : G3} (hv : IsVector v) (c s : ℝ) : IsVector (rotXY c s v) := by
-  rw [eq_vec_of_isVector hv, rotXY_vec]; exact isVector_vec _ _ _
-
-theorem isVector_rotXZ {v : G3} (hv : IsVector v) (c s : ℝ) : IsVector (rotXZ c s v) := by
-  rw [eq_vec_of_isVector hv, rotXZ_vec]; exact isVector_vec _ _ _
+    lemmas through the composed reduction). `isVector_rotXY` and `isVector_rotXZ` are in
+    `NaturalBasis.lean`, beside those two rotations. -/
 
 theorem isVector_rotYZ {v : G3} (hv : IsVector v) (c s : ℝ) : IsVector (rotYZ c s v) := by
   rw [eq_vec_of_isVector hv, rotYZ_vec]; exact isVector_vec _ _ _
@@ -262,7 +257,7 @@ theorem cross_eq_unreduce_cross_reduce {a b : G3} (ha : IsVector a) (hb : IsVect
     cross product is recovered by crossing in that frame — where it is the pure-`e₃` vector
     `(0, 0, |a|*(reduced b).e₂)` (`cross_reduced`) — and rotating back
     (`cross_eq_unreduce_cross_reduce`). This is the cross analogue of
-    `NaturalBasis.projectNB_eq_proj`: stated over vector objects, with the angles supplied as the
+    `NaturalBasis.projectNB_eq_project`: stated over vector objects, with the angles supplied as the
     reduction that standardizes `a` and `b`. `cross_via_reduction_of_vectors` discharges `ha_on_e1`/
     `hb_c3` from the explicit reduction angles via `reduceToPlane_a_on_e1`/`reduceToPlane_b_in_plane`. -/
 theorem cross_via_reduction {a b : G3} (hav : IsVector a) (hbv : IsVector b)

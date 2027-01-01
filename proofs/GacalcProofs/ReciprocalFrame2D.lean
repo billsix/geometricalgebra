@@ -20,7 +20,7 @@ import GacalcProofs.Projection2D
       diagonal, the rebuild of `a₂`, `|w₂|²*|a₁|² = |a₁ ∧ a₂|²`, and the **Hestenes closed form**
       `c₂ = ã₁*(a₁ ∧ a₂) = |a₁|²*w₂` (and `= w₂` with the inverse).
 
-    The frame hypothesis is "the wedge of all frame vectors is nonzero", written `normSq (a₁ ∧ a₂) ≠ 0`.
+    The frame hypothesis is "the wedge of all frame vectors is nonzero", written `magnitudeSquared (a₁ ∧ a₂) ≠ 0`.
     Statements take vectors with `IsVector` hypotheses; coordinates appear only inside proofs and in the
     `_vec` leaves, which unfold a definition on `vec` literals (CLAUDE.md, "Coordinates only when
     needed"). -/
@@ -47,11 +47,11 @@ noncomputable def invReciprocal (a1 a2 y : G2) : G2 :=
 
 /-- The peel's first step: the last coordinate, `x₂ = (w₂·y)/|w₂|²`, with `w₂` the rejection of `a₂`
     from `a₁`. -/
-noncomputable def peelLast (a1 a2 y : G2) : ℝ := scalarProduct (reject a1 a2) y / normSq (reject a1 a2)
+noncomputable def peelLast (a1 a2 y : G2) : ℝ := scalarProduct (reject a1 a2) y / magnitudeSquared (reject a1 a2)
 
 /-- The peel's second step: remove `x₂*a₂`, then read `x₁ = (w₁·r)/|w₁|²` with `w₁ = a₁`. -/
 noncomputable def peelFirst (a1 a2 y : G2) : ℝ :=
-  scalarProduct a1 (sub y (smul (peelLast a1 a2 y) a2)) / normSq a1
+  scalarProduct a1 (sub y (smul (peelLast a1 a2 y) a2)) / magnitudeSquared a1
 
 /-- The `"peel"` inverse: back-substitution from the last frame vector. -/
 noncomputable def invPeel (a1 a2 y : G2) : G2 :=
@@ -60,9 +60,9 @@ noncomputable def invPeel (a1 a2 y : G2) : G2 :=
 /-! ### Coordinate leaves (each unfolds one definition on `vec` literals) -/
 
 /-- `|a ∧ b|²` of two coordinate vectors is the squared signed area. -/
-theorem normSq_wedge_vec (p q r t : ℝ) :
-    normSq (wedge (vec p q) (vec r t)) = (p * t - q * r) ^ 2 := by
-  simp only [normSq, mul_table, reverse_table, wedge_table, vec]; ring
+theorem magnitudeSquared_wedge_vec (p q r t : ℝ) :
+    magnitudeSquared (wedge (vec p q) (vec r t)) = (p * t - q * r) ^ 2 := by
+  simp only [magnitudeSquared, mul_table, reverse_table, wedge_table, vec]; ring
 
 /-- A nonzero signed area makes the first vector nonzero. -/
 theorem sumSq_ne_zero_of_area {p q r t : ℝ} (hd : p * t - q * r ≠ 0) : p ^ 2 + q ^ 2 ≠ 0 := by
@@ -73,54 +73,55 @@ theorem sumSq_ne_zero_of_area {p q r t : ℝ} (hd : p * t - q * r ≠ 0) : p ^ 2
 
 theorem recip1_vec {p q r t : ℝ} (hd : p * t - q * r ≠ 0) :
     recip1 (vec p q) (vec r t) = vec (t / (p * t - q * r)) (-r / (p * t - q * r)) := by
-  simp only [recip1, inverse, normSq_wedge_vec]
+  simp only [recip1, inverse, magnitudeSquared_wedge_vec]
   ext <;> simp only [mul_table, smul, reverse_table, wedge_table, vec] <;> field_simp <;> ring
 
 theorem recip2_vec {p q r t : ℝ} (hd : p * t - q * r ≠ 0) :
     recip2 (vec p q) (vec r t) = vec (-q / (p * t - q * r)) (p / (p * t - q * r)) := by
-  simp only [recip2, inverse, normSq_wedge_vec]
+  simp only [recip2, inverse, magnitudeSquared_wedge_vec]
   ext <;> simp only [mul_table, smul, reverse_table, wedge_table, vec] <;> field_simp <;> ring
 
 theorem reject_vec {p q r t : ℝ} (hn : p ^ 2 + q ^ 2 ≠ 0) :
     reject (vec p q) (vec r t)
       = vec (-(q * (p * t - q * r)) / (p ^ 2 + q ^ 2)) (p * (p * t - q * r) / (p ^ 2 + q ^ 2)) := by
-  simp only [reject, inverse, normSq_vec]
+  simp only [reject, inverse, magnitudeSquared_vec]
   ext <;> simp only [mul_table, smul, reverse_table, wedge_table, vec] <;> field_simp <;> ring
 
-theorem normSq_reject_vec {p q r t : ℝ} (hn : p ^ 2 + q ^ 2 ≠ 0) :
-    normSq (reject (vec p q) (vec r t)) = (p * t - q * r) ^ 2 / (p ^ 2 + q ^ 2) := by
-  rw [reject_vec hn, normSq_vec]
+theorem magnitudeSquared_reject_vec {p q r t : ℝ} (hn : p ^ 2 + q ^ 2 ≠ 0) :
+    magnitudeSquared (reject (vec p q) (vec r t)) = (p * t - q * r) ^ 2 / (p ^ 2 + q ^ 2) := by
+  rw [reject_vec hn, magnitudeSquared_vec]
   field_simp
   ring
 
 /-- The frame hypothesis on two coordinate vectors, as a nonzero signed area. -/
-theorem area_ne_zero_vec {p q r t : ℝ} (hA : normSq (wedge (vec p q) (vec r t)) ≠ 0) :
+theorem area_ne_zero_vec {p q r t : ℝ} (hA : magnitudeSquared (wedge (vec p q) (vec r t)) ≠ 0) :
     p * t - q * r ≠ 0 :=
-  fun h => hA (by rw [normSq_wedge_vec, h]; ring)
+  fun h => hA (by rw [magnitudeSquared_wedge_vec, h]; ring)
 
 /-! ### The reciprocal frame (eqs 3.5, 3.4) -/
 
 /-- **Each reciprocal vector is a vector** (grade 1), as eq 3.7 promises. -/
 theorem isVector_recip1 {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hA : normSq (wedge a1 a2) ≠ 0) : IsVector (recip1 a1 a2) := by
+    (hA : magnitudeSquared (wedge a1 a2) ≠ 0) : IsVector (recip1 a1 a2) := by
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   rw [recip1_vec (area_ne_zero_vec hA)]
   exact isVector_vec _ _
 
 theorem isVector_recip2 {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hA : normSq (wedge a1 a2) ≠ 0) : IsVector (recip2 a1 a2) := by
+    (hA : magnitudeSquared (wedge a1 a2) ≠ 0) : IsVector (recip2 a1 a2) := by
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   rw [recip2_vec (area_ne_zero_vec hA)]
   exact isVector_vec _ _
 
--- twin: GacalcProofs.G2.scalarProduct_recip_kronecker
+-- twin: GacalcProofs.G2.dot_recip_kronecker
 /-- **Eq 3.5, the Kronecker delta:** `aᵏ·a_j = 1` when `j = k` and `0` otherwise, all four cases. -/
-theorem scalarProduct_recip_kronecker {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hA : normSq (wedge a1 a2) ≠ 0) :
-    scalarProduct (recip1 a1 a2) a1 = 1 ∧ scalarProduct (recip1 a1 a2) a2 = 0 ∧
-      scalarProduct (recip2 a1 a2) a1 = 0 ∧ scalarProduct (recip2 a1 a2) a2 = 1 := by
+theorem dot_recip_kronecker {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (hA : magnitudeSquared (wedge a1 a2) ≠ 0) :
+    (dot (recip1 a1 a2) a1).s = 1 ∧ dot (recip1 a1 a2) a2 = zero ∧
+      dot (recip2 a1 a2) a1 = zero ∧ (dot (recip2 a1 a2) a2).s = 1 := by
+  rw [dot_s_vec (isVector_recip1 ha1 ha2 hA) ha1, dot_eq_zero_iff (isVector_recip1 ha1 ha2 hA) ha2, dot_eq_zero_iff (isVector_recip2 ha1 ha2 hA) ha1, dot_s_vec (isVector_recip2 ha1 ha2 hA) ha2]
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   have hd := area_ne_zero_vec hA
@@ -132,8 +133,9 @@ theorem scalarProduct_recip_kronecker {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : Is
 /-- **Eq 3.4, reconstruction:** a vector is the sum of its reciprocal-frame coordinates times the frame,
     `y = (a¹·y)*a₁ + (a²·y)*a₂`. -/
 theorem reconstruct {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2) (hy : IsVector y)
-    (hA : normSq (wedge a1 a2) ≠ 0) :
-    add (smul (scalarProduct (recip1 a1 a2) y) a1) (smul (scalarProduct (recip2 a1 a2) y) a2) = y := by
+    (hA : magnitudeSquared (wedge a1 a2) ≠ 0) :
+    add (smul ((dot (recip1 a1 a2) y).s) a1) (smul ((dot (recip2 a1 a2) y).s) a2) = y := by
+  rw [dot_s_vec (isVector_recip1 ha1 ha2 hA) hy, dot_s_vec (isVector_recip2 ha1 ha2 hA) hy]
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   obtain ⟨y1, y2, rfl⟩ : ∃ y1 y2, y = vec y1 y2 := ⟨_, _, eq_vec_of_isVector hy⟩
@@ -148,16 +150,24 @@ theorem reconstruct {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2) (hy :
 /-- **One dot product reads off an oblique coordinate.** If `m` is perpendicular to `a₂` and not to
     `a₁`, then the coordinate of `y = x₁*a₁ + x₂*a₂` on `a₁` is `x₁ = (m·y)/(m·a₁)`: the height of `y`
     above `a₂`'s line, in units of `a₁`'s height. Structural (bilinearity of `scalarProduct`). -/
-theorem coord1_of_perp {a1 a2 m : G2} (x1 x2 : ℝ) (hm2 : scalarProduct m a2 = 0) (hm1 : scalarProduct m a1 ≠ 0) :
-    scalarProduct m (add (smul x1 a1) (smul x2 a2)) / scalarProduct m a1 = x1 := by
+theorem coord1_of_perp {a1 a2 m : G2} (hm : IsVector m) (ha1 : IsVector a1)
+    (ha2 : IsVector a2) (x1 x2 : ℝ) (hm2 : dot m a2 = zero) (hm1 : dot m a1 ≠ zero) :
+    (dot m (add (smul x1 a1) (smul x2 a2))).s / (dot m a1).s = x1 := by
+  rw [dot_eq_zero_iff hm ha2] at hm2
+  rw [dot_ne_zero_iff hm ha1] at hm1
+  rw [dot_s_vec hm ((ha1.smul _).add (ha2.smul _)), dot_s_vec hm ha1]
   rw [scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, hm2]
   field_simp
   ring
 
 -- twin: GacalcProofs.G2.coord2_of_perp
 /-- The same for the coordinate on `a₂`, with `m` perpendicular to `a₁`. -/
-theorem coord2_of_perp {a1 a2 m : G2} (x1 x2 : ℝ) (hm1 : scalarProduct m a1 = 0) (hm2 : scalarProduct m a2 ≠ 0) :
-    scalarProduct m (add (smul x1 a1) (smul x2 a2)) / scalarProduct m a2 = x2 := by
+theorem coord2_of_perp {a1 a2 m : G2} (hm : IsVector m) (ha1 : IsVector a1)
+    (ha2 : IsVector a2) (x1 x2 : ℝ) (hm1 : dot m a1 = zero) (hm2 : dot m a2 ≠ zero) :
+    (dot m (add (smul x1 a1) (smul x2 a2))).s / (dot m a2).s = x2 := by
+  rw [dot_eq_zero_iff hm ha1] at hm1
+  rw [dot_ne_zero_iff hm ha2] at hm2
+  rw [dot_s_vec hm ((ha1.smul _).add (ha2.smul _)), dot_s_vec hm ha2]
   rw [scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, hm1]
   field_simp
   ring
@@ -166,9 +176,12 @@ theorem coord2_of_perp {a1 a2 m : G2} (x1 x2 : ℝ) (hm1 : scalarProduct m a1 = 
 /-- **The reciprocal vector is that normal, folded with its height:** for any vector `m` perpendicular
     to `a₂` with `m·a₁ ≠ 0`, `a¹ = m/(m·a₁)`. So eq 3.7 builds exactly the similar-triangles ratio. -/
 theorem recip1_eq_normal_div {a1 a2 m : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hm : IsVector m) (hA : normSq (wedge a1 a2) ≠ 0) (hm2 : scalarProduct m a2 = 0)
-    (hm1 : scalarProduct m a1 ≠ 0) :
-    recip1 a1 a2 = smul (1 / scalarProduct m a1) m := by
+    (hm : IsVector m) (hA : magnitudeSquared (wedge a1 a2) ≠ 0) (hm2 : dot m a2 = zero)
+    (hm1 : dot m a1 ≠ zero) :
+    recip1 a1 a2 = smul (1 / (dot m a1).s) m := by
+  rw [dot_eq_zero_iff hm ha2] at hm2
+  rw [dot_ne_zero_iff hm ha1] at hm1
+  rw [dot_s_vec hm ha1]
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   obtain ⟨u, v, rfl⟩ : ∃ u v, m = vec u v := ⟨_, _, eq_vec_of_isVector hm⟩
@@ -184,9 +197,12 @@ theorem recip1_eq_normal_div {a1 a2 m : G2} (ha1 : IsVector a1) (ha2 : IsVector 
 
 -- twin: GacalcProofs.G2.recip2_eq_normal_div
 theorem recip2_eq_normal_div {a1 a2 m : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hm : IsVector m) (hA : normSq (wedge a1 a2) ≠ 0) (hm1 : scalarProduct m a1 = 0)
-    (hm2 : scalarProduct m a2 ≠ 0) :
-    recip2 a1 a2 = smul (1 / scalarProduct m a2) m := by
+    (hm : IsVector m) (hA : magnitudeSquared (wedge a1 a2) ≠ 0) (hm1 : dot m a1 = zero)
+    (hm2 : dot m a2 ≠ zero) :
+    recip2 a1 a2 = smul (1 / (dot m a2).s) m := by
+  rw [dot_eq_zero_iff hm ha1] at hm1
+  rw [dot_ne_zero_iff hm ha2] at hm2
+  rw [dot_s_vec hm ha2]
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   obtain ⟨u, v, rfl⟩ : ∃ u v, m = vec u v := ⟨_, _, eq_vec_of_isVector hm⟩
@@ -202,11 +218,19 @@ theorem recip2_eq_normal_div {a1 a2 m : G2} (ha1 : IsVector a1) (ha2 : IsVector 
 
 /-! ### The peel: rejection orthogonality, and the last reciprocal vector -/
 
--- twin: GacalcProofs.G2.scalarProduct_reject_self
+-- twin: GacalcProofs.G2.dot_reject_self
 /-- **The rejection is perpendicular to what it was rejected from:** `w₂·a₁ = 0`, `w₂ = reject a₁ a₂`.
     The peel's first step rests on it. -/
-theorem scalarProduct_reject_self {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hA : normSq (wedge a1 a2) ≠ 0) : scalarProduct (reject a1 a2) a1 = 0 := by
+theorem isVector_reject_of_frame {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (hA : magnitudeSquared (wedge a1 a2) ≠ 0) : IsVector (reject a1 a2) := by
+  obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
+  obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
+  rw [reject_vec (sumSq_ne_zero_of_area (area_ne_zero_vec hA))]
+  exact isVector_vec _ _
+
+theorem dot_reject_self {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (hA : magnitudeSquared (wedge a1 a2) ≠ 0) : dot (reject a1 a2) a1 = zero := by
+  rw [dot_eq_zero_iff (isVector_reject_of_frame ha1 ha2 hA) ha1]
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   have hn := sumSq_ne_zero_of_area (area_ne_zero_vec hA)
@@ -217,12 +241,13 @@ theorem scalarProduct_reject_self {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVect
 
 /-- **The rejection's dot with the vector it came from is its squared length:** `w₂·a₂ = |w₂|²`, since
     `a₂ = w₂ +` (a multiple of `a₁`) and `w₂ ⟂ a₁`. -/
-theorem scalarProduct_reject_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hA : normSq (wedge a1 a2) ≠ 0) : scalarProduct (reject a1 a2) a2 = normSq (reject a1 a2) := by
+theorem dot_reject_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (hA : magnitudeSquared (wedge a1 a2) ≠ 0) : (dot (reject a1 a2) a2).s = magnitudeSquared (reject a1 a2) := by
+  rw [dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) ha2]
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   have hn := sumSq_ne_zero_of_area (area_ne_zero_vec hA)
-  rw [normSq_reject_vec hn, reject_vec hn, scalarProduct_vec]
+  rw [magnitudeSquared_reject_vec hn, reject_vec hn, scalarProduct_vec]
   generalize hnn : p ^ 2 + q ^ 2 = n at hn ⊢
   field_simp
   ring
@@ -230,30 +255,33 @@ theorem scalarProduct_reject_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVe
 -- twin: GacalcProofs.G2.peelLast_eq_coordinate
 /-- **The peel reads each coordinate the way `frame.py` does.** `peel` computes `x_last` as
     `coordinate(y, v=a₂, m=w₂) = (w₂·y)/(w₂·a₂)`, dividing by the dot with the frame vector; the proofs'
-    `peelLast` divides by `|w₂|²`. The two agree because `w₂·a₂ = |w₂|²` (`scalarProduct_reject_second`). -/
+    `peelLast` divides by `|w₂|²`. The two agree because `w₂·a₂ = |w₂|²` (`dot_reject_second`). -/
 theorem peelLast_eq_coordinate {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hA : normSq (wedge a1 a2) ≠ 0) (y : G2) :
-    peelLast a1 a2 y = scalarProduct (reject a1 a2) y / scalarProduct (reject a1 a2) a2 := by
-  rw [peelLast, scalarProduct_reject_second ha1 ha2 hA]
+    (hA : magnitudeSquared (wedge a1 a2) ≠ 0) {y : G2} (hy : IsVector y) :
+    peelLast a1 a2 y = (dot (reject a1 a2) y).s / (dot (reject a1 a2) a2).s := by
+  rw [dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) hy, dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) ha2]
+  rw [peelLast, ← dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) ha2, dot_reject_second ha1 ha2 hA]
 
 -- twin: GacalcProofs.G2.peelFirst_eq_coordinate
 /-- The same for the first coordinate: `x₁ = (a₁·r)/(a₁·a₁)`, `w₁ = a₁`. -/
-theorem peelFirst_eq_coordinate {a1 a2 : G2} (ha1 : IsVector a1) (y : G2) :
+theorem peelFirst_eq_coordinate {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2) {y : G2}
+    (hy : IsVector y) :
     peelFirst a1 a2 y
-      = scalarProduct a1 (sub y (smul (peelLast a1 a2 y) a2)) / scalarProduct a1 a1 := by
-  rw [peelFirst, scalarProduct_self_vec_eq_normSq ha1]
+      = (dot a1 (sub y (smul (peelLast a1 a2 y) a2))).s / (dot a1 a1).s := by
+  rw [dot_s_vec ha1 (hy.sub (ha2.smul _)), dot_s_vec ha1 ha1]
+  rw [peelFirst, ← dot_s_vec ha1 ha1, dot_self_vec_eq_magnitudeSquared ha1]
 
 -- twin: GacalcProofs.G2.recip2_eq_reject_div
 /-- **The last reciprocal vector is the last rejection over its squared length:** `a² = w₂/|w₂|²`.
     The peel finds one face normal by rejection; the reciprocal frame folds its height in. -/
 theorem recip2_eq_reject_div {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hA : normSq (wedge a1 a2) ≠ 0) :
-    recip2 a1 a2 = smul (1 / normSq (reject a1 a2)) (reject a1 a2) := by
+    (hA : magnitudeSquared (wedge a1 a2) ≠ 0) :
+    recip2 a1 a2 = smul (1 / magnitudeSquared (reject a1 a2)) (reject a1 a2) := by
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   have hd := area_ne_zero_vec hA
   have hn := sumSq_ne_zero_of_area hd
-  rw [normSq_reject_vec hn, reject_vec hn, recip2_vec hd]
+  rw [magnitudeSquared_reject_vec hn, reject_vec hn, recip2_vec hd]
   generalize hdd : p * t - q * r = d at hd ⊢
   generalize hnn : p ^ 2 + q ^ 2 = n at hn ⊢
   ext <;> simp only [smul, vec] <;> field_simp <;> ring
@@ -262,7 +290,7 @@ theorem recip2_eq_reject_div {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2
 
 -- twin: GacalcProofs.G2.invReciprocal_frameMap
 theorem invReciprocal_frameMap {a1 a2 x : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hx : IsVector x) (hA : normSq (wedge a1 a2) ≠ 0) :
+    (hx : IsVector x) (hA : magnitudeSquared (wedge a1 a2) ≠ 0) :
     invReciprocal a1 a2 (frameMap a1 a2 x) = x := by
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
@@ -274,7 +302,7 @@ theorem invReciprocal_frameMap {a1 a2 x : G2} (ha1 : IsVector a1) (ha2 : IsVecto
 
 -- twin: GacalcProofs.G2.frameMap_invReciprocal
 theorem frameMap_invReciprocal {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hy : IsVector y) (hA : normSq (wedge a1 a2) ≠ 0) :
+    (hy : IsVector y) (hA : magnitudeSquared (wedge a1 a2) ≠ 0) :
     frameMap a1 a2 (invReciprocal a1 a2 y) = y := by
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
@@ -286,7 +314,7 @@ theorem frameMap_invReciprocal {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVecto
 
 -- twin: GacalcProofs.G2.invPeel_frameMap
 theorem invPeel_frameMap {a1 a2 x : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hx : IsVector x) (hA : normSq (wedge a1 a2) ≠ 0) :
+    (hx : IsVector x) (hA : magnitudeSquared (wedge a1 a2) ≠ 0) :
     invPeel a1 a2 (frameMap a1 a2 x) = x := by
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
@@ -294,7 +322,7 @@ theorem invPeel_frameMap {a1 a2 x : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
   have hd := area_ne_zero_vec hA
   have hn := sumSq_ne_zero_of_area hd
   simp only [invPeel, peelFirst, peelLast, frameMap]
-  rw [normSq_reject_vec hn, reject_vec hn, normSq_vec]
+  rw [magnitudeSquared_reject_vec hn, reject_vec hn, magnitudeSquared_vec]
   generalize hdd : p * t - q * r = d at hd ⊢
   generalize hnn : p ^ 2 + q ^ 2 = n at hn ⊢
   ext <;> simp only [add, sub, smul, scalarProduct, mul_table, vec, e_1, e_2] <;> field_simp <;>
@@ -302,7 +330,7 @@ theorem invPeel_frameMap {a1 a2 x : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
 
 -- twin: GacalcProofs.G2.frameMap_invPeel
 theorem frameMap_invPeel {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hy : IsVector y) (hA : normSq (wedge a1 a2) ≠ 0) :
+    (hy : IsVector y) (hA : magnitudeSquared (wedge a1 a2) ≠ 0) :
     frameMap a1 a2 (invPeel a1 a2 y) = y := by
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
@@ -310,7 +338,7 @@ theorem frameMap_invPeel {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
   have hd := area_ne_zero_vec hA
   have hn := sumSq_ne_zero_of_area hd
   simp only [invPeel, peelFirst, peelLast, frameMap]
-  rw [normSq_reject_vec hn, reject_vec hn, normSq_vec]
+  rw [magnitudeSquared_reject_vec hn, reject_vec hn, magnitudeSquared_vec]
   generalize hdd : p * t - q * r = d at hd ⊢
   generalize hnn : p ^ 2 + q ^ 2 = n at hn ⊢
   ext <;> simp only [add, sub, smul, scalarProduct, mul_table, vec, e_1, e_2] <;> field_simp <;>
@@ -320,7 +348,7 @@ theorem frameMap_invPeel {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
 /-- **The two inverses agree** on every vector: both recover the unique coordinates. A corollary of
     the round trips: `g_reciprocal y = g_reciprocal (f (g_peel y)) = g_peel y`. -/
 theorem invReciprocal_eq_invPeel {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hy : IsVector y) (hA : normSq (wedge a1 a2) ≠ 0) :
+    (hy : IsVector y) (hA : magnitudeSquared (wedge a1 a2) ≠ 0) :
     invReciprocal a1 a2 y = invPeel a1 a2 y := by
   have hpeel : IsVector (invPeel a1 a2 y) := by
     simp only [invPeel]
@@ -333,42 +361,43 @@ theorem invReciprocal_eq_invPeel {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVec
 /-! ### `Frame`'s orthogonal set: the triangular table, the rebuild, the area
 
     `Frame.orthogonal_vectors()` (`make_orthogonal_frame`) builds `w₁ = a₁`, `w₂ = reject a₁ a₂`.
-    They are perpendicular (`scalarProduct_reject_self`). -/
+    They are perpendicular (`dot_reject_self`). -/
 
 -- twin: GacalcProofs.G2.frame_coefficients_triangular
 /-- **The coefficient table is triangular with a unit diagonal** (`Frame.coefficients()`): the
     entry `(w₂·a₁)/|w₂|²` is zero, and the diagonal ones are `1`, because `w_i·a_i = |w_i|²`. -/
 theorem frame_coefficients_triangular {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hA : normSq (wedge a1 a2) ≠ 0) :
-    scalarProduct (reject a1 a2) a1 = 0 ∧ scalarProduct a1 a1 = normSq a1 ∧
-      scalarProduct (reject a1 a2) a2 = normSq (reject a1 a2) :=
-  ⟨scalarProduct_reject_self ha1 ha2 hA, scalarProduct_self_vec_eq_normSq ha1, scalarProduct_reject_second ha1 ha2 hA⟩
+    (hA : magnitudeSquared (wedge a1 a2) ≠ 0) :
+    dot (reject a1 a2) a1 = zero ∧ (dot a1 a1).s = magnitudeSquared a1 ∧
+      (dot (reject a1 a2) a2).s = magnitudeSquared (reject a1 a2) :=
+  ⟨dot_reject_self ha1 ha2 hA, dot_self_vec_eq_magnitudeSquared ha1, dot_reject_second ha1 ha2 hA⟩
 
 -- twin: GacalcProofs.G2.rebuild_second
 /-- **The coefficients rebuild `a₂`** (what `iter(frame)` computes):
     `a₂ = ((w₁·a₂)/|w₁|²)*w₁ + ((w₂·a₂)/|w₂|²)*w₂`, with `w₁ = a₁`. -/
 theorem rebuild_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hA : normSq (wedge a1 a2) ≠ 0) :
-    a2 = add (smul (scalarProduct a1 a2 / normSq a1) a1)
-      (smul (scalarProduct (reject a1 a2) a2 / normSq (reject a1 a2)) (reject a1 a2)) := by
+    (hA : magnitudeSquared (wedge a1 a2) ≠ 0) :
+    a2 = add (smul ((dot a1 a2).s / magnitudeSquared a1) a1)
+      (smul ((dot (reject a1 a2) a2).s / magnitudeSquared (reject a1 a2)) (reject a1 a2)) := by
+  rw [dot_s_vec ha1 ha2, dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) ha2]
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   have hd := area_ne_zero_vec hA
   have hn := sumSq_ne_zero_of_area hd
-  have hw2 : normSq (reject (vec p q) (vec r t)) ≠ 0 := by
-    rw [normSq_reject_vec hn]; exact div_ne_zero (pow_ne_zero 2 hd) hn
-  rw [scalarProduct_reject_second ha1 ha2 hA, div_self hw2, reject_vec hn, normSq_vec, scalarProduct_vec]
+  have hw2 : magnitudeSquared (reject (vec p q) (vec r t)) ≠ 0 := by
+    rw [magnitudeSquared_reject_vec hn]; exact div_ne_zero (pow_ne_zero 2 hd) hn
+  rw [← dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) ha2, dot_reject_second ha1 ha2 hA, div_self hw2, reject_vec hn, magnitudeSquared_vec, scalarProduct_vec]
   ext <;> simp only [add, smul, vec] <;> field_simp <;> ring
 
--- twin: GacalcProofs.G2.normSq_reject_mul
+-- twin: GacalcProofs.G2.magnitudeSquared_reject_mul
 /-- **The second squared length is a ratio of areas:** `|w₂|²*|a₁|² = |a₁ ∧ a₂|²`, so
     `|w₁|²*|w₂|² = |a₁ ∧ a₂|²`. -/
-theorem normSq_reject_mul {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha1n : normSq a1 ≠ 0) : normSq (reject a1 a2) * normSq a1 = normSq (wedge a1 a2) := by
+theorem magnitudeSquared_reject_mul {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha1n : magnitudeSquared a1 ≠ 0) : magnitudeSquared (reject a1 a2) * magnitudeSquared a1 = magnitudeSquared (wedge a1 a2) := by
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
-  have hn : p ^ 2 + q ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
-  rw [normSq_reject_vec hn, normSq_vec, normSq_wedge_vec]
+  have hn : p ^ 2 + q ^ 2 ≠ 0 := by rwa [magnitudeSquared_vec] at ha1n
+  rw [magnitudeSquared_reject_vec hn, magnitudeSquared_vec, magnitudeSquared_wedge_vec]
   field_simp
 
 /-! ### The Hestenes closed form (`make_orthogonal_frame_hestenes`, H&S p. 27 eqs 3.1–3.2)
@@ -379,22 +408,22 @@ theorem normSq_reject_mul {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
 -- twin: GacalcProofs.G2.hestenes_second
 /-- **`c₂ = ã₁*(a₁ ∧ a₂) = |a₁|²*w₂`.** -/
 theorem hestenes_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha1n : normSq a1 ≠ 0) :
-    mul (reverse a1) (wedge a1 a2) = smul (normSq a1) (reject a1 a2) := by
+    (ha1n : magnitudeSquared a1 ≠ 0) :
+    mul (reverse a1) (wedge a1 a2) = smul (magnitudeSquared a1) (reject a1 a2) := by
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
-  have hn : p ^ 2 + q ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
-  rw [reject_vec hn, normSq_vec]
+  have hn : p ^ 2 + q ^ 2 ≠ 0 := by rwa [magnitudeSquared_vec] at ha1n
+  rw [reject_vec hn, magnitudeSquared_vec]
   ext <;> simp only [mul_table, reverse_table, wedge_table, smul, vec] <;> field_simp <;> ring
 
 -- twin: GacalcProofs.G2.hestenes_inverse_second
 /-- **`a₁⁻¹*(a₁ ∧ a₂) = w₂`**, exactly. -/
 theorem hestenes_inverse_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha1n : normSq a1 ≠ 0) : mul (inverse a1) (wedge a1 a2) = reject a1 a2 := by
+    (ha1n : magnitudeSquared a1 ≠ 0) : mul (inverse a1) (wedge a1 a2) = reject a1 a2 := by
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
-  have hn : p ^ 2 + q ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
-  rw [reject_vec hn, inverse, normSq_vec]
+  have hn : p ^ 2 + q ^ 2 ≠ 0 := by rwa [magnitudeSquared_vec] at ha1n
+  rw [reject_vec hn, inverse, magnitudeSquared_vec]
   ext <;> simp only [mul_table, reverse_table, wedge_table, smul, vec] <;> field_simp <;> ring
 
 end GacalcProofs.G2

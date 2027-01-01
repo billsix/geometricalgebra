@@ -261,9 +261,9 @@ theorem reverse_table (a : G1) : reverse a = ⟨a.s, a.c1⟩ := by
 
 /-! ### Magnitude (squared is the primitive) -/
 
-noncomputable def normSq (a : G1) : ℝ := (mul a (reverse a)).s
+noncomputable def magnitudeSquared (a : G1) : ℝ := (mul a (reverse a)).s
 
-noncomputable def magnitude (a : G1) : ℝ := Real.sqrt (normSq a)
+noncomputable def magnitude (a : G1) : ℝ := Real.sqrt (magnitudeSquared a)
 
 /-! ### The scalar product, the dual, and the inverse -/
 
@@ -274,7 +274,7 @@ noncomputable def scalarProduct (a b : G1) : ℝ := (mul a b).s
 
 noncomputable def dual (a : G1) : G1 := mul a I_inv
 
-noncomputable def inverse (a : G1) : G1 := smul (1 / normSq a) (reverse a)
+noncomputable def inverse (a : G1) : G1 := smul (1 / magnitudeSquared a) (reverse a)
 
 /-! ### The multiplication table and the pseudoscalar sign (I² = +1) -/
 
@@ -325,7 +325,7 @@ theorem add_mul (a b c : G1) : mul (add a b) c = add (mul a c) (mul b c) := by
 -- chain
 /-- **The product, expanded by grades:** `a*b = Σ_r Σ_s ⟨a⟩_r*⟨b⟩_s`, four terms. `wedge` keeps
     the grade `r + s` of each term, and `inner` the grade `|r−s|` of the terms with `r` and `s`
-    from 1 up. This is `Gn.mul_eq_sum_gradePart_mul` with the dimension fixed. -/
+    from 1 up. This is `Gn.mul_eq_sum_rVectorPart_mul` with the dimension fixed. -/
 theorem mul_eq_sum_rVectorPart_mul (a b : G1) :
     mul a b =
       add
@@ -391,9 +391,9 @@ theorem eq_vec_of_isVector {a : G1} (ha : IsVector a) : a = vec a.c1 := by
 /-- **The product of two vectors is a pure scalar**, `(x e₁)(y e₁) = xy` — there is no wedge part, so
     the product is the dot product times `1`. -/
 theorem vec_mul {a b : G1} (ha : IsVector a) (hb : IsVector b) :
-    mul a b = smul (scalarProduct a b) one := by
+    mul a b = dot a b := by
   unfold IsVector at ha hb
-  simp only [mul_table, smul, scalarProduct, one, ha, hb]; ext <;> ring
+  simp only [dot, inner_table, mul_table, ha, hb]; ext <;> ring
 
 /-- **Any two 1D vectors are parallel:** their wedge is zero. -/
 theorem wedge_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : wedge a b = zero := by
@@ -412,18 +412,46 @@ theorem inner_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) :
   unfold IsVector at ha hb
   simp only [inner_table, smul, scalarProduct, mul_table, one, ha, hb]; ext <;> ring
 
+/-- **For two vectors the dot product is their scalar product, as a scalar:** `inner_vec` under
+    the name `dot`. A statement about two vectors is written with `dot`; this and the two
+    theorems below are how its proof reaches the number. -/
+theorem dot_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : dot a b = smul (scalarProduct a b) one :=
+  inner_vec ha hb
+
+/-- **The number read out of the dot product of two vectors is their scalar product.** A proof
+    about `(dot a b).s` starts by rewriting with this. -/
+theorem dot_s_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : (dot a b).s = scalarProduct a b := by
+  rw [dot_vec ha hb]; simp only [smul, one, _root_.mul_one]
+
+/-- **The dot product of two vectors is the zero multivector exactly when their scalar product
+    is the number zero.** -/
+theorem dot_eq_zero_iff {a b : G1} (ha : IsVector a) (hb : IsVector b) :
+    dot a b = zero ↔ scalarProduct a b = 0 := by
+  rw [dot_vec ha hb]
+  constructor
+  · intro h
+    simpa only [smul, one, zero, _root_.mul_one] using congrArg G1.s h
+  · intro h
+    rw [h]; ext <;> simp only [smul, one, zero, MulZeroClass.zero_mul]
+
+/-- **The dot product of two vectors is not the zero multivector exactly when their scalar
+    product is not the number zero.** -/
+theorem dot_ne_zero_iff {a b : G1} (ha : IsVector a) (hb : IsVector b) :
+    dot a b ≠ zero ↔ scalarProduct a b ≠ 0 :=
+  not_congr (dot_eq_zero_iff ha hb)
+
 /-- The fundamental identity `u v = u·v + u∧v`, degenerate: the wedge term is `0`. -/
-theorem vec_mul_eq_scalarProduct_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) :
-    mul a b = add (smul (scalarProduct a b) one) (wedge a b) := by
+theorem vec_mul_eq_dot_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) :
+    mul a b = add (dot a b) (wedge a b) := by
   rw [wedge_vec ha hb, vec_mul ha hb]
-  simp only [add, smul, zero, one]; ext <;> ring
+  ext <;> simp only [add, zero] <;> ring
 
 /-- `|x|²` of the vector `x e₁` is `x²`. -/
-theorem normSq_vec (x : ℝ) : normSq (vec x) = x ^ 2 := by simp only [normSq, mul_table, reverse_table, vec]; ring
+theorem magnitudeSquared_vec (x : ℝ) : magnitudeSquared (vec x) = x ^ 2 := by simp only [magnitudeSquared, mul_table, reverse_table, vec]; ring
 
 /-- `|x e₁| = |x|`. -/
 theorem magnitude_vec (x : ℝ) : magnitude (vec x) = |x| := by
-  rw [magnitude, normSq_vec, Real.sqrt_sq_eq_abs]
+  rw [magnitude, magnitudeSquared_vec, Real.sqrt_sq_eq_abs]
 
 /-- The dual of a vector is a scalar (grade `1 ↦ 0`): `(x e₁) I⁻¹ = x`. -/
 theorem dual_vec {a : G1} (ha : IsVector a) : dual a = smul a.c1 one := by
@@ -431,10 +459,10 @@ theorem dual_vec {a : G1} (ha : IsVector a) : dual a = smul a.c1 one := by
   simp only [dual, mul_table, I_inv, e_1, smul, one, ha]; ext <;> ring
 
 /-- A nonzero vector times its inverse is `1`. -/
-theorem mul_vec_inverse_self {a : G1} (ha : IsVector a) (han : normSq a ≠ 0) :
+theorem mul_vec_inverse_self {a : G1} (ha : IsVector a) (han : magnitudeSquared a ≠ 0) :
     mul a (inverse a) = one := by
   unfold IsVector at ha
-  have hn : normSq a = a.c1 ^ 2 := by simp only [normSq, mul_table, reverse_table, ha]; ring
+  have hn : magnitudeSquared a = a.c1 ^ 2 := by simp only [magnitudeSquared, mul_table, reverse_table, ha]; ring
   rw [hn] at han
   have hc : a.c1 ≠ 0 := fun h => han (by rw [h]; ring)
   simp only [inverse, hn, mul_table, smul, reverse_table, one, ha]

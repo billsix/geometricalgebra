@@ -51,8 +51,8 @@ def is_zero(value: Real) -> bool:
     return sympy.simplify(sympy.sympify(value)) == 0
 
 
-# twin: GacalcProofs.G2.proj_eq_magnitude_mul_cos
-# twin: GacalcProofs.G3.proj_eq_magnitude_mul_cos
+# twin: GacalcProofs.G2.project_eq_magnitude_mul_cos
+# twin: GacalcProofs.G3.project_eq_magnitude_mul_cos
 @in_plane_and_space
 def test_projection_reaches_length_times_cosine(
     a: MultiVectorBase, b: MultiVectorBase
@@ -76,8 +76,8 @@ def test_area_is_base_times_height(a: MultiVectorBase, b: MultiVectorBase) -> No
     )
 
 
-# twin: GacalcProofs.G2.sin_between_eq_reject_div
-# twin: GacalcProofs.G3.sin_between_eq_reject_div
+# twin: GacalcProofs.G2.absSin_eq_reject_div
+# twin: GacalcProofs.G3.absSin_eq_reject_div
 @in_plane_and_space
 def test_sine_is_opposite_over_hypotenuse(
     a: MultiVectorBase, b: MultiVectorBase
@@ -87,7 +87,7 @@ def test_sine_is_opposite_over_hypotenuse(
     assert is_zero(a.abs_sin(b) ** 2 - squared_length(opposite) / squared_length(b))
 
 
-# twin: GacalcProofs.G3.normSq_eq_proj_add_reject
+# twin: GacalcProofs.G3.magnitudeSquared_eq_project_add_reject
 def test_pythagoras_in_space() -> None:
     """``|b|² = |proj_a(b)|² + |rej_a(b)|²`` (the plane's is in the book's notebook)."""
     a: g3.Vector
@@ -112,8 +112,8 @@ def test_volume_is_base_area_times_height() -> None:
     )
 
 
-# twin: GacalcProofs.G2.cos_between_bisector
-# twin: GacalcProofs.G3.cos_between_bisector
+# twin: GacalcProofs.G2.cosine_halfwayVector
+# twin: GacalcProofs.G3.cosine_halfwayVector
 @in_plane_and_space
 def test_bisector_makes_equal_angles(a: MultiVectorBase, b: MultiVectorBase) -> None:
     """With ``h = |b| * a + |a| * b``: ``(a · h) / |a| = (b · h) / |b|``, which is the
@@ -149,8 +149,8 @@ def test_unit_halfway_vector_has_length_one(
     assert is_zero(squared_length(a.halfway_to_normalized(b)) - 1)
 
 
-# twin: GacalcProofs.G2.cos_between_halfwayVectorNormalized
-# twin: GacalcProofs.G3.cos_between_halfwayVectorNormalized
+# twin: GacalcProofs.G2.cosine_halfwayVectorNormalized
+# twin: GacalcProofs.G3.cosine_halfwayVectorNormalized
 @LIGHT_AND_EYE
 def test_unit_halfway_vector_makes_equal_angles(
     a: MultiVectorBase, b: MultiVectorBase
@@ -160,8 +160,8 @@ def test_unit_halfway_vector_makes_equal_angles(
     assert is_zero(a.cosine(H) - b.cosine(H))
 
 
-# twin: GacalcProofs.G2.halfwayVectorNormalized_eq_normalizeVec_add
-# twin: GacalcProofs.G3.halfwayVectorNormalized_eq_normalizeVec_add
+# twin: GacalcProofs.G2.halfwayVectorNormalized_eq_normalize_add
+# twin: GacalcProofs.G3.halfwayVectorNormalized_eq_normalize_add
 @LIGHT_AND_EYE
 def test_unit_halfway_vector_is_the_normalized_sum_of_unit_vectors(
     a: MultiVectorBase, b: MultiVectorBase

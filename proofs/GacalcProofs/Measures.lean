@@ -21,13 +21,13 @@ noncomputable def area (a b : G3) : ℝ := magnitude (wedge a b)
 noncomputable def volume (a b c : G3) : ℝ := magnitude (wedge (wedge a b) c)
 
 /-- The trivector `a∧b∧c` carries only the `e₁₂₃` coefficient, so `|a∧b∧c|² = signedVolume²`. -/
-theorem normSq_wedge3_eq_signedVolume_sq {a b c : G3}
+theorem magnitudeSquared_wedge3_eq_signedVolume_sq {a b c : G3}
     (ha : IsVector a) (hb : IsVector b) (hc : IsVector c) :
-    normSq (wedge (wedge a b) c) = signedVolume a b c ^ 2 := by
+    magnitudeSquared (wedge (wedge a b) c) = signedVolume a b c ^ 2 := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   obtain ⟨hcs, hc12, hc13, hc23, hc123⟩ := hc
-  simp only [normSq, signedVolume, wedge_table, mul_table, reverse_table,
+  simp only [magnitudeSquared, signedVolume, wedge_table, mul_table, reverse_table,
     has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123, hcs, hc12, hc13, hc23, hc123]
   ring
 
@@ -35,8 +35,8 @@ theorem normSq_wedge3_eq_signedVolume_sq {a b c : G3}
 theorem volume_sq_vec {a b c : G3} (ha : IsVector a) (hb : IsVector b) (hc : IsVector c) :
     volume a b c ^ 2 = signedVolume a b c ^ 2 := by
   simp only [volume, magnitude]
-  rw [Real.sq_sqrt (by rw [normSq_wedge3_eq_signedVolume_sq ha hb hc]; exact sq_nonneg _)]
-  exact normSq_wedge3_eq_signedVolume_sq ha hb hc
+  rw [Real.sq_sqrt (by rw [magnitudeSquared_wedge3_eq_signedVolume_sq ha hb hc]; exact sq_nonneg _)]
+  exact magnitudeSquared_wedge3_eq_signedVolume_sq ha hb hc
 
 -- The general `content |a₁∧…∧aₖ|`, for any number of vectors in any dimension, is
 -- `Gn.wedgeList` in `GnWedgeList.lean` (`magnitude_wedgeList_cons`: base times height).
@@ -62,19 +62,19 @@ theorem signedArea_eq {a b : G2} (ha : IsVector a) (hb : IsVector b) :
   simp only [signedArea, wedge_table, has, ha12, hbs, hb12]; ring
 
 /-- The bivector `a∧b` carries only the `e₁₂` coefficient, so `|a∧b|² = signedArea²` (the 2D twin of
-    `G3.normSq_wedge3_eq_signedVolume_sq`). -/
-theorem normSq_wedge_eq_signedArea_sq {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    normSq (wedge a b) = signedArea a b ^ 2 := by
+    `G3.magnitudeSquared_wedge3_eq_signedVolume_sq`). -/
+theorem magnitudeSquared_wedge_eq_signedArea_sq {a b : G2} (ha : IsVector a) (hb : IsVector b) :
+    magnitudeSquared (wedge a b) = signedArea a b ^ 2 := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [normSq, signedArea, wedge_table, mul_table, reverse_table, has, ha12, hbs, hb12]; ring
+  simp only [magnitudeSquared, signedArea, wedge_table, mul_table, reverse_table, has, ha12, hbs, hb12]; ring
 
 /-- `area² = signedArea²` — so `area = |signedArea| = |det[a,b]|`. -/
 theorem area_sq_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     area a b ^ 2 = signedArea a b ^ 2 := by
   simp only [area, magnitude]
-  rw [Real.sq_sqrt (by rw [normSq_wedge_eq_signedArea_sq ha hb]; exact sq_nonneg _)]
-  exact normSq_wedge_eq_signedArea_sq ha hb
+  rw [Real.sq_sqrt (by rw [magnitudeSquared_wedge_eq_signedArea_sq ha hb]; exact sq_nonneg _)]
+  exact magnitudeSquared_wedge_eq_signedArea_sq ha hb
 
 end G2
 

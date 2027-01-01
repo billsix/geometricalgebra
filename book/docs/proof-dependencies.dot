@@ -19,28 +19,28 @@ digraph proof_dependencies {
         rotation_by_angle [label="Rotation by an angle R_θ(x)\nproof-rotate", lean="rot_eq_blend, rot_eq_rotPlane"];
         commute [label="2D rotations commute\nproof-rotate-from-a-to-b", lean="rot_comm, rotPlane_comm"];
         rotation_from_to [label="Rotation from a to b, R_a^b\nproof-rotate-from-a-to-b", lean="rotateFromTo_carries"];
-        base_projection [label="Projection and rejection onto e₁\n(the base cases)\nprojection", lean="proj_onto_x_axis, reject_onto_x_axis"];
-        projection [label="Projection proj_a(x)\nproof-projection", lean="projectNB_eq_proj"];
+        base_projection [label="Projection and rejection onto e₁\n(the base cases)\nprojection", lean="project_onto_x_axis, reject_onto_x_axis"];
+        projection [label="Projection proj_a(x)\nproof-projection", lean="projectNB_eq_project"];
         rejection [label="Rejection rej_a(x)\nproof-projection", lean="rejectNB_eq_reject"];
         rotation_as_product [label="Rotation is a product, x * R;\ne₁₂ * e₁₂ = −1\ngeometric-product", lean="vec_mul_fullAngleRotor, rot_add_vec"];
         plotted_table [label="A table plotted in the plane,\nx + f(x) * (e₁ * e₂)\nplotting-a-table", lean="plotted_point_eq"];
         product_from_projection [label="a * b = |a| * (b'₁ + b'₂ * e₁₂)\nproduct-from-projection", lean="mul_eq_magnitude_smul_alignNB"];
-        dot_and_wedge [label="a * b = a · b + a ∧ b\nproduct-from-projection", lean="mul_eq_scalarProduct_add_wedge"];
-        angle_area [label="Angle, perpendicular, parallel,\narea from the dot and wedge\nproduct-from-projection", lean="proj_eq_magnitude_mul_cos, area_eq_base_mul_height, wedge_eq_zero_iff_parallel"];
+        dot_and_wedge [label="a * b = a · b + a ∧ b\nproduct-from-projection", lean="mul_eq_dot_add_wedge"];
+        angle_area [label="Angle, perpendicular, parallel,\narea from the dot and wedge\nproduct-from-projection", lean="project_eq_magnitude_mul_cos, area_eq_base_mul_height, wedge_eq_zero_iff_parallel"];
         rotor_from_vectors [label="Rotor from two vectors, â * b̂\nrotation-from-vectors", lean="uvec_mul_uvec, rotateFromToProj_normalize, projRotation_eq_sandwich"];
-        reflection [label="Reflection across a vector\nproj − rej = a * x * a⁻¹\nreflection", lean="reflectVec_eq_align_flip, reflectVec_eq_sandwich"];
-        orthogonal [label="Orthogonal: u · v = 0; rej ⊥ a;\nPythagoras; an orthogonal frame\northogonal", lean="reject_perp_scalarProduct, normSq_eq_proj_add_reject, eq_add_proj_of_perp"];
-        dual_perp [label="A vector's dual is\nperpendicular to it\ndual", lean="dual_perp_scalarProduct, dual_perp"];
+        reflection [label="Reflection across a vector\nproj − rej = a * x * a⁻¹\nreflection", lean="reflect_eq_align_flip, reflect_eq_sandwich"];
+        orthogonal [label="Orthogonal: u · v = 0; rej ⊥ a;\nPythagoras; an orthogonal frame\northogonal", lean="reject_perp_dot, magnitudeSquared_eq_project_add_reject, eq_add_project_of_perp"];
+        dual_perp [label="A vector's dual is\nperpendicular to it\ndual", lean="dual_perp_dot, dual_perp"];
         grade_parts [label="An element is the sum of\nits grade parts\ndefining-g2", lean="eq_sum_rVectorPart"];
         product_by_grades [label="A * B in nine parts, then\nblade by blade\ndefining-g2", lean="mul_eq_sum_rVectorPart_mul, mul_table"];
-        product_in_space [label="The product in space splits\ninto dot and wedge\nthree-dimensions", lean="mul_eq_scalarProduct_add_wedge (G3)"];
+        product_in_space [label="The product in space splits\ninto dot and wedge\nthree-dimensions", lean="mul_eq_dot_add_wedge (G3)"];
         blade_square [label="A blade squares to ±1,\nby counting flips\nblade-square-sign", lean="I_sq, I_sq_eq_sign"];
-        projection_in_space [label="Projection and rejection in space,\none plane at a time\nproof-projection-3d", lean="projectNB_eq_proj (G3), project_add_reject"];
+        projection_in_space [label="Projection and rejection in space,\none plane at a time\nproof-projection-3d", lean="projectNB_eq_project (G3), project_add_reject"];
         cross [label="Cross product by\nreduction to the natural basis\nproof-cross", lean="cross_via_reduction"];
         dual_of_plane [label="The dual of a ∧ b is\nperpendicular to a and b\ndual-3d", lean="dual_wedge_perp_left, dual_wedge_perp_right"];
-        reflection_plane [label="Mirror in a plane is minus\nthe reflection across its normal\nreflection-3d", lean="reflectPlane_eq_neg_reflectVec_dual"];
+        reflection_plane [label="Mirror in a plane is minus\nthe reflection across its normal\nreflection-3d", lean="reflect_eq_neg_reflect_dual"];
         frames [label="Frames: orthogonal set, QR,\nthe peel inverse\nframes-qr", lean="invPeel_frameMap, frameMap_invPeel"];
-        reciprocal_frame [label="Reciprocal frame aᵏ\nproof-reciprocal-frame", lean="scalarProduct_recip_kronecker, reconstruct"];
+        reciprocal_frame [label="Reciprocal frame aᵏ\nproof-reciprocal-frame", lean="dot_recip_kronecker, reconstruct"];
         angle_any_dimension [label="The angle from a right triangle;\na · b and |a ∧ b| in any dimension\nangle-in-any-dimension", lean="existsUnique_angle, scalarProduct_eq_magnitude_mul_cos, magnitude_wedge_eq_magnitude_mul_sin"];
 
         segment -> polygon;
@@ -117,10 +117,10 @@ digraph proof_dependencies {
     subgraph cluster_part_3 {
         label="Part III: the 2D bootstrap, from scratch";
         step_1 [label="Step 1: rotation by an angle\nbootstrap-rotation", lean="rotPlane_vec_eq_blend, rot_polar"];
-        step_2 [label="Step 2: projection,\nfrom rotation\nbootstrap-projection", lean="projectNB_eq_proj, rejectNB_eq_reject"];
+        step_2 [label="Step 2: projection,\nfrom rotation\nbootstrap-projection", lean="projectNB_eq_project, rejectNB_eq_reject"];
         step_3 [label="Step 3: rotation from\none vector to another,\nfrom projection\nbootstrap-rotation-from-projection", lean="rotateFromToProj_eq_unalign_align, rotateFromToProj_normalize"];
-        step_4 [label="Step 4: the product,\nfrom projection\nbootstrap-product", lean="mul_eq_magnitude_smul_alignNB, mul_eq_scalarProduct_add_wedge, rot90_eq_mul_e12"];
-        step_5 [label="Step 5: projection,\nthrough the product\nbootstrap-projection-from-product", lean="proj_eq_scalarProduct_mul_inverse"];
+        step_4 [label="Step 4: the product,\nfrom projection\nbootstrap-product", lean="mul_eq_magnitude_smul_alignNB, mul_eq_dot_add_wedge, rot90_eq_mul_e12"];
+        step_5 [label="Step 5: projection,\nthrough the product\nbootstrap-projection-from-product", lean="project_eq_dot_mul_inverse"];
         step_6 [label="Step 6: rotation,\nthrough the product\nbootstrap-rotation-from-product", lean="rotPlane_fromTo_eq_vec_mul, projRotation_eq_sandwich"];
 
         step_1 -> step_2;

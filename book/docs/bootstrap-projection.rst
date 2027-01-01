@@ -140,11 +140,11 @@ parts add back to :math:`\vec{\mathbf{x}}`.
 
 Lean, in ``proofs/GacalcProofs/NaturalBasis2D.lean``, where the input is named
 ``a`` and the constant ``b``:
-``projectNB_eq_proj`` and ``rejectNB_eq_reject`` (the construction equals the projection
-and rejection), ``proj_onto_x_axis`` and ``reject_onto_x_axis`` (the base cases
+``projectNB_eq_project`` and ``rejectNB_eq_reject`` (the construction equals the projection
+and rejection), ``project_onto_x_axis`` and ``reject_onto_x_axis`` (the base cases
 :eq:`eq-bootstrap-projection-base`: projecting onto the :math:`\vec{\mathbf{e}}_1` axis keeps the first coordinate,
 rejecting from it keeps the second coordinate),
-``proj_rotPlane_equivariant`` (rotating, then projecting, equals projecting, then rotating)
+``project_rotPlane_equivariant`` (rotating, then projecting, equals projecting, then rotating)
 and ``unalignNB_alignNB`` (the rotation back undoes the rotation).
 
 .. toctree::

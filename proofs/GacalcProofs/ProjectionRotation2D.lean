@@ -23,13 +23,14 @@ import GacalcProofs.Sandwich
     side-by-side 3D↔2D parallel.
 
     Getter-native: no coordinate `_coord` scaffold — the `√` tier rests on the object
-    lemmas `magnitude_sq_eq_normSq` / `magnitude_ne_zero_of_normSq_ne_zero` (`G2.lean`). -/
+    lemmas `magnitude_sq_eq_magnitudeSquared` / `magnitude_ne_zero_of_magnitudeSquared_ne_zero` (`G2.lean`). -/
 namespace GacalcProofs.G2
 
 open Real
 
-/-- Normalize a vector to unit length: `v̂ = (1/|v|)*v` (the 𝒢₂ twin of `ProjectionRotation3D.normalizeVec`). -/
-noncomputable def normalizeVec (a : G2) : G2 := smul (1 / magnitude a) a
+/-- `normalize A = A/|A|`, gacalc's `MultiVectorBase.normalize`, for any multivector; for a vector it
+    is the unit vector `v̂`. It is `Gn.normalize` in coordinates (`Gn.toG2_normalize`). -/
+noncomputable def normalize (a : G2) : G2 := smul (1 / magnitude a) a
 
 /-- **The rejection of a vector from the `f∧t` plane is zero** (2D): the plane is the whole space, so a
     vector has no perpendicular component. Generalizes `Projection2D.reject_from_I_eq_zero` from `I₂` to
@@ -50,16 +51,16 @@ theorem reject_plane_eq_zero {f t v : G2} (hf : IsVector f) (ht : IsVector t) (h
     construction, the 2D echo of `project_add_reject`); the ⊥ term is kept explicit even though it is
     `0` in 𝒢₂, to make the parallel with 3D visible. -/
 noncomputable def projRotation (f t v : G2) : G2 :=
-  add (mul (mul (sub v (reject (wedge f t) v)) (normalizeVec f)) (normalizeVec t))
+  add (mul (mul (sub v (reject (wedge f t) v)) (normalize f)) (normalize t))
       (reject (wedge f t) v)
 
 /-- **The rotation collapses to the rotor action** `v ↦ v · f̂ · t̂` in 𝒢₂ — the perpendicular term is
     zero (`reject_plane_eq_zero`) and the projection is `v`. This is the degenerate base case of the 3D
     construction. -/
 theorem projRotation_eq_vec_mul {f t v : G2} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v) :
-    projRotation f t v = mul (mul v (normalizeVec f)) (normalizeVec t) := by
+    projRotation f t v = mul (mul v (normalize f)) (normalize t) := by
   rw [projRotation, reject_plane_eq_zero hf ht hv]
-  simp only [sub, add, mul_table, normalizeVec, smul]; ext <;> ring
+  simp only [sub, add, mul_table, normalize, smul]; ext <;> ring
 
 /-! ### Carries from → to -/
 
@@ -67,41 +68,41 @@ theorem projRotation_eq_vec_mul {f t v : G2} (hf : IsVector f) (ht : IsVector t)
     `f` is in the plane so its ⊥ part is zero and its in-plane part is `f`; then `f · f̂ · t̂ = |f|*t̂`.
     Mirrors `G3.projRotation_carries_from_to`. -/
 theorem projRotation_carries_from_to {f t : G2} (hf : IsVector f) (ht : IsVector t)
-    (hfn : normSq f ≠ 0) (htn : normSq t ≠ 0) :
+    (hfn : magnitudeSquared f ≠ 0) (htn : magnitudeSquared t ≠ 0) :
     projRotation f t f = smul (magnitude f / magnitude t) t := by
   rw [projRotation_eq_vec_mul hf ht hf]
-  simp only [normalizeVec, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_mul,
+  simp only [normalize, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_mul,
     GacalcProofs.G2.smul_smul]
   rw [mul_vec_self hf, GacalcProofs.G2.scalar_mul, GacalcProofs.G2.smul_smul]
   congr 1
-  have hmf := magnitude_ne_zero_of_normSq_ne_zero hfn
-  have hmt := magnitude_ne_zero_of_normSq_ne_zero htn
-  rw [← magnitude_sq_eq_normSq f]; field_simp
+  have hmf := magnitude_ne_zero_of_magnitudeSquared_ne_zero hfn
+  have hmt := magnitude_ne_zero_of_magnitudeSquared_ne_zero htn
+  rw [← magnitude_sq_eq_magnitudeSquared f]; field_simp
 
 /-! ### Isometry -/
 
 /-- **A triple product of vectors is norm-multiplicative** (2D): `|v f t|² = |v|²*|f|²*|t|²` — the
     Brahmagupta–Fibonacci identity applied twice (the product of three 2D vectors is again a vector). -/
-theorem normSq_mul_three_vec {v f t : G2} (hv : IsVector v) (ht : IsVector t) :
-    normSq (mul (mul v f) t) = normSq v * normSq f * normSq t := by
+theorem magnitudeSquared_mul_three_vec {v f t : G2} (hv : IsVector v) (ht : IsVector t) :
+    magnitudeSquared (mul (mul v f) t) = magnitudeSquared v * magnitudeSquared f * magnitudeSquared t := by
   obtain ⟨hvs, hv12⟩ := hv
   obtain ⟨hts, ht12⟩ := ht
-  simp only [normSq, mul_table, reverse_table, hvs, hv12, hts, ht12]
+  simp only [magnitudeSquared, mul_table, reverse_table, hvs, hv12, hts, ht12]
   ring
 
 /-- **The rotation is an isometry:** `|projRotation f t v|² = |v|²`. The rotation is `v · f̂ · t̂` with
     `f̂`, `t̂` unit, so its squared length is `|v|²*1*1`. Mirrors `G3.projRotation_isometry` (in 2D the
     √ dissolves the same way — `|f̂|² = |t̂|² = 1`). -/
 theorem projRotation_isometry {f t v : G2} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v)
-    (hfn : normSq f ≠ 0) (htn : normSq t ≠ 0) :
-    normSq (projRotation f t v) = normSq v := by
+    (hfn : magnitudeSquared f ≠ 0) (htn : magnitudeSquared t ≠ 0) :
+    magnitudeSquared (projRotation f t v) = magnitudeSquared v := by
   rw [projRotation_eq_vec_mul hf ht hv]
-  simp only [normalizeVec, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_mul,
-    GacalcProofs.G2.smul_smul, normSq_smul]
-  rw [normSq_mul_three_vec hv ht]
-  have hmf := magnitude_ne_zero_of_normSq_ne_zero hfn
-  have hmt := magnitude_ne_zero_of_normSq_ne_zero htn
-  rw [← magnitude_sq_eq_normSq f, ← magnitude_sq_eq_normSq t]; field_simp
+  simp only [normalize, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_mul,
+    GacalcProofs.G2.smul_smul, magnitudeSquared_smul]
+  rw [magnitudeSquared_mul_three_vec hv ht]
+  have hmf := magnitude_ne_zero_of_magnitudeSquared_ne_zero hfn
+  have hmt := magnitude_ne_zero_of_magnitudeSquared_ne_zero htn
+  rw [← magnitude_sq_eq_magnitudeSquared f, ← magnitude_sq_eq_magnitudeSquared t]; field_simp
 
 /-! ### Route-equivalence: projection-formula route P = versor-sandwich route V
 
@@ -129,9 +130,9 @@ theorem versorFromVectors_mul_vec_eq {f t v : G2} (hf : IsVector f) (ht : IsVect
 theorem key_reverse_sq {f t : G2} (hf : IsVector f) (ht : IsVector t) :
     smul (magnitude f * magnitude t)
          (mul (reverse (versorFromVectors f t)) (reverse (versorFromVectors f t)))
-      = smul (normSq (versorFromVectors f t)) (mul f t) := by
+      = smul (magnitudeSquared (versorFromVectors f t)) (mul f t) := by
   have hK2 : (magnitude f * magnitude t) ^ 2 = (f.c1 ^ 2 + f.c2 ^ 2) * (t.c1 ^ 2 + t.c2 ^ 2) := by
-    rw [mul_pow, magnitude_sq_eq_normSq, magnitude_sq_eq_normSq, normSq_eq_sum_sq, normSq_eq_sum_sq,
+    rw [mul_pow, magnitude_sq_eq_magnitudeSquared, magnitude_sq_eq_magnitudeSquared, magnitudeSquared_eq_sum_sq, magnitudeSquared_eq_sum_sq,
       hf.1, hf.2, ht.1, ht.2]; ring
   obtain ⟨hfs, hf12⟩ := hf
   obtain ⟨hts, ht12⟩ := ht
@@ -140,7 +141,7 @@ theorem key_reverse_sq {f t : G2} (hf : IsVector f) (ht : IsVector t) :
   simp only [versorFromVectors]
   set Mf := magnitude f
   set Mt := magnitude t
-  simp only [reverse_table, mul_table, add, smul, one, normSq, hfs, hf12, hts, ht12]
+  simp only [reverse_table, mul_table, add, smul, one, magnitudeSquared, hfs, hf12, hts, ht12]
   ext
   · linear_combination (Mf * Mt + (f.c1 * t.c1 + f.c2 * t.c2)) * hK2
   · ring
@@ -150,20 +151,20 @@ theorem key_reverse_sq {f t : G2} (hf : IsVector f) (ht : IsVector t) :
 /-- `f̂ t̂ = R̃*R⁻¹`: the one-sided unit-vector product equals the reverse-times-inverse of the versor.
     Derived from `key_reverse_sq` by clearing the two nonzero scalars `|f|*|t|` and `|R|²`. -/
 theorem fhat_that_eq_reverse_mul_inverse {f t : G2} (hf : IsVector f) (ht : IsVector t)
-    (hfn : normSq f ≠ 0) (htn : normSq t ≠ 0) (hr : normSq (versorFromVectors f t) ≠ 0) :
-    mul (normalizeVec f) (normalizeVec t)
+    (hfn : magnitudeSquared f ≠ 0) (htn : magnitudeSquared t ≠ 0) (hr : magnitudeSquared (versorFromVectors f t) ≠ 0) :
+    mul (normalize f) (normalize t)
       = mul (reverse (versorFromVectors f t)) (inverse (versorFromVectors f t)) := by
-  have hmf := magnitude_ne_zero_of_normSq_ne_zero hfn
-  have hmt := magnitude_ne_zero_of_normSq_ne_zero htn
+  have hmf := magnitude_ne_zero_of_magnitudeSquared_ne_zero hfn
+  have hmt := magnitude_ne_zero_of_magnitudeSquared_ne_zero htn
   have hK : magnitude f * magnitude t ≠ 0 := mul_ne_zero hmf hmt
   -- `R̃² = (nR/(|f|*|t|))*(f t)` — divide `key_reverse_sq` through by the nonzero scalar `|f|*|t|`.
   have hXeq : mul (reverse (versorFromVectors f t)) (reverse (versorFromVectors f t))
-      = smul (1 / (magnitude f * magnitude t) * normSq (versorFromVectors f t)) (mul f t) := by
+      = smul (1 / (magnitude f * magnitude t) * magnitudeSquared (versorFromVectors f t)) (mul f t) := by
     have hc := congrArg (smul (1 / (magnitude f * magnitude t))) (key_reverse_sq hf ht)
     rw [GacalcProofs.G2.smul_smul, GacalcProofs.G2.smul_smul, one_div_mul_cancel hK,
       GacalcProofs.G2.one_smul] at hc
     exact hc
-  rw [normalizeVec, normalizeVec, inverse]
+  rw [normalize, normalize, inverse]
   simp only [GacalcProofs.G2.smul_mul, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_smul]
   rw [hXeq, GacalcProofs.G2.smul_smul]
   congr 1
@@ -173,7 +174,7 @@ theorem fhat_that_eq_reverse_mul_inverse {f t : G2} (hf : IsVector f) (ht : IsVe
     projection-formula rotation (route P) equals the versor sandwich (route V). The 2D twin of
     `G3.projRotation_eq_sandwich`. -/
 theorem projRotation_eq_sandwich {f t v : G2} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v)
-    (hfn : normSq f ≠ 0) (htn : normSq t ≠ 0) (hr : normSq (versorFromVectors f t) ≠ 0) :
+    (hfn : magnitudeSquared f ≠ 0) (htn : magnitudeSquared t ≠ 0) (hr : magnitudeSquared (versorFromVectors f t) ≠ 0) :
     projRotation f t v = sandwich (versorFromVectors f t) v := by
   rw [projRotation_eq_vec_mul hf ht hv, GacalcProofs.G2.mul_assoc, sandwich,
     versorFromVectors_mul_vec_eq hf ht hv, GacalcProofs.G2.mul_assoc,

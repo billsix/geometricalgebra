@@ -15,7 +15,7 @@
 
 The ``project_nb`` / ``reject_nb`` rotate ``b`` onto the ``e_1`` axis with elementary
 plane rotations, keep the aligned ``a``'s x-component, and rotate back.  These tests
-are the runnable twin of the Lean theorems ``projectNB_eq_proj`` and
+are the runnable twin of the Lean theorems ``projectNB_eq_project`` and
 ``rejectNB_eq_reject`` (``proofs/GacalcProofs/NaturalBasis.lean``): they assert
 the natural-basis result equals the canonical Hestenes ``projected_onto`` /
 ``rejected_away_from``, numerically and symbolically.  See the reference doc
@@ -63,7 +63,7 @@ def test_project_plus_reject_is_identity_numeric() -> None:
 _B_EXACT: Vector = 3 * e_1 + 4 * e_2 + 12 * e_3
 
 
-# twin: GacalcProofs.G3.projectNB_eq_proj
+# twin: GacalcProofs.G3.projectNB_eq_project
 def test_project_nb_matches_canonical_symbolic() -> None:
     """Symbolic ``a`` with an exact-magnitude ``b`` (k = 5, |b| = 13): the
     natural-basis projection equals the canonical Hestenes projection."""

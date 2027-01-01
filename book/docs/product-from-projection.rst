@@ -112,7 +112,7 @@ That is
 
    \vec{\mathbf{a}} * \vec{\mathbf{b}} = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} + \vec{\mathbf{a}} \wedge \vec{\mathbf{b}},
 
-the identity the rest of the book leans on. (In Lean it is ``mul_eq_scalarProduct_add_wedge`` in
+the identity the rest of the book leans on. (In Lean it is ``mul_eq_dot_add_wedge`` in
 ``proofs/GacalcProofs/G2.lean``.) The projection and the rejection were in the product all along;
 the product just keeps them together, one as a number and one as an area.
 
@@ -163,7 +163,7 @@ cosine and sine of :doc:`proof-rotate-from-a-to-b`:
    \qquad
    \vec{\mathbf{u}} \wedge \vec{\mathbf{v}} = |\vec{\mathbf{u}}| * |\vec{\mathbf{v}}| * \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
 
-(Lean: ``proj_eq_magnitude_mul_cos`` and ``sin_between_eq_reject_div`` in
+(Lean: ``project_eq_magnitude_mul_cos`` and ``absSin_eq_reject_div`` in
 ``proofs/GacalcProofs/RightTriangle.lean``.)
 
 The textbook's kinds of angle are read off the cosine: an **acute** angle has

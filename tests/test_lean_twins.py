@@ -112,21 +112,21 @@ def test_the_cross_product_of_two_vectors_is_a_vector() -> None:
     assert cross(a, b).is_vector()
 
 
-# twin: GacalcProofs.G3.reflectVec_eq_sandwich
+# twin: GacalcProofs.G3.reflect_eq_sandwich
 def test_reflection_across_a_vector_is_the_sandwich() -> None:
     d: g3.Vector = g3.G.symbolic_vector(prefix="d")
     v: g3.Vector = g3.G.symbolic_vector(prefix="v")
     assert v.reflected_across(d).simplified() == (d * v * d.inverse()).simplified()
 
 
-# twin: GacalcProofs.G3.reflectVec_twice
+# twin: GacalcProofs.G3.reflect_twice
 def test_reflecting_twice_across_a_vector_gives_the_vector_back() -> None:
     d: g3.Vector = g3.G.symbolic_vector(prefix="d")
     v: g3.Vector = g3.G.symbolic_vector(prefix="v")
     assert v.reflected_across(d).reflected_across(d).simplified() == v
 
 
-# twin: GacalcProofs.G3.normSq_reflectPlane
+# twin: GacalcProofs.G3.magnitudeSquared_reflect_of_isBivector
 def test_the_mirror_in_a_plane_keeps_length() -> None:
     B: g3.Bivector = g3.G.symbolic_bivector(prefix="B")
     v: g3.Vector = g3.G.symbolic_vector(prefix="v")

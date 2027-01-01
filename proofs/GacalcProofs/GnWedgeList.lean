@@ -82,23 +82,23 @@ theorem wedgeVec_eq_outer (A : Gn n) {v : Gn n} (hv : IsVector v) : wedgeVec A v
     · rw [hv _ h]; simp
   have hR : outer A v C = ∑ r ∈ range (n + 1), ∑ S, if C.card = r + 1 then
       (if S.card = r then (sign S (S ∆ C) : ℝ) * A S * v (S ∆ C) else 0) else 0 := by
-    have h1 : outer A v = ∑ r ∈ range (n + 1), gradePart (r + 1) (gradePart r A * v) := by
+    have h1 : outer A v = ∑ r ∈ range (n + 1), rVectorPart (r + 1) (rVectorPart r A * v) := by
       refine Finset.sum_congr rfl fun r _ => ?_
       rcases Nat.eq_zero_or_pos n with rfl | hn
       · have hv0 : v = 0 := by ext S; exact hv S (by simp [Subsingleton.elim S ∅])
         simp [hv0]
       · rw [Finset.sum_eq_single 1]
-        · simp [gradePart_vec hv]
-        · intro s _ hs; simp [gradePart_vec hv, hs]
+        · simp [rVectorPart_vec hv]
+        · intro s _ hs; simp [rVectorPart_vec hv, hs]
         · intro h; simp at h; omega
-    have happ : (∑ r ∈ range (n + 1), gradePart (r + 1) (gradePart r A * v)) C
-        = ∑ r ∈ range (n + 1), gradePart (r + 1) (gradePart r A * v) C := Finset.sum_apply C _ _
+    have happ : (∑ r ∈ range (n + 1), rVectorPart (r + 1) (rVectorPart r A * v)) C
+        = ∑ r ∈ range (n + 1), rVectorPart (r + 1) (rVectorPart r A * v) C := Finset.sum_apply C _ _
     rw [h1, happ]
     refine Finset.sum_congr rfl fun r _ => ?_
     by_cases h : C.card = r + 1
-    · simp only [gradePart, h, ite_true, mul_apply]
+    · simp only [rVectorPart, h, ite_true, mul_apply]
       exact Finset.sum_congr rfl fun S _ => by split <;> simp
-    · simp [gradePart, h]
+    · simp [rVectorPart, h]
   rw [hL, hR, Finset.sum_comm]
   refine Finset.sum_congr rfl fun S _ => ?_
   rw [Finset.sum_eq_single S.card]
@@ -241,15 +241,15 @@ theorem exists_span_add_scalarProduct_eq_zero {L : List (Gn n)} (hL : ∀ a ∈ 
     have hL' : ∀ c ∈ L, IsVector c := fun c hc => hL c (by simp [hc])
     obtain ⟨pa, ra, hpa, hra, hperpa, hsplita⟩ := ih hL' ha
     obtain ⟨pb, rb, hpb, hrb, hperpb, hsplitb⟩ := ih hL' hb
-    set k : ℝ := scalarProduct ra rb / normSq ra with hk
+    set k : ℝ := scalarProduct ra rb / magnitudeSquared ra with hk
     have hsub : Submodule.span ℝ {c | c ∈ L} ≤ Submodule.span ℝ {c | c ∈ a :: L} :=
       Submodule.span_mono fun c hc => List.mem_cons_of_mem a hc
     have hamem : a ∈ Submodule.span ℝ {c | c ∈ a :: L} := Submodule.subset_span (by simp)
     have hrr : scalarProduct ra (rb - k • ra) = 0 := by
       rw [scalarProduct_sub_right, scalarProduct_smul_right, scalarProduct_self hra]
-      by_cases h0 : normSq ra = 0
-      · rw [h0, mul_zero, sub_zero, normSq_eq_zero.mp h0]; simp [scalarProduct]
-      · have hkn : k * normSq ra = scalarProduct ra rb := by rw [hk]; field_simp
+      by_cases h0 : magnitudeSquared ra = 0
+      · rw [h0, mul_zero, sub_zero, magnitudeSquared_eq_zero.mp h0]; simp [scalarProduct]
+      · have hkn : k * magnitudeSquared ra = scalarProduct ra rb := by rw [hk]; field_simp
         rw [hkn, sub_self]
     have hperpL : ∀ c ∈ L, scalarProduct c (rb - k • ra) = 0 := fun c hc => by
       rw [scalarProduct_sub_right, scalarProduct_smul_right, hperpb c hc, hperpa c hc, mul_zero, sub_zero]
@@ -281,6 +281,17 @@ theorem exists_height_magnitude_wedgeList {L : List (Gn n)} (hL : ∀ a ∈ L, I
       magnitude (wedgeList (b :: L)) = magnitude (wedgeList L) * magnitude r := by
   obtain ⟨p, r, hp, hr, hperp, rfl⟩ := exists_span_add_perp hL hb
   exact ⟨r, hr, hperp, by simpa using hp, magnitude_wedgeList_cons hL hp hr hperp⟩
+
+/-! ## The content of a list of vectors -/
+
+/-- The content of the parallelotope on a list of vectors: the magnitude of their outer product,
+    `|a₁∧…∧aₖ|`. gacalc's `measure.content`; for two vectors it is the area and for three the
+    volume (`Gn.area`, `Gn.volume` in `GnOperations.lean`). -/
+noncomputable def content (vs : List (Gn n)) : ℝ := magnitude (wedgeList vs)
+
+/-- The signed content of `n` vectors of 𝒢ₙ: the coefficient of their outer product on the unit
+    pseudoscalar, the determinant of their coordinates. gacalc's `measure.signed_content`. -/
+noncomputable def signedContent (vs : List (Gn n)) : ℝ := wedgeList vs univ
 
 end Gn
 

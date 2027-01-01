@@ -76,7 +76,7 @@ What follows from the shape:
   its own ("keep the first coordinate" is `x₁ * e₁`), so the general case can cite it
   without circularity. Once both exist, checking that the general case reduces to the
   base case at the special argument is a consistency check, not the base case's
-  justification. That check is Lean's `proj_onto_x_axis` (`NaturalBasis2D.lean`,
+  justification. That check is Lean's `project_onto_x_axis` (`NaturalBasis2D.lean`,
   `NaturalBasis.lean`).
 - **Each case is a labeled equation**, and the general case cites the base case with
   `` :eq:`label`  ``, as every use of a named operation cites its version.
@@ -101,9 +101,9 @@ The method is valid because **projection and rejection commute with a plane rota
 (are rotation-equivariant). This is machine-checked in
 `proofs/GacalcProofs/NaturalBasis.lean`:
 
-- `proj_rotXY_equivariant` / `proj_rotXZ_equivariant`: `proj (R a) (R b) = R (proj a b)`
-  for a plane rotation `R` (`rotXY`/`rotXZ`, when `cos²(θ) + sin²(θ) = 1`, proved via
-  `rotXY_preserves_scalarProduct`).
+- `project_rotXY_equivariant` / `project_rotXZ_equivariant`:
+  `proj (R a) (R b) = R (proj a b)` for vectors `a`, `b` and a plane rotation `R`
+  (`rotXY`/`rotXZ`, when `cos²(θ) + sin²(θ) = 1`, proved via `rotXY_preserves_dot`).
 - `vecReject_rotXY_equivariant`: the same for the vector rejection `b − proj_a b`.
 
 Equivariance is exactly the statement "doing it in the rotated frame and rotating back =
@@ -111,8 +111,8 @@ doing it in place," so you may **WLOG** rotate `b` to a coordinate axis, compute
 rotate back. The explicit alignment `rotate_b_to_e1` composes `rotXY` (zeroing `b_y`)
 then `rotXZ` (zeroing `b_z`) to send `b` to `|b| * e₁` — onto the natural basis — with
 the `(cos, sin)` read off `b`'s coordinates. In that frame projecting onto `|b| * e₁` is
-"keep the x-component" (`proj_onto_x_axis`), no product needed — which is what makes the
-derived route genuinely elementary, not a rotated copy of the Hestenes formula.
+"keep the x-component" (`project_onto_x_axis`), no product needed — which is what makes
+the derived route genuinely elementary, not a rotated copy of the Hestenes formula.
 
 **Each plane rotation is the book's 2-D rotation on a copied coordinate pair.**
 `rotXY`/`rotXZ`/`rotYZ` copy their plane's two coordinates into a 𝒢₂ vector, rotate it
@@ -135,7 +135,7 @@ use the geometric product.
 **The `e₃` axis.** When `b` lies along `e₃` its xy shadow is the zero vector, and the
 first rotation is from zero to zero, the identity (the zero-vector rule every rotation
 factory follows: `MultiVectorBase.require_rotation_endpoints`). In Lean, `xyCos`/`xySin`
-give `(1, 0)` there. So `project_nb`/`reject_nb` and `projectNB_eq_proj` cover every
+give `(1, 0)` there. So `project_nb`/`reject_nb` and `projectNB_eq_project` cover every
 nonzero `b`; only `b = 0` is an error.
 
 **Non-circular:** the rotations are elementary (precalculus), not the GA product. So one
@@ -193,11 +193,11 @@ arc end to end in six short pages, proofs and little prose, each with a sympy no
 
 | Page | Step | Lean |
 | -- | -- | -- |
-| `bootstrap-rotation.rst` | the base case first, the quarter turn `R_{π/2}(x) = (−x₂, x₁)` (`eq-bootstrap-quarter-turn`); then rotation from precalculus, `cos(θ) * v + sin(θ) * R_{π/2}(v)` | `NaturalBasis2D` `rot90`, `rotPlane_vec_eq_blend`; `Rotation2D` `rot_vec`/`rot_normSq`/`rot_add` |
-| `bootstrap-projection.rst` | base cases `proj_{e₁}(x) = x₁ * e₁`, `rej_{e₁}(x) = x₂ * e₂`; then `proj_a(x)`, `rej_a(x)` = rotate `a` to the `e₁` axis, apply the base case, rotate back | `NaturalBasis2D` `proj_onto_x_axis`/`reject_onto_x_axis` (base cases), `projectNB_eq_proj`/`rejectNB_eq_reject`/`proj_rotPlane_equivariant` (stated `a` onto `b`) |
+| `bootstrap-rotation.rst` | the base case first, the quarter turn `R_{π/2}(x) = (−x₂, x₁)` (`eq-bootstrap-quarter-turn`); then rotation from precalculus, `cos(θ) * v + sin(θ) * R_{π/2}(v)` | `NaturalBasis2D` `rot90`, `rotPlane_vec_eq_blend`; `Rotation2D` `rot_vec`/`rot_magnitudeSquared`/`rot_add` |
+| `bootstrap-projection.rst` | base cases `proj_{e₁}(x) = x₁ * e₁`, `rej_{e₁}(x) = x₂ * e₂`; then `proj_a(x)`, `rej_a(x)` = rotate `a` to the `e₁` axis, apply the base case, rotate back | `NaturalBasis2D` `project_onto_x_axis`/`reject_onto_x_axis` (base cases), `projectNB_eq_project`/`rejectNB_eq_reject`/`project_rotPlane_equivariant` (stated `a` onto `b`) |
 | `bootstrap-rotation-from-projection.rst` | the rotation from `a` to `b` of **every** `v`, one triangle drawn twice: `b` measured against `a` gives `cos(θ)`, `sin(θ)`; the same triangle on `v` is `y = cos(θ) * x + sin(θ) * R_{π/2}(x)`; equals `(R_b^{e₁})⁻¹ ∘ R_a^{e₁}`; only directions matter | `Bootstrap2D` `rotPlane_fromTo_eq_rotateFromToProj`, `rotateFromToProj_eq_unalign_align`/`_preserves_dot`/`_smul_smul`/`_normalize`; `RotateFromTo2D` `bprime_coords`/`rotateFromTo_collapse` |
-| `bootstrap-product.rst` | `a * b = \|a\| * (b'₁ + b'₂ * e₁₂)`, with `b'` = `b` measured with `a` rotated onto `e₁` (Step 2); then, as results, `a · b = a * proj_a(b)`, `a ∧ b = a * rej_a(b)`, and the mirrors `b * proj_b(a) = a · b`, `b * rej_b(a) = −(a ∧ b)` | `NaturalBasis2D` `mul_eq_magnitude_smul_alignNB`; `G2` `mul_eq_scalarProduct_add_wedge`; `Bootstrap2D` `mul_proj_eq_scalarProduct`/`mul_reject_eq_wedge`/`mul_eq_mul_proj_add_mul_reject`/`mul_proj_symm`/`mul_reject_antisymm` |
-| `bootstrap-projection-from-product.rst` | second versions `proj_a(x) = (x·a) * a⁻¹`, `rej_a(x) = (x∧a) * a⁻¹`, each shown equal to Step 2's | `Bootstrap2D` `proj_eq_scalarProduct_mul_inverse` |
+| `bootstrap-product.rst` | `a * b = \|a\| * (b'₁ + b'₂ * e₁₂)`, with `b'` = `b` measured with `a` rotated onto `e₁` (Step 2); then, as results, `a · b = a * proj_a(b)`, `a ∧ b = a * rej_a(b)`, and the mirrors `b * proj_b(a) = a · b`, `b * rej_b(a) = −(a ∧ b)` | `NaturalBasis2D` `mul_eq_magnitude_smul_alignNB`; `G2` `mul_eq_dot_add_wedge`; `Bootstrap2D` `mul_project_eq_dot`/`mul_reject_eq_wedge`/`mul_eq_mul_project_add_mul_reject`/`mul_project_symm`/`mul_reject_antisymm` |
+| `bootstrap-projection-from-product.rst` | second versions `proj_a(x) = (x·a) * a⁻¹`, `rej_a(x) = (x∧a) * a⁻¹`, each shown equal to Step 2's | `Bootstrap2D` `project_eq_dot_mul_inverse` |
 | `bootstrap-rotation-from-product.rst` | `v * (â * b̂)` first (equals Step 3's map), then the sandwich `R * v * R⁻¹`, and why they agree | `Bootstrap2D` `rotPlane_fromTo_eq_vec_mul`/`rotateFromToProj_eq_vec_mul`; `ProjectionRotation2D` `projRotation_eq_sandwich` |
 
 Design rules (William Emerison Six <billsix@gmail.com>, 2026-11-15):
@@ -257,22 +257,21 @@ green, `sorry`-free).
 
 - The plane rotations `rotXY`/`rotXZ` (procedures on the components), their linearity
   (`rotXY_smul`/`rotXY_sub`/`rotXZ_smul`) and orthogonality
-  (`rotXY_preserves_scalarProduct`/`rotXZ_preserves_scalarProduct`, when
-  `cos²(θ) + sin²(θ) = 1`).
-- Equivariance — the justification: `proj_rotXY_equivariant`, `proj_rotXZ_equivariant`,
-  `vecReject_rotXY_equivariant`.
+  (`rotXY_preserves_dot`/`rotXZ_preserves_dot`, when `cos²(θ) + sin²(θ) = 1`).
+- Equivariance — the justification: `project_rotXY_equivariant`,
+  `project_rotXZ_equivariant`, `vecReject_rotXY_equivariant`.
 - Explicit alignment: `rotXY_aligns_xy` (`b ↦ (k,0,b₃)`), `rotXZ_aligns_xz`
   (`(k,0,b₃) ↦ (m,0,0)`), `rotate_b_to_e1` (the composite `b ↦ |b| * e₁`, with `k`,`m`
   supplied via their squares) and `rotate_b_to_e1_magnitude` (the same stated with the
   actual magnitudes `k = |b's xy-part|`, `m = |b|`).
-- The product from projection/rejection: `mul_proj_eq_scalarProduct`
-  (`a (proj_a b) = (b·a)·1`) and `mul_eq_proj_scalarProduct_add_reject_wedge`
-  (`a b = (a·b) * 1 + a∧b`) — "project+reject build the product," versor-free.
+- The product from projection/rejection: `mul_project_eq_dot` (`a (proj_a b) = (b·a)·1`)
+  and `mul_eq_project_dot_add_reject_wedge` (`a b = (a·b) * 1 + a∧b`) — "project+reject
+  build the product," versor-free.
 - **The derived route equals the canonical one, as one theorem:** `projectNB a b`
   (`alignNB` — the two rotations with `(cos, sin)` read off `b`, `xyMagnitude` — then
-  keep the aligned `a`'s x-component, then `unalignNB`) satisfies `projectNB_eq_proj`
-  (`= proj b a`, for any nonzero vector `b`, the `e₃` axis included; `a` any
-  multivector), via `proj_onto_x_axis` (`proj (m·e₁) v = (v₁,0,0)`), `alignNB_self`
+  keep the aligned `a`'s x-component, then `unalignNB`) satisfies `projectNB_eq_project`
+  (`= proj b a`, for a vector `a` and any nonzero vector `b`, the `e₃` axis included),
+  via `project_onto_x_axis` (`proj (m·e₁) v = (v₁,0,0)`), `alignNB_self`
   (`alignNB b b = |b| * e₁`), the equivariance lemmas, and the inverses
   `rotXY_inv`/`rotXZ_inv` (negated sine undoes a plane rotation).
   `rejectNB = a − projectNB` gives `rejectNB_eq_vecReject` and `rejectNB_eq_reject` (=
@@ -288,19 +287,19 @@ is intrinsically planar, so in 𝒢₂ a **single** elementary plane rotation do
 alignment (no `rotXZ` second plane — there is no third coordinate to fold down). This is
 the version the book presents **first** (`book/docs/proof-projection.rst`), the 𝒢₃ file
 above being the 3D step-up. One rotation `rotPlane c s` (procedure on the `(c1, c2)`
-components) with `rotPlane_smul`/`rotPlane_sub` (linearity),
-`rotPlane_preserves_scalarProduct` (orthogonality, `cos²(θ) + sin²(θ) = 1`),
-`proj_rotPlane_equivariant` / `vecReject_rotPlane_equivariant` (the justification),
-`rotPlane_aligns` (`b ↦ |b| * e₁`, `(cos,sin) = (b₁/|b|, −b₂/|b|)` read off `b`),
-`rotPlane_inv` (negated sine undoes it), and `proj_onto_x_axis`
-(`proj (m·e₁) v = (v₁,0)`). The derived route equals the canonical one as one theorem:
-`projectNB a b` (`alignNB` → keep the aligned `a`'s x-component → `unalignNB`) satisfies
-**`projectNB_eq_proj`** (`= proj b a`, for a nonzero vector `b`; `a` any multivector),
-with `rejectNB = a − projectNB` giving `rejectNB_eq_vecReject` and
-**`rejectNB_eq_reject`** (= Hestenes `reject b a` for vectors, via the division-free
-structural `reject_vec_eq`). The Python `naturalbasis.project_nb`/`reject_nb` remain
-𝒢₃-only; the 2D case is shown directly against `g2`'s `projected_onto` in the companion
-notebook (a genuine 𝒢₂ `project_nb` is deferred with the rest of the 3D/code work).
+components) with `rotPlane_smul`/`rotPlane_sub` (linearity), `rotPlane_preserves_dot`
+(orthogonality, `cos²(θ) + sin²(θ) = 1`), `project_rotPlane_equivariant` /
+`vecReject_rotPlane_equivariant` (the justification), `rotPlane_aligns` (`b ↦ |b| * e₁`,
+`(cos,sin) = (b₁/|b|, −b₂/|b|)` read off `b`), `rotPlane_inv` (negated sine undoes it),
+and `project_onto_x_axis` (`proj (m·e₁) v = (v₁,0)`). The derived route equals the
+canonical one as one theorem: `projectNB a b` (`alignNB` → keep the aligned `a`'s
+x-component → `unalignNB`) satisfies **`projectNB_eq_project`** (`= proj b a`, for a
+vector `a` and a nonzero vector `b`), with `rejectNB = a − projectNB` giving
+`rejectNB_eq_vecReject` and **`rejectNB_eq_reject`** (= Hestenes `reject b a` for
+vectors, via the division-free structural `reject_vec_eq`). The Python
+`naturalbasis.project_nb`/`reject_nb` remain 𝒢₃-only; the 2D case is shown directly
+against `g2`'s `projected_onto` in the companion notebook (a genuine 𝒢₂ `project_nb` is
+deferred with the rest of the 3D/code work).
 
 **2D — rotate from direction `a` to direction `b`** (`RotateFromTo2D.lean`, the book's
 `proof-rotate-from-a-to-b.rst`): the same natural-basis idea applied to *rotation* —
@@ -320,16 +319,17 @@ rotor) is the later payoff, written up in `book/docs/rotation-from-vectors.rst`
 **The uniform 3-rotation tool** (`CrossNaturalBasis.lean`): `rotYZ` (the third plane
 rotation, e₂ * e₃ about `e₁`) + its toolkit (`rotYZ_apply`/`rotYZ_vec`/`rotYZ_fixes_e1`/
 `rotYZ_aligns_yz`/`rotYZ_inv`, the `rotXY_vec`/`rotXZ_vec` companions, and
-`isVector_rotXY`/`XZ`/`YZ`); `reduceToPlane` (`rotYZ ∘ rotXZ ∘ rotXY`) with
-`reduceToPlane_a_on_e1` (`a ↦ |a| * e₁`) and `reduceToPlane_b_in_plane` (reduced `b` has
-`.c3 = 0` — so **both** vectors are in the e₁ * e₂ plane); equivariance of the cross
-product under all three rotations (`cross_rotXY/XZ/YZ_equivariant`, and for the whole
-reduction `cross_reduceToPlane_equivariant`); the elementary 2-D evaluation in the
-reduced frame, `cross_reduced` (`cross (|a| * e₁) (b₁,b₂,0) = (0,0,|a| * b₂)`); and the
-way back, `unreduceToPlane` with `unreduceToPlane_reduceToPlane`, ending in
-`cross_via_reduction`. The file proves the reduction for the cross product only:
-projection and rejection are reduced in `NaturalBasis.lean` with two rotations
-(`proj_rotXY_equivariant`, `proj_rotXZ_equivariant`, `vecReject_rotXY_equivariant`).
+`isVector_rotYZ`; `isVector_rotXY` and `isVector_rotXZ` are in `NaturalBasis.lean`);
+`reduceToPlane` (`rotYZ ∘ rotXZ ∘ rotXY`) with `reduceToPlane_a_on_e1` (`a ↦ |a| * e₁`)
+and `reduceToPlane_b_in_plane` (reduced `b` has `.c3 = 0` — so **both** vectors are in
+the e₁ * e₂ plane); equivariance of the cross product under all three rotations
+(`cross_rotXY/XZ/YZ_equivariant`, and for the whole reduction
+`cross_reduceToPlane_equivariant`); the elementary 2-D evaluation in the reduced frame,
+`cross_reduced` (`cross (|a| * e₁) (b₁,b₂,0) = (0,0,|a| * b₂)`); and the way back,
+`unreduceToPlane` with `unreduceToPlane_reduceToPlane`, ending in `cross_via_reduction`.
+The file proves the reduction for the cross product only: projection and rejection are
+reduced in `NaturalBasis.lean` with two rotations (`project_rotXY_equivariant`,
+`project_rotXZ_equivariant`, `vecReject_rotXY_equivariant`).
 
 **Step 3 — the general rotation from project/reject** (`ProjectionRotation3D.lean`):
 `projRotation f t v = (project_{f∧t} v)·f̂·t̂ + reject_{f∧t} v` (mirrors the Python
@@ -338,14 +338,16 @@ from project/reject), so non-circular; no versor. It carries from→to
 (`projRotation_carries_from_to`, `projRotation f t f = (|f|/|t|) * t`) and fixes the ⊥
 part (`projRotation_perp`), closing the arc. Its two deep properties:
 
-- **Isometry** (`projRotation_isometry`, `normSq (projRotation f t v) = normSq v`, for
-  nondegenerate `f`, `t`). `magnitude² = normSq` (`normSq_mul_vec`,
-  `|Ma|² = |a|² * |M|²`) squares away every `1/√(normSq f·normSq t)` once the two unit
-  scalars are pulled out of the in-plane term as one `smul (1/(|f| * |t|))`, and the
-  in-plane×⊥ cross term is killed structurally by orthogonality (`inplane_perp_reject`,
-  `project_perp_reject`), not by `ring` — no Lagrange needed. Scaffold: `normSq_add`
-  (polarization), `normSq_add_of_orthogonal` (Pythagoras), `normSq_mul_vec`,
-  `inplane_perp_reject`, `project_perp_reject`, `plane_pythagorean`
+- **Isometry** (`projRotation_isometry`,
+  `magnitudeSquared (projRotation f t v) = magnitudeSquared v`, for nondegenerate `f`,
+  `t`). `magnitude² = magnitudeSquared` (`magnitudeSquared_mul_vec`,
+  `|Ma|² = |a|² * |M|²`) squares away every `1/√(magnitudeSquared f·magnitudeSquared t)`
+  once the two unit scalars are pulled out of the in-plane term as one
+  `smul (1/(|f| * |t|))`, and the in-plane×⊥ cross term is killed structurally by
+  orthogonality (`inplane_perp_reject`, `project_perp_reject_of_isBivector`), not by
+  `ring` — no Lagrange needed. Scaffold: `magnitudeSquared_add` (polarization),
+  `magnitudeSquared_add_of_orthogonal` (Pythagoras), `magnitudeSquared_mul_vec`,
+  `inplane_perp_reject`, `project_perp_reject_of_isBivector`, `plane_pythagorean`
   (`|project|²+|reject|² = |v|²`, on `project_add_reject`).
 - **Route-equivalence** (`projRotation_eq_sandwich`,
   `projRotation f t v = sandwich (versorFromVectors f t) v` — route P = route V, the
@@ -355,7 +357,7 @@ part (`projRotation_perp`), closing the arc. Its two deep properties:
   core about the bivector `t∧f`. Three structural lemmas carry it:
   `versor_mul_project_eq` (in-plane `P` anticommutes, `R P = P R̃`),
   `versor_mul_reject_comm` (the ⊥ part commutes, so the sandwich fixes it), and
-  `normalizeVec_mul_versor_eq_reverse` (`f̂ t̂ = R̃ * R⁻¹`, from the bisector identities
+  `normalize_mul_versor_eq_reverse` (`f̂ t̂ = R̃ * R⁻¹`, from the bisector identities
   `t̂ R = h`, `f̂ h = R̃` in `Rotation3D.lean`).
 
 **2D specialization — the degenerate base case** (`ProjectionRotation2D.lean`): the same
@@ -366,9 +368,9 @@ rotation collapses to the pure rotor action `v·f̂·t̂` (`projRotation_eq_vec_
 3D construction's degenerate base case, side by side with it. The same structural
 √-handling applies: the one √-bearing identity stays confined to `key_reverse_sq`
 (`|f| * |t| * R̃² = |R|² * (f t)`, closed by `linear_combination` against
-`(|f| * |t|)² = |f|² * |t|²`). The 2D isometry needs only `normSq f, normSq t ≠ 0` (it
-comes straight from `normSq_mul_three_vec` + unit `f̂`/`t̂`, independent of
-route-equivalence).
+`(|f| * |t|)² = |f|² * |t|²`). The 2D isometry needs only
+`magnitudeSquared f, magnitudeSquared t ≠ 0` (it comes straight from
+`magnitudeSquared_mul_three_vec` + unit `f̂`/`t̂`, independent of route-equivalence).
 
 **Cross-product capstone — done** (2026-10-22, `cross_via_reduction` in
 `proofs/GacalcProofs/CrossNaturalBasis.lean`, all three forms: Lean + symbolic-Python

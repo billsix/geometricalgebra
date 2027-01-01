@@ -90,10 +90,10 @@ its inner `is_vector()`/`r_vector_part(1)` hardcoding with the value's own grade
 
 **Lean side (2026-10-04):** the proof layer mirrors the same restriction —
 `proofs/GacalcProofs/ Projection3D.lean` defines `reject` generally (`(a ∧ B) B⁻¹`) but
-its theorems (`reject_vec_eq`, `project_add_reject`, `reject_eq_proj_normal`) cover a
-**vector** value against a vector/bivector blade only, and `Reflect.lean` (`reflectVec`)
-is reflection across a **vector**. Generalizing the Python should spawn the matching
-Lean statements.
+its theorems (`reject_vec_eq`, `project_add_reject`, `reject_eq_project_normal`) cover a
+**vector** value against a vector/bivector blade only, and `Reflect.lean` (`reflect`) is
+reflection across a **vector**. Generalizing the Python should spawn the matching Lean
+statements.
 
 ## Plan (to validate against the book)
 

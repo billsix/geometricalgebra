@@ -44,7 +44,7 @@ page = 3
 page_verified = true
 title = "a multivector is the sum of its grade parts"
 summary = "every multivector is the sum, over the grades, of its part of each grade"
-note = "Equation 1.9 on page 3, read from the maintainer's copy on 2026-12-31. The first step of every chain that breaks a product down by grades; cited by Gn.eq_sum_gradePart and by eq_sum_rVectorPart in G1, G2 and G3."
+note = "Equation 1.9 on page 3, read from the maintainer's copy on 2026-12-31. The first step of every chain that breaks a product down by grades; cited by Gn.eq_sum_rVectorPart and by eq_sum_rVectorPart in G1, G2 and G3."
 
 # --------------------------------------------------------------------------- page 4
 

@@ -55,12 +55,12 @@ GROUPS: dict[str, re.Pattern[str]] = {
     ),
     "arithmetic with 0 and 1": re.compile(
         r"(zero|one|neg_one)_(mul|smul|add)|(mul|smul|add)_(zero|one)"
-        r"|neg_zero|gradePart_zero",
+        r"|neg_zero|rVectorPart_zero",
     ),
     "the product distributes": re.compile(r"add_mul|mul_add|sum_mul_sum"),
     "the products of the basis vectors": re.compile(r"e\d_mul_e\d"),
-    "the grade part is linear": re.compile(r"gradePart_(add|smul|neg)"),
-    "the grade of a basis blade": re.compile(r"e_empty|gradePart_e_of_card(_ne)?"),
+    "the grade part is linear": re.compile(r"rVectorPart_(add|smul|neg)"),
+    "the grade of a basis blade": re.compile(r"e_empty|rVectorPart_e_of_card(_ne)?"),
     "the coefficient of 1 in a basis blade": re.compile(
         r"one_apply_empty|e_apply_empty"
     ),

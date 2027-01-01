@@ -273,6 +273,24 @@ theorem rVectorPart_2 (a : G3) : rVectorPart 2 a = ⟨0, 0, 0, 0, a.c12, a.c13, 
 theorem rVectorPart_3 (a : G3) : rVectorPart 3 a = ⟨0, 0, 0, 0, 0, 0, 0, a.c123⟩ := rfl
 theorem rVectorPart_above (r : ℕ) (a : G3) : rVectorPart (r + 4) a = ⟨0, 0, 0, 0, 0, 0, 0, 0⟩ := rfl
 
+/-- Every grade part of `zero` is `zero`. -/
+theorem rVectorPart_zero (r : ℕ) : rVectorPart r zero = zero := by
+  rcases r with _ | _ | _ | _ | r <;> rfl
+
+/-- **A grade part has no part of another grade:** `⟨⟨a⟩_k⟩_r = 0` when `r ≠ k`. -/
+theorem rVectorPart_of_ne {r k : ℕ} (h : r ≠ k) (a : G3) :
+    rVectorPart r (rVectorPart k a) = zero := by
+  rcases r with _ | _ | _ | _ | r <;> rcases k with _ | _ | _ | _ | k <;>
+    first
+    | rfl
+    | exact absurd rfl h
+
+/-- A multivector that is its own part of a grade above 3 is `zero`: 𝒢₃ has no such grade. -/
+theorem eq_zero_of_rVectorPart_above {r : ℕ} {a : G3} (hr : 3 < r) (ha : rVectorPart r a = a) :
+    a = zero := by
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hr
+  exact ha.symm
+
 theorem mul_grades_0_0 (a b : G3) : mul (rVectorPart 0 a) (rVectorPart 0 b) =
     ⟨a.s * b.s, 0, 0, 0, 0, 0, 0, 0⟩ := by
   simp only [mul_table, rVectorPart_0]; ext <;> ring
@@ -600,10 +618,10 @@ theorem reverse_table (a : G3) : reverse a = ⟨a.s, a.c1, a.c2, a.c3, -a.c12, -
 
 /-- The **squared magnitude** `|A|² = ⟨A Ã⟩₀` (Hestenes & Sobczyk p.13 eq 1.49, gacalc
     `magnitude_squared`; `⟨AÃ⟩ = ⟨ÃA⟩` as the scalar part is symmetric). -/
-noncomputable def normSq (a : G3) : ℝ := (mul a (reverse a)).s
+noncomputable def magnitudeSquared (a : G3) : ℝ := (mul a (reverse a)).s
 
 /-- The **magnitude** `|A| = √⟨A Ã⟩` (Hestenes p.13 eq 1.49, gacalc `magnitude`), for all grades. -/
-noncomputable def magnitude (a : G3) : ℝ := Real.sqrt (normSq a)
+noncomputable def magnitude (a : G3) : ℝ := Real.sqrt (magnitudeSquared a)
 
 /-! ### The algebra laws
 
@@ -652,6 +670,7 @@ theorem mul_one (a : G3) : mul a one = a := by simp only [mul_table, one]; ext <
 
 /-- `zero` **annihilates** from the left: `0*a = 0`. -/
 theorem zero_mul (a : G3) : mul zero a = zero := by simp only [mul_table, zero]; ext <;> ring
+theorem mul_zero_right (a : G3) : mul a zero = zero := by simp only [mul_table, zero]; ext <;> ring
 
 /-- The product **distributes over addition on the left**. -/
 theorem mul_add (a b c : G3) : mul a (add b c) = add (mul a b) (mul a c) := by
@@ -675,7 +694,7 @@ theorem add_mul (a b c : G3) : mul (add a b) c = add (mul a c) (mul b c) := by
 -- chain
 /-- **The product, expanded by grades:** `a*b = Σ_r Σ_s ⟨a⟩_r*⟨b⟩_s`, sixteen terms. `wedge` keeps
     the grade `r + s` of each term, and `inner` the grade `|r−s|` of the terms with `r` and `s`
-    from 1 up. This is `Gn.mul_eq_sum_gradePart_mul` with the dimension fixed. -/
+    from 1 up. This is `Gn.mul_eq_sum_rVectorPart_mul` with the dimension fixed. -/
 theorem mul_eq_sum_rVectorPart_mul (a b : G3) :
     mul a b =
       add (add (add
@@ -778,21 +797,21 @@ theorem scalar_mul (k : ℝ) (b : G3) : mul (scalar k) b = smul k b := by
 /-- `1 • a = a`. -/
 theorem one_smul (a : G3) : smul 1 a = a := by simp only [smul]; ext <;> ring
 
-/-- `normSq a = Σ (component)²` — the scalar part of `a ã` is positive-definite (every blade's reverse
+/-- `magnitudeSquared a = Σ (component)²` — the scalar part of `a ã` is positive-definite (every blade's reverse
     sign cancels its square's sign). -/
-theorem normSq_eq_sum_sq (a : G3) : normSq a = a.s ^ 2 + a.c1 ^ 2 + a.c2 ^ 2 + a.c3 ^ 2 + a.c12 ^ 2 + a.c13 ^ 2 + a.c23 ^ 2 + a.c123 ^ 2 := by
-  simp only [normSq, mul_table, reverse_table]; ring
+theorem magnitudeSquared_eq_sum_sq (a : G3) : magnitudeSquared a = a.s ^ 2 + a.c1 ^ 2 + a.c2 ^ 2 + a.c3 ^ 2 + a.c12 ^ 2 + a.c13 ^ 2 + a.c23 ^ 2 + a.c123 ^ 2 := by
+  simp only [magnitudeSquared, mul_table, reverse_table]; ring
 
-theorem normSq_nonneg (a : G3) : 0 ≤ normSq a := by
-  rw [normSq_eq_sum_sq]; positivity
+theorem magnitudeSquared_nonneg (a : G3) : 0 ≤ magnitudeSquared a := by
+  rw [magnitudeSquared_eq_sum_sq]; positivity
 
-/-- `|a|² = normSq a` for ANY multivector — the one `√` fact the magnitude tier needs. -/
-theorem magnitude_sq_eq_normSq (a : G3) : magnitude a ^ 2 = normSq a := by
-  simp only [magnitude]; exact Real.sq_sqrt (normSq_nonneg a)
+/-- `|a|² = magnitudeSquared a` for ANY multivector — the one `√` fact the magnitude tier needs. -/
+theorem magnitude_sq_eq_magnitudeSquared (a : G3) : magnitude a ^ 2 = magnitudeSquared a := by
+  simp only [magnitude]; exact Real.sq_sqrt (magnitudeSquared_nonneg a)
 
-theorem magnitude_ne_zero_of_normSq_ne_zero {a : G3} (h : normSq a ≠ 0) : magnitude a ≠ 0 := by
+theorem magnitude_ne_zero_of_magnitudeSquared_ne_zero {a : G3} (h : magnitudeSquared a ≠ 0) : magnitude a ≠ 0 := by
   simp only [magnitude]
-  exact Real.sqrt_ne_zero'.mpr (lt_of_le_of_ne (normSq_nonneg a) (Ne.symm h))
+  exact Real.sqrt_ne_zero'.mpr (lt_of_le_of_ne (magnitudeSquared_nonneg a) (Ne.symm h))
 
 /-! ### The inverse pseudoscalar and the dual -/
 
@@ -941,14 +960,14 @@ theorem wedge_vec_eq_biv (a1 a2 a3 b1 b2 b3 : ℝ) :
 /-! ### Coordinate-vector leaves: magnitude, self-product, and reverse -/
 
 /-- **Leaf:** `|a|² = a₁² + a₂² + a₃²` on a coordinate vector. -/
-theorem normSq_vec (a1 a2 a3 : ℝ) : normSq (vec a1 a2 a3) = a1 ^ 2 + a2 ^ 2 + a3 ^ 2 := by
-  simp only [normSq, mul_table, reverse_table, vec]; ring
+theorem magnitudeSquared_vec (a1 a2 a3 : ℝ) : magnitudeSquared (vec a1 a2 a3) = a1 ^ 2 + a2 ^ 2 + a3 ^ 2 := by
+  simp only [magnitudeSquared, mul_table, reverse_table, vec]; ring
 
 /-- **Leaf:** `|a∧b|² = (a₁*b₂−a₂*b₁)² + (a₁*b₃−a₃*b₁)² + (a₂*b₃−a₃*b₂)²`. -/
-theorem normSq_wedge_vec (a1 a2 a3 b1 b2 b3 : ℝ) :
-    normSq (wedge (vec a1 a2 a3) (vec b1 b2 b3))
+theorem magnitudeSquared_wedge_vec (a1 a2 a3 b1 b2 b3 : ℝ) :
+    magnitudeSquared (wedge (vec a1 a2 a3) (vec b1 b2 b3))
       = (a1 * b2 - a2 * b1) ^ 2 + (a1 * b3 - a3 * b1) ^ 2 + (a2 * b3 - a3 * b2) ^ 2 := by
-  simp only [normSq, wedge_table, mul_table, reverse_table, vec]; ring
+  simp only [magnitudeSquared, wedge_table, mul_table, reverse_table, vec]; ring
 
 /-- `reverse` fixes a vector (it only flips the sign of grades 2 and 3, which a vector lacks). -/
 theorem reverse_vec (x y z : ℝ) : reverse (vec x y z) = vec x y z := by
@@ -976,6 +995,11 @@ theorem exists_vec {a : G3} (ha : IsVector a) : ∃ x y z : ℝ, a = vec x y z :
 
 /-- A coordinate vector is grade-1. -/
 theorem isVector_vec (x y z : ℝ) : IsVector (vec x y z) := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Each basis vector is a vector. -/
+theorem isVector_e_1 : IsVector e_1 := ⟨rfl, rfl, rfl, rfl, rfl⟩
+theorem isVector_e_2 : IsVector e_2 := ⟨rfl, rfl, rfl, rfl, rfl⟩
+theorem isVector_e_3 : IsVector e_3 := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Grade-1 is closed under scalar multiplication. -/
 theorem IsVector.smul {a : G3} (ha : IsVector a) (k : ℝ) : IsVector (GacalcProofs.G3.smul k a) := by
@@ -1032,12 +1056,41 @@ theorem inner_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) :
   simp only [inner_table, scalar, zero, scalarProduct, mul_table, has, ha12, ha13, ha23, ha123, hbs, hb12,
     hb13, hb23, hb123]; ext <;> ring
 
+/-- **For two vectors the dot product is their scalar product, as a scalar:** `inner_vec` under
+    the name `dot`. A statement about two vectors is written with `dot`; this and the two
+    theorems below are how its proof reaches the number. -/
+theorem dot_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) : dot a b = scalar (scalarProduct a b) :=
+  inner_vec ha hb
+
+/-- **The number read out of the dot product of two vectors is their scalar product.** A proof
+    about `(dot a b).s` starts by rewriting with this. -/
+theorem dot_s_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) : (dot a b).s = scalarProduct a b := by
+  rw [dot_vec ha hb]; rfl
+
+/-- **The dot product of two vectors is the zero multivector exactly when their scalar product
+    is the number zero.** -/
+theorem dot_eq_zero_iff {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    dot a b = zero ↔ scalarProduct a b = 0 := by
+  rw [dot_vec ha hb]
+  constructor
+  · intro h
+    exact congrArg G3.s h
+  · intro h
+    rw [h]; rfl
+
+/-- **The dot product of two vectors is not the zero multivector exactly when their scalar
+    product is not the number zero.** -/
+theorem dot_ne_zero_iff {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    dot a b ≠ zero ↔ scalarProduct a b ≠ 0 :=
+  not_congr (dot_eq_zero_iff ha hb)
+
 /-- **The fundamental identity `a b = a·b + a∧b`, for arbitrary vectors** (Hestenes' defining relation,
     not tied to coordinate literals): for any grade-1 `a`, `b`, the geometric product splits into its
     scalar (inner) part `a·b` and its bivector (outer) part `a∧b`. The master rewrite that turns a
     geometric product of vectors into inner + outer, coordinate-free at the call site. -/
-theorem mul_eq_scalarProduct_add_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    mul a b = add (scalar (scalarProduct a b)) (wedge a b) := by
+theorem mul_eq_dot_add_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    mul a b = add (dot a b) (wedge a b) := by
+  rw [dot_vec ha hb]
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   simp only [mul_table, wedge_table, scalar, zero, scalarProduct, add]
@@ -1047,9 +1100,10 @@ theorem mul_eq_scalarProduct_add_wedge {a b : G3} (ha : IsVector a) (hb : IsVect
     `a*b = a∧b`. A corollary of the split: orthogonality kills the scalar part, leaving only the
     bivector. This is what turns `a*(b − proj_a b)` into the plane bivector `a∧b`, the step that
     reduces the 3D versor sandwich to 2D. -/
-theorem mul_eq_wedge_of_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (h : scalarProduct a b = 0) :
+theorem mul_eq_wedge_of_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (h : dot a b = zero) :
     mul a b = wedge a b := by
-  rw [mul_eq_scalarProduct_add_wedge ha hb, h]
+  rw [dot_eq_zero_iff ha hb] at h
+  rw [mul_eq_dot_add_wedge ha hb, dot_vec ha hb, h]
   simp only [scalar, zero, add]; ext <;> ring
 
 /-- **The wedge of vectors is antisymmetric:** `a∧b = −(b∧a)`. -/
@@ -1060,10 +1114,11 @@ theorem wedge_antisymm {a b : G3} (ha : IsVector a) (hb : IsVector b) :
 
 /-- **Orthogonal vectors anticommute:** if `a·b = 0` then `a*b = −(b*a)`. A corollary of
     `mul_eq_wedge_of_perp` (`a*b = a∧b`) plus the antisymmetry of the wedge. -/
-theorem vec_anticomm_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (h : scalarProduct a b = 0) :
+theorem vec_anticomm_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (h : dot a b = zero) :
     mul a b = neg (mul b a) := by
+  rw [dot_eq_zero_iff ha hb] at h
   have hba : scalarProduct b a = 0 := by rw [scalarProduct_comm b a]; exact h
-  rw [mul_eq_wedge_of_perp ha hb h, mul_eq_wedge_of_perp hb ha hba, wedge_antisymm ha hb]
+  rw [mul_eq_wedge_of_perp ha hb ((dot_eq_zero_iff ha hb).mpr h), mul_eq_wedge_of_perp hb ha ((dot_eq_zero_iff hb ha).mpr hba), wedge_antisymm ha hb]
 
 /-- `a ∧ a = 0` for a vector `a`. -/
 theorem wedge_self_vec {a : G3} (ha : IsVector a) : wedge a a = zero := by
@@ -1072,46 +1127,50 @@ theorem wedge_self_vec {a : G3} (ha : IsVector a) : wedge a a = zero := by
   ext <;> ring
 
 /-- `a · a = |a|²` for a vector `a`. -/
-theorem scalarProduct_self_vec_eq_normSq {a : G3} (ha : IsVector a) : scalarProduct a a = normSq a := by
+theorem dot_self_vec_eq_magnitudeSquared {a : G3} (ha : IsVector a) : (dot a a).s = magnitudeSquared a := by
+  rw [dot_s_vec ha ha]
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
-  simp only [scalarProduct, normSq, mul_table, reverse_table, ha12, ha13, ha23, ha123]
+  simp only [scalarProduct, magnitudeSquared, mul_table, reverse_table, ha12, ha13, ha23, ha123]
   ring
 
 /-- `a a = |a|²*1` for a vector `a`. -/
-theorem mul_vec_self {a : G3} (ha : IsVector a) : mul a a = scalar (normSq a) := by
+theorem mul_vec_self {a : G3} (ha : IsVector a) : mul a a = scalar (magnitudeSquared a) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
-  simp only [normSq, mul_table, reverse_table, scalar, zero, has, ha12, ha13, ha23, ha123]
+  simp only [magnitudeSquared, mul_table, reverse_table, scalar, zero, has, ha12, ha13, ha23, ha123]
   ext <;> ring
 
 /-- **Pythagoras for vectors**: if `u·v = 0` then `|u + v|² = |u|² + |v|²`. Multiply out
     `(u + v)·(u + v)`; the two cross terms are `u·v = 0`. -/
-theorem normSq_add_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
-    normSq (add u v) = normSq u + normSq v := by
-  rw [← scalarProduct_self_vec_eq_normSq (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
-    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
+theorem magnitudeSquared_add_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
+    magnitudeSquared (add u v) = magnitudeSquared u + magnitudeSquared v := by
+  rw [dot_eq_zero_iff hu hv] at h
+  rw [← dot_self_vec_eq_magnitudeSquared (hu.add hv), dot_s_vec (hu.add hv) (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
+    h, ← dot_s_vec hu hu, dot_self_vec_eq_magnitudeSquared hu, ← dot_s_vec hv hv, dot_self_vec_eq_magnitudeSquared hv]
   ring
 
 /-- **Pythagoras with one leg flipped**: if `u·v = 0` then `|u − v|² = |u|² + |v|²` too. Turning a leg
     around does not change the hypotenuse. -/
-theorem normSq_sub_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
-    normSq (sub u v) = normSq u + normSq v := by
-  rw [← scalarProduct_self_vec_eq_normSq (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
-    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
+theorem magnitudeSquared_sub_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
+    magnitudeSquared (sub u v) = magnitudeSquared u + magnitudeSquared v := by
+  rw [dot_eq_zero_iff hu hv] at h
+  rw [← dot_self_vec_eq_magnitudeSquared (hu.sub hv), dot_s_vec (hu.sub hv) (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
+    h, ← dot_s_vec hu hu, dot_self_vec_eq_magnitudeSquared hu, ← dot_s_vec hv hv, dot_self_vec_eq_magnitudeSquared hv]
   ring
 
 /-- **The dot product is the symmetric part of the geometric product** (3D): `½(ab + ba) = (a·b)*1`
     for vectors. Split both products: the dot is the same in either order and the wedge changes sign,
     so adding them keeps the dot twice and cancels the wedge. -/
-theorem scalarProduct_is_sym_part {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    smul (1 / 2) (add (mul a b) (mul b a)) = scalar (scalarProduct a b) := by
-  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
+theorem dot_is_sym_part {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    smul (1 / 2) (add (mul a b) (mul b a)) = dot a b := by
+  rw [dot_vec ha hb]
+  rw [mul_eq_dot_add_wedge ha hb, dot_vec ha hb, mul_eq_dot_add_wedge hb ha, dot_vec hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
   ext <;> simp only [smul, add, neg, scalar, zero] <;> ring
 
 /-- **The wedge product is the antisymmetric part of the geometric product** (3D): `½(ab − ba) = a∧b`
     for vectors. The same split: subtracting cancels the dot and keeps the wedge twice. -/
 theorem wedge_is_antisym_part {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     smul (1 / 2) (sub (mul a b) (mul b a)) = wedge a b := by
-  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
+  rw [mul_eq_dot_add_wedge ha hb, dot_vec ha hb, mul_eq_dot_add_wedge hb ha, dot_vec hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
   ext <;> simp only [smul, sub, add, neg, scalar, zero] <;> ring
 
 end G3

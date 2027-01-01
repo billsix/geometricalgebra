@@ -1,0 +1,56 @@
+# The coordinate definitions of proofs/GacalcProofs/ that need no theorem tying them to
+# Gn, each with its reason.  Read by tools/check_lean_gn_ties.py.  A definition is listed
+# here only when Gn has nothing it could be tied to and should have nothing: a helper of
+# this project, or a construction that is in coordinates on purpose.  A definition that
+# Hestenes and Sobczyk (or the Python) state for any dimension is not exempt; it is a gap
+# until Gn has it.
+
+[G1]
+sum = "adds a list of terms, so that a long sum is written as a list; in Gn the sum is Mathlib's"
+
+[G2]
+sum = "adds a list of terms, so that a long sum is written as a list; in Gn the sum is Mathlib's"
+rotPlane = "the book's bootstrap: a rotation of two coordinates, in coordinates on purpose (tasks/reference/reduction-to-natural-basis.md)"
+rot90 = "the book's bootstrap: the quarter turn of two coordinates, in coordinates on purpose"
+vecReject = "the book's bootstrap: the rejection read from coordinates, in coordinates on purpose"
+alignNB = "the book's bootstrap: the rotation that puts a vector on e_1, in coordinates on purpose"
+unalignNB = "the book's bootstrap: the rotation back, in coordinates on purpose"
+projectNB = "the natural-basis duplicate of project, proved equal to it (projectNB_eq_project)"
+rejectNB = "the natural-basis duplicate of reject, proved equal to it (rejectNB_eq_reject)"
+rejectNBByRotation = "the natural-basis rejection by a quarter turn, proved equal to reject"
+rotateFromToProj = "the book's rotation from one vector to another, built from the bootstrap's coordinates"
+cliffordConjugate = "Hitzer and Sangwine's general inverse, which is not in Hestenes and Sobczyk and is proved for G2 and G3 only"
+conjNorm = "Hitzer and Sangwine's general inverse, proved for G2 and G3 only"
+generalInverse = "Hitzer and Sangwine's general inverse, proved for G2 and G3 only"
+toE = "the bridge to Mathlib's Euclidean space, not an operation of the algebra"
+segmentMidpoint = "a point of a figure, (a + b)/2, written with add and smul"
+scaleNonUniform = "the stretch of the two axes, a coordinate map by definition (Python's scale_non_uniform)"
+
+[G3]
+sum = "adds a list of terms, so that a long sum is written as a list; in Gn the sum is Mathlib's"
+bivector = "a constructor: the bivector with three given coefficients, as vec is for a vector"
+trivector = "a constructor: the trivector with a given coefficient"
+rotXY = "the book's bootstrap: a rotation of two coordinates, in coordinates on purpose (tasks/reference/reduction-to-natural-basis.md)"
+rotXZ = "the book's bootstrap: a rotation of two coordinates, in coordinates on purpose"
+rotYZ = "the book's bootstrap: a rotation of two coordinates, in coordinates on purpose"
+vecReject = "the book's bootstrap: the rejection read from coordinates, in coordinates on purpose"
+xyMagnitude = "the book's bootstrap: the length of the part in the e_1 e_2 plane, read from coordinates"
+xyCos = "the book's bootstrap: a cosine read from coordinates"
+xySin = "the book's bootstrap: a sine read from coordinates"
+alignNB = "the book's bootstrap: the two rotations that put a vector on e_1, in coordinates on purpose"
+unalignNB = "the book's bootstrap: the rotations back, in coordinates on purpose"
+projectNB = "the natural-basis duplicate of project, proved equal to it (projectNB_eq_project)"
+rejectNB = "the natural-basis duplicate of reject, proved equal to it (rejectNB_eq_reject)"
+rejectNBByRotation = "the natural-basis rejection by rotation, proved equal to reject"
+reduceToPlane = "the book's bootstrap: three coordinate rotations that put two vectors in the e_1 e_2 plane"
+unreduceToPlane = "the book's bootstrap: those rotations undone"
+cliffordConjugate = "Hitzer and Sangwine's general inverse, which is not in Hestenes and Sobczyk and is proved for G2 and G3 only"
+conjProduct = "Hitzer and Sangwine's general inverse, proved for G2 and G3 only"
+conjNorm = "Hitzer and Sangwine's general inverse, proved for G2 and G3 only"
+generalInverse = "Hitzer and Sangwine's general inverse, proved for G2 and G3 only"
+toE = "the bridge to Mathlib's Euclidean space, not an operation of the algebra"
+toF = "the bridge to Mathlib's functions on Fin 3, not an operation of the algebra"
+comb = "the sum x_1*a_1 + x_2*a_2 + x_3*a_3, a shorthand of the reciprocal-frame file"
+vol3 = "the outer product of three vectors, a shorthand of the reciprocal-frame file (Gn.outerList of three)"
+det3 = "a determinant of nine real numbers, used inside proofs"
+crossSq = "a sum of three squares of real numbers, used inside proofs"

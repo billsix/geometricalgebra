@@ -24,9 +24,9 @@ import GacalcProofs.Projection2D
 
     We prove the plane rotation is linear and **preserves the dot product** (when `c² + s² = 1`), hence
     **projection and rejection are equivariant** under it, so "rotate `b` onto the x-axis, read off the
-    x-component, rotate back" IS the Hestenes projection: `projectNB a b = proj b a`
-    (`projectNB_eq_proj`) and `rejectNB a b = reject b a` (`rejectNB_eq_reject`). Pythagoras for the
-    two parts (`normSq_eq_proj_add_reject`) is here too. See
+    x-component, rotate back" IS the Hestenes projection: `projectNB a b = project b a`
+    (`projectNB_eq_project`) and `rejectNB a b = reject b a` (`rejectNB_eq_reject`). Pythagoras for the
+    two parts (`magnitudeSquared_eq_project_add_reject`) is here too. See
     `tasks/reference/reduction-to-natural-basis.md`. -/
 namespace GacalcProofs.G2
 
@@ -98,36 +98,43 @@ theorem rotPlane_sub (c s : ℝ) (u v : G2) :
     rotPlane c s (sub u v) = sub (rotPlane c s u) (rotPlane c s v) := by
   simp only [rotPlane, sub]; ext <;> ring
 
+/-- The plane rotation of a vector is a vector: it recombines the two vector components and leaves
+    the scalar and bivector parts as they were. -/
+theorem isVector_rotPlane (c s : ℝ) {v : G2} (hv : IsVector v) : IsVector (rotPlane c s v) := hv
+
 /-- **`rotPlane` preserves the dot product** when `c² + s² = 1` (it is a rotation): the cross terms
     cancel and `(c²+s²)` scales the in-plane part back to itself. -/
-theorem rotPlane_preserves_scalarProduct (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G2) :
-    scalarProduct (rotPlane c s u) (rotPlane c s v) = scalarProduct u v := by
+theorem rotPlane_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {u v : G2}
+    (hu : IsVector u) (hv : IsVector v) :
+    (dot (rotPlane c s u) (rotPlane c s v)).s = (dot u v).s := by
+  rw [dot_s_vec (isVector_rotPlane c s hu) (isVector_rotPlane c s hv), dot_s_vec hu hv]
   simp only [scalarProduct, rotPlane, mul_table]
   linear_combination (u.c1 * v.c1 + u.c2 * v.c2) * hcs
 
 /-! ### Projection and rejection are equivariant under the plane rotation
 
-    `proj a b = (b·a / a·a)·a`, and the plane rotation is linear and preserves the dot, so both the
-    scalar coefficient and the direction `a` transform the same way — the projection commutes with the
-    rotation. This is the justification of "rotate onto `e₁`, project, rotate back". -/
+    For vectors `project a b = (b·a / a·a)*a` (`project_vec_eq`), and the plane rotation is linear and
+    preserves the dot, so both the scalar coefficient and the direction `a` transform the same way:
+    the projection commutes with the rotation. This is the justification of "rotate onto `e₁`,
+    project, rotate back". -/
 
-/-- **Projection is equivariant under the plane rotation:** `proj (R a) (R b) = R (proj a b)` for
-    `R = rotPlane c s` with `c² + s² = 1`. -/
-theorem proj_rotPlane_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (a b : G2) :
-    proj (rotPlane c s a) (rotPlane c s b) = rotPlane c s (proj a b) := by
-  simp only [proj, rotPlane_smul]
-  rw [rotPlane_preserves_scalarProduct c s hcs b a, rotPlane_preserves_scalarProduct c s hcs a a]
+/-- **Projection is equivariant under the plane rotation:** `project (R a) (R b) = R (project a b)` for
+    vectors `a`, `b` and `R = rotPlane c s` with `c² + s² = 1`. -/
+theorem project_rotPlane_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b : G2} (ha : IsVector a)
+    (hb : IsVector b) : project (rotPlane c s a) (rotPlane c s b) = rotPlane c s (project a b) := by
+  rw [project_vec_eq (isVector_rotPlane c s ha) (isVector_rotPlane c s hb), project_vec_eq ha hb, rotPlane_smul,
+    rotPlane_preserves_dot c s hcs hb ha, rotPlane_preserves_dot c s hcs ha ha]
 
 /-- The **vector rejection** (perpendicular component) `b − proj_a b`. For a vector `a` with
     `a·a ≠ 0` this equals the Hestenes rejection `(b∧a)a⁻¹` (`reject_vec_eq`). -/
-noncomputable def vecReject (a b : G2) : G2 := sub b (proj a b)
+noncomputable def vecReject (a b : G2) : G2 := sub b (project a b)
 
-/-- **Rejection is equivariant under the plane rotation** (from `proj_rotPlane_equivariant` and
-    `rotPlane_sub`). -/
-theorem vecReject_rotPlane_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (a b : G2) :
-    vecReject (rotPlane c s a) (rotPlane c s b) = rotPlane c s (vecReject a b) := by
+/-- **Rejection is equivariant under the plane rotation**, for vectors (from
+    `project_rotPlane_equivariant` and `rotPlane_sub`). -/
+theorem vecReject_rotPlane_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b : G2} (ha : IsVector a)
+    (hb : IsVector b) : vecReject (rotPlane c s a) (rotPlane c s b) = rotPlane c s (vecReject a b) := by
   simp only [vecReject]
-  rw [rotPlane_sub, proj_rotPlane_equivariant c s hcs a b]
+  rw [rotPlane_sub, project_rotPlane_equivariant c s hcs ha hb]
 
 /-! ### The explicit alignment: rotate `b` onto the x-axis with the single plane rotation
 
@@ -156,30 +163,31 @@ theorem rotPlane_inv (c s s' : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (h : s' + s = 0) (
     linear_combination v.c2 * hcs + (c * v.c1 - s * v.c2) * h
   · rfl
 
-/-- **Projection onto the x-axis is "keep the x-component":** `proj (m*e₁) v = (v₁, 0)` for any
-    multivector `v` and `m ≠ 0` — the elementary step done along `e₁`, where no product is
+/-- **Projection onto the x-axis is "keep the x-component":** `project (m*e₁) v = (v₁, 0)` for a
+    vector `v` and `m ≠ 0` — the elementary step done along `e₁`, where no product is
     needed to project. -/
-theorem proj_onto_x_axis (m : ℝ) (hm : m ≠ 0) (v : G2) : proj (vec m 0) v = vec v.c1 0 := by
-  simp only [proj, scalarProduct, mul_table, smul, vec]
+theorem project_onto_x_axis (m : ℝ) (hm : m ≠ 0) {v : G2} (hv : IsVector v) : project (vec m 0) v = vec v.c1 0 := by
+  rw [project_vec_eq (isVector_vec m 0) hv, dot_s_vec hv (isVector_vec m 0), dot_s_vec (isVector_vec m 0) (isVector_vec m 0)]
+  simp only [scalarProduct, mul_table, smul, vec]
   ext <;> field_simp <;> ring
 
 /-- **Rejection from the x-axis is "keep the y-component":** `reject (m*e₁) v = (0, v₂)` for a
-    vector `v` and `m ≠ 0`. The rejection twin of `proj_onto_x_axis`: the base case of rejection, along
+    vector `v` and `m ≠ 0`. The rejection twin of `project_onto_x_axis`: the base case of rejection, along
     `e₁`. -/
 theorem reject_onto_x_axis (m : ℝ) (hm : m ≠ 0) {v : G2} (hv : IsVector v) :
     reject (vec m 0) v = vec 0 v.c2 := by
   obtain ⟨hvs, hv12⟩ := hv
-  simp only [reject, inverse, normSq, reverse_table, mul_table, wedge_table, smul, vec, hvs, hv12]
+  simp only [reject, inverse, magnitudeSquared, reverse_table, mul_table, wedge_table, smul, vec, hvs, hv12]
   ext <;> simp only <;> field_simp <;> ring
 
 /-! ### The natural-basis projection equals the Hestenes projection
 
     `project_nb a b`: align `b` to the x-axis with `rotPlane (b₁/m) (−b₂/m)` (`m = |b|`), apply the same
     to `a`, **keep the aligned `a`'s x-component** (projection onto the x-axis is the elementary "read
-    off a coordinate" step — no product, `proj_onto_x_axis`), and rotate back (negate the sine). In the
+    off a coordinate" step — no product, `project_onto_x_axis`), and rotate back (negate the sine). In the
     aligned frame that x-component IS the Hestenes projection onto `|b|*e₁`; the rotation preserves the
     dot and is projection-equivariant, and is undone by its negated-sine twin — so the whole procedure
-    IS `proj b a`. The degenerate `b = 0` case (`|b| = 0`) is excluded by hypothesis. -/
+    IS `project b a`. The degenerate `b = 0` case (`|b| = 0`) is excluded by hypothesis. -/
 
 /-- **Align to the x-axis:** `rotPlane (b₁/|b|) (−b₂/|b|)`, the `(cos, sin)` read off `b`'s own
     coordinates, applied to any `v`. -/
@@ -200,9 +208,9 @@ noncomputable def rejectNB (a b : G2) : G2 := sub a (projectNB a b)
 /-- `m² = |b|² = b₁² + b₂²` for a vector `b`. -/
 theorem magnitude_sq_of_isVector {b : G2} (hbv : IsVector b) :
     magnitude b ^ 2 = b.c1 ^ 2 + b.c2 ^ 2 := by
-  have hnb : normSq b = b.c1 ^ 2 + b.c2 ^ 2 := by
+  have hnb : magnitudeSquared b = b.c1 ^ 2 + b.c2 ^ 2 := by
     conv_lhs => rw [eq_vec_of_isVector hbv]
-    exact normSq_vec b.c1 b.c2
+    exact magnitudeSquared_vec b.c1 b.c2
   rw [magnitude, Real.sq_sqrt (by rw [hnb]; positivity), hnb]
 
 /-- The `(cos, sin)` read off `b` is a unit pair. -/
@@ -226,18 +234,19 @@ theorem alignNB_self {b : G2} (hbv : IsVector b) (hb : magnitude b ≠ 0) :
     rw [← eq_vec_of_isVector hbv]
   rw [alignNB, hb', h]
 
--- twin: GacalcProofs.G2.projectNB_eq_proj
+-- twin: GacalcProofs.G2.projectNB_eq_project
 /-- **`project_nb = project`:** the natural-basis projection of `a` onto `b` is the Hestenes
-    projection `proj b a`, for a nonzero vector `b` (`|b| ≠ 0`); `a` may be any multivector. In the
-    aligned frame "keep the x-component" is `proj (|b|*e₁)` (`proj_onto_x_axis` + `alignNB_self`); then
-    equivariance of `proj` under the plane rotation, and undo it. -/
-theorem projectNB_eq_proj {b : G2} (hbv : IsVector b) (hb : magnitude b ≠ 0) (a : G2) :
-    projectNB a b = proj b a := by
-  have hx : vec (alignNB b a).c1 0 = proj (alignNB b b) (alignNB b a) := by
-    rw [alignNB_self hbv hb, proj_onto_x_axis (magnitude b) hb]
+    projection `project b a`, for a vector `a` and a nonzero vector `b` (`|b| ≠ 0`). In the
+    aligned frame "keep the x-component" is `project (|b|*e₁)` (`project_onto_x_axis` + `alignNB_self`); then
+    equivariance of `project` under the plane rotation, and undo it. -/
+theorem projectNB_eq_project {b : G2} (hbv : IsVector b) (hb : magnitude b ≠ 0) {a : G2} (hav : IsVector a) :
+    projectNB a b = project b a := by
+  have hx : vec (alignNB b a).c1 0 = project (alignNB b b) (alignNB b a) := by
+    rw [alignNB_self hbv hb,
+      project_onto_x_axis (magnitude b) hb (show IsVector (alignNB b a) from isVector_rotPlane _ _ hav)]
   rw [projectNB, hx]
   simp only [alignNB, unalignNB]
-  rw [proj_rotPlane_equivariant _ _ (cs_unit hbv hb),
+  rw [project_rotPlane_equivariant _ _ (cs_unit hbv hb) hbv hav,
       rotPlane_inv _ _ _ (cs_unit hbv hb) (by ring)]
 
 /-- **Hestenes rejection onto a vector equals the projection-complement** (coordinates): `(b∧a)a⁻¹ =
@@ -245,12 +254,11 @@ theorem projectNB_eq_proj {b : G2} (hbv : IsVector b) (hb : magnitude b ≠ 0) (
     `(b∧a)a⁻¹ = b(a a⁻¹) − (b·a)a⁻¹ = b − proj_a b`. -/
 theorem reject_vec_eq_coord (a1 a2 b1 b2 : ℝ) (ha : a1 ^ 2 + a2 ^ 2 ≠ 0) :
     reject (vec a1 a2) (vec b1 b2)
-      = sub (vec b1 b2) (proj (vec a1 a2) (vec b1 b2)) := by
-  have hnorm : normSq (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := normSq_vec a1 a2
-  have hdaa : scalarProduct (vec a1 a2) (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := by rw [scalarProduct_vec]; ring
+      = sub (vec b1 b2) (project (vec a1 a2) (vec b1 b2)) := by
+  have hnorm : magnitudeSquared (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := magnitudeSquared_vec a1 a2
   have hsplit : wedge (vec b1 b2) (vec a1 a2)
       = sub (mul (vec b1 b2) (vec a1 a2)) (scalar (scalarProduct (vec b1 b2) (vec a1 a2))) := by
-    rw [mul_eq_scalarProduct_add_wedge (isVector_vec b1 b2) (isVector_vec a1 a2)]
+    rw [mul_eq_dot_add_wedge (isVector_vec b1 b2) (isVector_vec a1 a2), dot_vec (isVector_vec b1 b2) (isVector_vec a1 a2)]
     simp only [sub, add, scalar]; ext <;> ring
   have hinv : mul (vec a1 a2) (inverse (vec a1 a2)) = one := by
     rw [inverse, reverse_vec, mul_smul, hnorm,
@@ -259,53 +267,58 @@ theorem reject_vec_eq_coord (a1 a2 b1 b2 : ℝ) (ha : a1 ^ 2 + a2 ^ 2 ≠ 0) :
         smul_smul, one_div_mul_cancel ha, one_smul]
   rw [reject, hsplit, sub_mul, mul_assoc, hinv, mul_one, scalar_mul]
   congr 1
-  rw [proj, inverse, reverse_vec, smul_smul]
-  congr 1
-  rw [hnorm, hdaa]
-  ring
+  rw [project, inner_vec (isVector_vec b1 b2) (isVector_vec a1 a2), scalar_mul]
 
 /-- **Hestenes rejection onto a vector equals the projection-complement** (object form):
     `reject_a b = b − proj_a b`, for a nonzero vector `a` (`|a|² ≠ 0`) and a vector `b`. -/
-theorem reject_vec_eq {a b : G2} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha : normSq a ≠ 0) :
-    reject a b = sub b (proj a b) := by
+theorem reject_vec_eq {a b : G2} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha : magnitudeSquared a ≠ 0) :
+    reject a b = sub b (project a b) := by
   have ha' : a.c1 ^ 2 + a.c2 ^ 2 ≠ 0 := by
-    have hn : normSq a = a.c1 ^ 2 + a.c2 ^ 2 := by
+    have hn : magnitudeSquared a = a.c1 ^ 2 + a.c2 ^ 2 := by
       conv_lhs => rw [eq_vec_of_isVector ha_isv]
-      exact normSq_vec a.c1 a.c2
+      exact magnitudeSquared_vec a.c1 a.c2
     rwa [hn] at ha
   have h := reject_vec_eq_coord a.c1 a.c2 b.c1 b.c2 ha'
   rwa [← eq_vec_of_isVector ha_isv, ← eq_vec_of_isVector hb_isv] at h
 
+/-- The rejection of a vector from a vector is a vector: the vector minus its projection
+    (`reject_vec_eq`), for `|a|² ≠ 0`. -/
+theorem isVector_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0) :
+    IsVector (reject a b) := by
+  rw [reject_vec_eq ha hb han]; exact hb.sub (isVector_project ha hb)
+
 /-- **The projection and the rejection meet at a right angle** (𝒢₂): `proj_a b · reject_a b = 0`, for
     vectors with `|a|² ≠ 0`. The projection is a number times `a`, and the rejection is ⊥ `a`. -/
-theorem proj_perp_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
-    scalarProduct (proj a b) (reject a b) = 0 := by
-  have hdaa : scalarProduct a a ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq ha]; exact han
+theorem project_perp_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0) :
+    dot (project a b) (reject a b) = zero := by
+  rw [dot_eq_zero_iff (isVector_project ha hb) (isVector_reject ha hb han)]
+  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]; exact han
   rw [reject_vec_eq ha hb han, scalarProduct_comm]
-  show scalarProduct (sub b (proj a b)) (smul _ a) = 0
-  rw [scalarProduct_smul_right, reject_perp_scalarProduct a b hdaa, MulZeroClass.mul_zero]
+  nth_rewrite 2 [project_vec_eq ha hb]
+  rw [dot_s_vec hb ha, dot_s_vec ha ha]
+  rw [scalarProduct_smul_right, ((dot_eq_zero_iff (hb.sub (isVector_project ha hb)) ha).mp (reject_perp_dot ha hb ((dot_ne_zero_iff ha ha).mpr hdaa))), MulZeroClass.mul_zero]
 
--- twin: GacalcProofs.G2.normSq_eq_proj_add_reject
+-- twin: GacalcProofs.G2.magnitudeSquared_eq_project_add_reject
 /-- **Pythagoras for the two parts of a vector** (𝒢₂; the book's `eq-pythagoras`):
     `|b|² = |proj_a b|² + |reject_a b|²`, for vectors with `|a|² ≠ 0`. The two parts are the legs of a
-    right triangle (`proj_perp_reject`) and `b` is their sum. -/
-theorem normSq_eq_proj_add_reject {a b : G2} (ha : IsVector a) (hb : IsVector b)
-    (han : normSq a ≠ 0) : normSq b = normSq (proj a b) + normSq (reject a b) := by
-  have hp : IsVector (proj a b) := isVector_proj ha b
-  have hr : IsVector (reject a b) := by rw [reject_vec_eq ha hb han]; exact hb.sub hp
-  have hsum : add (proj a b) (reject a b) = b := by
+    right triangle (`project_perp_reject`) and `b` is their sum. -/
+theorem magnitudeSquared_eq_project_add_reject {a b : G2} (ha : IsVector a) (hb : IsVector b)
+    (han : magnitudeSquared a ≠ 0) : magnitudeSquared b = magnitudeSquared (project a b) + magnitudeSquared (reject a b) := by
+  have hp : IsVector (project a b) := isVector_project ha hb
+  have hr : IsVector (reject a b) := isVector_reject ha hb han
+  have hsum : add (project a b) (reject a b) = b := by
     rw [reject_vec_eq ha hb han]; ext <;> simp only [add, sub] <;> ring
-  rw [← normSq_add_of_perp hp hr (proj_perp_reject ha hb han), hsum]
+  rw [← magnitudeSquared_add_of_perp hp hr (project_perp_reject ha hb han), hsum]
 
-/-- **`reject_nb = reject`:** the natural-basis rejection is the vector rejection `a − proj b a`
+/-- **`reject_nb = reject`:** the natural-basis rejection is the vector rejection `a − project b a`
     (`vecReject b a`), hence the Hestenes `reject b a` for vectors. -/
-theorem rejectNB_eq_vecReject {b : G2} (hbv : IsVector b) (hb : magnitude b ≠ 0) (a : G2) :
+theorem rejectNB_eq_vecReject {b : G2} (hbv : IsVector b) (hb : magnitude b ≠ 0) {a : G2} (hav : IsVector a) :
     rejectNB a b = vecReject b a := by
-  simp only [rejectNB, vecReject, projectNB_eq_proj hbv hb]
+  simp only [rejectNB, vecReject, projectNB_eq_project hbv hb hav]
 
 theorem rejectNB_eq_reject {a b : G2} (hav : IsVector a) (hbv : IsVector b) (hb : magnitude b ≠ 0)
-    (hbn : normSq b ≠ 0) : rejectNB a b = reject b a := by
-  rw [rejectNB_eq_vecReject hbv hb, vecReject, reject_vec_eq hbv hav hbn]
+    (hbn : magnitudeSquared b ≠ 0) : rejectNB a b = reject b a := by
+  rw [rejectNB_eq_vecReject hbv hb hav, vecReject, reject_vec_eq hbv hav hbn]
 
 /-! ### The geometric product from projection and rejection -/
 

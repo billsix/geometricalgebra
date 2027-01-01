@@ -126,7 +126,7 @@ def frame_3d_coefficients(frame_3d: Frame) -> tuple[tuple[Real, ...], ...]:
 # --- The representation: orthogonal set + triangular coefficients ---------
 
 
-# twin: GacalcProofs.G2.scalarProduct_reject_self
+# twin: GacalcProofs.G2.dot_reject_self
 # twin: GacalcProofs.G3.scalarProduct_reject_plane_reject_line
 @pytest.mark.parametrize(
     "frame_name",
@@ -208,10 +208,10 @@ def test_iter_yields_the_original_vectors(
     assert len(frame) == len(vectors)
 
 
-# twin: GacalcProofs.G2.normSq_reject_mul
-# twin: GacalcProofs.G3.normSq_reject_line_mul
-# twin: GacalcProofs.G3.normSq_reject_plane_mul
-# twin: GacalcProofs.G3.prod_normSq_orthogonal
+# twin: GacalcProofs.G2.magnitudeSquared_reject_mul
+# twin: GacalcProofs.G3.magnitudeSquared_reject_line_mul
+# twin: GacalcProofs.G3.magnitudeSquared_reject_plane_mul
+# twin: GacalcProofs.G3.prod_magnitudeSquared_orthogonal
 @pytest.mark.parametrize(
     ("frame_name", "vectors"),
     [

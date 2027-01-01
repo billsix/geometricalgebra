@@ -41,15 +41,15 @@
 # wedge.
 #
 # Every coordinate is a symbol; numbers appear only to draw the figures. The Lean
-# theorems are `project_add_reject` and `reject_eq_proj_normal`
-# (`proofs/GacalcProofs/Projection3D.lean`), and `mul_proj_eq_scalarProduct` and
-# `mul_eq_proj_scalarProduct_add_reject_wedge`
+# theorems are `project_add_reject` and `reject_eq_project_normal`
+# (`proofs/GacalcProofs/Projection3D.lean`), and `mul_project_eq_dot` and
+# `mul_eq_project_dot_add_reject_wedge`
 # (`proofs/GacalcProofs/NaturalBasis.lean`).
 
 # %%
 # twin: GacalcProofs.G3.project_add_reject
-# twin: GacalcProofs.G3.mul_proj_eq_scalarProduct
-# twin: GacalcProofs.G3.mul_eq_proj_scalarProduct_add_reject_wedge
+# twin: GacalcProofs.G3.mul_project_eq_dot
+# twin: GacalcProofs.G3.mul_eq_project_dot_add_reject_wedge
 import sympy
 
 from gacalc.base import Real

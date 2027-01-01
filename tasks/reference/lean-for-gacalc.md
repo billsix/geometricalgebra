@@ -304,11 +304,11 @@ Mathlib version resolution is lake's own, not hand-picked):
   `ProjectionRotation3D.lean` 9.3 s, `G3.lean` 5 s). A proof that ends in a big
   `field_simp` over 𝒢₃ coordinates is the usual cause of a slow module: on 2026-11-25
   three of them made `ProjectionRotation3D.lean` 119 s of a 2 min 42 s build. Two ways
-  out, both used there: pull the division out first (`project_onto_eq_smul`,
-  `reject_eq_smul` write the projection and rejection as `1/|B|²` times a polynomial) so
-  `ring` closes the rest, or prove it structurally from orthogonality facts
-  (`inplane_perp_reject` expands a four-vector product into dot products with
-  `scalar_mul_four_vectors`). Find the slow declarations with
+  out, both used there: pull the division out first (`project_eq_smul`, `reject_eq_smul`
+  write the projection and rejection as `1/|B|²` times a polynomial) so `ring` closes
+  the rest, or prove it structurally from orthogonality facts (`inplane_perp_reject`
+  expands a four-vector product into dot products with `scalar_mul_four_vectors`). Find
+  the slow declarations with
   `lake env lean -Dtrace.profiler=true -Dtrace.profiler.threshold=4000 GacalcProofs/<File>.lean`
   (names each slow theorem; plain `-Dprofiler=true` gives only totals). The tag-only CI
   job and a fresh clone pay roughly this, divided by however many cores the runner has.
@@ -378,8 +378,8 @@ fixes it found are tracked in `tasks/archive/2026/11/25/lean-proofs-remove-extra
 `theorem name (inputs) (assumptions) : conclusion := by proof`. Each assumption gets a
 name so the proof can point at it. By convention the name is `h` (for "hypothesis") plus
 what it is about: `ha : IsVector a` is the fact about `a`, `hab` a fact about `a` and
-`b`, `hr : normSq R ≠ 0` the fact about `R`'s squared magnitude. `h1`/`h2` are for
-throwaway intermediate facts.
+`b`, `hr : magnitudeSquared R ≠ 0` the fact about `R`'s squared magnitude. `h1`/`h2` are
+for throwaway intermediate facts.
 
 **Why many of them look unused, but aren't.** Some tactics search every assumption in
 scope by themselves: `field_simp` (looking for "this is not zero" so it can cancel a

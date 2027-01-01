@@ -92,7 +92,7 @@ projection
 # %% [markdown]
 # Both coordinates share one number, $\frac{a_1 * x_1 + a_2 * x_2}{a_1^2 + a_2^2}$, so
 # the projection is that number times $\vec{\mathbf{a}}$. Proof:
-# `proj_eq_scalarProduct_mul_inverse` in `proofs/GacalcProofs/Bootstrap2D.lean`.
+# `project_eq_dot_mul_inverse` in `proofs/GacalcProofs/Bootstrap2D.lean`.
 
 # %% [markdown]
 # The rejection, in coordinates:

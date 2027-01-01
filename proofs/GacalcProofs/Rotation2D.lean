@@ -12,7 +12,7 @@ import GacalcProofs.NaturalBasis2D
       * `rot θ` — rotation of a 𝒢₂ vector by θ, the geometric definition from sin/cos
         on the vector's **named components** `c1`/`c2` (its e₁/e₂ coefficients — no bare
         coordinate pairs); it composes by adding angles (`rot_add`), so 2D rotations commute
-        (`rot_comm`), and preserves the norm (`rot_normSq`).
+        (`rot_comm`), and preserves the norm (`rot_magnitudeSquared`).
       * `fullAngleRotor θ = cos(θ) + sin(θ)*e₁*e₂ ∈ 𝒢₂`, the **full-angle rotor**, and **the
         geometric product ENACTS rotation**: right-multiplying a vector by it rotates the
         vector by θ (`vec_mul_fullAngleRotor`). This one-sided, full-angle form is 2D-only —
@@ -80,9 +80,9 @@ theorem rot_comm (θ φ : ℝ) (v : G2) : rot θ (rot φ v) = rot φ (rot θ v) 
   rw [rot_add, rot_add, add_comm]
 
 /-- Rotation preserves the squared norm of a vector (magnitudes are unchanged). -/
-theorem rot_normSq (θ : ℝ) {v : G2} (hv : G2.IsVector v) : G2.normSq (rot θ v) = G2.normSq v := by
+theorem rot_magnitudeSquared (θ : ℝ) {v : G2} (hv : G2.IsVector v) : G2.magnitudeSquared (rot θ v) = G2.magnitudeSquared v := by
   obtain ⟨hs, h12⟩ := hv
-  simp only [G2.normSq, rot, G2.vec, G2.mul_table, G2.reverse_table, hs, h12]
+  simp only [G2.magnitudeSquared, rot, G2.vec, G2.mul_table, G2.reverse_table, hs, h12]
   linear_combination (v.c1 ^ 2 + v.c2 ^ 2) * cos_sq_add_sin_sq θ
 
 /-- The **full-angle rotor** for angle θ, as a linear combination of the basis *elements* `one`
@@ -157,14 +157,14 @@ theorem rot_eq_blend (θ : ℝ) {v : G2} (hv : G2.IsVector v) :
 noncomputable def uvec (α : ℝ) : G2 := G2.add (G2.smul (cos α) G2.e_1) (G2.smul (sin α) G2.e_2)
 
 /-- `|uvec α|² = 1`. -/
-theorem normSq_uvec (α : ℝ) : G2.normSq (uvec α) = 1 := by
-  rw [G2.normSq_eq_sum_sq]
+theorem magnitudeSquared_uvec (α : ℝ) : G2.magnitudeSquared (uvec α) = 1 := by
+  rw [G2.magnitudeSquared_eq_sum_sq]
   simp only [uvec, G2.add, G2.smul, G2.e_1, G2.e_2]
   linear_combination cos_sq_add_sin_sq α
 
 /-- `|uvec α| = 1`. -/
 theorem magnitude_uvec (α : ℝ) : G2.magnitude (uvec α) = 1 := by
-  simp only [G2.magnitude]; rw [normSq_uvec, Real.sqrt_one]
+  simp only [G2.magnitude]; rw [magnitudeSquared_uvec, Real.sqrt_one]
 
 /-- `uvec α` is a vector (grade 1) — discharges the `IsVector` hypothesis of the object-form theorems. -/
 theorem isVector_uvec (α : ℝ) : G2.IsVector (uvec α) := by

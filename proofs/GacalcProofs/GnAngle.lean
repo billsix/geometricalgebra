@@ -21,12 +21,12 @@ variable {n : ℕ}
 
 /-- **Perpendicular, said without the dot product**: `u` and `w` are the legs of a right triangle, so
     Pythagoras holds, `|u + w|² = |u|² + |w|²`. -/
-def Perp (u w : Gn n) : Prop := normSq (u + w) = normSq u + normSq w
+def Perp (u w : Gn n) : Prop := magnitudeSquared (u + w) = magnitudeSquared u + magnitudeSquared w
 
 /-- Perpendicular in that sense is `u·w = 0`. -/
 theorem perp_iff_scalarProduct_eq_zero {u w : Gn n} (hu : IsVector u) (hw : IsVector w) :
     Perp u w ↔ scalarProduct u w = 0 := by
-  have h : normSq (u + w) = normSq u + 2 * scalarProduct u w + normSq w := by
+  have h : magnitudeSquared (u + w) = magnitudeSquared u + 2 * scalarProduct u w + magnitudeSquared w := by
     have h1 : (u + w) * (u + w) = u * u + (u * w + w * u) + w * w := by noncomm_ring
     have h2 : scalarProduct (u + w) (u + w) = scalarProduct u u + (scalarProduct u w + scalarProduct w u) + scalarProduct w w := by
       simp only [scalarProduct, h1, add_apply]
@@ -50,6 +50,23 @@ theorem IsAngleBetween.isVector_right {a b : Gn n} {θ : ℝ} (ha : IsVector a)
   rw [hsplit]; exact (ha.smul _).add hr
 
 -- twin: GacalcProofs.Gn.scalarProduct_eq_magnitude_mul_cos
+/-- `cos` of the angle between two multivectors, from the scalar product with the reverse:
+    `⟨Ã B⟩/(|A|*|B|)` (Hestenes and Sobczyk p. 14, eq. 1.53b; gacalc `cosine`). Its coordinate
+    forms are `G2.cosine` and `G3.cosine` (`toG2_cosine`, `toG3_cosine`). -/
+noncomputable def cosine (A B : Gn n) : ℝ :=
+  scalarProduct (reverse A) B / (magnitude A * magnitude B)
+
+/-- **For a vector `a` the cosine is `(a·b)/(|a|*|b|)`:** a vector is its own reverse. -/
+theorem cosine_vec {a : Gn n} (ha : IsVector a) (b : Gn n) :
+    cosine a b = scalarProduct a b / (magnitude a * magnitude b) := by
+  rw [cosine, reverse_vec ha]
+
+/-- The unsigned sine of the angle between two multivectors, from the outer product:
+    `|A∧B|/(|A|*|B|)`. gacalc's `abs_sin`; its coordinate forms are `G2.absSin` and
+    `G3.absSin` (`toG2_absSin`, `toG3_absSin`). -/
+noncomputable def absSin (A B : Gn n) : ℝ :=
+  magnitude (outer A B) / (magnitude A * magnitude B)
+
 /-- **`a·b = |a|*|b|*cos(θ)`, in every dimension.** Dot both sides of `b = (|b|*cos(θ)/|a|)*a + r` with
     `a`: the part across contributes nothing. -/
 theorem scalarProduct_eq_magnitude_mul_cos {a b : Gn n} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0)
@@ -71,7 +88,7 @@ theorem magnitude_wedge_eq_magnitude_mul_sin {a b : Gn n} {θ : ℝ} (ha : IsVec
     magnitude (wedge a b) = magnitude a * magnitude b * Real.sin θ := by
   obtain ⟨r, hr, hperp, hsplit, hlen⟩ := h.triangle
   have hw : wedge a b = a * r := by
-    rw [mul_eq_scalarProduct_add_wedge ha hr, (perp_iff_scalarProduct_eq_zero ha hr).mp hperp, zero_smul, zero_add]
+    rw [mul_eq_dot_add_wedge ha hr, dot_vec ha hr, (perp_iff_scalarProduct_eq_zero ha hr).mp hperp, zero_smul, zero_add]
     nth_rewrite 1 [hsplit]
     rw [wedge_add_right, wedge_smul_right, wedge_self ha, smul_zero, zero_add]
   rw [hw, magnitude_mul_vec a hr, hlen]; ring
@@ -92,7 +109,7 @@ theorem existsUnique_angle {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (ha0
   refine ⟨Real.arccos c, ⟨Real.arccos_nonneg c, Real.arccos_le_pi c, ?_⟩, ?_⟩
   · set k : ℝ := magnitude b * c / magnitude a with hk
     have hr : IsVector (b - k • a) := hb.sub (ha.smul k)
-    have hkd : k * normSq a = scalarProduct a b := by rw [hd, hk, ← magnitude_sq]; field_simp
+    have hkd : k * magnitudeSquared a = scalarProduct a b := by rw [hd, hk, ← magnitude_sq]; field_simp
     refine ⟨b - k • a, hr, ?_, ?_, ?_⟩
     · rw [perp_iff_scalarProduct_eq_zero ha hr, scalarProduct_sub_right, scalarProduct_smul_right, scalarProduct_self ha, hkd, sub_self]
     · rw [hcos, ← hk]; abel
@@ -101,10 +118,10 @@ theorem existsUnique_angle {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (ha0
       have hperp : Perp (k • a) (b - k • a) := by
         rw [perp_iff_scalarProduct_eq_zero (ha.smul k) hr, scalarProduct_comm (ha.smul k) hr, scalarProduct_smul_right,
           scalarProduct_comm hr ha, scalarProduct_sub_right, scalarProduct_smul_right, scalarProduct_self ha, hkd, sub_self, mul_zero]
-      have hpyth : normSq b = normSq (k • a) + normSq (b - k • a) := by
+      have hpyth : magnitudeSquared b = magnitudeSquared (k • a) + magnitudeSquared (b - k • a) := by
         rw [← hperp]; congr 1; abel
-      have hka : normSq (k • a) = (magnitude b * c) ^ 2 := by
-        have : normSq (k • a) = k ^ 2 * normSq a := by
+      have hka : magnitudeSquared (k • a) = (magnitude b * c) ^ 2 := by
+        have : magnitudeSquared (k • a) = k ^ 2 * magnitudeSquared a := by
           rw [← scalarProduct_self (ha.smul k), scalarProduct_smul_right, scalarProduct_comm (ha.smul k) ha, scalarProduct_smul_right,
             scalarProduct_self ha]; ring
         rw [this, hk, ← magnitude_sq a]; field_simp

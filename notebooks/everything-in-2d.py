@@ -77,17 +77,17 @@
 # twin: GacalcProofs.G2.invPeel_frameMap
 # twin: GacalcProofs.G2.frameMap_invPeel
 # twin: GacalcProofs.G2.invReciprocal_eq_invPeel
-# twin: GacalcProofs.G2.projectNB_eq_proj
-# twin: GacalcProofs.G2.normSq_eq_proj_add_reject
-# twin: GacalcProofs.G2.reflectVec_twice
-# twin: GacalcProofs.G2.reflectVec_eq
+# twin: GacalcProofs.G2.projectNB_eq_project
+# twin: GacalcProofs.G2.magnitudeSquared_eq_project_add_reject
+# twin: GacalcProofs.G2.reflect_twice
+# twin: GacalcProofs.G2.reflect_eq
 # twin: GacalcProofs.G2.mul_add
 # twin: GacalcProofs.G2.mul_assoc
-# twin: GacalcProofs.G2.reflectVec_eq_sandwich
+# twin: GacalcProofs.G2.reflect_eq_sandwich
 # twin: GacalcProofs.G2.hestenes_inverse_second
 # twin: GacalcProofs.G2.hestenes_second
-# twin: GacalcProofs.G2.normSq_dual_of_isVector
-# twin: GacalcProofs.G2.dual_perp_scalarProduct
+# twin: GacalcProofs.G2.magnitudeSquared_dual_of_isVector
+# twin: GacalcProofs.G2.dual_perp_dot
 from collections.abc import Callable
 
 import sympy

@@ -39,11 +39,11 @@
 # Every step here is computed with symbolic coordinates $x_1, x_2, a_1, a_2$, so each
 # result is a formula that holds for every $\vec{\mathbf{x}}$ and $\vec{\mathbf{a}}$.
 # Numbers appear only to draw the figures: one cell sets them, and each step also shows
-# its formula with those numbers substituted. The Lean theorem is `projectNB_eq_proj` in
-# `proofs/GacalcProofs/NaturalBasis2D.lean`.
+# its formula with those numbers substituted. The Lean theorem is `projectNB_eq_project`
+# in `proofs/GacalcProofs/NaturalBasis2D.lean`.
 
 # %%
-# twin: GacalcProofs.G2.projectNB_eq_proj
+# twin: GacalcProofs.G2.projectNB_eq_project
 import sympy
 
 from gacalc.base import Real

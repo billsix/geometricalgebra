@@ -79,8 +79,8 @@ That vector has a familiar name. It is the cross product
 :math:`\vec{\mathbf{a}} \times \vec{\mathbf{b}}`, which :doc:`proof-cross` built by reduction to
 the natural basis; here it comes from one multiplication.
 
-The Lean proofs state the two dot products as ``dual_wedge_perp_left_scalarProduct`` and
-``dual_wedge_perp_right_scalarProduct`` in ``proofs/GacalcProofs/Projection3D.lean``, and the two cosines, the form
+The Lean proofs state the two dot products as ``dual_wedge_perp_left_dot`` and
+``dual_wedge_perp_right_dot`` in ``proofs/GacalcProofs/Projection3D.lean``, and the two cosines, the form
 this page argues, as ``dual_wedge_perp_left`` and ``dual_wedge_perp_right`` in
 ``proofs/GacalcProofs/StudentTrigForms.lean``. The companion notebook computes each step with symbolic
 coordinates.

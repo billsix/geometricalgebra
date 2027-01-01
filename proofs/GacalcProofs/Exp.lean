@@ -14,7 +14,7 @@ import GacalcProofs.PlaneRotation3D
     `⟨cos(θ), …, sin(θ), …⟩`, and its squared magnitude is 1.
 
     The 𝒢₃ section also proves the GENERAL case `exp B = cos(|B|)*1 + sin(|B|)*B̂` for any nonzero
-    bivector `B = p*e₁₂ + q*e₁₃ + r*e₂₃` (every 𝒢₃ bivector is simple): a unit versor, `normSq = 1`. -/
+    bivector `B = p*e₁₂ + q*e₁₃ + r*e₂₃` (every 𝒢₃ bivector is simple): a unit versor, `magnitudeSquared = 1`. -/
 namespace GacalcProofs
 
 namespace G2
@@ -32,14 +32,14 @@ theorem expBivector_eq_evenVersor (θ : ℝ) :
   simp only [expBivector, GacalcProofs.fullAngleRotor, evenVersor, add, smul, one, e_12]; ext <;> ring
 
 /-- **exp of a bivector is a unit versor (rotor):** `|exp(θ*e₁₂)|² = 1`. -/
-theorem normSq_expBivector (θ : ℝ) : normSq (expBivector θ) = 1 := by
-  rw [expBivector_eq_evenVersor, normSq_evenVersor]
+theorem magnitudeSquared_expBivector (θ : ℝ) : magnitudeSquared (expBivector θ) = 1 := by
+  rw [expBivector_eq_evenVersor, magnitudeSquared_evenVersor]
   exact Real.cos_sq_add_sin_sq θ
 
 /-- `exp(θ*e₁₂)` is a **rotor** (`IsRotor`: even and unit), so the reverse-form sandwich
     `sandwich_eq_reverse_sandwich_of_isRotor` applies to it. -/
 theorem isRotor_expBivector (θ : ℝ) : IsRotor (expBivector θ) :=
-  ⟨by rw [expBivector_eq_evenVersor]; exact isEvenVersor_evenVersor _ _, normSq_expBivector θ⟩
+  ⟨by rw [expBivector_eq_evenVersor]; exact isEvenVersor_evenVersor _ _, magnitudeSquared_expBivector θ⟩
 
 -- twin: GacalcProofs.G2.rotor_eq_expBivector
 /-- **The half-angle rotor is an exponential:** `rotor θ = exp(−(θ/2)*e₁₂)` (the statement of
@@ -61,13 +61,13 @@ theorem expBivector12_eq_evenVersor (θ : ℝ) :
   simp only [expBivector12, evenVersor, add, smul, one, e_12]; ext <;> ring
 
 /-- **exp of a bivector is a unit versor (rotor):** `|exp(θ*e₁₂)|² = 1`. -/
-theorem normSq_expBivector12 (θ : ℝ) : normSq (expBivector12 θ) = 1 := by
-  simp only [normSq, expBivector12, add, smul, one, e_12, mul_table, reverse_table]
+theorem magnitudeSquared_expBivector12 (θ : ℝ) : magnitudeSquared (expBivector12 θ) = 1 := by
+  simp only [magnitudeSquared, expBivector12, add, smul, one, e_12, mul_table, reverse_table]
   linear_combination Real.sin_sq_add_cos_sq θ
 
 /-- `exp(θ*e₁₂)` is a **rotor** (`IsRotor`: even and unit). -/
 theorem isRotor_expBivector12 (θ : ℝ) : IsRotor (expBivector12 θ) :=
-  ⟨by rw [expBivector12_eq_evenVersor]; exact isEvenVersor_evenVersor _ _ _ _, normSq_expBivector12 θ⟩
+  ⟨by rw [expBivector12_eq_evenVersor]; exact isEvenVersor_evenVersor _ _ _ _, magnitudeSquared_expBivector12 θ⟩
 
 /-- `exp B` for a **general** nonzero 𝒢₃ bivector `B = p*e₁₂ + q*e₁₃ + r*e₂₃`, by the closed form
     `cos(|B|)*1 + sin(|B|)*B̂` with `B̂ = B/|B|` and `|B| = √(p²+q²+r²)` — i.e. `cos(|B|)*1 + (sin(|B|)/|B|)·B`.
@@ -80,10 +80,10 @@ noncomputable def expBivectorGeneral (p q r : ℝ) : G3 :=
 /-- **exp of a general bivector is a unit versor (rotor):** `|exp B|² = 1` for `B ≠ 0`
     (`p²+q²+r² ≠ 0`). `|exp B|² = cos²(|B|) + (sin(|B|)/|B|)²*(p²+q²+r²) = cos²(|B|) + sin²(|B|) = 1`,
     using `|B|² = p²+q²+r²`. -/
-theorem normSq_expBivectorGeneral (p q r : ℝ) (h : p ^ 2 + q ^ 2 + r ^ 2 ≠ 0) :
-    normSq (expBivectorGeneral p q r) = 1 := by
+theorem magnitudeSquared_expBivectorGeneral (p q r : ℝ) (h : p ^ 2 + q ^ 2 + r ^ 2 ≠ 0) :
+    magnitudeSquared (expBivectorGeneral p q r) = 1 := by
   have hS : (0 : ℝ) ≤ p ^ 2 + q ^ 2 + r ^ 2 := by positivity
-  simp only [expBivectorGeneral, normSq, add, smul, one, bivector, mul_table, reverse_table, zero]
+  simp only [expBivectorGeneral, magnitudeSquared, add, smul, one, bivector, mul_table, reverse_table, zero]
   set m := Real.sqrt (p ^ 2 + q ^ 2 + r ^ 2) with hm
   have hm2 : m ^ 2 = p ^ 2 + q ^ 2 + r ^ 2 := Real.sq_sqrt hS
   have hmne : m ≠ 0 := Real.sqrt_ne_zero'.mpr (lt_of_le_of_ne hS (Ne.symm h))
@@ -100,7 +100,7 @@ theorem planeRotor_eq_expBivector12 (θ : ℝ) : planeRotor θ e_12 = expBivecto
 /-- **The half-angle rotor of any plane is an exponential:** for a unit bivector `i`,
     `planeRotor θ i = exp(−(θ/2)*i)` (the closed form `cos(|B|) + sin(|B|)*B̂` of `expBivectorGeneral`
     applied to `B = −(θ/2)*i`, whose length is `|θ/2|`). -/
-theorem planeRotor_eq_expBivectorGeneral (θ : ℝ) {i : G3} (hi : IsBivector i) (hu : normSq i = 1) :
+theorem planeRotor_eq_expBivectorGeneral (θ : ℝ) {i : G3} (hi : IsBivector i) (hu : magnitudeSquared i = 1) :
     planeRotor θ i
       = expBivectorGeneral (-(θ / 2) * i.c12) (-(θ / 2) * i.c13) (-(θ / 2) * i.c23) := by
   have hpqr := sum_sq_of_unit_bivector hi hu

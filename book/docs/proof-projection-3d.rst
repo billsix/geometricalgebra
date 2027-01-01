@@ -41,8 +41,8 @@ are back on the :math:`\vec{\mathbf{e}}_1` axis, where projection is again "keep
 Everything else is the same as in the plane. Each plane rotation preserves lengths and angles, so
 projection commutes with it, and the rotate / keep-the-first-coordinate / rotate-back answer is the true projection.
 This 3D construction is machine-checked in ``proofs/GacalcProofs/NaturalBasis.lean``
-(``proj_rotXY_equivariant`` and ``proj_rotXZ_equivariant``, and the single theorem
-``projectNB_eq_proj``), and ``gacalc.naturalbasis.project_nb`` runs it.
+(``project_rotXY_equivariant`` and ``project_rotXZ_equivariant``, and the single theorem
+``projectNB_eq_project``), and ``gacalc.naturalbasis.project_nb`` runs it.
 
 .. toctree::
    :maxdepth: 1

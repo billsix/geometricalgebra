@@ -131,7 +131,7 @@ table) and prove the book's constructions equal to it, so their `import` graph i
 the book's order. As of the 2026-12-22 review:
 
 - Projection: `Projection2D.lean` defines it algebraically; `NaturalBasis2D.lean` proves
-  the book's rotate, keep, rotate back route equal to it (`projectNB_eq_proj`).
+  the book's rotate, keep, rotate back route equal to it (`projectNB_eq_project`).
 - Rotation as a product: `Rotation2D.lean` builds on `NaturalBasis2D.lean` and
   `Sandwich.lean`; the book derives `x * R` from the rotation formula alone.
 - Reflection: `Reflect.lean` proves the plane and space cases together on top of

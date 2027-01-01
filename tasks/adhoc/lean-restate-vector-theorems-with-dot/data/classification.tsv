@@ -1,0 +1,83 @@
+file	theorem	class	form	uses	python_twin_writes	book_pages	proof_unfolds
+G1.lean	G1.scalarProduct_vec	the link between the two products	(i) stays	1 number			1
+G1.lean	G1.inner_vec	the link between the two products	(i) stays	1 number	both		1
+G1.lean	G1.dot_vec	the link between the two products	(i) stays	1 number			0
+G1.lean	G1.dot_s_vec	the link between the two products	(i) stays	1 number			0
+G1.lean	G1.dot_eq_zero_iff	the link between the two products	(i) stays	1 zero			0
+G1.lean	G1.dot_ne_zero_iff	the link between the two products	(i) stays	1 zero			0
+G2.lean	G2.scalarProduct_sub_left	a law of the scalar product, for all multivectors	(i) stays	3 number			1
+G2.lean	G2.scalarProduct_smul_left	a law of the scalar product, for all multivectors	(i) stays	2 number			1
+G2.lean	G2.scalarProduct_comm	a law of the scalar product, for all multivectors	(i) stays	2 number			1
+G2.lean	G2.scalarProduct_add_left	a law of the scalar product, for all multivectors	(i) stays	3 number			1
+G2.lean	G2.scalarProduct_add_right	a law of the scalar product, for all multivectors	(i) stays	3 number			1
+G2.lean	G2.scalarProduct_sub_right	a law of the scalar product, for all multivectors	(i) stays	3 number			1
+G2.lean	G2.scalarProduct_smul_right	a law of the scalar product, for all multivectors	(i) stays	2 number			1
+G2.lean	G2.scalarProduct_vec	the link between the two products	(i) stays	1 number			1
+G2.lean	G2.inner_vec	the link between the two products	(i) stays	1 wrapped	both		1
+G2.lean	G2.dot_vec	the link between the two products	(i) stays	1 wrapped			0
+G2.lean	G2.dot_s_vec	the link between the two products	(i) stays	1 number			0
+G2.lean	G2.dot_eq_zero_iff	the link between the two products	(i) stays	1 zero			0
+G2.lean	G2.dot_ne_zero_iff	the link between the two products	(i) stays	1 zero			0
+G3.lean	G3.scalarProduct_comm	a law of the scalar product, for all multivectors	(i) stays	2 number			1
+G3.lean	G3.scalarProduct_add_left	a law of the scalar product, for all multivectors	(i) stays	3 number			1
+G3.lean	G3.scalarProduct_sub_left	a law of the scalar product, for all multivectors	(i) stays	3 number			1
+G3.lean	G3.scalarProduct_smul_left	a law of the scalar product, for all multivectors	(i) stays	2 number			1
+G3.lean	G3.scalarProduct_add_right	a law of the scalar product, for all multivectors	(i) stays	3 number			1
+G3.lean	G3.scalarProduct_sub_right	a law of the scalar product, for all multivectors	(i) stays	3 number			1
+G3.lean	G3.scalarProduct_smul_right	a law of the scalar product, for all multivectors	(i) stays	2 number			1
+G3.lean	G3.scalarProduct_vec	the link between the two products	(i) stays	1 number			1
+G3.lean	G3.inner_vec	the link between the two products	(i) stays	1 wrapped	both		1
+G3.lean	G3.dot_vec	the link between the two products	(i) stays	1 wrapped			0
+G3.lean	G3.dot_s_vec	the link between the two products	(i) stays	1 number			0
+G3.lean	G3.dot_eq_zero_iff	the link between the two products	(i) stays	1 zero			0
+G3.lean	G3.dot_ne_zero_iff	the link between the two products	(i) stays	1 zero			0
+Gn.lean	Gn.inner_vec	the link between the two products	(i) stays	1 number			2
+Gn.lean	Gn.dot_vec	the link between the two products	(i) stays	1 number			0
+Gn.lean	Gn.scalarProduct_comm	a law of the scalar product, for all multivectors	(i) stays	2 number			2
+Gn.lean	Gn.scalarProduct_self	the dot product of two vectors is meant	(iii) (dot a b).s	1 number			1
+Gn.lean	Gn.scalarProduct_add_left	a law of the scalar product, for all multivectors	(i) stays	3 number			1
+Gn.lean	Gn.scalarProduct_sub_left	a law of the scalar product, for all multivectors	(i) stays	3 number			1
+Gn.lean	Gn.scalarProduct_smul_left	a law of the scalar product, for all multivectors	(i) stays	2 number			1
+Gn.lean	Gn.scalarProduct_add_right	a law of the scalar product, for all multivectors	(i) stays	3 number			1
+Gn.lean	Gn.scalarProduct_sub_right	a law of the scalar product, for all multivectors	(i) stays	3 number			1
+Gn.lean	Gn.scalarProduct_smul_right	a law of the scalar product, for all multivectors	(i) stays	2 number			1
+Gn.lean	Gn.lagrange	the dot product of two vectors is meant	(iii) (dot a b).s	1 number		angle-in-any-dimension.rst,proof-dependencies.rst	0
+Gn.lean	Gn.abs_scalarProduct_le	the dot product of two vectors is meant	(iii) (dot a b).s	1 number			0
+Gn.lean	Gn.mul_add_mul_swap	the dot product of two vectors is meant	(iii) (dot a b).s	1 number			0
+Gn.lean	Gn.scalarProduct_vec	the link between the two products	(i) stays	1 number			1
+GnAngle.lean	Gn.perp_iff_scalarProduct_eq_zero	the dot product of two vectors is meant	(ii) dot a b	1 zero		angle-in-any-dimension.rst	1
+GnAngle.lean	Gn.cos_between_vec	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	1 number			0
+GnAngle.lean	Gn.scalarProduct_eq_magnitude_mul_cos	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	1 number		angle-in-any-dimension.rst	0
+GnG2G3.lean	Gn.toG1_scalarProduct	the scalar product is meant	(i) stays	1 number			0
+GnG2G3.lean	Gn.Dim1.scalarProduct_coords	the link between the two products	(i) stays	1 number			0
+GnG2G3.lean	Gn.toG2_scalarProduct	the scalar product is meant	(i) stays	1 number			0
+GnG2G3.lean	Gn.Dim2.scalarProduct_coords	the link between the two products	(i) stays	1 number			0
+GnG2G3.lean	Gn.toG2_mul_of_vectors	the dot product of two vectors is meant	(ii) dot a b	1 wrapped			0
+GnG2G3.lean	Gn.toG3_scalarProduct	the scalar product is meant	(i) stays	1 number			0
+GnG2G3.lean	Gn.Dim3.scalarProduct_coords	the link between the two products	(i) stays	1 number			0
+GnG2G3.lean	Gn.toG3_mul_of_vectors	the dot product of two vectors is meant	(ii) dot a b	1 wrapped			0
+GnOperations.lean	Gn.project_vec	the dot product of two vectors is meant	(iii) (dot a b).s	1 number	dot		0
+GnOperations.lean	Gn.reject_vec	the dot product of two vectors is meant	(iii) (dot a b).s	1 number			0
+GnOperations.lean	Gn.reflect_vec	the dot product of two vectors is meant	(iii) (dot a b).s	1 number	neither		0
+GnOperations.lean	Gn.Dim2.projection_coefficient	the dot product of two vectors is meant	(iii) (dot a b).s	1 number			0
+GnOperations.lean	Gn.Dim3.projection_coefficient	the dot product of two vectors is meant	(iii) (dot a b).s	1 number			0
+GnWedgeList.lean	Gn.perp_mul_wedgeList	the dot product of two vectors is meant	(ii) dot a b	1 zero			0
+GnWedgeList.lean	Gn.scalarProduct_eq_zero_of_mem_span	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	2 zero			1
+GnWedgeList.lean	Gn.exists_span_add_scalarProduct_eq_zero	the dot product of two vectors is meant	(ii) dot a b	1 zero			1
+GradeProjection.lean	G2.scalarProduct_eq_rVectorPart_zero	the scalar product is meant	(i) stays	1 wrapped			1
+GradeProjection.lean	G3.scalarProduct_eq_rVectorPart_zero	the scalar product is meant	(i) stays	1 wrapped			1
+MathlibBridge.lean	G2.scalarProduct_eq_inner	the link between the two products	(i) stays	1 number			1
+MathlibBridge.lean	G2.scalarProduct_comm_of_inner	the link between the two products	(i) stays	2 number			0
+MathlibBridge.lean	G3.scalarProduct_eq_inner	the link between the two products	(i) stays	1 number			1
+MathlibBridge.lean	G3.scalarProduct_comm_of_inner	the link between the two products	(i) stays	2 number			0
+ReciprocalFrame3D.lean	G3.scalarProduct_reject_plane_reject_line	the dot product of two vectors is meant	(ii) dot a b	1 zero	dot		0
+Rotor.lean	G2.rotorSandwich_preserves_scalarProduct	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	2 number			0
+Rotor.lean	G3.rotorSandwich_preserves_scalarProduct	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	2 number			0
+Sandwich.lean	G2.normSq_eq_scalarProduct_reverse	the scalar product is meant	(i) stays	1 number			0
+Sandwich.lean	G2.scalarProduct_reverse_conj	the scalar product is meant	(i) stays	1 number			1
+Sandwich.lean	G2.scalarProduct_reverse_sandwich	the scalar product is meant	(i) stays	2 number			2
+Sandwich.lean	G2.sandwich_preserves_scalarProduct	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	2 number	dot		0
+Sandwich.lean	G3.normSq_eq_scalarProduct_reverse	the scalar product is meant	(i) stays	1 number			0
+Sandwich.lean	G3.scalarProduct_reverse_conj	the scalar product is meant	(i) stays	1 number			1
+Sandwich.lean	G3.scalarProduct_reverse_sandwich	the scalar product is meant	(i) stays	2 number			2
+Sandwich.lean	G3.sandwich_preserves_scalarProduct	about vectors, stated with no vector hypothesis	stays until its hypotheses are decided	2 number	dot		0

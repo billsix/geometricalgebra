@@ -48,7 +48,7 @@ theorem norm_toE {a : G2} (ha : IsVector a) : ‖toE a‖ = magnitude a := by
   obtain ⟨has, ha12⟩ := ha
   rw [EuclideanSpace.norm_eq, magnitude]
   congr 1
-  simp [toE, Fin.sum_univ_two, normSq, mul_table, reverse_table, has, ha12]; ring
+  simp [toE, Fin.sum_univ_two, magnitudeSquared, mul_table, reverse_table, has, ha12]; ring
 
 /-- Symmetry of the dot, proved by citing Mathlib's `real_inner_comm` through the bridge. It repeats
     `scalarProduct_comm` on purpose: the same fact reached through Mathlib's inner product. -/
@@ -56,8 +56,9 @@ theorem scalarProduct_comm_of_inner {a b : G2} (ha : IsVector a) (hb : IsVector 
   rw [scalarProduct_eq_inner ha hb, scalarProduct_eq_inner hb ha, real_inner_comm]
 
 /-- **Cauchy–Schwarz** on 𝒢₂ vectors, by citing Mathlib's `abs_real_inner_le_norm` through the bridge. -/
-theorem abs_scalarProduct_le_magnitude_mul {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    |scalarProduct a b| ≤ magnitude a * magnitude b := by
+theorem abs_dot_le_magnitude_mul {a b : G2} (ha : IsVector a) (hb : IsVector b) :
+    |(dot a b).s| ≤ magnitude a * magnitude b := by
+  rw [dot_s_vec ha hb]
   rw [scalarProduct_eq_inner ha hb, ← norm_toE ha, ← norm_toE hb]
   exact abs_real_inner_le_norm _ _
 
@@ -91,14 +92,15 @@ theorem norm_toE {a : G3} (ha : IsVector a) : ‖toE a‖ = magnitude a := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   rw [EuclideanSpace.norm_eq, magnitude]
   congr 1
-  simp [toE, Fin.sum_univ_three, normSq, mul_table, reverse_table, has, ha12, ha13, ha23, ha123]; ring
+  simp [toE, Fin.sum_univ_three, magnitudeSquared, mul_table, reverse_table, has, ha12, ha13, ha23, ha123]; ring
 
 theorem scalarProduct_comm_of_inner {a b : G3} (ha : IsVector a) (hb : IsVector b) : scalarProduct a b = scalarProduct b a := by
   rw [scalarProduct_eq_inner ha hb, scalarProduct_eq_inner hb ha, real_inner_comm]
 
 /-- **Cauchy–Schwarz** on 𝒢₃ vectors, by citing Mathlib's `abs_real_inner_le_norm`. -/
-theorem abs_scalarProduct_le_magnitude_mul {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    |scalarProduct a b| ≤ magnitude a * magnitude b := by
+theorem abs_dot_le_magnitude_mul {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    |(dot a b).s| ≤ magnitude a * magnitude b := by
+  rw [dot_s_vec ha hb]
   rw [scalarProduct_eq_inner ha hb, ← norm_toE ha, ← norm_toE hb]
   exact abs_real_inner_le_norm _ _
 
@@ -132,10 +134,10 @@ theorem toF_cross {a b : G3} (ha : IsVector a) (hb : IsVector b) :
 
 /-- **The signed volume is a determinant:** `signedVolume a b c = det ![a, b, c]`, through Mathlib's
     `triple_product_eq_det` (`a ⬝ᵥ (b ⨯₃ c) = det ![a, b, c]`) and the from-scratch
-    `scalarProduct_cross_eq_signedVolume`. -/
+    `dot_cross_eq_signedVolume`. -/
 theorem signedVolume_eq_det {a b c : G3} (ha : IsVector a) (hb : IsVector b) (hc : IsVector c) :
     signedVolume a b c = Matrix.det ![toF a, toF b, toF c] := by
-  rw [← triple_product_eq_det, ← toF_cross hb hc, ← scalarProduct_cross_eq_signedVolume ha hb hc]
+  rw [← triple_product_eq_det, ← toF_cross hb hc, ← dot_cross_eq_signedVolume ha hb hc, dot_s_vec ha (isVector_cross hb hc)]
   rw [eq_vec_of_isVector ha, eq_vec_of_isVector hb, eq_vec_of_isVector hc, cross_vec]
   simp [scalarProduct, mul_table, toF, vec, dotProduct, Fin.sum_univ_three]
 

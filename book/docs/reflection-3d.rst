@@ -63,10 +63,10 @@ reflection across its normal. The product says it too. Since :math:`B = \vec{\ma
 :math:`B * \vec{\mathbf{x}} * B^{-1} = \vec{\mathbf{n}} * \vec{\mathbf{x}} * \vec{\mathbf{n}}^{-1}`, and the mirror
 is minus either.
 
-The Lean proofs state the reflection across a vector as ``reflectVec_eq``, the plane-versus-normal
-identity as ``reflectPlane_eq_neg_reflectVec_dual``, the two equal products as
+The Lean proofs state the reflection across a vector as ``reflect_eq``, the plane-versus-normal
+identity as ``reflect_eq_neg_reflect_dual``, the two equal products as
 ``biv_sandwich_eq_normal_sandwich`` and the length kept by the mirror as
-``normSq_reflectPlane``, all in ``proofs/GacalcProofs/Reflect.lean``. The
+``magnitudeSquared_reflect_of_isBivector``, all in ``proofs/GacalcProofs/Reflect.lean``. The
 companion notebook computes each form with symbolic coordinates.
 
 .. toctree::
