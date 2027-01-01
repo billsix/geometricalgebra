@@ -82,23 +82,23 @@ theorem wedgeVec_eq_outer (A : Gn n) {v : Gn n} (hv : IsVector v) : wedgeVec A v
     · rw [hv _ h]; simp
   have hR : outer A v C = ∑ r ∈ range (n + 1), ∑ S, if C.card = r + 1 then
       (if S.card = r then (sign S (S ∆ C) : ℝ) * A S * v (S ∆ C) else 0) else 0 := by
-    have h1 : outer A v = ∑ r ∈ range (n + 1), gradePart (r + 1) (gradePart r A * v) := by
+    have h1 : outer A v = ∑ r ∈ range (n + 1), rVectorPart (r + 1) (rVectorPart r A * v) := by
       refine Finset.sum_congr rfl fun r _ => ?_
       rcases Nat.eq_zero_or_pos n with rfl | hn
       · have hv0 : v = 0 := by ext S; exact hv S (by simp [Subsingleton.elim S ∅])
         simp [hv0]
       · rw [Finset.sum_eq_single 1]
-        · simp [gradePart_vec hv]
-        · intro s _ hs; simp [gradePart_vec hv, hs]
+        · simp [rVectorPart_vec hv]
+        · intro s _ hs; simp [rVectorPart_vec hv, hs]
         · intro h; simp at h; omega
-    have happ : (∑ r ∈ range (n + 1), gradePart (r + 1) (gradePart r A * v)) C
-        = ∑ r ∈ range (n + 1), gradePart (r + 1) (gradePart r A * v) C := Finset.sum_apply C _ _
+    have happ : (∑ r ∈ range (n + 1), rVectorPart (r + 1) (rVectorPart r A * v)) C
+        = ∑ r ∈ range (n + 1), rVectorPart (r + 1) (rVectorPart r A * v) C := Finset.sum_apply C _ _
     rw [h1, happ]
     refine Finset.sum_congr rfl fun r _ => ?_
     by_cases h : C.card = r + 1
-    · simp only [gradePart, h, ite_true, mul_apply]
+    · simp only [rVectorPart, h, ite_true, mul_apply]
       exact Finset.sum_congr rfl fun S _ => by split <;> simp
-    · simp [gradePart, h]
+    · simp [rVectorPart, h]
   rw [hL, hR, Finset.sum_comm]
   refine Finset.sum_congr rfl fun S _ => ?_
   rw [Finset.sum_eq_single S.card]

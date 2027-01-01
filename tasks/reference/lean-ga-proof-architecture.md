@@ -178,7 +178,7 @@ The three product names mean in Lean what they mean in Python (`src/gacalc/base.
   product is written `Inner.inner` there (`MathlibBridge.lean`).
 - **Links from `Gn`:** `toG2_scalarProduct`, `toG3_scalarProduct`, `toG2_reverse` and
   `toG3_reverse`, `toG2_inner` and `toG3_inner`, and the `toG1_` set. `Gn.reverse` is a
-  sign for each blade; `Gn.reverse_eq_sum_gradePart` states it as the signed sum over
+  sign for each blade; `Gn.reverse_eq_sum_rVectorPart` states it as the signed sum over
   grades, for every `n`.
 - **The rule** (the maintainer, William Emerison Six <billsix@gmail.com>, 2026-12-31):
   the definition in `G1`, `G2` or `G3` is the general formula with the grades filled in,
@@ -267,7 +267,7 @@ tracked files, made with a throwaway script, and is not a build result.
 | `vec`, `scalar` (`G2`, `G3`), `bivector`, `trivector` (`G3`) | (d) | `vec` (from `Fin n → ℝ`); a number is `k • 1` | `toG1_vec`, `toG2_vec`, `toG3_vec`; none for the others | `vec` 114, `scalar` 34 |
 | `add`, `sub`, `neg`, `smul` | (b), one line per field | `+`, `-`, `•` of the function type | `toG2_add`/`_sub`/`_neg`/`_smul` and the `toG1_` and `toG3_` four, all `rfl` | 134, 55, 29, 196 |
 | `mul` | (a) since 2026-12-31: the sum over pairs of blades, one term each, the table a theorem (`mul_table`) | the `Mul` instance | `toG1_mul`, `toG2_mul`, `toG3_mul`, all multivectors | 224 |
-| `wedge` | (a) since 2026-12-31: `Gn.outer` (H&S eq. 1.22) with the grades filled in, the table a theorem (`wedge_table`) | `outer` (all grades), and `wedge`, a spelling of it; for two vectors `wedge a b` is `gradePart 2 (a * b)` (`Gn.wedge_vec`) | `toG1_outer`, `toG2_outer`, `toG3_outer`, `toG2_wedge`, `toG3_wedge`, all for all multivectors | 85 |
+| `wedge` | (a) since 2026-12-31: `Gn.outer` (H&S eq. 1.22) with the grades filled in, the table a theorem (`wedge_table`) | `outer` (all grades), and `wedge`, a spelling of it; for two vectors `wedge a b` is `rVectorPart 2 (a * b)` (`Gn.wedge_vec`) | `toG1_outer`, `toG2_outer`, `toG3_outer`, `toG2_wedge`, `toG3_wedge`, all for all multivectors | 85 |
 | `scalarProduct` | (a): `(mul a b).s`, the scalar product `⟨A*B⟩₀` of any two multivectors (H&S eq. 1.44), Python's `scalar_product`; its name was `dot` until 2026-12-31 | `scalarProduct`, the same formula `(a*b) ∅` | `toG1_scalarProduct`, `toG2_scalarProduct`, `toG3_scalarProduct`, all multivectors | 61 |
 | `inner`, `dot` | (a) since 2026-12-31: `Gn.inner` (H&S eq. 1.21) with the grades filled in, the table a theorem (`inner_table`); `dot` is `inner` by definition, as in Python | `inner`, `dot` | `toG1_inner`, `toG2_inner`, `toG3_inner`, and `toG1_dot`, `toG2_dot`, `toG3_dot`, all multivectors | not counted |
 | `reverse` | (a) since 2026-12-31: the grade parts summed with the sign `(−1)^(r*(r−1)/2)` on each, the table a theorem (`reverse_table`) | `reverse` (`sign S S * A S`, a sign for each blade) | `toG1_reverse`, `toG2_reverse`, `toG3_reverse` | 101, through `reverse_table` |
@@ -280,7 +280,7 @@ tracked files, made with a throwaway script, and is not a build result.
 
 | Definition | File | Written | `Gn` has | Unfolded by |
 | -- | -- | -- | -- | -- |
-| `rVectorPart` (`G1`, `G2`, `G3`) | `G1.lean`, `G2.lean`, `G3.lean`, above `wedge` | (b): a `match` on `r`, the grade part per field | `gradePart` | 12 |
+| `rVectorPart` (`G1`, `G2`, `G3`) | `G1.lean`, `G2.lean`, `G3.lean`, above `wedge` | (b): a `match` on `r`, the grade part per field | `rVectorPart` | 12 |
 | `evenPart`, `oddPart` | `GradeProjection.lean` | (a) | none (`involute` only) | 2, 2 |
 | `leftContraction`, `rightContraction` (`G2`, `G3`) | `Contractions.lean` | (a): the sum over the grades written out, six terms in `G2` and ten in `G3` | `toG2_leftContraction`, `toG2_rightContraction`, `toG3_leftContraction`, `toG3_rightContraction` | 5, 4 |
 | `area`, `volume` | `Measures.lean` | (a), `magnitude (wedge …)` | `magnitude (wedgeList …)` | 6, 2 |
@@ -365,10 +365,10 @@ chains in the shape of the last row, for all three algebras:
 
 | Theorem | Statement | Proof | Heartbeats (`#count_heartbeats`; the limit is 200000) |
 | -- | -- | -- | -- |
-| `toG2_gradePart` | `toG2 (gradePart r A) = G2.rVectorPart r (toG2 A)` | cases on `r`, then `ext <;> simp` | 5630 |
+| `toG2_rVectorPart` | `toG2 (rVectorPart r A) = G2.rVectorPart r (toG2 A)` | cases on `r`, then `ext <;> simp` | 5630 |
 | `toG2_outer` | `toG2 (outer A B) = G2.wedge (toG2 A) (toG2 B)`, all multivectors, against today's table | two `simp only`, then `ext <;> ring` | 3346 |
 | `toG2_inner` | `toG2 (inner A B)` is the four-term unrolled sum over `r, s ∈ {1, 2}` | the same shape | 4682 |
-| `toG2_outer9` | the same as `toG2_outer`, against a `wedge` written as all nine terms grouped as `∑` unrolls | the definition, the sum written out, `simp only [toG2_add, toG2_gradePart, toG2_mul]`, `rfl`; no coordinates | 279 |
+| `toG2_outer9` | the same as `toG2_outer`, against a `wedge` written as all nine terms grouped as `∑` unrolls | the definition, the sum written out, `simp only [toG2_add, toG2_rVectorPart, toG2_mul]`, `rfl`; no coordinates | 279 |
 
 The last row is the reason the shape of the definition matters to the chain task
 (`tasks/reference/lean-one-step-proof-chains.md`): when the fixed-dimension definition
@@ -1441,8 +1441,8 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 - `Gn.lean` — 𝒢ₙ for every `n`: `Gn.Blade`, `Gn`, the product through `sign` (built from
   `swapSign`), the ring and algebra instances (`mul_assoc`, `one_mul`, `mul_one`),
   `e_mul_e`, the pseudoscalar `I` with `I_sq` (`I² = (−1)^(n choose 2)`), `reverse`
-  (`reverse_mul`) and `involute` (`involute_mul`), `normSq`/`magnitude`, `gradePart`
-  (`eq_sum_gradePart`), `IsVector`, Hestenes' `inner` and `outer`, and for vectors
+  (`reverse_mul`) and `involute` (`involute_mul`), `normSq`/`magnitude`, `rVectorPart`
+  (`eq_sum_rVectorPart`), `IsVector`, Hestenes' `inner` and `outer`, and for vectors
   `scalarProduct` and `wedge`: `mul_eq_dot_add_wedge`, `scalarProduct_comm`,
   `wedge_antisymm`, `dot_is_sym_part`, `wedge_is_antisym_part`, bilinearity,
   `normSq_mul_vec`/`magnitude_mul_vec` (multiplying by a vector multiplies lengths),
@@ -1465,7 +1465,7 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 
 - `GnG2G3.lean` — 𝒢ₙ at `n = 1, 2, 3` is the hand-written algebra: `toG1`/`toG2`/`toG3`
   carry the product (`toG2_mul`), the sum, `toG2_reverse`, `toG2_normSq`,
-  `toG2_scalarProduct`, `toG2_gradePart`, `toG2_outer` and `toG2_inner` for all
+  `toG2_scalarProduct`, `toG2_rVectorPart`, `toG2_outer` and `toG2_inner` for all
   multivectors, and `toG2_wedge`, which is `toG2_outer` under the other name (the same
   names for `G1`, which has no `toG1_wedge`, and `G3`); `ofG1`/`ofG2`/`ofG3` are the
   inverses (`toG2_ofG2`, `ofG2_toG2`); and `Trig.lean`'s numbers are the triangle
@@ -1580,7 +1580,7 @@ angle theorem landed 2026-10-05 (`PlaneRotation3D.lean`), the frames on 2026-11-
 | `Frame.coefficients`, `iter(frame)` | HAS | n = 2, 3: `frame_coefficients_triangular`, `rebuild_second`, `rebuild_third`; the squared lengths `normSq_reject_mul`, `normSq_reject_line_mul`, `normSq_reject_plane_mul`, `prod_normSq_orthogonal`; the peel's `(w·y)/(w·v)` coordinates `peel*_eq_coordinate` (ReciprocalFrame2D/3D) |
 | `are_linearly_independent`, `is_frame` | HAS | two vectors: `wedge_eq_zero_iff_parallel` (Predicates2D/3D); three in 𝒢₃, for a nondegenerate plane: `vol3_eq_zero_iff_inPlane` (ReciprocalFrame3D) |
 | `prefix_blades` | plumbing — no theorem | the prefix wedges `a₁`, `a₁ ∧ a₂`, `vol3` appear inside the theorems above |
-| `gn.py` | PARTIAL | the algebra itself, for every `n`: the product, `e` (`basis_vector` and every blade), `I` with `I_sq` (`unit_pseudoscalar(n)` and its square), `reverse`, `gradePart` (Gn.lean), equal to `G1`/`G2`/`G3` at n = 1, 2, 3 (GnG2G3). `dual(n)` is `Gn.dual`. No theorem: `bases(n)`; `symbolic_multivector` is plumbing |
+| `gn.py` | PARTIAL | the algebra itself, for every `n`: the product, `e` (`basis_vector` and every blade), `I` with `I_sq` (`unit_pseudoscalar(n)` and its square), `reverse`, `rVectorPart` (Gn.lean), equal to `G1`/`G2`/`G3` at n = 1, 2, 3 (GnG2G3). `dual(n)` is `Gn.dual`. No theorem: `bases(n)`; `symbolic_multivector` is plumbing |
 
 ### Which rotation development backs which book page and Python function
 

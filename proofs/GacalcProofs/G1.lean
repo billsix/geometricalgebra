@@ -325,7 +325,7 @@ theorem add_mul (a b c : G1) : mul (add a b) c = add (mul a c) (mul b c) := by
 -- chain
 /-- **The product, expanded by grades:** `a*b = Σ_r Σ_s ⟨a⟩_r*⟨b⟩_s`, four terms. `wedge` keeps
     the grade `r + s` of each term, and `inner` the grade `|r−s|` of the terms with `r` and `s`
-    from 1 up. This is `Gn.mul_eq_sum_gradePart_mul` with the dimension fixed. -/
+    from 1 up. This is `Gn.mul_eq_sum_rVectorPart_mul` with the dimension fixed. -/
 theorem mul_eq_sum_rVectorPart_mul (a b : G1) :
     mul a b =
       add

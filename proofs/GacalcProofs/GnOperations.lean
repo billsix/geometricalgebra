@@ -53,12 +53,12 @@ theorem scalarProduct_eq_scalarPart_mul (A B : Gn n) : scalarProduct A B = scala
 /-- The even part `A⁺ = ⟨A⟩₀ + ⟨A⟩₂ + …`: the sum of the even-grade parts. gacalc's `even_part`;
     its coordinate forms are `G2.evenPart` and `G3.evenPart` (`toG2_evenPart`, `toG3_evenPart`). -/
 noncomputable def evenPart (A : Gn n) : Gn n :=
-  ∑ r ∈ range (n + 1), if Even r then gradePart r A else 0
+  ∑ r ∈ range (n + 1), if Even r then rVectorPart r A else 0
 
 /-- The odd part `A⁻ = ⟨A⟩₁ + ⟨A⟩₃ + …`: the sum of the odd-grade parts. gacalc's `odd_part`; its
     coordinate forms are `G2.oddPart` and `G3.oddPart` (`toG2_oddPart`, `toG3_oddPart`). -/
 noncomputable def oddPart (A : Gn n) : Gn n :=
-  ∑ r ∈ range (n + 1), if Even r then 0 else gradePart r A
+  ∑ r ∈ range (n + 1), if Even r then 0 else rVectorPart r A
 
 /-- `normalize A = A/|A|`: `A` rescaled to magnitude 1. gacalc's `normalize`; its coordinate forms
     are `G2.normalize` and `G3.normalize` (`toG2_normalize`, `toG3_normalize`). -/
@@ -113,7 +113,7 @@ noncomputable def rotorFromVectors (a b : Gn n) : Gn n := normalize (versorFromV
     (`toG2_leftContraction`, `toG3_leftContraction`). -/
 noncomputable def leftContraction (A B : Gn n) : Gn n :=
   ∑ r ∈ range (n + 1), ∑ s ∈ range (n + 1),
-    if r ≤ s then gradePart (s - r) (gradePart r A * gradePart s B) else 0
+    if r ≤ s then rVectorPart (s - r) (rVectorPart r A * rVectorPart s B) else 0
 
 /-- The **right contraction** `A ⌊ B` (Taylor 2021 p. 103): `⟨⟨A⟩_r*⟨B⟩_s⟩_(r−s)` summed over the
     grades with `s ≤ r`. gacalc's `right_contraction`; its coordinate forms are
@@ -121,7 +121,7 @@ noncomputable def leftContraction (A B : Gn n) : Gn n :=
     `toG3_rightContraction`). -/
 noncomputable def rightContraction (A B : Gn n) : Gn n :=
   ∑ r ∈ range (n + 1), ∑ s ∈ range (n + 1),
-    if s ≤ r then gradePart (r - s) (gradePart r A * gradePart s B) else 0
+    if s ≤ r then rVectorPart (r - s) (rVectorPart r A * rVectorPart s B) else 0
 
 /-- The outer product of a list, from the left: `a₁∧a₂∧…∧aₖ`, and `1` for no factors. gacalc
     folds `^` over a list the same way (`frame.all_wedged_except_the_kth`). -/

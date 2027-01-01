@@ -26,8 +26,8 @@ notebook).
   the model for them.
 - Beside the chain `outer_vec_coords`, the short proofs of the same path stay:
   `Gn.outer_vec` (a case split: on two vectors the outer product is
-  `gradePart 2 (a * b)`) and `Gn.toG2_wedge` (`toG2_outer` under the name `wedge`, which
-  in `Gn` is a spelling of `outer`). Neither shows an intermediate expression; the
+  `rVectorPart 2 (a * b)`) and `Gn.toG2_wedge` (`toG2_outer` under the name `wedge`,
+  which in `Gn` is a spelling of `outer`). Neither shows an intermediate expression; the
   chains cite the second.
 
 ## The rule
@@ -42,10 +42,11 @@ fact. Each `calc` step is an equality, and its justification is one of:
    group of facts**. A group is one idea a student would say in a sentence. The groups
    met so far:
    - write a sum out (`sum_range_three`);
-   - a vector's other grade parts are 0 (`gradePart_of_isVector_of_ne`);
+   - a vector's other grade parts are 0 (`rVectorPart_of_isVector_of_ne`);
    - arithmetic with 0 and 1 (`zero_mul`, `mul_zero`, `mul_one`, `one_smul`,
-     `neg_one_smul`, `smul_zero`, `neg_zero`, `gradePart_zero`, `add_zero`, `zero_add`);
-   - a vector is its own grade-1 part (`gradePart_one_of_isVector`);
+     `neg_one_smul`, `smul_zero`, `neg_zero`, `rVectorPart_zero`, `add_zero`,
+     `zero_add`);
+   - a vector is its own grade-1 part (`rVectorPart_one_of_isVector`);
    - a vector in coordinates (`vector_eq_coords`);
    - the product distributes (`add_mul`, `mul_add`);
    - numbers move to the front (`smul_mul_smul_comm`);
@@ -55,15 +56,16 @@ fact. Each `calc` step is an equality, and its justification is one of:
    - a grade part as a list of coefficients (`rVectorPart_0`, …, `rVectorPart_above`);
    - the coefficient of `1` in a basis blade (`one_apply_empty`, `e_apply_empty`);
    - the sign the reverse gives a grade (`reverse_sign_0`, …);
-   - the grade part is linear (`gradePart_add`, `gradePart_smul`, `gradePart_neg`);
-   - the grade of a basis blade (`gradePart_e_of_card`, `gradePart_e_of_card_ne`);
+   - the grade part is linear (`rVectorPart_add`, `rVectorPart_smul`,
+     `rVectorPart_neg`);
+   - the grade of a basis blade (`rVectorPart_e_of_card`, `rVectorPart_e_of_card_ne`);
    - two vectors: which number, multivector or part an operation gives (`inner_vec`,
      `outer_vec`, `project_vec`, `reject_vec`);
    - a sum as a list (`sum_cons`, `sum_nil`, with `add_assoc`, `add_zero`, `zero_add`,
      `neg_zero`): writing a sum as a list, or adding a list up. How the terms are
      grouped does not matter, and adding 0 changes nothing;
    - the basis blades times the pseudoscalar (`e1_mul_e12`, …);
-   - change of representation (`toG2_add`, `toG2_smul`, `toG2_mul`, `toG2_gradePart`,
+   - change of representation (`toG2_add`, `toG2_smul`, `toG2_mul`, `toG2_rVectorPart`,
      `toG2_e12`).
 4. `by ring` or `by module`, only on the step that collects real-number or vector-space
    arithmetic at the bottom of a chain. `ring` proves an equation from the laws of a
@@ -112,7 +114,7 @@ Every one is marked `-- chain`; `git grep -A3 -- '-- chain' proofs` lists them.
 | Theorem | From | To |
 | -- | -- | -- |
 | `mul_coords` | the product of two vectors written in the basis | a number and a multiple of each `eᵢ*eⱼ` |
-| `gradePart_two_mul_coords` | the grade-2 part of that product | the multiples of `eᵢ*eⱼ` |
+| `rVectorPart_two_mul_coords` | the grade-2 part of that product | the multiples of `eᵢ*eⱼ` |
 | `outer_vec_coords` | `outer a b`, H&S eq. 1.22 | the same multiples of `eᵢ*eⱼ` |
 | `scalarProduct_coords` | `scalarProduct a b`, H&S eq. 1.44 | `a₁*b₁ + a₂*b₂` |
 | `inner_vec_coords` | `inner a b` | that number times `1` |
@@ -148,7 +150,7 @@ in each of the eight fields of `G3`.
 
 The wedge of two vectors of the plane was built in a scratch file on 2026-12-31, before
 the shared links were in the tree, to find out what Lean requires. It held the
-distributing steps in `gradePart_two_mul_coords` and ended in `toG2_outer_vec`, whose
+distributing steps in `rVectorPart_two_mul_coords` and ended in `toG2_outer_vec`, whose
 last step was an `ext <;> simp`; the chains above need no such step. The next section
 and "Measurements" are about that file.
 
@@ -161,7 +163,7 @@ and 4 for the link.
 | -- | -- | -- |
 | the definition of the outer product | 1, `rfl` | passes as written; `range (2 + 1)` and `range 3` are the same by definition |
 | vectors: the other grades are 0 | 3 | forced apart: write the sum out (9 terms); replace four grade parts by 0; arithmetic with 0 (five names) |
-| a vector is its own grade-1 part | 1 | passes; Lean also accepts `gradePart (1 + 1)` for `gradePart 2` here without a step, because `rw` closes the goal by `rfl` |
+| a vector is its own grade-1 part | 1 | passes; Lean also accepts `rVectorPart (1 + 1)` for `rVectorPart 2` here without a step, because `rw` closes the goal by `rfl` |
 | `n = 2`: a vector in coordinates | 1 | passes, with a lemma that did not exist (`vector_eq_coords`) |
 | the product distributes | 2 | forced apart: distribute (`add_mul`, `mul_add`), then move the numbers to the front (`smul_mul_smul_comm`) |
 | `eᵢ*eᵢ = 1`, `e₂*e₁ = −e₁*e₂` | 1 | passes, with four lemmas that did not exist |
@@ -186,19 +188,19 @@ are in each algebra's own file.
 
 | Group | Fact | Where |
 | -- | -- | -- |
-| a multivector is the sum of its grade parts (H&S eq. 1.9) | `Gn.eq_sum_gradePart`; `eq_sum_rVectorPart` | `Gn.lean`; `G1`/`G2`/`G3.lean`, below `rVectorPart` |
-| the product, expanded by grades | `Gn.mul_eq_sum_gradePart_mul`; `mul_eq_sum_rVectorPart_mul` | `Gn.lean`; `G1`/`G2`/`G3.lean`, below `mul_add` and `add_mul` |
+| a multivector is the sum of its grade parts (H&S eq. 1.9) | `Gn.eq_sum_rVectorPart`; `eq_sum_rVectorPart` | `Gn.lean`; `G1`/`G2`/`G3.lean`, below `rVectorPart` |
+| the product, expanded by grades | `Gn.mul_eq_sum_rVectorPart_mul`; `mul_eq_sum_rVectorPart_mul` | `Gn.lean`; `G1`/`G2`/`G3.lean`, below `mul_add` and `add_mul` |
 | write a sum out | `Gn.sum_range_two`, `sum_range_three`, `sum_range_four` | `GnG2G3.lean` |
 | specialize `n` over blades | `Gn.sum_blade1`, `sum_blade2`, `sum_blade3`, `univ_blade1`, `univ_blade2`, `univ_blade3` | `GnG2G3.lean` |
-| a vector's grade parts | `Gn.gradePart_one_of_isVector`, `gradePart_of_isVector_of_ne` | `Gn.lean`; `gradePart_vec` holds both in one `if` and is a `simp` lemma, not a step |
+| a vector's grade parts | `Gn.rVectorPart_one_of_isVector`, `rVectorPart_of_isVector_of_ne` | `Gn.lean`; `rVectorPart_vec` holds both in one `if` and is a `simp` lemma, not a step |
 | a vector in coordinates | `Gn.Dim1.vector_eq_coords`, and the same in `Dim2` and `Dim3` | `GnG2G3.lean` |
 | the basis products | `Gn.Dim2.e1_mul_e1`, `e1_mul_e2`, …; `Gn.Dim3.e1_mul_e1`, …; `Gn.e_empty : e ∅ = 1` | `GnG2G3.lean`; `Gn.e_mul_e` is the general rule and needs two `decide` facts and a cast |
 | linearity of the product | `add_mul`, `mul_add`, `smul_mul_smul_comm` | Mathlib, through `Gn`'s `Ring` and `Algebra` instances |
-| linearity of the grade part | `Gn.gradePart_add`, `gradePart_smul`, `gradePart_neg` | `Gn.lean` |
-| the grade of a blade | `Gn.gradePart_e_of_card`, `gradePart_e_of_card_ne` | `Gn.lean` |
+| linearity of the grade part | `Gn.rVectorPart_add`, `rVectorPart_smul`, `rVectorPart_neg` | `Gn.lean` |
+| the grade of a blade | `Gn.rVectorPart_e_of_card`, `rVectorPart_e_of_card_ne` | `Gn.lean` |
 | linearity of the reverse | `Gn.reverse_add`, `reverse_sub`, `reverse_smul`, `reverse_one` | `Gn.lean` |
-| the reverse by grades (H&S eq. 1.19) | `Gn.reverse_eq_sum_gradePart` | `Gn.lean` |
-| change of representation | `Gn.toG2_add`/`_sub`/`_neg`/`_smul` (`rfl`), `toG2_mul`, `toG2_one`, `toG2_reverse`, `toG2_normSq`, `toG2_magnitude`, `toG2_scalarProduct`, `toG2_gradePart`, `toG2_outer`, `toG2_inner`, `toG2_dot`, `toG2_e1`, `toG2_e2`, `toG2_e12`, `toG2_vec`, `isVector_toG2`, `isVector_ofG2`, and the `toG1_` and `toG3_` sets | `GnG2G3.lean` |
+| the reverse by grades (H&S eq. 1.19) | `Gn.reverse_eq_sum_rVectorPart` | `Gn.lean` |
+| change of representation | `Gn.toG2_add`/`_sub`/`_neg`/`_smul` (`rfl`), `toG2_mul`, `toG2_one`, `toG2_reverse`, `toG2_normSq`, `toG2_magnitude`, `toG2_scalarProduct`, `toG2_rVectorPart`, `toG2_outer`, `toG2_inner`, `toG2_dot`, `toG2_e1`, `toG2_e2`, `toG2_e12`, `toG2_vec`, `isVector_toG2`, `isVector_ofG2`, and the `toG1_` and `toG3_` sets | `GnG2G3.lean` |
 
 **`Gn.Dim1`, `Gn.Dim2` and `Gn.Dim3`** are namespaces for the facts whose names would
 collide: the basis products and `vector_eq_coords` have the same name in each. Opening
@@ -217,13 +219,13 @@ symmetric differences, a `simp only` with the four signs, then `push_cast; ring`
 | Result | `Gn` statement | Coordinate statement | Links | State |
 | -- | -- | -- | -- | -- |
 | the geometric product | `mul_apply` (the definition) | `G1.mul`, `G2.mul`, `G3.mul` (sums over pairs of blades; `mul_table`) | `toG1_mul`, `toG2_mul`, `toG3_mul` | the links exist as table proofs; on two vectors, the chain `mul_coords` |
-| the grade part | `gradePart` | `rVectorPart` | `toG2_gradePart` and its twins | link exists |
+| the grade part | `rVectorPart` | `rVectorPart` | `toG2_rVectorPart` and its twins | link exists |
 | the outer product, any grades | `outer` | `wedge`, `wedge_table` | `toG2_outer` and its twins | chains, `n = 1, 2, 3` |
 | the wedge of two vectors | `outer_vec`, `wedge` | `G2.wedge` on vectors | `outer_vec_coords`, `toG2_outer_coords` | chains, `n = 2, 3` |
 | the scalar product of two vectors | `scalarProduct`, `scalarProduct_vec` (`∑ i, x i * y i`) | `G2.scalarProduct_vec`, `G3.scalarProduct_vec` | `scalarProduct_coords`, `toG2_scalarProduct` | chains, `n = 1, 2, 3` |
 | the inner product, any grades | `inner`; `inner_vec` | `inner`, `inner_table` | `toG2_inner`, `inner_vec_coords` | chains, `n = 1, 2, 3` |
 | `a*b = a·b + a∧b` | `Gn.mul_eq_dot_add_wedge` | `G2.mul_eq_dot_add_wedge`, `G3.mul_eq_dot_add_wedge` | `toG2_mul_of_vectors`, `toG3_mul_of_vectors` | chains across, `n = 2, 3`; the `G2` and `G3` theorems keep their own coordinate proofs |
-| the reverse | `reverse`, `reverse_eq_sum_gradePart`, `reverse_mul` | `reverse`, `reverse_table`, `reverse_mul` | `toG2_reverse` and its twins | chains, `n = 1, 2, 3` |
+| the reverse | `reverse`, `reverse_eq_sum_rVectorPart`, `reverse_mul` | `reverse`, `reverse_table`, `reverse_mul` | `toG2_reverse` and its twins | chains, `n = 1, 2, 3` |
 | `\|A\|²`, the magnitude | `normSq`, `normSq_eq_sum` | `G2.normSq`, `normSq_eq_sum_sq` | `toG2_normSq`, `toG2_magnitude` | links exist, and `toG2_normSq` is already four rewrites |
 | `I²` | `Gn.I_sq` | `G1.I_sq`, `G2.I_sq`, `G3.I_sq` | `toG2 I = G2.I` missing | one link missing |
 | Lagrange, Cauchy–Schwarz | `Gn.lagrange`, `abs_scalarProduct_le` | `lagrange_2d`, `lagrange_property` | the dot and wedge links | after those |
@@ -244,7 +246,7 @@ reports in the unit of `maxHeartbeats`, whose default limit is 200000.
 
 | Proof | Heartbeats |
 | -- | -- |
-| `gradePart_two_mul_coords` (chain, 6 steps) | 4055 |
+| `rVectorPart_two_mul_coords` (chain, 6 steps) | 4055 |
 | `outer_vec_coords` (chain, 7 steps) | 1864 |
 | `toG2_outer_vec` (chain, 4 steps) | 2046 |
 | the three together | 7965 |
@@ -281,7 +283,7 @@ for").
   it grows further.
 - **One name per statement.** Where a theorem with the chain's statement exists
   (`toG2_wedge`), the chain replaces its proof. `outer_vec_coords` and
-  `gradePart_two_mul_coords` are new statements, not second names for old ones.
+  `rVectorPart_two_mul_coords` are new statements, not second names for old ones.
 - **The three forms.** A `calc` step, a `show_equal` step and an `&=` line can
   correspond one to one: the worked chain's comments are already the right-hand column
   of the task's sketch. The `twin:` tag is per theorem; a per-step mark would be new.

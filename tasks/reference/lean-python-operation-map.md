@@ -40,7 +40,7 @@ operations whose coordinate forms are in files those two do not import).
 | `unit_pseudoscalar` |  | `I` | `I`, `I_inv` in each | `toG1_I`, `toG2_I`, `toG3_I`, and `_inverse_I` | complete |
 | `+`, `-`, unary `-`, a number times |  | the function type's | `add`, `sub`, `neg`, `smul` | `toG1_add` … `toG3_smul`, all | complete |
 | `*` (geometric product) |  | the `Mul` instance | `mul` | `toG1_mul`, `toG2_mul`, `toG3_mul`, all | complete |
-| `r_vector_part` |  | `gradePart` | `rVectorPart` | `toG1_gradePart`, `toG2_gradePart`, `toG3_gradePart`, all | name: `gradePart` and `rVectorPart` against `r_vector_part` |
+| `r_vector_part` |  | `rVectorPart` | `rVectorPart` | `toG1_rVectorPart`, `toG2_rVectorPart`, `toG3_rVectorPart`, all | complete |
 | `scalar_part` |  | `scalarPart` (`GnOperations.lean`) | the field `.s` | `toG1_scalarPart`, `toG2_scalarPart`, `toG3_scalarPart`, all | complete |
 | `even_part`, `odd_part` |  | `evenPart`, `oddPart` (`GnOperations.lean`) | — / `evenPart`, `oddPart` (`GradeProjection.lean`) | `toG2_evenPart`, `toG2_oddPart`, `toG3_evenPart`, `toG3_oddPart`, all | complete |
 | `reverse` | p. 5, 1.19 | `reverse` | `reverse` | `toG1_reverse`, `toG2_reverse`, `toG3_reverse`, all | complete |
@@ -122,7 +122,7 @@ same name.
   Lean form at all.
 - **Names that differ from Python's:** `bisector` (`halfway_vector`),
   `proj`/`project_onto` (`project`), `reflectVec`/`reflectPlane` (`reflect`), `normSq`
-  (`magnitude_squared`), `gradePart`/`rVectorPart` (`r_vector_part`).
+  (`magnitude_squared`).
 - **`G1`** has the algebra and its ties, and none of the operations of the later files.
 - **`G3.project_onto` is `G3.proj` with another name:** both are
   `mul (inner b a) (inverse a)`, and each has its own tie to `Gn.project`.
