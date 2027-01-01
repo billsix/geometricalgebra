@@ -137,6 +137,39 @@ from `inventory.py`) beside itself.
   Form (ii) or (iii) needs `IsVector` for both operands to rewrite with `inner_vec`, so
   those forms need these theorems first.
 
+### 2. A class for each theorem (2027-01-01)
+
+`python3 tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/classify.py`
+reads the inventory and writes `data/classification.tsv` and `data/classification.md`.
+All 166 have a class; none is undecided.
+
+| Class | Theorems | How it is recognized |
+| -- | -- | -- |
+| The dot product of two vectors is meant | 74 | every operand of every use is a vector by a hypothesis, a `vec` literal or an operation with an `isVector_` theorem |
+| The dot product of two vectors, one with no theorem that it is a vector | 16 | the same, and an operand is `reject …`, `proj_plane …`, `comb …` or one of the other four of finding 1 |
+| About vectors, stated with no vector hypothesis | 29 | an operand is a variable with no `IsVector` hypothesis: the statement is true for all multivectors and its page is about vectors |
+| A law of the scalar product, for all multivectors | 21 | `scalarProduct_comm` and the six `_add`/`_sub`/`_smul` laws, in `G2`, `G3` and `Gn` |
+| The link between the two products | 15 | `inner_vec`, `scalarProduct_vec`, `scalarProduct_coords`, and the two against Mathlib's inner product |
+| The scalar product is meant | 11 | an operand is a product or a reverse (`scalarProduct (mul R X) (reverse R)`), or the theorem is about the operation on any multivector (`toG2_scalarProduct`, `scalarProduct_eq_rVectorPart_zero`, `normSq_eq_scalarProduct_reverse`) |
+
+The three sources the task names, as read:
+
+- **Python twins.** 33 of the 166 carry a `twin:` tag. In the 40 lines after each Python
+  tag, 11 write `.dot(`, 3 write both `.dot(` and `scalar_product(`, and 19 write
+  neither (they call the named operation: `project`, `reject`, `reciprocal_frame`). None
+  writes `scalar_product` alone. Across `src`, `tests` and `notebooks`,
+  `.dot(…).scalar_part()` appears 110 times and `scalar_product(` 19 times, 8 of those
+  in its own definition and doctests.
+- **Book pages.** 45 of the 166 are named on a page of `book/docs/`. Every one of those
+  pages writes the product of two vectors with `\cdot`; perpendicular is
+  `\vec{\mathbf{u}} \cdot \vec{\mathbf{v}} = 0` (`orthogonal.rst`, `projection.rst`).
+- **Hestenes.** The scalar product `A ∗ B` (eq. 1.44) enters with the reverse, as in the
+  magnitude `|A|² = A† ∗ A`. That is the 11 of the last row and no other. For two
+  vectors he writes `a · b` (eq. 1.1 to 1.8).
+
+So the three sources agree, and the class follows from the operands: where both are
+vectors, the dot product is meant.
+
 ## Open questions
 
 None until the investigation reports. It will end with at least: which of forms (i),
