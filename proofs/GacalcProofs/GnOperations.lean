@@ -68,6 +68,19 @@ noncomputable def evenPart (A : Gn n) : Gn n :=
 noncomputable def oddPart (A : Gn n) : Gn n :=
   ∑ r ∈ range (n + 1), if Even r then 0 else rVectorPart r A
 
+/-- `R` is **even**: it is its own even part. In 𝒢₂ and 𝒢₃ every nonzero even multivector is a versor
+    (a product of vectors), which is why its coordinate forms are named `G2.IsEvenVersor` and
+    `G3.IsEvenVersor` (`isEven_iff_isEvenVersor_toG2`, `isEven_iff_isEvenVersor_toG3`). From 𝒢₄ on it
+    need not be: `1 + e₁₂₃₄` is even, and it is not a product of vectors. -/
+def IsEven (R : Gn n) : Prop := evenPart R = R
+
+/-- `R` is a **rotor**: even, with `R*R̃ = 1`, and its sandwich `R*v*R̃` takes vectors to vectors. In
+    𝒢₂ and 𝒢₃ the last condition holds for every even `R`, and `R*R̃ = 1` says no more than `|R| = 1`,
+    so `G2.IsRotor` and `G3.IsRotor` ask for an even `R` of magnitude 1
+    (`isRotor_iff_isRotor_toG2`, `isRotor_iff_isRotor_toG3`). -/
+def IsRotor (R : Gn n) : Prop :=
+  IsEven R ∧ R * reverse R = 1 ∧ ∀ v : Gn n, IsVector v → IsVector (rotorSandwich R v)
+
 /-- `normalize A = A/|A|`: `A` rescaled to magnitude 1. gacalc's `normalize`; its coordinate forms
     are `G2.normalize` and `G3.normalize` (`toG2_normalize`, `toG3_normalize`). -/
 noncomputable def normalize (A : Gn n) : Gn n := (1 / magnitude A) • A

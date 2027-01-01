@@ -911,6 +911,72 @@ theorem toG3_rotorSandwich (R A : Gn 3) :
     -- which is the definition there
     _ = G3.rotorSandwich (toG3 R) (toG3 A) := rfl
 
+/-! ## The even multivector and the rotor -/
+
+/-- **Even in 𝒢₂:** a multivector is its own even part exactly when `G2.IsEvenVersor` says its odd
+    coefficients are 0. -/
+theorem isEven_iff_isEvenVersor_toG2 {R : Gn 2} : IsEven R ↔ G2.IsEvenVersor (toG2 R) := by
+  constructor
+  · intro h
+    have h' : G2.evenPart (toG2 R) = toG2 R := by rw [← toG2_evenPart, h]
+    rw [← h']
+    simp [G2.IsEvenVersor, G2.evenPart, G2.rVectorPart, G2.add, G2.smul, G2.one, G2.e_12]
+  · intro h
+    have h' : toG2 (evenPart R) = toG2 R := by
+      obtain ⟨h1, h2⟩ := h
+      rw [toG2_evenPart]
+      ext <;> simp [G2.evenPart, G2.rVectorPart, G2.add, h1, h2, G2.smul, G2.one, G2.e_12]
+    rw [IsEven, ← ofG2_toG2 (evenPart R), h', ofG2_toG2]
+
+/-- **A rotor in 𝒢₂:** `Gn.IsRotor` is `G2.IsRotor`. Here an even multivector of magnitude 1 has
+    `R*R̃ = 1` and takes vectors to vectors, so `G2.IsRotor` need not ask for either. -/
+theorem isRotor_iff_isRotor_toG2 {R : Gn 2} : IsRotor R ↔ G2.IsRotor (toG2 R) := by
+  constructor
+  · rintro ⟨heven, hunit, -⟩
+    refine ⟨isEven_iff_isEvenVersor_toG2.mp heven, ?_⟩
+    have h : toG2 (R * reverse R) = G2.one := by rw [hunit, toG2_one]
+    rw [toG2_mul, toG2_reverse] at h
+    rw [G2.magnitudeSquared, h]; rfl
+  · intro h
+    refine ⟨isEven_iff_isEvenVersor_toG2.mpr h.1, ?_, fun v hv => ?_⟩
+    · have h' : toG2 (R * reverse R) = toG2 1 := by
+        rw [toG2_mul, toG2_reverse, G2.mul_reverse_self_of_isEvenVersor h.1, h.2, G2.one_smul, toG2_one]
+      rw [← ofG2_toG2 (R * reverse R), h', ofG2_toG2]
+    · have h' := isVector_ofG2 (G2.isVector_rotorSandwich h (isVector_toG2 hv))
+      rwa [← toG2_rotorSandwich, ofG2_toG2] at h'
+
+/-- **Even in 𝒢₃:** a multivector is its own even part exactly when `G3.IsEvenVersor` says its odd
+    coefficients are 0. -/
+theorem isEven_iff_isEvenVersor_toG3 {R : Gn 3} : IsEven R ↔ G3.IsEvenVersor (toG3 R) := by
+  constructor
+  · intro h
+    have h' : G3.evenPart (toG3 R) = toG3 R := by rw [← toG3_evenPart, h]
+    rw [← h']
+    simp [G3.IsEvenVersor, G3.evenPart, G3.rVectorPart, G3.add]
+  · intro h
+    have h' : toG3 (evenPart R) = toG3 R := by
+      obtain ⟨h1, h2, h3, h123⟩ := h
+      rw [toG3_evenPart]
+      ext <;> simp [G3.evenPart, G3.rVectorPart, G3.add, h1, h2, h3, h123]
+    rw [IsEven, ← ofG3_toG3 (evenPart R), h', ofG3_toG3]
+
+/-- **A rotor in 𝒢₃:** `Gn.IsRotor` is `G3.IsRotor`. Here an even multivector of magnitude 1 has
+    `R*R̃ = 1` and takes vectors to vectors, so `G3.IsRotor` need not ask for either. -/
+theorem isRotor_iff_isRotor_toG3 {R : Gn 3} : IsRotor R ↔ G3.IsRotor (toG3 R) := by
+  constructor
+  · rintro ⟨heven, hunit, -⟩
+    refine ⟨isEven_iff_isEvenVersor_toG3.mp heven, ?_⟩
+    have h : toG3 (R * reverse R) = G3.one := by rw [hunit, toG3_one]
+    rw [toG3_mul, toG3_reverse] at h
+    rw [G3.magnitudeSquared, h]; rfl
+  · intro h
+    refine ⟨isEven_iff_isEvenVersor_toG3.mpr h.1, ?_, fun v hv => ?_⟩
+    · have h' : toG3 (R * reverse R) = toG3 1 := by
+        rw [toG3_mul, toG3_reverse, G3.mul_reverse_self_of_isEvenVersor h.1, h.2, G3.one_smul, toG3_one]
+      rw [← ofG3_toG3 (R * reverse R), h', ofG3_toG3]
+    · have h' := isVector_ofG3 (G3.isVector_rotorSandwich h (isVector_toG3 hv))
+      rwa [← toG3_rotorSandwich, ofG3_toG3] at h'
+
 end Gn
 
 end GacalcProofs

@@ -110,7 +110,9 @@ helpers. `Gn` has `involute` (the grade involution; `G2.involute` and `G3.involu
 and `vec` with no Python method of the same name.
 
 `unitPlane` and `planeRotor` are defined in `Gn` and in `G3` (`toG3_unitPlane`,
-`toG3_planeRotor`); Python builds both inside `plane_rotation`.
+`toG3_planeRotor`); Python builds both inside `plane_rotation`. `Gn.IsEven` and
+`Gn.IsRotor` are `IsEvenVersor` and `IsRotor` of `G2` and `G3` for any dimension
+(`isEven_iff_isEvenVersor_toG2`, `isRotor_iff_isRotor_toG2` and the `toG3` two).
 
 ## What the table says
 
