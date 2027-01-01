@@ -29,7 +29,7 @@ maintainer's voice pass is pending" (added 2026-11-09), which this pass removes.
   rotate back; why that is allowed (projection commutes with rotation); a "Stepping up
   to three dimensions" section (the salvaged xy/xz two-plane material); the payoff (no
   product used, so project/reject can later build the product). Cites
-  `proj_rotPlane_equivariant` / `projectNB_eq_proj` in
+  `project_rotPlane_equivariant` / `projectNB_eq_project` in
   `proofs/GacalcProofs/NaturalBasis2D.lean` (2D) and `NaturalBasis.lean` (3D section).
   The figures `nb1`–`nb5` are in; the page's own DRAFT/TODO banners are gone (the
   book-wide draft note stays until the voice pass).

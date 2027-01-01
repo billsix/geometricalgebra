@@ -32,10 +32,10 @@ turns between (``book/docs/proof-rotate-from-a-to-b.rst``); no angle is computed
 The quarter turn is :meth:`gacalc.g2.Vector.rotate_90_degrees`, ``(x, y) -> (-y, x)``.
 
 Proven **equal** to the canonical operations in
-``proofs/GacalcProofs/NaturalBasis.lean``: ``projectNB_eq_proj`` and
+``proofs/GacalcProofs/NaturalBasis.lean``: ``projectNB_eq_project`` and
 ``rejectNB_eq_reject`` transcribe this module (``projectNB`` / ``rejectNB``, built
 on the same 2D rotation) and prove it equals the Hestenes ``proj`` / ``reject``, via
-``proj_onto_x_axis`` (keep-the-x-component IS the projection onto ``|b| * e_1``),
+``project_onto_x_axis`` (keep-the-x-component IS the projection onto ``|b| * e_1``),
 projection-equivariance under each plane rotation, and the rotations' inverses.  The
 derived variants carry an ``_nb`` / ``NB`` suffix in both languages (the stand-in for a
 prime, which is not a legal Python identifier character).
@@ -271,7 +271,7 @@ def project_nb(a: MultiVectorBase, b: MultiVectorBase) -> MultiVectorBase:
     Rotates ``b`` onto the ``e_1`` axis with elementary plane rotations, keeps the
     x-component of the aligned ``a``, and rotates back.  Equal to
     ``a.projected_onto(b)`` (the canonical Hestenes projection); the equality is the
-    theorem ``projectNB_eq_proj`` in ``proofs/GacalcProofs/NaturalBasis.lean``.
+    theorem ``projectNB_eq_project`` in ``proofs/GacalcProofs/NaturalBasis.lean``.
 
     Args:
         a: the vector being projected.

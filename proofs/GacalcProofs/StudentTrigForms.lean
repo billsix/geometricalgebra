@@ -54,9 +54,9 @@ theorem dual_perp {v : G2} (hv : IsVector v) (_hv0 : magnitudeSquared v ≠ 0) :
 /-- **The rejection is perpendicular to what it was rejected from** (cosine 0), 2D — for vectors
     with `a·a ≠ 0` (i.e. `a` nonzero). -/
 theorem reject_perp {a b : G2} (ha : IsVector a) (hb : IsVector b) (haa : dot a a ≠ zero) :
-    cosine (sub b (proj a b)) a = 0 := by
+    cosine (sub b (project a b)) a = 0 := by
   rw [dot_ne_zero_iff ha ha] at haa
-  simp only [cosine_vec (hb.sub (isVector_proj ha hb)) ha, dot_s_vec (hb.sub (isVector_proj ha hb)) ha, ((dot_eq_zero_iff (hb.sub (isVector_proj ha hb)) ha).mp (reject_perp_dot ha hb ((dot_ne_zero_iff ha ha).mpr haa))), zero_div]
+  simp only [cosine_vec (hb.sub (isVector_project ha hb)) ha, dot_s_vec (hb.sub (isVector_project ha hb)) ha, ((dot_eq_zero_iff (hb.sub (isVector_project ha hb)) ha).mp (reject_perp_dot ha hb ((dot_ne_zero_iff ha ha).mpr haa))), zero_div]
 
 /-- **Recover `scalarProduct a b = 0` from `cos(θ) = 0`** (2D), for nonzero vectors. The nonzero guard excludes
     the junk `0/0` case (see the header), making `cos(θ) = 0` as strong as the dot primitive. -/
@@ -97,9 +97,9 @@ theorem cross_perp_right {a b : G3} (ha : IsVector a) (hb : IsVector b)
 /-- **The rejection is perpendicular to what it was rejected from** (cosine 0), 3D — for vectors
     with `a·a ≠ 0`. -/
 theorem reject_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (haa : dot a a ≠ zero) :
-    cosine (sub b (proj a b)) a = 0 := by
+    cosine (sub b (project a b)) a = 0 := by
   rw [dot_ne_zero_iff ha ha] at haa
-  simp only [cosine_vec (hb.sub (isVector_proj ha hb)) ha, dot_s_vec (hb.sub (isVector_proj ha hb)) ha, ((dot_eq_zero_iff (hb.sub (isVector_proj ha hb)) ha).mp (reject_perp_dot ha hb ((dot_ne_zero_iff ha ha).mpr haa))), zero_div]
+  simp only [cosine_vec (hb.sub (isVector_project ha hb)) ha, dot_s_vec (hb.sub (isVector_project ha hb)) ha, ((dot_eq_zero_iff (hb.sub (isVector_project ha hb)) ha).mp (reject_perp_dot ha hb ((dot_ne_zero_iff ha ha).mpr haa))), zero_div]
 
 /-- **Parallel vectors have sine 0**: `sin(a, k·a) = 0` — the outer product of a (nonzero) vector and
     a scalar multiple of it vanishes, so the sine of the angle between them is 0. -/
@@ -132,11 +132,11 @@ theorem dual_wedge_perp_right {a b : G3} (ha : IsVector a) (hb : IsVector b)
 
 /-- **A projection onto a plane is perpendicular to that plane's normal** (cosine 0), for
     vectors. -/
-theorem proj_plane_perp_normal {a b c : G3} (ha : IsVector a) (hb : IsVector b) (hc : IsVector c)
+theorem project_plane_perp_normal {a b c : G3} (ha : IsVector a) (hb : IsVector b) (hc : IsVector c)
     (hn : dot (dual (wedge a b)) (dual (wedge a b)) ≠ zero) :
-    cosine (proj_plane a b c) (dual (wedge a b)) = 0 := by
+    cosine (project_plane a b c) (dual (wedge a b)) = 0 := by
   rw [dot_ne_zero_iff (isVector_dual_of_isBivector (isBivector_wedge ha hb)) (isVector_dual_of_isBivector (isBivector_wedge ha hb))] at hn
-  simp only [cosine_vec (isVector_proj_plane ha hb hc) (isVector_dual_of_isBivector (isBivector_wedge ha hb)), dot_s_vec (isVector_proj_plane ha hb hc) (isVector_dual_of_isBivector (isBivector_wedge ha hb)), ((dot_eq_zero_iff (isVector_proj_plane ha hb hc) (isVector_dual_of_isBivector (isBivector_wedge ha hb))).mp (proj_plane_perp_normal_dot ha hb hc ((dot_ne_zero_iff (isVector_dual_of_isBivector (isBivector_wedge ha hb)) (isVector_dual_of_isBivector (isBivector_wedge ha hb))).mpr hn))), zero_div]
+  simp only [cosine_vec (isVector_project_plane ha hb hc) (isVector_dual_of_isBivector (isBivector_wedge ha hb)), dot_s_vec (isVector_project_plane ha hb hc) (isVector_dual_of_isBivector (isBivector_wedge ha hb)), ((dot_eq_zero_iff (isVector_project_plane ha hb hc) (isVector_dual_of_isBivector (isBivector_wedge ha hb))).mp (project_plane_perp_normal_dot ha hb hc ((dot_ne_zero_iff (isVector_dual_of_isBivector (isBivector_wedge ha hb)) (isVector_dual_of_isBivector (isBivector_wedge ha hb))).mpr hn))), zero_div]
 
 /-! ### 𝒢₃: recovering dot/wedge from the trig form, and the triple product -/
 

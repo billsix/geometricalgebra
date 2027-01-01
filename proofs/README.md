@@ -75,9 +75,9 @@ implementation.
     `cosine (R v R̃) v = cos θ` for in-plane `v`, the normal fixed — what
     `plane_rotation`/`bivector_rotation` do).
   - *Projection, rejection, reflection:* `Projection2D.lean` / `Projection3D.lean`
-    (Hestenes `proj`/`reject`/`project_onto` of a vector onto a vector or (3D) a
-    bivector; rejection ⊥; the wedge sees only the rejection; `project + reject = id`;
-    `proj_plane = project_onto`; Pythagoras for the two parts, 𝒢₂'s in
+    (Hestenes `project`/`reject`/`project` of a vector onto a vector or (3D) a bivector;
+    rejection ⊥; the wedge sees only the rejection; `project + reject = id`;
+    `project_plane = project`; Pythagoras for the two parts, 𝒢₂'s in
     `NaturalBasis2D.lean`); `Reflect.lean` (across a vector: `reflectVec` = projection
     minus rejection `= d*v*d⁻¹`, in 𝒢₂ also rotate, flip, rotate back; in a plane: minus
     the reflection across its normal, and `B*x*B⁻¹ = n*x*n⁻¹`; all isometries).
@@ -85,13 +85,13 @@ implementation.
     plane rotations `rotXY`/`rotXZ`, NOT versors; preserve dot; proj/reject equivariant;
     align `b` to `e₁`; the product from projection; `projectNB`/`rejectNB` = Python
     `project_nb`/`reject_nb` — align, keep the x-component, unalign — proven equal to
-    `proj`/`reject`); `CrossNaturalBasis.lean` (`rotYZ`, `reduceToPlane`, cross
+    `project`/`reject`); `CrossNaturalBasis.lean` (`rotYZ`, `reduceToPlane`, cross
     equivariance, the reduced-frame evaluations); `ProjectionRotation3D.lean` /
     `ProjectionRotation2D.lean` (`projRotation` = Python
     `transforms.projection_rotation`: carries from→to, ⊥ fixed, isometry, and equals the
     versor sandwich); `NaturalBasis2D.lean` (the 2D version, one elementary plane
     rotation `rotPlane`: the quarter turn `rot90` is the product `v*e₁₂`,
-    `projectNB`/`rejectNB` equal `proj`/`reject`).
+    `projectNB`/`rejectNB` equal `project`/`reject`).
   - *Cross, measures, predicates:* `Cross.lean` (`cross = dual (a∧b)`, anticommutative,
     ⊥ both, scalar triple = signed volume — 𝒢₃); `Measures.lean` (area/volume, `|a∧b|²`
     Lagrange form, `|a∧b∧c|² = signedVolume²`); `Predicates2D.lean` /

@@ -90,7 +90,7 @@ need:
   `project_nb`/`reject_nb`**: project/reject a vector onto another by rotating `b` onto
   the `e_1` axis with elementary coordinate-plane rotations, projecting there, and
   rotating back — a deliberate *duplicate* of the canonical Hestenes `project`/`reject`,
-  proven equal in `proofs/GacalcProofs/NaturalBasis.lean` (`projectNB_eq_proj` /
+  proven equal in `proofs/GacalcProofs/NaturalBasis.lean` (`projectNB_eq_project` /
   `rejectNB_eq_reject`). Also `rotation_from_to(from_vector, to_vector)`, the book's 𝒢₂
   direction-to-direction rotation (no general projection, no geometric product) as an
   `InvertibleFunction`, which the projection proof builds on, and

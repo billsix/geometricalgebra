@@ -61,8 +61,8 @@ is the dot product :math:`\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}`, and
 :math:`\vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})` is the wedge
 :math:`\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}`, now with a part in each of the three coordinate
 planes. The companion notebook computes each step with symbolic coordinates; the Lean proofs are
-``project_add_reject`` (``proofs/GacalcProofs/Projection3D.lean``) and ``mul_proj_eq_dot`` and
-``mul_eq_proj_dot_add_reject_wedge`` (``proofs/GacalcProofs/NaturalBasis.lean``).
+``project_add_reject`` (``proofs/GacalcProofs/Projection3D.lean``) and ``mul_project_eq_dot`` and
+``mul_eq_project_dot_add_reject_wedge`` (``proofs/GacalcProofs/NaturalBasis.lean``).
 
 .. toctree::
    :maxdepth: 1

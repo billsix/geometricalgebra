@@ -360,15 +360,15 @@ m.dual()
 #
 # The Lean theorems:
 #
-# - `G3.mul_proj_eq_dot`
-# - `G3.mul_eq_proj_dot_add_reject_wedge`
+# - `G3.mul_project_eq_dot`
+# - `G3.mul_eq_project_dot_add_reject_wedge`
 #
 # Take
 # $\vec{\mathbf{a}} = 1 * \vec{\mathbf{e}}_1 + 2 * \vec{\mathbf{e}}_2 + 2 * \vec{\mathbf{e}}_3$,
 
 # %%
-# twin: GacalcProofs.G3.mul_proj_eq_dot
-# twin: GacalcProofs.G3.mul_eq_proj_dot_add_reject_wedge
+# twin: GacalcProofs.G3.mul_project_eq_dot
+# twin: GacalcProofs.G3.mul_eq_project_dot_add_reject_wedge
 a_num: G = 1 * e_1 + 2 * e_2 + 2 * e_3
 a_num
 

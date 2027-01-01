@@ -10,7 +10,7 @@ import GacalcProofs.Rotor
     gacalc's `transforms.plane_rotation(a, b)(θ)` and `bivector_rotation(B)(θ)` build the half-angle rotor
     `R = cos(θ/2)*1 − sin(θ/2)*i` for the plane's **unit bivector** `i` and apply the reverse sandwich
     `R*v*R̃`. This module proves what that does to an arbitrary vector `v` in 𝒢₃ (the general plane, not
-    only `e₁₂`): split `v` into its in-plane part `v∥ = project_onto i v` and its perpendicular part
+    only `e₁₂`): split `v` into its in-plane part `v∥ = project i v` and its perpendicular part
     `v⊥ = reject i v`; then
 
         R*v*R̃  =  v⊥  +  cos(θ)*v∥  +  sin(θ)*(v ⌋ i),
@@ -96,7 +96,7 @@ theorem isRotor_planeRotor_unitPlane (θ : ℝ) {a b : G3} (ha : IsVector a) (hb
 /-! ### The angle theorem: `R*v*R̃ = v⊥ + cos(θ)*v∥ + sin(θ)*(v ⌋ i)` -/
 
 /-- **The 3D rotor angle theorem (the leaf):** for a unit bivector `i` and a vector `v`,
-    `R*v*R̃ = v⊥ + cos(θ)*v∥ + sin(θ)*(v ⌋ i)` with `R = planeRotor θ i`, `v∥ = project_onto i v`,
+    `R*v*R̃ = v⊥ + cos(θ)*v∥ + sin(θ)*(v ⌋ i)` with `R = planeRotor θ i`, `v∥ = project i v`,
     `v⊥ = reject i v` — the perpendicular part is fixed, the in-plane part is rotated by θ (orientation
     included: `v ⌋ i` is `v∥` turned +90° in the plane). Coordinate leaf: after unfolding (`|i|² = 1`
     makes `i⁻¹ = ĩ`), each vector component is a polynomial identity modulo `cos²(θ/2) + sin²(θ/2) = 1`
@@ -105,7 +105,7 @@ theorem isRotor_planeRotor_unitPlane (θ : ℝ) {a b : G3} (ha : IsVector a) (hb
 theorem rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivector i) (hu : magnitudeSquared i = 1)
     (hv : IsVector v) :
     rotorSandwich (planeRotor θ i) v
-      = add (reject i v) (add (smul (cos θ) (project_onto i v)) (smul (sin θ) (inner_vb v i))) := by
+      = add (reject i v) (add (smul (cos θ) (project i v)) (smul (sin θ) (inner_vb v i))) := by
   have hc : cos θ = cos (θ / 2) ^ 2 - sin (θ / 2) ^ 2 := by
     have h2 := cos_two_mul (θ / 2)
     rw [show (2 : ℝ) * (θ / 2) = θ by ring] at h2
@@ -116,7 +116,7 @@ theorem rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivector i) (hu :
     exact h2
   have hcs : cos (θ / 2) ^ 2 + sin (θ / 2) ^ 2 = 1 := Real.cos_sq_add_sin_sq (θ / 2)
   have hpqr := sum_sq_of_unit_bivector hi hu
-  rw [project_onto_vb_eq hv hi]
+  rw [project_vb_eq hv hi]
   obtain ⟨his, hi1, hi2, hi3, hi123⟩ := hi
   obtain ⟨hvs, hv12, hv13, hv23, hv123⟩ := hv
   simp only [rotorSandwich, planeRotor, reject, inverse, hu, div_one, hc, hs]
@@ -148,10 +148,10 @@ theorem cosine_rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivector i
     (hv : IsVector v) (hin : reject i v = zero) (hvn : magnitudeSquared v ≠ 0) :
     cosine (rotorSandwich (planeRotor θ i) v) v = cos θ := by
   have hun : magnitudeSquared i ≠ 0 := by rw [hu]; exact one_ne_zero
-  have hproj : project_onto i v = v := by
+  have hproj : project i v = v := by
     have h := project_add_reject hi hun hv
     rw [hin] at h
-    have hz : add (project_onto i v) zero = project_onto i v := by
+    have hz : add (project i v) zero = project i v := by
       simp only [add, zero]; ext <;> ring
     rwa [hz] at h
   have hmag : magnitude v * magnitude v = magnitudeSquared v := by rw [← sq, magnitude_sq_eq_magnitudeSquared]

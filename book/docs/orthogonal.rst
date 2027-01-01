@@ -80,7 +80,7 @@ Two orthogonal parts that add up to :math:`\vec{\mathbf{x}}` are the legs of a r
    = |\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})|^2
    + |\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})|^2.
 
-(Lean: ``magnitudeSquared_eq_proj_add_reject`` in ``proofs/GacalcProofs/NaturalBasis2D.lean``.)
+(Lean: ``magnitudeSquared_eq_project_add_reject`` in ``proofs/GacalcProofs/NaturalBasis2D.lean``.)
 
 Orthogonal frames
 -----------------
@@ -99,7 +99,7 @@ multiples are projections, with nothing left over to correct:
 
 Each projection is found by itself, from :math:`\vec{\mathbf{x}}` and one frame vector, the way
 :doc:`projection` found it, so a frame that is orthogonal turns a vector into coordinates one
-coordinate at a time (Lean: ``eq_add_proj_of_perp`` in ``proofs/GacalcProofs/RightTriangle.lean``).
+coordinate at a time (Lean: ``eq_add_project_of_perp`` in ``proofs/GacalcProofs/RightTriangle.lean``).
 
 Any two vectors that are not parallel can be made into such a frame: keep the first, and replace the
 second by its rejection from the first.

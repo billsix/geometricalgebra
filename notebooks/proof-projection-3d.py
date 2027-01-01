@@ -39,7 +39,7 @@
 # a formula for every $\vec{\mathbf{x}}$ and every $\vec{\mathbf{a}}$ that does not lie
 # along $\vec{\mathbf{e}}_3$, and checks that the result is the projection and that
 # projection and rejection add back to $\vec{\mathbf{x}}$. Numbers appear only to draw
-# the figures. The Lean theorems are `projectNB_eq_proj` and `rejectNB_eq_reject` in
+# the figures. The Lean theorems are `projectNB_eq_project` and `rejectNB_eq_reject` in
 # `proofs/GacalcProofs/NaturalBasis.lean`.
 
 # %%

@@ -45,8 +45,8 @@
 # figures.
 
 # %%
-# twin: GacalcProofs.G2.magnitudeSquared_eq_proj_add_reject
-# twin: GacalcProofs.G2.eq_add_proj_of_perp
+# twin: GacalcProofs.G2.magnitudeSquared_eq_project_add_reject
+# twin: GacalcProofs.G2.eq_add_project_of_perp
 import sympy
 
 from gacalc.base import MultiVectorBase, Real

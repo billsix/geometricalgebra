@@ -50,7 +50,7 @@ still resist").
   `calc`/`set`.
 - `Projection3D.lean` — `project_add_reject_coord`, `reject_eq_proj_normal_coord`,
   `project_eq_sub_reject_coord`. Their OBJECT forms are already native; these `_coord`
-  survive only to feed `proj_plane_eq_project_onto` and ProjectionRotation3D's `_coord`.
+  survive only to feed `project_plane_eq_project` and ProjectionRotation3D's `_coord`.
   Removing them needs an `IsBivector (wedge a b)` helper (none exists yet) and
   converting those two consumers first.
 
@@ -91,9 +91,9 @@ These proofs are **not polynomial**, so `obtain`-getters + `ring` doesn't close 
   `magnitudeSquared_normalize`/`magnitude_normalize` as the model — that's the
   prerequisite (see below).
 - **divide-by-`magnitudeSquared(a∧b)` (degree blowup).** The plane-projection family
-  (`reject`/`project_onto` onto `wedge a b`) divides by `magnitudeSquared(a∧b)`, which
-  is **quadratic** in `a,b`; `field_simp` on it cross-multiplies to degree-8 and times
-  out. The `_coord` form exists precisely to prove these on a **literal bivector**
+  (`reject`/`project` onto `wedge a b`) divides by `magnitudeSquared(a∧b)`, which is
+  **quadratic** in `a,b`; `field_simp` on it cross-multiplies to degree-8 and times out.
+  The `_coord` form exists precisely to prove these on a **literal bivector**
   (`bivector p q r`, degree 1) and instantiate — the deliberate blowup-avoidance.
 - **delicate `calc`/`set` capstones.** `projRotation_eq_sandwich`/`_isometry`,
   `key_reverse_sq`, the bisector lemmas, `sandwich_carries_from_to`, `sandwich_fixes_*`,
@@ -240,8 +240,8 @@ green):**
   deleted. `inverse_mul` and `sandwich_comp` also lost their `≠ 0` guards (see
   `tasks/archive/2026/11/25/lean-proofs-remove-extras.md`).
 - `Projection3D.lean`: `project_add_reject_coord`, `reject_eq_proj_normal_coord` and
-  `project_eq_sub_reject_coord` are deleted. `proj_plane_eq_project_onto` now assembles
-  the object lemmas (`reject_eq_proj_normal`, `project_eq_sub_reject`) with
+  `project_eq_sub_reject_coord` are deleted. `project_plane_eq_project` now assembles
+  the object lemmas (`reject_eq_project_normal`, `project_eq_sub_reject`) with
   `isBivector_wedge`, and `ProjectionRotation3D.projRotation_eq_sandwich`'s `hsplit` is
   `project_add_reject` directly.
 - `exists_vec` and `isBivector_wedge` moved from `ProjectionRotation3D.lean` to

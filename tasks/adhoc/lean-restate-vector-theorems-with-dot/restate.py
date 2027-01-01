@@ -216,8 +216,8 @@ def evidence(operand: str, context: Context) -> str:
                 "(isVector_dual_of_isBivector (isBivector_wedge"
                 f" {evidence(wedged[0], context)} {evidence(wedged[1], context)}))"
             )
-        case ("proj_plane", "G3", 3):
-            return "(isVector_proj_plane " + " ".join(
+        case ("project_plane", "G3", 3):
+            return "(isVector_project_plane " + " ".join(
                 evidence(argument, context) for argument in arguments
             ) + ")"
         case ("segmentMidpoint", "G2", 2):

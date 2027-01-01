@@ -95,7 +95,7 @@ not a lesson (2026-11-29,
 - **A reference page states; it does not demonstrate** (William Emerison Six
   <billsix@gmail.com>, 2026-11-30). An equivalent form of the operation is given as one
   formula line followed by where it is proved: a Lean theorem
-  (`` Proof: `mul_proj_eq_dot` in `proofs/GacalcProofs/Bootstrap2D.lean`. ``) or a
+  (`` Proof: `mul_project_eq_dot` in `proofs/GacalcProofs/Bootstrap2D.lean`. ``) or a
   teaching page. Where no proof exists yet the line ends `(proof: to be written)`. No
   cell shows a difference canceling (`show_equal`) and none expands a product term by
   term (`show_mult`): those belong to the teaching pages. A page may show an equivalent

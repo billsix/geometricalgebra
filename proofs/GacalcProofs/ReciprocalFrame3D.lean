@@ -422,7 +422,7 @@ set_option maxRecDepth 8000 in
     same vector. -/
 theorem reject_plane_eq_iterated {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
-    reject (wedge a1 a2) a3 = sub (sub a3 (proj a1 a3)) (proj (reject a1 a2) a3) := by
+    reject (wedge a1 a2) a3 = sub (sub a3 (project a1 a3)) (project (reject a1 a2) a3) := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
@@ -434,8 +434,8 @@ theorem reject_plane_eq_iterated {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVe
   have hww : scalarProduct (reject (vec p1 p2 p3) (vec r1 r2 r3)) (reject (vec p1 p2 p3) (vec r1 r2 r3))
       = crossSq p1 p2 p3 r1 r2 r3 / (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) := by
     rw [← dot_s_vec hwv hwv, dot_self_vec_eq_magnitudeSquared hwv, hw]
-  rw [reject_plane_vec hC, proj_vec_eq (isVector_vec p1 p2 p3) (isVector_vec t1 t2 t3), dot_s_vec (isVector_vec t1 t2 t3) (isVector_vec p1 p2 p3), dot_s_vec (isVector_vec p1 p2 p3) (isVector_vec p1 p2 p3),
-    proj_vec_eq hwv (isVector_vec t1 t2 t3), dot_s_vec (isVector_vec t1 t2 t3) hwv, dot_s_vec hwv hwv]
+  rw [reject_plane_vec hC, project_vec_eq (isVector_vec p1 p2 p3) (isVector_vec t1 t2 t3), dot_s_vec (isVector_vec t1 t2 t3) (isVector_vec p1 p2 p3), dot_s_vec (isVector_vec p1 p2 p3) (isVector_vec p1 p2 p3),
+    project_vec_eq hwv (isVector_vec t1 t2 t3), dot_s_vec (isVector_vec t1 t2 t3) hwv, dot_s_vec hwv hwv]
   rw [hww, reject_line_vec hn]
   simp only [scalarProduct_vec]
   simp only [sub, smul, vec]
@@ -686,7 +686,7 @@ theorem rebuild_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
   rw [h33, div_self hw3, reject_plane_eq_iterated ha1 ha2 ha3 hA,
     ← dot_self_vec_eq_magnitudeSquared ha1, dot_s_vec ha1 ha1, ← dot_self_vec_eq_magnitudeSquared hw2v, dot_s_vec hw2v hw2v, scalarProduct_comm a1 a3,
     scalarProduct_comm (reject a1 a2) a3]
-  rw [proj_vec_eq ha1 ha3, dot_s_vec ha3 ha1, dot_s_vec ha1 ha1, proj_vec_eq hw2v ha3, dot_s_vec ha3 hw2v, dot_s_vec hw2v hw2v]
+  rw [project_vec_eq ha1 ha3, dot_s_vec ha3 ha1, dot_s_vec ha1 ha1, project_vec_eq hw2v ha3, dot_s_vec ha3 hw2v, dot_s_vec hw2v hw2v]
   ext <;> simp only [add, sub, smul] <;> ring
 
 -- twin: GacalcProofs.G3.magnitudeSquared_reject_line_mul

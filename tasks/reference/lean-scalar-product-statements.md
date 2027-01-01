@@ -1,7 +1,7 @@
 # Lean: the theorems stated with `scalarProduct`, by what they mean
 
 **As of:** 2027-01-01, at the end of branch
-`lean-dot-or-scalar-product-and-proj-as-the-general-formula`. The table below is
+`lean-dot-or-scalar-product-and-project-as-the-general-formula`. The table below is
 generated; when theorems are restated, regenerate it and do not edit a row by hand. The
 rule it follows, and the links a restated proof uses, are in
 `tasks/reference/lean-ga-proof-architecture.md` ("Dot or scalar product in a statement

@@ -77,8 +77,8 @@
 # twin: GacalcProofs.G2.invPeel_frameMap
 # twin: GacalcProofs.G2.frameMap_invPeel
 # twin: GacalcProofs.G2.invReciprocal_eq_invPeel
-# twin: GacalcProofs.G2.projectNB_eq_proj
-# twin: GacalcProofs.G2.magnitudeSquared_eq_proj_add_reject
+# twin: GacalcProofs.G2.projectNB_eq_project
+# twin: GacalcProofs.G2.magnitudeSquared_eq_project_add_reject
 # twin: GacalcProofs.G2.reflectVec_twice
 # twin: GacalcProofs.G2.reflectVec_eq
 # twin: GacalcProofs.G2.mul_add

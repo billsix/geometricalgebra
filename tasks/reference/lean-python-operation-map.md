@@ -62,7 +62,7 @@ operations whose coordinate forms are in files those two do not import).
 | `abs_sin` |  | `absSin` (`GnAngle.lean`) | — / `absSin` (`Trig.lean`) | `toG2_absSin`, `toG3_absSin`, all | complete |
 | `is_orthogonal_to` |  | `Perp` (the Pythagorean form) | theorems only (`perp_iff_mul_eq_wedge`) | none | coordinates: a predicate, stated as theorems |
 | `is_parallel_to` |  | none | theorems only (`wedge_eq_zero_iff_parallel`) | none | coordinates: a predicate, stated as theorems |
-| `project` |  | `project` | — / `proj`, and `project_onto` (`G3`) | `toG2_project`, `toG3_project`, `toG3_project_plane`, all | complete; name: `proj` and `project_onto` are both `project` |
+| `project` |  | `project` | — / `project` | `toG2_project`, `toG3_project`, all | complete |
 | `reject` |  | `reject` | — / `reject` | `toG2_reject`, `toG3_reject`, all | complete |
 | `reflect` |  | `reflect` | — / `reflectVec`, and `reflectPlane` (`G3`) | `toG2_reflect`, `toG3_reflect`, `toG3_reflect_plane`, all | complete; name: `reflectVec` and `reflectPlane` are both `reflect` |
 | `sandwich` |  | `sandwich` | — / `sandwich` (`Sandwich.lean`) | `toG2_sandwich`, `toG3_sandwich`, all | complete |
@@ -101,7 +101,7 @@ The natural-basis constructions (`rotPlane`, `rot90`, `rotXY`, `rotXZ`, `rotYZ`,
 `alignNB`, `unalignNB`, `projectNB`, `rejectNB`, `rejectNBByRotation`, `vecReject`,
 `reduceToPlane`, `rotateFromToProj`) are the book's bootstrap and are in coordinates on
 purpose (`tasks/reference/reduction-to-natural-basis.md`); Python has their twins in
-`naturalbasis.py`. `proj_plane` and `inner_vb` (`Projection3D.lean`), `projRotation`,
+`naturalbasis.py`. `project_plane` and `inner_vb` (`Projection3D.lean`), `projRotation`,
 `planeRotor`, `segmentMidpoint`, `comb`, `vol3`, `evenVersor`, `IsEvenVersor`,
 `IsRotor`, the angle-built rotations of `Rotation2D.lean`, the general inverse of
 `GeneralInverse.lean`, `scaleNonUniform`, and the Mathlib bridges are Lean's own
@@ -120,8 +120,5 @@ same name.
   its two Hestenes forms), and the peel inverse of a frame's map, which is built on it.
   `is_r_vector` (homogeneous of some one grade) and the scalar case of `exp` have no
   Lean form at all.
-- **Names that differ from Python's:** `proj`/`project_onto` (`project`),
-  `reflectVec`/`reflectPlane` (`reflect`).
+- **Names that differ from Python's:** `reflectVec`/`reflectPlane` (`reflect`).
 - **`G1`** has the algebra and its ties, and none of the operations of the later files.
-- **`G3.project_onto` is `G3.proj` with another name:** both are
-  `mul (inner b a) (inverse a)`, and each has its own tie to `Gn.project`.

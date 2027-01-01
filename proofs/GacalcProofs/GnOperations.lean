@@ -352,10 +352,10 @@ theorem toG2_reject (B A : Gn 2) : toG2 (reject B A) = G2.reject (toG2 B) (toG2 
   rw [reject, toG2_mul, toG2_outer, toG2_inverse]; rfl
 
 -- chain
-/-- The projection crosses to `G2.proj`, for all multivectors: the two are the same formula,
+/-- The projection crosses to `G2.project`, for all multivectors: the two are the same formula,
     `(b·a)*a⁻¹`, Hestenes' inner product times the inverse. -/
 theorem toG2_project (a b : Gn 2) :
-    toG2 (project a b) = G2.proj (toG2 a) (toG2 b) := by
+    toG2 (project a b) = G2.project (toG2 a) (toG2 b) := by
   calc toG2 (project a b)
     -- the definition: the inner product times the inverse
     _ = toG2 (inner b a * inverse a) := rfl
@@ -366,7 +366,7 @@ theorem toG2_project (a b : Gn 2) :
     -- and the inverse
     _ = G2.mul (G2.inner (toG2 b) (toG2 a)) (G2.inverse (toG2 a)) := by rw [toG2_inverse]
     -- which is the definition of the projection there
-    _ = G2.proj (toG2 a) (toG2 b) := rfl
+    _ = G2.project (toG2 a) (toG2 b) := rfl
 
 /-- The reflection crosses to `G2.reflectVec`, for all multivectors: the projection less the
     rejection, in both. -/
@@ -410,10 +410,10 @@ theorem toG3_reject (B A : Gn 3) : toG3 (reject B A) = G3.reject (toG3 B) (toG3 
   rw [reject, toG3_mul, toG3_outer, toG3_inverse]; rfl
 
 -- chain
-/-- The projection crosses to `G3.proj`, for all multivectors: the two are the same formula,
+/-- The projection crosses to `G3.project`, for all multivectors: the two are the same formula,
     `(b·a)*a⁻¹`, Hestenes' inner product times the inverse. -/
 theorem toG3_project (a b : Gn 3) :
-    toG3 (project a b) = G3.proj (toG3 a) (toG3 b) := by
+    toG3 (project a b) = G3.project (toG3 a) (toG3 b) := by
   calc toG3 (project a b)
     -- the definition: the inner product times the inverse
     _ = toG3 (inner b a * inverse a) := rfl
@@ -424,7 +424,7 @@ theorem toG3_project (a b : Gn 3) :
     -- and the inverse
     _ = G3.mul (G3.inner (toG3 b) (toG3 a)) (G3.inverse (toG3 a)) := by rw [toG3_inverse]
     -- which is the definition of the projection there
-    _ = G3.proj (toG3 a) (toG3 b) := rfl
+    _ = G3.project (toG3 a) (toG3 b) := rfl
 
 /-- The reflection crosses to `G3.reflectVec`, for all multivectors: the projection less the
     rejection, in both. -/
@@ -432,24 +432,10 @@ theorem toG3_reflect (a b : Gn 3) :
     toG3 (reflect a b) = G3.reflectVec (toG3 a) (toG3 b) := by
   rw [reflect, toG3_sub, toG3_project, toG3_reject]; rfl
 
--- chain
-/-- The projection crosses to `G3.project_onto`, for all multivectors: the two have the same
-    formula. -/
-theorem toG3_project_plane (a B : Gn 3) :
-    toG3 (project B a) = G3.project_onto (toG3 B) (toG3 a) := by
-  calc toG3 (project B a)
-    -- the definition
-    _ = toG3 (inner a B * inverse B) := rfl
-    -- the product, the inner product and the inverse become those of `G3`
-    _ = G3.mul (G3.inner (toG3 a) (toG3 B)) (G3.inverse (toG3 B)) := by
-        rw [toG3_mul, toG3_inner, toG3_inverse]
-    -- which is the definition there
-    _ = G3.project_onto (toG3 B) (toG3 a) := rfl
-
 /-- The reflection across a plane crosses to `G3.reflectPlane`, for all multivectors. -/
 theorem toG3_reflect_plane (a B : Gn 3) :
     toG3 (reflect B a) = G3.reflectPlane (toG3 B) (toG3 a) := by
-  rw [reflect, toG3_sub, toG3_project_plane, toG3_reject]; rfl
+  rw [reflect, toG3_sub, toG3_project, toG3_reject]; rfl
 
 /-! ## 6. Coordinates at `n = 2` -/
 

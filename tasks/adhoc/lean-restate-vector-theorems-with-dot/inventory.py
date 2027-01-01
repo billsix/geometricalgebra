@@ -39,7 +39,7 @@ IS_VECTOR: re.Pattern[str] = re.compile(r"IsVector\s+([A-Za-z_][\w'₀-₉]*)")
 # Operations whose value is a vector when the listed arguments (by position, from 0)
 # are vectors. An empty tuple means the value is always a vector. Each entry rests on
 # a theorem of the corpus or on the constructor's own definition: isVector_vec,
-# isVector_uvec, IsVector.add, IsVector.sub, IsVector.smul, isVector_proj,
+# isVector_uvec, IsVector.add, IsVector.sub, IsVector.smul, isVector_project,
 # isVector_cross, isVector_recip1 (and 2, 3), isVector_dual (G2),
 # isVector_rotXY (and XZ, YZ), sandwich_evenVersor_vec_isVector.
 VECTOR_VALUED: dict[str, tuple[int, ...]] = {
@@ -66,7 +66,7 @@ VECTOR_VALUED: dict[str, tuple[int, ...]] = {
     "rotYZ": (2,),
     "sandwich": (1,),
     "reject": (0, 1),
-    "proj_plane": (0, 1, 2),
+    "project_plane": (0, 1, 2),
     "comb": (0, 1, 2),
     "segmentMidpoint": (0, 1),
     "rotateFromToProj": (1,),

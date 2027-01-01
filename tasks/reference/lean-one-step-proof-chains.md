@@ -233,7 +233,7 @@ symmetric differences, a `simp only` with the four signs, then `push_cast; ring`
 | area, volume | `wedgeList`, `magnitude_wedgeList_cons` | `Measures.area`, `volume` | `wedgeVec_eq_outer`, then the outer link | after the outer link |
 | the dual | `dual` | `dual` in `G1`, `G2`, `G3` | `toG2_dual` and its twins; `dual_coords`, `dual_outer_coords` | chains to coordinates, `n = 2, 3` |
 | the inverse of a vector, of a versor | `inverse`, `inverse_vec`, `mul_inverse_vec` | `Sandwich.inverse`, `G1.inverse` | `toG2_inverse` and its twins | chains, every `n` for a vector; a versor's inverse has no chain |
-| projection, rejection | `project`, `reject`, `project_vec`, `project_add_reject` | `proj`, `reject`, `project_onto` | `toG2_project`, `toG2_reject`, `toG3_project_plane`; `project_coords`, `reject_coords` | chains to coordinates for vectors, `n = 2, 3` |
+| projection, rejection | `project`, `reject`, `project_vec`, `project_add_reject` | `project`, `reject` | `toG2_project`, `toG2_reject`, `toG3_project`; `project_coords`, `reject_coords` | chains to coordinates for vectors, `n = 2, 3` |
 | reflection, the rotation sandwich | `reflect`, `sandwich`, `reflect_vec`, `sandwich_vec` | `reflectVec`, `sandwich` | `toG2_reflect`, `toG2_sandwich`; `reflect_coords` | chains to coordinates for a reflection; the sandwich by a versor has its bridge and no coordinate chain |
 | the cross product | `dual (outer a b)` at `n = 3` | `Cross.cross` | `dual_outer_coords` | chain, `n = 3` |
 

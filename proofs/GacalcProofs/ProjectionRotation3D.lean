@@ -31,7 +31,7 @@ noncomputable def normalize (a : G3) : G3 := smul (1 / magnitude a) a
     `projRotation f t v = (project_{f∧t} v) · f̂ · t̂ + reject_{f∧t} v` — turn the in-plane part of `v`
     through the from→to angle, leave the perpendicular part fixed. -/
 noncomputable def projRotation (f t v : G3) : G3 :=
-  add (mul (mul (project_onto (wedge f t) v) (normalize f)) (normalize t))
+  add (mul (mul (project (wedge f t) v) (normalize f)) (normalize t))
       (reject (wedge f t) v)
 
 /-- **A nondegenerate plane has a nonzero first vector:** `|f∧t|² ≠ 0` forces `|f|² ≠ 0`, because Lagrange's
@@ -77,12 +77,12 @@ theorem inner_vb_mul_reverse_self {f t : G3} (hf : IsVector f) (ht : IsVector t)
   ext <;> ring
 
 /-- **The projection of `f` onto the `f∧t` plane is `f`** (for a nondegenerate plane `|f∧t|² ≠ 0`). -/
-theorem project_onto_in_plane_self {f t : G3} (hf : IsVector f) (ht : IsVector t)
+theorem project_in_plane_self {f t : G3} (hf : IsVector f) (ht : IsVector t)
     (hn : magnitudeSquared (wedge f t) ≠ 0) :
-    project_onto (wedge f t) f = f := by
+    project (wedge f t) f = f := by
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
-  rw [project_onto_vb_eq hf (isBivector_wedge hf ht), inverse]
+  rw [project_vb_eq hf (isBivector_wedge hf ht), inverse]
   rw [GacalcProofs.G3.mul_smul, inner_vb_mul_reverse_self hf ht, GacalcProofs.G3.smul_smul,
       one_div_mul_cancel hn, GacalcProofs.G3.one_smul]
 
@@ -92,7 +92,7 @@ theorem project_onto_in_plane_self {f t : G3} (hf : IsVector f) (ht : IsVector t
     (`project_{f∧t} v = 0`) then `projRotation f t v = reject_{f∧t} v` (the in-plane term is turned,
     the perpendicular term is left alone — here the in-plane term is zero). Combined with
     `project_add_reject` (`project + reject = v`), a fully-perpendicular `v` is fixed. -/
-theorem projRotation_perp (f t v : G3) (h : project_onto (wedge f t) v = zero) :
+theorem projRotation_perp (f t v : G3) (h : project (wedge f t) v = zero) :
     projRotation f t v = reject (wedge f t) v := by
   rw [projRotation, h, zero_mul, zero_mul, zero_add]
 
@@ -105,7 +105,7 @@ theorem projRotation_carries_from_to {f t : G3} (hf : IsVector f) (ht : IsVector
     projRotation f t f = smul (magnitude f / magnitude t) t := by
   have hfn := magnitudeSquared_ne_zero_of_wedge_left hf ht hpn
   have htn := magnitudeSquared_ne_zero_of_wedge_right hf ht hpn
-  rw [projRotation, project_onto_in_plane_self hf ht hpn, reject_in_plane_self hf ht, add_zero]
+  rw [projRotation, project_in_plane_self hf ht hpn, reject_in_plane_self hf ht, add_zero]
   simp only [normalize, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul,
     GacalcProofs.G3.smul_smul]
   rw [mul_vec_self hf, GacalcProofs.G3.scalar_mul, GacalcProofs.G3.smul_smul]
@@ -148,9 +148,9 @@ theorem magnitudeSquared_mul_vec {M a : G3} (ha : IsVector a) :
 /-- **The projection is one scalar times a polynomial:** `project_B v = (1/|B|²)*((v·B)*B̃)`, for a
     vector `v` and a plane `B`. Unfolds `inverse`; lets a proof pull the only division out before it
     touches coordinates. -/
-theorem project_onto_eq_smul {B v : G3} (hB : IsBivector B) (hv : IsVector v) :
-    project_onto B v = smul (1 / magnitudeSquared B) (mul (inner_vb v B) (reverse B)) := by
-  rw [project_onto_vb_eq hv hB, inverse, GacalcProofs.G3.mul_smul]
+theorem project_eq_smul {B v : G3} (hB : IsBivector B) (hv : IsVector v) :
+    project B v = smul (1 / magnitudeSquared B) (mul (inner_vb v B) (reverse B)) := by
+  rw [project_vb_eq hv hB, inverse, GacalcProofs.G3.mul_smul]
 
 /-- **The rejection is one scalar times a polynomial:** `reject_B v = (1/|B|²)*((v∧B)*B̃)`. -/
 theorem reject_eq_smul (B v : G3) :
@@ -160,14 +160,14 @@ theorem reject_eq_smul (B v : G3) :
 /-- **The projection and the rejection are orthogonal (`√`-free):** `⟨project_B v · reverse(reject_B v)⟩
     = 0` for a plane `B` — the in-plane and perpendicular components of `v` meet at a right angle. A
     rational identity in the coordinates (`field_simp; ring`). -/
-theorem project_perp_reject {B v : G3} (hB : IsBivector B) (hv : IsVector v) (hn : magnitudeSquared B ≠ 0) :
-    (mul (project_onto B v) (reverse (reject B v))).s = 0 := by
+theorem project_perp_reject_of_isBivector {B v : G3} (hB : IsBivector B) (hv : IsVector v) (hn : magnitudeSquared B ≠ 0) :
+    (mul (project B v) (reverse (reject B v))).s = 0 := by
   obtain ⟨p, q, r, rfl⟩ : ∃ p q r : ℝ, B = bivector p q r :=
     ⟨B.c12, B.c13, B.c23, eq_bivector_of_isBivector hB⟩
   obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
   have hd := magnitudeSquared_biv p q r
   rw [hd] at hn
-  rw [project_onto_vb_eq hv hB]
+  rw [project_vb_eq hv hB]
   simp only [reject, inner_vb, inverse, hd]
   simp only [mul_table, reverse_table, smul, wedge_table, vec, bivector, zero]
   field_simp [hn]
@@ -192,18 +192,18 @@ theorem scalar_mul_four_vectors {x y z w : G3} (hx : IsVector x) (hy : IsVector 
     product `⟨… reverse(reject)⟩` is `0`. All three of `project`, `f`, `t` lie in the `f∧t` plane,
     so their product is in-plane, hence ⊥ the (normal) rejection. Structural: both parts are vectors,
     `scalar_mul_four_vectors` expands the scalar part into dot products, and each term holds the
-    rejection dotted with an in-plane vector (`reject_plane_perp`, `project_perp_reject`), which is
+    rejection dotted with an in-plane vector (`reject_plane_perp`, `project_perp_reject_of_isBivector`), which is
     `0`. The normalized version is this times `1/(|f|*|t|)`. -/
 theorem inplane_perp_reject {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v)
     (hn : magnitudeSquared (wedge f t) ≠ 0) :
-    (mul (mul (mul (project_onto (wedge f t) v)
+    (mul (mul (mul (project (wedge f t) v)
           f) t)
          (reverse (reject (wedge f t) v))).s = 0 := by
-  have hPv : IsVector (project_onto (wedge f t) v) := by
+  have hPv : IsVector (project (wedge f t) v) := by
     obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
     obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
     obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
-    rw [project_onto_eq_smul (isBivector_wedge hf ht) hv]
+    rw [project_eq_smul (isBivector_wedge hf ht) hv]
     refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [smul, mul_table, inner_vb, reverse_table, wedge_table, vec] <;> ring
   have hRv : IsVector (reject (wedge f t) v) := by
     obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
@@ -214,19 +214,19 @@ theorem inplane_perp_reject {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv
   obtain ⟨hRf, hRt, -⟩ := reject_plane_perp hf ht hv hn
   rw [dot_eq_zero_iff hRv hf] at hRf
   rw [dot_eq_zero_iff hRv ht] at hRt
-  have hPR : scalarProduct (project_onto (wedge f t) v) (reject (wedge f t) v) = 0 := by
-    have h := project_perp_reject (isBivector_wedge hf ht) hv hn
+  have hPR : scalarProduct (project (wedge f t) v) (reject (wedge f t) v) = 0 := by
+    have h := project_perp_reject_of_isBivector (isBivector_wedge hf ht) hv hn
     rwa [reverse_of_isVector hRv] at h
   rw [scalar_mul_four_vectors hPv hf ht hRv, dot_s_vec hPv hf, dot_s_vec ht hRv, dot_s_vec hPv ht, dot_s_vec hf hRv, dot_s_vec hPv hRv, dot_s_vec hf ht, scalarProduct_comm t, scalarProduct_comm f, hRf, hRt, hPR]
   ring
 
 /-- **Plane Pythagoras:** `|project_B v|² + |reject_B v|² = |v|²` for a nondegenerate plane `B`. The
     in-plane and perpendicular parts split the squared length. Structural (no giant `simp`):
-    `project + reject = v` (`project_add_reject`) and `project ⊥ reject` (`project_perp_reject`), so
+    `project + reject = v` (`project_add_reject`) and `project ⊥ reject` (`project_perp_reject_of_isBivector`), so
     `magnitudeSquared_add_of_orthogonal` splits `|v|²`. -/
 theorem plane_pythagorean {B v : G3} (hB : IsBivector B) (hv : IsVector v) (hn : magnitudeSquared B ≠ 0) :
-    magnitudeSquared (project_onto B v) + magnitudeSquared (reject B v) = magnitudeSquared v := by
-  rw [← magnitudeSquared_add_of_orthogonal _ _ (project_perp_reject hB hv hn),
+    magnitudeSquared (project B v) + magnitudeSquared (reject B v) = magnitudeSquared v := by
+  rw [← magnitudeSquared_add_of_orthogonal _ _ (project_perp_reject_of_isBivector hB hv hn),
     project_add_reject hB hn hv]
 
 /-- **The rotation is an isometry:** `|projRotation f t v|² = |v|²` (for nonzero vectors `f`, `t`, a
@@ -244,7 +244,7 @@ theorem projRotation_isometry {f t v : G3} (hf : IsVector f) (ht : IsVector t) (
   have hmf := magnitude_ne_zero_of_magnitudeSquared_ne_zero hfn
   have hmt := magnitude_ne_zero_of_magnitudeSquared_ne_zero htn
   rw [projRotation]
-  set P := project_onto (wedge f t) v with hP
+  set P := project (wedge f t) v with hP
   set Rj := reject (wedge f t) v with hRj
   -- Pull the two unit factors' scalars out of the in-plane term.
   have hin : mul (mul P (normalize f)) (normalize t)
@@ -325,14 +325,14 @@ theorem normalize_mul_versor_eq_reverse {f t : G3} (hf : IsVector f) (ht : IsVec
     `f∧t` plane). The scalar part `|f|*|t|*1` of `R` commutes trivially; the bivector part `t∧f`
     anticommutes with the in-plane `P` — so the identity has NO `√` (both sides carry the same
     `|f|*|t|*P` term, which cancels). With the projection's scalar `1/|f∧t|²` pulled out
-    (`project_onto_eq_smul`), the rest is a polynomial identity (`ring`), so no plane hypothesis is
+    (`project_eq_smul`), the rest is a polynomial identity (`ring`), so no plane hypothesis is
     needed. -/
 theorem versor_mul_project_eq {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v) :
     mul (versorFromVectors f t)
-        (project_onto (wedge f t) v)
-      = mul (project_onto (wedge f t) v)
+        (project (wedge f t) v)
+      = mul (project (wedge f t) v)
             (reverse (versorFromVectors f t)) := by
-  rw [project_onto_eq_smul (isBivector_wedge hf ht) hv, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul]
+  rw [project_eq_smul (isBivector_wedge hf ht) hv, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul]
   refine congrArg (smul _) ?_
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
@@ -446,8 +446,8 @@ theorem projRotation_eq_sandwich {f t v : G3} (hf : IsVector f) (ht : IsVector t
     magnitudeSquared_versorFromVectors_ne_zero hf ht hfn htn (magnitude_mul_add_dot_ne_zero_of_wedge hf ht hpn)
   have hAt := fhat_that_eq_reverse_mul_inverse hf ht hfn htn hrn
   -- In-plane: `sandwich R P = P f̂ t̂`.
-  have hI : sandwich (versorFromVectors f t) (project_onto (wedge f t) v)
-      = mul (mul (project_onto (wedge f t) v) (normalize f)) (normalize t) := by
+  have hI : sandwich (versorFromVectors f t) (project (wedge f t) v)
+      = mul (mul (project (wedge f t) v) (normalize f)) (normalize t) := by
     symm
     rw [GacalcProofs.G3.mul_assoc, hAt, ← GacalcProofs.G3.mul_assoc,
         ← versor_mul_project_eq hf ht hv]
@@ -459,7 +459,7 @@ theorem projRotation_eq_sandwich {f t v : G3} (hf : IsVector f) (ht : IsVector t
         mul_inverse_self_of_isEvenVersor (isEvenVersor_versorFromVectors hf ht) hrn,
         GacalcProofs.G3.mul_one]
   -- `project + reject = v`, converting the plane wedge to its bivector literal.
-  have hsplit : add (project_onto (wedge f t) v) (reject (wedge f t) v) = v :=
+  have hsplit : add (project (wedge f t) v) (reject (wedge f t) v) = v :=
     project_add_reject (isBivector_wedge hf ht) hpn hv
   rw [projRotation, ← hI, ← hII, ← sandwich_add, hsplit]
 

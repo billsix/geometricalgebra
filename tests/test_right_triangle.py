@@ -51,8 +51,8 @@ def is_zero(value: Real) -> bool:
     return sympy.simplify(sympy.sympify(value)) == 0
 
 
-# twin: GacalcProofs.G2.proj_eq_magnitude_mul_cos
-# twin: GacalcProofs.G3.proj_eq_magnitude_mul_cos
+# twin: GacalcProofs.G2.project_eq_magnitude_mul_cos
+# twin: GacalcProofs.G3.project_eq_magnitude_mul_cos
 @in_plane_and_space
 def test_projection_reaches_length_times_cosine(
     a: MultiVectorBase, b: MultiVectorBase
@@ -87,7 +87,7 @@ def test_sine_is_opposite_over_hypotenuse(
     assert is_zero(a.abs_sin(b) ** 2 - squared_length(opposite) / squared_length(b))
 
 
-# twin: GacalcProofs.G3.magnitudeSquared_eq_proj_add_reject
+# twin: GacalcProofs.G3.magnitudeSquared_eq_project_add_reject
 def test_pythagoras_in_space() -> None:
     """``|b|² = |proj_a(b)|² + |rej_a(b)|²`` (the plane's is in the book's notebook)."""
     a: g3.Vector

@@ -61,7 +61,7 @@ is a pure piece of plane, a multiple of :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf
      + \vec{\mathbf{a}} * \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}}).
 
 The next chapter, :doc:`product-from-projection`, names the two pieces. The companion notebook
-computes each one with symbolic coordinates; the Lean proofs are ``mul_proj_eq_dot`` and
+computes each one with symbolic coordinates; the Lean proofs are ``mul_project_eq_dot`` and
 ``mul_reject_eq_wedge`` in ``proofs/GacalcProofs/Bootstrap2D.lean``.
 
 .. toctree::

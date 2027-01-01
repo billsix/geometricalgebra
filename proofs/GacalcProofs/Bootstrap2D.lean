@@ -12,8 +12,8 @@ import GacalcProofs.ProjectionRotation2D
     * `proj_eq_scalarProduct_mul_inverse` — projection through the product: `proj_a b = (b·a)*a⁻¹`, the scalar
       `b·a` (the scalar part of `b*a`) times the inverse of `a`.
     * `mul_proj_eq_scalarProduct`, `mul_reject_eq_wedge` — `a*proj_a b = a·b` and `a*rej_a b = a∧b`, with the
-      mirrors `mul_proj_symm` (`b*proj_b a = a*proj_a b`) and `mul_reject_antisymm`
-      (`b*rej_b a = −(a*rej_a b)`), and the split `mul_eq_mul_proj_add_mul_reject`.
+      mirrors `mul_project_symm` (`b*proj_b a = a*proj_a b`) and `mul_reject_antisymm`
+      (`b*rej_b a = −(a*rej_a b)`), and the split `mul_eq_mul_project_add_mul_reject`.
     * Step 3's rotation from `a` to `b` of every `v`. The book defines it as Step 1's blend with the
       cosine and sine of the angle from `a` to `b`, read off `b`'s projection and rejection on `a`:
       the `rotPlane` of `rotPlane_fromTo_eq_vec_mul`, which shows it is `v*(â*b̂)`.
@@ -32,23 +32,23 @@ namespace GacalcProofs.G2
 
 /-- **Projection through the product.** For vectors `a` and `b`, the projection of
     `b` onto `a` is the scalar `b·a` times `a⁻¹`: `proj_a b = (b·a)*a⁻¹`. Here `b·a` is `scalarProduct b a`, the
-    scalar part of the geometric product `b*a`: the definition of `proj` has the inner product
+    scalar part of the geometric product `b*a`: the definition of `project` has the inner product
     `inner b a`, which for two vectors is that number (`inner_vec`). -/
-theorem proj_eq_dot_mul_inverse {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    proj a b = mul (dot b a) (inverse a) := by
+theorem project_eq_dot_mul_inverse {a b : G2} (ha : IsVector a) (hb : IsVector b) :
+    project a b = mul (dot b a) (inverse a) := by
   rw [dot_vec hb ha]
-  rw [proj, inner_vec hb ha]
+  rw [project, inner_vec hb ha]
 
--- twin: GacalcProofs.G2.mul_proj_eq_dot
+-- twin: GacalcProofs.G2.mul_project_eq_dot
 /-- **The dot product is `a` times the projection of `b` onto `a`:** `a*proj_a b = a·b`. The
     projection lies along `a`, so its product with `a` has no area part and is the plain number
     `a·b`. A result about the product, stated for vectors (Step 4). -/
-theorem mul_proj_eq_dot {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0) :
-    mul a (proj a b) = dot a b := by
+theorem mul_project_eq_dot {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0) :
+    mul a (project a b) = dot a b := by
   rw [dot_vec ha hb]
   -- the projection is a number times `a`, the number comes out, and `a a = |a|²` cancels `a·a`
   have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]; exact han
-  rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, GacalcProofs.G2.mul_smul, mul_vec_self ha, ← dot_self_vec_eq_magnitudeSquared ha, dot_s_vec ha ha, scalarProduct_comm b a]
+  rw [project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, GacalcProofs.G2.mul_smul, mul_vec_self ha, ← dot_self_vec_eq_magnitudeSquared ha, dot_s_vec ha ha, scalarProduct_comm b a]
   ext <;> simp only [smul, scalar, MulZeroClass.mul_zero]
   field_simp
 
@@ -60,17 +60,17 @@ theorem mul_reject_eq_wedge {a b : G2} (ha : IsVector a) (hb : IsVector b) (han 
     mul a (reject a b) = wedge a b := by
   -- the rejection is ⊥ `a`, so the product is pure wedge; and the wedge ignores the part along `a`
   have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]; exact han
-  have hperp : scalarProduct a (sub b (proj a b)) = 0 := by rw [scalarProduct_comm]; exact ((dot_eq_zero_iff (hb.sub (isVector_proj ha hb)) ha).mp (reject_perp_dot ha hb ((dot_ne_zero_iff ha ha).mpr hdaa)))
-  rw [reject_vec_eq ha hb han, mul_eq_wedge_of_perp ha (hb.sub (isVector_proj ha hb)) ((dot_eq_zero_iff ha (hb.sub (isVector_proj ha hb))).mpr hperp), wedge_sub_right,
-    proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, wedge_smul_right, wedge_self_vec ha]
+  have hperp : scalarProduct a (sub b (project a b)) = 0 := by rw [scalarProduct_comm]; exact ((dot_eq_zero_iff (hb.sub (isVector_project ha hb)) ha).mp (reject_perp_dot ha hb ((dot_ne_zero_iff ha ha).mpr hdaa)))
+  rw [reject_vec_eq ha hb han, mul_eq_wedge_of_perp ha (hb.sub (isVector_project ha hb)) ((dot_eq_zero_iff ha (hb.sub (isVector_project ha hb))).mpr hperp), wedge_sub_right,
+    project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, wedge_smul_right, wedge_self_vec ha]
   ext <;> simp only [sub, smul] <;> ring
 
 /-- **The mirror of the dot:** `b*proj_b a = a*proj_a b`, both `a·b`. Projecting the other way and
     multiplying by the other vector gives the same number. -/
-theorem mul_proj_symm {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0)
+theorem mul_project_symm {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0)
     (hbn : magnitudeSquared b ≠ 0) :
-    mul b (proj b a) = mul a (proj a b) := by
-  rw [mul_proj_eq_dot hb ha hbn, dot_vec hb ha, mul_proj_eq_dot ha hb han, dot_vec ha hb, scalarProduct_comm]
+    mul b (project b a) = mul a (project a b) := by
+  rw [mul_project_eq_dot hb ha hbn, dot_vec hb ha, mul_project_eq_dot ha hb han, dot_vec ha hb, scalarProduct_comm]
 
 /-- **The mirror of the wedge flips its sign:** `b*rej_b a = −(a*rej_a b)`, that is `b∧a = −(a∧b)`.
     Unlike the dot, the wedge is antisymmetric. -/
@@ -84,11 +84,11 @@ theorem mul_reject_antisymm {a b : G2} (ha : IsVector a) (hb : IsVector b) (han 
   ext <;> simp only [has, ha12, hbs, hb12] <;> ring
 
 /-- **The product splits along and across `a`:** `a*b = a*proj_a b + a*rej_a b`, which is
-    `a·b + a∧b` by `mul_proj_eq_dot` and `mul_reject_eq_wedge`. -/
-theorem mul_eq_mul_proj_add_mul_reject {a b : G2} (ha : IsVector a) (hb : IsVector b)
+    `a·b + a∧b` by `mul_project_eq_dot` and `mul_reject_eq_wedge`. -/
+theorem mul_eq_mul_project_add_mul_reject {a b : G2} (ha : IsVector a) (hb : IsVector b)
     (han : magnitudeSquared a ≠ 0) :
-    mul a b = add (mul a (proj a b)) (mul a (reject a b)) := by
-  rw [mul_proj_eq_dot ha hb han, dot_vec ha hb, mul_reject_eq_wedge ha hb han, mul_eq_dot_add_wedge ha hb, dot_vec ha hb]
+    mul a b = add (mul a (project a b)) (mul a (reject a b)) := by
+  rw [mul_project_eq_dot ha hb han, dot_vec ha hb, mul_reject_eq_wedge ha hb han, mul_eq_dot_add_wedge ha hb, dot_vec ha hb]
 
 /-- **The rotation from projection is the one-sided product.** The elementary rotation whose cosine
     and sine are `(a·b)/(|a|*|b|)` and `(a∧b)/(|a|*|b|)` — the projection and rejection of `b` measured

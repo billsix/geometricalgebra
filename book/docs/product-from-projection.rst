@@ -163,7 +163,7 @@ cosine and sine of :doc:`proof-rotate-from-a-to-b`:
    \qquad
    \vec{\mathbf{u}} \wedge \vec{\mathbf{v}} = |\vec{\mathbf{u}}| * |\vec{\mathbf{v}}| * \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
 
-(Lean: ``proj_eq_magnitude_mul_cos`` and ``absSin_eq_reject_div`` in
+(Lean: ``project_eq_magnitude_mul_cos`` and ``absSin_eq_reject_div`` in
 ``proofs/GacalcProofs/RightTriangle.lean``.)
 
 The textbook's kinds of angle are read off the cosine: an **acute** angle has

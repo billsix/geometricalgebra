@@ -90,8 +90,8 @@ reader running it can change the vectors and rerun. It checks both formulas agai
 2's construction and against gacalc's ``projected_onto`` and ``rejected_away_from``, for
 those vectors and with symbolic coordinates.
 
-Lean: ``proj_eq_dot_mul_inverse`` (:eq:`eq-bootstrap-projection-product`) in
-``proofs/GacalcProofs/Bootstrap2D.lean``; ``projectNB_eq_proj`` and ``rejectNB_eq_reject``
+Lean: ``project_eq_dot_mul_inverse`` (:eq:`eq-bootstrap-projection-product`) in
+``proofs/GacalcProofs/Bootstrap2D.lean``; ``projectNB_eq_project`` and ``rejectNB_eq_reject``
 (Step 2's construction equals ``proj`` and the Hestenes rejection; stated there with the input
 named ``a`` and the constant ``b``) in
 ``proofs/GacalcProofs/NaturalBasis2D.lean``.

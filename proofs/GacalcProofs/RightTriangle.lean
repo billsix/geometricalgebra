@@ -15,24 +15,24 @@ import GacalcProofs.ReciprocalFrame3D
     `proj_a b` along `a` and one leg `reject_a b` across it. Then (the book's
     `product-from-projection.rst`, `eq-angle-measure`):
 
-    * `proj_eq_magnitude_mul_cos` — the leg along `a` is `|b|*cos(θ)` times `a`'s unit vector;
+    * `project_eq_magnitude_mul_cos` — the leg along `a` is `|b|*cos(θ)` times `a`'s unit vector;
     * `absSin_eq_reject_div` — `sin(θ)` is the other leg over the hypotenuse;
     * `area_eq_base_mul_height`, `volume_eq_base_mul_height` — `|a∧b|` is the base `|a|` times the height
       `|reject_a b|`, and the same one dimension up;
     * `cosine_halfwayVector` — `|b|*a + |a|*b` makes equal angles with `a` and `b`;
-    * `eq_add_proj_of_perp` (𝒢₂) — in an orthogonal frame the coordinates are projections. -/
+    * `eq_add_project_of_perp` (𝒢₂) — in an orthogonal frame the coordinates are projections. -/
 
 namespace GacalcProofs.G2
 
--- twin: GacalcProofs.G2.proj_eq_magnitude_mul_cos
+-- twin: GacalcProofs.G2.project_eq_magnitude_mul_cos
 /-- **The projection reaches `|b|*cos(θ)` along `a`** (𝒢₂): `proj_a b = (|b|*cos(θ))*â`, with `â` the
     unit vector along `a` — the adjacent leg of the right triangle. -/
-theorem proj_eq_magnitude_mul_cos {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0)
+theorem project_eq_magnitude_mul_cos {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0)
     (hbn : magnitudeSquared b ≠ 0) :
-    proj a b = smul (magnitude b * cosine a b) (normalize a) := by
+    project a b = smul (magnitude b * cosine a b) (normalize a) := by
   have hma := magnitude_ne_zero_of_magnitudeSquared_ne_zero han
   have hmb := magnitude_ne_zero_of_magnitudeSquared_ne_zero hbn
-  rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalize, smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha, ← magnitude_sq_eq_magnitudeSquared a,
+  rw [project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalize, smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha, ← magnitude_sq_eq_magnitudeSquared a,
     cosine_vec ha hb, dot_s_vec ha hb, scalarProduct_comm b a]
   congr 1; field_simp
 
@@ -72,14 +72,14 @@ theorem cosine_halfwayVector {a b : G2} (ha : IsVector a) (hb : IsVector b)
       ← magnitude_sq_eq_magnitudeSquared b, scalarProduct_comm b a]; ring
   rw [cosine, cosine, reverse_of_isVector ha, reverse_of_isVector hb, e1, e2, mul_div_mul_left _ _ hma, mul_div_mul_left _ _ hmb]
 
--- twin: GacalcProofs.G2.eq_add_proj_of_perp
+-- twin: GacalcProofs.G2.eq_add_project_of_perp
 /-- **In an orthogonal frame the coordinates are projections** (the book's
     `eq-orthogonal-coordinates`): for nonzero orthogonal vectors `u`, `v` of the plane,
     `x = proj_u x + proj_v x`. They make a frame, so `x = p*u + q*v` for some numbers (`reconstruct`);
     dotting with `u` leaves only `p*(u·u)`, so `p*u` is the projection onto `u`, and likewise for `v`. -/
-theorem eq_add_proj_of_perp {u v x : G2} (hu : IsVector u) (hv : IsVector v) (hx : IsVector x)
+theorem eq_add_project_of_perp {u v x : G2} (hu : IsVector u) (hv : IsVector v) (hx : IsVector x)
     (hun : magnitudeSquared u ≠ 0) (hvn : magnitudeSquared v ≠ 0) (h : dot u v = zero) :
-    x = add (proj u x) (proj v x) := by
+    x = add (project u x) (project v x) := by
   rw [dot_eq_zero_iff hu hv] at h
   -- orthogonal and nonzero, so the area they span is not zero: `|u∧v|² = |u|²*|v|²`
   have hframe : magnitudeSquared (wedge u v) ≠ 0 := by
@@ -95,20 +95,20 @@ theorem eq_add_proj_of_perp {u v x : G2} (hu : IsVector u) (hv : IsVector v) (hx
   have hq : scalarProduct (add (smul p u) (smul q v)) v / scalarProduct v v = q := by
     rw [scalarProduct_add_left, scalarProduct_smul_left, scalarProduct_smul_left, h, ← dot_s_vec hv hv, dot_self_vec_eq_magnitudeSquared hv]
     field_simp; ring
-  rw [proj_vec_eq hu hx, dot_s_vec hx hu, dot_s_vec hu hu, proj_vec_eq hv hx, dot_s_vec hx hv, dot_s_vec hv hv, hp, hq]
+  rw [project_vec_eq hu hx, dot_s_vec hx hu, dot_s_vec hu hu, project_vec_eq hv hx, dot_s_vec hx hv, dot_s_vec hv hv, hp, hq]
 
 end GacalcProofs.G2
 
 namespace GacalcProofs.G3
 
--- twin: GacalcProofs.G3.proj_eq_magnitude_mul_cos
+-- twin: GacalcProofs.G3.project_eq_magnitude_mul_cos
 /-- **The projection reaches `|b|*cos(θ)` along `a`** (𝒢₃): `proj_a b = (|b|*cos(θ))*â`, as in 𝒢₂. -/
-theorem proj_eq_magnitude_mul_cos {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0)
+theorem project_eq_magnitude_mul_cos {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0)
     (hbn : magnitudeSquared b ≠ 0) :
-    proj a b = smul (magnitude b * cosine a b) (normalize a) := by
+    project a b = smul (magnitude b * cosine a b) (normalize a) := by
   have hma := magnitude_ne_zero_of_magnitudeSquared_ne_zero han
   have hmb := magnitude_ne_zero_of_magnitudeSquared_ne_zero hbn
-  rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalize, smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha, ← magnitude_sq_eq_magnitudeSquared a,
+  rw [project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalize, smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha, ← magnitude_sq_eq_magnitudeSquared a,
     cosine_vec ha hb, dot_s_vec ha hb, scalarProduct_comm b a]
   congr 1; field_simp
 
