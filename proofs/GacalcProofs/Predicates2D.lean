@@ -12,7 +12,8 @@ namespace GacalcProofs.G2
 /-- **The dual of a vector is perpendicular to it** (2D): for any vector `v` (`IsVector`), the dot
     product of its dual with itself is zero, `(v*) · v = 0`. Proved as the book does: regroup
     `v (v I⁻¹)` as `(v v) I⁻¹`, and a number times `I⁻¹` has no plain-number part. -/
-theorem dual_perp_scalarProduct {v : G2} (hv : IsVector v) : scalarProduct (dual v) v = 0 := by
+theorem dual_perp_scalarProduct {v : G2} (hv : IsVector v) : dot (dual v) v = zero := by
+  rw [dot_eq_zero_iff (isVector_dual hv) hv]
   -- the book's proof (`dual.rst`): regroup, a vector times itself is a number, a number times
   -- `I⁻¹` is all area
   rw [scalarProduct_comm, scalarProduct, dual, ← mul_assoc, mul_vec_self hv]

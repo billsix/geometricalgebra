@@ -49,13 +49,14 @@ namespace GacalcProofs.G2
     between `v*` and `v` is 0. For a nonzero vector `v`. -/
 theorem dual_perp {v : G2} (hv : IsVector v) (_hv0 : normSq v ≠ 0) :
     cos_between (dual v) v = 0 := by
-  simp only [cos_between, dual_perp_scalarProduct hv, zero_div]
+  simp only [cos_between, ((dot_eq_zero_iff (isVector_dual hv) hv).mp (dual_perp_scalarProduct hv)), zero_div]
 
 /-- **The rejection is perpendicular to what it was rejected from** (cosine 0), 2D — for vectors
     with `a·a ≠ 0` (i.e. `a` nonzero). -/
-theorem reject_perp {a b : G2} (ha : IsVector a) (hb : IsVector b) (haa : scalarProduct a a ≠ 0) :
+theorem reject_perp {a b : G2} (ha : IsVector a) (hb : IsVector b) (haa : dot a a ≠ zero) :
     cos_between (sub b (proj a b)) a = 0 := by
-  simp only [cos_between, reject_perp_scalarProduct ha hb haa, zero_div]
+  rw [dot_ne_zero_iff ha ha] at haa
+  simp only [cos_between, ((dot_eq_zero_iff (hb.sub (isVector_proj ha hb)) ha).mp (reject_perp_scalarProduct ha hb ((dot_ne_zero_iff ha ha).mpr haa))), zero_div]
 
 /-- **Recover `scalarProduct a b = 0` from `cos(θ) = 0`** (2D), for nonzero vectors. The nonzero guard excludes
     the junk `0/0` case (see the header), making `cos(θ) = 0` as strong as the dot primitive. -/
@@ -83,19 +84,20 @@ namespace GacalcProofs.G3
     meaningless `0/0`, so the gate is the nondegenerate plane, not just `a, b ≠ 0`. -/
 theorem cross_perp_left {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (_hab : normSq (wedge a b) ≠ 0) : cos_between (cross a b) a = 0 := by
-  simp only [cos_between, cross_perp_left_scalarProduct ha hb, zero_div]
+  simp only [cos_between, ((dot_eq_zero_iff (isVector_cross ha hb) ha).mp (cross_perp_left_scalarProduct ha hb)), zero_div]
 
 /-- **The cross product is perpendicular to its right factor** (cosine 0) — for vectors that span a
     plane (`|a∧b|² ≠ 0`; see `cross_perp_left`). -/
 theorem cross_perp_right {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (_hab : normSq (wedge a b) ≠ 0) : cos_between (cross a b) b = 0 := by
-  simp only [cos_between, cross_perp_right_scalarProduct ha hb, zero_div]
+  simp only [cos_between, ((dot_eq_zero_iff (isVector_cross ha hb) hb).mp (cross_perp_right_scalarProduct ha hb)), zero_div]
 
 /-- **The rejection is perpendicular to what it was rejected from** (cosine 0), 3D — for vectors
     with `a·a ≠ 0`. -/
-theorem reject_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (haa : scalarProduct a a ≠ 0) :
+theorem reject_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (haa : dot a a ≠ zero) :
     cos_between (sub b (proj a b)) a = 0 := by
-  simp only [cos_between, reject_perp_scalarProduct ha hb haa, zero_div]
+  rw [dot_ne_zero_iff ha ha] at haa
+  simp only [cos_between, ((dot_eq_zero_iff (hb.sub (isVector_proj ha hb)) ha).mp (reject_perp_scalarProduct ha hb ((dot_ne_zero_iff ha ha).mpr haa))), zero_div]
 
 /-- **Parallel vectors have sine 0**: `sin(a, k·a) = 0` — the outer product of a (nonzero) vector and
     a scalar multiple of it vanishes, so the sine of the angle between them is 0. -/
@@ -118,20 +120,21 @@ theorem area_eq_mag_mul_sin (a b : G3) (ha : magnitude a ≠ 0) (hb : magnitude 
 theorem dual_wedge_perp_left {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (_hab : normSq (wedge a b) ≠ 0) :
     cos_between (dual (wedge a b)) a = 0 := by
-  simp only [cos_between, dual_wedge_perp_left_scalarProduct ha hb, zero_div]
+  simp only [cos_between, ((dot_eq_zero_iff (isVector_dual_of_isBivector (isBivector_wedge ha hb)) ha).mp (dual_wedge_perp_left_scalarProduct ha hb)), zero_div]
 
 /-- …and to the right spanning vector (cosine 0) — for vectors that span a plane (`|a∧b|² ≠ 0`). -/
 theorem dual_wedge_perp_right {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (_hab : normSq (wedge a b) ≠ 0) :
     cos_between (dual (wedge a b)) b = 0 := by
-  simp only [cos_between, dual_wedge_perp_right_scalarProduct ha hb, zero_div]
+  simp only [cos_between, ((dot_eq_zero_iff (isVector_dual_of_isBivector (isBivector_wedge ha hb)) hb).mp (dual_wedge_perp_right_scalarProduct ha hb)), zero_div]
 
 /-- **A projection onto a plane is perpendicular to that plane's normal** (cosine 0), for
     vectors. -/
 theorem proj_plane_perp_normal {a b c : G3} (ha : IsVector a) (hb : IsVector b) (hc : IsVector c)
-    (hn : scalarProduct (dual (wedge a b)) (dual (wedge a b)) ≠ 0) :
+    (hn : dot (dual (wedge a b)) (dual (wedge a b)) ≠ zero) :
     cos_between (proj_plane a b c) (dual (wedge a b)) = 0 := by
-  simp only [cos_between, proj_plane_perp_normal_scalarProduct ha hb hc hn, zero_div]
+  rw [dot_ne_zero_iff (isVector_dual_of_isBivector (isBivector_wedge ha hb)) (isVector_dual_of_isBivector (isBivector_wedge ha hb))] at hn
+  simp only [cos_between, ((dot_eq_zero_iff (isVector_proj_plane ha hb hc) (isVector_dual_of_isBivector (isBivector_wedge ha hb))).mp (proj_plane_perp_normal_scalarProduct ha hb hc ((dot_ne_zero_iff (isVector_dual_of_isBivector (isBivector_wedge ha hb)) (isVector_dual_of_isBivector (isBivector_wedge ha hb))).mpr hn))), zero_div]
 
 /-! ### 𝒢₃: recovering dot/wedge from the trig form, and the triple product -/
 
@@ -166,7 +169,7 @@ theorem cos_perp_iff_mul_eq_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b)
   · intro h
     exact mul_eq_wedge_of_perp ha hb ((dot_eq_zero_iff ha hb).mpr (scalarProduct_eq_zero_of_cos_between a b ha0 hb0 h))
   · intro h
-    have hd : scalarProduct a b = 0 := (perp_iff_mul_eq_wedge ha hb).mpr h
+    have hd : scalarProduct a b = 0 := (dot_eq_zero_iff ha hb).mp ((perp_iff_mul_eq_wedge ha hb).mpr h)
     simp only [cos_between, hd, zero_div]
 
 /-- **The scalar triple product as base-area × height**, through the cross product:
@@ -185,7 +188,7 @@ theorem volume_eq_mag_mul_cos {a b c : G3} (ha : IsVector a) (hb : IsVector b) (
     have habs : |volume a b c| = |signedVolume a b c| := by
       rw [← Real.sqrt_sq_eq_abs, ← Real.sqrt_sq_eq_abs, hsq]
     rwa [abs_of_nonneg hnn] at habs
-  rw [hvol, ← scalarProduct_cross_eq_signedVolume ha hb hc, cos_between, abs_div,
+  rw [hvol, ← scalarProduct_cross_eq_signedVolume ha hb hc, dot_s_vec ha (isVector_cross hb hc), cos_between, abs_div,
     abs_of_nonneg (mul_nonneg hp hq)]
   field_simp
 

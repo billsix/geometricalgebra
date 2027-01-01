@@ -24,8 +24,8 @@ rewritten use by use:
 A proof that starts with ``by`` gets one opening ``rw`` for each use, which turns the
 goal and the hypotheses back into the ``scalarProduct`` form the rest of the proof was
 written for. The evidence that an operand is a vector is its ``IsVector`` hypothesis or
-``isVector_vec``; where the script cannot tell, it writes ``VECTOR_EVIDENCE(operand)``,
-which does not compile and is replaced by hand. A term-mode proof is marked with a
+``isVector_vec``; for a composite operand, the library's ``isVector_`` theorem for it. A theorem with an
+operand the script has no evidence for is left as it is, and printed. A term-mode proof is marked with a
 ``-- RESTATED`` comment and repaired by hand.
 
 Then every use of a restated theorem, in every file, is repaired where the repair is
@@ -90,28 +90,135 @@ class Signature:
         left_rules: the same for the left side of the conclusion (all of it, when it
             is neither an equation nor an "if and only if").
         right_rules: the same for the right side.
+        one_sided: whether the conclusion is neither an equation nor an "if and only
+            if" (a product compared with zero).
     """
 
     explicit: list[str]
     hypothesis_rules: dict[str, list[str]]
     left_rules: list[str]
     right_rules: list[str]
+    one_sided: bool
 
 
-def evidence(operand: str, vectors: dict[str, str], namespace: str) -> str:
-    """The term that proves ``operand`` is a vector, or a marker to replace by hand."""
-    if operand in vectors:
-        return vectors[operand]
-    if operand.startswith("(vec "):
-        return "(isVector_vec _ _)" if namespace.endswith("G2") else "(isVector_vec _ _ _)"
-    return f"VECTOR_EVIDENCE{operand if operand.startswith('(') else '(' + operand + ')'}"
+class NoEvidenceError(Exception):
+    """No term is known that proves an operand is a vector."""
 
 
-def restate_text(
-    text: str,
-    vectors: dict[str, str],
-    namespace: str,
-) -> tuple[str, list[str]]:
+@dataclasses.dataclass(frozen=True)
+class Context:
+    """What a statement offers as evidence that an operand is a vector.
+
+    Attributes:
+        vectors: for each vector of the statement, its ``IsVector`` hypothesis.
+        hypotheses: for each other hypothesis, by the text of its proposition, its name.
+        algebra: "G1", "G2", "G3" or "Gn".
+    """
+
+    vectors: dict[str, str]
+    hypotheses: dict[str, str]
+    algebra: str
+
+
+def parts(operand: str) -> list[str]:
+    """The function and the arguments of a bracketed application, ``(f X Y)``."""
+    found: list[str] = []
+    rest: str = operand[1:-1]
+    while True:
+        part: str
+        part, rest = inventory.atom(rest)
+        if not part:
+            return found
+        found.append(part)
+
+
+def evidence(operand: str, context: Context) -> str:
+    """The term that proves ``operand`` is a vector.
+
+    Raises:
+        NoEvidenceError: when the statement's hypotheses and the library's
+            ``isVector_`` theorems do not give one.
+    """
+    if operand in context.vectors:
+        return context.vectors[operand]
+    if not operand.startswith("("):
+        raise NoEvidenceError(operand)
+
+    def hypothesis(proposition: str) -> str:
+        if proposition not in context.hypotheses:
+            raise NoEvidenceError(f"{operand}: no hypothesis {proposition}")
+        return context.hypotheses[proposition]
+
+    function: str
+    arguments: list[str]
+    function, *arguments = parts(operand)
+    match (function, context.algebra, len(arguments)):
+        case ("vec", "G2", 2):
+            return "(isVector_vec _ _)"
+        case ("vec", "G3", 3):
+            return "(isVector_vec _ _ _)"
+        case ("sub" | "add", _, 2):
+            return (
+                f"({evidence(arguments[0], context)}.{function} {evidence(arguments[1], context)})"
+            )
+        case ("smul", _, 2):
+            return f"({evidence(arguments[1], context)}.smul _)"
+        case ("proj" | "cross", _, 2):
+            return (
+                f"(isVector_{function} {evidence(arguments[0], context)}"
+                f" {evidence(arguments[1], context)})"
+            )
+        case ("reject", _, 2):
+            return (
+                f"(isVector_reject {evidence(arguments[0], context)}"
+                f" {evidence(arguments[1], context)}"
+                f" {hypothesis(f'normSq {arguments[0]} ≠ 0')})"
+            )
+        case ("dual", "G2", 1):
+            return f"(isVector_dual {evidence(arguments[0], context)})"
+        case ("dual", "G3", 1) if arguments[0].startswith("(wedge "):
+            wedged: list[str] = parts(arguments[0])[1:]
+            return (
+                "(isVector_dual_of_isBivector (isBivector_wedge"
+                f" {evidence(wedged[0], context)} {evidence(wedged[1], context)}))"
+            )
+        case ("proj_plane", "G3", 3):
+            return "(isVector_proj_plane " + " ".join(
+                evidence(argument, context) for argument in arguments
+            ) + ")"
+        case ("segmentMidpoint", "G2", 2):
+            return (
+                f"(isVector_segmentMidpoint {evidence(arguments[0], context)}"
+                f" {evidence(arguments[1], context)})"
+            )
+        case ("rotateFromToProj", "G2", 3):
+            return (
+                f"(isVector_rotateFromToProj {arguments[0]}"
+                f" {evidence(arguments[1], context)} {arguments[2]})"
+            )
+        case ("recip1" | "recip2", "G2", 2):
+            return (
+                f"(isVector_{function} {evidence(arguments[0], context)}"
+                f" {evidence(arguments[1], context)}"
+                f" {hypothesis(f'normSq (wedge {arguments[0]} {arguments[1]}) ≠ 0')})"
+            )
+        case ("recip1" | "recip2" | "recip3", "G3", 3):
+            frame: str = " ".join(arguments)
+            projection: str = {"recip1": ".1", "recip2": ".2.1", "recip3": ".2.2"}[function]
+            return (
+                "(isVector_recip "
+                + " ".join(evidence(argument, context) for argument in arguments)
+                + f" {hypothesis(f'normSq (vol3 {frame}) ≠ 0')}){projection}"
+            )
+        case ("comb", "G3", 6):
+            return "(isVector_comb " + " ".join(
+                evidence(argument, context) for argument in arguments[:3]
+            ) + " _ _ _)"
+        case _:
+            raise NoEvidenceError(operand)
+
+
+def restate_text(text: str, context: Context) -> tuple[str, list[str]]:
     """Rewrite every application in ``text``.
 
     Returns:
@@ -136,9 +243,7 @@ def restate_text(
             continue
         end: int = len(text) - len(rest)
         before: str = result + text[position : found.start()]
-        proofs_of_vectors: str = (
-            f"{evidence(left, vectors, namespace)} {evidence(right, vectors, namespace)}"
-        )
+        proofs_of_vectors: str = f"{evidence(left, context)} {evidence(right, context)}"
         zero: re.Match[str] | None = ZERO_AFTER.match(rest)
         if before.rstrip().endswith("scalar (") and rest.lstrip().startswith(")"):
             # "scalar (scalarProduct X Y)" -> "dot X Y": the wrapper and its bracket go
@@ -147,7 +252,9 @@ def restate_text(
             result = before + (f"dot {left} {right}" if bare else f"(dot {left} {right})")
             position = end + rest.index(")") + 1
             rules.append(f"dot_vec {proofs_of_vectors}")
-        elif zero:
+        # Compared with zero, and the whole of that side: after a bracket, a colon,
+        # a connective or a comma, not the last term of a sum.
+        elif zero and re.search(r"(^|[(:∧→↔,])\s*$", before):
             relation: str = zero.group(1)
             result = before + f"dot {left} {right} {relation} zero"
             position = end + zero.end()
@@ -227,9 +334,16 @@ def restate(declaration: inventory.Declaration) -> tuple[str, str, Signature] | 
     statement: str = declaration.statement
     if not APPLIED.search(statement):
         return None
-    vectors: dict[str, str] = {
-        vector: hypothesis for hypothesis, vector in VECTOR_BINDER.findall(statement)
-    }
+    context: Context = Context(
+        vectors={vector: hypothesis for hypothesis, vector in VECTOR_BINDER.findall(statement)},
+        hypotheses={
+            # "(han : normSq a ≠ 0)": the proposition, then the name.
+            statement[start + 1 : end - 1].partition(" : ")[2]: names[0]
+            for start, end, names in binders(statement)
+            if len(names) == 1
+        },
+        algebra=algebra_of(declaration.namespace),
+    )
     pieces: list[str] = []
     opening: list[str] = []
     explicit: list[str] = []
@@ -241,7 +355,7 @@ def restate(declaration: inventory.Declaration) -> tuple[str, str, Signature] | 
     new: str
     rules: list[str]
     for start, end, names in binders(statement):
-        new, rules = restate_text(statement[start:end], vectors, declaration.namespace)
+        new, rules = restate_text(statement[start:end], context)
         pieces.append(statement[position:start] + new)
         position = end
         explicit.extend(names)
@@ -252,15 +366,19 @@ def restate(declaration: inventory.Declaration) -> tuple[str, str, Signature] | 
     right_at: int = split_conclusion(conclusion)
     left_rules: list[str]
     right_rules: list[str]
-    new, left_rules = restate_text(conclusion[:right_at], vectors, declaration.namespace)
+    new, left_rules = restate_text(conclusion[:right_at], context)
     pieces.append(new)
-    new, right_rules = restate_text(conclusion[right_at:], vectors, declaration.namespace)
+    new, right_rules = restate_text(conclusion[right_at:], context)
     pieces.append(new)
     rules = unique(left_rules + right_rules)
     if rules:
         opening.append(f"  rw [{', '.join(rules)}]")
     signature: Signature = Signature(
-        explicit, hypothesis_rules, unique(left_rules), unique(right_rules)
+        explicit,
+        hypothesis_rules,
+        unique(left_rules),
+        unique(right_rules),
+        right_at == len(conclusion),
     )
     proof: str = declaration.proof
     by: re.Match[str] | None = re.match(r"(\s*)by[ \t]*(\n?)", proof)
@@ -462,14 +580,14 @@ def fix_callers(signatures: dict[tuple[str, str], Signature]) -> None:
                 in_list and opener_at >= 0 and bool(RULE_LIST_OPENER.search(text[:opener_at]))
             )
             if (
-                not listed
+                (signature.one_sided or not listed)
                 and len(conclusion) == 1
                 and conclusion[0] is not None
-                and conclusion[0].startswith("dot_eq_zero_iff")
+                and conclusion[0].startswith(("dot_eq_zero_iff", "dot_ne_zero_iff"))
                 and len(given) == len(signature.explicit)
             ):
-                # a proof that the dot product is zero, used as a term: read it back as a
-                # proof that the scalar product is 0
+                # a proof that the dot product is (or is not) zero: read it back as a
+                # proof about the scalar product
                 edits.append((found.start(), found.start(), f"(({conclusion[0]}).mp ("))
                 edits.append((call_end, call_end, "))"))
                 continue
@@ -523,7 +641,12 @@ def main() -> None:
             qualified: str = f"{short_namespace}.{declaration.name}"
             if (short_namespace, declaration.name) not in wanted or qualified in arguments.skip:
                 continue
-            new: tuple[str, str, Signature] | None = restate(declaration)
+            new: tuple[str, str, Signature] | None
+            try:
+                new = restate(declaration)
+            except NoEvidenceError as error:
+                print(f"{file_name}: {qualified}: left as it is, no vector evidence: {error}")
+                continue
             if new is None:
                 continue
             old: str = declaration.statement + ":=" + declaration.proof

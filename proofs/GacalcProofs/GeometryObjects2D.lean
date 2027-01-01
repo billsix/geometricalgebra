@@ -94,7 +94,8 @@ theorem wedge_sides_eq_surveyor {a b c : G2} (ha : IsVector a) (hb : IsVector b)
     trips are `q + h` and `q − h`, whose squared lengths differ by `4*(q·h) = 2*(q·(b − a))`. -/
 theorem equidistant_iff_perp_bisector {a b p : G2} (ha : IsVector a) (hb : IsVector b)
     (hp : IsVector p) :
-    normSq (sub p a) = normSq (sub p b) ↔ scalarProduct (sub p (segmentMidpoint a b)) (sub b a) = 0 := by
+    normSq (sub p a) = normSq (sub p b) ↔ dot (sub p (segmentMidpoint a b)) (sub b a) = zero := by
+  rw [dot_eq_zero_iff (hp.sub (isVector_segmentMidpoint ha hb)) (hb.sub ha)]
   have ea : sub p a = add (sub p (segmentMidpoint a b)) (smul (1 / 2) (sub b a)) := by
     ext <;> simp only [sub, add, smul, segmentMidpoint] <;> ring
   have eb : sub p b = sub (sub p (segmentMidpoint a b)) (smul (1 / 2) (sub b a)) := by

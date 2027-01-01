@@ -57,7 +57,8 @@ theorem scalarProduct_comm_of_inner {a b : G2} (ha : IsVector a) (hb : IsVector 
 
 /-- **Cauchy–Schwarz** on 𝒢₂ vectors, by citing Mathlib's `abs_real_inner_le_norm` through the bridge. -/
 theorem abs_scalarProduct_le_magnitude_mul {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    |scalarProduct a b| ≤ magnitude a * magnitude b := by
+    |(dot a b).s| ≤ magnitude a * magnitude b := by
+  rw [dot_s_vec ha hb]
   rw [scalarProduct_eq_inner ha hb, ← norm_toE ha, ← norm_toE hb]
   exact abs_real_inner_le_norm _ _
 
@@ -98,7 +99,8 @@ theorem scalarProduct_comm_of_inner {a b : G3} (ha : IsVector a) (hb : IsVector 
 
 /-- **Cauchy–Schwarz** on 𝒢₃ vectors, by citing Mathlib's `abs_real_inner_le_norm`. -/
 theorem abs_scalarProduct_le_magnitude_mul {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    |scalarProduct a b| ≤ magnitude a * magnitude b := by
+    |(dot a b).s| ≤ magnitude a * magnitude b := by
+  rw [dot_s_vec ha hb]
   rw [scalarProduct_eq_inner ha hb, ← norm_toE ha, ← norm_toE hb]
   exact abs_real_inner_le_norm _ _
 
@@ -135,7 +137,7 @@ theorem toF_cross {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     `scalarProduct_cross_eq_signedVolume`. -/
 theorem signedVolume_eq_det {a b c : G3} (ha : IsVector a) (hb : IsVector b) (hc : IsVector c) :
     signedVolume a b c = Matrix.det ![toF a, toF b, toF c] := by
-  rw [← triple_product_eq_det, ← toF_cross hb hc, ← scalarProduct_cross_eq_signedVolume ha hb hc]
+  rw [← triple_product_eq_det, ← toF_cross hb hc, ← scalarProduct_cross_eq_signedVolume ha hb hc, dot_s_vec ha (isVector_cross hb hc)]
   rw [eq_vec_of_isVector ha, eq_vec_of_isVector hb, eq_vec_of_isVector hc, cross_vec]
   simp [scalarProduct, mul_table, toF, vec, dotProduct, Fin.sum_univ_three]
 

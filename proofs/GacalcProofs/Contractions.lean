@@ -46,7 +46,8 @@ theorem rightContraction_same_grade (k : ℕ) (a b : G3) :
 
 /-- For two vectors (grade 1 each) the **left** contraction is the scalar dot `⟨ab⟩₀`. -/
 theorem leftContraction_vec_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    leftContraction 1 1 a b = scalar (scalarProduct a b) := by
+    leftContraction 1 1 a b = dot a b := by
+  rw [dot_vec ha hb]
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   simp only [leftContraction, Nat.le_refl, ↓reduceIte, rVectorPart, mul_table, scalar, scalarProduct, zero,
@@ -54,7 +55,8 @@ theorem leftContraction_vec_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) :
 
 /-- For two vectors the **right** contraction is likewise the scalar dot `⟨ab⟩₀`. -/
 theorem rightContraction_vec_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    rightContraction 1 1 a b = scalar (scalarProduct a b) := by
+    rightContraction 1 1 a b = dot a b := by
+  rw [dot_vec ha hb]
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   simp only [rightContraction, Nat.le_refl, ↓reduceIte, rVectorPart, mul_table, scalar, scalarProduct, zero,

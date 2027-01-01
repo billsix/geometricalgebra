@@ -14,7 +14,8 @@ namespace GacalcProofs.G3
 
 /-- **Lagrange, as a property** (object form): `(a·b)² + |a∧b|² = |a|²*|b|²` for vectors `a`, `b`. -/
 theorem lagrange_property {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    scalarProduct a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
+    (dot a b).s ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
+  rw [dot_s_vec ha hb]
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   simp only [scalarProduct, normSq, wedge_table, mul_table, reverse_table, ha12, ha13, ha23, ha123,
@@ -33,6 +34,7 @@ theorem cos_sq_add_sin_sq {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b)
     (ha : normSq a ≠ 0) (hb : normSq b ≠ 0) :
     cos_between a b ^ 2 + sin_between a b ^ 2 = 1 := by
   have hla := lagrange_property ha_isv hb_isv
+  rw [dot_s_vec ha_isv hb_isv] at hla
   simp only [cos_between, sin_between, magnitude, div_pow, mul_pow, Real.sq_sqrt (normSq_nonneg a),
              Real.sq_sqrt (normSq_nonneg b), Real.sq_sqrt (normSq_nonneg (wedge a b))]
   rw [← add_div, hla]
@@ -64,7 +66,8 @@ namespace GacalcProofs.G2
 
 /-- **Lagrange, as a property** (object form, 2D): `(a·b)² + |a∧b|² = |a|²*|b|²` for vectors `a`, `b`. -/
 theorem lagrange_property {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    scalarProduct a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
+    (dot a b).s ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
+  rw [dot_s_vec ha hb]
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
   simp only [scalarProduct, normSq, wedge_table, mul_table, reverse_table, has, ha12, hbs, hb12]
@@ -81,6 +84,7 @@ theorem cos_sq_add_sin_sq {a b : G2} (ha_isv : IsVector a) (hb_isv : IsVector b)
     (ha : normSq a ≠ 0) (hb : normSq b ≠ 0) :
     cos_between a b ^ 2 + sin_between a b ^ 2 = 1 := by
   have hla := lagrange_property ha_isv hb_isv
+  rw [dot_s_vec ha_isv hb_isv] at hla
   simp only [cos_between, sin_between, magnitude, div_pow, mul_pow, Real.sq_sqrt (normSq_nonneg a),
              Real.sq_sqrt (normSq_nonneg b), Real.sq_sqrt (normSq_nonneg (wedge a b))]
   rw [← add_div, hla]

@@ -1054,6 +1054,12 @@ theorem dot_eq_zero_iff {a b : G3} (ha : IsVector a) (hb : IsVector b) :
   · intro h
     rw [h]; rfl
 
+/-- **The dot product of two vectors is not the zero multivector exactly when their scalar
+    product is not the number zero.** -/
+theorem dot_ne_zero_iff {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    dot a b ≠ zero ↔ scalarProduct a b ≠ 0 :=
+  not_congr (dot_eq_zero_iff ha hb)
+
 /-- **The fundamental identity `a b = a·b + a∧b`, for arbitrary vectors** (Hestenes' defining relation,
     not tied to coordinate literals): for any grade-1 `a`, `b`, the geometric product splits into its
     scalar (inner) part `a·b` and its bivector (outer) part `a∧b`. The master rewrite that turns a

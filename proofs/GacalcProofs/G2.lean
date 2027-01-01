@@ -789,6 +789,12 @@ theorem dot_eq_zero_iff {a b : G2} (ha : IsVector a) (hb : IsVector b) :
   · intro h
     rw [h]; rfl
 
+/-- **The dot product of two vectors is not the zero multivector exactly when their scalar
+    product is not the number zero.** -/
+theorem dot_ne_zero_iff {a b : G2} (ha : IsVector a) (hb : IsVector b) :
+    dot a b ≠ zero ↔ scalarProduct a b ≠ 0 :=
+  not_congr (dot_eq_zero_iff ha hb)
+
 /-- **The fundamental identity `a b = a·b + a∧b`, for arbitrary vectors** (2D): for grade-1 `a`, `b`,
     the geometric product splits into its scalar (inner) part `a·b` and its pseudoscalar (outer) part
     `a∧b`. The 2D twin of the 𝒢₃ `mul_eq_scalarProduct_add_wedge`. -/

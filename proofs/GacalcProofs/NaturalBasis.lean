@@ -97,13 +97,13 @@ theorem isVector_rotXZ {v : G3} (hv : IsVector v) (c s : ℝ) : IsVector (rotXZ 
     for vectors `a`, `b` and `R = rotXY c s` with `c² + s² = 1`. -/
 theorem proj_rotXY_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b : G3} (ha : IsVector a)
     (hb : IsVector b) : proj (rotXY c s a) (rotXY c s b) = rotXY c s (proj a b) := by
-  rw [proj_vec_eq (isVector_rotXY ha c s) (isVector_rotXY hb c s), proj_vec_eq ha hb, rotXY_smul,
+  rw [proj_vec_eq (isVector_rotXY ha c s) (isVector_rotXY hb c s), dot_s_vec (isVector_rotXY hb c s) (isVector_rotXY ha c s), dot_s_vec (isVector_rotXY ha c s) (isVector_rotXY ha c s), proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, rotXY_smul,
     rotXY_preserves_scalarProduct c s hcs b a, rotXY_preserves_scalarProduct c s hcs a a]
 
 /-- **Projection is equivariant under the xz-plane rotation**, for vectors. -/
 theorem proj_rotXZ_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b : G3} (ha : IsVector a)
     (hb : IsVector b) : proj (rotXZ c s a) (rotXZ c s b) = rotXZ c s (proj a b) := by
-  rw [proj_vec_eq (isVector_rotXZ ha c s) (isVector_rotXZ hb c s), proj_vec_eq ha hb, rotXZ_smul,
+  rw [proj_vec_eq (isVector_rotXZ ha c s) (isVector_rotXZ hb c s), dot_s_vec (isVector_rotXZ hb c s) (isVector_rotXZ ha c s), dot_s_vec (isVector_rotXZ ha c s) (isVector_rotXZ ha c s), proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, rotXZ_smul,
     rotXZ_preserves_scalarProduct c s hcs b a, rotXZ_preserves_scalarProduct c s hcs a a]
 
 /-- The **vector rejection** (perpendicular component) `b − proj_a b`. For a vector `a` with
@@ -131,10 +131,11 @@ theorem vecReject_rotXY_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b :
 /-- **The projection recovers the dot** (object form): `a (proj_a b) = (b·a)·1` for a vector `a`
     (`|a|² ≠ 0`) and a vector `b`; the same statement as the 𝒢₂ `mul_proj_eq_scalarProduct`. -/
 theorem mul_proj_eq_scalarProduct {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha : normSq a ≠ 0) :
-    mul a (proj a b) = scalar (scalarProduct b a) := by
+    mul a (proj a b) = dot b a := by
+  rw [dot_vec hb_isv ha_isv]
   have hdaa : scalarProduct a a ≠ 0 := by
     rw [← dot_s_vec ha_isv ha_isv, scalarProduct_self_vec_eq_normSq ha_isv]; exact ha
-  rw [proj_vec_eq ha_isv hb_isv, GacalcProofs.G3.mul_smul, mul_vec_self ha_isv, ← scalarProduct_self_vec_eq_normSq ha_isv, dot_s_vec ha_isv ha_isv]
+  rw [proj_vec_eq ha_isv hb_isv, dot_s_vec hb_isv ha_isv, dot_s_vec ha_isv ha_isv, GacalcProofs.G3.mul_smul, mul_vec_self ha_isv, ← scalarProduct_self_vec_eq_normSq ha_isv, dot_s_vec ha_isv ha_isv]
   simp only [smul, scalar, zero]
   ext <;> field_simp <;> ring
 
@@ -144,7 +145,8 @@ theorem mul_proj_eq_scalarProduct {a b : G3} (ha_isv : IsVector a) (hb_isv : IsV
     product is built from `project`/`reject` (for `|a|² ≠ 0`). -/
 theorem mul_eq_proj_scalarProduct_add_reject_wedge {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b)
     (ha : normSq a ≠ 0) :
-    mul a b = add (scalar (scalarProduct b a)) (wedge a b) := by
+    mul a b = add (dot b a) (wedge a b) := by
+  rw [dot_vec hb_isv ha_isv]
   rw [eq_vec_of_isVector ha_isv, eq_vec_of_isVector hb_isv]
   have ha' : normSq (vec a.c1 a.c2 a.c3) ≠ 0 := by rw [← eq_vec_of_isVector ha_isv]; exact ha
   have hsplit : mul (vec a.c1 a.c2 a.c3) (vec b.c1 b.c2 b.c3)
@@ -154,7 +156,7 @@ theorem mul_eq_proj_scalarProduct_add_reject_wedge {a b : G3} (ha_isv : IsVector
     rw [← GacalcProofs.G3.mul_add]
     congr 1
     ext <;> simp only [add, sub] <;> ring
-  rw [hsplit, mul_proj_eq_scalarProduct (isVector_vec a.c1 a.c2 a.c3) (isVector_vec b.c1 b.c2 b.c3) ha',
+  rw [hsplit, mul_proj_eq_scalarProduct (isVector_vec a.c1 a.c2 a.c3) (isVector_vec b.c1 b.c2 b.c3) ha', dot_vec (isVector_vec b.c1 b.c2 b.c3) (isVector_vec a.c1 a.c2 a.c3),
       mul_reject_eq_wedge (isVector_vec a.c1 a.c2 a.c3) (isVector_vec b.c1 b.c2 b.c3) ha']
 
 /-! ### The explicit alignment: rotate `b` onto the x-axis by composing plane rotations
@@ -288,7 +290,7 @@ noncomputable def unalignNB (b v : G3) : G3 :=
     vector `v` and `m ≠ 0` — the elementary step done along `e₁`, where no product is
     needed to project. -/
 theorem proj_onto_x_axis (m : ℝ) (hm : m ≠ 0) {v : G3} (hv : IsVector v) : proj (vec m 0 0) v = vec v.c1 0 0 := by
-  rw [proj_vec_eq (isVector_vec m 0 0) hv]
+  rw [proj_vec_eq (isVector_vec m 0 0) hv, dot_s_vec hv (isVector_vec m 0 0), dot_s_vec (isVector_vec m 0 0) (isVector_vec m 0 0)]
   simp only [scalarProduct, mul_table, smul, vec]
   ext <;> field_simp <;> ring
 

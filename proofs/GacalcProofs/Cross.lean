@@ -48,12 +48,12 @@ theorem cross_anticomm {a b : G3} (ha : IsVector a) (hb : IsVector b) :
 /-- **The cross product is perpendicular to its left factor:** `(a × b) · a = 0`, for vectors. The
     cross product is the dual of the wedge, the normal of the plane of `a` and `b`. -/
 theorem cross_perp_left_scalarProduct {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    scalarProduct (cross a b) a = 0 :=
+    dot (cross a b) a = zero :=
   dual_wedge_perp_left_scalarProduct ha hb
 
 /-- **The cross product is perpendicular to its right factor:** `(a × b) · b = 0`, for vectors. -/
 theorem cross_perp_right_scalarProduct {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    scalarProduct (cross a b) b = 0 :=
+    dot (cross a b) b = zero :=
   dual_wedge_perp_right_scalarProduct ha hb
 
 /-- **The dual of a 3D vector is a bivector — the perpendicular plane:**
@@ -81,7 +81,8 @@ theorem dual_s (A : G3) : (dual A).s = A.c123 := by
     `a (b∧c)`, which is that of `a ∧ b ∧ c`. Both are the 3×3 determinant `det[a, b, c]`. -/
 theorem scalarProduct_cross_eq_signedVolume {a b c : G3}
     (ha : IsVector a) (hb : IsVector b) (hc : IsVector c) :
-    scalarProduct a (cross b c) = signedVolume a b c := by
+    (dot a (cross b c)).s = signedVolume a b c := by
+  rw [dot_s_vec ha (isVector_cross hb hc)]
   rw [scalarProduct, cross, dual, ← GacalcProofs.G3.mul_assoc]
   show (dual (mul a (wedge b c))).s = _
   rw [dual_s, mul_biv_eq_inner_add_wedge ha (isBivector_wedge hb hc), signedVolume, wedge_assoc]

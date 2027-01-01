@@ -23,7 +23,8 @@ noncomputable def proj (a b : G2) : G2 := mul (inner b a) (inverse a)
     The divisor is written `scalarProduct a a`, the form the proofs that use this theorem
     rewrite with; for a vector it is `normSq a` (`scalarProduct_self_vec_eq_normSq`). -/
 theorem proj_vec_eq {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    proj a b = smul (scalarProduct b a / scalarProduct a a) a := by
+    proj a b = smul ((dot b a).s / (dot a a).s) a := by
+  rw [dot_s_vec hb ha, dot_s_vec ha ha]
   rw [proj, inner_vec hb ha, scalar_mul, inverse, reverse_of_isVector ha, smul_smul,
     ← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha]
   congr 1
@@ -31,7 +32,7 @@ theorem proj_vec_eq {a b : G2} (ha : IsVector a) (hb : IsVector b) :
 
 /-- The projection of a vector onto a vector is a vector: a number times `a`. -/
 theorem isVector_proj {a b : G2} (ha : IsVector a) (hb : IsVector b) : IsVector (proj a b) := by
-  rw [proj_vec_eq ha hb]; exact ha.smul _
+  rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha]; exact ha.smul _
 
 /-- Hestenes rejection `reject_B A = (A ∧ B) B⁻¹`. -/
 noncomputable def reject (awayFrom a : G2) : G2 := mul (wedge a awayFrom) (inverse awayFrom)
@@ -40,8 +41,10 @@ noncomputable def reject (awayFrom a : G2) : G2 := mul (wedge a awayFrom) (inver
     Structural, via the `scalarProduct` bilinearity lemmas: the exact shape of the 3D
     `reject_perp_scalarProduct`. -/
 theorem reject_perp_scalarProduct {a b : G2} (ha : IsVector a) (hb : IsVector b)
-    (haa : scalarProduct a a ≠ 0) : scalarProduct (sub b (proj a b)) a = 0 := by
-  rw [scalarProduct_sub_left, proj_vec_eq ha hb, scalarProduct_smul_left]
+    (haa : dot a a ≠ zero) : dot (sub b (proj a b)) a = zero := by
+  rw [dot_ne_zero_iff ha ha] at haa
+  rw [dot_eq_zero_iff (hb.sub (isVector_proj ha hb)) ha]
+  rw [scalarProduct_sub_left, proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, scalarProduct_smul_left]
   field_simp
   ring
 

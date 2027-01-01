@@ -252,6 +252,9 @@ theorem toG2_project {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
     -- and so do the scalar products
     _ = G2.smul (G2.scalarProduct (toG2 b) (toG2 a) / G2.scalarProduct (toG2 a) (toG2 a)) (toG2 a) := by
         rw [toG2_scalarProduct, toG2_scalarProduct]
+    -- each is the number read out of the dot product of the two vectors
+    _ = G2.smul ((G2.dot (toG2 b) (toG2 a)).s / (G2.dot (toG2 a) (toG2 a)).s) (toG2 a) := by
+        rw [G2.dot_s_vec (isVector_toG2 hb) (isVector_toG2 ha), G2.dot_s_vec (isVector_toG2 ha) (isVector_toG2 ha)]
     -- which is the projection there, for two vectors
     _ = G2.proj (toG2 a) (toG2 b) := (G2.proj_vec_eq (isVector_toG2 ha) (isVector_toG2 hb)).symm
 
@@ -310,6 +313,9 @@ theorem toG3_project {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
     -- and so do the scalar products
     _ = G3.smul (G3.scalarProduct (toG3 b) (toG3 a) / G3.scalarProduct (toG3 a) (toG3 a)) (toG3 a) := by
         rw [toG3_scalarProduct, toG3_scalarProduct]
+    -- each is the number read out of the dot product of the two vectors
+    _ = G3.smul ((G3.dot (toG3 b) (toG3 a)).s / (G3.dot (toG3 a) (toG3 a)).s) (toG3 a) := by
+        rw [G3.dot_s_vec (isVector_toG3 hb) (isVector_toG3 ha), G3.dot_s_vec (isVector_toG3 ha) (isVector_toG3 ha)]
     -- which is the projection there, for two vectors
     _ = G3.proj (toG3 a) (toG3 b) := (G3.proj_vec_eq (isVector_toG3 ha) (isVector_toG3 hb)).symm
 

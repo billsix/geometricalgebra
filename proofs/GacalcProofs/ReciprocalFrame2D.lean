@@ -119,8 +119,9 @@ theorem isVector_recip2 {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
 /-- **Eq 3.5, the Kronecker delta:** `aᵏ·a_j = 1` when `j = k` and `0` otherwise, all four cases. -/
 theorem scalarProduct_recip_kronecker {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (hA : normSq (wedge a1 a2) ≠ 0) :
-    scalarProduct (recip1 a1 a2) a1 = 1 ∧ scalarProduct (recip1 a1 a2) a2 = 0 ∧
-      scalarProduct (recip2 a1 a2) a1 = 0 ∧ scalarProduct (recip2 a1 a2) a2 = 1 := by
+    (dot (recip1 a1 a2) a1).s = 1 ∧ dot (recip1 a1 a2) a2 = zero ∧
+      dot (recip2 a1 a2) a1 = zero ∧ (dot (recip2 a1 a2) a2).s = 1 := by
+  rw [dot_s_vec (isVector_recip1 ha1 ha2 hA) ha1, dot_eq_zero_iff (isVector_recip1 ha1 ha2 hA) ha2, dot_eq_zero_iff (isVector_recip2 ha1 ha2 hA) ha1, dot_s_vec (isVector_recip2 ha1 ha2 hA) ha2]
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   have hd := area_ne_zero_vec hA
@@ -133,7 +134,8 @@ theorem scalarProduct_recip_kronecker {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : Is
     `y = (a¹·y)*a₁ + (a²·y)*a₂`. -/
 theorem reconstruct {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2) (hy : IsVector y)
     (hA : normSq (wedge a1 a2) ≠ 0) :
-    add (smul (scalarProduct (recip1 a1 a2) y) a1) (smul (scalarProduct (recip2 a1 a2) y) a2) = y := by
+    add (smul ((dot (recip1 a1 a2) y).s) a1) (smul ((dot (recip2 a1 a2) y).s) a2) = y := by
+  rw [dot_s_vec (isVector_recip1 ha1 ha2 hA) hy, dot_s_vec (isVector_recip2 ha1 ha2 hA) hy]
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   obtain ⟨y1, y2, rfl⟩ : ∃ y1 y2, y = vec y1 y2 := ⟨_, _, eq_vec_of_isVector hy⟩
@@ -166,9 +168,12 @@ theorem coord2_of_perp {a1 a2 m : G2} (x1 x2 : ℝ) (hm1 : scalarProduct m a1 = 
 /-- **The reciprocal vector is that normal, folded with its height:** for any vector `m` perpendicular
     to `a₂` with `m·a₁ ≠ 0`, `a¹ = m/(m·a₁)`. So eq 3.7 builds exactly the similar-triangles ratio. -/
 theorem recip1_eq_normal_div {a1 a2 m : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hm : IsVector m) (hA : normSq (wedge a1 a2) ≠ 0) (hm2 : scalarProduct m a2 = 0)
-    (hm1 : scalarProduct m a1 ≠ 0) :
-    recip1 a1 a2 = smul (1 / scalarProduct m a1) m := by
+    (hm : IsVector m) (hA : normSq (wedge a1 a2) ≠ 0) (hm2 : dot m a2 = zero)
+    (hm1 : dot m a1 ≠ zero) :
+    recip1 a1 a2 = smul (1 / (dot m a1).s) m := by
+  rw [dot_eq_zero_iff hm ha2] at hm2
+  rw [dot_ne_zero_iff hm ha1] at hm1
+  rw [dot_s_vec hm ha1]
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   obtain ⟨u, v, rfl⟩ : ∃ u v, m = vec u v := ⟨_, _, eq_vec_of_isVector hm⟩
@@ -184,9 +189,12 @@ theorem recip1_eq_normal_div {a1 a2 m : G2} (ha1 : IsVector a1) (ha2 : IsVector 
 
 -- twin: GacalcProofs.G2.recip2_eq_normal_div
 theorem recip2_eq_normal_div {a1 a2 m : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hm : IsVector m) (hA : normSq (wedge a1 a2) ≠ 0) (hm1 : scalarProduct m a1 = 0)
-    (hm2 : scalarProduct m a2 ≠ 0) :
-    recip2 a1 a2 = smul (1 / scalarProduct m a2) m := by
+    (hm : IsVector m) (hA : normSq (wedge a1 a2) ≠ 0) (hm1 : dot m a1 = zero)
+    (hm2 : dot m a2 ≠ zero) :
+    recip2 a1 a2 = smul (1 / (dot m a2).s) m := by
+  rw [dot_eq_zero_iff hm ha1] at hm1
+  rw [dot_ne_zero_iff hm ha2] at hm2
+  rw [dot_s_vec hm ha2]
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r, t, rfl⟩ : ∃ r t, a2 = vec r t := ⟨_, _, eq_vec_of_isVector ha2⟩
   obtain ⟨u, v, rfl⟩ : ∃ u v, m = vec u v := ⟨_, _, eq_vec_of_isVector hm⟩

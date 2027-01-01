@@ -219,9 +219,10 @@ theorem isVector_recip {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (
 /-- **Eq 3.5, the Kronecker delta:** `aᵏ·a_j = 1` when `j = k` and `0` otherwise, all nine cases. -/
 theorem scalarProduct_recip_kronecker {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
-    (scalarProduct (recip1 a1 a2 a3) a1 = 1 ∧ scalarProduct (recip1 a1 a2 a3) a2 = 0 ∧ scalarProduct (recip1 a1 a2 a3) a3 = 0) ∧
-    (scalarProduct (recip2 a1 a2 a3) a1 = 0 ∧ scalarProduct (recip2 a1 a2 a3) a2 = 1 ∧ scalarProduct (recip2 a1 a2 a3) a3 = 0) ∧
-    (scalarProduct (recip3 a1 a2 a3) a1 = 0 ∧ scalarProduct (recip3 a1 a2 a3) a2 = 0 ∧ scalarProduct (recip3 a1 a2 a3) a3 = 1) := by
+    ((dot (recip1 a1 a2 a3) a1).s = 1 ∧ dot (recip1 a1 a2 a3) a2 = zero ∧ dot (recip1 a1 a2 a3) a3 = zero) ∧
+    (dot (recip2 a1 a2 a3) a1 = zero ∧ (dot (recip2 a1 a2 a3) a2).s = 1 ∧ dot (recip2 a1 a2 a3) a3 = zero) ∧
+    (dot (recip3 a1 a2 a3) a1 = zero ∧ dot (recip3 a1 a2 a3) a2 = zero ∧ (dot (recip3 a1 a2 a3) a3).s = 1) := by
+  rw [dot_s_vec (isVector_recip ha1 ha2 ha3 hA).1 ha1, dot_eq_zero_iff (isVector_recip ha1 ha2 ha3 hA).1 ha2, dot_eq_zero_iff (isVector_recip ha1 ha2 ha3 hA).1 ha3, dot_eq_zero_iff (isVector_recip ha1 ha2 ha3 hA).2.1 ha1, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.1 ha2, dot_eq_zero_iff (isVector_recip ha1 ha2 ha3 hA).2.1 ha3, dot_eq_zero_iff (isVector_recip ha1 ha2 ha3 hA).2.2 ha1, dot_eq_zero_iff (isVector_recip ha1 ha2 ha3 hA).2.2 ha2, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.2 ha3]
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
@@ -234,8 +235,9 @@ theorem scalarProduct_recip_kronecker {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 :
 /-- **Eq 3.4, reconstruction:** `y = (a¹·y)*a₁ + (a²·y)*a₂ + (a³·y)*a₃`. -/
 theorem reconstruct {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (ha3 : IsVector a3)
     (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
-    comb a1 a2 a3 (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y) (scalarProduct (recip3 a1 a2 a3) y)
+    comb a1 a2 a3 ((dot (recip1 a1 a2 a3) y).s) ((dot (recip2 a1 a2 a3) y).s) ((dot (recip3 a1 a2 a3) y).s)
       = y := by
+  rw [dot_s_vec (isVector_recip ha1 ha2 ha3 hA).1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.2 hy]
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
@@ -248,8 +250,9 @@ theorem reconstruct {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (h
 /-- **Eq 3.4 with the roles swapped:** `y = (a₁·y)*a¹ + (a₂·y)*a² + (a₃·y)*a³`. -/
 theorem reconstruct_dual {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
-    comb (recip1 a1 a2 a3) (recip2 a1 a2 a3) (recip3 a1 a2 a3) (scalarProduct a1 y) (scalarProduct a2 y) (scalarProduct a3 y)
+    comb (recip1 a1 a2 a3) (recip2 a1 a2 a3) (recip3 a1 a2 a3) ((dot a1 y).s) ((dot a2 y).s) ((dot a3 y).s)
       = y := by
+  rw [dot_s_vec ha1 hy, dot_s_vec ha2 hy, dot_s_vec ha3 hy]
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
@@ -286,9 +289,14 @@ theorem coord3_of_perp {a1 a2 a3 m : G3} (x1 x2 x3 : ℝ) (hm1 : scalarProduct m
     (`reconstruct_dual`), and only the first term survives. -/
 theorem recip1_eq_normal_div {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hm : IsVector m) (hA : normSq (vol3 a1 a2 a3) ≠ 0)
-    (hm2 : scalarProduct m a2 = 0) (hm3 : scalarProduct m a3 = 0) (hm1 : scalarProduct m a1 ≠ 0) :
-    recip1 a1 a2 a3 = smul (1 / scalarProduct m a1) m := by
+    (hm2 : dot m a2 = zero) (hm3 : dot m a3 = zero) (hm1 : dot m a1 ≠ zero) :
+    recip1 a1 a2 a3 = smul (1 / (dot m a1).s) m := by
+  rw [dot_eq_zero_iff hm ha2] at hm2
+  rw [dot_eq_zero_iff hm ha3] at hm3
+  rw [dot_ne_zero_iff hm ha1] at hm1
+  rw [dot_s_vec hm ha1]
   have h := reconstruct_dual ha1 ha2 ha3 hm hA
+  rw [dot_s_vec ha1 hm, dot_s_vec ha2 hm, dot_s_vec ha3 hm] at h
   rw [scalarProduct_comm a1 m, scalarProduct_comm a2 m, scalarProduct_comm a3 m, hm2, hm3] at h
   generalize hc : scalarProduct m a1 = c at hm1 h ⊢
   rw [← h]
@@ -296,9 +304,14 @@ theorem recip1_eq_normal_div {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : IsVect
 
 theorem recip2_eq_normal_div {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hm : IsVector m) (hA : normSq (vol3 a1 a2 a3) ≠ 0)
-    (hm1 : scalarProduct m a1 = 0) (hm3 : scalarProduct m a3 = 0) (hm2 : scalarProduct m a2 ≠ 0) :
-    recip2 a1 a2 a3 = smul (1 / scalarProduct m a2) m := by
+    (hm1 : dot m a1 = zero) (hm3 : dot m a3 = zero) (hm2 : dot m a2 ≠ zero) :
+    recip2 a1 a2 a3 = smul (1 / (dot m a2).s) m := by
+  rw [dot_eq_zero_iff hm ha1] at hm1
+  rw [dot_eq_zero_iff hm ha3] at hm3
+  rw [dot_ne_zero_iff hm ha2] at hm2
+  rw [dot_s_vec hm ha2]
   have h := reconstruct_dual ha1 ha2 ha3 hm hA
+  rw [dot_s_vec ha1 hm, dot_s_vec ha2 hm, dot_s_vec ha3 hm] at h
   rw [scalarProduct_comm a1 m, scalarProduct_comm a2 m, scalarProduct_comm a3 m, hm1, hm3] at h
   generalize hc : scalarProduct m a2 = c at hm2 h ⊢
   rw [← h]
@@ -306,9 +319,14 @@ theorem recip2_eq_normal_div {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : IsVect
 
 theorem recip3_eq_normal_div {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hm : IsVector m) (hA : normSq (vol3 a1 a2 a3) ≠ 0)
-    (hm1 : scalarProduct m a1 = 0) (hm2 : scalarProduct m a2 = 0) (hm3 : scalarProduct m a3 ≠ 0) :
-    recip3 a1 a2 a3 = smul (1 / scalarProduct m a3) m := by
+    (hm1 : dot m a1 = zero) (hm2 : dot m a2 = zero) (hm3 : dot m a3 ≠ zero) :
+    recip3 a1 a2 a3 = smul (1 / (dot m a3).s) m := by
+  rw [dot_eq_zero_iff hm ha1] at hm1
+  rw [dot_eq_zero_iff hm ha2] at hm2
+  rw [dot_ne_zero_iff hm ha3] at hm3
+  rw [dot_s_vec hm ha3]
   have h := reconstruct_dual ha1 ha2 ha3 hm hA
+  rw [dot_s_vec ha1 hm, dot_s_vec ha2 hm, dot_s_vec ha3 hm] at h
   rw [scalarProduct_comm a1 m, scalarProduct_comm a2 m, scalarProduct_comm a3 m, hm1, hm2] at h
   generalize hc : scalarProduct m a3 = c at hm3 h ⊢
   rw [← h]
@@ -388,8 +406,8 @@ theorem reject_plane_eq_iterated {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVe
   have hww : scalarProduct (reject (vec p1 p2 p3) (vec r1 r2 r3)) (reject (vec p1 p2 p3) (vec r1 r2 r3))
       = crossSq p1 p2 p3 r1 r2 r3 / (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) := by
     rw [← dot_s_vec hwv hwv, scalarProduct_self_vec_eq_normSq hwv, hw]
-  rw [reject_plane_vec hC, proj_vec_eq (isVector_vec p1 p2 p3) (isVector_vec t1 t2 t3),
-    proj_vec_eq hwv (isVector_vec t1 t2 t3)]
+  rw [reject_plane_vec hC, proj_vec_eq (isVector_vec p1 p2 p3) (isVector_vec t1 t2 t3), dot_s_vec (isVector_vec t1 t2 t3) (isVector_vec p1 p2 p3), dot_s_vec (isVector_vec p1 p2 p3) (isVector_vec p1 p2 p3),
+    proj_vec_eq hwv (isVector_vec t1 t2 t3), dot_s_vec (isVector_vec t1 t2 t3) hwv, dot_s_vec hwv hwv]
   rw [hww, reject_line_vec hn]
   simp only [scalarProduct_vec]
   simp only [sub, smul, vec]
@@ -480,11 +498,14 @@ theorem invPeel_frameMap {a1 a2 a3 x : G3} (ha1 : IsVector a1) (ha2 : IsVector a
 theorem invPeel_eq_reciprocal_coords {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
     invPeel a1 a2 a3 y
-      = comb e_1 e_2 e_3 (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
-          (scalarProduct (recip3 a1 a2 a3) y) := by
+      = comb e_1 e_2 e_3 ((dot (recip1 a1 a2 a3) y).s) ((dot (recip2 a1 a2 a3) y).s)
+          ((dot (recip3 a1 a2 a3) y).s) := by
+  rw [dot_s_vec (isVector_recip ha1 ha2 ha3 hA).1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.2 hy]
   have key := invPeel_comb ha1 ha2 ha3 hA (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
     (scalarProduct (recip3 a1 a2 a3) y)
-  rwa [reconstruct ha1 ha2 ha3 hy hA] at key
+  have hr := reconstruct ha1 ha2 ha3 hy hA
+  rw [dot_s_vec (isVector_recip ha1 ha2 ha3 hA).1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.2 hy] at hr
+  rwa [hr] at key
 
 -- twin: GacalcProofs.G3.frameMap_invPeel
 theorem frameMap_invPeel {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
@@ -492,8 +513,10 @@ theorem frameMap_invPeel {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a
     frameMap a1 a2 a3 (invPeel a1 a2 a3 y) = y := by
   obtain ⟨d1, d2, d3⟩ := scalarProduct_comb_basis (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
     (scalarProduct (recip3 a1 a2 a3) y)
-  rw [invPeel_eq_reciprocal_coords ha1 ha2 ha3 hy hA, frameMap, d1, d2, d3]
-  exact reconstruct ha1 ha2 ha3 hy hA
+  rw [invPeel_eq_reciprocal_coords ha1 ha2 ha3 hy hA, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.2 hy, frameMap, d1, d2, d3]
+  have hr := reconstruct ha1 ha2 ha3 hy hA
+  rw [dot_s_vec (isVector_recip ha1 ha2 ha3 hA).1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.2 hy] at hr
+  exact hr
 
 -- twin: GacalcProofs.G3.frameMap_invReciprocal
 theorem frameMap_invReciprocal {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
@@ -502,7 +525,9 @@ theorem frameMap_invReciprocal {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVe
   obtain ⟨d1, d2, d3⟩ := scalarProduct_comb_basis (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
     (scalarProduct (recip3 a1 a2 a3) y)
   rw [invReciprocal, frameMap, d1, d2, d3]
-  exact reconstruct ha1 ha2 ha3 hy hA
+  have hr := reconstruct ha1 ha2 ha3 hy hA
+  rw [dot_s_vec (isVector_recip ha1 ha2 ha3 hA).1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.2 hy] at hr
+  exact hr
 
 -- twin: GacalcProofs.G3.invReciprocal_frameMap
 theorem invReciprocal_frameMap {a1 a2 a3 x : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
@@ -510,6 +535,16 @@ theorem invReciprocal_frameMap {a1 a2 a3 x : G3} (ha1 : IsVector a1) (ha2 : IsVe
     invReciprocal a1 a2 a3 (frameMap a1 a2 a3 x) = x := by
   obtain ⟨⟨k11, k12, k13⟩, ⟨k21, k22, k23⟩, ⟨k31, k32, k33⟩⟩ :=
     scalarProduct_recip_kronecker ha1 ha2 ha3 hA
+  have hr := isVector_recip ha1 ha2 ha3 hA
+  rw [dot_s_vec hr.1 ha1] at k11
+  rw [dot_eq_zero_iff hr.1 ha2] at k12
+  rw [dot_eq_zero_iff hr.1 ha3] at k13
+  rw [dot_eq_zero_iff hr.2.1 ha1] at k21
+  rw [dot_s_vec hr.2.1 ha2] at k22
+  rw [dot_eq_zero_iff hr.2.1 ha3] at k23
+  rw [dot_eq_zero_iff hr.2.2 ha1] at k31
+  rw [dot_eq_zero_iff hr.2.2 ha2] at k32
+  rw [dot_s_vec hr.2.2 ha3] at k33
   conv_rhs => rw [← comb_basis_scalarProduct hx]
   rw [invReciprocal, frameMap]
   simp only [comb, scalarProduct_add_right, scalarProduct_smul_right]
@@ -521,7 +556,7 @@ theorem invReciprocal_frameMap {a1 a2 a3 x : G3} (ha1 : IsVector a1) (ha2 : IsVe
 theorem invReciprocal_eq_invPeel {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (ha3 : IsVector a3) (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
     invReciprocal a1 a2 a3 y = invPeel a1 a2 a3 y := by
-  rw [invPeel_eq_reciprocal_coords ha1 ha2 ha3 hy hA, invReciprocal]
+  rw [invPeel_eq_reciprocal_coords ha1 ha2 ha3 hy hA, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.2 hy, invReciprocal]
 
 /-! ### `Frame`'s orthogonal set: orthogonality, the triangular table, the rebuild, the volumes
 
@@ -596,7 +631,7 @@ theorem rebuild_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
   rw [h33, div_self hw3, reject_plane_eq_iterated ha1 ha2 ha3 hA,
     ← scalarProduct_self_vec_eq_normSq ha1, dot_s_vec ha1 ha1, ← scalarProduct_self_vec_eq_normSq hw2v, dot_s_vec hw2v hw2v, scalarProduct_comm a1 a3,
     scalarProduct_comm (reject a1 a2) a3]
-  rw [proj_vec_eq ha1 ha3, proj_vec_eq hw2v ha3]
+  rw [proj_vec_eq ha1 ha3, dot_s_vec ha3 ha1, dot_s_vec ha1 ha1, proj_vec_eq hw2v ha3, dot_s_vec ha3 hw2v, dot_s_vec hw2v hw2v]
   ext <;> simp only [add, sub, smul] <;> ring
 
 -- twin: GacalcProofs.G3.normSq_reject_line_mul

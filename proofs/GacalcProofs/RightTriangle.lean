@@ -32,7 +32,7 @@ theorem proj_eq_magnitude_mul_cos {a b : G2} (ha : IsVector a) (hb : IsVector b)
     proj a b = smul (magnitude b * cos_between a b) (normalizeVec a) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
-  rw [proj_vec_eq ha hb, normalizeVec, smul_smul, ← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
+  rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalizeVec, smul_smul, ← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
     cos_between, scalarProduct_comm b a]
   congr 1; field_simp
 
@@ -78,12 +78,13 @@ theorem cos_between_bisector {a b : G2} (ha : IsVector a) (hb : IsVector b)
     `x = proj_u x + proj_v x`. They make a frame, so `x = p*u + q*v` for some numbers (`reconstruct`);
     dotting with `u` leaves only `p*(u·u)`, so `p*u` is the projection onto `u`, and likewise for `v`. -/
 theorem eq_add_proj_of_perp {u v x : G2} (hu : IsVector u) (hv : IsVector v) (hx : IsVector x)
-    (hun : normSq u ≠ 0) (hvn : normSq v ≠ 0) (h : scalarProduct u v = 0) :
+    (hun : normSq u ≠ 0) (hvn : normSq v ≠ 0) (h : dot u v = zero) :
     x = add (proj u x) (proj v x) := by
+  rw [dot_eq_zero_iff hu hv] at h
   -- orthogonal and nonzero, so the area they span is not zero: `|u∧v|² = |u|²*|v|²`
   have hframe : normSq (wedge u v) ≠ 0 := by
     have hl := lagrange_property hu hv
-    rw [h] at hl
+    rw [dot_s_vec hu hv, h] at hl
     have : normSq (wedge u v) = normSq u * normSq v := by linear_combination hl
     rw [this]; exact mul_ne_zero hun hvn
   obtain ⟨p, q, rfl⟩ : ∃ p q : ℝ, x = add (smul p u) (smul q v) :=
@@ -94,7 +95,7 @@ theorem eq_add_proj_of_perp {u v x : G2} (hu : IsVector u) (hv : IsVector v) (hx
   have hq : scalarProduct (add (smul p u) (smul q v)) v / scalarProduct v v = q := by
     rw [scalarProduct_add_left, scalarProduct_smul_left, scalarProduct_smul_left, h, ← dot_s_vec hv hv, scalarProduct_self_vec_eq_normSq hv]
     field_simp; ring
-  rw [proj_vec_eq hu hx, proj_vec_eq hv hx, hp, hq]
+  rw [proj_vec_eq hu hx, dot_s_vec hx hu, dot_s_vec hu hu, proj_vec_eq hv hx, dot_s_vec hx hv, dot_s_vec hv hv, hp, hq]
 
 end GacalcProofs.G2
 
@@ -107,7 +108,7 @@ theorem proj_eq_magnitude_mul_cos {a b : G3} (ha : IsVector a) (hb : IsVector b)
     proj a b = smul (magnitude b * cos_between a b) (normalizeVec a) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
-  rw [proj_vec_eq ha hb, normalizeVec, smul_smul, ← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
+  rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalizeVec, smul_smul, ← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
     cos_between, scalarProduct_comm b a]
   congr 1; field_simp
 

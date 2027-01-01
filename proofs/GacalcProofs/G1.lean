@@ -434,6 +434,12 @@ theorem dot_eq_zero_iff {a b : G1} (ha : IsVector a) (hb : IsVector b) :
   · intro h
     rw [h]; ext <;> simp only [smul, one, zero, MulZeroClass.zero_mul]
 
+/-- **The dot product of two vectors is not the zero multivector exactly when their scalar
+    product is not the number zero.** -/
+theorem dot_ne_zero_iff {a b : G1} (ha : IsVector a) (hb : IsVector b) :
+    dot a b ≠ zero ↔ scalarProduct a b ≠ 0 :=
+  not_congr (dot_eq_zero_iff ha hb)
+
 /-- The fundamental identity `u v = u·v + u∧v`, degenerate: the wedge term is `0`. -/
 theorem vec_mul_eq_scalarProduct_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) :
     mul a b = add (dot a b) (wedge a b) := by
