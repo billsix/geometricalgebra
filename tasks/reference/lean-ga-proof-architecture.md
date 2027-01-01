@@ -267,7 +267,7 @@ tracked files, made with a throwaway script, and is not a build result.
 | `vec`, `scalar` (`G2`, `G3`), `bivector`, `trivector` (`G3`) | (d) | `vec` (from `Fin n → ℝ`); a number is `k • 1` | `toG1_vec`, `toG2_vec`, `toG3_vec`; none for the others | `vec` 114, `scalar` 34 |
 | `add`, `sub`, `neg`, `smul` | (b), one line per field | `+`, `-`, `•` of the function type | `toG2_add`/`_sub`/`_neg`/`_smul` and the `toG1_` and `toG3_` four, all `rfl` | 134, 55, 29, 196 |
 | `mul` | (a) since 2026-12-31: the sum over pairs of blades, one term each, the table a theorem (`mul_table`) | the `Mul` instance | `toG1_mul`, `toG2_mul`, `toG3_mul`, all multivectors | 224 |
-| `wedge` | (a) since 2026-12-31: `Gn.outer` (H&S eq. 1.22) with the grades filled in, the table a theorem (`wedge_table`); the name is `Gn`'s vector-only one | `outer` (all grades), `wedge` (two vectors) | `toG1_outer`, `toG2_outer`, `toG3_outer`, all multivectors; `toG2_wedge`, `toG3_wedge` for two vectors | 85 |
+| `wedge` | (a) since 2026-12-31: `Gn.outer` (H&S eq. 1.22) with the grades filled in, the table a theorem (`wedge_table`) | `outer` (all grades), and `wedge`, a spelling of it; for two vectors `wedge a b` is `gradePart 2 (a * b)` (`Gn.wedge_vec`) | `toG1_outer`, `toG2_outer`, `toG3_outer`, `toG2_wedge`, `toG3_wedge`, all for all multivectors | 85 |
 | `scalarProduct` | (a): `(mul a b).s`, the scalar product `⟨A*B⟩₀` of any two multivectors (H&S eq. 1.44), Python's `scalar_product`; its name was `dot` until 2026-12-31 | `scalarProduct`, the same formula `(a*b) ∅` | `toG1_scalarProduct`, `toG2_scalarProduct`, `toG3_scalarProduct`, all multivectors | 61 |
 | `inner`, `dot` | (a) since 2026-12-31: `Gn.inner` (H&S eq. 1.21) with the grades filled in, the table a theorem (`inner_table`); `dot` is `inner` by definition, as in Python | `inner`, `dot` | `toG1_inner`, `toG2_inner`, `toG3_inner`, and `toG1_dot`, `toG2_dot`, `toG3_dot`, all multivectors | not counted |
 | `reverse` | (a) since 2026-12-31: the grade parts summed with the sign `(−1)^(r*(r−1)/2)` on each, the table a theorem (`reverse_table`) | `reverse` (`sign S S * A S`, a sign for each blade) | `toG1_reverse`, `toG2_reverse`, `toG3_reverse` | 101, through `reverse_table` |
@@ -1440,10 +1440,11 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 - `GnG2G3.lean` — 𝒢ₙ at `n = 1, 2, 3` is the hand-written algebra: `toG1`/`toG2`/`toG3`
   carry the product (`toG2_mul`), the sum, `toG2_reverse`, `toG2_normSq`,
   `toG2_scalarProduct`, `toG2_gradePart`, `toG2_outer` and `toG2_inner` for all
-  multivectors, and `toG2_wedge` for two vectors (the same names for `G1`, which has no
-  `toG1_wedge`, and `G3`); `ofG1`/`ofG2`/`ofG3` are the inverses (`toG2_ofG2`,
-  `ofG2_toG2`); and `Trig.lean`'s numbers are the triangle angle's: `cos_between_toG2`,
-  `sin_between_toG2`, `cos_between_toG3`, `sin_between_toG3`.
+  multivectors, and `toG2_wedge`, which is `toG2_outer` under the other name (the same
+  names for `G1`, which has no `toG1_wedge`, and `G3`); `ofG1`/`ofG2`/`ofG3` are the
+  inverses (`toG2_ofG2`, `ofG2_toG2`); and `Trig.lean`'s numbers are the triangle
+  angle's: `cos_between_toG2`, `sin_between_toG2`, `cos_between_toG3`,
+  `sin_between_toG3`.
 
 - `GnOperations.lean` — the inverse, projection, rejection, reflection, sandwich and
   dual of 𝒢ₙ, each defined by the book's formula. For vectors in any dimension:

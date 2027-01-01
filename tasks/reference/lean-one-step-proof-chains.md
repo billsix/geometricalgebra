@@ -25,8 +25,10 @@ notebook).
   chains, 6 proofs used `calc`; `G2.e_12_sq`, four lines with a comment above each, was
   the model for them.
 - Beside the chain `outer_vec_coords`, the short proofs of the same path stay:
-  `Gn.outer_vec` (a case split) and `Gn.toG2_wedge` (one `ext <;> simp`). Neither shows
-  an intermediate expression; the chains cite the second.
+  `Gn.outer_vec` (a case split: on two vectors the outer product is
+  `gradePart 2 (a * b)`) and `Gn.toG2_wedge` (`toG2_outer` under the name `wedge`, which
+  in `Gn` is a spelling of `outer`). Neither shows an intermediate expression; the
+  chains cite the second.
 
 ## The rule
 
