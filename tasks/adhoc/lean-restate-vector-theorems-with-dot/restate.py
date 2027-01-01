@@ -141,6 +141,8 @@ def evidence(operand: str, context: Context) -> str:
     """
     if operand in context.vectors:
         return context.vectors[operand]
+    if context.algebra == "G3" and operand in ("e_1", "e_2", "e_3"):
+        return f"isVector_{operand}"
     if not operand.startswith("("):
         raise NoEvidenceError(operand)
 
@@ -168,12 +170,44 @@ def evidence(operand: str, context: Context) -> str:
                 f"(isVector_{function} {evidence(arguments[0], context)}"
                 f" {evidence(arguments[1], context)})"
             )
-        case ("reject", _, 2):
-            return (
-                f"(isVector_reject {evidence(arguments[0], context)}"
-                f" {evidence(arguments[1], context)}"
-                f" {hypothesis(f'normSq {arguments[0]} ≠ 0')})"
+        case ("reject", "G3", 2) if arguments[0].startswith("(wedge "):
+            # a rejection from a plane: the plane's own hypothesis, or the frame's
+            plane: list[str] = parts(arguments[0])[1:]
+            vectors_of_plane: str = " ".join(
+                evidence(vector, context) for vector in [*plane, arguments[1]]
             )
+            nonzero: str = f"normSq (wedge {plane[0]} {plane[1]}) ≠ 0"
+            if nonzero in context.hypotheses:
+                return f"(isVector_reject_plane {vectors_of_plane} {context.hypotheses[nonzero]})"
+            volume: str = hypothesis(f"normSq (vol3 {plane[0]} {plane[1]} {arguments[1]}) ≠ 0")
+            return (
+                f"(isVector_reject_plane {vectors_of_plane}"
+                f" (frame_nonzero {vectors_of_plane} {volume}).1)"
+            )
+        case ("reject", _, 2):
+            pair: str = f"{evidence(arguments[0], context)} {evidence(arguments[1], context)}"
+            if f"normSq {arguments[0]} ≠ 0" in context.hypotheses:
+                return (
+                    f"(isVector_reject {pair} {context.hypotheses[f'normSq {arguments[0]} ≠ 0']})"
+                )
+            if context.algebra == "G2":
+                area: str = hypothesis(f"normSq (wedge {arguments[0]} {arguments[1]}) ≠ 0")
+                return f"(isVector_reject_of_frame {pair} {area})"
+            # In G3, the frame's volume hypothesis "normSq (vol3 a1 a2 a3) ≠ 0" names the
+            # third vector: group 1.
+            proposition: str
+            for proposition in context.hypotheses:
+                third: re.Match[str] | None = re.fullmatch(
+                    rf"normSq \(vol3 {re.escape(arguments[0])} {re.escape(arguments[1])} (\w+)\) ≠ 0",
+                    proposition,
+                )
+                if third:
+                    return (
+                        f"(isVector_reject {pair} (frame_nonzero {pair}"
+                        f" {evidence(third.group(1), context)}"
+                        f" {context.hypotheses[proposition]}).2)"
+                    )
+            raise NoEvidenceError(f"{operand}: no hypothesis that {arguments[0]} is not zero")
         case ("dual", "G2", 1):
             return f"(isVector_dual {evidence(arguments[0], context)})"
         case ("dual", "G3", 1) if arguments[0].startswith("(wedge "):
@@ -301,7 +335,8 @@ def split_conclusion(conclusion: str) -> int:
 
     Returns:
         The index, or the length of the text when the conclusion has one side only
-        (``scalarProduct a b = 0`` is one side: the comparison with zero is one use).
+        (``scalarProduct a b = 0`` is one side: the comparison with zero is one use;
+        so is a conjunction of statements).
     """
     depth: int = 0
     equals_at: int = -1
@@ -315,6 +350,9 @@ def split_conclusion(conclusion: str) -> int:
                 depth -= 1
             case "↔" if depth == 0:
                 return index
+            case "∧" | "∨" | "→" | "∃" | "∀" if depth == 0:
+                # several statements joined: no one equation to read a side of
+                return len(conclusion)
             case "=" if depth == 0 and equals_at < 0 and conclusion[index - 1] == " ":
                 equals_at = index
             case _:

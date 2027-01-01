@@ -211,6 +211,8 @@ theorem inplane_perp_reject {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv
     rw [reject_eq_smul]
     refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [smul, mul_table, reverse_table, wedge_table, vec] <;> ring
   obtain ⟨hRf, hRt, -⟩ := reject_plane_perp hf ht hv hn
+  rw [dot_eq_zero_iff hRv hf] at hRf
+  rw [dot_eq_zero_iff hRv ht] at hRt
   have hPR : scalarProduct (project_onto (wedge f t) v) (reject (wedge f t) v) = 0 := by
     have h := project_perp_reject (isBivector_wedge hf ht) hv hn
     rwa [reverse_of_isVector hRv] at h

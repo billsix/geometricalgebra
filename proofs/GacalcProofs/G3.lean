@@ -977,6 +977,11 @@ theorem exists_vec {a : G3} (ha : IsVector a) : ∃ x y z : ℝ, a = vec x y z :
 /-- A coordinate vector is grade-1. -/
 theorem isVector_vec (x y z : ℝ) : IsVector (vec x y z) := ⟨rfl, rfl, rfl, rfl, rfl⟩
 
+/-- Each basis vector is a vector. -/
+theorem isVector_e_1 : IsVector e_1 := ⟨rfl, rfl, rfl, rfl, rfl⟩
+theorem isVector_e_2 : IsVector e_2 := ⟨rfl, rfl, rfl, rfl, rfl⟩
+theorem isVector_e_3 : IsVector e_3 := ⟨rfl, rfl, rfl, rfl, rfl⟩
+
 /-- Grade-1 is closed under scalar multiplication. -/
 theorem IsVector.smul {a : G3} (ha : IsVector a) (k : ℝ) : IsVector (GacalcProofs.G3.smul k a) := by
   obtain ⟨hs, h12, h13, h23, h123⟩ := ha
