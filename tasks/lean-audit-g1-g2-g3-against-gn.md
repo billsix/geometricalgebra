@@ -1,8 +1,8 @@
 # Lean: audit every definition of `G1`, `G2` and `G3` against `Gn` and Hestenes
 
-**Status:** go-ahead given (William Emerison Six <billsix@gmail.com>, 2027-01-01);
-starts when `tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md`
-is done
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>,
+2027-01-01); the record is written, three small repairs are made, and the repair of
+`project` waits on question 1
 
 **Priority:** 6
 
@@ -12,9 +12,7 @@ is done
 
 **Source:** the maintainer's request of 2027-01-01
 
-**Depends on:**
-`tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md` (it gives
-every operation its `Gn` definition and its ties; this audit compares against them)
+**Record:** `tasks/review/2027/01/01/lean-g1-g2-g3-against-gn.md` (frozen)
 
 ## BLUF
 
@@ -99,9 +97,58 @@ operation map.
    kept beside it with a reason per entry. A report: it prints and exits 0. Say in
    `tasks/reference/lean-ga-proof-architecture.md` how to run it.
 
-Write the `## Milestones` list when the table of step 2 exists and says how many repairs
-there are. Checks: `make shell-exec CMD="bash proofs/check.sh"` prints `[lean] OK` and
-exits 0; `python tools/check_one_step_proofs.py` finds no fault.
+Checks: `make shell-exec CMD="bash proofs/check.sh"` prints `[lean] OK` and exits 0;
+`python tools/check_one_step_proofs.py` finds no fault.
+
+## Milestones
+
+The check of each is `make shell-exec CMD="bash proofs/check.sh"` (`[lean] OK`, exit 0)
+and `python tools/check_one_step_proofs.py` (no fault); for 1 and 2 also
+`python tools/check_lean_gn_ties.py`, whose last line is the count it names.
+
+1. **The tie report, the record and the small repairs.** `tools/check_lean_gn_ties.py`
+   lists every coordinate definition with its ties, less the exemptions of
+   `tools/lean_gn_tie_exemptions.toml`; the record has a row and a verdict for each of
+   the 194. Repaired with it: `toG1_zero`, `toG2_zero`, `toG3_zero`; the grade
+   involution is `involute` in `G2` and `G3` as in `Gn`, with its two ties;
+   `Gn.rotorSandwich` and its two ties; the doc comments of `Gn.reject` and
+   `Gn.reflect`. Check: the report's last line is
+   `194 definitions read, 20 with no tie and no exemption`.
+2. **The definitions with no tie that do not depend on `project`:** a `Gn` form and ties
+   for `unitPlane`, `planeRotor` and `expBivector12`; `inner_vb` removed, its uses
+   written with `inner`. Check: the report's count falls by 4.
+3. **The even versor and the rotor:** `Gn.IsEven` (`evenPart R = R`) and `Gn.IsRotor`,
+   tied to `IsEvenVersor` and `IsRotor` of `G2` and `G3` by `iff` theorems, with the doc
+   comments saying that even and versor are the same thing only up to 𝒢₃; `evenVersor`
+   exempt as a constructor. Check: the report's count falls by 6.
+4. **`project`** as question 1 is answered: the definition in `Gn`, `G2` and `G3`, the
+   former formula as a theorem with its hypotheses, the ties for every multivector, and
+   then `project_plane` and the two `projRotation` definitions, which are built on it.
+5. **The peel inverse,** if question 2 is answered yes: the orthogonal frame in `Gn`
+   first.
+6. **The theorems** (step 5 of the plan): for each theorem of `G1`, `G2` and `G3` with a
+   theorem of the same name in `Gn` (9, 31 and 31 of them), the two statements compared;
+   the rest listed by file.
+7. **One voice:** this document as a done-record, and the reference documents read
+   through.
+
+## What the audit found
+
+The record has the detail. In short:
+
+- **`project` is wrong off one case** (finding 1): `(A·B)*B⁻¹` drops a scalar part and
+  is not 0 for a grade above the blade's, where Python (H&S 2.9a to 2.9c) keeps the
+  scalar and gives 0. It differs from Python in 16 of 25 cases tried in 𝒢₃; `(A⌋B)*B⁻¹`
+  agrees in all 25
+  (`tasks/adhoc/lean-audit-g1-g2-g3-against-gn/project_against_python.py`). The three
+  definitions agree with each other, so no tie could have shown it: a tie checks a
+  coordinate definition against `Gn`, and only reading `Gn` against Python and the book
+  checks `Gn`.
+- **`inner_vb` is narrower** than its type; **19 definitions have no tie** and none of
+  them was found to hold a wrong formula.
+- **26 definitions are stated by the book or Python for one kind of argument** and stay
+  (decision 1).
+- **102 are the same as `Gn`** for every argument, and 44 are helpers of this project.
 
 ## Decisions
 
@@ -119,5 +166,16 @@ exits 0; `python tools/check_one_step_proofs.py` finds no fault.
 
 ## Open questions
 
-None. It depends on
-`tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md`.
+1. Which formula should `project` state in `Gn`, `G2` and `G3`: (a) `(A⌋B)*B⁻¹`, the
+   left contraction in place of the inner product, one line, equal to Python in every
+   case tried, with Hestenes' `(A·B)*B⁻¹` as a theorem for an `A` of one grade from 1 to
+   the blade's; or (b) Hestenes' three cases written out as Python has them, a sum over
+   the grades of `A` (the scalar part kept, `(A_r·B)*B⁻¹` for `r` from 1 to the grade of
+   `B`, nothing above), with `(A⌋B)*B⁻¹` as a theorem? The recommendation is (b): it is
+   the book's formula with the grades filled in, which is what a definition here is for,
+   and the contraction is Taylor's, not Hestenes'. Either way the theorems about vectors
+   keep their statements.
+2. Should `Gn` get the orthogonal frame (`make_orthogonal_frame` and its two Hestenes
+   forms) so that the peel inverse can be tied? The recommendation is yes, as milestone
+   5, after `project`: the rejection it is built on is stated for vectors and does not
+   wait on question 1, but seven definitions rest on it.

@@ -76,6 +76,10 @@ theorem toG1_sub (A B : Gn 1) : toG1 (A - B) = G1.sub (toG1 A) (toG1 B) := rfl
 theorem toG1_neg (A : Gn 1) : toG1 (-A) = G1.neg (toG1 A) := rfl
 theorem toG1_smul (k : ℝ) (A : Gn 1) : toG1 (k • A) = G1.smul k (toG1 A) := rfl
 
+/-- Zero crosses to `G1.zero`. -/
+theorem toG1_zero : toG1 (0 : Gn 1) = G1.zero := by
+  ext <;> simp [toG1, G1.zero]
+
 theorem toG1_one : toG1 (1 : Gn 1) = G1.one := by
   ext <;> simp [toG1, G1.one, one_apply]
 
@@ -341,6 +345,10 @@ theorem toG2_add (A B : Gn 2) : toG2 (A + B) = G2.add (toG2 A) (toG2 B) := rfl
 theorem toG2_sub (A B : Gn 2) : toG2 (A - B) = G2.sub (toG2 A) (toG2 B) := rfl
 theorem toG2_neg (A : Gn 2) : toG2 (-A) = G2.neg (toG2 A) := rfl
 theorem toG2_smul (k : ℝ) (A : Gn 2) : toG2 (k • A) = G2.smul k (toG2 A) := rfl
+
+/-- Zero crosses to `G2.zero`. -/
+theorem toG2_zero : toG2 (0 : Gn 2) = G2.zero := by
+  ext <;> simp [toG2, G2.zero]
 
 theorem toG2_one : toG2 (1 : Gn 2) = G2.one := by
   ext <;> simp [toG2, G2.one, one_apply]
@@ -835,6 +843,10 @@ theorem toG3_add (A B : Gn 3) : toG3 (A + B) = G3.add (toG3 A) (toG3 B) := rfl
 theorem toG3_sub (A B : Gn 3) : toG3 (A - B) = G3.sub (toG3 A) (toG3 B) := rfl
 theorem toG3_neg (A : Gn 3) : toG3 (-A) = G3.neg (toG3 A) := rfl
 theorem toG3_smul (k : ℝ) (A : Gn 3) : toG3 (k • A) = G3.smul k (toG3 A) := rfl
+
+/-- Zero crosses to `G3.zero`. -/
+theorem toG3_zero : toG3 (0 : Gn 3) = G3.zero := by
+  ext <;> simp [toG3, G3.zero]
 
 theorem toG3_one : toG3 (1 : Gn 3) = G3.one := by
   ext <;> simp [toG3, G3.one, one_apply]

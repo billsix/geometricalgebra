@@ -65,6 +65,7 @@ operations whose coordinate forms are in files those two do not import).
 | `reject` |  | `reject` | — / `reject` | `toG2_reject`, `toG3_reject`, all | complete |
 | `reflect` |  | `reflect` | — / `reflect` | `toG2_reflect`, `toG3_reflect`, all | complete |
 | `sandwich` |  | `sandwich` | — / `sandwich` (`Sandwich.lean`) | `toG2_sandwich`, `toG3_sandwich`, all | complete |
+| the rotor sandwich `R*A*R̃` (the `rotor_from_vectors` rotation) |  | `rotorSandwich` | — / `rotorSandwich` (`Rotor.lean`) | `toG2_rotorSandwich`, `toG3_rotorSandwich`, all | complete |
 | (none: `R*v*R̃`) |  | none | — / `rotorSandwich` (`Rotor.lean`) | none | a Lean helper: the sandwich of a rotor, with the reverse for the inverse |
 
 ## Measures, the cross product, rotations
@@ -104,11 +105,16 @@ purpose (`tasks/reference/reduction-to-natural-basis.md`); Python has their twin
 `planeRotor`, `segmentMidpoint`, `comb`, `vol3`, `evenVersor`, `IsEvenVersor`,
 `IsRotor`, the angle-built rotations of `Rotation2D.lean`, the general inverse of
 `GeneralInverse.lean`, `scaleNonUniform`, and the Mathlib bridges are Lean's own
-helpers. `Gn` has `involute`, `Perp`, `wedgeVec` and `vec` with no Python method of the
-same name.
+helpers. `Gn` has `involute` (the grade involution; `G2.involute` and `G3.involute` in
+`GeneralInverse.lean`, tied by `toG2_involute` and `toG3_involute`), `Perp`, `wedgeVec`
+and `vec` with no Python method of the same name.
 
 ## What the table says
 
+- **`project` differs from Python's** on a scalar part and on a grade above the blade's,
+  in `Gn`, `G2` and `G3` alike; the ties hold, and the formula is the open question of
+  `tasks/lean-audit-g1-g2-g3-against-gn.md` (record:
+  `tasks/review/2027/01/01/lean-g1-g2-g3-against-gn.md`, finding 1).
 - **Complete:** every operation but the ones the next items name: a `Gn` definition, and
   a tie to each coordinate form that exists.
 - **No tie is narrower than its two ends:** where both definitions take every

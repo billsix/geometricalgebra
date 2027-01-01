@@ -101,6 +101,8 @@ ignore = ["N806"]
 # tools/check_one_step_proofs.py is a report too.
 "tools/check_one_step_proofs.py" = ["T201"]
 "tools/lean_usage.py" = ["T201"]
+# tools/check_lean_gn_ties.py is a report: the printed list is its output.
+"tools/check_lean_gn_ties.py" = ["T201"]
 # tools/check_sphinx_regions.py (vendored from github.com/billsix/runClaudeInContainer,
 # kept byte-identical) prints its problem list and summary: that is its output.
 "tools/check_sphinx_regions.py" = ["T201"]

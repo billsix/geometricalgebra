@@ -475,9 +475,18 @@ vectors. The list and the open questions:
 multivector** (William Emerison Six <billsix@gmail.com>, 2027-01-01); the form for
 vectors is a theorem with vector hypotheses. `cosine` is `⟨ã b⟩ / (|a| * |b|)` in `Gn`,
 `G2` and `G3`, with `cosine_vec` for vectors, as `project` is `(a·b)*b⁻¹` with
-`project_vec_eq`. Each Python operation's `Gn` definition and its ties:
-`tasks/reference/lean-python-operation-map.md`; the audit of every `G1`, `G2` and `G3`
-definition against this rule: `tasks/lean-audit-g1-g2-g3-against-gn.md`.
+`project_vec_eq`. **A tie checks a coordinate definition against `Gn`; it does not check
+`Gn`.** `Gn.project`, `G2.project` and `G3.project` agree with each other for every
+multivector and differ from Python's `project` on a scalar part and on a grade above the
+blade's (`tasks/review/2027/01/01/lean-g1-g2-g3-against-gn.md`, finding 1), so a new
+`Gn` definition is read against the body of the Python operation and the page its
+docstring cites, and a difference is tried with numbers, before anything is built on it.
+`python tools/check_lean_gn_ties.py` lists each definition of the `G1`, `G2` and `G3`
+namespaces that no theorem of the `Gn` files ties to `Gn` (`--all` lists every one with
+its ties); a definition that needs no tie is in `tools/lean_gn_tie_exemptions.toml` with
+its reason. It is a report and exits 0. Each Python operation's `Gn` definition and its
+ties: `tasks/reference/lean-python-operation-map.md`; the audit of every `G1`, `G2` and
+`G3` definition against this rule: `tasks/lean-audit-g1-g2-g3-against-gn.md`.
 
 The table of the 82 theorems that have `scalarProduct` in their statement, by class:
 `tasks/reference/lean-scalar-product-statements.md`. The records:
@@ -1430,10 +1439,10 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   Sangwine 2017). New sign flips `gradeInvolution` / `cliffordConjugate`. In 𝒢₂, `A * Ā`
   is a scalar (`mul_cliffordConjugate`), so `A⁻¹ = Ā / (A * Ā)`. In 𝒢₃, `N = A * Ā` has
   only scalar and pseudoscalar parts (`conjProduct_grades`) and is central
-  (`gradeInvolution_conjProduct_comm`), and `N * N̂` is a scalar, so
-  `A⁻¹ = Ā * N̂ / (N * N̂)`. Two-sided: `mul_generalInverse`, `generalInverse_mul`. In
-  𝒢₂ it agrees with `inverse` on vectors (`generalInverse_eq_inverse_of_isVector`).
-  Structural proofs: `mul_assoc`/`smul` rewrites over four `ring` facts.
+  (`involute_conjProduct_comm`), and `N * N̂` is a scalar, so `A⁻¹ = Ā * N̂ / (N * N̂)`.
+  Two-sided: `mul_generalInverse`, `generalInverse_mul`. In 𝒢₂ it agrees with `inverse`
+  on vectors (`generalInverse_eq_inverse_of_isVector`). Structural proofs:
+  `mul_assoc`/`smul` rewrites over four `ring` facts.
 
 - `ReciprocalFrame2D.lean` / `ReciprocalFrame3D.lean` — the reciprocal frame (H&S p. 28
   eq 3.7: `recip1`/`recip2`(/`recip3`)) and `Frame.to_invertible_function`'s two

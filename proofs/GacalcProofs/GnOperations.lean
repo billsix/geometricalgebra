@@ -27,15 +27,23 @@ noncomputable def inverse (A : Gn n) : Gn n := (1 / magnitudeSquared A) • reve
 /-- The versor sandwich `R*A*R⁻¹`: Python's `sandwich`. -/
 noncomputable def sandwich (R A : Gn n) : Gn n := R * A * inverse R
 
+/-- The rotor sandwich `R*A*R̃`, the rotation by a rotor `R` (`R*R̃ = 1`) written with the reverse
+    and no division. For a rotor it is `sandwich` (`G2.sandwich_eq_rotorSandwich_of_isRotor`). Its
+    coordinate forms are `G2.rotorSandwich` and `G3.rotorSandwich` (`toG2_rotorSandwich`,
+    `toG3_rotorSandwich`). -/
+noncomputable def rotorSandwich (R A : Gn n) : Gn n := R * A * reverse R
+
 /-- The projection of `A` onto the blade `B`, `(A·B)*B⁻¹` (H&S eq. 2.9c, p. 18), for an `A` of
     one grade, no higher than the grade of `B` and not 0: Python's `project`. -/
 noncomputable def project (onto A : Gn n) : Gn n := inner A onto * inverse onto
 
-/-- The rejection of `A` from the blade `B`, `(A∧B)*B⁻¹` (H&S p. 18): Python's `reject`. -/
+/-- The rejection of a vector `A` from the blade `B`, `(A∧B)*B⁻¹` (H&S p. 18): Python's `reject`,
+    which takes a vector and nothing else. The book states it for a vector, so that is what the
+    theorems about it are about. -/
 noncomputable def reject (awayFrom A : Gn n) : Gn n := outer A awayFrom * inverse awayFrom
 
-/-- The reflection of `A` across the blade `B`: the part inside is kept, the part outside is
-    turned around. Python's `reflect`. -/
+/-- The reflection of a vector `A` across the blade `B`: the part inside is kept, the part outside
+    is turned around. Python's `reflect`, which takes a vector and nothing else. -/
 noncomputable def reflect (across A : Gn n) : Gn n := project across A - reject across A
 
 /-- The dual `A*I⁻¹`, `I` the unit pseudoscalar: Python's `dual`. It takes grade `r` to grade

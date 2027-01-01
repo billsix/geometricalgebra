@@ -8,6 +8,7 @@ import GacalcProofs.Contractions
 import GacalcProofs.ReciprocalFrame2D
 import GacalcProofs.ReciprocalFrame3D
 import GacalcProofs.Exp
+import GacalcProofs.GeneralInverse
 
 /-! # Each operation of `Gn`, tied to its coordinate form in `G1.lean`, `G2.lean`, `G3.lean`
 
@@ -817,6 +818,50 @@ theorem toG3_expBlade {B : Gn 3} (hB : IsBivector B) :
       = Real.sqrt ((toG3 B).c12 ^ 2 + (toG3 B).c13 ^ 2 + (toG3 B).c23 ^ 2) := by
     rw [← toG3_magnitude, G3.magnitude, hsq]
   rw [expBlade, hmag, toG3_add, toG3_smul, toG3_smul, toG3_one, G3.expBivectorGeneral, ← hcoords]
+
+/-! ## The grade involution and the rotor sandwich -/
+
+/-- The grade involution crosses to `G2.involute`: a sign on the two vector coefficients. -/
+theorem toG2_involute (A : Gn 2) : toG2 (involute A) = G2.involute (toG2 A) := by
+  ext <;> simp [toG2, involute, G2.involute]
+
+/-- The grade involution crosses to `G3.involute`: a sign on the vector and trivector
+    coefficients. -/
+theorem toG3_involute (A : Gn 3) : toG3 (involute A) = G3.involute (toG3 A) := by
+  ext <;> simp [toG3, involute, G3.involute]
+  norm_num
+
+-- chain
+/-- The rotor sandwich crosses to `G2.rotorSandwich`. -/
+theorem toG2_rotorSandwich (R A : Gn 2) :
+    toG2 (rotorSandwich R A) = G2.rotorSandwich (toG2 R) (toG2 A) := by
+  calc toG2 (rotorSandwich R A)
+    -- the definition
+    _ = toG2 (R * A * reverse R) := rfl
+    -- the outer product of the two becomes `G2.mul`
+    _ = G2.mul (toG2 (R * A)) (toG2 (reverse R)) := by rw [toG2_mul]
+    -- and so does the inner one
+    _ = G2.mul (G2.mul (toG2 R) (toG2 A)) (toG2 (reverse R)) := by rw [toG2_mul]
+    -- the reverse becomes that of `G2`
+    _ = G2.mul (G2.mul (toG2 R) (toG2 A)) (G2.reverse (toG2 R)) := by rw [toG2_reverse]
+    -- which is the definition there
+    _ = G2.rotorSandwich (toG2 R) (toG2 A) := rfl
+
+-- chain
+/-- The rotor sandwich crosses to `G3.rotorSandwich`. -/
+theorem toG3_rotorSandwich (R A : Gn 3) :
+    toG3 (rotorSandwich R A) = G3.rotorSandwich (toG3 R) (toG3 A) := by
+  calc toG3 (rotorSandwich R A)
+    -- the definition
+    _ = toG3 (R * A * reverse R) := rfl
+    -- the outer product of the two becomes `G3.mul`
+    _ = G3.mul (toG3 (R * A)) (toG3 (reverse R)) := by rw [toG3_mul]
+    -- and so does the inner one
+    _ = G3.mul (G3.mul (toG3 R) (toG3 A)) (toG3 (reverse R)) := by rw [toG3_mul]
+    -- the reverse becomes that of `G3`
+    _ = G3.mul (G3.mul (toG3 R) (toG3 A)) (G3.reverse (toG3 R)) := by rw [toG3_reverse]
+    -- which is the definition there
+    _ = G3.rotorSandwich (toG3 R) (toG3 A) := rfl
 
 end Gn
 

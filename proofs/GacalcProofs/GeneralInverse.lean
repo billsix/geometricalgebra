@@ -27,15 +27,15 @@ blade/versor formula for now (William Emerison Six <billsix@gmail.com>, 2026-11-
 namespace GacalcProofs.G2
 
 /-- The **grade involution** `Â`: the odd grade (the vector part) negated. -/
-noncomputable def gradeInvolution (a : G2) : G2 := ⟨a.s, -a.c1, -a.c2, a.c12⟩
+noncomputable def involute (a : G2) : G2 := ⟨a.s, -a.c1, -a.c2, a.c12⟩
 
 /-- The **Clifford conjugate** `Ā`, the reverse of the grade involution: grades 1 and 2 negated. -/
 noncomputable def cliffordConjugate (a : G2) : G2 := ⟨a.s, -a.c1, -a.c2, -a.c12⟩
 
 /-- The conjugate is the reverse of the grade involution. -/
-theorem cliffordConjugate_eq_reverse_gradeInvolution (a : G2) :
-    cliffordConjugate a = reverse (gradeInvolution a) := by
-  ext <;> simp [cliffordConjugate, reverse_table, gradeInvolution]
+theorem cliffordConjugate_eq_reverse_involute (a : G2) :
+    cliffordConjugate a = reverse (involute a) := by
+  ext <;> simp [cliffordConjugate, reverse_table, involute]
 
 /-- The scalar `A*Ā`, the denominator of the general inverse. -/
 noncomputable def conjNorm (a : G2) : ℝ := (mul a (cliffordConjugate a)).s
@@ -82,7 +82,7 @@ end GacalcProofs.G2
 namespace GacalcProofs.G3
 
 /-- The **grade involution** `Â`: the odd grades (vector, pseudoscalar) negated. -/
-noncomputable def gradeInvolution (a : G3) : G3 :=
+noncomputable def involute (a : G3) : G3 :=
   ⟨a.s, -a.c1, -a.c2, -a.c3, a.c12, a.c13, a.c23, -a.c123⟩
 
 /-- The **Clifford conjugate** `Ā`, the reverse of the grade involution: grades 1 and 2 negated. -/
@@ -90,9 +90,9 @@ noncomputable def cliffordConjugate (a : G3) : G3 :=
   ⟨a.s, -a.c1, -a.c2, -a.c3, -a.c12, -a.c13, -a.c23, a.c123⟩
 
 /-- The conjugate is the reverse of the grade involution. -/
-theorem cliffordConjugate_eq_reverse_gradeInvolution (a : G3) :
-    cliffordConjugate a = reverse (gradeInvolution a) := by
-  ext <;> simp [cliffordConjugate, reverse_table, gradeInvolution]
+theorem cliffordConjugate_eq_reverse_involute (a : G3) :
+    cliffordConjugate a = reverse (involute a) := by
+  ext <;> simp [cliffordConjugate, reverse_table, involute]
 
 /-- `N = A*Ā`: a scalar plus a pseudoscalar (the next theorem). -/
 noncomputable def conjProduct (a : G3) : G3 := mul a (cliffordConjugate a)
@@ -110,22 +110,22 @@ theorem cliffordConjugate_mul (a : G3) : mul (cliffordConjugate a) a = conjProdu
 
 /-- The scalar `N*N̂ = N₀² + N₁₂₃²`, the denominator of the general inverse. -/
 noncomputable def conjNorm (a : G3) : ℝ :=
-  (mul (conjProduct a) (gradeInvolution (conjProduct a))).s
+  (mul (conjProduct a) (involute (conjProduct a))).s
 
 /-- `N*N̂` is a scalar, for every `A`. -/
-theorem conjProduct_mul_gradeInvolution (a : G3) :
-    mul (conjProduct a) (gradeInvolution (conjProduct a)) = scalar (conjNorm a) := by
-  simp only [conjNorm, conjProduct, mul_table, cliffordConjugate, gradeInvolution, scalar, zero]
+theorem conjProduct_mul_involute (a : G3) :
+    mul (conjProduct a) (involute (conjProduct a)) = scalar (conjNorm a) := by
+  simp only [conjNorm, conjProduct, mul_table, cliffordConjugate, involute, scalar, zero]
   ext <;> ring
 
 /-- `N̂` commutes with `A` (a scalar plus a pseudoscalar is central in 𝒢₃). -/
-theorem gradeInvolution_conjProduct_comm (a : G3) :
-    mul (gradeInvolution (conjProduct a)) a = mul a (gradeInvolution (conjProduct a)) := by
-  simp only [conjProduct, mul_table, cliffordConjugate, gradeInvolution]; ext <;> ring
+theorem involute_conjProduct_comm (a : G3) :
+    mul (involute (conjProduct a)) a = mul a (involute (conjProduct a)) := by
+  simp only [conjProduct, mul_table, cliffordConjugate, involute]; ext <;> ring
 
 /-- The **general inverse** `A⁻¹ = Ā*N̂ / (N*N̂)`, with `N = A*Ā`. -/
 noncomputable def generalInverse (a : G3) : G3 :=
-  smul (conjNorm a)⁻¹ (mul (cliffordConjugate a) (gradeInvolution (conjProduct a)))
+  smul (conjNorm a)⁻¹ (mul (cliffordConjugate a) (involute (conjProduct a)))
 
 /-- A scalar times its reciprocal's multiple is `one`. -/
 private theorem smul_inv_scalar {k : ℝ} (hk : k ≠ 0) : smul k⁻¹ (scalar k) = one := by
@@ -135,11 +135,11 @@ private theorem smul_inv_scalar {k : ℝ} (hk : k ≠ 0) : smul k⁻¹ (scalar k
 theorem mul_generalInverse {a : G3} (h : conjNorm a ≠ 0) : mul a (generalInverse a) = one := by
   rw [generalInverse, mul_smul, ← mul_assoc]
   change smul _ (mul (conjProduct a) _) = one
-  rw [conjProduct_mul_gradeInvolution, smul_inv_scalar h]
+  rw [conjProduct_mul_involute, smul_inv_scalar h]
 
 /-- `A⁻¹*A = 1` for every `A` whose `N*N̂` is nonzero. -/
 theorem generalInverse_mul {a : G3} (h : conjNorm a ≠ 0) : mul (generalInverse a) a = one := by
-  rw [generalInverse, smul_mul, mul_assoc, gradeInvolution_conjProduct_comm, ← mul_assoc,
-    cliffordConjugate_mul, conjProduct_mul_gradeInvolution, smul_inv_scalar h]
+  rw [generalInverse, smul_mul, mul_assoc, involute_conjProduct_comm, ← mul_assoc,
+    cliffordConjugate_mul, conjProduct_mul_involute, smul_inv_scalar h]
 
 end GacalcProofs.G3

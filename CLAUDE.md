@@ -624,11 +624,13 @@ containerized `make` target over a "run it on your host" instruction.
   the casing of the Lean files** (`absSin` for `abs_sin`); a definition that takes every
   multivector states the formula that is right for every multivector, and the form for
   vectors is a theorem. The table of them, with the few that are not:
-  `tasks/reference/lean-python-operation-map.md`. `mul` is written out over pairs of
-  basis blades, and `wedge`, `inner` and `reverse` over the grades, each with a `_table`
-  theorem that proves its coordinate form, and a proof in coordinates names the `_table`
-  theorem (`tasks/reference/lean-ga-proof-architecture.md`, "How each definition is
-  written, against `Gn`").
+  `tasks/reference/lean-python-operation-map.md`. `python tools/check_lean_gn_ties.py`
+  lists the coordinate definitions with no tie (a report); the audit of all of them:
+  `tasks/review/2027/01/01/lean-g1-g2-g3-against-gn.md`. `mul` is written out over pairs
+  of basis blades, and `wedge`, `inner` and `reverse` over the grades, each with a
+  `_table` theorem that proves its coordinate form, and a proof in coordinates names the
+  `_table` theorem (`tasks/reference/lean-ga-proof-architecture.md`, "How each
+  definition is written, against `Gn`").
 
 - **`make image`** then **`make shell`** — containerized dev; Jupyter on port 8888.
   **`make update-emacs-packages`** — refresh the vendored Emacs packages
