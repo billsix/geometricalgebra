@@ -1,7 +1,7 @@
 # Lean: should `proj` and its companions in `G2`/`G3` be the general formulas?
 
-**Status:** proposed — needs go-ahead (one question, left for a later session with a
-more capable model, Fable; William Emerison Six <billsix@gmail.com>, 2026-12-31)
+**Status:** in progress (go-ahead and the answer to its one question: William Emerison
+Six <billsix@gmail.com>, 2027-01-01)
 
 **Priority:** 7
 
@@ -37,10 +37,29 @@ against it, on 2026-12-31:
   theorem `proj_eq`, for vectors, would take the definition's place in them, and those
   with no `IsVector` hypothesis would need one.
 
-## Open questions
+## Decisions
 
-1. Should `G2.proj`, `G3.proj` and `G3.project_onto` be defined as
-   `mul (inner b a) (inverse a)`, with the present formulas as theorems about vectors?
-   Recommended: yes, since the rule asks for it and the page defines projection that
-   way, but after the release, since it touches 33 proofs and changes nothing a reader
-   of the chains sees.
+1. **`G2.proj`, `G3.proj` and `G3.project_onto` become the general formula,**
+   `mul (inner b a) (inverse a)`, and the present formulas become theorems about vectors
+   (William Emerison Six <billsix@gmail.com>, 2027-01-01, taking the recommendation).
+   The rule asks for it ("a definition in `G1`/`G2`/`G3` reads as Hestenes' formula with
+   the grades filled in") and the page defines projection that way. The release the
+   recommendation waited for, 0.4.0, is out.
+
+## Milestones
+
+Each ends in a commit and passes the format gate. The check of each of the first three
+is the Lean gate on the whole tree: `make shell-exec CMD="bash proofs/check.sh"` prints
+`[lean] OK` and exits 0.
+
+1. **`G2.proj` is `mul (inner b a) (inverse a)`.** A theorem states the former
+   definition, `(b·a / a·a)*a`, for a vector `a`, and the proofs of `G2` that unfolded
+   `proj` use it.
+2. **`G3.proj` is the same formula,** with its theorem, and the proofs of `G3` follow.
+3. **`G3.project_onto` is written with `inner`** where it had `inner_vb`.
+4. **Documents.** The rows of `tasks/reference/lean-ga-proof-architecture.md` that
+   describe `proj` and `project_onto`, and whatever else names the former definitions.
+   Check: the format gate, and `python tools/check_lean_arch_doc_names.py` reports no
+   stale name.
+5. **One voice.** This document as a done-record, and the reference document read
+   through in its own voice; nothing else changes. Check: the format gate.

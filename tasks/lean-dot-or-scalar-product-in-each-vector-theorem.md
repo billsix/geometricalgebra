@@ -1,6 +1,7 @@
 # Lean: for each theorem about vectors, is the dot product or the scalar product meant?
 
-**Status:** proposed — needs go-ahead (an investigation; it changes no theorem)
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-01;
+an investigation, it changes no theorem)
 
 **Priority:** 6
 
@@ -86,6 +87,27 @@ whatever a rewrite costs; where Hestenes and the page write the scalar product,
 A table in `tasks/reference/lean-ga-proof-architecture.md` (theorem, class, recommended
 form), counts by class, a recommendation, and follow-on tasks marked
 `proposed — needs go-ahead`. No tracked `.lean` file changes.
+
+## Milestones
+
+The milestones of an investigation are findings. Each is recorded under `## Findings`
+with its numbers, and ends in a commit.
+
+1. **The inventory.** Every theorem that mentions `scalarProduct`, with its file,
+   whether its operands are known vectors and whether it unfolds the definition. Check:
+   `bash tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/discover.sh`
+   exits 0 and its count of theorems is written here.
+2. **Each theorem has a class.** Check: the classifier prints a class for every row of
+   the inventory and no row is left without one; the counts by class are written here.
+3. **One of each form builds.** Forms (ii) and (iii) for the sample, in a scratch file
+   that is not tracked. Check: `lake env lean` on the scratch file exits 0.
+4. **Downstream uses and the primitives** are read and recorded. Check: the counts are
+   written here.
+5. **The table.** `tasks/reference/lean-ga-proof-architecture.md` holds the table, the
+   counts and the recommendation, and the follow-on tasks exist. Check: the format gate,
+   and `python tools/check_lean_arch_doc_names.py` reports no stale name.
+
+The task stays open after milestone 5 until its closing questions are answered.
 
 ## Open questions
 
