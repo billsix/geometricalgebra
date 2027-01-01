@@ -62,4 +62,4 @@ The check of each was `make shell-exec CMD="bash proofs/check.sh"`: `[lean] OK`,
    `tasks/reference/lean-scalar-product-statements.md` was regenerated. Check: the
    format gate and `python tools/check_lean_arch_doc_names.py`, both exit 0. Commit:
    `4c7f9b4b`.
-5. **One voice:** this document as a done-record. Commit: VOICE_COMMIT.
+5. **One voice:** this document as a done-record. Commit: `2d5e93e3`.

@@ -13,8 +13,9 @@
 5; `tasks/reference/lean-ga-proof-architecture.md`, "Dot or scalar product in a
 statement about two vectors"
 
-**Depends on:** `tasks/lean-dot-links-and-missing-vector-theorems.md`, and the answers
-to questions 1 and 2 of
+**Depends on:**
+`tasks/archive/2027/01/01/lean-dot-links-and-missing-vector-theorems.md`, and the
+answers to questions 1 and 2 of
 `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`
 
 ## BLUF

@@ -455,7 +455,8 @@ vector-valued operation gets its `isVector_` theorem beside its definition.
 The table of all 177: `tasks/reference/lean-scalar-product-statements.md`. The
 investigation, its sample and its closing questions:
 `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`. The
-follow-on tasks: `tasks/lean-dot-links-and-missing-vector-theorems.md`,
+follow-on tasks:
+`tasks/archive/2027/01/01/lean-dot-links-and-missing-vector-theorems.md`,
 `tasks/lean-restate-vector-theorems-with-dot.md`,
 `tasks/lean-vector-hypotheses-for-scalar-product-theorems.md` and
 `tasks/lean-gn-wedge-as-a-spelling-of-outer.md`.

@@ -102,7 +102,7 @@ taking the recommendation):
 The rule is in `tasks/reference/lean-ga-proof-architecture.md`, "Dot or scalar product
 in a statement about two vectors"; the table of the 168 is
 `tasks/reference/lean-scalar-product-statements.md`. The work went to four tasks:
-`tasks/lean-dot-links-and-missing-vector-theorems.md`,
+`tasks/archive/2027/01/01/lean-dot-links-and-missing-vector-theorems.md`,
 `tasks/lean-gn-wedge-as-a-spelling-of-outer.md`,
 `tasks/lean-vector-hypotheses-for-scalar-product-theorems.md` and
 `tasks/lean-restate-vector-theorems-with-dot.md`.
