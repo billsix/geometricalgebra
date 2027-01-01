@@ -58,7 +58,7 @@ operations whose coordinate forms are in files those two do not import).
 
 | Python | H&S | `Gn` | `G1` / `G2` / `G3` | Tie | State |
 | -- | -- | -- | -- | -- | -- |
-| `cosine` | p. 14, 1.53b | `cos_between` (`GnAngle.lean`) | — / `cos_between` (`Trig.lean`) | `toG2_cos_between`, `toG3_cos_between`, all | name: `cos_between` against `cosine` |
+| `cosine` | p. 14, 1.53b | `cosine` (`GnAngle.lean`) | — / `cosine` (`Trig.lean`) | `toG2_cosine`, `toG3_cosine`, all | complete |
 | `abs_sin` |  | `sin_between` (`GnAngle.lean`) | — / `sin_between` (`Trig.lean`) | `toG2_sin_between`, `toG3_sin_between`, all | name: `sin_between` against `abs_sin` |
 | `is_orthogonal_to` |  | `Perp` (the Pythagorean form) | theorems only (`perp_iff_mul_eq_wedge`) | none | coordinates: a predicate, stated as theorems |
 | `is_parallel_to` |  | none | theorems only (`wedge_eq_zero_iff_parallel`) | none | coordinates: a predicate, stated as theorems |
@@ -120,10 +120,10 @@ same name.
   its two Hestenes forms), and the peel inverse of a frame's map, which is built on it.
   `is_r_vector` (homogeneous of some one grade) and the scalar case of `exp` have no
   Lean form at all.
-- **Names that differ from Python's:** `cos_between` (`cosine`), `sin_between`
-  (`abs_sin`), `bisector` (`halfway_vector`), `proj`/`project_onto` (`project`),
-  `reflectVec`/`reflectPlane` (`reflect`), `normSq` (`magnitude_squared`),
-  `gradePart`/`rVectorPart` (`r_vector_part`).
+- **Names that differ from Python's:** `sin_between` (`abs_sin`), `bisector`
+  (`halfway_vector`), `proj`/`project_onto` (`project`), `reflectVec`/`reflectPlane`
+  (`reflect`), `normSq` (`magnitude_squared`), `gradePart`/`rVectorPart`
+  (`r_vector_part`).
 - **`G1`** has the algebra and its ties, and none of the operations of the later files.
 - **`G3.project_onto` is `G3.proj` with another name:** both are
   `mul (inner b a) (inverse a)`, and each has its own tie to `Gn.project`.

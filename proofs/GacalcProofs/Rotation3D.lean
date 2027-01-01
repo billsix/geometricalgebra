@@ -46,7 +46,7 @@ import GacalcProofs.G3
       by symmetry (the isosceles/rhombus bisector). External reference to learn from / cite:
       LeanGeo (arXiv:2508.14644), a Lean/Mathlib formalization of competition geometry. Using
       Mathlib's `angle` on this from-scratch `G3` is reached through the map into
-      `EuclideanSpace ℝ (Fin 3)` in `MathlibBridge.lean`; `Trig.cos_between` is the local angle. -/
+      `EuclideanSpace ℝ (Fin 3)` in `MathlibBridge.lean`; `Trig.cosine` is the local angle. -/
 namespace GacalcProofs.G3
 
 open Real

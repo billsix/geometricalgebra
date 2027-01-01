@@ -9,7 +9,7 @@ import GacalcProofs.ReciprocalFrame3D
 
 /-! # The right triangle behind the cosine, the sine and the area
 
-    `Trig.lean` *defines* `cos_between a b = ⟨ã b⟩/(|a|*|b|)`, which is `(a·b)/(|a|*|b|)` for vectors, and `sin_between a b = |a∧b|/(|a|*|b|)`.
+    `Trig.lean` *defines* `cosine a b = ⟨ã b⟩/(|a|*|b|)`, which is `(a·b)/(|a|*|b|)` for vectors, and `sin_between a b = |a∧b|/(|a|*|b|)`.
     This file shows that those numbers are what a student means by cosine and sine. Drop the
     perpendicular from the tip of `b` to the line of `a`: a right triangle with hypotenuse `b`, one leg
     `proj_a b` along `a` and one leg `reject_a b` across it. Then (the book's
@@ -19,7 +19,7 @@ import GacalcProofs.ReciprocalFrame3D
     * `sin_between_eq_reject_div` — `sin(θ)` is the other leg over the hypotenuse;
     * `area_eq_base_mul_height`, `volume_eq_base_mul_height` — `|a∧b|` is the base `|a|` times the height
       `|reject_a b|`, and the same one dimension up;
-    * `cos_between_bisector` — `|b|*a + |a|*b` makes equal angles with `a` and `b`;
+    * `cosine_bisector` — `|b|*a + |a|*b` makes equal angles with `a` and `b`;
     * `eq_add_proj_of_perp` (𝒢₂) — in an orthogonal frame the coordinates are projections. -/
 
 namespace GacalcProofs.G2
@@ -29,11 +29,11 @@ namespace GacalcProofs.G2
     unit vector along `a` — the adjacent leg of the right triangle. -/
 theorem proj_eq_magnitude_mul_cos {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0)
     (hbn : normSq b ≠ 0) :
-    proj a b = smul (magnitude b * cos_between a b) (normalize a) := by
+    proj a b = smul (magnitude b * cosine a b) (normalize a) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
   rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalize, smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
-    cos_between_vec ha hb, dot_s_vec ha hb, scalarProduct_comm b a]
+    cosine_vec ha hb, dot_s_vec ha hb, scalarProduct_comm b a]
   congr 1; field_simp
 
 -- twin: GacalcProofs.G2.area_eq_base_mul_height
@@ -55,13 +55,13 @@ theorem sin_between_eq_reject_div {a b : G2} (ha : IsVector a) (hb : IsVector b)
   rw [sin_between, h]
   exact mul_div_mul_left _ _ (magnitude_ne_zero_of_normSq_ne_zero han)
 
--- twin: GacalcProofs.G2.cos_between_bisector
+-- twin: GacalcProofs.G2.cosine_bisector
 /-- **The bisector bisects** (𝒢₂; `bootstrap-rotation-from-product.rst`): `h = |b|*a + |a|*b` makes the
     same angle with `a` as with `b`. Both `a·h` and `b·h` are the vector's own length times
     `|a|*|b| + a·b`, and dividing by that length leaves the same number. -/
-theorem cos_between_bisector {a b : G2} (ha : IsVector a) (hb : IsVector b)
+theorem cosine_bisector {a b : G2} (ha : IsVector a) (hb : IsVector b)
     (han : normSq a ≠ 0) (hbn : normSq b ≠ 0) :
-    cos_between a (bisector a b) = cos_between b (bisector a b) := by
+    cosine a (bisector a b) = cosine b (bisector a b) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
   have e1 : scalarProduct a (bisector a b) = magnitude a * (magnitude a * magnitude b + scalarProduct a b) := by
@@ -70,7 +70,7 @@ theorem cos_between_bisector {a b : G2} (ha : IsVector a) (hb : IsVector b)
   have e2 : scalarProduct b (bisector a b) = magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
     rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec hb hb, dot_self_vec_eq_normSq hb,
       ← magnitude_sq_eq_normSq b, scalarProduct_comm b a]; ring
-  rw [cos_between, cos_between, reverse_of_isVector ha, reverse_of_isVector hb, e1, e2, mul_div_mul_left _ _ hma, mul_div_mul_left _ _ hmb]
+  rw [cosine, cosine, reverse_of_isVector ha, reverse_of_isVector hb, e1, e2, mul_div_mul_left _ _ hma, mul_div_mul_left _ _ hmb]
 
 -- twin: GacalcProofs.G2.eq_add_proj_of_perp
 /-- **In an orthogonal frame the coordinates are projections** (the book's
@@ -105,11 +105,11 @@ namespace GacalcProofs.G3
 /-- **The projection reaches `|b|*cos(θ)` along `a`** (𝒢₃): `proj_a b = (|b|*cos(θ))*â`, as in 𝒢₂. -/
 theorem proj_eq_magnitude_mul_cos {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0)
     (hbn : normSq b ≠ 0) :
-    proj a b = smul (magnitude b * cos_between a b) (normalize a) := by
+    proj a b = smul (magnitude b * cosine a b) (normalize a) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
   rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalize, smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
-    cos_between_vec ha hb, dot_s_vec ha hb, scalarProduct_comm b a]
+    cosine_vec ha hb, dot_s_vec ha hb, scalarProduct_comm b a]
   congr 1; field_simp
 
 -- twin: GacalcProofs.G3.area_eq_base_mul_height
@@ -143,12 +143,12 @@ theorem volume_eq_base_mul_height {a b c : G3} (ha : IsVector a) (hb : IsVector 
   rw [volume, magnitude, ← h, Real.sqrt_mul (normSq_nonneg _), mul_comm]
   rfl
 
--- twin: GacalcProofs.G3.cos_between_bisector
+-- twin: GacalcProofs.G3.cosine_bisector
 /-- **The bisector bisects** (𝒢₃): `h = |b|*a + |a|*b` makes the same angle with `a` as with `b`, by the
     same computation as in 𝒢₂. -/
-theorem cos_between_bisector {a b : G3} (ha : IsVector a) (hb : IsVector b)
+theorem cosine_bisector {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (han : normSq a ≠ 0) (hbn : normSq b ≠ 0) :
-    cos_between a (bisector a b) = cos_between b (bisector a b) := by
+    cosine a (bisector a b) = cosine b (bisector a b) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
   have e1 : scalarProduct a (bisector a b) = magnitude a * (magnitude a * magnitude b + scalarProduct a b) := by
@@ -157,6 +157,6 @@ theorem cos_between_bisector {a b : G3} (ha : IsVector a) (hb : IsVector b)
   have e2 : scalarProduct b (bisector a b) = magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
     rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec hb hb, dot_self_vec_eq_normSq hb,
       ← magnitude_sq_eq_normSq b, scalarProduct_comm b a]; ring
-  rw [cos_between, cos_between, reverse_of_isVector ha, reverse_of_isVector hb, e1, e2, mul_div_mul_left _ _ hma, mul_div_mul_left _ _ hmb]
+  rw [cosine, cosine, reverse_of_isVector ha, reverse_of_isVector hb, e1, e2, mul_div_mul_left _ _ hma, mul_div_mul_left _ _ hmb]
 
 end GacalcProofs.G3

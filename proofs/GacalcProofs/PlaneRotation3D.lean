@@ -19,7 +19,7 @@ import GacalcProofs.Rotor
     `(x, y, z) ⌋ e₁₂ = (−y, x, 0)`). So the perpendicular part is fixed and the in-plane part rotates by
     the full angle θ, orientation included — the 3D analogue of `Rotation2D.sandwich_rotor`
     (`R*v*R̃ = rot θ v`), whose `rot θ v = cos(θ)*v + sin(θ)*(v*e₁₂)` is the `v⊥ = 0` case. Corollaries:
-    the student-facing `cos_between (R*v*R̃) v = cos(θ)` for a nonzero in-plane `v`, and the plane's normal
+    the student-facing `cosine (R*v*R̃) v = cos(θ)` for a nonzero in-plane `v`, and the plane's normal
     is fixed.
 
     Proof shape: `planeRotor` is a rotor (`IsRotor`, so the whole `Rotor.lean` layer applies: unit,
@@ -144,9 +144,9 @@ theorem rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivector i) (hu :
     cosine of the angle between `v` and its image `R*v*R̃` is `cos(θ)` — the rotor rotates by θ. From the
     leaf: `v⊥ = 0` and `v∥ = v`, the sandwich is an isometry (`|R*v*R̃| = |v|`), and `(v ⌋ i) · v = 0`
     (the quarter-turn is perpendicular to `v`). -/
-theorem cos_between_rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivector i) (hu : normSq i = 1)
+theorem cosine_rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivector i) (hu : normSq i = 1)
     (hv : IsVector v) (hin : reject i v = zero) (hvn : normSq v ≠ 0) :
-    cos_between (rotorSandwich (planeRotor θ i) v) v = cos θ := by
+    cosine (rotorSandwich (planeRotor θ i) v) v = cos θ := by
   have hun : normSq i ≠ 0 := by rw [hu]; exact one_ne_zero
   have hproj : project_onto i v = v := by
     have h := project_add_reject hi hun hv
@@ -155,7 +155,7 @@ theorem cos_between_rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivec
       simp only [add, zero]; ext <;> ring
     rwa [hz] at h
   have hmag : magnitude v * magnitude v = normSq v := by rw [← sq, magnitude_sq_eq_normSq]
-  rw [cos_between, reverse_of_isVector (isVector_rotorSandwich (isRotor_planeRotor θ hi hu) hv),
+  rw [cosine, reverse_of_isVector (isVector_rotorSandwich (isRotor_planeRotor θ hi hu) hv),
     rotorSandwich_preserves_magnitude (isRotor_planeRotor θ hi hu), hmag,
     rotorSandwich_planeRotor θ hi hu hv, hin, hproj, div_eq_iff hvn]
   obtain ⟨his, hi1, hi2, hi3, hi123⟩ := hi

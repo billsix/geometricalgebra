@@ -227,7 +227,7 @@ symmetric differences, a `simp only` with the four signs, then `push_cast; ring`
 | `\|A\|²`, the magnitude | `normSq`, `normSq_eq_sum` | `G2.normSq`, `normSq_eq_sum_sq` | `toG2_normSq`, `toG2_magnitude` | links exist, and `toG2_normSq` is already four rewrites |
 | `I²` | `Gn.I_sq` | `G1.I_sq`, `G2.I_sq`, `G3.I_sq` | `toG2 I = G2.I` missing | one link missing |
 | Lagrange, Cauchy–Schwarz | `Gn.lagrange`, `abs_scalarProduct_le` | `lagrange_2d`, `lagrange_property` | the dot and wedge links | after those |
-| the angle's cosine and sine | `scalarProduct_eq_magnitude_mul_cos`, `magnitude_wedge_eq_magnitude_mul_sin` | `cos_between`, `sin_between` | `cos_between_toG2`, `sin_between_toG2` and the `toG3` pair | exist, as `rw` then `field_simp` |
+| the angle's cosine and sine | `scalarProduct_eq_magnitude_mul_cos`, `magnitude_wedge_eq_magnitude_mul_sin` | `cosine`, `sin_between` | `cosine_toG2`, `sin_between_toG2` and the `toG3` pair | exist, as `rw` then `field_simp` |
 | area, volume | `wedgeList`, `magnitude_wedgeList_cons` | `Measures.area`, `volume` | `wedgeVec_eq_outer`, then the outer link | after the outer link |
 | the dual | `dual` | `dual` in `G1`, `G2`, `G3` | `toG2_dual` and its twins; `dual_coords`, `dual_outer_coords` | chains to coordinates, `n = 2, 3` |
 | the inverse of a vector, of a versor | `inverse`, `inverse_vec`, `mul_inverse_vec` | `Sandwich.inverse`, `G1.inverse` | `toG2_inverse` and its twins | chains, every `n` for a vector; a versor's inverse has no chain |

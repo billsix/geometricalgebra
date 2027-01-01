@@ -3,13 +3,13 @@ import GacalcProofs.RightTriangle
 /-! # The halfway vector, at length 1
 
     `bisector a b = |b|*a + |a|*b` (`Versor2D.lean`, `Rotation3D.lean`) is gacalc's
-    `halfway_vector`: it makes equal angles with `a` and `b` (`cos_between_bisector`,
+    `halfway_vector`: it makes equal angles with `a` and `b` (`cosine_bisector`,
     `RightTriangle.lean`), and its length is `2*|a|*|b|*cos(θ/2)`. Lighting wants the same
     direction at length 1, gacalc's `halfway_vector_normalized`: with `L` toward the light
     and `V` toward the eye, Blinn-Phong's `H`. This file defines it and proves, in 𝒢₂ and 𝒢₃:
 
     * `magnitude_halfwayVectorNormalized`: its length is 1;
-    * `cos_between_halfwayVectorNormalized`: it makes equal angles with `a` and `b`;
+    * `cosine_halfwayVectorNormalized`: it makes equal angles with `a` and `b`;
     * `halfwayVectorNormalized_eq_normalize_add`: it is `â + b̂` normalized, the form a
       shader writes, `normalize(L + V)`.
 
@@ -35,9 +35,9 @@ theorem magnitude_pos_of_normSq_ne_zero {v : G2} (h : normSq v ≠ 0) : 0 < magn
   exact lt_of_le_of_ne hnn (Ne.symm (magnitude_ne_zero_of_normSq_ne_zero h))
 
 /-- Rescaling the second vector by a positive number does not change the cosine. -/
-theorem cos_between_smul_right_of_pos {k : ℝ} (hk : 0 < k) (a v : G2) :
-    cos_between a (smul k v) = cos_between a v := by
-  rw [cos_between, cos_between, scalarProduct_smul_right, magnitude_smul_of_nonneg hk.le,
+theorem cosine_smul_right_of_pos {k : ℝ} (hk : 0 < k) (a v : G2) :
+    cosine a (smul k v) = cosine a v := by
+  rw [cosine, cosine, scalarProduct_smul_right, magnitude_smul_of_nonneg hk.le,
     show magnitude a * (k * magnitude v) = k * (magnitude a * magnitude v) by ring]
   exact mul_div_mul_left _ _ hk.ne'
 
@@ -47,18 +47,18 @@ theorem magnitude_halfwayVectorNormalized {a b : G2} (h : normSq (bisector a b) 
     magnitude (halfwayVectorNormalized a b) = 1 :=
   magnitude_normalize h
 
--- twin: GacalcProofs.G2.cos_between_halfwayVectorNormalized
+-- twin: GacalcProofs.G2.cosine_halfwayVectorNormalized
 /-- **The unit halfway vector is halfway:** it makes the same angle with `a` as with `b`,
     since rescaling `bisector a b` by the positive `1/|h|` changes neither cosine. -/
-theorem cos_between_halfwayVectorNormalized {a b : G2} (ha : IsVector a) (hb : IsVector b)
+theorem cosine_halfwayVectorNormalized {a b : G2} (ha : IsVector a) (hb : IsVector b)
     (han : normSq a ≠ 0) (hbn : normSq b ≠ 0) (h : normSq (bisector a b) ≠ 0) :
-    cos_between a (halfwayVectorNormalized a b) = cos_between b (halfwayVectorNormalized a b) := by
+    cosine a (halfwayVectorNormalized a b) = cosine b (halfwayVectorNormalized a b) := by
   have hk : 0 < 1 / magnitude (bisector a b) := by
     have := magnitude_pos_of_normSq_ne_zero h
     positivity
-  rw [halfwayVectorNormalized, normalize, cos_between_smul_right_of_pos hk,
-    cos_between_smul_right_of_pos hk]
-  exact cos_between_bisector ha hb han hbn
+  rw [halfwayVectorNormalized, normalize, cosine_smul_right_of_pos hk,
+    cosine_smul_right_of_pos hk]
+  exact cosine_bisector ha hb han hbn
 
 /-- The halfway vector is `|a|*|b|` times the sum of the two unit vectors. -/
 theorem bisector_eq_smul_add_normalize {a b : G2} (han : normSq a ≠ 0) (hbn : normSq b ≠ 0) :
@@ -115,9 +115,9 @@ theorem magnitude_pos_of_normSq_ne_zero {v : G3} (h : normSq v ≠ 0) : 0 < magn
   exact lt_of_le_of_ne hnn (Ne.symm (magnitude_ne_zero_of_normSq_ne_zero h))
 
 /-- Rescaling the second vector by a positive number does not change the cosine. -/
-theorem cos_between_smul_right_of_pos {k : ℝ} (hk : 0 < k) (a v : G3) :
-    cos_between a (smul k v) = cos_between a v := by
-  rw [cos_between, cos_between, scalarProduct_smul_right, magnitude_smul_of_nonneg hk.le,
+theorem cosine_smul_right_of_pos {k : ℝ} (hk : 0 < k) (a v : G3) :
+    cosine a (smul k v) = cosine a v := by
+  rw [cosine, cosine, scalarProduct_smul_right, magnitude_smul_of_nonneg hk.le,
     show magnitude a * (k * magnitude v) = k * (magnitude a * magnitude v) by ring]
   exact mul_div_mul_left _ _ hk.ne'
 
@@ -127,18 +127,18 @@ theorem magnitude_halfwayVectorNormalized {a b : G3} (h : normSq (bisector a b) 
     magnitude (halfwayVectorNormalized a b) = 1 :=
   magnitude_normalize h
 
--- twin: GacalcProofs.G3.cos_between_halfwayVectorNormalized
+-- twin: GacalcProofs.G3.cosine_halfwayVectorNormalized
 /-- **The unit halfway vector is halfway:** it makes the same angle with `a` as with `b`,
     since rescaling `bisector a b` by the positive `1/|h|` changes neither cosine. -/
-theorem cos_between_halfwayVectorNormalized {a b : G3} (ha : IsVector a) (hb : IsVector b)
+theorem cosine_halfwayVectorNormalized {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (han : normSq a ≠ 0) (hbn : normSq b ≠ 0) (h : normSq (bisector a b) ≠ 0) :
-    cos_between a (halfwayVectorNormalized a b) = cos_between b (halfwayVectorNormalized a b) := by
+    cosine a (halfwayVectorNormalized a b) = cosine b (halfwayVectorNormalized a b) := by
   have hk : 0 < 1 / magnitude (bisector a b) := by
     have := magnitude_pos_of_normSq_ne_zero h
     positivity
-  rw [halfwayVectorNormalized, normalize, cos_between_smul_right_of_pos hk,
-    cos_between_smul_right_of_pos hk]
-  exact cos_between_bisector ha hb han hbn
+  rw [halfwayVectorNormalized, normalize, cosine_smul_right_of_pos hk,
+    cosine_smul_right_of_pos hk]
+  exact cosine_bisector ha hb han hbn
 
 /-- The halfway vector is `|a|*|b|` times the sum of the two unit vectors. -/
 theorem bisector_eq_smul_add_normalize {a b : G3} (han : normSq a ≠ 0) (hbn : normSq b ≠ 0) :

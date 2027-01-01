@@ -112,8 +112,8 @@ def test_volume_is_base_area_times_height() -> None:
     )
 
 
-# twin: GacalcProofs.G2.cos_between_bisector
-# twin: GacalcProofs.G3.cos_between_bisector
+# twin: GacalcProofs.G2.cosine_bisector
+# twin: GacalcProofs.G3.cosine_bisector
 @in_plane_and_space
 def test_bisector_makes_equal_angles(a: MultiVectorBase, b: MultiVectorBase) -> None:
     """With ``h = |b| * a + |a| * b``: ``(a · h) / |a| = (b · h) / |b|``, which is the
@@ -149,8 +149,8 @@ def test_unit_halfway_vector_has_length_one(
     assert is_zero(squared_length(a.halfway_to_normalized(b)) - 1)
 
 
-# twin: GacalcProofs.G2.cos_between_halfwayVectorNormalized
-# twin: GacalcProofs.G3.cos_between_halfwayVectorNormalized
+# twin: GacalcProofs.G2.cosine_halfwayVectorNormalized
+# twin: GacalcProofs.G3.cosine_halfwayVectorNormalized
 @LIGHT_AND_EYE
 def test_unit_halfway_vector_makes_equal_angles(
     a: MultiVectorBase, b: MultiVectorBase

@@ -6,7 +6,7 @@ import GacalcProofs.Versor2D
 
     Ties the two characterizations of sine/cosine that already live in the proofs:
 
-    * the **property form** (`GacalcProofs.G2.cos_between` / `sin_between`, Trig.lean) — sin/cos read
+    * the **property form** (`GacalcProofs.G2.cosine` / `sin_between`, Trig.lean) — sin/cos read
       off the inner/outer products, `cos(θ) = (a·b)/(|a|*|b|)`, `sin(θ) = |a∧b|/(|a|*|b|)` (the latter
       UNSIGNED, the Python `abs_sin`); and
     * the **angle form** (`uvec_scalarProduct` / `uvec_wedge`, Rotation2D.lean) — for unit vectors at angles
@@ -24,11 +24,11 @@ namespace GacalcProofs
 
 open Real
 
-/-- **`cos_between` of two unit vectors is the angle cosine** — ties the property-form
-    `G2.cos_between` to the angle form `uvec_scalarProduct`. -/
-theorem cos_between_uvec (α β : ℝ) :
-    G2.cos_between (uvec α) (uvec β) = cos (β - α) := by
-  simp only [G2.cos_between, G2.reverse_of_isVector (isVector_uvec α), magnitude_uvec, mul_one, div_one, G2.scalarProduct]
+/-- **`cosine` of two unit vectors is the angle cosine** — ties the property-form
+    `G2.cosine` to the angle form `uvec_scalarProduct`. -/
+theorem cosine_uvec (α β : ℝ) :
+    G2.cosine (uvec α) (uvec β) = cos (β - α) := by
+  simp only [G2.cosine, G2.reverse_of_isVector (isVector_uvec α), magnitude_uvec, mul_one, div_one, G2.scalarProduct]
   exact uvec_scalarProduct α β
 
 /-- The **signed** 2D sine of the angle from `a` to `b` (the Python `g2.Vector.sine`): the e₁₂

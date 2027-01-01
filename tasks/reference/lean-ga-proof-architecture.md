@@ -80,10 +80,10 @@ grades. The coordinate form of each is a theorem (`mul_table`, `wedge_table`,
 - **Bridges.** `toG1`/`toG2`/`toG3` (and back, `ofG1`/`ofG2`/`ofG3`) carry the sum, the
   product, the reverse, the squared length, the grade part and the outer, inner and
   scalar products of any two multivectors to the hand-written structs, and show that
-  `Trig.lean`'s `cos_between`/`sin_between` are the cosine and sine of the triangle
-  angle. The product tables in `GnG2G3.lean` are long and mechanical (an 8 by 8 table
-  for `G3`); they were written out once and have no generator. `GnMathlibBridge.lean`
-  shows the triangle angle is Mathlib's `InnerProductGeometry.angle` and that `Gn n` is
+  `Trig.lean`'s `cosine`/`sin_between` are the cosine and sine of the triangle angle.
+  The product tables in `GnG2G3.lean` are long and mechanical (an 8 by 8 table for
+  `G3`); they were written out once and have no generator. `GnMathlibBridge.lean` shows
+  the triangle angle is Mathlib's `InnerProductGeometry.angle` and that `Gn n` is
   Mathlib's `CliffordAlgebra` of the sum of squares.
 - **Not proved.** `outer` has no associativity theorem, and the wedge of a list is
   `outer` applied again for one step only (`wedgeVec_eq_outer`). The Hestenes `inner`
@@ -292,7 +292,7 @@ tracked files, made with a throwaway script, and is not a build result.
 | `reject`, `project_onto`, `proj_plane` | the same two | (a), `(a∧B)*B⁻¹` and `(a·B)*B⁻¹` with `inner`; for a vector and a bivector `project_onto` has `inner_vb` (`project_onto_vb_eq`) | `toG2_reject`, `toG3_reject`, `toG3_project_plane` for `project_onto`, all three for all multivectors; none for `proj_plane` | 15, 1, — |
 | `inner_vb` | `Projection3D.lean` | (c): three fields of `mul a b`, the vector-with-bivector case of the inner product | `inner` | 8 |
 | `reflectVec`, `reflectPlane` | `Reflect.lean` | (a) | `toG2_reflect`, `toG3_reflect`, `toG3_reflect_plane`, from `Gn.reflect` | 8, — |
-| `cos_between`, `sin_between` | `Trig.lean` | (a) | `toG2_cos_between`, `toG3_cos_between`, from `Gn.cos_between`; the sine: theorems, not a definition (`GnAngle.lean`) | 24, 9 |
+| `cosine`, `sin_between` | `Trig.lean` | (a) | `toG2_cosine`, `toG3_cosine`, from `Gn.cosine`; the sine: theorems, not a definition (`GnAngle.lean`) | 24, 9 |
 | `bisector`, `versorFromVectors`, `normalize`, `rotorSandwich`, `rotorFromVectors`, `normalize`, `projRotation`, `halfwayVectorNormalized`, `planeRotor`, `unitPlane`, `segmentMidpoint` | `Versor2D`, `Rotation3D`, `Rotor`, `ProjectionRotation2D`/`3D`, `HalfwayVector`, `PlaneRotation3D`, `GeometryObjects2D` | (a) | none | `versorFromVectors` 15, `bisector` 9, the rest 5 or fewer |
 | `recip1`…`recip3`, `vol3`, `comb`, `frameMap`, `invReciprocal`, `peelLast`/`Mid`/`First`, `invPeel` | `ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean` | (a) | none | not counted |
 | `det3`, `crossSq` | `ReciprocalFrame3D.lean` | (d), real-number helpers | — | — |
@@ -428,7 +428,7 @@ operand is a product or a reverse, or that holds for any two multivectors
 
 **A theorem about vectors carries the `IsVector` hypotheses that `dot` needs**, one for
 each vector of its statement (`rotPlane_preserves_dot`, `coord1_of_perp`, the peel's
-`_eq_coordinate` theorems, `dot_eq_zero_of_cos_between`).
+`_eq_coordinate` theorems, `dot_eq_zero_of_cosine`).
 
 **How a proof reaches the number.** Four links carry every such proof, in `G1`, `G2` and
 `G3`, below `inner_vec`:
@@ -471,8 +471,8 @@ vectors. The list and the open questions:
 
 **A definition that takes every multivector states the formula that is right for every
 multivector** (William Emerison Six <billsix@gmail.com>, 2027-01-01); the form for
-vectors is a theorem with vector hypotheses. `cos_between` is `⟨ã b⟩ / (|a| * |b|)` in
-`Gn`, `G2` and `G3`, with `cos_between_vec` for vectors, as `proj` is `(a·b)*b⁻¹` with
+vectors is a theorem with vector hypotheses. `cosine` is `⟨ã b⟩ / (|a| * |b|)` in `Gn`,
+`G2` and `G3`, with `cosine_vec` for vectors, as `proj` is `(a·b)*b⁻¹` with
 `proj_vec_eq`. The definitions not yet checked against this:
 `tasks/lean-gn-definition-for-each-python-operation.md`.
 
@@ -506,7 +506,7 @@ object" shape is what we are removing. So **avoid a separate scalar-taking `_coo
 leaf** (`foo_coord (reals) : P (vec reals)` bridged by
 `foo {obj} := by have h := foo_coord …; rwa [← eq_vec] at h`): fold the computation into
 the object theorem. **Shared computation is shared through OBJECT theorems** — a
-composite (`cos_between` preservation) composes the object `scalarProduct`/ `magnitude`
+composite (`cosine` preservation) composes the object `scalarProduct`/ `magnitude`
 isometries, not a scalar leaf. A named `_coord` leaf is justified ONLY when a genuinely
 fragile coordinate proof (`set`/`calc`/big `field_simp`) must be kept verbatim and is
 shared by ≥2 object theorems. **Genuine scalars stay scalar** — angles (`θ`/`α`/`β`), a
@@ -614,7 +614,7 @@ orientation. Proven as a coordinate leaf: each vector component is a polynomial 
 modulo `cos²(θ/2) + sin²(θ/2) = 1` and `|i|² = 1`, closed by `linear_combination` with
 cofactors computed offline (sympy `reduced` over gacalc's product — the harness is
 recorded in the task); the other components vanish by `ring`. Corollaries:
-`cos_between_rotorSandwich_planeRotor` (student form, in-plane nonzero `v`) and
+`cosine_rotorSandwich_planeRotor` (student form, in-plane nonzero `v`) and
 `rotorSandwich_planeRotor_fixes_normal`. Gotcha met on the way: inside
 `namespace GacalcProofs.G3`, `cos_sq_add_sin_sq` resolves to the corpus's own angle
 theorem (`Trig.lean`), not Mathlib's — write `Real.cos_sq_add_sin_sq`. **2D naming**
@@ -676,7 +676,7 @@ and literal-then-instantiate exceptions, and the delicate `calc`/`set` capstones
 statements are already object-in, only their private scaffold stays coordinate. Pushing
 that tier (optional) is `tasks/push-delicate-coordinate-core-tier.md`.
 
-**Nonzero guard for angle/trig theorems.** A theorem stated through `cos_between` /
+**Nonzero guard for angle/trig theorems.** A theorem stated through `cosine` /
 `sin_between` (or any `/ (|a| * |b|)` quotient) carries nonzero hypotheses —
 `magnitude a ≠ 0`, `magnitude b ≠ 0` (equivalently `normSq a ≠ 0`, or `a ≠ zero`). This
 is what makes the trig form **faithful**: with a nonzero denominator
@@ -759,25 +759,25 @@ lines only, `make lean` green).
 **Naming: the geometric name is the student-facing (cosine/sine) theorem; the dot/wedge
 form carries a `_scalarProduct` suffix.** Cosine is an implementation detail, so the
 theorem a reader cites is named for the geometry — `dual_perp`, `cross_perp_left`,
-`reject_perp`, `parallel_smul`, … (stated as `cos_between … = 0` / `sin_between … = 0`,
-in `StudentTrigForms.lean`) — and the underlying scalar-product fact it rests on is the
+`reject_perp`, `parallel_smul`, … (stated as `cosine … = 0` / `sin_between … = 0`, in
+`StudentTrigForms.lean`) — and the underlying scalar-product fact it rests on is the
 `_scalarProduct` lemma (`dual_perp_dot`, `reject_perp_dot`, `cross_perp_left_dot`, …).
 NOT a `_cos`/`_sin` suffix on the geometric theorem.
 
 **Student-facing sine/cosine forms (`StudentTrigForms.lean`) rest on, never replace,
-dot/wedge.** `cos_between a b` is `⟨ã b⟩ / (|a| * |b|)` (Hestenes and Sobczyk eq.
-1.53b), which for two vectors is `(dot a b).s / (|a| * |b|)` (`cos_between_vec`), and
-the division carries a subtlety: in Lean/Mathlib `x / 0 = 0` (junk value), so for a zero
-vector `cos_between = 0/0 = 0` — true but meaningless (the angle is undefined). Thus
+dot/wedge.** `cosine a b` is `⟨ã b⟩ / (|a| * |b|)` (Hestenes and Sobczyk eq. 1.53b),
+which for two vectors is `(dot a b).s / (|a| * |b|)` (`cosine_vec`), and the division
+carries a subtlety: in Lean/Mathlib `x / 0 = 0` (junk value), so for a zero vector
+`cosine = 0/0 = 0` — true but meaningless (the angle is undefined). Thus
 `scalarProduct a b = 0 → cos(θ) = 0` always, but `cos(θ) = 0 → scalarProduct = 0` only
 for nonzero `|a|, |b|` — **`cos(θ) = 0` is logically weaker than `scalarProduct = 0`**
 (same for `sin(θ) = 0` vs `wedge = 0`). So the `cos`/`sin` corollaries in
 `StudentTrigForms.lean` are each proved FROM their dot/wedge lemma
-(`simp only [cos_between, <lemma>, zero_div]`), inheriting the primitive's full
-strength; the dot/wedge form is kept as the robust underlying fact. This is also why the
-Python predicates (`is_orthogonal_to` / `is_parallel_to`) keep their dot/wedge
-*implementation* and only present cosine/sine in prose — reimplementing as `cos == 0`
-would import the `0/0` degeneracy. (`CLAUDE.md` › "Presenting to students".)
+(`simp only [cosine, <lemma>, zero_div]`), inheriting the primitive's full strength; the
+dot/wedge form is kept as the robust underlying fact. This is also why the Python
+predicates (`is_orthogonal_to` / `is_parallel_to`) keep their dot/wedge *implementation*
+and only present cosine/sine in prose — reimplementing as `cos == 0` would import the
+`0/0` degeneracy. (`CLAUDE.md` › "Presenting to students".)
 
 **Grade-projection form:** G2's `rVectorPart` is written as a linear combination of the
 basis blades (`add (smul a.c1 e_1) (smul a.c2 e_2)`, …, the Lean mirror of gacalc's
@@ -837,7 +837,7 @@ category (2D `G2` + 3D `G3` unless noted):
   `magnitude = √normSq`, all grades; the old vector-only `mag = √(a·a)` was deleted and
   unified into `magnitude` (2026-09-29).
 - **Sin/cos & Lagrange** (`Trig.lean`): `lagrange_property`
-  (`(a·b)²+|a∧b|² = |a|² * |b|²`), `cos_between`/`sin_between`, `cos_sq_add_sin_sq`
+  (`(a·b)²+|a∧b|² = |a|² * |b|²`), `cosine`/`sin_between`, `cos_sq_add_sin_sq`
   (`cos²(θ) + sin²(θ) = 1`), and `sandwich_preserves_cos` / `sandwich_preserves_sin` — a
   rotation preserves the cosine AND sine, hence the whole angle, coordinate-free (G2 +
   G3).
@@ -1215,7 +1215,7 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   plane: `planeRotor θ i = cos(θ/2) − sin(θ/2) * i` is a rotor for a unit bivector `i`,
   and `rotorSandwich_planeRotor` says
   `R * v * R̃ = v⊥ + cos(θ) * v∥ + sin(θ) * (v ⌋ i)`; corollaries
-  `cos_between_rotorSandwich_planeRotor` and `rotorSandwich_planeRotor_fixes_normal`.
+  `cosine_rotorSandwich_planeRotor` and `rotorSandwich_planeRotor_fixes_normal`.
   `unitPlane a b` (`normalize (a ∧ b)`) is a unit bivector and
   `isRotor_planeRotor_unitPlane` makes `plane_rotation(a, b)` a rotor.
 
@@ -1385,14 +1385,14 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 
 - `RightTriangle.lean` — the numbers `Trig.lean` defines as cosine and sine are the
   right triangle's (𝒢₂ and 𝒢₃): `proj_eq_magnitude_mul_cos`,
-  `sin_between_eq_reject_div`, `area_eq_base_mul_height`, `cos_between_bisector`; in 𝒢₃
+  `sin_between_eq_reject_div`, `area_eq_base_mul_height`, `cosine_bisector`; in 𝒢₃
   `volume_eq_base_mul_height`; in 𝒢₂ `eq_add_proj_of_perp` (orthogonal coordinates).
   Python twins: `tests/test_right_triangle.py` and `notebooks/orthogonal.py`.
 
-- `Trig.lean` — `cos_between`/`sin_between`, `lagrange_property` (proved from
+- `Trig.lean` — `cosine`/`sin_between`, `lagrange_property` (proved from
   `Lagrange.lean`'s `lagrange_2d`/`lagrange_3d`), `cos_sq_add_sin_sq`, both preserved by
   the sandwich (for ANY `u`, `v`). `TrigEquiv.lean` — the angle-form equivalences
-  (`cos_between_uvec`, `signed_sin_between`, `sin_between_eq_abs_signed_vec`).
+  (`cosine_uvec`, `signed_sin_between`, `sin_between_eq_abs_signed_vec`).
   `StudentTrigForms.lean` — the cosine-0 / sine-0 / `area = |a| * |b| * sin(θ)`
   corollaries with `_`-prefixed meaning gates (for a cross product or a plane normal the
   gate is the nondegenerate plane `normSq (wedge a b) ≠ 0`, so `a ∥ b` is excluded).
@@ -1470,8 +1470,7 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   multivectors, and `toG2_wedge`, which is `toG2_outer` under the other name (the same
   names for `G1`, which has no `toG1_wedge`, and `G3`); `ofG1`/`ofG2`/`ofG3` are the
   inverses (`toG2_ofG2`, `ofG2_toG2`); and `Trig.lean`'s numbers are the triangle
-  angle's: `cos_between_toG2`, `sin_between_toG2`, `cos_between_toG3`,
-  `sin_between_toG3`.
+  angle's: `cosine_toG2`, `sin_between_toG2`, `cosine_toG3`, `sin_between_toG3`.
 
 - `GnOperations.lean` — the inverse, projection, rejection, reflection, sandwich and
   dual of 𝒢ₙ, each defined by the book's formula. For vectors in any dimension:
@@ -1531,13 +1530,13 @@ table are in the subsection that follows it.
 | `dual` | HAS | G2 `dual_vec`, `isVector_dual`, `normSq_dual_of_isVector`, `dual_perp_dot` (Predicates2D); G3 `dual`, `dual_vec` (Cross.lean), `dual_wedge_perp_left`/`_right` (cosine forms in StudentTrigForms), `dual_wedge_perp_left_dot`/`_right_scalarProduct` (Projection3D) |
 | `even_part` | HAS | `evenPart`, `even_add_odd` (GradeProjection.lean) |
 | `odd_part` | HAS | `oddPart`, `even_add_odd` (GradeProjection.lean) |
-| `cosine` | HAS | `cos_between`, `proj_eq_magnitude_mul_cos` (the adjacent leg), `cos_between_bisector` (RightTriangle.lean), `cos_sq_add_sin_sq`, `sandwich_preserves_cos`, `cos_between_uvec` (TrigEquiv); every `n`: the cosine of the right-triangle angle, `scalarProduct_eq_magnitude_mul_cos` (GnAngle), equal to `cos_between` at n = 2, 3 (`cos_between_toG2`, `cos_between_toG3`, GnG2G3) |
+| `cosine` | HAS | `cosine`, `proj_eq_magnitude_mul_cos` (the adjacent leg), `cosine_bisector` (RightTriangle.lean), `cos_sq_add_sin_sq`, `sandwich_preserves_cos`, `cosine_uvec` (TrigEquiv); every `n`: the cosine of the right-triangle angle, `scalarProduct_eq_magnitude_mul_cos` (GnAngle), equal to `cosine` at n = 2, 3 (`cosine_toG2`, `cosine_toG3`, GnG2G3) |
 | `abs_sin` | HAS | `sin_between`, `sin_between_eq_reject_div` (opposite over hypotenuse, RightTriangle.lean), `sin_between_eq_abs_signed_vec`, `signed_sin_between`(`_uvec`) (TrigEquiv), `sandwich_preserves_sin`; every `n`: `magnitude_wedge_eq_magnitude_mul_sin` (GnAngle), equal to `sin_between` at n = 2, 3 (`sin_between_toG2`, `sin_between_toG3`, GnG2G3) |
 | `project` / `projected_onto` | HAS | `proj`, `project_onto`, `project_add_reject`, `proj_plane_eq_project_onto` (Projection2D/Projection3D) |
 | `reject` / `rejected_away_from` | HAS | `reject`, `reject_perp`, `reject_vec_eq`, `project_add_reject`, `proj_perp_reject`, `normSq_eq_proj_add_reject` (Pythagoras; G2 in NaturalBasis2D, G3 in Projection3D) |
 | `reflect` / `reflected_across` | HAS | `reflectVec` (= proj − reject), `reflectVec_eq`, `reflectVec_eq_sandwich` (`d * v * d⁻¹`), `normSq_reflectVec` (isometry), `reflectVec_twice`, in 𝒢₂ and 𝒢₃; 𝒢₂ `reflectVec_eq_align_flip` (rotate, flip, rotate back); the plane: `biv_sandwich_eq_normal_sandwich`, `reflectPlane`, `reflectPlane_eq_neg_reflectVec_dual`, `normSq_reflectPlane` (Reflect.lean) |
 | `versor_from_vectors` | HAS | `versorFromVectors`, `isEvenVersor_versorFromVectors` (then the general even-versor lemmas `mul_reverse_self_of_isEvenVersor`/`mul_inverse_self_of_isEvenVersor`), `sandwich_carries_from_to`, `bisector` (Rotation3D/Sandwich); `normSq_versorFromVectors` (Lagrange closed form), `rotorFromVectors` = its normalization, `isRotor_rotorFromVectors`, `rotorSandwich_rotorFromVectors(_eq_projRotation/_carries_from_to)`, 2D `rotorFromVectors_uvec = rotor (β−α)` (Rotor.lean) |
-| `halfway_vector`, `halfway_vector_normalized` (`halfway_to`, `halfway_to_normalized`) | HAS | `bisector` (Versor2D/Rotation3D), `cos_between_bisector` (RightTriangle); at length 1 `halfwayVectorNormalized`, `magnitude_halfwayVectorNormalized`, `cos_between_halfwayVectorNormalized`, `halfwayVectorNormalized_eq_normalize_add` (HalfwayVector.lean, 𝒢₂ and 𝒢₃) |
+| `halfway_vector`, `halfway_vector_normalized` (`halfway_to`, `halfway_to_normalized`) | HAS | `bisector` (Versor2D/Rotation3D), `cosine_bisector` (RightTriangle); at length 1 `halfwayVectorNormalized`, `magnitude_halfwayVectorNormalized`, `cosine_halfwayVectorNormalized`, `halfwayVectorNormalized_eq_normalize_add` (HalfwayVector.lean, 𝒢₂ and 𝒢₃) |
 | `bivector_from_vectors` | HAS | the raw wedge `a∧b`: `wedge`, `wedge_vec_eq_biv` |
 | `sandwich` | HAS | `sandwich`, `sandwich_preserves_scalarProduct`/`_normSq`/`_wedge`/`_cos`/`_sin` (any `u`, `v`), `sandwich_comp`, `sandwich_inverse_sandwich` (Sandwich); the 2D rotor sandwich = `Orientation.rotation`: `rotor_sandwich_eq_rotation` (MathlibBridge); `IsRotor` (unit versor): `inverse_eq_reverse_of_isRotor`, `sandwich_eq_reverse_sandwich_of_isRotor` (`R * v * R⁻¹ = R * v * R̃`), `Rotation2D.sandwich_rotor_eq_rot`; the reverse sandwich as an operation: `Rotor.rotorSandwich`, bridge `rotorSandwich_normalize` (`(R/\|R\|) v (R/\|R\|)~ = R * v * R⁻¹`), `rotorSandwich_preserves_scalarProduct/normSq/magnitude` |
 | `exp` | HAS | `expBivector`/`expBivectorGeneral` (= `cos\|B\|+sin\|B\| * B̂`), `normSq_expBivectorGeneral` = 1, `isRotor_expBivector*` (`IsRotor`), and the half-angle rotor as an exponential: `rotor_eq_expBivector`, `planeRotor_eq_expBivectorGeneral` (Exp.lean) |
@@ -1571,7 +1570,7 @@ angle theorem landed 2026-10-05 (`PlaneRotation3D.lean`), the frames on 2026-11-
 | `functions.compose` / `inverse` / `identity` | plumbing — no theorem | the one GA fact they carry for versors: `sandwich_inverse_sandwich` (`sandwich R⁻¹ ∘ sandwich R = id`, both grades), on `inverse_inverse` and `inverse_mul_self_of_isEvenVersor` (Sandwich.lean) |
 | `transforms.projection_rotation` | HAS | `projRotation_*`, `projRotation_eq_sandwich` (ProjectionRotation2D/3D) |
 | `transforms.versor_rotation` (forward / `backward`) | HAS | `sandwich_*`; backward = `sandwich_inverse_sandwich` |
-| `transforms.bivector_rotation` / `plane_rotation` (half-angle rotor by θ in a general 3D plane) | HAS | `PlaneRotation3D.planeRotor θ i`, `isRotor_planeRotor`, **`rotorSandwich_planeRotor`** (`R * v * R̃ = v⊥ + cos(θ) * v∥ + sin(θ) * (v ⌋ i)` for a unit bivector `i`, any vector `v`), `cos_between_rotorSandwich_planeRotor` (in-plane `v`: angle θ), `rotorSandwich_planeRotor_fixes_normal`; 2D case `Rotation2D.sandwich_rotor`; the plane of two vectors `unitPlane a b` and `isRotor_planeRotor_unitPlane`; `planeRotor_eq_expBivectorGeneral` (the rotor is `exp(−(θ/2)*i)`); unit-ness also `Exp.normSq_expBivectorGeneral` |
+| `transforms.bivector_rotation` / `plane_rotation` (half-angle rotor by θ in a general 3D plane) | HAS | `PlaneRotation3D.planeRotor θ i`, `isRotor_planeRotor`, **`rotorSandwich_planeRotor`** (`R * v * R̃ = v⊥ + cos(θ) * v∥ + sin(θ) * (v ⌋ i)` for a unit bivector `i`, any vector `v`), `cosine_rotorSandwich_planeRotor` (in-plane `v`: angle θ), `rotorSandwich_planeRotor_fixes_normal`; 2D case `Rotation2D.sandwich_rotor`; the plane of two vectors `unitPlane a b` and `isRotor_planeRotor_unitPlane`; `planeRotor_eq_expBivectorGeneral` (the rotor is `exp(−(θ/2)*i)`); unit-ness also `Exp.normSq_expBivectorGeneral` |
 | `transforms.bivector_rotation(θ).at(t)`, `functions.at` | plumbing — no theorem | the rotor factory's interpolation law rebuilds the rotor with `t·θ`; composites interpolate component-wise |
 | `transforms.translate`, `uniform_scale`, `scale_non_uniform`, `to_matrix`, `MatrixTemplate`, `to_matrix_template` | plumbing — no theorem | affine/matrix bookkeeping; `scale_non_uniform` rests on `proj` onto `e_i` (covered) |
 | `g1.py` (𝒢₁) | HAS | `G1.lean`: `mul`/`wedge` (oracle-transcribed), `I_sq` (= **+1**), `I_sq_eq_sign`, `mul_comm`, `mul_assoc`, the addition laws, `vec_mul` (pure scalar), `wedge_vec` (= 0: all 1D vectors parallel), `scalarProduct_vec`, `normSq_vec`, `magnitude_vec` (the absolute value of the coordinate), `dual_vec` (a scalar), `mul_vec_inverse_self` |
@@ -1597,7 +1596,7 @@ any of them (checked against the book's citations and the Lean files on 2026-11-
 | **Rotation from projection, step by step** `rotateFromToProj` (`Bootstrap2D.lean`) | `rotateFromToProj_eq_vec_mul`, `_eq_unalign_align`, `_preserves_scalarProduct`, `_normalize`, `rotPlane_fromTo_eq_vec_mul` | `bootstrap-rotation-from-projection.rst`, `bootstrap-rotation-from-product.rst`, `rotation-from-vectors.rst` | `naturalbasis.rotation_from_to` |
 | **Projection rotation** `projRotation f t v` (`ProjectionRotation2D.lean`, `ProjectionRotation3D.lean`) | `projRotation_carries_from_to`, `projRotation_isometry`, `projRotation_eq_sandwich`; 2D `projRotation_eq_vec_mul` | `rotation-from-vectors.rst`, `bootstrap-rotation-from-product.rst` | `transforms.projection_rotation` |
 | **Versor and rotor from vectors** `versorFromVectors`, `rotorFromVectors`, `sandwich` (`Versor2D.lean`, `Rotation3D.lean`, `Sandwich.lean`, `Rotor.lean`) | `versor_mul_from_eq_bisector`, `sandwich_carries_from_to`, `normSq_versorFromVectors`, `isRotor_rotorFromVectors`, `rotorSandwich_rotorFromVectors_carries_from_to`; 2D `rotorFromVectors_uvec` | `rotation-from-vectors.rst`, `bootstrap-rotation-from-product.rst`; `rotate.rst` names only `versor_rotation` | `MultiVectorBase.versor_from_vectors`, `rotor_from_vectors`, `transforms.versor_rotation` |
-| **The halfway vector** `bisector` (`Versor2D.lean`, `Rotation3D.lean`), at length 1 `halfwayVectorNormalized` (`HalfwayVector.lean`) | `cos_between_bisector`, `magnitude_halfwayVectorNormalized`, `cos_between_halfwayVectorNormalized`, `halfwayVectorNormalized_eq_normalize_add` (the shader's `normalize(L + V)`) | `rotation-from-vectors.rst`, `bootstrap-rotation-from-product.rst` (the unnormalized `h` only) | `MultiVectorBase.halfway_vector`, `halfway_vector_normalized`, `halfway_to`, `halfway_to_normalized` |
+| **The halfway vector** `bisector` (`Versor2D.lean`, `Rotation3D.lean`), at length 1 `halfwayVectorNormalized` (`HalfwayVector.lean`) | `cosine_bisector`, `magnitude_halfwayVectorNormalized`, `cosine_halfwayVectorNormalized`, `halfwayVectorNormalized_eq_normalize_add` (the shader's `normalize(L + V)`) | `rotation-from-vectors.rst`, `bootstrap-rotation-from-product.rst` (the unnormalized `h` only) | `MultiVectorBase.halfway_vector`, `halfway_vector_normalized`, `halfway_to`, `halfway_to_normalized` |
 | **Half-angle plane rotor** `planeRotor θ i` (`PlaneRotation3D.lean`) | `isRotor_planeRotor`, `rotorSandwich_planeRotor` (`R * v * R̃ = v⊥ + cos(θ) * v∥ + sin(θ) * (v ⌋ i)`), `unitPlane`, `isRotor_planeRotor_unitPlane`; `planeRotor_eq_expBivectorGeneral` | no page cites it by name (`geometric-product.rst` mentions `plane_rotation`) | `transforms.plane_rotation`, `transforms.bivector_rotation` |
 
 The bridges that make them one rotation, each stated and proved:

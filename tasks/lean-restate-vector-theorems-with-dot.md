@@ -67,9 +67,9 @@ and `python tools/check_one_step_proofs.py` finds no fault.
 6. **`Gn`, the part a multivector form covers:** `Gn.mul_eq_dot_add_wedge`
    (`a * b = dot a b + wedge a b`), `Gn.dot_is_sym_part`, the link `Gn.dot_vec`. Commit:
    `2a8b1e65`.
-7. **`cos_between` as Hestenes' cosine** (asked for by the maintainer on 2027-01-01,
-   while this task ran): `⟨ã b⟩ / (|a| * |b|)` in `G2`, `G3` and, new, `Gn`; for vectors
-   `cos_between_vec`; `reverse_sandwich`; `toG2_cos_between`, `toG3_cos_between`.
+7. **`cosine` as Hestenes' cosine** (asked for by the maintainer on 2027-01-01, while
+   this task ran): `⟨ã b⟩ / (|a| * |b|)` in `G2`, `G3` and, new, `Gn`; for vectors
+   `cosine_vec`; `reverse_sandwich`; `toG2_cosine`, `toG3_cosine`.
 8. **What is left** (below), once its questions are answered, and the table regenerated.
 9. **One voice:** this document as a done-record, and the reference documents read
    through.
@@ -83,7 +83,7 @@ and `python tools/check_one_step_proofs.py` finds no fault.
   `Gn.Dim2.projection_coefficient`, `Gn.Dim3.projection_coefficient`,
   `Gn.perp_mul_wedgeList`, `Gn.exists_span_add_scalarProduct_eq_zero`; and
   `Gn.scalarProduct_eq_magnitude_mul_cos`, `Gn.scalarProduct_eq_zero_of_mem_span` and
-  `Gn.cos_between_vec`, which also lack a vector hypothesis on one operand. Question 1.
+  `Gn.cosine_vec`, which also lack a vector hypothesis on one operand. Question 1.
 - **`G3.scalarProduct_reject_plane_reject_line`** (`ReciprocalFrame3D.lean`): the
   evidence that `reject a1 a2` is a vector needs `normSq_ne_zero_of_wedge_left`, proved
   in `ProjectionRotation3D.lean`, which imports `ReciprocalFrame3D.lean`. Move that
@@ -109,7 +109,7 @@ and `python tools/check_one_step_proofs.py` finds no fault.
    <billsix@gmail.com>, 2027-01-01; answer 2 of the same).
 3. **A definition that takes every multivector of `G2` or `G3` states the formula that
    is right for every multivector; a theorem may be about vectors only** (William
-   Emerison Six <billsix@gmail.com>, 2027-01-01, in conversation, about `cos_between`).
+   Emerison Six <billsix@gmail.com>, 2027-01-01, in conversation, about `cosine`).
 
 Judgment calls made while the maintainer was away, 2027-01-01:
 
@@ -120,8 +120,8 @@ Judgment calls made while the maintainer was away, 2027-01-01:
 - The four `sandwich_preserves_scalarProduct` and
   `rotorSandwich_preserves_scalarProduct` theorems keep their form: they hold for any
   two multivectors.
-- `Gn.cos_between_vec` is stated with `scalarProduct` and a hypothesis on `a` only,
-  until question 1 is answered.
+- `Gn.cosine_vec` is stated with `scalarProduct` and a hypothesis on `a` only, until
+  question 1 is answered.
 
 ## Open questions
 

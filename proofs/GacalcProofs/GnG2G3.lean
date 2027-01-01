@@ -16,9 +16,9 @@ import GacalcProofs.Trig
       `toG2_inner`), whose definitions in `G2.lean` are Hestenes' sums with the grades filled in;
     * the wedge of two vectors (`toG2_wedge`), which is the outer product of them.
 
-    So `Trig.lean`'s `cos_between` and `sin_between`, which for two vectors are `a·b / (|a|*|b|)` and
+    So `Trig.lean`'s `cosine` and `sin_between`, which for two vectors are `a·b / (|a|*|b|)` and
     `|a∧b| / (|a|*|b|)`, are the cosine and sine of the right triangle's angle of `GnAngle.lean`
-    (`cos_between_toG2`, `sin_between_toG2`, and the same for `G3`). -/
+    (`cosine_toG2`, `sin_between_toG2`, and the same for `G3`). -/
 
 open Finset
 open scoped symmDiff
@@ -507,16 +507,16 @@ theorem toG2_wedge (a b : Gn 2) :
   toG2_outer a b
 
 /-- **The cosine of `Trig.lean` in `G2` is the cosine of `Gn`**, for any two multivectors. -/
-theorem toG2_cos_between (A B : Gn 2) : G2.cos_between (toG2 A) (toG2 B) = cos_between A B := by
-  rw [G2.cos_between, ← toG2_reverse, toG2_scalarProduct, toG2_magnitude, toG2_magnitude]
+theorem toG2_cosine (A B : Gn 2) : G2.cosine (toG2 A) (toG2 B) = cosine A B := by
+  rw [G2.cosine, ← toG2_reverse, toG2_scalarProduct, toG2_magnitude, toG2_magnitude]
   rfl
 
 /-- **`Trig.lean`'s cosine is the cosine of the right triangle's angle**, at `n = 2`. -/
-theorem cos_between_toG2 {a b : Gn 2} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (hb0 : b ≠ 0)
-    (h : IsAngleBetween θ a b) : G2.cos_between (toG2 a) (toG2 b) = Real.cos θ := by
+theorem cosine_toG2 {a b : Gn 2} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (hb0 : b ≠ 0)
+    (h : IsAngleBetween θ a b) : G2.cosine (toG2 a) (toG2 b) = Real.cos θ := by
   have hma := (magnitude_pos ha0).ne'
   have hmb := (magnitude_pos hb0).ne'
-  rw [G2.cos_between, G2.reverse_of_isVector (isVector_toG2 ha), toG2_scalarProduct, toG2_magnitude, toG2_magnitude,
+  rw [G2.cosine, G2.reverse_of_isVector (isVector_toG2 ha), toG2_scalarProduct, toG2_magnitude, toG2_magnitude,
     scalarProduct_eq_magnitude_mul_cos ha ha0 h]
   field_simp
 
@@ -1070,16 +1070,16 @@ theorem toG3_wedge (a b : Gn 3) :
   toG3_outer a b
 
 /-- **The cosine of `Trig.lean` in `G3` is the cosine of `Gn`**, for any two multivectors. -/
-theorem toG3_cos_between (A B : Gn 3) : G3.cos_between (toG3 A) (toG3 B) = cos_between A B := by
-  rw [G3.cos_between, ← toG3_reverse, toG3_scalarProduct, toG3_magnitude, toG3_magnitude]
+theorem toG3_cosine (A B : Gn 3) : G3.cosine (toG3 A) (toG3 B) = cosine A B := by
+  rw [G3.cosine, ← toG3_reverse, toG3_scalarProduct, toG3_magnitude, toG3_magnitude]
   rfl
 
 /-- **`Trig.lean`'s cosine is the cosine of the right triangle's angle**, at `n = 3`. -/
-theorem cos_between_toG3 {a b : Gn 3} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (hb0 : b ≠ 0)
-    (h : IsAngleBetween θ a b) : G3.cos_between (toG3 a) (toG3 b) = Real.cos θ := by
+theorem cosine_toG3 {a b : Gn 3} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (hb0 : b ≠ 0)
+    (h : IsAngleBetween θ a b) : G3.cosine (toG3 a) (toG3 b) = Real.cos θ := by
   have hma := (magnitude_pos ha0).ne'
   have hmb := (magnitude_pos hb0).ne'
-  rw [G3.cos_between, G3.reverse_of_isVector (isVector_toG3 ha), toG3_scalarProduct, toG3_magnitude, toG3_magnitude,
+  rw [G3.cosine, G3.reverse_of_isVector (isVector_toG3 ha), toG3_scalarProduct, toG3_magnitude, toG3_magnitude,
     scalarProduct_eq_magnitude_mul_cos ha ha0 h]
   field_simp
 

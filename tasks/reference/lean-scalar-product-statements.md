@@ -31,10 +31,10 @@ The first, second and fourth classes keep `scalarProduct`: it is the operation t
 about. The other two are what is left to restate:
 
 - **14 theorems of `Gn`** (and `Gn.scalarProduct_eq_magnitude_mul_cos`,
-  `Gn.scalarProduct_eq_zero_of_mem_span` and `Gn.cos_between_vec`, which also lack a
-  vector hypothesis on one operand). A `Gn` multivector is a function on blades and has
-  no `.s` field, so the number read out of a dot product would be written `dot a b ∅`.
-  Whether that form is wanted is an open question of
+  `Gn.scalarProduct_eq_zero_of_mem_span` and `Gn.cosine_vec`, which also lack a vector
+  hypothesis on one operand). A `Gn` multivector is a function on blades and has no `.s`
+  field, so the number read out of a dot product would be written `dot a b ∅`. Whether
+  that form is wanted is an open question of
   `tasks/lean-restate-vector-theorems-with-dot.md`.
 - **`G3.scalarProduct_reject_plane_reject_line`.** The evidence that `reject a1 a2` is a
   vector needs `normSq_ne_zero_of_wedge_left`, which is proved in
@@ -78,7 +78,7 @@ hypotheses are decided" is a theorem about vectors with no `IsVector` hypothesis
 | `Gn.scalarProduct_add_right` | `Gn` | 3 number | a law of the scalar product, for all multivectors | (i) stays |
 | `Gn.scalarProduct_sub_right` | `Gn` | 3 number | a law of the scalar product, for all multivectors | (i) stays |
 | `Gn.scalarProduct_smul_right` | `Gn` | 2 number | a law of the scalar product, for all multivectors | (i) stays |
-| `Gn.cos_between_vec` | `GnAngle` | 1 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
+| `Gn.cosine_vec` | `GnAngle` | 1 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `Gn.scalarProduct_eq_magnitude_mul_cos` | `GnAngle` | 1 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `Gn.scalarProduct_eq_zero_of_mem_span` | `GnWedgeList` | 2 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G2.rotorSandwich_preserves_scalarProduct` | `Rotor` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |

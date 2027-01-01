@@ -42,7 +42,7 @@ implementation.
   - *Angles and trig:* `Rotation2D.lean` (2D from sin/cos: the product enacts rotation
     one-sided by the full-angle `fullAngleRotor`, unit-vector product = that rotor of
     the angle; the half-angle `rotor` sandwich `R v R̃`, proven equal to the one-sided
-    form and to gacalc's inverse sandwich); `Trig.lean` (`cos_between`/`sin_between`,
+    form and to gacalc's inverse sandwich); `Trig.lean` (`cosine`/`sin_between`,
     `cos² + sin² = 1`, both preserved by the sandwich); `TrigEquiv.lean` (angle-form
     equivalences, signed sine in 2D); `StudentTrigForms.lean` (the student-facing
     cosine/sine corollaries of the dot/wedge facts); `RightTriangle.lean` (the defined
@@ -72,7 +72,7 @@ implementation.
     (𝒢₃: the half-angle rotor `planeRotor θ i = cos(θ/2) − sin(θ/2)*i` of a unit
     bivector is a rotor and `R v R̃ = v⊥ + cos θ·v∥ + sin θ·(v ⌋ i)` — the perpendicular
     part fixed, the in-plane part rotated by θ, orientation included; corollaries
-    `cos_between (R v R̃) v = cos θ` for in-plane `v`, the normal fixed — what
+    `cosine (R v R̃) v = cos θ` for in-plane `v`, the normal fixed — what
     `plane_rotation`/`bivector_rotation` do).
   - *Projection, rejection, reflection:* `Projection2D.lean` / `Projection3D.lean`
     (Hestenes `proj`/`reject`/`project_onto` of a vector onto a vector or (3D) a
