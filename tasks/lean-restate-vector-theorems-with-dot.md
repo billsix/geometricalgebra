@@ -8,12 +8,14 @@
 
 **Created:** 2027-01-01
 
-**Source:** `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`, finding 5;
-`tasks/reference/lean-ga-proof-architecture.md`, "Dot or scalar product in a statement
-about two vectors"
+**Source:**
+`tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`, finding
+5; `tasks/reference/lean-ga-proof-architecture.md`, "Dot or scalar product in a
+statement about two vectors"
 
 **Depends on:** `tasks/lean-dot-links-and-missing-vector-theorems.md`, and the answers
-to questions 1 and 2 of `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`
+to questions 1 and 2 of
+`tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`
 
 ## BLUF
 
@@ -34,9 +36,9 @@ for" and "Every piece of math comes in three forms".
   zero; (iii) `(dot a b).s` where the number enters arithmetic. By the table: 45
   theorems take (ii), 43 take (iii), 12 take both, use by use.
 - **What a restatement costs** was measured on 16 samples
-  (`tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/DotForms.lean`): a
-  form (iii) proof starts with `rw [dot_s_vec ha hb]` and then runs as it does now; a
-  form (ii) hypothesis is used through `(dot_eq_zero_iff ha hb).mp`.
+  (`tasks/adhoc/lean-restate-vector-theorems-with-dot/DotForms.lean`): a form (iii)
+  proof starts with `rw [dot_s_vec ha hb]` and then runs as it does now; a form (ii)
+  hypothesis is used through `(dot_eq_zero_iff ha hb).mp`.
 - **Callers.** A restated theorem's callers rewrite with it, so each restatement is
   followed by a build; work file by file in import order.
 - **Twins and pages.** 33 of the 168 carry a `twin:` tag and 45 are named on a book

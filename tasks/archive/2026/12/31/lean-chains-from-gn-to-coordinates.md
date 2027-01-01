@@ -52,8 +52,8 @@ Each step's commits are in its own record.
 ## What went on as tasks of its own
 
 - **Step 8,** whether each theorem about vectors means `dot` or `scalarProduct`:
-  `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`. Not started. It is a
-  judgment on about 181 theorems, and nothing here depended on it.
+  `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`. Not
+  started. It is a judgment on about 181 theorems, and nothing here depended on it.
 - **Step 10,** the book. Two pages with notebooks are drafted and wait for the
   maintainer's revision: `tasks/book-geometric-product-by-grades-then-distribution.md`
   and `tasks/book-pages-for-chains-from-gn-to-coordinates.md`.

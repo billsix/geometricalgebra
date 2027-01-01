@@ -6,7 +6,7 @@
 "Decisions", answers 4, 6 and 7
 
 **Followed by:** `tasks/archive/2026/12/31/lean-mul-as-the-sum-over-basis-blades.md`,
-`tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`
+`tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`
 
 ## What was done
 
@@ -35,7 +35,7 @@ Where the two operations differ (Python, checked in the docstrings' examples):
 - `inner` was added, and `dot` is a spelling of it.
 - A theorem about vectors that said `dot` says `scalarProduct`, with its proof
   untouched. Whether it should say the new `dot` is
-  `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
+  `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
 - `reverse` was unrolled.
 - `signedArea`, `signedVolume`, `signed_sin_between`, the contractions and `proj` were
   left alone; `inner_vb` got one theorem tying it to `inner`.
@@ -156,7 +156,7 @@ product of two vectors.
   (`scalarProduct a b • 1`). `G2` and `G3` use `scalar`, as the task wrote it.
 - **No theorem was stated with the new `dot`.** It has a definition and nothing else;
   which vector theorems should name it is
-  `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
+  `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
 - **Section headings** that called the scalar product "the dot" in `G1.lean` and
   `G3.lean` were changed to name the scalar product; the product sections' headings list
   `inner` and `dot`.
@@ -283,7 +283,8 @@ sandbox's Python, since they rewrite text and import nothing of the project.
 - **Whether `Gn.wedge` (two vectors only, `gradePart 2 (a * b)`) should be treated as
   `Gn.dot` was,** since `Gn.outer` is the general operation: the question this task
   raised and did not answer. It was carried to
-  `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`, "Open questions".
+  `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`, "Open
+  questions".
 - **`make ci-local` and the Python suite were not run.** The Python changes were
   comments and docstrings that cite a renamed theorem, and one added line in
   `tools/derive_lean_algebra.py`; `entrypoint/format.sh` (ruff and ty) passed on them.

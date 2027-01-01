@@ -152,7 +152,7 @@ The three product names mean in Lean what they mean in Python (`src/gacalc/base.
   `dot` then says `scalarProduct` now, with the proof it had, and 53 theorem names
   changed with it (`mul_eq_scalarProduct_add_wedge`, `scalarProduct_comm`,
   `toG2_scalarProduct`). No theorem is stated with the new `dot` yet; which ones should
-  be is `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
+  be is `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
 - **`inner` is the sum over grades, written out:** the `sum` of
   `rVectorPart |r − s| (mul (rVectorPart r a) (rVectorPart s b))` for `r` and `s` from 1
   to the top grade (one term in `G1`, four in `G2`, nine in `G3`), grouped by `r`, the
@@ -447,8 +447,8 @@ vectors carry no `IsVector` hypothesis.
 
 The table of all 168: `tasks/reference/lean-scalar-product-statements.md`. The
 investigation, its sample and its closing questions:
-`tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`. The follow-on tasks:
-`tasks/lean-dot-links-and-missing-vector-theorems.md`,
+`tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`. The
+follow-on tasks: `tasks/lean-dot-links-and-missing-vector-theorems.md`,
 `tasks/lean-restate-vector-theorems-with-dot.md`,
 `tasks/lean-vector-hypotheses-for-scalar-product-theorems.md` and
 `tasks/lean-gn-wedge-as-a-spelling-of-outer.md`.

@@ -6,7 +6,7 @@ generated; when theorems are restated, regenerate it and do not edit a row by ha
 summary, the three forms and the recommendation are in
 `tasks/reference/lean-ga-proof-architecture.md` ("Dot or scalar product in a statement
 about two vectors"). The investigation that produced it:
-`tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
+`tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
 
 168 theorems of `proofs/GacalcProofs/` have `scalarProduct` in their statement. Each row
 gives the theorem, its file, how each application `scalarProduct X Y` in the statement
@@ -33,10 +33,9 @@ row marked "stays until its hypotheses are decided" is a theorem about vectors w
 `IsVector` hypothesis: forms (ii) and (iii) need both operands to be vectors.
 
 **To regenerate** (while the investigation task is open and its scripts are in the
-tree): `bash tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/discover.sh`,
-then
-`python3 tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/classify.py`,
-which writes `data/classification.md` beside itself; the table is that file.
+tree): `bash tasks/adhoc/lean-restate-vector-theorems-with-dot/discover.sh`, then
+`python3 tasks/adhoc/lean-restate-vector-theorems-with-dot/classify.py`, which writes
+`data/classification.md` beside itself; the table is that file.
 
 ## The table
 

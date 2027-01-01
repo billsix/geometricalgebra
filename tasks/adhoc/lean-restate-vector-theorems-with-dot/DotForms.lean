@@ -3,9 +3,9 @@ import GacalcProofs.Cross
 
 /-! # A sample of theorems restated with `dot`, in the two candidate forms
 
-    For tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md, milestone 3. Not part of the
+    For tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md, milestone 3. Not part of the
     `GacalcProofs` library: check it from `proofs/` with
-    `lake env lean ../tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/DotForms.lean`.
+    `lake env lean ../tasks/adhoc/lean-restate-vector-theorems-with-dot/DotForms.lean`.
 
     Form (i) is the statement as it is, with `scalarProduct a b`, a real number.
     Form (ii) writes `dot a b`, a multivector: `dot a b = zero`, `add (dot a b) (wedge a b)`.

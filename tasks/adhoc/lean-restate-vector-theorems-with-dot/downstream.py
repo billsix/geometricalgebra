@@ -1,11 +1,11 @@
 """Count the theorems stated with ``scalarProduct`` whose proofs do real arithmetic.
 
-For tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md, finding 4. It matches
+For tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md, finding 4. It matches
 words in each declaration (``field_simp``, ``generalize``, ``magnitude``, a division),
 so the counts are a measure of size and not a proof of anything.
 
 Run from anywhere:
-``python3 tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/downstream.py``
+``python3 tasks/adhoc/lean-restate-vector-theorems-with-dot/downstream.py``
 """
 
 import collections

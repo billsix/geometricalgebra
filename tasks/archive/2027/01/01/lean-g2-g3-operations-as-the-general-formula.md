@@ -67,7 +67,8 @@ notebook changed. No book page quotes the changed statements.
 - A theorem whose statement has `proj (f a) (f b)` needs `IsVector (f a)` to rewrite, so
   each vector-valued operation a proof projects through needs its `isVector_` theorem.
   The three added or moved here came from that. The same gap, for seven more operations,
-  is recorded in `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`,
+  is recorded in
+  `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`,
   "Findings".
 
 ## Milestones

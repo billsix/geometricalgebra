@@ -1,6 +1,6 @@
 """Give each theorem of the inventory a class and a recommended form.
 
-For tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md. Reads
+For tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md. Reads
 ``data/inventory.tsv`` (written by ``discover.sh``), keeps the theorems that have
 ``scalarProduct`` in their statement, and for each one reads three things: what its
 operands are, what its Python twin writes, and which book pages name it. It writes
@@ -8,7 +8,7 @@ operands are, what its Python twin writes, and which book pages name it. It writ
 prints the counts by class and by form.
 
 Run from anywhere:
-``python3 tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/classify.py``
+``python3 tasks/adhoc/lean-restate-vector-theorems-with-dot/classify.py``
 """
 
 import collections

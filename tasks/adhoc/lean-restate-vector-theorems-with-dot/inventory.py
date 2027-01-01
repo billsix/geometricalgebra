@@ -1,6 +1,6 @@
 """List every Lean declaration that mentions ``scalarProduct``, one row each.
 
-For tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md. A row says where the
+For tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md. A row says where the
 declaration is, whether ``scalarProduct`` is in its statement or only in its proof,
 what the two operands of each use in the statement are and whether each is known to
 be a vector, and whether the proof unfolds the definition.

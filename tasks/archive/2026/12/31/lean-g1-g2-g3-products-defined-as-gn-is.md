@@ -52,7 +52,8 @@ are the maintainer's (William Emerison Six <billsix@gmail.com>, 2026-12-31).
    what the name means.
    - The theorems about vectors that say `dot` today say `scalarProduct` after the
      rename, with no proof touched, "for now". Whether each should use the new `dot` is
-     its own task: `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
+     its own task:
+     `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
 7. **The narrower definitions are left alone** (7a), apart from one theorem tying
    `inner_vb` to the new `inner`.
 8. **Go-ahead for the wedge task** (yes).

@@ -8,12 +8,13 @@
 
 **Created:** 2027-01-01
 
-**Source:** `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`, finding 5;
-`tasks/reference/lean-ga-proof-architecture.md`, "Dot or scalar product in a statement
-about two vectors"
+**Source:**
+`tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`, finding
+5; `tasks/reference/lean-ga-proof-architecture.md`, "Dot or scalar product in a
+statement about two vectors"
 
 **Depends on:** the answer to question 3 of
-`tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`
+`tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`
 
 ## BLUF
 

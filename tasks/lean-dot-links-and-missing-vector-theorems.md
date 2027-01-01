@@ -8,9 +8,10 @@
 
 **Created:** 2027-01-01
 
-**Source:** `tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md`, finding 5;
-`tasks/reference/lean-ga-proof-architecture.md`, "Dot or scalar product in a statement
-about two vectors"
+**Source:**
+`tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`, finding
+5; `tasks/reference/lean-ga-proof-architecture.md`, "Dot or scalar product in a
+statement about two vectors"
 
 **Next:** `tasks/lean-restate-vector-theorems-with-dot.md`
 
@@ -29,9 +30,8 @@ statement about two vectors", and `CLAUDE.md`, "What the Lean proofs are for".
 - **The links.** `dot_vec` (`dot a b = scalar (scalarProduct a b)`), `dot_s_vec`
   (`(dot a b).s = scalarProduct a b`) and `dot_eq_zero_iff`
   (`dot a b = zero ↔ scalarProduct a b = 0`), each for two vectors. They exist for `G3`,
-  with proofs, in
-  `tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/DotForms.lean`. They
-  are wanted in `G1`, `G2` and `G3`, beside `inner_vec` (`G1` has no `scalar`
+  with proofs, in `tasks/adhoc/lean-restate-vector-theorems-with-dot/DotForms.lean`.
+  They are wanted in `G1`, `G2` and `G3`, beside `inner_vec` (`G1` has no `scalar`
   constructor: `inner_vec` there says `smul (scalarProduct a b) one`).
 - **The six operations** whose value is a vector for vector arguments, with no theorem
   that says so: `reject`, `proj_plane`, `comb`, `segmentMidpoint`, `rotateFromToProj`

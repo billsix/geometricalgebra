@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# The discovery step of tasks/lean-dot-or-scalar-product-in-each-vector-theorem.md:
+# The discovery step of tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md:
 # every line of the Lean proofs that mentions `scalarProduct`, saved as a snapshot, and
 # then the inventory of the declarations those lines belong to.
 #
-# Run from anywhere: bash tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/discover.sh
+# Run from anywhere: bash tasks/adhoc/lean-restate-vector-theorems-with-dot/discover.sh
 # It writes data/mentions.txt and data/inventory.tsv beside itself and prints the counts.
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
