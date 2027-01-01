@@ -5,6 +5,9 @@ import GacalcProofs.Measures
 import GacalcProofs.Cross
 import GacalcProofs.HalfwayVector
 import GacalcProofs.Contractions
+import GacalcProofs.ReciprocalFrame2D
+import GacalcProofs.ReciprocalFrame3D
+import GacalcProofs.Exp
 
 /-! # Each operation of `Gn`, tied to its coordinate form in `G1.lean`, `G2.lean`, `G3.lean`
 
@@ -672,6 +675,148 @@ theorem toG3_rightContraction (A B : Gn 3) :
         simp only [G3.sum_cons, G3.sum_nil, G3.add_assoc, G3.add_zero]
     -- which is the definition of the contraction there
     _ = G3.rightContraction (toG3 A) (toG3 B) := rfl
+
+/-! ## The reciprocal frame and the map of a frame -/
+
+-- chain
+/-- The reciprocal vector of index 0 of a frame of 2 crosses to `G2.recip1`. -/
+theorem toG2_recip1 (a1 a2 : Gn 2) :
+    toG2 (reciprocalVector [a1, a2] 0) = G2.recip1 (toG2 a1) (toG2 a2) := by
+  calc toG2 (reciprocalVector [a1, a2] 0)
+    -- the definition: the sign, the outer product of the others, the inverse of that of all
+    _ = toG2 (((-1 : ℝ) ^ 0) • (a2 * inverse (outer a1 a2))) := rfl
+    -- the sign is `(−1)^0 = 1`
+    _ = toG2 ((1 : ℝ) • (a2 * inverse (outer a1 a2))) := by rw [pow_zero]
+    -- and multiplying by 1 changes nothing
+    _ = toG2 (a2 * inverse (outer a1 a2)) := by rw [one_smul]
+    -- the product, the inverse and the outer products become those of `G2.lean`
+    _ = G2.mul (toG2 a2) (G2.inverse (G2.wedge (toG2 a1) (toG2 a2))) := by
+        rw [toG2_mul, toG2_inverse, toG2_outer]
+    -- which is the definition there
+    _ = G2.recip1 (toG2 a1) (toG2 a2) := rfl
+
+-- chain
+/-- The reciprocal vector of index 1 of a frame of 2 crosses to `G2.recip2`. -/
+theorem toG2_recip2 (a1 a2 : Gn 2) :
+    toG2 (reciprocalVector [a1, a2] 1) = G2.recip2 (toG2 a1) (toG2 a2) := by
+  calc toG2 (reciprocalVector [a1, a2] 1)
+    -- the definition: the sign, the outer product of the others, the inverse of that of all
+    _ = toG2 (((-1 : ℝ) ^ 1) • (a1 * inverse (outer a1 a2))) := rfl
+    -- the sign is `(−1)^1 = −1`
+    _ = toG2 ((-1 : ℝ) • (a1 * inverse (outer a1 a2))) := by rw [pow_one]
+    -- the product, the inverse and the outer products become those of `G2.lean`
+    _ = G2.smul (-1) (G2.mul (toG2 a1) (G2.inverse (G2.wedge (toG2 a1) (toG2 a2)))) := by
+        rw [toG2_smul, toG2_mul, toG2_inverse, toG2_outer]
+    -- which is the definition there
+    _ = G2.recip2 (toG2 a1) (toG2 a2) := rfl
+
+/-- The map of a frame of 2 crosses to `G2.frameMap`. -/
+theorem toG2_frameMap (a1 a2 x : Gn 2) :
+    toG2 (frameMap ![a1, a2] x) = G2.frameMap (toG2 a1) (toG2 a2) (toG2 x) := by
+  rw [frameMap, Fin.sum_univ_two, G2.frameMap, ← toG2_e1, ← toG2_e2, toG2_scalarProduct, toG2_scalarProduct]
+  rfl
+
+/-- The inverse by the reciprocal frame crosses to `G2.invReciprocal`. -/
+theorem toG2_invReciprocal (a1 a2 y : Gn 2) :
+    toG2 (invReciprocal ![a1, a2] y) = G2.invReciprocal (toG2 a1) (toG2 a2) (toG2 y) := by
+  rw [invReciprocal, Fin.sum_univ_two, G2.invReciprocal, ← toG2_recip1, ← toG2_recip2, toG2_scalarProduct, toG2_scalarProduct, ← toG2_e1, ← toG2_e2]
+  rfl
+
+-- chain
+/-- The reciprocal vector of index 0 of a frame of 3 crosses to `G3.recip1`. -/
+theorem toG3_recip1 (a1 a2 a3 : Gn 3) :
+    toG3 (reciprocalVector [a1, a2, a3] 0) = G3.recip1 (toG3 a1) (toG3 a2) (toG3 a3) := by
+  calc toG3 (reciprocalVector [a1, a2, a3] 0)
+    -- the definition: the sign, the outer product of the others, the inverse of that of all
+    _ = toG3 (((-1 : ℝ) ^ 0) • ((outer a2 a3) * inverse (outer (outer a1 a2) a3))) := rfl
+    -- the sign is `(−1)^0 = 1`
+    _ = toG3 ((1 : ℝ) • ((outer a2 a3) * inverse (outer (outer a1 a2) a3))) := by rw [pow_zero]
+    -- and multiplying by 1 changes nothing
+    _ = toG3 ((outer a2 a3) * inverse (outer (outer a1 a2) a3)) := by rw [one_smul]
+    -- the product, the inverse and the outer products become those of `G3.lean`
+    _ = G3.mul (G3.wedge (toG3 a2) (toG3 a3)) (G3.inverse (G3.wedge (G3.wedge (toG3 a1) (toG3 a2)) (toG3 a3))) := by
+        rw [toG3_mul, toG3_inverse, toG3_outer, toG3_outer, toG3_outer]
+    -- which is the definition there
+    _ = G3.recip1 (toG3 a1) (toG3 a2) (toG3 a3) := rfl
+
+-- chain
+/-- The reciprocal vector of index 1 of a frame of 3 crosses to `G3.recip2`. -/
+theorem toG3_recip2 (a1 a2 a3 : Gn 3) :
+    toG3 (reciprocalVector [a1, a2, a3] 1) = G3.recip2 (toG3 a1) (toG3 a2) (toG3 a3) := by
+  calc toG3 (reciprocalVector [a1, a2, a3] 1)
+    -- the definition: the sign, the outer product of the others, the inverse of that of all
+    _ = toG3 (((-1 : ℝ) ^ 1) • ((outer a1 a3) * inverse (outer (outer a1 a2) a3))) := rfl
+    -- the sign is `(−1)^1 = −1`
+    _ = toG3 ((-1 : ℝ) • ((outer a1 a3) * inverse (outer (outer a1 a2) a3))) := by rw [pow_one]
+    -- the product, the inverse and the outer products become those of `G3.lean`
+    _ = G3.smul (-1) (G3.mul (G3.wedge (toG3 a1) (toG3 a3)) (G3.inverse (G3.wedge (G3.wedge (toG3 a1) (toG3 a2)) (toG3 a3)))) := by
+        rw [toG3_smul, toG3_mul, toG3_inverse, toG3_outer, toG3_outer, toG3_outer]
+    -- which is the definition there
+    _ = G3.recip2 (toG3 a1) (toG3 a2) (toG3 a3) := rfl
+
+-- chain
+/-- The reciprocal vector of index 2 of a frame of 3 crosses to `G3.recip3`. -/
+theorem toG3_recip3 (a1 a2 a3 : Gn 3) :
+    toG3 (reciprocalVector [a1, a2, a3] 2) = G3.recip3 (toG3 a1) (toG3 a2) (toG3 a3) := by
+  calc toG3 (reciprocalVector [a1, a2, a3] 2)
+    -- the definition: the sign, the outer product of the others, the inverse of that of all
+    _ = toG3 (((-1 : ℝ) ^ 2) • ((outer a1 a2) * inverse (outer (outer a1 a2) a3))) := rfl
+    -- the sign is `(−1)^2 = 1`
+    _ = toG3 ((1 : ℝ) • ((outer a1 a2) * inverse (outer (outer a1 a2) a3))) := by rw [neg_one_sq]
+    -- and multiplying by 1 changes nothing
+    _ = toG3 ((outer a1 a2) * inverse (outer (outer a1 a2) a3)) := by rw [one_smul]
+    -- the product, the inverse and the outer products become those of `G3.lean`
+    _ = G3.mul (G3.wedge (toG3 a1) (toG3 a2)) (G3.inverse (G3.wedge (G3.wedge (toG3 a1) (toG3 a2)) (toG3 a3))) := by
+        rw [toG3_mul, toG3_inverse, toG3_outer, toG3_outer, toG3_outer]
+    -- which is the definition there
+    _ = G3.recip3 (toG3 a1) (toG3 a2) (toG3 a3) := rfl
+
+/-- The map of a frame of 3 crosses to `G3.frameMap`. -/
+theorem toG3_frameMap (a1 a2 a3 x : Gn 3) :
+    toG3 (frameMap ![a1, a2, a3] x) = G3.frameMap (toG3 a1) (toG3 a2) (toG3 a3) (toG3 x) := by
+  rw [frameMap, Fin.sum_univ_three, G3.frameMap, G3.comb, ← toG3_e1, ← toG3_e2, ← toG3_e3, toG3_scalarProduct, toG3_scalarProduct, toG3_scalarProduct]
+  rfl
+
+/-- The inverse by the reciprocal frame crosses to `G3.invReciprocal`. -/
+theorem toG3_invReciprocal (a1 a2 a3 y : Gn 3) :
+    toG3 (invReciprocal ![a1, a2, a3] y) = G3.invReciprocal (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) := by
+  rw [invReciprocal, Fin.sum_univ_three, G3.invReciprocal, G3.comb, ← toG3_recip1, ← toG3_recip2, ← toG3_recip3, toG3_scalarProduct, toG3_scalarProduct, toG3_scalarProduct, ← toG3_e1, ← toG3_e2, ← toG3_e3]
+  rfl
+
+/-! ## The exponential of a bivector -/
+
+/-- The exponential of the bivector `θ*e₁₂` of 𝒢₂ crosses to `G2.expBivector θ`: its magnitude is
+    `|θ|`, and `cos(|θ|) = cos(θ)`, `(sin(|θ|)/|θ|)*θ = sin(θ)`. -/
+theorem toG2_expBlade (θ : ℝ) : toG2 (expBlade (θ • e ({0, 1} : Blade 2))) = G2.expBivector θ := by
+  have hmag : magnitude (θ • e ({0, 1} : Blade 2)) = |θ| := by
+    rw [← toG2_magnitude, toG2_smul, toG2_e12, G2.magnitude, ← Real.sqrt_sq_eq_abs]
+    congr 1
+    simp [G2.normSq, G2.smul, G2.e_12, G2.mul_table, G2.reverse_table]
+    ring
+  rw [expBlade, hmag, toG2_add, toG2_smul, toG2_smul, toG2_smul, toG2_one, toG2_e12, Real.cos_abs]
+  rcases eq_or_ne θ 0 with rfl | hθ
+  · ext <;> simp [G2.expBivector, fullAngleRotor, G2.add, G2.smul, G2.one, G2.e_12]
+  · have h : Real.sin |θ| / |θ| * θ = Real.sin θ := by
+      rcases abs_cases θ with ⟨h, _⟩ | ⟨h, _⟩ <;> rw [h]
+      · field_simp
+      · rw [Real.sin_neg]
+        field_simp
+    ext <;> simp [G2.expBivector, fullAngleRotor, G2.add, G2.smul, G2.one, G2.e_12, h]
+
+/-- The exponential of a bivector of 𝒢₃ crosses to `G3.expBivectorGeneral` of its three
+    coordinates: its magnitude is the square root of the sum of their squares. -/
+theorem toG3_expBlade {B : Gn 3} (hB : IsBivector B) :
+    toG3 (expBlade B)
+      = G3.expBivectorGeneral (toG3 B).c12 (toG3 B).c13 (toG3 B).c23 := by
+  have hcoords := G3.eq_bivector_of_isBivector (isBivector_toG3 hB)
+  have hsq : G3.normSq (toG3 B) = (toG3 B).c12 ^ 2 + (toG3 B).c13 ^ 2 + (toG3 B).c23 ^ 2 := by
+    obtain ⟨hs, h1, h2, h3, h123⟩ := isBivector_toG3 hB
+    simp [G3.normSq, G3.mul_table, G3.reverse_table, hs, h1, h2, h3, h123]
+    ring
+  have hmag : magnitude B
+      = Real.sqrt ((toG3 B).c12 ^ 2 + (toG3 B).c13 ^ 2 + (toG3 B).c23 ^ 2) := by
+    rw [← toG3_magnitude, G3.magnitude, hsq]
+  rw [expBlade, hmag, toG3_add, toG3_smul, toG3_smul, toG3_one, G3.expBivectorGeneral, ← hcoords]
 
 end Gn
 

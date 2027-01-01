@@ -1,6 +1,6 @@
 # Lean: each Python operation, its `Gn` definition and its coordinate forms
 
-**As of:** 2027-01-01, after milestone 7 of the task named next; first read from
+**As of:** 2027-01-01, after milestone 8 of the task named next; first read from
 `src/gacalc/` and `proofs/GacalcProofs/` at the start of
 `tasks/lean-gn-definition-for-each-python-operation.md`. That task fills the gaps this
 table lists and updates the rows as it goes; the rules are in
@@ -81,7 +81,7 @@ operations whose coordinate forms are in files those two do not import).
 | `halfway_vector_normalized` |  | `halfwayVectorNormalized` | — / `halfwayVectorNormalized` | `toG2_halfwayVectorNormalized`, `toG3_halfwayVectorNormalized`, all | complete |
 | `versor_from_vectors` |  | `versorFromVectors` | — / `versorFromVectors` | `toG2_versorFromVectors`, `toG3_versorFromVectors`, all | complete |
 | `rotor_from_vectors` |  | `rotorFromVectors` | — / `rotorFromVectors` (`Rotor.lean`) | `toG2_rotorFromVectors`, `toG3_rotorFromVectors`, all | complete |
-| `exp` |  | none | — / `expBivector` and two more (`Exp.lean`), from an angle and coordinates | none | no `Gn`; the coordinate forms are not the Python formula |
+| `exp` |  | `expBlade` (`GnOperations.lean`): `cos(\|A\|) + (sin(\|A\|)/\|A\|)*A`, the formula for a blade of negative square | — / `expBivector` (from an angle) / `expBivector12`, `expBivectorGeneral` (from three coordinates) (`Exp.lean`) | `toG2_expBlade` (for `θ*e₁₂`), `toG3_expBlade` (for a bivector) | the coordinate forms take an angle or coordinates, not a multivector; the scalar case of `exp` (`e^s`) has no Lean form |
 | `plane_of_rotation`, `angle`, `conjugate` |  | none | none; `unitPlane` (`G3`) is `i(a, b)` | none | no Lean definition |
 | `unit_pseudoscalar_squared` |  | a theorem, not a definition | theorems | — | not a definition |
 
@@ -89,10 +89,10 @@ operations whose coordinate forms are in files those two do not import).
 
 | Python | H&S | `Gn` | `G1` / `G2` / `G3` | Tie | State |
 | -- | -- | -- | -- | -- | -- |
-| `reciprocal_frame` | p. 28, 3.7 | none | — / `recip1`, `recip2` / `recip1`, `recip2`, `recip3` | none | no `Gn` |
+| `reciprocal_frame` | p. 28, 3.7 | `reciprocalVector` of a list and an index, with `outerList` (`GnOperations.lean`) | — / `recip1`, `recip2` / `recip1`, `recip2`, `recip3` | `toG2_recip1`, `toG2_recip2`, `toG3_recip1`, `toG3_recip2`, `toG3_recip3`, all | complete |
 | `prefix_blades`, `all_wedged_except_the_kth` | p. 27, 3.1 | `wedgeList` of a prefix | written out | none | no `Gn` name |
 | `make_orthogonal_frame` and its two Hestenes forms | p. 27 | none | `reject` of each vector, written out | none | no `Gn` |
-| `Frame.to_invertible_function` (`forward`, the two inverses) |  | none | — / `frameMap`, `invReciprocal`, `peelLast`, `peelMid`, `peelFirst`, `invPeel` | none | no `Gn`; defined on every multivector with formulas the book gives for vectors |
+| `Frame.to_invertible_function` (`forward`, the two inverses) |  | `frameMap`, `invReciprocal` of a frame `Fin n → Gn n`; none for the peel | — / `frameMap`, `invReciprocal`, `peelLast`, `peelMid`, `peelFirst`, `invPeel` | `toG2_frameMap`, `toG2_invReciprocal`, `toG3_frameMap`, `toG3_invReciprocal`, all | the peel inverse has no `Gn` form; it needs the orthogonal frame in `Gn` first |
 | `are_linearly_independent`, `is_frame` | p. 27 | none (`wedgeList … ≠ 0` in statements) | `normSq (wedge a1 a2) ≠ 0` in statements | none | a predicate, stated as hypotheses |
 
 ## Lean definitions with no Python operation
@@ -116,8 +116,10 @@ same name.
 - **No tie is narrower than its two ends.** `toG2_project`, `toG3_project`,
   `toG2_reflect` and `toG3_reflect` carried two `IsVector` hypotheses until 2027-01-01,
   though both ends were `(A·B)*B⁻¹`; they are stated for every multivector now.
-- **No `Gn` definition** for 2 groups: the exponential, the reciprocal frame, and the
-  frame map with its inverses.
+- **No `Gn` definition** for 2 groups: the orthogonal frame (`make_orthogonal_frame` and
+  its two Hestenes forms), and the peel inverse of a frame's map, which is built on it.
+  `is_r_vector` (homogeneous of some one grade) and the scalar case of `exp` have no
+  Lean form at all.
 - **Names that differ from Python's:** `cos_between` (`cosine`), `sin_between`
   (`abs_sin`), `bisector` (`halfway_vector`), `proj`/`project_onto` (`project`),
   `reflectVec`/`reflectPlane` (`reflect`), `normSq` (`magnitude_squared`),

@@ -123,6 +123,39 @@ noncomputable def rightContraction (A B : Gn n) : Gn n :=
   ∑ r ∈ range (n + 1), ∑ s ∈ range (n + 1),
     if s ≤ r then gradePart (r - s) (gradePart r A * gradePart s B) else 0
 
+/-- The outer product of a list, from the left: `a₁∧a₂∧…∧aₖ`, and `1` for no factors. gacalc
+    folds `^` over a list the same way (`frame.all_wedged_except_the_kth`). -/
+noncomputable def outerList : List (Gn n) → Gn n
+  | [] => 1
+  | v :: vs => vs.foldl outer v
+
+/-- **The reciprocal frame** (H&S p. 28, eq. 3.7): the `k`-th reciprocal vector of a frame,
+    `aᵏ = (−1)^(k−1)*(a₁∧…∧ǎₖ∧…∧aₙ)*(a₁∧…∧aₙ)⁻¹`, the outer product of the others times the inverse
+    of the outer product of all. Here `k` counts from 0, so the sign is `(−1)^k`. gacalc's
+    `reciprocal_frame`; its coordinate forms are `G2.recip1`, `G2.recip2` and `G3.recip1`,
+    `G3.recip2`, `G3.recip3` (`toG2_recip1` and its four companions). -/
+noncomputable def reciprocalVector (vs : List (Gn n)) (k : ℕ) : Gn n :=
+  ((-1 : ℝ) ^ k) • (outerList (vs.eraseIdx k) * inverse (outerList vs))
+
+/-- The map of a frame `a₁, …, aₙ` of 𝒢ₙ: `f(x) = Σ (x∗eᵢ)*aᵢ`, which sends `eᵢ` to `aᵢ`. The
+    forward map of gacalc's `Frame.to_invertible_function`; its coordinate forms are `G2.frameMap`
+    and `G3.frameMap` (`toG2_frameMap`, `toG3_frameMap`). -/
+noncomputable def frameMap (a : Fin n → Gn n) (x : Gn n) : Gn n :=
+  ∑ i, scalarProduct x (e {i}) • a i
+
+/-- The inverse of the map of a frame, by the reciprocal frame: `g(y) = Σ (aⁱ∗y)*eᵢ`. gacalc's
+    `InverseMethod.RECIPROCAL`; its coordinate forms are `G2.invReciprocal` and `G3.invReciprocal`
+    (`toG2_invReciprocal`, `toG3_invReciprocal`). -/
+noncomputable def invReciprocal (a : Fin n → Gn n) (y : Gn n) : Gn n :=
+  ∑ i : Fin n, scalarProduct (reciprocalVector (List.ofFn a) i) y • e {i}
+
+/-- **The exponential of a blade of negative square** (a bivector, or the pseudoscalar of 𝒢₃):
+    `cos(|A|) + sin(|A|)*Â`, written `cos(|A|) + (sin(|A|)/|A|)*A`. gacalc's `exp` computes this
+    for such a blade and raises for a blade of positive square. Its coordinate forms are
+    `G2.expBivector` and `G3.expBivectorGeneral` (`toG2_expBlade`, `toG3_expBlade`). -/
+noncomputable def expBlade (A : Gn n) : Gn n :=
+  Real.cos (magnitude A) • 1 + (Real.sin (magnitude A) / magnitude A) • A
+
 /-! ## 2. For vectors, without coordinates -/
 
 -- chain
