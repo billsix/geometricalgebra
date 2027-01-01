@@ -106,6 +106,23 @@ noncomputable def versorFromVectors (fromV toV : Gn n) : Gn n :=
     (`toG2_rotorFromVectors`, `toG3_rotorFromVectors`). -/
 noncomputable def rotorFromVectors (a b : Gn n) : Gn n := normalize (versorFromVectors a b)
 
+/-- The **left contraction** `A ⌋ B` (Taylor 2021 p. 103): `⟨⟨A⟩_r*⟨B⟩_s⟩_(s−r)` summed over the
+    grades with `r ≤ s`; a part of larger grade cannot be contracted out of one of smaller grade.
+    Unlike Hestenes' inner product it keeps the terms with a grade 0. gacalc's `left_contraction`;
+    its coordinate forms are `G2.leftContraction` and `G3.leftContraction`
+    (`toG2_leftContraction`, `toG3_leftContraction`). -/
+noncomputable def leftContraction (A B : Gn n) : Gn n :=
+  ∑ r ∈ range (n + 1), ∑ s ∈ range (n + 1),
+    if r ≤ s then gradePart (s - r) (gradePart r A * gradePart s B) else 0
+
+/-- The **right contraction** `A ⌊ B` (Taylor 2021 p. 103): `⟨⟨A⟩_r*⟨B⟩_s⟩_(r−s)` summed over the
+    grades with `s ≤ r`. gacalc's `right_contraction`; its coordinate forms are
+    `G2.rightContraction` and `G3.rightContraction` (`toG2_rightContraction`,
+    `toG3_rightContraction`). -/
+noncomputable def rightContraction (A B : Gn n) : Gn n :=
+  ∑ r ∈ range (n + 1), ∑ s ∈ range (n + 1),
+    if s ≤ r then gradePart (r - s) (gradePart r A * gradePart s B) else 0
+
 /-! ## 2. For vectors, without coordinates -/
 
 -- chain

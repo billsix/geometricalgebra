@@ -273,6 +273,24 @@ theorem rVectorPart_2 (a : G3) : rVectorPart 2 a = ⟨0, 0, 0, 0, a.c12, a.c13, 
 theorem rVectorPart_3 (a : G3) : rVectorPart 3 a = ⟨0, 0, 0, 0, 0, 0, 0, a.c123⟩ := rfl
 theorem rVectorPart_above (r : ℕ) (a : G3) : rVectorPart (r + 4) a = ⟨0, 0, 0, 0, 0, 0, 0, 0⟩ := rfl
 
+/-- Every grade part of `zero` is `zero`. -/
+theorem rVectorPart_zero (r : ℕ) : rVectorPart r zero = zero := by
+  rcases r with _ | _ | _ | _ | r <;> rfl
+
+/-- **A grade part has no part of another grade:** `⟨⟨a⟩_k⟩_r = 0` when `r ≠ k`. -/
+theorem rVectorPart_of_ne {r k : ℕ} (h : r ≠ k) (a : G3) :
+    rVectorPart r (rVectorPart k a) = zero := by
+  rcases r with _ | _ | _ | _ | r <;> rcases k with _ | _ | _ | _ | k <;>
+    first
+    | rfl
+    | exact absurd rfl h
+
+/-- A multivector that is its own part of a grade above 3 is `zero`: 𝒢₃ has no such grade. -/
+theorem eq_zero_of_rVectorPart_above {r : ℕ} {a : G3} (hr : 3 < r) (ha : rVectorPart r a = a) :
+    a = zero := by
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hr
+  exact ha.symm
+
 theorem mul_grades_0_0 (a b : G3) : mul (rVectorPart 0 a) (rVectorPart 0 b) =
     ⟨a.s * b.s, 0, 0, 0, 0, 0, 0, 0⟩ := by
   simp only [mul_table, rVectorPart_0]; ext <;> ring
@@ -652,6 +670,7 @@ theorem mul_one (a : G3) : mul a one = a := by simp only [mul_table, one]; ext <
 
 /-- `zero` **annihilates** from the left: `0*a = 0`. -/
 theorem zero_mul (a : G3) : mul zero a = zero := by simp only [mul_table, zero]; ext <;> ring
+theorem mul_zero_right (a : G3) : mul a zero = zero := by simp only [mul_table, zero]; ext <;> ring
 
 /-- The product **distributes over addition on the left**. -/
 theorem mul_add (a b c : G3) : mul a (add b c) = add (mul a b) (mul a c) := by

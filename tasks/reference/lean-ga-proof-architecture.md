@@ -282,7 +282,7 @@ tracked files, made with a throwaway script, and is not a build result.
 | -- | -- | -- | -- | -- |
 | `rVectorPart` (`G1`, `G2`, `G3`) | `G1.lean`, `G2.lean`, `G3.lean`, above `wedge` | (b): a `match` on `r`, the grade part per field | `gradePart` | 12 |
 | `evenPart`, `oddPart` | `GradeProjection.lean` | (a) | none (`involute` only) | 2, 2 |
-| `leftContraction`, `rightContraction` (`G3`) | `Contractions.lean` | (c): the two grades are arguments | none | 4, 3 |
+| `leftContraction`, `rightContraction` (`G2`, `G3`) | `Contractions.lean` | (a): the sum over the grades written out, six terms in `G2` and ten in `G3` | `toG2_leftContraction`, `toG2_rightContraction`, `toG3_leftContraction`, `toG3_rightContraction` | 5, 4 |
 | `area`, `volume` | `Measures.lean` | (a), `magnitude (wedge …)` | `magnitude (wedgeList …)` | 6, 2 |
 | `signedArea`, `signedVolume`, `signed_sin_between` | `Measures.lean`, `Cross.lean`, `TrigEquiv.lean` | (c): one field of a wedge (`.c12`, `.c123`) | none | 2, 2, — |
 | `cross` | `Cross.lean` | (a), `dual (wedge a b)` | none; `Gn.Dim3.dual_outer_coords` is its coordinate formula from `dual (outer a b)` | 4 |
@@ -1064,7 +1064,8 @@ In **Python** (`base.py`) the products ARE grade projections of the geometric pr
 grade-projection operator **`rVectorPart` already exists**
 (`G1.lean`/`G2.lean`/`G3.lean`; and `eq_sum_rVectorPart`; with `evenPart`/`oddPart` and
 `rVectorPart_idem` in `GradeProjection.lean`) and is already how `Contractions.lean`
-defines `leftContraction`/`rightContraction`.
+defines `leftContraction`/`rightContraction`, each a sum of grade parts of products of
+grade parts.
 
 Only **1-dimensional grades** are a single coordinate, so only these reads are a
 whole-grade projection: grade 0 (`.s`, everywhere) and the **top** grade (G2 grade 2 =
@@ -1343,11 +1344,16 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   `Projection3D`'s `dual_wedge_perp_left_dot`/`_right_scalarProduct`. The sandwich of a
   vector by an even versor stays a vector: `Sandwich.sandwich_evenVersor_vec_isVector`.
 
-- `Contractions.lean` (𝒢₃) — Taylor's `leftContraction`/`rightContraction` as
-  `rVectorPart (m−k)`/`(k−m)` of the product (grade 0 included), **zero when the
+- `Contractions.lean` (𝒢₂, 𝒢₃) — Taylor's `leftContraction`/`rightContraction` of any
+  two multivectors: the sum over the grades of `⟨⟨a⟩_r*⟨b⟩_s⟩_(s−r)` (`r ≤ s`) and of
+  `⟨⟨a⟩_r*⟨b⟩_s⟩_(r−s)` (`s ≤ r`), written out, grade 0 included; the same sums as
+  `Gn.leftContraction`/`Gn.rightContraction` (`GnOperationTies.lean`). In 𝒢₃, for a
+  grade-`k` `a` and a grade-`m` `b` one term is left, `rVectorPart (m−k)`/`(k−m)` of the
+  product (`leftContraction_of_grades`, `rightContraction_of_grades`), **zero when the
   subtraction would go negative** as in Python (`leftContraction_eq_zero_of_lt`,
-  `rightContraction_eq_zero_of_lt`; `_same_grade` is the grade-0 part); vec·vec =
-  `scalarProduct`, scalar·vec = the Hestenes-vs-Taylor difference.
+  `rightContraction_eq_zero_of_lt`; `_same_grade` is the grade-0 part); for two vectors
+  each is `dot`, and a scalar contracted with a vector shows where Taylor and Hestenes
+  differ.
 
 - `Exp.lean` — the closed-form bivector exponential (`expBivector` 2D,
   `expBivector12`/`expBivectorGeneral` 3D) is an even versor of `normSq = 1`, and **the
@@ -1515,8 +1521,8 @@ table are in the subsection that follows it.
 | `dot` | HAS | `dot`, by definition `inner` (G1/G2/G3/Gn), as Python's `dot` returns `inner_product`; the theorems are the `inner_product` row's |
 | `outer_product` / `wedge` | HAS | `wedge`, `wedge_vec_eq_biv`, `wedge_antisymm`, full bilinearity, `wedge_is_antisym_part` (G2/G3); = determinant / minors: `wedge_eq_det`, `wedge_c12/c13/c23_eq_det` (MathlibBridge) |
 | `scalar_product` | HAS | `scalarProduct`, the scalar part `⟨AB⟩₀`; for vectors `scalarProduct_vec`/`scalarProduct_comm` + bilinearity, `dot_is_sym_part` (object form in both G2 and G3); = Mathlib's `inner`: `scalarProduct_eq_inner`, with `scalarProduct_comm_of_inner` and Cauchy–Schwarz `abs_dot_le_magnitude_mul` by citation (MathlibBridge) |
-| `left_contraction` | HAS | `leftContraction_vec_vec` (= dot), `leftContraction_scalar_vec` (grade-0 inclusion), `leftContraction_eq_zero_of_lt` (zero when `m < k`, as Python), `leftContraction_same_grade` (Contractions.lean) |
-| `right_contraction` | HAS | `rightContraction_vec_vec`, `rightContraction_eq_zero_of_lt`, `rightContraction_same_grade` (Contractions.lean) |
+| `left_contraction` | HAS | `leftContraction_of_grades` (one grade part of the product, for a grade-`k` and a grade-`m` operand), `leftContraction_vec_vec` (= dot), `leftContraction_scalar_vec` (grade-0 inclusion), `leftContraction_eq_zero_of_lt` (zero when `m < k`, as Python), `leftContraction_same_grade` (Contractions.lean); `Gn.toG2_leftContraction`, `Gn.toG3_leftContraction` |
+| `right_contraction` | HAS | `rightContraction_of_grades`, `rightContraction_vec_vec`, `rightContraction_eq_zero_of_lt`, `rightContraction_same_grade` (Contractions.lean); `Gn.toG2_rightContraction`, `Gn.toG3_rightContraction` |
 | `r_vector_part` | HAS | `rVectorPart`, `rVectorPart_idem` (GradeProjection.lean), `eq_sum_rVectorPart` (G1/G2/G3.lean) |
 | `is_orthogonal_to` | HAS | `perp_iff_mul_eq_wedge` (`a·b=0 ⟺ ab=a∧b`) (Predicates3D.lean) |
 | `is_parallel_to` | HAS | `wedge_eq_zero_iff_parallel` (for vectors with `a ≠ 0`: `a ∧ b = 0 ⟺ ∃ k, b = k*a`), from `wedge_parallel_smul` and its converse `parallel_of_wedge_eq_zero`, in Predicates3D.lean and Predicates2D.lean (2026-11-08); Python `is_parallel_to` uses the wedge-zero form |

@@ -4,6 +4,7 @@ import GacalcProofs.Rotor
 import GacalcProofs.Measures
 import GacalcProofs.Cross
 import GacalcProofs.HalfwayVector
+import GacalcProofs.Contractions
 
 /-! # Each operation of `Gn`, tied to its coordinate form in `G1.lean`, `G2.lean`, `G3.lean`
 
@@ -353,6 +354,324 @@ theorem isBivector_toG3 {B : Gn 3} (hB : IsBivector B) : G3.IsBivector (toG3 B) 
 theorem isTrivector_toG3 {T : Gn 3} (hT : IsTrivector T) : G3.IsTrivector (toG3 T) :=
   ⟨hT _ (by decide), hT _ (by decide), hT _ (by decide), hT _ (by decide), hT _ (by decide),
     hT _ (by decide), hT _ (by decide)⟩
+
+/-! ## The contractions -/
+
+-- chain
+/-- **The left contraction of any two multivectors of 𝒢₂** is `G2.leftContraction`: the double
+    sum over grades, written out, is its definition. -/
+theorem toG2_leftContraction (A B : Gn 2) :
+    toG2 (leftContraction A B) = G2.leftContraction (toG2 A) (toG2 B) := by
+  calc toG2 (leftContraction A B)
+    -- the definition of the contraction at `n = 2`
+    _ = toG2 (∑ r ∈ range 3, ∑ s ∈ range 3,
+          if r ≤ s then gradePart (s - r) (gradePart r A * gradePart s B) else 0) := rfl
+    -- the sum written out, nine terms
+    _ = toG2 (((if 0 ≤ 0 then gradePart (0 - 0) (gradePart 0 A * gradePart 0 B) else 0)
+              + (if 0 ≤ 1 then gradePart (1 - 0) (gradePart 0 A * gradePart 1 B) else 0)
+              + (if 0 ≤ 2 then gradePart (2 - 0) (gradePart 0 A * gradePart 2 B) else 0))
+          + ((if 1 ≤ 0 then gradePart (0 - 1) (gradePart 1 A * gradePart 0 B) else 0)
+              + (if 1 ≤ 1 then gradePart (1 - 1) (gradePart 1 A * gradePart 1 B) else 0)
+              + (if 1 ≤ 2 then gradePart (2 - 1) (gradePart 1 A * gradePart 2 B) else 0))
+          + ((if 2 ≤ 0 then gradePart (0 - 2) (gradePart 2 A * gradePart 0 B) else 0)
+              + (if 2 ≤ 1 then gradePart (1 - 2) (gradePart 2 A * gradePart 1 B) else 0)
+              + (if 2 ≤ 2 then gradePart (2 - 2) (gradePart 2 A * gradePart 2 B) else 0))) := by
+        rw [sum_range_three, sum_range_three, sum_range_three, sum_range_three]
+    -- a pair of grades in the wrong order adds 0, and the difference of two grades is a number
+    _ = toG2 ((gradePart 0 (gradePart 0 A * gradePart 0 B)
+              + gradePart 1 (gradePart 0 A * gradePart 1 B)
+              + gradePart 2 (gradePart 0 A * gradePart 2 B))
+          + (0
+              + gradePart 0 (gradePart 1 A * gradePart 1 B)
+              + gradePart 1 (gradePart 1 A * gradePart 2 B))
+          + (0
+              + 0
+              + gradePart 0 (gradePart 2 A * gradePart 2 B))) := rfl
+    -- adding 0 changes nothing: six terms are left
+    _ = toG2 ((gradePart 0 (gradePart 0 A * gradePart 0 B)
+              + gradePart 1 (gradePart 0 A * gradePart 1 B)
+              + gradePart 2 (gradePart 0 A * gradePart 2 B))
+          + (gradePart 0 (gradePart 1 A * gradePart 1 B)
+              + gradePart 1 (gradePart 1 A * gradePart 2 B))
+          + (gradePart 0 (gradePart 2 A * gradePart 2 B))) := by
+        simp only [add_zero, zero_add]
+    -- sums, grade parts and products become those of `G2.lean`
+    _ = G2.add
+        (G2.add
+          (G2.add
+            (G2.add
+              (G2.rVectorPart 0 (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 0 (toG2 B))))
+              (G2.rVectorPart 1 (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 1 (toG2 B)))))
+            (G2.rVectorPart 2 (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 2 (toG2 B)))))
+          (G2.add
+            (G2.rVectorPart 0 (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 1 (toG2 B))))
+            (G2.rVectorPart 1 (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 2 (toG2 B))))))
+        (G2.rVectorPart 0 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 2 (toG2 B)))) := by
+        simp only [toG2_add, toG2_gradePart, toG2_mul]
+    -- the same sum as a list: how its terms are grouped does not matter, and a list ends
+    -- by adding 0
+    _ = G2.sum [
+        G2.rVectorPart 0 (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 0 (toG2 B))),
+        G2.rVectorPart 1 (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 1 (toG2 B))),
+        G2.rVectorPart 2 (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 2 (toG2 B))),
+        G2.rVectorPart 0 (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 1 (toG2 B))),
+        G2.rVectorPart 1 (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 2 (toG2 B))),
+        G2.rVectorPart 0 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 2 (toG2 B)))] := by
+        simp only [G2.sum_cons, G2.sum_nil, G2.add_assoc, G2.add_zero]
+    -- which is the definition of the contraction there
+    _ = G2.leftContraction (toG2 A) (toG2 B) := rfl
+
+-- chain
+/-- **The right contraction of any two multivectors of 𝒢₂** is `G2.rightContraction`: the double
+    sum over grades, written out, is its definition. -/
+theorem toG2_rightContraction (A B : Gn 2) :
+    toG2 (rightContraction A B) = G2.rightContraction (toG2 A) (toG2 B) := by
+  calc toG2 (rightContraction A B)
+    -- the definition of the contraction at `n = 2`
+    _ = toG2 (∑ r ∈ range 3, ∑ s ∈ range 3,
+          if s ≤ r then gradePart (r - s) (gradePart r A * gradePart s B) else 0) := rfl
+    -- the sum written out, nine terms
+    _ = toG2 (((if 0 ≤ 0 then gradePart (0 - 0) (gradePart 0 A * gradePart 0 B) else 0)
+              + (if 1 ≤ 0 then gradePart (0 - 1) (gradePart 0 A * gradePart 1 B) else 0)
+              + (if 2 ≤ 0 then gradePart (0 - 2) (gradePart 0 A * gradePart 2 B) else 0))
+          + ((if 0 ≤ 1 then gradePart (1 - 0) (gradePart 1 A * gradePart 0 B) else 0)
+              + (if 1 ≤ 1 then gradePart (1 - 1) (gradePart 1 A * gradePart 1 B) else 0)
+              + (if 2 ≤ 1 then gradePart (1 - 2) (gradePart 1 A * gradePart 2 B) else 0))
+          + ((if 0 ≤ 2 then gradePart (2 - 0) (gradePart 2 A * gradePart 0 B) else 0)
+              + (if 1 ≤ 2 then gradePart (2 - 1) (gradePart 2 A * gradePart 1 B) else 0)
+              + (if 2 ≤ 2 then gradePart (2 - 2) (gradePart 2 A * gradePart 2 B) else 0))) := by
+        rw [sum_range_three, sum_range_three, sum_range_three, sum_range_three]
+    -- a pair of grades in the wrong order adds 0, and the difference of two grades is a number
+    _ = toG2 ((gradePart 0 (gradePart 0 A * gradePart 0 B)
+              + 0
+              + 0)
+          + (gradePart 1 (gradePart 1 A * gradePart 0 B)
+              + gradePart 0 (gradePart 1 A * gradePart 1 B)
+              + 0)
+          + (gradePart 2 (gradePart 2 A * gradePart 0 B)
+              + gradePart 1 (gradePart 2 A * gradePart 1 B)
+              + gradePart 0 (gradePart 2 A * gradePart 2 B))) := rfl
+    -- adding 0 changes nothing: six terms are left
+    _ = toG2 ((gradePart 0 (gradePart 0 A * gradePart 0 B))
+          + (gradePart 1 (gradePart 1 A * gradePart 0 B)
+              + gradePart 0 (gradePart 1 A * gradePart 1 B))
+          + (gradePart 2 (gradePart 2 A * gradePart 0 B)
+              + gradePart 1 (gradePart 2 A * gradePart 1 B)
+              + gradePart 0 (gradePart 2 A * gradePart 2 B))) := by
+        simp only [add_zero]
+    -- sums, grade parts and products become those of `G2.lean`
+    _ = G2.add
+        (G2.add
+          (G2.rVectorPart 0 (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 0 (toG2 B))))
+          (G2.add
+            (G2.rVectorPart 1 (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 0 (toG2 B))))
+            (G2.rVectorPart 0 (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 1 (toG2 B))))))
+        (G2.add
+            (G2.add
+              (G2.rVectorPart 2 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 0 (toG2 B))))
+              (G2.rVectorPart 1 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 1 (toG2 B)))))
+            (G2.rVectorPart 0 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 2 (toG2 B))))) := by
+        simp only [toG2_add, toG2_gradePart, toG2_mul]
+    -- the same sum as a list: how its terms are grouped does not matter, and a list ends
+    -- by adding 0
+    _ = G2.sum [
+        G2.rVectorPart 0 (G2.mul (G2.rVectorPart 0 (toG2 A)) (G2.rVectorPart 0 (toG2 B))),
+        G2.rVectorPart 1 (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 0 (toG2 B))),
+        G2.rVectorPart 0 (G2.mul (G2.rVectorPart 1 (toG2 A)) (G2.rVectorPart 1 (toG2 B))),
+        G2.rVectorPart 2 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 0 (toG2 B))),
+        G2.rVectorPart 1 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 1 (toG2 B))),
+        G2.rVectorPart 0 (G2.mul (G2.rVectorPart 2 (toG2 A)) (G2.rVectorPart 2 (toG2 B)))] := by
+        simp only [G2.sum_cons, G2.sum_nil, G2.add_assoc, G2.add_zero]
+    -- which is the definition of the contraction there
+    _ = G2.rightContraction (toG2 A) (toG2 B) := rfl
+
+-- chain
+/-- **The left contraction of any two multivectors of 𝒢₃** is `G3.leftContraction`: the double
+    sum over grades, written out, is its definition. -/
+theorem toG3_leftContraction (A B : Gn 3) :
+    toG3 (leftContraction A B) = G3.leftContraction (toG3 A) (toG3 B) := by
+  calc toG3 (leftContraction A B)
+    -- the definition of the contraction at `n = 3`
+    _ = toG3 (∑ r ∈ range 4, ∑ s ∈ range 4,
+          if r ≤ s then gradePart (s - r) (gradePart r A * gradePart s B) else 0) := rfl
+    -- the sum written out, sixteen terms
+    _ = toG3 (((if 0 ≤ 0 then gradePart (0 - 0) (gradePart 0 A * gradePart 0 B) else 0)
+              + (if 0 ≤ 1 then gradePart (1 - 0) (gradePart 0 A * gradePart 1 B) else 0)
+              + (if 0 ≤ 2 then gradePart (2 - 0) (gradePart 0 A * gradePart 2 B) else 0)
+              + (if 0 ≤ 3 then gradePart (3 - 0) (gradePart 0 A * gradePart 3 B) else 0))
+          + ((if 1 ≤ 0 then gradePart (0 - 1) (gradePart 1 A * gradePart 0 B) else 0)
+              + (if 1 ≤ 1 then gradePart (1 - 1) (gradePart 1 A * gradePart 1 B) else 0)
+              + (if 1 ≤ 2 then gradePart (2 - 1) (gradePart 1 A * gradePart 2 B) else 0)
+              + (if 1 ≤ 3 then gradePart (3 - 1) (gradePart 1 A * gradePart 3 B) else 0))
+          + ((if 2 ≤ 0 then gradePart (0 - 2) (gradePart 2 A * gradePart 0 B) else 0)
+              + (if 2 ≤ 1 then gradePart (1 - 2) (gradePart 2 A * gradePart 1 B) else 0)
+              + (if 2 ≤ 2 then gradePart (2 - 2) (gradePart 2 A * gradePart 2 B) else 0)
+              + (if 2 ≤ 3 then gradePart (3 - 2) (gradePart 2 A * gradePart 3 B) else 0))
+          + ((if 3 ≤ 0 then gradePart (0 - 3) (gradePart 3 A * gradePart 0 B) else 0)
+              + (if 3 ≤ 1 then gradePart (1 - 3) (gradePart 3 A * gradePart 1 B) else 0)
+              + (if 3 ≤ 2 then gradePart (2 - 3) (gradePart 3 A * gradePart 2 B) else 0)
+              + (if 3 ≤ 3 then gradePart (3 - 3) (gradePart 3 A * gradePart 3 B) else 0))) := by
+        rw [sum_range_four, sum_range_four, sum_range_four, sum_range_four, sum_range_four]
+    -- a pair of grades in the wrong order adds 0, and the difference of two grades is a number
+    _ = toG3 ((gradePart 0 (gradePart 0 A * gradePart 0 B)
+              + gradePart 1 (gradePart 0 A * gradePart 1 B)
+              + gradePart 2 (gradePart 0 A * gradePart 2 B)
+              + gradePart 3 (gradePart 0 A * gradePart 3 B))
+          + (0
+              + gradePart 0 (gradePart 1 A * gradePart 1 B)
+              + gradePart 1 (gradePart 1 A * gradePart 2 B)
+              + gradePart 2 (gradePart 1 A * gradePart 3 B))
+          + (0
+              + 0
+              + gradePart 0 (gradePart 2 A * gradePart 2 B)
+              + gradePart 1 (gradePart 2 A * gradePart 3 B))
+          + (0
+              + 0
+              + 0
+              + gradePart 0 (gradePart 3 A * gradePart 3 B))) := rfl
+    -- adding 0 changes nothing: ten terms are left
+    _ = toG3 ((gradePart 0 (gradePart 0 A * gradePart 0 B)
+              + gradePart 1 (gradePart 0 A * gradePart 1 B)
+              + gradePart 2 (gradePart 0 A * gradePart 2 B)
+              + gradePart 3 (gradePart 0 A * gradePart 3 B))
+          + (gradePart 0 (gradePart 1 A * gradePart 1 B)
+              + gradePart 1 (gradePart 1 A * gradePart 2 B)
+              + gradePart 2 (gradePart 1 A * gradePart 3 B))
+          + (gradePart 0 (gradePart 2 A * gradePart 2 B)
+              + gradePart 1 (gradePart 2 A * gradePart 3 B))
+          + (gradePart 0 (gradePart 3 A * gradePart 3 B))) := by
+        simp only [add_zero, zero_add]
+    -- sums, grade parts and products become those of `G3.lean`
+    _ = G3.add
+        (G3.add
+          (G3.add
+            (G3.add
+            (G3.add
+              (G3.add
+                (G3.rVectorPart 0 (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 0 (toG3 B))))
+                (G3.rVectorPart 1 (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 1 (toG3 B)))))
+              (G3.rVectorPart 2 (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 2 (toG3 B)))))
+            (G3.rVectorPart 3 (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 3 (toG3 B)))))
+            (G3.add
+            (G3.add
+              (G3.rVectorPart 0 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 1 (toG3 B))))
+              (G3.rVectorPart 1 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 2 (toG3 B)))))
+            (G3.rVectorPart 2 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 3 (toG3 B))))))
+          (G3.add
+            (G3.rVectorPart 0 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 2 (toG3 B))))
+            (G3.rVectorPart 1 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 3 (toG3 B))))))
+        (G3.rVectorPart 0 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 3 (toG3 B)))) := by
+        simp only [toG3_add, toG3_gradePart, toG3_mul]
+    -- the same sum as a list: how its terms are grouped does not matter, and a list ends
+    -- by adding 0
+    _ = G3.sum [
+        G3.rVectorPart 0 (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 0 (toG3 B))),
+        G3.rVectorPart 1 (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 1 (toG3 B))),
+        G3.rVectorPart 2 (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 2 (toG3 B))),
+        G3.rVectorPart 3 (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 3 (toG3 B))),
+        G3.rVectorPart 0 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 1 (toG3 B))),
+        G3.rVectorPart 1 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 2 (toG3 B))),
+        G3.rVectorPart 2 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 3 (toG3 B))),
+        G3.rVectorPart 0 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 2 (toG3 B))),
+        G3.rVectorPart 1 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 3 (toG3 B))),
+        G3.rVectorPart 0 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 3 (toG3 B)))] := by
+        simp only [G3.sum_cons, G3.sum_nil, G3.add_assoc, G3.add_zero]
+    -- which is the definition of the contraction there
+    _ = G3.leftContraction (toG3 A) (toG3 B) := rfl
+
+-- chain
+/-- **The right contraction of any two multivectors of 𝒢₃** is `G3.rightContraction`: the double
+    sum over grades, written out, is its definition. -/
+theorem toG3_rightContraction (A B : Gn 3) :
+    toG3 (rightContraction A B) = G3.rightContraction (toG3 A) (toG3 B) := by
+  calc toG3 (rightContraction A B)
+    -- the definition of the contraction at `n = 3`
+    _ = toG3 (∑ r ∈ range 4, ∑ s ∈ range 4,
+          if s ≤ r then gradePart (r - s) (gradePart r A * gradePart s B) else 0) := rfl
+    -- the sum written out, sixteen terms
+    _ = toG3 (((if 0 ≤ 0 then gradePart (0 - 0) (gradePart 0 A * gradePart 0 B) else 0)
+              + (if 1 ≤ 0 then gradePart (0 - 1) (gradePart 0 A * gradePart 1 B) else 0)
+              + (if 2 ≤ 0 then gradePart (0 - 2) (gradePart 0 A * gradePart 2 B) else 0)
+              + (if 3 ≤ 0 then gradePart (0 - 3) (gradePart 0 A * gradePart 3 B) else 0))
+          + ((if 0 ≤ 1 then gradePart (1 - 0) (gradePart 1 A * gradePart 0 B) else 0)
+              + (if 1 ≤ 1 then gradePart (1 - 1) (gradePart 1 A * gradePart 1 B) else 0)
+              + (if 2 ≤ 1 then gradePart (1 - 2) (gradePart 1 A * gradePart 2 B) else 0)
+              + (if 3 ≤ 1 then gradePart (1 - 3) (gradePart 1 A * gradePart 3 B) else 0))
+          + ((if 0 ≤ 2 then gradePart (2 - 0) (gradePart 2 A * gradePart 0 B) else 0)
+              + (if 1 ≤ 2 then gradePart (2 - 1) (gradePart 2 A * gradePart 1 B) else 0)
+              + (if 2 ≤ 2 then gradePart (2 - 2) (gradePart 2 A * gradePart 2 B) else 0)
+              + (if 3 ≤ 2 then gradePart (2 - 3) (gradePart 2 A * gradePart 3 B) else 0))
+          + ((if 0 ≤ 3 then gradePart (3 - 0) (gradePart 3 A * gradePart 0 B) else 0)
+              + (if 1 ≤ 3 then gradePart (3 - 1) (gradePart 3 A * gradePart 1 B) else 0)
+              + (if 2 ≤ 3 then gradePart (3 - 2) (gradePart 3 A * gradePart 2 B) else 0)
+              + (if 3 ≤ 3 then gradePart (3 - 3) (gradePart 3 A * gradePart 3 B) else 0))) := by
+        rw [sum_range_four, sum_range_four, sum_range_four, sum_range_four, sum_range_four]
+    -- a pair of grades in the wrong order adds 0, and the difference of two grades is a number
+    _ = toG3 ((gradePart 0 (gradePart 0 A * gradePart 0 B)
+              + 0
+              + 0
+              + 0)
+          + (gradePart 1 (gradePart 1 A * gradePart 0 B)
+              + gradePart 0 (gradePart 1 A * gradePart 1 B)
+              + 0
+              + 0)
+          + (gradePart 2 (gradePart 2 A * gradePart 0 B)
+              + gradePart 1 (gradePart 2 A * gradePart 1 B)
+              + gradePart 0 (gradePart 2 A * gradePart 2 B)
+              + 0)
+          + (gradePart 3 (gradePart 3 A * gradePart 0 B)
+              + gradePart 2 (gradePart 3 A * gradePart 1 B)
+              + gradePart 1 (gradePart 3 A * gradePart 2 B)
+              + gradePart 0 (gradePart 3 A * gradePart 3 B))) := rfl
+    -- adding 0 changes nothing: ten terms are left
+    _ = toG3 ((gradePart 0 (gradePart 0 A * gradePart 0 B))
+          + (gradePart 1 (gradePart 1 A * gradePart 0 B)
+              + gradePart 0 (gradePart 1 A * gradePart 1 B))
+          + (gradePart 2 (gradePart 2 A * gradePart 0 B)
+              + gradePart 1 (gradePart 2 A * gradePart 1 B)
+              + gradePart 0 (gradePart 2 A * gradePart 2 B))
+          + (gradePart 3 (gradePart 3 A * gradePart 0 B)
+              + gradePart 2 (gradePart 3 A * gradePart 1 B)
+              + gradePart 1 (gradePart 3 A * gradePart 2 B)
+              + gradePart 0 (gradePart 3 A * gradePart 3 B))) := by
+        simp only [add_zero]
+    -- sums, grade parts and products become those of `G3.lean`
+    _ = G3.add
+        (G3.add
+          (G3.add
+            (G3.rVectorPart 0 (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 0 (toG3 B))))
+            (G3.add
+            (G3.rVectorPart 1 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 0 (toG3 B))))
+            (G3.rVectorPart 0 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 1 (toG3 B))))))
+          (G3.add
+            (G3.add
+              (G3.rVectorPart 2 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 0 (toG3 B))))
+              (G3.rVectorPart 1 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 1 (toG3 B)))))
+            (G3.rVectorPart 0 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 2 (toG3 B))))))
+        (G3.add
+            (G3.add
+              (G3.add
+                (G3.rVectorPart 3 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 0 (toG3 B))))
+                (G3.rVectorPart 2 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 1 (toG3 B)))))
+              (G3.rVectorPart 1 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 2 (toG3 B)))))
+            (G3.rVectorPart 0 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 3 (toG3 B))))) := by
+        simp only [toG3_add, toG3_gradePart, toG3_mul]
+    -- the same sum as a list: how its terms are grouped does not matter, and a list ends
+    -- by adding 0
+    _ = G3.sum [
+        G3.rVectorPart 0 (G3.mul (G3.rVectorPart 0 (toG3 A)) (G3.rVectorPart 0 (toG3 B))),
+        G3.rVectorPart 1 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 0 (toG3 B))),
+        G3.rVectorPart 0 (G3.mul (G3.rVectorPart 1 (toG3 A)) (G3.rVectorPart 1 (toG3 B))),
+        G3.rVectorPart 2 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 0 (toG3 B))),
+        G3.rVectorPart 1 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 1 (toG3 B))),
+        G3.rVectorPart 0 (G3.mul (G3.rVectorPart 2 (toG3 A)) (G3.rVectorPart 2 (toG3 B))),
+        G3.rVectorPart 3 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 0 (toG3 B))),
+        G3.rVectorPart 2 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 1 (toG3 B))),
+        G3.rVectorPart 1 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 2 (toG3 B))),
+        G3.rVectorPart 0 (G3.mul (G3.rVectorPart 3 (toG3 A)) (G3.rVectorPart 3 (toG3 B)))] := by
+        simp only [G3.sum_cons, G3.sum_nil, G3.add_assoc, G3.add_zero]
+    -- which is the definition of the contraction there
+    _ = G3.rightContraction (toG3 A) (toG3 B) := rfl
 
 end Gn
 

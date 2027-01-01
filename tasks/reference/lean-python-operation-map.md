@@ -1,6 +1,6 @@
 # Lean: each Python operation, its `Gn` definition and its coordinate forms
 
-**As of:** 2027-01-01, after milestone 6 of the task named next; first read from
+**As of:** 2027-01-01, after milestone 7 of the task named next; first read from
 `src/gacalc/` and `proofs/GacalcProofs/` at the start of
 `tasks/lean-gn-definition-for-each-python-operation.md`. That task fills the gaps this
 table lists and updates the rows as it goes; the rules are in
@@ -47,7 +47,7 @@ operations whose coordinate forms are in files those two do not import).
 | `outer_product`, `wedge` | p. 6, 1.22a | `outer`, `wedge` | `wedge` | `toG1_outer`, `toG2_outer`, `toG3_outer`, `toG1_wedge`, `toG2_wedge`, `toG3_wedge`, all | complete; name: Lean has no `outer` in coordinates |
 | `inner_product`, `dot` | p. 6, 1.21a | `inner`, `dot` | `inner`, `dot` | `toG1_inner` … `toG3_dot`, all | complete |
 | `scalar_product` | p. 13, 1.44 | `scalarProduct` | `scalarProduct` | `toG1_scalarProduct`, `toG2_…`, `toG3_…`, all | complete |
-| `left_contraction`, `right_contraction` | (Taylor 2021 p. 103) | none | — / — / `leftContraction`, `rightContraction` with the two grades as arguments (`Contractions.lean`) | none | no `Gn`; the `G3` form is narrower (grades passed in) and `G2` has none |
+| `left_contraction`, `right_contraction` | (Taylor 2021 p. 103) | `leftContraction`, `rightContraction` (`GnOperations.lean`) | — / `leftContraction`, `rightContraction` in `G2` and `G3`, each the sum over the grades written out (`Contractions.lean`) | `toG2_leftContraction`, `toG2_rightContraction`, `toG3_leftContraction`, `toG3_rightContraction`, all | complete; the theorems about them (`_of_grades`, `_vec_vec`, …) are stated in `G3` only |
 | `magnitude_squared`, `magnitude` | p. 13, 1.49 | `normSq`, `magnitude` | `normSq`, `magnitude` | `toG1_normSq` … `toG3_magnitude`, all | name: `normSq` against `magnitude_squared`; the coordinate forms write `A*Ã` where H&S and `Gn` write `Ã*A` |
 | `normalize` |  | `normalize` (`GnOperations.lean`) | — / `normalize` (`ProjectionRotation2D.lean`, `ProjectionRotation3D.lean`) | `toG2_normalize`, `toG3_normalize`, all | complete |
 | `inverse` |  | `inverse` | `inverse` (`G1.lean`, `Sandwich.lean`) | `toG1_inverse`, `toG2_inverse`, `toG3_inverse`, all | complete |
@@ -116,8 +116,8 @@ same name.
 - **No tie is narrower than its two ends.** `toG2_project`, `toG3_project`,
   `toG2_reflect` and `toG3_reflect` carried two `IsVector` hypotheses until 2027-01-01,
   though both ends were `(A·B)*B⁻¹`; they are stated for every multivector now.
-- **No `Gn` definition** for 3 groups: the contractions, the exponential, the reciprocal
-  frame, and the frame map with its inverses.
+- **No `Gn` definition** for 2 groups: the exponential, the reciprocal frame, and the
+  frame map with its inverses.
 - **Names that differ from Python's:** `cos_between` (`cosine`), `sin_between`
   (`abs_sin`), `bisector` (`halfway_vector`), `proj`/`project_onto` (`project`),
   `reflectVec`/`reflectPlane` (`reflect`), `normSq` (`magnitude_squared`),
