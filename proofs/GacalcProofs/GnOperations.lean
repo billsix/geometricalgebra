@@ -428,8 +428,10 @@ theorem project_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
 theorem project_add_reject {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h : magnitudeSquared a ≠ 0) :
     project a b + reject a b = b := by
   calc project a b + reject a b
-    -- the projection of a vector, above, and the definition of the rejection
-    _ = inner b a * inverse a + outer b a * inverse a := by rw [project_of_isVector hb a, reject]
+    -- the projection of a vector, above
+    _ = inner b a * inverse a + reject a b := by rw [project_of_isVector hb a]
+    -- the definition of the rejection
+    _ = inner b a * inverse a + outer b a * inverse a := rfl
     -- the product distributes, read from right to left
     _ = (inner b a + outer b a) * inverse a := by rw [← add_mul]
     -- the inner product is the dot product, and the outer product the wedge
@@ -494,8 +496,10 @@ theorem sandwich_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
     _ = (inner b a - outer b a) * inverse a := by rw [mul_eq_inner_sub_outer ha hb]
     -- the product distributes over a difference
     _ = inner b a * inverse a - outer b a * inverse a := sub_mul _ _ _
-    -- the projection of a vector, above, and the definitions of the rejection and the reflection
-    _ = reflect a b := by rw [reflect, project_of_isVector hb a, reject]
+    -- the projection of a vector, above
+    _ = project a b - outer b a * inverse a := by rw [project_of_isVector hb a]
+    -- the definitions of the rejection and the reflection
+    _ = reflect a b := rfl
 
 /-- The reverse of a basis blade is the blade with a sign. -/
 theorem reverse_e (S : Blade n) : reverse (e S) = (sign S S : ℝ) • e S := by
@@ -582,19 +586,26 @@ theorem toG2_maxGrade (A : Gn 2) : G2.maxGrade (toG2 A) = maxGrade A := by
   by_cases h01 : A ({0, 1} : Blade 2) = 0 <;>
   simp [h0, h1, h01]
 
+/-- A choice between two multivectors crosses to the same choice in `G2`. -/
+theorem toG2_ite (p : Prop) [Decidable p] (A B : Gn 2) :
+    toG2 (if p then A else B) = if p then toG2 A else toG2 B := apply_ite toG2 p A B
+
 -- chain
 /-- The projection crosses to `G2.project`, for all multivectors: Hestenes' three cases in both. -/
 theorem toG2_project (a b : Gn 2) :
     toG2 (project a b) = G2.project (toG2 a) (toG2 b) := by
   calc toG2 (project a b)
-    -- the definition at `n = 2`: the sum over the grades, written out
+    -- the definition at `n = 2`, a sum over the grades
+    _ = toG2 (∑ r ∈ range 3, if r = 0 then rVectorPart 0 b
+          else if r ≤ maxGrade a then inner (rVectorPart r b) a * inverse a else 0) := rfl
+    -- the sum, written out
     _ = toG2 ((if 0 = 0 then rVectorPart 0 b
             else if 0 ≤ maxGrade a then inner (rVectorPart 0 b) a * inverse a else 0)
           + (if 1 = 0 then rVectorPart 0 b
             else if 1 ≤ maxGrade a then inner (rVectorPart 1 b) a * inverse a else 0)
           + (if 2 = 0 then rVectorPart 0 b
             else if 2 ≤ maxGrade a then inner (rVectorPart 2 b) a * inverse a else 0)) := by
-        rw [project, sum_range_three]
+        rw [sum_range_three]
     -- grade 0 is the first case, and no other grade is
     _ = toG2 (rVectorPart 0 b
           + (if 1 ≤ maxGrade a then inner (rVectorPart 1 b) a * inverse a else 0)
@@ -605,10 +616,17 @@ theorem toG2_project (a b : Gn 2) :
             G2.mul (G2.inner (G2.rVectorPart 1 (toG2 b)) (toG2 a)) (G2.inverse (toG2 a)) else G2.zero))
           (if 2 ≤ G2.maxGrade (toG2 a) then
             G2.mul (G2.inner (G2.rVectorPart 2 (toG2 b)) (toG2 a)) (G2.inverse (toG2 a)) else G2.zero) := by
-        simp only [toG2_add, apply_ite toG2, toG2_rVectorPart, toG2_mul, toG2_inner, toG2_inverse,
+        simp only [toG2_add, toG2_ite, toG2_rVectorPart, toG2_mul, toG2_inner, toG2_inverse,
           toG2_zero, toG2_maxGrade]
-    -- the same sum, grouped from the right as it is written there
-    _ = G2.project (toG2 a) (toG2 b) := by rw [G2.add_assoc, G2.project]
+    -- the same sum, grouped from the right
+    _ = G2.add (G2.rVectorPart 0 (toG2 b))
+          (G2.add (if 1 ≤ G2.maxGrade (toG2 a) then
+            G2.mul (G2.inner (G2.rVectorPart 1 (toG2 b)) (toG2 a)) (G2.inverse (toG2 a)) else G2.zero)
+          (if 2 ≤ G2.maxGrade (toG2 a) then
+            G2.mul (G2.inner (G2.rVectorPart 2 (toG2 b)) (toG2 a)) (G2.inverse (toG2 a)) else G2.zero)) := by
+        rw [G2.add_assoc]
+    -- which is the definition in `G2.lean`
+    _ = G2.project (toG2 a) (toG2 b) := rfl
 
 /-- The reflection crosses to `G2.reflect`, for all multivectors: the projection less the
     rejection, in both. -/
@@ -672,12 +690,19 @@ theorem toG3_maxGrade (A : Gn 3) : G3.maxGrade (toG3 A) = maxGrade A := by
   by_cases h012 : A ({0, 1, 2} : Blade 3) = 0 <;>
   simp [h0, h1, h2, h01, h02, h12, h012]
 
+/-- A choice between two multivectors crosses to the same choice in `G3`. -/
+theorem toG3_ite (p : Prop) [Decidable p] (A B : Gn 3) :
+    toG3 (if p then A else B) = if p then toG3 A else toG3 B := apply_ite toG3 p A B
+
 -- chain
 /-- The projection crosses to `G3.project`, for all multivectors: Hestenes' three cases in both. -/
 theorem toG3_project (a b : Gn 3) :
     toG3 (project a b) = G3.project (toG3 a) (toG3 b) := by
   calc toG3 (project a b)
-    -- the definition at `n = 3`: the sum over the grades, written out
+    -- the definition at `n = 3`, a sum over the grades
+    _ = toG3 (∑ r ∈ range 4, if r = 0 then rVectorPart 0 b
+          else if r ≤ maxGrade a then inner (rVectorPart r b) a * inverse a else 0) := rfl
+    -- the sum, written out
     _ = toG3 ((if 0 = 0 then rVectorPart 0 b
             else if 0 ≤ maxGrade a then inner (rVectorPart 0 b) a * inverse a else 0)
           + (if 1 = 0 then rVectorPart 0 b
@@ -686,7 +711,7 @@ theorem toG3_project (a b : Gn 3) :
             else if 2 ≤ maxGrade a then inner (rVectorPart 2 b) a * inverse a else 0)
           + (if 3 = 0 then rVectorPart 0 b
             else if 3 ≤ maxGrade a then inner (rVectorPart 3 b) a * inverse a else 0)) := by
-        rw [project, sum_range_four]
+        rw [sum_range_four]
     -- grade 0 is the first case, and no other grade is
     _ = toG3 (rVectorPart 0 b
           + (if 1 ≤ maxGrade a then inner (rVectorPart 1 b) a * inverse a else 0)
@@ -700,12 +725,21 @@ theorem toG3_project (a b : Gn 3) :
             G3.mul (G3.inner (G3.rVectorPart 2 (toG3 b)) (toG3 a)) (G3.inverse (toG3 a)) else G3.zero))
           (if 3 ≤ G3.maxGrade (toG3 a) then
             G3.mul (G3.inner (G3.rVectorPart 3 (toG3 b)) (toG3 a)) (G3.inverse (toG3 a)) else G3.zero) := by
-        simp only [toG3_add, apply_ite toG3, toG3_rVectorPart, toG3_mul, toG3_inner, toG3_inverse,
+        simp only [toG3_add, toG3_ite, toG3_rVectorPart, toG3_mul, toG3_inner, toG3_inverse,
           toG3_zero, toG3_maxGrade]
     -- the same sum as a list: how its terms are grouped does not matter, and a list ends
     -- by adding 0
-    _ = G3.project (toG3 a) (toG3 b) := by
-        simp only [G3.project, G3.sum_cons, G3.sum_nil, G3.add_assoc, G3.add_zero]
+    _ = G3.sum [
+          G3.rVectorPart 0 (toG3 b),
+          if 1 ≤ G3.maxGrade (toG3 a) then
+            G3.mul (G3.inner (G3.rVectorPart 1 (toG3 b)) (toG3 a)) (G3.inverse (toG3 a)) else G3.zero,
+          if 2 ≤ G3.maxGrade (toG3 a) then
+            G3.mul (G3.inner (G3.rVectorPart 2 (toG3 b)) (toG3 a)) (G3.inverse (toG3 a)) else G3.zero,
+          if 3 ≤ G3.maxGrade (toG3 a) then
+            G3.mul (G3.inner (G3.rVectorPart 3 (toG3 b)) (toG3 a)) (G3.inverse (toG3 a)) else G3.zero] := by
+        simp only [G3.sum_cons, G3.sum_nil, G3.add_assoc, G3.add_zero]
+    -- which is the definition in `G3.lean`
+    _ = G3.project (toG3 a) (toG3 b) := rfl
 
 /-- The reflection crosses to `G3.reflect`, for all multivectors: the projection less the
     rejection, in both. -/

@@ -1036,8 +1036,12 @@ theorem toG2_projRotation (f t v : Gn 2) :
     _ = G2.add (G2.mul (G2.mul (toG2 (project (outer f t) v)) (toG2 (normalize f))) (toG2 (normalize t)))
           (toG2 (reject (outer f t) v)) := by rw [toG2_mul, toG2_mul]
     -- and the projection, the rejection, the unit vectors and the plane
-    _ = G2.projRotation (toG2 f) (toG2 t) (toG2 v) := by
-        rw [toG2_project, toG2_reject, toG2_normalize, toG2_normalize, toG2_outer, G2.projRotation]
+    _ = G2.add (G2.mul (G2.mul (G2.project (G2.wedge (toG2 f) (toG2 t)) (toG2 v)) (G2.normalize (toG2 f)))
+            (G2.normalize (toG2 t)))
+          (G2.reject (G2.wedge (toG2 f) (toG2 t)) (toG2 v)) := by
+        rw [toG2_project, toG2_reject, toG2_normalize, toG2_normalize, toG2_outer]
+    -- which is the definition in `G2.lean`
+    _ = G2.projRotation (toG2 f) (toG2 t) (toG2 v) := rfl
 
 -- chain
 /-- The rotation built from projection and rejection crosses to `G3.projRotation`. -/
@@ -1051,8 +1055,12 @@ theorem toG3_projRotation (f t v : Gn 3) :
     _ = G3.add (G3.mul (G3.mul (toG3 (project (outer f t) v)) (toG3 (normalize f))) (toG3 (normalize t)))
           (toG3 (reject (outer f t) v)) := by rw [toG3_mul, toG3_mul]
     -- and the projection, the rejection, the unit vectors and the plane
-    _ = G3.projRotation (toG3 f) (toG3 t) (toG3 v) := by
-        rw [toG3_project, toG3_reject, toG3_normalize, toG3_normalize, toG3_outer, G3.projRotation]
+    _ = G3.add (G3.mul (G3.mul (G3.project (G3.wedge (toG3 f) (toG3 t)) (toG3 v)) (G3.normalize (toG3 f)))
+            (G3.normalize (toG3 t)))
+          (G3.reject (G3.wedge (toG3 f) (toG3 t)) (toG3 v)) := by
+        rw [toG3_project, toG3_reject, toG3_normalize, toG3_normalize, toG3_outer]
+    -- which is the definition in `G3.lean`
+    _ = G3.projRotation (toG3 f) (toG3 t) (toG3 v) := rfl
 
 -- chain
 /-- The projection onto a plane by its normal crosses to `G3.project_plane`. -/
@@ -1062,8 +1070,10 @@ theorem toG3_project_plane (a b c : Gn 3) :
     -- the definition, and a difference becomes one of `G3.lean`
     _ = G3.sub (toG3 c) (toG3 (project (dual (outer a b)) c)) := rfl
     -- so do the projection, the dual and the plane
-    _ = G3.project_plane (toG3 a) (toG3 b) (toG3 c) := by
-        rw [toG3_project, toG3_dual, toG3_outer, G3.project_plane]
+    _ = G3.sub (toG3 c) (G3.project (G3.dual (G3.wedge (toG3 a) (toG3 b))) (toG3 c)) := by
+        rw [toG3_project, toG3_dual, toG3_outer]
+    -- which is the definition in `G3.lean`
+    _ = G3.project_plane (toG3 a) (toG3 b) (toG3 c) := rfl
 
 /-! ## The even multivector and the rotor -/
 
