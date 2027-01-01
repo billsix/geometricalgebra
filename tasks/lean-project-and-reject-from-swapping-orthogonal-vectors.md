@@ -10,7 +10,7 @@
 **Created:** 2027-01-01
 
 **Depends on:** milestone 4 of `tasks/lean-audit-g1-g2-g3-against-gn.md`, which changes
-the definition of `project` that this is about
+the definition of `project` that this is about (reached: `19da869f`)
 
 ## BLUF
 
@@ -54,6 +54,9 @@ it is a vector of the plane.
   step 2.
 - **The split `a = a∥ + a⊥`:** `Gn.exists_span_add_perp` (`GnWedgeList.lean`), with `a∥`
   in the span of the list.
+- **The formula for a vector:** `project_of_isVector`, `project B a = (a·B)*B⁻¹`, in
+  `Gn`, `G2` and `G3`. `project` itself is Hestenes' three cases by grade, so a chain
+  here starts with that theorem.
 - **Projection plus rejection:** `Gn.project_add_reject` for a vector on a vector,
   `G3.project_add_reject` (`Projection3D.lean`) for a vector and a plane. Both add the
   two formulas up; neither shows what each does to each part.

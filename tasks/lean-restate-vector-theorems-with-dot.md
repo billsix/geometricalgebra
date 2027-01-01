@@ -93,7 +93,8 @@ and `python tools/check_one_step_proofs.py` finds no fault.
   `Projection3D.lean`, then run `restate.py ReciprocalFrame3D.lean`.
 - **Five definitions** that use `scalarProduct` on what the book takes as vectors:
   `frameMap`, `invReciprocal`, `peelLast`, `peelMid`, `peelFirst`
-  (`ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean`). Each takes any multivector, so
+  (`ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean`). Each takes any multivector and
+  is tied to its `Gn` form for every multivector (`peelCoordinates`, `invPeel`), so
   re-spelling it with `(dot …).s` would change its value off the vectors. Question 1,
   and `tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md`.
 - **About 30 wrappers** `((dot_eq_zero_iff …).mp …)` and `.mpr` that the codemod left
@@ -130,7 +131,9 @@ and `python tools/check_one_step_proofs.py` finds no fault.
    compared with zero or whose product is a multivector. Not done yet: it comes after
    `tasks/lean-audit-g1-g2-g3-against-gn.md`, which edits the same files, and
    `CLAUDE.md` and `tasks/reference/lean-ga-proof-architecture.md` ("Dot or scalar
-   product in a statement about two vectors") state the old form until then.
+   product in a statement about two vectors") state the old form until then. With it,
+   `cosine_vec` of `G2` and `G3` no longer needs its second hypothesis, as
+   `Gn.cosine_vec` does not.
 
 Judgment calls made while the maintainer was away, 2027-01-01:
 

@@ -87,7 +87,7 @@ B. **One file per algebra for the definitions, topic files for the theorems.**
 `G1.lean`, `G2.lean`, `G3.lean` and `Gn.lean` each hold every definition of their
 algebra, with the one or two laws a later definition needs; the theorems about each
 topic stay in topic files. A reader finds every definition of `G2` in `G2.lean`. Cost:
-112 of the 194 coordinate definitions are outside the three core files and move into
+113 of the 195 coordinate definitions are outside the three core files and move into
 them, and a definition's first laws move with it where a later definition depends on
 them.
 

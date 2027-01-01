@@ -263,7 +263,7 @@ tracked files, made with a throwaway script, and is not a build result.
 
 | Definition (`G1`, `G2`, `G3`) | Written | `Gn` has | Bridge in `GnG2G3.lean` | Unfolded by |
 | -- | -- | -- | -- | -- |
-| the structure, `zero`, `one`, `e_1`…`e_123`, `I`, `I_inv` | (d) | `Gn n`, `0`, `1`, `e S`, `I`; no `I_inv` | `toG2`/`ofG2`, `toG3`/`ofG3`, `toG1`/`ofG1`; `toG2_one`; `toG2_e1`…`toG2_e12` for the basis blades, and the `toG1_`, `toG3_` twins; none for `I` | not counted |
+| the structure, `zero`, `one`, `e_1`…`e_123`, `I`, `I_inv` | (d) | `Gn n`, `0`, `1`, `e S`, `I`; `inverse I` for `I_inv` | `toG2`/`ofG2`, `toG3`/`ofG3`, `toG1`/`ofG1`; `toG2_one`; `toG2_e1`…`toG2_e12` for the basis blades, and the `toG1_`, `toG3_` twins; `toG2_I` and `toG2_inverse_I`, with their twins | not counted |
 | `vec`, `scalar` (`G2`, `G3`), `bivector`, `trivector` (`G3`) | (d) | `vec` (from `Fin n → ℝ`); a number is `k • 1` | `toG1_vec`, `toG2_vec`, `toG3_vec`; none for the others | `vec` 114, `scalar` 34 |
 | `add`, `sub`, `neg`, `smul` | (b), one line per field | `+`, `-`, `•` of the function type | `toG2_add`/`_sub`/`_neg`/`_smul` and the `toG1_` and `toG3_` four, all `rfl` | 134, 55, 29, 196 |
 | `mul` | (a) since 2026-12-31: the sum over pairs of blades, one term each, the table a theorem (`mul_table`) | the `Mul` instance | `toG1_mul`, `toG2_mul`, `toG3_mul`, all multivectors | 224 |
@@ -281,23 +281,23 @@ tracked files, made with a throwaway script, and is not a build result.
 | Definition | File | Written | `Gn` has | Unfolded by |
 | -- | -- | -- | -- | -- |
 | `rVectorPart` (`G1`, `G2`, `G3`) | `G1.lean`, `G2.lean`, `G3.lean`, above `wedge` | (b): a `match` on `r`, the grade part per field | `rVectorPart` | 12 |
-| `evenPart`, `oddPart` | `GradeProjection.lean` | (a) | none (`involute` only) | 2, 2 |
+| `evenPart`, `oddPart` | `GradeProjection.lean` | (a) | `evenPart`, `oddPart`; `toG2_evenPart`, `toG2_oddPart` and the `toG3_` two | 2, 2 |
 | `leftContraction`, `rightContraction` (`G2`, `G3`) | `Contractions.lean` | (a): the sum over the grades written out, six terms in `G2` and ten in `G3` | `toG2_leftContraction`, `toG2_rightContraction`, `toG3_leftContraction`, `toG3_rightContraction` | 5, 4 |
-| `area`, `volume` | `Measures.lean` | (a), `magnitude (wedge …)` | `magnitude (wedgeList …)` | 6, 2 |
-| `signedArea`, `signedVolume`, `signed_absSin` | `Measures.lean`, `Cross.lean`, `TrigEquiv.lean` | (c): one field of a wedge (`.c12`, `.c123`) | none | 2, 2, — |
-| `cross` | `Cross.lean` | (a), `dual (wedge a b)` | none; `Gn.Dim3.dual_outer_coords` is its coordinate formula from `dual (outer a b)` | 4 |
-| `inverse`, `sandwich`, `IsRotor` | `Sandwich.lean` | (a) | `toG2_inverse`, `toG2_sandwich` and the `toG3_` two, from `Gn.inverse` and `Gn.sandwich`; none for `IsRotor` | 53, 24, — |
-| `evenVersor`, `IsEvenVersor` | `Sandwich.lean` | (d) | none | — |
+| `area`, `volume` | `Measures.lean` | (a), `magnitude (wedge …)` | `area`, `volume`; `toG2_area`, `toG3_area`, `toG3_volume` | 6, 2 |
+| `signedArea`, `signedVolume`, `signed_absSin` | `Measures.lean`, `Cross.lean`, `TrigEquiv.lean` | (c): one field of a wedge (`.c12`, `.c123`) | `signedArea`, `signedVolume`; `toG2_signedArea`, `toG3_signedVolume` | 2, 2, — |
+| `cross` | `Cross.lean` | (a), `dual (wedge a b)` | `cross`, `toG3_cross`; `Gn.Dim3.dual_outer_coords` is its coordinate formula from `dual (outer a b)` | 4 |
+| `inverse`, `sandwich`, `IsRotor` | `Sandwich.lean` | (a) | `toG2_inverse`, `toG2_sandwich` and the `toG3_` two, from `Gn.inverse` and `Gn.sandwich`; `isRotor_iff_isRotor_toG2` and the `toG3` one, from `Gn.IsRotor` | 53, 24, — |
+| `evenVersor`, `IsEvenVersor` | `Sandwich.lean` | (d) | `IsEven`, by `isEven_iff_isEvenVersor_toG2` and the `toG3` one; `evenVersor` is a constructor | — |
 | `project` | `Projection2D.lean`, `Projection3D.lean` | (a), Hestenes' three cases by grade; for a vector it is `(b·a)*a⁻¹` (`project_of_isVector`), for two vectors `(b·a / a·a) * a` (`project_vec_eq`) | `toG2_project`, `toG3_project`, all multivectors, from `Gn.project` | 4; 36 proofs rewrite with `project_vec_eq` |
 | `reject`, `project`, `project_plane` | the same two | (a), `(a∧B)*B⁻¹`, and the projection `(a·B)*B⁻¹` of a vector with `inner`; for a vector and a bivector the inner product is the grade-1 part of the product (`inner_eq_rVectorPart_one`) | `toG2_reject`, `toG3_reject`, `toG3_project` for `project`, `toG3_project_plane`, all for all multivectors | 15, 1, — |
 | `reflect` | `Reflect.lean` | (a) | `toG2_reflect`, `toG3_reflect`, from `Gn.reflect` | 8, — |
-| `cosine`, `absSin` | `Trig.lean` | (a) | `toG2_cosine`, `toG3_cosine`, from `Gn.cosine`; the sine: theorems, not a definition (`GnAngle.lean`) | 24, 9 |
-| `halfwayVector`, `versorFromVectors`, `normalize`, `rotorSandwich`, `rotorFromVectors`, `normalize`, `projRotation`, `halfwayVectorNormalized`, `planeRotor`, `unitPlane`, `segmentMidpoint` | `Versor2D`, `Rotation3D`, `Rotor`, `ProjectionRotation2D`/`3D`, `HalfwayVector`, `PlaneRotation3D`, `GeometryObjects2D` | (a) | none | `versorFromVectors` 15, `halfwayVector` 9, the rest 5 or fewer |
-| `recip1`…`recip3`, `vol3`, `comb`, `frameMap`, `invReciprocal`, `peelLast`/`Mid`/`First`, `invPeel` | `ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean` | (a) | none | not counted |
+| `cosine`, `absSin` | `Trig.lean` | (a) | `toG2_cosine`, `toG3_cosine`, from `Gn.cosine`; `toG2_absSin`, `toG3_absSin`, from `Gn.absSin` | 24, 9 |
+| `halfwayVector`, `versorFromVectors`, `normalize`, `rotorSandwich`, `rotorFromVectors`, `normalize`, `projRotation`, `halfwayVectorNormalized`, `planeRotor`, `unitPlane`, `segmentMidpoint` | `Versor2D`, `Rotation3D`, `Rotor`, `ProjectionRotation2D`/`3D`, `HalfwayVector`, `PlaneRotation3D`, `GeometryObjects2D` | (a) | the same names, each with its `toG2_` and `toG3_` ties; none for `segmentMidpoint` | `versorFromVectors` 15, `halfwayVector` 9, the rest 5 or fewer |
+| `recip1`…`recip3`, `vol3`, `comb`, `frameMap`, `invReciprocal`, `peelLast`/`Mid`/`First`, `invPeel` | `ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean` | (a) | `reciprocalVector`, `frameMap`, `invReciprocal`, `peelCoordinates`, `invPeel`, all tied; none for `comb` | not counted |
 | `det3`, `crossSq` | `ReciprocalFrame3D.lean` | (d), real-number helpers | — | — |
-| `gradeInvolution`, `cliffordConjugate` | `GeneralInverse.lean` | (b): a sign per field | `involute`; no Clifford conjugate | 4, 10 |
+| `involute`, `cliffordConjugate` | `GeneralInverse.lean` | (b): a sign per field | `involute`, tied by `toG2_involute` and `toG3_involute`; no Clifford conjugate | 4, 10 |
 | `conjNorm`, `conjProduct`, `generalInverse` | `GeneralInverse.lean` | `conjNorm` (c), an `.s` read; the others (a) | none | 4, —, — |
-| `expBivector`, `expBivector12`, `expBivectorGeneral`, `rotor`, `fullAngleRotor`, `fullAngleRotorFromTo`, `uvec`, `polar`, `rot` | `Exp.lean`, `Rotation2D.lean` | (d): built from angles and coordinates | none | not counted |
+| `expBivector`, `expBivector12`, `expBivectorGeneral`, `rotor`, `fullAngleRotor`, `fullAngleRotorFromTo`, `uvec`, `polar`, `rot` | `Exp.lean`, `Rotation2D.lean` | (d): built from angles and coordinates | `expBlade` for the first three (`toG2_expBlade`, `toG3_expBlade`, `toG3_expBlade_e12`); none for the rest | not counted |
 | `rotPlane`, `rot90`, `rotXY`, `rotXZ`, `rotYZ`, `alignNB`, `unalignNB`, `projectNB`, `rejectNB`, `rejectNBByRotation`, `vecReject`, `xyMagnitude`, `xyCos`, `xySin`, `reduceToPlane`, `unreduceToPlane`, `rotateFromToProj`, `scaleNonUniform` | `NaturalBasis2D`, `NaturalBasis`, `CrossNaturalBasis`, `Bootstrap2D`, `VolumeChange2D` | (d): the natural-basis theme works in coordinates by design | none | not counted |
 | `toE`, `toF`, `toC` | `MathlibBridge.lean` | (d) | — | — |
 
@@ -307,8 +307,8 @@ What the two tables say:
   `reverse` were three more until 2026-12-31): `rVectorPart`, and the two sign maps of
   `GeneralInverse.lean`. `mul` is the root: 224 theorems unfold it, and
   `toG2_mul`/`toG3_mul` already tie it to the rule.
-- Three are narrower than they need to be: the contractions (grades as arguments),
-  `signedArea`/`signedVolume`/`signed_absSin` (a field read), `conjNorm`.
+- Two kinds are one field of a multivector: `signedArea`/`signedVolume`/`signed_absSin`
+  and `conjNorm`.
 - `project` is `Gn.project` with the grades filled in: the scalar part kept, a part of
   grade `r` up to the blade's (`maxGrade`) sent to `(A_r·B)*B⁻¹`, a higher one to 0 (H&S
   eqs. 2.9a to 2.9c). A proof about vectors rewrites with `project_vec_eq`
@@ -318,9 +318,9 @@ What the two tables say:
 - Everything else is either written from other operations, as Hestenes writes it, or is
   coordinates on purpose. So a change to `wedge`, and a new `inner`, reach the (a) rows
   through their definitions with no edit to those definitions.
-- `Gn` lacks a counterpart for `dual`, the inverse, the contractions, projection,
-  rejection, reflection and the sandwich. A chain from `Gn` to coordinates for one of
-  those needs the `Gn` definition first.
+- Every definition is tied to `Gn` or is listed with a reason in
+  `tools/lean_gn_tie_exemptions.toml`. The live list, with each tie, is
+  `python tools/check_lean_gn_ties.py --all`.
 
 ### Measurements: the wedge redefined in a scratch copy (2026-12-31)
 
@@ -1438,7 +1438,7 @@ separate, intentional part of the library.
   `magnitudeSquared (wedge a b) ≠ 0`, so `a ∥ b` is excluded).
 
 - `GeneralInverse.lean` — the **general multivector inverse** of 𝒢₂ and 𝒢₃ (Hitzer &
-  Sangwine 2017). New sign flips `gradeInvolution` / `cliffordConjugate`. In 𝒢₂, `A * Ā`
+  Sangwine 2017). The sign flips are `involute` and `cliffordConjugate`. In 𝒢₂, `A * Ā`
   is a scalar (`mul_cliffordConjugate`), so `A⁻¹ = Ā / (A * Ā)`. In 𝒢₃, `N = A * Ā` has
   only scalar and pseudoscalar parts (`conjProduct_grades`) and is central
   (`involute_conjProduct_comm`), and `N * N̂` is a scalar, so `A⁻¹ = Ā * N̂ / (N * N̂)`.
