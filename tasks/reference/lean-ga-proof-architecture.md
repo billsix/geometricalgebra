@@ -475,8 +475,9 @@ vectors. The list and the open questions:
 multivector** (William Emerison Six <billsix@gmail.com>, 2027-01-01); the form for
 vectors is a theorem with vector hypotheses. `cosine` is `⟨ã b⟩ / (|a| * |b|)` in `Gn`,
 `G2` and `G3`, with `cosine_vec` for vectors, as `project` is `(a·b)*b⁻¹` with
-`project_vec_eq`. The definitions not yet checked against this:
-`tasks/lean-gn-definition-for-each-python-operation.md`.
+`project_vec_eq`. Each Python operation's `Gn` definition and its ties:
+`tasks/reference/lean-python-operation-map.md`; the audit of every `G1`, `G2` and `G3`
+definition against this rule: `tasks/lean-audit-g1-g2-g3-against-gn.md`.
 
 The table of the 82 theorems that have `scalarProduct` in their statement, by class:
 `tasks/reference/lean-scalar-product-statements.md`. The records:
@@ -1016,6 +1017,24 @@ with the fix that does work:
   splits the goal — so the grade-predicate zero-substitution must be **repeated after
   `ext`**: `ext <;> simp only [has, ha12, …] <;> field_simp [hdd] <;> ring` (a pre-`ext`
   `simp` with the zeros misses the RHS). Worked: `Projection3D.project_add_reject`.
+
+### A law never takes a Mathlib name; a statement about grades uses the grade parts (2027-01-01)
+
+- **A law of `G2` or `G3` named as Mathlib names one shadows Mathlib's inside the
+  namespace.** A `G3.mul_zero` (`mul a zero = zero`) made every `simp [mul_zero]` in the
+  files of namespace `G3` mean the new law, and `Predicates3D.lean` stopped building.
+  The law is `mul_zero_right`. (`zero_mul`, `add_zero` and `zero_add` already have the
+  Mathlib names in `G2` and `G3`; no proof there uses Mathlib's.)
+- **Prove a statement about grades from the grade parts, not from the product table.**
+  `leftContraction_of_grades` timed out as sixteen pairs of grades through `mul_table`.
+  With `rVectorPart_of_ne` (a grade part has no part of another grade),
+  `rVectorPart_zero`, `zero_mul` and `mul_zero_right`, all but one term of the sum over
+  grades is `zero`, and no coordinate is named.
+- **Two definitions with one body are merged, and then two theorems may want one name.**
+  The theorem about a plane gets `_of_isBivector` (`project_perp_reject_of_isBivector`,
+  `magnitudeSquared_reflect_of_isBivector`).
+- **A Lean name is renamed from the declarations, not by the bare text:** `proj` is also
+  the book's notation (`proj_a(x)`), and `project_onto` a Python function.
 
 ### Vacuous `simp` arguments and unused hypotheses
 
