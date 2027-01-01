@@ -55,11 +55,12 @@ SCALAR_PRODUCT_NAME: re.Pattern[str] = re.compile(
     r"toG\d_scalarProduct|scalarProduct_eq_rVectorPart_zero|scalarProduct_reverse"
 )
 # A theorem that says what the number is, so that the other form can be reached from
-# it: "inner_vec", "dot_vec", "dot_s_vec", "dot_eq_zero_iff", "scalarProduct_vec",
+# it: "inner_vec", "dot_vec", "dot_s_vec", "dot_eq_zero_iff", "dot_ne_zero_iff",
+# "scalarProduct_vec",
 # "scalarProduct_coords", "scalarProduct_eq_inner"
 # and "scalarProduct_comm_of_inner" (the last two against Mathlib's inner product).
 LINK_NAME: re.Pattern[str] = re.compile(
-    r"inner_vec|^dot_vec$|^dot_s_vec$|^dot_eq_zero_iff$|scalarProduct_vec|"
+    r"inner_vec|^dot_vec$|^dot_s_vec$|^dot_eq_zero_iff$|^dot_ne_zero_iff$|scalarProduct_vec|"
     r"scalarProduct_coords|scalarProduct_(eq|comm_of)_inner"
 )
 # One use in the inventory's operand columns, e.g.

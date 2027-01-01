@@ -1,6 +1,7 @@
 # Lean: restate the theorems about two vectors with `dot`
 
-**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-01)
+**Status:** in progress: `G1`, `G2` and `G3` are done; `Gn` and five definitions wait on
+questions 1 and 2 below (go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-01)
 
 **Priority:** 7
 
@@ -13,68 +14,124 @@
 5; `tasks/reference/lean-ga-proof-architecture.md`, "Dot or scalar product in a
 statement about two vectors"
 
-**Depends on:**
-`tasks/archive/2027/01/01/lean-dot-links-and-missing-vector-theorems.md`, and the
-answers to questions 1 and 2 of
-`tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`
-
 ## BLUF
 
-100 theorems state a fact about two vectors with `scalarProduct`, where the page, the
-Python and Hestenes write the dot product. Restate each in the form the table gives it.
-Done when `tasks/reference/lean-scalar-product-statements.md`, regenerated, has no row
-of the first two classes left in form (i), and the Lean gate passes.
+100 theorems stated a fact about two vectors with `scalarProduct`, where the page, the
+Python and Hestenes write the dot product. Restate each with `dot`. On 2027-01-01, 85 of
+them and 15 more that lacked vector hypotheses are restated and renamed; what is left is
+listed under "What is left" and waits on two questions. Done when
+`tasks/reference/lean-scalar-product-statements.md`, regenerated, has no row left in the
+classes "the dot product of two vectors is meant" and "about vectors, stated with no
+vector hypothesis" other than the four sandwich theorems, and the Lean gate passes.
 
 ## Context
 
 Read first: `tasks/reference/lean-ga-proof-architecture.md`, "Dot or scalar product in a
-statement about two vectors"; `tasks/reference/lean-scalar-product-statements.md` (the
-worklist: the rows whose class is "the dot product of two vectors is meant", 83, or "…
-one with no theorem that it is a vector", 17); `CLAUDE.md`, "What the Lean proofs are
-for" and "Every piece of math comes in three forms".
+statement about two vectors" (the rule, the four links, how a proof reaches the number,
+the `isVector_` theorems); `tasks/reference/lean-scalar-product-statements.md` (the
+table, and what is left); `CLAUDE.md`, "What the Lean proofs are for".
 
-- **The forms.** (ii) `dot a b` where the product is a multivector or compared with
-  zero; (iii) `(dot a b).s` where the number enters arithmetic. By the table: 45
-  theorems take (ii), 43 take (iii), 12 take both, use by use.
-- **What a restatement costs** was measured on 16 samples
-  (`tasks/adhoc/lean-restate-vector-theorems-with-dot/DotForms.lean`): a form (iii)
-  proof starts with `rw [dot_s_vec ha hb]` and then runs as it does now; a form (ii)
-  hypothesis is used through `(dot_eq_zero_iff ha hb).mp`.
-- **Callers.** A restated theorem's callers rewrite with it, so each restatement is
-  followed by a build; work file by file in import order.
-- **Twins and pages.** 33 of the 168 carry a `twin:` tag and 45 are named on a book
-  page. If names change (question 2), the tags and the citations change in the same
-  commit; `git grep "twin: <name>"` finds the twins.
-- The definitions `cos_between`, `frameMap`, `invReciprocal`, `peelLast`, `peelMid` and
-  `peelFirst` use the product as a number and are part of this task: form (iii).
+- **The tools** are in `tasks/adhoc/lean-restate-vector-theorems-with-dot/`.
+  `restate.py FILES [--also Q.name] [--skip Q.name]` restates the theorems that
+  `data/classification.tsv` classes as "the dot product of two vectors is meant" in the
+  named files, and repairs their callers in every Lean file; it skips a theorem already
+  restated, prints the uses it leaves "by hand", and leaves a theorem alone when it
+  finds no evidence that an operand is a vector. `rename.py` renames the restated
+  theorems whose name contains `scalarProduct`, with every mention in the tree.
+  `discover.sh` and `classify.py` regenerate `data/`; `classification.md` is the table
+  of the reference document. The codemod knows the forms of `G1`, `G2` and `G3`
+  (`scalar (…)`, `= 0`, `≠ 0`, a number), not `Gn`'s `scalarProduct a b • 1`.
+- **A build finds what a restatement broke:**
+  `make shell-exec CMD="cd proofs && lake build --wfail"` stops at the first files that
+  fail; repair and repeat.
 
 ## Milestones
 
 The check of each is `make shell-exec CMD="bash proofs/check.sh"`: `[lean] OK`, exit 0,
-and `python tools/check_one_step_proofs.py` finds no fault. Group by file, in import
-order, so every milestone is a tree that builds:
+and `python tools/check_one_step_proofs.py` finds no fault.
 
-1. **The algebra files** (`G2`, `G3`, `Gn`, `GnG2G3`): the split
-   `mul a b = add (dot a b) (wedge a b)` and the norm theorems.
-2. **Projection, rejection, reflection and the natural basis.**
-3. **The cross product, the measures and the trigonometric forms,** with `cos_between`.
-4. **The reciprocal frames** (`ReciprocalFrame2D`, `ReciprocalFrame3D`; 34 theorems),
-   with their four definitions.
-5. **The rest,** and the table regenerated.
-6. **Twins, pages and documents.** Check: `make test` passes, the format gate, and
-   `python tools/check_lean_arch_doc_names.py`.
-7. **One voice.**
+1. **The algebra files** `G1`, `G2`, `G3`: the split
+   `mul a b = add (dot a b) (wedge a b)` and the norm theorems. Commit: `f870576e`.
+2. **Projection, rejection, reflection and the natural basis;**
+3. **the cross product, the measures and the trigonometric forms;**
+4. **the reciprocal frames.** Milestones 2 to 4 were reached together: the codemod
+   restates by file and repairs callers across files, so no tree between them built.
+   Commits: `b4bc1aec` (55 theorems, 19 files), `a68a9eae` (12 more of the reciprocal
+   frames, with the `isVector_` theorems they needed), `9f35eff3` (the 15 that gained
+   vector hypotheses,
+   `tasks/archive/2027/01/01/lean-vector-hypotheses-for-scalar-product-theorems.md`).
+5. **The names.** 31 theorems renamed from `…scalarProduct…` to `…dot…`, with their
+   uses, `twin:` tags, book pages, `book/docs/proof-dependencies.dot` and the reference
+   documents. Commit: `9b0bc044`. It came before the `Gn` work so that the names the
+   pages cite were settled first.
+6. **`Gn`, the part a multivector form covers:** `Gn.mul_eq_dot_add_wedge`
+   (`a * b = dot a b + wedge a b`), `Gn.dot_is_sym_part`, the link `Gn.dot_vec`. Commit:
+   `2a8b1e65`.
+7. **`cos_between` as Hestenes' cosine** (asked for by the maintainer on 2027-01-01,
+   while this task ran): `⟨ã b⟩ / (|a| * |b|)` in `G2`, `G3` and, new, `Gn`; for vectors
+   `cos_between_vec`; `reverse_sandwich`; `toG2_cos_between`, `toG3_cos_between`.
+8. **What is left** (below), once its questions are answered, and the table regenerated.
+9. **One voice:** this document as a done-record, and the reference documents read
+   through.
+
+## What is left
+
+- **14 theorems of `Gn`** whose product is a number: `Gn.scalarProduct_self`,
+  `Gn.lagrange`, `Gn.abs_scalarProduct_le`, `Gn.mul_add_mul_swap`,
+  `Gn.perp_iff_scalarProduct_eq_zero`, `Gn.toG2_mul_of_vectors`,
+  `Gn.toG3_mul_of_vectors`, `Gn.project_vec`, `Gn.reject_vec`, `Gn.reflect_vec`,
+  `Gn.Dim2.projection_coefficient`, `Gn.Dim3.projection_coefficient`,
+  `Gn.perp_mul_wedgeList`, `Gn.exists_span_add_scalarProduct_eq_zero`; and
+  `Gn.scalarProduct_eq_magnitude_mul_cos`, `Gn.scalarProduct_eq_zero_of_mem_span` and
+  `Gn.cos_between_vec`, which also lack a vector hypothesis on one operand. Question 1.
+- **`G3.scalarProduct_reject_plane_reject_line`** (`ReciprocalFrame3D.lean`): the
+  evidence that `reject a1 a2` is a vector needs `normSq_ne_zero_of_wedge_left`, proved
+  in `ProjectionRotation3D.lean`, which imports `ReciprocalFrame3D.lean`. Move that
+  theorem down to `G3.lean` or `Projection3D.lean`, then run
+  `restate.py ReciprocalFrame3D.lean`.
+- **Five definitions** that use `scalarProduct` on what the book takes as vectors:
+  `frameMap`, `invReciprocal`, `peelLast`, `peelMid`, `peelFirst`
+  (`ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean`). Each takes any multivector, so
+  re-spelling it with `(dot …).s` would change its value off the vectors. Question 2,
+  and `tasks/lean-gn-definition-for-each-python-operation.md`.
+- **About 30 wrappers** `((dot_eq_zero_iff …).mp …)` and `.mpr` that the codemod left
+  where a proof hands a fact from one restated theorem to another. They are correct;
+  where both ends now say `dot`, the pair can be removed by hand.
 
 ## Decisions
 
 1. **The house form:** `dot a b` where the product is a multivector or is compared with
    zero, `(dot a b).s` where the number enters arithmetic (William Emerison Six
-   <billsix@gmail.com>, 2027-01-01, taking the recommendation; answer 1 of
+   <billsix@gmail.com>, 2027-01-01; answer 1 of
    `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`).
 2. **A restated theorem whose name contains `scalarProduct` is renamed to say `dot`,**
-   in the commit that restates it, with its `twin:` tags and the book's citations
-   (William Emerison Six <billsix@gmail.com>, 2027-01-01; answer 2 of the same).
+   with its `twin:` tags and the book's citations (William Emerison Six
+   <billsix@gmail.com>, 2027-01-01; answer 2 of the same).
+3. **A definition that takes every multivector of `G2` or `G3` states the formula that
+   is right for every multivector; a theorem may be about vectors only** (William
+   Emerison Six <billsix@gmail.com>, 2027-01-01, in conversation, about `cos_between`).
+
+Judgment calls made while the maintainer was away, 2027-01-01:
+
+- A sum compared with zero is arithmetic: `|a| * |b| + (dot a b).s ≠ 0`, never a
+  comparison of `dot` with `zero`.
+- A `have` that names a restated theorem is followed by `rw [link] at`, so the proof
+  below it is unchanged.
+- The four `sandwich_preserves_scalarProduct` and
+  `rotorSandwich_preserves_scalarProduct` theorems keep their form: they hold for any
+  two multivectors.
+- `Gn.cos_between_vec` is stated with `scalarProduct` and a hypothesis on `a` only,
+  until question 1 is answered.
 
 ## Open questions
 
-None.
+1. In `Gn` a multivector is a function on blades and has no `.s` field. For a statement
+   about two vectors in `Gn` whose product enters arithmetic, is the wanted form (a)
+   `scalarProduct a b`, as now, with the multivector and zero forms written with `dot`,
+   or (b) the number read out of the dot product, `dot a b ∅` (or a new
+   `scalarPart (dot a b)`)? The recommendation is (b) with a named `scalarPart`, so that
+   `Gn` reads as `G2` and `G3` do.
+2. For `frameMap`, `invReciprocal` and the peel, which are defined on all of `G2` and
+   `G3` with formulas the book gives for vectors: (a) leave them until
+   `tasks/lean-gn-definition-for-each-python-operation.md` decides each, or (b) re-spell
+   them now with `(dot …).s`? The recommendation is (a).

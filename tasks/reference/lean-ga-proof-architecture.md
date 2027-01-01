@@ -292,7 +292,7 @@ tracked files, made with a throwaway script, and is not a build result.
 | `reject`, `project_onto`, `proj_plane` | the same two | (a), `(a∧B)*B⁻¹` and `(a·B)*B⁻¹` with `inner`; for a vector and a bivector `project_onto` has `inner_vb` (`project_onto_vb_eq`) | `toG2_reject`, `toG3_reject`, `toG3_project_plane` for `project_onto`, all three for all multivectors; none for `proj_plane` | 15, 1, — |
 | `inner_vb` | `Projection3D.lean` | (c): three fields of `mul a b`, the vector-with-bivector case of the inner product | `inner` | 8 |
 | `reflectVec`, `reflectPlane` | `Reflect.lean` | (a) | `toG2_reflect`, `toG3_reflect`, `toG3_reflect_plane`, from `Gn.reflect` | 8, — |
-| `cos_between`, `sin_between` | `Trig.lean` | (a) | theorems, not definitions (`GnAngle.lean`) | 24, 9 |
+| `cos_between`, `sin_between` | `Trig.lean` | (a) | `toG2_cos_between`, `toG3_cos_between`, from `Gn.cos_between`; the sine: theorems, not a definition (`GnAngle.lean`) | 24, 9 |
 | `bisector`, `versorFromVectors`, `normalize`, `rotorSandwich`, `rotorFromVectors`, `normalizeVec`, `projRotation`, `halfwayVectorNormalized`, `planeRotor`, `unitPlane`, `segmentMidpoint` | `Versor2D`, `Rotation3D`, `Rotor`, `ProjectionRotation2D`/`3D`, `HalfwayVector`, `PlaneRotation3D`, `GeometryObjects2D` | (a) | none | `versorFromVectors` 15, `bisector` 9, the rest 5 or fewer |
 | `recip1`…`recip3`, `vol3`, `comb`, `frameMap`, `invReciprocal`, `peelLast`/`Mid`/`First`, `invPeel` | `ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean` | (a) | none | not counted |
 | `det3`, `crossSq` | `ReciprocalFrame3D.lean` | (d), real-number helpers | — | — |
@@ -407,58 +407,82 @@ the leaves touch coordinates.** (Follow-up audit:
 `dot a b`, which is `inner a b`, is a multivector (eq. 1.21). For two vectors they hold
 the same number (`inner_vec`). The book, the Python (`a.dot(b).scalar_part()`, 110
 times, against 19 of `scalar_product(`) and Hestenes (`a · b`, eq. 1.1 to 1.8) all write
-the dot product for two vectors, and the Lean statements wrote `scalarProduct`: 177
-theorems have it in their statement. Counted on 2027-01-01, by what each means:
-
-| Class | Theorems | Recommended form |
-| -- | -- | -- |
-| The dot product of two vectors is meant | 100 | (ii) or (iii), by use |
-| About vectors, stated with no vector hypothesis | 21 | stays until its hypotheses are decided |
-| A law of the scalar product, for all multivectors | 21 | (i) stays |
-| The link between the two products | 24 | (i) stays |
-| The scalar product is meant (an operand is a product or a reverse) | 11 | (i) stays |
-
-The three forms a statement can take:
-
-- **(i) `scalarProduct a b`**. 56 theorems keep it: the last three rows.
-- **(ii) `dot a b`**, a multivector: `mul a b = add (dot a b) (wedge a b)`,
-  `dot a b = zero`. It reads as the page does. 45 theorems, those whose every use is
-  compared with zero or wrapped back into a multivector.
-- **(iii) `(dot a b).s`**, the number read out: `(dot a b).s / normSq a`. 43 theorems,
-  those that use the product in arithmetic. 12 more have uses of both kinds and take
-  (ii) and (iii) use by use.
+the dot product for two vectors, and so do the Lean statements.
 
 **The rule (William Emerison Six <billsix@gmail.com>, 2027-01-01):** a statement about
-two vectors is written with `dot`: form (ii) where the product is a multivector or is
-compared with zero, form (iii) where the number enters arithmetic. Form (i),
-`scalarProduct`, is for the three classes that are about the scalar product: its laws,
-its links to `dot` and to coordinates, and a statement whose operand is a product or a
-reverse. A theorem restated this way is renamed if its name contains `scalarProduct`
-(`cross_perp_left_dot` becomes `cross_perp_left_dot`), with its `twin:` tags and the
-book's citations. A theorem about vectors carries the `IsVector` hypotheses that `dot`
-needs; one that a caller uses on a non-vector keeps form (i). A proof under form (iii)
-starts with `rw [dot_s_vec ha hb]` and then runs as it does now, so the 116 theorems
-that use the product as a number (34 of them through `field_simp`) keep their proofs.
-Three links carry every restatement, in `G1`, `G2` and `G3`, below `inner_vec`:
-`dot_vec` (`dot a b = scalar (scalarProduct a b)`), `dot_s_vec`
-(`(dot a b).s = scalarProduct a b`) and `dot_eq_zero_iff`
-(`dot a b = zero ↔ scalarProduct a b = 0`).
+two vectors is written with `dot`, in one of two forms.
 
-A restatement needs both operands to be vectors, by a hypothesis or by a theorem. Every
-vector-valued operation has its theorem (`isVector_proj`, `isVector_reject`,
-`isVector_proj_plane`, `isVector_cross`, `isVector_comb`, `isVector_segmentMidpoint`,
-`isVector_rotateFromToProj`, `isVector_rotorSandwich`, and those of the rotations and
-the reciprocal frame), so a proof calls it and does not derive the fact inline. A new
-vector-valued operation gets its `isVector_` theorem beside its definition.
+- **`dot a b`**, a multivector, where the product is a multivector or is compared with
+  zero: `mul a b = add (dot a b) (wedge a b)`, `dot (proj a b) (reject a b) = zero`. It
+  reads as the page does.
+- **`(dot a b).s`**, the number read out, where the number enters arithmetic:
+  `proj a b = smul ((dot b a).s / (dot a a).s) a`. A sum compared with zero is
+  arithmetic: `magnitude a * magnitude b + (dot a b).s ≠ 0`.
 
-The table of all 177: `tasks/reference/lean-scalar-product-statements.md`. The
-investigation, its sample and its closing questions:
-`tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`. The
-follow-on tasks:
+`scalarProduct a b` is for the statements that are about the scalar product: its laws
+(for all multivectors), its links to `dot` and to coordinates, and a statement whose
+operand is a product or a reverse, or that holds for any two multivectors
+(`sandwich_preserves_scalarProduct`). A theorem named for the product it states says
+`dot` in its name (`cross_perp_left_dot`, `dot_self_vec_eq_normSq`,
+`mul_eq_dot_add_wedge`), and so do its `twin:` tags and the book's citations.
+
+**A theorem about vectors carries the `IsVector` hypotheses that `dot` needs**, one for
+each vector of its statement (`rotPlane_preserves_dot`, `coord1_of_perp`, the peel's
+`_eq_coordinate` theorems, `dot_eq_zero_of_cos_between`).
+
+**How a proof reaches the number.** Four links carry every such proof, in `G1`, `G2` and
+`G3`, below `inner_vec`:
+
+| Link | Statement, for two vectors |
+| -- | -- |
+| `dot_vec` | `dot a b = scalar (scalarProduct a b)` (`smul (scalarProduct a b) one` in `G1`) |
+| `dot_s_vec` | `(dot a b).s = scalarProduct a b` |
+| `dot_eq_zero_iff` | `dot a b = zero ↔ scalarProduct a b = 0` |
+| `dot_ne_zero_iff` | `dot a b ≠ zero ↔ scalarProduct a b ≠ 0` |
+
+`Gn` has `dot_vec` (`dot a b = scalarProduct a b • 1`). A proof starts by rewriting its
+goal and its hypotheses with them (`rw [dot_s_vec ha hb]`,
+`rw [dot_eq_zero_iff ha hb] at h`) and then runs in terms of `scalarProduct`, whose laws
+(`scalarProduct_add_left`, `scalarProduct_comm`) and coordinate forms
+(`scalarProduct_vec`) it uses. A proof that uses a theorem stated with `dot` rewrites
+with the theorem and then with the link
+(`rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha]`), or reads a fact back
+(`(dot_eq_zero_iff hp hr).mp (proj_perp_reject ha hb han)`).
+
+**Each link needs both operands to be vectors**, by a hypothesis or by a theorem. Every
+vector-valued operation has its theorem, so a proof calls it and does not derive the
+fact inline: `isVector_proj`, `isVector_reject`, `isVector_proj_plane`,
+`isVector_cross`, `isVector_comb`, `isVector_segmentMidpoint`,
+`isVector_rotateFromToProj`, `isVector_rotorSandwich`, `isVector_rotPlane`,
+`isVector_rotXY`, `isVector_rotXZ`, `isVector_recip1`, `isVector_recip2` and
+`isVector_recip`, `isVector_dual` and `isVector_dual_of_isBivector`, `isVector_e_1` to
+`isVector_e_3` (`G3`), `isVector_reject_of_frame` (`G2`: a frame's rejection, from the
+frame's area hypothesis) and `isVector_reject_plane` (`G3`: a rejection from a plane
+that is not degenerate). A new vector-valued operation gets its `isVector_` theorem
+beside its definition, above the first statement that needs it.
+
+**What still says `scalarProduct` though it is about two vectors** (2027-01-01): 14
+theorems of `Gn`, where a multivector has no `.s` field and the form of "the number read
+out" is undecided; `G3.scalarProduct_reject_plane_reject_line`, whose evidence is proved
+in a file that imports its own; and the definitions `frameMap`, `invReciprocal`,
+`peelLast`, `peelMid` and `peelFirst`, which take any multivector and are right only for
+vectors. The list and the open questions:
+`tasks/lean-restate-vector-theorems-with-dot.md`.
+
+**A definition that takes every multivector states the formula that is right for every
+multivector** (William Emerison Six <billsix@gmail.com>, 2027-01-01); the form for
+vectors is a theorem with vector hypotheses. `cos_between` is `⟨ã b⟩ / (|a| * |b|)` in
+`Gn`, `G2` and `G3`, with `cos_between_vec` for vectors, as `proj` is `(a·b)*b⁻¹` with
+`proj_vec_eq`. The definitions not yet checked against this:
+`tasks/lean-gn-definition-for-each-python-operation.md`.
+
+The table of the 82 theorems that have `scalarProduct` in their statement, by class:
+`tasks/reference/lean-scalar-product-statements.md`. The records:
+`tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md` (the
+investigation, when 177 said it),
 `tasks/archive/2027/01/01/lean-dot-links-and-missing-vector-theorems.md`,
-`tasks/lean-restate-vector-theorems-with-dot.md`,
-`tasks/lean-vector-hypotheses-for-scalar-product-theorems.md` and
-`tasks/archive/2027/01/01/lean-gn-wedge-as-a-spelling-of-outer.md`.
+`tasks/archive/2027/01/01/lean-gn-wedge-as-a-spelling-of-outer.md` and
+`tasks/archive/2027/01/01/lean-vector-hypotheses-for-scalar-product-theorems.md`.
 
 ### Coordinates only when needed: the rule in full
 
@@ -741,9 +765,10 @@ in `StudentTrigForms.lean`) — and the underlying scalar-product fact it rests 
 NOT a `_cos`/`_sin` suffix on the geometric theorem.
 
 **Student-facing sine/cosine forms (`StudentTrigForms.lean`) rest on, never replace,
-dot/wedge.** `cos_between a b = scalarProduct a b / (|a| * |b|)`, and the division
-carries a subtlety: in Lean/Mathlib `x / 0 = 0` (junk value), so for a zero vector
-`cos_between = 0/0 = 0` — true but meaningless (the angle is undefined). Thus
+dot/wedge.** `cos_between a b` is `⟨ã b⟩ / (|a| * |b|)` (Hestenes and Sobczyk eq.
+1.53b), which for two vectors is `(dot a b).s / (|a| * |b|)` (`cos_between_vec`), and
+the division carries a subtlety: in Lean/Mathlib `x / 0 = 0` (junk value), so for a zero
+vector `cos_between = 0/0 = 0` — true but meaningless (the angle is undefined). Thus
 `scalarProduct a b = 0 → cos(θ) = 0` always, but `cos(θ) = 0 → scalarProduct = 0` only
 for nonzero `|a|, |b|` — **`cos(θ) = 0` is logically weaker than `scalarProduct = 0`**
 (same for `sin(θ) = 0` vs `wedge = 0`). So the `cos`/`sin` corollaries in
