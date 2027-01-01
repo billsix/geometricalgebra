@@ -99,8 +99,12 @@ with its numbers, and ends in a commit.
    exits 0 and its count of theorems is written here.
 2. **Each theorem has a class.** Check: the classifier prints a class for every row of
    the inventory and no row is left without one; the counts by class are written here.
-3. **One of each form builds.** Forms (ii) and (iii) for the sample, in a scratch file
-   that is not tracked. Check: `lake env lean` on the scratch file exits 0.
+3. **One of each form builds.** Forms (ii) and (iii) for the sample, in
+   `tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/DotForms.lean`. It is
+   tracked there, outside the `GacalcProofs` library, so that the follow-on tasks can
+   read the proofs; no tracked file of `proofs/` changes. Check:
+   `make shell-exec CMD="cd proofs && lake env lean ../tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/DotForms.lean"`
+   prints nothing from Lean and exits 0.
 4. **Downstream uses and the primitives** are read and recorded. Check: the counts are
    written here.
 5. **The table.** `tasks/reference/lean-ga-proof-architecture.md` holds the table, the
@@ -169,6 +173,44 @@ The three sources the task names, as read:
 
 So the three sources agree, and the class follows from the operands: where both are
 vectors, the dot product is meant.
+
+### 3. One of each form, built (2027-01-01)
+
+`tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/DotForms.lean` restates a
+sample in `G3` and Lean accepts all of it: 16 theorems, each proved from its form-(i)
+original, so each proof is what the restatement costs on top of the proof that exists.
+
+**Three links carry every restatement**, and none is in the library yet:
+
+| Link | Statement | Proof |
+| -- | -- | -- |
+| `dot_vec` | `dot a b = scalar (scalarProduct a b)` | `inner_vec`, under the name `dot` |
+| `dot_s_vec` | `(dot a b).s = scalarProduct a b` | `rw [dot_vec ha hb]; rfl` |
+| `dot_eq_zero_iff` | `dot a b = zero ↔ scalarProduct a b = 0` | six lines |
+
+What each sampled statement cost:
+
+| Original | Form (ii) | Form (iii) |
+| -- | -- | -- |
+| `mul_eq_scalarProduct_add_wedge`, the split | `mul a b = add (dot a b) (wedge a b)`; one rewrite. It reads as the page and as H&S eq. 1.8 | `add (scalar (dot a b).s) (wedge a b)`; one rewrite, and it still wraps the number, so no gain |
+| `mul_eq_wedge_of_perp`, `normSq_add_of_perp`: perpendicular as a hypothesis | `(h : dot a b = zero)`; `(dot_eq_zero_iff ha hb).mp h` at the use | `(h : (dot a b).s = 0)`; one `rw … at h` |
+| `cross_perp_left_scalarProduct`: perpendicular as the conclusion | `dot (cross a b) a = zero`; one `.mpr`, and it needs `isVector_cross` | `(dot (cross a b) a).s = 0`; one rewrite, and the same `isVector_cross` |
+| `scalarProduct_self_vec_eq_normSq`, a norm | `dot a a = scalar (normSq a)`; two rewrites | `(dot a a).s = normSq a`; one rewrite |
+| `scalarProduct_recip_kronecker`, first row | `dot a¹ a₁ = one ∧ dot a¹ a₂ = zero ∧ …`; six rewrites and `rfl` | `(dot a¹ a₁).s = 1 ∧ …`; three rewrites |
+| `reconstruct`, eq. 3.4 | cannot be stated: `comb` takes numbers | `comb a1 a2 a3 (dot a¹ y).s (dot a² y).s (dot a³ y).s = y`; three rewrites |
+| `recip1_eq_normal_div` | hypotheses `dot m a2 = zero`, `dot m a1 ≠ zero`; the conclusion divides by `(dot m a1).s`, so one statement holds both forms | all in one form; four rewrites |
+
+What the sample shows:
+
+- **Neither form costs more than one rewrite for each use**, given `IsVector` for both
+  operands. No proof had to be redone.
+- **Form (ii) cannot state a number used in arithmetic** (a coordinate, a divisor, a
+  cosine). Those statements need form (iii) or stay in form (i).
+- **Form (iii) is no gain where the number is made a multivector again.** The split
+  reads as the page only in form (ii).
+- **Both forms need `IsVector` for both operands** where form (i) needs nothing. For an
+  operand such as `cross a b` the restated theorem calls `isVector_cross`; for the seven
+  operations of finding 1 that theorem does not exist yet.
 
 ## Open questions
 
