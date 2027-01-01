@@ -494,11 +494,11 @@ theorem toG2_inner (A B : Gn 2) : toG2 (inner A B) = G2.inner (toG2 A) (toG2 B) 
 
 theorem toG2_dot (A B : Gn 2) : toG2 (dot A B) = G2.dot (toG2 A) (toG2 B) := toG2_inner A B
 
-/-- The wedge of two vectors, the grade-2 part of `a*b`, is the wedge written out in `G2.lean`:
-    on two vectors the outer product has that one term (`outer_vec`). -/
-theorem toG2_wedge {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
-    toG2 (wedge a b) = G2.wedge (toG2 a) (toG2 b) := by
-  rw [← outer_vec ha hb, toG2_outer]
+/-- The wedge crosses to the wedge written out in `G2.lean`, for all multivectors: on both
+    sides it is the outer product. -/
+theorem toG2_wedge (a b : Gn 2) :
+    toG2 (wedge a b) = G2.wedge (toG2 a) (toG2 b) :=
+  toG2_outer a b
 
 /-- **`Trig.lean`'s cosine is the cosine of the right triangle's angle**, at `n = 2`. -/
 theorem cos_between_toG2 {a b : Gn 2} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (hb0 : b ≠ 0)
@@ -514,7 +514,7 @@ theorem sin_between_toG2 {a b : Gn 2} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 
     (h : IsAngleBetween θ a b) : G2.sin_between (toG2 a) (toG2 b) = Real.sin θ := by
   have hma := (magnitude_pos ha0).ne'
   have hmb := (magnitude_pos hb0).ne'
-  rw [G2.sin_between, ← toG2_wedge ha (h.isVector_right ha), toG2_magnitude, toG2_magnitude,
+  rw [G2.sin_between, ← toG2_wedge, toG2_magnitude, toG2_magnitude,
     toG2_magnitude, magnitude_wedge_eq_magnitude_mul_sin ha h]
   field_simp
 
@@ -752,7 +752,7 @@ theorem toG2_mul_of_vectors {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
     _ = G2.add (G2.smul (scalarProduct a b) (toG2 1)) (toG2 (wedge a b)) := rfl
     -- and so do `1` and the wedge
     _ = G2.add (G2.smul (scalarProduct a b) G2.one) (G2.wedge (toG2 a) (toG2 b)) := by
-        rw [toG2_one, toG2_wedge ha hb]
+        rw [toG2_one, toG2_wedge]
     -- a multiple of `1` is a scalar
     _ = G2.add (G2.scalar (scalarProduct a b)) (G2.wedge (toG2 a) (toG2 b)) := by
         rw [G2.smul_one_eq_scalar]
@@ -1050,11 +1050,11 @@ theorem toG3_inner (A B : Gn 3) : toG3 (inner A B) = G3.inner (toG3 A) (toG3 B) 
 
 theorem toG3_dot (A B : Gn 3) : toG3 (dot A B) = G3.dot (toG3 A) (toG3 B) := toG3_inner A B
 
-/-- The wedge of two vectors, the grade-2 part of `a*b`, is the wedge written out in `G3.lean`:
-    on two vectors the outer product has that one term (`outer_vec`). -/
-theorem toG3_wedge {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
-    toG3 (wedge a b) = G3.wedge (toG3 a) (toG3 b) := by
-  rw [← outer_vec ha hb, toG3_outer]
+/-- The wedge crosses to the wedge written out in `G3.lean`, for all multivectors: on both
+    sides it is the outer product. -/
+theorem toG3_wedge (a b : Gn 3) :
+    toG3 (wedge a b) = G3.wedge (toG3 a) (toG3 b) :=
+  toG3_outer a b
 
 /-- **`Trig.lean`'s cosine is the cosine of the right triangle's angle**, at `n = 3`. -/
 theorem cos_between_toG3 {a b : Gn 3} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0) (hb0 : b ≠ 0)
@@ -1070,7 +1070,7 @@ theorem sin_between_toG3 {a b : Gn 3} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 
     (h : IsAngleBetween θ a b) : G3.sin_between (toG3 a) (toG3 b) = Real.sin θ := by
   have hma := (magnitude_pos ha0).ne'
   have hmb := (magnitude_pos hb0).ne'
-  rw [G3.sin_between, ← toG3_wedge ha (h.isVector_right ha), toG3_magnitude, toG3_magnitude,
+  rw [G3.sin_between, ← toG3_wedge, toG3_magnitude, toG3_magnitude,
     toG3_magnitude, magnitude_wedge_eq_magnitude_mul_sin ha h]
   field_simp
 
@@ -1387,7 +1387,7 @@ theorem toG3_mul_of_vectors {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
     _ = G3.add (G3.smul (scalarProduct a b) (toG3 1)) (toG3 (wedge a b)) := rfl
     -- and so do `1` and the wedge
     _ = G3.add (G3.smul (scalarProduct a b) G3.one) (G3.wedge (toG3 a) (toG3 b)) := by
-        rw [toG3_one, toG3_wedge ha hb]
+        rw [toG3_one, toG3_wedge]
     -- a multiple of `1` is a scalar
     _ = G3.add (G3.scalar (scalarProduct a b)) (G3.wedge (toG3 a) (toG3 b)) := by
         rw [G3.smul_one_eq_scalar]

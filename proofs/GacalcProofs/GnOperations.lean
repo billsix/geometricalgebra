@@ -100,8 +100,10 @@ theorem project_add_reject {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h :
     _ = inner b a * inverse a + outer b a * inverse a := rfl
     -- the product distributes, read from right to left
     _ = (inner b a + outer b a) * inverse a := by rw [← add_mul]
-    -- on two vectors these are the scalar product and the wedge
-    _ = (scalarProduct b a • 1 + wedge b a) * inverse a := by rw [inner_vec hb ha, outer_vec hb ha]
+    -- on two vectors the inner product is the scalar product
+    _ = (scalarProduct b a • 1 + outer b a) * inverse a := by rw [inner_vec hb ha]
+    -- the outer product is the wedge
+    _ = (scalarProduct b a • 1 + wedge b a) * inverse a := rfl
     -- which add up to the product
     _ = b * a * inverse a := by rw [← mul_eq_scalarProduct_add_wedge hb ha]
     -- the product is associative
@@ -142,8 +144,10 @@ theorem mul_eq_inner_sub_outer {a b : Gn n} (ha : IsVector a) (hb : IsVector b) 
     _ = scalarProduct b a • 1 + wedge a b := by rw [scalarProduct_comm ha hb]
     -- the wedge changes sign
     _ = scalarProduct b a • 1 + -wedge b a := by rw [wedge_antisymm hb ha]
-    -- on two vectors these are the inner and the outer product
-    _ = inner b a + -outer b a := by rw [inner_vec hb ha, outer_vec hb ha]
+    -- the wedge is the outer product
+    _ = scalarProduct b a • 1 + -outer b a := rfl
+    -- on two vectors the scalar product is the inner product
+    _ = inner b a + -outer b a := by rw [inner_vec hb ha]
     -- adding a negative is subtracting
     _ = inner b a - outer b a := (sub_eq_add_neg _ _).symm
 
