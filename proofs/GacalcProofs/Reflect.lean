@@ -175,14 +175,14 @@ theorem reflectVec_eq_sandwich {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVect
     (hd : normSq d ≠ 0) : reflectVec d v = mul (mul d v) (inverse d) := by
   -- `v` is its part along `d` plus its part across
   have hdd : scalarProduct d d ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
-  have hrv : IsVector (sub v (proj d v)) := hv_isv.sub (isVector_proj hd_isv v)
+  have hrv : IsVector (sub v (proj d v)) := hv_isv.sub (isVector_proj hd_isv hv_isv)
   have hsum : v = add (proj d v) (sub v (proj d v)) := by
     ext <;> simp only [add, sub] <;> ring
   -- the part along commutes with `d`; the part across anticommutes
   have along : mul d (proj d v) = mul (proj d v) d := by
-    rw [proj, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_mul]
+    rw [proj_vec_eq hd_isv hv_isv, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_mul]
   have across : mul d (sub v (proj d v)) = neg (mul (sub v (proj d v)) d) :=
-    vec_anticomm_perp hd_isv hrv (by rw [scalarProduct_comm]; exact reject_perp_scalarProduct d v hdd)
+    vec_anticomm_perp hd_isv hrv (by rw [scalarProduct_comm]; exact reject_perp_scalarProduct hd_isv hv_isv hdd)
   -- so `d` moves past both, the across part picks up a sign, and `d*d⁻¹ = 1`
   have key : mul (mul d (add (proj d v) (sub v (proj d v)))) (inverse d)
       = sub (proj d v) (sub v (proj d v)) := by
@@ -197,17 +197,15 @@ theorem reflectVec_eq_sandwich {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVect
 theorem normSq_reflectVec {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) : normSq (reflectVec d v) = normSq v := by
   have hr : IsVector (reject d v) := by
-    rw [reject_vec_eq hd_isv hv_isv hd]; exact hv_isv.sub (isVector_proj hd_isv v)
-  rw [reflectVec, normSq_sub_of_perp (isVector_proj hd_isv v) hr (proj_perp_reject hd_isv hv_isv hd)]
+    rw [reject_vec_eq hd_isv hv_isv hd]; exact hv_isv.sub (isVector_proj hd_isv hv_isv)
+  rw [reflectVec, normSq_sub_of_perp (isVector_proj hd_isv hv_isv) hr (proj_perp_reject hd_isv hv_isv hd)]
   exact (normSq_eq_proj_add_reject hd_isv hv_isv hd).symm
 
 /-- A reflection of a vector is a vector (𝒢₂). -/
 theorem isVector_reflectVec {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) : IsVector (reflectVec d v) := by
   rw [reflectVec_eq hd_isv hv_isv hd]
-  obtain ⟨hds, hd12⟩ := hd_isv
-  obtain ⟨hvs, hv12⟩ := hv_isv
-  exact ⟨by simp [sub, smul, proj, hds, hvs], by simp [sub, smul, proj, hd12, hv12]⟩
+  exact ((isVector_proj hd_isv hv_isv).smul 2).sub hv_isv
 
 -- twin: GacalcProofs.G2.reflectVec_twice
 /-- **Reflecting twice across the same line gives the vector back** (𝒢₂), by the same two steps as 𝒢₃. -/
@@ -215,12 +213,11 @@ theorem reflectVec_twice {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) : reflectVec d (reflectVec d v) = v := by
   have hdd : scalarProduct d d ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
   have hdp : scalarProduct (proj d v) d = scalarProduct v d := by
-    rw [proj, scalarProduct_smul_left]; field_simp
+    rw [proj_vec_eq hd_isv hv_isv, scalarProduct_smul_left]; field_simp
   have hproj : proj d (sub (smul 2 (proj d v)) v) = proj d v := by
     have e : scalarProduct (sub (smul 2 (proj d v)) v) d = scalarProduct v d := by
       rw [scalarProduct_sub_left, scalarProduct_smul_left, hdp]; ring
-    show smul (scalarProduct (sub (smul 2 (proj d v)) v) d / scalarProduct d d) d = smul (scalarProduct v d / scalarProduct d d) d
-    rw [e]
+    rw [proj_vec_eq hd_isv (((isVector_proj hd_isv hv_isv).smul 2).sub hv_isv), e, proj_vec_eq hd_isv hv_isv]
   rw [reflectVec_eq hd_isv (isVector_reflectVec hd_isv hv_isv hd) hd, reflectVec_eq hd_isv hv_isv hd,
     hproj]
   ext <;> simp only [sub, smul] <;> ring
@@ -240,7 +237,7 @@ theorem reflectVec_eq_align_flip {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVe
     ext <;> simp only [vec, sub, alignNB, rotPlane, hvs, hv12] <;> ring
   rw [hflip, unalignNB_sub]
   show sub (projectNB v d) (rejectNBByRotation v d) = _
-  rw [← rejectNB_eq_rotate_keep_rest hd_isv hm, projectNB_eq_proj hd_isv hm,
+  rw [← rejectNB_eq_rotate_keep_rest hd_isv hm, projectNB_eq_proj hd_isv hm hv_isv,
     rejectNB_eq_reject hv_isv hd_isv hm hd, reflectVec]
 
 end GacalcProofs.G2

@@ -30,26 +30,23 @@ import GacalcProofs.ProjectionRotation2D
     Objects in, coordinates only in the body. -/
 namespace GacalcProofs.G2
 
-/-- **Projection through the product.** For a vector `a`, the projection of
+/-- **Projection through the product.** For vectors `a` and `b`, the projection of
     `b` onto `a` is the scalar `b·a` times `a⁻¹`: `proj_a b = (b·a)*a⁻¹`. Here `b·a` is `scalarProduct b a`, the
-    scalar part of the geometric product `b*a`, and `a⁻¹ = ã/|a|² = a/|a|²` for a vector. (Both sides
-    divide by `|a|²`, so Lean needs no nonzero hypothesis.) -/
-theorem proj_eq_scalarProduct_mul_inverse {a : G2} (ha : IsVector a) (b : G2) :
+    scalar part of the geometric product `b*a`: the definition of `proj` has the inner product
+    `inner b a`, which for two vectors is that number (`inner_vec`). -/
+theorem proj_eq_scalarProduct_mul_inverse {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     proj a b = mul (scalar (scalarProduct b a)) (inverse a) := by
-  rw [inverse, GacalcProofs.G2.mul_smul, scalar_mul, reverse_of_isVector ha,
-    GacalcProofs.G2.smul_smul, proj, scalarProduct_self_vec_eq_normSq ha]
-  congr 1
-  ring
+  rw [proj, inner_vec hb ha]
 
 -- twin: GacalcProofs.G2.mul_proj_eq_scalarProduct
 /-- **The dot product is `a` times the projection of `b` onto `a`:** `a*proj_a b = a·b`. The
     projection lies along `a`, so its product with `a` has no area part and is the plain number
     `a·b`. A result about the product, stated for vectors (Step 4). -/
-theorem mul_proj_eq_scalarProduct {a b : G2} (ha : IsVector a) (_hb : IsVector b) (han : normSq a ≠ 0) :
+theorem mul_proj_eq_scalarProduct {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
     mul a (proj a b) = scalar (scalarProduct a b) := by
   -- the projection is a number times `a`, the number comes out, and `a a = |a|²` cancels `a·a`
   have hdaa : scalarProduct a a ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq ha]; exact han
-  rw [proj, GacalcProofs.G2.mul_smul, mul_vec_self ha, ← scalarProduct_self_vec_eq_normSq ha, scalarProduct_comm b a]
+  rw [proj_vec_eq ha hb, GacalcProofs.G2.mul_smul, mul_vec_self ha, ← scalarProduct_self_vec_eq_normSq ha, scalarProduct_comm b a]
   ext <;> simp only [smul, scalar, MulZeroClass.mul_zero]
   field_simp
 
@@ -61,9 +58,9 @@ theorem mul_reject_eq_wedge {a b : G2} (ha : IsVector a) (hb : IsVector b) (han 
     mul a (reject a b) = wedge a b := by
   -- the rejection is ⊥ `a`, so the product is pure wedge; and the wedge ignores the part along `a`
   have hdaa : scalarProduct a a ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq ha]; exact han
-  have hperp : scalarProduct a (sub b (proj a b)) = 0 := by rw [scalarProduct_comm]; exact reject_perp_scalarProduct a b hdaa
-  rw [reject_vec_eq ha hb han, mul_eq_wedge_of_perp ha (hb.sub (isVector_proj ha b)) hperp, wedge_sub_right,
-    proj, wedge_smul_right, wedge_self_vec ha]
+  have hperp : scalarProduct a (sub b (proj a b)) = 0 := by rw [scalarProduct_comm]; exact reject_perp_scalarProduct ha hb hdaa
+  rw [reject_vec_eq ha hb han, mul_eq_wedge_of_perp ha (hb.sub (isVector_proj ha hb)) hperp, wedge_sub_right,
+    proj_vec_eq ha hb, wedge_smul_right, wedge_self_vec ha]
   ext <;> simp only [sub, smul] <;> ring
 
 /-- **The mirror of the dot:** `b*proj_b a = a*proj_a b`, both `a·b`. Projecting the other way and

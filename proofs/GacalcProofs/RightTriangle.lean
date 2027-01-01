@@ -27,12 +27,12 @@ namespace GacalcProofs.G2
 -- twin: GacalcProofs.G2.proj_eq_magnitude_mul_cos
 /-- **The projection reaches `|b|*cos(θ)` along `a`** (𝒢₂): `proj_a b = (|b|*cos(θ))*â`, with `â` the
     unit vector along `a` — the adjacent leg of the right triangle. -/
-theorem proj_eq_magnitude_mul_cos {a b : G2} (ha : IsVector a) (han : normSq a ≠ 0)
+theorem proj_eq_magnitude_mul_cos {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0)
     (hbn : normSq b ≠ 0) :
     proj a b = smul (magnitude b * cos_between a b) (normalizeVec a) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
-  rw [proj, normalizeVec, smul_smul, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
+  rw [proj_vec_eq ha hb, normalizeVec, smul_smul, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
     cos_between, scalarProduct_comm b a]
   congr 1; field_simp
 
@@ -94,7 +94,7 @@ theorem eq_add_proj_of_perp {u v x : G2} (hu : IsVector u) (hv : IsVector v) (hx
   have hq : scalarProduct (add (smul p u) (smul q v)) v / scalarProduct v v = q := by
     rw [scalarProduct_add_left, scalarProduct_smul_left, scalarProduct_smul_left, h, scalarProduct_self_vec_eq_normSq hv]
     field_simp; ring
-  rw [proj, proj, hp, hq]
+  rw [proj_vec_eq hu hx, proj_vec_eq hv hx, hp, hq]
 
 end GacalcProofs.G2
 

@@ -11,28 +11,37 @@ import GacalcProofs.Sandwich
     `reject` = `(A∧B)B⁻¹`). -/
 namespace GacalcProofs.G2
 
-/-- Vector projection of `b` onto the vector `a`: `proj_a b = (b·a / a·a)·a` (Hestenes `(A·B)B⁻¹`
-    for a vector `B`).
+/-- The projection of `b` onto `a`, `proj_a b = (b·a)*a⁻¹`: Hestenes' `(A·B)*B⁻¹` (H&S eq. 2.9c,
+    p. 18), as `Gn.project` and Python's `project` write it. For two vectors it is the number
+    `b·a / a·a` times `a` (`proj_vec_eq`). -/
+noncomputable def proj (a b : G2) : G2 := mul (inner b a) (inverse a)
 
-    The denominator is the self-inner-product `a·a` (Hestenes `scalarProduct`), **not** `normSq a`. They agree
-    for a vector (`a·a = |a|²`), but this def is general in `a : G2`, where `a·a ≠ normSq a` on grade ≥ 2
-    (`normSq` uses the reverse). Do NOT tighten the denominator to `normSq a`. (Same call as 3D `proj`.) -/
-noncomputable def proj (a b : G2) : G2 := smul (scalarProduct b a / scalarProduct a a) a
+/-- **The projection of a vector onto a vector is `(b·a / a·a)*a`:** the inner product of two
+    vectors is a number (`inner_vec`), the inverse of a vector is `a / |a|²`, and `|a|² = a·a`.
+    Both sides divide by `a·a`, so no nonzero hypothesis is needed.
 
-/-- The projection onto a vector is a vector: a number times `a`. -/
-theorem isVector_proj {a : G2} (ha : IsVector a) (b : G2) : IsVector (proj a b) := ha.smul _
+    The divisor is written `scalarProduct a a`, the form the proofs that use this theorem
+    rewrite with; for a vector it is `normSq a` (`scalarProduct_self_vec_eq_normSq`). -/
+theorem proj_vec_eq {a b : G2} (ha : IsVector a) (hb : IsVector b) :
+    proj a b = smul (scalarProduct b a / scalarProduct a a) a := by
+  rw [proj, inner_vec hb ha, scalar_mul, inverse, reverse_of_isVector ha, smul_smul,
+    scalarProduct_self_vec_eq_normSq ha]
+  congr 1
+  ring
+
+/-- The projection of a vector onto a vector is a vector: a number times `a`. -/
+theorem isVector_proj {a b : G2} (ha : IsVector a) (hb : IsVector b) : IsVector (proj a b) := by
+  rw [proj_vec_eq ha hb]; exact ha.smul _
 
 /-- Hestenes rejection `reject_B A = (A ∧ B) B⁻¹`. -/
 noncomputable def reject (awayFrom a : G2) : G2 := mul (wedge a awayFrom) (inverse awayFrom)
 
-/-- **The rejection is ⊥ the vector** (2D): `(b − proj_a b) · a = 0` for `a·a ≠ 0`. Structural, via the
-    `scalarProduct` bilinearity lemmas — the exact shape of the 3D `reject_perp_scalarProduct`, and general in `a, b`.
-
-    The hypothesis is the **general** `scalarProduct a a ≠ 0`, deliberately not `normSq a ≠ 0`: it holds for any
-    `a : G2`, and for a non-vector `a` the two differ (see `proj`). Do NOT tighten it to `normSq`. -/
-theorem reject_perp_scalarProduct (a b : G2) (ha : scalarProduct a a ≠ 0) :
-    scalarProduct (sub b (proj a b)) a = 0 := by
-  rw [scalarProduct_sub_left, proj, scalarProduct_smul_left]
+/-- **The rejection is ⊥ the vector** (2D): `(b − proj_a b) · a = 0` for vectors with `a·a ≠ 0`.
+    Structural, via the `scalarProduct` bilinearity lemmas: the exact shape of the 3D
+    `reject_perp_scalarProduct`. -/
+theorem reject_perp_scalarProduct {a b : G2} (ha : IsVector a) (hb : IsVector b)
+    (haa : scalarProduct a a ≠ 0) : scalarProduct (sub b (proj a b)) a = 0 := by
+  rw [scalarProduct_sub_left, proj_vec_eq ha hb, scalarProduct_smul_left]
   field_simp
   ring
 

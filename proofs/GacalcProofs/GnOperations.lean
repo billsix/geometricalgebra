@@ -234,7 +234,8 @@ theorem toG2_reject (B A : Gn 2) : toG2 (reject B A) = G2.reject (toG2 B) (toG2 
   rw [reject, toG2_mul, toG2_outer, toG2_inverse]; rfl
 
 -- chain
-/-- The projection on a vector crosses to `G2`, where it is written `(b·a / a·a)*a`. -/
+/-- The projection of a vector on a vector crosses to `G2`. Both are `(b·a)*a⁻¹`; the chain
+    goes through the form `(b·a / a·a)*a` that the two have for vectors. -/
 theorem toG2_project {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
     toG2 (project a b) = G2.proj (toG2 a) (toG2 b) := by
   calc toG2 (project a b)
@@ -247,8 +248,8 @@ theorem toG2_project {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
     -- and so do the scalar products
     _ = G2.smul (G2.scalarProduct (toG2 b) (toG2 a) / G2.scalarProduct (toG2 a) (toG2 a)) (toG2 a) := by
         rw [toG2_scalarProduct, toG2_scalarProduct]
-    -- which is the definition there
-    _ = G2.proj (toG2 a) (toG2 b) := rfl
+    -- which is the projection there, for two vectors
+    _ = G2.proj (toG2 a) (toG2 b) := (G2.proj_vec_eq (isVector_toG2 ha) (isVector_toG2 hb)).symm
 
 /-- The reflection across a vector crosses to `G2`. -/
 theorem toG2_reflect {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :

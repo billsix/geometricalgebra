@@ -51,11 +51,11 @@ theorem dual_perp {v : G2} (hv : IsVector v) (_hv0 : normSq v ≠ 0) :
     cos_between (dual v) v = 0 := by
   simp only [cos_between, dual_perp_scalarProduct hv, zero_div]
 
-/-- **The rejection is perpendicular to what it was rejected from** (cosine 0), 2D — for `a` with
-    `a·a ≠ 0` (i.e. `a` nonzero). -/
-theorem reject_perp (a b : G2) (ha : scalarProduct a a ≠ 0) :
+/-- **The rejection is perpendicular to what it was rejected from** (cosine 0), 2D — for vectors
+    with `a·a ≠ 0` (i.e. `a` nonzero). -/
+theorem reject_perp {a b : G2} (ha : IsVector a) (hb : IsVector b) (haa : scalarProduct a a ≠ 0) :
     cos_between (sub b (proj a b)) a = 0 := by
-  simp only [cos_between, reject_perp_scalarProduct a b ha, zero_div]
+  simp only [cos_between, reject_perp_scalarProduct ha hb haa, zero_div]
 
 /-- **Recover `scalarProduct a b = 0` from `cos(θ) = 0`** (2D), for nonzero vectors. The nonzero guard excludes
     the junk `0/0` case (see the header), making `cos(θ) = 0` as strong as the dot primitive. -/
