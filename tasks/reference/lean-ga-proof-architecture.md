@@ -408,21 +408,20 @@ the leaves touch coordinates.** (Follow-up audit:
 `dot a b`, which is `inner a b`, is a multivector (eq. 1.21). For two vectors they hold
 the same number (`inner_vec`). The book, the Python (`a.dot(b).scalar_part()`, 110
 times, against 19 of `scalar_product(`) and Hestenes (`a · b`, eq. 1.1 to 1.8) all write
-the dot product for two vectors, and the Lean statements write `scalarProduct`: 168
+the dot product for two vectors, and the Lean statements wrote `scalarProduct`: 177
 theorems have it in their statement. Counted on 2027-01-01, by what each means:
 
 | Class | Theorems | Recommended form |
 | -- | -- | -- |
-| The dot product of two vectors is meant | 83 | (ii) or (iii), by use |
-| The same, and one operand has no theorem that it is a vector | 17 | (ii) or (iii), after that theorem exists |
+| The dot product of two vectors is meant | 100 | (ii) or (iii), by use |
 | About vectors, stated with no vector hypothesis | 21 | stays until its hypotheses are decided |
 | A law of the scalar product, for all multivectors | 21 | (i) stays |
-| The link between the two products | 15 | (i) stays |
+| The link between the two products | 24 | (i) stays |
 | The scalar product is meant (an operand is a product or a reverse) | 11 | (i) stays |
 
 The three forms a statement can take:
 
-- **(i) `scalarProduct a b`**, as now. 47 theorems keep it: the last three rows.
+- **(i) `scalarProduct a b`**. 56 theorems keep it: the last three rows.
 - **(ii) `dot a b`**, a multivector: `mul a b = add (dot a b) (wedge a b)`,
   `dot a b = zero`. It reads as the page does. 45 theorems, those whose every use is
   compared with zero or wrapped back into a multivector.
@@ -441,17 +440,19 @@ and the book's citations. A theorem about vectors carries the `IsVector` hypothe
 `dot` needs; one that a caller uses on a non-vector keeps form (i). A proof under form
 (iii) starts with `rw [dot_s_vec ha hb]` and then runs as it does now, so the 116
 theorems that use the product as a number (34 of them through `field_simp`) keep their
-proofs. Three links carry every restatement and are not in the library yet: `dot_vec`
-(`dot a b = scalar (scalarProduct a b)`), `dot_s_vec`
-(`(dot a b).s = scalarProduct a b`) and `dot_eq_zero_iff`; a sample of 16 restatements
-built with them.
+proofs. Three links carry every restatement, in `G1`, `G2` and `G3`, below `inner_vec`:
+`dot_vec` (`dot a b = scalar (scalarProduct a b)`), `dot_s_vec`
+(`(dot a b).s = scalarProduct a b`) and `dot_eq_zero_iff`
+(`dot a b = zero ↔ scalarProduct a b = 0`).
 
-What stands in the way of a restatement: both operands must be vectors by a hypothesis
-or a theorem. Six vector-valued operations have no such theorem (`reject`, `proj_plane`,
-`comb`, `segmentMidpoint`, `rotateFromToProj`, `rotorSandwich`), and 21 theorems about
-vectors carry no `IsVector` hypothesis.
+A restatement needs both operands to be vectors, by a hypothesis or by a theorem. Every
+vector-valued operation has its theorem (`isVector_proj`, `isVector_reject`,
+`isVector_proj_plane`, `isVector_cross`, `isVector_comb`, `isVector_segmentMidpoint`,
+`isVector_rotateFromToProj`, `isVector_rotorSandwich`, and those of the rotations and
+the reciprocal frame), so a proof calls it and does not derive the fact inline. A new
+vector-valued operation gets its `isVector_` theorem beside its definition.
 
-The table of all 168: `tasks/reference/lean-scalar-product-statements.md`. The
+The table of all 177: `tasks/reference/lean-scalar-product-statements.md`. The
 investigation, its sample and its closing questions:
 `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`. The
 follow-on tasks: `tasks/lean-dot-links-and-missing-vector-theorems.md`,

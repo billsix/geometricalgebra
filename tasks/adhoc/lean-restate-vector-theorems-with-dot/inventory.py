@@ -65,17 +65,14 @@ VECTOR_VALUED: dict[str, tuple[int, ...]] = {
     "rotXZ": (2,),
     "rotYZ": (2,),
     "sandwich": (1,),
-}
-# Operations whose value is a vector for vector arguments, with no theorem that says
-# so: each proof that needs the fact derives it inline.
-VECTOR_VALUED_WITHOUT_A_THEOREM: dict[str, tuple[int, ...]] = {
     "reject": (0, 1),
     "proj_plane": (0, 1, 2),
     "comb": (0, 1, 2),
     "segmentMidpoint": (0, 1),
-    "rotateFromToProj": (0, 1, 2),
+    "rotateFromToProj": (1,),
     "rotorSandwich": (1,),
 }
+VECTOR_VALUED_WITHOUT_A_THEOREM: dict[str, tuple[int, ...]] = {}
 # The operations that also take a plane, written as the wedge of two vectors, where
 # the tables above say "vector".
 TAKES_A_PLANE: frozenset[str] = frozenset({"reject", "dual"})

@@ -16,11 +16,11 @@ proofs/GacalcProofs/Bootstrap2D.lean:85:    `a·b + a∧b` by `mul_proj_eq_scala
 proofs/GacalcProofs/Bootstrap2D.lean:89:  rw [mul_proj_eq_scalarProduct ha hb han, mul_reject_eq_wedge ha hb han, mul_eq_scalarProduct_add_wedge ha hb]
 proofs/GacalcProofs/Bootstrap2D.lean:97:    rotPlane (scalarProduct a b / (magnitude a * magnitude b)) ((wedge a b).c12 / (magnitude a * magnitude b)) v
 proofs/GacalcProofs/Bootstrap2D.lean:102:  simp only [rotPlane, normalizeVec, smul, mul_table, scalarProduct, wedge_table, has, ha12, hbs, hb12, hvs, hv12]
-proofs/GacalcProofs/Bootstrap2D.lean:143:theorem rotateFromToProj_preserves_scalarProduct {a b u w : G2} (ha : IsVector a) (hb : IsVector b)
-proofs/GacalcProofs/Bootstrap2D.lean:145:    scalarProduct (rotateFromToProj a b u) (rotateFromToProj a b w) = scalarProduct u w := by
-proofs/GacalcProofs/Bootstrap2D.lean:148:  rw [rotPlane_preserves_scalarProduct _ _ (cs_unit_unalign hb hmb),
-proofs/GacalcProofs/Bootstrap2D.lean:149:    rotPlane_preserves_scalarProduct _ _ (cs_unit ha hma)]
-proofs/GacalcProofs/Bootstrap2D.lean:201:    rotPlane (scalarProduct a b / (magnitude a * magnitude b)) ((wedge a b).c12 / (magnitude a * magnitude b)) v
+proofs/GacalcProofs/Bootstrap2D.lean:149:theorem rotateFromToProj_preserves_scalarProduct {a b u w : G2} (ha : IsVector a) (hb : IsVector b)
+proofs/GacalcProofs/Bootstrap2D.lean:151:    scalarProduct (rotateFromToProj a b u) (rotateFromToProj a b w) = scalarProduct u w := by
+proofs/GacalcProofs/Bootstrap2D.lean:154:  rw [rotPlane_preserves_scalarProduct _ _ (cs_unit_unalign hb hmb),
+proofs/GacalcProofs/Bootstrap2D.lean:155:    rotPlane_preserves_scalarProduct _ _ (cs_unit ha hma)]
+proofs/GacalcProofs/Bootstrap2D.lean:207:    rotPlane (scalarProduct a b / (magnitude a * magnitude b)) ((wedge a b).c12 / (magnitude a * magnitude b)) v
 proofs/GacalcProofs/Contractions.lean:49:    leftContraction 1 1 a b = scalar (scalarProduct a b) := by
 proofs/GacalcProofs/Contractions.lean:52:  simp only [leftContraction, Nat.le_refl, ↓reduceIte, rVectorPart, mul_table, scalar, scalarProduct, zero,
 proofs/GacalcProofs/Contractions.lean:57:    rightContraction 1 1 a b = scalar (scalarProduct a b) := by
@@ -42,8 +42,11 @@ proofs/GacalcProofs/G1.lean:396:  simp only [mul_table, smul, scalarProduct, one
 proofs/GacalcProofs/G1.lean:404:theorem scalarProduct_vec (x y : ℝ) : scalarProduct (vec x) (vec y) = x * y := by simp only [scalarProduct, mul_table, vec]; ring
 proofs/GacalcProofs/G1.lean:411:    inner a b = smul (scalarProduct a b) one := by
 proofs/GacalcProofs/G1.lean:413:  simp only [inner_table, smul, scalarProduct, mul_table, one, ha, hb]; ext <;> ring
-proofs/GacalcProofs/G1.lean:416:theorem vec_mul_eq_scalarProduct_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) :
-proofs/GacalcProofs/G1.lean:417:    mul a b = add (smul (scalarProduct a b) one) (wedge a b) := by
+proofs/GacalcProofs/G1.lean:418:theorem dot_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : dot a b = smul (scalarProduct a b) one :=
+proofs/GacalcProofs/G1.lean:423:theorem dot_s_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : (dot a b).s = scalarProduct a b := by
+proofs/GacalcProofs/G1.lean:429:    dot a b = zero ↔ scalarProduct a b = 0 := by
+proofs/GacalcProofs/G1.lean:438:theorem vec_mul_eq_scalarProduct_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) :
+proofs/GacalcProofs/G1.lean:439:    mul a b = add (smul (scalarProduct a b) one) (wedge a b) := by
 proofs/GacalcProofs/G2.lean:36:    coordinate sum u₁*v₁ + u₂*v₂ (`scalarProduct_vec`), i.e. the general Euclidean dot
 proofs/GacalcProofs/G2.lean:377:    vectors it is the number `scalarProduct a b` as a scalar (`inner_vec`). -/
 proofs/GacalcProofs/G2.lean:383:noncomputable def scalarProduct (a b : G2) : ℝ := (mul a b).s
@@ -71,27 +74,30 @@ proofs/GacalcProofs/G2.lean:722:theorem scalarProduct_vec (a1 a2 b1 b2 : ℝ) : 
 proofs/GacalcProofs/G2.lean:723:  simp only [scalarProduct, mul_table, vec]; ring
 proofs/GacalcProofs/G2.lean:765:    inner a b = scalar (scalarProduct a b) := by
 proofs/GacalcProofs/G2.lean:768:  simp only [inner_table, scalar, scalarProduct, mul_table, has, ha12, hbs, hb12]; ext <;> ring
-proofs/GacalcProofs/G2.lean:772:    `a∧b`. The 2D twin of the 𝒢₃ `mul_eq_scalarProduct_add_wedge`. -/
-proofs/GacalcProofs/G2.lean:773:theorem mul_eq_scalarProduct_add_wedge {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-proofs/GacalcProofs/G2.lean:774:    mul a b = add (scalar (scalarProduct a b)) (wedge a b) := by
-proofs/GacalcProofs/G2.lean:777:  simp only [mul_table, wedge_table, scalar, scalarProduct, add]
-proofs/GacalcProofs/G2.lean:781:theorem mul_eq_wedge_of_perp {a b : G2} (ha : IsVector a) (hb : IsVector b) (h : scalarProduct a b = 0) :
-proofs/GacalcProofs/G2.lean:783:  rw [mul_eq_scalarProduct_add_wedge ha hb, h]
-proofs/GacalcProofs/G2.lean:789:theorem vec_anticomm_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
-proofs/GacalcProofs/G2.lean:791:  have hvu : scalarProduct v u = 0 := by rw [scalarProduct_comm v u]; exact h
-proofs/GacalcProofs/G2.lean:797:theorem scalarProduct_is_sym_part {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-proofs/GacalcProofs/G2.lean:798:    smul (1 / 2) (add (mul a b) (mul b a)) = scalar (scalarProduct a b) := by
-proofs/GacalcProofs/G2.lean:799:  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
-proofs/GacalcProofs/G2.lean:806:  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
-proofs/GacalcProofs/G2.lean:878:/-- `a · a = |a|²` for a vector `a` (2D twin of `G3.scalarProduct_self_vec_eq_normSq`). -/
-proofs/GacalcProofs/G2.lean:879:theorem scalarProduct_self_vec_eq_normSq {a : G2} (ha : IsVector a) : scalarProduct a a = normSq a := by
-proofs/GacalcProofs/G2.lean:881:  simp only [scalarProduct, normSq, mul_table, reverse_table, has, ha12]
-proofs/GacalcProofs/G2.lean:893:theorem normSq_add_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
-proofs/GacalcProofs/G2.lean:895:  rw [← scalarProduct_self_vec_eq_normSq (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
-proofs/GacalcProofs/G2.lean:896:    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
-proofs/GacalcProofs/G2.lean:901:theorem normSq_sub_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
-proofs/GacalcProofs/G2.lean:903:  rw [← scalarProduct_self_vec_eq_normSq (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
-proofs/GacalcProofs/G2.lean:904:    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
+proofs/GacalcProofs/G2.lean:773:theorem dot_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) : dot a b = scalar (scalarProduct a b) :=
+proofs/GacalcProofs/G2.lean:778:theorem dot_s_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) : (dot a b).s = scalarProduct a b := by
+proofs/GacalcProofs/G2.lean:784:    dot a b = zero ↔ scalarProduct a b = 0 := by
+proofs/GacalcProofs/G2.lean:794:    `a∧b`. The 2D twin of the 𝒢₃ `mul_eq_scalarProduct_add_wedge`. -/
+proofs/GacalcProofs/G2.lean:795:theorem mul_eq_scalarProduct_add_wedge {a b : G2} (ha : IsVector a) (hb : IsVector b) :
+proofs/GacalcProofs/G2.lean:796:    mul a b = add (scalar (scalarProduct a b)) (wedge a b) := by
+proofs/GacalcProofs/G2.lean:799:  simp only [mul_table, wedge_table, scalar, scalarProduct, add]
+proofs/GacalcProofs/G2.lean:803:theorem mul_eq_wedge_of_perp {a b : G2} (ha : IsVector a) (hb : IsVector b) (h : scalarProduct a b = 0) :
+proofs/GacalcProofs/G2.lean:805:  rw [mul_eq_scalarProduct_add_wedge ha hb, h]
+proofs/GacalcProofs/G2.lean:811:theorem vec_anticomm_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
+proofs/GacalcProofs/G2.lean:813:  have hvu : scalarProduct v u = 0 := by rw [scalarProduct_comm v u]; exact h
+proofs/GacalcProofs/G2.lean:819:theorem scalarProduct_is_sym_part {a b : G2} (ha : IsVector a) (hb : IsVector b) :
+proofs/GacalcProofs/G2.lean:820:    smul (1 / 2) (add (mul a b) (mul b a)) = scalar (scalarProduct a b) := by
+proofs/GacalcProofs/G2.lean:821:  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
+proofs/GacalcProofs/G2.lean:828:  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
+proofs/GacalcProofs/G2.lean:900:/-- `a · a = |a|²` for a vector `a` (2D twin of `G3.scalarProduct_self_vec_eq_normSq`). -/
+proofs/GacalcProofs/G2.lean:901:theorem scalarProduct_self_vec_eq_normSq {a : G2} (ha : IsVector a) : scalarProduct a a = normSq a := by
+proofs/GacalcProofs/G2.lean:903:  simp only [scalarProduct, normSq, mul_table, reverse_table, has, ha12]
+proofs/GacalcProofs/G2.lean:915:theorem normSq_add_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
+proofs/GacalcProofs/G2.lean:917:  rw [← scalarProduct_self_vec_eq_normSq (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
+proofs/GacalcProofs/G2.lean:918:    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
+proofs/GacalcProofs/G2.lean:923:theorem normSq_sub_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
+proofs/GacalcProofs/G2.lean:925:  rw [← scalarProduct_self_vec_eq_normSq (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
+proofs/GacalcProofs/G2.lean:926:    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
 proofs/GacalcProofs/G3.lean:541:    vectors it is the number `scalarProduct a b` as a scalar (`inner_vec`). -/
 proofs/GacalcProofs/G3.lean:546:noncomputable def scalarProduct (a b : G3) : ℝ := (mul a b).s
 proofs/GacalcProofs/G3.lean:875:theorem scalarProduct_comm (a b : G3) : scalarProduct a b = scalarProduct b a := by simp only [scalarProduct, mul_table]; ring
@@ -118,31 +124,34 @@ proofs/GacalcProofs/G3.lean:904:    scalarProduct (vec a1 a2 a3) (vec b1 b2 b3) 
 proofs/GacalcProofs/G3.lean:905:  simp only [scalarProduct, mul_table, vec]; ring
 proofs/GacalcProofs/G3.lean:1029:    inner a b = scalar (scalarProduct a b) := by
 proofs/GacalcProofs/G3.lean:1032:  simp only [inner_table, scalar, zero, scalarProduct, mul_table, has, ha12, ha13, ha23, ha123, hbs, hb12,
-proofs/GacalcProofs/G3.lean:1039:theorem mul_eq_scalarProduct_add_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-proofs/GacalcProofs/G3.lean:1040:    mul a b = add (scalar (scalarProduct a b)) (wedge a b) := by
-proofs/GacalcProofs/G3.lean:1043:  simp only [mul_table, wedge_table, scalar, zero, scalarProduct, add]
-proofs/GacalcProofs/G3.lean:1050:theorem mul_eq_wedge_of_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (h : scalarProduct a b = 0) :
-proofs/GacalcProofs/G3.lean:1052:  rw [mul_eq_scalarProduct_add_wedge ha hb, h]
-proofs/GacalcProofs/G3.lean:1063:theorem vec_anticomm_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (h : scalarProduct a b = 0) :
-proofs/GacalcProofs/G3.lean:1065:  have hba : scalarProduct b a = 0 := by rw [scalarProduct_comm b a]; exact h
-proofs/GacalcProofs/G3.lean:1075:theorem scalarProduct_self_vec_eq_normSq {a : G3} (ha : IsVector a) : scalarProduct a a = normSq a := by
-proofs/GacalcProofs/G3.lean:1077:  simp only [scalarProduct, normSq, mul_table, reverse_table, ha12, ha13, ha23, ha123]
-proofs/GacalcProofs/G3.lean:1088:theorem normSq_add_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
-proofs/GacalcProofs/G3.lean:1090:  rw [← scalarProduct_self_vec_eq_normSq (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
-proofs/GacalcProofs/G3.lean:1091:    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
-proofs/GacalcProofs/G3.lean:1096:theorem normSq_sub_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
-proofs/GacalcProofs/G3.lean:1098:  rw [← scalarProduct_self_vec_eq_normSq (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
-proofs/GacalcProofs/G3.lean:1099:    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
-proofs/GacalcProofs/G3.lean:1105:theorem scalarProduct_is_sym_part {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-proofs/GacalcProofs/G3.lean:1106:    smul (1 / 2) (add (mul a b) (mul b a)) = scalar (scalarProduct a b) := by
-proofs/GacalcProofs/G3.lean:1107:  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
-proofs/GacalcProofs/G3.lean:1114:  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
-proofs/GacalcProofs/GeometryObjects2D.lean:92:    normSq (sub p a) = normSq (sub p b) ↔ scalarProduct (sub p (segmentMidpoint a b)) (sub b a) = 0 := by
-proofs/GacalcProofs/GeometryObjects2D.lean:98:      = 2 * scalarProduct (sub p (segmentMidpoint a b)) (sub b a) := by
-proofs/GacalcProofs/GeometryObjects2D.lean:99:    rw [← scalarProduct_self_vec_eq_normSq (hp.sub ha), ← scalarProduct_self_vec_eq_normSq (hp.sub hb), ea, eb]
-proofs/GacalcProofs/GeometryObjects2D.lean:100:    simp only [scalarProduct_add_left, scalarProduct_add_right, scalarProduct_sub_left (sub p (segmentMidpoint a b)) (smul _ _),
-proofs/GacalcProofs/GeometryObjects2D.lean:101:      scalarProduct_sub_right _ (sub p (segmentMidpoint a b)) (smul _ _), scalarProduct_smul_left, scalarProduct_smul_right]
-proofs/GacalcProofs/GeometryObjects2D.lean:102:    rw [scalarProduct_comm (sub b a) (sub p (segmentMidpoint a b))]
+proofs/GacalcProofs/G3.lean:1038:theorem dot_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) : dot a b = scalar (scalarProduct a b) :=
+proofs/GacalcProofs/G3.lean:1043:theorem dot_s_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) : (dot a b).s = scalarProduct a b := by
+proofs/GacalcProofs/G3.lean:1049:    dot a b = zero ↔ scalarProduct a b = 0 := by
+proofs/GacalcProofs/G3.lean:1061:theorem mul_eq_scalarProduct_add_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+proofs/GacalcProofs/G3.lean:1062:    mul a b = add (scalar (scalarProduct a b)) (wedge a b) := by
+proofs/GacalcProofs/G3.lean:1065:  simp only [mul_table, wedge_table, scalar, zero, scalarProduct, add]
+proofs/GacalcProofs/G3.lean:1072:theorem mul_eq_wedge_of_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (h : scalarProduct a b = 0) :
+proofs/GacalcProofs/G3.lean:1074:  rw [mul_eq_scalarProduct_add_wedge ha hb, h]
+proofs/GacalcProofs/G3.lean:1085:theorem vec_anticomm_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (h : scalarProduct a b = 0) :
+proofs/GacalcProofs/G3.lean:1087:  have hba : scalarProduct b a = 0 := by rw [scalarProduct_comm b a]; exact h
+proofs/GacalcProofs/G3.lean:1097:theorem scalarProduct_self_vec_eq_normSq {a : G3} (ha : IsVector a) : scalarProduct a a = normSq a := by
+proofs/GacalcProofs/G3.lean:1099:  simp only [scalarProduct, normSq, mul_table, reverse_table, ha12, ha13, ha23, ha123]
+proofs/GacalcProofs/G3.lean:1110:theorem normSq_add_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
+proofs/GacalcProofs/G3.lean:1112:  rw [← scalarProduct_self_vec_eq_normSq (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
+proofs/GacalcProofs/G3.lean:1113:    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
+proofs/GacalcProofs/G3.lean:1118:theorem normSq_sub_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
+proofs/GacalcProofs/G3.lean:1120:  rw [← scalarProduct_self_vec_eq_normSq (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
+proofs/GacalcProofs/G3.lean:1121:    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
+proofs/GacalcProofs/G3.lean:1127:theorem scalarProduct_is_sym_part {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+proofs/GacalcProofs/G3.lean:1128:    smul (1 / 2) (add (mul a b) (mul b a)) = scalar (scalarProduct a b) := by
+proofs/GacalcProofs/G3.lean:1129:  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
+proofs/GacalcProofs/G3.lean:1136:  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
+proofs/GacalcProofs/GeometryObjects2D.lean:97:    normSq (sub p a) = normSq (sub p b) ↔ scalarProduct (sub p (segmentMidpoint a b)) (sub b a) = 0 := by
+proofs/GacalcProofs/GeometryObjects2D.lean:103:      = 2 * scalarProduct (sub p (segmentMidpoint a b)) (sub b a) := by
+proofs/GacalcProofs/GeometryObjects2D.lean:104:    rw [← scalarProduct_self_vec_eq_normSq (hp.sub ha), ← scalarProduct_self_vec_eq_normSq (hp.sub hb), ea, eb]
+proofs/GacalcProofs/GeometryObjects2D.lean:105:    simp only [scalarProduct_add_left, scalarProduct_add_right, scalarProduct_sub_left (sub p (segmentMidpoint a b)) (smul _ _),
+proofs/GacalcProofs/GeometryObjects2D.lean:106:      scalarProduct_sub_right _ (sub p (segmentMidpoint a b)) (smul _ _), scalarProduct_smul_left, scalarProduct_smul_right]
+proofs/GacalcProofs/GeometryObjects2D.lean:107:    rw [scalarProduct_comm (sub b a) (sub p (segmentMidpoint a b))]
 proofs/GacalcProofs/Gn.lean:410:    spelling of `inner_product`. For two vectors it is `scalarProduct a b • 1` (`inner_vec`). -/
 proofs/GacalcProofs/Gn.lean:415:noncomputable def scalarProduct (a b : Gn n) : ℝ := (a * b) ∅
 proofs/GacalcProofs/Gn.lean:441:theorem mul_eq_scalarProduct_add_wedge {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
@@ -367,10 +376,10 @@ proofs/GacalcProofs/NaturalBasis2D.lean:124:    rotPlane_preserves_scalarProduct
 proofs/GacalcProofs/NaturalBasis2D.lean:169:  simp only [scalarProduct, mul_table, smul, vec]
 proofs/GacalcProofs/NaturalBasis2D.lean:258:      = sub (mul (vec b1 b2) (vec a1 a2)) (scalar (scalarProduct (vec b1 b2) (vec a1 a2))) := by
 proofs/GacalcProofs/NaturalBasis2D.lean:259:    rw [mul_eq_scalarProduct_add_wedge (isVector_vec b1 b2) (isVector_vec a1 a2)]
-proofs/GacalcProofs/NaturalBasis2D.lean:285:    scalarProduct (proj a b) (reject a b) = 0 := by
-proofs/GacalcProofs/NaturalBasis2D.lean:286:  have hdaa : scalarProduct a a ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq ha]; exact han
-proofs/GacalcProofs/NaturalBasis2D.lean:287:  rw [reject_vec_eq ha hb han, scalarProduct_comm]
-proofs/GacalcProofs/NaturalBasis2D.lean:289:  rw [scalarProduct_smul_right, reject_perp_scalarProduct ha hb hdaa, MulZeroClass.mul_zero]
+proofs/GacalcProofs/NaturalBasis2D.lean:291:    scalarProduct (proj a b) (reject a b) = 0 := by
+proofs/GacalcProofs/NaturalBasis2D.lean:292:  have hdaa : scalarProduct a a ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq ha]; exact han
+proofs/GacalcProofs/NaturalBasis2D.lean:293:  rw [reject_vec_eq ha hb han, scalarProduct_comm]
+proofs/GacalcProofs/NaturalBasis2D.lean:295:  rw [scalarProduct_smul_right, reject_perp_scalarProduct ha hb hdaa, MulZeroClass.mul_zero]
 proofs/GacalcProofs/PlaneRotation3D.lean:162:  simp only [scalarProduct, normSq, add, zero, smul, inner_vb, mul_table, vec, reverse_table, his, hi1, hi2, hi3, hi123, hvs,
 proofs/GacalcProofs/Predicates2D.lean:7:    product `scalarProduct` (⟨A B⟩₀, defined in `Versor2D.lean`) over an arbitrary vector (`IsVector`),
 proofs/GacalcProofs/Predicates2D.lean:11:-- twin: GacalcProofs.G2.dual_perp_scalarProduct
@@ -424,20 +433,20 @@ proofs/GacalcProofs/Projection3D.lean:112:  rw [mul_eq_scalarProduct_add_wedge h
 proofs/GacalcProofs/Projection3D.lean:135:  have hsplit : wedge b a = sub (mul b a) (scalar (scalarProduct b a)) := by
 proofs/GacalcProofs/Projection3D.lean:136:    rw [mul_eq_scalarProduct_add_wedge hb_isv ha_isv]; simp only [sub, add, scalar, zero]; ext <;> ring
 proofs/GacalcProofs/Projection3D.lean:141:  rw [proj_eq_scalarProduct_mul_inverse ha_isv hb_isv, GacalcProofs.G3.scalar_mul]
-proofs/GacalcProofs/Projection3D.lean:146:    scalarProduct (proj a b) (reject a b) = 0 := by
-proofs/GacalcProofs/Projection3D.lean:147:  have hdaa : scalarProduct a a ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq ha]; exact han
-proofs/GacalcProofs/Projection3D.lean:148:  rw [reject_vec_eq ha hb han, scalarProduct_comm]
-proofs/GacalcProofs/Projection3D.lean:150:  rw [scalarProduct_smul_right, reject_perp_scalarProduct ha hb hdaa, MulZeroClass.mul_zero]
-proofs/GacalcProofs/Projection3D.lean:177:    nondegenerate plane (`dual(a∧b) · dual(a∧b) ≠ 0`). This is exactly `reject_perp_scalarProduct`
-proofs/GacalcProofs/Projection3D.lean:179:theorem proj_plane_perp_normal_scalarProduct {a b c : G3} (ha : IsVector a) (hb : IsVector b)
-proofs/GacalcProofs/Projection3D.lean:180:    (hc : IsVector c) (hn : scalarProduct (dual (wedge a b)) (dual (wedge a b)) ≠ 0) :
-proofs/GacalcProofs/Projection3D.lean:181:    scalarProduct (proj_plane a b c) (dual (wedge a b)) = 0 := by
-proofs/GacalcProofs/Projection3D.lean:183:  exact reject_perp_scalarProduct (isVector_dual_of_isBivector (isBivector_wedge ha hb)) hc hn
-proofs/GacalcProofs/Projection3D.lean:190:    component. It is **not** the scalar `scalarProduct` (which is `⟨A B⟩₀`, identically 0 here) and **not** the
-proofs/GacalcProofs/Projection3D.lean:222:    `mul_eq_scalarProduct_add_wedge`. -/
-proofs/GacalcProofs/Projection3D.lean:253:  have hd2 : scalarProduct (dual B) (dual B) = B.c12 ^ 2 + B.c13 ^ 2 + B.c23 ^ 2 := by
-proofs/GacalcProofs/Projection3D.lean:254:    simp only [scalarProduct, dual, I_inv, mul_table, hBs, hB1, hB2, hB3, hB123]; ring
-proofs/GacalcProofs/Projection3D.lean:257:  simp only [dual, I_inv, wedge_table, mul_table, reverse_table, smul, scalarProduct, hBs, hB1, hB2, hB3, hB123,
+proofs/GacalcProofs/Projection3D.lean:152:    scalarProduct (proj a b) (reject a b) = 0 := by
+proofs/GacalcProofs/Projection3D.lean:153:  have hdaa : scalarProduct a a ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq ha]; exact han
+proofs/GacalcProofs/Projection3D.lean:154:  rw [reject_vec_eq ha hb han, scalarProduct_comm]
+proofs/GacalcProofs/Projection3D.lean:156:  rw [scalarProduct_smul_right, reject_perp_scalarProduct ha hb hdaa, MulZeroClass.mul_zero]
+proofs/GacalcProofs/Projection3D.lean:189:    nondegenerate plane (`dual(a∧b) · dual(a∧b) ≠ 0`). This is exactly `reject_perp_scalarProduct`
+proofs/GacalcProofs/Projection3D.lean:191:theorem proj_plane_perp_normal_scalarProduct {a b c : G3} (ha : IsVector a) (hb : IsVector b)
+proofs/GacalcProofs/Projection3D.lean:192:    (hc : IsVector c) (hn : scalarProduct (dual (wedge a b)) (dual (wedge a b)) ≠ 0) :
+proofs/GacalcProofs/Projection3D.lean:193:    scalarProduct (proj_plane a b c) (dual (wedge a b)) = 0 := by
+proofs/GacalcProofs/Projection3D.lean:195:  exact reject_perp_scalarProduct (isVector_dual_of_isBivector (isBivector_wedge ha hb)) hc hn
+proofs/GacalcProofs/Projection3D.lean:202:    component. It is **not** the scalar `scalarProduct` (which is `⟨A B⟩₀`, identically 0 here) and **not** the
+proofs/GacalcProofs/Projection3D.lean:234:    `mul_eq_scalarProduct_add_wedge`. -/
+proofs/GacalcProofs/Projection3D.lean:265:  have hd2 : scalarProduct (dual B) (dual B) = B.c12 ^ 2 + B.c13 ^ 2 + B.c23 ^ 2 := by
+proofs/GacalcProofs/Projection3D.lean:266:    simp only [scalarProduct, dual, I_inv, mul_table, hBs, hB1, hB2, hB3, hB123]; ring
+proofs/GacalcProofs/Projection3D.lean:269:  simp only [dual, I_inv, wedge_table, mul_table, reverse_table, smul, scalarProduct, hBs, hB1, hB2, hB3, hB123,
 proofs/GacalcProofs/ProjectionRotation3D.lean:42:  exact hpn (le_antisymm (by nlinarith [sq_nonneg (scalarProduct f t)]) (normSq_nonneg (wedge f t)))
 proofs/GacalcProofs/ProjectionRotation3D.lean:49:  exact hpn (le_antisymm (by nlinarith [sq_nonneg (scalarProduct f t)]) (normSq_nonneg (wedge f t)))
 proofs/GacalcProofs/ProjectionRotation3D.lean:180:      = scalarProduct x y * scalarProduct z w - scalarProduct x z * scalarProduct y w + scalarProduct x w * scalarProduct y z := by
@@ -502,117 +511,117 @@ proofs/GacalcProofs/ReciprocalFrame2D.lean:345:  ⟨scalarProduct_reject_self ha
 proofs/GacalcProofs/ReciprocalFrame2D.lean:352:    a2 = add (smul (scalarProduct a1 a2 / normSq a1) a1)
 proofs/GacalcProofs/ReciprocalFrame2D.lean:353:      (smul (scalarProduct (reject a1 a2) a2 / normSq (reject a1 a2)) (reject a1 a2)) := by
 proofs/GacalcProofs/ReciprocalFrame2D.lean:360:  rw [scalarProduct_reject_second ha1 ha2 hA, div_self hw2, reject_vec hn, normSq_vec, scalarProduct_vec]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:51:noncomputable def frameMap (a1 a2 a3 x : G3) : G3 := comb a1 a2 a3 (scalarProduct x e_1) (scalarProduct x e_2) (scalarProduct x e_3)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:55:  comb e_1 e_2 e_3 (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y) (scalarProduct (recip3 a1 a2 a3) y)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:59:  scalarProduct (reject (wedge a1 a2) a3) y / normSq (reject (wedge a1 a2) a3)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:63:  scalarProduct (reject a1 a2) (sub y (smul (peelLast a1 a2 a3 y) a3)) / normSq (reject a1 a2)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:67:  scalarProduct a1 (sub (sub y (smul (peelLast a1 a2 a3 y) a3)) (smul (peelMid a1 a2 a3 y) a2)) / normSq a1
-proofs/GacalcProofs/ReciprocalFrame3D.lean:213:-- twin: GacalcProofs.G3.scalarProduct_recip_kronecker
-proofs/GacalcProofs/ReciprocalFrame3D.lean:215:theorem scalarProduct_recip_kronecker {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:217:    (scalarProduct (recip1 a1 a2 a3) a1 = 1 ∧ scalarProduct (recip1 a1 a2 a3) a2 = 0 ∧ scalarProduct (recip1 a1 a2 a3) a3 = 0) ∧
-proofs/GacalcProofs/ReciprocalFrame3D.lean:218:    (scalarProduct (recip2 a1 a2 a3) a1 = 0 ∧ scalarProduct (recip2 a1 a2 a3) a2 = 1 ∧ scalarProduct (recip2 a1 a2 a3) a3 = 0) ∧
-proofs/GacalcProofs/ReciprocalFrame3D.lean:219:    (scalarProduct (recip3 a1 a2 a3) a1 = 0 ∧ scalarProduct (recip3 a1 a2 a3) a2 = 0 ∧ scalarProduct (recip3 a1 a2 a3) a3 = 1) := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:225:  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp only [scalarProduct_vec] <;> field_simp <;>
-proofs/GacalcProofs/ReciprocalFrame3D.lean:232:    comb a1 a2 a3 (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y) (scalarProduct (recip3 a1 a2 a3) y)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:240:  simp only [scalarProduct_vec]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:246:    comb (recip1 a1 a2 a3) (recip2 a1 a2 a3) (recip3 a1 a2 a3) (scalarProduct a1 y) (scalarProduct a2 y) (scalarProduct a3 y)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:254:  simp only [scalarProduct_vec]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:261:theorem coord1_of_perp {a1 a2 a3 m : G3} (x1 x2 x3 : ℝ) (hm2 : scalarProduct m a2 = 0) (hm3 : scalarProduct m a3 = 0)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:262:    (hm1 : scalarProduct m a1 ≠ 0) : scalarProduct m (comb a1 a2 a3 x1 x2 x3) / scalarProduct m a1 = x1 := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:263:  simp only [comb, scalarProduct_add_right, scalarProduct_smul_right, hm2, hm3]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:267:theorem coord2_of_perp {a1 a2 a3 m : G3} (x1 x2 x3 : ℝ) (hm1 : scalarProduct m a1 = 0) (hm3 : scalarProduct m a3 = 0)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:268:    (hm2 : scalarProduct m a2 ≠ 0) : scalarProduct m (comb a1 a2 a3 x1 x2 x3) / scalarProduct m a2 = x2 := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:269:  simp only [comb, scalarProduct_add_right, scalarProduct_smul_right, hm1, hm3]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:273:theorem coord3_of_perp {a1 a2 a3 m : G3} (x1 x2 x3 : ℝ) (hm1 : scalarProduct m a1 = 0) (hm2 : scalarProduct m a2 = 0)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:274:    (hm3 : scalarProduct m a3 ≠ 0) : scalarProduct m (comb a1 a2 a3 x1 x2 x3) / scalarProduct m a3 = x3 := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:275:  simp only [comb, scalarProduct_add_right, scalarProduct_smul_right, hm1, hm2]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:284:    (hm2 : scalarProduct m a2 = 0) (hm3 : scalarProduct m a3 = 0) (hm1 : scalarProduct m a1 ≠ 0) :
-proofs/GacalcProofs/ReciprocalFrame3D.lean:285:    recip1 a1 a2 a3 = smul (1 / scalarProduct m a1) m := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:287:  rw [scalarProduct_comm a1 m, scalarProduct_comm a2 m, scalarProduct_comm a3 m, hm2, hm3] at h
-proofs/GacalcProofs/ReciprocalFrame3D.lean:288:  generalize hc : scalarProduct m a1 = c at hm1 h ⊢
-proofs/GacalcProofs/ReciprocalFrame3D.lean:294:    (hm1 : scalarProduct m a1 = 0) (hm3 : scalarProduct m a3 = 0) (hm2 : scalarProduct m a2 ≠ 0) :
-proofs/GacalcProofs/ReciprocalFrame3D.lean:295:    recip2 a1 a2 a3 = smul (1 / scalarProduct m a2) m := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:297:  rw [scalarProduct_comm a1 m, scalarProduct_comm a2 m, scalarProduct_comm a3 m, hm1, hm3] at h
-proofs/GacalcProofs/ReciprocalFrame3D.lean:298:  generalize hc : scalarProduct m a2 = c at hm2 h ⊢
-proofs/GacalcProofs/ReciprocalFrame3D.lean:304:    (hm1 : scalarProduct m a1 = 0) (hm2 : scalarProduct m a2 = 0) (hm3 : scalarProduct m a3 ≠ 0) :
-proofs/GacalcProofs/ReciprocalFrame3D.lean:305:    recip3 a1 a2 a3 = smul (1 / scalarProduct m a3) m := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:307:  rw [scalarProduct_comm a1 m, scalarProduct_comm a2 m, scalarProduct_comm a3 m, hm1, hm2] at h
-proofs/GacalcProofs/ReciprocalFrame3D.lean:308:  generalize hc : scalarProduct m a3 = c at hm3 h ⊢
-proofs/GacalcProofs/ReciprocalFrame3D.lean:320:    scalarProduct (reject (wedge a1 a2) a3) a1 = 0 ∧ scalarProduct (reject (wedge a1 a2) a3) a2 = 0 ∧
-proofs/GacalcProofs/ReciprocalFrame3D.lean:321:      scalarProduct (reject (wedge a1 a2) a3) a3 = normSq (reject (wedge a1 a2) a3) := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:328:  · rw [scalarProduct_vec]; field_simp; ring
-proofs/GacalcProofs/ReciprocalFrame3D.lean:329:  · rw [scalarProduct_vec]; field_simp; ring
-proofs/GacalcProofs/ReciprocalFrame3D.lean:330:  · rw [scalarProduct_vec]; field_simp; simp only [det3]; ring
-proofs/GacalcProofs/ReciprocalFrame3D.lean:336:    scalarProduct (reject (wedge a1 a2) a3) a1 = 0 ∧ scalarProduct (reject (wedge a1 a2) a3) a2 = 0 ∧
-proofs/GacalcProofs/ReciprocalFrame3D.lean:337:      scalarProduct (reject (wedge a1 a2) a3) a3 = normSq (reject (wedge a1 a2) a3) ∧
-proofs/GacalcProofs/ReciprocalFrame3D.lean:346:  · rw [scalarProduct_vec]; field_simp; ring
-proofs/GacalcProofs/ReciprocalFrame3D.lean:347:  · rw [scalarProduct_vec]; field_simp; ring
-proofs/GacalcProofs/ReciprocalFrame3D.lean:348:  · rw [scalarProduct_vec]; field_simp; simp only [det3]; ring
-proofs/GacalcProofs/ReciprocalFrame3D.lean:354:    scalarProduct (reject a1 a2) a1 = 0 ∧ scalarProduct (reject a1 a2) a2 = normSq (reject a1 a2) ∧
-proofs/GacalcProofs/ReciprocalFrame3D.lean:363:  · rw [scalarProduct_vec]; field_simp; ring
-proofs/GacalcProofs/ReciprocalFrame3D.lean:364:  · rw [scalarProduct_vec]; field_simp; simp only [crossSq]; ring
-proofs/GacalcProofs/ReciprocalFrame3D.lean:383:  have hww : scalarProduct (reject (vec p1 p2 p3) (vec r1 r2 r3)) (reject (vec p1 p2 p3) (vec r1 r2 r3))
-proofs/GacalcProofs/ReciprocalFrame3D.lean:385:    rw [scalarProduct_self_vec_eq_normSq hwv, hw]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:389:  simp only [scalarProduct_vec]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:398:      = scalarProduct (reject (wedge a1 a2) a3) y / scalarProduct (reject (wedge a1 a2) a3) a3 := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:405:      = scalarProduct (reject a1 a2) (sub y (smul (peelLast a1 a2 a3 y) a3)) / scalarProduct (reject a1 a2) a2 := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:411:      = scalarProduct a1 (sub (sub y (smul (peelLast a1 a2 a3 y) a3)) (smul (peelMid a1 a2 a3 y) a2))
-proofs/GacalcProofs/ReciprocalFrame3D.lean:412:          / scalarProduct a1 a1 := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:413:  rw [peelFirst, scalarProduct_self_vec_eq_normSq ha1]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:439:  have h11 : scalarProduct a1 a1 = normSq a1 := scalarProduct_self_vec_eq_normSq ha1
-proofs/GacalcProofs/ReciprocalFrame3D.lean:441:    simp only [peelLast, comb, scalarProduct_add_right, scalarProduct_smul_right, h31, h32, h33]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:446:    simp only [comb, scalarProduct_sub_right, scalarProduct_add_right, scalarProduct_smul_right, h21, h22]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:451:    simp only [comb, scalarProduct_sub_right, scalarProduct_add_right, scalarProduct_smul_right, h11]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:457:theorem comb_basis_scalarProduct {x : G3} (hx : IsVector x) :
-proofs/GacalcProofs/ReciprocalFrame3D.lean:458:    comb e_1 e_2 e_3 (scalarProduct x e_1) (scalarProduct x e_2) (scalarProduct x e_3) = x := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:460:  ext <;> simp only [comb, add, smul, scalarProduct, mul_table, vec, e_1, e_2, e_3] <;> ring
-proofs/GacalcProofs/ReciprocalFrame3D.lean:463:theorem scalarProduct_comb_basis (x1 x2 x3 : ℝ) :
-proofs/GacalcProofs/ReciprocalFrame3D.lean:464:    scalarProduct (comb e_1 e_2 e_3 x1 x2 x3) e_1 = x1 ∧ scalarProduct (comb e_1 e_2 e_3 x1 x2 x3) e_2 = x2 ∧
-proofs/GacalcProofs/ReciprocalFrame3D.lean:465:      scalarProduct (comb e_1 e_2 e_3 x1 x2 x3) e_3 = x3 := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:466:  refine ⟨?_, ?_, ?_⟩ <;> simp only [comb, add, smul, scalarProduct, mul_table, e_1, e_2, e_3] <;> ring
-proofs/GacalcProofs/ReciprocalFrame3D.lean:472:  rw [frameMap, invPeel_comb ha1 ha2 ha3 hA, comb_basis_scalarProduct hx]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:478:      = comb e_1 e_2 e_3 (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:479:          (scalarProduct (recip3 a1 a2 a3) y) := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:480:  have key := invPeel_comb ha1 ha2 ha3 hA (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:481:    (scalarProduct (recip3 a1 a2 a3) y)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:488:  obtain ⟨d1, d2, d3⟩ := scalarProduct_comb_basis (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:489:    (scalarProduct (recip3 a1 a2 a3) y)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:497:  obtain ⟨d1, d2, d3⟩ := scalarProduct_comb_basis (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:498:    (scalarProduct (recip3 a1 a2 a3) y)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:507:    scalarProduct_recip_kronecker ha1 ha2 ha3 hA
-proofs/GacalcProofs/ReciprocalFrame3D.lean:508:  conv_rhs => rw [← comb_basis_scalarProduct hx]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:510:  simp only [comb, scalarProduct_add_right, scalarProduct_smul_right]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:527:-- twin: GacalcProofs.G3.scalarProduct_reject_plane_reject_line
-proofs/GacalcProofs/ReciprocalFrame3D.lean:531:theorem scalarProduct_reject_plane_reject_line {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:533:    scalarProduct (reject (wedge a1 a2) a3) (reject a1 a2) = 0 := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:539:  rw [reject_plane_vec hC, reject_line_vec hn, scalarProduct_vec]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:549:    scalarProduct (reject a1 a2) a1 = 0 ∧ scalarProduct (reject (wedge a1 a2) a3) a1 = 0 ∧
-proofs/GacalcProofs/ReciprocalFrame3D.lean:550:      scalarProduct (reject (wedge a1 a2) a3) a2 = 0 ∧ scalarProduct a1 a1 = normSq a1 ∧
-proofs/GacalcProofs/ReciprocalFrame3D.lean:551:      scalarProduct (reject a1 a2) a2 = normSq (reject a1 a2) ∧
-proofs/GacalcProofs/ReciprocalFrame3D.lean:552:      scalarProduct (reject (wedge a1 a2) a3) a3 = normSq (reject (wedge a1 a2) a3) := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:555:  exact ⟨h21, h31, h32, scalarProduct_self_vec_eq_normSq ha1, h22, h33⟩
-proofs/GacalcProofs/ReciprocalFrame3D.lean:563:    a2 = add (smul (scalarProduct a1 a2 / normSq a1) a1)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:564:      (smul (scalarProduct (reject a1 a2) a2 / normSq (reject a1 a2)) (reject a1 a2)) := by
-proofs/GacalcProofs/ReciprocalFrame3D.lean:571:  rw [reject_line_vec hn, normSq_vec, scalarProduct_vec]
-proofs/GacalcProofs/ReciprocalFrame3D.lean:580:    a3 = add (add (smul (scalarProduct a1 a3 / normSq a1) a1)
-proofs/GacalcProofs/ReciprocalFrame3D.lean:581:        (smul (scalarProduct (reject a1 a2) a3 / normSq (reject a1 a2)) (reject a1 a2)))
-proofs/GacalcProofs/ReciprocalFrame3D.lean:582:      (smul (scalarProduct (reject (wedge a1 a2) a3) a3 / normSq (reject (wedge a1 a2) a3))
-proofs/GacalcProofs/ReciprocalFrame3D.lean:592:    ← scalarProduct_self_vec_eq_normSq ha1, ← scalarProduct_self_vec_eq_normSq hw2v, scalarProduct_comm a1 a3,
-proofs/GacalcProofs/ReciprocalFrame3D.lean:593:    scalarProduct_comm (reject a1 a2) a3]
-proofs/GacalcProofs/Reflect.lean:45:  have hdd : scalarProduct d d ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
-proofs/GacalcProofs/Reflect.lean:53:    vec_anticomm_perp hd_isv hrv (by rw [scalarProduct_comm]; exact reject_perp_scalarProduct hd_isv hv_isv hdd)
-proofs/GacalcProofs/Reflect.lean:75:  have hdd : scalarProduct d d ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
-proofs/GacalcProofs/Reflect.lean:76:  have hdp : scalarProduct (proj d v) d = scalarProduct v d := by
-proofs/GacalcProofs/Reflect.lean:77:    rw [proj_vec_eq hd_isv hv_isv, scalarProduct_smul_left]; field_simp
-proofs/GacalcProofs/Reflect.lean:79:    have e : scalarProduct (sub (smul 2 (proj d v)) v) d = scalarProduct v d := by
-proofs/GacalcProofs/Reflect.lean:80:      rw [scalarProduct_sub_left, scalarProduct_smul_left, hdp]; ring
-proofs/GacalcProofs/Reflect.lean:168:  have hdd : scalarProduct d d ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
-proofs/GacalcProofs/Reflect.lean:176:    vec_anticomm_perp hd_isv hrv (by rw [scalarProduct_comm]; exact reject_perp_scalarProduct hd_isv hv_isv hdd)
-proofs/GacalcProofs/Reflect.lean:205:  have hdd : scalarProduct d d ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
-proofs/GacalcProofs/Reflect.lean:206:  have hdp : scalarProduct (proj d v) d = scalarProduct v d := by
-proofs/GacalcProofs/Reflect.lean:207:    rw [proj_vec_eq hd_isv hv_isv, scalarProduct_smul_left]; field_simp
-proofs/GacalcProofs/Reflect.lean:209:    have e : scalarProduct (sub (smul 2 (proj d v)) v) d = scalarProduct v d := by
-proofs/GacalcProofs/Reflect.lean:210:      rw [scalarProduct_sub_left, scalarProduct_smul_left, hdp]; ring
+proofs/GacalcProofs/ReciprocalFrame3D.lean:56:noncomputable def frameMap (a1 a2 a3 x : G3) : G3 := comb a1 a2 a3 (scalarProduct x e_1) (scalarProduct x e_2) (scalarProduct x e_3)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:60:  comb e_1 e_2 e_3 (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y) (scalarProduct (recip3 a1 a2 a3) y)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:64:  scalarProduct (reject (wedge a1 a2) a3) y / normSq (reject (wedge a1 a2) a3)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:68:  scalarProduct (reject a1 a2) (sub y (smul (peelLast a1 a2 a3 y) a3)) / normSq (reject a1 a2)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:72:  scalarProduct a1 (sub (sub y (smul (peelLast a1 a2 a3 y) a3)) (smul (peelMid a1 a2 a3 y) a2)) / normSq a1
+proofs/GacalcProofs/ReciprocalFrame3D.lean:218:-- twin: GacalcProofs.G3.scalarProduct_recip_kronecker
+proofs/GacalcProofs/ReciprocalFrame3D.lean:220:theorem scalarProduct_recip_kronecker {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:222:    (scalarProduct (recip1 a1 a2 a3) a1 = 1 ∧ scalarProduct (recip1 a1 a2 a3) a2 = 0 ∧ scalarProduct (recip1 a1 a2 a3) a3 = 0) ∧
+proofs/GacalcProofs/ReciprocalFrame3D.lean:223:    (scalarProduct (recip2 a1 a2 a3) a1 = 0 ∧ scalarProduct (recip2 a1 a2 a3) a2 = 1 ∧ scalarProduct (recip2 a1 a2 a3) a3 = 0) ∧
+proofs/GacalcProofs/ReciprocalFrame3D.lean:224:    (scalarProduct (recip3 a1 a2 a3) a1 = 0 ∧ scalarProduct (recip3 a1 a2 a3) a2 = 0 ∧ scalarProduct (recip3 a1 a2 a3) a3 = 1) := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:230:  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩⟩ <;> simp only [scalarProduct_vec] <;> field_simp <;>
+proofs/GacalcProofs/ReciprocalFrame3D.lean:237:    comb a1 a2 a3 (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y) (scalarProduct (recip3 a1 a2 a3) y)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:245:  simp only [scalarProduct_vec]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:251:    comb (recip1 a1 a2 a3) (recip2 a1 a2 a3) (recip3 a1 a2 a3) (scalarProduct a1 y) (scalarProduct a2 y) (scalarProduct a3 y)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:259:  simp only [scalarProduct_vec]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:266:theorem coord1_of_perp {a1 a2 a3 m : G3} (x1 x2 x3 : ℝ) (hm2 : scalarProduct m a2 = 0) (hm3 : scalarProduct m a3 = 0)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:267:    (hm1 : scalarProduct m a1 ≠ 0) : scalarProduct m (comb a1 a2 a3 x1 x2 x3) / scalarProduct m a1 = x1 := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:268:  simp only [comb, scalarProduct_add_right, scalarProduct_smul_right, hm2, hm3]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:272:theorem coord2_of_perp {a1 a2 a3 m : G3} (x1 x2 x3 : ℝ) (hm1 : scalarProduct m a1 = 0) (hm3 : scalarProduct m a3 = 0)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:273:    (hm2 : scalarProduct m a2 ≠ 0) : scalarProduct m (comb a1 a2 a3 x1 x2 x3) / scalarProduct m a2 = x2 := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:274:  simp only [comb, scalarProduct_add_right, scalarProduct_smul_right, hm1, hm3]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:278:theorem coord3_of_perp {a1 a2 a3 m : G3} (x1 x2 x3 : ℝ) (hm1 : scalarProduct m a1 = 0) (hm2 : scalarProduct m a2 = 0)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:279:    (hm3 : scalarProduct m a3 ≠ 0) : scalarProduct m (comb a1 a2 a3 x1 x2 x3) / scalarProduct m a3 = x3 := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:280:  simp only [comb, scalarProduct_add_right, scalarProduct_smul_right, hm1, hm2]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:289:    (hm2 : scalarProduct m a2 = 0) (hm3 : scalarProduct m a3 = 0) (hm1 : scalarProduct m a1 ≠ 0) :
+proofs/GacalcProofs/ReciprocalFrame3D.lean:290:    recip1 a1 a2 a3 = smul (1 / scalarProduct m a1) m := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:292:  rw [scalarProduct_comm a1 m, scalarProduct_comm a2 m, scalarProduct_comm a3 m, hm2, hm3] at h
+proofs/GacalcProofs/ReciprocalFrame3D.lean:293:  generalize hc : scalarProduct m a1 = c at hm1 h ⊢
+proofs/GacalcProofs/ReciprocalFrame3D.lean:299:    (hm1 : scalarProduct m a1 = 0) (hm3 : scalarProduct m a3 = 0) (hm2 : scalarProduct m a2 ≠ 0) :
+proofs/GacalcProofs/ReciprocalFrame3D.lean:300:    recip2 a1 a2 a3 = smul (1 / scalarProduct m a2) m := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:302:  rw [scalarProduct_comm a1 m, scalarProduct_comm a2 m, scalarProduct_comm a3 m, hm1, hm3] at h
+proofs/GacalcProofs/ReciprocalFrame3D.lean:303:  generalize hc : scalarProduct m a2 = c at hm2 h ⊢
+proofs/GacalcProofs/ReciprocalFrame3D.lean:309:    (hm1 : scalarProduct m a1 = 0) (hm2 : scalarProduct m a2 = 0) (hm3 : scalarProduct m a3 ≠ 0) :
+proofs/GacalcProofs/ReciprocalFrame3D.lean:310:    recip3 a1 a2 a3 = smul (1 / scalarProduct m a3) m := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:312:  rw [scalarProduct_comm a1 m, scalarProduct_comm a2 m, scalarProduct_comm a3 m, hm1, hm2] at h
+proofs/GacalcProofs/ReciprocalFrame3D.lean:313:  generalize hc : scalarProduct m a3 = c at hm3 h ⊢
+proofs/GacalcProofs/ReciprocalFrame3D.lean:325:    scalarProduct (reject (wedge a1 a2) a3) a1 = 0 ∧ scalarProduct (reject (wedge a1 a2) a3) a2 = 0 ∧
+proofs/GacalcProofs/ReciprocalFrame3D.lean:326:      scalarProduct (reject (wedge a1 a2) a3) a3 = normSq (reject (wedge a1 a2) a3) := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:333:  · rw [scalarProduct_vec]; field_simp; ring
+proofs/GacalcProofs/ReciprocalFrame3D.lean:334:  · rw [scalarProduct_vec]; field_simp; ring
+proofs/GacalcProofs/ReciprocalFrame3D.lean:335:  · rw [scalarProduct_vec]; field_simp; simp only [det3]; ring
+proofs/GacalcProofs/ReciprocalFrame3D.lean:341:    scalarProduct (reject (wedge a1 a2) a3) a1 = 0 ∧ scalarProduct (reject (wedge a1 a2) a3) a2 = 0 ∧
+proofs/GacalcProofs/ReciprocalFrame3D.lean:342:      scalarProduct (reject (wedge a1 a2) a3) a3 = normSq (reject (wedge a1 a2) a3) ∧
+proofs/GacalcProofs/ReciprocalFrame3D.lean:351:  · rw [scalarProduct_vec]; field_simp; ring
+proofs/GacalcProofs/ReciprocalFrame3D.lean:352:  · rw [scalarProduct_vec]; field_simp; ring
+proofs/GacalcProofs/ReciprocalFrame3D.lean:353:  · rw [scalarProduct_vec]; field_simp; simp only [det3]; ring
+proofs/GacalcProofs/ReciprocalFrame3D.lean:359:    scalarProduct (reject a1 a2) a1 = 0 ∧ scalarProduct (reject a1 a2) a2 = normSq (reject a1 a2) ∧
+proofs/GacalcProofs/ReciprocalFrame3D.lean:368:  · rw [scalarProduct_vec]; field_simp; ring
+proofs/GacalcProofs/ReciprocalFrame3D.lean:369:  · rw [scalarProduct_vec]; field_simp; simp only [crossSq]; ring
+proofs/GacalcProofs/ReciprocalFrame3D.lean:388:  have hww : scalarProduct (reject (vec p1 p2 p3) (vec r1 r2 r3)) (reject (vec p1 p2 p3) (vec r1 r2 r3))
+proofs/GacalcProofs/ReciprocalFrame3D.lean:390:    rw [scalarProduct_self_vec_eq_normSq hwv, hw]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:394:  simp only [scalarProduct_vec]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:403:      = scalarProduct (reject (wedge a1 a2) a3) y / scalarProduct (reject (wedge a1 a2) a3) a3 := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:410:      = scalarProduct (reject a1 a2) (sub y (smul (peelLast a1 a2 a3 y) a3)) / scalarProduct (reject a1 a2) a2 := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:416:      = scalarProduct a1 (sub (sub y (smul (peelLast a1 a2 a3 y) a3)) (smul (peelMid a1 a2 a3 y) a2))
+proofs/GacalcProofs/ReciprocalFrame3D.lean:417:          / scalarProduct a1 a1 := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:418:  rw [peelFirst, scalarProduct_self_vec_eq_normSq ha1]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:444:  have h11 : scalarProduct a1 a1 = normSq a1 := scalarProduct_self_vec_eq_normSq ha1
+proofs/GacalcProofs/ReciprocalFrame3D.lean:446:    simp only [peelLast, comb, scalarProduct_add_right, scalarProduct_smul_right, h31, h32, h33]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:451:    simp only [comb, scalarProduct_sub_right, scalarProduct_add_right, scalarProduct_smul_right, h21, h22]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:456:    simp only [comb, scalarProduct_sub_right, scalarProduct_add_right, scalarProduct_smul_right, h11]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:462:theorem comb_basis_scalarProduct {x : G3} (hx : IsVector x) :
+proofs/GacalcProofs/ReciprocalFrame3D.lean:463:    comb e_1 e_2 e_3 (scalarProduct x e_1) (scalarProduct x e_2) (scalarProduct x e_3) = x := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:465:  ext <;> simp only [comb, add, smul, scalarProduct, mul_table, vec, e_1, e_2, e_3] <;> ring
+proofs/GacalcProofs/ReciprocalFrame3D.lean:468:theorem scalarProduct_comb_basis (x1 x2 x3 : ℝ) :
+proofs/GacalcProofs/ReciprocalFrame3D.lean:469:    scalarProduct (comb e_1 e_2 e_3 x1 x2 x3) e_1 = x1 ∧ scalarProduct (comb e_1 e_2 e_3 x1 x2 x3) e_2 = x2 ∧
+proofs/GacalcProofs/ReciprocalFrame3D.lean:470:      scalarProduct (comb e_1 e_2 e_3 x1 x2 x3) e_3 = x3 := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:471:  refine ⟨?_, ?_, ?_⟩ <;> simp only [comb, add, smul, scalarProduct, mul_table, e_1, e_2, e_3] <;> ring
+proofs/GacalcProofs/ReciprocalFrame3D.lean:477:  rw [frameMap, invPeel_comb ha1 ha2 ha3 hA, comb_basis_scalarProduct hx]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:483:      = comb e_1 e_2 e_3 (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:484:          (scalarProduct (recip3 a1 a2 a3) y) := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:485:  have key := invPeel_comb ha1 ha2 ha3 hA (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:486:    (scalarProduct (recip3 a1 a2 a3) y)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:493:  obtain ⟨d1, d2, d3⟩ := scalarProduct_comb_basis (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:494:    (scalarProduct (recip3 a1 a2 a3) y)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:502:  obtain ⟨d1, d2, d3⟩ := scalarProduct_comb_basis (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:503:    (scalarProduct (recip3 a1 a2 a3) y)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:512:    scalarProduct_recip_kronecker ha1 ha2 ha3 hA
+proofs/GacalcProofs/ReciprocalFrame3D.lean:513:  conv_rhs => rw [← comb_basis_scalarProduct hx]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:515:  simp only [comb, scalarProduct_add_right, scalarProduct_smul_right]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:532:-- twin: GacalcProofs.G3.scalarProduct_reject_plane_reject_line
+proofs/GacalcProofs/ReciprocalFrame3D.lean:536:theorem scalarProduct_reject_plane_reject_line {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:538:    scalarProduct (reject (wedge a1 a2) a3) (reject a1 a2) = 0 := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:544:  rw [reject_plane_vec hC, reject_line_vec hn, scalarProduct_vec]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:554:    scalarProduct (reject a1 a2) a1 = 0 ∧ scalarProduct (reject (wedge a1 a2) a3) a1 = 0 ∧
+proofs/GacalcProofs/ReciprocalFrame3D.lean:555:      scalarProduct (reject (wedge a1 a2) a3) a2 = 0 ∧ scalarProduct a1 a1 = normSq a1 ∧
+proofs/GacalcProofs/ReciprocalFrame3D.lean:556:      scalarProduct (reject a1 a2) a2 = normSq (reject a1 a2) ∧
+proofs/GacalcProofs/ReciprocalFrame3D.lean:557:      scalarProduct (reject (wedge a1 a2) a3) a3 = normSq (reject (wedge a1 a2) a3) := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:560:  exact ⟨h21, h31, h32, scalarProduct_self_vec_eq_normSq ha1, h22, h33⟩
+proofs/GacalcProofs/ReciprocalFrame3D.lean:568:    a2 = add (smul (scalarProduct a1 a2 / normSq a1) a1)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:569:      (smul (scalarProduct (reject a1 a2) a2 / normSq (reject a1 a2)) (reject a1 a2)) := by
+proofs/GacalcProofs/ReciprocalFrame3D.lean:576:  rw [reject_line_vec hn, normSq_vec, scalarProduct_vec]
+proofs/GacalcProofs/ReciprocalFrame3D.lean:585:    a3 = add (add (smul (scalarProduct a1 a3 / normSq a1) a1)
+proofs/GacalcProofs/ReciprocalFrame3D.lean:586:        (smul (scalarProduct (reject a1 a2) a3 / normSq (reject a1 a2)) (reject a1 a2)))
+proofs/GacalcProofs/ReciprocalFrame3D.lean:587:      (smul (scalarProduct (reject (wedge a1 a2) a3) a3 / normSq (reject (wedge a1 a2) a3))
+proofs/GacalcProofs/ReciprocalFrame3D.lean:597:    ← scalarProduct_self_vec_eq_normSq ha1, ← scalarProduct_self_vec_eq_normSq hw2v, scalarProduct_comm a1 a3,
+proofs/GacalcProofs/ReciprocalFrame3D.lean:598:    scalarProduct_comm (reject a1 a2) a3]
+proofs/GacalcProofs/Reflect.lean:44:  have hdd : scalarProduct d d ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
+proofs/GacalcProofs/Reflect.lean:52:    vec_anticomm_perp hd_isv hrv (by rw [scalarProduct_comm]; exact reject_perp_scalarProduct hd_isv hv_isv hdd)
+proofs/GacalcProofs/Reflect.lean:74:  have hdd : scalarProduct d d ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
+proofs/GacalcProofs/Reflect.lean:75:  have hdp : scalarProduct (proj d v) d = scalarProduct v d := by
+proofs/GacalcProofs/Reflect.lean:76:    rw [proj_vec_eq hd_isv hv_isv, scalarProduct_smul_left]; field_simp
+proofs/GacalcProofs/Reflect.lean:78:    have e : scalarProduct (sub (smul 2 (proj d v)) v) d = scalarProduct v d := by
+proofs/GacalcProofs/Reflect.lean:79:      rw [scalarProduct_sub_left, scalarProduct_smul_left, hdp]; ring
+proofs/GacalcProofs/Reflect.lean:167:  have hdd : scalarProduct d d ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
+proofs/GacalcProofs/Reflect.lean:175:    vec_anticomm_perp hd_isv hrv (by rw [scalarProduct_comm]; exact reject_perp_scalarProduct hd_isv hv_isv hdd)
+proofs/GacalcProofs/Reflect.lean:203:  have hdd : scalarProduct d d ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
+proofs/GacalcProofs/Reflect.lean:204:  have hdp : scalarProduct (proj d v) d = scalarProduct v d := by
+proofs/GacalcProofs/Reflect.lean:205:    rw [proj_vec_eq hd_isv hv_isv, scalarProduct_smul_left]; field_simp
+proofs/GacalcProofs/Reflect.lean:207:    have e : scalarProduct (sub (smul 2 (proj d v)) v) d = scalarProduct v d := by
+proofs/GacalcProofs/Reflect.lean:208:      rw [scalarProduct_sub_left, scalarProduct_smul_left, hdp]; ring
 proofs/GacalcProofs/RightTriangle.lean:35:  rw [proj_vec_eq ha hb, normalizeVec, smul_smul, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
 proofs/GacalcProofs/RightTriangle.lean:36:    cos_between, scalarProduct_comm b a]
 proofs/GacalcProofs/RightTriangle.lean:67:  have e1 : scalarProduct a (bisector a b) = magnitude a * (magnitude a * magnitude b + scalarProduct a b) := by
@@ -627,26 +636,26 @@ proofs/GacalcProofs/RightTriangle.lean:94:  have hq : scalarProduct (add (smul p
 proofs/GacalcProofs/RightTriangle.lean:95:    rw [scalarProduct_add_left, scalarProduct_smul_left, scalarProduct_smul_left, h, scalarProduct_self_vec_eq_normSq hv]
 proofs/GacalcProofs/RightTriangle.lean:110:  rw [proj_vec_eq ha hb, normalizeVec, smul_smul, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
 proofs/GacalcProofs/RightTriangle.lean:111:    cos_between, scalarProduct_comm b a]
-proofs/GacalcProofs/RightTriangle.lean:154:  have e1 : scalarProduct a (bisector a b) = magnitude a * (magnitude a * magnitude b + scalarProduct a b) := by
-proofs/GacalcProofs/RightTriangle.lean:155:    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, scalarProduct_self_vec_eq_normSq ha,
-proofs/GacalcProofs/RightTriangle.lean:157:  have e2 : scalarProduct b (bisector a b) = magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
-proofs/GacalcProofs/RightTriangle.lean:158:    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, scalarProduct_self_vec_eq_normSq hb,
-proofs/GacalcProofs/RightTriangle.lean:159:      ← magnitude_sq_eq_normSq b, scalarProduct_comm b a]; ring
+proofs/GacalcProofs/RightTriangle.lean:153:  have e1 : scalarProduct a (bisector a b) = magnitude a * (magnitude a * magnitude b + scalarProduct a b) := by
+proofs/GacalcProofs/RightTriangle.lean:154:    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, scalarProduct_self_vec_eq_normSq ha,
+proofs/GacalcProofs/RightTriangle.lean:156:  have e2 : scalarProduct b (bisector a b) = magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
+proofs/GacalcProofs/RightTriangle.lean:157:    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, scalarProduct_self_vec_eq_normSq hb,
+proofs/GacalcProofs/RightTriangle.lean:158:      ← magnitude_sq_eq_normSq b, scalarProduct_comm b a]; ring
 proofs/GacalcProofs/RotateFromTo2D.lean:68:    alignNB a b = vec (scalarProduct a b / magnitude a) ((wedge a b).c12 / magnitude a) := by
 proofs/GacalcProofs/RotateFromTo2D.lean:71:  simp only [alignNB, rotPlane, vec, scalarProduct, wedge_table, mul_table, has, ha12, hbs, hb12]
 proofs/GacalcProofs/RotateFromTo2D.lean:94:        (rotPlane (scalarProduct a b / (magnitude a * magnitude b))
 proofs/GacalcProofs/RotateFromTo2D.lean:101:  simp only [rotPlane, smul, scalarProduct, wedge_table, mul_table, has, ha12, hbs, hb12]
 proofs/GacalcProofs/Rotation2D.lean:188:theorem uvec_scalarProduct (α β : ℝ) : (G2.mul (uvec α) (uvec β)).s = cos (β - α) := by
-proofs/GacalcProofs/Rotor.lean:75:theorem rotorSandwich_preserves_scalarProduct {R : G2} (hR : IsRotor R) {u v : G2} :
-proofs/GacalcProofs/Rotor.lean:76:    scalarProduct (rotorSandwich R u) (rotorSandwich R v) = scalarProduct u v := by
-proofs/GacalcProofs/Rotor.lean:78:    sandwich_preserves_scalarProduct hR.1 (normSq_ne_zero_of_isRotor hR)]
-proofs/GacalcProofs/Rotor.lean:128:      = (magnitude a * magnitude b + scalarProduct a b) ^ 2 + normSq (wedge a b) := by
-proofs/GacalcProofs/Rotor.lean:131:  simp only [normSq, versorFromVectors, add, mul_table, smul, one, reverse_table, scalarProduct, wedge_table, ha_s, ha_c12, hb_s,
-proofs/GacalcProofs/Rotor.lean:143:      = 2 * magnitude a * magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
-proofs/GacalcProofs/Rotor.lean:152:    (hna : normSq a ≠ 0) (hnb : normSq b ≠ 0) (h : magnitude a * magnitude b + scalarProduct a b ≠ 0) :
-proofs/GacalcProofs/Rotor.lean:207:theorem rotorSandwich_preserves_scalarProduct {R : G3} (hR : IsRotor R) {u v : G3} :
-proofs/GacalcProofs/Rotor.lean:208:    scalarProduct (rotorSandwich R u) (rotorSandwich R v) = scalarProduct u v := by
-proofs/GacalcProofs/Rotor.lean:210:    sandwich_preserves_scalarProduct hR.1 (normSq_ne_zero_of_isRotor hR)]
+proofs/GacalcProofs/Rotor.lean:88:theorem rotorSandwich_preserves_scalarProduct {R : G2} (hR : IsRotor R) {u v : G2} :
+proofs/GacalcProofs/Rotor.lean:89:    scalarProduct (rotorSandwich R u) (rotorSandwich R v) = scalarProduct u v := by
+proofs/GacalcProofs/Rotor.lean:91:    sandwich_preserves_scalarProduct hR.1 (normSq_ne_zero_of_isRotor hR)]
+proofs/GacalcProofs/Rotor.lean:141:      = (magnitude a * magnitude b + scalarProduct a b) ^ 2 + normSq (wedge a b) := by
+proofs/GacalcProofs/Rotor.lean:144:  simp only [normSq, versorFromVectors, add, mul_table, smul, one, reverse_table, scalarProduct, wedge_table, ha_s, ha_c12, hb_s,
+proofs/GacalcProofs/Rotor.lean:156:      = 2 * magnitude a * magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
+proofs/GacalcProofs/Rotor.lean:165:    (hna : normSq a ≠ 0) (hnb : normSq b ≠ 0) (h : magnitude a * magnitude b + scalarProduct a b ≠ 0) :
+proofs/GacalcProofs/Rotor.lean:225:theorem rotorSandwich_preserves_scalarProduct {R : G3} (hR : IsRotor R) {u v : G3} :
+proofs/GacalcProofs/Rotor.lean:226:    scalarProduct (rotorSandwich R u) (rotorSandwich R v) = scalarProduct u v := by
+proofs/GacalcProofs/Rotor.lean:228:    sandwich_preserves_scalarProduct hR.1 (normSq_ne_zero_of_isRotor hR)]
 proofs/GacalcProofs/Sandwich.lean:11:    and in 𝒢₃ for an even versor of that algebra, in the same shape. Uses the magnitude-squared (`scalarProduct`)
 proofs/GacalcProofs/Sandwich.lean:44:theorem normSq_eq_scalarProduct_reverse (a : G2) : normSq a = scalarProduct a (reverse a) := rfl
 proofs/GacalcProofs/Sandwich.lean:61:    The scalar part of a product is cyclic (`scalarProduct_comm` moves `R̃` to the front), then `R̃*R = |R|²*1`. -/
