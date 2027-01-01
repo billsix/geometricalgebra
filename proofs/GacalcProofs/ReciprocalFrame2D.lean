@@ -115,9 +115,9 @@ theorem isVector_recip2 {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
   rw [recip2_vec (area_ne_zero_vec hA)]
   exact isVector_vec _ _
 
--- twin: GacalcProofs.G2.scalarProduct_recip_kronecker
+-- twin: GacalcProofs.G2.dot_recip_kronecker
 /-- **Eq 3.5, the Kronecker delta:** `aᵏ·a_j = 1` when `j = k` and `0` otherwise, all four cases. -/
-theorem scalarProduct_recip_kronecker {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
+theorem dot_recip_kronecker {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (hA : normSq (wedge a1 a2) ≠ 0) :
     (dot (recip1 a1 a2) a1).s = 1 ∧ dot (recip1 a1 a2) a2 = zero ∧
       dot (recip2 a1 a2) a1 = zero ∧ (dot (recip2 a1 a2) a2).s = 1 := by
@@ -210,7 +210,7 @@ theorem recip2_eq_normal_div {a1 a2 m : G2} (ha1 : IsVector a1) (ha2 : IsVector 
 
 /-! ### The peel: rejection orthogonality, and the last reciprocal vector -/
 
--- twin: GacalcProofs.G2.scalarProduct_reject_self
+-- twin: GacalcProofs.G2.dot_reject_self
 /-- **The rejection is perpendicular to what it was rejected from:** `w₂·a₁ = 0`, `w₂ = reject a₁ a₂`.
     The peel's first step rests on it. -/
 theorem isVector_reject_of_frame {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
@@ -220,7 +220,7 @@ theorem isVector_reject_of_frame {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVecto
   rw [reject_vec (sumSq_ne_zero_of_area (area_ne_zero_vec hA))]
   exact isVector_vec _ _
 
-theorem scalarProduct_reject_self {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
+theorem dot_reject_self {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (hA : normSq (wedge a1 a2) ≠ 0) : dot (reject a1 a2) a1 = zero := by
   rw [dot_eq_zero_iff (isVector_reject_of_frame ha1 ha2 hA) ha1]
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
@@ -233,7 +233,7 @@ theorem scalarProduct_reject_self {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVect
 
 /-- **The rejection's dot with the vector it came from is its squared length:** `w₂·a₂ = |w₂|²`, since
     `a₂ = w₂ +` (a multiple of `a₁`) and `w₂ ⟂ a₁`. -/
-theorem scalarProduct_reject_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
+theorem dot_reject_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (hA : normSq (wedge a1 a2) ≠ 0) : (dot (reject a1 a2) a2).s = normSq (reject a1 a2) := by
   rw [dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) ha2]
   obtain ⟨p, q, rfl⟩ : ∃ p q, a1 = vec p q := ⟨_, _, eq_vec_of_isVector ha1⟩
@@ -247,18 +247,18 @@ theorem scalarProduct_reject_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVe
 -- twin: GacalcProofs.G2.peelLast_eq_coordinate
 /-- **The peel reads each coordinate the way `frame.py` does.** `peel` computes `x_last` as
     `coordinate(y, v=a₂, m=w₂) = (w₂·y)/(w₂·a₂)`, dividing by the dot with the frame vector; the proofs'
-    `peelLast` divides by `|w₂|²`. The two agree because `w₂·a₂ = |w₂|²` (`scalarProduct_reject_second`). -/
+    `peelLast` divides by `|w₂|²`. The two agree because `w₂·a₂ = |w₂|²` (`dot_reject_second`). -/
 theorem peelLast_eq_coordinate {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
     (hA : normSq (wedge a1 a2) ≠ 0) (y : G2) :
     peelLast a1 a2 y = scalarProduct (reject a1 a2) y / scalarProduct (reject a1 a2) a2 := by
-  rw [peelLast, ← dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) ha2, scalarProduct_reject_second ha1 ha2 hA]
+  rw [peelLast, ← dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) ha2, dot_reject_second ha1 ha2 hA]
 
 -- twin: GacalcProofs.G2.peelFirst_eq_coordinate
 /-- The same for the first coordinate: `x₁ = (a₁·r)/(a₁·a₁)`, `w₁ = a₁`. -/
 theorem peelFirst_eq_coordinate {a1 a2 : G2} (ha1 : IsVector a1) (y : G2) :
     peelFirst a1 a2 y
       = scalarProduct a1 (sub y (smul (peelLast a1 a2 y) a2)) / scalarProduct a1 a1 := by
-  rw [peelFirst, ← dot_s_vec ha1 ha1, scalarProduct_self_vec_eq_normSq ha1]
+  rw [peelFirst, ← dot_s_vec ha1 ha1, dot_self_vec_eq_normSq ha1]
 
 -- twin: GacalcProofs.G2.recip2_eq_reject_div
 /-- **The last reciprocal vector is the last rejection over its squared length:** `a² = w₂/|w₂|²`.
@@ -350,7 +350,7 @@ theorem invReciprocal_eq_invPeel {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVec
 /-! ### `Frame`'s orthogonal set: the triangular table, the rebuild, the area
 
     `Frame.orthogonal_vectors()` (`make_orthogonal_frame`) builds `w₁ = a₁`, `w₂ = reject a₁ a₂`.
-    They are perpendicular (`scalarProduct_reject_self`). -/
+    They are perpendicular (`dot_reject_self`). -/
 
 -- twin: GacalcProofs.G2.frame_coefficients_triangular
 /-- **The coefficient table is triangular with a unit diagonal** (`Frame.coefficients()`): the
@@ -359,7 +359,7 @@ theorem frame_coefficients_triangular {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : Is
     (hA : normSq (wedge a1 a2) ≠ 0) :
     dot (reject a1 a2) a1 = zero ∧ (dot a1 a1).s = normSq a1 ∧
       (dot (reject a1 a2) a2).s = normSq (reject a1 a2) :=
-  ⟨scalarProduct_reject_self ha1 ha2 hA, scalarProduct_self_vec_eq_normSq ha1, scalarProduct_reject_second ha1 ha2 hA⟩
+  ⟨dot_reject_self ha1 ha2 hA, dot_self_vec_eq_normSq ha1, dot_reject_second ha1 ha2 hA⟩
 
 -- twin: GacalcProofs.G2.rebuild_second
 /-- **The coefficients rebuild `a₂`** (what `iter(frame)` computes):
@@ -375,7 +375,7 @@ theorem rebuild_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
   have hn := sumSq_ne_zero_of_area hd
   have hw2 : normSq (reject (vec p q) (vec r t)) ≠ 0 := by
     rw [normSq_reject_vec hn]; exact div_ne_zero (pow_ne_zero 2 hd) hn
-  rw [← dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) ha2, scalarProduct_reject_second ha1 ha2 hA, div_self hw2, reject_vec hn, normSq_vec, scalarProduct_vec]
+  rw [← dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) ha2, dot_reject_second ha1 ha2 hA, div_self hw2, reject_vec hn, normSq_vec, scalarProduct_vec]
   ext <;> simp only [add, smul, vec] <;> field_simp <;> ring
 
 -- twin: GacalcProofs.G2.normSq_reject_mul

@@ -38,11 +38,11 @@
 #
 # Every coordinate is a symbol, so each result holds for every vector. Numbers appear
 # only to draw the figure and in the first product table. The Lean theorems are
-# `dual_perp_scalarProduct` (`proofs/GacalcProofs/Predicates2D.lean`) and its cosine
+# `dual_perp_dot` (`proofs/GacalcProofs/Predicates2D.lean`) and its cosine
 # form `dual_perp` (`proofs/GacalcProofs/StudentTrigForms.lean`).
 
 # %%
-# twin: GacalcProofs.G2.dual_perp_scalarProduct
+# twin: GacalcProofs.G2.dual_perp_dot
 # twin: GacalcProofs.G2.dual_perp
 import sympy
 

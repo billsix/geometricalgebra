@@ -61,7 +61,7 @@ Projection and rejection were built to split a vector along a direction and acro
    \operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}}) \cdot \vec{\mathbf{a}} = 0,
 
 and so is the projection to the rejection, because the projection is a number times
-:math:`\vec{\mathbf{a}}`. Machine-checked as ``reject_perp_scalarProduct`` (and, as a statement about the
+:math:`\vec{\mathbf{a}}`. Machine-checked as ``reject_perp_dot`` (and, as a statement about the
 cosine, ``reject_perp``) in ``proofs/GacalcProofs/Projection2D.lean`` and
 ``proofs/GacalcProofs/StudentTrigForms.lean``, with the roles of the two vectors swapped.
 

@@ -169,7 +169,7 @@ with :math:`\vec{\mathbf{b}}` rotated onto :math:`\vec{\mathbf{e}}_1`; swap the 
 ``proofs/GacalcProofs/NaturalBasis2D.lean``; ``mul_eq_scalarProduct_add_wedge`` in
 ``proofs/GacalcProofs/G2.lean``; ``uvec_mul_uvec`` (two unit vectors at angles
 :math:`\alpha`, :math:`\beta` multiply to :math:`\cos(\beta - \alpha) + \sin(\beta - \alpha) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`)
-in ``proofs/GacalcProofs/Rotation2D.lean``; ``mul_proj_eq_scalarProduct``, ``mul_reject_eq_wedge`` and
+in ``proofs/GacalcProofs/Rotation2D.lean``; ``mul_proj_eq_dot``, ``mul_reject_eq_wedge`` and
 ``mul_eq_mul_proj_add_mul_reject`` (:eq:`eq-bootstrap-dot-wedge-proj-rej`) and
 ``mul_proj_symm``, ``mul_reject_antisymm`` (:eq:`eq-bootstrap-dot-wedge-mirror`) in
 ``proofs/GacalcProofs/Bootstrap2D.lean``; ``rot90_eq_mul_e12``

@@ -310,7 +310,7 @@ def make_orthogonal_frame(
 
     Machine-checked for ``n = 2`` and ``3``
     (``proofs/GacalcProofs/ReciprocalFrame2D.lean`` / ``ReciprocalFrame3D.lean``): the
-    ``w_k`` are pairwise orthogonal (``scalarProduct_reject_self``,
+    ``w_k`` are pairwise orthogonal (``dot_reject_self``,
     ``reject_plane_facts``, ``scalarProduct_reject_plane_reject_line``), and rejecting
     ``v_3`` from ``w_1`` and ``w_2`` in turn equals rejecting it from the plane
     ``v_1 ∧ v_2`` (``reject_plane_eq_iterated``).
@@ -601,7 +601,7 @@ def reciprocal_frame(
     Machine-checked for ``n = 2`` and ``3`` in
     ``proofs/GacalcProofs/ReciprocalFrame2D.lean`` / ``ReciprocalFrame3D.lean``: each
     ``a^k`` is a vector (``isVector_recip*``), ``a^k · a_j`` is the Kronecker delta
-    (``scalarProduct_recip_kronecker``), ``y = Σ (a^k · y) * a_k`` (``reconstruct``),
+    (``dot_recip_kronecker``), ``y = Σ (a^k · y) * a_k`` (``reconstruct``),
     and ``a^i = m / (m · a_i)`` for any ``m`` perpendicular to the other frame vectors
     (``recip*_eq_normal_div``).
 

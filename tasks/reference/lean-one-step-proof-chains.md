@@ -222,7 +222,7 @@ symmetric differences, a `simp only` with the four signs, then `push_cast; ring`
 | the wedge of two vectors | `outer_vec`, `wedge` | `G2.wedge` on vectors | `outer_vec_coords`, `toG2_outer_coords` | chains, `n = 2, 3` |
 | the scalar product of two vectors | `scalarProduct`, `scalarProduct_vec` (`∑ i, x i * y i`) | `G2.scalarProduct_vec`, `G3.scalarProduct_vec` | `scalarProduct_coords`, `toG2_scalarProduct` | chains, `n = 1, 2, 3` |
 | the inner product, any grades | `inner`; `inner_vec` | `inner`, `inner_table` | `toG2_inner`, `inner_vec_coords` | chains, `n = 1, 2, 3` |
-| `a*b = a·b + a∧b` | `Gn.mul_eq_scalarProduct_add_wedge` | `G2.mul_eq_scalarProduct_add_wedge`, `G3.mul_eq_scalarProduct_add_wedge` | `toG2_mul_of_vectors`, `toG3_mul_of_vectors` | chains across, `n = 2, 3`; the `G2` and `G3` theorems keep their own coordinate proofs |
+| `a*b = a·b + a∧b` | `Gn.mul_eq_scalarProduct_add_wedge` | `G2.mul_eq_dot_add_wedge`, `G3.mul_eq_dot_add_wedge` | `toG2_mul_of_vectors`, `toG3_mul_of_vectors` | chains across, `n = 2, 3`; the `G2` and `G3` theorems keep their own coordinate proofs |
 | the reverse | `reverse`, `reverse_eq_sum_gradePart`, `reverse_mul` | `reverse`, `reverse_table`, `reverse_mul` | `toG2_reverse` and its twins | chains, `n = 1, 2, 3` |
 | `\|A\|²`, the magnitude | `normSq`, `normSq_eq_sum` | `G2.normSq`, `normSq_eq_sum_sq` | `toG2_normSq`, `toG2_magnitude` | links exist, and `toG2_normSq` is already four rewrites |
 | `I²` | `Gn.I_sq` | `G1.I_sq`, `G2.I_sq`, `G3.I_sq` | `toG2 I = G2.I` missing | one link missing |

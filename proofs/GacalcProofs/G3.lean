@@ -1069,7 +1069,7 @@ theorem dot_ne_zero_iff {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     not tied to coordinate literals): for any grade-1 `a`, `b`, the geometric product splits into its
     scalar (inner) part `a·b` and its bivector (outer) part `a∧b`. The master rewrite that turns a
     geometric product of vectors into inner + outer, coordinate-free at the call site. -/
-theorem mul_eq_scalarProduct_add_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+theorem mul_eq_dot_add_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     mul a b = add (dot a b) (wedge a b) := by
   rw [dot_vec ha hb]
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
@@ -1084,7 +1084,7 @@ theorem mul_eq_scalarProduct_add_wedge {a b : G3} (ha : IsVector a) (hb : IsVect
 theorem mul_eq_wedge_of_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (h : dot a b = zero) :
     mul a b = wedge a b := by
   rw [dot_eq_zero_iff ha hb] at h
-  rw [mul_eq_scalarProduct_add_wedge ha hb, dot_vec ha hb, h]
+  rw [mul_eq_dot_add_wedge ha hb, dot_vec ha hb, h]
   simp only [scalar, zero, add]; ext <;> ring
 
 /-- **The wedge of vectors is antisymmetric:** `a∧b = −(b∧a)`. -/
@@ -1108,7 +1108,7 @@ theorem wedge_self_vec {a : G3} (ha : IsVector a) : wedge a a = zero := by
   ext <;> ring
 
 /-- `a · a = |a|²` for a vector `a`. -/
-theorem scalarProduct_self_vec_eq_normSq {a : G3} (ha : IsVector a) : (dot a a).s = normSq a := by
+theorem dot_self_vec_eq_normSq {a : G3} (ha : IsVector a) : (dot a a).s = normSq a := by
   rw [dot_s_vec ha ha]
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
   simp only [scalarProduct, normSq, mul_table, reverse_table, ha12, ha13, ha23, ha123]
@@ -1125,8 +1125,8 @@ theorem mul_vec_self {a : G3} (ha : IsVector a) : mul a a = scalar (normSq a) :=
 theorem normSq_add_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
     normSq (add u v) = normSq u + normSq v := by
   rw [dot_eq_zero_iff hu hv] at h
-  rw [← scalarProduct_self_vec_eq_normSq (hu.add hv), dot_s_vec (hu.add hv) (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
-    h, ← dot_s_vec hu hu, scalarProduct_self_vec_eq_normSq hu, ← dot_s_vec hv hv, scalarProduct_self_vec_eq_normSq hv]
+  rw [← dot_self_vec_eq_normSq (hu.add hv), dot_s_vec (hu.add hv) (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
+    h, ← dot_s_vec hu hu, dot_self_vec_eq_normSq hu, ← dot_s_vec hv hv, dot_self_vec_eq_normSq hv]
   ring
 
 /-- **Pythagoras with one leg flipped**: if `u·v = 0` then `|u − v|² = |u|² + |v|²` too. Turning a leg
@@ -1134,24 +1134,24 @@ theorem normSq_add_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : d
 theorem normSq_sub_of_perp {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
     normSq (sub u v) = normSq u + normSq v := by
   rw [dot_eq_zero_iff hu hv] at h
-  rw [← scalarProduct_self_vec_eq_normSq (hu.sub hv), dot_s_vec (hu.sub hv) (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
-    h, ← dot_s_vec hu hu, scalarProduct_self_vec_eq_normSq hu, ← dot_s_vec hv hv, scalarProduct_self_vec_eq_normSq hv]
+  rw [← dot_self_vec_eq_normSq (hu.sub hv), dot_s_vec (hu.sub hv) (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
+    h, ← dot_s_vec hu hu, dot_self_vec_eq_normSq hu, ← dot_s_vec hv hv, dot_self_vec_eq_normSq hv]
   ring
 
 /-- **The dot product is the symmetric part of the geometric product** (3D): `½(ab + ba) = (a·b)*1`
     for vectors. Split both products: the dot is the same in either order and the wedge changes sign,
     so adding them keeps the dot twice and cancels the wedge. -/
-theorem scalarProduct_is_sym_part {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+theorem dot_is_sym_part {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     smul (1 / 2) (add (mul a b) (mul b a)) = dot a b := by
   rw [dot_vec ha hb]
-  rw [mul_eq_scalarProduct_add_wedge ha hb, dot_vec ha hb, mul_eq_scalarProduct_add_wedge hb ha, dot_vec hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
+  rw [mul_eq_dot_add_wedge ha hb, dot_vec ha hb, mul_eq_dot_add_wedge hb ha, dot_vec hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
   ext <;> simp only [smul, add, neg, scalar, zero] <;> ring
 
 /-- **The wedge product is the antisymmetric part of the geometric product** (3D): `½(ab − ba) = a∧b`
     for vectors. The same split: subtracting cancels the dot and keeps the wedge twice. -/
 theorem wedge_is_antisym_part {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     smul (1 / 2) (sub (mul a b) (mul b a)) = wedge a b := by
-  rw [mul_eq_scalarProduct_add_wedge ha hb, dot_vec ha hb, mul_eq_scalarProduct_add_wedge hb ha, dot_vec hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
+  rw [mul_eq_dot_add_wedge ha hb, dot_vec ha hb, mul_eq_dot_add_wedge hb ha, dot_vec hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
   ext <;> simp only [smul, sub, add, neg, scalar, zero] <;> ring
 
 end G3

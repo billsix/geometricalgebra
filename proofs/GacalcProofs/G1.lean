@@ -441,7 +441,7 @@ theorem dot_ne_zero_iff {a b : G1} (ha : IsVector a) (hb : IsVector b) :
   not_congr (dot_eq_zero_iff ha hb)
 
 /-- The fundamental identity `u v = u·v + u∧v`, degenerate: the wedge term is `0`. -/
-theorem vec_mul_eq_scalarProduct_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) :
+theorem vec_mul_eq_dot_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) :
     mul a b = add (dot a b) (wedge a b) := by
   rw [wedge_vec ha hb, vec_mul ha hb]
   ext <;> simp only [add, zero] <;> ring

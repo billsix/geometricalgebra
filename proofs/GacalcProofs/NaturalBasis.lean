@@ -127,23 +127,23 @@ theorem vecReject_rotXY_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b :
     already `mul_reject_eq_wedge`; this adds the dot half and the reassembly. **Versor-free** — it uses
     only `proj`, `mul`, and the elementary product identities. -/
 
--- twin: GacalcProofs.G3.mul_proj_eq_scalarProduct
+-- twin: GacalcProofs.G3.mul_proj_eq_dot
 /-- **The projection recovers the dot** (object form): `a (proj_a b) = (b·a)·1` for a vector `a`
-    (`|a|² ≠ 0`) and a vector `b`; the same statement as the 𝒢₂ `mul_proj_eq_scalarProduct`. -/
-theorem mul_proj_eq_scalarProduct {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha : normSq a ≠ 0) :
+    (`|a|² ≠ 0`) and a vector `b`; the same statement as the 𝒢₂ `mul_proj_eq_dot`. -/
+theorem mul_proj_eq_dot {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha : normSq a ≠ 0) :
     mul a (proj a b) = dot b a := by
   rw [dot_vec hb_isv ha_isv]
   have hdaa : scalarProduct a a ≠ 0 := by
-    rw [← dot_s_vec ha_isv ha_isv, scalarProduct_self_vec_eq_normSq ha_isv]; exact ha
-  rw [proj_vec_eq ha_isv hb_isv, dot_s_vec hb_isv ha_isv, dot_s_vec ha_isv ha_isv, GacalcProofs.G3.mul_smul, mul_vec_self ha_isv, ← scalarProduct_self_vec_eq_normSq ha_isv, dot_s_vec ha_isv ha_isv]
+    rw [← dot_s_vec ha_isv ha_isv, dot_self_vec_eq_normSq ha_isv]; exact ha
+  rw [proj_vec_eq ha_isv hb_isv, dot_s_vec hb_isv ha_isv, dot_s_vec ha_isv ha_isv, GacalcProofs.G3.mul_smul, mul_vec_self ha_isv, ← dot_self_vec_eq_normSq ha_isv, dot_s_vec ha_isv ha_isv]
   simp only [smul, scalar, zero]
   ext <;> field_simp <;> ring
 
--- twin: GacalcProofs.G3.mul_eq_proj_scalarProduct_add_reject_wedge
+-- twin: GacalcProofs.G3.mul_eq_proj_dot_add_reject_wedge
 /-- **The geometric product of two vectors, from projection + rejection:** `a b = (a·b)*1 + a∧b`,
     assembled as `a (proj_a b) + a (b − proj_a b)`. The payoff of the theme: the vector geometric
     product is built from `project`/`reject` (for `|a|² ≠ 0`). -/
-theorem mul_eq_proj_scalarProduct_add_reject_wedge {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b)
+theorem mul_eq_proj_dot_add_reject_wedge {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b)
     (ha : normSq a ≠ 0) :
     mul a b = add (dot b a) (wedge a b) := by
   rw [dot_vec hb_isv ha_isv]
@@ -156,7 +156,7 @@ theorem mul_eq_proj_scalarProduct_add_reject_wedge {a b : G3} (ha_isv : IsVector
     rw [← GacalcProofs.G3.mul_add]
     congr 1
     ext <;> simp only [add, sub] <;> ring
-  rw [hsplit, mul_proj_eq_scalarProduct (isVector_vec a.c1 a.c2 a.c3) (isVector_vec b.c1 b.c2 b.c3) ha', dot_vec (isVector_vec b.c1 b.c2 b.c3) (isVector_vec a.c1 a.c2 a.c3),
+  rw [hsplit, mul_proj_eq_dot (isVector_vec a.c1 a.c2 a.c3) (isVector_vec b.c1 b.c2 b.c3) ha', dot_vec (isVector_vec b.c1 b.c2 b.c3) (isVector_vec a.c1 a.c2 a.c3),
       mul_reject_eq_wedge (isVector_vec a.c1 a.c2 a.c3) (isVector_vec b.c1 b.c2 b.c3) ha']
 
 /-! ### The explicit alignment: rotate `b` onto the x-axis by composing plane rotations

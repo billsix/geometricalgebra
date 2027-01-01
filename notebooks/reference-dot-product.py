@@ -93,7 +93,7 @@ a.dot(b)
 # It is also $\vec{\mathbf{a}}$ times the projection of $\vec{\mathbf{b}}$ onto
 # $\vec{\mathbf{a}}$:
 # $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \vec{\mathbf{a}} * \operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{b}})$.
-# Proof: `mul_proj_eq_scalarProduct` in `proofs/GacalcProofs/Bootstrap2D.lean`.
+# Proof: `mul_proj_eq_dot` in `proofs/GacalcProofs/Bootstrap2D.lean`.
 
 # %% [markdown]
 # The values used to draw the figures of the plane. Change them and rerun.

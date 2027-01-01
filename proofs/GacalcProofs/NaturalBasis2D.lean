@@ -256,7 +256,7 @@ theorem reject_vec_eq_coord (a1 a2 b1 b2 : ℝ) (ha : a1 ^ 2 + a2 ^ 2 ≠ 0) :
   have hnorm : normSq (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := normSq_vec a1 a2
   have hsplit : wedge (vec b1 b2) (vec a1 a2)
       = sub (mul (vec b1 b2) (vec a1 a2)) (scalar (scalarProduct (vec b1 b2) (vec a1 a2))) := by
-    rw [mul_eq_scalarProduct_add_wedge (isVector_vec b1 b2) (isVector_vec a1 a2), dot_vec (isVector_vec b1 b2) (isVector_vec a1 a2)]
+    rw [mul_eq_dot_add_wedge (isVector_vec b1 b2) (isVector_vec a1 a2), dot_vec (isVector_vec b1 b2) (isVector_vec a1 a2)]
     simp only [sub, add, scalar]; ext <;> ring
   have hinv : mul (vec a1 a2) (inverse (vec a1 a2)) = one := by
     rw [inverse, reverse_vec, mul_smul, hnorm,
@@ -290,11 +290,11 @@ theorem isVector_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : no
 theorem proj_perp_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
     dot (proj a b) (reject a b) = zero := by
   rw [dot_eq_zero_iff (isVector_proj ha hb) (isVector_reject ha hb han)]
-  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha]; exact han
+  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_normSq ha]; exact han
   rw [reject_vec_eq ha hb han, scalarProduct_comm]
   nth_rewrite 2 [proj_vec_eq ha hb]
   rw [dot_s_vec hb ha, dot_s_vec ha ha]
-  rw [scalarProduct_smul_right, ((dot_eq_zero_iff (hb.sub (isVector_proj ha hb)) ha).mp (reject_perp_scalarProduct ha hb ((dot_ne_zero_iff ha ha).mpr hdaa))), MulZeroClass.mul_zero]
+  rw [scalarProduct_smul_right, ((dot_eq_zero_iff (hb.sub (isVector_proj ha hb)) ha).mp (reject_perp_dot ha hb ((dot_ne_zero_iff ha ha).mpr hdaa))), MulZeroClass.mul_zero]
 
 -- twin: GacalcProofs.G2.normSq_eq_proj_add_reject
 /-- **Pythagoras for the two parts of a vector** (𝒢₂; the book's `eq-pythagoras`):

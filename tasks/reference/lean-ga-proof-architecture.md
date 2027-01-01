@@ -395,8 +395,7 @@ The proofs split into two layers, and keeping the split clean is what makes them
 
 The **squared magnitude** `normSq = ⟨A Ã⟩` (NOT the `√` magnitude — proofs stay squared
 to avoid `√`) and the `scalarProduct`/`wedge` **bilinearity lemmas** are what enable
-this. Concrete example: G2 `reject_perp_scalarProduct` went from a `vec`-form
-`field_simp` bash to
+this. Concrete example: G2 `reject_perp_dot` went from a `vec`-form `field_simp` bash to
 `rw [scalarProduct_sub_left, proj_vec_eq ha hb, scalarProduct_smul_left]; field_simp; ring`
 — coordinate-free, for any two vectors `a`, `b`. **Write proofs structurally; let only
 the leaves touch coordinates.** (Follow-up audit:
@@ -435,12 +434,12 @@ compared with zero, form (iii) where the number enters arithmetic. Form (i),
 `scalarProduct`, is for the three classes that are about the scalar product: its laws,
 its links to `dot` and to coordinates, and a statement whose operand is a product or a
 reverse. A theorem restated this way is renamed if its name contains `scalarProduct`
-(`cross_perp_left_scalarProduct` becomes `cross_perp_left_dot`), with its `twin:` tags
-and the book's citations. A theorem about vectors carries the `IsVector` hypotheses that
-`dot` needs; one that a caller uses on a non-vector keeps form (i). A proof under form
-(iii) starts with `rw [dot_s_vec ha hb]` and then runs as it does now, so the 116
-theorems that use the product as a number (34 of them through `field_simp`) keep their
-proofs. Three links carry every restatement, in `G1`, `G2` and `G3`, below `inner_vec`:
+(`cross_perp_left_dot` becomes `cross_perp_left_dot`), with its `twin:` tags and the
+book's citations. A theorem about vectors carries the `IsVector` hypotheses that `dot`
+needs; one that a caller uses on a non-vector keeps form (i). A proof under form (iii)
+starts with `rw [dot_s_vec ha hb]` and then runs as it does now, so the 116 theorems
+that use the product as a number (34 of them through `field_simp`) keep their proofs.
+Three links carry every restatement, in `G1`, `G2` and `G3`, below `inner_vec`:
 `dot_vec` (`dot a b = scalar (scalarProduct a b)`), `dot_s_vec`
 (`(dot a b).s = scalarProduct a b`) and `dot_eq_zero_iff`
 (`dot a b = zero ↔ scalarProduct a b = 0`).
@@ -517,19 +516,19 @@ Python side; see `CLAUDE.md`.)
 
 - **A — coordinate-free object.** The fact is structural (holds by algebra —
   bilinearity, assoc, `IsVector`). State it `{a b : G_n} (ha : IsVector a) …` and prove
-  it with `rw`/property lemmas, no field access. Best. (E.g.
-  `G3.mul_eq_scalarProduct_add_wedge`, the `sandwich_*` properties.)
+  it with `rw`/property lemmas, no field access. Best. (E.g. `G3.mul_eq_dot_add_wedge`,
+  the `sandwich_*` properties.)
 - **B — object-in, pull-coords.** The fact is geometric but the proof needs the
   coordinate computation. Take the object + `IsVector`, then `obtain ⟨hs, …⟩ := ha` and
   `simp only [defs, those field-zeros]; ring` — the *statement* speaks objects; only the
   proof touches coordinates. (E.g. the perp/parallel `_scalarProduct` lemmas;
-  `G2.scalarProduct_is_sym_part`/`wedge_is_antisym_part`.) **This is THE form: geometric
-  objects in, scalars in the body, geometric objects out** (in = the theorem's
-  parameters, out = its conclusion, in-the-body = the proof). The theorem takes the
-  object and concludes about objects; only the body `obtain`s it to the getters and
-  computes. Do **NOT** take free scalars `(a1 a2 a3 : ℝ)` and *construct* `vec a1 a2 a3`
-  inside — that inverted "scalars in, build the object" shape is the thing being removed
-  (maintainer, 2026-10-03). So **do not mint a separate scalar-taking `_coord` leaf**
+  `G2.dot_is_sym_part`/`wedge_is_antisym_part`.) **This is THE form: geometric objects
+  in, scalars in the body, geometric objects out** (in = the theorem's parameters, out =
+  its conclusion, in-the-body = the proof). The theorem takes the object and concludes
+  about objects; only the body `obtain`s it to the getters and computes. Do **NOT** take
+  free scalars `(a1 a2 a3 : ℝ)` and *construct* `vec a1 a2 a3` inside — that inverted
+  "scalars in, build the object" shape is the thing being removed (maintainer,
+  2026-10-03). So **do not mint a separate scalar-taking `_coord` leaf**
   (`foo_coord (reals) : P (vec reals)` bridged by
   `foo {obj} := by have h := foo_coord …; rwa [← eq_vec] at h`); fold the computation
   into the object theorem via `obtain`. **Share through OBJECT theorems, not scalar
@@ -698,9 +697,9 @@ versor-from-vectors construction; `Projection2D.lean` only `proj`/`reject`. The 
 sandwich-wedge isometry lemmas sit in `Sandwich.lean` beside their G3 twins, and
 `G2.mul_vec_self` in `G2.lean` beside `G3.mul_vec_self` (moved 2026-11-09). The
 `scalarProduct`-form perpendicularity lemmas over `IsVector` objects still go in
-`Predicates2D.lean` (the 2D twin of `Predicates3D.lean`): e.g. `dual_perp_scalarProduct`
-— `scalarProduct (dual v) v = 0` — proved as the book proves it, by regrouping
-`v (v I⁻¹)` as `(v v) I⁻¹`. (Part of the file-structure pass
+`Predicates2D.lean` (the 2D twin of `Predicates3D.lean`): e.g. `dual_perp_dot` —
+`scalarProduct (dual v) v = 0` — proved as the book proves it, by regrouping `v (v I⁻¹)`
+as `(v v) I⁻¹`. (Part of the file-structure pass
 `tasks/archive/2026/10/28/study-and-reorder-lean-file-structure.md`, now complete.)
 
 **Within-file order of the algebra-core files (`G1`/`G2`/`G3`, normalized 2026-10-28).**
@@ -738,9 +737,8 @@ form carries a `_scalarProduct` suffix.** Cosine is an implementation detail, so
 theorem a reader cites is named for the geometry — `dual_perp`, `cross_perp_left`,
 `reject_perp`, `parallel_smul`, … (stated as `cos_between … = 0` / `sin_between … = 0`,
 in `StudentTrigForms.lean`) — and the underlying scalar-product fact it rests on is the
-`_scalarProduct` lemma (`dual_perp_scalarProduct`, `reject_perp_scalarProduct`,
-`cross_perp_left_scalarProduct`, …). NOT a `_cos`/`_sin` suffix on the geometric
-theorem.
+`_scalarProduct` lemma (`dual_perp_dot`, `reject_perp_dot`, `cross_perp_left_dot`, …).
+NOT a `_cos`/`_sin` suffix on the geometric theorem.
 
 **Student-facing sine/cosine forms (`StudentTrigForms.lean`) rest on, never replace,
 dot/wedge.** `cos_between a b = scalarProduct a b / (|a| * |b|)`, and the division
@@ -779,9 +777,9 @@ category (2D `G2` + 3D `G3` unless noted):
   `tasks/archive/2026/10/20/lean-sweep-scalars-to-geometric-objects.md`).
 - **Inner product `·`:** `scalarProduct_comm` (symmetry); **full bilinearity** —
   `scalarProduct_add`/`scalarProduct_sub`/`scalarProduct_smul` in both `_left` and
-  `_right` forms; `scalarProduct_vec` (`a·b = a₁ * b₁+…`);
-  `scalarProduct_self_vec_eq_normSq` (`a·a = |a|²` — the bridge that reads a
-  `scalarProduct a a` hypothesis as the `normSq` primitive).
+  `_right` forms; `scalarProduct_vec` (`a·b = a₁ * b₁+…`); `dot_self_vec_eq_normSq`
+  (`a·a = |a|²` — the bridge that reads a `scalarProduct a a` hypothesis as the `normSq`
+  primitive).
 - **Outer product `∧`:** **full bilinearity** — `wedge_add`/`wedge_sub`/`wedge_smul` in
   both `_left` and `_right` forms; `wedge_antisymm` (`a∧b = −(b∧a)`), `wedge_self_vec`
   (`a∧a = 0`), `wedge_vec_eq_biv` (`a∧b` = the plane-bivector literal in coordinates).
@@ -790,9 +788,9 @@ category (2D `G2` + 3D `G3` unless noted):
   `isVector_proj`; in 𝒢₃ `mul_wedge_self` (`a (a∧b) = |a|²*b − (a·b)*a`),
   `mul_biv_eq_inner_add_wedge` (`a B = a·B + a∧B`), `dual_mul_I`, `wedge_assoc`.
 - **The split:** `mul_eq_scalarProduct_add_wedge` (`ab = a·b + a∧b`, over the `IsVector`
-  grade-1 predicate; 𝒢₃'s coordinate-literal twin `vec_mul_eq_scalarProduct_add_wedge`
-  is gone, 𝒢₁ keeps its own, with `eq_vec_of_isVector` the bridge to a literal); the
-  orthogonal corollary `mul_eq_wedge_of_perp` (`a⊥b ⟹ a*b = a∧b`; its coordinate twin
+  grade-1 predicate; 𝒢₃'s coordinate-literal twin `vec_mul_eq_dot_add_wedge` is gone, 𝒢₁
+  keeps its own, with `eq_vec_of_isVector` the bridge to a literal); the orthogonal
+  corollary `mul_eq_wedge_of_perp` (`a⊥b ⟹ a*b = a∧b`; its coordinate twin
   `vec_mul_perp` was removed 2026-11-09). G2 + G3 (G2's split is
   `mul_eq_scalarProduct_add_wedge` in `G2.lean`). `IsVector` is closed under the
   operations used to build a rejection: `isVector_vec`, `IsVector.smul`, `IsVector.sub`.
@@ -1137,17 +1135,17 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   `e₁ * e₁₂ = e₂`, `e₂ * e₁₂ = −e₁`), `I² = −1` (3D `I_mul_comm`: `I` commutes with
   everything), dual (2D `isVector_dual`, `normSq_dual_of_isVector`), `I⁻¹`;
   `normSq`/`magnitude` (+ `normSq_vec`, and `normSq_wedge_vec` in `G3`);
-  `scalarProduct_self_vec_eq_normSq` in both; `G3` also the fundamental identity
-  `a*b = a·b + a∧b` (`mul_eq_scalarProduct_add_wedge`), `mul_eq_wedge_of_perp`, and the
-  object-form `scalarProduct_is_sym_part`/`wedge_is_antisym_part` (dot and wedge as the
-  two parts of the product); both have `I_sq_eq_sign` (the pseudoscalar sign for r = 2,
-  3\) and `vec_anticomm_perp` (the same short proof in both: each product is its wedge,
-  and the wedge is antisymmetric).
+  `dot_self_vec_eq_normSq` in both; `G3` also the fundamental identity `a*b = a·b + a∧b`
+  (`mul_eq_scalarProduct_add_wedge`), `mul_eq_wedge_of_perp`, and the object-form
+  `scalarProduct_is_sym_part`/`wedge_is_antisym_part` (dot and wedge as the two parts of
+  the product); both have `I_sq_eq_sign` (the pseudoscalar sign for r = 2, 3) and
+  `vec_anticomm_perp` (the same short proof in both: each product is its wedge, and the
+  wedge is antisymmetric).
 
 - `G1.lean` — the 1D teaching twin (`I² = +1`, commutative, every vector pair parallel).
-  Its vector theorems (`vec_mul`, `wedge_vec`, `vec_mul_eq_scalarProduct_add_wedge`,
-  `dual_vec`, `mul_vec_inverse_self`) are stated over `IsVector` objects, with
-  `sub`/`neg` and the addition laws before the product laws, as in 𝒢₂/𝒢₃.
+  Its vector theorems (`vec_mul`, `wedge_vec`, `vec_mul_eq_dot_add_wedge`, `dual_vec`,
+  `mul_vec_inverse_self`) are stated over `IsVector` objects, with `sub`/`neg` and the
+  addition laws before the product laws, as in 𝒢₂/𝒢₃.
 
 - Algebra laws — associativity, distributivity, identity, scalar compatibility,
   `smul_smul`, `one_smul`, ⊥-anticommutation — are stated **with each algebra** (an
@@ -1184,8 +1182,8 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   `normSq_versorFromVectors_eq` (the 𝒢₂ versions here; the 𝒢₃ versions live in
   `ProjectionRotation3D.lean` since 2026-12-01, where `projRotation_eq_sandwich` derives
   `|R|² ≠ 0` from the nondegenerate plane through
-  `magnitude_mul_add_scalarProduct_ne_zero_of_wedge`), and a 2D coda ties the
-  from-vectors rotor of two unit directions to the half-angle `rotor θ`.
+  `magnitude_mul_add_dot_ne_zero_of_wedge`), and a 2D coda ties the from-vectors rotor
+  of two unit directions to the half-angle `rotor θ`.
 
 - `PlaneRotation3D.lean` — gacalc's `plane_rotation`/`bivector_rotation` in a general 3D
   plane: `planeRotor θ i = cos(θ/2) − sin(θ/2) * i` is a rotor for a unit bivector `i`,
@@ -1209,16 +1207,16 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   (`wedge_smul_smul`). Python twins: `tests/test_volume_change.py`.
 
 - `Projection3D.lean` / `Projection2D.lean` — Hestenes `proj`/`reject`/`project_onto`,
-  `project_add_reject`, `proj_plane = project_onto`, `proj_eq_scalarProduct_mul_inverse`
+  `project_add_reject`, `proj_plane = project_onto`, `proj_eq_dot_mul_inverse`
   (`proj_a b = (b·a)*a⁻¹`, 3D here, 2D in `Bootstrap2D`), and the 2D cases.
 
 - `NaturalBasis.lean` — elementary coordinate-plane rotations `rotXY`/`rotXZ` (NOT
   versors), their `preserves_scalarProduct` and inverses (`rotXY_inv`/`rotXZ_inv`),
   projection/rejection equivariance under them, the explicit `b ↦ |b| * e₁` alignment
   (`rotate_b_to_e1` + magnitude form), the product-from-projection payoff
-  (`mul_eq_proj_scalarProduct_add_reject_wedge`), and `projectNB`/`rejectNB` (align,
-  keep the aligned `a`'s x-component — `proj_onto_x_axis`, no product — rotate back)
-  with `projectNB_eq_proj`/`rejectNB_eq_reject` (Python `naturalbasis` proven equal to
+  (`mul_eq_proj_dot_add_reject_wedge`), and `projectNB`/`rejectNB` (align, keep the
+  aligned `a`'s x-component — `proj_onto_x_axis`, no product — rotate back) with
+  `projectNB_eq_proj`/`rejectNB_eq_reject` (Python `naturalbasis` proven equal to
   Hestenes), and the book's rotate / keep the rest / rotate back rejection
   `rejectNBByRotation`, proved equal to Python's `a − project_nb a b`
   (`rejectNB_eq_rotate_keep_rest`, `rejectNBByRotation_eq_keep_yz`). This is the base of
@@ -1288,9 +1286,9 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 - `Bootstrap2D.lean` — the steps of the book's Part III (`book/docs/bootstrap-*.rst`,
   the 2D bootstrap) that had no theorem:
 
-  - `proj_eq_scalarProduct_mul_inverse` (`proj a b = (b·a)*a⁻¹`, projection of `b` onto
-    `a` through the product, with `b·a` the number `scalarProduct b a`, for vectors `a`
-    and `b`; it is the definition of `proj` with `inner_vec` applied).
+  - `proj_eq_dot_mul_inverse` (`proj a b = (b·a)*a⁻¹`, projection of `b` onto `a`
+    through the product, with `b·a` the number `scalarProduct b a`, for vectors `a` and
+    `b`; it is the definition of `proj` with `inner_vec` applied).
   - Step 3's rotation from `a` to `b` of every vector, `rotateFromToProj a b v`: `v`'s
     coordinates with `a` rotated onto `e₁` (`alignNB a v`) rebuilt along `b̂` and
     `rot90 b̂`. Its theorems:
@@ -1315,12 +1313,11 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   ("The 2D bootstrap in the book").
 
 - `Cross.lean` — the 𝒢₃ `cross a b = (a∧b) I₃⁻¹`: `cross_vec` (coordinate formula),
-  `isVector_cross`, `cross_anticomm`,
-  `cross_perp_left_scalarProduct`/`_right_scalarProduct`, `dual_vec` (3D vector dual = ⊥
-  bivector), and `scalarProduct_cross_eq_signedVolume` (scalar triple = signed volume =
-  `det[a,b,c]`). The two perpendicularity facts cite `Projection3D`'s
-  `dual_wedge_perp_left_scalarProduct`/`_right_scalarProduct`. The sandwich of a vector
-  by an even versor stays a vector: `Sandwich.sandwich_evenVersor_vec_isVector`.
+  `isVector_cross`, `cross_anticomm`, `cross_perp_left_dot`/`_right_scalarProduct`,
+  `dual_vec` (3D vector dual = ⊥ bivector), and `dot_cross_eq_signedVolume` (scalar
+  triple = signed volume = `det[a,b,c]`). The two perpendicularity facts cite
+  `Projection3D`'s `dual_wedge_perp_left_dot`/`_right_scalarProduct`. The sandwich of a
+  vector by an even versor stays a vector: `Sandwich.sandwich_evenVersor_vec_isVector`.
 
 - `Contractions.lean` (𝒢₃) — Taylor's `leftContraction`/`rightContraction` as
   `rVectorPart (m−k)`/`(k−m)` of the product (grade 0 included), **zero when the
@@ -1342,7 +1339,7 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   `|a∧b∧c|² = signedVolume²`; 𝒢₂ has `signedArea` (over two vectors, `(a∧b).c12`),
   `signedArea_eq`, `normSq_wedge_eq_signedArea_sq` and `area_sq_vec`.
 
-- `Predicates2D.lean` / `Predicates3D.lean` — `dual_perp_scalarProduct` (2D);
+- `Predicates2D.lean` / `Predicates3D.lean` — `dual_perp_dot` (2D);
   `perp_iff_mul_eq_wedge` (`a·b = 0 ⟺ ab = a∧b`), `wedge_parallel_smul` and its
   converse, combined as `wedge_eq_zero_iff_parallel` (3D and 2D).
 
@@ -1382,20 +1379,20 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 - `ReciprocalFrame2D.lean` / `ReciprocalFrame3D.lean` — the reciprocal frame (H&S p. 28
   eq 3.7: `recip1`/`recip2`(/`recip3`)) and `Frame.to_invertible_function`'s two
   inverses, n = 2 and 3, frame hypothesis `normSq (a₁ ∧ … ∧ aₙ) ≠ 0`: `isVector_recip*`,
-  `scalarProduct_recip_kronecker` (eq 3.5), `reconstruct` (eq 3.4; 3D also
-  `reconstruct_dual`), the similar-triangles `coord*_of_perp` and `recip*_eq_normal_div`
-  (`aⁱ = m/(m·aᵢ)`), rejection orthogonality (`scalarProduct_reject_self`,
-  `scalarProduct_reject_second`; `reject_plane_perp` for a plane with no volume
-  hypothesis, `reject_plane_facts`/`reject_line_facts`), the last reciprocal as the last
-  rejection (`recip2_eq_reject_div` / `recip3_eq_reject_div`), and the round trips
-  `invReciprocal_frameMap`, `frameMap_invReciprocal`, `invPeel_frameMap`,
-  `frameMap_invPeel`, `invReciprocal_eq_invPeel`. The peel divides by `|w|²`;
-  `peelLast_eq_coordinate` (and `peelMid_`, `peelFirst_`) show that is `frame.py`'s
-  `(w·y)/(w·v)`, and 3D `reject_plane_eq_iterated` that the plane rejection is the
-  iterated vector rejection Python computes. `Frame`'s orthogonal set (2026-12-10):
-  `w₃·w₂ = 0` (`scalarProduct_reject_plane_reject_line`), the triangular coefficient
-  table (`frame_coefficients_triangular`), the rebuild (`rebuild_second`,
-  `rebuild_third`), the squared lengths as ratios of span volumes (`normSq_reject_mul`,
+  `dot_recip_kronecker` (eq 3.5), `reconstruct` (eq 3.4; 3D also `reconstruct_dual`),
+  the similar-triangles `coord*_of_perp` and `recip*_eq_normal_div` (`aⁱ = m/(m·aᵢ)`),
+  rejection orthogonality (`dot_reject_self`, `dot_reject_second`; `reject_plane_perp`
+  for a plane with no volume hypothesis, `reject_plane_facts`/`reject_line_facts`), the
+  last reciprocal as the last rejection (`recip2_eq_reject_div` /
+  `recip3_eq_reject_div`), and the round trips `invReciprocal_frameMap`,
+  `frameMap_invReciprocal`, `invPeel_frameMap`, `frameMap_invPeel`,
+  `invReciprocal_eq_invPeel`. The peel divides by `|w|²`; `peelLast_eq_coordinate` (and
+  `peelMid_`, `peelFirst_`) show that is `frame.py`'s `(w·y)/(w·v)`, and 3D
+  `reject_plane_eq_iterated` that the plane rejection is the iterated vector rejection
+  Python computes. `Frame`'s orthogonal set (2026-12-10): `w₃·w₂ = 0`
+  (`scalarProduct_reject_plane_reject_line`), the triangular coefficient table
+  (`frame_coefficients_triangular`), the rebuild (`rebuild_second`, `rebuild_third`),
+  the squared lengths as ratios of span volumes (`normSq_reject_mul`,
   `normSq_reject_line_mul`, `normSq_reject_plane_mul`, `prod_normSq_orthogonal`), the
   Hestenes closed form `c_k = Ã_{k−1}*A_k = |A_{k−1}|²*w_k` and its inverse form
   (`hestenes_second`, `hestenes_third`, `hestenes_inverse_*`), and three-vector
@@ -1406,11 +1403,11 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
 
 - `MathlibBridge.lean` — the "equivalence to the general case" bridges:
   `G2.toE`/`G3.toE` into `EuclideanSpace`, `scalarProduct_eq_inner`, `norm_toE`,
-  `scalarProduct_comm_of_inner`, `abs_scalarProduct_le_magnitude_mul` (Cauchy–Schwarz by
-  citing `abs_real_inner_le_norm`); `wedge_eq_det`, `wedge_c12/c13/c23_eq_det`,
-  `toF_cross` (= Mathlib `crossProduct`), `signedVolume_eq_det` (via
-  `triple_product_eq_det`); `toC_rot`, `rotor_sandwich_eq_rotation` (`rot θ` and the 2D
-  rotor sandwich = `Complex.orientation.rotation θ`).
+  `scalarProduct_comm_of_inner`, `abs_dot_le_magnitude_mul` (Cauchy–Schwarz by citing
+  `abs_real_inner_le_norm`); `wedge_eq_det`, `wedge_c12/c13/c23_eq_det`, `toF_cross` (=
+  Mathlib `crossProduct`), `signedVolume_eq_det` (via `triple_product_eq_det`);
+  `toC_rot`, `rotor_sandwich_eq_rotation` (`rot θ` and the 2D rotor sandwich =
+  `Complex.orientation.rotation θ`).
 
 - `Gn.lean` — 𝒢ₙ for every `n`: `Gn.Blade`, `Gn`, the product through `sign` (built from
   `swapSign`), the ring and algebra instances (`mul_assoc`, `one_mul`, `mul_one`),
@@ -1487,7 +1484,7 @@ table are in the subsection that follows it.
 | `inner_product` (general graded) | HAS | `inner`, the general `⟨AB⟩_{\|r−s\|}` with the grades written out, and its coordinates `inner_table` (G1/G2/G3); two vectors: `inner_vec`; a vector and a bivector: `inner_vb_eq_inner` (Projection3D.lean); every `n`: `Gn.inner` (Gn.lean), with a theorem for vectors only (`Gn.inner_vec`) and no bridge to `G2`/`G3` yet |
 | `dot` | HAS | `dot`, by definition `inner` (G1/G2/G3/Gn), as Python's `dot` returns `inner_product`; the theorems are the `inner_product` row's |
 | `outer_product` / `wedge` | HAS | `wedge`, `wedge_vec_eq_biv`, `wedge_antisymm`, full bilinearity, `wedge_is_antisym_part` (G2/G3); = determinant / minors: `wedge_eq_det`, `wedge_c12/c13/c23_eq_det` (MathlibBridge) |
-| `scalar_product` | HAS | `scalarProduct`, the scalar part `⟨AB⟩₀`; for vectors `scalarProduct_vec`/`scalarProduct_comm` + bilinearity, `scalarProduct_is_sym_part` (object form in both G2 and G3); = Mathlib's `inner`: `scalarProduct_eq_inner`, with `scalarProduct_comm_of_inner` and Cauchy–Schwarz `abs_scalarProduct_le_magnitude_mul` by citation (MathlibBridge) |
+| `scalar_product` | HAS | `scalarProduct`, the scalar part `⟨AB⟩₀`; for vectors `scalarProduct_vec`/`scalarProduct_comm` + bilinearity, `scalarProduct_is_sym_part` (object form in both G2 and G3); = Mathlib's `inner`: `scalarProduct_eq_inner`, with `scalarProduct_comm_of_inner` and Cauchy–Schwarz `abs_dot_le_magnitude_mul` by citation (MathlibBridge) |
 | `left_contraction` | HAS | `leftContraction_vec_vec` (= dot), `leftContraction_scalar_vec` (grade-0 inclusion), `leftContraction_eq_zero_of_lt` (zero when `m < k`, as Python), `leftContraction_same_grade` (Contractions.lean) |
 | `right_contraction` | HAS | `rightContraction_vec_vec`, `rightContraction_eq_zero_of_lt`, `rightContraction_same_grade` (Contractions.lean) |
 | `r_vector_part` | HAS | `rVectorPart`, `rVectorPart_idem` (GradeProjection.lean), `eq_sum_rVectorPart` (G1/G2/G3.lean) |
@@ -1495,7 +1492,7 @@ table are in the subsection that follows it.
 | `is_parallel_to` | HAS | `wedge_eq_zero_iff_parallel` (for vectors with `a ≠ 0`: `a ∧ b = 0 ⟺ ∃ k, b = k*a`), from `wedge_parallel_smul` and its converse `parallel_of_wedge_eq_zero`, in Predicates3D.lean and Predicates2D.lean (2026-11-08); Python `is_parallel_to` uses the wedge-zero form |
 | `reverse` | HAS | `reverse` (the signed sum of grade parts) and its coordinates `reverse_table` (G1/G2/G3), `reverse_reverse`, `reverse_mul` (anti-automorphism), `reverse_vec`, `reverse_of_isVector`, `reverse_mul_vec` |
 | `inverse` | PARTIAL | blade/versor cases: `mul_vec_inverse_self` (G2, G3), `mul_biv_inverse_self`, `mul_triv_inverse_self`, `mul_inverse_self_of_isEvenVersor` (the from-vectors versor is even: `isEvenVersor_versorFromVectors`), `inverse_mul`; general mixed-grade 𝒢₂/𝒢₃ in `GeneralInverse.lean` (`mul_generalInverse`, `generalInverse_mul`; Python does not implement it) |
-| `dual` | HAS | G2 `dual_vec`, `isVector_dual`, `normSq_dual_of_isVector`, `dual_perp_scalarProduct` (Predicates2D); G3 `dual`, `dual_vec` (Cross.lean), `dual_wedge_perp_left`/`_right` (cosine forms in StudentTrigForms), `dual_wedge_perp_left_scalarProduct`/`_right_scalarProduct` (Projection3D) |
+| `dual` | HAS | G2 `dual_vec`, `isVector_dual`, `normSq_dual_of_isVector`, `dual_perp_dot` (Predicates2D); G3 `dual`, `dual_vec` (Cross.lean), `dual_wedge_perp_left`/`_right` (cosine forms in StudentTrigForms), `dual_wedge_perp_left_dot`/`_right_scalarProduct` (Projection3D) |
 | `even_part` | HAS | `evenPart`, `even_add_odd` (GradeProjection.lean) |
 | `odd_part` | HAS | `oddPart`, `even_add_odd` (GradeProjection.lean) |
 | `cosine` | HAS | `cos_between`, `proj_eq_magnitude_mul_cos` (the adjacent leg), `cos_between_bisector` (RightTriangle.lean), `cos_sq_add_sin_sq`, `sandwich_preserves_cos`, `cos_between_uvec` (TrigEquiv); every `n`: the cosine of the right-triangle angle, `scalarProduct_eq_magnitude_mul_cos` (GnAngle), equal to `cos_between` at n = 2, 3 (`cos_between_toG2`, `cos_between_toG3`, GnG2G3) |
@@ -1508,11 +1505,11 @@ table are in the subsection that follows it.
 | `bivector_from_vectors` | HAS | the raw wedge `a∧b`: `wedge`, `wedge_vec_eq_biv` |
 | `sandwich` | HAS | `sandwich`, `sandwich_preserves_scalarProduct`/`_normSq`/`_wedge`/`_cos`/`_sin` (any `u`, `v`), `sandwich_comp`, `sandwich_inverse_sandwich` (Sandwich); the 2D rotor sandwich = `Orientation.rotation`: `rotor_sandwich_eq_rotation` (MathlibBridge); `IsRotor` (unit versor): `inverse_eq_reverse_of_isRotor`, `sandwich_eq_reverse_sandwich_of_isRotor` (`R * v * R⁻¹ = R * v * R̃`), `Rotation2D.sandwich_rotor_eq_rot`; the reverse sandwich as an operation: `Rotor.rotorSandwich`, bridge `rotorSandwich_normalize` (`(R/\|R\|) v (R/\|R\|)~ = R * v * R⁻¹`), `rotorSandwich_preserves_scalarProduct/normSq/magnitude` |
 | `exp` | HAS | `expBivector`/`expBivectorGeneral` (= `cos\|B\|+sin\|B\| * B̂`), `normSq_expBivectorGeneral` = 1, `isRotor_expBivector*` (`IsRotor`), and the half-angle rotor as an exponential: `rotor_eq_expBivector`, `planeRotor_eq_expBivectorGeneral` (Exp.lean) |
-| `vectorcalc.cross` | HAS | `cross`, `cross_vec`, `isVector_cross`, `cross_anticomm`, `cross_perp_left_scalarProduct`/`_right_scalarProduct` (Cross), `cross_perp_left`/`_right` (StudentTrigForms); = Mathlib's `crossProduct`: `toF_cross` (MathlibBridge) |
+| `vectorcalc.cross` | HAS | `cross`, `cross_vec`, `isVector_cross`, `cross_anticomm`, `cross_perp_left_dot`/`_right_scalarProduct` (Cross), `cross_perp_left`/`_right` (StudentTrigForms); = Mathlib's `crossProduct`: `toF_cross` (MathlibBridge) |
 | `measure.area` | HAS | `G3.area` (= `magnitude (a∧b)`), `area_eq_base_mul_height` (G2 + G3, RightTriangle.lean), `normSq_wedge_vec`, `lagrange_property`; 2D `G2.area`, `area_sq_vec` (= `signedArea²`) (Measures.lean, Trig.lean) |
 | `measure.volume` | HAS | `volume_sq_vec` (= `signedVolume²`) (Measures.lean), `volume_eq_base_mul_height` (RightTriangle.lean) |
 | `measure.signed_area` | HAS | `G2.signedArea` (= `(a∧b).c12`), `signedArea_eq` (= a₁ * b₂−a₂ * b₁), `normSq_wedge_eq_signedArea_sq` (Measures.lean) |
-| `measure.signed_volume` | HAS | `scalarProduct_cross_eq_signedVolume` (Cross); = `Matrix.det`: `signedVolume_eq_det` (MathlibBridge) |
+| `measure.signed_volume` | HAS | `dot_cross_eq_signedVolume` (Cross); = `Matrix.det`: `signedVolume_eq_det` (MathlibBridge) |
 | `measure.content` (general `n`) | HAS | `wedgeList`, base times height `magnitude_wedgeList_cons`, and the height always exists, `exists_height_magnitude_wedgeList` (GnWedgeList), which is `content_by_rejection`'s recursion; k=2,3 are also the proven `area`/`volume` |
 
 No open task owns the two PARTIAL rows: the general graded `inner_product` is defined
@@ -1542,9 +1539,9 @@ angle theorem landed 2026-10-05 (`PlaneRotation3D.lean`), the frames on 2026-11-
 | `transforms.bivector_rotation(θ).at(t)`, `functions.at` | plumbing — no theorem | the rotor factory's interpolation law rebuilds the rotor with `t·θ`; composites interpolate component-wise |
 | `transforms.translate`, `uniform_scale`, `scale_non_uniform`, `to_matrix`, `MatrixTemplate`, `to_matrix_template` | plumbing — no theorem | affine/matrix bookkeeping; `scale_non_uniform` rests on `proj` onto `e_i` (covered) |
 | `g1.py` (𝒢₁) | HAS | `G1.lean`: `mul`/`wedge` (oracle-transcribed), `I_sq` (= **+1**), `I_sq_eq_sign`, `mul_comm`, `mul_assoc`, the addition laws, `vec_mul` (pure scalar), `wedge_vec` (= 0: all 1D vectors parallel), `scalarProduct_vec`, `normSq_vec`, `magnitude_vec` (the absolute value of the coordinate), `dual_vec` (a scalar), `mul_vec_inverse_self` |
-| `frame.reciprocal_frame`, `all_wedged_except_the_kth`, `kronecker_delta`, `Frame.reciprocal_vectors` | HAS | `recip*` (eq 3.7), `isVector_recip*`, `scalarProduct_recip_kronecker` (eq 3.5), `reconstruct` (ReciprocalFrame2D/3D) |
+| `frame.reciprocal_frame`, `all_wedged_except_the_kth`, `kronecker_delta`, `Frame.reciprocal_vectors` | HAS | `recip*` (eq 3.7), `isVector_recip*`, `dot_recip_kronecker` (eq 3.5), `reconstruct` (ReciprocalFrame2D/3D) |
 | `Frame.to_invertible_function` (both `inverse_method`s) | HAS | `invReciprocal_frameMap`, `frameMap_invReciprocal`, `invPeel_frameMap`, `frameMap_invPeel`, `invReciprocal_eq_invPeel`; the peel's step: `recip*_eq_reject_div`, `invPeel_comb` (ReciprocalFrame2D/3D) |
-| `make_orthogonal_frame`, `Frame.orthogonal_vectors` | HAS | n = 2, 3: pairwise orthogonality (`G2.scalarProduct_reject_self`; `G3.reject_line_facts`, `reject_plane_facts`, `scalarProduct_reject_plane_reject_line`), the iterated rejection equal to the plane rejection (`reject_plane_eq_iterated`) (ReciprocalFrame2D/3D) |
+| `make_orthogonal_frame`, `Frame.orthogonal_vectors` | HAS | n = 2, 3: pairwise orthogonality (`G2.dot_reject_self`; `G3.reject_line_facts`, `reject_plane_facts`, `scalarProduct_reject_plane_reject_line`), the iterated rejection equal to the plane rejection (`reject_plane_eq_iterated`) (ReciprocalFrame2D/3D) |
 | `make_orthogonal_frame_hestenes`, `make_orthogonal_frame_hestenes_inverse` | HAS | n = 2, 3: `hestenes_second`, `hestenes_third` (`c_k` is `w_k` times the squared size of `A_{k-1}`), `hestenes_inverse_second`, `hestenes_inverse_third` (with `inverse` for `reverse` it is `w_k` exactly) (ReciprocalFrame2D/3D) |
 | `Frame.coefficients`, `iter(frame)` | HAS | n = 2, 3: `frame_coefficients_triangular`, `rebuild_second`, `rebuild_third`; the squared lengths `normSq_reject_mul`, `normSq_reject_line_mul`, `normSq_reject_plane_mul`, `prod_normSq_orthogonal`; the peel's `(w·y)/(w·v)` coordinates `peel*_eq_coordinate` (ReciprocalFrame2D/3D) |
 | `are_linearly_independent`, `is_frame` | HAS | two vectors: `wedge_eq_zero_iff_parallel` (Predicates2D/3D); three in 𝒢₃, for a nondegenerate plane: `vol3_eq_zero_iff_inPlane` (ReciprocalFrame3D) |

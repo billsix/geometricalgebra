@@ -87,7 +87,7 @@
 # twin: GacalcProofs.G2.hestenes_inverse_second
 # twin: GacalcProofs.G2.hestenes_second
 # twin: GacalcProofs.G2.normSq_dual_of_isVector
-# twin: GacalcProofs.G2.dual_perp_scalarProduct
+# twin: GacalcProofs.G2.dual_perp_dot
 from collections.abc import Callable
 
 import sympy

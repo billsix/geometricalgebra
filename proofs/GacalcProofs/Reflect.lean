@@ -41,7 +41,7 @@ theorem normSq_reflectVec {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
 theorem reflectVec_eq_sandwich {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) : reflectVec d v = mul (mul d v) (inverse d) := by
   -- `v` is its part along `d` plus its part across
-  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
+  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, dot_self_vec_eq_normSq hd_isv]; exact hd
   have hrv : IsVector (sub v (proj d v)) := hv_isv.sub (isVector_proj hd_isv hv_isv)
   have hsum : v = add (proj d v) (sub v (proj d v)) := by
     ext <;> simp only [add, sub] <;> ring
@@ -49,7 +49,7 @@ theorem reflectVec_eq_sandwich {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVect
   have along : mul d (proj d v) = mul (proj d v) d := by
     rw [proj_vec_eq hd_isv hv_isv, dot_s_vec hv_isv hd_isv, dot_s_vec hd_isv hd_isv, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul]
   have across : mul d (sub v (proj d v)) = neg (mul (sub v (proj d v)) d) :=
-    vec_anticomm_perp hd_isv hrv ((dot_eq_zero_iff hd_isv hrv).mpr (by rw [scalarProduct_comm]; exact ((dot_eq_zero_iff (hv_isv.sub (isVector_proj hd_isv hv_isv)) hd_isv).mp (reject_perp_scalarProduct hd_isv hv_isv ((dot_ne_zero_iff hd_isv hd_isv).mpr hdd)))))
+    vec_anticomm_perp hd_isv hrv ((dot_eq_zero_iff hd_isv hrv).mpr (by rw [scalarProduct_comm]; exact ((dot_eq_zero_iff (hv_isv.sub (isVector_proj hd_isv hv_isv)) hd_isv).mp (reject_perp_dot hd_isv hv_isv ((dot_ne_zero_iff hd_isv hd_isv).mpr hdd)))))
   -- so `d` moves past both, the across part picks up a sign, and `d*d⁻¹ = 1`
   have key : mul (mul d (add (proj d v) (sub v (proj d v)))) (inverse d)
       = sub (proj d v) (sub v (proj d v)) := by
@@ -71,7 +71,7 @@ theorem isVector_reflectVec {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector 
     second reflection is `2*proj_d v − (2*proj_d v − v)`. -/
 theorem reflectVec_twice {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) : reflectVec d (reflectVec d v) = v := by
-  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
+  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, dot_self_vec_eq_normSq hd_isv]; exact hd
   have hdp : scalarProduct (proj d v) d = scalarProduct v d := by
     rw [proj_vec_eq hd_isv hv_isv, dot_s_vec hv_isv hd_isv, dot_s_vec hd_isv hd_isv, scalarProduct_smul_left]; field_simp
   have hproj : proj d (sub (smul 2 (proj d v)) v) = proj d v := by
@@ -164,7 +164,7 @@ theorem reflectVec_eq {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd
 theorem reflectVec_eq_sandwich {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) : reflectVec d v = mul (mul d v) (inverse d) := by
   -- `v` is its part along `d` plus its part across
-  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
+  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, dot_self_vec_eq_normSq hd_isv]; exact hd
   have hrv : IsVector (sub v (proj d v)) := hv_isv.sub (isVector_proj hd_isv hv_isv)
   have hsum : v = add (proj d v) (sub v (proj d v)) := by
     ext <;> simp only [add, sub] <;> ring
@@ -172,7 +172,7 @@ theorem reflectVec_eq_sandwich {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVect
   have along : mul d (proj d v) = mul (proj d v) d := by
     rw [proj_vec_eq hd_isv hv_isv, dot_s_vec hv_isv hd_isv, dot_s_vec hd_isv hd_isv, GacalcProofs.G2.mul_smul, GacalcProofs.G2.smul_mul]
   have across : mul d (sub v (proj d v)) = neg (mul (sub v (proj d v)) d) :=
-    vec_anticomm_perp hd_isv hrv ((dot_eq_zero_iff hd_isv hrv).mpr (by rw [scalarProduct_comm]; exact ((dot_eq_zero_iff (hv_isv.sub (isVector_proj hd_isv hv_isv)) hd_isv).mp (reject_perp_scalarProduct hd_isv hv_isv ((dot_ne_zero_iff hd_isv hd_isv).mpr hdd)))))
+    vec_anticomm_perp hd_isv hrv ((dot_eq_zero_iff hd_isv hrv).mpr (by rw [scalarProduct_comm]; exact ((dot_eq_zero_iff (hv_isv.sub (isVector_proj hd_isv hv_isv)) hd_isv).mp (reject_perp_dot hd_isv hv_isv ((dot_ne_zero_iff hd_isv hd_isv).mpr hdd)))))
   -- so `d` moves past both, the across part picks up a sign, and `d*d⁻¹ = 1`
   have key : mul (mul d (add (proj d v) (sub v (proj d v)))) (inverse d)
       = sub (proj d v) (sub v (proj d v)) := by
@@ -200,7 +200,7 @@ theorem isVector_reflectVec {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector 
 /-- **Reflecting twice across the same line gives the vector back** (𝒢₂), by the same two steps as 𝒢₃. -/
 theorem reflectVec_twice {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
     (hd : normSq d ≠ 0) : reflectVec d (reflectVec d v) = v := by
-  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, scalarProduct_self_vec_eq_normSq hd_isv]; exact hd
+  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, dot_self_vec_eq_normSq hd_isv]; exact hd
   have hdp : scalarProduct (proj d v) d = scalarProduct v d := by
     rw [proj_vec_eq hd_isv hv_isv, dot_s_vec hv_isv hd_isv, dot_s_vec hd_isv hd_isv, scalarProduct_smul_left]; field_simp
   have hproj : proj d (sub (smul 2 (proj d v)) v) = proj d v := by

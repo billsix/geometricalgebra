@@ -417,7 +417,7 @@ theorem normSq_versorFromVectors_ne_zero {a b : G3} (ha : IsVector a) (hb : IsVe
 /-- **A nondegenerate plane keeps the versor nonzero:** `|f∧t|² ≠ 0` gives `|f|*|t| + f·t ≠ 0`. By Lagrange,
     `(f·t)² + |f∧t|² = |f|²*|t|²`; were `f·t = −|f|*|t|`, the two squares would be equal and `|f∧t|²` would
     be `0`. -/
-theorem magnitude_mul_add_scalarProduct_ne_zero_of_wedge {f t : G3} (hf : IsVector f) (ht : IsVector t)
+theorem magnitude_mul_add_dot_ne_zero_of_wedge {f t : G3} (hf : IsVector f) (ht : IsVector t)
     (hpn : normSq (wedge f t) ≠ 0) : magnitude f * magnitude t + (dot f t).s ≠ 0 := by
   rw [dot_s_vec hf ht]
   intro h
@@ -432,7 +432,7 @@ theorem magnitude_mul_add_scalarProduct_ne_zero_of_wedge {f t : G3} (hf : IsVect
 /-- **Route-equivalence (route P = route V):** the projection-formula rotation equals the versor
     sandwich, `projRotation f t v = sandwich (versorFromVectors f t) v`, for nonzero vectors `f`, `t`, a
     nondegenerate plane (`|f∧t|² ≠ 0`, which keeps the versor nonzero:
-    `magnitude_mul_add_scalarProduct_ne_zero_of_wedge`) and any vector `v`. Structural: split `v = project + reject`, send the in-plane part
+    `magnitude_mul_add_dot_ne_zero_of_wedge`) and any vector `v`. Structural: split `v = project + reject`, send the in-plane part
     through `R*P*R⁻¹ = P (R̃*R⁻¹) = P f̂ t̂` (anticommutation + `f̂ t̂ = R̃*R⁻¹`) and fix the ⊥ part
     `R Rⱼ R⁻¹ = Rⱼ` (commutation). This is the projection-formula sibling of `sandwich_carries_from_to`
     (route V), confirming the Python `transforms.projection_rotation` docstring's "both agree." -/
@@ -442,7 +442,7 @@ theorem projRotation_eq_sandwich {f t v : G3} (hf : IsVector f) (ht : IsVector t
   have hfn := normSq_ne_zero_of_wedge_left hf ht hpn
   have htn := normSq_ne_zero_of_wedge_right hf ht hpn
   have hrn : normSq (versorFromVectors f t) ≠ 0 :=
-    normSq_versorFromVectors_ne_zero hf ht hfn htn (magnitude_mul_add_scalarProduct_ne_zero_of_wedge hf ht hpn)
+    normSq_versorFromVectors_ne_zero hf ht hfn htn (magnitude_mul_add_dot_ne_zero_of_wedge hf ht hpn)
   have hAt := fhat_that_eq_reverse_mul_inverse hf ht hfn htn hrn
   -- In-plane: `sandwich R P = P f̂ t̂`.
   have hI : sandwich (versorFromVectors f t) (project_onto (wedge f t) v)

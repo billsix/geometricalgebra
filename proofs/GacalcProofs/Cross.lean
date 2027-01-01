@@ -47,14 +47,14 @@ theorem cross_anticomm {a b : G3} (ha : IsVector a) (hb : IsVector b) :
 
 /-- **The cross product is perpendicular to its left factor:** `(a × b) · a = 0`, for vectors. The
     cross product is the dual of the wedge, the normal of the plane of `a` and `b`. -/
-theorem cross_perp_left_scalarProduct {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+theorem cross_perp_left_dot {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     dot (cross a b) a = zero :=
-  dual_wedge_perp_left_scalarProduct ha hb
+  dual_wedge_perp_left_dot ha hb
 
 /-- **The cross product is perpendicular to its right factor:** `(a × b) · b = 0`, for vectors. -/
-theorem cross_perp_right_scalarProduct {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+theorem cross_perp_right_dot {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     dot (cross a b) b = zero :=
-  dual_wedge_perp_right_scalarProduct ha hb
+  dual_wedge_perp_right_dot ha hb
 
 /-- **The dual of a 3D vector is a bivector — the perpendicular plane:**
     `(x, y, z)* = −z*e₁₂ + y*e₁₃ − x*e₂₃` (grade 2; its scalar, vector and pseudoscalar parts all
@@ -79,7 +79,7 @@ theorem dual_s (A : G3) : (dual A).s = A.c123 := by
 /-- **The scalar triple product equals the signed volume:** `a · (b × c) = signedVolume a b c`.
     Regroup `a ((b∧c) I⁻¹)` as `(a (b∧c)) I⁻¹`: its plain-number part is the `e₁₂₃` coefficient of
     `a (b∧c)`, which is that of `a ∧ b ∧ c`. Both are the 3×3 determinant `det[a, b, c]`. -/
-theorem scalarProduct_cross_eq_signedVolume {a b c : G3}
+theorem dot_cross_eq_signedVolume {a b c : G3}
     (ha : IsVector a) (hb : IsVector b) (hc : IsVector c) :
     (dot a (cross b c)).s = signedVolume a b c := by
   rw [dot_s_vec ha (isVector_cross hb hc)]

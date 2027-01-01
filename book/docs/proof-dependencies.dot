@@ -29,8 +29,8 @@ digraph proof_dependencies {
         angle_area [label="Angle, perpendicular, parallel,\narea from the dot and wedge\nproduct-from-projection", lean="proj_eq_magnitude_mul_cos, area_eq_base_mul_height, wedge_eq_zero_iff_parallel"];
         rotor_from_vectors [label="Rotor from two vectors, â * b̂\nrotation-from-vectors", lean="uvec_mul_uvec, rotateFromToProj_normalize, projRotation_eq_sandwich"];
         reflection [label="Reflection across a vector\nproj − rej = a * x * a⁻¹\nreflection", lean="reflectVec_eq_align_flip, reflectVec_eq_sandwich"];
-        orthogonal [label="Orthogonal: u · v = 0; rej ⊥ a;\nPythagoras; an orthogonal frame\northogonal", lean="reject_perp_scalarProduct, normSq_eq_proj_add_reject, eq_add_proj_of_perp"];
-        dual_perp [label="A vector's dual is\nperpendicular to it\ndual", lean="dual_perp_scalarProduct, dual_perp"];
+        orthogonal [label="Orthogonal: u · v = 0; rej ⊥ a;\nPythagoras; an orthogonal frame\northogonal", lean="reject_perp_dot, normSq_eq_proj_add_reject, eq_add_proj_of_perp"];
+        dual_perp [label="A vector's dual is\nperpendicular to it\ndual", lean="dual_perp_dot, dual_perp"];
         grade_parts [label="An element is the sum of\nits grade parts\ndefining-g2", lean="eq_sum_rVectorPart"];
         product_by_grades [label="A * B in nine parts, then\nblade by blade\ndefining-g2", lean="mul_eq_sum_rVectorPart_mul, mul_table"];
         product_in_space [label="The product in space splits\ninto dot and wedge\nthree-dimensions", lean="mul_eq_scalarProduct_add_wedge (G3)"];
@@ -40,7 +40,7 @@ digraph proof_dependencies {
         dual_of_plane [label="The dual of a ∧ b is\nperpendicular to a and b\ndual-3d", lean="dual_wedge_perp_left, dual_wedge_perp_right"];
         reflection_plane [label="Mirror in a plane is minus\nthe reflection across its normal\nreflection-3d", lean="reflectPlane_eq_neg_reflectVec_dual"];
         frames [label="Frames: orthogonal set, QR,\nthe peel inverse\nframes-qr", lean="invPeel_frameMap, frameMap_invPeel"];
-        reciprocal_frame [label="Reciprocal frame aᵏ\nproof-reciprocal-frame", lean="scalarProduct_recip_kronecker, reconstruct"];
+        reciprocal_frame [label="Reciprocal frame aᵏ\nproof-reciprocal-frame", lean="dot_recip_kronecker, reconstruct"];
         angle_any_dimension [label="The angle from a right triangle;\na · b and |a ∧ b| in any dimension\nangle-in-any-dimension", lean="existsUnique_angle, scalarProduct_eq_magnitude_mul_cos, magnitude_wedge_eq_magnitude_mul_sin"];
 
         segment -> polygon;
@@ -120,7 +120,7 @@ digraph proof_dependencies {
         step_2 [label="Step 2: projection,\nfrom rotation\nbootstrap-projection", lean="projectNB_eq_proj, rejectNB_eq_reject"];
         step_3 [label="Step 3: rotation from\none vector to another,\nfrom projection\nbootstrap-rotation-from-projection", lean="rotateFromToProj_eq_unalign_align, rotateFromToProj_normalize"];
         step_4 [label="Step 4: the product,\nfrom projection\nbootstrap-product", lean="mul_eq_magnitude_smul_alignNB, mul_eq_scalarProduct_add_wedge, rot90_eq_mul_e12"];
-        step_5 [label="Step 5: projection,\nthrough the product\nbootstrap-projection-from-product", lean="proj_eq_scalarProduct_mul_inverse"];
+        step_5 [label="Step 5: projection,\nthrough the product\nbootstrap-projection-from-product", lean="proj_eq_dot_mul_inverse"];
         step_6 [label="Step 6: rotation,\nthrough the product\nbootstrap-rotation-from-product", lean="rotPlane_fromTo_eq_vec_mul, projRotation_eq_sandwich"];
 
         step_1 -> step_2;

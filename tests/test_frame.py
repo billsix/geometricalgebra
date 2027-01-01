@@ -375,8 +375,8 @@ def is_zero_vector(value: MultiVectorBase) -> bool:
     return all(is_zero(c) for c in value.to_blade_dict().values())
 
 
-# twin: GacalcProofs.G2.scalarProduct_recip_kronecker
-# twin: GacalcProofs.G3.scalarProduct_recip_kronecker
+# twin: GacalcProofs.G2.dot_recip_kronecker
+# twin: GacalcProofs.G3.dot_recip_kronecker
 @pytest.mark.parametrize("frame", FRAMES, ids=FRAME_IDS)
 def test_reciprocal_frame_is_the_kronecker_delta(
     frame: Sequence[MultiVectorBase],
@@ -385,7 +385,7 @@ def test_reciprocal_frame_is_the_kronecker_delta(
     k`` and 0 when ``j ≠ k`` -- for every pair of a general symbolic frame, i.e. the
     matrix ``[a^k · a_j]`` is the identity. Lean
     (``proofs/GacalcProofs/ReciprocalFrame2D.lean``/``3D.lean``):
-    ``scalarProduct_recip_kronecker``."""
+    ``dot_recip_kronecker``."""
     reciprocal: list[MultiVectorBase] = reciprocal_frame(frame)
     k: int
     j: int

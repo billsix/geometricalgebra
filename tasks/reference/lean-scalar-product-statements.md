@@ -82,32 +82,32 @@ tree): `bash tasks/adhoc/lean-restate-vector-theorems-with-dot/discover.sh`, the
 | `G3.sandwich_preserves_scalarProduct` | `Sandwich` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G2.scalarProduct_eq_zero_of_cos_between` | `StudentTrigForms` | 1 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G3.scalarProduct_eq_zero_of_cos_between` | `StudentTrigForms` | 1 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
-| `G2.proj_eq_scalarProduct_mul_inverse` | `Bootstrap2D` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
-| `G2.mul_proj_eq_scalarProduct` | `Bootstrap2D` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
+| `G2.proj_eq_dot_mul_inverse` | `Bootstrap2D` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
+| `G2.mul_proj_eq_dot` | `Bootstrap2D` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
 | `G2.rotPlane_fromTo_eq_vec_mul` | `Bootstrap2D` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
-| `G2.rotateFromToProj_preserves_scalarProduct` | `Bootstrap2D` | 2 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `G2.rotateFromToProj_preserves_dot` | `Bootstrap2D` | 2 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G2.rotPlane_fromTo_eq_rotateFromToProj` | `Bootstrap2D` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G3.leftContraction_vec_vec` | `Contractions` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.rightContraction_vec_vec` | `Contractions` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
-| `G3.cross_perp_left_scalarProduct` | `Cross` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G3.cross_perp_right_scalarProduct` | `Cross` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G3.scalarProduct_cross_eq_signedVolume` | `Cross` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `G3.cross_perp_left_dot` | `Cross` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.cross_perp_right_dot` | `Cross` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.dot_cross_eq_signedVolume` | `Cross` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G1.vec_mul` | `G1` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
-| `G1.vec_mul_eq_scalarProduct_add_wedge` | `G1` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
-| `G2.mul_eq_scalarProduct_add_wedge` | `G2` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
+| `G1.vec_mul_eq_dot_add_wedge` | `G1` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `G2.mul_eq_dot_add_wedge` | `G2` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
 | `G2.mul_eq_wedge_of_perp` | `G2` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G2.vec_anticomm_perp` | `G2` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G2.scalarProduct_is_sym_part` | `G2` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
-| `G2.scalarProduct_self_vec_eq_normSq` | `G2` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `G2.dot_is_sym_part` | `G2` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
+| `G2.dot_self_vec_eq_normSq` | `G2` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G2.normSq_add_of_perp` | `G2` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G2.normSq_sub_of_perp` | `G2` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G3.mul_eq_scalarProduct_add_wedge` | `G3` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.mul_eq_dot_add_wedge` | `G3` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.mul_eq_wedge_of_perp` | `G3` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.vec_anticomm_perp` | `G3` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G3.scalarProduct_self_vec_eq_normSq` | `G3` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `G3.dot_self_vec_eq_normSq` | `G3` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G3.normSq_add_of_perp` | `G3` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.normSq_sub_of_perp` | `G3` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G3.scalarProduct_is_sym_part` | `G3` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.dot_is_sym_part` | `G3` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
 | `G2.equidistant_iff_perp_bisector` | `GeometryObjects2D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `Gn.mul_eq_scalarProduct_add_wedge` | `Gn` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `Gn.scalarProduct_is_sym_part` | `Gn` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
@@ -125,37 +125,37 @@ tree): `bash tasks/adhoc/lean-restate-vector-theorems-with-dot/discover.sh`, the
 | `Gn.Dim3.projection_coefficient` | `GnOperations` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `Gn.perp_mul_wedgeList` | `GnWedgeList` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `Gn.exists_span_add_scalarProduct_eq_zero` | `GnWedgeList` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G2.abs_scalarProduct_le_magnitude_mul` | `MathlibBridge` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
-| `G3.abs_scalarProduct_le_magnitude_mul` | `MathlibBridge` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
-| `G3.mul_proj_eq_scalarProduct` | `NaturalBasis` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
-| `G3.mul_eq_proj_scalarProduct_add_reject_wedge` | `NaturalBasis` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
+| `G2.abs_dot_le_magnitude_mul` | `MathlibBridge` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `G3.abs_dot_le_magnitude_mul` | `MathlibBridge` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `G3.mul_proj_eq_dot` | `NaturalBasis` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.mul_eq_proj_dot_add_reject_wedge` | `NaturalBasis` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
 | `G2.proj_perp_reject` | `NaturalBasis2D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G2.dual_perp_scalarProduct` | `Predicates2D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G2.dual_perp_dot` | `Predicates2D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.perp_iff_mul_eq_wedge` | `Predicates3D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G2.proj_vec_eq` | `Projection2D` | 2 number | the dot product of two vectors is meant | (iii) (dot a b).s |
-| `G2.reject_perp_scalarProduct` | `Projection2D` | 2 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G3.proj_eq_scalarProduct_mul_inverse` | `Projection3D` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
+| `G2.reject_perp_dot` | `Projection2D` | 2 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.proj_eq_dot_mul_inverse` | `Projection3D` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.proj_vec_eq` | `Projection3D` | 2 number | the dot product of two vectors is meant | (iii) (dot a b).s |
-| `G3.reject_perp_scalarProduct` | `Projection3D` | 2 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.reject_perp_dot` | `Projection3D` | 2 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.mul_wedge_self` | `Projection3D` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
-| `G3.dual_wedge_perp_left_scalarProduct` | `Projection3D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G3.dual_wedge_perp_right_scalarProduct` | `Projection3D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.dual_wedge_perp_left_dot` | `Projection3D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.dual_wedge_perp_right_dot` | `Projection3D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.proj_perp_reject` | `Projection3D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G3.proj_plane_perp_normal_scalarProduct` | `Projection3D` | 2 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G3.proj_plane_perp_normal_dot` | `Projection3D` | 2 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.scalar_mul_four_vectors` | `ProjectionRotation3D` | 6 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G3.normSq_versorFromVectors_eq` | `ProjectionRotation3D` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G3.normSq_versorFromVectors` | `ProjectionRotation3D` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G3.normSq_versorFromVectors_ne_zero` | `ProjectionRotation3D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G3.magnitude_mul_add_scalarProduct_ne_zero_of_wedge` | `ProjectionRotation3D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G2.scalarProduct_recip_kronecker` | `ReciprocalFrame2D` | 2 number, 2 zero | the dot product of two vectors is meant | (ii) where it is a multivector or zero, (iii) where a number |
+| `G3.magnitude_mul_add_dot_ne_zero_of_wedge` | `ProjectionRotation3D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G2.dot_recip_kronecker` | `ReciprocalFrame2D` | 2 number, 2 zero | the dot product of two vectors is meant | (ii) where it is a multivector or zero, (iii) where a number |
 | `G2.reconstruct` | `ReciprocalFrame2D` | 2 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G2.recip1_eq_normal_div` | `ReciprocalFrame2D` | 1 number, 2 zero | the dot product of two vectors is meant | (ii) where it is a multivector or zero, (iii) where a number |
 | `G2.recip2_eq_normal_div` | `ReciprocalFrame2D` | 1 number, 2 zero | the dot product of two vectors is meant | (ii) where it is a multivector or zero, (iii) where a number |
-| `G2.scalarProduct_reject_self` | `ReciprocalFrame2D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `G2.scalarProduct_reject_second` | `ReciprocalFrame2D` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `G2.dot_reject_self` | `ReciprocalFrame2D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
+| `G2.dot_reject_second` | `ReciprocalFrame2D` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G2.frame_coefficients_triangular` | `ReciprocalFrame2D` | 2 number, 1 zero | the dot product of two vectors is meant | (ii) where it is a multivector or zero, (iii) where a number |
 | `G2.rebuild_second` | `ReciprocalFrame2D` | 2 number | the dot product of two vectors is meant | (iii) (dot a b).s |
-| `G3.scalarProduct_recip_kronecker` | `ReciprocalFrame3D` | 3 number, 6 zero | the dot product of two vectors is meant | (ii) where it is a multivector or zero, (iii) where a number |
+| `G3.dot_recip_kronecker` | `ReciprocalFrame3D` | 3 number, 6 zero | the dot product of two vectors is meant | (ii) where it is a multivector or zero, (iii) where a number |
 | `G3.reconstruct` | `ReciprocalFrame3D` | 3 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G3.reconstruct_dual` | `ReciprocalFrame3D` | 3 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G3.recip1_eq_normal_div` | `ReciprocalFrame3D` | 1 number, 3 zero | the dot product of two vectors is meant | (ii) where it is a multivector or zero, (iii) where a number |
@@ -164,8 +164,8 @@ tree): `bash tasks/adhoc/lean-restate-vector-theorems-with-dot/discover.sh`, the
 | `G3.reject_plane_perp` | `ReciprocalFrame3D` | 1 number, 2 zero | the dot product of two vectors is meant | (ii) where it is a multivector or zero, (iii) where a number |
 | `G3.reject_plane_facts` | `ReciprocalFrame3D` | 1 number, 2 zero | the dot product of two vectors is meant | (ii) where it is a multivector or zero, (iii) where a number |
 | `G3.reject_line_facts` | `ReciprocalFrame3D` | 1 number, 1 zero | the dot product of two vectors is meant | (ii) where it is a multivector or zero, (iii) where a number |
-| `G3.comb_basis_scalarProduct` | `ReciprocalFrame3D` | 3 number | the dot product of two vectors is meant | (iii) (dot a b).s |
-| `G3.scalarProduct_comb_basis` | `ReciprocalFrame3D` | 3 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `G3.comb_basis_dot` | `ReciprocalFrame3D` | 3 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `G3.dot_comb_basis` | `ReciprocalFrame3D` | 3 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G3.invPeel_eq_reciprocal_coords` | `ReciprocalFrame3D` | 3 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `G3.scalarProduct_reject_plane_reject_line` | `ReciprocalFrame3D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.frame_coefficients_triangular` | `ReciprocalFrame3D` | 3 number, 3 zero | the dot product of two vectors is meant | (ii) where it is a multivector or zero, (iii) where a number |
