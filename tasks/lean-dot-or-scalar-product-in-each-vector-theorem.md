@@ -212,6 +212,43 @@ What the sample shows:
   operand such as `cross a b` the restated theorem calls `isVector_cross`; for the seven
   operations of finding 1 that theorem does not exist yet.
 
+### 4. Downstream uses and the primitives (2027-01-01)
+
+**Where the number feeds real arithmetic.** Of the 166 theorems
+(`python3 tasks/adhoc/lean-dot-or-scalar-product-in-each-vector-theorem/downstream.py`,
+which matches words in each declaration):
+
+- 114 use the product as a number at least once (a coordinate, a factor, a divisor, a
+  term of a sum); 30 of them divide in the statement, 18 take a magnitude or a square
+  root, 6 state a cosine.
+- 34 proofs call `field_simp`, and 26 of those are among the 114. 9 proofs `generalize`
+  the number to a letter before they compute.
+- In those proofs a multivector-valued `dot` would be read back out on every line. Form
+  (iii) avoids that in one step: `rw [dot_s_vec ha hb]` turns the statement into form
+  (i) and the proof that exists runs unchanged (`recip1_eq_normal_div_iii` in the
+  sample).
+
+**The definitions that use the product.** Seven names, 13 definitions with their `G2`
+and `G3` copies: `cos_between` (`Trig.lean`), `proj` (`Projection2D`, `Projection3D`),
+and the reciprocal frame's `frameMap`, `invReciprocal`, `peelLast`, `peelMid` and
+`peelFirst`. Every one takes the product of two vectors as a number.
+
+- `cos_between a b` is `scalarProduct a b / (magnitude a * magnitude b)`. Its doc
+  comment says "from the inner product", and the page writes `a · b`. It is a definition
+  about two vectors written with the scalar product.
+- `proj` is rewritten by `tasks/lean-g2-g3-operations-as-the-general-formula.md`, as
+  `mul (inner b a) (inverse a)`.
+- `normSq a` is `(mul a (reverse a)).s`, and `magnitude` its root. They are written with
+  neither name. Hestenes defines the magnitude with the scalar product and the reverse
+  (eq. 1.44 and 1.45), `normSq_eq_scalarProduct_reverse` says so by `rfl`, and it holds
+  for every multivector. Nothing to change.
+- In `Gn`, `normSq A` is `(reverse A * A) ∅`, with the factors in the other order; the
+  bridges `toG2_normSq` and `toG3_normSq` cover it.
+
+**`Gn.scalarProduct_comm` is stated for two vectors**, with `IsVector` hypotheses, while
+`G2.scalarProduct_comm` and `G3.scalarProduct_comm` hold for all multivectors. It is the
+one law of the 21 that is narrower than its name.
+
 ## Open questions
 
 None until the investigation reports. It will end with at least: which of forms (i),
