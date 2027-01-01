@@ -64,24 +64,24 @@ G3.lean	1127	G3	theorem	scalarProduct_is_sym_part		a,b	0		1	a · b [vector | vec
 G3.lean	1134	G3	theorem	wedge_is_antisym_part		a,b	0		0		0	3
 GeometryObjects2D.lean	95	G2	theorem	equidistant_iff_perp_bisector	twin	a,b,p	0		1	(sub p (segmentMidpoint a b)) · (sub b a) [vector | vector | zero]	0	9
 Gn.lean	415	Gn	def	scalarProduct			0		0		0	0
-Gn.lean	441	Gn	theorem	mul_eq_scalarProduct_add_wedge		a,b	0		1	a · b [vector | vector | number]	1	0
-Gn.lean	464	Gn	theorem	scalarProduct_comm		a,b	0		2	a · b [vector | vector | number]; b · a [vector | vector | number]	2	0
-Gn.lean	475	Gn	theorem	scalarProduct_is_sym_part		a,b	0		1	a · b [vector | vector | number]	0	3
-Gn.lean	481	Gn	theorem	wedge_is_antisym_part		a,b	0		0		0	3
-Gn.lean	517	Gn	theorem	inner_vec		a,b	0		1	a · b [vector | vector | number]	2	0
-Gn.lean	531	Gn	theorem	vec_mul_self		a	0		0		1	1
-Gn.lean	538	Gn	theorem	scalarProduct_self		a	0		1	a · a [vector | vector | number]	1	0
-Gn.lean	541	Gn	theorem	scalarProduct_add_left			0		3	(a + b) · c [?a | ?c | number]; a · c [?a | ?c | number]; b · c [?b | ?c | number]	1	0
-Gn.lean	543	Gn	theorem	scalarProduct_sub_left			0		3	(a - b) · c [?a | ?c | number]; a · c [?a | ?c | number]; b · c [?b | ?c | number]	1	0
-Gn.lean	545	Gn	theorem	scalarProduct_smul_left			0		2	(k • a) · b [?k | ?b | number]; a · b [?a | ?b | number]	1	0
-Gn.lean	547	Gn	theorem	scalarProduct_add_right			0		3	a · (b + c) [?a | ?b | number]; a · b [?a | ?b | number]; a · c [?a | ?c | number]	1	0
-Gn.lean	549	Gn	theorem	scalarProduct_sub_right			0		3	a · (b - c) [?a | ?b | number]; a · b [?a | ?b | number]; a · c [?a | ?c | number]	1	0
-Gn.lean	551	Gn	theorem	scalarProduct_smul_right			0		2	a · (k • b) [?a | ?k | number]; a · b [?a | ?b | number]	1	0
-Gn.lean	571	Gn	theorem	lagrange		a,b	0		1	a · b [vector | vector | number]	0	1
-Gn.lean	585	Gn	theorem	abs_scalarProduct_le		a,b	0		1	a · b [vector | vector | number]	0	0
-Gn.lean	602	Gn	theorem	mul_add_mul_swap		u,v	0		1	u · v [vector | vector | number]	0	1
-Gn.lean	629	Gn	theorem	scalarProduct_vec			0		1	(vec x) · (vec y) [vector | vector | number]	1	0
-Gn.lean	636	Gn	theorem	normSq_vec			0		0		0	2
+Gn.lean	482	Gn	theorem	mul_eq_scalarProduct_add_wedge		a,b	0		1	a · b [vector | vector | number]	1	0
+Gn.lean	506	Gn	theorem	scalarProduct_comm		a,b	0		2	a · b [vector | vector | number]; b · a [vector | vector | number]	2	0
+Gn.lean	517	Gn	theorem	scalarProduct_is_sym_part		a,b	0		1	a · b [vector | vector | number]	0	3
+Gn.lean	523	Gn	theorem	wedge_is_antisym_part		a,b	0		0		0	3
+Gn.lean	529	Gn	theorem	inner_vec		a,b	0		1	a · b [vector | vector | number]	2	0
+Gn.lean	543	Gn	theorem	vec_mul_self		a	0		0		1	1
+Gn.lean	550	Gn	theorem	scalarProduct_self		a	0		1	a · a [vector | vector | number]	1	0
+Gn.lean	553	Gn	theorem	scalarProduct_add_left			0		3	(a + b) · c [?a | ?c | number]; a · c [?a | ?c | number]; b · c [?b | ?c | number]	1	0
+Gn.lean	555	Gn	theorem	scalarProduct_sub_left			0		3	(a - b) · c [?a | ?c | number]; a · c [?a | ?c | number]; b · c [?b | ?c | number]	1	0
+Gn.lean	557	Gn	theorem	scalarProduct_smul_left			0		2	(k • a) · b [?k | ?b | number]; a · b [?a | ?b | number]	1	0
+Gn.lean	559	Gn	theorem	scalarProduct_add_right			0		3	a · (b + c) [?a | ?b | number]; a · b [?a | ?b | number]; a · c [?a | ?c | number]	1	0
+Gn.lean	561	Gn	theorem	scalarProduct_sub_right			0		3	a · (b - c) [?a | ?b | number]; a · b [?a | ?b | number]; a · c [?a | ?c | number]	1	0
+Gn.lean	563	Gn	theorem	scalarProduct_smul_right			0		2	a · (k • b) [?a | ?k | number]; a · b [?a | ?b | number]	1	0
+Gn.lean	583	Gn	theorem	lagrange		a,b	0		1	a · b [vector | vector | number]	0	1
+Gn.lean	597	Gn	theorem	abs_scalarProduct_le		a,b	0		1	a · b [vector | vector | number]	0	0
+Gn.lean	615	Gn	theorem	mul_add_mul_swap		u,v	0		1	u · v [vector | vector | number]	0	1
+Gn.lean	642	Gn	theorem	scalarProduct_vec			0		1	(vec x) · (vec y) [vector | vector | number]	1	0
+Gn.lean	649	Gn	theorem	normSq_vec			0		0		0	2
 GnAngle.lean	27	Gn	theorem	perp_iff_scalarProduct_eq_zero		u,w	0		1	u · w [vector | vector | zero]	1	4
 GnAngle.lean	55	Gn	theorem	scalarProduct_eq_magnitude_mul_cos	twin	a	0		1	a · b [vector | ?b | number]	0	4
 GnAngle.lean	69	Gn	theorem	magnitude_wedge_eq_magnitude_mul_sin	twin	a	0		0		0	2
@@ -102,21 +102,21 @@ GnG2G3.lean	1381	Gn	theorem	toG3_mul_of_vectors		a,b	0		1	a · b [vector | vecto
 GnMathlibBridge.lean	28	Gn	theorem	isAngleBetween_iff_angle			0		0		0	2
 GnOperations.lean	76	Gn	theorem	project_vec	twin	a,b	0		1	b · a [vector | vector | number]	0	0
 GnOperations.lean	96	Gn	theorem	project_add_reject	twin	a,b	0		0		0	1
-GnOperations.lean	115	Gn	theorem	reject_vec		a,b	0		1	b · a [vector | vector | number]	0	0
-GnOperations.lean	122	Gn	theorem	reflect_vec	twin	a,b	0		1	b · a [vector | vector | number]	0	0
-GnOperations.lean	136	Gn	theorem	mul_eq_inner_sub_outer		a,b	0		0		0	2
-GnOperations.lean	239	Gn	theorem	toG2_project		a,b	0		0		0	5
-GnOperations.lean	297	Gn	theorem	toG3_project		a,b	0		0		0	5
-GnOperations.lean	354	Gn.Dim2	theorem	normSq_coords		a	0		0		0	2
-GnOperations.lean	364	Gn.Dim2	theorem	projection_coefficient		a,b	0		1	b · a [vector | vector | number]	0	1
-GnOperations.lean	376	Gn.Dim2	theorem	project_coords		a,b	0		0		0	0
-GnOperations.lean	392	Gn.Dim2	theorem	reject_coords		a,b	0		0		0	0
-GnOperations.lean	416	Gn.Dim2	theorem	reflect_coords		a,b	0		0		0	0
-GnOperations.lean	504	Gn.Dim3	theorem	normSq_coords		a	0		0		0	2
-GnOperations.lean	514	Gn.Dim3	theorem	projection_coefficient		a,b	0		1	b · a [vector | vector | number]	0	1
-GnOperations.lean	526	Gn.Dim3	theorem	project_coords		a,b	0		0		0	0
-GnOperations.lean	542	Gn.Dim3	theorem	reject_coords		a,b	0		0		0	0
-GnOperations.lean	568	Gn.Dim3	theorem	reflect_coords		a,b	0		0		0	0
+GnOperations.lean	117	Gn	theorem	reject_vec		a,b	0		1	b · a [vector | vector | number]	0	0
+GnOperations.lean	124	Gn	theorem	reflect_vec	twin	a,b	0		1	b · a [vector | vector | number]	0	0
+GnOperations.lean	138	Gn	theorem	mul_eq_inner_sub_outer		a,b	0		0		0	2
+GnOperations.lean	243	Gn	theorem	toG2_project		a,b	0		0		0	5
+GnOperations.lean	301	Gn	theorem	toG3_project		a,b	0		0		0	5
+GnOperations.lean	358	Gn.Dim2	theorem	normSq_coords		a	0		0		0	2
+GnOperations.lean	368	Gn.Dim2	theorem	projection_coefficient		a,b	0		1	b · a [vector | vector | number]	0	1
+GnOperations.lean	380	Gn.Dim2	theorem	project_coords		a,b	0		0		0	0
+GnOperations.lean	396	Gn.Dim2	theorem	reject_coords		a,b	0		0		0	0
+GnOperations.lean	420	Gn.Dim2	theorem	reflect_coords		a,b	0		0		0	0
+GnOperations.lean	508	Gn.Dim3	theorem	normSq_coords		a	0		0		0	2
+GnOperations.lean	518	Gn.Dim3	theorem	projection_coefficient		a,b	0		1	b · a [vector | vector | number]	0	1
+GnOperations.lean	530	Gn.Dim3	theorem	project_coords		a,b	0		0		0	0
+GnOperations.lean	546	Gn.Dim3	theorem	reject_coords		a,b	0		0		0	0
+GnOperations.lean	572	Gn.Dim3	theorem	reflect_coords		a,b	0		0		0	0
 GnWedgeList.lean	119	Gn	theorem	wedgeVec_swap		u,v	0		0		0	0
 GnWedgeList.lean	170	Gn	theorem	perp_mul_wedgeList		a,r	1	a · r [vector | vector | zero]	0		0	0
 GnWedgeList.lean	200	Gn	theorem	magnitude_wedgeList_cons		a,r	0		0		0	1

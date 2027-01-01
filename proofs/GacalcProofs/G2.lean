@@ -793,39 +793,43 @@ theorem dot_eq_zero_iff {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     the geometric product splits into its scalar (inner) part `a·b` and its pseudoscalar (outer) part
     `a∧b`. The 2D twin of the 𝒢₃ `mul_eq_scalarProduct_add_wedge`. -/
 theorem mul_eq_scalarProduct_add_wedge {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    mul a b = add (scalar (scalarProduct a b)) (wedge a b) := by
+    mul a b = add (dot a b) (wedge a b) := by
+  rw [dot_vec ha hb]
   obtain ⟨_, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
   simp only [mul_table, wedge_table, scalar, scalarProduct, add]
   ext <;> simp only [ha12, hbs, hb12] <;> ring
 
 /-- **Orthogonal vectors' geometric product is their wedge** (2D, arbitrary vectors): `a·b = 0 ⟹ a b = a∧b`. -/
-theorem mul_eq_wedge_of_perp {a b : G2} (ha : IsVector a) (hb : IsVector b) (h : scalarProduct a b = 0) :
+theorem mul_eq_wedge_of_perp {a b : G2} (ha : IsVector a) (hb : IsVector b) (h : dot a b = zero) :
     mul a b = wedge a b := by
-  rw [mul_eq_scalarProduct_add_wedge ha hb, h]
+  rw [dot_eq_zero_iff ha hb] at h
+  rw [mul_eq_scalarProduct_add_wedge ha hb, dot_vec ha hb, h]
   simp only [scalar, add]; ext <;> ring
 
 /-- **Orthogonal vectors anticommute:** if `u·v = 0` then `u v = −(v u)` — the 𝒢₂ twin of the 𝒢₃
     `G3.vec_anticomm_perp`. Objects in (two vectors + a perpendicularity hypothesis), object out:
     each product is its wedge (`mul_eq_wedge_of_perp`), and the wedge is antisymmetric. -/
-theorem vec_anticomm_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
+theorem vec_anticomm_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
     mul u v = neg (mul v u) := by
+  rw [dot_eq_zero_iff hu hv] at h
   have hvu : scalarProduct v u = 0 := by rw [scalarProduct_comm v u]; exact h
-  rw [mul_eq_wedge_of_perp hu hv h, mul_eq_wedge_of_perp hv hu hvu, wedge_antisymm hu hv]
+  rw [mul_eq_wedge_of_perp hu hv ((dot_eq_zero_iff hu hv).mpr h), mul_eq_wedge_of_perp hv hu ((dot_eq_zero_iff hv hu).mpr hvu), wedge_antisymm hu hv]
 
 /-- **The dot product is the symmetric part of the geometric product** (2D): `½(ab + ba) = (a·b)*1`
     for vectors. Split both products: the dot is the same in either order and the wedge changes sign,
     so adding them keeps the dot twice and cancels the wedge. -/
 theorem scalarProduct_is_sym_part {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    smul (1 / 2) (add (mul a b) (mul b a)) = scalar (scalarProduct a b) := by
-  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
+    smul (1 / 2) (add (mul a b) (mul b a)) = dot a b := by
+  rw [dot_vec ha hb]
+  rw [mul_eq_scalarProduct_add_wedge ha hb, dot_vec ha hb, mul_eq_scalarProduct_add_wedge hb ha, dot_vec hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
   ext <;> simp only [smul, add, neg, scalar] <;> ring
 
 /-- **The wedge product is the antisymmetric part of the geometric product** (2D): `½(ab − ba) = a∧b`
     for vectors. The same split: subtracting cancels the dot and keeps the wedge twice. -/
 theorem wedge_is_antisym_part {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     smul (1 / 2) (sub (mul a b) (mul b a)) = wedge a b := by
-  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
+  rw [mul_eq_scalarProduct_add_wedge ha hb, dot_vec ha hb, mul_eq_scalarProduct_add_wedge hb ha, dot_vec hb ha, scalarProduct_comm b a, wedge_antisymm hb ha]
   ext <;> simp only [smul, sub, add, neg, scalar] <;> ring
 
 /-- **A vector wedged with a bivector is zero in 𝒢₂**: grade 1 + 2 = 3 exceeds the dimension, so a
@@ -898,7 +902,8 @@ theorem reverse_mul_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :
   rw [reverse_mul, reverse_of_isVector ha, reverse_of_isVector hb]
 
 /-- `a · a = |a|²` for a vector `a` (2D twin of `G3.scalarProduct_self_vec_eq_normSq`). -/
-theorem scalarProduct_self_vec_eq_normSq {a : G2} (ha : IsVector a) : scalarProduct a a = normSq a := by
+theorem scalarProduct_self_vec_eq_normSq {a : G2} (ha : IsVector a) : (dot a a).s = normSq a := by
+  rw [dot_s_vec ha ha]
   obtain ⟨has, ha12⟩ := ha
   simp only [scalarProduct, normSq, mul_table, reverse_table, has, ha12]
   ring
@@ -912,18 +917,20 @@ theorem mul_vec_self {a : G2} (ha : IsVector a) :
 
 /-- **Pythagoras for vectors**: if `u·v = 0` then `|u + v|² = |u|² + |v|²`. Multiply out
     `(u + v)·(u + v)`; the two cross terms are `u·v = 0`. -/
-theorem normSq_add_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
+theorem normSq_add_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
     normSq (add u v) = normSq u + normSq v := by
-  rw [← scalarProduct_self_vec_eq_normSq (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
-    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
+  rw [dot_eq_zero_iff hu hv] at h
+  rw [← scalarProduct_self_vec_eq_normSq (hu.add hv), dot_s_vec (hu.add hv) (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
+    h, ← dot_s_vec hu hu, scalarProduct_self_vec_eq_normSq hu, ← dot_s_vec hv hv, scalarProduct_self_vec_eq_normSq hv]
   ring
 
 /-- **Pythagoras with one leg flipped**: if `u·v = 0` then `|u − v|² = |u|² + |v|²` too. Turning a leg
     around does not change the hypotenuse. -/
-theorem normSq_sub_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : scalarProduct u v = 0) :
+theorem normSq_sub_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
     normSq (sub u v) = normSq u + normSq v := by
-  rw [← scalarProduct_self_vec_eq_normSq (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
-    h, scalarProduct_self_vec_eq_normSq hu, scalarProduct_self_vec_eq_normSq hv]
+  rw [dot_eq_zero_iff hu hv] at h
+  rw [← scalarProduct_self_vec_eq_normSq (hu.sub hv), dot_s_vec (hu.sub hv) (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
+    h, ← dot_s_vec hu hu, scalarProduct_self_vec_eq_normSq hu, ← dot_s_vec hv hv, scalarProduct_self_vec_eq_normSq hv]
   ring
 
 end G2

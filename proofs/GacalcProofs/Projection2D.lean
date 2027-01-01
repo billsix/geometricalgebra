@@ -25,7 +25,7 @@ noncomputable def proj (a b : G2) : G2 := mul (inner b a) (inverse a)
 theorem proj_vec_eq {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     proj a b = smul (scalarProduct b a / scalarProduct a a) a := by
   rw [proj, inner_vec hb ha, scalar_mul, inverse, reverse_of_isVector ha, smul_smul,
-    scalarProduct_self_vec_eq_normSq ha]
+    ← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha]
   congr 1
   ring
 

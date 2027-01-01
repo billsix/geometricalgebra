@@ -391,9 +391,9 @@ theorem eq_vec_of_isVector {a : G1} (ha : IsVector a) : a = vec a.c1 := by
 /-- **The product of two vectors is a pure scalar**, `(x e₁)(y e₁) = xy` — there is no wedge part, so
     the product is the dot product times `1`. -/
 theorem vec_mul {a b : G1} (ha : IsVector a) (hb : IsVector b) :
-    mul a b = smul (scalarProduct a b) one := by
+    mul a b = dot a b := by
   unfold IsVector at ha hb
-  simp only [mul_table, smul, scalarProduct, one, ha, hb]; ext <;> ring
+  simp only [dot, inner_table, mul_table, ha, hb]; ext <;> ring
 
 /-- **Any two 1D vectors are parallel:** their wedge is zero. -/
 theorem wedge_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : wedge a b = zero := by
@@ -436,9 +436,9 @@ theorem dot_eq_zero_iff {a b : G1} (ha : IsVector a) (hb : IsVector b) :
 
 /-- The fundamental identity `u v = u·v + u∧v`, degenerate: the wedge term is `0`. -/
 theorem vec_mul_eq_scalarProduct_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) :
-    mul a b = add (smul (scalarProduct a b) one) (wedge a b) := by
+    mul a b = add (dot a b) (wedge a b) := by
   rw [wedge_vec ha hb, vec_mul ha hb]
-  simp only [add, smul, zero, one]; ext <;> ring
+  ext <;> simp only [add, zero] <;> ring
 
 /-- `|x|²` of the vector `x e₁` is `x²`. -/
 theorem normSq_vec (x : ℝ) : normSq (vec x) = x ^ 2 := by simp only [normSq, mul_table, reverse_table, vec]; ring

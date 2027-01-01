@@ -154,45 +154,44 @@ proofs/GacalcProofs/GeometryObjects2D.lean:106:      scalarProduct_sub_right _ (
 proofs/GacalcProofs/GeometryObjects2D.lean:107:    rw [scalarProduct_comm (sub b a) (sub p (segmentMidpoint a b))]
 proofs/GacalcProofs/Gn.lean:410:    spelling of `inner_product`. For two vectors it is `scalarProduct a b • 1` (`inner_vec`). -/
 proofs/GacalcProofs/Gn.lean:415:noncomputable def scalarProduct (a b : Gn n) : ℝ := (a * b) ∅
-proofs/GacalcProofs/Gn.lean:441:theorem mul_eq_scalarProduct_add_wedge {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
-proofs/GacalcProofs/Gn.lean:442:    a * b = scalarProduct a b • 1 + wedge a b := by
-proofs/GacalcProofs/Gn.lean:445:  · subst h0; simp [scalarProduct, wedge, gradePart, one_apply]
-proofs/GacalcProofs/Gn.lean:464:theorem scalarProduct_comm {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : scalarProduct a b = scalarProduct b a := by
-proofs/GacalcProofs/Gn.lean:465:  rw [scalarProduct, scalarProduct, ← reverse_mul_vec ha hb]; simp [reverse]
-proofs/GacalcProofs/Gn.lean:475:theorem scalarProduct_is_sym_part {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
-proofs/GacalcProofs/Gn.lean:476:    (1 / 2 : ℝ) • (a * b + b * a) = scalarProduct a b • (1 : Gn n) := by
-proofs/GacalcProofs/Gn.lean:477:  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, wedge_antisymm ha hb, scalarProduct_comm hb ha]
-proofs/GacalcProofs/Gn.lean:483:  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, wedge_antisymm ha hb, scalarProduct_comm hb ha]
-proofs/GacalcProofs/Gn.lean:504:/-- `scalarProduct` and `wedge` ARE Hestenes' general products, on vectors. -/
-proofs/GacalcProofs/Gn.lean:517:theorem inner_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : inner a b = scalarProduct a b • 1 := by
-proofs/GacalcProofs/Gn.lean:521:    ext S; simp [inner, scalarProduct, mul_apply]
-proofs/GacalcProofs/Gn.lean:524:      ext S; by_cases hS : S = ∅ <;> simp [gradePart, scalarProduct, one_apply, hS]
-proofs/GacalcProofs/Gn.lean:536:  rw [mul_eq_scalarProduct_add_wedge ha ha, hw, add_zero, normSq, reverse_vec ha, scalarProduct]
-proofs/GacalcProofs/Gn.lean:538:theorem scalarProduct_self {a : Gn n} (ha : IsVector a) : scalarProduct a a = normSq a := by
-proofs/GacalcProofs/Gn.lean:539:  rw [normSq, reverse_vec ha, scalarProduct]
-proofs/GacalcProofs/Gn.lean:541:theorem scalarProduct_add_left (a b c : Gn n) : scalarProduct (a + b) c = scalarProduct a c + scalarProduct b c := by
-proofs/GacalcProofs/Gn.lean:542:  simp only [scalarProduct, add_mul, add_apply]
-proofs/GacalcProofs/Gn.lean:543:theorem scalarProduct_sub_left (a b c : Gn n) : scalarProduct (a - b) c = scalarProduct a c - scalarProduct b c := by
-proofs/GacalcProofs/Gn.lean:544:  simp only [scalarProduct, sub_mul, sub_apply]
-proofs/GacalcProofs/Gn.lean:545:theorem scalarProduct_smul_left (k : ℝ) (a b : Gn n) : scalarProduct (k • a) b = k * scalarProduct a b := by
-proofs/GacalcProofs/Gn.lean:546:  simp only [scalarProduct, smul_mul_assoc, smul_apply]
-proofs/GacalcProofs/Gn.lean:547:theorem scalarProduct_add_right (a b c : Gn n) : scalarProduct a (b + c) = scalarProduct a b + scalarProduct a c := by
-proofs/GacalcProofs/Gn.lean:548:  simp only [scalarProduct, mul_add, add_apply]
-proofs/GacalcProofs/Gn.lean:549:theorem scalarProduct_sub_right (a b c : Gn n) : scalarProduct a (b - c) = scalarProduct a b - scalarProduct a c := by
-proofs/GacalcProofs/Gn.lean:550:  simp only [scalarProduct, mul_sub, sub_apply]
-proofs/GacalcProofs/Gn.lean:551:theorem scalarProduct_smul_right (k : ℝ) (a b : Gn n) : scalarProduct a (k • b) = k * scalarProduct a b := by
-proofs/GacalcProofs/Gn.lean:552:  simp only [scalarProduct, mul_smul_comm, smul_apply]
-proofs/GacalcProofs/Gn.lean:572:    scalarProduct a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
-proofs/GacalcProofs/Gn.lean:573:  rw [← normSq_mul_vec a hb, mul_eq_scalarProduct_add_wedge ha hb, normSq_eq_sum, normSq_eq_sum,
-proofs/GacalcProofs/Gn.lean:575:    ← Finset.add_sum_erase _ (fun S => (scalarProduct a b • (1 : Gn n) + wedge a b) S ^ 2)
-proofs/GacalcProofs/Gn.lean:579:      (scalarProduct a b • (1 : Gn n) + wedge a b) S ^ 2 = wedge a b S ^ 2 := by
-proofs/GacalcProofs/Gn.lean:585:theorem abs_scalarProduct_le {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
-proofs/GacalcProofs/Gn.lean:586:    |scalarProduct a b| ≤ magnitude a * magnitude b := by
-proofs/GacalcProofs/Gn.lean:603:    u * v + v * u = (2 * scalarProduct u v) • 1 := by
-proofs/GacalcProofs/Gn.lean:604:  have h := scalarProduct_is_sym_part hu hv
-proofs/GacalcProofs/Gn.lean:629:theorem scalarProduct_vec (x y : Fin n → ℝ) : scalarProduct (vec x) (vec y) = ∑ i, x i * y i := by
-proofs/GacalcProofs/Gn.lean:630:  rw [scalarProduct, mul_apply, sum_singletons _ fun S hS => by rw [isVector_vec x S hS]; ring]
-proofs/GacalcProofs/Gn.lean:637:  rw [← scalarProduct_self (isVector_vec x), scalarProduct_vec]; exact Finset.sum_congr rfl fun i _ => by ring
+proofs/GacalcProofs/Gn.lean:482:theorem mul_eq_scalarProduct_add_wedge {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
+proofs/GacalcProofs/Gn.lean:483:    a * b = scalarProduct a b • 1 + wedge a b := by
+proofs/GacalcProofs/Gn.lean:487:  · subst h0; simp [scalarProduct, gradePart, one_apply]
+proofs/GacalcProofs/Gn.lean:506:theorem scalarProduct_comm {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : scalarProduct a b = scalarProduct b a := by
+proofs/GacalcProofs/Gn.lean:507:  rw [scalarProduct, scalarProduct, ← reverse_mul_vec ha hb]; simp [reverse]
+proofs/GacalcProofs/Gn.lean:517:theorem scalarProduct_is_sym_part {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
+proofs/GacalcProofs/Gn.lean:518:    (1 / 2 : ℝ) • (a * b + b * a) = scalarProduct a b • (1 : Gn n) := by
+proofs/GacalcProofs/Gn.lean:519:  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, wedge_antisymm ha hb, scalarProduct_comm hb ha]
+proofs/GacalcProofs/Gn.lean:525:  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, wedge_antisymm ha hb, scalarProduct_comm hb ha]
+proofs/GacalcProofs/Gn.lean:529:theorem inner_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : inner a b = scalarProduct a b • 1 := by
+proofs/GacalcProofs/Gn.lean:533:    ext S; simp [inner, scalarProduct, mul_apply]
+proofs/GacalcProofs/Gn.lean:536:      ext S; by_cases hS : S = ∅ <;> simp [gradePart, scalarProduct, one_apply, hS]
+proofs/GacalcProofs/Gn.lean:548:  rw [mul_eq_scalarProduct_add_wedge ha ha, hw, add_zero, normSq, reverse_vec ha, scalarProduct]
+proofs/GacalcProofs/Gn.lean:550:theorem scalarProduct_self {a : Gn n} (ha : IsVector a) : scalarProduct a a = normSq a := by
+proofs/GacalcProofs/Gn.lean:551:  rw [normSq, reverse_vec ha, scalarProduct]
+proofs/GacalcProofs/Gn.lean:553:theorem scalarProduct_add_left (a b c : Gn n) : scalarProduct (a + b) c = scalarProduct a c + scalarProduct b c := by
+proofs/GacalcProofs/Gn.lean:554:  simp only [scalarProduct, add_mul, add_apply]
+proofs/GacalcProofs/Gn.lean:555:theorem scalarProduct_sub_left (a b c : Gn n) : scalarProduct (a - b) c = scalarProduct a c - scalarProduct b c := by
+proofs/GacalcProofs/Gn.lean:556:  simp only [scalarProduct, sub_mul, sub_apply]
+proofs/GacalcProofs/Gn.lean:557:theorem scalarProduct_smul_left (k : ℝ) (a b : Gn n) : scalarProduct (k • a) b = k * scalarProduct a b := by
+proofs/GacalcProofs/Gn.lean:558:  simp only [scalarProduct, smul_mul_assoc, smul_apply]
+proofs/GacalcProofs/Gn.lean:559:theorem scalarProduct_add_right (a b c : Gn n) : scalarProduct a (b + c) = scalarProduct a b + scalarProduct a c := by
+proofs/GacalcProofs/Gn.lean:560:  simp only [scalarProduct, mul_add, add_apply]
+proofs/GacalcProofs/Gn.lean:561:theorem scalarProduct_sub_right (a b c : Gn n) : scalarProduct a (b - c) = scalarProduct a b - scalarProduct a c := by
+proofs/GacalcProofs/Gn.lean:562:  simp only [scalarProduct, mul_sub, sub_apply]
+proofs/GacalcProofs/Gn.lean:563:theorem scalarProduct_smul_right (k : ℝ) (a b : Gn n) : scalarProduct a (k • b) = k * scalarProduct a b := by
+proofs/GacalcProofs/Gn.lean:564:  simp only [scalarProduct, mul_smul_comm, smul_apply]
+proofs/GacalcProofs/Gn.lean:584:    scalarProduct a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
+proofs/GacalcProofs/Gn.lean:585:  rw [← normSq_mul_vec a hb, mul_eq_scalarProduct_add_wedge ha hb, normSq_eq_sum, normSq_eq_sum,
+proofs/GacalcProofs/Gn.lean:587:    ← Finset.add_sum_erase _ (fun S => (scalarProduct a b • (1 : Gn n) + wedge a b) S ^ 2)
+proofs/GacalcProofs/Gn.lean:591:      (scalarProduct a b • (1 : Gn n) + wedge a b) S ^ 2 = wedge a b S ^ 2 := by
+proofs/GacalcProofs/Gn.lean:597:theorem abs_scalarProduct_le {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
+proofs/GacalcProofs/Gn.lean:598:    |scalarProduct a b| ≤ magnitude a * magnitude b := by
+proofs/GacalcProofs/Gn.lean:616:    u * v + v * u = (2 * scalarProduct u v) • 1 := by
+proofs/GacalcProofs/Gn.lean:617:  have h := scalarProduct_is_sym_part hu hv
+proofs/GacalcProofs/Gn.lean:642:theorem scalarProduct_vec (x y : Fin n → ℝ) : scalarProduct (vec x) (vec y) = ∑ i, x i * y i := by
+proofs/GacalcProofs/Gn.lean:643:  rw [scalarProduct, mul_apply, sum_singletons _ fun S hS => by rw [isVector_vec x S hS]; ring]
+proofs/GacalcProofs/Gn.lean:650:  rw [← scalarProduct_self (isVector_vec x), scalarProduct_vec]; exact Finset.sum_congr rfl fun i _ => by ring
 proofs/GacalcProofs/GnAngle.lean:27:theorem perp_iff_scalarProduct_eq_zero {u w : Gn n} (hu : IsVector u) (hw : IsVector w) :
 proofs/GacalcProofs/GnAngle.lean:28:    Perp u w ↔ scalarProduct u w = 0 := by
 proofs/GacalcProofs/GnAngle.lean:29:  have h : normSq (u + w) = normSq u + 2 * scalarProduct u w + normSq w := by
@@ -260,41 +259,43 @@ proofs/GacalcProofs/GnOperations.lean:84:    _ = scalarProduct b a • 1 * ((1 /
 proofs/GacalcProofs/GnOperations.lean:86:    _ = (scalarProduct b a * (1 / normSq a)) • (1 * a) := smul_mul_smul_comm _ _ _ _
 proofs/GacalcProofs/GnOperations.lean:88:    _ = (scalarProduct b a * (1 / normSq a)) • a := by rw [one_mul]
 proofs/GacalcProofs/GnOperations.lean:90:    _ = (scalarProduct b a / normSq a) • a := by rw [mul_one_div]
-proofs/GacalcProofs/GnOperations.lean:104:    _ = (scalarProduct b a • 1 + wedge b a) * inverse a := by rw [inner_vec hb ha, outer_vec hb ha]
-proofs/GacalcProofs/GnOperations.lean:106:    _ = b * a * inverse a := by rw [← mul_eq_scalarProduct_add_wedge hb ha]
-proofs/GacalcProofs/GnOperations.lean:116:    reject a b = b - (scalarProduct b a / normSq a) • a := by
-proofs/GacalcProofs/GnOperations.lean:123:    reflect a b = (2 * (scalarProduct b a / normSq a)) • a - b := by
-proofs/GacalcProofs/GnOperations.lean:128:    _ = (scalarProduct b a / normSq a) • a - (b - (scalarProduct b a / normSq a) • a) := by
-proofs/GacalcProofs/GnOperations.lean:131:    _ = (2 * (scalarProduct b a / normSq a)) • a - b := by module
-proofs/GacalcProofs/GnOperations.lean:140:    _ = scalarProduct a b • 1 + wedge a b := mul_eq_scalarProduct_add_wedge ha hb
-proofs/GacalcProofs/GnOperations.lean:142:    _ = scalarProduct b a • 1 + wedge a b := by rw [scalarProduct_comm ha hb]
-proofs/GacalcProofs/GnOperations.lean:144:    _ = scalarProduct b a • 1 + -wedge b a := by rw [wedge_antisymm hb ha]
-proofs/GacalcProofs/GnOperations.lean:243:    _ = toG2 ((scalarProduct b a / normSq a) • a) := by rw [project_vec ha hb]
-proofs/GacalcProofs/GnOperations.lean:245:    _ = toG2 ((scalarProduct b a / scalarProduct a a) • a) := by rw [scalarProduct_self ha]
-proofs/GacalcProofs/GnOperations.lean:247:    _ = G2.smul (scalarProduct b a / scalarProduct a a) (toG2 a) := rfl
-proofs/GacalcProofs/GnOperations.lean:249:    _ = G2.smul (G2.scalarProduct (toG2 b) (toG2 a) / G2.scalarProduct (toG2 a) (toG2 a)) (toG2 a) := by
-proofs/GacalcProofs/GnOperations.lean:250:        rw [toG2_scalarProduct, toG2_scalarProduct]
-proofs/GacalcProofs/GnOperations.lean:301:    _ = toG3 ((scalarProduct b a / normSq a) • a) := by rw [project_vec ha hb]
-proofs/GacalcProofs/GnOperations.lean:303:    _ = toG3 ((scalarProduct b a / scalarProduct a a) • a) := by rw [scalarProduct_self ha]
-proofs/GacalcProofs/GnOperations.lean:305:    _ = G3.smul (scalarProduct b a / scalarProduct a a) (toG3 a) := rfl
-proofs/GacalcProofs/GnOperations.lean:307:    _ = G3.smul (G3.scalarProduct (toG3 b) (toG3 a) / G3.scalarProduct (toG3 a) (toG3 a)) (toG3 a) := by
-proofs/GacalcProofs/GnOperations.lean:308:        rw [toG3_scalarProduct, toG3_scalarProduct]
-proofs/GacalcProofs/GnOperations.lean:358:    _ = scalarProduct a a := (scalarProduct_self ha).symm
-proofs/GacalcProofs/GnOperations.lean:360:    _ = a ({0} : Blade 2) * a ({0} : Blade 2) + a ({1} : Blade 2) * a ({1} : Blade 2) := scalarProduct_coords ha ha
-proofs/GacalcProofs/GnOperations.lean:365:    scalarProduct b a / normSq a
-proofs/GacalcProofs/GnOperations.lean:367:  calc scalarProduct b a / normSq a
-proofs/GacalcProofs/GnOperations.lean:369:    _ = (b ({0} : Blade 2) * a ({0} : Blade 2) + b ({1} : Blade 2) * a ({1} : Blade 2)) / normSq a := by rw [scalarProduct_coords hb ha]
-proofs/GacalcProofs/GnOperations.lean:381:    _ = (scalarProduct b a / normSq a) • a := project_vec ha hb
-proofs/GacalcProofs/GnOperations.lean:400:    _ = b - (scalarProduct b a / normSq a) • a := reject_vec ha hb h
-proofs/GacalcProofs/GnOperations.lean:424:    _ = (2 * (scalarProduct b a / normSq a)) • a - b := reflect_vec ha hb h
-proofs/GacalcProofs/GnOperations.lean:508:    _ = scalarProduct a a := (scalarProduct_self ha).symm
-proofs/GacalcProofs/GnOperations.lean:510:    _ = a ({0} : Blade 3) * a ({0} : Blade 3) + a ({1} : Blade 3) * a ({1} : Blade 3) + a ({2} : Blade 3) * a ({2} : Blade 3) := scalarProduct_coords ha ha
-proofs/GacalcProofs/GnOperations.lean:515:    scalarProduct b a / normSq a
-proofs/GacalcProofs/GnOperations.lean:517:  calc scalarProduct b a / normSq a
-proofs/GacalcProofs/GnOperations.lean:519:    _ = (b ({0} : Blade 3) * a ({0} : Blade 3) + b ({1} : Blade 3) * a ({1} : Blade 3) + b ({2} : Blade 3) * a ({2} : Blade 3)) / normSq a := by rw [scalarProduct_coords hb ha]
-proofs/GacalcProofs/GnOperations.lean:531:    _ = (scalarProduct b a / normSq a) • a := project_vec ha hb
-proofs/GacalcProofs/GnOperations.lean:551:    _ = b - (scalarProduct b a / normSq a) • a := reject_vec ha hb h
-proofs/GacalcProofs/GnOperations.lean:577:    _ = (2 * (scalarProduct b a / normSq a)) • a - b := reflect_vec ha hb h
+proofs/GacalcProofs/GnOperations.lean:104:    _ = (scalarProduct b a • 1 + outer b a) * inverse a := by rw [inner_vec hb ha]
+proofs/GacalcProofs/GnOperations.lean:106:    _ = (scalarProduct b a • 1 + wedge b a) * inverse a := rfl
+proofs/GacalcProofs/GnOperations.lean:108:    _ = b * a * inverse a := by rw [← mul_eq_scalarProduct_add_wedge hb ha]
+proofs/GacalcProofs/GnOperations.lean:118:    reject a b = b - (scalarProduct b a / normSq a) • a := by
+proofs/GacalcProofs/GnOperations.lean:125:    reflect a b = (2 * (scalarProduct b a / normSq a)) • a - b := by
+proofs/GacalcProofs/GnOperations.lean:130:    _ = (scalarProduct b a / normSq a) • a - (b - (scalarProduct b a / normSq a) • a) := by
+proofs/GacalcProofs/GnOperations.lean:133:    _ = (2 * (scalarProduct b a / normSq a)) • a - b := by module
+proofs/GacalcProofs/GnOperations.lean:142:    _ = scalarProduct a b • 1 + wedge a b := mul_eq_scalarProduct_add_wedge ha hb
+proofs/GacalcProofs/GnOperations.lean:144:    _ = scalarProduct b a • 1 + wedge a b := by rw [scalarProduct_comm ha hb]
+proofs/GacalcProofs/GnOperations.lean:146:    _ = scalarProduct b a • 1 + -wedge b a := by rw [wedge_antisymm hb ha]
+proofs/GacalcProofs/GnOperations.lean:148:    _ = scalarProduct b a • 1 + -outer b a := rfl
+proofs/GacalcProofs/GnOperations.lean:247:    _ = toG2 ((scalarProduct b a / normSq a) • a) := by rw [project_vec ha hb]
+proofs/GacalcProofs/GnOperations.lean:249:    _ = toG2 ((scalarProduct b a / scalarProduct a a) • a) := by rw [scalarProduct_self ha]
+proofs/GacalcProofs/GnOperations.lean:251:    _ = G2.smul (scalarProduct b a / scalarProduct a a) (toG2 a) := rfl
+proofs/GacalcProofs/GnOperations.lean:253:    _ = G2.smul (G2.scalarProduct (toG2 b) (toG2 a) / G2.scalarProduct (toG2 a) (toG2 a)) (toG2 a) := by
+proofs/GacalcProofs/GnOperations.lean:254:        rw [toG2_scalarProduct, toG2_scalarProduct]
+proofs/GacalcProofs/GnOperations.lean:305:    _ = toG3 ((scalarProduct b a / normSq a) • a) := by rw [project_vec ha hb]
+proofs/GacalcProofs/GnOperations.lean:307:    _ = toG3 ((scalarProduct b a / scalarProduct a a) • a) := by rw [scalarProduct_self ha]
+proofs/GacalcProofs/GnOperations.lean:309:    _ = G3.smul (scalarProduct b a / scalarProduct a a) (toG3 a) := rfl
+proofs/GacalcProofs/GnOperations.lean:311:    _ = G3.smul (G3.scalarProduct (toG3 b) (toG3 a) / G3.scalarProduct (toG3 a) (toG3 a)) (toG3 a) := by
+proofs/GacalcProofs/GnOperations.lean:312:        rw [toG3_scalarProduct, toG3_scalarProduct]
+proofs/GacalcProofs/GnOperations.lean:362:    _ = scalarProduct a a := (scalarProduct_self ha).symm
+proofs/GacalcProofs/GnOperations.lean:364:    _ = a ({0} : Blade 2) * a ({0} : Blade 2) + a ({1} : Blade 2) * a ({1} : Blade 2) := scalarProduct_coords ha ha
+proofs/GacalcProofs/GnOperations.lean:369:    scalarProduct b a / normSq a
+proofs/GacalcProofs/GnOperations.lean:371:  calc scalarProduct b a / normSq a
+proofs/GacalcProofs/GnOperations.lean:373:    _ = (b ({0} : Blade 2) * a ({0} : Blade 2) + b ({1} : Blade 2) * a ({1} : Blade 2)) / normSq a := by rw [scalarProduct_coords hb ha]
+proofs/GacalcProofs/GnOperations.lean:385:    _ = (scalarProduct b a / normSq a) • a := project_vec ha hb
+proofs/GacalcProofs/GnOperations.lean:404:    _ = b - (scalarProduct b a / normSq a) • a := reject_vec ha hb h
+proofs/GacalcProofs/GnOperations.lean:428:    _ = (2 * (scalarProduct b a / normSq a)) • a - b := reflect_vec ha hb h
+proofs/GacalcProofs/GnOperations.lean:512:    _ = scalarProduct a a := (scalarProduct_self ha).symm
+proofs/GacalcProofs/GnOperations.lean:514:    _ = a ({0} : Blade 3) * a ({0} : Blade 3) + a ({1} : Blade 3) * a ({1} : Blade 3) + a ({2} : Blade 3) * a ({2} : Blade 3) := scalarProduct_coords ha ha
+proofs/GacalcProofs/GnOperations.lean:519:    scalarProduct b a / normSq a
+proofs/GacalcProofs/GnOperations.lean:521:  calc scalarProduct b a / normSq a
+proofs/GacalcProofs/GnOperations.lean:523:    _ = (b ({0} : Blade 3) * a ({0} : Blade 3) + b ({1} : Blade 3) * a ({1} : Blade 3) + b ({2} : Blade 3) * a ({2} : Blade 3)) / normSq a := by rw [scalarProduct_coords hb ha]
+proofs/GacalcProofs/GnOperations.lean:535:    _ = (scalarProduct b a / normSq a) • a := project_vec ha hb
+proofs/GacalcProofs/GnOperations.lean:555:    _ = b - (scalarProduct b a / normSq a) • a := reject_vec ha hb h
+proofs/GacalcProofs/GnOperations.lean:581:    _ = (2 * (scalarProduct b a / normSq a)) • a - b := reflect_vec ha hb h
 proofs/GacalcProofs/GnWedgeList.lean:127:  have h1 : A * u * v + A * v * u = (2 * scalarProduct u v) • A := by
 proofs/GacalcProofs/GnWedgeList.lean:129:  have h2 : v * (u * A) + u * (v * A) = (2 * scalarProduct u v) • A := by
 proofs/GacalcProofs/GnWedgeList.lean:171:    (hr : IsVector r) (hperp : ∀ a ∈ L, scalarProduct a r = 0) :

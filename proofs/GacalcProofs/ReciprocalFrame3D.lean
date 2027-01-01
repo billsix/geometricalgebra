@@ -387,7 +387,7 @@ theorem reject_plane_eq_iterated {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVe
     rw [reject_line_vec hn]; exact isVector_vec _ _ _
   have hww : scalarProduct (reject (vec p1 p2 p3) (vec r1 r2 r3)) (reject (vec p1 p2 p3) (vec r1 r2 r3))
       = crossSq p1 p2 p3 r1 r2 r3 / (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) := by
-    rw [scalarProduct_self_vec_eq_normSq hwv, hw]
+    rw [← dot_s_vec hwv hwv, scalarProduct_self_vec_eq_normSq hwv, hw]
   rw [reject_plane_vec hC, proj_vec_eq (isVector_vec p1 p2 p3) (isVector_vec t1 t2 t3),
     proj_vec_eq hwv (isVector_vec t1 t2 t3)]
   rw [hww, reject_line_vec hn]
@@ -415,7 +415,7 @@ theorem peelFirst_eq_coordinate {a1 a2 a3 : G3} (ha1 : IsVector a1) (y : G3) :
     peelFirst a1 a2 a3 y
       = scalarProduct a1 (sub (sub y (smul (peelLast a1 a2 a3 y) a3)) (smul (peelMid a1 a2 a3 y) a2))
           / scalarProduct a1 a1 := by
-  rw [peelFirst, scalarProduct_self_vec_eq_normSq ha1]
+  rw [peelFirst, ← dot_s_vec ha1 ha1, scalarProduct_self_vec_eq_normSq ha1]
 
 -- twin: GacalcProofs.G3.recip3_eq_reject_div
 /-- **The last reciprocal vector is the last rejection over its squared length:** `a³ = w₃/|w₃|²`. -/
@@ -441,7 +441,7 @@ theorem invPeel_comb {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (ha
   obtain ⟨h31, h32, h33, h3n⟩ := reject_plane_facts ha1 ha2 ha3 hA
   obtain ⟨h21, h22, h2n⟩ := reject_line_facts ha1 ha2 ha3 hA
   have h1n : normSq a1 ≠ 0 := (frame_nonzero ha1 ha2 ha3 hA).2
-  have h11 : scalarProduct a1 a1 = normSq a1 := scalarProduct_self_vec_eq_normSq ha1
+  have h11 : scalarProduct a1 a1 = normSq a1 := (dot_s_vec ha1 ha1).symm.trans (scalarProduct_self_vec_eq_normSq ha1)
   have hl : peelLast a1 a2 a3 (comb a1 a2 a3 x1 x2 x3) = x3 := by
     simp only [peelLast, comb, scalarProduct_add_right, scalarProduct_smul_right, h31, h32, h33]
     field_simp
@@ -557,7 +557,7 @@ theorem frame_coefficients_triangular {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 :
       scalarProduct (reject (wedge a1 a2) a3) a3 = normSq (reject (wedge a1 a2) a3) := by
   obtain ⟨h21, h22, _⟩ := reject_line_facts ha1 ha2 ha3 hA
   obtain ⟨h31, h32, h33, _⟩ := reject_plane_facts ha1 ha2 ha3 hA
-  exact ⟨h21, h31, h32, scalarProduct_self_vec_eq_normSq ha1, h22, h33⟩
+  exact ⟨h21, h31, h32, (dot_s_vec ha1 ha1).symm.trans (scalarProduct_self_vec_eq_normSq ha1), h22, h33⟩
 
 -- twin: GacalcProofs.G3.rebuild_second
 /-- **The coefficients rebuild `a₂`** (what `iter(frame)` computes):
@@ -594,7 +594,7 @@ theorem rebuild_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     have hn := sumSq_ne_zero_of_crossSq (crossSq_ne_zero_of_det3 (det3_ne_zero_vec hA))
     rw [reject_line_vec hn]; exact isVector_vec _ _ _
   rw [h33, div_self hw3, reject_plane_eq_iterated ha1 ha2 ha3 hA,
-    ← scalarProduct_self_vec_eq_normSq ha1, ← scalarProduct_self_vec_eq_normSq hw2v, scalarProduct_comm a1 a3,
+    ← scalarProduct_self_vec_eq_normSq ha1, dot_s_vec ha1 ha1, ← scalarProduct_self_vec_eq_normSq hw2v, dot_s_vec hw2v hw2v, scalarProduct_comm a1 a3,
     scalarProduct_comm (reject a1 a2) a3]
   rw [proj_vec_eq ha1 ha3, proj_vec_eq hw2v ha3]
   ext <;> simp only [add, sub, smul] <;> ring

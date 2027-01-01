@@ -39,7 +39,7 @@ theorem proj_eq_scalarProduct_mul_inverse {a b : G3} (ha : IsVector a) (hb : IsV
 theorem proj_vec_eq {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     proj a b = smul (scalarProduct b a / scalarProduct a a) a := by
   rw [proj_eq_scalarProduct_mul_inverse ha hb, GacalcProofs.G3.scalar_mul, inverse, reverse_of_isVector ha,
-    GacalcProofs.G3.smul_smul, scalarProduct_self_vec_eq_normSq ha]
+    GacalcProofs.G3.smul_smul, ← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha]
   congr 1
   ring
 
@@ -66,7 +66,7 @@ theorem wedge_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) :
 theorem mul_wedge_self {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     mul a (wedge a b) = sub (smul (normSq a) b) (smul (scalarProduct a b) a) := by
   have hw : wedge a b = sub (mul a b) (scalar (scalarProduct a b)) := by
-    rw [mul_eq_scalarProduct_add_wedge ha hb]; ext <;> simp only [sub, add, scalar, zero] <;> ring
+    rw [mul_eq_scalarProduct_add_wedge ha hb, dot_vec ha hb]; ext <;> simp only [sub, add, scalar, zero] <;> ring
   have hs : mul a (scalar (scalarProduct a b)) = smul (scalarProduct a b) a := by
     ext <;> simp only [mul_table, scalar, zero, smul] <;> ring
   rw [hw, mul_sub, ← mul_assoc, mul_vec_self ha, scalar_mul, hs]
@@ -105,11 +105,11 @@ theorem mul_reject_eq_wedge {a b : G3} (hav : IsVector a) (hbv : IsVector b) (ha
   -- The rejection is ⊥ `a` (`reject_perp_scalarProduct`), so the scalar part dies; and the wedge ignores the
   -- parallel part (`wedge_reject`), so the bivector part is `a∧b`.
   have hdaa : scalarProduct a a ≠ 0 := by
-    rw [scalarProduct_self_vec_eq_normSq hav]; exact ha
+    rw [← dot_s_vec hav hav, scalarProduct_self_vec_eq_normSq hav]; exact ha
   have hrv : IsVector (sub b (proj a b)) := hbv.sub (isVector_proj hav hbv)
   have hd0 : scalarProduct a (sub b (proj a b)) = 0 := by
     rw [scalarProduct_comm]; exact reject_perp_scalarProduct hav hbv hdaa
-  rw [mul_eq_scalarProduct_add_wedge hav hrv, wedge_reject hav hbv, hd0]
+  rw [mul_eq_scalarProduct_add_wedge hav hrv, dot_vec hav hrv, wedge_reject hav hbv, hd0]
   simp only [scalar, zero, add]; ext <;> ring
 
 /-- **Hestenes rejection** `reject_B A = (A ∧ B) · B⁻¹` — the component of `A` orthogonal to the
@@ -133,7 +133,7 @@ theorem mul_vec_inverse_self {a : G3} (hav : IsVector a) (ha : normSq a ≠ 0) :
 theorem reject_vec_eq {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha : normSq a ≠ 0) :
     reject a b = sub b (proj a b) := by
   have hsplit : wedge b a = sub (mul b a) (scalar (scalarProduct b a)) := by
-    rw [mul_eq_scalarProduct_add_wedge hb_isv ha_isv]; simp only [sub, add, scalar, zero]; ext <;> ring
+    rw [mul_eq_scalarProduct_add_wedge hb_isv ha_isv, dot_vec hb_isv ha_isv]; simp only [sub, add, scalar, zero]; ext <;> ring
   rw [reject, hsplit, GacalcProofs.G3.sub_mul, GacalcProofs.G3.mul_assoc,
       mul_vec_inverse_self ha_isv ha, GacalcProofs.G3.mul_one, GacalcProofs.G3.scalar_mul]
   -- Left with `b − (b·a)a⁻¹ = b − proj_a b`; the two rejection terms agree once `a⁻¹`'s scalar is folded.
@@ -150,7 +150,7 @@ theorem isVector_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : no
     with `|a|² ≠ 0`. The projection is a number times `a`, and the rejection is ⊥ `a`. -/
 theorem proj_perp_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
     scalarProduct (proj a b) (reject a b) = 0 := by
-  have hdaa : scalarProduct a a ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq ha]; exact han
+  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha]; exact han
   rw [reject_vec_eq ha hb han, scalarProduct_comm]
   nth_rewrite 2 [proj_vec_eq ha hb]
   rw [scalarProduct_smul_right, reject_perp_scalarProduct ha hb hdaa, MulZeroClass.mul_zero]
@@ -165,7 +165,7 @@ theorem normSq_eq_proj_add_reject {a b : G3} (ha : IsVector a) (hb : IsVector b)
   have hr : IsVector (reject a b) := isVector_reject ha hb han
   have hsum : add (proj a b) (reject a b) = b := by
     rw [reject_vec_eq ha hb han]; ext <;> simp only [add, sub] <;> ring
-  rw [← normSq_add_of_perp hp hr (proj_perp_reject ha hb han), hsum]
+  rw [← normSq_add_of_perp hp hr ((dot_eq_zero_iff hp hr).mpr (proj_perp_reject ha hb han)), hsum]
 
 /-- **The dual of a plane is a vector**: for a bivector `B`, `dual B = B*I⁻¹` has only grade-1
     parts. -/

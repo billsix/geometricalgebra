@@ -32,7 +32,7 @@ theorem proj_eq_magnitude_mul_cos {a b : G2} (ha : IsVector a) (hb : IsVector b)
     proj a b = smul (magnitude b * cos_between a b) (normalizeVec a) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
-  rw [proj_vec_eq ha hb, normalizeVec, smul_smul, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
+  rw [proj_vec_eq ha hb, normalizeVec, smul_smul, ← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
     cos_between, scalarProduct_comm b a]
   congr 1; field_simp
 
@@ -65,10 +65,10 @@ theorem cos_between_bisector {a b : G2} (ha : IsVector a) (hb : IsVector b)
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
   have e1 : scalarProduct a (bisector a b) = magnitude a * (magnitude a * magnitude b + scalarProduct a b) := by
-    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, scalarProduct_self_vec_eq_normSq ha,
+    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha,
       ← magnitude_sq_eq_normSq a]; ring
   have e2 : scalarProduct b (bisector a b) = magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
-    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, scalarProduct_self_vec_eq_normSq hb,
+    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec hb hb, scalarProduct_self_vec_eq_normSq hb,
       ← magnitude_sq_eq_normSq b, scalarProduct_comm b a]; ring
   rw [cos_between, cos_between, e1, e2, mul_div_mul_left _ _ hma, mul_div_mul_left _ _ hmb]
 
@@ -89,10 +89,10 @@ theorem eq_add_proj_of_perp {u v x : G2} (hu : IsVector u) (hv : IsVector v) (hx
   obtain ⟨p, q, rfl⟩ : ∃ p q : ℝ, x = add (smul p u) (smul q v) :=
     ⟨_, _, (reconstruct hu hv hx hframe).symm⟩
   have hp : scalarProduct (add (smul p u) (smul q v)) u / scalarProduct u u = p := by
-    rw [scalarProduct_add_left, scalarProduct_smul_left, scalarProduct_smul_left, scalarProduct_comm v u, h, scalarProduct_self_vec_eq_normSq hu]
+    rw [scalarProduct_add_left, scalarProduct_smul_left, scalarProduct_smul_left, scalarProduct_comm v u, h, ← dot_s_vec hu hu, scalarProduct_self_vec_eq_normSq hu]
     field_simp; ring
   have hq : scalarProduct (add (smul p u) (smul q v)) v / scalarProduct v v = q := by
-    rw [scalarProduct_add_left, scalarProduct_smul_left, scalarProduct_smul_left, h, scalarProduct_self_vec_eq_normSq hv]
+    rw [scalarProduct_add_left, scalarProduct_smul_left, scalarProduct_smul_left, h, ← dot_s_vec hv hv, scalarProduct_self_vec_eq_normSq hv]
     field_simp; ring
   rw [proj_vec_eq hu hx, proj_vec_eq hv hx, hp, hq]
 
@@ -107,7 +107,7 @@ theorem proj_eq_magnitude_mul_cos {a b : G3} (ha : IsVector a) (hb : IsVector b)
     proj a b = smul (magnitude b * cos_between a b) (normalizeVec a) := by
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
-  rw [proj_vec_eq ha hb, normalizeVec, smul_smul, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
+  rw [proj_vec_eq ha hb, normalizeVec, smul_smul, ← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha, ← magnitude_sq_eq_normSq a,
     cos_between, scalarProduct_comm b a]
   congr 1; field_simp
 
@@ -151,10 +151,10 @@ theorem cos_between_bisector {a b : G3} (ha : IsVector a) (hb : IsVector b)
   have hma := magnitude_ne_zero_of_normSq_ne_zero han
   have hmb := magnitude_ne_zero_of_normSq_ne_zero hbn
   have e1 : scalarProduct a (bisector a b) = magnitude a * (magnitude a * magnitude b + scalarProduct a b) := by
-    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, scalarProduct_self_vec_eq_normSq ha,
+    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha,
       ← magnitude_sq_eq_normSq a]; ring
   have e2 : scalarProduct b (bisector a b) = magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
-    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, scalarProduct_self_vec_eq_normSq hb,
+    rw [bisector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec hb hb, scalarProduct_self_vec_eq_normSq hb,
       ← magnitude_sq_eq_normSq b, scalarProduct_comm b a]; ring
   rw [cos_between, cos_between, e1, e2, mul_div_mul_left _ _ hma, mul_div_mul_left _ _ hmb]
 

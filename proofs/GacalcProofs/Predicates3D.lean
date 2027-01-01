@@ -20,7 +20,8 @@ namespace GacalcProofs.G3
 theorem perp_iff_mul_eq_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     scalarProduct a b = 0 ↔ mul a b = wedge a b := by
   constructor
-  · exact mul_eq_wedge_of_perp ha hb
+  · intro h
+    exact mul_eq_wedge_of_perp ha hb ((dot_eq_zero_iff ha hb).mpr h)
   · intro h
     have hs : (mul a b).s = (wedge a b).s := by rw [h]
     simp only [scalarProduct]

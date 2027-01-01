@@ -256,7 +256,7 @@ theorem reject_vec_eq_coord (a1 a2 b1 b2 : ℝ) (ha : a1 ^ 2 + a2 ^ 2 ≠ 0) :
   have hnorm : normSq (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := normSq_vec a1 a2
   have hsplit : wedge (vec b1 b2) (vec a1 a2)
       = sub (mul (vec b1 b2) (vec a1 a2)) (scalar (scalarProduct (vec b1 b2) (vec a1 a2))) := by
-    rw [mul_eq_scalarProduct_add_wedge (isVector_vec b1 b2) (isVector_vec a1 a2)]
+    rw [mul_eq_scalarProduct_add_wedge (isVector_vec b1 b2) (isVector_vec a1 a2), dot_vec (isVector_vec b1 b2) (isVector_vec a1 a2)]
     simp only [sub, add, scalar]; ext <;> ring
   have hinv : mul (vec a1 a2) (inverse (vec a1 a2)) = one := by
     rw [inverse, reverse_vec, mul_smul, hnorm,
@@ -289,7 +289,7 @@ theorem isVector_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : no
     vectors with `|a|² ≠ 0`. The projection is a number times `a`, and the rejection is ⊥ `a`. -/
 theorem proj_perp_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
     scalarProduct (proj a b) (reject a b) = 0 := by
-  have hdaa : scalarProduct a a ≠ 0 := by rw [scalarProduct_self_vec_eq_normSq ha]; exact han
+  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, scalarProduct_self_vec_eq_normSq ha]; exact han
   rw [reject_vec_eq ha hb han, scalarProduct_comm]
   nth_rewrite 2 [proj_vec_eq ha hb]
   rw [scalarProduct_smul_right, reject_perp_scalarProduct ha hb hdaa, MulZeroClass.mul_zero]
@@ -304,7 +304,7 @@ theorem normSq_eq_proj_add_reject {a b : G2} (ha : IsVector a) (hb : IsVector b)
   have hr : IsVector (reject a b) := isVector_reject ha hb han
   have hsum : add (proj a b) (reject a b) = b := by
     rw [reject_vec_eq ha hb han]; ext <;> simp only [add, sub] <;> ring
-  rw [← normSq_add_of_perp hp hr (proj_perp_reject ha hb han), hsum]
+  rw [← normSq_add_of_perp hp hr ((dot_eq_zero_iff hp hr).mpr (proj_perp_reject ha hb han)), hsum]
 
 /-- **`reject_nb = reject`:** the natural-basis rejection is the vector rejection `a − proj b a`
     (`vecReject b a`), hence the Hestenes `reject b a` for vectors. -/

@@ -101,7 +101,7 @@ theorem equidistant_iff_perp_bisector {a b p : G2} (ha : IsVector a) (hb : IsVec
     ext <;> simp only [sub, add, smul, segmentMidpoint] <;> ring
   have hdiff : normSq (sub p a) - normSq (sub p b)
       = 2 * scalarProduct (sub p (segmentMidpoint a b)) (sub b a) := by
-    rw [← scalarProduct_self_vec_eq_normSq (hp.sub ha), ← scalarProduct_self_vec_eq_normSq (hp.sub hb), ea, eb]
+    rw [← scalarProduct_self_vec_eq_normSq (hp.sub ha), dot_s_vec (hp.sub ha) (hp.sub ha), ← scalarProduct_self_vec_eq_normSq (hp.sub hb), dot_s_vec (hp.sub hb) (hp.sub hb), ea, eb]
     simp only [scalarProduct_add_left, scalarProduct_add_right, scalarProduct_sub_left (sub p (segmentMidpoint a b)) (smul _ _),
       scalarProduct_sub_right _ (sub p (segmentMidpoint a b)) (smul _ _), scalarProduct_smul_left, scalarProduct_smul_right]
     rw [scalarProduct_comm (sub b a) (sub p (segmentMidpoint a b))]

@@ -133,8 +133,8 @@ theorem vecReject_rotXY_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b :
 theorem mul_proj_eq_scalarProduct {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha : normSq a ≠ 0) :
     mul a (proj a b) = scalar (scalarProduct b a) := by
   have hdaa : scalarProduct a a ≠ 0 := by
-    rw [scalarProduct_self_vec_eq_normSq ha_isv]; exact ha
-  rw [proj_vec_eq ha_isv hb_isv, GacalcProofs.G3.mul_smul, mul_vec_self ha_isv, ← scalarProduct_self_vec_eq_normSq ha_isv]
+    rw [← dot_s_vec ha_isv ha_isv, scalarProduct_self_vec_eq_normSq ha_isv]; exact ha
+  rw [proj_vec_eq ha_isv hb_isv, GacalcProofs.G3.mul_smul, mul_vec_self ha_isv, ← scalarProduct_self_vec_eq_normSq ha_isv, dot_s_vec ha_isv ha_isv]
   simp only [smul, scalar, zero]
   ext <;> field_simp <;> ring
 

@@ -241,7 +241,7 @@ theorem peelLast_eq_coordinate {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector 
 theorem peelFirst_eq_coordinate {a1 a2 : G2} (ha1 : IsVector a1) (y : G2) :
     peelFirst a1 a2 y
       = scalarProduct a1 (sub y (smul (peelLast a1 a2 y) a2)) / scalarProduct a1 a1 := by
-  rw [peelFirst, scalarProduct_self_vec_eq_normSq ha1]
+  rw [peelFirst, ← dot_s_vec ha1 ha1, scalarProduct_self_vec_eq_normSq ha1]
 
 -- twin: GacalcProofs.G2.recip2_eq_reject_div
 /-- **The last reciprocal vector is the last rejection over its squared length:** `a² = w₂/|w₂|²`.
@@ -342,7 +342,7 @@ theorem frame_coefficients_triangular {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : Is
     (hA : normSq (wedge a1 a2) ≠ 0) :
     scalarProduct (reject a1 a2) a1 = 0 ∧ scalarProduct a1 a1 = normSq a1 ∧
       scalarProduct (reject a1 a2) a2 = normSq (reject a1 a2) :=
-  ⟨scalarProduct_reject_self ha1 ha2 hA, scalarProduct_self_vec_eq_normSq ha1, scalarProduct_reject_second ha1 ha2 hA⟩
+  ⟨scalarProduct_reject_self ha1 ha2 hA, (dot_s_vec ha1 ha1).symm.trans (scalarProduct_self_vec_eq_normSq ha1), scalarProduct_reject_second ha1 ha2 hA⟩
 
 -- twin: GacalcProofs.G2.rebuild_second
 /-- **The coefficients rebuild `a₂`** (what `iter(frame)` computes):
