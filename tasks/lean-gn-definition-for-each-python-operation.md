@@ -70,35 +70,36 @@ docstring where the book has none, for every multivector; its doc comment cites 
 and names its coordinate forms, and each coordinate definition's doc comment names the
 `Gn` definition and the tie.
 
-1. **The inventory:** `tasks/reference/lean-python-operation-map.md` exists and says
-   which operations lack a `Gn` definition, a tie, or the Python name. Check: every Lean
-   name in it resolves (`git grep` for each).
-2. **The ties that are narrower than their two ends:** `toG2_project`, `toG3_project`,
-   `toG2_reflect` and `toG3_reflect` for every multivector, and `toG1_wedge`.
-3. **The parts of a multivector:** `Gn.scalarPart`, `Gn.evenPart`, `Gn.oddPart` and
-   `Gn.normalize`, with their ties; `normalize` becomes `normalize`.
-4. **The sine and the measures:** `Gn.abs_sin` (for `sin_between`), `Gn.area`,
-   `Gn.volume`, `Gn.content`, the signed measures, and `cross` in `Gn 3`, with their
-   ties.
-5. **The halfway vector, the versor and the rotor from two vectors** in `Gn`, with their
-   ties.
-6. **The grade predicates:** `Gn.IsRVector`, with `IsScalar`, `IsBivector` and
-   `IsTrivector` as its cases and `IsVector` as its grade 1, with their ties.
-7. **The contractions:** `Gn.leftContraction` and `Gn.rightContraction` for every
-   multivector; `G2` and `G3` forms that take no grade arguments, each the sum over
-   the grades written out, with a tie as `toG2_inner` has. Split from milestone 6 on
-   2027-01-01: the predicates are three short ties, and each contraction needs a
-   written-out sum of 9 (`G2`) and 16 (`G3`) terms, a chain of about sixty lines for
-   each of the four ties, and the seven theorems of `Contractions.lean` restated.
-8. **Frames:** the reciprocal frame and the frame map in `Gn`, with their ties; and
-   `Gn.exp`.
-9. **The names:** each Lean name that differs from the Python name is renamed, one
-   commit per name, with its uses, `twin:` tags, book pages and documents (the list is
-   in the map, "Names that differ from Python's").
+01. **The inventory:** `tasks/reference/lean-python-operation-map.md` exists and says
+    which operations lack a `Gn` definition, a tie, or the Python name. Check: every
+    Lean name in it resolves (`git grep` for each).
+02. **The ties that are narrower than their two ends:** `toG2_project`, `toG3_project`,
+    `toG2_reflect` and `toG3_reflect` for every multivector, and `toG1_wedge`.
+03. **The parts of a multivector:** `Gn.scalarPart`, `Gn.evenPart`, `Gn.oddPart` and
+    `Gn.normalize`, with their ties; `normalize` becomes `normalize`.
+04. **The sine and the measures:** `Gn.abs_sin` (for `sin_between`), `Gn.area`,
+    `Gn.volume`, `Gn.content`, the signed measures, and `cross` in `Gn 3`, with their
+    ties.
+05. **The halfway vector, the versor and the rotor from two vectors** in `Gn`, with
+    their ties.
+06. **The grade predicates:** `Gn.IsRVector`, with `IsScalar`, `IsBivector` and
+    `IsTrivector` as its cases and `IsVector` as its grade 1, with their ties.
+07. **The contractions:** `Gn.leftContraction` and `Gn.rightContraction` for every
+    multivector; `G2` and `G3` forms that take no grade arguments, each the sum over the
+    grades written out, with a tie as `toG2_inner` has. Split from milestone 6 on
+    2027-01-01: the predicates are three short ties, and each contraction needs a
+    written-out sum of 9 (`G2`) and 16 (`G3`) terms, a chain of about sixty lines for
+    each of the four ties, and the seven theorems of `Contractions.lean` restated.
+08. **Frames:** the reciprocal frame and the frame map in `Gn`, with their ties; and
+    `Gn.exp`.
+09. **The names:** each Lean name that differs from the Python name is renamed, one
+    commit per name, with its uses, `twin:` tags, book pages and documents (the list is
+    in the map, "Names that differ from Python's").
 10. **One voice:** this document as a done-record, and the reference documents read
-   through.
+    through.
 
-If a milestone's ties turn out to need more than a day (8 is the likely one: it needs `toG2` of a `wedgeList`), it is split in a `tasks:` commit that says why.
+If a milestone's ties turn out to need more than a day (8 is the likely one: it needs
+`toG2` of a `wedgeList`), it is split in a `tasks:` commit that says why.
 
 ## Decisions
 
