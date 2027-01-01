@@ -202,10 +202,20 @@ theorem inner_vb_eq_inner {a B : G3} (ha : IsVector a) (hB : IsBivector B) :
   simp only [inner_vb, inner_table, vec, mul_table, has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3, hB123]
   ext <;> ring
 
-/-- **Hestenes projection onto a bivector (plane):** `project_B A = (A · B) B⁻¹` — the in-plane
-    component of the vector `A` (gacalc `project`, base.py; H&S p.18), using the grade-1 inner
-    product `inner_vb` and the blade inverse. The bivector counterpart of `proj` (onto a vector). -/
-noncomputable def project_onto (onto a : G3) : G3 := mul (inner_vb a onto) (inverse onto)
+/-- **Hestenes projection onto a bivector (plane):** `project_B A = (A·B)*B⁻¹`, the in-plane
+    component of the vector `A` (gacalc `project`, base.py; H&S eq. 2.9c, p. 18), with Hestenes'
+    inner product `inner` and the blade inverse. It is the formula of `proj` (onto a vector) and of
+    `Gn.project`. For a vector and a plane the inner product is the grade-1 part of the product,
+    `inner_vb` (`project_onto_vb_eq`). -/
+noncomputable def project_onto (onto a : G3) : G3 := mul (inner a onto) (inverse onto)
+
+/-- **The projection of a vector onto a plane, with the grade-1 inner product:**
+    `project_B a = ⟨a*B⟩₁*B⁻¹`, for a vector `a` and a bivector `B` (`inner_vb_eq_inner`). The
+    proofs that go to coordinates rewrite with this, since `inner_vb` unfolds to three
+    components. -/
+theorem project_onto_vb_eq {B a : G3} (ha : IsVector a) (hB : IsBivector B) :
+    project_onto B a = mul (inner_vb a B) (inverse B) := by
+  rw [project_onto, inner_vb_eq_inner ha hB]
 
 /-- **A vector times a plane splits into two parts**, `a B = (a·B) + a∧B`: the vector `inner_vb a B`
     inside the plane and the volume `a ∧ B` sticking out of it. The plane companion of
@@ -223,7 +233,7 @@ theorem mul_biv_eq_inner_add_wedge {a B : G3} (ha : IsVector a) (hB : IsBivector
     plane: `(A B) B⁻¹ = A (B B⁻¹) = A`. -/
 theorem project_add_reject {B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0) {a : G3} (ha : IsVector a) :
     add (project_onto B a) (reject B a) = a := by
-  rw [project_onto, reject, ← GacalcProofs.G3.add_mul, ← mul_biv_eq_inner_add_wedge ha hB,
+  rw [project_onto_vb_eq ha hB, reject, ← GacalcProofs.G3.add_mul, ← mul_biv_eq_inner_add_wedge ha hB,
     GacalcProofs.G3.mul_assoc, mul_biv_inverse_self hB hBn, GacalcProofs.G3.mul_one]
 
 /-- `add X Y = Z → X = Z − Y` (componentwise cancellation). -/

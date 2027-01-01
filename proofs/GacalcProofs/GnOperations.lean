@@ -315,8 +315,9 @@ theorem toG3_reflect {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
   rw [reflect, toG3_sub, toG3_project ha hb, toG3_reject]; rfl
 
 -- chain
-/-- The projection of a vector on a plane crosses to `G3.project_onto`. -/
-theorem toG3_project_plane {a B : Gn 3} (ha : IsVector a) (hB : G3.IsBivector (toG3 B)) :
+/-- The projection crosses to `G3.project_onto`, for all multivectors: the two have the same
+    formula. -/
+theorem toG3_project_plane (a B : Gn 3) :
     toG3 (project B a) = G3.project_onto (toG3 B) (toG3 a) := by
   calc toG3 (project B a)
     -- the definition
@@ -324,16 +325,13 @@ theorem toG3_project_plane {a B : Gn 3} (ha : IsVector a) (hB : G3.IsBivector (t
     -- the product, the inner product and the inverse become those of `G3`
     _ = G3.mul (G3.inner (toG3 a) (toG3 B)) (G3.inverse (toG3 B)) := by
         rw [toG3_mul, toG3_inner, toG3_inverse]
-    -- on a vector and a plane the inner product is the grade-1 part of the product
-    _ = G3.mul (G3.inner_vb (toG3 a) (toG3 B)) (G3.inverse (toG3 B)) := by
-        rw [G3.inner_vb_eq_inner (isVector_toG3 ha) hB]
     -- which is the definition there
     _ = G3.project_onto (toG3 B) (toG3 a) := rfl
 
-/-- The reflection across a plane crosses to `G3.reflectPlane`. -/
-theorem toG3_reflect_plane {a B : Gn 3} (ha : IsVector a) (hB : G3.IsBivector (toG3 B)) :
+/-- The reflection across a plane crosses to `G3.reflectPlane`, for all multivectors. -/
+theorem toG3_reflect_plane (a B : Gn 3) :
     toG3 (reflect B a) = G3.reflectPlane (toG3 B) (toG3 a) := by
-  rw [reflect, toG3_sub, toG3_project_plane ha hB, toG3_reject]; rfl
+  rw [reflect, toG3_sub, toG3_project_plane, toG3_reject]; rfl
 
 /-! ## 6. Coordinates at `n = 2` -/
 

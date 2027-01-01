@@ -116,9 +116,10 @@ theorem rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivector i) (hu :
     exact h2
   have hcs : cos (θ / 2) ^ 2 + sin (θ / 2) ^ 2 = 1 := Real.cos_sq_add_sin_sq (θ / 2)
   have hpqr := sum_sq_of_unit_bivector hi hu
+  rw [project_onto_vb_eq hv hi]
   obtain ⟨his, hi1, hi2, hi3, hi123⟩ := hi
   obtain ⟨hvs, hv12, hv13, hv23, hv123⟩ := hv
-  simp only [rotorSandwich, planeRotor, reject, project_onto, inverse, hu, div_one, hc, hs]
+  simp only [rotorSandwich, planeRotor, reject, inverse, hu, div_one, hc, hs]
   simp only [mul_table, add, smul, reverse_table, wedge_table, inner_vb, vec, one, his, hi1, hi2, hi3, hi123, hvs, hv12,
     hv13, hv23, hv123]
   ext
