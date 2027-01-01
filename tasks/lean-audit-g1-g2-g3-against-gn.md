@@ -1,8 +1,8 @@
 # Lean: audit every definition of `G1`, `G2` and `G3` against `Gn` and Hestenes
 
 **Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>,
-2027-01-01); the record is written, three small repairs are made, and the repair of
-`project` waits on question 1
+2027-01-01); the record is written, three small repairs are made; both open questions
+are answered (decisions 3 and 4) and milestones 2 to 7 are in hand
 
 **Priority:** 6
 
@@ -121,11 +121,11 @@ and `python tools/check_one_step_proofs.py` (no fault); for 1 and 2 also
    tied to `IsEvenVersor` and `IsRotor` of `G2` and `G3` by `iff` theorems, with the doc
    comments saying that even and versor are the same thing only up to 𝒢₃; `evenVersor`
    exempt as a constructor. Check: the report's count falls by 6.
-4. **`project`** as question 1 is answered: the definition in `Gn`, `G2` and `G3`, the
-   former formula as a theorem with its hypotheses, the ties for every multivector, and
-   then `project_plane` and the two `projRotation` definitions, which are built on it.
-5. **The peel inverse,** if question 2 is answered yes: the orthogonal frame in `Gn`
-   first.
+4. **`project`** in Hestenes' form (decision 3): the definition in `Gn`, `G2` and `G3`,
+   the former formula as a theorem with its hypotheses, the ties for every multivector,
+   and then `project_plane` and the two `projRotation` definitions, which are built on
+   it.
+5. **The peel inverse** (decision 4): the orthogonal frame in `Gn` first.
 6. **The theorems** (step 5 of the plan): for each theorem of `G1`, `G2` and `G3` with a
    theorem of the same name in `Gn` (9, 31 and 31 of them), the two statements compared;
    the rest listed by file.
@@ -159,23 +159,27 @@ The record has the detail. In short:
    <billsix@gmail.com>, 2027-01-01, taking the recommendation). Its verdict in the table
    is "as Hestenes, for vectors", not "narrower": "narrower" is for a definition whose
    Hestenes formula covers more than the Lean one does.
+
 2. **A check is added that lists each `G2`/`G3` definition with no `toG2_`/`toG3_`
    tie,** with a list of exemptions beside it, as a report first and not yet a failure
    of `make lean` (William Emerison Six <billsix@gmail.com>, 2027-01-01, taking the
    recommendation). It is step 7 of the plan.
 
-## Open questions
+3. **`project` states Hestenes' three cases** (H&S 2.9a to 2.9c) in `Gn`, `G2` and `G3`,
+   as Python has them: a sum over the grades of `A`, the scalar part kept, `(A_r·B)*B⁻¹`
+   for `r` from 1 to the grade of `B`, and nothing above (William Emerison Six
+   <billsix@gmail.com>, 2027-01-01). **The alternative, which the maintainer may want to
+   consider later:** the one-line `(A⌋B)*B⁻¹`, with the left contraction in place of the
+   inner product. It agreed with Python in all 25 cases tried in 𝒢₃
+   (`tasks/adhoc/lean-audit-g1-g2-g3-against-gn/project_against_python.py`) and needs no
+   cases, because the left contraction keeps the grade-0 term and drops the grades above
+   the blade's; the contraction is Taylor's, not Hestenes', which is why it is not the
+   definition.
 
-1. Which formula should `project` state in `Gn`, `G2` and `G3`: (a) `(A⌋B)*B⁻¹`, the
-   left contraction in place of the inner product, one line, equal to Python in every
-   case tried, with Hestenes' `(A·B)*B⁻¹` as a theorem for an `A` of one grade from 1 to
-   the blade's; or (b) Hestenes' three cases written out as Python has them, a sum over
-   the grades of `A` (the scalar part kept, `(A_r·B)*B⁻¹` for `r` from 1 to the grade of
-   `B`, nothing above), with `(A⌋B)*B⁻¹` as a theorem? The recommendation is (b): it is
-   the book's formula with the grades filled in, which is what a definition here is for,
-   and the contraction is Taylor's, not Hestenes'. Either way the theorems about vectors
-   keep their statements.
-2. Should `Gn` get the orthogonal frame (`make_orthogonal_frame` and its two Hestenes
-   forms) so that the peel inverse can be tied? The recommendation is yes, as milestone
-   5, after `project`: the rejection it is built on is stated for vectors and does not
-   wait on question 1, but seven definitions rest on it.
+4. **`Gn` gets the orthogonal frame,** so that the peel inverse can be tied (William
+   Emerison Six <billsix@gmail.com>, 2027-01-01). It is milestone 5.
+
+5. **The number of a product of two vectors in `Gn` is written `scalarProduct a b`,**
+   never `scalarPart (dot a b)`: the scalar product is well defined (William Emerison
+   Six <billsix@gmail.com>, 2027-01-01). It is decision 4 of
+   `tasks/lean-restate-vector-theorems-with-dot.md`.

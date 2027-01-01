@@ -1,7 +1,8 @@
 # Lean: restate the theorems about two vectors with `dot`
 
-**Status:** in progress: `G1`, `G2` and `G3` are done; `Gn` and five definitions wait on
-questions 1 and 2 below (go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-01)
+**Status:** in progress: `G1`, `G2` and `G3` are done; `Gn` keeps `scalarProduct`
+(decision 4); five definitions wait on question 2 below (go-ahead: William Emerison Six
+<billsix@gmail.com>, 2027-01-01)
 
 **Priority:** 7
 
@@ -104,12 +105,23 @@ and `python tools/check_one_step_proofs.py` finds no fault.
    zero, `(dot a b).s` where the number enters arithmetic (William Emerison Six
    <billsix@gmail.com>, 2027-01-01; answer 1 of
    `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`).
+
 2. **A restated theorem whose name contains `scalarProduct` is renamed to say `dot`,**
    with its `twin:` tags and the book's citations (William Emerison Six
    <billsix@gmail.com>, 2027-01-01; answer 2 of the same).
+
 3. **A definition that takes every multivector of `G2` or `G3` states the formula that
    is right for every multivector; a theorem may be about vectors only** (William
    Emerison Six <billsix@gmail.com>, 2027-01-01, in conversation, about `cosine`).
+
+4. **In `Gn` the number of a product of two vectors is written `scalarProduct a b`,**
+   which is well defined, and not `scalarPart (dot a b)`, `dot a b ∅` or another reading
+   of the dot product (William Emerison Six <billsix@gmail.com>, 2027-01-01). A
+   statement whose product is a multivector or is compared with zero still says `dot`
+   (decision 1). So the 14 theorems of `Gn` under "What is left" whose product is a
+   number keep their form; of those, one compared with zero is still to be restated with
+   `dot`. Whether `G2` and `G3`, which write `(dot a b).s` for the number since decision
+   1, should say `scalarProduct a b` too is question 1.
 
 Judgment calls made while the maintainer was away, 2027-01-01:
 
@@ -125,12 +137,12 @@ Judgment calls made while the maintainer was away, 2027-01-01:
 
 ## Open questions
 
-1. In `Gn` a multivector is a function on blades and has no `.s` field. For a statement
-   about two vectors in `Gn` whose product enters arithmetic, is the wanted form (a)
-   `scalarProduct a b`, as now, with the multivector and zero forms written with `dot`,
-   or (b) the number read out of the dot product, `dot a b ∅` (or a new
-   `scalarPart (dot a b)`)? The recommendation is (b) with a named `scalarPart`, so that
-   `Gn` reads as `G2` and `G3` do.
+1. Decision 4 settles `Gn`. `G1`, `G2` and `G3` write the same number as `(dot a b).s`
+   (decision 1, earlier the same day, about 100 theorems). Should those be changed to
+   `scalarProduct a b` as well, so that all four algebras read alike? The recommendation
+   is yes, for the number form only: `(dot a b).s` was chosen for a reason that no
+   longer holds once `Gn` says `scalarProduct`, and the change is mechanical. The names
+   (`…dot…`) and the forms compared with zero would stay.
 2. For `frameMap`, `invReciprocal` and the peel, which are defined on all of `G2` and
    `G3` with formulas the book gives for vectors: (a) leave them until
    `tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md` decides
