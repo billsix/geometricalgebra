@@ -71,7 +71,7 @@ theorem magnitude_wedge_eq_magnitude_mul_sin {a b : Gn n} {θ : ℝ} (ha : IsVec
     magnitude (wedge a b) = magnitude a * magnitude b * Real.sin θ := by
   obtain ⟨r, hr, hperp, hsplit, hlen⟩ := h.triangle
   have hw : wedge a b = a * r := by
-    rw [mul_eq_scalarProduct_add_wedge ha hr, (perp_iff_scalarProduct_eq_zero ha hr).mp hperp, zero_smul, zero_add]
+    rw [mul_eq_dot_add_wedge ha hr, dot_vec ha hr, (perp_iff_scalarProduct_eq_zero ha hr).mp hperp, zero_smul, zero_add]
     nth_rewrite 1 [hsplit]
     rw [wedge_add_right, wedge_smul_right, wedge_self ha, smul_zero, zero_add]
   rw [hw, magnitude_mul_vec a hr, hlen]; ring

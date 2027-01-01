@@ -100,12 +100,10 @@ theorem project_add_reject {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h :
     _ = inner b a * inverse a + outer b a * inverse a := rfl
     -- the product distributes, read from right to left
     _ = (inner b a + outer b a) * inverse a := by rw [← add_mul]
-    -- on two vectors the inner product is the scalar product
-    _ = (scalarProduct b a • 1 + outer b a) * inverse a := by rw [inner_vec hb ha]
-    -- the outer product is the wedge
-    _ = (scalarProduct b a • 1 + wedge b a) * inverse a := rfl
+    -- the inner product is the dot product, and the outer product the wedge
+    _ = (dot b a + wedge b a) * inverse a := rfl
     -- which add up to the product
-    _ = b * a * inverse a := by rw [← mul_eq_scalarProduct_add_wedge hb ha]
+    _ = b * a * inverse a := by rw [← mul_eq_dot_add_wedge hb ha]
     -- the product is associative
     _ = b * (a * inverse a) := mul_assoc _ _ _
     -- a vector times its inverse is 1, above
@@ -138,8 +136,10 @@ theorem reflect_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h : normSq
 theorem mul_eq_inner_sub_outer {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
     a * b = inner b a - outer b a := by
   calc a * b
-    -- the product of two vectors is a number and a wedge
-    _ = scalarProduct a b • 1 + wedge a b := mul_eq_scalarProduct_add_wedge ha hb
+    -- the product of two vectors is their dot product and their wedge
+    _ = dot a b + wedge a b := mul_eq_dot_add_wedge ha hb
+    -- the dot product of two vectors is their scalar product, as a scalar
+    _ = scalarProduct a b • 1 + wedge a b := by rw [dot_vec ha hb]
     -- the number does not care about the order
     _ = scalarProduct b a • 1 + wedge a b := by rw [scalarProduct_comm ha hb]
     -- the wedge changes sign

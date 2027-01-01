@@ -742,12 +742,14 @@ theorem toG2_outer_coords {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
 
 -- chain
 /-- **`a*b = a·b + a∧b` crosses to `G2.lean`**: the statement in `Gn` is
-    `Gn.mul_eq_scalarProduct_add_wedge`. -/
+    `Gn.mul_eq_dot_add_wedge`. -/
 theorem toG2_mul_of_vectors {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
     toG2 (a * b) = G2.add (G2.scalar (scalarProduct a b)) (G2.wedge (toG2 a) (toG2 b)) := by
   calc toG2 (a * b)
-    -- the product of two vectors is a number and a wedge
-    _ = toG2 (scalarProduct a b • 1 + wedge a b) := by rw [mul_eq_scalarProduct_add_wedge ha hb]
+    -- the product of two vectors is their dot product and their wedge
+    _ = toG2 (dot a b + wedge a b) := by rw [mul_eq_dot_add_wedge ha hb]
+    -- the dot product of two vectors is their scalar product, as a scalar
+    _ = toG2 (scalarProduct a b • 1 + wedge a b) := by rw [dot_vec ha hb]
     -- sums and multiples become those of `G2.lean`
     _ = G2.add (G2.smul (scalarProduct a b) (toG2 1)) (toG2 (wedge a b)) := rfl
     -- and so do `1` and the wedge
@@ -1377,12 +1379,14 @@ theorem toG3_outer_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
 
 -- chain
 /-- **`a*b = a·b + a∧b` crosses to `G3.lean`**: the statement in `Gn` is
-    `Gn.mul_eq_scalarProduct_add_wedge`. -/
+    `Gn.mul_eq_dot_add_wedge`. -/
 theorem toG3_mul_of_vectors {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
     toG3 (a * b) = G3.add (G3.scalar (scalarProduct a b)) (G3.wedge (toG3 a) (toG3 b)) := by
   calc toG3 (a * b)
-    -- the product of two vectors is a number and a wedge
-    _ = toG3 (scalarProduct a b • 1 + wedge a b) := by rw [mul_eq_scalarProduct_add_wedge ha hb]
+    -- the product of two vectors is their dot product and their wedge
+    _ = toG3 (dot a b + wedge a b) := by rw [mul_eq_dot_add_wedge ha hb]
+    -- the dot product of two vectors is their scalar product, as a scalar
+    _ = toG3 (scalarProduct a b • 1 + wedge a b) := by rw [dot_vec ha hb]
     -- sums and multiples become those of `G3.lean`
     _ = G3.add (G3.smul (scalarProduct a b) (toG3 1)) (toG3 (wedge a b)) := rfl
     -- and so do `1` and the wedge

@@ -150,9 +150,9 @@ The three product names mean in Lean what they mean in Python (`src/gacalc/base.
 
 - **`dot` was the name of `(mul a b).s` until 2026-12-31.** Every theorem that said
   `dot` then says `scalarProduct` now, with the proof it had, and 53 theorem names
-  changed with it (`mul_eq_scalarProduct_add_wedge`, `scalarProduct_comm`,
-  `toG2_scalarProduct`). No theorem is stated with the new `dot` yet; which ones should
-  be is `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
+  changed with it (`mul_eq_dot_add_wedge`, `scalarProduct_comm`, `toG2_scalarProduct`).
+  No theorem is stated with the new `dot` yet; which ones should be is
+  `tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md`.
 - **`inner` is the sum over grades, written out:** the `sum` of
   `rVectorPart |r − s| (mul (rVectorPart r a) (rVectorPart s b))` for `r` and `s` from 1
   to the top grade (one term in `G1`, four in `G2`, nine in `G3`), grouped by `r`, the
@@ -624,7 +624,7 @@ were removed on 2026-11-22: nothing used them (a scalar is written with the `sca
 constructor, `mul_vec_self` states `a a = scalar (normSq a)` directly, and
 `ProjectionRotation3D.isBivector_wedge` serves 𝒢₃). `wedge_I_eq_zero` (over `IsVector`)
 is a corollary of the object-form `wedge_isVector_isBivector_eq_zero`. **Object-out
-parity between the algebras:** `scalarProduct_is_sym_part` (`½(ab+ba) = scalar(a·b)`),
+parity between the algebras:** `dot_is_sym_part` (`½(ab+ba) = scalar(a·b)`),
 `wedge_is_antisym_part` (`½(ab−ba) = a∧b`) and `I_sq` (`= neg one`) conclude about
 *objects* in both, and no public statement leaks raw coordinates except the deliberate
 Mathlib bridges and the reals-in coordinate leaves. `IsEvenVersor`/`IsRotor`
@@ -687,20 +687,20 @@ general algebra's files all start with `Gn` (`Gn`, `GnAngle`, `GnWedgeList`, `Gn
 
 **G2 `scalarProduct`/`wedge`/perpendicularity (relocated into `G2.lean`, 2026-10-28):**
 `G2.scalarProduct`, `G2.wedge`, their bilinearity algebra, the split
-`mul_eq_scalarProduct_add_wedge`/`mul_eq_wedge_of_perp`, and the wedge grade lemmas now
-live in **`G2.lean`** alongside `mul`/`reverse`, matching `G3`/`G1` (which always
-defined `scalarProduct`/`wedge` in-file). The earlier split (`scalarProduct` in
-`Versor2D.lean`, `wedge` in `Projection2D.lean`) was reversed because both are pure
-coordinate formulas depending only on `mul`/fields, so `G2.lean` keeps its Mathlib-only
-import discipline — the move added no import. `Versor2D.lean` now holds only the
-versor-from-vectors construction; `Projection2D.lean` only `proj`/`reject`. The 2D
-sandwich-wedge isometry lemmas sit in `Sandwich.lean` beside their G3 twins, and
-`G2.mul_vec_self` in `G2.lean` beside `G3.mul_vec_self` (moved 2026-11-09). The
-`scalarProduct`-form perpendicularity lemmas over `IsVector` objects still go in
-`Predicates2D.lean` (the 2D twin of `Predicates3D.lean`): e.g. `dual_perp_dot` —
-`scalarProduct (dual v) v = 0` — proved as the book proves it, by regrouping `v (v I⁻¹)`
-as `(v v) I⁻¹`. (Part of the file-structure pass
-`tasks/archive/2026/10/28/study-and-reorder-lean-file-structure.md`, now complete.)
+`mul_eq_dot_add_wedge`/`mul_eq_wedge_of_perp`, and the wedge grade lemmas now live in
+**`G2.lean`** alongside `mul`/`reverse`, matching `G3`/`G1` (which always defined
+`scalarProduct`/`wedge` in-file). The earlier split (`scalarProduct` in `Versor2D.lean`,
+`wedge` in `Projection2D.lean`) was reversed because both are pure coordinate formulas
+depending only on `mul`/fields, so `G2.lean` keeps its Mathlib-only import discipline —
+the move added no import. `Versor2D.lean` now holds only the versor-from-vectors
+construction; `Projection2D.lean` only `proj`/`reject`. The 2D sandwich-wedge isometry
+lemmas sit in `Sandwich.lean` beside their G3 twins, and `G2.mul_vec_self` in `G2.lean`
+beside `G3.mul_vec_self` (moved 2026-11-09). The `scalarProduct`-form perpendicularity
+lemmas over `IsVector` objects still go in `Predicates2D.lean` (the 2D twin of
+`Predicates3D.lean`): e.g. `dual_perp_dot` — `scalarProduct (dual v) v = 0` — proved as
+the book proves it, by regrouping `v (v I⁻¹)` as `(v v) I⁻¹`. (Part of the
+file-structure pass `tasks/archive/2026/10/28/study-and-reorder-lean-file-structure.md`,
+now complete.)
 
 **Within-file order of the algebra-core files (`G1`/`G2`/`G3`, normalized 2026-10-28).**
 All three share one top-to-bottom shape, in the algebra teaching order
@@ -713,17 +713,17 @@ scalar product (`scalarProduct`, in G1/G3), `I_inv`, `dual` → the geometric-pr
 multiplication table (packed as a visual table) → the `scalarProduct` leaf lemmas → the
 `wedge` leaf lemmas → the coordinate-vector leaves (`normSq_vec`, `reverse_vec`, …) →
 the split `a b = a·b + a∧b` → the grade-structure predicates with their `eq_…_of_is…`
-bridges → the object-form facts (`mul_eq_scalarProduct_add_wedge`, `wedge_antisymm`, the
-self-products, `scalarProduct_is_sym_part`/ `wedge_is_antisym_part`) — each under a
-`/-! ### -/` header. Basis-first reflects the module docstring, which introduces the
-basis before the product (maintainer, 2026-10-28). The ~28 concept files were audited at
-the same time and already conformed (docstring → def(s) → concept-grouped lemmas), so
-only the core files were reordered. The reorder was content-preserving — only
-relocations and `/-! -/` headers changed, proven by an identical multiset of declaration
-blocks before vs. after. The reorder was done by a one-shot block-reassembler driven by
-a per-file PLAN, `tools/reorder_lean.py` (G2 was reordered by hand). Its PLANs went
-stale, and running it would have undone the 2026-10-29 teaching-order reorder, so it was
-removed (`tasks/archive/2026/11/08/reorder-lean-tool-stale-plans.md`;
+bridges → the object-form facts (`mul_eq_dot_add_wedge`, `wedge_antisymm`, the
+self-products, `dot_is_sym_part`/ `wedge_is_antisym_part`) — each under a `/-! ### -/`
+header. Basis-first reflects the module docstring, which introduces the basis before the
+product (maintainer, 2026-10-28). The ~28 concept files were audited at the same time
+and already conformed (docstring → def(s) → concept-grouped lemmas), so only the core
+files were reordered. The reorder was content-preserving — only relocations and `/-! -/`
+headers changed, proven by an identical multiset of declaration blocks before vs. after.
+The reorder was done by a one-shot block-reassembler driven by a per-file PLAN,
+`tools/reorder_lean.py` (G2 was reordered by hand). Its PLANs went stale, and running it
+would have undone the 2026-10-29 teaching-order reorder, so it was removed
+(`tasks/archive/2026/11/08/reorder-lean-tool-stale-plans.md`;
 `git log --all -- tools/reorder_lean.py` recovers it). New declarations keep the order
 by hand, per `CLAUDE.md` › "Dev workflow" (`make lean`) and
 `tasks/reference/algebra-teaching-order.md`. Every proof file now carries `/-! -/`
@@ -787,13 +787,13 @@ category (2D `G2` + 3D `G3` unless noted):
   `normSq_sub_of_perp` (Pythagoras for two perpendicular vectors, G2 + G3);
   `isVector_proj`; in 𝒢₃ `mul_wedge_self` (`a (a∧b) = |a|²*b − (a·b)*a`),
   `mul_biv_eq_inner_add_wedge` (`a B = a·B + a∧B`), `dual_mul_I`, `wedge_assoc`.
-- **The split:** `mul_eq_scalarProduct_add_wedge` (`ab = a·b + a∧b`, over the `IsVector`
-  grade-1 predicate; 𝒢₃'s coordinate-literal twin `vec_mul_eq_dot_add_wedge` is gone, 𝒢₁
-  keeps its own, with `eq_vec_of_isVector` the bridge to a literal); the orthogonal
-  corollary `mul_eq_wedge_of_perp` (`a⊥b ⟹ a*b = a∧b`; its coordinate twin
-  `vec_mul_perp` was removed 2026-11-09). G2 + G3 (G2's split is
-  `mul_eq_scalarProduct_add_wedge` in `G2.lean`). `IsVector` is closed under the
-  operations used to build a rejection: `isVector_vec`, `IsVector.smul`, `IsVector.sub`.
+- **The split:** `mul_eq_dot_add_wedge` (`ab = a·b + a∧b`, over the `IsVector` grade-1
+  predicate; 𝒢₃'s coordinate-literal twin `vec_mul_eq_dot_add_wedge` is gone, 𝒢₁ keeps
+  its own, with `eq_vec_of_isVector` the bridge to a literal); the orthogonal corollary
+  `mul_eq_wedge_of_perp` (`a⊥b ⟹ a*b = a∧b`; its coordinate twin `vec_mul_perp` was
+  removed 2026-11-09). G2 + G3 (G2's split is `mul_eq_dot_add_wedge` in `G2.lean`).
+  `IsVector` is closed under the operations used to build a rejection: `isVector_vec`,
+  `IsVector.smul`, `IsVector.sub`.
 - **Statement shape (2026-11-09):** `wedge_reject`, `mul_reject_eq_wedge` and
   `mul_vec_inverse_self` (`Projection3D`) and `wedge_I_eq_zero`/`reject_from_I_eq_zero`
   (`Projection2D`) take `IsVector` objects; they used to take free coordinates and build
@@ -1020,7 +1020,7 @@ reads as what it is, where `smul k one` reads as arithmetic.
 - **State (2026-10-28):** G3 always had `scalar` (`{ zero with s := a }`). G2 gained
   `scalar` (named-fields, since G2 has no `zero`). All grade-0 embeddings of
   `scalarProduct`/`normSq` in conclusions now read `scalar (…)`: `G2`/`G3`
-  `mul_eq_scalarProduct_add_wedge`, `scalarProduct_is_sym_part`, `mul_vec_self` (G3 and
+  `mul_eq_dot_add_wedge`, `dot_is_sym_part`, `mul_vec_self` (G3 and
   `ProjectionRotation2D`), and the `hsplit`s in `Projection3D`/`NaturalBasis2D`. **G1
   was deliberately left on `smul k one`** (it has no `scalar`; it is the trivial
   algebra, and `GradeProjection`/the predicate set are G2/G3 only) — a small follow-up
@@ -1136,9 +1136,9 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   everything), dual (2D `isVector_dual`, `normSq_dual_of_isVector`), `I⁻¹`;
   `normSq`/`magnitude` (+ `normSq_vec`, and `normSq_wedge_vec` in `G3`);
   `dot_self_vec_eq_normSq` in both; `G3` also the fundamental identity `a*b = a·b + a∧b`
-  (`mul_eq_scalarProduct_add_wedge`), `mul_eq_wedge_of_perp`, and the object-form
-  `scalarProduct_is_sym_part`/`wedge_is_antisym_part` (dot and wedge as the two parts of
-  the product); both have `I_sq_eq_sign` (the pseudoscalar sign for r = 2, 3) and
+  (`mul_eq_dot_add_wedge`), `mul_eq_wedge_of_perp`, and the object-form
+  `dot_is_sym_part`/`wedge_is_antisym_part` (dot and wedge as the two parts of the
+  product); both have `I_sq_eq_sign` (the pseudoscalar sign for r = 2, 3) and
   `vec_anticomm_perp` (the same short proof in both: each product is its wedge, and the
   wedge is antisymmetric).
 
@@ -1414,8 +1414,8 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   `e_mul_e`, the pseudoscalar `I` with `I_sq` (`I² = (−1)^(n choose 2)`), `reverse`
   (`reverse_mul`) and `involute` (`involute_mul`), `normSq`/`magnitude`, `gradePart`
   (`eq_sum_gradePart`), `IsVector`, Hestenes' `inner` and `outer`, and for vectors
-  `scalarProduct` and `wedge`: `mul_eq_scalarProduct_add_wedge`, `scalarProduct_comm`,
-  `wedge_antisymm`, `scalarProduct_is_sym_part`, `wedge_is_antisym_part`, bilinearity,
+  `scalarProduct` and `wedge`: `mul_eq_dot_add_wedge`, `scalarProduct_comm`,
+  `wedge_antisymm`, `dot_is_sym_part`, `wedge_is_antisym_part`, bilinearity,
   `normSq_mul_vec`/`magnitude_mul_vec` (multiplying by a vector multiplies lengths),
   `lagrange`, `abs_scalarProduct_le` (Cauchy–Schwarz); vectors from coordinates (`vec`,
   `scalarProduct_vec`, `normSq_vec`).
@@ -1484,7 +1484,7 @@ table are in the subsection that follows it.
 | `inner_product` (general graded) | HAS | `inner`, the general `⟨AB⟩_{\|r−s\|}` with the grades written out, and its coordinates `inner_table` (G1/G2/G3); two vectors: `inner_vec`; a vector and a bivector: `inner_vb_eq_inner` (Projection3D.lean); every `n`: `Gn.inner` (Gn.lean), with a theorem for vectors only (`Gn.inner_vec`) and no bridge to `G2`/`G3` yet |
 | `dot` | HAS | `dot`, by definition `inner` (G1/G2/G3/Gn), as Python's `dot` returns `inner_product`; the theorems are the `inner_product` row's |
 | `outer_product` / `wedge` | HAS | `wedge`, `wedge_vec_eq_biv`, `wedge_antisymm`, full bilinearity, `wedge_is_antisym_part` (G2/G3); = determinant / minors: `wedge_eq_det`, `wedge_c12/c13/c23_eq_det` (MathlibBridge) |
-| `scalar_product` | HAS | `scalarProduct`, the scalar part `⟨AB⟩₀`; for vectors `scalarProduct_vec`/`scalarProduct_comm` + bilinearity, `scalarProduct_is_sym_part` (object form in both G2 and G3); = Mathlib's `inner`: `scalarProduct_eq_inner`, with `scalarProduct_comm_of_inner` and Cauchy–Schwarz `abs_dot_le_magnitude_mul` by citation (MathlibBridge) |
+| `scalar_product` | HAS | `scalarProduct`, the scalar part `⟨AB⟩₀`; for vectors `scalarProduct_vec`/`scalarProduct_comm` + bilinearity, `dot_is_sym_part` (object form in both G2 and G3); = Mathlib's `inner`: `scalarProduct_eq_inner`, with `scalarProduct_comm_of_inner` and Cauchy–Schwarz `abs_dot_le_magnitude_mul` by citation (MathlibBridge) |
 | `left_contraction` | HAS | `leftContraction_vec_vec` (= dot), `leftContraction_scalar_vec` (grade-0 inclusion), `leftContraction_eq_zero_of_lt` (zero when `m < k`, as Python), `leftContraction_same_grade` (Contractions.lean) |
 | `right_contraction` | HAS | `rightContraction_vec_vec`, `rightContraction_eq_zero_of_lt`, `rightContraction_same_grade` (Contractions.lean) |
 | `r_vector_part` | HAS | `rVectorPart`, `rVectorPart_idem` (GradeProjection.lean), `eq_sum_rVectorPart` (G1/G2/G3.lean) |

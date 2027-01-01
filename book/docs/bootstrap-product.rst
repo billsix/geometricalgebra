@@ -166,7 +166,7 @@ vectors and with symbolic coordinates.
 Lean: ``mul_eq_magnitude_smul_alignNB`` (:eq:`eq-bootstrap-product`, stated as
 :math:`\vec{\mathbf{b}} * \vec{\mathbf{a}} = |\vec{\mathbf{b}}| * (a'_1 + a'_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)` with :math:`\vec{\mathbf{a}}` measured
 with :math:`\vec{\mathbf{b}}` rotated onto :math:`\vec{\mathbf{e}}_1`; swap the names for the form above) in
-``proofs/GacalcProofs/NaturalBasis2D.lean``; ``mul_eq_scalarProduct_add_wedge`` in
+``proofs/GacalcProofs/NaturalBasis2D.lean``; ``mul_eq_dot_add_wedge`` in
 ``proofs/GacalcProofs/G2.lean``; ``uvec_mul_uvec`` (two unit vectors at angles
 :math:`\alpha`, :math:`\beta` multiply to :math:`\cos(\beta - \alpha) + \sin(\beta - \alpha) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`)
 in ``proofs/GacalcProofs/Rotation2D.lean``; ``mul_proj_eq_dot``, ``mul_reject_eq_wedge`` and

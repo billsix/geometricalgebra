@@ -458,6 +458,26 @@ theorem wedge_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
     wedge a b = gradePart 2 (a * b) :=
   outer_vec ha hb
 
+/-- On two vectors Hestenes' inner product is the scalar product, as a scalar. -/
+theorem inner_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : inner a b = scalarProduct a b • 1 := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · have ha0 : a = 0 := by ext S; exact ha S (by simp [Subsingleton.elim S ∅])
+    subst ha0
+    ext S; simp [inner, scalarProduct, mul_apply]
+  · rw [inner, Finset.sum_eq_single 1, Finset.sum_eq_single 1]
+    · simp only [gradePart_vec ha, gradePart_vec hb]
+      ext S; by_cases hS : S = ∅ <;> simp [gradePart, scalarProduct, one_apply, hS]
+    · intro s _ hs; simp [gradePart_vec hb, hs]
+    · intro h; simp at h; omega
+    · intro r _ hr; simp [gradePart_vec ha, hr]
+    · intro h; simp at h; omega
+
+/-- **For two vectors the dot product is their scalar product, as a scalar:** `inner_vec` under
+    the name `dot`. A statement about two vectors is written with `dot`, and its proof reaches
+    the number by rewriting with this. -/
+theorem dot_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : dot a b = scalarProduct a b • 1 :=
+  inner_vec ha hb
+
 /-- The product of two vectors has only grades 0 and 2: two singletons differ in 0 or 2 places. -/
 theorem mul_vec_grades {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (C : Blade n)
     (h0 : C ≠ ∅) (h2 : C.card ≠ 2) : (a * b) C = 0 := by
@@ -479,9 +499,9 @@ theorem mul_vec_grades {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (C : Bla
   · rw [ha S hS, mul_zero, zero_mul]
 
 /-- **The fundamental identity `a*b = a·b + a∧b`**, for vectors in every dimension. -/
-theorem mul_eq_scalarProduct_add_wedge {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
-    a * b = scalarProduct a b • 1 + wedge a b := by
-  rw [wedge_vec ha hb]
+theorem mul_eq_dot_add_wedge {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
+    a * b = dot a b + wedge a b := by
+  rw [dot_vec ha hb, wedge_vec ha hb]
   ext C
   by_cases h0 : C = ∅
   · subst h0; simp [scalarProduct, gradePart, one_apply]
@@ -514,30 +534,16 @@ theorem wedge_antisymm {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
   by_cases h2 : C.card = 2 <;> simp [gradePart, reverse, h2, sign_self]
 
 /-- **`a·b = ½(ab + ba)`** (H&S). -/
-theorem scalarProduct_is_sym_part {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
-    (1 / 2 : ℝ) • (a * b + b * a) = scalarProduct a b • (1 : Gn n) := by
-  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, wedge_antisymm ha hb, scalarProduct_comm hb ha]
+theorem dot_is_sym_part {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
+    (1 / 2 : ℝ) • (a * b + b * a) = dot a b := by
+  rw [dot_vec ha hb, mul_eq_dot_add_wedge ha hb, dot_vec ha hb, mul_eq_dot_add_wedge hb ha, dot_vec hb ha, wedge_antisymm ha hb, scalarProduct_comm hb ha]
   module
 
 /-- **`a∧b = ½(ab − ba)`** (H&S). -/
 theorem wedge_is_antisym_part {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
     (1 / 2 : ℝ) • (a * b - b * a) = wedge a b := by
-  rw [mul_eq_scalarProduct_add_wedge ha hb, mul_eq_scalarProduct_add_wedge hb ha, wedge_antisymm ha hb, scalarProduct_comm hb ha]
+  rw [mul_eq_dot_add_wedge ha hb, dot_vec ha hb, mul_eq_dot_add_wedge hb ha, dot_vec hb ha, wedge_antisymm ha hb, scalarProduct_comm hb ha]
   module
-
-/-- On two vectors Hestenes' inner product is the scalar product, as a scalar. -/
-theorem inner_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : inner a b = scalarProduct a b • 1 := by
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · have ha0 : a = 0 := by ext S; exact ha S (by simp [Subsingleton.elim S ∅])
-    subst ha0
-    ext S; simp [inner, scalarProduct, mul_apply]
-  · rw [inner, Finset.sum_eq_single 1, Finset.sum_eq_single 1]
-    · simp only [gradePart_vec ha, gradePart_vec hb]
-      ext S; by_cases hS : S = ∅ <;> simp [gradePart, scalarProduct, one_apply, hS]
-    · intro s _ hs; simp [gradePart_vec hb, hs]
-    · intro h; simp at h; omega
-    · intro r _ hr; simp [gradePart_vec ha, hr]
-    · intro h; simp at h; omega
 
 /-- **`a*a = |a|²`**: a vector times itself is a plain number, since `a∧a = −(a∧a)`. -/
 theorem vec_mul_self {a : Gn n} (ha : IsVector a) : a * a = normSq a • 1 := by
@@ -545,7 +551,7 @@ theorem vec_mul_self {a : Gn n} (ha : IsVector a) : a * a = normSq a • 1 := by
     have h := wedge_antisymm ha ha
     have h2 : (2 : ℝ) • wedge a a = 0 := by rw [two_smul]; nth_rewrite 1 [h]; simp
     exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
-  rw [mul_eq_scalarProduct_add_wedge ha ha, hw, add_zero, normSq, reverse_vec ha, scalarProduct]
+  rw [mul_eq_dot_add_wedge ha ha, dot_vec ha ha, hw, add_zero, normSq, reverse_vec ha, scalarProduct]
 
 theorem scalarProduct_self {a : Gn n} (ha : IsVector a) : scalarProduct a a = normSq a := by
   rw [normSq, reverse_vec ha, scalarProduct]
@@ -582,7 +588,7 @@ theorem magnitude_mul_vec (A : Gn n) {r : Gn n} (hr : IsVector r) :
     split its squared length. -/
 theorem lagrange {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
     scalarProduct a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
-  rw [← normSq_mul_vec a hb, mul_eq_scalarProduct_add_wedge ha hb, normSq_eq_sum, normSq_eq_sum,
+  rw [← normSq_mul_vec a hb, mul_eq_dot_add_wedge ha hb, dot_vec ha hb, normSq_eq_sum, normSq_eq_sum,
     ← Finset.add_sum_erase _ _ (Finset.mem_univ ∅),
     ← Finset.add_sum_erase _ (fun S => (scalarProduct a b • (1 : Gn n) + wedge a b) S ^ 2)
       (Finset.mem_univ ∅)]
@@ -614,7 +620,8 @@ theorem wedge_self {a : Gn n} (ha : IsVector a) : wedge a a = 0 := by
 
 theorem mul_add_mul_swap {u v : Gn n} (hu : IsVector u) (hv : IsVector v) :
     u * v + v * u = (2 * scalarProduct u v) • 1 := by
-  have h := scalarProduct_is_sym_part hu hv
+  have h := dot_is_sym_part hu hv
+  rw [dot_vec hu hv] at h
   rw [mul_smul, ← h, smul_smul]; norm_num
 
 /-! ## 6. Vectors from coordinates -/

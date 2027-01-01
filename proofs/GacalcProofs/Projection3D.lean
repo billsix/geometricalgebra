@@ -242,7 +242,7 @@ theorem project_onto_vb_eq {B a : G3} (ha : IsVector a) (hB : IsBivector B) :
 
 /-- **A vector times a plane splits into two parts**, `a B = (a·B) + a∧B`: the vector `inner_vb a B`
     inside the plane and the volume `a ∧ B` sticking out of it. The plane companion of
-    `mul_eq_scalarProduct_add_wedge`. -/
+    `mul_eq_dot_add_wedge`. -/
 theorem mul_biv_eq_inner_add_wedge {a B : G3} (ha : IsVector a) (hB : IsBivector B) :
     mul a B = add (inner_vb a B) (wedge a B) := by
   obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha

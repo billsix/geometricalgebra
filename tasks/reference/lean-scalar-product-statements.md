@@ -109,8 +109,8 @@ tree): `bash tasks/adhoc/lean-restate-vector-theorems-with-dot/discover.sh`, the
 | `G3.normSq_sub_of_perp` | `G3` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
 | `G3.dot_is_sym_part` | `G3` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
 | `G2.equidistant_iff_perp_bisector` | `GeometryObjects2D` | 1 zero | the dot product of two vectors is meant | (ii) dot a b |
-| `Gn.mul_eq_scalarProduct_add_wedge` | `Gn` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
-| `Gn.scalarProduct_is_sym_part` | `Gn` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `Gn.mul_eq_dot_add_wedge` | `Gn` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
+| `Gn.dot_is_sym_part` | `Gn` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `Gn.scalarProduct_self` | `Gn` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `Gn.lagrange` | `Gn` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |
 | `Gn.abs_scalarProduct_le` | `Gn` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |

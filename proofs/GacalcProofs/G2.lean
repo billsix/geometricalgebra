@@ -797,7 +797,7 @@ theorem dot_ne_zero_iff {a b : G2} (ha : IsVector a) (hb : IsVector b) :
 
 /-- **The fundamental identity `a b = a·b + a∧b`, for arbitrary vectors** (2D): for grade-1 `a`, `b`,
     the geometric product splits into its scalar (inner) part `a·b` and its pseudoscalar (outer) part
-    `a∧b`. The 2D twin of the 𝒢₃ `mul_eq_scalarProduct_add_wedge`. -/
+    `a∧b`. The 2D twin of the 𝒢₃ `mul_eq_dot_add_wedge`. -/
 theorem mul_eq_dot_add_wedge {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     mul a b = add (dot a b) (wedge a b) := by
   rw [dot_vec ha hb]
