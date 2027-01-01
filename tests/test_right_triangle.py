@@ -87,7 +87,7 @@ def test_sine_is_opposite_over_hypotenuse(
     assert is_zero(a.abs_sin(b) ** 2 - squared_length(opposite) / squared_length(b))
 
 
-# twin: GacalcProofs.G3.normSq_eq_proj_add_reject
+# twin: GacalcProofs.G3.magnitudeSquared_eq_proj_add_reject
 def test_pythagoras_in_space() -> None:
     """``|b|² = |proj_a(b)|² + |rej_a(b)|²`` (the plane's is in the book's notebook)."""
     a: g3.Vector

@@ -36,18 +36,18 @@ noncomputable def projRotation (f t v : G3) : G3 :=
 
 /-- **A nondegenerate plane has a nonzero first vector:** `|f∧t|² ≠ 0` forces `|f|² ≠ 0`, because Lagrange's
     identity `(f·t)² + |f∧t|² = |f|²*|t|²` would otherwise leave `|f∧t|² = −(f·t)² ≤ 0`. -/
-theorem normSq_ne_zero_of_wedge_left {f t : G3} (hf : IsVector f) (ht : IsVector t)
-    (hpn : normSq (wedge f t) ≠ 0) : normSq f ≠ 0 := fun h0 => by
+theorem magnitudeSquared_ne_zero_of_wedge_left {f t : G3} (hf : IsVector f) (ht : IsVector t)
+    (hpn : magnitudeSquared (wedge f t) ≠ 0) : magnitudeSquared f ≠ 0 := fun h0 => by
   have hl := lagrange_property hf ht
   rw [h0] at hl
-  exact hpn (le_antisymm (by nlinarith [sq_nonneg (scalarProduct f t)]) (normSq_nonneg (wedge f t)))
+  exact hpn (le_antisymm (by nlinarith [sq_nonneg (scalarProduct f t)]) (magnitudeSquared_nonneg (wedge f t)))
 
 /-- The same for the second vector of the plane. -/
-theorem normSq_ne_zero_of_wedge_right {f t : G3} (hf : IsVector f) (ht : IsVector t)
-    (hpn : normSq (wedge f t) ≠ 0) : normSq t ≠ 0 := fun h0 => by
+theorem magnitudeSquared_ne_zero_of_wedge_right {f t : G3} (hf : IsVector f) (ht : IsVector t)
+    (hpn : magnitudeSquared (wedge f t) ≠ 0) : magnitudeSquared t ≠ 0 := fun h0 => by
   have hl := lagrange_property hf ht
   rw [h0] at hl
-  exact hpn (le_antisymm (by nlinarith [sq_nonneg (scalarProduct f t)]) (normSq_nonneg (wedge f t)))
+  exact hpn (le_antisymm (by nlinarith [sq_nonneg (scalarProduct f t)]) (magnitudeSquared_nonneg (wedge f t)))
 
 /-! ### `from` lies in the `from ∧ to` plane -/
 
@@ -70,15 +70,15 @@ theorem reject_in_plane_self {f t : G3} (hf : IsVector f) (ht : IsVector t) :
 theorem inner_vb_mul_reverse_self {f t : G3} (hf : IsVector f) (ht : IsVector t) :
     mul (inner_vb f (wedge f t))
         (reverse (wedge f t))
-      = smul (normSq (wedge f t)) f := by
+      = smul (magnitudeSquared (wedge f t)) f := by
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
-  simp only [inner_vb, wedge_table, reverse_table, mul_table, smul, vec, normSq]
+  simp only [inner_vb, wedge_table, reverse_table, mul_table, smul, vec, magnitudeSquared]
   ext <;> ring
 
 /-- **The projection of `f` onto the `f∧t` plane is `f`** (for a nondegenerate plane `|f∧t|² ≠ 0`). -/
 theorem project_onto_in_plane_self {f t : G3} (hf : IsVector f) (ht : IsVector t)
-    (hn : normSq (wedge f t) ≠ 0) :
+    (hn : magnitudeSquared (wedge f t) ≠ 0) :
     project_onto (wedge f t) f = f := by
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
@@ -101,71 +101,71 @@ theorem projRotation_perp (f t v : G3) (h : project_onto (wedge f t) v = zero) :
     `f` itself; then `f · f̂ · t̂ = |f|*t̂ = (|f|/|t|)*t`. The defining property of the rotation. For
     nonzero vectors `f`, `t` with a nondegenerate plane. -/
 theorem projRotation_carries_from_to {f t : G3} (hf : IsVector f) (ht : IsVector t)
-    (hpn : normSq (wedge f t) ≠ 0) :
+    (hpn : magnitudeSquared (wedge f t) ≠ 0) :
     projRotation f t f = smul (magnitude f / magnitude t) t := by
-  have hfn := normSq_ne_zero_of_wedge_left hf ht hpn
-  have htn := normSq_ne_zero_of_wedge_right hf ht hpn
+  have hfn := magnitudeSquared_ne_zero_of_wedge_left hf ht hpn
+  have htn := magnitudeSquared_ne_zero_of_wedge_right hf ht hpn
   rw [projRotation, project_onto_in_plane_self hf ht hpn, reject_in_plane_self hf ht, add_zero]
   simp only [normalize, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul,
     GacalcProofs.G3.smul_smul]
   rw [mul_vec_self hf, GacalcProofs.G3.scalar_mul, GacalcProofs.G3.smul_smul]
   congr 1
-  have hmf := magnitude_ne_zero_of_normSq_ne_zero hfn
-  have hmt := magnitude_ne_zero_of_normSq_ne_zero htn
-  rw [← magnitude_sq_eq_normSq f]; field_simp
+  have hmf := magnitude_ne_zero_of_magnitudeSquared_ne_zero hfn
+  have hmt := magnitude_ne_zero_of_magnitudeSquared_ne_zero htn
+  rw [← magnitude_sq_eq_magnitudeSquared f]; field_simp
 
 /-! ### Scaffold for the isometry (how the `√` obstruction dissolves)
 
     The in-plane term `(project_{f∧t} v) · f̂ · t̂` carries a factor `1/(|f|*|t|)`; a brute
-    `field_simp; ring` stalls because `ring` cannot relate `magnitude f` to `normSq f`, and the
+    `field_simp; ring` stalls because `ring` cannot relate `magnitude f` to `magnitudeSquared f`, and the
     in-plane×⊥ cross term keeps a bare `1/(|f|*|t|)` that only vanishes by orthogonality. The way
     through (no brute coordinates on the whole expression): pull the two unit scalars out of the
     in-plane term as one `smul (1/(|f|*|t|))`, so every `√` appears **squared** (`(1/|f|)² = 1/|f|²`,
-    killed by `magnitude² = normSq`) or **cancels exactly** (the cross term's bare `1/(|f|*|t|)`
-    multiplies a provably-zero orthogonality core). Then `normSq` splits by the four lemmas below. -/
+    killed by `magnitude² = magnitudeSquared`) or **cancels exactly** (the cross term's bare `1/(|f|*|t|)`
+    multiplies a provably-zero orthogonality core). Then `magnitudeSquared` splits by the four lemmas below. -/
 
 /-- **Polarization in 𝒢₃:** `|x + y|² = |x|² + |y|² + 2⟨x ỹ⟩`, where `⟨x ỹ⟩ = (x·ȳ).s` is the
-    symmetric bilinear form behind `normSq`. Pure `ring` over the sixteen coordinates. -/
-theorem normSq_add (x y : G3) :
-    normSq (add x y) = normSq x + normSq y + 2 * (mul x (reverse y)).s := by
-  simp only [normSq, add, reverse_table, mul_table]; ring
+    symmetric bilinear form behind `magnitudeSquared`. Pure `ring` over the sixteen coordinates. -/
+theorem magnitudeSquared_add (x y : G3) :
+    magnitudeSquared (add x y) = magnitudeSquared x + magnitudeSquared y + 2 * (mul x (reverse y)).s := by
+  simp only [magnitudeSquared, add, reverse_table, mul_table]; ring
 
 /-- **Orthogonal Pythagoras:** if `⟨x ȳ⟩ = (x·ȳ).s = 0` then `|x + y|² = |x|² + |y|²`. The cross
-    term in `normSq_add` drops. -/
-theorem normSq_add_of_orthogonal (x y : G3) (h : (mul x (reverse y)).s = 0) :
-    normSq (add x y) = normSq x + normSq y := by
-  rw [normSq_add, h]; ring
+    term in `magnitudeSquared_add` drops. -/
+theorem magnitudeSquared_add_of_orthogonal (x y : G3) (h : (mul x (reverse y)).s = 0) :
+    magnitudeSquared (add x y) = magnitudeSquared x + magnitudeSquared y := by
+  rw [magnitudeSquared_add, h]; ring
 
-/-- **A vector factor is multiplicative on `normSq`:** `|M a|² = |a|²*|M|²` for ANY multivector
+/-- **A vector factor is multiplicative on `magnitudeSquared`:** `|M a|² = |a|²*|M|²` for ANY multivector
     `M` and a vector `a` — because `a ã = a·a = |a|²` is a scalar that rides out of the sandwich
     `(Ma)(Ma)~ = M a a M̃ = |a|² M M̃`. Pure `ring`; this is where the two unit factors each turn a
     `1/|·|²` into the matching coordinate sum. -/
-theorem normSq_mul_vec {M a : G3} (ha : IsVector a) :
-    normSq (mul M a) = normSq a * normSq M := by
+theorem magnitudeSquared_mul_vec {M a : G3} (ha : IsVector a) :
+    magnitudeSquared (mul M a) = magnitudeSquared a * magnitudeSquared M := by
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec ha
-  simp only [normSq, mul_table, reverse_table, vec]; ring
+  simp only [magnitudeSquared, mul_table, reverse_table, vec]; ring
 
 /-- **The projection is one scalar times a polynomial:** `project_B v = (1/|B|²)*((v·B)*B̃)`, for a
     vector `v` and a plane `B`. Unfolds `inverse`; lets a proof pull the only division out before it
     touches coordinates. -/
 theorem project_onto_eq_smul {B v : G3} (hB : IsBivector B) (hv : IsVector v) :
-    project_onto B v = smul (1 / normSq B) (mul (inner_vb v B) (reverse B)) := by
+    project_onto B v = smul (1 / magnitudeSquared B) (mul (inner_vb v B) (reverse B)) := by
   rw [project_onto_vb_eq hv hB, inverse, GacalcProofs.G3.mul_smul]
 
 /-- **The rejection is one scalar times a polynomial:** `reject_B v = (1/|B|²)*((v∧B)*B̃)`. -/
 theorem reject_eq_smul (B v : G3) :
-    reject B v = smul (1 / normSq B) (mul (wedge v B) (reverse B)) := by
+    reject B v = smul (1 / magnitudeSquared B) (mul (wedge v B) (reverse B)) := by
   rw [reject, inverse, GacalcProofs.G3.mul_smul]
 
 /-- **The projection and the rejection are orthogonal (`√`-free):** `⟨project_B v · reverse(reject_B v)⟩
     = 0` for a plane `B` — the in-plane and perpendicular components of `v` meet at a right angle. A
     rational identity in the coordinates (`field_simp; ring`). -/
-theorem project_perp_reject {B v : G3} (hB : IsBivector B) (hv : IsVector v) (hn : normSq B ≠ 0) :
+theorem project_perp_reject {B v : G3} (hB : IsBivector B) (hv : IsVector v) (hn : magnitudeSquared B ≠ 0) :
     (mul (project_onto B v) (reverse (reject B v))).s = 0 := by
   obtain ⟨p, q, r, rfl⟩ : ∃ p q r : ℝ, B = bivector p q r :=
     ⟨B.c12, B.c13, B.c23, eq_bivector_of_isBivector hB⟩
   obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
-  have hd := normSq_biv p q r
+  have hd := magnitudeSquared_biv p q r
   rw [hd] at hn
   rw [project_onto_vb_eq hv hB]
   simp only [reject, inner_vb, inverse, hd]
@@ -195,7 +195,7 @@ theorem scalar_mul_four_vectors {x y z w : G3} (hx : IsVector x) (hy : IsVector 
     rejection dotted with an in-plane vector (`reject_plane_perp`, `project_perp_reject`), which is
     `0`. The normalized version is this times `1/(|f|*|t|)`. -/
 theorem inplane_perp_reject {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v)
-    (hn : normSq (wedge f t) ≠ 0) :
+    (hn : magnitudeSquared (wedge f t) ≠ 0) :
     (mul (mul (mul (project_onto (wedge f t) v)
           f) t)
          (reverse (reject (wedge f t) v))).s = 0 := by
@@ -223,26 +223,26 @@ theorem inplane_perp_reject {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv
 /-- **Plane Pythagoras:** `|project_B v|² + |reject_B v|² = |v|²` for a nondegenerate plane `B`. The
     in-plane and perpendicular parts split the squared length. Structural (no giant `simp`):
     `project + reject = v` (`project_add_reject`) and `project ⊥ reject` (`project_perp_reject`), so
-    `normSq_add_of_orthogonal` splits `|v|²`. -/
-theorem plane_pythagorean {B v : G3} (hB : IsBivector B) (hv : IsVector v) (hn : normSq B ≠ 0) :
-    normSq (project_onto B v) + normSq (reject B v) = normSq v := by
-  rw [← normSq_add_of_orthogonal _ _ (project_perp_reject hB hv hn),
+    `magnitudeSquared_add_of_orthogonal` splits `|v|²`. -/
+theorem plane_pythagorean {B v : G3} (hB : IsBivector B) (hv : IsVector v) (hn : magnitudeSquared B ≠ 0) :
+    magnitudeSquared (project_onto B v) + magnitudeSquared (reject B v) = magnitudeSquared v := by
+  rw [← magnitudeSquared_add_of_orthogonal _ _ (project_perp_reject hB hv hn),
     project_add_reject hB hn hv]
 
 /-- **The rotation is an isometry:** `|projRotation f t v|² = |v|²` (for nonzero vectors `f`, `t`, a
     nondegenerate `f∧t` plane, and any vector `v`). The in-plane part is turned (length-preserving), the
     perpendicular part is fixed, so the squared length is unchanged. Assembled from the scaffold: pull the
-    unit scalars out of the in-plane term (`hin`), split `normSq` across the ⊥ decomposition
-    (`normSq_add_of_orthogonal` + `inplane_perp_reject`), reduce the in-plane norm to `|project|²`
-    (`normSq_mul_vec` twice, `magnitude² = normSq` cancelling the `1/(|f|*|t|)²`), then close with
+    unit scalars out of the in-plane term (`hin`), split `magnitudeSquared` across the ⊥ decomposition
+    (`magnitudeSquared_add_of_orthogonal` + `inplane_perp_reject`), reduce the in-plane norm to `|project|²`
+    (`magnitudeSquared_mul_vec` twice, `magnitude² = magnitudeSquared` cancelling the `1/(|f|*|t|)²`), then close with
     `plane_pythagorean`. No `√` survives. -/
 theorem projRotation_isometry {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v)
-    (hpn : normSq (wedge f t) ≠ 0) :
-    normSq (projRotation f t v) = normSq v := by
-  have hfn := normSq_ne_zero_of_wedge_left hf ht hpn
-  have htn := normSq_ne_zero_of_wedge_right hf ht hpn
-  have hmf := magnitude_ne_zero_of_normSq_ne_zero hfn
-  have hmt := magnitude_ne_zero_of_normSq_ne_zero htn
+    (hpn : magnitudeSquared (wedge f t) ≠ 0) :
+    magnitudeSquared (projRotation f t v) = magnitudeSquared v := by
+  have hfn := magnitudeSquared_ne_zero_of_wedge_left hf ht hpn
+  have htn := magnitudeSquared_ne_zero_of_wedge_right hf ht hpn
+  have hmf := magnitude_ne_zero_of_magnitudeSquared_ne_zero hfn
+  have hmt := magnitude_ne_zero_of_magnitudeSquared_ne_zero htn
   rw [projRotation]
   set P := project_onto (wedge f t) v with hP
   set Rj := reject (wedge f t) v with hRj
@@ -257,11 +257,11 @@ theorem projRotation_isometry {f t v : G3} (hf : IsVector f) (ht : IsVector t) (
     simp only [smul]
     rw [hP, hRj, inplane_perp_reject hf ht hv hpn]
     ring
-  -- The in-plane norm collapses to `|project|²` once the `1/(|f|*|t|)²` meets `magnitude² = normSq`.
-  have hcoef : (1 / magnitude t * (1 / magnitude f)) ^ 2 * (normSq t * (normSq f * normSq P))
-      = normSq P := by
-    rw [← magnitude_sq_eq_normSq f, ← magnitude_sq_eq_normSq t]; field_simp
-  rw [normSq_add_of_orthogonal _ _ horth, hin, normSq_smul, normSq_mul_vec ht, normSq_mul_vec hf,
+  -- The in-plane norm collapses to `|project|²` once the `1/(|f|*|t|)²` meets `magnitude² = magnitudeSquared`.
+  have hcoef : (1 / magnitude t * (1 / magnitude f)) ^ 2 * (magnitudeSquared t * (magnitudeSquared f * magnitudeSquared P))
+      = magnitudeSquared P := by
+    rw [← magnitude_sq_eq_magnitudeSquared f, ← magnitude_sq_eq_magnitudeSquared t]; field_simp
+  rw [magnitudeSquared_add_of_orthogonal _ _ horth, hin, magnitudeSquared_smul, magnitudeSquared_mul_vec ht, magnitudeSquared_mul_vec hf,
     hcoef, hP, hRj]
   exact plane_pythagorean (isBivector_wedge hf ht) hv hpn
 
@@ -361,11 +361,11 @@ theorem versor_mul_reject_comm {f t v : G3} (hf : IsVector f) (ht : IsVector t) 
 /-- **`f̂ t̂ = R̃*R⁻¹`:** the one-sided unit-vector product equals the reverse-times-inverse of the
     versor, from `f̂ t̂ R = R̃` and `R*R⁻¹ = 1`. -/
 theorem fhat_that_eq_reverse_mul_inverse {f t : G3} (hf : IsVector f) (ht : IsVector t)
-    (hfn : normSq f ≠ 0) (htn : normSq t ≠ 0) (hr : normSq (versorFromVectors f t) ≠ 0) :
+    (hfn : magnitudeSquared f ≠ 0) (htn : magnitudeSquared t ≠ 0) (hr : magnitudeSquared (versorFromVectors f t) ≠ 0) :
     mul (normalize f) (normalize t)
       = mul (reverse (versorFromVectors f t)) (inverse (versorFromVectors f t)) := by
-  have hA := normalize_mul_versor_eq_reverse hf ht (magnitude_ne_zero_of_normSq_ne_zero hfn)
-    (magnitude_ne_zero_of_normSq_ne_zero htn)
+  have hA := normalize_mul_versor_eq_reverse hf ht (magnitude_ne_zero_of_magnitudeSquared_ne_zero hfn)
+    (magnitude_ne_zero_of_magnitudeSquared_ne_zero htn)
   calc mul (normalize f) (normalize t)
       = mul (mul (normalize f) (normalize t))
             (mul (versorFromVectors f t) (inverse (versorFromVectors f t))) := by
@@ -379,53 +379,53 @@ theorem fhat_that_eq_reverse_mul_inverse {f t : G3} (hf : IsVector f) (ht : IsVe
 
 /-- **The versor's squared magnitude as a sum of two squares:** the versor is the number
     `|a|*|b| + a·b` plus the bivector `b∧a`, so `|versorFromVectors a b|² = (|a|*|b| + a·b)² + |a∧b|²`. -/
-theorem normSq_versorFromVectors_eq {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    normSq (versorFromVectors a b)
-      = (magnitude a * magnitude b + (dot a b).s) ^ 2 + normSq (wedge a b) := by
+theorem magnitudeSquared_versorFromVectors_eq {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    magnitudeSquared (versorFromVectors a b)
+      = (magnitude a * magnitude b + (dot a b).s) ^ 2 + magnitudeSquared (wedge a b) := by
   rw [dot_s_vec ha hb]
   obtain ⟨ha_s, ha_c12, ha_c13, ha_c23, ha_c123⟩ := ha
   obtain ⟨hb_s, hb_c12, hb_c13, hb_c23, hb_c123⟩ := hb
-  simp only [normSq, versorFromVectors, add, mul_table, smul, one, reverse_table, scalarProduct, wedge_table, ha_s, ha_c12, ha_c13,
+  simp only [magnitudeSquared, versorFromVectors, add, mul_table, smul, one, reverse_table, scalarProduct, wedge_table, ha_s, ha_c12, ha_c13,
     ha_c23, ha_c123, hb_s, hb_c12, hb_c13, hb_c23, hb_c123]
   ring
 
 /-- **`|versorFromVectors a b|² = 2*|a|*|b|*(|a|*|b| + a·b)`** — by Lagrange's identity
     `(a·b)² + |a∧b|² = |a|²*|b|²` (`Trig.lagrange_property`): the versor is `(|a|*|b| + a·b) + b∧a`, so
-    its squared magnitude is `(|a|*|b| + a·b)² + |a∧b|²` (`normSq_versorFromVectors_eq`), and Lagrange
+    its squared magnitude is `(|a|*|b| + a·b)² + |a∧b|²` (`magnitudeSquared_versorFromVectors_eq`), and Lagrange
     collapses `(a·b)² + |a∧b|²` to `|a|²*|b|²`. Hence the versor vanishes exactly when `a` and
     `b` are antiparallel (`a·b = −|a|*|b|`) or one is zero — the normalization is well-defined otherwise.
     (Normalizing the versor in Python needs exactly this identity.) -/
-theorem normSq_versorFromVectors {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    normSq (versorFromVectors a b)
+theorem magnitudeSquared_versorFromVectors {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    magnitudeSquared (versorFromVectors a b)
       = 2 * magnitude a * magnitude b * (magnitude a * magnitude b + (dot a b).s) := by
   rw [dot_s_vec ha hb]
   have hl := lagrange_property ha hb
   rw [dot_s_vec ha hb] at hl
-  rw [← magnitude_sq_eq_normSq a, ← magnitude_sq_eq_normSq b] at hl
-  rw [normSq_versorFromVectors_eq ha hb, dot_s_vec ha hb]
+  rw [← magnitude_sq_eq_magnitudeSquared a, ← magnitude_sq_eq_magnitudeSquared b] at hl
+  rw [magnitudeSquared_versorFromVectors_eq ha hb, dot_s_vec ha hb]
   linear_combination hl
 
 /-- The from-vectors versor is nonzero when `a`, `b` are nonzero and not antiparallel — the geometric
-    reading of the `normSq (versorFromVectors a b) ≠ 0` guard carried by the whole chain. -/
-theorem normSq_versorFromVectors_ne_zero {a b : G3} (ha : IsVector a) (hb : IsVector b)
-    (hna : normSq a ≠ 0) (hnb : normSq b ≠ 0) (h : magnitude a * magnitude b + (dot a b).s ≠ 0) :
-    normSq (versorFromVectors a b) ≠ 0 := by
+    reading of the `magnitudeSquared (versorFromVectors a b) ≠ 0` guard carried by the whole chain. -/
+theorem magnitudeSquared_versorFromVectors_ne_zero {a b : G3} (ha : IsVector a) (hb : IsVector b)
+    (hna : magnitudeSquared a ≠ 0) (hnb : magnitudeSquared b ≠ 0) (h : magnitude a * magnitude b + (dot a b).s ≠ 0) :
+    magnitudeSquared (versorFromVectors a b) ≠ 0 := by
   rw [dot_s_vec ha hb] at h
-  rw [normSq_versorFromVectors ha hb, dot_s_vec ha hb]
-  exact mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero (magnitude_ne_zero_of_normSq_ne_zero hna))
-    (magnitude_ne_zero_of_normSq_ne_zero hnb)) h
+  rw [magnitudeSquared_versorFromVectors ha hb, dot_s_vec ha hb]
+  exact mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero (magnitude_ne_zero_of_magnitudeSquared_ne_zero hna))
+    (magnitude_ne_zero_of_magnitudeSquared_ne_zero hnb)) h
 
 /-- **A nondegenerate plane keeps the versor nonzero:** `|f∧t|² ≠ 0` gives `|f|*|t| + f·t ≠ 0`. By Lagrange,
     `(f·t)² + |f∧t|² = |f|²*|t|²`; were `f·t = −|f|*|t|`, the two squares would be equal and `|f∧t|²` would
     be `0`. -/
 theorem magnitude_mul_add_dot_ne_zero_of_wedge {f t : G3} (hf : IsVector f) (ht : IsVector t)
-    (hpn : normSq (wedge f t) ≠ 0) : magnitude f * magnitude t + (dot f t).s ≠ 0 := by
+    (hpn : magnitudeSquared (wedge f t) ≠ 0) : magnitude f * magnitude t + (dot f t).s ≠ 0 := by
   rw [dot_s_vec hf ht]
   intro h
   have hl := lagrange_property hf ht
   rw [dot_s_vec hf ht] at hl
-  have hm : (magnitude f * magnitude t) ^ 2 = normSq f * normSq t := by
-    rw [mul_pow, magnitude_sq_eq_normSq, magnitude_sq_eq_normSq]
+  have hm : (magnitude f * magnitude t) ^ 2 = magnitudeSquared f * magnitudeSquared t := by
+    rw [mul_pow, magnitude_sq_eq_magnitudeSquared, magnitude_sq_eq_magnitudeSquared]
   have hd : scalarProduct f t = -(magnitude f * magnitude t) := by linarith
   rw [hd] at hl
   exact hpn (by linear_combination hl - hm)
@@ -438,12 +438,12 @@ theorem magnitude_mul_add_dot_ne_zero_of_wedge {f t : G3} (hf : IsVector f) (ht 
     `R Rⱼ R⁻¹ = Rⱼ` (commutation). This is the projection-formula sibling of `sandwich_carries_from_to`
     (route V), confirming the Python `transforms.projection_rotation` docstring's "both agree." -/
 theorem projRotation_eq_sandwich {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv : IsVector v)
-    (hpn : normSq (wedge f t) ≠ 0) :
+    (hpn : magnitudeSquared (wedge f t) ≠ 0) :
     projRotation f t v = sandwich (versorFromVectors f t) v := by
-  have hfn := normSq_ne_zero_of_wedge_left hf ht hpn
-  have htn := normSq_ne_zero_of_wedge_right hf ht hpn
-  have hrn : normSq (versorFromVectors f t) ≠ 0 :=
-    normSq_versorFromVectors_ne_zero hf ht hfn htn (magnitude_mul_add_dot_ne_zero_of_wedge hf ht hpn)
+  have hfn := magnitudeSquared_ne_zero_of_wedge_left hf ht hpn
+  have htn := magnitudeSquared_ne_zero_of_wedge_right hf ht hpn
+  have hrn : magnitudeSquared (versorFromVectors f t) ≠ 0 :=
+    magnitudeSquared_versorFromVectors_ne_zero hf ht hfn htn (magnitude_mul_add_dot_ne_zero_of_wedge hf ht hpn)
   have hAt := fhat_that_eq_reverse_mul_inverse hf ht hfn htn hrn
   -- In-plane: `sandwich R P = P f̂ t̂`.
   have hI : sandwich (versorFromVectors f t) (project_onto (wedge f t) v)

@@ -378,8 +378,8 @@ fixes it found are tracked in `tasks/archive/2026/11/25/lean-proofs-remove-extra
 `theorem name (inputs) (assumptions) : conclusion := by proof`. Each assumption gets a
 name so the proof can point at it. By convention the name is `h` (for "hypothesis") plus
 what it is about: `ha : IsVector a` is the fact about `a`, `hab` a fact about `a` and
-`b`, `hr : normSq R ≠ 0` the fact about `R`'s squared magnitude. `h1`/`h2` are for
-throwaway intermediate facts.
+`b`, `hr : magnitudeSquared R ≠ 0` the fact about `R`'s squared magnitude. `h1`/`h2` are
+for throwaway intermediate facts.
 
 **Why many of them look unused, but aren't.** Some tactics search every assumption in
 scope by themselves: `field_simp` (looking for "this is not zero" so it can cancel a

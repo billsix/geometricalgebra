@@ -22,7 +22,7 @@ variable {n : ℕ}
 
 /-- The inverse `A⁻¹ = Ã / |A|²` (H&S p. 18) of a blade or a versor with `|A|² ≠ 0`: Python's
     `inverse`. For a general mixed-grade `A` this formula is not an inverse. -/
-noncomputable def inverse (A : Gn n) : Gn n := (1 / normSq A) • reverse A
+noncomputable def inverse (A : Gn n) : Gn n := (1 / magnitudeSquared A) • reverse A
 
 /-- The versor sandwich `R*A*R⁻¹`: Python's `sandwich`. -/
 noncomputable def sandwich (R A : Gn n) : Gn n := R * A * inverse R
@@ -160,25 +160,25 @@ noncomputable def expBlade (A : Gn n) : Gn n :=
 
 -- chain
 /-- The inverse of a vector is the vector divided by its squared length. -/
-theorem inverse_vec {a : Gn n} (ha : IsVector a) : inverse a = (1 / normSq a) • a := by
+theorem inverse_vec {a : Gn n} (ha : IsVector a) : inverse a = (1 / magnitudeSquared a) • a := by
   calc inverse a
     -- the definition
-    _ = (1 / normSq a) • reverse a := rfl
+    _ = (1 / magnitudeSquared a) • reverse a := rfl
     -- a vector is its own reverse
-    _ = (1 / normSq a) • a := by rw [reverse_vec ha]
+    _ = (1 / magnitudeSquared a) • a := by rw [reverse_vec ha]
 
 -- chain
 /-- **A vector times its inverse is 1.** -/
-theorem mul_inverse_vec {a : Gn n} (ha : IsVector a) (h : normSq a ≠ 0) : a * inverse a = 1 := by
+theorem mul_inverse_vec {a : Gn n} (ha : IsVector a) (h : magnitudeSquared a ≠ 0) : a * inverse a = 1 := by
   calc a * inverse a
     -- the inverse of a vector, above
-    _ = a * ((1 / normSq a) • a) := by rw [inverse_vec ha]
+    _ = a * ((1 / magnitudeSquared a) • a) := by rw [inverse_vec ha]
     -- the number moves to the front
-    _ = (1 / normSq a) • (a * a) := mul_smul_comm _ _ _
+    _ = (1 / magnitudeSquared a) • (a * a) := mul_smul_comm _ _ _
     -- the square of a vector is its squared length
-    _ = (1 / normSq a) • (normSq a • (1 : Gn n)) := by rw [vec_mul_self ha]
+    _ = (1 / magnitudeSquared a) • (magnitudeSquared a • (1 : Gn n)) := by rw [vec_mul_self ha]
     -- two multiples in a row are one
-    _ = (1 / normSq a * normSq a) • (1 : Gn n) := smul_smul _ _ _
+    _ = (1 / magnitudeSquared a * magnitudeSquared a) • (1 : Gn n) := smul_smul _ _ _
     -- a number times its reciprocal is 1
     _ = (1 : ℝ) • (1 : Gn n) := by rw [one_div_mul_cancel h]
     -- 1 times a multivector is itself
@@ -188,26 +188,26 @@ theorem mul_inverse_vec {a : Gn n} (ha : IsVector a) (h : normSq a ≠ 0) : a * 
 -- chain
 /-- **The projection of a vector on a vector**, from `(b·a)*a⁻¹` to `(b·a / |a|²)*a`. -/
 theorem project_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
-    project a b = (scalarProduct b a / normSq a) • a := by
+    project a b = (scalarProduct b a / magnitudeSquared a) • a := by
   calc project a b
     -- the definition
     _ = inner b a * inverse a := rfl
     -- the inner product of two vectors is a number
     _ = scalarProduct b a • 1 * inverse a := by rw [inner_vec hb ha]
     -- the inverse of a vector, above
-    _ = scalarProduct b a • 1 * ((1 / normSq a) • a) := by rw [inverse_vec ha]
+    _ = scalarProduct b a • 1 * ((1 / magnitudeSquared a) • a) := by rw [inverse_vec ha]
     -- numbers move to the front
-    _ = (scalarProduct b a * (1 / normSq a)) • (1 * a) := smul_mul_smul_comm _ _ _ _
+    _ = (scalarProduct b a * (1 / magnitudeSquared a)) • (1 * a) := smul_mul_smul_comm _ _ _ _
     -- 1 times a vector is the vector
-    _ = (scalarProduct b a * (1 / normSq a)) • a := by rw [one_mul]
+    _ = (scalarProduct b a * (1 / magnitudeSquared a)) • a := by rw [one_mul]
     -- multiplying by a reciprocal is dividing
-    _ = (scalarProduct b a / normSq a) • a := by rw [mul_one_div]
+    _ = (scalarProduct b a / magnitudeSquared a) • a := by rw [mul_one_div]
 
 -- twin: GacalcProofs.Gn.project_add_reject
 -- chain
 /-- **A vector is its projection plus its rejection**: `b = b*(a*a⁻¹)`, and `b*a` is the inner
     product plus the outer one. -/
-theorem project_add_reject {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h : normSq a ≠ 0) :
+theorem project_add_reject {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h : magnitudeSquared a ≠ 0) :
     project a b + reject a b = b := by
   calc project a b + reject a b
     -- the definitions
@@ -226,23 +226,23 @@ theorem project_add_reject {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h :
     _ = b := mul_one _
 
 /-- … so the rejection is what the projection leaves. -/
-theorem reject_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h : normSq a ≠ 0) :
-    reject a b = b - (scalarProduct b a / normSq a) • a := by
+theorem reject_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h : magnitudeSquared a ≠ 0) :
+    reject a b = b - (scalarProduct b a / magnitudeSquared a) • a := by
   rw [← project_vec ha hb]; exact eq_sub_of_add_eq' (project_add_reject ha hb h)
 
 -- twin: GacalcProofs.Gn.reflect_vec
 -- chain
 /-- **The reflection of a vector across a vector** is twice the projection minus the vector. -/
-theorem reflect_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h : normSq a ≠ 0) :
-    reflect a b = (2 * (scalarProduct b a / normSq a)) • a - b := by
+theorem reflect_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (h : magnitudeSquared a ≠ 0) :
+    reflect a b = (2 * (scalarProduct b a / magnitudeSquared a)) • a - b := by
   calc reflect a b
     -- the definition
     _ = project a b - reject a b := rfl
     -- the projection and the rejection of a vector, above
-    _ = (scalarProduct b a / normSq a) • a - (b - (scalarProduct b a / normSq a) • a) := by
+    _ = (scalarProduct b a / magnitudeSquared a) • a - (b - (scalarProduct b a / magnitudeSquared a) • a) := by
         rw [project_vec ha hb, reject_vec ha hb h]
     -- collect (module: the vector-space laws)
-    _ = (2 * (scalarProduct b a / normSq a)) • a - b := by module
+    _ = (2 * (scalarProduct b a / magnitudeSquared a)) • a - b := by module
 
 -- chain
 /-- Two vectors multiplied in the other order: the inner product keeps its sign and the outer
@@ -286,8 +286,8 @@ theorem reverse_e (S : Blade n) : reverse (e S) = (sign S S : ℝ) • e S := by
   · simp [reverse, e, hT]
 
 /-- A basis blade has squared length 1. -/
-theorem normSq_e (S : Blade n) : normSq (e S) = 1 := by
-  rw [normSq_eq_sum, Finset.sum_eq_single S] <;> simp +contextual [e]
+theorem magnitudeSquared_e (S : Blade n) : magnitudeSquared (e S) = 1 := by
+  rw [magnitudeSquared_eq_sum, Finset.sum_eq_single S] <;> simp +contextual [e]
 
 /-! ## 3. Across to `G1` -/
 
@@ -296,10 +296,10 @@ theorem normSq_e (S : Blade n) : normSq (e S) = 1 := by
 theorem toG1_inverse (A : Gn 1) : toG1 (inverse A) = G1.inverse (toG1 A) := by
   calc toG1 (inverse A)
     -- the definition, and a multiple becomes one of `G1.lean`
-    _ = G1.smul (1 / normSq A) (toG1 (reverse A)) := rfl
+    _ = G1.smul (1 / magnitudeSquared A) (toG1 (reverse A)) := rfl
     -- so do the squared length and the reverse
-    _ = G1.smul (1 / G1.normSq (toG1 A)) (G1.reverse (toG1 A)) := by
-        rw [toG1_normSq, toG1_reverse]
+    _ = G1.smul (1 / G1.magnitudeSquared (toG1 A)) (G1.reverse (toG1 A)) := by
+        rw [toG1_magnitudeSquared, toG1_reverse]
     -- which is the definition there
     _ = G1.inverse (toG1 A) := rfl
 
@@ -310,7 +310,7 @@ theorem toG1_I : toG1 (I : Gn 1) = G1.I := by
 /-- `I⁻¹` in `G1.lean` is the inverse of `I`. -/
 theorem toG1_inverse_I : toG1 (inverse (I : Gn 1)) = G1.I_inv := by
   rw [toG1_inverse, toG1_I]
-  ext <;> simp [G1.inverse, G1.normSq, G1.reverse_table, G1.mul_table, G1.smul, G1.I, G1.e_1, G1.I_inv]
+  ext <;> simp [G1.inverse, G1.magnitudeSquared, G1.reverse_table, G1.mul_table, G1.smul, G1.I, G1.e_1, G1.I_inv]
 
 /-- The dual crosses to `G1`. -/
 theorem toG1_dual (A : Gn 1) : toG1 (dual A) = G1.dual (toG1 A) := by
@@ -323,10 +323,10 @@ theorem toG1_dual (A : Gn 1) : toG1 (dual A) = G1.dual (toG1 A) := by
 theorem toG2_inverse (A : Gn 2) : toG2 (inverse A) = G2.inverse (toG2 A) := by
   calc toG2 (inverse A)
     -- the definition, and a multiple becomes one of `G2.lean`
-    _ = G2.smul (1 / normSq A) (toG2 (reverse A)) := rfl
+    _ = G2.smul (1 / magnitudeSquared A) (toG2 (reverse A)) := rfl
     -- so do the squared length and the reverse
-    _ = G2.smul (1 / G2.normSq (toG2 A)) (G2.reverse (toG2 A)) := by
-        rw [toG2_normSq, toG2_reverse]
+    _ = G2.smul (1 / G2.magnitudeSquared (toG2 A)) (G2.reverse (toG2 A)) := by
+        rw [toG2_magnitudeSquared, toG2_reverse]
     -- which is the definition there
     _ = G2.inverse (toG2 A) := rfl
 
@@ -337,7 +337,7 @@ theorem toG2_I : toG2 (I : Gn 2) = G2.I := by
 /-- `I⁻¹` in `G2.lean` is the inverse of `I`. -/
 theorem toG2_inverse_I : toG2 (inverse (I : Gn 2)) = G2.I_inv := by
   rw [toG2_inverse, toG2_I]
-  ext <;> simp [G2.inverse, G2.normSq, G2.reverse_table, G2.mul_table, G2.smul, G2.I, G2.e_12, G2.I_inv]
+  ext <;> simp [G2.inverse, G2.magnitudeSquared, G2.reverse_table, G2.mul_table, G2.smul, G2.I, G2.e_12, G2.I_inv]
 
 /-- The dual crosses to `G2`. -/
 theorem toG2_dual (A : Gn 2) : toG2 (dual A) = G2.dual (toG2 A) := by
@@ -381,10 +381,10 @@ theorem toG2_reflect (a b : Gn 2) :
 theorem toG3_inverse (A : Gn 3) : toG3 (inverse A) = G3.inverse (toG3 A) := by
   calc toG3 (inverse A)
     -- the definition, and a multiple becomes one of `G3.lean`
-    _ = G3.smul (1 / normSq A) (toG3 (reverse A)) := rfl
+    _ = G3.smul (1 / magnitudeSquared A) (toG3 (reverse A)) := rfl
     -- so do the squared length and the reverse
-    _ = G3.smul (1 / G3.normSq (toG3 A)) (G3.reverse (toG3 A)) := by
-        rw [toG3_normSq, toG3_reverse]
+    _ = G3.smul (1 / G3.magnitudeSquared (toG3 A)) (G3.reverse (toG3 A)) := by
+        rw [toG3_magnitudeSquared, toG3_reverse]
     -- which is the definition there
     _ = G3.inverse (toG3 A) := rfl
 
@@ -395,7 +395,7 @@ theorem toG3_I : toG3 (I : Gn 3) = G3.I := by
 /-- `I⁻¹` in `G3.lean` is the inverse of `I`. -/
 theorem toG3_inverse_I : toG3 (inverse (I : Gn 3)) = G3.I_inv := by
   rw [toG3_inverse, toG3_I]
-  ext <;> simp [G3.inverse, G3.normSq, G3.reverse_table, G3.mul_table, G3.smul, G3.I, G3.e_123, G3.I_inv]
+  ext <;> simp [G3.inverse, G3.magnitudeSquared, G3.reverse_table, G3.mul_table, G3.smul, G3.I, G3.e_123, G3.I_inv]
 
 /-- The dual crosses to `G3`. -/
 theorem toG3_dual (A : Gn 3) : toG3 (dual A) = G3.dual (toG3 A) := by
@@ -464,14 +464,14 @@ theorem e2_mul_e12 : e₂ * e₁₂ = -e₁ := by
   rw [e_mul_e, show sign ({1} : Blade 2) {0, 1} = -1 from by decide,
     show ({1} : Blade 2) ∆ {0, 1} = {0} from by decide]; norm_num
 theorem inverse_I : inverse (I : Gn 2) = -e₁₂ := by
-  rw [inverse, I, normSq_e, reverse_e, show (univ : Blade 2) = {0, 1} from by decide,
+  rw [inverse, I, magnitudeSquared_e, reverse_e, show (univ : Blade 2) = {0, 1} from by decide,
     show sign ({0, 1} : Blade 2) {0, 1} = -1 from by decide]; norm_num
 
 -- chain
 /-- The squared length of a vector in coordinates. -/
-theorem normSq_coords {a : Gn 2} (ha : IsVector a) :
-    normSq a = a ({0} : Blade 2) * a ({0} : Blade 2) + a ({1} : Blade 2) * a ({1} : Blade 2) := by
-  calc normSq a
+theorem magnitudeSquared_coords {a : Gn 2} (ha : IsVector a) :
+    magnitudeSquared a = a ({0} : Blade 2) * a ({0} : Blade 2) + a ({1} : Blade 2) * a ({1} : Blade 2) := by
+  calc magnitudeSquared a
     -- the squared length of a vector is its scalar product with itself
     _ = scalarProduct a a := (scalarProduct_self ha).symm
     -- the scalar product in coordinates
@@ -480,14 +480,14 @@ theorem normSq_coords {a : Gn 2} (ha : IsVector a) :
 -- chain
 /-- The number that multiplies `a` in the projection on `a`, in coordinates. -/
 theorem projection_coefficient {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
-    scalarProduct b a / normSq a
+    scalarProduct b a / magnitudeSquared a
       = (b ({0} : Blade 2) * a ({0} : Blade 2) + b ({1} : Blade 2) * a ({1} : Blade 2)) / (a ({0} : Blade 2) * a ({0} : Blade 2) + a ({1} : Blade 2) * a ({1} : Blade 2)) := by
-  calc scalarProduct b a / normSq a
+  calc scalarProduct b a / magnitudeSquared a
     -- the scalar product in coordinates
-    _ = (b ({0} : Blade 2) * a ({0} : Blade 2) + b ({1} : Blade 2) * a ({1} : Blade 2)) / normSq a := by rw [scalarProduct_coords hb ha]
+    _ = (b ({0} : Blade 2) * a ({0} : Blade 2) + b ({1} : Blade 2) * a ({1} : Blade 2)) / magnitudeSquared a := by rw [scalarProduct_coords hb ha]
     -- the squared length in coordinates
     _ = (b ({0} : Blade 2) * a ({0} : Blade 2) + b ({1} : Blade 2) * a ({1} : Blade 2)) / (a ({0} : Blade 2) * a ({0} : Blade 2) + a ({1} : Blade 2) * a ({1} : Blade 2)) := by
-        rw [normSq_coords ha]
+        rw [magnitudeSquared_coords ha]
 
 -- chain
 /-- **The projection of `b` on `a` in coordinates.** -/
@@ -496,7 +496,7 @@ theorem project_coords {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
         / (a ({0} : Blade 2) * a ({0} : Blade 2) + a ({1} : Blade 2) * a ({1} : Blade 2))) • (a ({0} : Blade 2) • e₁ + a ({1} : Blade 2) • e₂) := by
   calc project a b
     -- the projection of a vector on a vector
-    _ = (scalarProduct b a / normSq a) • a := project_vec ha hb
+    _ = (scalarProduct b a / magnitudeSquared a) • a := project_vec ha hb
     -- the number in front in coordinates, above
     _ = ((b ({0} : Blade 2) * a ({0} : Blade 2) + b ({1} : Blade 2) * a ({1} : Blade 2))
         / (a ({0} : Blade 2) * a ({0} : Blade 2) + a ({1} : Blade 2) * a ({1} : Blade 2))) • a := by rw [projection_coefficient ha hb]
@@ -508,14 +508,14 @@ theorem project_coords {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
 -- chain
 /-- **The rejection of `b` from `a` in coordinates**, with `k = b·a / |a|²`. -/
 theorem reject_coords {a b : Gn 2} (ha : IsVector a) (hb : IsVector b)
-    (h : normSq a ≠ 0) {k : ℝ}
+    (h : magnitudeSquared a ≠ 0) {k : ℝ}
     (hk : k = (b ({0} : Blade 2) * a ({0} : Blade 2) + b ({1} : Blade 2) * a ({1} : Blade 2))
       / (a ({0} : Blade 2) * a ({0} : Blade 2) + a ({1} : Blade 2) * a ({1} : Blade 2))) :
     reject a b = (b ({0} : Blade 2) - k * a ({0} : Blade 2)) • e₁
         + (b ({1} : Blade 2) - k * a ({1} : Blade 2)) • e₂ := by
   calc reject a b
     -- the rejection is what the projection leaves
-    _ = b - (scalarProduct b a / normSq a) • a := reject_vec ha hb h
+    _ = b - (scalarProduct b a / magnitudeSquared a) • a := reject_vec ha hb h
     -- the number `b·a / |a|²` in coordinates
     _ = b - ((b ({0} : Blade 2) * a ({0} : Blade 2) + b ({1} : Blade 2) * a ({1} : Blade 2)) / (a ({0} : Blade 2) * a ({0} : Blade 2) + a ({1} : Blade 2) * a ({1} : Blade 2))) • a := by
         rw [projection_coefficient ha hb]
@@ -532,14 +532,14 @@ theorem reject_coords {a b : Gn 2} (ha : IsVector a) (hb : IsVector b)
 -- chain
 /-- **The reflection of `b` across `a` in coordinates**, with `k = b·a / |a|²`. -/
 theorem reflect_coords {a b : Gn 2} (ha : IsVector a) (hb : IsVector b)
-    (h : normSq a ≠ 0) {k : ℝ}
+    (h : magnitudeSquared a ≠ 0) {k : ℝ}
     (hk : k = (b ({0} : Blade 2) * a ({0} : Blade 2) + b ({1} : Blade 2) * a ({1} : Blade 2))
       / (a ({0} : Blade 2) * a ({0} : Blade 2) + a ({1} : Blade 2) * a ({1} : Blade 2))) :
     reflect a b = (2 * k * a ({0} : Blade 2) - b ({0} : Blade 2)) • e₁
         + (2 * k * a ({1} : Blade 2) - b ({1} : Blade 2)) • e₂ := by
   calc reflect a b
     -- the reflection is twice the projection minus the vector
-    _ = (2 * (scalarProduct b a / normSq a)) • a - b := reflect_vec ha hb h
+    _ = (2 * (scalarProduct b a / magnitudeSquared a)) • a - b := reflect_vec ha hb h
     -- the number `b·a / |a|²` in coordinates
     _ = (2 * ((b ({0} : Blade 2) * a ({0} : Blade 2) + b ({1} : Blade 2) * a ({1} : Blade 2)) / (a ({0} : Blade 2) * a ({0} : Blade 2) + a ({1} : Blade 2) * a ({1} : Blade 2)))) • a - b := by
         rw [projection_coefficient ha hb]
@@ -614,14 +614,14 @@ theorem e23_mul_e123 : e₂₃ * e₁₂₃ = -e₁ := by
   rw [e_mul_e, show sign ({1, 2} : Blade 3) {0, 1, 2} = -1 from by decide,
     show ({1, 2} : Blade 3) ∆ {0, 1, 2} = {0} from by decide]; norm_num
 theorem inverse_I : inverse (I : Gn 3) = -e₁₂₃ := by
-  rw [inverse, I, normSq_e, reverse_e, show (univ : Blade 3) = {0, 1, 2} from by decide,
+  rw [inverse, I, magnitudeSquared_e, reverse_e, show (univ : Blade 3) = {0, 1, 2} from by decide,
     show sign ({0, 1, 2} : Blade 3) {0, 1, 2} = -1 from by decide]; norm_num
 
 -- chain
 /-- The squared length of a vector in coordinates. -/
-theorem normSq_coords {a : Gn 3} (ha : IsVector a) :
-    normSq a = a ({0} : Blade 3) * a ({0} : Blade 3) + a ({1} : Blade 3) * a ({1} : Blade 3) + a ({2} : Blade 3) * a ({2} : Blade 3) := by
-  calc normSq a
+theorem magnitudeSquared_coords {a : Gn 3} (ha : IsVector a) :
+    magnitudeSquared a = a ({0} : Blade 3) * a ({0} : Blade 3) + a ({1} : Blade 3) * a ({1} : Blade 3) + a ({2} : Blade 3) * a ({2} : Blade 3) := by
+  calc magnitudeSquared a
     -- the squared length of a vector is its scalar product with itself
     _ = scalarProduct a a := (scalarProduct_self ha).symm
     -- the scalar product in coordinates
@@ -630,14 +630,14 @@ theorem normSq_coords {a : Gn 3} (ha : IsVector a) :
 -- chain
 /-- The number that multiplies `a` in the projection on `a`, in coordinates. -/
 theorem projection_coefficient {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
-    scalarProduct b a / normSq a
+    scalarProduct b a / magnitudeSquared a
       = (b ({0} : Blade 3) * a ({0} : Blade 3) + b ({1} : Blade 3) * a ({1} : Blade 3) + b ({2} : Blade 3) * a ({2} : Blade 3)) / (a ({0} : Blade 3) * a ({0} : Blade 3) + a ({1} : Blade 3) * a ({1} : Blade 3) + a ({2} : Blade 3) * a ({2} : Blade 3)) := by
-  calc scalarProduct b a / normSq a
+  calc scalarProduct b a / magnitudeSquared a
     -- the scalar product in coordinates
-    _ = (b ({0} : Blade 3) * a ({0} : Blade 3) + b ({1} : Blade 3) * a ({1} : Blade 3) + b ({2} : Blade 3) * a ({2} : Blade 3)) / normSq a := by rw [scalarProduct_coords hb ha]
+    _ = (b ({0} : Blade 3) * a ({0} : Blade 3) + b ({1} : Blade 3) * a ({1} : Blade 3) + b ({2} : Blade 3) * a ({2} : Blade 3)) / magnitudeSquared a := by rw [scalarProduct_coords hb ha]
     -- the squared length in coordinates
     _ = (b ({0} : Blade 3) * a ({0} : Blade 3) + b ({1} : Blade 3) * a ({1} : Blade 3) + b ({2} : Blade 3) * a ({2} : Blade 3)) / (a ({0} : Blade 3) * a ({0} : Blade 3) + a ({1} : Blade 3) * a ({1} : Blade 3) + a ({2} : Blade 3) * a ({2} : Blade 3)) := by
-        rw [normSq_coords ha]
+        rw [magnitudeSquared_coords ha]
 
 -- chain
 /-- **The projection of `b` on `a` in coordinates.** -/
@@ -646,7 +646,7 @@ theorem project_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
         / (a ({0} : Blade 3) * a ({0} : Blade 3) + a ({1} : Blade 3) * a ({1} : Blade 3) + a ({2} : Blade 3) * a ({2} : Blade 3))) • (a ({0} : Blade 3) • e₁ + a ({1} : Blade 3) • e₂ + a ({2} : Blade 3) • e₃) := by
   calc project a b
     -- the projection of a vector on a vector
-    _ = (scalarProduct b a / normSq a) • a := project_vec ha hb
+    _ = (scalarProduct b a / magnitudeSquared a) • a := project_vec ha hb
     -- the number in front in coordinates, above
     _ = ((b ({0} : Blade 3) * a ({0} : Blade 3) + b ({1} : Blade 3) * a ({1} : Blade 3) + b ({2} : Blade 3) * a ({2} : Blade 3))
         / (a ({0} : Blade 3) * a ({0} : Blade 3) + a ({1} : Blade 3) * a ({1} : Blade 3) + a ({2} : Blade 3) * a ({2} : Blade 3))) • a := by rw [projection_coefficient ha hb]
@@ -658,7 +658,7 @@ theorem project_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
 -- chain
 /-- **The rejection of `b` from `a` in coordinates**, with `k = b·a / |a|²`. -/
 theorem reject_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b)
-    (h : normSq a ≠ 0) {k : ℝ}
+    (h : magnitudeSquared a ≠ 0) {k : ℝ}
     (hk : k = (b ({0} : Blade 3) * a ({0} : Blade 3) + b ({1} : Blade 3) * a ({1} : Blade 3) + b ({2} : Blade 3) * a ({2} : Blade 3))
       / (a ({0} : Blade 3) * a ({0} : Blade 3) + a ({1} : Blade 3) * a ({1} : Blade 3) + a ({2} : Blade 3) * a ({2} : Blade 3))) :
     reject a b = (b ({0} : Blade 3) - k * a ({0} : Blade 3)) • e₁
@@ -666,7 +666,7 @@ theorem reject_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b)
         + (b ({2} : Blade 3) - k * a ({2} : Blade 3)) • e₃ := by
   calc reject a b
     -- the rejection is what the projection leaves
-    _ = b - (scalarProduct b a / normSq a) • a := reject_vec ha hb h
+    _ = b - (scalarProduct b a / magnitudeSquared a) • a := reject_vec ha hb h
     -- the number `b·a / |a|²` in coordinates
     _ = b - ((b ({0} : Blade 3) * a ({0} : Blade 3) + b ({1} : Blade 3) * a ({1} : Blade 3) + b ({2} : Blade 3) * a ({2} : Blade 3)) / (a ({0} : Blade 3) * a ({0} : Blade 3) + a ({1} : Blade 3) * a ({1} : Blade 3) + a ({2} : Blade 3) * a ({2} : Blade 3))) • a := by
         rw [projection_coefficient ha hb]
@@ -684,7 +684,7 @@ theorem reject_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b)
 -- chain
 /-- **The reflection of `b` across `a` in coordinates**, with `k = b·a / |a|²`. -/
 theorem reflect_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b)
-    (h : normSq a ≠ 0) {k : ℝ}
+    (h : magnitudeSquared a ≠ 0) {k : ℝ}
     (hk : k = (b ({0} : Blade 3) * a ({0} : Blade 3) + b ({1} : Blade 3) * a ({1} : Blade 3) + b ({2} : Blade 3) * a ({2} : Blade 3))
       / (a ({0} : Blade 3) * a ({0} : Blade 3) + a ({1} : Blade 3) * a ({1} : Blade 3) + a ({2} : Blade 3) * a ({2} : Blade 3))) :
     reflect a b = (2 * k * a ({0} : Blade 3) - b ({0} : Blade 3)) • e₁
@@ -692,7 +692,7 @@ theorem reflect_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b)
         + (2 * k * a ({2} : Blade 3) - b ({2} : Blade 3)) • e₃ := by
   calc reflect a b
     -- the reflection is twice the projection minus the vector
-    _ = (2 * (scalarProduct b a / normSq a)) • a - b := reflect_vec ha hb h
+    _ = (2 * (scalarProduct b a / magnitudeSquared a)) • a - b := reflect_vec ha hb h
     -- the number `b·a / |a|²` in coordinates
     _ = (2 * ((b ({0} : Blade 3) * a ({0} : Blade 3) + b ({1} : Blade 3) * a ({1} : Blade 3) + b ({2} : Blade 3) * a ({2} : Blade 3)) / (a ({0} : Blade 3) * a ({0} : Blade 3) + a ({1} : Blade 3) * a ({1} : Blade 3) + a ({2} : Blade 3) * a ({2} : Blade 3)))) • a - b := by
         rw [projection_coefficient ha hb]

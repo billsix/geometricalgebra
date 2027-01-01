@@ -13,7 +13,7 @@ import GacalcProofs.Sandwich
         vectors (`dual_wedge_perp_left_scalarProduct`/`_right`).
 
       * The two parts of `b` meet at a right angle and satisfy Pythagoras
-        (`normSq_eq_proj_add_reject`).
+        (`magnitudeSquared_eq_proj_add_reject`).
       * Projection onto a plane is `(c·B)B⁻¹` (`project_onto`), and it and the rejection add back up
         to `c` (`project_add_reject`). -/
 namespace GacalcProofs.G3
@@ -36,12 +36,12 @@ theorem proj_eq_dot_mul_inverse {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     Both sides divide by `a·a`, so no nonzero hypothesis is needed.
 
     The divisor is written `scalarProduct a a`, the form the proofs that use this theorem
-    rewrite with; for a vector it is `normSq a` (`dot_self_vec_eq_normSq`). -/
+    rewrite with; for a vector it is `magnitudeSquared a` (`dot_self_vec_eq_magnitudeSquared`). -/
 theorem proj_vec_eq {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     proj a b = smul ((dot b a).s / (dot a a).s) a := by
   rw [dot_s_vec hb ha, dot_s_vec ha ha]
   rw [proj_eq_dot_mul_inverse ha hb, dot_vec hb ha, GacalcProofs.G3.scalar_mul, inverse, reverse_of_isVector ha,
-    GacalcProofs.G3.smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_normSq ha]
+    GacalcProofs.G3.smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]
   congr 1
   ring
 
@@ -68,7 +68,7 @@ theorem wedge_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) :
 /-- **A vector times a plane that contains it stays in the plane**: `a (a∧b) = |a|²*b − (a·b)*a`, for
     vectors. Since `a∧b = a b − a·b`, multiplying by `a` on the left gives `(a a) b − (a·b) a`. -/
 theorem mul_wedge_self {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    mul a (wedge a b) = sub (smul (normSq a) b) (smul ((dot a b).s) a) := by
+    mul a (wedge a b) = sub (smul (magnitudeSquared a) b) (smul ((dot a b).s) a) := by
   rw [dot_s_vec ha hb]
   have hw : wedge a b = sub (mul a b) (scalar (scalarProduct a b)) := by
     rw [mul_eq_dot_add_wedge ha hb, dot_vec ha hb]; ext <;> simp only [sub, add, scalar, zero] <;> ring
@@ -113,13 +113,13 @@ theorem dual_wedge_perp_right_dot {a b : G3} (ha : IsVector a) (hb : IsVector b)
     product loses its scalar (inner) part and only the bivector survives, and the wedge ignores the
     rejection — exhibiting the plane of rotation as the pure bivector `a ∧ b`, built from `a` and
     `b`. This is the step that reduces the 3D versor sandwich to the 2D case. -/
-theorem mul_reject_eq_wedge {a b : G3} (hav : IsVector a) (hbv : IsVector b) (ha : normSq a ≠ 0) :
+theorem mul_reject_eq_wedge {a b : G3} (hav : IsVector a) (hbv : IsVector b) (ha : magnitudeSquared a ≠ 0) :
     mul a (sub b (proj a b)) = wedge a b := by
   -- Structural, on the fundamental split: `a r = a·r + a∧r` with `r = b − proj_a b` the rejection.
   -- The rejection is ⊥ `a` (`reject_perp_dot`), so the scalar part dies; and the wedge ignores the
   -- parallel part (`wedge_reject`), so the bivector part is `a∧b`.
   have hdaa : scalarProduct a a ≠ 0 := by
-    rw [← dot_s_vec hav hav, dot_self_vec_eq_normSq hav]; exact ha
+    rw [← dot_s_vec hav hav, dot_self_vec_eq_magnitudeSquared hav]; exact ha
   have hrv : IsVector (sub b (proj a b)) := hbv.sub (isVector_proj hav hbv)
   have hd0 : scalarProduct a (sub b (proj a b)) = 0 := by
     rw [scalarProduct_comm]; exact ((dot_eq_zero_iff (hbv.sub (isVector_proj hav hbv)) hav).mp (reject_perp_dot hav hbv ((dot_ne_zero_iff hav hav).mpr hdaa)))
@@ -135,7 +135,7 @@ noncomputable def reject (awayFrom a : G3) : G3 := mul (wedge a awayFrom) (inver
 
 /-- **A vector times its own inverse is `1`** (the blade-inverse identity `B B⁻¹ = 1` for a vector,
     `a·a ≠ 0`): `a⁻¹ = ã/|a|² = a/|a|²`, and `a a = |a|²`, so `a a⁻¹ = |a|²/|a|² = 1`. -/
-theorem mul_vec_inverse_self {a : G3} (hav : IsVector a) (ha : normSq a ≠ 0) :
+theorem mul_vec_inverse_self {a : G3} (hav : IsVector a) (ha : magnitudeSquared a ≠ 0) :
     mul a (inverse a) = one := by
   rw [inverse, reverse_of_isVector hav, GacalcProofs.G3.mul_smul, mul_vec_self hav]
   simp only [smul, scalar, zero, one]
@@ -144,7 +144,7 @@ theorem mul_vec_inverse_self {a : G3} (hav : IsVector a) (ha : normSq a ≠ 0) :
 /-- **Hestenes rejection onto a vector equals the projection-complement:** `reject_a b = b − proj_a b`,
     for a nonzero vector `a` (`|a|² ≠ 0`) and a vector `b`. Structural (Hestenes): `b∧a = ba − (b·a)·1`,
     so `(b∧a)a⁻¹ = b(a a⁻¹) − (b·a)a⁻¹ = b − proj_a b`. Object-in, getters in the body. -/
-theorem reject_vec_eq {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha : normSq a ≠ 0) :
+theorem reject_vec_eq {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha : magnitudeSquared a ≠ 0) :
     reject a b = sub b (proj a b) := by
   have hsplit : wedge b a = sub (mul b a) (scalar (scalarProduct b a)) := by
     rw [mul_eq_dot_add_wedge hb_isv ha_isv, dot_vec hb_isv ha_isv]; simp only [sub, add, scalar, zero]; ext <;> ring
@@ -156,32 +156,32 @@ theorem reject_vec_eq {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha
 
 /-- The rejection of a vector from a vector is a vector: the vector minus its projection
     (`reject_vec_eq`), for `|a|² ≠ 0`. -/
-theorem isVector_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
+theorem isVector_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0) :
     IsVector (reject a b) := by
   rw [reject_vec_eq ha hb han]; exact hb.sub (isVector_proj ha hb)
 
 /-- **The projection and the rejection meet at a right angle**: `proj_a b · reject_a b = 0`, for vectors
     with `|a|² ≠ 0`. The projection is a number times `a`, and the rejection is ⊥ `a`. -/
-theorem proj_perp_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
+theorem proj_perp_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0) :
     dot (proj a b) (reject a b) = zero := by
   rw [dot_eq_zero_iff (isVector_proj ha hb) (isVector_reject ha hb han)]
-  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_normSq ha]; exact han
+  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]; exact han
   rw [reject_vec_eq ha hb han, scalarProduct_comm]
   nth_rewrite 2 [proj_vec_eq ha hb]
   rw [dot_s_vec hb ha, dot_s_vec ha ha]
   rw [scalarProduct_smul_right, ((dot_eq_zero_iff (hb.sub (isVector_proj ha hb)) ha).mp (reject_perp_dot ha hb ((dot_ne_zero_iff ha ha).mpr hdaa))), MulZeroClass.mul_zero]
 
--- twin: GacalcProofs.G3.normSq_eq_proj_add_reject
+-- twin: GacalcProofs.G3.magnitudeSquared_eq_proj_add_reject
 /-- **Pythagoras for the two parts of a vector** (𝒢₃; the book's `eq-pythagoras`):
     `|b|² = |proj_a b|² + |reject_a b|²`, for vectors with `|a|² ≠ 0`. The two parts are the legs of a
     right triangle (`proj_perp_reject`) and `b` is their sum. -/
-theorem normSq_eq_proj_add_reject {a b : G3} (ha : IsVector a) (hb : IsVector b)
-    (han : normSq a ≠ 0) : normSq b = normSq (proj a b) + normSq (reject a b) := by
+theorem magnitudeSquared_eq_proj_add_reject {a b : G3} (ha : IsVector a) (hb : IsVector b)
+    (han : magnitudeSquared a ≠ 0) : magnitudeSquared b = magnitudeSquared (proj a b) + magnitudeSquared (reject a b) := by
   have hp : IsVector (proj a b) := isVector_proj ha hb
   have hr : IsVector (reject a b) := isVector_reject ha hb han
   have hsum : add (proj a b) (reject a b) = b := by
     rw [reject_vec_eq ha hb han]; ext <;> simp only [add, sub] <;> ring
-  rw [← normSq_add_of_perp hp hr (proj_perp_reject ha hb han), hsum]
+  rw [← magnitudeSquared_add_of_perp hp hr (proj_perp_reject ha hb han), hsum]
 
 /-- **Projection of `c` ONTO the `a∧b` plane** (the book's construction): project `c` away
     from the plane's normal `n = dual(a∧b)` (a vector projection) and subtract — what's
@@ -254,7 +254,7 @@ theorem mul_biv_eq_inner_add_wedge {a B : G3} (ha : IsVector a) (hB : IsBivector
 /-- **Projection + rejection = identity** (object form): for a vector `a` and a plane bivector `B`
     (`|B|² ≠ 0`), `(A·B)B⁻¹ + (A∧B)B⁻¹ = A`. Put the two parts of `A B` back together and cancel the
     plane: `(A B) B⁻¹ = A (B B⁻¹) = A`. -/
-theorem project_add_reject {B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0) {a : G3} (ha : IsVector a) :
+theorem project_add_reject {B : G3} (hB : IsBivector B) (hBn : magnitudeSquared B ≠ 0) {a : G3} (ha : IsVector a) :
     add (project_onto B a) (reject B a) = a := by
   rw [project_onto_vb_eq ha hB, reject, ← GacalcProofs.G3.add_mul, ← mul_biv_eq_inner_add_wedge ha hB,
     GacalcProofs.G3.mul_assoc, mul_biv_inverse_self hB hBn, GacalcProofs.G3.mul_one]
@@ -265,10 +265,10 @@ theorem add_eq_left_sub (x y z : G3) (h : add x y = z) : x = sub z y := by
 
 /-- **Rejection from a plane = projection onto its normal** (object form): for a vector `c` and a plane
     bivector `B` (`|B|² ≠ 0`), `(c ∧ B) B⁻¹ = proj_{dual B} c`. -/
-theorem reject_eq_proj_normal {B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0) {c : G3} (hc : IsVector c) :
+theorem reject_eq_proj_normal {B : G3} (hB : IsBivector B) (hBn : magnitudeSquared B ≠ 0) {c : G3} (hc : IsVector c) :
     reject B c = proj (dual B) c := by
-  have hd1 : normSq B = B.c12 ^ 2 + B.c13 ^ 2 + B.c23 ^ 2 := by
-    rw [← normSq_biv, ← eq_bivector_of_isBivector hB]
+  have hd1 : magnitudeSquared B = B.c12 ^ 2 + B.c13 ^ 2 + B.c23 ^ 2 := by
+    rw [← magnitudeSquared_biv, ← eq_bivector_of_isBivector hB]
   -- the normal is a vector, so the projection onto it is a number times it
   rw [proj_vec_eq (isVector_dual_of_isBivector hB) hc, dot_s_vec hc (isVector_dual_of_isBivector hB), dot_s_vec (isVector_dual_of_isBivector hB) (isVector_dual_of_isBivector hB)]
   obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
@@ -283,7 +283,7 @@ theorem reject_eq_proj_normal {B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0
 
 /-- `project` onto a plane = `c −` (rejection from the plane) (object form) — a rearrangement of
     `project_add_reject`, for a vector `c` and a plane bivector `B` (`|B|² ≠ 0`). -/
-theorem project_eq_sub_reject {B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0) {c : G3} (hc : IsVector c) :
+theorem project_eq_sub_reject {B : G3} (hB : IsBivector B) (hBn : magnitudeSquared B ≠ 0) {c : G3} (hc : IsVector c) :
     project_onto B c = sub c (reject B c) :=
   add_eq_left_sub _ _ _ (project_add_reject hB hBn hc)
 
@@ -294,7 +294,7 @@ theorem project_eq_sub_reject {B : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0
     construction. Assembled from the two literal-bivector lemmas above (instantiated at `a∧b`), so it
     is just rewrites — no re-expansion. -/
 theorem proj_plane_eq_project_onto {a b c : G3} (ha : IsVector a) (hb : IsVector b) (hc : IsVector c)
-    (hn : normSq (wedge a b) ≠ 0) :
+    (hn : magnitudeSquared (wedge a b) ≠ 0) :
     proj_plane a b c = project_onto (wedge a b) c := by
   simp only [proj_plane]
   rw [← reject_eq_proj_normal (isBivector_wedge ha hb) hn hc,

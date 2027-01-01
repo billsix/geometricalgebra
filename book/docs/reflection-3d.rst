@@ -66,7 +66,7 @@ is minus either.
 The Lean proofs state the reflection across a vector as ``reflectVec_eq``, the plane-versus-normal
 identity as ``reflectPlane_eq_neg_reflectVec_dual``, the two equal products as
 ``biv_sandwich_eq_normal_sandwich`` and the length kept by the mirror as
-``normSq_reflectPlane``, all in ``proofs/GacalcProofs/Reflect.lean``. The
+``magnitudeSquared_reflectPlane``, all in ``proofs/GacalcProofs/Reflect.lean``. The
 companion notebook computes each form with symbolic coordinates.
 
 .. toctree::

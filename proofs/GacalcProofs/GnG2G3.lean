@@ -111,11 +111,11 @@ theorem toG1_reverse (A : Gn 1) : toG1 (reverse A) = G1.reverse (toG1 A) := by
     _ = G1.reverse (toG1 A) := rfl
 
 /-- `G1.lean` takes the plain-number part of `A*A~`, 𝒢ₙ of `A~*A`; they are the same number. -/
-theorem toG1_normSq (A : Gn 1) : G1.normSq (toG1 A) = normSq A := by
-  rw [normSq, scalar_mul_comm, G1.normSq, ← toG1_reverse, ← toG1_mul]; rfl
+theorem toG1_magnitudeSquared (A : Gn 1) : G1.magnitudeSquared (toG1 A) = magnitudeSquared A := by
+  rw [magnitudeSquared, scalar_mul_comm, G1.magnitudeSquared, ← toG1_reverse, ← toG1_mul]; rfl
 
 theorem toG1_magnitude (A : Gn 1) : G1.magnitude (toG1 A) = magnitude A := by
-  rw [G1.magnitude, toG1_normSq]; rfl
+  rw [G1.magnitude, toG1_magnitudeSquared]; rfl
 
 theorem toG1_scalarProduct (a b : Gn 1) : G1.scalarProduct (toG1 a) (toG1 b) = scalarProduct a b := by
   rw [G1.scalarProduct, ← toG1_mul]; rfl
@@ -380,11 +380,11 @@ theorem toG2_reverse (A : Gn 2) : toG2 (reverse A) = G2.reverse (toG2 A) := by
     _ = G2.reverse (toG2 A) := rfl
 
 /-- `G2.lean` takes the plain-number part of `A*A~`, 𝒢ₙ of `A~*A`; they are the same number. -/
-theorem toG2_normSq (A : Gn 2) : G2.normSq (toG2 A) = normSq A := by
-  rw [normSq, scalar_mul_comm, G2.normSq, ← toG2_reverse, ← toG2_mul]; rfl
+theorem toG2_magnitudeSquared (A : Gn 2) : G2.magnitudeSquared (toG2 A) = magnitudeSquared A := by
+  rw [magnitudeSquared, scalar_mul_comm, G2.magnitudeSquared, ← toG2_reverse, ← toG2_mul]; rfl
 
 theorem toG2_magnitude (A : Gn 2) : G2.magnitude (toG2 A) = magnitude A := by
-  rw [G2.magnitude, toG2_normSq]; rfl
+  rw [G2.magnitude, toG2_magnitudeSquared]; rfl
 
 theorem toG2_scalarProduct (a b : Gn 2) : G2.scalarProduct (toG2 a) (toG2 b) = scalarProduct a b := by
   rw [G2.scalarProduct, ← toG2_mul]; rfl
@@ -887,11 +887,11 @@ theorem toG3_reverse (A : Gn 3) : toG3 (reverse A) = G3.reverse (toG3 A) := by
     _ = G3.reverse (toG3 A) := rfl
 
 /-- `G3.lean` takes the plain-number part of `A*A~`, 𝒢ₙ of `A~*A`; they are the same number. -/
-theorem toG3_normSq (A : Gn 3) : G3.normSq (toG3 A) = normSq A := by
-  rw [normSq, scalar_mul_comm, G3.normSq, ← toG3_reverse, ← toG3_mul]; rfl
+theorem toG3_magnitudeSquared (A : Gn 3) : G3.magnitudeSquared (toG3 A) = magnitudeSquared A := by
+  rw [magnitudeSquared, scalar_mul_comm, G3.magnitudeSquared, ← toG3_reverse, ← toG3_mul]; rfl
 
 theorem toG3_magnitude (A : Gn 3) : G3.magnitude (toG3 A) = magnitude A := by
-  rw [G3.magnitude, toG3_normSq]; rfl
+  rw [G3.magnitude, toG3_magnitudeSquared]; rfl
 
 theorem toG3_scalarProduct (a b : Gn 3) : G3.scalarProduct (toG3 a) (toG3 b) = scalarProduct a b := by
   rw [G3.scalarProduct, ← toG3_mul]; rfl

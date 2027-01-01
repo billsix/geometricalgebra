@@ -203,8 +203,8 @@ volume_element
 # The number in it is the signed volume of the box the three vectors span, the
 # determinant $\det(\vec{\mathbf{w}}, \vec{\mathbf{p}}, \vec{\mathbf{q}})$, which gacalc
 # computes as `w.signed_volume(p, q)`. Proof that the squares agree:
-# `normSq_wedge3_eq_signedVolume_sq` in `proofs/GacalcProofs/Measures.lean`; for the
-# sign, (proof: to be written)
+# `magnitudeSquared_wedge3_eq_signedVolume_sq` in `proofs/GacalcProofs/Measures.lean`;
+# for the sign, (proof: to be written)
 
 # %%
 w.signed_volume(p, q)

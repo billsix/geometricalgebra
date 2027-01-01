@@ -200,7 +200,7 @@ are in each algebra's own file.
 | the grade of a blade | `Gn.rVectorPart_e_of_card`, `rVectorPart_e_of_card_ne` | `Gn.lean` |
 | linearity of the reverse | `Gn.reverse_add`, `reverse_sub`, `reverse_smul`, `reverse_one` | `Gn.lean` |
 | the reverse by grades (H&S eq. 1.19) | `Gn.reverse_eq_sum_rVectorPart` | `Gn.lean` |
-| change of representation | `Gn.toG2_add`/`_sub`/`_neg`/`_smul` (`rfl`), `toG2_mul`, `toG2_one`, `toG2_reverse`, `toG2_normSq`, `toG2_magnitude`, `toG2_scalarProduct`, `toG2_rVectorPart`, `toG2_outer`, `toG2_inner`, `toG2_dot`, `toG2_e1`, `toG2_e2`, `toG2_e12`, `toG2_vec`, `isVector_toG2`, `isVector_ofG2`, and the `toG1_` and `toG3_` sets | `GnG2G3.lean` |
+| change of representation | `Gn.toG2_add`/`_sub`/`_neg`/`_smul` (`rfl`), `toG2_mul`, `toG2_one`, `toG2_reverse`, `toG2_magnitudeSquared`, `toG2_magnitude`, `toG2_scalarProduct`, `toG2_rVectorPart`, `toG2_outer`, `toG2_inner`, `toG2_dot`, `toG2_e1`, `toG2_e2`, `toG2_e12`, `toG2_vec`, `isVector_toG2`, `isVector_ofG2`, and the `toG1_` and `toG3_` sets | `GnG2G3.lean` |
 
 **`Gn.Dim1`, `Gn.Dim2` and `Gn.Dim3`** are namespaces for the facts whose names would
 collide: the basis products and `vector_eq_coords` have the same name in each. Opening
@@ -226,7 +226,7 @@ symmetric differences, a `simp only` with the four signs, then `push_cast; ring`
 | the inner product, any grades | `inner`; `inner_vec` | `inner`, `inner_table` | `toG2_inner`, `inner_vec_coords` | chains, `n = 1, 2, 3` |
 | `a*b = a·b + a∧b` | `Gn.mul_eq_dot_add_wedge` | `G2.mul_eq_dot_add_wedge`, `G3.mul_eq_dot_add_wedge` | `toG2_mul_of_vectors`, `toG3_mul_of_vectors` | chains across, `n = 2, 3`; the `G2` and `G3` theorems keep their own coordinate proofs |
 | the reverse | `reverse`, `reverse_eq_sum_rVectorPart`, `reverse_mul` | `reverse`, `reverse_table`, `reverse_mul` | `toG2_reverse` and its twins | chains, `n = 1, 2, 3` |
-| `\|A\|²`, the magnitude | `normSq`, `normSq_eq_sum` | `G2.normSq`, `normSq_eq_sum_sq` | `toG2_normSq`, `toG2_magnitude` | links exist, and `toG2_normSq` is already four rewrites |
+| `\|A\|²`, the magnitude | `magnitudeSquared`, `magnitudeSquared_eq_sum` | `G2.magnitudeSquared`, `magnitudeSquared_eq_sum_sq` | `toG2_magnitudeSquared`, `toG2_magnitude` | links exist, and `toG2_magnitudeSquared` is already four rewrites |
 | `I²` | `Gn.I_sq` | `G1.I_sq`, `G2.I_sq`, `G3.I_sq` | `toG2 I = G2.I` missing | one link missing |
 | Lagrange, Cauchy–Schwarz | `Gn.lagrange`, `abs_scalarProduct_le` | `lagrange_2d`, `lagrange_property` | the dot and wedge links | after those |
 | the angle's cosine and sine | `scalarProduct_eq_magnitude_mul_cos`, `magnitude_wedge_eq_magnitude_mul_sin` | `cosine`, `absSin` | `cosine_toG2`, `absSin_toG2` and the `toG3` pair | exist, as `rw` then `field_simp` |

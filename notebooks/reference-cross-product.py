@@ -127,7 +127,7 @@ sympy.simplify(sympy.sympify(cross.dot(q).scalar_part()))
 # %% [markdown]
 # Its length is the area of the parallelogram:
 # $|\vec{\mathbf{p}} \times \vec{\mathbf{q}}| = |\vec{\mathbf{p}} \wedge \vec{\mathbf{q}}|$.
-# Proof: `normSq_dual_of_isBivector` in `proofs/GacalcProofs/Reflect.lean`.
+# Proof: `magnitudeSquared_dual_of_isBivector` in `proofs/GacalcProofs/Reflect.lean`.
 
 # %% [markdown]
 # The order matters: $\vec{\mathbf{q}} \times \vec{\mathbf{p}}

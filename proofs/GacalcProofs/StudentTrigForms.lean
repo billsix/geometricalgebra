@@ -16,9 +16,9 @@ import GacalcProofs.G3
 
     **Stated over objects, with a nonzero guard.** Each theorem takes vectors/multivectors
     (`IsVector`), not coefficient tuples ("use coordinates only when needed" — see `CLAUDE.md` and
-    `lean-ga-proof-architecture.md`), and carries a nonzero hypothesis (`normSq a ≠ 0`, i.e. the input
+    `lean-ga-proof-architecture.md`), and carries a nonzero hypothesis (`magnitudeSquared a ≠ 0`, i.e. the input
     is not the zero vector). The guard is what makes the trig form **faithful**: see below. For a result
-    about a plane normal or a cross product the guard is the nondegenerate plane, `normSq (wedge a b) ≠
+    about a plane normal or a cross product the guard is the nondegenerate plane, `magnitudeSquared (wedge a b) ≠
     0`, which also keeps the normal itself from being the zero vector.
 
     ## Why the cosine form RESTS ON the dot form, and why the nonzero guard matters
@@ -47,7 +47,7 @@ namespace GacalcProofs.G2
 -- twin: GacalcProofs.G2.dual_perp
 /-- **The dual of a vector is perpendicular to it**, as a student sees it: the cosine of the angle
     between `v*` and `v` is 0. For a nonzero vector `v`. -/
-theorem dual_perp {v : G2} (hv : IsVector v) (_hv0 : normSq v ≠ 0) :
+theorem dual_perp {v : G2} (hv : IsVector v) (_hv0 : magnitudeSquared v ≠ 0) :
     cosine (dual v) v = 0 := by
   simp only [cosine_vec (isVector_dual hv) hv, dot_s_vec (isVector_dual hv) hv, ((dot_eq_zero_iff (isVector_dual hv) hv).mp (dual_perp_dot hv)), zero_div]
 
@@ -85,13 +85,13 @@ namespace GacalcProofs.G3
     plane (`|a∧b|² ≠ 0`): when `a ∥ b` the cross product is the zero vector and the cosine is the
     meaningless `0/0`, so the gate is the nondegenerate plane, not just `a, b ≠ 0`. -/
 theorem cross_perp_left {a b : G3} (ha : IsVector a) (hb : IsVector b)
-    (_hab : normSq (wedge a b) ≠ 0) : cosine (cross a b) a = 0 := by
+    (_hab : magnitudeSquared (wedge a b) ≠ 0) : cosine (cross a b) a = 0 := by
   simp only [cosine_vec (isVector_cross ha hb) ha, dot_s_vec (isVector_cross ha hb) ha, ((dot_eq_zero_iff (isVector_cross ha hb) ha).mp (cross_perp_left_dot ha hb)), zero_div]
 
 /-- **The cross product is perpendicular to its right factor** (cosine 0) — for vectors that span a
     plane (`|a∧b|² ≠ 0`; see `cross_perp_left`). -/
 theorem cross_perp_right {a b : G3} (ha : IsVector a) (hb : IsVector b)
-    (_hab : normSq (wedge a b) ≠ 0) : cosine (cross a b) b = 0 := by
+    (_hab : magnitudeSquared (wedge a b) ≠ 0) : cosine (cross a b) b = 0 := by
   simp only [cosine_vec (isVector_cross ha hb) hb, dot_s_vec (isVector_cross ha hb) hb, ((dot_eq_zero_iff (isVector_cross ha hb) hb).mp (cross_perp_right_dot ha hb)), zero_div]
 
 /-- **The rejection is perpendicular to what it was rejected from** (cosine 0), 3D — for vectors
@@ -103,10 +103,10 @@ theorem reject_perp {a b : G3} (ha : IsVector a) (hb : IsVector b) (haa : dot a 
 
 /-- **Parallel vectors have sine 0**: `sin(a, k·a) = 0` — the outer product of a (nonzero) vector and
     a scalar multiple of it vanishes, so the sine of the angle between them is 0. -/
-theorem parallel_smul {a : G3} (ha : IsVector a) (_ha0 : normSq a ≠ 0) (k : ℝ) :
+theorem parallel_smul {a : G3} (ha : IsVector a) (_ha0 : magnitudeSquared a ≠ 0) (k : ℝ) :
     absSin a (smul k a) = 0 := by
   have hm : magnitude (wedge a (smul k a)) = 0 := by
-    rw [wedge_parallel_smul ha k]; simp [magnitude, normSq, mul_table, reverse_table, zero]
+    rw [wedge_parallel_smul ha k]; simp [magnitude, magnitudeSquared, mul_table, reverse_table, zero]
   simp only [absSin, hm, zero_div]
 
 /-- **Area = |a|*|b|*sin(θ)** — the student's area-of-a-parallelogram formula, from `area = |a∧b|`
@@ -120,13 +120,13 @@ theorem area_eq_mag_mul_sin (a b : G3) (ha : magnitude a ≠ 0) (hb : magnitude 
 /-- **The plane normal `(a ∧ b)*` is perpendicular to each spanning vector** (cosine 0), left — for
     vectors that span a plane (`|a∧b|² ≠ 0`; otherwise the normal is zero and the cosine is `0/0`). -/
 theorem dual_wedge_perp_left {a b : G3} (ha : IsVector a) (hb : IsVector b)
-    (_hab : normSq (wedge a b) ≠ 0) :
+    (_hab : magnitudeSquared (wedge a b) ≠ 0) :
     cosine (dual (wedge a b)) a = 0 := by
   simp only [cosine_vec (isVector_dual_of_isBivector (isBivector_wedge ha hb)) ha, dot_s_vec (isVector_dual_of_isBivector (isBivector_wedge ha hb)) ha, ((dot_eq_zero_iff (isVector_dual_of_isBivector (isBivector_wedge ha hb)) ha).mp (dual_wedge_perp_left_dot ha hb)), zero_div]
 
 /-- …and to the right spanning vector (cosine 0) — for vectors that span a plane (`|a∧b|² ≠ 0`). -/
 theorem dual_wedge_perp_right {a b : G3} (ha : IsVector a) (hb : IsVector b)
-    (_hab : normSq (wedge a b) ≠ 0) :
+    (_hab : magnitudeSquared (wedge a b) ≠ 0) :
     cosine (dual (wedge a b)) b = 0 := by
   simp only [cosine_vec (isVector_dual_of_isBivector (isBivector_wedge ha hb)) hb, dot_s_vec (isVector_dual_of_isBivector (isBivector_wedge ha hb)) hb, ((dot_eq_zero_iff (isVector_dual_of_isBivector (isBivector_wedge ha hb)) hb).mp (dual_wedge_perp_right_dot ha hb)), zero_div]
 

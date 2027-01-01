@@ -261,9 +261,9 @@ theorem reverse_table (a : G1) : reverse a = ⟨a.s, a.c1⟩ := by
 
 /-! ### Magnitude (squared is the primitive) -/
 
-noncomputable def normSq (a : G1) : ℝ := (mul a (reverse a)).s
+noncomputable def magnitudeSquared (a : G1) : ℝ := (mul a (reverse a)).s
 
-noncomputable def magnitude (a : G1) : ℝ := Real.sqrt (normSq a)
+noncomputable def magnitude (a : G1) : ℝ := Real.sqrt (magnitudeSquared a)
 
 /-! ### The scalar product, the dual, and the inverse -/
 
@@ -274,7 +274,7 @@ noncomputable def scalarProduct (a b : G1) : ℝ := (mul a b).s
 
 noncomputable def dual (a : G1) : G1 := mul a I_inv
 
-noncomputable def inverse (a : G1) : G1 := smul (1 / normSq a) (reverse a)
+noncomputable def inverse (a : G1) : G1 := smul (1 / magnitudeSquared a) (reverse a)
 
 /-! ### The multiplication table and the pseudoscalar sign (I² = +1) -/
 
@@ -447,11 +447,11 @@ theorem vec_mul_eq_dot_add_wedge {a b : G1} (ha : IsVector a) (hb : IsVector b) 
   ext <;> simp only [add, zero] <;> ring
 
 /-- `|x|²` of the vector `x e₁` is `x²`. -/
-theorem normSq_vec (x : ℝ) : normSq (vec x) = x ^ 2 := by simp only [normSq, mul_table, reverse_table, vec]; ring
+theorem magnitudeSquared_vec (x : ℝ) : magnitudeSquared (vec x) = x ^ 2 := by simp only [magnitudeSquared, mul_table, reverse_table, vec]; ring
 
 /-- `|x e₁| = |x|`. -/
 theorem magnitude_vec (x : ℝ) : magnitude (vec x) = |x| := by
-  rw [magnitude, normSq_vec, Real.sqrt_sq_eq_abs]
+  rw [magnitude, magnitudeSquared_vec, Real.sqrt_sq_eq_abs]
 
 /-- The dual of a vector is a scalar (grade `1 ↦ 0`): `(x e₁) I⁻¹ = x`. -/
 theorem dual_vec {a : G1} (ha : IsVector a) : dual a = smul a.c1 one := by
@@ -459,10 +459,10 @@ theorem dual_vec {a : G1} (ha : IsVector a) : dual a = smul a.c1 one := by
   simp only [dual, mul_table, I_inv, e_1, smul, one, ha]; ext <;> ring
 
 /-- A nonzero vector times its inverse is `1`. -/
-theorem mul_vec_inverse_self {a : G1} (ha : IsVector a) (han : normSq a ≠ 0) :
+theorem mul_vec_inverse_self {a : G1} (ha : IsVector a) (han : magnitudeSquared a ≠ 0) :
     mul a (inverse a) = one := by
   unfold IsVector at ha
-  have hn : normSq a = a.c1 ^ 2 := by simp only [normSq, mul_table, reverse_table, ha]; ring
+  have hn : magnitudeSquared a = a.c1 ^ 2 := by simp only [magnitudeSquared, mul_table, reverse_table, ha]; ring
   rw [hn] at han
   have hc : a.c1 ≠ 0 := fun h => han (by rw [h]; ring)
   simp only [inverse, hn, mul_table, smul, reverse_table, one, ha]

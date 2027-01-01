@@ -775,8 +775,8 @@ class Frame:
         (``frame_coefficients_triangular``), it rebuilds each ``v_i``
         (``rebuild_second``, ``rebuild_third``), and ``|w_i|² * |A_{i-1}|² = |A_i|²``
         with ``A_i = v_1 ∧ … ∧ v_i``, so the ``|w_i|²`` multiply to the squared volume
-        (``normSq_reject_mul``, ``normSq_reject_line_mul``,
-        ``normSq_reject_plane_mul``, ``prod_normSq_orthogonal``).
+        (``magnitudeSquared_reject_mul``, ``magnitudeSquared_reject_line_mul``,
+        ``magnitudeSquared_reject_plane_mul``, ``prod_magnitudeSquared_orthogonal``).
 
         Returns:
             tuple[tuple[Real, ...], ...]: one row per original vector, one entry per

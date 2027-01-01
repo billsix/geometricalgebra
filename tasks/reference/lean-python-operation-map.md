@@ -48,7 +48,7 @@ operations whose coordinate forms are in files those two do not import).
 | `inner_product`, `dot` | p. 6, 1.21a | `inner`, `dot` | `inner`, `dot` | `toG1_inner` … `toG3_dot`, all | complete |
 | `scalar_product` | p. 13, 1.44 | `scalarProduct` | `scalarProduct` | `toG1_scalarProduct`, `toG2_…`, `toG3_…`, all | complete |
 | `left_contraction`, `right_contraction` | (Taylor 2021 p. 103) | `leftContraction`, `rightContraction` (`GnOperations.lean`) | — / `leftContraction`, `rightContraction` in `G2` and `G3`, each the sum over the grades written out (`Contractions.lean`) | `toG2_leftContraction`, `toG2_rightContraction`, `toG3_leftContraction`, `toG3_rightContraction`, all | complete; the theorems about them (`_of_grades`, `_vec_vec`, …) are stated in `G3` only |
-| `magnitude_squared`, `magnitude` | p. 13, 1.49 | `normSq`, `magnitude` | `normSq`, `magnitude` | `toG1_normSq` … `toG3_magnitude`, all | name: `normSq` against `magnitude_squared`; the coordinate forms write `A*Ã` where H&S and `Gn` write `Ã*A` |
+| `magnitude_squared`, `magnitude` | p. 13, 1.49 | `magnitudeSquared`, `magnitude` | `magnitudeSquared`, `magnitude` | `toG1_magnitudeSquared` … `toG3_magnitude`, all | the coordinate forms write `A*Ã` where H&S and `Gn` write `Ã*A` |
 | `normalize` |  | `normalize` (`GnOperations.lean`) | — / `normalize` (`ProjectionRotation2D.lean`, `ProjectionRotation3D.lean`) | `toG2_normalize`, `toG3_normalize`, all | complete |
 | `inverse` |  | `inverse` | `inverse` (`G1.lean`, `Sandwich.lean`) | `toG1_inverse`, `toG2_inverse`, `toG3_inverse`, all | complete |
 | `dual` |  | `dual` | `dual` | `toG1_dual`, `toG2_dual`, `toG3_dual`, all | complete |
@@ -93,7 +93,7 @@ operations whose coordinate forms are in files those two do not import).
 | `prefix_blades`, `all_wedged_except_the_kth` | p. 27, 3.1 | `wedgeList` of a prefix | written out | none | no `Gn` name |
 | `make_orthogonal_frame` and its two Hestenes forms | p. 27 | none | `reject` of each vector, written out | none | no `Gn` |
 | `Frame.to_invertible_function` (`forward`, the two inverses) |  | `frameMap`, `invReciprocal` of a frame `Fin n → Gn n`; none for the peel | — / `frameMap`, `invReciprocal`, `peelLast`, `peelMid`, `peelFirst`, `invPeel` | `toG2_frameMap`, `toG2_invReciprocal`, `toG3_frameMap`, `toG3_invReciprocal`, all | the peel inverse has no `Gn` form; it needs the orthogonal frame in `Gn` first |
-| `are_linearly_independent`, `is_frame` | p. 27 | none (`wedgeList … ≠ 0` in statements) | `normSq (wedge a1 a2) ≠ 0` in statements | none | a predicate, stated as hypotheses |
+| `are_linearly_independent`, `is_frame` | p. 27 | none (`wedgeList … ≠ 0` in statements) | `magnitudeSquared (wedge a1 a2) ≠ 0` in statements | none | a predicate, stated as hypotheses |
 
 ## Lean definitions with no Python operation
 
@@ -121,8 +121,7 @@ same name.
   `is_r_vector` (homogeneous of some one grade) and the scalar case of `exp` have no
   Lean form at all.
 - **Names that differ from Python's:** `bisector` (`halfway_vector`),
-  `proj`/`project_onto` (`project`), `reflectVec`/`reflectPlane` (`reflect`), `normSq`
-  (`magnitude_squared`).
+  `proj`/`project_onto` (`project`), `reflectVec`/`reflectPlane` (`reflect`).
 - **`G1`** has the algebra and its ties, and none of the operations of the later files.
 - **`G3.project_onto` is `G3.proj` with another name:** both are
   `mul (inner b a) (inverse a)`, and each has its own tie to `Gn.project`.

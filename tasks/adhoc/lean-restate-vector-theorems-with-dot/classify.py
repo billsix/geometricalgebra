@@ -50,7 +50,7 @@ class Form(enum.Enum):
 LAW_NAME: re.Pattern[str] = re.compile(r"scalarProduct_(comm|(add|sub|smul)_(left|right))")
 # A theorem whose subject is the scalar product of any two multivectors, e.g.
 # "toG2_scalarProduct", "scalarProduct_eq_rVectorPart_zero",
-# "normSq_eq_scalarProduct_reverse", "scalarProduct_reverse_conj".
+# "magnitudeSquared_eq_scalarProduct_reverse", "scalarProduct_reverse_conj".
 SCALAR_PRODUCT_NAME: re.Pattern[str] = re.compile(
     r"toG\d_scalarProduct|scalarProduct_eq_rVectorPart_zero|scalarProduct_reverse"
 )

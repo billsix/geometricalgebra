@@ -85,10 +85,10 @@ and `python tools/check_one_step_proofs.py` finds no fault.
   `Gn.scalarProduct_eq_magnitude_mul_cos`, `Gn.scalarProduct_eq_zero_of_mem_span` and
   `Gn.cosine_vec`, which also lack a vector hypothesis on one operand. Question 1.
 - **`G3.scalarProduct_reject_plane_reject_line`** (`ReciprocalFrame3D.lean`): the
-  evidence that `reject a1 a2` is a vector needs `normSq_ne_zero_of_wedge_left`, proved
-  in `ProjectionRotation3D.lean`, which imports `ReciprocalFrame3D.lean`. Move that
-  theorem down to `G3.lean` or `Projection3D.lean`, then run
-  `restate.py ReciprocalFrame3D.lean`.
+  evidence that `reject a1 a2` is a vector needs
+  `magnitudeSquared_ne_zero_of_wedge_left`, proved in `ProjectionRotation3D.lean`, which
+  imports `ReciprocalFrame3D.lean`. Move that theorem down to `G3.lean` or
+  `Projection3D.lean`, then run `restate.py ReciprocalFrame3D.lean`.
 - **Five definitions** that use `scalarProduct` on what the book takes as vectors:
   `frameMap`, `invReciprocal`, `peelLast`, `peelMid`, `peelFirst`
   (`ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean`). Each takes any multivector, so

@@ -31,14 +31,14 @@ implementation.
     four a `_table` theorem that proves its coordinate form; the basis blades as genuine
     elements with their multiplication table, `I² = −1`, `scalarProduct` (the scalar
     part of the product, Python's `scalar_product`), `dual = A*I⁻¹`,
-    `normSq`/`magnitude`, the **algebra laws stated with each algebra** (associativity,
-    two-sided distributivity, identity, scalar laws, ⊥ vectors anticommute), the grade
-    predicates `IsVector`/`IsBivector`/`IsTrivector`; `Lagrange.lean` (the real-number
-    Lagrange identity 2D/3D); `GradeProjection.lean` (`evenPart`/`oddPart` and the laws
-    of the grade part `rVectorPart`, idempotent + complete; `rVectorPart` itself is
-    defined in each algebra's file, above `wedge`, which is the sum over grades written
-    out); `Contractions.lean` (Taylor's left/right contraction, grade 0 included, vs
-    Hestenes — 𝒢₃).
+    `magnitudeSquared`/`magnitude`, the **algebra laws stated with each algebra**
+    (associativity, two-sided distributivity, identity, scalar laws, ⊥ vectors
+    anticommute), the grade predicates `IsVector`/`IsBivector`/`IsTrivector`;
+    `Lagrange.lean` (the real-number Lagrange identity 2D/3D); `GradeProjection.lean`
+    (`evenPart`/`oddPart` and the laws of the grade part `rVectorPart`, idempotent +
+    complete; `rVectorPart` itself is defined in each algebra's file, above `wedge`,
+    which is the sum over grades written out); `Contractions.lean` (Taylor's left/right
+    contraction, grade 0 included, vs Hestenes — 𝒢₃).
   - *Angles and trig:* `Rotation2D.lean` (2D from sin/cos: the product enacts rotation
     one-sided by the full-angle `fullAngleRotor`, unit-vector product = that rotor of
     the angle; the half-angle `rotor` sandwich `R v R̃`, proven equal to the one-sided
@@ -54,16 +54,16 @@ implementation.
     two vectors: bisector `h`, `R = b * a + |a| * |b|`, `R * a = |a| * h`);
     `Sandwich.lean` (`inverse`, `sandwich`, `IsEvenVersor` (even, any magnitude) and
     `IsRotor` (unit versor: `R⁻¹ = R̃`, so `sandwich R v = R v R̃`); `R*R̃ = |R|²*1`;
-    the reverse-sandwich scalings of dot/normSq/wedge for ANY multivector; the sandwich
-    is an isometry — dot, length, wedge, hence angles; carries `a` to `b`; fixes its own
-    plane bivector and normal; rotations compose by multiplying versors; reverse is an
-    anti-automorphism; blade inverses); `Exp.lean` (the closed-form bivector exponential
-    is a rotor, `IsRotor`); `RotateFromTo2D.lean` (𝒢₂: the book's rotation from the
-    direction of `a` to the direction of `b`, built from cosine and sine read off the
-    two vectors, with no angle named); `Bootstrap2D.lean` (𝒢₂: the book's Part III
-    through the product — `proj_a b = (b·a)*a⁻¹`, `a*proj_a b = a·b`, `a*rej_a b = a∧b`,
-    and the rotation from `a` to `b` as `v*(â*b̂)`); `Rotor.lean` (the versor chain
-    re-done with the reverse sandwich:
+    the reverse-sandwich scalings of dot/magnitudeSquared/wedge for ANY multivector; the
+    sandwich is an isometry — dot, length, wedge, hence angles; carries `a` to `b`;
+    fixes its own plane bivector and normal; rotations compose by multiplying versors;
+    reverse is an anti-automorphism; blade inverses); `Exp.lean` (the closed-form
+    bivector exponential is a rotor, `IsRotor`); `RotateFromTo2D.lean` (𝒢₂: the book's
+    rotation from the direction of `a` to the direction of `b`, built from cosine and
+    sine read off the two vectors, with no angle named); `Bootstrap2D.lean` (𝒢₂: the
+    book's Part III through the product — `proj_a b = (b·a)*a⁻¹`, `a*proj_a b = a·b`,
+    `a*rej_a b = a∧b`, and the rotation from `a` to `b` as `v*(â*b̂)`); `Rotor.lean`
+    (the versor chain re-done with the reverse sandwich:
     `rotorFromVectors = normalize ∘ versorFromVectors` is a rotor, the bridge
     `(R/|R|) v (R/|R|)~ = R v R⁻¹` for every `R`, hence the rotor sandwich =
     `projRotation`, carries `a` to `b`, isometry; Lagrange gives

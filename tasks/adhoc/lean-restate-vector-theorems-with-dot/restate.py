@@ -176,29 +176,29 @@ def evidence(operand: str, context: Context) -> str:
             vectors_of_plane: str = " ".join(
                 evidence(vector, context) for vector in [*plane, arguments[1]]
             )
-            nonzero: str = f"normSq (wedge {plane[0]} {plane[1]}) ≠ 0"
+            nonzero: str = f"magnitudeSquared (wedge {plane[0]} {plane[1]}) ≠ 0"
             if nonzero in context.hypotheses:
                 return f"(isVector_reject_plane {vectors_of_plane} {context.hypotheses[nonzero]})"
-            volume: str = hypothesis(f"normSq (vol3 {plane[0]} {plane[1]} {arguments[1]}) ≠ 0")
+            volume: str = hypothesis(f"magnitudeSquared (vol3 {plane[0]} {plane[1]} {arguments[1]}) ≠ 0")
             return (
                 f"(isVector_reject_plane {vectors_of_plane}"
                 f" (frame_nonzero {vectors_of_plane} {volume}).1)"
             )
         case ("reject", _, 2):
             pair: str = f"{evidence(arguments[0], context)} {evidence(arguments[1], context)}"
-            if f"normSq {arguments[0]} ≠ 0" in context.hypotheses:
+            if f"magnitudeSquared {arguments[0]} ≠ 0" in context.hypotheses:
                 return (
-                    f"(isVector_reject {pair} {context.hypotheses[f'normSq {arguments[0]} ≠ 0']})"
+                    f"(isVector_reject {pair} {context.hypotheses[f'magnitudeSquared {arguments[0]} ≠ 0']})"
                 )
             if context.algebra == "G2":
-                area: str = hypothesis(f"normSq (wedge {arguments[0]} {arguments[1]}) ≠ 0")
+                area: str = hypothesis(f"magnitudeSquared (wedge {arguments[0]} {arguments[1]}) ≠ 0")
                 return f"(isVector_reject_of_frame {pair} {area})"
-            # In G3, the frame's volume hypothesis "normSq (vol3 a1 a2 a3) ≠ 0" names the
+            # In G3, the frame's volume hypothesis "magnitudeSquared (vol3 a1 a2 a3) ≠ 0" names the
             # third vector: group 1.
             proposition: str
             for proposition in context.hypotheses:
                 third: re.Match[str] | None = re.fullmatch(
-                    rf"normSq \(vol3 {re.escape(arguments[0])} {re.escape(arguments[1])} (\w+)\) ≠ 0",
+                    rf"magnitudeSquared \(vol3 {re.escape(arguments[0])} {re.escape(arguments[1])} (\w+)\) ≠ 0",
                     proposition,
                 )
                 if third:
@@ -234,7 +234,7 @@ def evidence(operand: str, context: Context) -> str:
             return (
                 f"(isVector_{function} {evidence(arguments[0], context)}"
                 f" {evidence(arguments[1], context)}"
-                f" {hypothesis(f'normSq (wedge {arguments[0]} {arguments[1]}) ≠ 0')})"
+                f" {hypothesis(f'magnitudeSquared (wedge {arguments[0]} {arguments[1]}) ≠ 0')})"
             )
         case ("recip1" | "recip2" | "recip3", "G3", 3):
             frame: str = " ".join(arguments)
@@ -242,7 +242,7 @@ def evidence(operand: str, context: Context) -> str:
             return (
                 "(isVector_recip "
                 + " ".join(evidence(argument, context) for argument in arguments)
-                + f" {hypothesis(f'normSq (vol3 {frame}) ≠ 0')}){projection}"
+                + f" {hypothesis(f'magnitudeSquared (vol3 {frame}) ≠ 0')}){projection}"
             )
         case ("comb", "G3", 6):
             return "(isVector_comb " + " ".join(
@@ -375,7 +375,7 @@ def restate(declaration: inventory.Declaration) -> tuple[str, str, Signature] | 
     context: Context = Context(
         vectors={vector: hypothesis for hypothesis, vector in VECTOR_BINDER.findall(statement)},
         hypotheses={
-            # "(han : normSq a ≠ 0)": the proposition, then the name.
+            # "(han : magnitudeSquared a ≠ 0)": the proposition, then the name.
             statement[start + 1 : end - 1].partition(" : ")[2]: names[0]
             for start, end, names in binders(statement)
             if len(names) == 1

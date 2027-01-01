@@ -22,7 +22,7 @@ variable {n : ℕ}
 /-! ## Mathlib's angle -/
 
 theorem magnitude_vec (x : EuclideanSpace ℝ (Fin n)) : magnitude (vec x) = ‖x‖ := by
-  rw [magnitude, normSq_vec, EuclideanSpace.norm_eq]; simp
+  rw [magnitude, magnitudeSquared_vec, EuclideanSpace.norm_eq]; simp
 
 /-- **The triangle's angle is Mathlib's angle**, so a theorem about either is about the other. -/
 theorem isAngleBetween_iff_angle {x y : EuclideanSpace ℝ (Fin n)} (hx : x ≠ 0) (hy : y ≠ 0)
@@ -66,7 +66,7 @@ noncomputable def vecLinear : (Fin n → ℝ) →ₗ[ℝ] Gn n where
 noncomputable def ofClifford : CliffordAlgebra (Q n) →ₐ[ℝ] Gn n :=
   CliffordAlgebra.lift (Q n) ⟨vecLinear, fun x => by
     change vec x * vec x = _
-    rw [vec_mul_self (isVector_vec x), normSq_vec, Algebra.algebraMap_eq_smul_one]
+    rw [vec_mul_self (isVector_vec x), magnitudeSquared_vec, Algebra.algebraMap_eq_smul_one]
     congr 1
     simp [Q, QuadraticMap.weightedSumSquares_apply, pow_two]⟩
 

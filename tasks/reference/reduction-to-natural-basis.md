@@ -193,7 +193,7 @@ arc end to end in six short pages, proofs and little prose, each with a sympy no
 
 | Page | Step | Lean |
 | -- | -- | -- |
-| `bootstrap-rotation.rst` | the base case first, the quarter turn `R_{π/2}(x) = (−x₂, x₁)` (`eq-bootstrap-quarter-turn`); then rotation from precalculus, `cos(θ) * v + sin(θ) * R_{π/2}(v)` | `NaturalBasis2D` `rot90`, `rotPlane_vec_eq_blend`; `Rotation2D` `rot_vec`/`rot_normSq`/`rot_add` |
+| `bootstrap-rotation.rst` | the base case first, the quarter turn `R_{π/2}(x) = (−x₂, x₁)` (`eq-bootstrap-quarter-turn`); then rotation from precalculus, `cos(θ) * v + sin(θ) * R_{π/2}(v)` | `NaturalBasis2D` `rot90`, `rotPlane_vec_eq_blend`; `Rotation2D` `rot_vec`/`rot_magnitudeSquared`/`rot_add` |
 | `bootstrap-projection.rst` | base cases `proj_{e₁}(x) = x₁ * e₁`, `rej_{e₁}(x) = x₂ * e₂`; then `proj_a(x)`, `rej_a(x)` = rotate `a` to the `e₁` axis, apply the base case, rotate back | `NaturalBasis2D` `proj_onto_x_axis`/`reject_onto_x_axis` (base cases), `projectNB_eq_proj`/`rejectNB_eq_reject`/`proj_rotPlane_equivariant` (stated `a` onto `b`) |
 | `bootstrap-rotation-from-projection.rst` | the rotation from `a` to `b` of **every** `v`, one triangle drawn twice: `b` measured against `a` gives `cos(θ)`, `sin(θ)`; the same triangle on `v` is `y = cos(θ) * x + sin(θ) * R_{π/2}(x)`; equals `(R_b^{e₁})⁻¹ ∘ R_a^{e₁}`; only directions matter | `Bootstrap2D` `rotPlane_fromTo_eq_rotateFromToProj`, `rotateFromToProj_eq_unalign_align`/`_preserves_dot`/`_smul_smul`/`_normalize`; `RotateFromTo2D` `bprime_coords`/`rotateFromTo_collapse` |
 | `bootstrap-product.rst` | `a * b = \|a\| * (b'₁ + b'₂ * e₁₂)`, with `b'` = `b` measured with `a` rotated onto `e₁` (Step 2); then, as results, `a · b = a * proj_a(b)`, `a ∧ b = a * rej_a(b)`, and the mirrors `b * proj_b(a) = a · b`, `b * rej_b(a) = −(a ∧ b)` | `NaturalBasis2D` `mul_eq_magnitude_smul_alignNB`; `G2` `mul_eq_dot_add_wedge`; `Bootstrap2D` `mul_proj_eq_dot`/`mul_reject_eq_wedge`/`mul_eq_mul_proj_add_mul_reject`/`mul_proj_symm`/`mul_reject_antisymm` |
@@ -338,13 +338,15 @@ from project/reject), so non-circular; no versor. It carries from→to
 (`projRotation_carries_from_to`, `projRotation f t f = (|f|/|t|) * t`) and fixes the ⊥
 part (`projRotation_perp`), closing the arc. Its two deep properties:
 
-- **Isometry** (`projRotation_isometry`, `normSq (projRotation f t v) = normSq v`, for
-  nondegenerate `f`, `t`). `magnitude² = normSq` (`normSq_mul_vec`,
-  `|Ma|² = |a|² * |M|²`) squares away every `1/√(normSq f·normSq t)` once the two unit
-  scalars are pulled out of the in-plane term as one `smul (1/(|f| * |t|))`, and the
-  in-plane×⊥ cross term is killed structurally by orthogonality (`inplane_perp_reject`,
-  `project_perp_reject`), not by `ring` — no Lagrange needed. Scaffold: `normSq_add`
-  (polarization), `normSq_add_of_orthogonal` (Pythagoras), `normSq_mul_vec`,
+- **Isometry** (`projRotation_isometry`,
+  `magnitudeSquared (projRotation f t v) = magnitudeSquared v`, for nondegenerate `f`,
+  `t`). `magnitude² = magnitudeSquared` (`magnitudeSquared_mul_vec`,
+  `|Ma|² = |a|² * |M|²`) squares away every `1/√(magnitudeSquared f·magnitudeSquared t)`
+  once the two unit scalars are pulled out of the in-plane term as one
+  `smul (1/(|f| * |t|))`, and the in-plane×⊥ cross term is killed structurally by
+  orthogonality (`inplane_perp_reject`, `project_perp_reject`), not by `ring` — no
+  Lagrange needed. Scaffold: `magnitudeSquared_add` (polarization),
+  `magnitudeSquared_add_of_orthogonal` (Pythagoras), `magnitudeSquared_mul_vec`,
   `inplane_perp_reject`, `project_perp_reject`, `plane_pythagorean`
   (`|project|²+|reject|² = |v|²`, on `project_add_reject`).
 - **Route-equivalence** (`projRotation_eq_sandwich`,
@@ -366,9 +368,9 @@ rotation collapses to the pure rotor action `v·f̂·t̂` (`projRotation_eq_vec_
 3D construction's degenerate base case, side by side with it. The same structural
 √-handling applies: the one √-bearing identity stays confined to `key_reverse_sq`
 (`|f| * |t| * R̃² = |R|² * (f t)`, closed by `linear_combination` against
-`(|f| * |t|)² = |f|² * |t|²`). The 2D isometry needs only `normSq f, normSq t ≠ 0` (it
-comes straight from `normSq_mul_three_vec` + unit `f̂`/`t̂`, independent of
-route-equivalence).
+`(|f| * |t|)² = |f|² * |t|²`). The 2D isometry needs only
+`magnitudeSquared f, magnitudeSquared t ≠ 0` (it comes straight from
+`magnitudeSquared_mul_three_vec` + unit `f̂`/`t̂`, independent of route-equivalence).
 
 **Cross-product capstone — done** (2026-10-22, `cross_via_reduction` in
 `proofs/GacalcProofs/CrossNaturalBasis.lean`, all three forms: Lean + symbolic-Python

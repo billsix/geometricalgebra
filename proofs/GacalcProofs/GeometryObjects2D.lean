@@ -94,15 +94,15 @@ theorem wedge_sides_eq_surveyor {a b c : G2} (ha : IsVector a) (hb : IsVector b)
     trips are `q + h` and `q − h`, whose squared lengths differ by `4*(q·h) = 2*(q·(b − a))`. -/
 theorem equidistant_iff_perp_bisector {a b p : G2} (ha : IsVector a) (hb : IsVector b)
     (hp : IsVector p) :
-    normSq (sub p a) = normSq (sub p b) ↔ dot (sub p (segmentMidpoint a b)) (sub b a) = zero := by
+    magnitudeSquared (sub p a) = magnitudeSquared (sub p b) ↔ dot (sub p (segmentMidpoint a b)) (sub b a) = zero := by
   rw [dot_eq_zero_iff (hp.sub (isVector_segmentMidpoint ha hb)) (hb.sub ha)]
   have ea : sub p a = add (sub p (segmentMidpoint a b)) (smul (1 / 2) (sub b a)) := by
     ext <;> simp only [sub, add, smul, segmentMidpoint] <;> ring
   have eb : sub p b = sub (sub p (segmentMidpoint a b)) (smul (1 / 2) (sub b a)) := by
     ext <;> simp only [sub, add, smul, segmentMidpoint] <;> ring
-  have hdiff : normSq (sub p a) - normSq (sub p b)
+  have hdiff : magnitudeSquared (sub p a) - magnitudeSquared (sub p b)
       = 2 * scalarProduct (sub p (segmentMidpoint a b)) (sub b a) := by
-    rw [← dot_self_vec_eq_normSq (hp.sub ha), dot_s_vec (hp.sub ha) (hp.sub ha), ← dot_self_vec_eq_normSq (hp.sub hb), dot_s_vec (hp.sub hb) (hp.sub hb), ea, eb]
+    rw [← dot_self_vec_eq_magnitudeSquared (hp.sub ha), dot_s_vec (hp.sub ha) (hp.sub ha), ← dot_self_vec_eq_magnitudeSquared (hp.sub hb), dot_s_vec (hp.sub hb) (hp.sub hb), ea, eb]
     simp only [scalarProduct_add_left, scalarProduct_add_right, scalarProduct_sub_left (sub p (segmentMidpoint a b)) (smul _ _),
       scalarProduct_sub_right _ (sub p (segmentMidpoint a b)) (smul _ _), scalarProduct_smul_left, scalarProduct_smul_right]
     rw [scalarProduct_comm (sub b a) (sub p (segmentMidpoint a b))]

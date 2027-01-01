@@ -881,9 +881,9 @@ take free scalars and build `vec a1 a2 a3` inside, and it has no separate scalar
 object theorems share it. Shared computation is shared through object theorems. Genuine
 scalars stay scalar (angles, a rotation's cosine and sine, a multiple `k`, pure-real
 identities such as `lagrange_2d`), and so do the definitional `vec`-literal leaves
-(`normSq_vec`, `scalarProduct_vec`). Carry only the hypotheses the proof uses, decided
-by **delete-and-rebuild** and never by reading the body: `field_simp` and `simp` use a
-`_ ≠ 0` hypothesis from context without naming it.
+(`magnitudeSquared_vec`, `scalarProduct_vec`). Carry only the hypotheses the proof uses,
+decided by **delete-and-rebuild** and never by reading the body: `field_simp` and `simp`
+use a `_ ≠ 0` hypothesis from context without naming it.
 
 The rule in full, the per-theorem A/B/C judgment, the nonzero-guard convention for angle
 theorems and the recipes: `tasks/reference/lean-ga-proof-architecture.md` ("Coordinates

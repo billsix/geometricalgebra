@@ -29,7 +29,7 @@ digraph proof_dependencies {
         angle_area [label="Angle, perpendicular, parallel,\narea from the dot and wedge\nproduct-from-projection", lean="proj_eq_magnitude_mul_cos, area_eq_base_mul_height, wedge_eq_zero_iff_parallel"];
         rotor_from_vectors [label="Rotor from two vectors, â * b̂\nrotation-from-vectors", lean="uvec_mul_uvec, rotateFromToProj_normalize, projRotation_eq_sandwich"];
         reflection [label="Reflection across a vector\nproj − rej = a * x * a⁻¹\nreflection", lean="reflectVec_eq_align_flip, reflectVec_eq_sandwich"];
-        orthogonal [label="Orthogonal: u · v = 0; rej ⊥ a;\nPythagoras; an orthogonal frame\northogonal", lean="reject_perp_dot, normSq_eq_proj_add_reject, eq_add_proj_of_perp"];
+        orthogonal [label="Orthogonal: u · v = 0; rej ⊥ a;\nPythagoras; an orthogonal frame\northogonal", lean="reject_perp_dot, magnitudeSquared_eq_proj_add_reject, eq_add_proj_of_perp"];
         dual_perp [label="A vector's dual is\nperpendicular to it\ndual", lean="dual_perp_dot, dual_perp"];
         grade_parts [label="An element is the sum of\nits grade parts\ndefining-g2", lean="eq_sum_rVectorPart"];
         product_by_grades [label="A * B in nine parts, then\nblade by blade\ndefining-g2", lean="mul_eq_sum_rVectorPart_mul, mul_table"];

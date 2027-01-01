@@ -285,35 +285,35 @@ theorem involute_involute (A : Gn n) : involute (involute A) = A := by
 /-! ## 4. Magnitude -/
 
 /-- `|A|²`, the plain-number part of `A~*A`, as in Hestenes. -/
-noncomputable def normSq (A : Gn n) : ℝ := (reverse A * A) ∅
+noncomputable def magnitudeSquared (A : Gn n) : ℝ := (reverse A * A) ∅
 
 /-- `|A|²` is the sum of the squared coefficients. -/
-theorem normSq_eq_sum (A : Gn n) : normSq A = ∑ S, A S ^ 2 := by
-  rw [normSq, mul_apply]
+theorem magnitudeSquared_eq_sum (A : Gn n) : magnitudeSquared A = ∑ S, A S ^ 2 := by
+  rw [magnitudeSquared, mul_apply]
   refine Finset.sum_congr rfl fun S _ => ?_
   have h : (sign S S : ℝ) * sign S S = 1 := by exact_mod_cast sign_mul_self S S
   have hS : S ∆ ∅ = S := symmDiff_bot S
   rw [hS, reverse]; linear_combination (A S ^ 2) * h
 
-theorem normSq_nonneg (A : Gn n) : 0 ≤ normSq A := by
-  rw [normSq_eq_sum]; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+theorem magnitudeSquared_nonneg (A : Gn n) : 0 ≤ magnitudeSquared A := by
+  rw [magnitudeSquared_eq_sum]; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
 
-theorem normSq_eq_zero {A : Gn n} : normSq A = 0 ↔ A = 0 := by
+theorem magnitudeSquared_eq_zero {A : Gn n} : magnitudeSquared A = 0 ↔ A = 0 := by
   have h0 : ∀ S ∈ (univ : Finset (Blade n)), 0 ≤ A S ^ 2 := fun _ _ => sq_nonneg _
-  rw [normSq_eq_sum, Finset.sum_eq_zero_iff_of_nonneg h0]
+  rw [magnitudeSquared_eq_sum, Finset.sum_eq_zero_iff_of_nonneg h0]
   constructor
   · intro h; ext S; simpa using h S (Finset.mem_univ S)
   · rintro rfl S _; simp
 
 /-- The magnitude `|A|`. -/
-noncomputable def magnitude (A : Gn n) : ℝ := √(normSq A)
+noncomputable def magnitude (A : Gn n) : ℝ := √(magnitudeSquared A)
 
-theorem magnitude_sq (A : Gn n) : magnitude A ^ 2 = normSq A := Real.sq_sqrt (normSq_nonneg A)
+theorem magnitude_sq (A : Gn n) : magnitude A ^ 2 = magnitudeSquared A := Real.sq_sqrt (magnitudeSquared_nonneg A)
 
 theorem magnitude_nonneg (A : Gn n) : 0 ≤ magnitude A := Real.sqrt_nonneg _
 
 theorem magnitude_pos {A : Gn n} (h : A ≠ 0) : 0 < magnitude A :=
-  Real.sqrt_pos.mpr ((normSq_nonneg A).lt_of_ne fun h0 => h (normSq_eq_zero.mp h0.symm))
+  Real.sqrt_pos.mpr ((magnitudeSquared_nonneg A).lt_of_ne fun h0 => h (magnitudeSquared_eq_zero.mp h0.symm))
 
 /-- The plain-number part does not care about the order of two factors. -/
 theorem scalar_mul_comm (A B : Gn n) : (A * B) ∅ = (B * A) ∅ := by
@@ -564,15 +564,15 @@ theorem wedge_is_antisym_part {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
   module
 
 /-- **`a*a = |a|²`**: a vector times itself is a plain number, since `a∧a = −(a∧a)`. -/
-theorem vec_mul_self {a : Gn n} (ha : IsVector a) : a * a = normSq a • 1 := by
+theorem vec_mul_self {a : Gn n} (ha : IsVector a) : a * a = magnitudeSquared a • 1 := by
   have hw : wedge a a = 0 := by
     have h := wedge_antisymm ha ha
     have h2 : (2 : ℝ) • wedge a a = 0 := by rw [two_smul]; nth_rewrite 1 [h]; simp
     exact (smul_eq_zero.mp h2).resolve_left two_ne_zero
-  rw [mul_eq_dot_add_wedge ha ha, dot_vec ha ha, hw, add_zero, normSq, reverse_vec ha, scalarProduct]
+  rw [mul_eq_dot_add_wedge ha ha, dot_vec ha ha, hw, add_zero, magnitudeSquared, reverse_vec ha, scalarProduct]
 
-theorem scalarProduct_self {a : Gn n} (ha : IsVector a) : scalarProduct a a = normSq a := by
-  rw [normSq, reverse_vec ha, scalarProduct]
+theorem scalarProduct_self {a : Gn n} (ha : IsVector a) : scalarProduct a a = magnitudeSquared a := by
+  rw [magnitudeSquared, reverse_vec ha, scalarProduct]
 
 theorem scalarProduct_add_left (a b c : Gn n) : scalarProduct (a + b) c = scalarProduct a c + scalarProduct b c := by
   simp only [scalarProduct, add_mul, add_apply]
@@ -590,23 +590,23 @@ theorem scalarProduct_smul_right (k : ℝ) (a b : Gn n) : scalarProduct a (k •
 /-- Multiplying ANY multivector by a vector scales `|·|²` by the vector's: `(A*r)~*(A*r)` is
     `r*(A~*A)*r`, the plain-number part does not care about the order of two factors, and
     `r*r = |r|²`. -/
-theorem normSq_mul_vec (A : Gn n) {r : Gn n} (hr : IsVector r) :
-    normSq (A * r) = normSq A * normSq r := by
-  calc normSq (A * r) = (r * (reverse A * A * r)) ∅ := by
-        rw [normSq, reverse_mul, reverse_vec hr]; simp only [mul_assoc]
+theorem magnitudeSquared_mul_vec (A : Gn n) {r : Gn n} (hr : IsVector r) :
+    magnitudeSquared (A * r) = magnitudeSquared A * magnitudeSquared r := by
+  calc magnitudeSquared (A * r) = (r * (reverse A * A * r)) ∅ := by
+        rw [magnitudeSquared, reverse_mul, reverse_vec hr]; simp only [mul_assoc]
     _ = (reverse A * A * (r * r)) ∅ := by rw [scalar_mul_comm]; simp only [mul_assoc]
-    _ = normSq A * normSq r := by rw [vec_mul_self hr]; simp [normSq, mul_comm]
+    _ = magnitudeSquared A * magnitudeSquared r := by rw [vec_mul_self hr]; simp [magnitudeSquared, mul_comm]
 
 /-- … and so multiplies the magnitudes. -/
 theorem magnitude_mul_vec (A : Gn n) {r : Gn n} (hr : IsVector r) :
     magnitude (A * r) = magnitude A * magnitude r := by
-  rw [magnitude, normSq_mul_vec A hr, Real.sqrt_mul (normSq_nonneg A)]; rfl
+  rw [magnitude, magnitudeSquared_mul_vec A hr, Real.sqrt_mul (magnitudeSquared_nonneg A)]; rfl
 
 /-- **Lagrange's identity in every dimension**: `(a·b)² + |a∧b|² = |a|²*|b|²`. The two grades of `a*b`
     split its squared length. -/
 theorem lagrange {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
-    scalarProduct a b ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
-  rw [← normSq_mul_vec a hb, mul_eq_dot_add_wedge ha hb, dot_vec ha hb, normSq_eq_sum, normSq_eq_sum,
+    scalarProduct a b ^ 2 + magnitudeSquared (wedge a b) = magnitudeSquared a * magnitudeSquared b := by
+  rw [← magnitudeSquared_mul_vec a hb, mul_eq_dot_add_wedge ha hb, dot_vec ha hb, magnitudeSquared_eq_sum, magnitudeSquared_eq_sum,
     ← Finset.add_sum_erase _ _ (Finset.mem_univ ∅),
     ← Finset.add_sum_erase _ (fun S => (scalarProduct a b • (1 : Gn n) + wedge a b) S ^ 2)
       (Finset.mem_univ ∅)]
@@ -622,7 +622,7 @@ theorem abs_scalarProduct_le {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
     |scalarProduct a b| ≤ magnitude a * magnitude b := by
   apply abs_le_of_sq_le_sq _ (mul_nonneg (magnitude_nonneg a) (magnitude_nonneg b))
   rw [mul_pow, magnitude_sq, magnitude_sq, ← lagrange ha hb]
-  linarith [normSq_nonneg (wedge a b)]
+  linarith [magnitudeSquared_nonneg (wedge a b)]
 
 theorem wedge_add_right (a b c : Gn n) : wedge a (b + c) = wedge a b + wedge a c := by
   simp only [wedge, outer, rVectorPart_add, mul_add, Finset.sum_add_distrib]
@@ -671,7 +671,7 @@ theorem scalarProduct_vec (x y : Fin n → ℝ) : scalarProduct (vec x) (vec y) 
   rw [h]; simp [sign_self]
 
 /-- The squared length in coordinates. -/
-theorem normSq_vec (x : Fin n → ℝ) : normSq (vec x) = ∑ i, x i ^ 2 := by
+theorem magnitudeSquared_vec (x : Fin n → ℝ) : magnitudeSquared (vec x) = ∑ i, x i ^ 2 := by
   rw [← scalarProduct_self (isVector_vec x), scalarProduct_vec]; exact Finset.sum_congr rfl fun i _ => by ring
 
 end Gn

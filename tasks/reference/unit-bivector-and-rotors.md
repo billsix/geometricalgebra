@@ -245,14 +245,16 @@ the rotor ones.
 
 ### Suggested Lean statements (the sandwich / composition story — written; status 2026-10-05)
 
-Status: **done** in `proofs/GacalcProofs/` — (1) `sandwich_preserves_normSq`/`_dot`
-(`Sandwich.lean`); (2) scale- invariance in the normalized form,
-`Rotor.rotorSandwich_normalize` (`(R/|R|) * v * (R/|R|)~ = R * v * R⁻¹`); (3) `IsRotor`,
+Status: **done** in `proofs/GacalcProofs/` — (1)
+`sandwich_preserves_magnitudeSquared`/`_dot` (`Sandwich.lean`); (2) scale- invariance in
+the normalized form, `Rotor.rotorSandwich_normalize`
+(`(R/|R|) * v * (R/|R|)~ = R * v * R⁻¹`); (3) `IsRotor`,
 `inverse_eq_reverse_of_isRotor`, `Rotation2D.sandwich_rotor_eq_rot`
 (`sandwich (rotor θ) v = rot θ v`); (4) `sandwich_comp` (𝒢₃) and `Rotation2D.rotor_mul`.
 Plus the from-vectors link: `Rotor.rotorFromVectors_uvec`
 (`versorFromVectors (uvec α) (uvec β)` normalized IS `rotor (β − α)`) and the Lagrange
-closed form `normSq_versorFromVectors`. The four statements, as planned and as proved:
+closed form `magnitudeSquared_versorFromVectors`. The four statements, as planned and as
+proved:
 
 Prove in `G2` (standalone, reusing the landed elements/table), covering both the general
 and textbook forms:
@@ -296,8 +298,9 @@ the versor sandwich, using the inverse, is the same as the rotor? like, starting
 1. **The bridge, for every even `R` (no hypothesis):**
    `(R/|R|) * v * (R/|R|)~ = R * v * R̃ / |R|² = R * v * R⁻¹` — "the versor sandwich,
    divided by the magnitudes, is the rotor sandwich". Lean `rotorSandwich_normalize`;
-   the one `√` fact is `|R|² = normSq R` (`normSq` is a sum of squares in both grades).
-   Python: `rotor_from_vectors(a, b) = versor_from_vectors(a, b).normalize()`.
+   the one `√` fact is `|R|² = magnitudeSquared R` (`magnitudeSquared` is a sum of
+   squares in both grades). Python:
+   `rotor_from_vectors(a, b) = versor_from_vectors(a, b).normalize()`.
 
 2. **So every versor theorem is a rotor theorem by one rewrite:** `rotorFromVectors a b`
    is a rotor (`isRotor_rotorFromVectors`), its reverse sandwich equals `projRotation`
@@ -315,9 +318,9 @@ the versor sandwich, using the inverse, is the same as the rotor? like, starting
    |R|² = 2 * |a| * |b| * ( |a| * |b| + a·b )
    ```
 
-   (`normSq_versorFromVectors`). So the versor is zero exactly when `a`, `b` are
-   antiparallel or one is zero (`normSq_versorFromVectors_ne_zero`) — the geometric
-   reading of the chain's `normSq R ≠ 0` guard.
+   (`magnitudeSquared_versorFromVectors`). So the versor is zero exactly when `a`, `b`
+   are antiparallel or one is zero (`magnitudeSquared_versorFromVectors_ne_zero`) — the
+   geometric reading of the chain's `magnitudeSquared R ≠ 0` guard.
 
 4. **The half angle appears:** for unit vectors at angle θ,
    `|R|² = 2 + 2cos θ = 4cos²(θ/2)`, and the normalized versor is exactly the half-angle

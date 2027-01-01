@@ -413,10 +413,10 @@ theorem reverse_reverse (a : G2) : reverse (reverse a) = a := by
   simp only [reverse_table]; ext <;> ring
 
 /-- The **squared magnitude** `|A|² = ⟨A Ã⟩₀` (Hestenes p.13 eq 1.49, gacalc `magnitude_squared`). -/
-noncomputable def normSq (a : G2) : ℝ := (mul a (reverse a)).s
+noncomputable def magnitudeSquared (a : G2) : ℝ := (mul a (reverse a)).s
 
 /-- The **magnitude** `|A| = √⟨A Ã⟩`, for all grades. -/
-noncomputable def magnitude (a : G2) : ℝ := Real.sqrt (normSq a)
+noncomputable def magnitude (a : G2) : ℝ := Real.sqrt (magnitudeSquared a)
 
 /-! ### The algebra laws
 
@@ -586,25 +586,25 @@ theorem scalar_mul (k : ℝ) (b : G2) : mul (scalar k) b = smul k b := by
 /-- `1 • a = a`. -/
 theorem one_smul (a : G2) : smul 1 a = a := by simp only [smul]; ext <;> ring
 
-/-- `normSq a = Σ (component)²` — the scalar part of `a ã` is positive-definite (every blade's reverse
+/-- `magnitudeSquared a = Σ (component)²` — the scalar part of `a ã` is positive-definite (every blade's reverse
     sign cancels its square's sign). -/
-theorem normSq_eq_sum_sq (a : G2) : normSq a = a.s ^ 2 + a.c1 ^ 2 + a.c2 ^ 2 + a.c12 ^ 2 := by
-  simp only [normSq, mul_table, reverse_table]; ring
+theorem magnitudeSquared_eq_sum_sq (a : G2) : magnitudeSquared a = a.s ^ 2 + a.c1 ^ 2 + a.c2 ^ 2 + a.c12 ^ 2 := by
+  simp only [magnitudeSquared, mul_table, reverse_table]; ring
 
-theorem normSq_nonneg (a : G2) : 0 ≤ normSq a := by
-  rw [normSq_eq_sum_sq]; positivity
+theorem magnitudeSquared_nonneg (a : G2) : 0 ≤ magnitudeSquared a := by
+  rw [magnitudeSquared_eq_sum_sq]; positivity
 
-/-- `|a|² = normSq a` for ANY multivector — the one `√` fact the magnitude tier needs. -/
-theorem magnitude_sq_eq_normSq (a : G2) : magnitude a ^ 2 = normSq a := by
-  simp only [magnitude]; exact Real.sq_sqrt (normSq_nonneg a)
+/-- `|a|² = magnitudeSquared a` for ANY multivector — the one `√` fact the magnitude tier needs. -/
+theorem magnitude_sq_eq_magnitudeSquared (a : G2) : magnitude a ^ 2 = magnitudeSquared a := by
+  simp only [magnitude]; exact Real.sq_sqrt (magnitudeSquared_nonneg a)
 
-theorem magnitude_ne_zero_of_normSq_ne_zero {a : G2} (h : normSq a ≠ 0) : magnitude a ≠ 0 := by
+theorem magnitude_ne_zero_of_magnitudeSquared_ne_zero {a : G2} (h : magnitudeSquared a ≠ 0) : magnitude a ≠ 0 := by
   simp only [magnitude]
-  exact Real.sqrt_ne_zero'.mpr (lt_of_le_of_ne (normSq_nonneg a) (Ne.symm h))
+  exact Real.sqrt_ne_zero'.mpr (lt_of_le_of_ne (magnitudeSquared_nonneg a) (Ne.symm h))
 
 /-- **Leaf:** `|a|² = a₁² + a₂²` on a coordinate vector. -/
-theorem normSq_vec (a1 a2 : ℝ) : normSq (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := by
-  simp only [normSq, mul_table, reverse_table, vec]; ring
+theorem magnitudeSquared_vec (a1 a2 : ℝ) : magnitudeSquared (vec a1 a2) = a1 ^ 2 + a2 ^ 2 := by
+  simp only [magnitudeSquared, mul_table, reverse_table, vec]; ring
 
 /-- Every element is the linear combination of the basis blades with its coefficients:
     `g = s*1 + c1*e₁ + c2*e₂ + c12*e₁*e₂`. This is the bridge between the coefficient
@@ -878,11 +878,11 @@ theorem isVector_dual {a : G2} (ha : IsVector a) : IsVector (dual a) := by
   obtain ⟨hs, h12⟩ := ha
   refine ⟨?_, ?_⟩ <;> simp only [dual, I_inv, mul_table, hs, h12] <;> ring
 
--- twin: GacalcProofs.G2.normSq_dual_of_isVector
+-- twin: GacalcProofs.G2.magnitudeSquared_dual_of_isVector
 /-- **The dual of a vector has the same length** (𝒢₂): `|v*|² = |v|²` — the quarter turn keeps lengths. -/
-theorem normSq_dual_of_isVector {a : G2} (ha : IsVector a) : normSq (dual a) = normSq a := by
+theorem magnitudeSquared_dual_of_isVector {a : G2} (ha : IsVector a) : magnitudeSquared (dual a) = magnitudeSquared a := by
   obtain ⟨hs, h12⟩ := ha
-  simp only [normSq, dual, I_inv, mul_table, reverse_table, hs, h12]
+  simp only [magnitudeSquared, dual, I_inv, mul_table, reverse_table, hs, h12]
   ring
 
 /-! ### Reverse is an anti-automorphism, and reverses a product of vectors -/
@@ -907,36 +907,36 @@ theorem reverse_mul_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     reverse (mul a b) = mul b a := by
   rw [reverse_mul, reverse_of_isVector ha, reverse_of_isVector hb]
 
-/-- `a · a = |a|²` for a vector `a` (2D twin of `G3.dot_self_vec_eq_normSq`). -/
-theorem dot_self_vec_eq_normSq {a : G2} (ha : IsVector a) : (dot a a).s = normSq a := by
+/-- `a · a = |a|²` for a vector `a` (2D twin of `G3.dot_self_vec_eq_magnitudeSquared`). -/
+theorem dot_self_vec_eq_magnitudeSquared {a : G2} (ha : IsVector a) : (dot a a).s = magnitudeSquared a := by
   rw [dot_s_vec ha ha]
   obtain ⟨has, ha12⟩ := ha
-  simp only [scalarProduct, normSq, mul_table, reverse_table, has, ha12]
+  simp only [scalarProduct, magnitudeSquared, mul_table, reverse_table, has, ha12]
   ring
 
 /-- A vector squares to its squared magnitude: `a*a = |a|²*1` (2D twin of `G3.mul_vec_self`). -/
 theorem mul_vec_self {a : G2} (ha : IsVector a) :
-    mul a a = scalar (normSq a) := by
+    mul a a = scalar (magnitudeSquared a) := by
   obtain ⟨has, ha12⟩ := ha
-  simp only [mul_table, normSq, reverse_table, scalar, has, ha12]
+  simp only [mul_table, magnitudeSquared, reverse_table, scalar, has, ha12]
   ext <;> ring
 
 /-- **Pythagoras for vectors**: if `u·v = 0` then `|u + v|² = |u|² + |v|²`. Multiply out
     `(u + v)·(u + v)`; the two cross terms are `u·v = 0`. -/
-theorem normSq_add_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
-    normSq (add u v) = normSq u + normSq v := by
+theorem magnitudeSquared_add_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
+    magnitudeSquared (add u v) = magnitudeSquared u + magnitudeSquared v := by
   rw [dot_eq_zero_iff hu hv] at h
-  rw [← dot_self_vec_eq_normSq (hu.add hv), dot_s_vec (hu.add hv) (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
-    h, ← dot_s_vec hu hu, dot_self_vec_eq_normSq hu, ← dot_s_vec hv hv, dot_self_vec_eq_normSq hv]
+  rw [← dot_self_vec_eq_magnitudeSquared (hu.add hv), dot_s_vec (hu.add hv) (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
+    h, ← dot_s_vec hu hu, dot_self_vec_eq_magnitudeSquared hu, ← dot_s_vec hv hv, dot_self_vec_eq_magnitudeSquared hv]
   ring
 
 /-- **Pythagoras with one leg flipped**: if `u·v = 0` then `|u − v|² = |u|² + |v|²` too. Turning a leg
     around does not change the hypotenuse. -/
-theorem normSq_sub_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
-    normSq (sub u v) = normSq u + normSq v := by
+theorem magnitudeSquared_sub_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
+    magnitudeSquared (sub u v) = magnitudeSquared u + magnitudeSquared v := by
   rw [dot_eq_zero_iff hu hv] at h
-  rw [← dot_self_vec_eq_normSq (hu.sub hv), dot_s_vec (hu.sub hv) (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
-    h, ← dot_s_vec hu hu, dot_self_vec_eq_normSq hu, ← dot_s_vec hv hv, dot_self_vec_eq_normSq hv]
+  rw [← dot_self_vec_eq_magnitudeSquared (hu.sub hv), dot_s_vec (hu.sub hv) (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
+    h, ← dot_s_vec hu hu, dot_self_vec_eq_magnitudeSquared hu, ← dot_s_vec hv hv, dot_self_vec_eq_magnitudeSquared hv]
   ring
 
 end G2

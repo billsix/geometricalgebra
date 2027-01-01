@@ -43,12 +43,12 @@ theorem proj_eq_dot_mul_inverse {a b : G2} (ha : IsVector a) (hb : IsVector b) :
 /-- **The dot product is `a` times the projection of `b` onto `a`:** `a*proj_a b = a·b`. The
     projection lies along `a`, so its product with `a` has no area part and is the plain number
     `a·b`. A result about the product, stated for vectors (Step 4). -/
-theorem mul_proj_eq_dot {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
+theorem mul_proj_eq_dot {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0) :
     mul a (proj a b) = dot a b := by
   rw [dot_vec ha hb]
   -- the projection is a number times `a`, the number comes out, and `a a = |a|²` cancels `a·a`
-  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_normSq ha]; exact han
-  rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, GacalcProofs.G2.mul_smul, mul_vec_self ha, ← dot_self_vec_eq_normSq ha, dot_s_vec ha ha, scalarProduct_comm b a]
+  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]; exact han
+  rw [proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, GacalcProofs.G2.mul_smul, mul_vec_self ha, ← dot_self_vec_eq_magnitudeSquared ha, dot_s_vec ha ha, scalarProduct_comm b a]
   ext <;> simp only [smul, scalar, MulZeroClass.mul_zero]
   field_simp
 
@@ -56,10 +56,10 @@ theorem mul_proj_eq_dot {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : no
 /-- **The wedge is `a` times the rejection of `b` from `a`:** `a*rej_a b = a∧b`. The rejection lies
     across `a`, so its product with `a` is pure area. A result about the product, stated for vectors
     (Step 4). -/
-theorem mul_reject_eq_wedge {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0) :
+theorem mul_reject_eq_wedge {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0) :
     mul a (reject a b) = wedge a b := by
   -- the rejection is ⊥ `a`, so the product is pure wedge; and the wedge ignores the part along `a`
-  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_normSq ha]; exact han
+  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]; exact han
   have hperp : scalarProduct a (sub b (proj a b)) = 0 := by rw [scalarProduct_comm]; exact ((dot_eq_zero_iff (hb.sub (isVector_proj ha hb)) ha).mp (reject_perp_dot ha hb ((dot_ne_zero_iff ha ha).mpr hdaa)))
   rw [reject_vec_eq ha hb han, mul_eq_wedge_of_perp ha (hb.sub (isVector_proj ha hb)) ((dot_eq_zero_iff ha (hb.sub (isVector_proj ha hb))).mpr hperp), wedge_sub_right,
     proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, wedge_smul_right, wedge_self_vec ha]
@@ -67,15 +67,15 @@ theorem mul_reject_eq_wedge {a b : G2} (ha : IsVector a) (hb : IsVector b) (han 
 
 /-- **The mirror of the dot:** `b*proj_b a = a*proj_a b`, both `a·b`. Projecting the other way and
     multiplying by the other vector gives the same number. -/
-theorem mul_proj_symm {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0)
-    (hbn : normSq b ≠ 0) :
+theorem mul_proj_symm {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0)
+    (hbn : magnitudeSquared b ≠ 0) :
     mul b (proj b a) = mul a (proj a b) := by
   rw [mul_proj_eq_dot hb ha hbn, dot_vec hb ha, mul_proj_eq_dot ha hb han, dot_vec ha hb, scalarProduct_comm]
 
 /-- **The mirror of the wedge flips its sign:** `b*rej_b a = −(a*rej_a b)`, that is `b∧a = −(a∧b)`.
     Unlike the dot, the wedge is antisymmetric. -/
-theorem mul_reject_antisymm {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : normSq a ≠ 0)
-    (hbn : normSq b ≠ 0) :
+theorem mul_reject_antisymm {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0)
+    (hbn : magnitudeSquared b ≠ 0) :
     mul b (reject b a) = neg (mul a (reject a b)) := by
   rw [mul_reject_eq_wedge hb ha hbn, mul_reject_eq_wedge ha hb han]
   obtain ⟨has, ha12⟩ := ha
@@ -86,7 +86,7 @@ theorem mul_reject_antisymm {a b : G2} (ha : IsVector a) (hb : IsVector b) (han 
 /-- **The product splits along and across `a`:** `a*b = a*proj_a b + a*rej_a b`, which is
     `a·b + a∧b` by `mul_proj_eq_dot` and `mul_reject_eq_wedge`. -/
 theorem mul_eq_mul_proj_add_mul_reject {a b : G2} (ha : IsVector a) (hb : IsVector b)
-    (han : normSq a ≠ 0) :
+    (han : magnitudeSquared a ≠ 0) :
     mul a b = add (mul a (proj a b)) (mul a (reject a b)) := by
   rw [mul_proj_eq_dot ha hb han, dot_vec ha hb, mul_reject_eq_wedge ha hb han, mul_eq_dot_add_wedge ha hb, dot_vec ha hb]
 
@@ -166,7 +166,7 @@ theorem isVector_smul_of_isVector (k : ℝ) {a : G2} (ha : IsVector a) : IsVecto
 theorem magnitude_smul_of_nonneg {k : ℝ} (hk : 0 ≤ k) (a : G2) :
     magnitude (smul k a) = k * magnitude a := by
   unfold magnitude
-  rw [normSq_smul, Real.sqrt_mul (sq_nonneg k), Real.sqrt_sq hk]
+  rw [magnitudeSquared_smul, Real.sqrt_mul (sq_nonneg k), Real.sqrt_sq hk]
 
 /-- Rescaling by a positive number does not change the direction: `normalize (k*a) = â`. -/
 theorem normalize_smul_of_pos {k : ℝ} (hk : 0 < k) {a : G2} (hma : magnitude a ≠ 0) :

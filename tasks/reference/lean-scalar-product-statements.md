@@ -37,7 +37,7 @@ about. The other two are what is left to restate:
   that form is wanted is an open question of
   `tasks/lean-restate-vector-theorems-with-dot.md`.
 - **`G3.scalarProduct_reject_plane_reject_line`.** The evidence that `reject a1 a2` is a
-  vector needs `normSq_ne_zero_of_wedge_left`, which is proved in
+  vector needs `magnitudeSquared_ne_zero_of_wedge_left`, which is proved in
   `ProjectionRotation3D.lean`, a file that imports this theorem's.
 - **The four `sandwich_preserves_scalarProduct` and
   `rotorSandwich_preserves_scalarProduct` theorems** stay as they are: they hold for any
@@ -133,9 +133,9 @@ hypotheses are decided" is a theorem about vectors with no `IsVector` hypothesis
 | `Gn.toG3_scalarProduct` | `GnG2G3` | 1 number | the scalar product is meant | (i) stays |
 | `G2.scalarProduct_eq_rVectorPart_zero` | `GradeProjection` | 1 wrapped | the scalar product is meant | (i) stays |
 | `G3.scalarProduct_eq_rVectorPart_zero` | `GradeProjection` | 1 wrapped | the scalar product is meant | (i) stays |
-| `G2.normSq_eq_scalarProduct_reverse` | `Sandwich` | 1 number | the scalar product is meant | (i) stays |
+| `G2.magnitudeSquared_eq_scalarProduct_reverse` | `Sandwich` | 1 number | the scalar product is meant | (i) stays |
 | `G2.scalarProduct_reverse_conj` | `Sandwich` | 1 number | the scalar product is meant | (i) stays |
 | `G2.scalarProduct_reverse_sandwich` | `Sandwich` | 2 number | the scalar product is meant | (i) stays |
-| `G3.normSq_eq_scalarProduct_reverse` | `Sandwich` | 1 number | the scalar product is meant | (i) stays |
+| `G3.magnitudeSquared_eq_scalarProduct_reverse` | `Sandwich` | 1 number | the scalar product is meant | (i) stays |
 | `G3.scalarProduct_reverse_conj` | `Sandwich` | 1 number | the scalar product is meant | (i) stays |
 | `G3.scalarProduct_reverse_sandwich` | `Sandwich` | 2 number | the scalar product is meant | (i) stays |

@@ -14,11 +14,11 @@ namespace GacalcProofs.G3
 
 /-- **Lagrange, as a property** (object form): `(a·b)² + |a∧b|² = |a|²*|b|²` for vectors `a`, `b`. -/
 theorem lagrange_property {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    (dot a b).s ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
+    (dot a b).s ^ 2 + magnitudeSquared (wedge a b) = magnitudeSquared a * magnitudeSquared b := by
   rw [dot_s_vec ha hb]
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
-  simp only [scalarProduct, normSq, wedge_table, mul_table, reverse_table, ha12, ha13, ha23, ha123,
+  simp only [scalarProduct, magnitudeSquared, wedge_table, mul_table, reverse_table, ha12, ha13, ha23, ha123,
              hbs, hb12, hb13, hb23, hb123]
   linear_combination (-1 : ℝ) * GacalcProofs.lagrange_3d a.c1 a.c2 a.c3 b.c1 b.c2 b.c3
 
@@ -39,13 +39,13 @@ noncomputable def absSin (a b : G3) : ℝ := magnitude (wedge a b) / (magnitude 
 /-- **`cos²(θ) + sin²(θ) = 1`** — the Pythagorean identity for the sin/cos read off the inner/outer products,
     a corollary of `lagrange_property`. For nondegenerate vectors (`|a|², |b|² ≠ 0`). -/
 theorem cos_sq_add_sin_sq {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b)
-    (ha : normSq a ≠ 0) (hb : normSq b ≠ 0) :
+    (ha : magnitudeSquared a ≠ 0) (hb : magnitudeSquared b ≠ 0) :
     cosine a b ^ 2 + absSin a b ^ 2 = 1 := by
   have hla := lagrange_property ha_isv hb_isv
   rw [dot_s_vec ha_isv hb_isv] at hla
   rw [cosine_vec ha_isv hb_isv, dot_s_vec ha_isv hb_isv]
-  simp only [absSin, magnitude, div_pow, mul_pow, Real.sq_sqrt (normSq_nonneg a),
-             Real.sq_sqrt (normSq_nonneg b), Real.sq_sqrt (normSq_nonneg (wedge a b))]
+  simp only [absSin, magnitude, div_pow, mul_pow, Real.sq_sqrt (magnitudeSquared_nonneg a),
+             Real.sq_sqrt (magnitudeSquared_nonneg b), Real.sq_sqrt (magnitudeSquared_nonneg (wedge a b))]
   rw [← add_div, hla]
   exact div_self (mul_ne_zero ha hb)
 
@@ -57,7 +57,7 @@ theorem reverse_sandwich (R u : G3) : reverse (sandwich R u) = sandwich R (rever
 /-- **A rotation preserves the cosine of the angle**: `cos(R*u*R⁻¹, R*v*R⁻¹) = cos(u, v)` for an even
     versor `R` with `|R|² ≠ 0` and any multivectors `u`, `v`, from the scalar product and magnitude
     isometries. -/
-theorem sandwich_preserves_cos {R : G3} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G3} :
+theorem sandwich_preserves_cos {R : G3} (hR : IsEvenVersor R) (hr : magnitudeSquared R ≠ 0) {u v : G3} :
     cosine (sandwich R u) (sandwich R v) = cosine u v := by
   simp only [cosine]
   rw [reverse_sandwich, sandwich_preserves_scalarProduct hR hr, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
@@ -65,12 +65,12 @@ theorem sandwich_preserves_cos {R : G3} (hR : IsEvenVersor R) (hr : normSq R ≠
 /-- **A rotation preserves the sine of the angle**: `sin(R*u*R⁻¹, R*v*R⁻¹) = sin(u, v)` for an even
     versor `R` with `|R|² ≠ 0` and ANY `u`, `v` (meaningful for vectors). The numerator `|u∧v|` is preserved by the
     outermorphism + bivector isometry; the denominators by `magnitude_sandwich`. -/
-theorem sandwich_preserves_sin {R : G3} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G3} :
+theorem sandwich_preserves_sin {R : G3} (hR : IsEvenVersor R) (hr : magnitudeSquared R ≠ 0) {u v : G3} :
     absSin (sandwich R u) (sandwich R v) = absSin u v := by
   have hnum : magnitude (wedge (sandwich R u) (sandwich R v)) = magnitude (wedge u v) := by
     rw [sandwich_preserves_wedge hR]
     simp only [magnitude]
-    rw [sandwich_preserves_normSq_of_wedge hR hr]
+    rw [sandwich_preserves_magnitudeSquared_of_wedge hR hr]
   simp only [absSin]
   rw [hnum, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
 
@@ -80,11 +80,11 @@ namespace GacalcProofs.G2
 
 /-- **Lagrange, as a property** (object form, 2D): `(a·b)² + |a∧b|² = |a|²*|b|²` for vectors `a`, `b`. -/
 theorem lagrange_property {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    (dot a b).s ^ 2 + normSq (wedge a b) = normSq a * normSq b := by
+    (dot a b).s ^ 2 + magnitudeSquared (wedge a b) = magnitudeSquared a * magnitudeSquared b := by
   rw [dot_s_vec ha hb]
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
-  simp only [scalarProduct, normSq, wedge_table, mul_table, reverse_table, has, ha12, hbs, hb12]
+  simp only [scalarProduct, magnitudeSquared, wedge_table, mul_table, reverse_table, has, ha12, hbs, hb12]
   linear_combination (-1 : ℝ) * GacalcProofs.lagrange_2d a.c1 a.c2 b.c1 b.c2
 
 /-- `cos` of the angle between two multivectors, from the scalar product with the reverse:
@@ -103,13 +103,13 @@ noncomputable def absSin (a b : G2) : ℝ := magnitude (wedge a b) / (magnitude 
 
 /-- **`cos²(θ) + sin²(θ) = 1`** in 𝒢₂, from `lagrange_property`. -/
 theorem cos_sq_add_sin_sq {a b : G2} (ha_isv : IsVector a) (hb_isv : IsVector b)
-    (ha : normSq a ≠ 0) (hb : normSq b ≠ 0) :
+    (ha : magnitudeSquared a ≠ 0) (hb : magnitudeSquared b ≠ 0) :
     cosine a b ^ 2 + absSin a b ^ 2 = 1 := by
   have hla := lagrange_property ha_isv hb_isv
   rw [dot_s_vec ha_isv hb_isv] at hla
   rw [cosine_vec ha_isv hb_isv, dot_s_vec ha_isv hb_isv]
-  simp only [absSin, magnitude, div_pow, mul_pow, Real.sq_sqrt (normSq_nonneg a),
-             Real.sq_sqrt (normSq_nonneg b), Real.sq_sqrt (normSq_nonneg (wedge a b))]
+  simp only [absSin, magnitude, div_pow, mul_pow, Real.sq_sqrt (magnitudeSquared_nonneg a),
+             Real.sq_sqrt (magnitudeSquared_nonneg b), Real.sq_sqrt (magnitudeSquared_nonneg (wedge a b))]
   rw [← add_div, hla]
   exact div_self (mul_ne_zero ha hb)
 
@@ -120,19 +120,19 @@ theorem reverse_sandwich (R u : G2) : reverse (sandwich R u) = sandwich R (rever
 
 /-- **A rotation preserves the cosine of the angle** (2D): `cos(R*u*R⁻¹, R*v*R⁻¹) = cos(u, v)` for an
     even versor `R` with `|R|² ≠ 0` and any multivectors `u`, `v`. -/
-theorem sandwich_preserves_cos {R : G2} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G2} :
+theorem sandwich_preserves_cos {R : G2} (hR : IsEvenVersor R) (hr : magnitudeSquared R ≠ 0) {u v : G2} :
     cosine (sandwich R u) (sandwich R v) = cosine u v := by
   simp only [cosine]
   rw [reverse_sandwich, sandwich_preserves_scalarProduct hR hr, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
 
 /-- **A rotation preserves the sine of the angle** (2D): `sin(R*u*R⁻¹, R*v*R⁻¹) = sin(u, v)` for an
     even versor `R` with `|R|² ≠ 0` and ANY `u`, `v` (meaningful for vectors). -/
-theorem sandwich_preserves_sin {R : G2} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G2} :
+theorem sandwich_preserves_sin {R : G2} (hR : IsEvenVersor R) (hr : magnitudeSquared R ≠ 0) {u v : G2} :
     absSin (sandwich R u) (sandwich R v) = absSin u v := by
   have hnum : magnitude (wedge (sandwich R u) (sandwich R v)) = magnitude (wedge u v) := by
     rw [sandwich_preserves_wedge hR]
     simp only [magnitude]
-    rw [sandwich_preserves_normSq_of_wedge hR hr]
+    rw [sandwich_preserves_magnitudeSquared_of_wedge hR hr]
   simp only [absSin]
   rw [hnum, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
 

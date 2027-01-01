@@ -134,12 +134,12 @@ theorem vecReject_rotXY_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b :
 -- twin: GacalcProofs.G3.mul_proj_eq_dot
 /-- **The projection recovers the dot** (object form): `a (proj_a b) = (b·a)·1` for a vector `a`
     (`|a|² ≠ 0`) and a vector `b`; the same statement as the 𝒢₂ `mul_proj_eq_dot`. -/
-theorem mul_proj_eq_dot {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha : normSq a ≠ 0) :
+theorem mul_proj_eq_dot {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (ha : magnitudeSquared a ≠ 0) :
     mul a (proj a b) = dot b a := by
   rw [dot_vec hb_isv ha_isv]
   have hdaa : scalarProduct a a ≠ 0 := by
-    rw [← dot_s_vec ha_isv ha_isv, dot_self_vec_eq_normSq ha_isv]; exact ha
-  rw [proj_vec_eq ha_isv hb_isv, dot_s_vec hb_isv ha_isv, dot_s_vec ha_isv ha_isv, GacalcProofs.G3.mul_smul, mul_vec_self ha_isv, ← dot_self_vec_eq_normSq ha_isv, dot_s_vec ha_isv ha_isv]
+    rw [← dot_s_vec ha_isv ha_isv, dot_self_vec_eq_magnitudeSquared ha_isv]; exact ha
+  rw [proj_vec_eq ha_isv hb_isv, dot_s_vec hb_isv ha_isv, dot_s_vec ha_isv ha_isv, GacalcProofs.G3.mul_smul, mul_vec_self ha_isv, ← dot_self_vec_eq_magnitudeSquared ha_isv, dot_s_vec ha_isv ha_isv]
   simp only [smul, scalar, zero]
   ext <;> field_simp <;> ring
 
@@ -148,11 +148,11 @@ theorem mul_proj_eq_dot {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b) (
     assembled as `a (proj_a b) + a (b − proj_a b)`. The payoff of the theme: the vector geometric
     product is built from `project`/`reject` (for `|a|² ≠ 0`). -/
 theorem mul_eq_proj_dot_add_reject_wedge {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b)
-    (ha : normSq a ≠ 0) :
+    (ha : magnitudeSquared a ≠ 0) :
     mul a b = add (dot b a) (wedge a b) := by
   rw [dot_vec hb_isv ha_isv]
   rw [eq_vec_of_isVector ha_isv, eq_vec_of_isVector hb_isv]
-  have ha' : normSq (vec a.c1 a.c2 a.c3) ≠ 0 := by rw [← eq_vec_of_isVector ha_isv]; exact ha
+  have ha' : magnitudeSquared (vec a.c1 a.c2 a.c3) ≠ 0 := by rw [← eq_vec_of_isVector ha_isv]; exact ha
   have hsplit : mul (vec a.c1 a.c2 a.c3) (vec b.c1 b.c2 b.c3)
       = add (mul (vec a.c1 a.c2 a.c3) (proj (vec a.c1 a.c2 a.c3) (vec b.c1 b.c2 b.c3)))
             (mul (vec a.c1 a.c2 a.c3)
@@ -214,7 +214,7 @@ theorem rotate_b_to_e1 (b1 b2 b3 k m : ℝ) (hk : k ≠ 0) (hm : m ≠ 0)
     magnitude (vec b₁ b₂ b₃)`. Both `(cos, sin)` and the target `|b|*e₁` read as actual magnitudes
     (no raw `√(…)` or coordinate sums): `b's xy-part` swings onto the x-axis, then the residual `b₃`
     is rotated in. The square hypotheses `k² = b₁²+b₂²` and `m² = b₁²+b₂²+b₃²` are just the two
-    `magnitude² = normSq` facts (`Real.sq_sqrt` + `normSq_vec`). -/
+    `magnitude² = magnitudeSquared` facts (`Real.sq_sqrt` + `magnitudeSquared_vec`). -/
 theorem rotate_b_to_e1_magnitude (b1 b2 b3 : ℝ)
     (hk : magnitude (vec b1 b2 0) ≠ 0) (hb : magnitude (vec b1 b2 b3) ≠ 0) :
     rotXZ (magnitude (vec b1 b2 0) / magnitude (vec b1 b2 b3))
@@ -223,9 +223,9 @@ theorem rotate_b_to_e1_magnitude (b1 b2 b3 : ℝ)
         (vec b1 b2 b3))
       = smul (magnitude (vec b1 b2 b3)) (vec 1 0 0) := by
   have hk2 : magnitude (vec b1 b2 0) ^ 2 = b1 ^ 2 + b2 ^ 2 := by
-    rw [magnitude, Real.sq_sqrt (by rw [normSq_vec]; positivity), normSq_vec]; ring
+    rw [magnitude, Real.sq_sqrt (by rw [magnitudeSquared_vec]; positivity), magnitudeSquared_vec]; ring
   have hm2 : magnitude (vec b1 b2 b3) ^ 2 = b1 ^ 2 + b2 ^ 2 + b3 ^ 2 := by
-    rw [magnitude, Real.sq_sqrt (by rw [normSq_vec]; positivity), normSq_vec]
+    rw [magnitude, Real.sq_sqrt (by rw [magnitudeSquared_vec]; positivity), magnitudeSquared_vec]
   rw [rotate_b_to_e1 b1 b2 b3 _ _ hk hb hk2 hm2]
   simp only [vec, smul]; ext <;> ring
 
@@ -307,14 +307,14 @@ noncomputable def rejectNB (a b : G3) : G3 := sub a (projectNB a b)
 
 /-- `k² = b₁² + b₂²`. -/
 theorem xyMagnitude_sq (b : G3) : xyMagnitude b ^ 2 = b.c1 ^ 2 + b.c2 ^ 2 := by
-  rw [xyMagnitude, magnitude, Real.sq_sqrt (by rw [normSq_vec]; positivity), normSq_vec]; ring
+  rw [xyMagnitude, magnitude, Real.sq_sqrt (by rw [magnitudeSquared_vec]; positivity), magnitudeSquared_vec]; ring
 
 /-- `m² = |b|² = b₁² + b₂² + b₃²` for a vector `b`. -/
 theorem magnitude_sq_of_isVector {b : G3} (hbv : IsVector b) :
     magnitude b ^ 2 = b.c1 ^ 2 + b.c2 ^ 2 + b.c3 ^ 2 := by
-  have hnb : normSq b = b.c1 ^ 2 + b.c2 ^ 2 + b.c3 ^ 2 := by
+  have hnb : magnitudeSquared b = b.c1 ^ 2 + b.c2 ^ 2 + b.c3 ^ 2 := by
     conv_lhs => rw [eq_vec_of_isVector hbv]
-    exact normSq_vec b.c1 b.c2 b.c3
+    exact magnitudeSquared_vec b.c1 b.c2 b.c3
   rw [magnitude, Real.sq_sqrt (by rw [hnb]; positivity), hnb]
 
 /-- The xy `(cos, sin)` read off `b` is a unit pair (the identity's `(1, 0)` when the shadow is zero). -/
@@ -386,7 +386,7 @@ theorem rejectNB_eq_vecReject {b : G3} (hbv : IsVector b) (hb : magnitude b ≠ 
 
 -- twin: GacalcProofs.G3.rejectNB_eq_reject
 theorem rejectNB_eq_reject {a b : G3} (hav : IsVector a) (hbv : IsVector b)
-    (hb : magnitude b ≠ 0) (hbn : normSq b ≠ 0) : rejectNB a b = reject b a := by
+    (hb : magnitude b ≠ 0) (hbn : magnitudeSquared b ≠ 0) : rejectNB a b = reject b a := by
   rw [rejectNB_eq_vecReject hbv hb hav, vecReject, reject_vec_eq hbv hav hbn]
 
 /-! ### The rejection as the book defines it: rotate, keep what is off the x-axis, rotate back -/

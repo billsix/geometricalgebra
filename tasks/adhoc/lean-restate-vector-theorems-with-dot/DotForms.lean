@@ -44,10 +44,10 @@ theorem mul_eq_wedge_of_perp_iii {a b : G3} (ha : IsVector a) (hb : IsVector b) 
   rw [dot_s_vec ha hb] at h
   exact mul_eq_wedge_of_perp ha hb h
 
-/-- Form (ii) of Pythagoras, `normSq_add_of_perp`. -/
-theorem normSq_add_of_perp_ii {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
-    normSq (add u v) = normSq u + normSq v :=
-  normSq_add_of_perp hu hv ((dot_eq_zero_iff hu hv).mp h)
+/-- Form (ii) of Pythagoras, `magnitudeSquared_add_of_perp`. -/
+theorem magnitudeSquared_add_of_perp_ii {u v : G3} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
+    magnitudeSquared (add u v) = magnitudeSquared u + magnitudeSquared v :=
+  magnitudeSquared_add_of_perp hu hv ((dot_eq_zero_iff hu hv).mp h)
 
 /-! ### Perpendicular, as a conclusion -/
 
@@ -62,21 +62,21 @@ theorem cross_perp_left_iii {a b : G3} (ha : IsVector a) (hb : IsVector b) : (do
 
 /-! ### A norm -/
 
-/-- Form (ii) of `scalarProduct_self_vec_eq_normSq`: `a·a = |a|²`, both sides multivectors. -/
-theorem dot_self_ii {a : G3} (ha : IsVector a) : dot a a = scalar (normSq a) := by
-  rw [dot_vec ha ha, scalarProduct_self_vec_eq_normSq ha]
+/-- Form (ii) of `scalarProduct_self_vec_eq_magnitudeSquared`: `a·a = |a|²`, both sides multivectors. -/
+theorem dot_self_ii {a : G3} (ha : IsVector a) : dot a a = scalar (magnitudeSquared a) := by
+  rw [dot_vec ha ha, scalarProduct_self_vec_eq_magnitudeSquared ha]
 
-/-- Form (iii) of `scalarProduct_self_vec_eq_normSq`: `a·a = |a|²`, both sides numbers. -/
-theorem dot_self_iii {a : G3} (ha : IsVector a) : (dot a a).s = normSq a := by
+/-- Form (iii) of `scalarProduct_self_vec_eq_magnitudeSquared`: `a·a = |a|²`, both sides numbers. -/
+theorem dot_self_iii {a : G3} (ha : IsVector a) : (dot a a).s = magnitudeSquared a := by
   rw [dot_s_vec ha ha]
-  exact scalarProduct_self_vec_eq_normSq ha
+  exact scalarProduct_self_vec_eq_magnitudeSquared ha
 
 /-! ### The reciprocal frame (`ReciprocalFrame3D.lean`, the file with the most uses) -/
 
 /-- Form (ii) of the first row of `scalarProduct_recip_kronecker`: `a¹·a₁ = 1`, `a¹·a₂ = 0`,
     `a¹·a₃ = 0`, each side a multivector. -/
 theorem dot_recip1_kronecker_ii {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     dot (recip1 a1 a2 a3) a1 = one ∧ dot (recip1 a1 a2 a3) a2 = zero ∧ dot (recip1 a1 a2 a3) a3 = zero := by
   have hr := (isVector_recip ha1 ha2 ha3 hA).1
   obtain ⟨⟨h1, h2, h3⟩, _⟩ := scalarProduct_recip_kronecker ha1 ha2 ha3 hA
@@ -85,7 +85,7 @@ theorem dot_recip1_kronecker_ii {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVec
 
 /-- Form (iii) of the same row: each side a number. -/
 theorem dot_recip1_kronecker_iii {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     (dot (recip1 a1 a2 a3) a1).s = 1 ∧ (dot (recip1 a1 a2 a3) a2).s = 0 ∧ (dot (recip1 a1 a2 a3) a3).s = 0 := by
   have hr := (isVector_recip ha1 ha2 ha3 hA).1
   rw [dot_s_vec hr ha1, dot_s_vec hr ha2, dot_s_vec hr ha3]
@@ -94,7 +94,7 @@ theorem dot_recip1_kronecker_iii {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVe
 /-- Form (iii) of `reconstruct`, eq. 3.4: the three coordinates are numbers, so each is read
     out. Form (ii) cannot state it: `comb` takes numbers. -/
 theorem reconstruct_iii {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (ha3 : IsVector a3)
-    (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (hy : IsVector y) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     comb a1 a2 a3 (dot (recip1 a1 a2 a3) y).s (dot (recip2 a1 a2 a3) y).s (dot (recip3 a1 a2 a3) y).s
       = y := by
   obtain ⟨hr1, hr2, hr3⟩ := isVector_recip ha1 ha2 ha3 hA
@@ -104,7 +104,7 @@ theorem reconstruct_iii {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2
 /-- Form (iii) of `recip1_eq_normal_div`: three hypotheses about a dot product and a division by
     one. -/
 theorem recip1_eq_normal_div_iii {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hm : IsVector m) (hA : normSq (vol3 a1 a2 a3) ≠ 0)
+    (ha3 : IsVector a3) (hm : IsVector m) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0)
     (hm2 : (dot m a2).s = 0) (hm3 : (dot m a3).s = 0) (hm1 : (dot m a1).s ≠ 0) :
     recip1 a1 a2 a3 = smul (1 / (dot m a1).s) m := by
   rw [dot_s_vec hm ha2] at hm2
@@ -115,7 +115,7 @@ theorem recip1_eq_normal_div_iii {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : Is
 /-- The same with the hypotheses in form (ii). The division still needs the number, so the
     conclusion is in form (iii): one statement, two forms. -/
 theorem recip1_eq_normal_div_ii {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hm : IsVector m) (hA : normSq (vol3 a1 a2 a3) ≠ 0)
+    (ha3 : IsVector a3) (hm : IsVector m) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0)
     (hm2 : dot m a2 = zero) (hm3 : dot m a3 = zero) (hm1 : dot m a1 ≠ zero) :
     recip1 a1 a2 a3 = smul (1 / (dot m a1).s) m := by
   rw [dot_s_vec hm ha1]

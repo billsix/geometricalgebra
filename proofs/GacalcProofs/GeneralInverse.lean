@@ -66,9 +66,9 @@ theorem generalInverse_mul {a : G2} (h : conjNorm a ≠ 0) : mul (generalInverse
   rw [generalInverse, smul_mul, cliffordConjugate_mul, smul_inv_scalar h]
 
 /-- For a vector, `A*Ā = −|A|²`. -/
-theorem conjNorm_of_isVector {a : G2} (ha : IsVector a) : conjNorm a = -normSq a := by
+theorem conjNorm_of_isVector {a : G2} (ha : IsVector a) : conjNorm a = -magnitudeSquared a := by
   obtain ⟨hs, h12⟩ := ha
-  simp only [conjNorm, normSq, mul_table, cliffordConjugate, reverse_table, hs, h12]; ring
+  simp only [conjNorm, magnitudeSquared, mul_table, cliffordConjugate, reverse_table, hs, h12]; ring
 
 /-- For a vector the general inverse is the familiar `Ã / |A|²`. -/
 theorem generalInverse_eq_inverse_of_isVector {a : G2} (ha : IsVector a) :

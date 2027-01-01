@@ -23,7 +23,7 @@ import GacalcProofs.Projection3D
     * **three-vector independence:** for a nondegenerate plane, `a₁ ∧ a₂ ∧ a₃ = 0` exactly when `a₃`
       is in it.
 
-    The frame hypothesis is `normSq (a₁ ∧ a₂ ∧ a₃) ≠ 0`. Coordinates appear only inside proofs and in the
+    The frame hypothesis is `magnitudeSquared (a₁ ∧ a₂ ∧ a₃) ≠ 0`. Coordinates appear only inside proofs and in the
     `_vec` leaves; `det3` (the signed volume) and `crossSq` (`|a₁ × a₂|²`) name the two scalars those
     leaves divide by. -/
 namespace GacalcProofs.G3
@@ -61,15 +61,15 @@ noncomputable def invReciprocal (a1 a2 a3 y : G3) : G3 :=
 
 /-- The peel's first step: `x₃ = (w₃·y)/|w₃|²`, `w₃` the rejection of `a₃` from the plane `a₁ ∧ a₂`. -/
 noncomputable def peelLast (a1 a2 a3 y : G3) : ℝ :=
-  scalarProduct (reject (wedge a1 a2) a3) y / normSq (reject (wedge a1 a2) a3)
+  scalarProduct (reject (wedge a1 a2) a3) y / magnitudeSquared (reject (wedge a1 a2) a3)
 
 /-- The second step: remove `x₃*a₃`, then `x₂ = (w₂·r)/|w₂|²`, `w₂` the rejection of `a₂` from `a₁`. -/
 noncomputable def peelMid (a1 a2 a3 y : G3) : ℝ :=
-  scalarProduct (reject a1 a2) (sub y (smul (peelLast a1 a2 a3 y) a3)) / normSq (reject a1 a2)
+  scalarProduct (reject a1 a2) (sub y (smul (peelLast a1 a2 a3 y) a3)) / magnitudeSquared (reject a1 a2)
 
 /-- The last step: remove `x₂*a₂` too, then `x₁ = (w₁·r)/|w₁|²` with `w₁ = a₁`. -/
 noncomputable def peelFirst (a1 a2 a3 y : G3) : ℝ :=
-  scalarProduct a1 (sub (sub y (smul (peelLast a1 a2 a3 y) a3)) (smul (peelMid a1 a2 a3 y) a2)) / normSq a1
+  scalarProduct a1 (sub (sub y (smul (peelLast a1 a2 a3 y) a3)) (smul (peelMid a1 a2 a3 y) a2)) / magnitudeSquared a1
 
 /-- The `"peel"` inverse: back-substitution from the last frame vector. -/
 noncomputable def invPeel (a1 a2 a3 y : G3) : G3 :=
@@ -85,19 +85,19 @@ noncomputable def det3 (p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ) : ℝ :=
 noncomputable def crossSq (p1 p2 p3 r1 r2 r3 : ℝ) : ℝ :=
   (p2 * r3 - p3 * r2) ^ 2 + (p1 * r3 - p3 * r1) ^ 2 + (p1 * r2 - p2 * r1) ^ 2
 
-theorem normSq_vol3_vec (p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ) :
-    normSq (vol3 (vec p1 p2 p3) (vec r1 r2 r3) (vec t1 t2 t3))
+theorem magnitudeSquared_vol3_vec (p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ) :
+    magnitudeSquared (vol3 (vec p1 p2 p3) (vec r1 r2 r3) (vec t1 t2 t3))
       = det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 ^ 2 := by
-  simp only [vol3, normSq, mul_table, reverse_table, wedge_table, vec, det3]; ring
+  simp only [vol3, magnitudeSquared, mul_table, reverse_table, wedge_table, vec, det3]; ring
 
 theorem det3_ne_zero_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ}
-    (hA : normSq (vol3 (vec p1 p2 p3) (vec r1 r2 r3) (vec t1 t2 t3)) ≠ 0) :
+    (hA : magnitudeSquared (vol3 (vec p1 p2 p3) (vec r1 r2 r3) (vec t1 t2 t3)) ≠ 0) :
     det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 ≠ 0 :=
-  fun h => hA (by rw [normSq_vol3_vec, h]; ring)
+  fun h => hA (by rw [magnitudeSquared_vol3_vec, h]; ring)
 
-theorem normSq_wedge_vec3 (p1 p2 p3 r1 r2 r3 : ℝ) :
-    normSq (wedge (vec p1 p2 p3) (vec r1 r2 r3)) = crossSq p1 p2 p3 r1 r2 r3 := by
-  rw [normSq_wedge_vec, crossSq]; ring
+theorem magnitudeSquared_wedge_vec3 (p1 p2 p3 r1 r2 r3 : ℝ) :
+    magnitudeSquared (wedge (vec p1 p2 p3) (vec r1 r2 r3)) = crossSq p1 p2 p3 r1 r2 r3 := by
+  rw [magnitudeSquared_wedge_vec, crossSq]; ring
 
 /-- A nonzero volume makes the plane of the first two vectors nondegenerate. -/
 theorem crossSq_ne_zero_of_det3 {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ}
@@ -132,7 +132,7 @@ theorem recip1_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ} (hD : det3 p1 p2 p3 r1 r2 
       = vec ((r2 * t3 - r3 * t2) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3)
           ((r3 * t1 - r1 * t3) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3)
           ((r1 * t2 - r2 * t1) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3) := by
-  simp only [recip1, inverse, normSq_vol3_vec]
+  simp only [recip1, inverse, magnitudeSquared_vol3_vec]
   ext <;> simp only [vol3, mul_table, smul, reverse_table, wedge_table, vec] <;> field_simp <;>
     (try simp only [det3]) <;> ring
 
@@ -141,7 +141,7 @@ theorem recip2_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ} (hD : det3 p1 p2 p3 r1 r2 
       = vec ((t2 * p3 - t3 * p2) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3)
           ((t3 * p1 - t1 * p3) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3)
           ((t1 * p2 - t2 * p1) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3) := by
-  simp only [recip2, inverse, normSq_vol3_vec]
+  simp only [recip2, inverse, magnitudeSquared_vol3_vec]
   ext <;> simp only [vol3, mul_table, smul, reverse_table, wedge_table, vec] <;> field_simp <;>
     (try simp only [det3]) <;> ring
 
@@ -150,7 +150,7 @@ theorem recip3_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ} (hD : det3 p1 p2 p3 r1 r2 
       = vec ((p2 * r3 - p3 * r2) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3)
           ((p3 * r1 - p1 * r3) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3)
           ((p1 * r2 - p2 * r1) / det3 p1 p2 p3 r1 r2 r3 t1 t2 t3) := by
-  simp only [recip3, inverse, normSq_vol3_vec]
+  simp only [recip3, inverse, magnitudeSquared_vol3_vec]
   ext <;> simp only [vol3, mul_table, smul, reverse_table, wedge_table, vec] <;> field_simp <;>
     (try simp only [det3]) <;> ring
 
@@ -160,7 +160,7 @@ theorem reject_plane_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ} (hC : crossSq p1 p2 
       = vec (det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 * (p2 * r3 - p3 * r2) / crossSq p1 p2 p3 r1 r2 r3)
           (det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 * (p3 * r1 - p1 * r3) / crossSq p1 p2 p3 r1 r2 r3)
           (det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 * (p1 * r2 - p2 * r1) / crossSq p1 p2 p3 r1 r2 r3) := by
-  simp only [reject, inverse, normSq_wedge_vec3]
+  simp only [reject, inverse, magnitudeSquared_wedge_vec3]
   ext <;> simp only [mul_table, smul, reverse_table, wedge_table, vec] <;> field_simp <;>
     (try simp only [det3, crossSq]) <;> ring
 
@@ -170,22 +170,22 @@ theorem reject_line_vec {p1 p2 p3 r1 r2 r3 : ℝ} (hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2
       = vec (r1 - (p1 * r1 + p2 * r2 + p3 * r3) / (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) * p1)
           (r2 - (p1 * r1 + p2 * r2 + p3 * r3) / (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) * p2)
           (r3 - (p1 * r1 + p2 * r2 + p3 * r3) / (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) * p3) := by
-  simp only [reject, inverse, normSq_vec]
+  simp only [reject, inverse, magnitudeSquared_vec]
   ext <;> simp only [mul_table, smul, reverse_table, wedge_table, vec] <;> field_simp <;> ring
 
-theorem normSq_reject_plane_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ}
+theorem magnitudeSquared_reject_plane_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ}
     (hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0) :
-    normSq (reject (wedge (vec p1 p2 p3) (vec r1 r2 r3)) (vec t1 t2 t3))
+    magnitudeSquared (reject (wedge (vec p1 p2 p3) (vec r1 r2 r3)) (vec t1 t2 t3))
       = det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 ^ 2 / crossSq p1 p2 p3 r1 r2 r3 := by
-  rw [reject_plane_vec hC, normSq_vec]
+  rw [reject_plane_vec hC, magnitudeSquared_vec]
   field_simp
   simp only [crossSq]
   ring
 
-theorem normSq_reject_line_vec {p1 p2 p3 r1 r2 r3 : ℝ} (hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2 ≠ 0) :
-    normSq (reject (vec p1 p2 p3) (vec r1 r2 r3))
+theorem magnitudeSquared_reject_line_vec {p1 p2 p3 r1 r2 r3 : ℝ} (hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2 ≠ 0) :
+    magnitudeSquared (reject (vec p1 p2 p3) (vec r1 r2 r3))
       = crossSq p1 p2 p3 r1 r2 r3 / (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) := by
-  rw [reject_line_vec hn, normSq_vec]
+  rw [reject_line_vec hn, magnitudeSquared_vec]
   field_simp
   simp only [crossSq]
   ring
@@ -194,19 +194,19 @@ theorem normSq_reject_line_vec {p1 p2 p3 r1 r2 r3 : ℝ} (hn : p1 ^ 2 + p2 ^ 2 +
 
 /-- The frame hypothesis, unpacked: the volume and the plane `a₁ ∧ a₂` are nonzero, and so is `a₁`. -/
 theorem frame_nonzero {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (ha3 : IsVector a3)
-    (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
-    normSq (wedge a1 a2) ≠ 0 ∧ normSq a1 ≠ 0 := by
+    (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
+    magnitudeSquared (wedge a1 a2) ≠ 0 ∧ magnitudeSquared a1 ≠ 0 := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
   have hC := crossSq_ne_zero_of_det3 (det3_ne_zero_vec hA)
-  rw [normSq_wedge_vec3, normSq_vec]
+  rw [magnitudeSquared_wedge_vec3, magnitudeSquared_vec]
   exact ⟨hC, sumSq_ne_zero_of_crossSq hC⟩
 
 /-! ### The reciprocal frame (eqs 3.5, 3.4) -/
 
 theorem isVector_recip {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (ha3 : IsVector a3)
-    (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     IsVector (recip1 a1 a2 a3) ∧ IsVector (recip2 a1 a2 a3) ∧ IsVector (recip3 a1 a2 a3) := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
@@ -218,7 +218,7 @@ theorem isVector_recip {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (
 -- twin: GacalcProofs.G3.dot_recip_kronecker
 /-- **Eq 3.5, the Kronecker delta:** `aᵏ·a_j = 1` when `j = k` and `0` otherwise, all nine cases. -/
 theorem dot_recip_kronecker {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     ((dot (recip1 a1 a2 a3) a1).s = 1 ∧ dot (recip1 a1 a2 a3) a2 = zero ∧ dot (recip1 a1 a2 a3) a3 = zero) ∧
     (dot (recip2 a1 a2 a3) a1 = zero ∧ (dot (recip2 a1 a2 a3) a2).s = 1 ∧ dot (recip2 a1 a2 a3) a3 = zero) ∧
     (dot (recip3 a1 a2 a3) a1 = zero ∧ dot (recip3 a1 a2 a3) a2 = zero ∧ (dot (recip3 a1 a2 a3) a3).s = 1) := by
@@ -234,7 +234,7 @@ theorem dot_recip_kronecker {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector 
 -- twin: GacalcProofs.G3.reconstruct
 /-- **Eq 3.4, reconstruction:** `y = (a¹·y)*a₁ + (a²·y)*a₂ + (a³·y)*a₃`. -/
 theorem reconstruct {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (ha3 : IsVector a3)
-    (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (hy : IsVector y) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     comb a1 a2 a3 ((dot (recip1 a1 a2 a3) y).s) ((dot (recip2 a1 a2 a3) y).s) ((dot (recip3 a1 a2 a3) y).s)
       = y := by
   rw [dot_s_vec (isVector_recip ha1 ha2 ha3 hA).1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.2 hy]
@@ -249,7 +249,7 @@ theorem reconstruct {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (h
 
 /-- **Eq 3.4 with the roles swapped:** `y = (a₁·y)*a¹ + (a₂·y)*a² + (a₃·y)*a³`. -/
 theorem reconstruct_dual {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hy : IsVector y) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     comb (recip1 a1 a2 a3) (recip2 a1 a2 a3) (recip3 a1 a2 a3) ((dot a1 y).s) ((dot a2 y).s) ((dot a3 y).s)
       = y := by
   rw [dot_s_vec ha1 hy, dot_s_vec ha2 hy, dot_s_vec ha3 hy]
@@ -303,7 +303,7 @@ theorem coord3_of_perp {a1 a2 a3 m : G3} (hm : IsVector m) (ha1 : IsVector a1)
     to `a₂` and `a₃` with `m·a₁ ≠ 0`, `a¹ = m/(m·a₁)`. Structural: `m = Σ (a_k·m)*aᵏ`
     (`reconstruct_dual`), and only the first term survives. -/
 theorem recip1_eq_normal_div {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hm : IsVector m) (hA : normSq (vol3 a1 a2 a3) ≠ 0)
+    (ha3 : IsVector a3) (hm : IsVector m) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0)
     (hm2 : dot m a2 = zero) (hm3 : dot m a3 = zero) (hm1 : dot m a1 ≠ zero) :
     recip1 a1 a2 a3 = smul (1 / (dot m a1).s) m := by
   rw [dot_eq_zero_iff hm ha2] at hm2
@@ -318,7 +318,7 @@ theorem recip1_eq_normal_div {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : IsVect
   ext <;> simp only [comb, add, smul] <;> field_simp <;> ring
 
 theorem recip2_eq_normal_div {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hm : IsVector m) (hA : normSq (vol3 a1 a2 a3) ≠ 0)
+    (ha3 : IsVector a3) (hm : IsVector m) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0)
     (hm1 : dot m a1 = zero) (hm3 : dot m a3 = zero) (hm2 : dot m a2 ≠ zero) :
     recip2 a1 a2 a3 = smul (1 / (dot m a2).s) m := by
   rw [dot_eq_zero_iff hm ha1] at hm1
@@ -333,7 +333,7 @@ theorem recip2_eq_normal_div {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : IsVect
   ext <;> simp only [comb, add, smul] <;> field_simp <;> ring
 
 theorem recip3_eq_normal_div {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hm : IsVector m) (hA : normSq (vol3 a1 a2 a3) ≠ 0)
+    (ha3 : IsVector a3) (hm : IsVector m) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0)
     (hm1 : dot m a1 = zero) (hm2 : dot m a2 = zero) (hm3 : dot m a3 ≠ zero) :
     recip3 a1 a2 a3 = smul (1 / (dot m a3).s) m := by
   rw [dot_eq_zero_iff hm ha1] at hm1
@@ -354,25 +354,25 @@ theorem recip3_eq_normal_div {a1 a2 a3 m : G3} (ha1 : IsVector a1) (ha2 : IsVect
     (`|a₁∧a₂|² ≠ 0`), `w = reject (a₁∧a₂) a₃` satisfies `w·a₁ = 0`, `w·a₂ = 0` and `w·a₃ = |w|²`.
     (`reject_plane_facts` adds `w ≠ 0`, which needs `a₃` off the plane, hence the volume.) -/
 theorem isVector_reject_plane {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) :
+    (ha3 : IsVector a3) (hP : magnitudeSquared (wedge a1 a2) ≠ 0) :
     IsVector (reject (wedge a1 a2) a3) := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
-  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
+  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [magnitudeSquared_wedge_vec3] at hP
   rw [reject_plane_vec hC]
   exact isVector_vec _ _ _
 
 theorem reject_plane_perp {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) :
+    (ha3 : IsVector a3) (hP : magnitudeSquared (wedge a1 a2) ≠ 0) :
     dot (reject (wedge a1 a2) a3) a1 = zero ∧ dot (reject (wedge a1 a2) a3) a2 = zero ∧
-      (dot (reject (wedge a1 a2) a3) a3).s = normSq (reject (wedge a1 a2) a3) := by
+      (dot (reject (wedge a1 a2) a3) a3).s = magnitudeSquared (reject (wedge a1 a2) a3) := by
   rw [dot_eq_zero_iff (isVector_reject_plane ha1 ha2 ha3 hP) ha1, dot_eq_zero_iff (isVector_reject_plane ha1 ha2 ha3 hP) ha2, dot_s_vec (isVector_reject_plane ha1 ha2 ha3 hP) ha3]
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
-  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
-  rw [normSq_reject_plane_vec hC, reject_plane_vec hC]
+  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [magnitudeSquared_wedge_vec3] at hP
+  rw [magnitudeSquared_reject_plane_vec hC, reject_plane_vec hC]
   refine ⟨?_, ?_, ?_⟩
   · rw [scalarProduct_vec]; field_simp; ring
   · rw [scalarProduct_vec]; field_simp; ring
@@ -381,17 +381,17 @@ theorem reject_plane_perp {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2
 /-- **The rejection from the plane is perpendicular to the plane's vectors**, and its dot with `a₃` is
     its squared length: `w₃·a₁ = 0`, `w₃·a₂ = 0`, `w₃·a₃ = |w₃|²`. -/
 theorem reject_plane_facts {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     dot (reject (wedge a1 a2) a3) a1 = zero ∧ dot (reject (wedge a1 a2) a3) a2 = zero ∧
-      (dot (reject (wedge a1 a2) a3) a3).s = normSq (reject (wedge a1 a2) a3) ∧
-      normSq (reject (wedge a1 a2) a3) ≠ 0 := by
+      (dot (reject (wedge a1 a2) a3) a3).s = magnitudeSquared (reject (wedge a1 a2) a3) ∧
+      magnitudeSquared (reject (wedge a1 a2) a3) ≠ 0 := by
   rw [dot_eq_zero_iff (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha1, dot_eq_zero_iff (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha2, dot_s_vec (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha3]
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
   have hD := det3_ne_zero_vec hA
   have hC := crossSq_ne_zero_of_det3 hD
-  rw [normSq_reject_plane_vec hC, reject_plane_vec hC]
+  rw [magnitudeSquared_reject_plane_vec hC, reject_plane_vec hC]
   refine ⟨?_, ?_, ?_, div_ne_zero (pow_ne_zero 2 hD) hC⟩
   · rw [scalarProduct_vec]; field_simp; ring
   · rw [scalarProduct_vec]; field_simp; ring
@@ -400,16 +400,16 @@ theorem reject_plane_facts {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a
 /-- **The rejection of `a₂` from `a₁`** is perpendicular to `a₁`, its dot with `a₂` is its squared
     length, and it is nonzero. -/
 theorem reject_line_facts {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
-    dot (reject a1 a2) a1 = zero ∧ (dot (reject a1 a2) a2).s = normSq (reject a1 a2) ∧
-      normSq (reject a1 a2) ≠ 0 := by
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
+    dot (reject a1 a2) a1 = zero ∧ (dot (reject a1 a2) a2).s = magnitudeSquared (reject a1 a2) ∧
+      magnitudeSquared (reject a1 a2) ≠ 0 := by
   rw [dot_eq_zero_iff (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) ha1, dot_s_vec (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) ha2]
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
   have hC := crossSq_ne_zero_of_det3 (det3_ne_zero_vec hA)
   have hn := sumSq_ne_zero_of_crossSq hC
-  rw [normSq_reject_line_vec hn, reject_line_vec hn]
+  rw [magnitudeSquared_reject_line_vec hn, reject_line_vec hn]
   refine ⟨?_, ?_, div_ne_zero hC hn⟩
   · rw [scalarProduct_vec]; field_simp; ring
   · rw [scalarProduct_vec]; field_simp; simp only [crossSq]; ring
@@ -421,19 +421,19 @@ set_option maxRecDepth 8000 in
     and `w₂ = reject a₁ a₂`; the proofs use the Hestenes rejection from the plane `a₁ ∧ a₂`. They are the
     same vector. -/
 theorem reject_plane_eq_iterated {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     reject (wedge a1 a2) a3 = sub (sub a3 (proj a1 a3)) (proj (reject a1 a2) a3) := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
   have hC := crossSq_ne_zero_of_det3 (det3_ne_zero_vec hA)
   have hn := sumSq_ne_zero_of_crossSq hC
-  have hw := normSq_reject_line_vec (r1 := r1) (r2 := r2) (r3 := r3) hn
+  have hw := magnitudeSquared_reject_line_vec (r1 := r1) (r2 := r2) (r3 := r3) hn
   have hwv : IsVector (reject (vec p1 p2 p3) (vec r1 r2 r3)) := by
     rw [reject_line_vec hn]; exact isVector_vec _ _ _
   have hww : scalarProduct (reject (vec p1 p2 p3) (vec r1 r2 r3)) (reject (vec p1 p2 p3) (vec r1 r2 r3))
       = crossSq p1 p2 p3 r1 r2 r3 / (p1 ^ 2 + p2 ^ 2 + p3 ^ 2) := by
-    rw [← dot_s_vec hwv hwv, dot_self_vec_eq_normSq hwv, hw]
+    rw [← dot_s_vec hwv hwv, dot_self_vec_eq_magnitudeSquared hwv, hw]
   rw [reject_plane_vec hC, proj_vec_eq (isVector_vec p1 p2 p3) (isVector_vec t1 t2 t3), dot_s_vec (isVector_vec t1 t2 t3) (isVector_vec p1 p2 p3), dot_s_vec (isVector_vec p1 p2 p3) (isVector_vec p1 p2 p3),
     proj_vec_eq hwv (isVector_vec t1 t2 t3), dot_s_vec (isVector_vec t1 t2 t3) hwv, dot_s_vec hwv hwv]
   rw [hww, reject_line_vec hn]
@@ -444,7 +444,7 @@ theorem reject_plane_eq_iterated {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVe
     `coordinate(y, v=a₃, m=w₃) = (w₃·y)/(w₃·a₃)`; the proofs' `peelLast` divides by `|w₃|²`. They agree
     because `w₃·a₃ = |w₃|²` (`reject_plane_facts`). -/
 theorem peelLast_eq_coordinate {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) {y : G3} (hy : IsVector y) :
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) {y : G3} (hy : IsVector y) :
     peelLast a1 a2 a3 y
       = (dot (reject (wedge a1 a2) a3) y).s / (dot (reject (wedge a1 a2) a3) a3).s := by
   rw [dot_s_vec (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) hy, dot_s_vec (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha3]
@@ -452,7 +452,7 @@ theorem peelLast_eq_coordinate {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVect
 
 /-- The middle coordinate: `x₂ = (w₂·r)/(w₂·a₂)`, `w₂ = reject a₁ a₂`, `r = y − x₃*a₃`. -/
 theorem peelMid_eq_coordinate {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) {y : G3} (hy : IsVector y) :
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) {y : G3} (hy : IsVector y) :
     peelMid a1 a2 a3 y
       = (dot (reject a1 a2) (sub y (smul (peelLast a1 a2 a3 y) a3))).s / (dot (reject a1 a2) a2).s := by
   rw [dot_s_vec (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) (hy.sub (ha3.smul _)), dot_s_vec (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) ha2]
@@ -465,20 +465,20 @@ theorem peelFirst_eq_coordinate {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVec
       = (dot a1 (sub (sub y (smul (peelLast a1 a2 a3 y) a3)) (smul (peelMid a1 a2 a3 y) a2))).s
           / (dot a1 a1).s := by
   rw [dot_s_vec ha1 ((hy.sub (ha3.smul _)).sub (ha2.smul _)), dot_s_vec ha1 ha1]
-  rw [peelFirst, ← dot_s_vec ha1 ha1, dot_self_vec_eq_normSq ha1]
+  rw [peelFirst, ← dot_s_vec ha1 ha1, dot_self_vec_eq_magnitudeSquared ha1]
 
 -- twin: GacalcProofs.G3.recip3_eq_reject_div
 /-- **The last reciprocal vector is the last rejection over its squared length:** `a³ = w₃/|w₃|²`. -/
 theorem recip3_eq_reject_div {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     recip3 a1 a2 a3
-      = smul (1 / normSq (reject (wedge a1 a2) a3)) (reject (wedge a1 a2) a3) := by
+      = smul (1 / magnitudeSquared (reject (wedge a1 a2) a3)) (reject (wedge a1 a2) a3) := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
   have hD := det3_ne_zero_vec hA
   have hC := crossSq_ne_zero_of_det3 hD
-  rw [normSq_reject_plane_vec hC, reject_plane_vec hC, recip3_vec hD]
+  rw [magnitudeSquared_reject_plane_vec hC, reject_plane_vec hC, recip3_vec hD]
   ext <;> simp only [smul, vec] <;> field_simp <;> ring
 
 /-! ### Both inverses undo the forward map, and agree -/
@@ -486,7 +486,7 @@ theorem recip3_eq_reject_div {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector
 /-- **The peel reads back the coordinates of any combination of the frame.** Structural: `w₃` sees only
     `a₃`'s term, then `w₂` sees only `a₂`'s, then `a₁` sees only its own. -/
 theorem invPeel_comb {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (ha3 : IsVector a3)
-    (hA : normSq (vol3 a1 a2 a3) ≠ 0) (x1 x2 x3 : ℝ) :
+    (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) (x1 x2 x3 : ℝ) :
     invPeel a1 a2 a3 (comb a1 a2 a3 x1 x2 x3) = comb e_1 e_2 e_3 x1 x2 x3 := by
   obtain ⟨h31, h32, h33, h3n⟩ := reject_plane_facts ha1 ha2 ha3 hA
   rw [dot_eq_zero_iff (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha1] at h31
@@ -495,8 +495,8 @@ theorem invPeel_comb {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2) (ha
   obtain ⟨h21, h22, h2n⟩ := reject_line_facts ha1 ha2 ha3 hA
   rw [dot_eq_zero_iff (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) ha1] at h21
   rw [dot_s_vec (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) ha2] at h22
-  have h1n : normSq a1 ≠ 0 := (frame_nonzero ha1 ha2 ha3 hA).2
-  have h11 : scalarProduct a1 a1 = normSq a1 := (dot_s_vec ha1 ha1).symm.trans (dot_self_vec_eq_normSq ha1)
+  have h1n : magnitudeSquared a1 ≠ 0 := (frame_nonzero ha1 ha2 ha3 hA).2
+  have h11 : scalarProduct a1 a1 = magnitudeSquared a1 := (dot_s_vec ha1 ha1).symm.trans (dot_self_vec_eq_magnitudeSquared ha1)
   have hl : peelLast a1 a2 a3 (comb a1 a2 a3 x1 x2 x3) = x3 := by
     simp only [peelLast, comb, scalarProduct_add_right, scalarProduct_smul_right, h31, h32, h33]
     field_simp
@@ -529,13 +529,13 @@ theorem dot_comb_basis (x1 x2 x3 : ℝ) :
 
 -- twin: GacalcProofs.G3.invPeel_frameMap
 theorem invPeel_frameMap {a1 a2 a3 x : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hx : IsVector x) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hx : IsVector x) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     invPeel a1 a2 a3 (frameMap a1 a2 a3 x) = x := by
   rw [frameMap, invPeel_comb ha1 ha2 ha3 hA, ← dot_s_vec hx isVector_e_1, ← dot_s_vec hx isVector_e_2, ← dot_s_vec hx isVector_e_3, comb_basis_dot hx]
 
 /-- On any vector, the peel returns the reciprocal-frame coordinates. -/
 theorem invPeel_eq_reciprocal_coords {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hy : IsVector y) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     invPeel a1 a2 a3 y
       = comb e_1 e_2 e_3 ((dot (recip1 a1 a2 a3) y).s) ((dot (recip2 a1 a2 a3) y).s)
           ((dot (recip3 a1 a2 a3) y).s) := by
@@ -548,7 +548,7 @@ theorem invPeel_eq_reciprocal_coords {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 
 
 -- twin: GacalcProofs.G3.frameMap_invPeel
 theorem frameMap_invPeel {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hy : IsVector y) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     frameMap a1 a2 a3 (invPeel a1 a2 a3 y) = y := by
   obtain ⟨d1, d2, d3⟩ := dot_comb_basis (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
     (scalarProduct (recip3 a1 a2 a3) y)
@@ -562,7 +562,7 @@ theorem frameMap_invPeel {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a
 
 -- twin: GacalcProofs.G3.frameMap_invReciprocal
 theorem frameMap_invReciprocal {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hy : IsVector y) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     frameMap a1 a2 a3 (invReciprocal a1 a2 a3 y) = y := by
   obtain ⟨d1, d2, d3⟩ := dot_comb_basis (scalarProduct (recip1 a1 a2 a3) y) (scalarProduct (recip2 a1 a2 a3) y)
     (scalarProduct (recip3 a1 a2 a3) y)
@@ -576,7 +576,7 @@ theorem frameMap_invReciprocal {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVe
 
 -- twin: GacalcProofs.G3.invReciprocal_frameMap
 theorem invReciprocal_frameMap {a1 a2 a3 x : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hx : IsVector x) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hx : IsVector x) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     invReciprocal a1 a2 a3 (frameMap a1 a2 a3 x) = x := by
   obtain ⟨⟨k11, k12, k13⟩, ⟨k21, k22, k23⟩, ⟨k31, k32, k33⟩⟩ :=
     dot_recip_kronecker ha1 ha2 ha3 hA
@@ -599,7 +599,7 @@ theorem invReciprocal_frameMap {a1 a2 a3 x : G3} (ha1 : IsVector a1) (ha2 : IsVe
 -- twin: GacalcProofs.G3.invReciprocal_eq_invPeel
 /-- **The two inverses agree** on every vector. -/
 theorem invReciprocal_eq_invPeel {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hy : IsVector y) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hy : IsVector y) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     invReciprocal a1 a2 a3 y = invPeel a1 a2 a3 y := by
   rw [invPeel_eq_reciprocal_coords ha1 ha2 ha3 hy hA, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.1 hy, dot_s_vec (isVector_recip ha1 ha2 ha3 hA).2.2 hy, invReciprocal]
 
@@ -614,12 +614,12 @@ theorem invReciprocal_eq_invPeel {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : Is
     `w₂·w₁ = 0` (`reject_plane_perp`, `reject_line_facts`) the set `w₁, w₂, w₃` is pairwise
     orthogonal. `w₃` is a multiple of `a₁ × a₂` and `w₂` lies in the plane of `a₁, a₂`. -/
 theorem scalarProduct_reject_plane_reject_line {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) :
+    (ha3 : IsVector a3) (hP : magnitudeSquared (wedge a1 a2) ≠ 0) :
     scalarProduct (reject (wedge a1 a2) a3) (reject a1 a2) = 0 := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
-  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
+  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [magnitudeSquared_wedge_vec3] at hP
   have hn := sumSq_ne_zero_of_crossSq hC
   rw [reject_plane_vec hC, reject_line_vec hn, scalarProduct_vec]
   field_simp
@@ -630,11 +630,11 @@ theorem scalarProduct_reject_plane_reject_line {a1 a2 a3 : G3} (ha1 : IsVector a
     entries `(w_j·a_i)/|w_j|²` with `j > i` are zero, and the diagonal ones are `1`, because
     `w_i·a_i = |w_i|²`. -/
 theorem frame_coefficients_triangular {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
     dot (reject a1 a2) a1 = zero ∧ dot (reject (wedge a1 a2) a3) a1 = zero ∧
-      dot (reject (wedge a1 a2) a3) a2 = zero ∧ (dot a1 a1).s = normSq a1 ∧
-      (dot (reject a1 a2) a2).s = normSq (reject a1 a2) ∧
-      (dot (reject (wedge a1 a2) a3) a3).s = normSq (reject (wedge a1 a2) a3) := by
+      dot (reject (wedge a1 a2) a3) a2 = zero ∧ (dot a1 a1).s = magnitudeSquared a1 ∧
+      (dot (reject a1 a2) a2).s = magnitudeSquared (reject a1 a2) ∧
+      (dot (reject (wedge a1 a2) a3) a3).s = magnitudeSquared (reject (wedge a1 a2) a3) := by
   rw [dot_eq_zero_iff (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) ha1, dot_eq_zero_iff (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha1, dot_eq_zero_iff (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha2, dot_s_vec ha1 ha1, dot_s_vec (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) ha2, dot_s_vec (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha3]
   obtain ⟨h21, h22, _⟩ := reject_line_facts ha1 ha2 ha3 hA
   rw [dot_eq_zero_iff (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) ha1] at h21
@@ -643,16 +643,16 @@ theorem frame_coefficients_triangular {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 :
   rw [dot_eq_zero_iff (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha1] at h31
   rw [dot_eq_zero_iff (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha2] at h32
   rw [dot_s_vec (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha3] at h33
-  exact ⟨h21, h31, h32, (dot_s_vec ha1 ha1).symm.trans (dot_self_vec_eq_normSq ha1), h22, h33⟩
+  exact ⟨h21, h31, h32, (dot_s_vec ha1 ha1).symm.trans (dot_self_vec_eq_magnitudeSquared ha1), h22, h33⟩
 
 -- twin: GacalcProofs.G3.rebuild_second
 /-- **The coefficients rebuild `a₂`** (what `iter(frame)` computes):
     `a₂ = ((w₁·a₂)/|w₁|²)*w₁ + ((w₂·a₂)/|w₂|²)*w₂`, with `w₁ = a₁`. The `w₃` term has coefficient
     `0` (`frame_coefficients_triangular`). -/
 theorem rebuild_second {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
-    a2 = add (smul ((dot a1 a2).s / normSq a1) a1)
-      (smul ((dot (reject a1 a2) a2).s / normSq (reject a1 a2)) (reject a1 a2)) := by
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
+    a2 = add (smul ((dot a1 a2).s / magnitudeSquared a1) a1)
+      (smul ((dot (reject a1 a2) a2).s / magnitudeSquared (reject a1 a2)) (reject a1 a2)) := by
   rw [dot_s_vec ha1 ha2, dot_s_vec (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) ha2]
   obtain ⟨_, h22, hw2⟩ := reject_line_facts ha1 ha2 ha3 hA
   rw [dot_s_vec (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) ha2] at h22
@@ -661,7 +661,7 @@ theorem rebuild_second {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
   have hn := sumSq_ne_zero_of_crossSq (crossSq_ne_zero_of_det3 (det3_ne_zero_vec hA))
-  rw [reject_line_vec hn, normSq_vec, scalarProduct_vec]
+  rw [reject_line_vec hn, magnitudeSquared_vec, scalarProduct_vec]
   ext <;> simp only [add, smul, vec] <;> field_simp <;> ring
 
 -- twin: GacalcProofs.G3.rebuild_third
@@ -669,10 +669,10 @@ theorem rebuild_second {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     `a₃ = ((w₁·a₃)/|w₁|²)*w₁ + ((w₂·a₃)/|w₂|²)*w₂ + ((w₃·a₃)/|w₃|²)*w₃`. This is
     `reject_plane_eq_iterated` solved for `a₃`, with the last coefficient `1`. -/
 theorem rebuild_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
-    a3 = add (add (smul ((dot a1 a3).s / normSq a1) a1)
-        (smul ((dot (reject a1 a2) a3).s / normSq (reject a1 a2)) (reject a1 a2)))
-      (smul ((dot (reject (wedge a1 a2) a3) a3).s / normSq (reject (wedge a1 a2) a3))
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
+    a3 = add (add (smul ((dot a1 a3).s / magnitudeSquared a1) a1)
+        (smul ((dot (reject a1 a2) a3).s / magnitudeSquared (reject a1 a2)) (reject a1 a2)))
+      (smul ((dot (reject (wedge a1 a2) a3) a3).s / magnitudeSquared (reject (wedge a1 a2) a3))
         (reject (wedge a1 a2) a3)) := by
   rw [dot_s_vec ha1 ha3, dot_s_vec (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) ha3, dot_s_vec (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha3]
   obtain ⟨_, _, h33, hw3⟩ := reject_plane_facts ha1 ha2 ha3 hA
@@ -684,42 +684,42 @@ theorem rebuild_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
     have hn := sumSq_ne_zero_of_crossSq (crossSq_ne_zero_of_det3 (det3_ne_zero_vec hA))
     rw [reject_line_vec hn]; exact isVector_vec _ _ _
   rw [h33, div_self hw3, reject_plane_eq_iterated ha1 ha2 ha3 hA,
-    ← dot_self_vec_eq_normSq ha1, dot_s_vec ha1 ha1, ← dot_self_vec_eq_normSq hw2v, dot_s_vec hw2v hw2v, scalarProduct_comm a1 a3,
+    ← dot_self_vec_eq_magnitudeSquared ha1, dot_s_vec ha1 ha1, ← dot_self_vec_eq_magnitudeSquared hw2v, dot_s_vec hw2v hw2v, scalarProduct_comm a1 a3,
     scalarProduct_comm (reject a1 a2) a3]
   rw [proj_vec_eq ha1 ha3, dot_s_vec ha3 ha1, dot_s_vec ha1 ha1, proj_vec_eq hw2v ha3, dot_s_vec ha3 hw2v, dot_s_vec hw2v hw2v]
   ext <;> simp only [add, sub, smul] <;> ring
 
--- twin: GacalcProofs.G3.normSq_reject_line_mul
+-- twin: GacalcProofs.G3.magnitudeSquared_reject_line_mul
 /-- **The second squared length is a ratio of areas:** `|w₂|²*|a₁|² = |a₁ ∧ a₂|²`. -/
-theorem normSq_reject_line_mul {a1 a2 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha1n : normSq a1 ≠ 0) : normSq (reject a1 a2) * normSq a1 = normSq (wedge a1 a2) := by
+theorem magnitudeSquared_reject_line_mul {a1 a2 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha1n : magnitudeSquared a1 ≠ 0) : magnitudeSquared (reject a1 a2) * magnitudeSquared a1 = magnitudeSquared (wedge a1 a2) := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
-  have hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
-  rw [normSq_reject_line_vec hn, normSq_vec, normSq_wedge_vec3]
+  have hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2 ≠ 0 := by rwa [magnitudeSquared_vec] at ha1n
+  rw [magnitudeSquared_reject_line_vec hn, magnitudeSquared_vec, magnitudeSquared_wedge_vec3]
   field_simp
 
--- twin: GacalcProofs.G3.normSq_reject_plane_mul
+-- twin: GacalcProofs.G3.magnitudeSquared_reject_plane_mul
 /-- **The third squared length is a ratio of volume to area:**
     `|w₃|²*|a₁ ∧ a₂|² = |a₁ ∧ a₂ ∧ a₃|²`. -/
-theorem normSq_reject_plane_mul {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) :
-    normSq (reject (wedge a1 a2) a3) * normSq (wedge a1 a2) = normSq (vol3 a1 a2 a3) := by
+theorem magnitudeSquared_reject_plane_mul {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hP : magnitudeSquared (wedge a1 a2) ≠ 0) :
+    magnitudeSquared (reject (wedge a1 a2) a3) * magnitudeSquared (wedge a1 a2) = magnitudeSquared (vol3 a1 a2 a3) := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
-  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
-  rw [normSq_reject_plane_vec hC, normSq_wedge_vec3, normSq_vol3_vec]
+  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [magnitudeSquared_wedge_vec3] at hP
+  rw [magnitudeSquared_reject_plane_vec hC, magnitudeSquared_wedge_vec3, magnitudeSquared_vol3_vec]
   field_simp
 
--- twin: GacalcProofs.G3.prod_normSq_orthogonal
+-- twin: GacalcProofs.G3.prod_magnitudeSquared_orthogonal
 /-- **The squared lengths multiply to the squared volume:** `|w₁|²*|w₂|²*|w₃|² = |a₁ ∧ a₂ ∧ a₃|²`. -/
-theorem prod_normSq_orthogonal {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) :
-    normSq a1 * normSq (reject a1 a2) * normSq (reject (wedge a1 a2) a3)
-      = normSq (vol3 a1 a2 a3) := by
+theorem prod_magnitudeSquared_orthogonal {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
+    magnitudeSquared a1 * magnitudeSquared (reject a1 a2) * magnitudeSquared (reject (wedge a1 a2) a3)
+      = magnitudeSquared (vol3 a1 a2 a3) := by
   obtain ⟨hP, h1⟩ := frame_nonzero ha1 ha2 ha3 hA
-  rw [← normSq_reject_plane_mul ha1 ha2 ha3 hP, ← normSq_reject_line_mul ha1 ha2 h1]
+  rw [← magnitudeSquared_reject_plane_mul ha1 ha2 ha3 hP, ← magnitudeSquared_reject_line_mul ha1 ha2 h1]
   ring
 
 /-! ### The Hestenes closed form (`make_orthogonal_frame_hestenes`, H&S p. 27 eqs 3.1–3.2)
@@ -731,48 +731,48 @@ theorem prod_normSq_orthogonal {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVect
 -- twin: GacalcProofs.G3.hestenes_second
 /-- **`c₂ = ã₁*(a₁ ∧ a₂) = |a₁|²*w₂`.** -/
 theorem hestenes_second {a1 a2 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha1n : normSq a1 ≠ 0) :
-    mul (reverse a1) (wedge a1 a2) = smul (normSq a1) (reject a1 a2) := by
+    (ha1n : magnitudeSquared a1 ≠ 0) :
+    mul (reverse a1) (wedge a1 a2) = smul (magnitudeSquared a1) (reject a1 a2) := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
-  have hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
-  rw [reject_line_vec hn, normSq_vec]
+  have hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2 ≠ 0 := by rwa [magnitudeSquared_vec] at ha1n
+  rw [reject_line_vec hn, magnitudeSquared_vec]
   ext <;> simp only [mul_table, reverse_table, wedge_table, smul, vec] <;> field_simp <;> ring
 
 -- twin: GacalcProofs.G3.hestenes_inverse_second
 /-- **`a₁⁻¹*(a₁ ∧ a₂) = w₂`**, exactly. -/
 theorem hestenes_inverse_second {a1 a2 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha1n : normSq a1 ≠ 0) : mul (inverse a1) (wedge a1 a2) = reject a1 a2 := by
+    (ha1n : magnitudeSquared a1 ≠ 0) : mul (inverse a1) (wedge a1 a2) = reject a1 a2 := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
-  have hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2 ≠ 0 := by rwa [normSq_vec] at ha1n
-  rw [reject_line_vec hn, inverse, normSq_vec]
+  have hn : p1 ^ 2 + p2 ^ 2 + p3 ^ 2 ≠ 0 := by rwa [magnitudeSquared_vec] at ha1n
+  rw [reject_line_vec hn, inverse, magnitudeSquared_vec]
   ext <;> simp only [mul_table, reverse_table, wedge_table, smul, vec] <;> field_simp <;> ring
 
 -- twin: GacalcProofs.G3.hestenes_third
 /-- **`c₃ = (a₁ ∧ a₂)˜*(a₁ ∧ a₂ ∧ a₃) = |a₁ ∧ a₂|²*w₃`.** -/
 theorem hestenes_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) :
+    (ha3 : IsVector a3) (hP : magnitudeSquared (wedge a1 a2) ≠ 0) :
     mul (reverse (wedge a1 a2)) (vol3 a1 a2 a3)
-      = smul (normSq (wedge a1 a2)) (reject (wedge a1 a2) a3) := by
+      = smul (magnitudeSquared (wedge a1 a2)) (reject (wedge a1 a2) a3) := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
-  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
-  rw [reject_plane_vec hC, normSq_wedge_vec3]
+  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [magnitudeSquared_wedge_vec3] at hP
+  rw [reject_plane_vec hC, magnitudeSquared_wedge_vec3]
   ext <;> simp only [vol3, mul_table, reverse_table, wedge_table, smul, vec] <;> field_simp <;>
     (try simp only [det3, crossSq]) <;> ring
 
 -- twin: GacalcProofs.G3.hestenes_inverse_third
 /-- **`(a₁ ∧ a₂)⁻¹*(a₁ ∧ a₂ ∧ a₃) = w₃`**, exactly. -/
 theorem hestenes_inverse_third {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) :
+    (ha3 : IsVector a3) (hP : magnitudeSquared (wedge a1 a2) ≠ 0) :
     mul (inverse (wedge a1 a2)) (vol3 a1 a2 a3) = reject (wedge a1 a2) a3 := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
-  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
-  rw [reject_plane_vec hC, inverse, normSq_wedge_vec3]
+  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [magnitudeSquared_wedge_vec3] at hP
+  rw [reject_plane_vec hC, inverse, magnitudeSquared_wedge_vec3]
   ext <;> simp only [vol3, mul_table, reverse_table, wedge_table, smul, vec] <;> field_simp <;>
     (try simp only [det3, crossSq]) <;> ring
 
@@ -799,12 +799,12 @@ theorem vol3_eq_zero_of_inPlane {a1 a2 : G3} (ha1 : IsVector a1) (ha2 : IsVector
     `y = ((a₂·a₃)*|a₁|² − (a₁·a₃)*(a₁·a₂))/|a₁ ∧ a₂|²`; what is left over is the rejection, a
     multiple of the signed volume, which is zero. -/
 theorem inPlane_of_vol3_eq_zero {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) (h : vol3 a1 a2 a3 = zero) :
+    (ha3 : IsVector a3) (hP : magnitudeSquared (wedge a1 a2) ≠ 0) (h : vol3 a1 a2 a3 = zero) :
     ∃ x y : ℝ, a3 = add (smul x a1) (smul y a2) := by
   obtain ⟨p1, p2, p3, rfl⟩ : ∃ x y z, a1 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha1⟩
   obtain ⟨r1, r2, r3, rfl⟩ : ∃ x y z, a2 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha2⟩
   obtain ⟨t1, t2, t3, rfl⟩ : ∃ x y z, a3 = vec x y z := ⟨_, _, _, eq_vec_of_isVector ha3⟩
-  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [normSq_wedge_vec3] at hP
+  have hC : crossSq p1 p2 p3 r1 r2 r3 ≠ 0 := by rwa [magnitudeSquared_wedge_vec3] at hP
   have hd : det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 = 0 := by
     rw [← vol3_c123_vec, h]; rfl
   refine ⟨((p1 * t1 + p2 * t2 + p3 * t3) * (r1 ^ 2 + r2 ^ 2 + r3 ^ 2)
@@ -827,7 +827,7 @@ theorem inPlane_of_vol3_eq_zero {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVec
     `a₁ ∧ a₂ ∧ a₃ ≠ 0`), for a nondegenerate plane `a₁ ∧ a₂`. The two-vector case is
     `wedge_eq_zero_iff_parallel`. -/
 theorem vol3_eq_zero_iff_inPlane {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hP : normSq (wedge a1 a2) ≠ 0) :
+    (ha3 : IsVector a3) (hP : magnitudeSquared (wedge a1 a2) ≠ 0) :
     vol3 a1 a2 a3 = zero ↔ ∃ x y : ℝ, a3 = add (smul x a1) (smul y a2) := by
   refine ⟨inPlane_of_vol3_eq_zero ha1 ha2 ha3 hP, ?_⟩
   rintro ⟨x, y, rfl⟩

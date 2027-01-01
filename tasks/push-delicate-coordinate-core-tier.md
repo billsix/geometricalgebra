@@ -14,8 +14,8 @@ Emerison Six <billsix@gmail.com>.
 
 **DECISION 2026-10-22 (William Emerison Six <billsix@gmail.com>): GO — implement.**
 Convert the remaining 3D coordinate leaves (ProjectionRotation3D / Sandwich /
-Projection3D / Cross — the `normSq(f∧t)` degree-blowup tier) to getter-native and verify
-`make lean` green. Needs nothing further from the maintainer.
+Projection3D / Cross — the `magnitudeSquared(f∧t)` degree-blowup tier) to getter-native
+and verify `make lean` green. Needs nothing further from the maintainer.
 
 ## Work record (2026-10-22) — clean leaves converted; the degree-blowup tier left on its bridges
 
@@ -39,11 +39,11 @@ still resist").
 
 **Left on `_coord` bridges (the degree-blowup / delicate tier — resume here):**
 
-- `ProjectionRotation3D.lean` — all 18 `_coord`: the divide-by-`normSq(f∧t)`
+- `ProjectionRotation3D.lean` — all 18 `_coord`: the divide-by-`magnitudeSquared(f∧t)`
   plane-projection scaffold (`maxHeartbeats`-cranked `field_simp`), the √/bisector
   lemmas, and the `calc`/`set` capstones (`projRotation_eq_sandwich_coord`,
   `projRotation_isometry_coord`). This is the blow-up tier the `_coord` form exists to
-  dodge; converting it needs the atomic-`normSq`-leaf recipe throughout, not a
+  dodge; converting it needs the atomic-`magnitudeSquared`-leaf recipe throughout, not a
   mechanical `rw [eq_vec]`.
 - `Sandwich.lean` — the 5 G3 `_coord` (`versorFromVectors_mul_reverse/inverse_coord`,
   `sandwich_fixes_own_bivector/normal_coord`, `sandwich_comp_coord`); delicate
@@ -83,17 +83,17 @@ below say what was converted and what is left; "Left on `_coord` bridges" in the
 
 These proofs are **not polynomial**, so `obtain`-getters + `ring` doesn't close them:
 
-- **sqrt / `magnitude` / `normalize`.** `magnitude a = √(normSq a)`,
+- **sqrt / `magnitude` / `normalize`.** `magnitude a = √(magnitudeSquared a)`,
   `normalize a = (1/|a|)·a`, and G2 `versorFromVectors` is built from them. `ring` can't
   reason about `√`; these need `Real.sq_sqrt` and nonnegativity side-conditions. There
-  is currently **no object `normSq_nonneg` and no object `magnitude_sq`** (only the
-  coordinate `magnitude_sq_vec`); `Normalize.lean` already has the object
-  `normSq_normalize`/`magnitude_normalize` as the model — that's the prerequisite (see
-  below).
-- **divide-by-`normSq(a∧b)` (degree blowup).** The plane-projection family
-  (`reject`/`project_onto` onto `wedge a b`) divides by `normSq(a∧b)`, which is
-  **quadratic** in `a,b`; `field_simp` on it cross-multiplies to degree-8 and times out.
-  The `_coord` form exists precisely to prove these on a **literal bivector**
+  is currently **no object `magnitudeSquared_nonneg` and no object `magnitude_sq`**
+  (only the coordinate `magnitude_sq_vec`); `Normalize.lean` already has the object
+  `magnitudeSquared_normalize`/`magnitude_normalize` as the model — that's the
+  prerequisite (see below).
+- **divide-by-`magnitudeSquared(a∧b)` (degree blowup).** The plane-projection family
+  (`reject`/`project_onto` onto `wedge a b`) divides by `magnitudeSquared(a∧b)`, which
+  is **quadratic** in `a,b`; `field_simp` on it cross-multiplies to degree-8 and times
+  out. The `_coord` form exists precisely to prove these on a **literal bivector**
   (`bivector p q r`, degree 1) and instantiate — the deliberate blowup-avoidance.
 - **delicate `calc`/`set` capstones.** `projRotation_eq_sandwich`/`_isometry`,
   `key_reverse_sq`, the bisector lemmas, `sandwich_carries_from_to`, `sandwich_fixes_*`,
@@ -102,19 +102,21 @@ These proofs are **not polynomial**, so `obtain`-getters + `ring` doesn't close 
 
 ## Work record (2026-10-05)
 
-**Prerequisite cleared** by the rotor work: `normSq_eq_sum_sq`, `normSq_nonneg`,
-`magnitude_sq_eq_normSq`, `magnitude_ne_zero_of_normSq_ne_zero` (object, any
-multivector) — first in `Rotor.lean`, then moved down into `G2.lean`/`G3.lean` (right
-after `magnitude`) so every module can use them; `R⁻¹ = R̃` for rotors is
+**Prerequisite cleared** by the rotor work: `magnitudeSquared_eq_sum_sq`,
+`magnitudeSquared_nonneg`, `magnitude_sq_eq_magnitudeSquared`,
+`magnitude_ne_zero_of_magnitudeSquared_ne_zero` (object, any multivector) — first in
+`Rotor.lean`, then moved down into `G2.lean`/`G3.lean` (right after `magnitude`) so
+every module can use them; `R⁻¹ = R̃` for rotors is
 `Sandwich.inverse_eq_reverse_of_isRotor`.
 
 **Converted to getter-native (no `_coord` scaffold left), gate `[lean] OK`:**
 
 - `ProjectionRotation2D.lean`, the whole file: `mul_vec_self`, `reject_plane_eq_zero`,
-  `projRotation_eq_vec_mul`, `projRotation_carries_from_to`, `normSq_mul_three_vec`,
-  `projRotation_isometry`, `versorFromVectors_mul_vec_eq`, `key_reverse_sq` (the `√`
-  identity: object `hK2` from `magnitude_sq_eq_normSq` + `normSq_eq_sum_sq`, then the
-  same `set`/`linear_combination` leaf), `fhat_that_eq_reverse_mul_inverse`,
+  `projRotation_eq_vec_mul`, `projRotation_carries_from_to`,
+  `magnitudeSquared_mul_three_vec`, `projRotation_isometry`,
+  `versorFromVectors_mul_vec_eq`, `key_reverse_sq` (the `√` identity: object `hK2` from
+  `magnitude_sq_eq_magnitudeSquared` + `magnitudeSquared_eq_sum_sq`, then the same
+  `set`/`linear_combination` leaf), `fhat_that_eq_reverse_mul_inverse`,
   `projRotation_eq_sandwich`. Eight `_coord` lemmas and the two local magnitude helpers
   deleted.
 - `Sandwich.lean`: `versorFromVectors_mul_reverse` (𝒢₂, direct) and
@@ -123,19 +125,20 @@ after `magnitude`) so every module can use them; `R⁻¹ = R̃` for rotors is
   lemmas deleted (the 𝒢₃ `versorFromVectors_mul_reverse_coord` / `_mul_inverse_coord`
   stay: `ProjectionRotation3D` still consumes them).
 - `Trig.lean`: `cos_sq_add_sin_sq` (both grades) from `lagrange_property` +
-  `normSq_nonneg` directly; `lagrange_property_coord` deleted (both grades).
-  `Measures.normSq_wedge_eq_lagrange` likewise.
+  `magnitudeSquared_nonneg` directly; `lagrange_property_coord` deleted (both grades).
+  `Measures.magnitudeSquared_wedge_eq_lagrange` likewise.
 - `RotateComponents.sandwich_ahat` direct from the object carries; `sandwich_ahat_coord`
   deleted. Lesson: the sqrt tier was never hard once the four object `√` lemmas existed
   — each conversion was the coordinate script with `isVector_vec` replaced by the object
-  hypothesis and `magnitude_sq_of_normSq_coord` by `magnitude_sq_eq_normSq`. The "degree
-  blow-up" tier (division by `normSq (f ∧ t)`) was not touched.
+  hypothesis and `magnitude_sq_of_magnitudeSquared_coord` by
+  `magnitude_sq_eq_magnitudeSquared`. The "degree blow-up" tier (division by
+  `magnitudeSquared (f ∧ t)`) was not touched.
 
 **Remaining (the open part of this task):** the `ProjectionRotation3D` scaffold
 (`projRotation_*_coord`, `key_reverse_sq_coord`,
 `fhat_that_eq_reverse_mul_inverse_coord`, `normalize_*_coord`,
 `vec_mul_bisector_eq_coord`, the plane-projection `_coord`s — these divide by
-`normSq (f ∧ t)`, the blow-up tier); `Sandwich`
+`magnitudeSquared (f ∧ t)`, the blow-up tier); `Sandwich`
 `sandwich_fixes_own_bivector/normal_coord`, `sandwich_comp_coord`, the 𝒢₃
 `versorFromVectors_mul_reverse/inverse_coord`; `Projection3D` `reject_vec_eq_coord`,
 `project_add_reject_coord`, `reject_eq_proj_normal_coord`,
@@ -148,10 +151,10 @@ below.
 ## Prerequisite (done — see the work record)
 
 Add an **object `magnitude`/`normalize` lemma layer** so the sqrt tier has getter-native
-tools: `normSq_nonneg {a} : 0 ≤ normSq a` (or per-grade),
-`magnitude_sq {a} (ha : IsVector a) : magnitude a ^ 2 = normSq a` as an object lemma
-(shaped like the existing `Normalize.magnitude_normalize`), `R⁻¹ = R̃` for unit versors
-(a one-liner on `mul_reverse_self_of_isEvenVersor`; see
+tools: `magnitudeSquared_nonneg {a} : 0 ≤ magnitudeSquared a` (or per-grade),
+`magnitude_sq {a} (ha : IsVector a) : magnitude a ^ 2 = magnitudeSquared a` as an object
+lemma (shaped like the existing `Normalize.magnitude_normalize`), `R⁻¹ = R̃` for unit
+versors (a one-liner on `mul_reverse_self_of_isEvenVersor`; see
 `tasks/archive/2026/10/05/lean-unit-versors-rotors-sandwich-with-reverse.md` Q3), etc.
 Without these the conversions below just re-derive sqrt facts inline each time.
 
@@ -161,7 +164,7 @@ Without these the conversions below just re-derive sqrt facts inline each time.
 (Projection3D — structural Hestenes split), CrossNaturalBasis's cos/sin-parameterized
 equivariance (if desired), and the two `ProjectionRotation2D/3D` files' scaffold +
 capstones (`key_reverse_sq`, `fhat_that_eq_reverse_mul_inverse`,
-`magnitude_sq_of_normSq`, `normalize_*`, the bisector lemmas,
+`magnitude_sq_of_magnitudeSquared`, `normalize_*`, the bisector lemmas,
 `projRotation_eq_sandwich`/`_isometry`). Plus the Sandwich delicate capstones still on
 their bridge (`sandwich_carries_from_to` G2+G3, `sandwich_fixes_own_bivector`/`_normal`,
 `sandwich_comp`).
@@ -187,8 +190,8 @@ The retained set at archive time, by cluster: **Sandwich**
 `versorFromVectors_mul_reverse_coord` (G2+G3), `sandwich_carries_from_to_coord` (G2+G3),
 `versorFromVectors_mul_inverse_coord`, `sandwich_fixes_own_bivector_coord`,
 `sandwich_fixes_own_normal_coord`, `sandwich_comp_coord`; **G3** `wedge_self_vec_coord`,
-`dot_self_vec_eq_normSq_coord`, `mul_vec_self_coord` (feed Projection\*, NaturalBasis,
-ProjectionRotation\*); **Projection3D** `reject_vec_eq_coord`,
+`dot_self_vec_eq_magnitudeSquared_coord`, `mul_vec_self_coord` (feed Projection\*,
+NaturalBasis, ProjectionRotation\*); **Projection3D** `reject_vec_eq_coord`,
 `project_add_reject_coord`, `reject_eq_proj_normal_coord`,
 `project_eq_sub_reject_coord`; **Trig** `lagrange_property_coord` (G2+G3, feeds
 `cos_sq_add_sin_sq`); **CrossNaturalBasis** `cross_rot{XY,XZ,YZ}_equivariant_coord`;
@@ -196,7 +199,7 @@ ProjectionRotation\*); **Projection3D** `reject_vec_eq_coord`,
 `from_mul_versor_eq_bisector_coord`; **RotateComponents** `sandwich_ahat_coord`,
 `rotation_fixes_normal_coord`; **TrigEquiv** `absSin_eq_abs_signed_vec_coord`; and the
 whole **ProjectionRotation2D/3D** scaffold (`key_reverse_sq_coord`,
-`fhat_that_eq_reverse_mul_inverse_coord`, `magnitude_sq_of_normSq_coord`,
+`fhat_that_eq_reverse_mul_inverse_coord`, `magnitude_sq_of_magnitudeSquared_coord`,
 `projRotation_*_coord`, `normalize_*_coord`, `vec_mul_bisector_eq_coord`, the
 plane-projection `_coord`, etc.) plus the form-D `vec`-literal bridges kept by Decision
 1\.
@@ -206,8 +209,8 @@ plane-projection `_coord`, etc.) plus the form-D `vec`-literal bridges kept by D
 - `tasks/archive/2026/10/04/lean-object-in-getters-out-proof-style.md` — the completed
   sweep, per-file record, and the decision to retain this tier.
 - `tasks/reference/lean-ga-proof-architecture.md` — the getter-native norm, the
-  atomic-`normSq`-leaf recipe, the clean-`^2`-denominator derivation, and the "paths
-  that don't work" dead-ends.
+  atomic-`magnitudeSquared`-leaf recipe, the clean-`^2`-denominator derivation, and the
+  "paths that don't work" dead-ends.
 - `tasks/archive/2026/10/05/lean-unit-versors-rotors-sandwich-with-reverse.md` — the
   unit-versor `R⁻¹ = R̃` layer (overlaps the prerequisite).
 
@@ -221,8 +224,8 @@ The other scalar-argument theorems the 2026-12-26 review listed (§7.1: the rest
 `Sandwich.lean`, `Exp.lean`'s `expBivectorGeneral` family, `Rotation2D.lean`,
 `PlaneRotation3D.lean`) were not restated and belong here too:
 
-- `Sandwich.normSq_mul (s1 p1 q1 t1 s2 p2 q2 t2 : ℝ)`. It takes two versors' components.
-  The architecture doc says these lift to `IsEvenVersor`.
+- `Sandwich.magnitudeSquared_mul (s1 p1 q1 t1 s2 p2 q2 t2 : ℝ)`. It takes two versors'
+  components. The architecture doc says these lift to `IsEvenVersor`.
 
 ## Work record (2026-11-25) — the Sandwich and Projection3D bridges converted
 
@@ -232,7 +235,7 @@ the 2026-10-22 GO.
 **Converted (object form is now the only form; `lake build --wfail` and the axioms gate
 green):**
 
-- `Sandwich.lean` (𝒢₃): `normSq_mul`, `inverse_mul` and `sandwich_comp` take
+- `Sandwich.lean` (𝒢₃): `magnitudeSquared_mul`, `inverse_mul` and `sandwich_comp` take
   `IsEvenVersor` objects; `sandwich_comp_coord` and the scalar-argument forms are
   deleted. `inverse_mul` and `sandwich_comp` also lost their `≠ 0` guards (see
   `tasks/archive/2026/11/25/lean-proofs-remove-extras.md`).

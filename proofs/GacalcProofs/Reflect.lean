@@ -19,7 +19,7 @@ noncomputable def reflectVec (d v : G3) : G3 := sub (proj d v) (reject d v)
 /-- **Reflection = twice the projection minus the vector**: `reflect_d v = 2*proj_d v − v`
     (equivalently `proj − reject`), for a nonzero vector `d` and a vector `v`. The Hestenes reflection's
     defining identity. Structural over `reject_vec_eq` (`reject = v − proj`), so `proj` stays abstract. -/
-theorem reflectVec_eq {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd : normSq d ≠ 0) :
+theorem reflectVec_eq {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd : magnitudeSquared d ≠ 0) :
     reflectVec d v = sub (smul 2 (proj d v)) v := by
   simp only [reflectVec]
   rw [reject_vec_eq hd_isv hv_isv hd]
@@ -28,20 +28,20 @@ theorem reflectVec_eq {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd
 /-- **Reflection preserves length** (it is an isometry): `|reflect_d v|² = |v|²`, for a nonzero vector `d`
     and a vector `v`. The projection and the rejection are the legs of a right triangle with hypotenuse
     `v`; reflecting flips one leg, and by Pythagoras the hypotenuse keeps its length. -/
-theorem normSq_reflectVec {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd : normSq d ≠ 0) :
-    normSq (reflectVec d v) = normSq v := by
+theorem magnitudeSquared_reflectVec {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd : magnitudeSquared d ≠ 0) :
+    magnitudeSquared (reflectVec d v) = magnitudeSquared v := by
   have hr : IsVector (reject d v) := isVector_reject hd_isv hv_isv hd
-  rw [reflectVec, normSq_sub_of_perp (isVector_proj hd_isv hv_isv) hr (proj_perp_reject hd_isv hv_isv hd)]
-  exact (normSq_eq_proj_add_reject hd_isv hv_isv hd).symm
+  rw [reflectVec, magnitudeSquared_sub_of_perp (isVector_proj hd_isv hv_isv) hr (proj_perp_reject hd_isv hv_isv hd)]
+  exact (magnitudeSquared_eq_proj_add_reject hd_isv hv_isv hd).symm
 
 -- twin: GacalcProofs.G3.reflectVec_eq_sandwich
 /-- **The reflection as a product:** `reflect_d v = d*v*d⁻¹` (the book's `eq-reflect-sandwich`), for a
     nonzero vector `d` and a vector `v`. The part of `v` along `d` commutes with `d` and stays; the part
     across anticommutes and is negated. -/
 theorem reflectVec_eq_sandwich {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
-    (hd : normSq d ≠ 0) : reflectVec d v = mul (mul d v) (inverse d) := by
+    (hd : magnitudeSquared d ≠ 0) : reflectVec d v = mul (mul d v) (inverse d) := by
   -- `v` is its part along `d` plus its part across
-  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, dot_self_vec_eq_normSq hd_isv]; exact hd
+  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, dot_self_vec_eq_magnitudeSquared hd_isv]; exact hd
   have hrv : IsVector (sub v (proj d v)) := hv_isv.sub (isVector_proj hd_isv hv_isv)
   have hsum : v = add (proj d v) (sub v (proj d v)) := by
     ext <;> simp only [add, sub] <;> ring
@@ -61,7 +61,7 @@ theorem reflectVec_eq_sandwich {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVect
 
 /-- A reflection of a vector is a vector. -/
 theorem isVector_reflectVec {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
-    (hd : normSq d ≠ 0) : IsVector (reflectVec d v) := by
+    (hd : magnitudeSquared d ≠ 0) : IsVector (reflectVec d v) := by
   rw [reflectVec_eq hd_isv hv_isv hd]
   exact ((isVector_proj hd_isv hv_isv).smul 2).sub hv_isv
 
@@ -70,8 +70,8 @@ theorem isVector_reflectVec {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector 
     Reflection is `2*proj_d v − v` and projecting `2*proj_d v − v` onto `d` gives `proj_d v` again, so the
     second reflection is `2*proj_d v − (2*proj_d v − v)`. -/
 theorem reflectVec_twice {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
-    (hd : normSq d ≠ 0) : reflectVec d (reflectVec d v) = v := by
-  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, dot_self_vec_eq_normSq hd_isv]; exact hd
+    (hd : magnitudeSquared d ≠ 0) : reflectVec d (reflectVec d v) = v := by
+  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, dot_self_vec_eq_magnitudeSquared hd_isv]; exact hd
   have hdp : scalarProduct (proj d v) d = scalarProduct v d := by
     rw [proj_vec_eq hd_isv hv_isv, dot_s_vec hv_isv hd_isv, dot_s_vec hd_isv hd_isv, scalarProduct_smul_left]; field_simp
   have hproj : proj d (sub (smul 2 (proj d v)) v) = proj d v := by
@@ -85,9 +85,9 @@ theorem reflectVec_twice {d v : G3} (hd_isv : IsVector d) (hv_isv : IsVector v)
 /-! ## Reflection in a plane, and across the plane's normal -/
 
 /-- **A plane's normal is as long as the plane**: `|dual B|² = |B|²`, for a bivector `B`. -/
-theorem normSq_dual_of_isBivector {B : G3} (hB : IsBivector B) : normSq (dual B) = normSq B := by
+theorem magnitudeSquared_dual_of_isBivector {B : G3} (hB : IsBivector B) : magnitudeSquared (dual B) = magnitudeSquared B := by
   obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
-  simp only [normSq, dual, I_inv, mul_table, reverse_table, hBs, hB1, hB2, hB3, hB123]
+  simp only [magnitudeSquared, dual, I_inv, mul_table, reverse_table, hBs, hB1, hB2, hB3, hB123]
   ring
 
 /-- Reflection of `v` in the plane `B`: `reflect_B v = project_B v − reject_B v` (gacalc's
@@ -99,25 +99,25 @@ noncomputable def reflectPlane (B v : G3) : G3 := sub (project_onto B v) (reject
     (`|B|² ≠ 0`) and a vector `v`, `reflect_B v = −reflect_{dual B} v`. The in-plane part of `v` is its
     rejection from the normal and the perpendicular part is its projection onto the normal
     (`reject_eq_proj_normal`), so the two reflections keep and flip opposite parts. -/
-theorem reflectPlane_eq_neg_reflectVec_dual {B v : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0)
+theorem reflectPlane_eq_neg_reflectVec_dual {B v : G3} (hB : IsBivector B) (hBn : magnitudeSquared B ≠ 0)
     (hv : IsVector v) : reflectPlane B v = neg (reflectVec (dual B) v) := by
   have hn_isv : IsVector (dual B) := isVector_dual_of_isBivector hB
-  have hn : normSq (dual B) ≠ 0 := by rw [normSq_dual_of_isBivector hB]; exact hBn
+  have hn : magnitudeSquared (dual B) ≠ 0 := by rw [magnitudeSquared_dual_of_isBivector hB]; exact hBn
   simp only [reflectPlane, reflectVec]
   rw [project_eq_sub_reject hB hBn hv, reject_eq_proj_normal hB hBn hv,
     reject_vec_eq hn_isv hv hn]
   ext <;> simp only [sub, neg] <;> ring
 
--- twin: GacalcProofs.G3.normSq_reflectPlane
+-- twin: GacalcProofs.G3.magnitudeSquared_reflectPlane
 /-- **The mirror in a plane keeps every length** (𝒢₃): `|reflect_B v|² = |v|²`, for a plane `B` with
     `|B|² ≠ 0` and a vector `v`. It is minus the reflection across the plane's normal, and negation and
     reflection across a vector both keep length. -/
-theorem normSq_reflectPlane {B v : G3} (hB : IsBivector B) (hBn : normSq B ≠ 0) (hv : IsVector v) :
-    normSq (reflectPlane B v) = normSq v := by
+theorem magnitudeSquared_reflectPlane {B v : G3} (hB : IsBivector B) (hBn : magnitudeSquared B ≠ 0) (hv : IsVector v) :
+    magnitudeSquared (reflectPlane B v) = magnitudeSquared v := by
   have hn_isv : IsVector (dual B) := isVector_dual_of_isBivector hB
-  have hn : normSq (dual B) ≠ 0 := by rw [normSq_dual_of_isBivector hB]; exact hBn
-  rw [reflectPlane_eq_neg_reflectVec_dual hB hBn hv, ← normSq_reflectVec hn_isv hv hn]
-  simp only [normSq, neg, mul_table, reverse_table]
+  have hn : magnitudeSquared (dual B) ≠ 0 := by rw [magnitudeSquared_dual_of_isBivector hB]; exact hBn
+  rw [reflectPlane_eq_neg_reflectVec_dual hB hBn hv, ← magnitudeSquared_reflectVec hn_isv hv hn]
+  simp only [magnitudeSquared, neg, mul_table, reverse_table]
   ring
 
 /-- **A plane is its normal times `I`**: `B = (dual B)*I`, since `dual B = B*I⁻¹`. -/
@@ -130,7 +130,7 @@ theorem I_mul_inverse_biv {B : G3} (hB : IsBivector B) :
   have hrev : mul I (reverse B) = dual B := by
     obtain ⟨hs, h1, h2, h3, h123⟩ := hB
     ext <;> simp only [mul_table, I, e_123, reverse_table, dual, I_inv, hs, h1, h2, h3, h123] <;> ring
-  rw [inverse, inverse, normSq_dual_of_isBivector hB, reverse_of_isVector (isVector_dual_of_isBivector hB),
+  rw [inverse, inverse, magnitudeSquared_dual_of_isBivector hB, reverse_of_isVector (isVector_dual_of_isBivector hB),
     GacalcProofs.G3.mul_smul, hrev]
 
 -- twin: GacalcProofs.G3.biv_sandwich_eq_normal_sandwich
@@ -152,7 +152,7 @@ noncomputable def reflectVec (d v : G2) : G2 := sub (proj d v) (reject d v)
 
 -- twin: GacalcProofs.G2.reflectVec_eq
 /-- **Reflection is twice the projection minus the vector** (𝒢₂): `reflect_d v = 2*proj_d v − v`. -/
-theorem reflectVec_eq {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd : normSq d ≠ 0) :
+theorem reflectVec_eq {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd : magnitudeSquared d ≠ 0) :
     reflectVec d v = sub (smul 2 (proj d v)) v := by
   rw [reflectVec, reject_vec_eq hd_isv hv_isv hd]
   ext <;> simp only [sub, smul] <;> ring
@@ -162,9 +162,9 @@ theorem reflectVec_eq {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v) (hd
     `v`: the part along `d` commutes with `d` and stays, the part across anticommutes and is negated.
     The easy case `d = e₁` multiplies out to `(x, y) ↦ (x, −y)`. -/
 theorem reflectVec_eq_sandwich {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
-    (hd : normSq d ≠ 0) : reflectVec d v = mul (mul d v) (inverse d) := by
+    (hd : magnitudeSquared d ≠ 0) : reflectVec d v = mul (mul d v) (inverse d) := by
   -- `v` is its part along `d` plus its part across
-  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, dot_self_vec_eq_normSq hd_isv]; exact hd
+  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, dot_self_vec_eq_magnitudeSquared hd_isv]; exact hd
   have hrv : IsVector (sub v (proj d v)) := hv_isv.sub (isVector_proj hd_isv hv_isv)
   have hsum : v = add (proj d v) (sub v (proj d v)) := by
     ext <;> simp only [add, sub] <;> ring
@@ -184,23 +184,23 @@ theorem reflectVec_eq_sandwich {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVect
 
 /-- **A reflection keeps every length** (𝒢₂): `|reflect_d v|² = |v|²`. Flipping one leg of a right
     triangle keeps the hypotenuse's length (Pythagoras), as in 𝒢₃. -/
-theorem normSq_reflectVec {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
-    (hd : normSq d ≠ 0) : normSq (reflectVec d v) = normSq v := by
+theorem magnitudeSquared_reflectVec {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
+    (hd : magnitudeSquared d ≠ 0) : magnitudeSquared (reflectVec d v) = magnitudeSquared v := by
   have hr : IsVector (reject d v) := isVector_reject hd_isv hv_isv hd
-  rw [reflectVec, normSq_sub_of_perp (isVector_proj hd_isv hv_isv) hr (proj_perp_reject hd_isv hv_isv hd)]
-  exact (normSq_eq_proj_add_reject hd_isv hv_isv hd).symm
+  rw [reflectVec, magnitudeSquared_sub_of_perp (isVector_proj hd_isv hv_isv) hr (proj_perp_reject hd_isv hv_isv hd)]
+  exact (magnitudeSquared_eq_proj_add_reject hd_isv hv_isv hd).symm
 
 /-- A reflection of a vector is a vector (𝒢₂). -/
 theorem isVector_reflectVec {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
-    (hd : normSq d ≠ 0) : IsVector (reflectVec d v) := by
+    (hd : magnitudeSquared d ≠ 0) : IsVector (reflectVec d v) := by
   rw [reflectVec_eq hd_isv hv_isv hd]
   exact ((isVector_proj hd_isv hv_isv).smul 2).sub hv_isv
 
 -- twin: GacalcProofs.G2.reflectVec_twice
 /-- **Reflecting twice across the same line gives the vector back** (𝒢₂), by the same two steps as 𝒢₃. -/
 theorem reflectVec_twice {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
-    (hd : normSq d ≠ 0) : reflectVec d (reflectVec d v) = v := by
-  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, dot_self_vec_eq_normSq hd_isv]; exact hd
+    (hd : magnitudeSquared d ≠ 0) : reflectVec d (reflectVec d v) = v := by
+  have hdd : scalarProduct d d ≠ 0 := by rw [← dot_s_vec hd_isv hd_isv, dot_self_vec_eq_magnitudeSquared hd_isv]; exact hd
   have hdp : scalarProduct (proj d v) d = scalarProduct v d := by
     rw [proj_vec_eq hd_isv hv_isv, dot_s_vec hv_isv hd_isv, dot_s_vec hd_isv hd_isv, scalarProduct_smul_left]; field_simp
   have hproj : proj d (sub (smul 2 (proj d v)) v) = proj d v := by
@@ -217,9 +217,9 @@ theorem reflectVec_twice {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
     on the x-axis the first coordinate is the projection and the second the rejection, so the flipped vector
     is one minus the other, and rotating back is linear (`unalignNB_sub`). -/
 theorem reflectVec_eq_align_flip {d v : G2} (hd_isv : IsVector d) (hv_isv : IsVector v)
-    (hd : normSq d ≠ 0) :
+    (hd : magnitudeSquared d ≠ 0) :
     unalignNB d (vec (alignNB d v).c1 (-(alignNB d v).c2)) = reflectVec d v := by
-  have hm : magnitude d ≠ 0 := magnitude_ne_zero_of_normSq_ne_zero hd
+  have hm : magnitude d ≠ 0 := magnitude_ne_zero_of_magnitudeSquared_ne_zero hd
   have hflip : vec (alignNB d v).c1 (-(alignNB d v).c2)
       = sub (vec (alignNB d v).c1 0) (sub (alignNB d v) (vec (alignNB d v).c1 0)) := by
     obtain ⟨hvs, hv12⟩ := hv_isv

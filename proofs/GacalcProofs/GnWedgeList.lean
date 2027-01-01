@@ -241,15 +241,15 @@ theorem exists_span_add_scalarProduct_eq_zero {L : List (Gn n)} (hL : ∀ a ∈ 
     have hL' : ∀ c ∈ L, IsVector c := fun c hc => hL c (by simp [hc])
     obtain ⟨pa, ra, hpa, hra, hperpa, hsplita⟩ := ih hL' ha
     obtain ⟨pb, rb, hpb, hrb, hperpb, hsplitb⟩ := ih hL' hb
-    set k : ℝ := scalarProduct ra rb / normSq ra with hk
+    set k : ℝ := scalarProduct ra rb / magnitudeSquared ra with hk
     have hsub : Submodule.span ℝ {c | c ∈ L} ≤ Submodule.span ℝ {c | c ∈ a :: L} :=
       Submodule.span_mono fun c hc => List.mem_cons_of_mem a hc
     have hamem : a ∈ Submodule.span ℝ {c | c ∈ a :: L} := Submodule.subset_span (by simp)
     have hrr : scalarProduct ra (rb - k • ra) = 0 := by
       rw [scalarProduct_sub_right, scalarProduct_smul_right, scalarProduct_self hra]
-      by_cases h0 : normSq ra = 0
-      · rw [h0, mul_zero, sub_zero, normSq_eq_zero.mp h0]; simp [scalarProduct]
-      · have hkn : k * normSq ra = scalarProduct ra rb := by rw [hk]; field_simp
+      by_cases h0 : magnitudeSquared ra = 0
+      · rw [h0, mul_zero, sub_zero, magnitudeSquared_eq_zero.mp h0]; simp [scalarProduct]
+      · have hkn : k * magnitudeSquared ra = scalarProduct ra rb := by rw [hk]; field_simp
         rw [hkn, sub_self]
     have hperpL : ∀ c ∈ L, scalarProduct c (rb - k • ra) = 0 := fun c hc => by
       rw [scalarProduct_sub_right, scalarProduct_smul_right, hperpb c hc, hperpa c hc, mul_zero, sub_zero]

@@ -791,7 +791,7 @@ theorem toG2_expBlade (θ : ℝ) : toG2 (expBlade (θ • e ({0, 1} : Blade 2)))
   have hmag : magnitude (θ • e ({0, 1} : Blade 2)) = |θ| := by
     rw [← toG2_magnitude, toG2_smul, toG2_e12, G2.magnitude, ← Real.sqrt_sq_eq_abs]
     congr 1
-    simp [G2.normSq, G2.smul, G2.e_12, G2.mul_table, G2.reverse_table]
+    simp [G2.magnitudeSquared, G2.smul, G2.e_12, G2.mul_table, G2.reverse_table]
     ring
   rw [expBlade, hmag, toG2_add, toG2_smul, toG2_smul, toG2_smul, toG2_one, toG2_e12, Real.cos_abs]
   rcases eq_or_ne θ 0 with rfl | hθ
@@ -809,9 +809,9 @@ theorem toG3_expBlade {B : Gn 3} (hB : IsBivector B) :
     toG3 (expBlade B)
       = G3.expBivectorGeneral (toG3 B).c12 (toG3 B).c13 (toG3 B).c23 := by
   have hcoords := G3.eq_bivector_of_isBivector (isBivector_toG3 hB)
-  have hsq : G3.normSq (toG3 B) = (toG3 B).c12 ^ 2 + (toG3 B).c13 ^ 2 + (toG3 B).c23 ^ 2 := by
+  have hsq : G3.magnitudeSquared (toG3 B) = (toG3 B).c12 ^ 2 + (toG3 B).c13 ^ 2 + (toG3 B).c23 ^ 2 := by
     obtain ⟨hs, h1, h2, h3, h123⟩ := isBivector_toG3 hB
-    simp [G3.normSq, G3.mul_table, G3.reverse_table, hs, h1, h2, h3, h123]
+    simp [G3.magnitudeSquared, G3.mul_table, G3.reverse_table, hs, h1, h2, h3, h123]
     ring
   have hmag : magnitude B
       = Real.sqrt ((toG3 B).c12 ^ 2 + (toG3 B).c13 ^ 2 + (toG3 B).c23 ^ 2) := by

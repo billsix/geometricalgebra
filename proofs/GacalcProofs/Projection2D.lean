@@ -21,12 +21,12 @@ noncomputable def proj (a b : G2) : G2 := mul (inner b a) (inverse a)
     Both sides divide by `a·a`, so no nonzero hypothesis is needed.
 
     The divisor is written `scalarProduct a a`, the form the proofs that use this theorem
-    rewrite with; for a vector it is `normSq a` (`dot_self_vec_eq_normSq`). -/
+    rewrite with; for a vector it is `magnitudeSquared a` (`dot_self_vec_eq_magnitudeSquared`). -/
 theorem proj_vec_eq {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     proj a b = smul ((dot b a).s / (dot a a).s) a := by
   rw [dot_s_vec hb ha, dot_s_vec ha ha]
   rw [proj, inner_vec hb ha, scalar_mul, inverse, reverse_of_isVector ha, smul_smul,
-    ← dot_s_vec ha ha, dot_self_vec_eq_normSq ha]
+    ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]
   congr 1
   ring
 
@@ -58,6 +58,6 @@ theorem wedge_I_eq_zero {a : G2} (ha : IsVector a) : wedge a I = (⟨0, 0, 0, 0�
     the plane, so nothing is rejected. `reject I₂ v = (v ∧ I₂) I₂⁻¹ = 0`. -/
 theorem reject_from_I_eq_zero {a : G2} (ha : IsVector a) : reject I a = (⟨0, 0, 0, 0⟩ : G2) := by
   rw [reject, wedge_I_eq_zero ha]
-  ext <;> simp only [mul_table, inverse, smul, reverse_table, normSq, I, e_12] <;> ring
+  ext <;> simp only [mul_table, inverse, smul, reverse_table, magnitudeSquared, I, e_12] <;> ring
 
 end GacalcProofs.G2
