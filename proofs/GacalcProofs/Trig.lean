@@ -22,8 +22,16 @@ theorem lagrange_property {a b : G3} (ha : IsVector a) (hb : IsVector b) :
              hbs, hb12, hb13, hb23, hb123]
   linear_combination (-1 : ℝ) * GacalcProofs.lagrange_3d a.c1 a.c2 a.c3 b.c1 b.c2 b.c3
 
-/-- `cos` of the angle between two vectors, from the inner product: `(a·b)/(|a|*|b|)`. -/
-noncomputable def cos_between (a b : G3) : ℝ := scalarProduct a b / (magnitude a * magnitude b)
+/-- `cos` of the angle between two multivectors, from the scalar product with the reverse:
+    `⟨Ã B⟩/(|A|*|B|)` (Hestenes and Sobczyk p. 14, eq. 1.53b; gacalc `cosine`).
+    For two vectors it is `(a·b)/(|a|*|b|)` (`cos_between_vec`). -/
+noncomputable def cos_between (a b : G3) : ℝ :=
+  scalarProduct (reverse a) b / (magnitude a * magnitude b)
+
+/-- **For two vectors the cosine is `(a·b)/(|a|*|b|)`:** a vector is its own reverse. -/
+theorem cos_between_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) :
+    cos_between a b = (dot a b).s / (magnitude a * magnitude b) := by
+  rw [cos_between, reverse_of_isVector ha, dot_s_vec ha hb]
 
 /-- `sin` of the angle between two vectors, from the outer product: `|a∧b|/(|a|*|b|)` (≥ 0). -/
 noncomputable def sin_between (a b : G3) : ℝ := magnitude (wedge a b) / (magnitude a * magnitude b)
@@ -35,18 +43,24 @@ theorem cos_sq_add_sin_sq {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b)
     cos_between a b ^ 2 + sin_between a b ^ 2 = 1 := by
   have hla := lagrange_property ha_isv hb_isv
   rw [dot_s_vec ha_isv hb_isv] at hla
-  simp only [cos_between, sin_between, magnitude, div_pow, mul_pow, Real.sq_sqrt (normSq_nonneg a),
+  rw [cos_between_vec ha_isv hb_isv, dot_s_vec ha_isv hb_isv]
+  simp only [sin_between, magnitude, div_pow, mul_pow, Real.sq_sqrt (normSq_nonneg a),
              Real.sq_sqrt (normSq_nonneg b), Real.sq_sqrt (normSq_nonneg (wedge a b))]
   rw [← add_div, hla]
   exact div_self (mul_ne_zero ha hb)
 
+/-- **The reverse of a sandwich is the sandwich of the reverse:** `(R*u*R⁻¹)~ = R*ũ*R⁻¹`. -/
+theorem reverse_sandwich (R u : G3) : reverse (sandwich R u) = sandwich R (reverse u) := by
+  simp only [sandwich, inverse, reverse_table, mul_table, smul]
+  ext <;> ring
+
 /-- **A rotation preserves the cosine of the angle**: `cos(R*u*R⁻¹, R*v*R⁻¹) = cos(u, v)` for an even
-    versor `R` with `|R|² ≠ 0` and ANY `u`, `v` (meaningful for vectors) — straight off the object
-    dot/magnitude isometries. -/
+    versor `R` with `|R|² ≠ 0` and any multivectors `u`, `v`, from the scalar product and magnitude
+    isometries. -/
 theorem sandwich_preserves_cos {R : G3} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G3} :
     cos_between (sandwich R u) (sandwich R v) = cos_between u v := by
   simp only [cos_between]
-  rw [sandwich_preserves_scalarProduct hR hr, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
+  rw [reverse_sandwich, sandwich_preserves_scalarProduct hR hr, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
 
 /-- **A rotation preserves the sine of the angle**: `sin(R*u*R⁻¹, R*v*R⁻¹) = sin(u, v)` for an even
     versor `R` with `|R|² ≠ 0` and ANY `u`, `v` (meaningful for vectors). The numerator `|u∧v|` is preserved by the
@@ -73,8 +87,16 @@ theorem lagrange_property {a b : G2} (ha : IsVector a) (hb : IsVector b) :
   simp only [scalarProduct, normSq, wedge_table, mul_table, reverse_table, has, ha12, hbs, hb12]
   linear_combination (-1 : ℝ) * GacalcProofs.lagrange_2d a.c1 a.c2 b.c1 b.c2
 
-/-- `cos` from the inner product (2D). -/
-noncomputable def cos_between (a b : G2) : ℝ := scalarProduct a b / (magnitude a * magnitude b)
+/-- `cos` of the angle between two multivectors, from the scalar product with the reverse:
+    `⟨Ã B⟩/(|A|*|B|)` (Hestenes and Sobczyk p. 14, eq. 1.53b; gacalc `cosine`).
+    For two vectors it is `(a·b)/(|a|*|b|)` (`cos_between_vec`). -/
+noncomputable def cos_between (a b : G2) : ℝ :=
+  scalarProduct (reverse a) b / (magnitude a * magnitude b)
+
+/-- **For two vectors the cosine is `(a·b)/(|a|*|b|)`:** a vector is its own reverse. -/
+theorem cos_between_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :
+    cos_between a b = (dot a b).s / (magnitude a * magnitude b) := by
+  rw [cos_between, reverse_of_isVector ha, dot_s_vec ha hb]
 
 /-- `sin` from the outer product (2D). -/
 noncomputable def sin_between (a b : G2) : ℝ := magnitude (wedge a b) / (magnitude a * magnitude b)
@@ -85,17 +107,23 @@ theorem cos_sq_add_sin_sq {a b : G2} (ha_isv : IsVector a) (hb_isv : IsVector b)
     cos_between a b ^ 2 + sin_between a b ^ 2 = 1 := by
   have hla := lagrange_property ha_isv hb_isv
   rw [dot_s_vec ha_isv hb_isv] at hla
-  simp only [cos_between, sin_between, magnitude, div_pow, mul_pow, Real.sq_sqrt (normSq_nonneg a),
+  rw [cos_between_vec ha_isv hb_isv, dot_s_vec ha_isv hb_isv]
+  simp only [sin_between, magnitude, div_pow, mul_pow, Real.sq_sqrt (normSq_nonneg a),
              Real.sq_sqrt (normSq_nonneg b), Real.sq_sqrt (normSq_nonneg (wedge a b))]
   rw [← add_div, hla]
   exact div_self (mul_ne_zero ha hb)
 
+/-- **The reverse of a sandwich is the sandwich of the reverse** (2D). -/
+theorem reverse_sandwich (R u : G2) : reverse (sandwich R u) = sandwich R (reverse u) := by
+  simp only [sandwich, inverse, reverse_table, mul_table, smul]
+  ext <;> ring
+
 /-- **A rotation preserves the cosine of the angle** (2D): `cos(R*u*R⁻¹, R*v*R⁻¹) = cos(u, v)` for an
-    even versor `R` with `|R|² ≠ 0` and ANY `u`, `v` (meaningful for vectors). -/
+    even versor `R` with `|R|² ≠ 0` and any multivectors `u`, `v`. -/
 theorem sandwich_preserves_cos {R : G2} (hR : IsEvenVersor R) (hr : normSq R ≠ 0) {u v : G2} :
     cos_between (sandwich R u) (sandwich R v) = cos_between u v := by
   simp only [cos_between]
-  rw [sandwich_preserves_scalarProduct hR hr, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
+  rw [reverse_sandwich, sandwich_preserves_scalarProduct hR hr, magnitude_sandwich hR hr, magnitude_sandwich hR hr]
 
 /-- **A rotation preserves the sine of the angle** (2D): `sin(R*u*R⁻¹, R*v*R⁻¹) = sin(u, v)` for an
     even versor `R` with `|R|² ≠ 0` and ANY `u`, `v` (meaningful for vectors). -/

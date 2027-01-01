@@ -50,6 +50,17 @@ theorem IsAngleBetween.isVector_right {a b : Gn n} {θ : ℝ} (ha : IsVector a)
   rw [hsplit]; exact (ha.smul _).add hr
 
 -- twin: GacalcProofs.Gn.scalarProduct_eq_magnitude_mul_cos
+/-- `cos` of the angle between two multivectors, from the scalar product with the reverse:
+    `⟨Ã B⟩/(|A|*|B|)` (Hestenes and Sobczyk p. 14, eq. 1.53b; gacalc `cosine`). Its coordinate
+    forms are `G2.cos_between` and `G3.cos_between` (`toG2_cos_between`, `toG3_cos_between`). -/
+noncomputable def cos_between (A B : Gn n) : ℝ :=
+  scalarProduct (reverse A) B / (magnitude A * magnitude B)
+
+/-- **For a vector `a` the cosine is `(a·b)/(|a|*|b|)`:** a vector is its own reverse. -/
+theorem cos_between_vec {a : Gn n} (ha : IsVector a) (b : Gn n) :
+    cos_between a b = scalarProduct a b / (magnitude a * magnitude b) := by
+  rw [cos_between, reverse_vec ha]
+
 /-- **`a·b = |a|*|b|*cos(θ)`, in every dimension.** Dot both sides of `b = (|b|*cos(θ)/|a|)*a + r` with
     `a`: the part across contributes nothing. -/
 theorem scalarProduct_eq_magnitude_mul_cos {a b : Gn n} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0)

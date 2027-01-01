@@ -155,7 +155,8 @@ theorem cos_between_rotorSandwich_planeRotor (θ : ℝ) {i v : G3} (hi : IsBivec
       simp only [add, zero]; ext <;> ring
     rwa [hz] at h
   have hmag : magnitude v * magnitude v = normSq v := by rw [← sq, magnitude_sq_eq_normSq]
-  rw [cos_between, rotorSandwich_preserves_magnitude (isRotor_planeRotor θ hi hu), hmag,
+  rw [cos_between, reverse_of_isVector (isVector_rotorSandwich (isRotor_planeRotor θ hi hu) hv),
+    rotorSandwich_preserves_magnitude (isRotor_planeRotor θ hi hu), hmag,
     rotorSandwich_planeRotor θ hi hu hv, hin, hproj, div_eq_iff hvn]
   obtain ⟨his, hi1, hi2, hi3, hi123⟩ := hi
   obtain ⟨hvs, hv12, hv13, hv23, hv123⟩ := hv

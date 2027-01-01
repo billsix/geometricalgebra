@@ -28,7 +28,7 @@ open Real
     `G2.cos_between` to the angle form `uvec_scalarProduct`. -/
 theorem cos_between_uvec (α β : ℝ) :
     G2.cos_between (uvec α) (uvec β) = cos (β - α) := by
-  simp only [G2.cos_between, magnitude_uvec, mul_one, div_one, G2.scalarProduct]
+  simp only [G2.cos_between, G2.reverse_of_isVector (isVector_uvec α), magnitude_uvec, mul_one, div_one, G2.scalarProduct]
   exact uvec_scalarProduct α β
 
 /-- The **signed** 2D sine of the angle from `a` to `b` (the Python `g2.Vector.sine`): the e₁₂
