@@ -368,10 +368,10 @@ theorem toG2_project (a b : Gn 2) :
     -- which is the definition of the projection there
     _ = G2.project (toG2 a) (toG2 b) := rfl
 
-/-- The reflection crosses to `G2.reflectVec`, for all multivectors: the projection less the
+/-- The reflection crosses to `G2.reflect`, for all multivectors: the projection less the
     rejection, in both. -/
 theorem toG2_reflect (a b : Gn 2) :
-    toG2 (reflect a b) = G2.reflectVec (toG2 a) (toG2 b) := by
+    toG2 (reflect a b) = G2.reflect (toG2 a) (toG2 b) := by
   rw [reflect, toG2_sub, toG2_project, toG2_reject]; rfl
 
 /-! ## 5. Across to `G3` -/
@@ -426,15 +426,10 @@ theorem toG3_project (a b : Gn 3) :
     -- which is the definition of the projection there
     _ = G3.project (toG3 a) (toG3 b) := rfl
 
-/-- The reflection crosses to `G3.reflectVec`, for all multivectors: the projection less the
+/-- The reflection crosses to `G3.reflect`, for all multivectors: the projection less the
     rejection, in both. -/
 theorem toG3_reflect (a b : Gn 3) :
-    toG3 (reflect a b) = G3.reflectVec (toG3 a) (toG3 b) := by
-  rw [reflect, toG3_sub, toG3_project, toG3_reject]; rfl
-
-/-- The reflection across a plane crosses to `G3.reflectPlane`, for all multivectors. -/
-theorem toG3_reflect_plane (a B : Gn 3) :
-    toG3 (reflect B a) = G3.reflectPlane (toG3 B) (toG3 a) := by
+    toG3 (reflect a b) = G3.reflect (toG3 a) (toG3 b) := by
   rw [reflect, toG3_sub, toG3_project, toG3_reject]; rfl
 
 /-! ## 6. Coordinates at `n = 2` -/

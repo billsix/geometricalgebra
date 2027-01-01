@@ -79,11 +79,11 @@
 # twin: GacalcProofs.G2.invReciprocal_eq_invPeel
 # twin: GacalcProofs.G2.projectNB_eq_project
 # twin: GacalcProofs.G2.magnitudeSquared_eq_project_add_reject
-# twin: GacalcProofs.G2.reflectVec_twice
-# twin: GacalcProofs.G2.reflectVec_eq
+# twin: GacalcProofs.G2.reflect_twice
+# twin: GacalcProofs.G2.reflect_eq
 # twin: GacalcProofs.G2.mul_add
 # twin: GacalcProofs.G2.mul_assoc
-# twin: GacalcProofs.G2.reflectVec_eq_sandwich
+# twin: GacalcProofs.G2.reflect_eq_sandwich
 # twin: GacalcProofs.G2.hestenes_inverse_second
 # twin: GacalcProofs.G2.hestenes_second
 # twin: GacalcProofs.G2.magnitudeSquared_dual_of_isVector

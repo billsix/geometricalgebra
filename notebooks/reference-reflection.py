@@ -90,11 +90,11 @@ reflection
 # It is twice the projection of $\vec{\mathbf{x}}$ onto $\vec{\mathbf{a}}$, minus
 # $\vec{\mathbf{x}}$:
 # $\frac{2 * (x_1 * a_1 + x_2 * a_2)}{a_1^2 + a_2^2} * \vec{\mathbf{a}} - \vec{\mathbf{x}}$.
-# Proof: `reflectVec_eq` in `proofs/GacalcProofs/Reflect.lean`.
+# Proof: `reflect_eq` in `proofs/GacalcProofs/Reflect.lean`.
 
 # %% [markdown]
 # It is also the product $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$.
-# Proof: `reflectVec_eq_sandwich` in `proofs/GacalcProofs/Reflect.lean`.
+# Proof: `reflect_eq_sandwich` in `proofs/GacalcProofs/Reflect.lean`.
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.
@@ -139,7 +139,7 @@ x_space
 
 # %% [markdown]
 # Its reflection in the line of $\vec{\mathbf{p}}$ is twice the projection minus
-# $\vec{\mathbf{x}}$. Proof: `reflectVec_eq` in `proofs/GacalcProofs/Reflect.lean`.
+# $\vec{\mathbf{x}}$. Proof: `reflect_eq` in `proofs/GacalcProofs/Reflect.lean`.
 
 # %%
 x_space.reflected_across(p).simplified()
@@ -166,7 +166,7 @@ x_space.reflected_across(g3.e_12)
 # $B = \vec{\mathbf{p}} \wedge \vec{\mathbf{q}}$. With every coordinate a symbol the
 # reflection's coordinates fill many lines, so they are not printed here. The call is
 # `w.reflected_across(B)`. It is the projection onto the plane minus the rejection from
-# it, which is how the Lean proofs define it: `reflectPlane` in
+# it, which is how the Lean proofs define it: `reflect` in
 # `proofs/GacalcProofs/Reflect.lean`.
 
 # %%

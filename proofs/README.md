@@ -78,7 +78,7 @@ implementation.
     (Hestenes `project`/`reject`/`project` of a vector onto a vector or (3D) a bivector;
     rejection ⊥; the wedge sees only the rejection; `project + reject = id`;
     `project_plane = project`; Pythagoras for the two parts, 𝒢₂'s in
-    `NaturalBasis2D.lean`); `Reflect.lean` (across a vector: `reflectVec` = projection
+    `NaturalBasis2D.lean`); `Reflect.lean` (across a vector: `reflect` = projection
     minus rejection `= d*v*d⁻¹`, in 𝒢₂ also rotate, flip, rotate back; in a plane: minus
     the reflection across its normal, and `B*x*B⁻¹ = n*x*n⁻¹`; all isometries).
   - *The natural basis (the non-circular bootstrap):* `NaturalBasis.lean` (elementary

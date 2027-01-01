@@ -28,7 +28,7 @@ digraph proof_dependencies {
         dot_and_wedge [label="a * b = a · b + a ∧ b\nproduct-from-projection", lean="mul_eq_dot_add_wedge"];
         angle_area [label="Angle, perpendicular, parallel,\narea from the dot and wedge\nproduct-from-projection", lean="project_eq_magnitude_mul_cos, area_eq_base_mul_height, wedge_eq_zero_iff_parallel"];
         rotor_from_vectors [label="Rotor from two vectors, â * b̂\nrotation-from-vectors", lean="uvec_mul_uvec, rotateFromToProj_normalize, projRotation_eq_sandwich"];
-        reflection [label="Reflection across a vector\nproj − rej = a * x * a⁻¹\nreflection", lean="reflectVec_eq_align_flip, reflectVec_eq_sandwich"];
+        reflection [label="Reflection across a vector\nproj − rej = a * x * a⁻¹\nreflection", lean="reflect_eq_align_flip, reflect_eq_sandwich"];
         orthogonal [label="Orthogonal: u · v = 0; rej ⊥ a;\nPythagoras; an orthogonal frame\northogonal", lean="reject_perp_dot, magnitudeSquared_eq_project_add_reject, eq_add_project_of_perp"];
         dual_perp [label="A vector's dual is\nperpendicular to it\ndual", lean="dual_perp_dot, dual_perp"];
         grade_parts [label="An element is the sum of\nits grade parts\ndefining-g2", lean="eq_sum_rVectorPart"];
@@ -38,7 +38,7 @@ digraph proof_dependencies {
         projection_in_space [label="Projection and rejection in space,\none plane at a time\nproof-projection-3d", lean="projectNB_eq_project (G3), project_add_reject"];
         cross [label="Cross product by\nreduction to the natural basis\nproof-cross", lean="cross_via_reduction"];
         dual_of_plane [label="The dual of a ∧ b is\nperpendicular to a and b\ndual-3d", lean="dual_wedge_perp_left, dual_wedge_perp_right"];
-        reflection_plane [label="Mirror in a plane is minus\nthe reflection across its normal\nreflection-3d", lean="reflectPlane_eq_neg_reflectVec_dual"];
+        reflection_plane [label="Mirror in a plane is minus\nthe reflection across its normal\nreflection-3d", lean="reflect_eq_neg_reflect_dual"];
         frames [label="Frames: orthogonal set, QR,\nthe peel inverse\nframes-qr", lean="invPeel_frameMap, frameMap_invPeel"];
         reciprocal_frame [label="Reciprocal frame aᵏ\nproof-reciprocal-frame", lean="dot_recip_kronecker, reconstruct"];
         angle_any_dimension [label="The angle from a right triangle;\na · b and |a ∧ b| in any dimension\nangle-in-any-dimension", lean="existsUnique_angle, scalarProduct_eq_magnitude_mul_cos, magnitude_wedge_eq_magnitude_mul_sin"];

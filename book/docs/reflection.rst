@@ -84,8 +84,8 @@ the sign), so it comes out negated. Along kept, across flipped: :eq:`eq-reflect-
 
 A reflection keeps every length, and reflecting twice across the same line gives back the vector
 you started with. The Lean proofs state :eq:`eq-reflect-vector`, rotate, flip and rotate back, as
-``reflectVec_eq_align_flip``, the product form as ``reflectVec_eq_sandwich``, the length as
-``magnitudeSquared_reflectVec`` and the double reflection as ``reflectVec_twice``, for a line in the plane and in
+``reflect_eq_align_flip``, the product form as ``reflect_eq_sandwich``, the length as
+``magnitudeSquared_reflect`` and the double reflection as ``reflect_twice``, for a line in the plane and in
 space, in ``proofs/GacalcProofs/Reflect.lean``. The companion notebook computes all three forms with symbolic
 coordinates and shows that they agree. Reflection in space, across a line and in a plane, is
 :doc:`reflection-3d`.

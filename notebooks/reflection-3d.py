@@ -42,12 +42,12 @@
 #
 # The last two are computed differently and come out equal, once one sign is
 # accounted for. Every coordinate is a symbol; numbers appear only to draw the figures.
-# The Lean theorems are `reflectVec_eq` and `reflectPlane_eq_neg_reflectVec_dual`
+# The Lean theorems are `reflect_eq` and `reflect_eq_neg_reflect_dual`
 # (`proofs/GacalcProofs/Reflect.lean`).
 
 # %%
-# twin: GacalcProofs.G3.reflectVec_eq
-# twin: GacalcProofs.G3.reflectPlane_eq_neg_reflectVec_dual
+# twin: GacalcProofs.G3.reflect_eq
+# twin: GacalcProofs.G3.reflect_eq_neg_reflect_dual
 import sympy
 
 from gacalc.base import Real

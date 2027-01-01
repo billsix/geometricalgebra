@@ -291,7 +291,7 @@ tracked files, made with a throwaway script, and is not a build result.
 | `project` | `Projection2D.lean`, `Projection3D.lean` | (a), `(b·a)*a⁻¹` with `inner`; for two vectors it is `(b·a / a·a) * a` (`project_vec_eq`) | `toG2_project`, `toG3_project`, all multivectors, from `Gn.project`, which is `(A·B)*B⁻¹` | 4; 36 proofs rewrite with `project_vec_eq` |
 | `reject`, `project`, `project_plane` | the same two | (a), `(a∧B)*B⁻¹` and `(a·B)*B⁻¹` with `inner`; for a vector and a bivector `project` has `inner_vb` (`project_vb_eq`) | `toG2_reject`, `toG3_reject`, `toG3_project` for `project`, all three for all multivectors; none for `project_plane` | 15, 1, — |
 | `inner_vb` | `Projection3D.lean` | (c): three fields of `mul a b`, the vector-with-bivector case of the inner product | `inner` | 8 |
-| `reflectVec`, `reflectPlane` | `Reflect.lean` | (a) | `toG2_reflect`, `toG3_reflect`, `toG3_reflect_plane`, from `Gn.reflect` | 8, — |
+| `reflect` | `Reflect.lean` | (a) | `toG2_reflect`, `toG3_reflect`, from `Gn.reflect` | 8, — |
 | `cosine`, `absSin` | `Trig.lean` | (a) | `toG2_cosine`, `toG3_cosine`, from `Gn.cosine`; the sine: theorems, not a definition (`GnAngle.lean`) | 24, 9 |
 | `halfwayVector`, `versorFromVectors`, `normalize`, `rotorSandwich`, `rotorFromVectors`, `normalize`, `projRotation`, `halfwayVectorNormalized`, `planeRotor`, `unitPlane`, `segmentMidpoint` | `Versor2D`, `Rotation3D`, `Rotor`, `ProjectionRotation2D`/`3D`, `HalfwayVector`, `PlaneRotation3D`, `GeometryObjects2D` | (a) | none | `versorFromVectors` 15, `halfwayVector` 9, the rest 5 or fewer |
 | `recip1`…`recip3`, `vol3`, `comb`, `frameMap`, `invReciprocal`, `peelLast`/`Mid`/`First`, `invPeel` | `ReciprocalFrame2D.lean`, `ReciprocalFrame3D.lean` | (a) | none | not counted |
@@ -996,7 +996,7 @@ with the fix that does work:
   it by `simpa only [magnitudeSquared, mul, reverse, <zeros>] using hd`: that yields the
   raw `d.c1*d.c1 - 0*-0 - … ` form, which neither matches a stated `^2` goal (a `have`
   type-mismatch) nor `field_simp`'s normalized `^2` denominator (leftover `(…)⁻¹`,
-  `ring` then fails). Worked: `Reflect.magnitudeSquared_reflectVec`.
+  `ring` then fails). Worked: `Reflect.magnitudeSquared_reflect`.
 
 - **DON'T assume an operation's helper lemmas live in the grade's main file.** Not
   everything about a grade sits in its main file — e.g. the 2D perpendicularity
@@ -1384,13 +1384,13 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   converse, combined as `wedge_eq_zero_iff_parallel` (3D and 2D).
 
 - `Reflect.lean` — reflection across a vector, 𝒢₃ and 𝒢₂:
-  `reflectVec d v = project − reject = 2 * project − v` (`reflectVec_eq`), the product
-  form `d * v * d⁻¹` (`reflectVec_eq_sandwich`: the part along `d` commutes, the part
-  across anticommutes), an isometry (`magnitudeSquared_reflectVec`: Pythagoras, one leg
-  flipped), and an involution (`reflectVec_twice`); in 𝒢₂ also rotate, flip, rotate back
-  (`reflectVec_eq_align_flip`); in 𝒢₃ also the plane mirror `reflectPlane`, minus the
-  reflection across the plane's normal (`reflectPlane_eq_neg_reflectVec_dual`), an
-  isometry (`magnitudeSquared_reflectPlane`), and `B * x * B⁻¹ = n * x * n⁻¹` for the
+  `reflect d v = project − reject = 2 * project − v` (`reflect_eq`), the product form
+  `d * v * d⁻¹` (`reflect_eq_sandwich`: the part along `d` commutes, the part across
+  anticommutes), an isometry (`magnitudeSquared_reflect`: Pythagoras, one leg flipped),
+  and an involution (`reflect_twice`); in 𝒢₂ also rotate, flip, rotate back
+  (`reflect_eq_align_flip`); in 𝒢₃ also the plane mirror `reflect`, minus the reflection
+  across the plane's normal (`reflect_eq_neg_reflect_dual`), an isometry
+  (`magnitudeSquared_reflect_of_isBivector`), and `B * x * B⁻¹ = n * x * n⁻¹` for the
   normal `n = dual B` (`biv_sandwich_eq_normal_sandwich`, from `B = n * I`).
 
 - `RightTriangle.lean` — the numbers `Trig.lean` defines as cosine and sine are the
@@ -1545,7 +1545,7 @@ table are in the subsection that follows it.
 | `abs_sin` | HAS | `absSin`, `absSin_eq_reject_div` (opposite over hypotenuse, RightTriangle.lean), `absSin_eq_abs_signed_vec`, `signed_absSin`(`_uvec`) (TrigEquiv), `sandwich_preserves_sin`; every `n`: `magnitude_wedge_eq_magnitude_mul_sin` (GnAngle), equal to `absSin` at n = 2, 3 (`absSin_toG2`, `absSin_toG3`, GnG2G3) |
 | `project` / `projected_onto` | HAS | `project`, `project_add_reject`, `project_plane_eq_project` (Projection2D/Projection3D) |
 | `reject` / `rejected_away_from` | HAS | `reject`, `reject_perp`, `reject_vec_eq`, `project_add_reject`, `project_perp_reject`, `magnitudeSquared_eq_project_add_reject` (Pythagoras; G2 in NaturalBasis2D, G3 in Projection3D) |
-| `reflect` / `reflected_across` | HAS | `reflectVec` (= proj − reject), `reflectVec_eq`, `reflectVec_eq_sandwich` (`d * v * d⁻¹`), `magnitudeSquared_reflectVec` (isometry), `reflectVec_twice`, in 𝒢₂ and 𝒢₃; 𝒢₂ `reflectVec_eq_align_flip` (rotate, flip, rotate back); the plane: `biv_sandwich_eq_normal_sandwich`, `reflectPlane`, `reflectPlane_eq_neg_reflectVec_dual`, `magnitudeSquared_reflectPlane` (Reflect.lean) |
+| `reflect` / `reflected_across` | HAS | `reflect` (= proj − reject), `reflect_eq`, `reflect_eq_sandwich` (`d * v * d⁻¹`), `magnitudeSquared_reflect` (isometry), `reflect_twice`, in 𝒢₂ and 𝒢₃; 𝒢₂ `reflect_eq_align_flip` (rotate, flip, rotate back); the plane: `biv_sandwich_eq_normal_sandwich`, `reflect`, `reflect_eq_neg_reflect_dual`, `magnitudeSquared_reflect_of_isBivector` (Reflect.lean) |
 | `versor_from_vectors` | HAS | `versorFromVectors`, `isEvenVersor_versorFromVectors` (then the general even-versor lemmas `mul_reverse_self_of_isEvenVersor`/`mul_inverse_self_of_isEvenVersor`), `sandwich_carries_from_to`, `halfwayVector` (Rotation3D/Sandwich); `magnitudeSquared_versorFromVectors` (Lagrange closed form), `rotorFromVectors` = its normalization, `isRotor_rotorFromVectors`, `rotorSandwich_rotorFromVectors(_eq_projRotation/_carries_from_to)`, 2D `rotorFromVectors_uvec = rotor (β−α)` (Rotor.lean) |
 | `halfway_vector`, `halfway_vector_normalized` (`halfway_to`, `halfway_to_normalized`) | HAS | `halfwayVector` (Versor2D/Rotation3D), `cosine_halfwayVector` (RightTriangle); at length 1 `halfwayVectorNormalized`, `magnitude_halfwayVectorNormalized`, `cosine_halfwayVectorNormalized`, `halfwayVectorNormalized_eq_normalize_add` (HalfwayVector.lean, 𝒢₂ and 𝒢₃) |
 | `bivector_from_vectors` | HAS | the raw wedge `a∧b`: `wedge`, `wedge_vec_eq_biv` |

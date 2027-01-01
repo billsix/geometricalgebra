@@ -64,7 +64,7 @@ operations whose coordinate forms are in files those two do not import).
 | `is_parallel_to` |  | none | theorems only (`wedge_eq_zero_iff_parallel`) | none | coordinates: a predicate, stated as theorems |
 | `project` |  | `project` | — / `project` | `toG2_project`, `toG3_project`, all | complete |
 | `reject` |  | `reject` | — / `reject` | `toG2_reject`, `toG3_reject`, all | complete |
-| `reflect` |  | `reflect` | — / `reflectVec`, and `reflectPlane` (`G3`) | `toG2_reflect`, `toG3_reflect`, `toG3_reflect_plane`, all | complete; name: `reflectVec` and `reflectPlane` are both `reflect` |
+| `reflect` |  | `reflect` | — / `reflect` | `toG2_reflect`, `toG3_reflect`, all | complete |
 | `sandwich` |  | `sandwich` | — / `sandwich` (`Sandwich.lean`) | `toG2_sandwich`, `toG3_sandwich`, all | complete |
 | (none: `R*v*R̃`) |  | none | — / `rotorSandwich` (`Rotor.lean`) | none | a Lean helper: the sandwich of a rotor, with the reverse for the inverse |
 
@@ -120,5 +120,6 @@ same name.
   its two Hestenes forms), and the peel inverse of a frame's map, which is built on it.
   `is_r_vector` (homogeneous of some one grade) and the scalar case of `exp` have no
   Lean form at all.
-- **Names that differ from Python's:** `reflectVec`/`reflectPlane` (`reflect`).
+- **Names:** each Lean definition has its Python name in the casing of the Lean files
+  (`absSin` for `abs_sin`, `magnitudeSquared` for `magnitude_squared`).
 - **`G1`** has the algebra and its ties, and none of the operations of the later files.
