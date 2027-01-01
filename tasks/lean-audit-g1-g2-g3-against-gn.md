@@ -113,7 +113,7 @@ and `python tools/check_one_step_proofs.py` (no fault); for 1 and 2 also
    involution is `involute` in `G2` and `G3` as in `Gn`, with its two ties;
    `Gn.rotorSandwich` and its two ties; the doc comments of `Gn.reject` and
    `Gn.reflect`. Check: the report's last line is
-   `194 definitions read, 20 with no tie and no exemption`.
+   `194 definitions read, 20 with no tie and no exemption`. Commit: `dedaca1d`.
 2. **The definitions with no tie that do not depend on `project`:** a `Gn` form and ties
    for `unitPlane`, `planeRotor` and `expBivector12`; `inner_vb` removed, its uses
    written with `inner`. Check: the report's count falls by 4.
