@@ -1,6 +1,8 @@
 import GacalcProofs.GnOperations
 import GacalcProofs.GradeProjection
 import GacalcProofs.Rotor
+import GacalcProofs.Measures
+import GacalcProofs.Cross
 
 /-! # Each operation of `Gn`, tied to its coordinate form in `G1.lean`, `G2.lean`, `G3.lean`
 
@@ -122,6 +124,104 @@ theorem toG3_normalize (A : Gn 3) : toG3 (normalize A) = G3.normalize (toG3 A) :
     _ = G3.smul (1 / G3.magnitude (toG3 A)) (toG3 A) := by rw [toG3_magnitude]
     -- which is the definition of `normalize` there
     _ = G3.normalize (toG3 A) := rfl
+
+/-! ## The sine, the measures and the cross product -/
+
+-- chain
+/-- The sine of `Trig.lean` in `G2` is the sine of `Gn`, for any two multivectors. -/
+theorem toG2_sin_between (A B : Gn 2) : G2.sin_between (toG2 A) (toG2 B) = sin_between A B := by
+  calc G2.sin_between (toG2 A) (toG2 B)
+    -- the definition there: the magnitude of the wedge over the two magnitudes
+    _ = G2.magnitude (G2.wedge (toG2 A) (toG2 B)) / (G2.magnitude (toG2 A) * G2.magnitude (toG2 B)) := rfl
+    -- the wedge there is the outer product, carried across
+    _ = G2.magnitude (toG2 (outer A B)) / (G2.magnitude (toG2 A) * G2.magnitude (toG2 B)) := by
+        rw [toG2_outer]
+    -- each magnitude is the magnitude of `Gn`
+    _ = magnitude (outer A B) / (magnitude A * magnitude B) := by
+        rw [toG2_magnitude, toG2_magnitude, toG2_magnitude]
+    -- which is the definition of the sine
+    _ = sin_between A B := rfl
+
+-- chain
+/-- The area of `Measures.lean` in `G2` is the area of `Gn`, for any two multivectors. -/
+theorem toG2_area (a b : Gn 2) : G2.area (toG2 a) (toG2 b) = area a b := by
+  calc G2.area (toG2 a) (toG2 b)
+    -- the definition there: the magnitude of the wedge
+    _ = G2.magnitude (G2.wedge (toG2 a) (toG2 b)) := rfl
+    -- the wedge there is the outer product, carried across
+    _ = G2.magnitude (toG2 (outer a b)) := by rw [toG2_outer]
+    -- its magnitude is the magnitude of `Gn`
+    _ = magnitude (outer a b) := by rw [toG2_magnitude]
+    -- which is the definition of the area
+    _ = area a b := rfl
+
+-- chain
+/-- The sine of `Trig.lean` in `G3` is the sine of `Gn`, for any two multivectors. -/
+theorem toG3_sin_between (A B : Gn 3) : G3.sin_between (toG3 A) (toG3 B) = sin_between A B := by
+  calc G3.sin_between (toG3 A) (toG3 B)
+    -- the definition there: the magnitude of the wedge over the two magnitudes
+    _ = G3.magnitude (G3.wedge (toG3 A) (toG3 B)) / (G3.magnitude (toG3 A) * G3.magnitude (toG3 B)) := rfl
+    -- the wedge there is the outer product, carried across
+    _ = G3.magnitude (toG3 (outer A B)) / (G3.magnitude (toG3 A) * G3.magnitude (toG3 B)) := by
+        rw [toG3_outer]
+    -- each magnitude is the magnitude of `Gn`
+    _ = magnitude (outer A B) / (magnitude A * magnitude B) := by
+        rw [toG3_magnitude, toG3_magnitude, toG3_magnitude]
+    -- which is the definition of the sine
+    _ = sin_between A B := rfl
+
+-- chain
+/-- The area of `Measures.lean` in `G3` is the area of `Gn`, for any two multivectors. -/
+theorem toG3_area (a b : Gn 3) : G3.area (toG3 a) (toG3 b) = area a b := by
+  calc G3.area (toG3 a) (toG3 b)
+    -- the definition there: the magnitude of the wedge
+    _ = G3.magnitude (G3.wedge (toG3 a) (toG3 b)) := rfl
+    -- the wedge there is the outer product, carried across
+    _ = G3.magnitude (toG3 (outer a b)) := by rw [toG3_outer]
+    -- its magnitude is the magnitude of `Gn`
+    _ = magnitude (outer a b) := by rw [toG3_magnitude]
+    -- which is the definition of the area
+    _ = area a b := rfl
+
+-- chain
+/-- The volume of `Measures.lean` is the volume of `Gn`, for any three multivectors. -/
+theorem toG3_volume (a b c : Gn 3) : G3.volume (toG3 a) (toG3 b) (toG3 c) = volume a b c := by
+  calc G3.volume (toG3 a) (toG3 b) (toG3 c)
+    -- the definition there: the magnitude of the wedge of the three
+    _ = G3.magnitude (G3.wedge (G3.wedge (toG3 a) (toG3 b)) (toG3 c)) := rfl
+    -- each wedge there is the outer product, carried across
+    _ = G3.magnitude (toG3 (outer (outer a b) c)) := by rw [toG3_outer, toG3_outer]
+    -- its magnitude is the magnitude of `Gn`
+    _ = magnitude (outer (outer a b) c) := by rw [toG3_magnitude]
+    -- which is the definition of the volume
+    _ = volume a b c := rfl
+
+/-- The signed area of `Measures.lean` is the signed area of `Gn`: the field `.c12` is the
+    coefficient on the unit pseudoscalar of 𝒢₂. -/
+theorem toG2_signedArea (a b : Gn 2) : G2.signedArea (toG2 a) (toG2 b) = signedArea a b := by
+  rw [G2.signedArea, ← toG2_outer, signedArea, show (univ : Blade 2) = {0, 1} from by decide]
+  rfl
+
+/-- The signed volume of `Cross.lean` is the signed volume of `Gn`: the field `.c123` is the
+    coefficient on the unit pseudoscalar of 𝒢₃. -/
+theorem toG3_signedVolume (a b c : Gn 3) :
+    G3.signedVolume (toG3 a) (toG3 b) (toG3 c) = signedVolume a b c := by
+  rw [G3.signedVolume, ← toG3_outer, ← toG3_outer, signedVolume,
+    show (univ : Blade 3) = {0, 1, 2} from by decide]
+  rfl
+
+-- chain
+/-- The cross product crosses to `G3.cross`, for any two multivectors. -/
+theorem toG3_cross (a b : Gn 3) : toG3 (cross a b) = G3.cross (toG3 a) (toG3 b) := by
+  calc toG3 (cross a b)
+    -- the definition: the dual of the outer product
+    _ = toG3 (dual (outer a b)) := rfl
+    -- the dual becomes the dual of `G3.lean`
+    _ = G3.dual (toG3 (outer a b)) := by rw [toG3_dual]
+    -- and the outer product the wedge
+    _ = G3.dual (G3.wedge (toG3 a) (toG3 b)) := by rw [toG3_outer]
+    -- which is the definition of the cross product there
+    _ = G3.cross (toG3 a) (toG3 b) := rfl
 
 end Gn
 

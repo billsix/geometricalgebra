@@ -64,6 +64,27 @@ noncomputable def oddPart (A : Gn n) : Gn n :=
     are `G2.normalize` and `G3.normalize` (`toG2_normalize`, `toG3_normalize`). -/
 noncomputable def normalize (A : Gn n) : Gn n := (1 / magnitude A) • A
 
+/-- The area of the parallelogram on `a` and `b`: `|a∧b|`. gacalc's `measure.area`; its coordinate
+    forms are `G2.area` and `G3.area` (`toG2_area`, `toG3_area`). -/
+noncomputable def area (a b : Gn n) : ℝ := magnitude (outer a b)
+
+/-- The volume of the parallelepiped on `a`, `b` and `c`: `|a∧b∧c|`. gacalc's `measure.volume`; its
+    coordinate form is `G3.volume` (`toG3_volume`). -/
+noncomputable def volume (a b c : Gn n) : ℝ := magnitude (outer (outer a b) c)
+
+/-- The signed area of two vectors of 𝒢₂: the coefficient of `a∧b` on the unit pseudoscalar.
+    gacalc's `measure.signed_area`; its coordinate form is `G2.signedArea` (`toG2_signedArea`). -/
+noncomputable def signedArea (a b : Gn 2) : ℝ := outer a b univ
+
+/-- The signed volume of three vectors of 𝒢₃: the coefficient of `a∧b∧c` on the unit pseudoscalar.
+    gacalc's `measure.signed_volume`; its coordinate form is `G3.signedVolume`
+    (`toG3_signedVolume`). -/
+noncomputable def signedVolume (a b c : Gn 3) : ℝ := outer (outer a b) c univ
+
+/-- The cross product of 𝒢₃: the dual of the outer product, `(a∧b)*I⁻¹`. gacalc's
+    `vectorcalc.cross`; its coordinate form is `G3.cross` (`toG3_cross`). -/
+noncomputable def cross (a b : Gn 3) : Gn 3 := dual (outer a b)
+
 /-! ## 2. For vectors, without coordinates -/
 
 -- chain

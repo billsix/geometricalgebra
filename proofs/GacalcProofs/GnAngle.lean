@@ -61,6 +61,12 @@ theorem cos_between_vec {a : Gn n} (ha : IsVector a) (b : Gn n) :
     cos_between a b = scalarProduct a b / (magnitude a * magnitude b) := by
   rw [cos_between, reverse_vec ha]
 
+/-- The unsigned sine of the angle between two multivectors, from the outer product:
+    `|A∧B|/(|A|*|B|)`. gacalc's `abs_sin`; its coordinate forms are `G2.sin_between` and
+    `G3.sin_between` (`toG2_sin_between`, `toG3_sin_between`). -/
+noncomputable def sin_between (A B : Gn n) : ℝ :=
+  magnitude (outer A B) / (magnitude A * magnitude B)
+
 /-- **`a·b = |a|*|b|*cos(θ)`, in every dimension.** Dot both sides of `b = (|b|*cos(θ)/|a|)*a + r` with
     `a`: the part across contributes nothing. -/
 theorem scalarProduct_eq_magnitude_mul_cos {a b : Gn n} {θ : ℝ} (ha : IsVector a) (ha0 : a ≠ 0)

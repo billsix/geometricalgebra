@@ -1,6 +1,6 @@
 # Lean: each Python operation, its `Gn` definition and its coordinate forms
 
-**As of:** 2027-01-01, after milestone 3 of the task named next; first read from
+**As of:** 2027-01-01, after milestone 4 of the task named next; first read from
 `src/gacalc/` and `proofs/GacalcProofs/` at the start of
 `tasks/lean-gn-definition-for-each-python-operation.md`. That task fills the gaps this
 table lists and updates the rows as it goes; the rules are in
@@ -59,7 +59,7 @@ operations whose coordinate forms are in files those two do not import).
 | Python | H&S | `Gn` | `G1` / `G2` / `G3` | Tie | State |
 | -- | -- | -- | -- | -- | -- |
 | `cosine` | p. 14, 1.53b | `cos_between` (`GnAngle.lean`) | — / `cos_between` (`Trig.lean`) | `toG2_cos_between`, `toG3_cos_between`, all | name: `cos_between` against `cosine` |
-| `abs_sin` |  | none; the sine of `IsAngleBetween` is a theorem | — / `sin_between` (`Trig.lean`) | none (`sin_between_toG2` is about the angle, for vectors) | no `Gn`; name: `sin_between` against `abs_sin` |
+| `abs_sin` |  | `sin_between` (`GnAngle.lean`) | — / `sin_between` (`Trig.lean`) | `toG2_sin_between`, `toG3_sin_between`, all | name: `sin_between` against `abs_sin` |
 | `is_orthogonal_to` |  | `Perp` (the Pythagorean form) | theorems only (`perp_iff_mul_eq_wedge`) | none | coordinates: a predicate, stated as theorems |
 | `is_parallel_to` |  | none | theorems only (`wedge_eq_zero_iff_parallel`) | none | coordinates: a predicate, stated as theorems |
 | `project` |  | `project` | — / `proj`, and `project_onto` (`G3`) | `toG2_project`, `toG3_project`, `toG3_project_plane`, all | complete; name: `proj` and `project_onto` are both `project` |
@@ -73,9 +73,9 @@ operations whose coordinate forms are in files those two do not import).
 | Python | H&S | `Gn` | `G1` / `G2` / `G3` | Tie | State |
 | -- | -- | -- | -- | -- | -- |
 | `outer_product_of_vectors` |  | `wedgeList` | none; written `wedge (wedge a b) c` | none | no coordinate form; no tie |
-| `content`, `area`, `volume` |  | none; written `magnitude (wedgeList …)` | — / `area` / `area`, `volume` (`Measures.lean`) | none | no `Gn` |
-| `signed_content`, `signed_area`, `signed_volume` |  | none | — / `signedArea` / `signedVolume` (a field of the wedge) | none | no `Gn`; coordinates: the coefficient on the pseudoscalar |
-| `cross` (`G3` only) |  | none; `Gn.Dim3.dual_outer_coords` is its coordinates | — / — / `cross` (`Cross.lean`) | none | no `Gn` (in `Gn 3`) |
+| `content`, `area`, `volume` |  | `content` (`GnWedgeList.lean`, of a list), `area`, `volume` (`GnOperations.lean`) | — / `area` / `area`, `volume` (`Measures.lean`) | `toG2_area`, `toG3_area`, `toG3_volume`, all; none for `content`, which has no coordinate form | complete; no theorem yet says `content [a, b] = area a b` |
+| `signed_content`, `signed_area`, `signed_volume` |  | `signedContent` (`GnWedgeList.lean`), `signedArea` (`Gn 2`), `signedVolume` (`Gn 3`): the coefficient on the pseudoscalar | — / `signedArea` / `signedVolume` (the field `.c12`, `.c123`) | `toG2_signedArea`, `toG3_signedVolume`, all | complete |
+| `cross` (`G3` only) |  | `cross` (`Gn 3`, `GnOperations.lean`) | — / — / `cross` (`Cross.lean`) | `toG3_cross`, all | complete |
 | `bivector_from_vectors` |  | `wedge` | `wedge` | as `wedge` | complete |
 | `halfway_vector`, `halfway_to` |  | none | — / `bisector` (`Versor2D.lean`, `Rotation3D.lean`) | none | no `Gn`; name: `bisector` against `halfway_vector` |
 | `halfway_vector_normalized` |  | none | — / `halfwayVectorNormalized` | none | no `Gn` |
@@ -116,10 +116,9 @@ same name.
 - **No tie is narrower than its two ends.** `toG2_project`, `toG3_project`,
   `toG2_reflect` and `toG3_reflect` carried two `IsVector` hypotheses until 2027-01-01,
   though both ends were `(A·B)*B⁻¹`; they are stated for every multivector now.
-- **No `Gn` definition** for 10 groups: the contractions, the grade predicates, the
-  sine, the measures and the signed measures, the cross product, the halfway vector and
-  its unit form, the versor and the rotor from two vectors, the exponential, the
-  reciprocal frame, and the frame map with its inverses.
+- **No `Gn` definition** for 6 groups: the contractions, the grade predicates, the
+  halfway vector and its unit form, the versor and the rotor from two vectors, the
+  exponential, the reciprocal frame, and the frame map with its inverses.
 - **Names that differ from Python's:** `cos_between` (`cosine`), `sin_between`
   (`abs_sin`), `bisector` (`halfway_vector`), `proj`/`project_onto` (`project`),
   `reflectVec`/`reflectPlane` (`reflect`), `normSq` (`magnitude_squared`),

@@ -282,6 +282,17 @@ theorem exists_height_magnitude_wedgeList {L : List (Gn n)} (hL : ∀ a ∈ L, I
   obtain ⟨p, r, hp, hr, hperp, rfl⟩ := exists_span_add_perp hL hb
   exact ⟨r, hr, hperp, by simpa using hp, magnitude_wedgeList_cons hL hp hr hperp⟩
 
+/-! ## The content of a list of vectors -/
+
+/-- The content of the parallelotope on a list of vectors: the magnitude of their outer product,
+    `|a₁∧…∧aₖ|`. gacalc's `measure.content`; for two vectors it is the area and for three the
+    volume (`Gn.area`, `Gn.volume` in `GnOperations.lean`). -/
+noncomputable def content (vs : List (Gn n)) : ℝ := magnitude (wedgeList vs)
+
+/-- The signed content of `n` vectors of 𝒢ₙ: the coefficient of their outer product on the unit
+    pseudoscalar, the determinant of their coordinates. gacalc's `measure.signed_content`. -/
+noncomputable def signedContent (vs : List (Gn n)) : ℝ := wedgeList vs univ
+
 end Gn
 
 end GacalcProofs
