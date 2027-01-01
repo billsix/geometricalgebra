@@ -1237,11 +1237,10 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
   in `NaturalBasis.lean`.
 
 - `NaturalBasis2D.lean` — the **2D** single-rotation case (𝒢₂): one elementary plane
-  rotation `rotPlane` (no versor), its
-  linearity/`rotPlane_preserves_scalarProduct`/inverse, projection/rejection
-  equivariance, the `b ↦ |b| * e₁` alignment, `projectNB`/`rejectNB` with
-  `projectNB_eq_proj`/`rejectNB_eq_reject`, and `rejectNBByRotation`
-  (`rejectNB_eq_rotate_keep_rest`). The book's 2D projection proof
+  rotation `rotPlane` (no versor), its linearity/`rotPlane_preserves_dot`/inverse,
+  projection/rejection equivariance, the `b ↦ |b| * e₁` alignment,
+  `projectNB`/`rejectNB` with `projectNB_eq_proj`/`rejectNB_eq_reject`, and
+  `rejectNBByRotation` (`rejectNB_eq_rotate_keep_rest`). The book's 2D projection proof
   (`proof-projection.rst`).
 
 - `RotateFromTo2D.lean` — rotate `a`'s direction onto `b`'s by the natural basis (𝒢₂):
@@ -1295,7 +1294,7 @@ genuine contractions (Taylor 2021) — a separate, intentional part of the libra
     - `_eq_unalign_align` (it is `unalignNB b ∘ alignNB a`);
     - `_eq_vec_mul` (it is `v*(â*b̂)`, a pure `ring` identity with no magnitude
       hypotheses);
-    - `_preserves_scalarProduct` (via `rotPlane_preserves_scalarProduct` twice);
+    - `_preserves_scalarProduct` (via `rotPlane_preserves_dot` twice);
     - `_smul_smul` (positive rescaling of `a`, `b` changes nothing, through
       `normalizeVec_smul_of_pos`);
     - `_normalize` (`â ↦ b̂`).
@@ -1557,7 +1556,7 @@ any of them (checked against the book's citations and the Lean files on 2026-11-
 | Development (Lean) | Main theorems | Book pages that cite it | Python it backs |
 | -- | -- | -- | -- |
 | **Angle rotation** `rot θ`, the one-sided full-angle rotor `fullAngleRotor`, the half-angle `rotor θ` (`Rotation2D.lean`) | `rot_add`, `rot_comm`, `rot_eq_blend`, `vec_mul_fullAngleRotor`, `sandwich_rotor`, `sandwich_rotor_eq_rot`, `rotor_mul`; `rotor_eq_expBivector` (`Exp.lean`) | `proof-rotate.rst` (the blend `eq-rotate-formula`), `geometric-product.rst` (the full-angle rotor), `bootstrap-rotation.rst` (`rot_add`) | `g2.Vector.rotate(θ)`, `g2.rotate_90_degrees()`, `plane_rotation(e_1, e_2)(θ)`, `exp` |
-| **Plane rotation from `(cos, sin)`** `rotPlane c s` (`NaturalBasis2D.lean`; 𝒢₃ `rotXY`/`rotXZ`/`rotYZ` in `NaturalBasis.lean`, `CrossNaturalBasis.lean`) | `rotPlane_vec_eq_blend`, `rotPlane_preserves_scalarProduct`, `rotPlane_comp`/`_comm`/`_conj_collapse` and `rotateFromTo_collapse`/`_carries` (`RotateFromTo2D.lean`); `projectNB_eq_proj`, `rejectNB_eq_rotate_keep_rest` | `proof-rotate-from-a-to-b.rst`, `bootstrap-rotation-from-projection.rst`, `proof-projection.rst`, `proof-cross.rst` | `naturalbasis.rotation_from_to`, `in_plane`, `project_nb`, `reject_nb` |
+| **Plane rotation from `(cos, sin)`** `rotPlane c s` (`NaturalBasis2D.lean`; 𝒢₃ `rotXY`/`rotXZ`/`rotYZ` in `NaturalBasis.lean`, `CrossNaturalBasis.lean`) | `rotPlane_vec_eq_blend`, `rotPlane_preserves_dot`, `rotPlane_comp`/`_comm`/`_conj_collapse` and `rotateFromTo_collapse`/`_carries` (`RotateFromTo2D.lean`); `projectNB_eq_proj`, `rejectNB_eq_rotate_keep_rest` | `proof-rotate-from-a-to-b.rst`, `bootstrap-rotation-from-projection.rst`, `proof-projection.rst`, `proof-cross.rst` | `naturalbasis.rotation_from_to`, `in_plane`, `project_nb`, `reject_nb` |
 | **Rotation from projection, step by step** `rotateFromToProj` (`Bootstrap2D.lean`) | `rotateFromToProj_eq_vec_mul`, `_eq_unalign_align`, `_preserves_scalarProduct`, `_normalize`, `rotPlane_fromTo_eq_vec_mul` | `bootstrap-rotation-from-projection.rst`, `bootstrap-rotation-from-product.rst`, `rotation-from-vectors.rst` | `naturalbasis.rotation_from_to` |
 | **Projection rotation** `projRotation f t v` (`ProjectionRotation2D.lean`, `ProjectionRotation3D.lean`) | `projRotation_carries_from_to`, `projRotation_isometry`, `projRotation_eq_sandwich`; 2D `projRotation_eq_vec_mul` | `rotation-from-vectors.rst`, `bootstrap-rotation-from-product.rst` | `transforms.projection_rotation` |
 | **Versor and rotor from vectors** `versorFromVectors`, `rotorFromVectors`, `sandwich` (`Versor2D.lean`, `Rotation3D.lean`, `Sandwich.lean`, `Rotor.lean`) | `versor_mul_from_eq_bisector`, `sandwich_carries_from_to`, `normSq_versorFromVectors`, `isRotor_rotorFromVectors`, `rotorSandwich_rotorFromVectors_carries_from_to`; 2D `rotorFromVectors_uvec` | `rotation-from-vectors.rst`, `bootstrap-rotation-from-product.rst`; `rotate.rst` names only `versor_rotation` | `MultiVectorBase.versor_from_vectors`, `rotor_from_vectors`, `transforms.versor_rotation` |

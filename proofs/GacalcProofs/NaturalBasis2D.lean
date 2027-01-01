@@ -98,10 +98,16 @@ theorem rotPlane_sub (c s : ℝ) (u v : G2) :
     rotPlane c s (sub u v) = sub (rotPlane c s u) (rotPlane c s v) := by
   simp only [rotPlane, sub]; ext <;> ring
 
+/-- The plane rotation of a vector is a vector: it recombines the two vector components and leaves
+    the scalar and bivector parts as they were. -/
+theorem isVector_rotPlane (c s : ℝ) {v : G2} (hv : IsVector v) : IsVector (rotPlane c s v) := hv
+
 /-- **`rotPlane` preserves the dot product** when `c² + s² = 1` (it is a rotation): the cross terms
     cancel and `(c²+s²)` scales the in-plane part back to itself. -/
-theorem rotPlane_preserves_scalarProduct (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G2) :
-    scalarProduct (rotPlane c s u) (rotPlane c s v) = scalarProduct u v := by
+theorem rotPlane_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {u v : G2}
+    (hu : IsVector u) (hv : IsVector v) :
+    (dot (rotPlane c s u) (rotPlane c s v)).s = (dot u v).s := by
+  rw [dot_s_vec (isVector_rotPlane c s hu) (isVector_rotPlane c s hv), dot_s_vec hu hv]
   simp only [scalarProduct, rotPlane, mul_table]
   linear_combination (u.c1 * v.c1 + u.c2 * v.c2) * hcs
 
@@ -112,16 +118,12 @@ theorem rotPlane_preserves_scalarProduct (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (
     the projection commutes with the rotation. This is the justification of "rotate onto `e₁`,
     project, rotate back". -/
 
-/-- The plane rotation of a vector is a vector: it recombines the two vector components and leaves
-    the scalar and bivector parts as they were. -/
-theorem isVector_rotPlane (c s : ℝ) {v : G2} (hv : IsVector v) : IsVector (rotPlane c s v) := hv
-
 /-- **Projection is equivariant under the plane rotation:** `proj (R a) (R b) = R (proj a b)` for
     vectors `a`, `b` and `R = rotPlane c s` with `c² + s² = 1`. -/
 theorem proj_rotPlane_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b : G2} (ha : IsVector a)
     (hb : IsVector b) : proj (rotPlane c s a) (rotPlane c s b) = rotPlane c s (proj a b) := by
-  rw [proj_vec_eq (isVector_rotPlane c s ha) (isVector_rotPlane c s hb), dot_s_vec (isVector_rotPlane c s hb) (isVector_rotPlane c s ha), dot_s_vec (isVector_rotPlane c s ha) (isVector_rotPlane c s ha), proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, rotPlane_smul,
-    rotPlane_preserves_scalarProduct c s hcs b a, rotPlane_preserves_scalarProduct c s hcs a a]
+  rw [proj_vec_eq (isVector_rotPlane c s ha) (isVector_rotPlane c s hb), proj_vec_eq ha hb, rotPlane_smul,
+    rotPlane_preserves_dot c s hcs hb ha, rotPlane_preserves_dot c s hcs ha ha]
 
 /-- The **vector rejection** (perpendicular component) `b − proj_a b`. For a vector `a` with
     `a·a ≠ 0` this equals the Hestenes rejection `(b∧a)a⁻¹` (`reject_vec_eq`). -/

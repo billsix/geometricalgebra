@@ -152,11 +152,11 @@ theorem cs_unit_unalign {b : G2} (hbv : IsVector b) (hb : magnitude b ≠ 0) :
 theorem rotateFromToProj_preserves_dot {a b u w : G2} (ha : IsVector a) (hb : IsVector b)
     (hu : IsVector u) (hw : IsVector w) (hma : magnitude a ≠ 0) (hmb : magnitude b ≠ 0) :
     (dot (rotateFromToProj a b u) (rotateFromToProj a b w)).s = (dot u w).s := by
-  rw [dot_s_vec (isVector_rotateFromToProj a hb u) (isVector_rotateFromToProj a hb w), dot_s_vec hu hw]
   rw [rotateFromToProj_eq_unalign_align hb hu, rotateFromToProj_eq_unalign_align hb hw]
   simp only [unalignNB, alignNB]
-  rw [rotPlane_preserves_scalarProduct _ _ (cs_unit_unalign hb hmb),
-    rotPlane_preserves_scalarProduct _ _ (cs_unit ha hma)]
+  rw [rotPlane_preserves_dot _ _ (cs_unit_unalign hb hmb) (isVector_rotPlane _ _ hu)
+      (isVector_rotPlane _ _ hw),
+    rotPlane_preserves_dot _ _ (cs_unit ha hma) hu hw]
 
 /-- A scalar multiple of a vector is a vector. -/
 theorem isVector_smul_of_isVector (k : ℝ) {a : G2} (ha : IsVector a) : IsVector (smul k a) :=

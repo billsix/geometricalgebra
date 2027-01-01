@@ -60,8 +60,10 @@ theorem reject_perp {a b : G2} (ha : IsVector a) (hb : IsVector b) (haa : dot a 
 
 /-- **Recover `scalarProduct a b = 0` from `cos(θ) = 0`** (2D), for nonzero vectors. The nonzero guard excludes
     the junk `0/0` case (see the header), making `cos(θ) = 0` as strong as the dot primitive. -/
-theorem scalarProduct_eq_zero_of_cos_between (a b : G2) (ha : magnitude a ≠ 0) (hb : magnitude b ≠ 0)
-    (h : cos_between a b = 0) : scalarProduct a b = 0 := by
+theorem dot_eq_zero_of_cos_between {a b : G2} (ha_isv : IsVector a) (hb_isv : IsVector b)
+    (ha : magnitude a ≠ 0) (hb : magnitude b ≠ 0)
+    (h : cos_between a b = 0) : dot a b = zero := by
+  rw [dot_eq_zero_iff ha_isv hb_isv]
   rw [cos_between, div_eq_zero_iff] at h
   exact h.resolve_right (mul_ne_zero ha hb)
 
@@ -71,7 +73,7 @@ theorem scalarProduct_eq_zero_of_cos_between (a b : G2) (ha : magnitude a ≠ 0)
 theorem mul_eq_wedge_of_cos_perp {a b : G2} (ha : IsVector a) (hb : IsVector b)
     (ha0 : magnitude a ≠ 0) (hb0 : magnitude b ≠ 0) (h : cos_between a b = 0) :
     mul a b = wedge a b :=
-  mul_eq_wedge_of_perp ha hb ((dot_eq_zero_iff ha hb).mpr (scalarProduct_eq_zero_of_cos_between a b ha0 hb0 h))
+  mul_eq_wedge_of_perp ha hb (dot_eq_zero_of_cos_between ha hb ha0 hb0 h)
 
 end GacalcProofs.G2
 
@@ -140,8 +142,10 @@ theorem proj_plane_perp_normal {a b c : G3} (ha : IsVector a) (hb : IsVector b) 
 
 /-- **Recover `scalarProduct a b = 0` from `cos(θ) = 0`** (3D), for nonzero vectors. The nonzero guard excludes
     the junk `0/0` case (see the header), making `cos(θ) = 0` as strong as the dot primitive. -/
-theorem scalarProduct_eq_zero_of_cos_between (a b : G3) (ha : magnitude a ≠ 0) (hb : magnitude b ≠ 0)
-    (h : cos_between a b = 0) : scalarProduct a b = 0 := by
+theorem dot_eq_zero_of_cos_between {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b)
+    (ha : magnitude a ≠ 0) (hb : magnitude b ≠ 0)
+    (h : cos_between a b = 0) : dot a b = zero := by
+  rw [dot_eq_zero_iff ha_isv hb_isv]
   rw [cos_between, div_eq_zero_iff] at h
   exact h.resolve_right (mul_ne_zero ha hb)
 
@@ -150,14 +154,14 @@ theorem scalarProduct_eq_zero_of_cos_between (a b : G3) (ha : magnitude a ≠ 0)
 theorem mul_eq_wedge_of_cos_perp {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (ha0 : magnitude a ≠ 0) (hb0 : magnitude b ≠ 0) (h : cos_between a b = 0) :
     mul a b = wedge a b :=
-  mul_eq_wedge_of_perp ha hb ((dot_eq_zero_iff ha hb).mpr (scalarProduct_eq_zero_of_cos_between a b ha0 hb0 h))
+  mul_eq_wedge_of_perp ha hb (dot_eq_zero_of_cos_between ha hb ha0 hb0 h)
 
 /-- **Perpendicular (cosine 0) ⇒ the vectors anticommute** (3D), trig side: for nonzero vectors with
     `cos(θ) = 0`, `a b = −(b a)`. Student entry point to `vec_anticomm_perp`. -/
 theorem vec_anticomm_cos_perp {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (ha0 : magnitude a ≠ 0) (hb0 : magnitude b ≠ 0) (h : cos_between a b = 0) :
     mul a b = neg (mul b a) :=
-  vec_anticomm_perp ha hb ((dot_eq_zero_iff ha hb).mpr (scalarProduct_eq_zero_of_cos_between a b ha0 hb0 h))
+  vec_anticomm_perp ha hb (dot_eq_zero_of_cos_between ha hb ha0 hb0 h)
 
 /-- **`cos(θ) = 0 ⟺ a b = a ∧ b`** (3D), for nonzero vectors — the trig-side iff of
     `perp_iff_mul_eq_wedge`. Forward needs the nonzero guard (to rule out the junk `0/0`); the reverse
@@ -167,7 +171,7 @@ theorem cos_perp_iff_mul_eq_wedge {a b : G3} (ha : IsVector a) (hb : IsVector b)
     cos_between a b = 0 ↔ mul a b = wedge a b := by
   constructor
   · intro h
-    exact mul_eq_wedge_of_perp ha hb ((dot_eq_zero_iff ha hb).mpr (scalarProduct_eq_zero_of_cos_between a b ha0 hb0 h))
+    exact mul_eq_wedge_of_perp ha hb (dot_eq_zero_of_cos_between ha hb ha0 hb0 h)
   · intro h
     have hd : scalarProduct a b = 0 := (dot_eq_zero_iff ha hb).mp ((perp_iff_mul_eq_wedge ha hb).mpr h)
     simp only [cos_between, hd, zero_div]

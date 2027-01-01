@@ -150,16 +150,24 @@ theorem reconstruct {a1 a2 y : G2} (ha1 : IsVector a1) (ha2 : IsVector a2) (hy :
 /-- **One dot product reads off an oblique coordinate.** If `m` is perpendicular to `a₂` and not to
     `a₁`, then the coordinate of `y = x₁*a₁ + x₂*a₂` on `a₁` is `x₁ = (m·y)/(m·a₁)`: the height of `y`
     above `a₂`'s line, in units of `a₁`'s height. Structural (bilinearity of `scalarProduct`). -/
-theorem coord1_of_perp {a1 a2 m : G2} (x1 x2 : ℝ) (hm2 : scalarProduct m a2 = 0) (hm1 : scalarProduct m a1 ≠ 0) :
-    scalarProduct m (add (smul x1 a1) (smul x2 a2)) / scalarProduct m a1 = x1 := by
+theorem coord1_of_perp {a1 a2 m : G2} (hm : IsVector m) (ha1 : IsVector a1)
+    (ha2 : IsVector a2) (x1 x2 : ℝ) (hm2 : dot m a2 = zero) (hm1 : dot m a1 ≠ zero) :
+    (dot m (add (smul x1 a1) (smul x2 a2))).s / (dot m a1).s = x1 := by
+  rw [dot_eq_zero_iff hm ha2] at hm2
+  rw [dot_ne_zero_iff hm ha1] at hm1
+  rw [dot_s_vec hm ((ha1.smul _).add (ha2.smul _)), dot_s_vec hm ha1]
   rw [scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, hm2]
   field_simp
   ring
 
 -- twin: GacalcProofs.G2.coord2_of_perp
 /-- The same for the coordinate on `a₂`, with `m` perpendicular to `a₁`. -/
-theorem coord2_of_perp {a1 a2 m : G2} (x1 x2 : ℝ) (hm1 : scalarProduct m a1 = 0) (hm2 : scalarProduct m a2 ≠ 0) :
-    scalarProduct m (add (smul x1 a1) (smul x2 a2)) / scalarProduct m a2 = x2 := by
+theorem coord2_of_perp {a1 a2 m : G2} (hm : IsVector m) (ha1 : IsVector a1)
+    (ha2 : IsVector a2) (x1 x2 : ℝ) (hm1 : dot m a1 = zero) (hm2 : dot m a2 ≠ zero) :
+    (dot m (add (smul x1 a1) (smul x2 a2))).s / (dot m a2).s = x2 := by
+  rw [dot_eq_zero_iff hm ha1] at hm1
+  rw [dot_ne_zero_iff hm ha2] at hm2
+  rw [dot_s_vec hm ((ha1.smul _).add (ha2.smul _)), dot_s_vec hm ha2]
   rw [scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, hm1]
   field_simp
   ring
@@ -249,15 +257,18 @@ theorem dot_reject_second {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
     `coordinate(y, v=a₂, m=w₂) = (w₂·y)/(w₂·a₂)`, dividing by the dot with the frame vector; the proofs'
     `peelLast` divides by `|w₂|²`. The two agree because `w₂·a₂ = |w₂|²` (`dot_reject_second`). -/
 theorem peelLast_eq_coordinate {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (hA : normSq (wedge a1 a2) ≠ 0) (y : G2) :
-    peelLast a1 a2 y = scalarProduct (reject a1 a2) y / scalarProduct (reject a1 a2) a2 := by
+    (hA : normSq (wedge a1 a2) ≠ 0) {y : G2} (hy : IsVector y) :
+    peelLast a1 a2 y = (dot (reject a1 a2) y).s / (dot (reject a1 a2) a2).s := by
+  rw [dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) hy, dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) ha2]
   rw [peelLast, ← dot_s_vec (isVector_reject_of_frame ha1 ha2 hA) ha2, dot_reject_second ha1 ha2 hA]
 
 -- twin: GacalcProofs.G2.peelFirst_eq_coordinate
 /-- The same for the first coordinate: `x₁ = (a₁·r)/(a₁·a₁)`, `w₁ = a₁`. -/
-theorem peelFirst_eq_coordinate {a1 a2 : G2} (ha1 : IsVector a1) (y : G2) :
+theorem peelFirst_eq_coordinate {a1 a2 : G2} (ha1 : IsVector a1) (ha2 : IsVector a2) {y : G2}
+    (hy : IsVector y) :
     peelFirst a1 a2 y
-      = scalarProduct a1 (sub y (smul (peelLast a1 a2 y) a2)) / scalarProduct a1 a1 := by
+      = (dot a1 (sub y (smul (peelLast a1 a2 y) a2))).s / (dot a1 a1).s := by
+  rw [dot_s_vec ha1 (hy.sub (ha2.smul _)), dot_s_vec ha1 ha1]
   rw [peelFirst, ← dot_s_vec ha1 ha1, dot_self_vec_eq_normSq ha1]
 
 -- twin: GacalcProofs.G2.recip2_eq_reject_div

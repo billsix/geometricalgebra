@@ -63,9 +63,9 @@ tree): `bash tasks/adhoc/lean-restate-vector-theorems-with-dot/discover.sh`, the
 | `Gn.scalarProduct_smul_right` | `Gn` | 2 number | a law of the scalar product, for all multivectors | (i) stays |
 | `Gn.scalarProduct_eq_magnitude_mul_cos` | `GnAngle` | 1 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `Gn.scalarProduct_eq_zero_of_mem_span` | `GnWedgeList` | 2 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
-| `G3.rotXY_preserves_scalarProduct` | `NaturalBasis` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
-| `G3.rotXZ_preserves_scalarProduct` | `NaturalBasis` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
-| `G2.rotPlane_preserves_scalarProduct` | `NaturalBasis2D` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
+| `G3.rotXY_preserves_dot` | `NaturalBasis` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
+| `G3.rotXZ_preserves_dot` | `NaturalBasis` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
+| `G2.rotPlane_preserves_dot` | `NaturalBasis2D` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G2.coord1_of_perp` | `ReciprocalFrame2D` | 2 number, 2 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G2.coord2_of_perp` | `ReciprocalFrame2D` | 2 number, 2 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G2.peelLast_eq_coordinate` | `ReciprocalFrame2D` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
@@ -80,8 +80,8 @@ tree): `bash tasks/adhoc/lean-restate-vector-theorems-with-dot/discover.sh`, the
 | `G3.rotorSandwich_preserves_scalarProduct` | `Rotor` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G2.sandwich_preserves_scalarProduct` | `Sandwich` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G3.sandwich_preserves_scalarProduct` | `Sandwich` | 2 number | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
-| `G2.scalarProduct_eq_zero_of_cos_between` | `StudentTrigForms` | 1 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
-| `G3.scalarProduct_eq_zero_of_cos_between` | `StudentTrigForms` | 1 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
+| `G2.dot_eq_zero_of_cos_between` | `StudentTrigForms` | 1 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
+| `G3.dot_eq_zero_of_cos_between` | `StudentTrigForms` | 1 zero | about vectors, stated with no vector hypothesis | stays until its hypotheses are decided |
 | `G2.proj_eq_dot_mul_inverse` | `Bootstrap2D` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
 | `G2.mul_proj_eq_dot` | `Bootstrap2D` | 1 wrapped | the dot product of two vectors is meant | (ii) dot a b |
 | `G2.rotPlane_fromTo_eq_vec_mul` | `Bootstrap2D` | 1 number | the dot product of two vectors is meant | (iii) (dot a b).s |

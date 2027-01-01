@@ -266,20 +266,35 @@ theorem reconstruct_dual {a1 a2 a3 y : G3} (ha1 : IsVector a1) (ha2 : IsVector a
 
 /-- **One dot product reads off an oblique coordinate:** if `m` is perpendicular to `a₂` and `a₃` and
     not to `a₁`, the coordinate on `a₁` of `y = x₁*a₁ + x₂*a₂ + x₃*a₃` is `(m·y)/(m·a₁)`. -/
-theorem coord1_of_perp {a1 a2 a3 m : G3} (x1 x2 x3 : ℝ) (hm2 : scalarProduct m a2 = 0) (hm3 : scalarProduct m a3 = 0)
-    (hm1 : scalarProduct m a1 ≠ 0) : scalarProduct m (comb a1 a2 a3 x1 x2 x3) / scalarProduct m a1 = x1 := by
+theorem coord1_of_perp {a1 a2 a3 m : G3} (hm : IsVector m) (ha1 : IsVector a1)
+    (ha2 : IsVector a2) (ha3 : IsVector a3) (x1 x2 x3 : ℝ) (hm2 : dot m a2 = zero) (hm3 : dot m a3 = zero)
+    (hm1 : dot m a1 ≠ zero) : (dot m (comb a1 a2 a3 x1 x2 x3)).s / (dot m a1).s = x1 := by
+  rw [dot_eq_zero_iff hm ha2] at hm2
+  rw [dot_eq_zero_iff hm ha3] at hm3
+  rw [dot_ne_zero_iff hm ha1] at hm1
+  rw [dot_s_vec hm (isVector_comb ha1 ha2 ha3 _ _ _), dot_s_vec hm ha1]
   simp only [comb, scalarProduct_add_right, scalarProduct_smul_right, hm2, hm3]
   field_simp
   ring
 
-theorem coord2_of_perp {a1 a2 a3 m : G3} (x1 x2 x3 : ℝ) (hm1 : scalarProduct m a1 = 0) (hm3 : scalarProduct m a3 = 0)
-    (hm2 : scalarProduct m a2 ≠ 0) : scalarProduct m (comb a1 a2 a3 x1 x2 x3) / scalarProduct m a2 = x2 := by
+theorem coord2_of_perp {a1 a2 a3 m : G3} (hm : IsVector m) (ha1 : IsVector a1)
+    (ha2 : IsVector a2) (ha3 : IsVector a3) (x1 x2 x3 : ℝ) (hm1 : dot m a1 = zero) (hm3 : dot m a3 = zero)
+    (hm2 : dot m a2 ≠ zero) : (dot m (comb a1 a2 a3 x1 x2 x3)).s / (dot m a2).s = x2 := by
+  rw [dot_eq_zero_iff hm ha1] at hm1
+  rw [dot_eq_zero_iff hm ha3] at hm3
+  rw [dot_ne_zero_iff hm ha2] at hm2
+  rw [dot_s_vec hm (isVector_comb ha1 ha2 ha3 _ _ _), dot_s_vec hm ha2]
   simp only [comb, scalarProduct_add_right, scalarProduct_smul_right, hm1, hm3]
   field_simp
   ring
 
-theorem coord3_of_perp {a1 a2 a3 m : G3} (x1 x2 x3 : ℝ) (hm1 : scalarProduct m a1 = 0) (hm2 : scalarProduct m a2 = 0)
-    (hm3 : scalarProduct m a3 ≠ 0) : scalarProduct m (comb a1 a2 a3 x1 x2 x3) / scalarProduct m a3 = x3 := by
+theorem coord3_of_perp {a1 a2 a3 m : G3} (hm : IsVector m) (ha1 : IsVector a1)
+    (ha2 : IsVector a2) (ha3 : IsVector a3) (x1 x2 x3 : ℝ) (hm1 : dot m a1 = zero) (hm2 : dot m a2 = zero)
+    (hm3 : dot m a3 ≠ zero) : (dot m (comb a1 a2 a3 x1 x2 x3)).s / (dot m a3).s = x3 := by
+  rw [dot_eq_zero_iff hm ha1] at hm1
+  rw [dot_eq_zero_iff hm ha2] at hm2
+  rw [dot_ne_zero_iff hm ha3] at hm3
+  rw [dot_s_vec hm (isVector_comb ha1 ha2 ha3 _ _ _), dot_s_vec hm ha3]
   simp only [comb, scalarProduct_add_right, scalarProduct_smul_right, hm1, hm2]
   field_simp
   ring
@@ -429,23 +444,27 @@ theorem reject_plane_eq_iterated {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVe
     `coordinate(y, v=a₃, m=w₃) = (w₃·y)/(w₃·a₃)`; the proofs' `peelLast` divides by `|w₃|²`. They agree
     because `w₃·a₃ = |w₃|²` (`reject_plane_facts`). -/
 theorem peelLast_eq_coordinate {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) (y : G3) :
+    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) {y : G3} (hy : IsVector y) :
     peelLast a1 a2 a3 y
-      = scalarProduct (reject (wedge a1 a2) a3) y / scalarProduct (reject (wedge a1 a2) a3) a3 := by
+      = (dot (reject (wedge a1 a2) a3) y).s / (dot (reject (wedge a1 a2) a3) a3).s := by
+  rw [dot_s_vec (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) hy, dot_s_vec (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha3]
   rw [peelLast, ← dot_s_vec (isVector_reject_plane ha1 ha2 ha3 (frame_nonzero ha1 ha2 ha3 hA).1) ha3, (reject_plane_facts ha1 ha2 ha3 hA).2.2.1]
 
 /-- The middle coordinate: `x₂ = (w₂·r)/(w₂·a₂)`, `w₂ = reject a₁ a₂`, `r = y − x₃*a₃`. -/
 theorem peelMid_eq_coordinate {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
-    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) (y : G3) :
+    (ha3 : IsVector a3) (hA : normSq (vol3 a1 a2 a3) ≠ 0) {y : G3} (hy : IsVector y) :
     peelMid a1 a2 a3 y
-      = scalarProduct (reject a1 a2) (sub y (smul (peelLast a1 a2 a3 y) a3)) / scalarProduct (reject a1 a2) a2 := by
+      = (dot (reject a1 a2) (sub y (smul (peelLast a1 a2 a3 y) a3))).s / (dot (reject a1 a2) a2).s := by
+  rw [dot_s_vec (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) (hy.sub (ha3.smul _)), dot_s_vec (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) ha2]
   rw [peelMid, ← dot_s_vec (isVector_reject ha1 ha2 (frame_nonzero ha1 ha2 ha3 hA).2) ha2, (reject_line_facts ha1 ha2 ha3 hA).2.1]
 
 /-- The first coordinate: `x₁ = (a₁·r)/(a₁·a₁)`, `w₁ = a₁`. -/
-theorem peelFirst_eq_coordinate {a1 a2 a3 : G3} (ha1 : IsVector a1) (y : G3) :
+theorem peelFirst_eq_coordinate {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) {y : G3} (hy : IsVector y) :
     peelFirst a1 a2 a3 y
-      = scalarProduct a1 (sub (sub y (smul (peelLast a1 a2 a3 y) a3)) (smul (peelMid a1 a2 a3 y) a2))
-          / scalarProduct a1 a1 := by
+      = (dot a1 (sub (sub y (smul (peelLast a1 a2 a3 y) a3)) (smul (peelMid a1 a2 a3 y) a2))).s
+          / (dot a1 a1).s := by
+  rw [dot_s_vec ha1 ((hy.sub (ha3.smul _)).sub (ha2.smul _)), dot_s_vec ha1 ha1]
   rw [peelFirst, ← dot_s_vec ha1 ha1, dot_self_vec_eq_normSq ha1]
 
 -- twin: GacalcProofs.G3.recip3_eq_reject_div

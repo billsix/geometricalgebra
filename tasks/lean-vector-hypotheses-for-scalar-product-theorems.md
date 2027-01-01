@@ -33,8 +33,7 @@ The 21, from `tasks/reference/lean-scalar-product-statements.md` (class "about v
 stated with no vector hypothesis"):
 
 - `Gn.scalarProduct_eq_magnitude_mul_cos`, `Gn.scalarProduct_eq_zero_of_mem_span`
-- `G2.rotPlane_preserves_scalarProduct`, `G3.rotXY_preserves_scalarProduct`,
-  `G3.rotXZ_preserves_scalarProduct`
+- `G2.rotPlane_preserves_dot`, `G3.rotXY_preserves_dot`, `G3.rotXZ_preserves_dot`
 - `G2.coord1_of_perp`, `G2.coord2_of_perp`, `G3.coord1_of_perp`, `G3.coord2_of_perp`,
   `G3.coord3_of_perp`
 - `G2.peelLast_eq_coordinate`, `G2.peelFirst_eq_coordinate`,
@@ -42,7 +41,7 @@ stated with no vector hypothesis"):
 - `G2.rotorSandwich_preserves_scalarProduct`,
   `G3.rotorSandwich_preserves_scalarProduct`, `G2.sandwich_preserves_scalarProduct`,
   `G3.sandwich_preserves_scalarProduct`
-- `G2.scalarProduct_eq_zero_of_cos_between`, `G3.scalarProduct_eq_zero_of_cos_between`
+- `G2.dot_eq_zero_of_cos_between`, `G3.dot_eq_zero_of_cos_between`
 
 The house rule is that a theorem carries only the hypotheses its proof uses ("delete and
 rebuild"). A hypothesis added so that the statement can say `dot` is a hypothesis the

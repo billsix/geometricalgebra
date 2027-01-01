@@ -66,16 +66,27 @@ theorem rotXY_sub (c s : ℝ) (u v : G3) : rotXY c s (sub u v) = sub (rotXY c s 
 theorem rotXZ_smul (c s k : ℝ) (v : G3) : rotXZ c s (smul k v) = smul k (rotXZ c s v) := by
   simp only [rotXZ_apply, smul]; ext <;> ring
 
+/-- The xy-plane rotation of a vector is a vector: it recombines two of the vector components
+    and leaves every other part as it was. -/
+theorem isVector_rotXY {v : G3} (hv : IsVector v) (c s : ℝ) : IsVector (rotXY c s v) := hv
+
+/-- The xz-plane rotation of a vector is a vector. -/
+theorem isVector_rotXZ {v : G3} (hv : IsVector v) (c s : ℝ) : IsVector (rotXZ c s v) := hv
+
 /-- **`rotXY` preserves the dot product** when `c² + s² = 1` (it is a rotation): the cross terms
     cancel and `(c²+s²)` scales the in-plane part back to itself. -/
-theorem rotXY_preserves_scalarProduct (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G3) :
-    scalarProduct (rotXY c s u) (rotXY c s v) = scalarProduct u v := by
+theorem rotXY_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {u v : G3}
+    (hu : IsVector u) (hv : IsVector v) :
+    (dot (rotXY c s u) (rotXY c s v)).s = (dot u v).s := by
+  rw [dot_s_vec (isVector_rotXY hu c s) (isVector_rotXY hv c s), dot_s_vec hu hv]
   simp only [scalarProduct, rotXY_apply, mul_table]
   linear_combination (u.c1 * v.c1 + u.c2 * v.c2) * hcs
 
 /-- **`rotXZ` preserves the dot product** when `c² + s² = 1`. -/
-theorem rotXZ_preserves_scalarProduct (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G3) :
-    scalarProduct (rotXZ c s u) (rotXZ c s v) = scalarProduct u v := by
+theorem rotXZ_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {u v : G3}
+    (hu : IsVector u) (hv : IsVector v) :
+    (dot (rotXZ c s u) (rotXZ c s v)).s = (dot u v).s := by
+  rw [dot_s_vec (isVector_rotXZ hu c s) (isVector_rotXZ hv c s), dot_s_vec hu hv]
   simp only [scalarProduct, rotXZ_apply, mul_table]
   linear_combination (u.c1 * v.c1 + u.c3 * v.c3) * hcs
 
@@ -86,25 +97,18 @@ theorem rotXZ_preserves_scalarProduct (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v
     rotation. This is the justification of "rotate onto `e₁`, project, rotate back": the
     answer is the same whether you project in place or in the rotated frame and rotate back. -/
 
-/-- The xy-plane rotation of a vector is a vector: it recombines two of the vector components
-    and leaves every other part as it was. -/
-theorem isVector_rotXY {v : G3} (hv : IsVector v) (c s : ℝ) : IsVector (rotXY c s v) := hv
-
-/-- The xz-plane rotation of a vector is a vector. -/
-theorem isVector_rotXZ {v : G3} (hv : IsVector v) (c s : ℝ) : IsVector (rotXZ c s v) := hv
-
 /-- **Projection is equivariant under the xy-plane rotation:** `proj (R a) (R b) = R (proj a b)`
     for vectors `a`, `b` and `R = rotXY c s` with `c² + s² = 1`. -/
 theorem proj_rotXY_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b : G3} (ha : IsVector a)
     (hb : IsVector b) : proj (rotXY c s a) (rotXY c s b) = rotXY c s (proj a b) := by
-  rw [proj_vec_eq (isVector_rotXY ha c s) (isVector_rotXY hb c s), dot_s_vec (isVector_rotXY hb c s) (isVector_rotXY ha c s), dot_s_vec (isVector_rotXY ha c s) (isVector_rotXY ha c s), proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, rotXY_smul,
-    rotXY_preserves_scalarProduct c s hcs b a, rotXY_preserves_scalarProduct c s hcs a a]
+  rw [proj_vec_eq (isVector_rotXY ha c s) (isVector_rotXY hb c s), proj_vec_eq ha hb, rotXY_smul,
+    rotXY_preserves_dot c s hcs hb ha, rotXY_preserves_dot c s hcs ha ha]
 
 /-- **Projection is equivariant under the xz-plane rotation**, for vectors. -/
 theorem proj_rotXZ_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b : G3} (ha : IsVector a)
     (hb : IsVector b) : proj (rotXZ c s a) (rotXZ c s b) = rotXZ c s (proj a b) := by
-  rw [proj_vec_eq (isVector_rotXZ ha c s) (isVector_rotXZ hb c s), dot_s_vec (isVector_rotXZ hb c s) (isVector_rotXZ ha c s), dot_s_vec (isVector_rotXZ ha c s) (isVector_rotXZ ha c s), proj_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, rotXZ_smul,
-    rotXZ_preserves_scalarProduct c s hcs b a, rotXZ_preserves_scalarProduct c s hcs a a]
+  rw [proj_vec_eq (isVector_rotXZ ha c s) (isVector_rotXZ hb c s), proj_vec_eq ha hb, rotXZ_smul,
+    rotXZ_preserves_dot c s hcs hb ha, rotXZ_preserves_dot c s hcs ha ha]
 
 /-- The **vector rejection** (perpendicular component) `b − proj_a b`. For a vector `a` with
     `a·a ≠ 0` this equals the Hestenes rejection `(b∧a)a⁻¹` (`reject_vec_eq`). -/

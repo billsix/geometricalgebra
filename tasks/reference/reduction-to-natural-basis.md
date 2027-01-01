@@ -103,7 +103,7 @@ The method is valid because **projection and rejection commute with a plane rota
 
 - `proj_rotXY_equivariant` / `proj_rotXZ_equivariant`: `proj (R a) (R b) = R (proj a b)`
   for vectors `a`, `b` and a plane rotation `R` (`rotXY`/`rotXZ`, when
-  `cos²(θ) + sin²(θ) = 1`, proved via `rotXY_preserves_scalarProduct`).
+  `cos²(θ) + sin²(θ) = 1`, proved via `rotXY_preserves_dot`).
 - `vecReject_rotXY_equivariant`: the same for the vector rejection `b − proj_a b`.
 
 Equivariance is exactly the statement "doing it in the rotated frame and rotating back =
@@ -257,8 +257,7 @@ green, `sorry`-free).
 
 - The plane rotations `rotXY`/`rotXZ` (procedures on the components), their linearity
   (`rotXY_smul`/`rotXY_sub`/`rotXZ_smul`) and orthogonality
-  (`rotXY_preserves_scalarProduct`/`rotXZ_preserves_scalarProduct`, when
-  `cos²(θ) + sin²(θ) = 1`).
+  (`rotXY_preserves_dot`/`rotXZ_preserves_dot`, when `cos²(θ) + sin²(θ) = 1`).
 - Equivariance — the justification: `proj_rotXY_equivariant`, `proj_rotXZ_equivariant`,
   `vecReject_rotXY_equivariant`.
 - Explicit alignment: `rotXY_aligns_xy` (`b ↦ (k,0,b₃)`), `rotXZ_aligns_xz`
@@ -288,19 +287,19 @@ is intrinsically planar, so in 𝒢₂ a **single** elementary plane rotation do
 alignment (no `rotXZ` second plane — there is no third coordinate to fold down). This is
 the version the book presents **first** (`book/docs/proof-projection.rst`), the 𝒢₃ file
 above being the 3D step-up. One rotation `rotPlane c s` (procedure on the `(c1, c2)`
-components) with `rotPlane_smul`/`rotPlane_sub` (linearity),
-`rotPlane_preserves_scalarProduct` (orthogonality, `cos²(θ) + sin²(θ) = 1`),
-`proj_rotPlane_equivariant` / `vecReject_rotPlane_equivariant` (the justification),
-`rotPlane_aligns` (`b ↦ |b| * e₁`, `(cos,sin) = (b₁/|b|, −b₂/|b|)` read off `b`),
-`rotPlane_inv` (negated sine undoes it), and `proj_onto_x_axis`
-(`proj (m·e₁) v = (v₁,0)`). The derived route equals the canonical one as one theorem:
-`projectNB a b` (`alignNB` → keep the aligned `a`'s x-component → `unalignNB`) satisfies
-**`projectNB_eq_proj`** (`= proj b a`, for a vector `a` and a nonzero vector `b`), with
-`rejectNB = a − projectNB` giving `rejectNB_eq_vecReject` and **`rejectNB_eq_reject`**
-(= Hestenes `reject b a` for vectors, via the division-free structural `reject_vec_eq`).
-The Python `naturalbasis.project_nb`/`reject_nb` remain 𝒢₃-only; the 2D case is shown
-directly against `g2`'s `projected_onto` in the companion notebook (a genuine 𝒢₂
-`project_nb` is deferred with the rest of the 3D/code work).
+components) with `rotPlane_smul`/`rotPlane_sub` (linearity), `rotPlane_preserves_dot`
+(orthogonality, `cos²(θ) + sin²(θ) = 1`), `proj_rotPlane_equivariant` /
+`vecReject_rotPlane_equivariant` (the justification), `rotPlane_aligns` (`b ↦ |b| * e₁`,
+`(cos,sin) = (b₁/|b|, −b₂/|b|)` read off `b`), `rotPlane_inv` (negated sine undoes it),
+and `proj_onto_x_axis` (`proj (m·e₁) v = (v₁,0)`). The derived route equals the
+canonical one as one theorem: `projectNB a b` (`alignNB` → keep the aligned `a`'s
+x-component → `unalignNB`) satisfies **`projectNB_eq_proj`** (`= proj b a`, for a vector
+`a` and a nonzero vector `b`), with `rejectNB = a − projectNB` giving
+`rejectNB_eq_vecReject` and **`rejectNB_eq_reject`** (= Hestenes `reject b a` for
+vectors, via the division-free structural `reject_vec_eq`). The Python
+`naturalbasis.project_nb`/`reject_nb` remain 𝒢₃-only; the 2D case is shown directly
+against `g2`'s `projected_onto` in the companion notebook (a genuine 𝒢₂ `project_nb` is
+deferred with the rest of the 3D/code work).
 
 **2D — rotate from direction `a` to direction `b`** (`RotateFromTo2D.lean`, the book's
 `proof-rotate-from-a-to-b.rst`): the same natural-basis idea applied to *rotation* —
