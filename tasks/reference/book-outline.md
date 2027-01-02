@@ -69,9 +69,9 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
   rotation-graph-paper, relative-graph-paper, projection (`proof-projection`),
   product-from-projection (`rotation-from-vectors`), reflection, orthogonal, dual,
   defining-g2, levels-of-abstraction, interactive-calculator.
-- **Part II — Space:** three-dimensions, blade-square-sign, projection-rejection-3d
-  (`proof-projection-3d`, `proof-cross`), dual-3d, reflection-3d, frames-qr
-  (`proof-reciprocal-frame`), angle-in-any-dimension.
+- **Part II — Space:** three-dimensions, blade-square-sign, angle-in-any-dimension,
+  projection-rejection-3d (`proof-projection-3d`, `proof-cross`), dual-3d,
+  reflection-3d, frames-qr (`proof-reciprocal-frame`).
 - **Part III — The 2D Bootstrap:** the six `bootstrap-*` pages (see "Part III" below).
 - **Part IV — Explorations:** the eleven `notebooks/display*.py`.
 - **Reference:** api.
@@ -497,11 +497,11 @@ reading order".*
 
 - **Restart from the geometric product** (`three-dimensions`, whose notebook checks the
   dot/wedge split in 𝒢₃), then the general-n sign of a blade's square
-  (`blade-square-sign`), then **projection and rejection** in 3D
+  (`blade-square-sign`), then the angle between two vectors of any dimension, defined by
+  a right triangle, with the dot and wedge formulas proved from it
+  (`angle-in-any-dimension`), then **projection and rejection** in 3D
   (`projection-rejection-3d`, with `proof-projection-3d` and the cross product by
-  reduction, `proof-cross`), then frames and QR (`frames-qr`), then the angle between
-  two vectors of any dimension, defined by a right triangle, with the dot and wedge
-  formulas proved from it (`angle-in-any-dimension`).
+  reduction, `proof-cross`), then frames and QR (`frames-qr`).
 
 ## Part III — The 2D Bootstrap (end of the book)
 

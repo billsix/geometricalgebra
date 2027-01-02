@@ -72,8 +72,9 @@ no plain-number part.
 Finally :math:`\vec{\mathbf{b}} = \lambda * \vec{\mathbf{a}} + \vec{\mathbf{c}}` for the number
 :math:`\lambda` that sizes the projection, and the dot product distributes:
 :math:`\vec{\mathbf{b}} \cdot \vec{\mathbf{d}} = \lambda * (\vec{\mathbf{a}} \cdot \vec{\mathbf{d}}) + \vec{\mathbf{c}} \cdot \vec{\mathbf{d}} = 0`.
-Both cosines are zero, so :math:`\vec{\mathbf{d}}` meets :math:`\vec{\mathbf{a}}` and
-:math:`\vec{\mathbf{b}}` at right angles.
+A dot product is length times length times the cosine of the angle, :eq:`eq-angle-dot`, so when
+:math:`\vec{\mathbf{a}}` and :math:`\vec{\mathbf{b}}` are not parallel both cosines are zero:
+:math:`\vec{\mathbf{d}}` meets :math:`\vec{\mathbf{a}}` and :math:`\vec{\mathbf{b}}` at right angles.
 
 That vector has a familiar name. It is the cross product
 :math:`\vec{\mathbf{a}} \times \vec{\mathbf{b}}`, which :doc:`proof-cross` built by reduction to
