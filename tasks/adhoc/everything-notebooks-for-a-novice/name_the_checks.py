@@ -39,6 +39,16 @@ LICENSE: str = """# Copyright (c) 2025-2027 William Emerison Six
 
 """
 
+PERPENDICULAR: str = r'''def perpendicular(*, u: Vector, v: Vector) -> None:
+    """``u`` and ``v`` make a right angle, by Pythagoras and its converse."""
+    show_equal(
+        r"|\vec{\mathbf{u}} + \vec{\mathbf{v}}|^2",
+        (u + v).magnitude_squared(),
+        u.magnitude_squared() + v.magnitude_squared(),
+        r"|\vec{\mathbf{u}}|^2 + |\vec{\mathbf{v}}|^2",
+    )
+'''
+
 # a name a check computes from its own vectors, and how: (first cell it holds in, code)
 DERIVED: dict[str, dict[str, tuple[int, str]]] = {
     "2d": {
@@ -76,6 +86,37 @@ DERIVED: dict[str, dict[str, tuple[int, str]]] = {
         "length_b": (141, "length_b: Real = b.magnitude()"),
     },
 }
+# the same, for one cell only
+DERIVED_IN: dict[str, dict[int, dict[str, str]]] = {
+    "2d": {
+        **{
+            cell: {"x_on_line": "x_on_line: Vector = G.from_real(x_1) * e_1"}
+            for cell in (86, 186)
+        },
+        415: {
+            "unit_at_alpha": "unit_at_alpha: Vector = G.from_real(sympy.cos(alpha)) * e_1"
+            " + G.from_real(sympy.sin(alpha)) * e_2",
+            "unit_at_beta": "unit_at_beta: Vector = G.from_real(sympy.cos(beta)) * e_1"
+            " + G.from_real(sympy.sin(beta)) * e_2",
+        },
+        469: {
+            "p_1": "p_1: Real = z.scalar_part()",
+            "p_2": "p_2: Real = z.coefficient(e_12)",
+            "q_1": "q_1: Real = w.scalar_part()",
+            "q_2": "q_2: Real = w.coefficient(e_12)",
+        },
+    },
+    "3d": {
+        116: {"normal": "normal: Vector = B * I_inverse"},
+        118: {"normal": "normal: Vector = B * I_inverse"},
+        178: {
+            "volume": "volume: Trivector = p ^ q ^ w",
+            "reciprocal_p": "reciprocal_p: Vector = (q ^ w) * volume.inverse()",
+            "reciprocal_q": "reciprocal_q: Vector = (w ^ p) * volume.inverse()",
+            "reciprocal_w": "reciprocal_w: Vector = (p ^ q) * volume.inverse()",
+        },
+    },
+}
 # a parameter whose name in the function is not the notebook's: the prose's own letter
 RENAMED: dict[str, dict[str, str]] = {
     "2d": {
@@ -89,8 +130,53 @@ RENAMED: dict[str, dict[str, str]] = {
     "3d": {"height": "h", "in_plane": "f", "turn": "R", "after": "S", "upright": "h",
            "flat": "f"},
 }
+HOW_TO_READ: str = """\
+# **A proof or a check is one line of code here,** such as
+# `proofs.dot_keeps_the_part_along(x=x, a=a)`. It works out every line for the vectors it
+# is given, stops with an error if two sides differ, and shows them. To read its code, put
+# `??` after the name, without the parentheses. To try other vectors, pass them.
+#
+"""
+TAKEN: str = "# **Taken as known:**"
+# edits written by hand, made before anything is moved: (the notebook's text, the new one)
+BY_HAND: dict[str, list[tuple[str, str]]] = {
+    "2d": [
+        (TAKEN, HOW_TO_READ + TAKEN),
+        ("def show_perpendicular(u: Vector, v: Vector) -> None:", "def perpendicular(u: Vector, v: Vector) -> None:"),
+        ("show_perpendicular(project_onto_e_1(x), reject_from_e_1(x))",
+         "checks.perpendicular(u=project_onto_e_1(x), v=reject_from_e_1(x))"),
+        ("show_perpendicular(x, rotate_90_degrees()(x))",
+         "checks.perpendicular(u=x, v=rotate_90_degrees()(x))"),
+        ("show_perpendicular(project(onto=a)(x), reject(away_from=a)(x))",
+         "checks.perpendicular(u=project(onto=a)(x), v=reject(away_from=a)(x))"),
+        ("# The check used from here on shows that the two sides are equal:",
+         "# The check used from here on, `checks.perpendicular`, shows that the two sides are\n"
+         "# equal."),
+        ('def output_at(x_value: Real) -> float:\n'
+         '    """The output\'s coordinate at the input ``x_value``, at ``line_values``."""\n'
+         "    output: Vector = at_values(f(x_on_line), [*line_values, (x_1, x_value)])\n"
+         "    return float(output.coefficient(e_1))\n\n\n",
+         "output_at: Callable[[Real], float] = output_at_of(f, line_values)\n"),
+        ("\n\noutput_at: Callable", "\noutput_at: Callable"),
+        ('def output_number(input_number: int) -> sympy.Expr:\n'
+         '    """The output\'s coordinate at ``input_number``, at ``line_values``."""\n'
+         "    return sympy.sympify(output_at(input_number))\n\n\n",
+         "output_number: Callable[[int], sympy.Expr] = output_number_of(f, line_values)\n"),
+        ("W: Versor = z\n", ""),
+        # the definitions are in the module; these sentences led up to their code
+        (" As a\n# program:", ""),
+        ("# **As functions that answer yes or no:**",
+         "# **As functions that answer yes or no,** `is_parallel` and `is_perpendicular`:"),
+    ],
+    "3d": [
+        (TAKEN, HOW_TO_READ + TAKEN),
+        ("sandwich(a) * sandwich(b)", "sandwich(turn, a) * sandwich(turn, b)"),
+        ("        sandwich(a * b),", "        sandwich(turn, a * b),"),
+        ("sandwich(a).dot(sandwich(b))", "sandwich(turn, a).dot(sandwich(turn, b))"),
+    ],
+}  # fmt: skip
 TYPES: str = (
-    "ComposableFunction InvertibleFunction compose compose_intermediate_fns inverse"
+    "ComposableFunction InvertibleFunction compose inverse"
 )
 IMPORTS: dict[str, str] = {
     "sympy": "import sympy",
@@ -105,7 +191,7 @@ IMPORTS: dict[str, str] = {
     },
     **{
         name: f"from gacalc.transforms import {name}"
-        for name in ("plane_rotation", "bivector_rotation", "translate")
+        for name in ("plane_rotation", "compose_intermediate_fns", "translate")
     },
 }
 
@@ -230,6 +316,9 @@ def main(which: str) -> None:
         capture_output=True,
         text=True,
     ).stdout
+    for old, new in BY_HAND[which]:
+        assert source.count(old) >= 1, old
+        source = source.replace(old, new)
     only: set[int] = {int(cell) for cell in sys.argv[2:]}
     spec: dict[int, tuple[str, str]] = {}
     for line in (HERE / f"spec_{which}.txt").read_text().splitlines():
@@ -253,6 +342,9 @@ def main(which: str) -> None:
     known: set[str] = provided | algebra | set(IMPORTS)
     types: dict[str, str] = {}
     functions: dict[str, dict[str, str]] = {"checks": {}, "proofs": {}}
+    if which == "2d":
+        functions["checks"]["perpendicular"] = PERPENDICULAR
+        types["W"] = "Versor"
     trees: dict[int, ast.Module] = {
         i: ast.parse(body)
         for i, body in enumerate(bodies)
@@ -281,7 +373,11 @@ def main(which: str) -> None:
         }
         derived: dict[str, str] = {
             key: code for key, (first, code) in DERIVED[which].items() if i >= first
-        }
+        } | DERIVED_IN[which].get(i, {})
+        # what a statement that stays in the notebook reads has to stay with it
+        for statement in reversed(setup):
+            if target_of(statement) in later:
+                later |= set(loaded(statement))
         inside: dict[str, str] = {}
         kept: list[ast.stmt] = []
         for statement in setup:
@@ -319,6 +415,8 @@ def main(which: str) -> None:
         renames: dict[str, str] = {
             old: new for old, new in RENAMED[which].items() if old in needed
         }
+        if len(set(renames.values())) < len(renames):
+            renames = {}
         twins: list[str] = re.findall(r"^# twin: .*$", body, re.MULTILINE)
         shown: str = ast.get_source_segment(body, show) or ""
         code: str = "\n".join([*lines, *twins, shown])
@@ -337,13 +435,18 @@ def main(which: str) -> None:
         if previous and previous != definition:
             print("two versions of", name)
         functions[kind][name] = definition
-        call: str = f"{kind}.{name}({', '.join(f'{renames.get(n, n)}={n}' for n in needed)})"
+        # the sandwich's versor is the number plus area the notebook calls z
+        passed: dict[str, str] = {"W": "z"}
+        arguments: str = ", ".join(
+            f"{renames.get(n, n)}={passed.get(n, n)}" for n in needed
+        )
+        call: str = f"{kind}.{name}({arguments})"
         kept_code: list[str] = [ast.get_source_segment(body, k) or "" for k in kept]
         end: str = body[len(body.rstrip()) :]
         bodies[i] = "\n".join([*kept_code, call]) + end
         print(f"{i}: {call}", "| kept:", *(target_of(k) for k in kept))
     if not only:
-        move_definitions(parts, bodies, provided)
+        move_definitions(parts, bodies, provided | {"perpendicular"})
         drop_unused(parts, bodies)
     first: int = next(i for i in trees if "import sympy" in bodies[i])
     bodies[first] = bodies[first].replace(
@@ -357,6 +460,7 @@ def main(which: str) -> None:
         + "from gacalc.frame import",
         1,
     )
+    parts[2 * first + 1] = '# %% jupyter={"source_hidden": true}\n'
     parts[2::2] = bodies
     # a cell that held only a definition is gone, with its first line
     text: str = "".join(

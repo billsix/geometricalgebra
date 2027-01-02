@@ -50,6 +50,7 @@ __all__: list[str] = [
     "is_parallel",
     "is_perpendicular",
     "matrix_of_columns",
+    "output_at_of",
     "output_number_of",
     "project",
     "project_onto_e_1",
@@ -72,16 +73,23 @@ __all__: list[str] = [
 ]
 
 
+def output_at_of(
+    f: InvertibleFunction[Vector], values: list[tuple[sympy.Symbol, Real]]
+) -> Callable[[Real], float]:
+    """The function from an input's number to the output's, with ``values`` in ``f``."""
+
+    def output_at(x_value: Real) -> float:
+        output: Vector = at_values(f(G.from_real(x_value) * e_1), values)
+        return float(output.coefficient(e_1))
+
+    return output_at
+
+
 def output_number_of(
     f: InvertibleFunction[Vector], values: list[tuple[sympy.Symbol, Real]]
 ) -> Callable[[int], sympy.Expr]:
-    """The function from an input's number to the output's, with ``values`` in ``f``."""
-
-    def output_number(input_number: int) -> sympy.Expr:
-        output: Vector = at_values(f(G.from_real(input_number) * e_1), values)
-        return sympy.sympify(float(output.coefficient(e_1)))
-
-    return output_number
+    """``output_at_of``, with each output as a sympy number, for a figure's labels."""
+    return lambda input_number: sympy.sympify(output_at_of(f, values)(input_number))
 
 
 project_onto_e_1: ComposableFunction[Vector] = ComposableFunction(
