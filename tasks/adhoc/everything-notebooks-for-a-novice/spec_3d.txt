@@ -1,0 +1,56 @@
+# cell | name | what it shows
+14 | length_of_a_sum | The length of a sum holds the dot of the two vectors.
+33 | wedge_of_parallel_vectors | The wedge of parallel vectors is zero.
+37 | dot_and_wedge_make_the_lengths | The dot and the wedge, squared, add to the lengths, squared.
+47 | unit_volume_commutes | ``I`` may be on either side of a vector.
+51 | product_distributes | The product distributes over a sum.
+52 | grouping_does_not_matter | The product may be grouped either way.
+61 | wedge_by_its_definition | Hestenes' sum over grades is the wedge, for any elements.
+62 | dot_by_its_definition | Hestenes' sum over grades is the dot, for any elements.
+68 | dot_with_an_area | The dot of a vector with an area, as two dots of vectors.
+70 | wedge_groups_either_way | The wedge may be grouped either way.
+72 | reverse_flips_two_grades | The reverse changes the sign of the areas and the volume.
+78 | area_squared | An area times itself is minus its size squared.
+102 | height_is_perpendicular_to_p | The height is perpendicular to ``p``.
+103 | height_is_perpendicular_to_q | The height is perpendicular to ``q``.
+112 | gacalc_reflection_in_a_plane | gacalc's reflection in a plane is the one built here.
+124 | length_of_the_cross_product | The cross product is as long as the area is large.
+130 | reflection_by_the_normal | Reflecting in a plane uses its normal in the same way.
+135 | volume_is_base_times_height | The volume is the base times the height.
+139 | volume_of_vectors_in_one_plane | Three vectors in one plane have no volume.
+143 | rotation_carries_a_to_b | The rotation carries ``a`` to the direction of ``b``.
+157 | rotation_keeps_the_dot | A rotation keeps the dot.
+174 | reciprocal_reads_its_own_vector | ``p`` against its reciprocal, before dividing.
+175 | reciprocal_ignores_the_others | ``q`` against the reciprocal of ``p`` is zero.
+178 | coordinates_from_the_reciprocal_frame | The three coordinates rebuild ``x``.
+12 | length_by_pythagoras_twice | The length of a vector in space, by two right triangles.
+24 | product_in_coordinates | The product of two vectors, from coordinates.
+35 | vector_times_itself | A vector times itself is its length squared.
+43 | moving_a_basis_vector | A basis vector moves past two others.
+45 | unit_volume_squared | ``I`` times itself is ``-1``.
+58 | wedge_in_coordinates | The wedge of two vectors, from Hestenes' definition.
+59 | dot_in_coordinates | The dot of two vectors, from Hestenes' definition.
+66 | carrying_a_vector_past_two | ``x`` carried through ``p * q``, from left to right.
+76 | vector_times_its_inverse | A vector times its inverse is one.
+80 | dot_keeps_the_part_along | The dot with ``a`` keeps the part of ``x`` along ``a``.
+82 | wedge_keeps_the_part_across | The wedge with ``a`` keeps the part of ``x`` across ``a``.
+85 | projection_in_coordinates | The projection onto a line, in coordinates.
+89 | plane_from_perpendicular_vectors | A plane is the product of two perpendicular vectors in it.
+91 | first_factor_times_the_plane | ``u`` times ``u * v`` is a multiple of ``v``.
+93 | second_factor_times_the_plane | ``v`` times ``u * v`` is a multiple of ``u``.
+95 | height_dotted_with_the_plane | The height dotted with the plane is zero.
+97 | dot_keeps_the_part_in_the_plane | The dot with ``B`` keeps the part of ``x`` in the plane.
+99 | wedge_keeps_the_height | The wedge with ``B`` keeps the height of ``x`` over the plane.
+105 | reflection_across_a_line | ``a * x / a`` keeps the part along and flips the rest.
+109 | reflection_in_a_plane | ``-B * x / B`` keeps the part in the plane and flips the height.
+116 | dual_is_perpendicular_to_u | The dual of a plane is perpendicular to ``u``.
+118 | dual_is_perpendicular_to_v | The dual of a plane is perpendicular to ``v``.
+120 | cross_product_in_coordinates | The cross product, from its definition to coordinates.
+128 | height_from_the_normal | The rejection from a plane is the projection onto its normal.
+137 | volume_from_the_cross_product | The signed volume is a dot with a cross product.
+141 | two_half_turns_as_one_product | The product of the two mirrors is a multiple of ``R``.
+147 | rotation_keeps_the_height | A rotation leaves the height over its plane alone.
+149 | rotation_moves_the_part_in_the_plane | A rotation turns the part of ``x`` in its plane.
+151 | half_angle_squared | Turning by half the angle twice is the whole angle.
+155 | rotation_keeps_the_product | Turning both vectors turns their product.
+159 | one_rotation_after_another | One rotation after another is a product.
