@@ -166,6 +166,20 @@ cosine and sine of :doc:`proof-rotate-from-a-to-b`:
 (Lean: ``project_eq_magnitude_mul_cos`` and ``absSin_eq_reject_div`` in
 ``proofs/GacalcProofs/RightTriangle.lean``.)
 
+This angle has a sign: it is positive when the turn from :math:`\vec{\mathbf{u}}` to
+:math:`\vec{\mathbf{v}}` is counterclockwise, negative when it is clockwise. And when neither vector
+is zero there is exactly one between :math:`-\pi` and :math:`\pi` (counting :math:`\pi` and not
+:math:`-\pi`, which are the same turn), because the two numbers
+
+.. math::
+   :label: eq-signed-angle
+
+   \big(\cos(\theta),\ \sin(\theta)\big)
+     = \left(\frac{u_1 * v_1 + u_2 * v_2}{|\vec{\mathbf{u}}| * |\vec{\mathbf{v}}|},\
+       \frac{u_1 * v_2 - u_2 * v_1}{|\vec{\mathbf{u}}| * |\vec{\mathbf{v}}|}\right)
+
+are a point of the unit circle, and each point of the circle is at one angle.
+
 The textbook's kinds of angle are read off the cosine: an **acute** angle has
 :math:`\cos(\theta) > 0`, a **right** angle :math:`\cos(\theta) = 0`, an **obtuse** angle
 :math:`\cos(\theta) < 0`, and a **straight** angle :math:`\cos(\theta) = -1`.

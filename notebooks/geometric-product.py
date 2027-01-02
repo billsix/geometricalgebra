@@ -90,6 +90,23 @@ R: Versor = G.from_real(sympy.cos(theta)) + G.from_real(sympy.sin(theta)) * (
 R
 
 # %% [markdown]
+# It is also the exponential of the angle times the unit of area,
+# $e^{\theta * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2}$, as
+# $\cos(\theta) + \sin(\theta) * i$ is $e^{\theta * i}$ in precalculus. gacalc's `exp`
+# computes it. For a positive angle $\phi$, so that the area's size is $\phi$ itself:
+
+# %%
+# twin: GacalcProofs.G2.expBivector_eq_fullAngleRotor
+phi: sympy.Symbol = sympy.Symbol("phi", positive=True)
+show_equal(
+    r"e^{\phi * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2}",
+    (G.from_real(phi) * (Vector.e_1 * Vector.e_2)).exp(),
+    G.from_real(sympy.cos(phi))
+    + G.from_real(sympy.sin(phi)) * (Vector.e_1 * Vector.e_2),
+    r"\cos(\phi) + \sin(\phi) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2",
+)
+
+# %% [markdown]
 # The product term by term: each coordinate of $\vec{\mathbf{x}}$ times $\cos(\theta)$
 # stays put, and times $\sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ turns a
 # quarter turn. First at the plot values:

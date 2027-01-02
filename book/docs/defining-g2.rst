@@ -188,6 +188,69 @@ answer, even though the order of factors does. Two consequences we have already 
 a vector times itself is its squared length (the Pythagorean theorem), and
 :math:`(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = -1`.
 
+One grade at a time
+-------------------
+
+:math:`\langle A \rangle_r`, **the grade** :math:`r` **part**, is an operation too: keep the blades of
+grade :math:`r` and drop the rest. Of :math:`A = \alpha + \vec{\mathbf{a}} + \beta * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`
+it keeps :math:`\alpha`, :math:`\vec{\mathbf{a}}` or
+:math:`\beta * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`, for :math:`r = 0, 1, 2`. The dot and the wedge of
+two vectors are the grade 0 and the grade 2 part of their product.
+(:doc:`notebooks/reference-grade-projection`.)
+
+The reverse
+-----------
+
+**The reverse**, :math:`\tilde{A}`, writes the factors of every blade in the other order. A number and
+a single arrow stay as they are, and
+:math:`\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1 = -\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`, so only the
+bivector changes sign:
+
+.. twin: GacalcProofs.G2.reverse_table
+
+.. math::
+   :label: eq-g2-reverse
+
+   \tilde{A} = \alpha + \vec{\mathbf{a}} - \beta * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
+
+The reverse of a product is the product of the reverses in the other order, so
+:math:`\vec{\mathbf{a}} * \vec{\mathbf{b}}` reversed is :math:`\vec{\mathbf{b}} * \vec{\mathbf{a}}`.
+(:doc:`notebooks/reference-reverse`; Lean: ``reverse_table`` and ``reverse_mul`` in
+``proofs/GacalcProofs/G2.lean``.)
+
+The size
+--------
+
+Pythagoras gives the length of a vector from its two numbers. **The size** :math:`|A|` of any element
+is the same with its four:
+
+.. twin: GacalcProofs.G2.magnitudeSquared_eq_sum_sq
+
+.. math::
+   :label: eq-g2-size
+
+   |A|^2 = \langle A * \tilde{A} \rangle_0 = \alpha^2 + a_1^2 + a_2^2 + \beta^2.
+
+For a vector it is the length, and for a bivector the area. (:doc:`notebooks/reference-magnitude`; Lean:
+``magnitudeSquared_eq_sum_sq`` in ``proofs/GacalcProofs/G2.lean``.)
+
+The inverse
+-----------
+
+When :math:`\tilde{A} * A` is a plain number, that number is :math:`|A|^2`, and dividing by it gives
+the element that :math:`A` multiplies to 1, **the inverse**:
+
+.. math::
+   :label: eq-g2-inverse
+
+   A^{-1} = \frac{\tilde{A}}{|A|^2}, \qquad A^{-1} * A = 1.
+
+That covers every vector, every bivector and every versor, except zero. It does not cover
+:math:`1 + \vec{\mathbf{e}}_1`, whose :math:`\tilde{A} * A = 2 + 2 * \vec{\mathbf{e}}_1` is not a plain
+number, and gacalc raises an error for such an element. (:doc:`notebooks/reference-inverse`; Lean:
+``mul_vec_inverse_self`` and ``inverse_mul_self_of_isEvenVersor`` in
+``proofs/GacalcProofs/Sandwich.lean``.)
+
 Resolving the blades to plot
 ----------------------------
 

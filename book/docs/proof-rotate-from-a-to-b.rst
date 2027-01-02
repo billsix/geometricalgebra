@@ -136,8 +136,17 @@ either order. That is easy to believe, and we can *check it in coordinates* with
       = R_{\ \theta_1 + \theta_2}(\vec{\mathbf{x}}),
    \end{aligned}
 
-by the angle-addition identities. The last line is the single rotation by :math:`\theta_1 + \theta_2`
-— and :math:`\theta_1 + \theta_2 = \theta_2 + \theta_1`, so the two turns in the other order land
+by the angle-addition identities. So **rotations add their angles**:
+
+.. twin: GacalcProofs.rot_add
+
+.. math::
+   :label: eq-rotations-add
+
+   R_{\theta_2}\big(R_{\theta_1}(\vec{\mathbf{x}})\big) = R_{\ \theta_1 + \theta_2}(\vec{\mathbf{x}}).
+
+(Lean: ``rot_add`` in ``proofs/GacalcProofs/Rotation2D.lean``.) And
+:math:`\theta_1 + \theta_2 = \theta_2 + \theta_1`, so the two turns in the other order land
 on exactly the same vector. (The companion notebook, :doc:`notebooks/proof-rotate-from-a-to-b`, runs
 the same check with symbolic coordinates, and the Lean proofs state it twice: ``rot_comm`` in
 ``proofs/GacalcProofs/Rotation2D.lean`` for this angle form, and ``rotPlane_comm`` in

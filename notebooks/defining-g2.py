@@ -404,6 +404,75 @@ show_equal("(B * C) * D", (B * C) * D, B * (C * D), "B * (C * D)")
 # and `G3.lean`.)
 
 # %% [markdown]
+# ## The reverse
+#
+# `reverse` writes the factors of every blade in the other order. Only the bivector part
+# changes sign, since
+# $\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1 = -\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$:
+
+# %%
+# twin: GacalcProofs.G2.reverse_table
+A.reverse()
+
+# %% [markdown]
+# A product of two vectors, reversed, is the product in the other order:
+
+# %%
+show_equal(
+    r"(\vec{\mathbf{a}} * \vec{\mathbf{b}})\tilde{\ }",
+    (a * b).reverse(),
+    b * a,
+    r"\vec{\mathbf{b}} * \vec{\mathbf{a}}",
+)
+
+# %% [markdown]
+# ## The size
+#
+# The plain-number part of $A * \tilde{A}$ is the sum of the squares of the four
+# numbers, the squared size $|A|^2$:
+
+# %%
+# twin: GacalcProofs.G2.magnitudeSquared_eq_sum_sq
+show_equal(
+    r"\langle A * \tilde{A} \rangle_0",
+    (A * A.reverse()).scalar_part(),
+    A.magnitude_squared(),
+    "|A|^2",
+)
+
+# %% [markdown]
+# ## The inverse
+#
+# For a vector, the reverse over the squared size:
+
+# %%
+a.inverse()
+
+# %% [markdown]
+# and for the versor $\vec{\mathbf{a}} * \vec{\mathbf{b}}$:
+
+# %%
+(a * b).inverse().simplified()
+
+# %% [markdown]
+# Each times its element is $1$. The versor's:
+
+# %%
+# twin: GacalcProofs.G2.inverse_mul_self_of_isEvenVersor
+show_equal(
+    r"(\vec{\mathbf{a}} * \vec{\mathbf{b}})^{-1} * (\vec{\mathbf{a}} * \vec{\mathbf{b}})",
+    ((a * b).inverse() * (a * b)).simplified(),
+    G.from_real(1),
+)
+
+# %% [markdown]
+# $1 + \vec{\mathbf{e}}_1$ has no inverse of this form: its reverse times itself is not
+# a plain number.
+
+# %%
+(1 + 1 * e_1).reverse() * (1 + 1 * e_1)
+
+# %% [markdown]
 # ## One of each kind
 #
 # Back to the diagram. gacalc gives each named kind its own type, and every value
