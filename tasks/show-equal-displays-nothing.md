@@ -1,7 +1,7 @@
 # `show_equal` displays nothing when neither side can be printed
 
-**Status:** approved (William Emerison Six <billsix@gmail.com>, 2027-01-01), not
-started; after `tasks/archive/2027/01/01/lean-audit-g1-g2-g3-against-gn.md`
+**Status:** in progress on the branch `show-equal-displays-nothing` (go-ahead: William
+Emerison Six <billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 3
 
