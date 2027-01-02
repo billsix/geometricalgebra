@@ -1,9 +1,7 @@
 # Lean: restate the theorems about two vectors with `dot`
 
-**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>,
-2027-01-01): `G1`, `G2` and `G3` say `dot`, and return to `scalarProduct` for the number
-(decision 5); `Gn` keeps `scalarProduct` (decision 4); five definitions wait on the
-question below
+**Status:** in progress on the branch `lean-restate-vector-theorems-with-dot` (go-ahead:
+William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 7
 
@@ -146,9 +144,8 @@ Judgment calls made while the maintainer was away, 2027-01-01:
   two multivectors.
 - `Gn.cosine_vec` is stated with `scalarProduct` and a hypothesis on `a` only.
 
-## Open questions
+Answered on 2027-01-02:
 
-1. For `frameMap`, `invReciprocal` and the peel, which are defined on all of `G2` and
-   `G3` with formulas the book gives for vectors: (a) leave them until
-   `tasks/archive/2027/01/01/lean-gn-definition-for-each-python-operation.md` decides
-   each, or (b) re-spell them now with `(dot …).s`? The recommendation is (a).
+- `frameMap`, `invReciprocal` and the peel keep their formulas, (a): they are defined
+  for every multivector and not only for vectors (William Emerison Six
+  <billsix@gmail.com>, 2027-01-02).
