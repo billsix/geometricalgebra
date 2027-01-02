@@ -1,6 +1,7 @@
 # `frame-qr-2d` calls `Q` a rotation, which fails for a clockwise frame
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress on the branch `frame-qr-2d-q-flips-for-a-clockwise-frame`
+(go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 7
 
@@ -34,10 +35,7 @@ Run `frame-qr-2d.py` with a clockwise frame (exchange its two frame vectors) and
 whether `Q` keeps orientation: the wedge of its two columns is `+1 * e_12` for a
 rotation and `-1 * e_12` for a flip.
 
-## Open questions
+## Decisions
 
-1. If the run confirms it, should the notebook (a) say "a rotation when the frame is
-   counterclockwise, a rotation and a flip otherwise", or (b) build `Q` as the rotation
-   from `e_1` to the first frame vector, as `everything-in-2d.py` does? The agent
-   recommends (a) for the notebook, since `Frame.orthonormal_vectors()` is what it
-   documents and that follows the rejection.
+- If the run confirms it, the notebook states the condition and `Q` stays as it is
+  built, (a) (William Emerison Six <billsix@gmail.com>, 2027-01-02).
