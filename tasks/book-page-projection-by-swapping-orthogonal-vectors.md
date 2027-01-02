@@ -1,6 +1,7 @@
 # Book page: projection and rejection, from swapping orthogonal vectors
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress on the branch `book-algebra-and-swapping-pages` (go-ahead:
+William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 6
 
@@ -40,7 +41,7 @@ plane.
    in a sentence, with the theorem of `GnOrthogonalProducts.lean`.
 3. Add the drawing, the notebook and the graph node.
 
-## Open questions
+## Decisions
 
-1. Should the page cover only the plane `b₁*b₂` of two orthogonal vectors, with `a∧b` in
-   a closing paragraph? Recommended: yes, because the argument is easiest to see there.
+- The page covers the plane `b₁*b₂` of two orthogonal vectors, with `a∧b` in a closing
+  paragraph (William Emerison Six <billsix@gmail.com>, 2027-01-02).

@@ -3,7 +3,7 @@
 **Status:** done 2027-01-02 (go-ahead: William Emerison Six <billsix@gmail.com>,
 2027-01-02)
 
-**Commit:** `c57526b1`
+**Commit:** `17935fe5`
 
 `notebooks/frame-qr-2d.py` called the `Q` of its QR factoring a rotation. That holds for
 a counterclockwise frame only. For a clockwise one the wedge of `Q`'s two columns is

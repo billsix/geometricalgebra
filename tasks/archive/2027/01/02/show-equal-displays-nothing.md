@@ -6,7 +6,7 @@
 **Source:** `tasks/archive/2026/12/26/equality-chains-readable-layout.md`, "What was
 found"
 
-**Commit:** `e65bdfda`
+**Commit:** `595dd6f2`
 
 Six `show_equal` calls put an empty equation on the page, where the sentence above had
 promised an equality. `equality_chain_latex` (`src/gacalc/nbdisplay.py`) left out every

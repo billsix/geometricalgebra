@@ -1,8 +1,7 @@
 # Book: a short abstract algebra tutorial, from what the Lean proofs use
 
-**Status:** in progress on the branch `book-abstract-algebra-tutorial` (go-ahead:
-William Emerison Six <billsix@gmail.com>, 2027-01-02); steps 1 to 3 are done and the
-outline waits for the maintainer
+**Status:** in progress on the branch `book-algebra-and-swapping-pages` (go-ahead:
+William Emerison Six <billsix@gmail.com>, 2027-01-02); milestones 1 to 3 are reached
 
 **Not blocked any more:** github.com/billsix/impo builds Judson's *Abstract Algebra:
 Theory and Applications*
@@ -71,7 +70,8 @@ today).
    gives.
 2. **The source is chosen and outlined:** `tasks/sources/judson-aata.toml`. Check:
    `/source-coverage judson-aata` reads it with no problem line.
-3. **The maintainer has approved the outline** below (open question 1).
+3. **The maintainer has approved the outline** below (William Emerison Six
+   <billsix@gmail.com>, 2027-01-02).
 4. **The first page is in the book,** tagged with `covers:`. Check: `make docs` builds
    it and `python tools/check_proof_graph.py` exits 0.
 5. **The second page is in the book.** Check: the same.
@@ -80,7 +80,7 @@ today).
 Milestones 1 and 2 are committed together, since the survey's verdicts decide what the
 outline holds.
 
-## The outline, for approval
+## The outline, approved
 
 **Page 1, "The Laws of Adding and Multiplying,"** in Part I after `multiplication`.
 About a page and a half, no Lean, with numbers and high-school examples only, since the
@@ -115,11 +115,6 @@ It cites Judson 3.2, 16.1 and 16.2.
 
 It cites Judson 3.2, 11.1, 16.3 and 20.1 to 20.3.
 
-## Open questions
-
-1. Is this outline approved: page 1 after `multiplication` in Part I, and page 2 in the
-   reference part before `proof-dependencies`? Recommended: yes.
-
 The Dover book is not needed: Judson covers every notion of page 1, and the one thing it
 does not define, an algebra over the real numbers, takes a sentence.
 
@@ -128,3 +123,6 @@ does not define, an algebra over the real numbers, takes a sentence.
 - The tutorial is one short page on the laws of addition and multiplication at the start
   of the book; modules, algebras and homomorphisms go to a second page beside the proofs
   (William Emerison Six <billsix@gmail.com>, 2027-01-02).
+- The outline is approved: page 1 after `multiplication` in Part I, page 2 in the
+  reference part before `proof-dependencies` (William Emerison Six <billsix@gmail.com>,
+  2027-01-02).

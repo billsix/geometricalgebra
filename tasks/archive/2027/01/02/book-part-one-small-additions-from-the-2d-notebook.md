@@ -8,7 +8,7 @@
 **Source:** `tasks/archive/2026/12/26/everything-in-2d-and-the-book.md`, "Unit 2",
 proposals 2, 4, 7 and 8; `tasks/review/2026/12/26/repo-review.md` §3.2 F20
 
-**Commit:** `f9266111`
+**Commit:** `7e337f57`
 
 Comparing `notebooks/everything-in-2d.py` with the book gave four additions to Part I.
 Each page's companion notebook checks what the page gained.

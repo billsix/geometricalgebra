@@ -5,7 +5,7 @@
 
 **Created:** 2026-12-22 (William Emerison Six <billsix@gmail.com>)
 
-**Commit:** `64e6705f`
+**Commit:** `1c3a4729`
 
 `book/docs/angle-in-any-dimension.rst` comes right after `blade-square-sign` in Part II.
 It was the last page of that part, after two pages that already used an angle in space:
