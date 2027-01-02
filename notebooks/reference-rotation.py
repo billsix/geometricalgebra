@@ -92,8 +92,8 @@ x
 x.rotate_90_degrees()
 
 # %% [markdown]
-# That is $\vec{\mathbf{x}}$ times the unit of area, which gacalc names `e_12`. (proof:
-# to be written)
+# That is $\vec{\mathbf{x}}$ times the unit of area, which gacalc names `e_12`. Proof:
+# `rot90_eq_mul_e12` in `proofs/GacalcProofs/NaturalBasis2D.lean`.
 
 # %%
 x * g2.e_12

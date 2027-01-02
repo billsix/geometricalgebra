@@ -167,7 +167,7 @@ p_reciprocal
 
 # %% [markdown]
 # That is $\vec{\mathbf{q}} \times \vec{\mathbf{w}}$ divided by the signed volume.
-# (proof: to be written)
+# Proof: `recip1_eq_smul_cross` in `proofs/GacalcProofs/ReciprocalFrame3D.lean`.
 
 # %% [markdown]
 # It has dot product $1$ with $\vec{\mathbf{p}}$:

@@ -99,7 +99,8 @@ a < b
 
 # %% [markdown]
 # A vector into a bivector gives a vector, the same as their dot product
-# $\vec{\mathbf{a}} \cdot B$. (proof: to be written)
+# $\vec{\mathbf{a}} \cdot B$. Proof: `G2.leftContraction_vec_bivector` in
+# `proofs/GacalcProofs/Contractions.lean`.
 
 # %%
 (a < B).simplified()
@@ -147,8 +148,8 @@ p.scalar_product(q)
 # %% [markdown]
 # ### The left contraction
 #
-# A vector into a bivector gives a vector, the same as their dot product. (proof: to be
-# written)
+# A vector into a bivector gives a vector, the same as their dot product. Proof:
+# `G3.leftContraction_vec_bivector` in `proofs/GacalcProofs/Contractions.lean`.
 
 # %%
 (w < B_space).simplified()

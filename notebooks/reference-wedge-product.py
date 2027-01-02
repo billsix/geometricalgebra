@@ -204,7 +204,7 @@ volume_element
 # determinant $\det(\vec{\mathbf{w}}, \vec{\mathbf{p}}, \vec{\mathbf{q}})$, which gacalc
 # computes as `w.signed_volume(p, q)`. Proof that the squares agree:
 # `magnitudeSquared_wedge3_eq_signedVolume_sq` in `proofs/GacalcProofs/Measures.lean`;
-# for the sign, (proof: to be written)
+# for the sign, `wedge_wedge_eq_signedVolume_smul` in the same file.
 
 # %%
 w.signed_volume(p, q)
