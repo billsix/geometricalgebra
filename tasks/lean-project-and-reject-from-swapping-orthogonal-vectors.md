@@ -1,7 +1,8 @@
 # Lean: projection and rejection, from swapping orthogonal vectors
 
-**Status:** proposed — needs go-ahead (asked for by William Emerison Six
-<billsix@gmail.com>, 2027-01-01)
+**Status:** in progress on the branch
+`lean-project-and-reject-from-swapping-orthogonal-vectors` (go-ahead: William Emerison
+Six <billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 5
 
@@ -83,12 +84,9 @@ and `python tools/check_one_step_proofs.py` (no fault).
 5. **One voice:** this document as a done-record, and the reference documents read
    through.
 
-## Open questions
+## Decisions
 
-1. `B` is given as a product of orthogonal vectors, as in the argument above. Should a
-   plane given as `a∧b`, with `a` and `b` not orthogonal, be covered as well, by first
-   replacing `b` with its rejection from `a` (which leaves `a∧b` unchanged,
-   `G3.wedge_reject`)? The recommendation is yes, as one more theorem after milestone 3:
-   it is how the library's callers write a plane.
-2. Should a book page carry this argument? The recommendation is yes, as a task of its
-   own once the chains exist.
+- A plane given as `a∧b`, with `a` and `b` not orthogonal, is covered as well, by one
+  more theorem after milestone 3 (William Emerison Six <billsix@gmail.com>, 2027-01-02).
+- A book page on the argument is a task of its own, filed once the chains exist (William
+  Emerison Six <billsix@gmail.com>, 2027-01-02).
