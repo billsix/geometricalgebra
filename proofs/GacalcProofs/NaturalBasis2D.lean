@@ -104,10 +104,8 @@ theorem isVector_rotPlane (c s : ℝ) {v : G2} (hv : IsVector v) : IsVector (rot
 
 /-- **`rotPlane` preserves the dot product** when `c² + s² = 1` (it is a rotation): the cross terms
     cancel and `(c²+s²)` scales the in-plane part back to itself. -/
-theorem rotPlane_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {u v : G2}
-    (hu : IsVector u) (hv : IsVector v) :
-    (dot (rotPlane c s u) (rotPlane c s v)).s = (dot u v).s := by
-  rw [dot_s_vec (isVector_rotPlane c s hu) (isVector_rotPlane c s hv), dot_s_vec hu hv]
+theorem rotPlane_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G2) :
+    scalarProduct (rotPlane c s u) (rotPlane c s v) = scalarProduct u v := by
   simp only [scalarProduct, rotPlane, mul_table]
   linear_combination (u.c1 * v.c1 + u.c2 * v.c2) * hcs
 
@@ -123,7 +121,7 @@ theorem rotPlane_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {u v : G2}
 theorem project_rotPlane_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b : G2} (ha : IsVector a)
     (hb : IsVector b) : project (rotPlane c s a) (rotPlane c s b) = rotPlane c s (project a b) := by
   rw [project_vec_eq (isVector_rotPlane c s ha) (isVector_rotPlane c s hb), project_vec_eq ha hb, rotPlane_smul,
-    rotPlane_preserves_dot c s hcs hb ha, rotPlane_preserves_dot c s hcs ha ha]
+    rotPlane_preserves_dot c s hcs _ _, rotPlane_preserves_dot c s hcs _ _]
 
 /-- The **vector rejection** (perpendicular component) `b − proj_a b`. For a vector `a` with
     `a·a ≠ 0` this equals the Hestenes rejection `(b∧a)a⁻¹` (`reject_vec_eq`). -/
@@ -167,7 +165,7 @@ theorem rotPlane_inv (c s s' : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (h : s' + s = 0) (
     vector `v` and `m ≠ 0` — the elementary step done along `e₁`, where no product is
     needed to project. -/
 theorem project_onto_x_axis (m : ℝ) (hm : m ≠ 0) {v : G2} (hv : IsVector v) : project (vec m 0) v = vec v.c1 0 := by
-  rw [project_vec_eq (isVector_vec m 0) hv, dot_s_vec hv (isVector_vec m 0), dot_s_vec (isVector_vec m 0) (isVector_vec m 0)]
+  rw [project_vec_eq (isVector_vec m 0) hv]
   simp only [scalarProduct, mul_table, smul, vec]
   ext <;> field_simp <;> ring
 
@@ -292,10 +290,9 @@ theorem isVector_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : ma
 theorem project_perp_reject {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0) :
     dot (project a b) (reject a b) = zero := by
   rw [dot_eq_zero_iff (isVector_project ha hb) (isVector_reject ha hb han)]
-  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]; exact han
+  have hdaa : scalarProduct a a ≠ 0 := by rw [dot_self_vec_eq_magnitudeSquared ha]; exact han
   rw [reject_vec_eq ha hb han, scalarProduct_comm]
   nth_rewrite 2 [project_vec_eq ha hb]
-  rw [dot_s_vec hb ha, dot_s_vec ha ha]
   rw [scalarProduct_smul_right, ((dot_eq_zero_iff (hb.sub (isVector_project ha hb)) ha).mp (reject_perp_dot ha hb ((dot_ne_zero_iff ha ha).mpr hdaa))), MulZeroClass.mul_zero]
 
 -- twin: GacalcProofs.G2.magnitudeSquared_eq_project_add_reject

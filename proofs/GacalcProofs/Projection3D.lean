@@ -76,23 +76,22 @@ theorem project_eq_dot_mul_inverse {a b : G3} (ha : IsVector a) (hb : IsVector b
     The divisor is written `scalarProduct a a`, the form the proofs that use this theorem
     rewrite with; for a vector it is `magnitudeSquared a` (`dot_self_vec_eq_magnitudeSquared`). -/
 theorem project_vec_eq {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    project a b = smul ((dot b a).s / (dot a a).s) a := by
-  rw [dot_s_vec hb ha, dot_s_vec ha ha]
+    project a b = smul (scalarProduct b a / scalarProduct a a) a := by
   rw [project_eq_dot_mul_inverse ha hb, dot_vec hb ha, GacalcProofs.G3.scalar_mul, inverse, reverse_of_isVector ha,
-    GacalcProofs.G3.smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]
+    GacalcProofs.G3.smul_smul, dot_self_vec_eq_magnitudeSquared ha]
   congr 1
   ring
 
 /-- The projection of a vector onto a vector is a vector: a number times `a`. -/
 theorem isVector_project {a b : G3} (ha : IsVector a) (hb : IsVector b) : IsVector (project a b) := by
-  rw [project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha]; exact ha.smul _
+  rw [project_vec_eq ha hb]; exact ha.smul _
 
 /-- **The rejection is perpendicular to `a`**: `(b − proj_a b) · a = 0`, for vectors with `a·a ≠ 0`. -/
 theorem reject_perp_dot {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (haa : dot a a ≠ zero) : dot (sub b (project a b)) a = zero := by
   rw [dot_ne_zero_iff ha ha] at haa
   rw [dot_eq_zero_iff (hb.sub (isVector_project ha hb)) ha]
-  rw [scalarProduct_sub_left, project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, scalarProduct_smul_left]
+  rw [scalarProduct_sub_left, project_vec_eq ha hb, scalarProduct_smul_left]
   field_simp
   ring
 
@@ -100,14 +99,13 @@ theorem reject_perp_dot {a b : G3} (ha : IsVector a) (hb : IsVector b)
     (the parallel part `proj_a b` wedges to zero, so only the perpendicular part remains). -/
 theorem wedge_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     wedge a (sub b (project a b)) = wedge a b := by
-  rw [wedge_sub_right, project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, wedge_smul_right, wedge_self_vec ha]
+  rw [wedge_sub_right, project_vec_eq ha hb, wedge_smul_right, wedge_self_vec ha]
   simp only [smul, zero, sub]; ext <;> ring
 
 /-- **A vector times a plane that contains it stays in the plane**: `a (a∧b) = |a|²*b − (a·b)*a`, for
     vectors. Since `a∧b = a b − a·b`, multiplying by `a` on the left gives `(a a) b − (a·b) a`. -/
 theorem mul_wedge_self {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    mul a (wedge a b) = sub (smul (magnitudeSquared a) b) (smul ((dot a b).s) a) := by
-  rw [dot_s_vec ha hb]
+    mul a (wedge a b) = sub (smul (magnitudeSquared a) b) (smul (scalarProduct a b) a) := by
   have hw : wedge a b = sub (mul a b) (scalar (scalarProduct a b)) := by
     rw [mul_eq_dot_add_wedge ha hb, dot_vec ha hb]; ext <;> simp only [sub, add, scalar, zero] <;> ring
   have hs : mul a (scalar (scalarProduct a b)) = smul (scalarProduct a b) a := by
@@ -133,7 +131,7 @@ theorem isVector_dual_of_isBivector {B : G3} (hB : IsBivector B) : IsVector (dua
 theorem dual_wedge_perp_left_dot {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     dot (dual (wedge a b)) a = zero := by
   rw [dot_eq_zero_iff (isVector_dual_of_isBivector (isBivector_wedge ha hb)) ha]
-  rw [scalarProduct_comm, scalarProduct, dual, ← mul_assoc, mul_wedge_self ha hb, dot_s_vec ha hb]
+  rw [scalarProduct_comm, scalarProduct, dual, ← mul_assoc, mul_wedge_self ha hb]
   exact dual_s_of_isVector ((hb.smul _).sub (ha.smul _))
 
 -- twin: GacalcProofs.G3.dual_wedge_perp_right_dot
@@ -157,7 +155,7 @@ theorem mul_reject_eq_wedge {a b : G3} (hav : IsVector a) (hbv : IsVector b) (ha
   -- The rejection is ⊥ `a` (`reject_perp_dot`), so the scalar part dies; and the wedge ignores the
   -- parallel part (`wedge_reject`), so the bivector part is `a∧b`.
   have hdaa : scalarProduct a a ≠ 0 := by
-    rw [← dot_s_vec hav hav, dot_self_vec_eq_magnitudeSquared hav]; exact ha
+    rw [dot_self_vec_eq_magnitudeSquared hav]; exact ha
   have hrv : IsVector (sub b (project a b)) := hbv.sub (isVector_project hav hbv)
   have hd0 : scalarProduct a (sub b (project a b)) = 0 := by
     rw [scalarProduct_comm]; exact ((dot_eq_zero_iff (hbv.sub (isVector_project hav hbv)) hav).mp (reject_perp_dot hav hbv ((dot_ne_zero_iff hav hav).mpr hdaa)))
@@ -203,10 +201,9 @@ theorem isVector_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : ma
 theorem project_perp_reject {a b : G3} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0) :
     dot (project a b) (reject a b) = zero := by
   rw [dot_eq_zero_iff (isVector_project ha hb) (isVector_reject ha hb han)]
-  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]; exact han
+  have hdaa : scalarProduct a a ≠ 0 := by rw [dot_self_vec_eq_magnitudeSquared ha]; exact han
   rw [reject_vec_eq ha hb han, scalarProduct_comm]
   nth_rewrite 2 [project_vec_eq ha hb]
-  rw [dot_s_vec hb ha, dot_s_vec ha ha]
   rw [scalarProduct_smul_right, ((dot_eq_zero_iff (hb.sub (isVector_project ha hb)) ha).mp (reject_perp_dot ha hb ((dot_ne_zero_iff ha ha).mpr hdaa))), MulZeroClass.mul_zero]
 
 -- twin: GacalcProofs.G3.magnitudeSquared_eq_project_add_reject
@@ -291,7 +288,7 @@ theorem reject_eq_project_normal {B : G3} (hB : IsBivector B) (hBn : magnitudeSq
   have hd1 : magnitudeSquared B = B.c12 ^ 2 + B.c13 ^ 2 + B.c23 ^ 2 := by
     rw [← magnitudeSquared_biv, ← eq_bivector_of_isBivector hB]
   -- the normal is a vector, so the projection onto it is a number times it
-  rw [project_vec_eq (isVector_dual_of_isBivector hB) hc, dot_s_vec hc (isVector_dual_of_isBivector hB), dot_s_vec (isVector_dual_of_isBivector hB) (isVector_dual_of_isBivector hB)]
+  rw [project_vec_eq (isVector_dual_of_isBivector hB) hc]
   obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
   obtain ⟨hcs, _, _, _, _⟩ := hc
   have hd2 : scalarProduct (dual B) (dual B) = B.c12 ^ 2 + B.c13 ^ 2 + B.c23 ^ 2 := by

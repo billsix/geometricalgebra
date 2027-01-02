@@ -311,7 +311,7 @@ def make_orthogonal_frame(
     Machine-checked for ``n = 2`` and ``3``
     (``proofs/GacalcProofs/ReciprocalFrame2D.lean`` / ``ReciprocalFrame3D.lean``): the
     ``w_k`` are pairwise orthogonal (``dot_reject_self``,
-    ``reject_plane_facts``, ``scalarProduct_reject_plane_reject_line``), and rejecting
+    ``reject_plane_facts``, ``dot_reject_plane_reject_line``), and rejecting
     ``v_3`` from ``w_1`` and ``w_2`` in turn equals rejecting it from the plane
     ``v_1 ∧ v_2`` (``reject_plane_eq_iterated``).
 

@@ -135,8 +135,7 @@ theorem rotorSandwich_rotorFromVectors_carries_from_to {a b : G2} (ha : IsVector
     `|a|*|b| + a·b` plus the bivector `b∧a`, so `|versorFromVectors a b|² = (|a|*|b| + a·b)² + |a∧b|²`. -/
 theorem magnitudeSquared_versorFromVectors_eq {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     magnitudeSquared (versorFromVectors a b)
-      = (magnitude a * magnitude b + (dot a b).s) ^ 2 + magnitudeSquared (wedge a b) := by
-  rw [dot_s_vec ha hb]
+      = (magnitude a * magnitude b + scalarProduct a b) ^ 2 + magnitudeSquared (wedge a b) := by
   obtain ⟨ha_s, ha_c12⟩ := ha
   obtain ⟨hb_s, hb_c12⟩ := hb
   simp only [magnitudeSquared, versorFromVectors, add, mul_table, smul, one, reverse_table, scalarProduct, wedge_table, ha_s, ha_c12, hb_s,
@@ -151,21 +150,18 @@ theorem magnitudeSquared_versorFromVectors_eq {a b : G2} (ha : IsVector a) (hb :
     (Normalizing the versor in Python needs exactly this identity.) -/
 theorem magnitudeSquared_versorFromVectors {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     magnitudeSquared (versorFromVectors a b)
-      = 2 * magnitude a * magnitude b * (magnitude a * magnitude b + (dot a b).s) := by
-  rw [dot_s_vec ha hb]
+      = 2 * magnitude a * magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
   have hl := lagrange_property ha hb
-  rw [dot_s_vec ha hb] at hl
   rw [← magnitude_sq_eq_magnitudeSquared a, ← magnitude_sq_eq_magnitudeSquared b] at hl
-  rw [magnitudeSquared_versorFromVectors_eq ha hb, dot_s_vec ha hb]
+  rw [magnitudeSquared_versorFromVectors_eq ha hb]
   linear_combination hl
 
 /-- The from-vectors versor is nonzero when `a`, `b` are nonzero and not antiparallel — the geometric
     reading of the `magnitudeSquared (versorFromVectors a b) ≠ 0` guard carried by the whole chain. -/
 theorem magnitudeSquared_versorFromVectors_ne_zero {a b : G2} (ha : IsVector a) (hb : IsVector b)
-    (hna : magnitudeSquared a ≠ 0) (hnb : magnitudeSquared b ≠ 0) (h : magnitude a * magnitude b + (dot a b).s ≠ 0) :
+    (hna : magnitudeSquared a ≠ 0) (hnb : magnitudeSquared b ≠ 0) (h : magnitude a * magnitude b + scalarProduct a b ≠ 0) :
     magnitudeSquared (versorFromVectors a b) ≠ 0 := by
-  rw [dot_s_vec ha hb] at h
-  rw [magnitudeSquared_versorFromVectors ha hb, dot_s_vec ha hb]
+  rw [magnitudeSquared_versorFromVectors ha hb]
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero (magnitude_ne_zero_of_magnitudeSquared_ne_zero hna))
     (magnitude_ne_zero_of_magnitudeSquared_ne_zero hnb)) h
 

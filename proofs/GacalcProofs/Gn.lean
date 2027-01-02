@@ -496,6 +496,17 @@ theorem inner_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : inner a b =
 theorem dot_vec {a b : Gn n} (ha : IsVector a) (hb : IsVector b) : dot a b = scalarProduct a b • 1 :=
   inner_vec ha hb
 
+/-- **The dot product of two vectors is 0 exactly when their scalar product is the number 0.** -/
+theorem dot_eq_zero_iff {a b : Gn n} (ha : IsVector a) (hb : IsVector b) :
+    dot a b = 0 ↔ scalarProduct a b = 0 := by
+  rw [dot_vec ha hb]
+  constructor
+  · intro h
+    have h0 := congrFun h (∅ : Blade n)
+    simpa [one_apply] using h0
+  · intro h
+    rw [h, zero_smul]
+
 /-- The product of two vectors has only grades 0 and 2: two singletons differ in 0 or 2 places. -/
 theorem mul_vec_grades {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (C : Blade n)
     (h0 : C ≠ ∅) (h2 : C.card ≠ 2) : (a * b) C = 0 := by

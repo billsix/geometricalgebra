@@ -24,8 +24,9 @@ variable {n : ℕ}
 def Perp (u w : Gn n) : Prop := magnitudeSquared (u + w) = magnitudeSquared u + magnitudeSquared w
 
 /-- Perpendicular in that sense is `u·w = 0`. -/
-theorem perp_iff_scalarProduct_eq_zero {u w : Gn n} (hu : IsVector u) (hw : IsVector w) :
-    Perp u w ↔ scalarProduct u w = 0 := by
+theorem perp_iff_dot_eq_zero {u w : Gn n} (hu : IsVector u) (hw : IsVector w) :
+    Perp u w ↔ dot u w = 0 := by
+  rw [dot_eq_zero_iff hu hw]
   have h : magnitudeSquared (u + w) = magnitudeSquared u + 2 * scalarProduct u w + magnitudeSquared w := by
     have h1 : (u + w) * (u + w) = u * u + (u * w + w * u) + w * w := by noncomm_ring
     have h2 : scalarProduct (u + w) (u + w) = scalarProduct u u + (scalarProduct u w + scalarProduct w u) + scalarProduct w w := by
@@ -75,7 +76,7 @@ theorem scalarProduct_eq_magnitude_mul_cos {a b : Gn n} {θ : ℝ} (ha : IsVecto
   have hm := (magnitude_pos ha0).ne'
   have hd : scalarProduct a b = magnitude b * Real.cos θ / magnitude a * magnitude a ^ 2 := by
     nth_rewrite 1 [hsplit]
-    rw [scalarProduct_add_right, scalarProduct_smul_right, (perp_iff_scalarProduct_eq_zero ha hr).mp hperp, scalarProduct_self ha,
+    rw [scalarProduct_add_right, scalarProduct_smul_right, (dot_eq_zero_iff ha hr).mp ((perp_iff_dot_eq_zero ha hr).mp hperp), scalarProduct_self ha,
       magnitude_sq, add_zero]
   rw [hd]; field_simp
 
@@ -88,7 +89,7 @@ theorem magnitude_wedge_eq_magnitude_mul_sin {a b : Gn n} {θ : ℝ} (ha : IsVec
     magnitude (wedge a b) = magnitude a * magnitude b * Real.sin θ := by
   obtain ⟨r, hr, hperp, hsplit, hlen⟩ := h.triangle
   have hw : wedge a b = a * r := by
-    rw [mul_eq_dot_add_wedge ha hr, dot_vec ha hr, (perp_iff_scalarProduct_eq_zero ha hr).mp hperp, zero_smul, zero_add]
+    rw [mul_eq_dot_add_wedge ha hr, (perp_iff_dot_eq_zero ha hr).mp hperp, zero_add]
     nth_rewrite 1 [hsplit]
     rw [wedge_add_right, wedge_smul_right, wedge_self ha, smul_zero, zero_add]
   rw [hw, magnitude_mul_vec a hr, hlen]; ring
@@ -111,12 +112,12 @@ theorem existsUnique_angle {a b : Gn n} (ha : IsVector a) (hb : IsVector b) (ha0
     have hr : IsVector (b - k • a) := hb.sub (ha.smul k)
     have hkd : k * magnitudeSquared a = scalarProduct a b := by rw [hd, hk, ← magnitude_sq]; field_simp
     refine ⟨b - k • a, hr, ?_, ?_, ?_⟩
-    · rw [perp_iff_scalarProduct_eq_zero ha hr, scalarProduct_sub_right, scalarProduct_smul_right, scalarProduct_self ha, hkd, sub_self]
+    · rw [perp_iff_dot_eq_zero ha hr, dot_eq_zero_iff ha hr, scalarProduct_sub_right, scalarProduct_smul_right, scalarProduct_self ha, hkd, sub_self]
     · rw [hcos, ← hk]; abel
     · have hs : 0 ≤ Real.sin (Real.arccos c) :=
         Real.sin_nonneg_of_nonneg_of_le_pi (Real.arccos_nonneg c) (Real.arccos_le_pi c)
       have hperp : Perp (k • a) (b - k • a) := by
-        rw [perp_iff_scalarProduct_eq_zero (ha.smul k) hr, scalarProduct_comm (k • a) (b - k • a), scalarProduct_smul_right,
+        rw [perp_iff_dot_eq_zero (ha.smul k) hr, dot_eq_zero_iff (ha.smul k) hr, scalarProduct_comm (k • a) (b - k • a), scalarProduct_smul_right,
           scalarProduct_comm (b - k • a) a, scalarProduct_sub_right, scalarProduct_smul_right, scalarProduct_self ha, hkd, sub_self, mul_zero]
       have hpyth : magnitudeSquared b = magnitudeSquared (k • a) + magnitudeSquared (b - k • a) := by
         rw [← hperp]; congr 1; abel

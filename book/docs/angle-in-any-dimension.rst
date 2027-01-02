@@ -102,7 +102,7 @@ so Pythagoras :eq:`eq-angle-perpendicular` holds exactly when
 
    \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \cos(\theta).
 
-(Lean: ``scalarProduct_eq_magnitude_mul_cos``, and ``perp_iff_scalarProduct_eq_zero`` for the step about Pythagoras, in
+(Lean: ``scalarProduct_eq_magnitude_mul_cos``, and ``perp_iff_dot_eq_zero`` for the step about Pythagoras, in
 ``proofs/GacalcProofs/GnAngle.lean``.)
 
 The wedge is length times length times sine

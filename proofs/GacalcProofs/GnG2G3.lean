@@ -763,20 +763,15 @@ theorem toG2_outer_coords {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
 /-- **`a*b = a·b + a∧b` crosses to `G2.lean`**: the statement in `Gn` is
     `Gn.mul_eq_dot_add_wedge`. -/
 theorem toG2_mul_of_vectors {a b : Gn 2} (ha : IsVector a) (hb : IsVector b) :
-    toG2 (a * b) = G2.add (G2.scalar (scalarProduct a b)) (G2.wedge (toG2 a) (toG2 b)) := by
+    toG2 (a * b) = G2.add (G2.dot (toG2 a) (toG2 b)) (G2.wedge (toG2 a) (toG2 b)) := by
   calc toG2 (a * b)
     -- the product of two vectors is their dot product and their wedge
     _ = toG2 (dot a b + wedge a b) := by rw [mul_eq_dot_add_wedge ha hb]
-    -- the dot product of two vectors is their scalar product, as a scalar
-    _ = toG2 (scalarProduct a b • 1 + wedge a b) := by rw [dot_vec ha hb]
-    -- sums and multiples become those of `G2.lean`
-    _ = G2.add (G2.smul (scalarProduct a b) (toG2 1)) (toG2 (wedge a b)) := rfl
-    -- and so do `1` and the wedge
-    _ = G2.add (G2.smul (scalarProduct a b) G2.one) (G2.wedge (toG2 a) (toG2 b)) := by
-        rw [toG2_one, toG2_wedge]
-    -- a multiple of `1` is a scalar
-    _ = G2.add (G2.scalar (scalarProduct a b)) (G2.wedge (toG2 a) (toG2 b)) := by
-        rw [G2.smul_one_eq_scalar]
+    -- a sum becomes that of `G2.lean`
+    _ = G2.add (toG2 (dot a b)) (toG2 (wedge a b)) := rfl
+    -- and so do the dot product and the wedge
+    _ = G2.add (G2.dot (toG2 a) (toG2 b)) (G2.wedge (toG2 a) (toG2 b)) := by
+        rw [toG2_dot, toG2_wedge]
 
 /-! ### 𝒢₃ -/
 
@@ -1409,20 +1404,15 @@ theorem toG3_outer_coords {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
 /-- **`a*b = a·b + a∧b` crosses to `G3.lean`**: the statement in `Gn` is
     `Gn.mul_eq_dot_add_wedge`. -/
 theorem toG3_mul_of_vectors {a b : Gn 3} (ha : IsVector a) (hb : IsVector b) :
-    toG3 (a * b) = G3.add (G3.scalar (scalarProduct a b)) (G3.wedge (toG3 a) (toG3 b)) := by
+    toG3 (a * b) = G3.add (G3.dot (toG3 a) (toG3 b)) (G3.wedge (toG3 a) (toG3 b)) := by
   calc toG3 (a * b)
     -- the product of two vectors is their dot product and their wedge
     _ = toG3 (dot a b + wedge a b) := by rw [mul_eq_dot_add_wedge ha hb]
-    -- the dot product of two vectors is their scalar product, as a scalar
-    _ = toG3 (scalarProduct a b • 1 + wedge a b) := by rw [dot_vec ha hb]
-    -- sums and multiples become those of `G3.lean`
-    _ = G3.add (G3.smul (scalarProduct a b) (toG3 1)) (toG3 (wedge a b)) := rfl
-    -- and so do `1` and the wedge
-    _ = G3.add (G3.smul (scalarProduct a b) G3.one) (G3.wedge (toG3 a) (toG3 b)) := by
-        rw [toG3_one, toG3_wedge]
-    -- a multiple of `1` is a scalar
-    _ = G3.add (G3.scalar (scalarProduct a b)) (G3.wedge (toG3 a) (toG3 b)) := by
-        rw [G3.smul_one_eq_scalar]
+    -- a sum becomes that of `G3.lean`
+    _ = G3.add (toG3 (dot a b)) (toG3 (wedge a b)) := rfl
+    -- and so do the dot product and the wedge
+    _ = G3.add (G3.dot (toG3 a) (toG3 b)) (G3.wedge (toG3 a) (toG3 b)) := by
+        rw [toG3_dot, toG3_wedge]
 
 end Gn
 

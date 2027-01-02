@@ -32,8 +32,8 @@ theorem project_eq_magnitude_mul_cos {a b : G2} (ha : IsVector a) (hb : IsVector
     project a b = smul (magnitude b * cosine a b) (normalize a) := by
   have hma := magnitude_ne_zero_of_magnitudeSquared_ne_zero han
   have hmb := magnitude_ne_zero_of_magnitudeSquared_ne_zero hbn
-  rw [project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalize, smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha, ← magnitude_sq_eq_magnitudeSquared a,
-    cosine_vec ha hb, dot_s_vec ha hb, scalarProduct_comm b a]
+  rw [project_vec_eq ha hb, normalize, smul_smul, dot_self_vec_eq_magnitudeSquared ha, ← magnitude_sq_eq_magnitudeSquared a,
+    cosine_vec ha _, scalarProduct_comm b a]
   congr 1; field_simp
 
 -- twin: GacalcProofs.G2.area_eq_base_mul_height
@@ -65,10 +65,10 @@ theorem cosine_halfwayVector {a b : G2} (ha : IsVector a) (hb : IsVector b)
   have hma := magnitude_ne_zero_of_magnitudeSquared_ne_zero han
   have hmb := magnitude_ne_zero_of_magnitudeSquared_ne_zero hbn
   have e1 : scalarProduct a (halfwayVector a b) = magnitude a * (magnitude a * magnitude b + scalarProduct a b) := by
-    rw [halfwayVector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha,
+    rw [halfwayVector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, dot_self_vec_eq_magnitudeSquared ha,
       ← magnitude_sq_eq_magnitudeSquared a]; ring
   have e2 : scalarProduct b (halfwayVector a b) = magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
-    rw [halfwayVector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec hb hb, dot_self_vec_eq_magnitudeSquared hb,
+    rw [halfwayVector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, dot_self_vec_eq_magnitudeSquared hb,
       ← magnitude_sq_eq_magnitudeSquared b, scalarProduct_comm b a]; ring
   rw [cosine, cosine, reverse_of_isVector ha, reverse_of_isVector hb, e1, e2, mul_div_mul_left _ _ hma, mul_div_mul_left _ _ hmb]
 
@@ -84,18 +84,18 @@ theorem eq_add_project_of_perp {u v x : G2} (hu : IsVector u) (hv : IsVector v) 
   -- orthogonal and nonzero, so the area they span is not zero: `|u∧v|² = |u|²*|v|²`
   have hframe : magnitudeSquared (wedge u v) ≠ 0 := by
     have hl := lagrange_property hu hv
-    rw [dot_s_vec hu hv, h] at hl
+    rw [h] at hl
     have : magnitudeSquared (wedge u v) = magnitudeSquared u * magnitudeSquared v := by linear_combination hl
     rw [this]; exact mul_ne_zero hun hvn
   obtain ⟨p, q, rfl⟩ : ∃ p q : ℝ, x = add (smul p u) (smul q v) :=
     ⟨_, _, (reconstruct hu hv hx hframe).symm⟩
   have hp : scalarProduct (add (smul p u) (smul q v)) u / scalarProduct u u = p := by
-    rw [scalarProduct_add_left, scalarProduct_smul_left, scalarProduct_smul_left, scalarProduct_comm v u, h, ← dot_s_vec hu hu, dot_self_vec_eq_magnitudeSquared hu]
+    rw [scalarProduct_add_left, scalarProduct_smul_left, scalarProduct_smul_left, scalarProduct_comm v u, h, dot_self_vec_eq_magnitudeSquared hu]
     field_simp; ring
   have hq : scalarProduct (add (smul p u) (smul q v)) v / scalarProduct v v = q := by
-    rw [scalarProduct_add_left, scalarProduct_smul_left, scalarProduct_smul_left, h, ← dot_s_vec hv hv, dot_self_vec_eq_magnitudeSquared hv]
+    rw [scalarProduct_add_left, scalarProduct_smul_left, scalarProduct_smul_left, h, dot_self_vec_eq_magnitudeSquared hv]
     field_simp; ring
-  rw [project_vec_eq hu hx, dot_s_vec hx hu, dot_s_vec hu hu, project_vec_eq hv hx, dot_s_vec hx hv, dot_s_vec hv hv, hp, hq]
+  rw [project_vec_eq hu hx, project_vec_eq hv hx, hp, hq]
 
 end GacalcProofs.G2
 
@@ -108,8 +108,8 @@ theorem project_eq_magnitude_mul_cos {a b : G3} (ha : IsVector a) (hb : IsVector
     project a b = smul (magnitude b * cosine a b) (normalize a) := by
   have hma := magnitude_ne_zero_of_magnitudeSquared_ne_zero han
   have hmb := magnitude_ne_zero_of_magnitudeSquared_ne_zero hbn
-  rw [project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, normalize, smul_smul, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha, ← magnitude_sq_eq_magnitudeSquared a,
-    cosine_vec ha hb, dot_s_vec ha hb, scalarProduct_comm b a]
+  rw [project_vec_eq ha hb, normalize, smul_smul, dot_self_vec_eq_magnitudeSquared ha, ← magnitude_sq_eq_magnitudeSquared a,
+    cosine_vec ha _, scalarProduct_comm b a]
   congr 1; field_simp
 
 -- twin: GacalcProofs.G3.area_eq_base_mul_height
@@ -152,10 +152,10 @@ theorem cosine_halfwayVector {a b : G3} (ha : IsVector a) (hb : IsVector b)
   have hma := magnitude_ne_zero_of_magnitudeSquared_ne_zero han
   have hmb := magnitude_ne_zero_of_magnitudeSquared_ne_zero hbn
   have e1 : scalarProduct a (halfwayVector a b) = magnitude a * (magnitude a * magnitude b + scalarProduct a b) := by
-    rw [halfwayVector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha,
+    rw [halfwayVector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, dot_self_vec_eq_magnitudeSquared ha,
       ← magnitude_sq_eq_magnitudeSquared a]; ring
   have e2 : scalarProduct b (halfwayVector a b) = magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
-    rw [halfwayVector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, ← dot_s_vec hb hb, dot_self_vec_eq_magnitudeSquared hb,
+    rw [halfwayVector, scalarProduct_add_right, scalarProduct_smul_right, scalarProduct_smul_right, dot_self_vec_eq_magnitudeSquared hb,
       ← magnitude_sq_eq_magnitudeSquared b, scalarProduct_comm b a]; ring
   rw [cosine, cosine, reverse_of_isVector ha, reverse_of_isVector hb, e1, e2, mul_div_mul_left _ _ hma, mul_div_mul_left _ _ hmb]
 

@@ -178,8 +178,7 @@ theorem project_perp_reject_of_isBivector {B v : G3} (hB : IsBivector B) (hv : I
 theorem scalar_mul_four_vectors {x y z w : G3} (hx : IsVector x) (hy : IsVector y) (hz : IsVector z)
     (hw : IsVector w) :
     (mul (mul (mul x y) z) (reverse w)).s
-      = (dot x y).s * (dot z w).s - (dot x z).s * (dot y w).s + (dot x w).s * (dot y z).s := by
-  rw [dot_s_vec hx hy, dot_s_vec hz hw, dot_s_vec hx hz, dot_s_vec hy hw, dot_s_vec hx hw, dot_s_vec hy hz]
+      = scalarProduct x y * scalarProduct z w - scalarProduct x z * scalarProduct y w + scalarProduct x w * scalarProduct y z := by
   obtain ⟨x1, x2, x3, rfl⟩ := exists_vec hx
   obtain ⟨y1, y2, y3, rfl⟩ := exists_vec hy
   obtain ⟨z1, z2, z3, rfl⟩ := exists_vec hz
@@ -217,7 +216,7 @@ theorem inplane_perp_reject {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv
   have hPR : scalarProduct (project (wedge f t) v) (reject (wedge f t) v) = 0 := by
     have h := project_perp_reject_of_isBivector (isBivector_wedge hf ht) hv hn
     rwa [reverse_of_isVector hRv] at h
-  rw [scalar_mul_four_vectors hPv hf ht hRv, dot_s_vec hPv hf, dot_s_vec ht hRv, dot_s_vec hPv ht, dot_s_vec hf hRv, dot_s_vec hPv hRv, dot_s_vec hf ht, scalarProduct_comm t, scalarProduct_comm f, hRf, hRt, hPR]
+  rw [scalar_mul_four_vectors hPv hf ht hRv, scalarProduct_comm t, scalarProduct_comm f, hRf, hRt, hPR]
   ring
 
 /-- **Plane Pythagoras:** `|project_B v|² + |reject_B v|² = |v|²` for a nondegenerate plane `B`. The
@@ -381,8 +380,7 @@ theorem fhat_that_eq_reverse_mul_inverse {f t : G3} (hf : IsVector f) (ht : IsVe
     `|a|*|b| + a·b` plus the bivector `b∧a`, so `|versorFromVectors a b|² = (|a|*|b| + a·b)² + |a∧b|²`. -/
 theorem magnitudeSquared_versorFromVectors_eq {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     magnitudeSquared (versorFromVectors a b)
-      = (magnitude a * magnitude b + (dot a b).s) ^ 2 + magnitudeSquared (wedge a b) := by
-  rw [dot_s_vec ha hb]
+      = (magnitude a * magnitude b + scalarProduct a b) ^ 2 + magnitudeSquared (wedge a b) := by
   obtain ⟨ha_s, ha_c12, ha_c13, ha_c23, ha_c123⟩ := ha
   obtain ⟨hb_s, hb_c12, hb_c13, hb_c23, hb_c123⟩ := hb
   simp only [magnitudeSquared, versorFromVectors, add, mul_table, smul, one, reverse_table, scalarProduct, wedge_table, ha_s, ha_c12, ha_c13,
@@ -397,21 +395,18 @@ theorem magnitudeSquared_versorFromVectors_eq {a b : G3} (ha : IsVector a) (hb :
     (Normalizing the versor in Python needs exactly this identity.) -/
 theorem magnitudeSquared_versorFromVectors {a b : G3} (ha : IsVector a) (hb : IsVector b) :
     magnitudeSquared (versorFromVectors a b)
-      = 2 * magnitude a * magnitude b * (magnitude a * magnitude b + (dot a b).s) := by
-  rw [dot_s_vec ha hb]
+      = 2 * magnitude a * magnitude b * (magnitude a * magnitude b + scalarProduct a b) := by
   have hl := lagrange_property ha hb
-  rw [dot_s_vec ha hb] at hl
   rw [← magnitude_sq_eq_magnitudeSquared a, ← magnitude_sq_eq_magnitudeSquared b] at hl
-  rw [magnitudeSquared_versorFromVectors_eq ha hb, dot_s_vec ha hb]
+  rw [magnitudeSquared_versorFromVectors_eq ha hb]
   linear_combination hl
 
 /-- The from-vectors versor is nonzero when `a`, `b` are nonzero and not antiparallel — the geometric
     reading of the `magnitudeSquared (versorFromVectors a b) ≠ 0` guard carried by the whole chain. -/
 theorem magnitudeSquared_versorFromVectors_ne_zero {a b : G3} (ha : IsVector a) (hb : IsVector b)
-    (hna : magnitudeSquared a ≠ 0) (hnb : magnitudeSquared b ≠ 0) (h : magnitude a * magnitude b + (dot a b).s ≠ 0) :
+    (hna : magnitudeSquared a ≠ 0) (hnb : magnitudeSquared b ≠ 0) (h : magnitude a * magnitude b + scalarProduct a b ≠ 0) :
     magnitudeSquared (versorFromVectors a b) ≠ 0 := by
-  rw [dot_s_vec ha hb] at h
-  rw [magnitudeSquared_versorFromVectors ha hb, dot_s_vec ha hb]
+  rw [magnitudeSquared_versorFromVectors ha hb]
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero (magnitude_ne_zero_of_magnitudeSquared_ne_zero hna))
     (magnitude_ne_zero_of_magnitudeSquared_ne_zero hnb)) h
 
@@ -419,11 +414,9 @@ theorem magnitudeSquared_versorFromVectors_ne_zero {a b : G3} (ha : IsVector a) 
     `(f·t)² + |f∧t|² = |f|²*|t|²`; were `f·t = −|f|*|t|`, the two squares would be equal and `|f∧t|²` would
     be `0`. -/
 theorem magnitude_mul_add_dot_ne_zero_of_wedge {f t : G3} (hf : IsVector f) (ht : IsVector t)
-    (hpn : magnitudeSquared (wedge f t) ≠ 0) : magnitude f * magnitude t + (dot f t).s ≠ 0 := by
-  rw [dot_s_vec hf ht]
+    (hpn : magnitudeSquared (wedge f t) ≠ 0) : magnitude f * magnitude t + scalarProduct f t ≠ 0 := by
   intro h
   have hl := lagrange_property hf ht
-  rw [dot_s_vec hf ht] at hl
   have hm : (magnitude f * magnitude t) ^ 2 = magnitudeSquared f * magnitudeSquared t := by
     rw [mul_pow, magnitude_sq_eq_magnitudeSquared, magnitude_sq_eq_magnitudeSquared]
   have hd : scalarProduct f t = -(magnitude f * magnitude t) := by linarith
