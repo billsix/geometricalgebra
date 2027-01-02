@@ -307,8 +307,10 @@ figures.forward(v_1=v_1, v_2=v_2, values=values)
 # QR splits $f$ into two steps. $R$ writes each $\vec{\mathbf{v}}_i$ in the orthonormal
 # coordinates $\vec{\mathbf{u}}_j \cdot \vec{\mathbf{v}}_i$: it keeps
 # $\vec{\mathbf{e}}_1$'s line, and its matrix is upper triangular because
-# $\vec{\mathbf{v}}_1$ has no $\hat{\mathbf{u}}_2$ part. $Q$ then turns the plane so the
-# $\vec{\mathbf{e}}_j$ land on the $\vec{\mathbf{u}}_j$: a rotation. $Q$ is itself a
+# $\vec{\mathbf{v}}_1$ has no $\hat{\mathbf{u}}_2$ part. $Q$ then moves the plane so the
+# $\vec{\mathbf{e}}_j$ land on the $\vec{\mathbf{u}}_j$. When the turn from
+# $\vec{\mathbf{v}}_1$ to $\vec{\mathbf{v}}_2$ is counterclockwise, as in the figures,
+# $Q$ is a rotation; when it is clockwise, $Q$ is a rotation and a flip. $Q$ is itself a
 # frame's function, the frame of the $\vec{\mathbf{u}}_j$, and $R = Q^{-1} \circ f$.
 # $R$'s matrix:
 
@@ -332,6 +334,30 @@ Q_matrix: sympy.Matrix = (
     .applyfunc(sympy.simplify)
 )
 Q_matrix
+
+# %% [markdown]
+# Whether $Q$ flips is the sign of the area its two columns span,
+# $\hat{\mathbf{u}}_1 \wedge \hat{\mathbf{u}}_2$: $+1 * \vec{\mathbf{e}}_{12}$ for a
+# rotation and $-1 * \vec{\mathbf{e}}_{12}$ for a rotation and a flip. It is the signed
+# area $\vec{\mathbf{v}}_1 \wedge \vec{\mathbf{v}}_2$ over its own size:
+
+# %%
+(u_1 ^ u_2).simplified()
+
+# %% [markdown]
+# The frame of the figures is counterclockwise:
+
+# %%
+at_values(u_1 ^ u_2, values)
+
+# %% [markdown]
+# and with its two vectors exchanged it is clockwise:
+
+# %%
+clockwise_u_1: MultiVectorBase
+clockwise_u_2: MultiVectorBase
+clockwise_u_1, clockwise_u_2 = Frame((v_2, v_1)).orthonormal_vectors()
+at_values(clockwise_u_1 ^ clockwise_u_2, values)
 
 # %% [markdown]
 # Their product $Q * R$:
