@@ -142,8 +142,8 @@ is not negative.
 The same angle as before
 ------------------------
 
-With two coordinates or three, these are the cosine and sine the earlier chapters used. The Lean
-proofs had defined them as :math:`\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)`
+With two coordinates these are the cosine and sine the earlier chapters used, and with three they
+are the ones the chapters after this one use. The Lean proofs had defined them as :math:`\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)`
 and :math:`|\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}| / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)`,
 which makes :eq:`eq-angle-dot` and :eq:`eq-angle-wedge` true by definition. Now they are the cosine
 and sine of the triangle's angle (``cosine_toG2``, ``absSin_toG2`` and the same two for
@@ -172,8 +172,9 @@ height above them. Then
      = |\vec{\mathbf{a}}_1 \wedge \dots \wedge \vec{\mathbf{a}}_k| * |\vec{\mathbf{r}}|.
 
 For two vectors that is the area of a parallelogram, for three the volume of a box, and it goes on
-the same way. The height always exists: it is what :doc:`frames-qr` computes, taking away the part
-along each vector in turn. (Lean: ``magnitude_wedgeList_cons`` and
+the same way. The height always exists: take away the part of :math:`\vec{\mathbf{b}}`
+along each vector in turn, each made perpendicular to the ones before it, and what is left is the
+height. :doc:`frames-qr`, later in this part, computes it that way. (Lean: ``magnitude_wedgeList_cons`` and
 ``exists_height_magnitude_wedgeList`` in ``proofs/GacalcProofs/GnWedgeList.lean``.)
 
 The companion notebook builds the triangle for two vectors with four coordinates each, every

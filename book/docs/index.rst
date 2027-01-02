@@ -85,11 +85,11 @@ draws every result separately, with the comparisons as well, and lists what each
 
    three-dimensions
    blade-square-sign
+   angle-in-any-dimension
    projection-rejection-3d
    dual-3d
    reflection-3d
    frames-qr
-   angle-in-any-dimension
 
 .. toctree::
    :maxdepth: 2

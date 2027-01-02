@@ -29,8 +29,9 @@ The goal
 
 Given two vectors :math:`\vec{\mathbf{a}}` and :math:`\vec{\mathbf{b}}` in space, we want their cross product
 :math:`\vec{\mathbf{a}} \times \vec{\mathbf{b}}` — the vector perpendicular to both, with length
-:math:`|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta)`. As with projection, a general cross
-product is annoying, but a cross product **on the natural basis** is trivial: if
+:math:`|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta)`, where :math:`\theta` is the angle
+between them (:doc:`angle-in-any-dimension`). That is the size of their wedge,
+:eq:`eq-angle-wedge`. As with projection, a general cross product is annoying, but a cross product **on the natural basis** is trivial: if
 :math:`\vec{\mathbf{a}} = (|\vec{\mathbf{a}}|, 0, 0)` lies on the :math:`\vec{\mathbf{e}}_1` axis and :math:`\vec{\mathbf{b}} = (b'_1, b'_2, 0)` lies in the
 :math:`\mathbf{e}_{12}` plane, then
 

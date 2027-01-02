@@ -61,6 +61,7 @@ is not on PyPI.
 | Notebook | Book page |
 | -- | -- |
 | `three-dimensions.py` | Into Three Dimensions |
+| `angle-in-any-dimension.py` | The Angle Between Two Vectors, in Any Number of Dimensions |
 | `projection-rejection-3d.py` | Projection and Rejection in 3D |
 | `proof-cross.py` | Proof: The Cross Product by Reduction to the Natural Basis |
 | `proof-projection-3d.py` | Proof: Projection in Space, One Plane at a Time |
@@ -68,7 +69,6 @@ is not on PyPI.
 | `reflection-3d.py` | Reflection in Space |
 | `frame-qr-2d.py`, `frame-qr-3d.py` | Frames and QR |
 | `proof-reciprocal-frame.py` | Proof: The Reciprocal Frame |
-| `angle-in-any-dimension.py` | The Angle Between Two Vectors, in Any Number of Dimensions |
 
 ## Part III — The 2D bootstrap
 

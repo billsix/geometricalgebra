@@ -76,12 +76,14 @@ From the toctrees in `book/docs/index.rst` and each page's own toctree:
   `proof-rotate`, and projection and rejection from `projection`; its last section only
   *points forward* to `frames-qr` (the same step in space), which it does not use.
 - **Part II, space:** `three-dimensions` → `blade-square-sign` →
-  `projection-rejection-3d` (its proofs `proof-projection-3d`, `proof-cross`) →
-  `dual-3d` (the dual of a plane, after `dual`) → `reflection-3d` (across a vector and
-  in a plane, after `reflection` and `dual-3d`) → `frames-qr` (its proof
-  `proof-reciprocal-frame`) → `angle-in-any-dimension` (after `projection` and
-  `product-from-projection`, whose dot and wedge it reads as cosine and sine in any
-  dimension; its last section points back at `frames-qr`).
+  `angle-in-any-dimension` (after `projection` and `product-from-projection`, whose dot
+  and wedge it reads as cosine and sine in any dimension; its last section points
+  forward to `frames-qr`, which it does not use) → `projection-rejection-3d` (its proofs
+  `proof-projection-3d`, `proof-cross`) → `dual-3d` (the dual of a plane, after `dual`)
+  → `reflection-3d` (across a vector and in a plane, after `reflection` and `dual-3d`) →
+  `frames-qr` (its proof `proof-reciprocal-frame`). `proof-cross` (the length
+  `|a| * |b| * sin(θ)`) and `dual-3d` ("both cosines are zero") use the angle, so its
+  page comes before both.
 - **Part III, the 2D bootstrap:** Step 1 rotation → Step 2 projection from rotation →
   Step 3 rotation from one vector to another, from projection → Step 4 product from
   projection → Step 5 projection through the product → Step 6 rotation through the
@@ -140,14 +142,9 @@ the book's order. As of the 2026-12-22 review:
   `product-from-projection` live in `RightTriangle.lean`, which imports the bootstrap,
   the 3D projection rotation and both reciprocal frames.
 - The angle in any dimension (`GnAngle.lean`) imports only `Gn.lean`; the existence of
-  the height that the page takes from `frames-qr` is `GnWedgeList.lean`.
+  the height, in the page's last section, is `GnWedgeList.lean`.
 
 ## Known gaps in the teaching order
 
-- The cosine of the angle between two vectors in space is used before the page that
-  defines it: `dual-3d` ("both cosines are zero") and `proof-cross` (the length
-  `|a| * |b| * sin(θ)`) come before `angle-in-any-dimension`, the last page of Part II.
-  The graph does not show it, since no node stands for "the angle in space" before that
-  page. Proposed fix: `tasks/angle-in-space-used-before-its-page.md`.
 - `three-dimensions` and `frames-qr` are placeholder pages; their nodes stand on what
   their notebooks compute.
