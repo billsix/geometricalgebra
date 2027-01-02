@@ -1,6 +1,6 @@
 # The everything notebooks: code a novice can read, with the same output
 
-**Status:** proposed — needs the maintainer's decisions (the questions below)
+**Status:** in progress (go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 4
 
@@ -209,15 +209,17 @@ found these:
 | `tasks/port-latex-math-layout-advice-to-the-sandboxes.md` | Describes `show_equal` |
 | `tasks/levels-of-abstraction-book-voice-pass.md`, `tasks/proof-projection-book-voice-pass.md` | Only if the book's own notebooks are converted too (question 4) |
 
+## Decisions (William Emerison Six <billsix@gmail.com>, 2027-01-02)
+
+1. **Option B:** the proofs, and the checks that hold LaTeX, become named functions that
+   take the vectors and no LaTeX.
+2. **The imports cell is collapsed** (`jupyter={"source_hidden": true}`).
+3. **The functions defined in the 2D notebook move to a module too.**
+4. **The book's own notebooks are a follow-up task.** It asks the maintainer to review
+   what was done here, with specifics, before any of them is converted.
+5. The ten tasks proposed on 2027-01-02 go ahead after this one, with the defaults given
+   then, so that the notebook cells they add follow this style.
+
 ## Open questions
 
-1. Which option for the proofs and for the checks that hold LaTeX: (A) named functions
-   with no parameters, (B) named functions that take the vectors, (C) hidden code, (D)
-   values that know how they are written, or (E) a separate reading copy? Recommended:
-   B.
-2. Should the first code cell, the imports, be collapsed? Recommended: yes.
-3. Should the functions defined in the 2D notebook, such as `rotation_from_e_1`, move to
-   a module too? Recommended: yes. The prose derives each formula and the output shows
-   it, and the cell is mostly labels.
-4. Should the book's own notebooks get the same treatment? Recommended: not in this
-   task; decide after seeing these two.
+None.
