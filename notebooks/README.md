@@ -28,7 +28,8 @@ There are four kinds, and one notebook that stands alone:
 - **`everything-in-3d.py`** is its companion for space, also not in the book. It starts
   from the product's rules and proves everything else from them, line by line: the dot
   and the wedge, Hestenes' definitions filled in to coordinates, projection, rejection
-  and reflection for a line and a plane, the dual, the cross product and volume.
+  and reflection for a line and a plane, the dual, the cross product, volume, rotations
+  and frames, with the algebra gathered at the end.
 
 The notebooks that draw figures use ePiX, which the project's container image builds; it
 is not on PyPI.

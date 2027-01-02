@@ -49,6 +49,9 @@
 # 8. Reflect across a line, and in a plane
 # 9. The dual, and the cross product
 # 10. Volume
+# 11. Rotate
+# 12. Three vectors as a frame
+# 13. The algebra, in one place
 #
 # **Taken as known:** the plane, from *Everything in 2D*; arithmetic; Pythagoras and
 # its converse; and the sine and cosine.
@@ -56,21 +59,26 @@
 # %%
 import sympy
 
-from gacalc.base import Real
+from gacalc.base import MultiVectorBase, Real
 from gacalc.epixscene.figures import everything_in_3d as figures
+from gacalc.epixscene.figures import frame_qr_3d as frame_figures
 from gacalc.epixscene.figures import projection_rejection_3d as plane_figures
 from gacalc.epixscene.figures import proof_projection_3d as line_figures
 from gacalc.epixscene.figures import reference_angle_area_volume as volume_figures
 from gacalc.epixscene.figures import reference_cross_product as cross_figures
+from gacalc.epixscene.figures import reference_reciprocal_frame as reciprocal_figures
 from gacalc.epixscene.figures import reflection_3d as mirror_figures
 from gacalc.epixscene.figures import three_dimensions as pair_figures
 from gacalc.epixscene.frame_scene import Point
+from gacalc.frame import Frame
+from gacalc.functions import InvertibleFunction
 from gacalc.g3 import (
     Bivector,
     G,
     Scalar,
     Trivector,
     Vector,
+    Versor,
     e_1,
     e_2,
     e_3,
@@ -86,6 +94,7 @@ from gacalc.nbdisplay import (
     show_proof,
     values_for,
 )
+from gacalc.transforms import bivector_rotation, plane_rotation
 
 # %% [markdown]
 # ## Vectors
@@ -1473,3 +1482,469 @@ show_equal(
     a ^ b ^ (G.from_real(k) * a + b),
     0,
 )
+
+# %% [markdown]
+# ## Rotate
+#
+# ### Two half turns make a rotation
+#
+# **Reflect across the line of $\vec{\mathbf{a}}$, then across the line of a second
+# vector $\vec{\mathbf{m}}$. The result is a rotation, in the plane of the two, by
+# twice the angle from $\vec{\mathbf{a}}$ to $\vec{\mathbf{m}}$.**
+#
+# **Why:** the height over their plane is perpendicular to both, so each half turn
+# flips it, and two flips put it back. In the plane itself, this is two reflections
+# across lines, and *Everything in 2D* found those to be the rotation by twice the
+# angle.
+#
+# **As a product it is $R * \vec{\mathbf{x}} * R^{-1}$, with
+# $R = \vec{\mathbf{m}} * \vec{\mathbf{a}}$:** the two sandwiches nest,
+# $\vec{\mathbf{m}} * (\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}) *
+# \vec{\mathbf{m}}^{-1}$, and grouping does not matter.
+#
+# **To rotate $\vec{\mathbf{a}}$ to the direction of $\vec{\mathbf{b}}$, take
+# $\vec{\mathbf{m}}$ halfway between them.** $\vec{\mathbf{m}} = |\vec{\mathbf{b}}| *
+# \vec{\mathbf{a}} + |\vec{\mathbf{a}}| * \vec{\mathbf{b}}$ makes equal angles with
+# the two, and twice the angle to it is the whole angle:
+
+# %%
+halfway: Vector = G.halfway_vector(a, b)
+length_a: Real = a.magnitude()
+length_b: Real = b.magnitude()
+R: Versor = b * a + G.from_real(length_a * length_b)
+show_proof(
+    r"\vec{\mathbf{m}} * \vec{\mathbf{a}}",
+    halfway * a,
+    (
+        r"|\vec{\mathbf{b}}| * (\vec{\mathbf{a}} * \vec{\mathbf{a}}) + |\vec{\mathbf{a}}| * (\vec{\mathbf{b}} * \vec{\mathbf{a}})",
+        G.from_real(length_b) * (a * a) + G.from_real(length_a) * (b * a),
+        r"distribute",
+    ),
+    (
+        r"|\vec{\mathbf{b}}| * |\vec{\mathbf{a}}|^2 + |\vec{\mathbf{a}}| * (\vec{\mathbf{b}} * \vec{\mathbf{a}})",
+        G.from_real(length_b * length_a**2) + G.from_real(length_a) * (b * a),
+        r"a vector times itself",
+    ),
+    (
+        r"|\vec{\mathbf{a}}| * (\vec{\mathbf{b}} * \vec{\mathbf{a}} + |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)",
+        G.from_real(length_a) * R,
+        r"$|\vec{\mathbf{a}}|$ is in both",
+    ),
+)
+
+# %% [markdown]
+# A number in $R$ cancels against $R^{-1}$, so **$R = \vec{\mathbf{b}} *
+# \vec{\mathbf{a}} + |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$ does the same
+# rotation.** It is the formula of the plane, letter for letter. It needs
+# $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ not to point opposite ways: then $R = 0$,
+# and no one plane is picked out to turn in.
+#
+# **Check:** $\vec{\mathbf{a}}$ lands on $\vec{\mathbf{b}}$'s direction, with its own
+# length.
+
+# %%
+# twin: GacalcProofs.G3.sandwich_carries_from_to
+show_equal(
+    r"R * \vec{\mathbf{a}} * R^{-1}",
+    R * a * R.inverse(),
+    G.from_real(length_a / length_b) * b,
+    r"\frac{|\vec{\mathbf{a}}|}{|\vec{\mathbf{b}}|} * \vec{\mathbf{b}}",
+)
+
+# %% [markdown]
+# ### What any rotation does
+#
+# **Every such $R$ is a number plus an area.** Take any one, every coefficient a
+# symbol, and split $\vec{\mathbf{x}}$ over the plane of its area into
+# $\vec{\mathbf{f}}$ and $\vec{\mathbf{h}}$, the height:
+
+# %%
+turn: Versor = G.symbolic_multivector(prefix="r").even_part()
+turn_plane: Bivector = turn.r_vector_part(2)
+flat: Vector = x.project(onto=turn_plane)(x)
+upright: Vector = x.reject(away_from=turn_plane)(x)
+turn
+
+# %% [markdown]
+# **The height stays where it is.** It passes the number freely, and the area with two
+# changes of sign:
+
+# %%
+# twin: GacalcProofs.G3.sandwich_fixes_own_normal
+show_proof(
+    r"R * \vec{\mathbf{h}} * R^{-1}",
+    turn * upright * turn.inverse(),
+    (
+        r"\vec{\mathbf{h}} * R * R^{-1}",
+        upright * turn * turn.inverse(),
+        r"$\vec{\mathbf{h}}$ commutes with a number and with the area",
+    ),
+    (r"\vec{\mathbf{h}}", upright, r"$R * R^{-1} = 1$"),
+)
+
+# %% [markdown]
+# **The part in the plane turns, inside the plane.** It passes the area with one
+# change of sign, and that turns $R$ into its reverse:
+
+# %%
+show_proof(
+    r"R * \vec{\mathbf{f}} * R^{-1}",
+    turn * flat * turn.inverse(),
+    (
+        r"\vec{\mathbf{f}} * \tilde{R} * R^{-1}",
+        flat * turn.reverse() * turn.inverse(),
+        r"$\vec{\mathbf{f}}$ changes sign passing the area",
+    ),
+    (
+        r"\frac{1}{|R|^2} * \vec{\mathbf{f}} * \tilde{R} * \tilde{R}",
+        G.from_real(1 / turn.magnitude_squared())
+        * flat
+        * turn.reverse()
+        * turn.reverse(),
+        r"$R^{-1} = \tilde{R} / |R|^2$",
+    ),
+)
+
+# %% [markdown]
+# **So by an angle $\theta$, in the plane of a unit area $i$,
+# $R = \cos(\theta / 2) - \sin(\theta / 2) * i$, and**
+#
+# $$R * \vec{\mathbf{x}} * \tilde{R} = \vec{\mathbf{h}} + \cos(\theta) * \vec{\mathbf{f}} + \sin(\theta) * \vec{\mathbf{f}} * i.$$
+#
+# The height is kept, and the part in the plane is blended with its own quarter turn,
+# $\vec{\mathbf{f}} * i$, exactly as in the plane. Here $R$ has length $1$, so its
+# inverse is its reverse.
+#
+# **Why:** the last line above is $\vec{\mathbf{f}}$ times $\tilde{R} * \tilde{R}$.
+# With $i * i = -1$,
+
+# %%
+half: sympy.Symbol = sympy.Symbol("phi", positive=True)
+unit_area: Bivector = e_12
+by_half: Versor = (
+    G.from_real(sympy.cos(half)) + G.from_real(sympy.sin(half)) * unit_area
+)
+show_proof(
+    r"\tilde{R} * \tilde{R}",
+    by_half * by_half,
+    (
+        r"\cos(\theta / 2)^2 - \sin(\theta / 2)^2"
+        r" + 2 * \sin(\theta / 2) * \cos(\theta / 2) * i",
+        G.from_real(sympy.cos(half) ** 2 - sympy.sin(half) ** 2)
+        + G.from_real(2 * sympy.sin(half) * sympy.cos(half)) * unit_area,
+        r"distribute, and $i * i = -1$",
+    ),
+    (
+        r"\cos(\theta) + \sin(\theta) * i",
+        G.from_real(sympy.cos(2 * half)) + G.from_real(sympy.sin(2 * half)) * unit_area,
+        r"the double angle",
+    ),
+)
+
+# %% [markdown]
+# The computation takes the floor for the plane and $\phi = \theta / 2$. Nothing in it
+# used more than $i * i = -1$, which holds for every unit area.
+#
+# **Which way it turns is the direction of $i$:** with
+# $i = \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$, $\vec{\mathbf{e}}_1$ turns toward
+# $\vec{\mathbf{e}}_1 * i = \vec{\mathbf{e}}_2$.
+#
+# **In gacalc** it is `bivector_rotation(i)(theta)`, or `plane_rotation(e_1,
+# e_2)(theta)` with the plane given by two vectors. Here are $\vec{\mathbf{x}}$ and
+# its parts, turned a quarter over the floor:
+
+# %%
+floor_turn: InvertibleFunction[MultiVectorBase] = bivector_rotation(e_12)(theta)
+floor_part: Vector = x.project(onto=e_12)(x)
+figures.turned_about_normal(
+    x=x,
+    in_plane=floor_part,
+    turned_in_plane=floor_turn(floor_part),
+    turned=floor_turn(x),
+    values=values,
+)
+
+# %% [markdown]
+# **An axis is the dual of a plane.** Turning *about* a vector $\vec{\mathbf{n}}$ of
+# length $1$ is turning *in* the plane $i = \vec{\mathbf{n}} * I$. The plane is the
+# idea that works in every dimension: in the plane there is no axis to turn about,
+# only the plane to turn in.
+#
+# ### What a rotation keeps
+#
+# **It distributes over a product:** turn two vectors and multiply, or multiply and
+# turn.
+
+
+# %%
+def sandwich(element: MultiVectorBase) -> MultiVectorBase:
+    """``element`` turned by ``turn``."""
+    return turn * element * turn.inverse()
+
+
+show_proof(
+    r"(R * \vec{\mathbf{a}} * R^{-1}) * (R * \vec{\mathbf{b}} * R^{-1})",
+    sandwich(a) * sandwich(b),
+    (
+        r"R * \vec{\mathbf{a}} * (R^{-1} * R) * \vec{\mathbf{b}} * R^{-1}",
+        turn * a * (turn.inverse() * turn) * b * turn.inverse(),
+        r"grouping does not matter",
+    ),
+    (
+        r"R * (\vec{\mathbf{a}} * \vec{\mathbf{b}}) * R^{-1}",
+        sandwich(a * b),
+        r"$R^{-1} * R = 1$",
+    ),
+)
+
+# %% [markdown]
+# **So it keeps every dot, and turns every wedge.** Split the product into its number
+# and its area. The number passes $R$ and is unchanged: $\vec{\mathbf{a}}$ and
+# $\vec{\mathbf{b}}$ have the same dot after the turn as before. The area is carried
+# to the area of the turned vectors.
+#
+# From the dot alone:
+#
+# - **it keeps lengths**, since
+#   $|\vec{\mathbf{a}}|^2 = \vec{\mathbf{a}} \cdot \vec{\mathbf{a}}$;
+# - **it keeps angles**, since the cosine is the dot over the two lengths;
+# - **it keeps areas**, since $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta)$
+#   is made of those.
+#
+# In the plane the area did not change at all. In space it keeps its size and turns to
+# face another way, unless it lies in the plane of the rotation.
+#
+# **Check:** the dot.
+
+# %%
+# twin: GacalcProofs.G3.sandwich_preserves_scalarProduct
+show_equal(
+    r"(R * \vec{\mathbf{a}} * R^{-1}) \cdot (R * \vec{\mathbf{b}} * R^{-1})",
+    sandwich(a).dot(sandwich(b)).scalar_part(),
+    a.dot(b).scalar_part(),
+    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}",
+)
+
+# %% [markdown]
+# ### One rotation after another
+#
+# **Rotate by $R$, then by $S$: it is one rotation, by $S * R$.**
+
+# %%
+after: Versor = G.symbolic_multivector(prefix="s").even_part()
+# twin: GacalcProofs.G3.sandwich_comp
+show_proof(
+    r"S * (R * \vec{\mathbf{x}} * R^{-1}) * S^{-1}",
+    after * (turn * x * turn.inverse()) * after.inverse(),
+    (
+        r"(S * R) * \vec{\mathbf{x}} * (R^{-1} * S^{-1})",
+        (after * turn) * x * (turn.inverse() * after.inverse()),
+        r"grouping does not matter",
+    ),
+    (
+        r"(S * R) * \vec{\mathbf{x}} * (S * R)^{-1}",
+        (after * turn) * x * (after * turn).inverse(),
+        r"the inverse of a product is in the other order",
+    ),
+)
+
+# %% [markdown]
+# **And $S * R$ is again a number plus an area,** so two turns in different planes are
+# one turn in a single plane, which can be read off the area. That is hard to see in a
+# picture. In the product it is the observation that an even number of vectors times
+# an even number of vectors is an even number of vectors.
+
+# %%
+type(after * turn).__name__
+
+# %% [markdown]
+# **In space the order matters.** In the plane any two rotations could be swapped.
+# Here are two quarter turns, the floor and then the wall of $\vec{\mathbf{e}}_2$ and
+# $\vec{\mathbf{e}}_3$, in the two orders:
+
+# %%
+on_floor: InvertibleFunction[Vector] = plane_rotation(e_1, e_2)(sympy.pi / 2)
+on_wall: InvertibleFunction[Vector] = plane_rotation(e_2, e_3)(sympy.pi / 2)
+show(
+    (on_wall @ on_floor)(1 * e_1).simplified(),
+    (on_floor @ on_wall)(1 * e_1).simplified(),
+)
+
+# %% [markdown]
+# **Why:** the floor turn sends $\vec{\mathbf{e}}_1$ to $\vec{\mathbf{e}}_2$, and the
+# wall turn sends that on to $\vec{\mathbf{e}}_3$. The other way round, the wall turn
+# leaves $\vec{\mathbf{e}}_1$ alone, since it is perpendicular to the wall, and the
+# floor turn sends it to $\vec{\mathbf{e}}_2$.
+#
+# ## Three vectors as a frame
+#
+# **Three vectors make a frame when their volume is not $0$.** Then every vector is so
+# many of each, in one way only.
+
+# %%
+volume: Trivector = p ^ q ^ w
+volume
+
+# %% [markdown]
+# **Perpendicular vectors from a frame $\vec{\mathbf{v}}_1$, $\vec{\mathbf{v}}_2$,
+# $\vec{\mathbf{v}}_3$, one rejection at a time:** keep the first, reject the second
+# from the first, and reject the third from the plane of the first two.
+#
+# $$\vec{\mathbf{w}}_1 = \vec{\mathbf{v}}_1 \qquad \vec{\mathbf{w}}_2 = \operatorname{rej}_{\vec{\mathbf{v}}_1}(\vec{\mathbf{v}}_2) \qquad \vec{\mathbf{w}}_3 = \operatorname{rej}_{\vec{\mathbf{v}}_1 \wedge \vec{\mathbf{v}}_2}(\vec{\mathbf{v}}_3)$$
+#
+# **Why** perpendicular: a rejection is perpendicular to what it was rejected from,
+# and $\vec{\mathbf{w}}_1$ and $\vec{\mathbf{w}}_2$ both lie in the plane of the last
+# rejection.
+#
+# This example has whole numbers, because its symbols fill a page:
+
+# %%
+v_1: Vector = 2 * e_1 + 0 * e_2 + 0 * e_3
+v_2: Vector = 1 * e_1 + 2 * e_2 + 0 * e_3
+v_3: Vector = 1 * e_1 + 1 * e_2 + 2 * e_3
+w_2: Vector = v_2.reject(away_from=v_1)(v_2)
+w_3: Vector = v_3.reject(away_from=v_1 ^ v_2)(v_3)
+show(v_1, w_2, w_3)
+
+# %%
+frame_figures.orthogonal(v_1=v_1, v_2=v_2, v_3=v_3, w_2=w_2, w_3=w_3)
+
+# %% [markdown]
+# **The volume is the product of the three perpendicular lengths:** base, times height
+# in the base plane, times height over it. Each was shown above for any vectors: the
+# first for a parallelogram, the second for a box.
+#
+# **Going back,** each frame vector is its perpendicular one plus multiples of the
+# earlier ones, so the table of multiples is triangular, with ones on the diagonal.
+# Dividing each row by its length is what linear algebra calls $QR$.
+
+# %%
+sympy.Matrix(Frame((v_1, v_2, v_3)).coefficients())
+
+# %% [markdown]
+# **To read off how many of each, use the reciprocal vectors.** For the first, take
+# the plane of the *other two*, and divide by the volume:
+#
+# $$\vec{\mathbf{p}}^1 = (\vec{\mathbf{q}} \wedge \vec{\mathbf{w}}) * (\vec{\mathbf{p}} \wedge \vec{\mathbf{q}} \wedge \vec{\mathbf{w}})^{-1}$$
+
+# %%
+reciprocal_p: Vector = (q ^ w) * volume.inverse()
+reciprocal_q: Vector = (w ^ p) * volume.inverse()
+reciprocal_w: Vector = (p ^ q) * volume.inverse()
+
+# %% [markdown]
+# **It is perpendicular to the other two, and its dot with $\vec{\mathbf{p}}$ is
+# $1$.**
+#
+# **Why:** write the volume as a number $V$ times $I$. Then $\vec{\mathbf{p}}^1$ is
+# $\frac{1}{V}$ times $(\vec{\mathbf{q}} \wedge \vec{\mathbf{w}}) * I^{-1}$, the dual
+# of the plane of $\vec{\mathbf{q}}$ and $\vec{\mathbf{w}}$, so it is perpendicular to
+# both. And the dot of $\vec{\mathbf{p}}$ with the dual of a plane is the wedge of
+# $\vec{\mathbf{p}}$ with the plane, times $I^{-1}$. Here that is $V$, and
+# $\frac{1}{V} * V = 1$.
+#
+# **Check,** with the dual of the plane, before dividing by $V$:
+
+# %%
+# twin: GacalcProofs.G3.dot_recip_kronecker
+show_equal(
+    r"\vec{\mathbf{p}} \cdot ((\vec{\mathbf{q}} \wedge \vec{\mathbf{w}}) * I^{-1})",
+    p.dot((q ^ w) * I_inverse).scalar_part(),
+    (volume * I_inverse).scalar_part(),
+    "V",
+)
+
+# %%
+show_equal(
+    r"\vec{\mathbf{q}} \cdot ((\vec{\mathbf{q}} \wedge \vec{\mathbf{w}}) * I^{-1})",
+    q.dot((q ^ w) * I_inverse).scalar_part(),
+    0,
+)
+
+# %%
+reciprocal_figures.space(
+    p=p,
+    q=q,
+    w=w,
+    p_reciprocal=reciprocal_p,
+    values=box_values,
+    lower_left=Point(x=-2, y=-1.8),
+    upper_right=Point(x=3.6, y=2.8),
+)
+
+# %% [markdown]
+# **So each coordinate is one dot:** if $\vec{\mathbf{x}} = c_1 * \vec{\mathbf{p}} +
+# c_2 * \vec{\mathbf{q}} + c_3 * \vec{\mathbf{w}}$, dot both sides with
+# $\vec{\mathbf{p}}^1$. The last two terms are $0$ and the first is $c_1$.
+#
+# **Check:** put the three coordinates back together.
+
+# %%
+# twin: GacalcProofs.G3.reconstruct
+show_equal(
+    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{p}}^1) * \vec{\mathbf{p}} + (\vec{\mathbf{x}} \cdot \vec{\mathbf{q}}^1) * \vec{\mathbf{q}} + (\vec{\mathbf{x}} \cdot \vec{\mathbf{w}}^1) * \vec{\mathbf{w}}",
+    G.from_real(x.dot(reciprocal_p).scalar_part()) * p
+    + G.from_real(x.dot(reciprocal_q).scalar_part()) * q
+    + G.from_real(x.dot(reciprocal_w).scalar_part()) * w,
+    x,
+    r"\vec{\mathbf{x}}",
+)
+
+# %% [markdown]
+# **In gacalc** it is a `Frame`, and the map from coordinates to the vector is a
+# function with an inverse:
+
+# %%
+frame_map: InvertibleFunction[MultiVectorBase] = Frame(
+    (v_1, v_2, v_3)
+).to_invertible_function()
+show(frame_map(x), frame_map.inverse(x))
+
+# %% [markdown]
+# ## The algebra, in one place
+#
+# **The rules.** $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1 = \vec{\mathbf{e}}_2 *
+# \vec{\mathbf{e}}_2 = \vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_3 = 1$. Two different
+# basis vectors change sign when swapped. The product distributes, grouping does not
+# matter, and a number moves past anything.
+#
+# **The eight pieces:**
+#
+# | Kind | Grades | Pieces | What it is |
+# | -- | -- | -- | -- |
+# | `Scalar` | $0$ | $1$ | a number |
+# | `Vector` | $1$ | $\vec{\mathbf{e}}_1$, $\vec{\mathbf{e}}_2$, $\vec{\mathbf{e}}_3$ | an arrow |
+# | `Bivector` | $2$ | $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$, $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_3$, $\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3$ | an area, facing some way |
+# | `Trivector` | $3$ | $I$ | a signed volume |
+# | `Versor` | $0$ and $2$ | four of them | a product of two vectors, which scales and turns |
+# | `Odd` | $1$ and $3$ | the other four | a product of three vectors |
+# | `G` | all | all eight | any element |
+#
+# **The operations.** $B$ is a plane, $\vec{\mathbf{a}}$ a vector, and every formula
+# was proved above:
+#
+# | | formula |
+# | -- | -- |
+# | dot | $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = \langle \vec{\mathbf{a}} * \vec{\mathbf{b}} \rangle_0 = \lvert \vec{\mathbf{a}} \rvert * \lvert \vec{\mathbf{b}} \rvert * \cos(\theta)$ |
+# | wedge | $\vec{\mathbf{a}} \wedge \vec{\mathbf{b}} = \langle \vec{\mathbf{a}} * \vec{\mathbf{b}} \rangle_2$, of size $\lvert \vec{\mathbf{a}} \rvert * \lvert \vec{\mathbf{b}} \rvert * \sin(\theta)$ |
+# | project onto a line, a plane | $(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$, $(\vec{\mathbf{x}} \cdot B) * B^{-1}$ |
+# | reject from a line, a plane | $(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$, $(\vec{\mathbf{x}} \wedge B) * B^{-1}$ |
+# | reflect across a line, in a plane | $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$, $-B * \vec{\mathbf{x}} * B^{-1}$ |
+# | dual | $C * I^{-1}$ |
+# | cross product | $\vec{\mathbf{a}} \times \vec{\mathbf{b}} = (\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}) * I^{-1}$ |
+# | rotate $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$ | $R * \vec{\mathbf{x}} * R^{-1}$, $R = \vec{\mathbf{b}} * \vec{\mathbf{a}} + \lvert \vec{\mathbf{a}} \rvert * \lvert \vec{\mathbf{b}} \rvert$ |
+#
+# **What changed from the plane:**
+#
+# | | in the plane | in space |
+# | -- | -- | -- |
+# | units of area | one, $I$ | three |
+# | $I$ and a vector | change sign when swapped | swap freely |
+# | the dual of a vector | a vector | a plane |
+# | a vector wedge an area | $0$ | a volume |
+# | two rotations | swap freely | the order matters |
+# | a rotation and an area | the area is unchanged | the area turns |
+#
+# **What did not change is every proof about a line.** Projecting, rejecting and
+# reflecting across $\vec{\mathbf{a}}$ used only *parallel* and *perpendicular*, so
+# they hold in any number of dimensions.
