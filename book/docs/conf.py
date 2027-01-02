@@ -23,8 +23,9 @@ exclude_patterns = [
     "_build",
     "Thumbs.db",
     ".DS_Store",
-    # stands alone: the 2D story in one notebook, not a page of the book
+    # each stands alone: the 2D or the 3D story in one notebook, not a page of the book
     "notebooks/everything-in-2d.ipynb",
+    "notebooks/everything-in-3d.ipynb",
 ]
 
 language = "en"

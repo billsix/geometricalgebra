@@ -106,3 +106,21 @@ Each was typeset for the eight worst chains and read next to the others.
   Nothing here rests on it.
 
 The "row for each blade" rule is this project's own; no source gives it.
+
+## `show_proof`: a reason on every line
+
+`show_proof(name, value, *steps)` prints a proof. Each step is a tuple of LaTeX, value
+and reason; the LaTeX is what the reader sees, and the value is only checked, equal to
+the first. So a line can show a form that gacalc would not print, such as an unexpanded
+sum over grades, and still cannot be false. A step that is not equal raises.
+
+- The reasons stand beside the lines when the widest line and the longest reason fit in
+  72 characters together, and above their lines otherwise. 88 was tried first and ran
+  off the edge of JupyterLab's page.
+- A line break inside one step's LaTeX continues it on the next row, indented.
+- Use it for a claim that takes more than one step, and `show_equal` for a check whose
+  interest is the computation.
+
+It is in `src/gacalc/nbdisplay.py`, with its tests in `tests/test_proof_display.py`
+(William Emerison Six <billsix@gmail.com>, 2027-01-02, asked for proofs with every line;
+the layout is the agent's).

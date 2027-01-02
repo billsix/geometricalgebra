@@ -152,11 +152,12 @@ need:
   under an `\underbrace`; `match_terms=True` numbers a law's two sides against each
   other; a long chain is one flat block, every `=` in one column and a row for each
   blade, and two ends that print alike need a name:
-  `tasks/reference/equality-chain-layout.md`); and `at_values(value, values)`, which
-  substitutes plot values into a symbolic result (`values_for(p, [2, 0.5, 0])` makes the
-  pairs for a vector built by `G.symbolic_vector(prefix="p")`), and `show(*values)` /
-  `kind(value)`, each value shown as `Type:  <LaTeX>`; every notebook imports them from
-  here.
+  `tasks/reference/equality-chain-layout.md`); `show_proof(name, value, *steps)`, a
+  proof with a reason on every line, each step a (LaTeX, value, reason) checked equal to
+  the first; and `at_values(value, values)`, which substitutes plot values into a
+  symbolic result (`values_for(p, [2, 0.5, 0])` makes the pairs for a vector built by
+  `G.symbolic_vector(prefix="p")`), and `show(*values)` / `kind(value)`, each value
+  shown as `Type:  <LaTeX>`; every notebook imports them from here.
 - **Reference notebooks state identities and never demonstrate them** (no `show_equal`
   or `show_mult` there); each stated form is asserted in
   `tests/test_reference_notebook_identities.py`. Rules:
@@ -179,10 +180,10 @@ need:
   `tasks/reference/book-and-docs-pipeline.md`, "Figure conventions".
 - `notebooks/` — **every notebook** (jupytext percent-format `.py`;
   `notebooks/README.md` lists them), the one directory `make jupyter` opens. Four kinds
-  and one standalone reference, `everything-in-2d.py`, which is not in the book. **A new
-  notebook starts with the header JupyterLab saves** (copy a neighbour's;
-  `tasks/reference/demo-and-book-notebooks.md`, "What every notebook shares"). The
-  kinds, by role (`tasks/reference/demo-and-book-notebooks.md`,
+  and two standalone references, `everything-in-2d.py` and `everything-in-3d.py`, which
+  are not in the book. **A new notebook starts with the header JupyterLab saves** (copy
+  a neighbour's; `tasks/reference/demo-and-book-notebooks.md`, "What every notebook
+  shares"). The kinds, by role (`tasks/reference/demo-and-book-notebooks.md`,
   `book-notebook-teaching-style.md`): the book's **companions**, one per page and named
   after it; the **reference notebooks** (`reference-<operation>.py`, one operation each,
   the book's appendix, linked from the one-page `book/docs/reference-card.rst`); the

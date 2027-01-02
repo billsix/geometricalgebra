@@ -1,7 +1,7 @@
 # Book page: projection and rejection, from swapping orthogonal vectors
 
-**Status:** in progress on the branch `book-algebra-and-swapping-pages` (go-ahead:
-William Emerison Six <billsix@gmail.com>, 2027-01-02)
+**Status:** approved, the plane half is written (go-ahead: William Emerison Six
+<billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 6
 
@@ -45,3 +45,6 @@ plane.
 
 - The page covers the plane `b₁*b₂` of two orthogonal vectors, with `a∧b` in a closing
   paragraph (William Emerison Six <billsix@gmail.com>, 2027-01-02).
+- The plane half is written: `book/docs/why-projection-works.rst` (William Emerison Six
+  <billsix@gmail.com>, 2027-01-02; its level was approved with the recommendations).
+  Left: the plane in space, and the companion notebook.

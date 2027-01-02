@@ -1055,3 +1055,91 @@ def show_equal(
                 ),
             ),
         )
+
+
+#: A proof whose widest line and longest reason together are longer than this, in
+#: visible characters, has its reasons above its lines and not beside them.
+_PROOF_LINE_WIDTH: int = 72
+
+
+def proof_latex(
+    start: str,
+    start_value: MultiVectorBase | Real,
+    *lines: tuple[str, MultiVectorBase | Real, str],
+) -> str:
+    r"""The LaTeX of a proof by a chain of equalities, a reason beside each line.
+
+    Each line is written by hand, since the form of the line is the step being made.
+    Its value is checked equal to the start, so a wrong line cannot be displayed.
+
+    Args:
+        start: LaTeX for what the proof starts from.
+        start_value: its value.
+        *lines: for each line, its LaTeX, its value, and the reason it equals the
+            line before. A reason is text, with any math between ``$`` signs. A
+            newline in the LaTeX starts another row of the same line.
+
+    Returns:
+        str: one ``aligned`` block: every ``=`` in one column, and the reasons in
+        another, or each above its line when the two do not fit side by side.
+
+    Raises:
+        ValueError: there is no line, or a line's value is not equal to the start.
+
+    Example:
+        >>> from gacalc.g2 import e_1, e_2
+        >>> print(
+        ...     proof_latex(
+        ...         "e_2 * e_1",
+        ...         e_2 * e_1,
+        ...         ("-1 * e_1 * e_2", -1 * (e_1 * e_2), "a swap negates"),
+        ...     )
+        ... )
+        \begin{aligned}e_2 * e_1 &= -1 * e_1 * e_2 && \text{a swap negates}\end{aligned}
+    """
+    if not lines:
+        raise ValueError("a proof needs at least one line")
+    text: str
+    value: MultiVectorBase | Real
+    reason: str
+    for text, value, reason in lines:
+        try:
+            _require_equal(start_value, value)
+        except ValueError as error:
+            raise ValueError(f"the line {text!r} ({reason}): {error}") from error
+    beside: bool = all(
+        latex_visible_length(start) + latex_visible_length(row)
+        <= _PROOF_LINE_WIDTH - max(latex_visible_length(each[2]) for each in lines)
+        for line in lines
+        for row in line[0].split("\n")
+    )
+    first: bool = True
+    rows: list[str] = []
+    for text, _, reason in lines:
+        broken: str = text.replace("\n", " \\\\ & \\phantom{{}={}} \\quad ")
+        lead: str = f"{start} " if first else ""
+        first = False
+        rows.append(
+            f"{lead}&= {broken} && \\text{{{reason}}}"
+            if beside
+            else f"{lead}& \\quad \\text{{{reason}:}} \\\\ &= {broken}"
+        )
+    return "\\begin{aligned}" + " \\\\[0.5ex] ".join(rows) + "\\end{aligned}"
+
+
+def show_proof(
+    start: str,
+    start_value: MultiVectorBase | Real,
+    *lines: tuple[str, MultiVectorBase | Real, str],
+) -> None:
+    """Display (in a notebook) a proof: a chain of equalities, a reason on each line.
+
+    See ``proof_latex``. ``show_equal`` is for comparing two sides; this is for the
+    steps between them.
+
+    Args:
+        start: LaTeX for what the proof starts from.
+        start_value: its value.
+        *lines: for each line, its LaTeX, its value and its reason.
+    """
+    display(Math(proof_latex(start, start_value, *lines)))
