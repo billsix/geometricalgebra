@@ -53,10 +53,15 @@
 # 12. Three vectors as a frame
 # 13. The algebra, in one place
 #
+# **A proof or a check is one line of code here,** such as
+# `proofs.dot_keeps_the_part_along(x=x, a=a)`. It works out every line for the vectors it
+# is given, stops with an error if two sides differ, and shows them. To read its code, put
+# `??` after the name, without the parentheses. To try other vectors, pass them.
+#
 # **Taken as known:** the plane, from *Everything in 2D*; arithmetic; Pythagoras and
 # its converse; and the sine and cosine.
 
-# %%
+# %% jupyter={"source_hidden": true}
 import sympy
 
 from gacalc.base import MultiVectorBase, Real
@@ -70,12 +75,13 @@ from gacalc.epixscene.figures import reference_reciprocal_frame as reciprocal_fi
 from gacalc.epixscene.figures import reflection_3d as mirror_figures
 from gacalc.epixscene.figures import three_dimensions as pair_figures
 from gacalc.epixscene.frame_scene import Point
+from gacalc.everything import checks_3d as checks
+from gacalc.everything import proofs_3d as proofs
 from gacalc.frame import Frame
 from gacalc.functions import InvertibleFunction
 from gacalc.g3 import (
     Bivector,
     G,
-    Scalar,
     Trivector,
     Vector,
     Versor,
@@ -89,9 +95,7 @@ from gacalc.g3 import (
 )
 from gacalc.nbdisplay import (
     show,
-    show_equal,
     show_mult,
-    show_proof,
     values_for,
 )
 from gacalc.transforms import bivector_rotation, plane_rotation
@@ -142,23 +146,7 @@ figures.tip_to_tail(a=a, b=b, values=values)
 # right triangle, and a leg of the next, whose other leg is the height $a_3$.
 
 # %%
-a_1: Real = a.coefficient(e_1)
-a_2: Real = a.coefficient(e_2)
-a_3: Real = a.coefficient(e_3)
-b_1: Real = b.coefficient(e_1)
-b_2: Real = b.coefficient(e_2)
-b_3: Real = b.coefficient(e_3)
-shadow: Vector = G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2 + G.from_real(0) * e_3
-show_proof(
-    r"|\vec{\mathbf{a}}|^2",
-    a.magnitude_squared(),
-    (
-        r"|\text{the shadow}|^2 + a_3^2",
-        shadow.magnitude_squared() + a_3**2,
-        r"the upright triangle",
-    ),
-    (r"a_1^2 + a_2^2 + a_3^2", a_1**2 + a_2**2 + a_3**2, r"the triangle on the floor"),
-)
+proofs.length_by_pythagoras_twice(a=a)
 
 # %% [markdown]
 # **A test for perpendicular: $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$ are
@@ -173,13 +161,7 @@ show_proof(
 # **Check:**
 
 # %%
-show_equal(
-    r"|\vec{\mathbf{a}} + \vec{\mathbf{b}}|^2",
-    (a + b).magnitude_squared(),
-    a.magnitude_squared()
-    + b.magnitude_squared()
-    + 2 * (a_1 * b_1 + a_2 * b_2 + a_3 * b_3),
-)
+checks.length_of_a_sum(a=a, b=b)
 
 # %% [markdown]
 # ## The rules for the basis vectors
@@ -221,70 +203,7 @@ show_mult(a, b)
 # **As a proof, one step at a time:**
 
 # %%
-# twin: GacalcProofs.Gn.Dim3.mul_coords
-show_proof(
-    r"\vec{\mathbf{a}} * \vec{\mathbf{b}}",
-    a * b,
-    (
-        r"(a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2 + a_3 * \vec{\mathbf{e}}_3)"
-        "\n"
-        r" * (b_1 * \vec{\mathbf{e}}_1 + b_2 * \vec{\mathbf{e}}_2 + b_3 * \vec{\mathbf{e}}_3)",
-        (G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2 + G.from_real(a_3) * e_3)
-        * (G.from_real(b_1) * e_1 + G.from_real(b_2) * e_2 + G.from_real(b_3) * e_3),
-        r"each vector in coordinates",
-    ),
-    (
-        r"a_1 * b_1 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1) + a_1 * b_2 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)"
-        r" + a_1 * b_3 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_3)"
-        "\n"
-        r" + a_2 * b_1 * (\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1) + a_2 * b_2 * (\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_2)"
-        r" + a_2 * b_3 * (\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3)"
-        "\n"
-        r" + a_3 * b_1 * (\vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_1) + a_3 * b_2 * (\vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_2)"
-        r" + a_3 * b_3 * (\vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_3)",
-        G.from_real(a_1 * b_1) * (e_1 * e_1)
-        + G.from_real(a_1 * b_2) * (e_1 * e_2)
-        + G.from_real(a_1 * b_3) * (e_1 * e_3)
-        + G.from_real(a_2 * b_1) * (e_2 * e_1)
-        + G.from_real(a_2 * b_2) * (e_2 * e_2)
-        + G.from_real(a_2 * b_3) * (e_2 * e_3)
-        + G.from_real(a_3 * b_1) * (e_3 * e_1)
-        + G.from_real(a_3 * b_2) * (e_3 * e_2)
-        + G.from_real(a_3 * b_3) * (e_3 * e_3),
-        r"distribute, and move the numbers to the front",
-    ),
-    (
-        r"a_1 * b_1 + a_1 * b_2 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) + a_1 * b_3 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_3)"
-        "\n"
-        r" - a_2 * b_1 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) + a_2 * b_2 + a_2 * b_3 * (\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3)"
-        "\n"
-        r" - a_3 * b_1 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_3) - a_3 * b_2 * (\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3) + a_3 * b_3",
-        G.from_real(a_1 * b_1)
-        + G.from_real(a_1 * b_2) * (e_1 * e_2)
-        + G.from_real(a_1 * b_3) * (e_1 * e_3)
-        - G.from_real(a_2 * b_1) * (e_1 * e_2)
-        + G.from_real(a_2 * b_2)
-        + G.from_real(a_2 * b_3) * (e_2 * e_3)
-        - G.from_real(a_3 * b_1) * (e_1 * e_3)
-        - G.from_real(a_3 * b_2) * (e_2 * e_3)
-        + G.from_real(a_3 * b_3),
-        r"the rules for the basis vectors",
-    ),
-    (
-        r"(a_1 * b_1 + a_2 * b_2 + a_3 * b_3)"
-        "\n"
-        r" + (a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2"
-        "\n"
-        r" + (a_1 * b_3 - a_3 * b_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_3"
-        "\n"
-        r" + (a_2 * b_3 - a_3 * b_2) * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3",
-        G.from_real(a_1 * b_1 + a_2 * b_2 + a_3 * b_3)
-        + G.from_real(a_1 * b_2 - a_2 * b_1) * (e_1 * e_2)
-        + G.from_real(a_1 * b_3 - a_3 * b_1) * (e_1 * e_3)
-        + G.from_real(a_2 * b_3 - a_3 * b_2) * (e_2 * e_3),
-        r"collect the numbers, and collect each area",
-    ),
-)
+proofs.product_in_coordinates(a=a, b=b)
 
 # %% [markdown]
 # **The number is the dot, $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}$, and it is the
@@ -331,27 +250,14 @@ b * a
 # of the wedge is $a_1 * k * a_2 - a_2 * k * a_1 = 0$.
 
 # %%
-show_equal(
-    r"\vec{\mathbf{a}} \wedge (k * \vec{\mathbf{a}})", a ^ (G.from_real(k) * a), 0
-)
+checks.wedge_of_parallel_vectors(a=a, k=k)
 
 # %% [markdown]
 # **A vector times itself is its length squared.** It is parallel to itself, so only
 # the dot is left:
 
 # %%
-# twin: GacalcProofs.G3.mul_vec_self
-show_proof(
-    r"\vec{\mathbf{a}} * \vec{\mathbf{a}}",
-    a * a,
-    (
-        r"\vec{\mathbf{a}} \cdot \vec{\mathbf{a}}",
-        a.dot(a),
-        r"$\vec{\mathbf{a}} \wedge \vec{\mathbf{a}} = 0$",
-    ),
-    (r"a_1^2 + a_2^2 + a_3^2", a_1**2 + a_2**2 + a_3**2, r"the dot in coordinates"),
-    (r"|\vec{\mathbf{a}}|^2", a.magnitude_squared(), r"Pythagoras, twice"),
-)
+proofs.vector_times_itself(a=a)
 
 # %% [markdown]
 # **Lagrange's identity: the dot squared plus the size of the wedge squared is
@@ -361,13 +267,7 @@ show_proof(
 # **Check:**
 
 # %%
-# twin: GacalcProofs.lagrange_3d
-show_equal(
-    r"(\vec{\mathbf{a}} \cdot \vec{\mathbf{b}})^2 + |\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|^2",
-    a.dot(b).scalar_part() ** 2 + (a ^ b).magnitude_squared(),
-    a.magnitude_squared() * b.magnitude_squared(),
-    r"|\vec{\mathbf{a}}|^2 * |\vec{\mathbf{b}}|^2",
-)
+checks.dot_and_wedge_make_the_lengths(a=a, b=b)
 
 # %% [markdown]
 # **With $\theta$ the angle between them, the dot is
@@ -414,50 +314,13 @@ e_1 * e_2 * e_3
 # each time, until equal ones stand side by side, and replace each equal pair by $1$.
 
 # %%
-show_proof(
-    r"\vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3",
-    e_3 * e_1 * e_2 * e_3,
-    (
-        r"-1 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3",
-        -1 * (e_1 * e_3 * e_2 * e_3),
-        r"swap $\vec{\mathbf{e}}_3$ and $\vec{\mathbf{e}}_1$",
-    ),
-    (
-        r"\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_3",
-        e_1 * e_2 * e_3 * e_3,
-        r"swap $\vec{\mathbf{e}}_3$ and $\vec{\mathbf{e}}_2$",
-    ),
-    (
-        r"\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2",
-        e_1 * e_2,
-        r"$\vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_3 = 1$",
-    ),
-)
+proofs.moving_a_basis_vector()
 
 # %% [markdown]
 # **$I * I = -1$.**
 
 # %%
-show_proof(
-    r"I * I",
-    e_123 * e_123,
-    (
-        r"\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3",
-        e_1 * e_2 * e_3 * e_1 * e_2 * e_3,
-        r"the definition",
-    ),
-    (
-        r"(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1) * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3",
-        (e_1 * e_1) * e_2 * e_3 * e_2 * e_3,
-        r"$\vec{\mathbf{e}}_1$ moves left past two: two changes of sign",
-    ),
-    (
-        r"-1 * (\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_2) * (\vec{\mathbf{e}}_3 * \vec{\mathbf{e}}_3)",
-        -1 * ((e_2 * e_2) * (e_3 * e_3)),
-        r"$\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1 = 1$, and one swap",
-    ),
-    (r"-1", -1, r"each pair is $1$"),
-)
+proofs.unit_volume_squared()
 
 # %% [markdown]
 # **$I$ passes every vector with no change of sign, so it commutes with everything.**
@@ -472,8 +335,7 @@ show_proof(
 # **Check:**
 
 # %%
-# twin: GacalcProofs.G3.dual_vec
-show_equal(r"\vec{\mathbf{x}} * I", x * e_123, e_123 * x, r"I * \vec{\mathbf{x}}")
+checks.unit_volume_commutes(x=x)
 
 # %% [markdown]
 # **A general element** has all eight pieces. Three of them, every coefficient a
@@ -494,12 +356,10 @@ C
 # **Check:** these two run the whole of the product, all sixty-four pairs of pieces.
 
 # %%
-# twin: GacalcProofs.G3.mul_add
-show_equal("C * (D + L)", C * (D + L), C * D + C * L, "C * D + C * L")
+checks.product_distributes(C=C, D=D, L=L)
 
 # %%
-# twin: GacalcProofs.G3.mul_assoc
-show_equal("(C * D) * L", (C * D) * L, C * (D * L), "C * (D * L)")
+checks.grouping_does_not_matter(C=C, D=D, L=L)
 
 # %% [markdown]
 # **The grade $r$ part, $\langle C \rangle_r$,** keeps the pieces made of $r$ basis
@@ -524,119 +384,24 @@ show(C.r_vector_part(0), C.r_vector_part(1), C.r_vector_part(2), C.r_vector_part
 # $$A \wedge B = \sum_r \sum_s \langle \langle A \rangle_r * \langle B \rangle_s \rangle_{r + s} \qquad A \cdot B = \sum_{r \ge 1} \sum_{s \ge 1} \langle \langle A \rangle_r * \langle B \rangle_s \rangle_{|r - s|}$$
 
 
-# %%
-def wedge_by_grades(first: G, second: G) -> G:
-    """Hestenes' definition of the wedge, equation 1.22, in space."""
-    return sum(
-        (
-            G.from_blade_dict(
-                (first.r_vector_part(r) * second.r_vector_part(s))
-                .r_vector_part(r + s)
-                .to_blade_dict()
-            )
-            for r in range(4)
-            for s in range(4)
-        ),
-        start=G.zero(),
-    )
-
-
-def dot_by_grades(first: G, second: G) -> G:
-    """Hestenes' definition of the dot, equation 1.21, in space."""
-    return sum(
-        (
-            G.from_blade_dict(
-                (first.r_vector_part(r) * second.r_vector_part(s))
-                .r_vector_part(abs(r - s))
-                .to_blade_dict()
-            )
-            for r in range(1, 4)
-            for s in range(1, 4)
-        ),
-        start=G.zero(),
-    )
-
-
-a_general: G = G.from_blade_dict(a.to_blade_dict())
-b_general: G = G.from_blade_dict(b.to_blade_dict())
-
 # %% [markdown]
 # **For two vectors, fifteen of the wedge's sixteen terms are $0$,** since a vector
 # has only a grade $1$ part:
 
 # %%
-# twin: GacalcProofs.Gn.Dim3.outer_vec_coords
-show_proof(
-    r"\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
-    a ^ b,
-    (
-        r"\sum_r \sum_s \langle \langle \vec{\mathbf{a}} \rangle_r"
-        r" * \langle \vec{\mathbf{b}} \rangle_s \rangle_{r + s}",
-        wedge_by_grades(a_general, b_general),
-        r"the definition",
-    ),
-    (
-        r"\langle \langle \vec{\mathbf{a}} \rangle_1 * \langle \vec{\mathbf{b}} \rangle_1 \rangle_{1 + 1}",
-        (a.r_vector_part(1) * b.r_vector_part(1)).r_vector_part(2),
-        r"a vector's other grade parts are $0$",
-    ),
-    (
-        r"\langle \vec{\mathbf{a}} * \vec{\mathbf{b}} \rangle_2",
-        (a * b).r_vector_part(2),
-        r"a vector is its own grade $1$ part",
-    ),
-    (
-        r"(a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2"
-        "\n"
-        r" + (a_1 * b_3 - a_3 * b_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_3"
-        "\n"
-        r" + (a_2 * b_3 - a_3 * b_2) * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3",
-        G.from_real(a_1 * b_2 - a_2 * b_1) * (e_1 * e_2)
-        + G.from_real(a_1 * b_3 - a_3 * b_1) * (e_1 * e_3)
-        + G.from_real(a_2 * b_3 - a_3 * b_2) * (e_2 * e_3),
-        r"the product in coordinates, without its number",
-    ),
-)
+proofs.wedge_in_coordinates(a=a, b=b)
 
 # %%
-# twin: GacalcProofs.Gn.Dim3.inner_vec_coords
-# twin: GacalcProofs.Gn.Dim3.scalarProduct_coords
-show_proof(
-    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}",
-    a.dot(b),
-    (
-        r"\sum_{r \ge 1} \sum_{s \ge 1} \langle \langle \vec{\mathbf{a}} \rangle_r"
-        r" * \langle \vec{\mathbf{b}} \rangle_s \rangle_{|r - s|}",
-        dot_by_grades(a_general, b_general),
-        r"the definition",
-    ),
-    (
-        r"\langle \langle \vec{\mathbf{a}} \rangle_1 * \langle \vec{\mathbf{b}} \rangle_1 \rangle_{|1 - 1|}",
-        (a.r_vector_part(1) * b.r_vector_part(1)).r_vector_part(0),
-        r"a vector's other grade parts are $0$",
-    ),
-    (
-        r"\langle \vec{\mathbf{a}} * \vec{\mathbf{b}} \rangle_0",
-        (a * b).r_vector_part(0),
-        r"a vector is its own grade $1$ part",
-    ),
-    (
-        r"a_1 * b_1 + a_2 * b_2 + a_3 * b_3",
-        a_1 * b_1 + a_2 * b_2 + a_3 * b_3,
-        r"the number of the product in coordinates",
-    ),
-)
+proofs.dot_in_coordinates(a=a, b=b)
 
 # %% [markdown]
 # **Check,** for any two elements: the sums are gacalc's wedge and gacalc's dot.
 
 # %%
-# twin: GacalcProofs.G3.wedge_table
-show_equal(r"\text{sixteen terms}", wedge_by_grades(C, D), C ^ D, r"C \wedge D")
+checks.wedge_by_its_definition(C=C, D=D)
 
 # %%
-# twin: GacalcProofs.G3.inner_table
-show_equal(r"\text{nine terms}", dot_by_grades(C, D), C.dot(D), r"C \cdot D")
+checks.dot_by_its_definition(C=C, D=D)
 
 # %% [markdown]
 # ### A vector and an area
@@ -664,32 +429,7 @@ show(x.dot(B), x ^ B)
 # - \vec{\mathbf{p}} * \vec{\mathbf{x}}$.
 
 # %%
-x_dot_p: Scalar = G.from_real(x.dot(p).scalar_part())
-x_dot_q: Scalar = G.from_real(x.dot(q).scalar_part())
-show_proof(
-    r"\vec{\mathbf{x}} * \vec{\mathbf{p}} * \vec{\mathbf{q}}",
-    x * p * q,
-    (
-        r"(2 * (\vec{\mathbf{x}} \cdot \vec{\mathbf{p}}) - \vec{\mathbf{p}} * \vec{\mathbf{x}}) * \vec{\mathbf{q}}",
-        (2 * x_dot_p - p * x) * q,
-        r"carry $\vec{\mathbf{x}}$ past $\vec{\mathbf{p}}$",
-    ),
-    (
-        r"2 * (\vec{\mathbf{x}} \cdot \vec{\mathbf{p}}) * \vec{\mathbf{q}} - \vec{\mathbf{p}} * (\vec{\mathbf{x}} * \vec{\mathbf{q}})",
-        2 * x_dot_p * q - p * (x * q),
-        r"distribute, and regroup",
-    ),
-    (
-        r"2 * (\vec{\mathbf{x}} \cdot \vec{\mathbf{p}}) * \vec{\mathbf{q}} - \vec{\mathbf{p}} * (2 * (\vec{\mathbf{x}} \cdot \vec{\mathbf{q}}) - \vec{\mathbf{q}} * \vec{\mathbf{x}})",
-        2 * x_dot_p * q - p * (2 * x_dot_q - q * x),
-        r"carry $\vec{\mathbf{x}}$ past $\vec{\mathbf{q}}$",
-    ),
-    (
-        r"2 * (\vec{\mathbf{x}} \cdot \vec{\mathbf{p}}) * \vec{\mathbf{q}} - 2 * (\vec{\mathbf{x}} \cdot \vec{\mathbf{q}}) * \vec{\mathbf{p}} + \vec{\mathbf{p}} * \vec{\mathbf{q}} * \vec{\mathbf{x}}",
-        2 * x_dot_p * q - 2 * x_dot_q * p + p * q * x,
-        r"distribute, and regroup",
-    ),
-)
+proofs.carrying_a_vector_past_two(x=x, p=p, q=q)
 
 # %% [markdown]
 # So $\vec{\mathbf{x}} * (\vec{\mathbf{p}} * \vec{\mathbf{q}}) - (\vec{\mathbf{p}} *
@@ -704,25 +444,14 @@ show_proof(
 # **Check:**
 
 # %%
-show_equal(
-    r"\vec{\mathbf{x}} \cdot (\vec{\mathbf{p}} \wedge \vec{\mathbf{q}})",
-    x.dot(B),
-    x_dot_p * q - x_dot_q * p,
-    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{p}}) * \vec{\mathbf{q}} - (\vec{\mathbf{x}} \cdot \vec{\mathbf{q}}) * \vec{\mathbf{p}}",
-)
+checks.dot_with_an_area(x=x, B=B, p=p, q=q)
 
 # %% [markdown]
 # **The wedge of three vectors is a volume,** with the determinant of the three as its
 # number. Grouping does not matter for the wedge either.
 
 # %%
-# twin: GacalcProofs.G3.wedge_assoc
-show_equal(
-    r"(\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}) \wedge \vec{\mathbf{x}}",
-    (a ^ b) ^ x,
-    a ^ (b ^ x),
-    r"\vec{\mathbf{a}} \wedge (\vec{\mathbf{b}} \wedge \vec{\mathbf{x}})",
-)
+checks.wedge_groups_either_way(a=a, b=b, x=x)
 
 # %% [markdown]
 # ### The reverse, the size and the inverse
@@ -736,14 +465,7 @@ show_equal(
 # **Check:**
 
 # %%
-# twin: GacalcProofs.G3.reverse_table
-show_equal(
-    r"\tilde{C}",
-    C.reverse(),
-    C.r_vector_part(0) + C.r_vector_part(1) - C.r_vector_part(2) - C.r_vector_part(3),
-    r"\langle C \rangle_0 + \langle C \rangle_1"
-    r" - \langle C \rangle_2 - \langle C \rangle_3",
-)
+checks.reverse_flips_two_grades(C=C)
 
 # %% [markdown]
 # **The size squared, $|C|^2 = \langle \tilde{C} * C \rangle_0$, is the sum of the
@@ -761,26 +483,7 @@ C.magnitude_squared()
 # **The inverse is the reverse over the size squared.** For a vector:
 
 # %%
-# twin: GacalcProofs.Gn.mul_inverse_vec
-show_proof(
-    r"\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1}",
-    a * a.inverse(),
-    (
-        r"\vec{\mathbf{a}} * \left(\frac{1}{|\vec{\mathbf{a}}|^2} * \vec{\mathbf{a}}\right)",
-        a * (G.from_real(1 / a.magnitude_squared()) * a),
-        r"a vector is its own reverse",
-    ),
-    (
-        r"\frac{1}{|\vec{\mathbf{a}}|^2} * (\vec{\mathbf{a}} * \vec{\mathbf{a}})",
-        G.from_real(1 / a.magnitude_squared()) * (a * a),
-        r"numbers move to the front",
-    ),
-    (
-        r"1",
-        1,
-        r"$\vec{\mathbf{a}} * \vec{\mathbf{a}} = |\vec{\mathbf{a}}|^2$, and $\vec{\mathbf{a}}$ is not zero",
-    ),
-)
+proofs.vector_times_its_inverse(a=a)
 
 # %% [markdown]
 # **For an area, $B^{-1} = -B / |B|^2$, because $B * B = -|B|^2$.** That is true of
@@ -793,7 +496,7 @@ show_proof(
 # **Check:**
 
 # %%
-show_equal(r"B * B", B * B, -B.magnitude_squared(), r"-|B|^2")
+checks.area_squared(B=B)
 
 # %% [markdown]
 # ## Project onto a line, and reject from it
@@ -808,61 +511,13 @@ show_equal(r"B * B", B * B, -B.magnitude_squared(), r"-|B|^2")
 # %%
 x_along: Vector = x.project(onto=a)(x)
 x_across: Vector = x.reject(away_from=a)(x)
-# twin: GacalcProofs.G3.project_line_add
-show_proof(
-    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-    x.dot(a) * a.inverse(),
-    (
-        r"(\vec{\mathbf{p}} \cdot \vec{\mathbf{a}} + \vec{\mathbf{r}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        (x_along.dot(a) + x_across.dot(a)) * a.inverse(),
-        r"$\vec{\mathbf{x}} = \vec{\mathbf{p}} + \vec{\mathbf{r}}$, and distribute",
-    ),
-    (
-        r"(\vec{\mathbf{p}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        x_along.dot(a) * a.inverse(),
-        r"$\vec{\mathbf{r}}$ is perpendicular to $\vec{\mathbf{a}}$",
-    ),
-    (
-        r"(\vec{\mathbf{p}} * \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        (x_along * a) * a.inverse(),
-        r"$\vec{\mathbf{p}}$ is parallel to $\vec{\mathbf{a}}$, so the product is all dot",
-    ),
-    (
-        r"\vec{\mathbf{p}}",
-        x_along,
-        r"regroup, and $\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = 1$",
-    ),
-)
+proofs.dot_keeps_the_part_along(x=x, a=a)
 
 # %% [markdown]
 # and the wedge keeps the second:
 
 # %%
-# twin: GacalcProofs.G3.reject_line_add
-show_proof(
-    r"(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-    (x ^ a) * a.inverse(),
-    (
-        r"(\vec{\mathbf{p}} \wedge \vec{\mathbf{a}} + \vec{\mathbf{r}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        ((x_along ^ a) + (x_across ^ a)) * a.inverse(),
-        r"$\vec{\mathbf{x}} = \vec{\mathbf{p}} + \vec{\mathbf{r}}$, and distribute",
-    ),
-    (
-        r"(\vec{\mathbf{r}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        (x_across ^ a) * a.inverse(),
-        r"$\vec{\mathbf{p}}$ is parallel to $\vec{\mathbf{a}}$",
-    ),
-    (
-        r"(\vec{\mathbf{r}} * \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        (x_across * a) * a.inverse(),
-        r"$\vec{\mathbf{r}}$ is perpendicular to $\vec{\mathbf{a}}$, so the product is all wedge",
-    ),
-    (
-        r"\vec{\mathbf{r}}",
-        x_across,
-        r"regroup, and $\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = 1$",
-    ),
-)
+proofs.wedge_keeps_the_part_across(x=x, a=a)
 
 # %%
 line_figures.back(x=x, a=a, projection=x_along, values=values)
@@ -871,26 +526,7 @@ line_figures.back(x=x, a=a, projection=x_along, values=values)
 # **In coordinates:**
 
 # %%
-x_1: Real = x.coefficient(e_1)
-x_2: Real = x.coefficient(e_2)
-x_3: Real = x.coefficient(e_3)
-# twin: GacalcProofs.Gn.Dim3.project_coords
-show_proof(
-    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-    x.dot(a) * a.inverse(),
-    (
-        r"\frac{\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}}{|\vec{\mathbf{a}}|^2} * \vec{\mathbf{a}}",
-        G.from_real(x.dot(a).scalar_part() / a.magnitude_squared()) * a,
-        r"the inverse of a vector",
-    ),
-    (
-        r"\frac{x_1 * a_1 + x_2 * a_2 + x_3 * a_3}{a_1^2 + a_2^2 + a_3^2}"
-        r" * (a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2 + a_3 * \vec{\mathbf{e}}_3)",
-        G.from_real((x_1 * a_1 + x_2 * a_2 + x_3 * a_3) / (a_1**2 + a_2**2 + a_3**2))
-        * (G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2 + G.from_real(a_3) * e_3),
-        r"in coordinates",
-    ),
-)
+proofs.projection_in_coordinates(x=x, a=a)
 
 # %% [markdown]
 # ## Project onto a plane, and reject from it
@@ -917,25 +553,7 @@ show(x.project(onto=e_12)(x), x.reject(away_from=e_12)(x))
 # %%
 u: Vector = p
 v: Vector = q.reject(away_from=p)(q)
-show_proof(
-    r"\vec{\mathbf{p}} \wedge \vec{\mathbf{q}}",
-    p ^ q,
-    (
-        r"\vec{\mathbf{u}} \wedge (\operatorname{proj}_{\vec{\mathbf{p}}}(\vec{\mathbf{q}}) + \vec{\mathbf{v}})",
-        u ^ (q.project(onto=p)(q) + v),
-        r"$\vec{\mathbf{q}}$ is its projection plus its rejection",
-    ),
-    (
-        r"\vec{\mathbf{u}} \wedge \vec{\mathbf{v}}",
-        u ^ v,
-        r"the projection is parallel to $\vec{\mathbf{u}}$",
-    ),
-    (
-        r"\vec{\mathbf{u}} * \vec{\mathbf{v}}",
-        u * v,
-        r"$\vec{\mathbf{u}}$ and $\vec{\mathbf{v}}$ are perpendicular",
-    ),
-)
+proofs.plane_from_perpendicular_vectors(p=p, q=q, u=u, v=v)
 
 # %% [markdown]
 # **Two perpendicular factors side by side can be swapped for a minus sign,** as in
@@ -951,41 +569,13 @@ show_proof(
 # **down**:
 
 # %%
-# twin: GacalcProofs.G3.left_mul_mul
-show_proof(
-    r"\vec{\mathbf{u}} * (\vec{\mathbf{u}} * \vec{\mathbf{v}})",
-    u * (u * v),
-    (
-        r"(\vec{\mathbf{u}} * \vec{\mathbf{u}}) * \vec{\mathbf{v}}",
-        (u * u) * v,
-        r"grouping does not matter",
-    ),
-    (
-        r"|\vec{\mathbf{u}}|^2 * \vec{\mathbf{v}}",
-        G.from_real(u.magnitude_squared()) * v,
-        r"a vector times itself",
-    ),
-)
+proofs.first_factor_times_the_plane(u=u, v=v)
 
 # %% [markdown]
 # The part along $\vec{\mathbf{v}}$ does the same after one swap:
 
 # %%
-# twin: GacalcProofs.G3.right_mul_mul
-show_proof(
-    r"\vec{\mathbf{v}} * (\vec{\mathbf{u}} * \vec{\mathbf{v}})",
-    v * (u * v),
-    (
-        r"-1 * \vec{\mathbf{v}} * (\vec{\mathbf{v}} * \vec{\mathbf{u}})",
-        -1 * (v * (v * u)),
-        r"swap $\vec{\mathbf{u}}$ and $\vec{\mathbf{v}}$",
-    ),
-    (
-        r"-|\vec{\mathbf{v}}|^2 * \vec{\mathbf{u}}",
-        G.from_real(-v.magnitude_squared()) * u,
-        r"regroup, a vector times itself",
-    ),
-)
+proofs.second_factor_times_the_plane(v=v, u=u)
 
 # %% [markdown]
 # The height has no partner. Three perpendicular vectors stay three, and the grade
@@ -995,17 +585,7 @@ show_proof(
 # %%
 in_plane: Vector = x.project(onto=B)(x)
 height: Vector = x.reject(away_from=B)(x)
-show_proof(
-    r"\vec{\mathbf{h}} \cdot (\vec{\mathbf{u}} \wedge \vec{\mathbf{v}})",
-    height.dot(u ^ v),
-    (
-        r"(\vec{\mathbf{h}} \cdot \vec{\mathbf{u}}) * \vec{\mathbf{v}} - (\vec{\mathbf{h}} \cdot \vec{\mathbf{v}}) * \vec{\mathbf{u}}",
-        G.from_real(height.dot(u).scalar_part()) * v
-        - G.from_real(height.dot(v).scalar_part()) * u,
-        r"the dot with an area, above",
-    ),
-    (r"0", 0, r"$\vec{\mathbf{h}}$ is perpendicular to both"),
-)
+proofs.height_dotted_with_the_plane(h=height, u=u, v=v)
 
 # %% [markdown]
 # **So the grade sorts the parts.** Write $\vec{\mathbf{f}}$ for the part of
@@ -1020,53 +600,13 @@ show_proof(
 # **The dot keeps the part in the plane:**
 
 # %%
-# twin: GacalcProofs.G3.project_plane_add
-show_proof(
-    r"(\vec{\mathbf{x}} \cdot B) * B^{-1}",
-    x.dot(B) * B.inverse(),
-    (
-        r"(\vec{\mathbf{f}} \cdot B + \vec{\mathbf{h}} \cdot B) * B^{-1}",
-        (in_plane.dot(B) + height.dot(B)) * B.inverse(),
-        r"$\vec{\mathbf{x}} = \vec{\mathbf{f}} + \vec{\mathbf{h}}$, and distribute",
-    ),
-    (
-        r"(\vec{\mathbf{f}} \cdot B) * B^{-1}",
-        in_plane.dot(B) * B.inverse(),
-        r"$\vec{\mathbf{h}} \cdot B = 0$",
-    ),
-    (
-        r"(\vec{\mathbf{f}} * B) * B^{-1}",
-        (in_plane * B) * B.inverse(),
-        r"$\vec{\mathbf{f}} * B$ is all dot",
-    ),
-    (r"\vec{\mathbf{f}}", in_plane, r"regroup, and $B * B^{-1} = 1$"),
-)
+proofs.dot_keeps_the_part_in_the_plane(x=x, B=B, f=in_plane, h=height)
 
 # %% [markdown]
 # **The wedge keeps the height:**
 
 # %%
-# twin: GacalcProofs.G3.reject_plane_add
-show_proof(
-    r"(\vec{\mathbf{x}} \wedge B) * B^{-1}",
-    (x ^ B) * B.inverse(),
-    (
-        r"(\vec{\mathbf{f}} \wedge B + \vec{\mathbf{h}} \wedge B) * B^{-1}",
-        ((in_plane ^ B) + (height ^ B)) * B.inverse(),
-        r"$\vec{\mathbf{x}} = \vec{\mathbf{f}} + \vec{\mathbf{h}}$, and distribute",
-    ),
-    (
-        r"(\vec{\mathbf{h}} \wedge B) * B^{-1}",
-        (height ^ B) * B.inverse(),
-        r"$\vec{\mathbf{f}} \wedge B = 0$",
-    ),
-    (
-        r"(\vec{\mathbf{h}} * B) * B^{-1}",
-        (height * B) * B.inverse(),
-        r"$\vec{\mathbf{h}} * B$ is all wedge",
-    ),
-    (r"\vec{\mathbf{h}}", height, r"regroup, and $B * B^{-1} = 1$"),
-)
+proofs.wedge_keeps_the_height(x=x, B=B, f=in_plane, h=height)
 
 # %%
 plane_values: list[tuple[sympy.Symbol, Real]] = [
@@ -1083,18 +623,10 @@ plane_figures.onto_plane(x=x, p=p, q=q, projection_plane=in_plane, values=plane_
 
 # %%
 height_scaled: Vector = (G.from_real(B.magnitude_squared()) * height).simplified()
-show_equal(
-    r"|B|^2 * (\vec{\mathbf{h}} \cdot \vec{\mathbf{p}})",
-    height_scaled.dot(p).scalar_part(),
-    0,
-)
+checks.height_is_perpendicular_to_p(height_scaled=height_scaled, p=p)
 
 # %%
-show_equal(
-    r"|B|^2 * (\vec{\mathbf{h}} \cdot \vec{\mathbf{q}})",
-    height_scaled.dot(q).scalar_part(),
-    0,
-)
+checks.height_is_perpendicular_to_q(height_scaled=height_scaled, q=q)
 
 # %% [markdown]
 # ## Reflect across a line, and in a plane
@@ -1105,26 +637,7 @@ show_equal(
 # $\vec{\mathbf{r}}$ passes it with a minus sign:
 
 # %%
-# twin: GacalcProofs.Gn.sandwich_vec
-show_proof(
-    r"\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}",
-    a * x * a.inverse(),
-    (
-        r"(\vec{\mathbf{a}} * \vec{\mathbf{p}} + \vec{\mathbf{a}} * \vec{\mathbf{r}}) * \vec{\mathbf{a}}^{-1}",
-        (a * x_along + a * x_across) * a.inverse(),
-        r"$\vec{\mathbf{x}} = \vec{\mathbf{p}} + \vec{\mathbf{r}}$, and distribute",
-    ),
-    (
-        r"(\vec{\mathbf{p}} * \vec{\mathbf{a}} - \vec{\mathbf{r}} * \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        (x_along * a - x_across * a) * a.inverse(),
-        r"parallel, and perpendicular",
-    ),
-    (
-        r"\vec{\mathbf{p}} - \vec{\mathbf{r}}",
-        x_along - x_across,
-        r"regroup, and $\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = 1$",
-    ),
-)
+proofs.reflection_across_a_line(a=a, x=x)
 
 # %% [markdown]
 # In space there are two directions across $\vec{\mathbf{a}}$, and both are flipped.
@@ -1152,26 +665,7 @@ mirror_figures.across_line(
 # signs, so none.
 
 # %%
-# twin: GacalcProofs.G3.reflect_eq
-show_proof(
-    r"-1 * B * \vec{\mathbf{x}} * B^{-1}",
-    -1 * (B * x * B.inverse()),
-    (
-        r"-1 * (B * \vec{\mathbf{f}} + B * \vec{\mathbf{h}}) * B^{-1}",
-        -1 * ((B * in_plane + B * height) * B.inverse()),
-        r"$\vec{\mathbf{x}} = \vec{\mathbf{f}} + \vec{\mathbf{h}}$, and distribute",
-    ),
-    (
-        r"-1 * (-1 * \vec{\mathbf{f}} * B + \vec{\mathbf{h}} * B) * B^{-1}",
-        -1 * ((-1 * (in_plane * B) + height * B) * B.inverse()),
-        r"one sign for $\vec{\mathbf{f}}$, two for $\vec{\mathbf{h}}$",
-    ),
-    (
-        r"\vec{\mathbf{f}} - \vec{\mathbf{h}}",
-        in_plane - height,
-        r"regroup, and $B * B^{-1} = 1$",
-    ),
-)
+proofs.reflection_in_a_plane(B=B, x=x, f=in_plane, h=height)
 
 # %%
 floor_values: list[tuple[sympy.Symbol, Real]] = [
@@ -1192,12 +686,7 @@ mirror_figures.in_plane(
 # **Check:** it is gacalc's reflection in the plane.
 
 # %%
-show_equal(
-    r"\vec{\mathbf{f}} - \vec{\mathbf{h}}",
-    (in_plane - height).simplified(),
-    x.reflect(across=B)(x),
-    r"\text{gacalc's reflection}",
-)
+checks.gacalc_reflection_in_a_plane(f=in_plane, h=height, x=x, B=B)
 
 # %% [markdown]
 # ## The dual, and the cross product
@@ -1219,48 +708,13 @@ show(e_12 * I_inverse, e_13 * I_inverse, e_23 * I_inverse)
 
 # %%
 normal: Vector = B * I_inverse
-# twin: GacalcProofs.G3.dual_wedge_perp_left_dot
-show_proof(
-    r"\vec{\mathbf{u}} \cdot (B * I^{-1})",
-    u.dot(normal),
-    (
-        r"\langle \vec{\mathbf{u}} * (\vec{\mathbf{u}} * \vec{\mathbf{v}} * I^{-1}) \rangle_0",
-        (u * (u * v * I_inverse)).r_vector_part(0),
-        r"the dot of two vectors is the grade $0$ part",
-    ),
-    (
-        r"\langle (\vec{\mathbf{u}} * \vec{\mathbf{u}}) * (\vec{\mathbf{v}} * I^{-1}) \rangle_0",
-        ((u * u) * (v * I_inverse)).r_vector_part(0),
-        r"grouping does not matter",
-    ),
-    (
-        r"|\vec{\mathbf{u}}|^2 * \langle \vec{\mathbf{v}} * I^{-1} \rangle_0",
-        G.from_real(u.magnitude_squared()) * (v * I_inverse).r_vector_part(0),
-        r"a vector times itself is a number",
-    ),
-    (r"0", 0, r"$\vec{\mathbf{v}} * I^{-1}$ is a plane: it has no grade $0$ part"),
-)
+proofs.dual_is_perpendicular_to_u(u=u, B=B, v=v)
 
 # %% [markdown]
 # and $\vec{\mathbf{v}}$ meets itself after one swap:
 
 # %%
-# twin: GacalcProofs.G3.dual_wedge_perp_right_dot
-show_proof(
-    r"\vec{\mathbf{v}} \cdot (B * I^{-1})",
-    v.dot(normal),
-    (
-        r"\langle \vec{\mathbf{v}} * (\vec{\mathbf{u}} * \vec{\mathbf{v}} * I^{-1}) \rangle_0",
-        (v * (u * v * I_inverse)).r_vector_part(0),
-        r"the dot of two vectors is the grade $0$ part",
-    ),
-    (
-        r"-1 * \langle (\vec{\mathbf{v}} * \vec{\mathbf{v}}) * (\vec{\mathbf{u}} * I^{-1}) \rangle_0",
-        -1 * ((v * v) * (u * I_inverse)).r_vector_part(0),
-        r"swap $\vec{\mathbf{u}}$ and $\vec{\mathbf{v}}$, and regroup",
-    ),
-    (r"0", 0, r"a number times a plane has no grade $0$ part"),
-)
+proofs.dual_is_perpendicular_to_v(v=v, B=B, u=u)
 
 # %% [markdown]
 # Every vector in the plane is so many $\vec{\mathbf{u}}$ plus so many
@@ -1273,39 +727,7 @@ show_proof(
 # coordinates:
 
 # %%
-# twin: GacalcProofs.Gn.Dim3.dual_outer_coords
-# twin: GacalcProofs.G3.cross_vec
-show_proof(
-    r"\vec{\mathbf{a}} \times \vec{\mathbf{b}}",
-    a.cross(b),
-    (
-        r"(\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}) * I^{-1}",
-        (a ^ b) * I_inverse,
-        r"the definition",
-    ),
-    (
-        r"(a_1 * b_2 - a_2 * b_1) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * I^{-1})"
-        "\n"
-        r" + (a_1 * b_3 - a_3 * b_1) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_3 * I^{-1})"
-        "\n"
-        r" + (a_2 * b_3 - a_3 * b_2) * (\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_3 * I^{-1})",
-        G.from_real(a_1 * b_2 - a_2 * b_1) * (e_12 * I_inverse)
-        + G.from_real(a_1 * b_3 - a_3 * b_1) * (e_13 * I_inverse)
-        + G.from_real(a_2 * b_3 - a_3 * b_2) * (e_23 * I_inverse),
-        r"the wedge in coordinates, and distribute",
-    ),
-    (
-        r"(a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{e}}_3"
-        "\n"
-        r" - (a_1 * b_3 - a_3 * b_1) * \vec{\mathbf{e}}_2"
-        "\n"
-        r" + (a_2 * b_3 - a_3 * b_2) * \vec{\mathbf{e}}_1",
-        G.from_real(a_1 * b_2 - a_2 * b_1) * e_3
-        - G.from_real(a_1 * b_3 - a_3 * b_1) * e_2
-        + G.from_real(a_2 * b_3 - a_3 * b_2) * e_1,
-        r"the three duals computed above",
-    ),
-)
+proofs.cross_product_in_coordinates(a=a, b=b)
 
 # %% [markdown]
 # **What is known of it, without another computation:**
@@ -1331,12 +753,7 @@ cross_figures.space(p=p, q=q, cross=p.cross(q), values=cross_values)
 # **Check:** the length.
 
 # %%
-show_equal(
-    r"|\vec{\mathbf{a}} \times \vec{\mathbf{b}}|^2",
-    a.cross(b).magnitude_squared(),
-    (a ^ b).magnitude_squared(),
-    r"|\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}|^2",
-)
+checks.length_of_the_cross_product(a=a, b=b)
 
 # %% [markdown]
 # **The dual of a vector is the plane perpendicular to it,**
@@ -1356,26 +773,7 @@ a * I_inverse
 # $\vec{\mathbf{n}} = B * I^{-1}$, $B = \vec{\mathbf{n}} * I$:
 
 # %%
-# twin: GacalcProofs.G3.reject_eq_project_normal
-show_proof(
-    r"(\vec{\mathbf{x}} \wedge B) * B^{-1}",
-    (x ^ B) * B.inverse(),
-    (
-        r"((\vec{\mathbf{x}} \cdot \vec{\mathbf{n}}) * I) * B^{-1}",
-        (x.dot(normal) * e_123) * B.inverse(),
-        r"the wedge of $\vec{\mathbf{x}}$ with $\vec{\mathbf{n}} * I$ is the dot, times $I$",
-    ),
-    (
-        r"((\vec{\mathbf{x}} \cdot \vec{\mathbf{n}}) * I) * (I^{-1} * \vec{\mathbf{n}}^{-1})",
-        (x.dot(normal) * e_123) * (I_inverse * normal.inverse()),
-        r"the inverse of a product is in the other order",
-    ),
-    (
-        r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{n}}) * \vec{\mathbf{n}}^{-1}",
-        x.dot(normal) * normal.inverse(),
-        r"$I * I^{-1} = 1$",
-    ),
-)
+proofs.height_from_the_normal(x=x, B=B, normal=normal)
 
 # %% [markdown]
 # **Why** the first step:
@@ -1395,13 +793,7 @@ show_proof(
 # **Check:**
 
 # %%
-# twin: GacalcProofs.G3.reflect_eq_neg_reflect_dual
-show_equal(
-    r"-1 * B * \vec{\mathbf{x}} * B^{-1}",
-    -1 * (B * x * B.inverse()),
-    -1 * (normal * x * normal.inverse()),
-    r"-1 * \vec{\mathbf{n}} * \vec{\mathbf{x}} * \vec{\mathbf{n}}^{-1}",
-)
+checks.reflection_by_the_normal(B=B, x=x, normal=normal)
 
 # %% [markdown]
 # ## Volume
@@ -1440,12 +832,7 @@ volume_figures.space(
 # **Check,** squared:
 
 # %%
-show_equal(
-    r"|B \wedge \vec{\mathbf{x}}|^2",
-    (B ^ x).magnitude_squared(),
-    B.magnitude_squared() * height.magnitude_squared(),
-    r"|B|^2 * |\vec{\mathbf{h}}|^2",
-)
+checks.volume_is_base_times_height(B=B, x=x, h=height)
 
 # %% [markdown]
 # **The signed volume is also
@@ -1453,21 +840,7 @@ show_equal(
 # product.**
 
 # %%
-# twin: GacalcProofs.G3.dot_cross_eq_signedVolume
-show_proof(
-    r"(\vec{\mathbf{a}} \wedge \vec{\mathbf{b}} \wedge \vec{\mathbf{x}}) * I^{-1}",
-    (a ^ b ^ x) * I_inverse,
-    (
-        r"\vec{\mathbf{x}} \cdot ((\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}) * I^{-1})",
-        x.dot((a ^ b) * I_inverse),
-        r"the wedge with a plane is the dot with its normal, times $I$",
-    ),
-    (
-        r"\vec{\mathbf{x}} \cdot (\vec{\mathbf{a}} \times \vec{\mathbf{b}})",
-        x.dot(a.cross(b)),
-        r"the definition of the cross product",
-    ),
-)
+proofs.volume_from_the_cross_product(a=a, b=b, x=x)
 
 # %% [markdown]
 # **Three vectors lie in one plane exactly when their volume is $0$.**
@@ -1477,11 +850,7 @@ show_proof(
 # and then the three share a plane anyway.
 
 # %%
-show_equal(
-    r"\vec{\mathbf{a}} \wedge \vec{\mathbf{b}} \wedge (k * \vec{\mathbf{a}} + \vec{\mathbf{b}})",
-    a ^ b ^ (G.from_real(k) * a + b),
-    0,
-)
+checks.volume_of_vectors_in_one_plane(a=a, b=b, k=k)
 
 # %% [markdown]
 # ## Rotate
@@ -1508,29 +877,10 @@ show_equal(
 # the two, and twice the angle to it is the whole angle:
 
 # %%
-halfway: Vector = G.halfway_vector(a, b)
 length_a: Real = a.magnitude()
 length_b: Real = b.magnitude()
 R: Versor = b * a + G.from_real(length_a * length_b)
-show_proof(
-    r"\vec{\mathbf{m}} * \vec{\mathbf{a}}",
-    halfway * a,
-    (
-        r"|\vec{\mathbf{b}}| * (\vec{\mathbf{a}} * \vec{\mathbf{a}}) + |\vec{\mathbf{a}}| * (\vec{\mathbf{b}} * \vec{\mathbf{a}})",
-        G.from_real(length_b) * (a * a) + G.from_real(length_a) * (b * a),
-        r"distribute",
-    ),
-    (
-        r"|\vec{\mathbf{b}}| * |\vec{\mathbf{a}}|^2 + |\vec{\mathbf{a}}| * (\vec{\mathbf{b}} * \vec{\mathbf{a}})",
-        G.from_real(length_b * length_a**2) + G.from_real(length_a) * (b * a),
-        r"a vector times itself",
-    ),
-    (
-        r"|\vec{\mathbf{a}}| * (\vec{\mathbf{b}} * \vec{\mathbf{a}} + |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)",
-        G.from_real(length_a) * R,
-        r"$|\vec{\mathbf{a}}|$ is in both",
-    ),
-)
+proofs.two_half_turns_as_one_product(a=a, b=b, R=R)
 
 # %% [markdown]
 # A number in $R$ cancels against $R^{-1}$, so **$R = \vec{\mathbf{b}} *
@@ -1543,13 +893,7 @@ show_proof(
 # length.
 
 # %%
-# twin: GacalcProofs.G3.sandwich_carries_from_to
-show_equal(
-    r"R * \vec{\mathbf{a}} * R^{-1}",
-    R * a * R.inverse(),
-    G.from_real(length_a / length_b) * b,
-    r"\frac{|\vec{\mathbf{a}}|}{|\vec{\mathbf{b}}|} * \vec{\mathbf{b}}",
-)
+checks.rotation_carries_a_to_b(R=R, a=a, b=b)
 
 # %% [markdown]
 # ### What any rotation does
@@ -1570,40 +914,14 @@ turn
 # changes of sign:
 
 # %%
-# twin: GacalcProofs.G3.sandwich_fixes_own_normal
-show_proof(
-    r"R * \vec{\mathbf{h}} * R^{-1}",
-    turn * upright * turn.inverse(),
-    (
-        r"\vec{\mathbf{h}} * R * R^{-1}",
-        upright * turn * turn.inverse(),
-        r"$\vec{\mathbf{h}}$ commutes with a number and with the area",
-    ),
-    (r"\vec{\mathbf{h}}", upright, r"$R * R^{-1} = 1$"),
-)
+proofs.rotation_keeps_the_height(R=turn, h=upright)
 
 # %% [markdown]
 # **The part in the plane turns, inside the plane.** It passes the area with one
 # change of sign, and that turns $R$ into its reverse:
 
 # %%
-show_proof(
-    r"R * \vec{\mathbf{f}} * R^{-1}",
-    turn * flat * turn.inverse(),
-    (
-        r"\vec{\mathbf{f}} * \tilde{R} * R^{-1}",
-        flat * turn.reverse() * turn.inverse(),
-        r"$\vec{\mathbf{f}}$ changes sign passing the area",
-    ),
-    (
-        r"\frac{1}{|R|^2} * \vec{\mathbf{f}} * \tilde{R} * \tilde{R}",
-        G.from_real(1 / turn.magnitude_squared())
-        * flat
-        * turn.reverse()
-        * turn.reverse(),
-        r"$R^{-1} = \tilde{R} / |R|^2$",
-    ),
-)
+proofs.rotation_moves_the_part_in_the_plane(R=turn, f=flat)
 
 # %% [markdown]
 # **So by an angle $\theta$, in the plane of a unit area $i$,
@@ -1619,27 +937,7 @@ show_proof(
 # With $i * i = -1$,
 
 # %%
-half: sympy.Symbol = sympy.Symbol("phi", positive=True)
-unit_area: Bivector = e_12
-by_half: Versor = (
-    G.from_real(sympy.cos(half)) + G.from_real(sympy.sin(half)) * unit_area
-)
-show_proof(
-    r"\tilde{R} * \tilde{R}",
-    by_half * by_half,
-    (
-        r"\cos(\theta / 2)^2 - \sin(\theta / 2)^2"
-        r" + 2 * \sin(\theta / 2) * \cos(\theta / 2) * i",
-        G.from_real(sympy.cos(half) ** 2 - sympy.sin(half) ** 2)
-        + G.from_real(2 * sympy.sin(half) * sympy.cos(half)) * unit_area,
-        r"distribute, and $i * i = -1$",
-    ),
-    (
-        r"\cos(\theta) + \sin(\theta) * i",
-        G.from_real(sympy.cos(2 * half)) + G.from_real(sympy.sin(2 * half)) * unit_area,
-        r"the double angle",
-    ),
-)
+proofs.half_angle_squared()
 
 # %% [markdown]
 # The computation takes the floor for the plane and $\phi = \theta / 2$. Nothing in it
@@ -1677,25 +975,7 @@ figures.turned_about_normal(
 
 
 # %%
-def sandwich(element: MultiVectorBase) -> MultiVectorBase:
-    """``element`` turned by ``turn``."""
-    return turn * element * turn.inverse()
-
-
-show_proof(
-    r"(R * \vec{\mathbf{a}} * R^{-1}) * (R * \vec{\mathbf{b}} * R^{-1})",
-    sandwich(a) * sandwich(b),
-    (
-        r"R * \vec{\mathbf{a}} * (R^{-1} * R) * \vec{\mathbf{b}} * R^{-1}",
-        turn * a * (turn.inverse() * turn) * b * turn.inverse(),
-        r"grouping does not matter",
-    ),
-    (
-        r"R * (\vec{\mathbf{a}} * \vec{\mathbf{b}}) * R^{-1}",
-        sandwich(a * b),
-        r"$R^{-1} * R = 1$",
-    ),
-)
+proofs.rotation_keeps_the_product(R=turn, a=a, b=b)
 
 # %% [markdown]
 # **So it keeps every dot, and turns every wedge.** Split the product into its number
@@ -1717,13 +997,7 @@ show_proof(
 # **Check:** the dot.
 
 # %%
-# twin: GacalcProofs.G3.sandwich_preserves_scalarProduct
-show_equal(
-    r"(R * \vec{\mathbf{a}} * R^{-1}) \cdot (R * \vec{\mathbf{b}} * R^{-1})",
-    sandwich(a).dot(sandwich(b)).scalar_part(),
-    a.dot(b).scalar_part(),
-    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}",
-)
+checks.rotation_keeps_the_dot(R=turn, a=a, b=b)
 
 # %% [markdown]
 # ### One rotation after another
@@ -1732,21 +1006,7 @@ show_equal(
 
 # %%
 after: Versor = G.symbolic_multivector(prefix="s").even_part()
-# twin: GacalcProofs.G3.sandwich_comp
-show_proof(
-    r"S * (R * \vec{\mathbf{x}} * R^{-1}) * S^{-1}",
-    after * (turn * x * turn.inverse()) * after.inverse(),
-    (
-        r"(S * R) * \vec{\mathbf{x}} * (R^{-1} * S^{-1})",
-        (after * turn) * x * (turn.inverse() * after.inverse()),
-        r"grouping does not matter",
-    ),
-    (
-        r"(S * R) * \vec{\mathbf{x}} * (S * R)^{-1}",
-        (after * turn) * x * (after * turn).inverse(),
-        r"the inverse of a product is in the other order",
-    ),
-)
+proofs.one_rotation_after_another(S=after, R=turn, x=x)
 
 # %% [markdown]
 # **And $S * R$ is again a number plus an area,** so two turns in different planes are
@@ -1829,8 +1089,6 @@ sympy.Matrix(Frame((v_1, v_2, v_3)).coefficients())
 
 # %%
 reciprocal_p: Vector = (q ^ w) * volume.inverse()
-reciprocal_q: Vector = (w ^ p) * volume.inverse()
-reciprocal_w: Vector = (p ^ q) * volume.inverse()
 
 # %% [markdown]
 # **It is perpendicular to the other two, and its dot with $\vec{\mathbf{p}}$ is
@@ -1846,20 +1104,10 @@ reciprocal_w: Vector = (p ^ q) * volume.inverse()
 # **Check,** with the dual of the plane, before dividing by $V$:
 
 # %%
-# twin: GacalcProofs.G3.dot_recip_kronecker
-show_equal(
-    r"\vec{\mathbf{p}} \cdot ((\vec{\mathbf{q}} \wedge \vec{\mathbf{w}}) * I^{-1})",
-    p.dot((q ^ w) * I_inverse).scalar_part(),
-    (volume * I_inverse).scalar_part(),
-    "V",
-)
+checks.reciprocal_reads_its_own_vector(p=p, q=q, w=w, volume=volume)
 
 # %%
-show_equal(
-    r"\vec{\mathbf{q}} \cdot ((\vec{\mathbf{q}} \wedge \vec{\mathbf{w}}) * I^{-1})",
-    q.dot((q ^ w) * I_inverse).scalar_part(),
-    0,
-)
+checks.reciprocal_ignores_the_others(q=q, w=w)
 
 # %%
 reciprocal_figures.space(
@@ -1880,15 +1128,7 @@ reciprocal_figures.space(
 # **Check:** put the three coordinates back together.
 
 # %%
-# twin: GacalcProofs.G3.reconstruct
-show_equal(
-    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{p}}^1) * \vec{\mathbf{p}} + (\vec{\mathbf{x}} \cdot \vec{\mathbf{q}}^1) * \vec{\mathbf{q}} + (\vec{\mathbf{x}} \cdot \vec{\mathbf{w}}^1) * \vec{\mathbf{w}}",
-    G.from_real(x.dot(reciprocal_p).scalar_part()) * p
-    + G.from_real(x.dot(reciprocal_q).scalar_part()) * q
-    + G.from_real(x.dot(reciprocal_w).scalar_part()) * w,
-    x,
-    r"\vec{\mathbf{x}}",
-)
+checks.coordinates_from_the_reciprocal_frame(x=x, q=q, w=w, p=p)
 
 # %% [markdown]
 # **In gacalc** it is a `Frame`, and the map from coordinates to the vector is a
