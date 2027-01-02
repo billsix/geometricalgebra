@@ -12,6 +12,12 @@ the `git log` and `tasks/archive/` for the older history.
 
 ## [Unreleased]
 
+### Changed
+
+- **`nbdisplay.show_equal` and `equality_chain_latex` raise `ValueError` when no side
+  can be printed.** A chain whose values are all too wide to print displayed an empty
+  equation. Give both sides a name: `show_equal("L", left, right, "R")`.
+
 ## [0.4.0] — 2026-12-31
 
 ### Changed

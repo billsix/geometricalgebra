@@ -49,6 +49,30 @@ def test_one_name_is_enough_when_the_ends_print_alike() -> None:
     assert equality_chain_latex("L", 2 * e_1, 2 * e_1).count("=") == 1
 
 
+def _too_wide_to_print() -> G:
+    """A product of three general elements, whose coefficients fill many lines."""
+    left: G
+    middle: G
+    right: G
+    left, middle, right = (
+        G.symbolic_multivector(n=2, prefix=letter) for letter in "abc"
+    )
+    return (left * middle) * right
+
+
+def test_sides_too_wide_to_print_need_two_names() -> None:
+    wide: G = _too_wide_to_print()
+    with pytest.raises(ValueError, match="name both sides"):
+        equality_chain_latex(wide, wide)
+    with pytest.raises(ValueError, match="name both sides"):
+        equality_chain_latex("L", wide, wide)
+
+
+def test_two_names_stand_for_sides_too_wide_to_print() -> None:
+    wide: G = _too_wide_to_print()
+    assert equality_chain_latex("L", wide, wide, "R") == "L = R"
+
+
 def test_a_long_chain_is_one_flat_block_with_a_row_for_each_blade() -> None:
     total: sympy.Expr = sum(sympy.symbols("b:z"), start=sympy.Symbol("a"))
     left: Vector = (

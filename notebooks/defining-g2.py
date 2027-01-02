@@ -396,7 +396,7 @@ B * (C * D)
 # They are equal:
 
 # %%
-show_equal((B * C) * D, B * (C * D))
+show_equal("(B * C) * D", (B * C) * D, B * (C * D), "B * (C * D)")
 
 # %% [markdown]
 # So we may write a product of several elements with no parentheses at all. (Lean proves
