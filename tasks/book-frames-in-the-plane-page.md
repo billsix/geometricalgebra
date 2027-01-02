@@ -32,8 +32,9 @@ means his decision, and if yes the page, its notebook, the nodes and `make docs`
 - Lean names that exist: `GacalcProofs.G2.recip1_eq_normal_div`,
   `invReciprocal_frameMap`, `peelLast_eq_coordinate`.
 - It follows the outline's "2D first, 3D second" (`tasks/reference/book-outline.md`).
-- `tasks/frame-qr-2d-q-flips-for-a-clockwise-frame.md` concerns the same notebook and
-  should be done first or with it.
+- `notebooks/frame-qr-2d.py` states when its `Q` is a rotation and when it also flips
+  (`tasks/archive/2027/01/02/frame-qr-2d-q-flips-for-a-clockwise-frame.md`); the page
+  needs the same condition.
 
 ## Plan (if accepted)
 
