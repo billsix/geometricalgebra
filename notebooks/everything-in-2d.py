@@ -5,7 +5,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.6
+#       jupytext_version: 1.19.8
 #   kernelspec:
 #     display_name: Python 3 (ipykernel)
 #     language: python
@@ -4922,7 +4922,7 @@ show_equal(frame.coefficients()[1][0], coordinate_1(b_turned) / coordinate_1(a_t
 # **As matrices.** A linear map is known by where it sends $\vec{\mathbf{e}}_1$ and
 # $\vec{\mathbf{e}}_2$; write those two vectors as the columns of a matrix. The frame's
 # map $f$ has the columns $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$:
-
+#
 #
 # **Why** two vectors are enough: every $\vec{\mathbf{x}}$ is
 # $x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2$, and a linear map sends that
@@ -5017,7 +5017,7 @@ show_equal(
 # **A shear leaves them alone.** A shear moves each point sideways by $k$ times its
 # height. It is the slide of a cell along its base, from "Making the frame
 # perpendicular", done to the whole sheet.
-
+#
 #
 # **Why:** the unit square keeps its base $\vec{\mathbf{e}}_1$, and its other side
 # becomes $\vec{\mathbf{e}}_2 + k * \vec{\mathbf{e}}_1$. Then $\vec{\mathbf{e}}_1
