@@ -1,64 +1,38 @@
 # Book, Part I: four small additions the 2D notebook showed were missing
 
-**Status:** in progress on the branch
-`book-part-one-small-additions-from-the-2d-notebook` (go-ahead: William Emerison Six
-<billsix@gmail.com>, 2027-01-02)
+**Status:** done 2027-01-02 (go-ahead: William Emerison Six <billsix@gmail.com>,
+2027-01-02)
 
-**Priority:** 5
-
-**Difficulty:** 3
-
-**Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-26.
+**Asked for by:** William Emerison Six <billsix@gmail.com>, 2026-12-26
 
 **Source:** `tasks/archive/2026/12/26/everything-in-2d-and-the-book.md`, "Unit 2",
 proposals 2, 4, 7 and 8; `tasks/review/2026/12/26/repo-review.md` §3.2 F20
 
-## BLUF
+**Commit:** `f9266111`
 
-Four additions to existing Part I pages, each an equation or a few short sections, taken
-from comparing `notebooks/everything-in-2d.py` with the book. Done means the four pages
-say what is listed below, the dependency graph has the one new node, and `make docs`
-passes.
+Comparing `notebooks/everything-in-2d.py` with the book gave four additions to Part I.
+Each page's companion notebook checks what the page gained.
 
-## Context
+- **Rotations add their angles.** `book/docs/proof-rotate-from-a-to-b.rst` already
+  derived it; it now names it and labels it `eq-rotations-add`, with the Lean theorem
+  `rot_add` and the graph node `rotation_adds_angles`.
+- **The plane's angle has a sign.** `book/docs/product-from-projection.rst` reads it
+  from the dot product and the wedge's number (`eq-signed-angle`), between `-π` and `π`.
+  The angle without a sign stays in `angle-in-any-dimension.rst`.
+- **The rotor is an exponential.** `book/docs/geometric-product.rst` names it
+  (`eq-rotor-exponential`, Lean `expBivector_eq_fullAngleRotor`), and
+  `blade-square-sign.rst` refers to that equation. The notebook's check takes a positive
+  angle, because `exp` measures the area's size and sympy keeps `|θ|` for a symbol whose
+  sign it does not know.
+- **Operations on a general element.** `book/docs/defining-g2.rst` has four short
+  sections: one grade at a time, the reverse, the size, and the inverse. The last says
+  that reverse over size squared is the inverse of a vector, a bivector or a versor, and
+  not of `1 + e_1`.
 
-- The comparison and the full wording of each proposal: the source task, "Unit 2". The
-  maintainer accepted these four as one task (2026-12-26).
-- The graph: `book/docs/proof-dependencies.dot`, checked by
-  `python tools/check_proof_graph.py`. Teaching order:
-  `tasks/reference/teaching-order-and-dependencies.md`. Voice and notation:
-  `tasks/reference/book-notebook-teaching-style.md` and `CLAUDE.md`.
-- Each page has a companion notebook of the same name in `notebooks/`; a claim added to
-  a page gets its check there, as a chain (`show_equal`).
+**Checked:** the format gate, the fast tests, the notebook type check, the proof graph,
+the companion notebooks, and the book's web and PDF builds.
 
-## Plan
+## Decision
 
-1. **Rotations add their angles** (proposal 2, corrected). The source task said Part I
-   never states this. It does: `book/docs/proof-rotate-from-a-to-b.rst`, section "The
-   collapse", derives it, without a label and without a node. So: give that equation a
-   label, add the node `rotation_adds_angles` to the graph with Lean name `rot_add`
-   (`proofs/GacalcProofs/Rotation2D.lean`), and decide where the node sits (question 1).
-2. **The plane's angle is signed, and there is exactly one** (proposal 4). In
-   `book/docs/product-from-projection.rst`, after `eq-angle-measure`: two sentences and
-   one equation reading the angle from the dot and the wedge's number, between `-π` and
-   `π`. No new node (`angle_area` covers it). The unsigned statement in
-   `angle-in-any-dimension.rst` stays.
-3. **Operations on a general element** (proposal 7). In `book/docs/defining-g2.rst`,
-   four short sections: the grade `r` part, the reverse, the size of any element, the
-   inverse as reverse over size squared. Each ends with a link to its reference
-   notebook. No node: these are definitions. The versor definition finding in §3.3 of
-   the review touched the same page and is corrected (2026-12-27,
-   `tasks/archive/2026/12/27/fix-false-statements-on-reader-pages.md`): the page's
-   parenthesis now says its versors are the products of an even number of vectors.
-4. **Name the exponential** (proposal 8). In `book/docs/geometric-product.rst`, where
-   the full-angle rotor is introduced: one sentence and one equation naming it
-   `e^{θ * I}`, so `blade-square-sign.rst`'s "the exponential map that builds rotors"
-   refers to something the reader has met.
-5. Companion notebooks: add the matching cells. Gates: the format gate, `make test`,
-   `make check-notebooks`, and `make docs` where a book page or figure changed;
-   `make ci-local` before the merge request.
-
-## Decisions
-
-- `rotation_adds_angles` stays on `proof-rotate-from-a-to-b`, where it is derived, and
-  no page moves (William Emerison Six <billsix@gmail.com>, 2027-01-02).
+`rotation_adds_angles` stays on `proof-rotate-from-a-to-b`, where it is derived, and no
+page moves (William Emerison Six <billsix@gmail.com>, 2027-01-02).
