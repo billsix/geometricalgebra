@@ -3616,16 +3616,15 @@ show_equal(
 # ## The same operations, as products
 #
 # Each is the operation already drawn, so there is no new picture, and each check
-# subtracts the one built by rotating.
+# compares it with the one built by rotating.
 #
-# **Projection, $(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$, and
-# rejection, $(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$.**
+# ### Projection and rejection
 #
-# **Why:**
-# $\vec{\mathbf{x}} = \vec{\mathbf{x}} * \vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = (\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1} + (\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$.
-# The first part is a number times $\vec{\mathbf{a}}$. The second is a number times
-# $I * \vec{\mathbf{a}}$, a quarter turn of $\vec{\mathbf{a}}$, so it is across. There
-# is only one such split.
+# **Projection is $(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$,
+# and rejection is
+# $(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}$.** These are
+# Hestenes' formulas (page 18). Each says: multiply by $\vec{\mathbf{a}}$, keep one
+# grade, and multiply by $\vec{\mathbf{a}}^{-1}$ to come back.
 
 # %%
 projection: Vector = (x.dot(a) * a.inverse()).simplified()
@@ -3636,45 +3635,431 @@ projection_product_figures.product(
     a=a, x=x, a_inverse=a.inverse(), projection=projection, values=values
 )
 
-# %% [markdown]
-# **Check.** This formula is gacalc's definition of `project`.
-
-# %%
-show_equal(
-    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-    projection,
-    project(onto=a)(x),
-    r"\operatorname{proj}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
-)
-
 # %%
 rejection: Vector = ((x ^ a) * a.inverse()).simplified()
 rejection
 
 # %% [markdown]
-# **Check.** This formula is gacalc's definition of `reject`.
+# **The two add back to $\vec{\mathbf{x}}$.** Multiplying by $\vec{\mathbf{a}}$ and
+# then by $\vec{\mathbf{a}}^{-1}$ changes nothing, and the dot and the wedge are the
+# two parts of the product in between:
+
+# %%
+# twin: GacalcProofs.Gn.project_add_reject
+show_proof(
+    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1} + (\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+    x.dot(a) * a.inverse() + (x ^ a) * a.inverse(),
+    (
+        r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}} + \vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+        (x.dot(a) + (x ^ a)) * a.inverse(),
+        r"the product distributes over a sum",
+    ),
+    (
+        r"(\vec{\mathbf{x}} * \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+        (x * a) * a.inverse(),
+        r"the dot plus the wedge is the product",
+    ),
+    (
+        r"\vec{\mathbf{x}} * (\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1})",
+        x * (a * a.inverse()),
+        r"grouping does not matter",
+    ),
+    (r"\vec{\mathbf{x}}", x, r"$\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = 1$"),
+)
+
+# %% [markdown]
+# **But why is the first one the part along $\vec{\mathbf{a}}$, and the second the
+# part across?** Split $\vec{\mathbf{x}}$ into the two parts already built by
+# rotating: $\vec{\mathbf{p}}$ along $\vec{\mathbf{a}}$, and $\vec{\mathbf{r}}$
+# perpendicular to it. Then follow each part through the formula. Two facts from "The
+# geometric product" do the work:
+#
+# - $\vec{\mathbf{p}}$ is parallel to $\vec{\mathbf{a}}$, so
+#   $\vec{\mathbf{p}} \wedge \vec{\mathbf{a}} = 0$ and
+#   $\vec{\mathbf{p}} * \vec{\mathbf{a}}$ is all dot, a number;
+# - $\vec{\mathbf{r}}$ is perpendicular to $\vec{\mathbf{a}}$, so
+#   $\vec{\mathbf{r}} \cdot \vec{\mathbf{a}} = 0$ and
+#   $\vec{\mathbf{r}} * \vec{\mathbf{a}}$ is all wedge, an area.
+
+# %%
+x_along: Vector = project(onto=a)(x)
+x_across: Vector = reject(away_from=a)(x)
+show(x_along * a, x_across * a)
+
+# %% [markdown]
+# **The dot keeps $\vec{\mathbf{p}}$ and loses $\vec{\mathbf{r}}$:**
+
+# %%
+# twin: GacalcProofs.G2.project_line_add
+show_proof(
+    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+    x.dot(a) * a.inverse(),
+    (
+        r"((\vec{\mathbf{p}} + \vec{\mathbf{r}}) \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+        (x_along + x_across).dot(a) * a.inverse(),
+        r"$\vec{\mathbf{x}}$ is the sum of its two parts",
+    ),
+    (
+        r"(\vec{\mathbf{p}} \cdot \vec{\mathbf{a}} + \vec{\mathbf{r}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+        (x_along.dot(a) + x_across.dot(a)) * a.inverse(),
+        r"the dot distributes over a sum",
+    ),
+    (
+        r"(\vec{\mathbf{p}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+        x_along.dot(a) * a.inverse(),
+        r"$\vec{\mathbf{r}}$ is perpendicular to $\vec{\mathbf{a}}$",
+    ),
+    (
+        r"(\vec{\mathbf{p}} * \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+        (x_along * a) * a.inverse(),
+        r"$\vec{\mathbf{p}}$ is parallel to $\vec{\mathbf{a}}$, so the product is all dot",
+    ),
+    (
+        r"\vec{\mathbf{p}} * (\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1})",
+        x_along * (a * a.inverse()),
+        r"grouping does not matter",
+    ),
+    (r"\vec{\mathbf{p}}", x_along, r"$\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = 1$"),
+)
+
+# %% [markdown]
+# **The wedge keeps $\vec{\mathbf{r}}$ and loses $\vec{\mathbf{p}}$:**
+
+# %%
+# twin: GacalcProofs.G2.reject_line_add
+show_proof(
+    r"(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+    (x ^ a) * a.inverse(),
+    (
+        r"((\vec{\mathbf{p}} + \vec{\mathbf{r}}) \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+        ((x_along + x_across) ^ a) * a.inverse(),
+        r"$\vec{\mathbf{x}}$ is the sum of its two parts",
+    ),
+    (
+        r"(\vec{\mathbf{p}} \wedge \vec{\mathbf{a}} + \vec{\mathbf{r}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+        ((x_along ^ a) + (x_across ^ a)) * a.inverse(),
+        r"the wedge distributes over a sum",
+    ),
+    (
+        r"(\vec{\mathbf{r}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+        (x_across ^ a) * a.inverse(),
+        r"$\vec{\mathbf{p}}$ is parallel to $\vec{\mathbf{a}}$",
+    ),
+    (
+        r"(\vec{\mathbf{r}} * \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+        (x_across * a) * a.inverse(),
+        r"$\vec{\mathbf{r}}$ is perpendicular to $\vec{\mathbf{a}}$, so the product is all wedge",
+    ),
+    (
+        r"\vec{\mathbf{r}} * (\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1})",
+        x_across * (a * a.inverse()),
+        r"grouping does not matter",
+    ),
+    (r"\vec{\mathbf{r}}", x_across, r"$\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = 1$"),
+)
+
+# %% [markdown]
+# **Read by grades,** each part leaves grade $1$ and comes back to it, by a different
+# road:
+#
+# | | times $\vec{\mathbf{a}}$ | grade | then times $\vec{\mathbf{a}}^{-1}$ | grade |
+# | -- | -- | -- | -- | -- |
+# | $\vec{\mathbf{p}}$, along | the grades meet and cancel | $0$ | a number times a vector | $1$ |
+# | $\vec{\mathbf{r}}$, across | the grades add | $2$ | an area times a vector in its plane | $1$ |
+#
+# So the grade after the first step is a label saying which part is which. Keeping
+# grade $0$ picks out $\vec{\mathbf{p}}$, and keeping grade $2$ picks out
+# $\vec{\mathbf{r}}$.
+#
+# **Down to coordinates,** from the formula alone:
+
+# %%
+x_coordinate_1: Real = coordinate_1(x)
+x_coordinate_2: Real = coordinate_2(x)
+# twin: GacalcProofs.Gn.project_vec
+# twin: GacalcProofs.Gn.Dim2.project_coords
+show_proof(
+    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+    x.dot(a) * a.inverse(),
+    (
+        r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \left(\frac{1}{|\vec{\mathbf{a}}|^2} * \vec{\mathbf{a}}\right)",
+        x.dot(a) * (G.from_real(1 / a.magnitude_squared()) * a),
+        r"the inverse of a vector",
+    ),
+    (
+        r"\frac{\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}}{|\vec{\mathbf{a}}|^2} * \vec{\mathbf{a}}",
+        G.from_real(x.dot(a).scalar_part() / a.magnitude_squared()) * a,
+        r"two numbers in front make one",
+    ),
+    (
+        r"\frac{x_1 * a_1 + x_2 * a_2}{a_1^2 + a_2^2} * (a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2)",
+        G.from_real((x_coordinate_1 * a_1 + x_coordinate_2 * a_2) / (a_1**2 + a_2**2))
+        * (G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2),
+        r"everything in coordinates",
+    ),
+)
+
+# %%
+# twin: GacalcProofs.Gn.Dim2.reject_coords
+show_proof(
+    r"(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+    (x ^ a) * a.inverse(),
+    (
+        r"((x_1 * a_2 - x_2 * a_1) * I) * \left(\frac{1}{|\vec{\mathbf{a}}|^2} * \vec{\mathbf{a}}\right)",
+        (G.from_real(x_coordinate_1 * a_2 - x_coordinate_2 * a_1) * e_12)
+        * (G.from_real(1 / a.magnitude_squared()) * a),
+        r"the wedge in coordinates, and the inverse",
+    ),
+    (
+        r"\frac{x_1 * a_2 - x_2 * a_1}{|\vec{\mathbf{a}}|^2} * (I * \vec{\mathbf{a}})",
+        G.from_real(
+            (x_coordinate_1 * a_2 - x_coordinate_2 * a_1) / a.magnitude_squared()
+        )
+        * (e_12 * a),
+        r"numbers move to the front",
+    ),
+    (
+        r"\frac{x_1 * a_2 - x_2 * a_1}{a_1^2 + a_2^2} * (a_2 * \vec{\mathbf{e}}_1 - a_1 * \vec{\mathbf{e}}_2)",
+        G.from_real((x_coordinate_1 * a_2 - x_coordinate_2 * a_1) / (a_1**2 + a_2**2))
+        * (G.from_real(a_2) * e_1 - G.from_real(a_1) * e_2),
+        r"$I * \vec{\mathbf{e}}_1 = -\vec{\mathbf{e}}_2$ and $I * \vec{\mathbf{e}}_2 = \vec{\mathbf{e}}_1$",
+    ),
+)
+
+# %% [markdown]
+# The last vector is $\vec{\mathbf{a}}$ turned a quarter, so the whole is
+# perpendicular to $\vec{\mathbf{a}}$, as it has to be.
+#
+# **Check.** The first formula is gacalc's definition of `project`, and the second its
+# definition of `reject`:
+
+# %%
+show_equal(
+    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+    projection,
+    a.project(onto=a)(x),
+    r"\text{gacalc's projection}",
+)
 
 # %%
 show_equal(
     r"(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
     rejection,
-    reject(away_from=a)(x),
-    r"\operatorname{rej}_{\vec{\mathbf{a}}}(\vec{\mathbf{x}})",
+    a.reject(away_from=a)(x),
+    r"\text{gacalc's rejection}",
 )
 
 # %% [markdown]
-# **Reflection, $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$.**
+# ### Swapping two perpendicular factors
 #
-# **Why:** write $\vec{\mathbf{x}} = \vec{\mathbf{p}} + \vec{\mathbf{r}}$, along and
-# across. $\vec{\mathbf{a}} * \vec{\mathbf{p}} = \vec{\mathbf{p}} * \vec{\mathbf{a}}$,
-# both orders being the same dot. $\vec{\mathbf{a}} \cdot \vec{\mathbf{r}} = 0$, so
-# $\vec{\mathbf{a}} * \vec{\mathbf{r}} = \vec{\mathbf{a}} \wedge \vec{\mathbf{r}} = -(\vec{\mathbf{r}} * \vec{\mathbf{a}})$.
-# Then
-# $\vec{\mathbf{a}} * (\vec{\mathbf{p}} + \vec{\mathbf{r}}) * \vec{\mathbf{a}}^{-1} = (\vec{\mathbf{p}} - \vec{\mathbf{r}}) * \vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = \vec{\mathbf{p}} - \vec{\mathbf{r}}$.
+# **Two perpendicular vectors that stand side by side in a product can be swapped, at
+# the price of a minus sign.** Take $\vec{\mathbf{u}}$ and $\vec{\mathbf{v}}$
+# perpendicular:
+
+# %%
+first_factor: Vector = a
+second_factor: Vector = G.from_real(k) * rotate_90_degrees()(a)
+# twin: GacalcProofs.G2.swap_adjacent
+show_proof(
+    r"\vec{\mathbf{x}} * (\vec{\mathbf{u}} * \vec{\mathbf{v}}) * \vec{\mathbf{b}}",
+    x * (first_factor * second_factor) * b,
+    (
+        r"\vec{\mathbf{x}} * (\vec{\mathbf{u}} \cdot \vec{\mathbf{v}} + \vec{\mathbf{u}} \wedge \vec{\mathbf{v}}) * \vec{\mathbf{b}}",
+        x * (first_factor.dot(second_factor) + (first_factor ^ second_factor)) * b,
+        r"the product is the dot plus the wedge",
+    ),
+    (
+        r"\vec{\mathbf{x}} * (\vec{\mathbf{u}} \wedge \vec{\mathbf{v}}) * \vec{\mathbf{b}}",
+        x * (first_factor ^ second_factor) * b,
+        r"perpendicular, so the dot is $0$",
+    ),
+    (
+        r"-1 * (\vec{\mathbf{x}} * (\vec{\mathbf{v}} \wedge \vec{\mathbf{u}}) * \vec{\mathbf{b}})",
+        -1 * (x * (second_factor ^ first_factor) * b),
+        r"swapping flips the sign of the wedge",
+    ),
+    (
+        r"-1 * (\vec{\mathbf{x}} * (\vec{\mathbf{v}} * \vec{\mathbf{u}}) * \vec{\mathbf{b}})",
+        -1 * (x * (second_factor * first_factor) * b),
+        r"the dot is $0$, so the wedge is the product",
+    ),
+)
+
+# %% [markdown]
+# **This is the one move behind longer products:** swap neighbors until two equal
+# vectors stand side by side, and then they are a number.
+#
+# **The projection onto the whole plane is everything.** Let
+# $B = \vec{\mathbf{u}} * \vec{\mathbf{v}}$, an area in the plane. Hestenes' formula
+# is the same one, $(\vec{\mathbf{x}} \cdot B) * B^{-1}$. Write
+# $\vec{\mathbf{x}} = s * \vec{\mathbf{u}} + t * \vec{\mathbf{v}}$ and multiply each
+# part by $B$. The part along $\vec{\mathbf{u}}$ meets its partner at once:
+
+# %%
+# twin: GacalcProofs.G2.left_mul_mul
+show_proof(
+    r"\vec{\mathbf{u}} * (\vec{\mathbf{u}} * \vec{\mathbf{v}})",
+    first_factor * (first_factor * second_factor),
+    (
+        r"(\vec{\mathbf{u}} * \vec{\mathbf{u}}) * \vec{\mathbf{v}}",
+        (first_factor * first_factor) * second_factor,
+        r"grouping does not matter",
+    ),
+    (
+        r"|\vec{\mathbf{u}}|^2 * \vec{\mathbf{v}}",
+        G.from_real(first_factor.magnitude_squared()) * second_factor,
+        r"a vector times itself is its length squared",
+    ),
+)
+
+# %% [markdown]
+# and the part along $\vec{\mathbf{v}}$ needs one swap first:
+
+# %%
+# twin: GacalcProofs.G2.right_mul_mul
+show_proof(
+    r"\vec{\mathbf{v}} * (\vec{\mathbf{u}} * \vec{\mathbf{v}})",
+    second_factor * (first_factor * second_factor),
+    (
+        r"-1 * \vec{\mathbf{v}} * (\vec{\mathbf{v}} * \vec{\mathbf{u}})",
+        -1 * (second_factor * (second_factor * first_factor)),
+        r"swap $\vec{\mathbf{u}}$ and $\vec{\mathbf{v}}$",
+    ),
+    (
+        r"-1 * (\vec{\mathbf{v}} * \vec{\mathbf{v}}) * \vec{\mathbf{u}}",
+        -1 * ((second_factor * second_factor) * first_factor),
+        r"grouping does not matter",
+    ),
+    (
+        r"-|\vec{\mathbf{v}}|^2 * \vec{\mathbf{u}}",
+        G.from_real(-second_factor.magnitude_squared()) * first_factor,
+        r"a vector times itself is its length squared",
+    ),
+)
+
+# %% [markdown]
+# Both results are vectors. So $\vec{\mathbf{x}} * B$ is a vector, the grade went down
+# and never up, and all of the product is the dot:
+
+# %%
+B: Bivector = first_factor ^ second_factor
+# twin: GacalcProofs.G2.project_bivector_eq_self
+show_proof(
+    r"(\vec{\mathbf{x}} \cdot B) * B^{-1}",
+    x.dot(B) * B.inverse(),
+    (
+        r"(\vec{\mathbf{x}} * B) * B^{-1}",
+        (x * B) * B.inverse(),
+        r"the product is all dot",
+    ),
+    (
+        r"\vec{\mathbf{x}} * (B * B^{-1})",
+        x * (B * B.inverse()),
+        r"grouping does not matter",
+    ),
+    (r"\vec{\mathbf{x}}", x, r"$B * B^{-1} = 1$"),
+)
+
+# %% [markdown]
+# **And the rejection from the plane is $0$,** because $\vec{\mathbf{x}} \wedge B$
+# would be grade $3$, and the plane has no third direction for it. In space it does,
+# and then the rejection from a plane is the height above it.
+
+# %%
+# twin: GacalcProofs.G2.reject_bivector_eq_zero
+show_equal(r"(\vec{\mathbf{x}} \wedge B) * B^{-1}", (x ^ B) * B.inverse(), 0)
+
+# %% [markdown]
+# **Projecting any element onto $\vec{\mathbf{a}}$** goes grade by grade (Hestenes,
+# page 18, equations 2.9a to 2.9c). A number has no direction to lose, so it stays.
+# The vector part is projected as above. An area does not fit on a line, so its
+# projection is $0$.
+#
+# **Check:**
+
+# %%
+# twin: GacalcProofs.G2.project
+show_equal(
+    r"\text{gacalc's projection of } C",
+    C.project(onto=a)(C),
+    C.r_vector_part(0) + project(onto=a)(C.r_vector_part(1)),
+    r"\langle C \rangle_0 + \operatorname{proj}_{\vec{\mathbf{a}}}(\langle C \rangle_1)",
+)
+
+# %% [markdown]
+# ### Reflection
+#
+# **Reflection is $\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}$.**
+# Follow the same two parts. $\vec{\mathbf{p}}$ is parallel to $\vec{\mathbf{a}}$ and
+# passes it unchanged; $\vec{\mathbf{r}}$ is perpendicular to $\vec{\mathbf{a}}$ and
+# passes it with a minus sign:
+
+# %%
+# twin: GacalcProofs.Gn.sandwich_vec
+show_proof(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}",
+    a * x * a.inverse(),
+    (
+        r"\vec{\mathbf{a}} * (\vec{\mathbf{p}} + \vec{\mathbf{r}}) * \vec{\mathbf{a}}^{-1}",
+        a * (x_along + x_across) * a.inverse(),
+        r"$\vec{\mathbf{x}}$ is the sum of its two parts",
+    ),
+    (
+        r"(\vec{\mathbf{a}} * \vec{\mathbf{p}} + \vec{\mathbf{a}} * \vec{\mathbf{r}}) * \vec{\mathbf{a}}^{-1}",
+        (a * x_along + a * x_across) * a.inverse(),
+        r"the product distributes over a sum",
+    ),
+    (
+        r"(\vec{\mathbf{p}} * \vec{\mathbf{a}} - \vec{\mathbf{r}} * \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
+        (x_along * a - x_across * a) * a.inverse(),
+        r"$\vec{\mathbf{p}}$ passes $\vec{\mathbf{a}}$; $\vec{\mathbf{r}}$ swaps with a minus",
+    ),
+    (
+        r"(\vec{\mathbf{p}} - \vec{\mathbf{r}}) * (\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1})",
+        (x_along - x_across) * (a * a.inverse()),
+        r"take $\vec{\mathbf{a}}$ out on the right, and regroup",
+    ),
+    (
+        r"\vec{\mathbf{p}} - \vec{\mathbf{r}}",
+        x_along - x_across,
+        r"$\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = 1$",
+    ),
+)
+
+# %% [markdown]
+# The part along is kept and the part across is flipped, which is what reflecting
+# across $\vec{\mathbf{a}}$ means.
 
 # %%
 reflection: Vector = (a * x * a.inverse()).simplified()
 reflection
+
+# %% [markdown]
+# **With the projection alone,** and then in coordinates:
+
+# %%
+# twin: GacalcProofs.Gn.reflect_vec
+# twin: GacalcProofs.Gn.Dim2.reflect_coords
+show_proof(
+    r"\vec{\mathbf{p}} - \vec{\mathbf{r}}",
+    x_along - x_across,
+    (
+        r"\vec{\mathbf{p}} - (\vec{\mathbf{x}} - \vec{\mathbf{p}})",
+        x_along - (x - x_along),
+        r"the rejection is the rest of $\vec{\mathbf{x}}$",
+    ),
+    (r"2 * \vec{\mathbf{p}} - \vec{\mathbf{x}}", 2 * x_along - x, r"collect"),
+    (
+        r"2 * \frac{x_1 * a_1 + x_2 * a_2}{a_1^2 + a_2^2}"
+        r" * (a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2) - (x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2)",
+        G.from_real(
+            2 * (x_coordinate_1 * a_1 + x_coordinate_2 * a_2) / (a_1**2 + a_2**2)
+        )
+        * (G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2)
+        - (G.from_real(x_coordinate_1) * e_1 + G.from_real(x_coordinate_2) * e_2),
+        r"the projection in coordinates",
+    ),
+)
 
 # %% [markdown]
 # **Check:**
@@ -3688,6 +4073,8 @@ show_equal(
 )
 
 # %% [markdown]
+# ### Rotation
+#
 # **Rotation from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$,
 # $\vec{\mathbf{x}} * \vec{\mathbf{a}} * \vec{\mathbf{b}} / (|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|)$.**
 #
@@ -4130,6 +4517,40 @@ show_equal(
     -1 * x,
     r"-1 * \vec{\mathbf{x}}",
 )
+
+# %% [markdown]
+# **A sandwich keeps the dot and the wedge of any two vectors,** so it keeps every
+# length, every angle and every signed area. Let $W$ be any number plus area that is
+# not zero, and sandwich two vectors:
+
+# %%
+# twin: GacalcProofs.G2.sandwich_preserves_scalarProduct
+# twin: GacalcProofs.G2.sandwich_preserves_wedge
+W: Versor = z
+show_proof(
+    r"(W * \vec{\mathbf{x}} * W^{-1}) * (W * \vec{\mathbf{b}} * W^{-1})",
+    (W * x * W.inverse()) * (W * b * W.inverse()),
+    (
+        r"W * \vec{\mathbf{x}} * (W^{-1} * W) * \vec{\mathbf{b}} * W^{-1}",
+        W * x * (W.inverse() * W) * b * W.inverse(),
+        r"grouping does not matter",
+    ),
+    (
+        r"W * (\vec{\mathbf{x}} * \vec{\mathbf{b}}) * W^{-1}",
+        W * (x * b) * W.inverse(),
+        r"$W^{-1} * W = 1$",
+    ),
+    (
+        r"(\vec{\mathbf{x}} * \vec{\mathbf{b}}) * (W * W^{-1})",
+        (x * b) * (W * W.inverse()),
+        r"two numbers plus areas commute, as complex numbers do",
+    ),
+    (r"\vec{\mathbf{x}} * \vec{\mathbf{b}}", x * b, r"$W * W^{-1} = 1$"),
+)
+
+# %% [markdown]
+# The product did not change, so neither did its number, the dot, nor its area, the
+# wedge.
 
 # %% [markdown]
 # ## A frame
@@ -4599,65 +5020,83 @@ a_dual: Vector = a * I_inverse
 a_dual
 
 # %% [markdown]
+# **In coordinates:**
+
+# %%
+# twin: GacalcProofs.Gn.Dim2.dual_coords
+show_proof(
+    r"\vec{\mathbf{a}} * I^{-1}",
+    a * I_inverse,
+    (
+        r"-1 * (\vec{\mathbf{a}} * I)",
+        -1 * (a * e_12),
+        r"$I * I = -1$, so $I^{-1} = -I$",
+    ),
+    (
+        r"-1 * (a_1 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 + a_2 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)",
+        -1
+        * (G.from_real(a_1) * (e_1 * e_1 * e_2) + G.from_real(a_2) * (e_2 * e_1 * e_2)),
+        r"$\vec{\mathbf{a}}$ in coordinates, and distribute",
+    ),
+    (
+        r"-1 * (a_1 * \vec{\mathbf{e}}_2 - a_2 * \vec{\mathbf{e}}_1)",
+        -1 * (G.from_real(a_1) * e_2 - G.from_real(a_2) * e_1),
+        r"$\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1 = 1$; swap once, then $\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_2 = 1$",
+    ),
+    (
+        r"a_2 * \vec{\mathbf{e}}_1 - a_1 * \vec{\mathbf{e}}_2",
+        G.from_real(a_2) * e_1 - G.from_real(a_1) * e_2,
+        r"multiply by $-1$",
+    ),
+)
+
+# %% [markdown]
 # **It is $\vec{\mathbf{a}}$'s quarter turn the other way, so it has
 # $\vec{\mathbf{a}}$'s length.**
 #
 # **Why:** $I^{-1} = -I$, and $I$ on the right is the quarter turn.
 #
-# **Check:** the dual plus the quarter turn.
-
-# %%
-a_dual + rotate_90_degrees()(a)
-
-# %% [markdown]
-# **It is perpendicular to $\vec{\mathbf{a}}$.** The cosine of the angle between them is
-#
-# $$\cos(\theta) = \frac{\vec{\mathbf{a}} \cdot (\vec{\mathbf{a}} * I^{-1})}{|\vec{\mathbf{a}}| * |\vec{\mathbf{a}} * I^{-1}|}$$
-#
-# and the dot product is the grade 0 part of the geometric product,
-# $\langle \vec{\mathbf{a}} * (\vec{\mathbf{a}} * I^{-1}) \rangle_0$. Regroup, by
-# associativity:
-#
-# $$\vec{\mathbf{a}} * (\vec{\mathbf{a}} * I^{-1}) = (\vec{\mathbf{a}} * \vec{\mathbf{a}}) * I^{-1} = |\vec{\mathbf{a}}|^2 * I^{-1}$$
-#
-# The left side:
-
-# %%
-(a * a_dual).simplified()
-
-# %% [markdown]
-# The right side:
-
-# %%
-(G.from_real(a.magnitude_squared()) * I_inverse).simplified()
-
-# %% [markdown]
 # **Check:**
 
 # %%
 show_equal(
-    r"\vec{\mathbf{a}} * \vec{\mathbf{a}}^{*}",
-    a * a_dual,
-    G.from_real(a.magnitude_squared()) * I_inverse,
-    r"|\vec{\mathbf{a}}|^2 * I^{-1}",
+    r"\vec{\mathbf{a}} * I^{-1}",
+    a_dual,
+    -1 * rotate_90_degrees()(a),
+    r"-1 * R_{\pi/2}(\vec{\mathbf{a}})",
 )
 
 # %% [markdown]
-# A number times $I^{-1}$ is all area, so its grade 0 part is $0$:
+# **It is perpendicular to $\vec{\mathbf{a}}$.** Nothing in the proof needs a
+# coordinate. The dot of two vectors is the number in their product, and that product
+# has no number in it:
 
 # %%
-(a * a_dual).r_vector_part(0)
+show_proof(
+    r"\vec{\mathbf{a}} \cdot (\vec{\mathbf{a}} * I^{-1})",
+    a.dot(a_dual),
+    (
+        r"\langle \vec{\mathbf{a}} * (\vec{\mathbf{a}} * I^{-1}) \rangle_0",
+        (a * (a * I_inverse)).r_vector_part(0),
+        r"the dot of two vectors is the grade $0$ part of their product",
+    ),
+    (
+        r"\langle (\vec{\mathbf{a}} * \vec{\mathbf{a}}) * I^{-1} \rangle_0",
+        ((a * a) * I_inverse).r_vector_part(0),
+        r"grouping does not matter",
+    ),
+    (
+        r"\langle |\vec{\mathbf{a}}|^2 * I^{-1} \rangle_0",
+        (G.from_real(a.magnitude_squared()) * I_inverse).r_vector_part(0),
+        r"a vector times itself is its length squared",
+    ),
+    (r"0", 0, r"a number times an area is all area: it has no grade $0$ part"),
+)
 
 # %% [markdown]
-# The top of the fraction is $0$ and the bottom,
-# $|\vec{\mathbf{a}}| * |\vec{\mathbf{a}}|$, is not:
-
-# %%
-cos_theta: Real = a.dot(a_dual).scalar_part() / (a.magnitude() * a_dual.magnitude())
-cos_theta
-
-# %% [markdown]
-# so $\cos(\theta) = 0$: a right angle.
+# **So the cosine of the angle between them is $0$,** a right angle: the cosine is
+# that dot over $|\vec{\mathbf{a}}| * |\vec{\mathbf{a}} * I^{-1}|$, which is
+# $|\vec{\mathbf{a}}|^2$ and not zero.
 
 # %%
 dual_figures.dual(a=a, a_dual=a_dual, values=values)
