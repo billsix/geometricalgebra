@@ -453,13 +453,14 @@ theorem orthogonal_second_factor {a b : G3} (ha : IsVector a) (hb : IsVector b)
   have han := magnitudeSquared_ne_zero_of_wedge_left ha hb hB
   have hv := isVector_reject ha hb han
   have hdaa : dot a a ≠ zero := by
-    rw [dot_ne_zero_iff ha ha, ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]; exact han
-  refine ⟨hv, fun h0 => hB ?_, ?_, scalarProduct b a / scalarProduct a a, ?_⟩
+    rw [dot_ne_zero_iff ha ha, scalarProduct, mul_vec_self ha]; exact han
+  obtain ⟨k, hk⟩ : ∃ k : ℝ, project a b = smul k a := ⟨_, project_vec_eq ha hb⟩
+  refine ⟨hv, fun h0 => hB ?_, ?_, k, ?_⟩
   · rw [← mul_reject_eq_wedge ha hb han, ← reject_vec_eq ha hb han, magnitudeSquared_mul_of_vectors ha hv, h0,
       MulZeroClass.mul_zero]
   · rw [reject_vec_eq ha hb han]
     exact dot_eq_zero_symm (hb.sub (isVector_project ha hb)) ha (reject_perp_dot ha hb hdaa)
-  · rw [reject_vec_eq ha hb han, project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha]
+  · rw [reject_vec_eq ha hb han, hk]
     simp only [add, sub, smul]; ext <;> ring
 
 -- twin: GacalcProofs.G3.project_reject_wedge_plane
