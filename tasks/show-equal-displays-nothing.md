@@ -1,6 +1,7 @@
 # `show_equal` displays nothing when neither side can be printed
 
-**Status:** proposed — needs go-ahead
+**Status:** approved (William Emerison Six <billsix@gmail.com>, 2027-01-01), not
+started; after `tasks/archive/2027/01/01/lean-audit-g1-g2-g3-against-gn.md`
 
 **Priority:** 3
 
@@ -69,6 +70,9 @@ the sentence above promised an equality. Decide what such a call should show, ma
 5. Run every notebook that calls `show_equal`; the format gate, `make test`,
    `make check-notebooks`, `make docs`.
 
-## Open questions
+## Decisions
 
-1. Raise (recommended), or print `(too long to print)` between the names?
+1. **An empty chain raises `ValueError`,** as the plan recommends. The maintainer
+   approved fixing the six cells on 2027-01-01 without choosing between raising and
+   printing `(too long to print)`; the recommendation is taken, and it is his to
+   overrule.

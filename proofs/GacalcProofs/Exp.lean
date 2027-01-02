@@ -51,7 +51,8 @@ end G2
 
 namespace G3
 
-/-- `exp(θ*e₁₂)` in 𝒢₃ by the closed form `cos(θ)*1 + sin(θ)*e₁₂` (the `e₁₂` plane; `(e₁₂)² = −1`). -/
+/-- `exp(θ*e₁₂)` in 𝒢₃ by the closed form `cos(θ)*1 + sin(θ)*e₁₂` (the `e₁₂` plane; `(e₁₂)² = −1`).
+    It is `Gn.expBlade` of `θ*e₁₂` in coordinates (`Gn.toG3_expBlade_e12`). -/
 noncomputable def expBivector12 (θ : ℝ) : G3 :=
   add (smul (Real.cos θ) one) (smul (Real.sin θ) e_12)
 

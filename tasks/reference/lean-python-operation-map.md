@@ -61,7 +61,8 @@ operations whose coordinate forms are in files those two do not import).
 | `abs_sin` |  | `absSin` (`GnAngle.lean`) | — / `absSin` (`Trig.lean`) | `toG2_absSin`, `toG3_absSin`, all | complete |
 | `is_orthogonal_to` |  | `Perp` (the Pythagorean form) | theorems only (`perp_iff_mul_eq_wedge`) | none | coordinates: a predicate, stated as theorems |
 | `is_parallel_to` |  | none | theorems only (`wedge_eq_zero_iff_parallel`) | none | coordinates: a predicate, stated as theorems |
-| `project` |  | `project` | — / `project` | `toG2_project`, `toG3_project`, all | complete |
+| `max_grade` |  | `maxGrade` | — / `maxGrade` | `toG2_maxGrade`, `toG3_maxGrade`, all | complete |
+| `project` | p. 18, 2.9a–2.9c | `project` | — / `project` | `toG2_project`, `toG3_project`, all | complete |
 | `reject` |  | `reject` | — / `reject` | `toG2_reject`, `toG3_reject`, all | complete |
 | `reflect` |  | `reflect` | — / `reflect` | `toG2_reflect`, `toG3_reflect`, all | complete |
 | `sandwich` |  | `sandwich` | — / `sandwich` (`Sandwich.lean`) | `toG2_sandwich`, `toG3_sandwich`, all | complete |
@@ -91,8 +92,8 @@ operations whose coordinate forms are in files those two do not import).
 | -- | -- | -- | -- | -- | -- |
 | `reciprocal_frame` | p. 28, 3.7 | `reciprocalVector` of a list and an index, with `outerList` (`GnOperations.lean`) | — / `recip1`, `recip2` / `recip1`, `recip2`, `recip3` | `toG2_recip1`, `toG2_recip2`, `toG3_recip1`, `toG3_recip2`, `toG3_recip3`, all | complete |
 | `prefix_blades`, `all_wedged_except_the_kth` | p. 27, 3.1 | `outerList` of a prefix, or of the list with one vector erased (`GnOperations.lean`) | written out | by `rfl`, inside the `toG2_recip1` … `toG3_recip3` chains | complete; no definition of their own in the coordinate files |
-| `make_orthogonal_frame` and its two Hestenes forms | p. 27 | none | `reject` of each vector, written out | none | no `Gn` |
-| `Frame.to_invertible_function` (`forward`, the two inverses) |  | `frameMap`, `invReciprocal` of a frame `Fin n → Gn n`; none for the peel | — / `frameMap`, `invReciprocal`, `peelLast`, `peelMid`, `peelFirst`, `invPeel` | `toG2_frameMap`, `toG2_invReciprocal`, `toG3_frameMap`, `toG3_invReciprocal`, all | the peel inverse has no `Gn` form; it needs the orthogonal frame in `Gn` first |
+| `make_orthogonal_frame` and its two Hestenes forms | p. 27, 3.1–3.2 | `orthogonalFrame` (one at a time), `orthogonalVector` (the span at once), `orthogonalVectorHestenes`, `orthogonalVectorHestenesInverse` | `reject` of each vector, written out | `toG2_orthogonalFrame`, `toG3_orthogonalFrame`, `toG2_orthogonalVector_one`, `toG3_orthogonalVector_one`, `toG3_orthogonalVector_two`, and the same for the Hestenes forms, all | complete |
+| `Frame.to_invertible_function` (`forward`, the two inverses) |  | `frameMap`, `invReciprocal`, `invPeel` of a frame `Fin n → Gn n`, `peelCoordinates` of a list | — / `frameMap`, `invReciprocal`, `peelLast`, `peelMid`, `peelFirst`, `invPeel` | `toG2_frameMap`, `toG2_invReciprocal`, `toG3_frameMap`, `toG3_invReciprocal`, `toG2_invPeel`, `toG3_invPeel`, `peelCoordinates_eq_peel_toG2`, `peelCoordinates_eq_peel_toG3`, all | complete |
 | `are_linearly_independent`, `is_frame` | p. 27 | none (`wedgeList … ≠ 0` in statements) | `magnitudeSquared (wedge a1 a2) ≠ 0` in statements | none | a predicate, stated as hypotheses |
 
 ## Lean definitions with no Python operation
@@ -101,28 +102,35 @@ The natural-basis constructions (`rotPlane`, `rot90`, `rotXY`, `rotXZ`, `rotYZ`,
 `alignNB`, `unalignNB`, `projectNB`, `rejectNB`, `rejectNBByRotation`, `vecReject`,
 `reduceToPlane`, `rotateFromToProj`) are the book's bootstrap and are in coordinates on
 purpose (`tasks/reference/reduction-to-natural-basis.md`); Python has their twins in
-`naturalbasis.py`. `project_plane` and `inner_vb` (`Projection3D.lean`), `projRotation`,
-`planeRotor`, `segmentMidpoint`, `comb`, `vol3`, `evenVersor`, `IsEvenVersor`,
-`IsRotor`, the angle-built rotations of `Rotation2D.lean`, the general inverse of
-`GeneralInverse.lean`, `scaleNonUniform`, and the Mathlib bridges are Lean's own
-helpers. `Gn` has `involute` (the grade involution; `G2.involute` and `G3.involute` in
-`GeneralInverse.lean`, tied by `toG2_involute` and `toG3_involute`), `Perp`, `wedgeVec`
-and `vec` with no Python method of the same name.
+`naturalbasis.py`. `segmentMidpoint`, `comb`, `vol3`, `evenVersor`, the angle-built
+rotations of `Rotation2D.lean`, the general inverse of `GeneralInverse.lean`,
+`scaleNonUniform`, and the Mathlib bridges are Lean's own helpers. `Gn` has `involute`
+(the grade involution; `G2.involute` and `G3.involute` in `GeneralInverse.lean`, tied by
+`toG2_involute` and `toG3_involute`), `Perp`, `wedgeVec` and `vec` with no Python method
+of the same name.
+
+`unitPlane` and `planeRotor` are defined in `Gn` and in `G3` (`toG3_unitPlane`,
+`toG3_planeRotor`); Python builds both inside `plane_rotation`. `Gn.IsEven` and
+`Gn.IsRotor` are `IsEvenVersor` and `IsRotor` of `G2` and `G3` for any dimension
+(`isEven_iff_isEvenVersor_toG2`, `isRotor_iff_isRotor_toG2` and the `toG3` two).
+`projRotation` is `transforms.projection_rotation` (`toG2_projRotation`,
+`toG3_projRotation`), and `project_plane` is the projection onto a plane by its normal
+(`toG3_project_plane`).
+
+`project` has a form with no cases, `(A⌋B)*B⁻¹` with the left contraction. It is a
+theorem in `Gn` (`project_eq_leftContraction_mul_inverse`, for a `B` of one grade with
+an inverse), and the definition is the book's three cases. The maintainer may want the
+one line as the definition later; the theorem is then what shows the two agree.
 
 ## What the table says
 
-- **`project` differs from Python's** on a scalar part and on a grade above the blade's,
-  in `Gn`, `G2` and `G3` alike; the ties hold, and the formula is the open question of
-  `tasks/lean-audit-g1-g2-g3-against-gn.md` (record:
-  `tasks/review/2027/01/01/lean-g1-g2-g3-against-gn.md`, finding 1).
-- **Complete:** every operation but the ones the next items name: a `Gn` definition, and
-  a tie to each coordinate form that exists.
+- **Complete:** every operation but the two the third item names: a `Gn` definition, and
+  a tie to each coordinate form that exists. `python tools/check_lean_gn_ties.py` counts
+  the coordinate definitions with no tie and no exemption; there are none.
 - **No tie is narrower than its two ends:** where both definitions take every
   multivector, so does the theorem that ties them.
-- **No `Gn` definition** for 2 groups: the orthogonal frame (`make_orthogonal_frame` and
-  its two Hestenes forms), and the peel inverse of a frame's map, which is built on it.
-  `is_r_vector` (homogeneous of some one grade) and the scalar case of `exp` have no
-  Lean form at all.
+- **No Lean form at all** for `is_r_vector` (homogeneous of some one grade) and the
+  scalar case of `exp`.
 - **Names:** each Lean definition has its Python name in the casing of the Lean files
   (`absSin` for `abs_sin`, `magnitudeSquared` for `magnitude_squared`).
 - **`G1`** has the algebra and its ties, and none of the operations of the later files.

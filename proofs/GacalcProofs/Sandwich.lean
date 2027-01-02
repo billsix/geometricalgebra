@@ -23,7 +23,9 @@ def evenVersor (s c : ℝ) : G2 := ⟨s, 0, 0, c⟩
 
 /-- `R` is an **even versor** (grades 0 and 2): its vector part vanishes — how "`R` is an even versor"
     is stated for an arbitrary `R : G2` (no versor subtype). An even versor need **not** be unit length;
-    a *rotor* is a unit even versor — `IsRotor`, below. -/
+    a *rotor* is a unit even versor — `IsRotor`, below. It is
+    `Gn.IsEven` in coordinates (`Gn.isEven_iff_isEvenVersor_toG2`): in 𝒢₂ every nonzero even
+    multivector is a product of vectors, so "even" and "versor" agree, as they do not from 𝒢₄ on. -/
 def IsEvenVersor (R : G2) : Prop := R.c1 = 0 ∧ R.c2 = 0
 
 /-- An even versor is the `evenVersor` of its own scalar and bivector coordinates — the bridge to the
@@ -146,7 +148,8 @@ theorem mul_inverse_self_of_isEvenVersor {R : G2} (hR : IsEvenVersor R) (hr : ma
     (`magnitudeSquared_ne_zero_of_isRotor` discharges its `|R|² ≠ 0` guard); the headline
     `sandwich_eq_reverse_sandwich_of_isRotor` rewrites the inverse form into the reverse form. -/
 
-/-- `R` is a **rotor**: an even versor of unit squared magnitude. -/
+/-- `R` is a **rotor**: an even versor of unit squared magnitude. It is
+    `Gn.IsRotor` in coordinates (`Gn.isRotor_iff_isRotor_toG2`). -/
 def IsRotor (R : G2) : Prop := IsEvenVersor R ∧ magnitudeSquared R = 1
 
 /-- A rotor is invertible, `|R|² = 1 ≠ 0` — discharges the guard of every `sandwich_preserves_*`. -/
@@ -283,7 +286,9 @@ def evenVersor (s c12 c13 c23 : ℝ) : G3 := ⟨s, 0, 0, 0, c12, c13, c23, 0⟩
 
 /-- `R` is an **even versor** (grades 0 and 2): its vector and pseudoscalar parts vanish — how "`R` is an
     even versor" is stated for an arbitrary `R : G3`. An even versor need **not** be unit length; a *rotor*
-    is a unit even versor — `IsRotor`, below. -/
+    is a unit even versor — `IsRotor`, below. It is
+    `Gn.IsEven` in coordinates (`Gn.isEven_iff_isEvenVersor_toG3`): in 𝒢₃ every nonzero even
+    multivector is a product of vectors, so "even" and "versor" agree, as they do not from 𝒢₄ on. -/
 def IsEvenVersor (R : G3) : Prop := R.c1 = 0 ∧ R.c2 = 0 ∧ R.c3 = 0 ∧ R.c123 = 0
 
 /-- An even versor is the `evenVersor` of its own scalar and bivector coordinates — the bridge to the
@@ -466,7 +471,8 @@ theorem mul_inverse_self_of_isEvenVersor {R : G3} (hR : IsEvenVersor R) (hr : ma
     (`magnitudeSquared_ne_zero_of_isRotor` discharges its `|R|² ≠ 0` guard); the headline
     `sandwich_eq_reverse_sandwich_of_isRotor` rewrites the inverse form into the reverse form. -/
 
-/-- `R` is a **rotor**: an even versor of unit squared magnitude. -/
+/-- `R` is a **rotor**: an even versor of unit squared magnitude. It is
+    `Gn.IsRotor` in coordinates (`Gn.isRotor_iff_isRotor_toG3`). -/
 def IsRotor (R : G3) : Prop := IsEvenVersor R ∧ magnitudeSquared R = 1
 
 /-- A rotor is invertible, `|R|² = 1 ≠ 0` — discharges the guard of every `sandwich_preserves_*`. -/

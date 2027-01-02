@@ -86,6 +86,6 @@ theorem dot_cross_eq_signedVolume {a b c : G3}
   rw [scalarProduct, cross, dual, ← GacalcProofs.G3.mul_assoc]
   show (dual (mul a (wedge b c))).s = _
   rw [dual_s, mul_biv_eq_inner_add_wedge ha (isBivector_wedge hb hc), signedVolume, wedge_assoc]
-  simp only [add, inner_vb, vec, _root_.zero_add]
+  simp only [add, (isVector_inner_of_isBivector ha (isBivector_wedge hb hc)).2.2.2.2, _root_.zero_add]
 
 end GacalcProofs.G3

@@ -440,6 +440,27 @@ theorem reject_plane_eq_iterated {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVe
   simp only [scalarProduct_vec]
   simp only [sub, smul, vec]
   ext <;> simp only <;> field_simp <;> simp only [det3, crossSq] <;> ring
+
+/-- **Rejecting one vector at a time is rejecting the plane:** `a₃` with `a₁` rejected, and then
+    `w₂ = reject a₁ a₂` rejected from what is left, is `a₃` with the plane `a₁ ∧ a₂` rejected. The left
+    side is the third vector of `Gn.orthogonalFrame` (`Gn.toG3_orthogonalFrame`), the right side that
+    of `Gn.orthogonalVector` (`Gn.toG3_orthogonalVector_two`). -/
+theorem reject_reject_eq_reject_wedge {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hA : magnitudeSquared (vol3 a1 a2 a3) ≠ 0) :
+    reject (reject a1 a2) (reject a1 a3) = reject (wedge a1 a2) a3 := by
+  have hn := (frame_nonzero ha1 ha2 ha3 hA).2
+  have hw := isVector_reject ha1 ha2 hn
+  have h3 := isVector_reject ha1 ha3 hn
+  obtain ⟨hperp, -, hwn⟩ := reject_line_facts ha1 ha2 ha3 hA
+  rw [dot_eq_zero_iff hw ha1] at hperp
+  -- the part of `a₃` along `a₁` is perpendicular to `w₂`, so `w₂` sees only `a₃`
+  have hsame : scalarProduct (reject a1 a3) (reject a1 a2) = scalarProduct a3 (reject a1 a2) := by
+    rw [reject_vec_eq ha1 ha3 hn, scalarProduct_sub_left, project_vec_eq ha1 ha3, scalarProduct_smul_left,
+      scalarProduct_comm a1 (reject a1 a2), hperp]
+    ring
+  rw [reject_vec_eq hw h3 hwn, reject_plane_eq_iterated ha1 ha2 ha3 hA, project_vec_eq hw h3,
+    project_vec_eq hw ha3, dot_s_vec h3 hw, dot_s_vec ha3 hw, hsame, reject_vec_eq ha1 ha3 hn]
+
 /-- **The peel reads each coordinate the way `frame.py` does** (3D). `peel` computes `x_last` as
     `coordinate(y, v=a₃, m=w₃) = (w₃·y)/(w₃·a₃)`; the proofs' `peelLast` divides by `|w₃|²`. They agree
     because `w₃·a₃ = |w₃|²` (`reject_plane_facts`). -/

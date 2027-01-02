@@ -32,12 +32,12 @@ namespace GacalcProofs.G2
 
 /-- **Projection through the product.** For vectors `a` and `b`, the projection of
     `b` onto `a` is the scalar `b·a` times `a⁻¹`: `proj_a b = (b·a)*a⁻¹`. Here `b·a` is `scalarProduct b a`, the
-    scalar part of the geometric product `b*a`: the definition of `project` has the inner product
-    `inner b a`, which for two vectors is that number (`inner_vec`). -/
+    scalar part of the geometric product `b*a`: the projection of a vector has the inner product
+    `inner b a` (`project_of_isVector`), which for two vectors is that number (`inner_vec`). -/
 theorem project_eq_dot_mul_inverse {a b : G2} (ha : IsVector a) (hb : IsVector b) :
     project a b = mul (dot b a) (inverse a) := by
   rw [dot_vec hb ha]
-  rw [project, inner_vec hb ha]
+  rw [project_of_isVector hb, inner_vec hb ha]
 
 -- twin: GacalcProofs.G2.mul_project_eq_dot
 /-- **The dot product is `a` times the projection of `b` onto `a`:** `a*proj_a b = a·b`. The

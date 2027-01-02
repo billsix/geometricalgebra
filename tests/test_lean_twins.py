@@ -249,7 +249,7 @@ def test_the_dot_of_two_vectors_is_their_scalar_product(
     )
 
 
-# twin: GacalcProofs.G3.inner_vb_eq_inner
+# twin: GacalcProofs.G3.inner_eq_rVectorPart_one
 def test_the_dot_of_a_vector_and_a_plane_is_the_vector_part() -> None:
     a: g3.Vector = g3.G.symbolic_vector(prefix="a")
     B: g3.Bivector = g3.G.symbolic_bivector(prefix="B")

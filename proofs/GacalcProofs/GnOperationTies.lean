@@ -819,6 +819,54 @@ theorem toG3_expBlade {B : Gn 3} (hB : IsBivector B) :
     rw [← toG3_magnitude, G3.magnitude, hsq]
   rw [expBlade, hmag, toG3_add, toG3_smul, toG3_smul, toG3_one, G3.expBivectorGeneral, ← hcoords]
 
+/-- The exponential of `θ*e₁₂` in 𝒢₃ crosses to `G3.expBivector12 θ`. Its magnitude is `|θ|`, and
+    the sign of `θ` cancels between `sin(|θ|)` and `|θ|`. -/
+theorem toG3_expBlade_e12 (θ : ℝ) :
+    toG3 (expBlade (θ • e ({0, 1} : Blade 3))) = G3.expBivector12 θ := by
+  have hmag : magnitude (θ • e ({0, 1} : Blade 3)) = |θ| := by
+    rw [← toG3_magnitude, toG3_smul, toG3_e12, G3.magnitude, ← Real.sqrt_sq_eq_abs]
+    congr 1
+    simp [G3.magnitudeSquared, G3.smul, G3.e_12, G3.mul_table, G3.reverse_table]
+    ring
+  rw [expBlade, hmag, toG3_add, toG3_smul, toG3_smul, toG3_smul, toG3_one, toG3_e12, Real.cos_abs]
+  rcases eq_or_ne θ 0 with rfl | hθ
+  · ext <;> simp [G3.expBivector12, G3.add, G3.smul, G3.one, G3.e_12]
+  · have h : Real.sin |θ| / |θ| * θ = Real.sin θ := by
+      rcases abs_cases θ with ⟨h, _⟩ | ⟨h, _⟩ <;> rw [h]
+      · field_simp
+      · rw [Real.sin_neg]
+        field_simp
+    ext <;> simp [G3.expBivector12, G3.add, G3.smul, G3.one, G3.e_12, h]
+
+/-! ## The unit bivector of a plane, and its half-angle rotor -/
+
+-- chain
+/-- The unit bivector of the plane of two vectors crosses to `G3.unitPlane`. -/
+theorem toG3_unitPlane (a b : Gn 3) : toG3 (unitPlane a b) = G3.unitPlane (toG3 a) (toG3 b) := by
+  calc toG3 (unitPlane a b)
+    -- the definition: the wedge, normalized
+    _ = toG3 (normalize (outer a b)) := rfl
+    -- `normalize` becomes that of `G3`
+    _ = G3.normalize (toG3 (outer a b)) := by rw [toG3_normalize]
+    -- and the outer product the wedge of `G3`
+    _ = G3.normalize (G3.wedge (toG3 a) (toG3 b)) := by rw [toG3_outer]
+    -- which is the definition there
+    _ = G3.unitPlane (toG3 a) (toG3 b) := rfl
+
+-- chain
+/-- The half-angle rotor of a plane crosses to `G3.planeRotor`. -/
+theorem toG3_planeRotor (θ : ℝ) (i : Gn 3) : toG3 (planeRotor θ i) = G3.planeRotor θ (toG3 i) := by
+  calc toG3 (planeRotor θ i)
+    -- the definition
+    _ = toG3 (Real.cos (θ / 2) • 1 + (-Real.sin (θ / 2)) • i) := rfl
+    -- a sum and its multiples become those of `G3`
+    _ = G3.add (G3.smul (Real.cos (θ / 2)) (toG3 1)) (G3.smul (-Real.sin (θ / 2)) (toG3 i)) := rfl
+    -- and so does 1
+    _ = G3.add (G3.smul (Real.cos (θ / 2)) G3.one) (G3.smul (-Real.sin (θ / 2)) (toG3 i)) := by
+        rw [toG3_one]
+    -- which is the definition there
+    _ = G3.planeRotor θ (toG3 i) := rfl
+
 /-! ## The grade involution and the rotor sandwich -/
 
 /-- The grade involution crosses to `G2.involute`: a sign on the two vector coefficients. -/
@@ -862,6 +910,236 @@ theorem toG3_rotorSandwich (R A : Gn 3) :
     _ = G3.mul (G3.mul (toG3 R) (toG3 A)) (G3.reverse (toG3 R)) := by rw [toG3_reverse]
     -- which is the definition there
     _ = G3.rotorSandwich (toG3 R) (toG3 A) := rfl
+
+/-! ## The orthogonal frame, and the inverse by peeling -/
+
+/-- The orthogonal frame of 2 vectors in `G2`. -/
+theorem toG2_orthogonalFrame (a1 a2 : Gn 2) :
+    (orthogonalFrame [a1, a2]).map toG2 = [toG2 a1, G2.reject (toG2 a1) (toG2 a2)] := by
+  simp [orthogonalFrame, toG2_reject]
+
+/-- The orthogonal frame of 3 vectors in `G3`: the third is rejected from the first two in turn. -/
+theorem toG3_orthogonalFrame (a1 a2 a3 : Gn 3) :
+    (orthogonalFrame [a1, a2, a3]).map toG3 =
+      [toG3 a1, G3.reject (toG3 a1) (toG3 a2),
+        G3.reject (G3.reject (toG3 a1) (toG3 a2)) (G3.reject (toG3 a1) (toG3 a3))] := by
+  simp [orthogonalFrame, toG3_reject]
+
+/-- The second orthogonal vector of a frame of 2. -/
+theorem toG2_orthogonalVector_one (a1 a2 : Gn 2) :
+    toG2 (orthogonalVector [a1, a2] 1) = G2.reject (toG2 a1) (toG2 a2) := toG2_reject a1 a2
+
+/-- The second orthogonal vector of a frame of 3. -/
+theorem toG3_orthogonalVector_one (a1 a2 a3 : Gn 3) :
+    toG3 (orthogonalVector [a1, a2, a3] 1) = G3.reject (toG3 a1) (toG3 a2) := toG3_reject a1 a2
+
+/-- The third orthogonal vector of a frame of 3: the plane of the first two is rejected. -/
+theorem toG3_orthogonalVector_two (a1 a2 a3 : Gn 3) :
+    toG3 (orthogonalVector [a1, a2, a3] 2) =
+      G3.reject (G3.wedge (toG3 a1) (toG3 a2)) (toG3 a3) := by
+  rw [show orthogonalVector [a1, a2, a3] 2 = reject (outer a1 a2) a3 from rfl, toG3_reject, toG3_outer]
+
+/-- Hestenes' second vector of a frame of 2, the left side of `G2.hestenes_second`. -/
+theorem toG2_orthogonalVectorHestenes_one (a1 a2 : Gn 2) :
+    toG2 (orthogonalVectorHestenes [a1, a2] 1) =
+      G2.mul (G2.reverse (toG2 a1)) (G2.wedge (toG2 a1) (toG2 a2)) := by
+  rw [show orthogonalVectorHestenes [a1, a2] 1 = reverse a1 * outer a1 a2 from rfl, toG2_mul,
+    toG2_reverse, toG2_outer]
+
+/-- Hestenes' third vector of a frame of 3, the left side of `G3.hestenes_third`. -/
+theorem toG3_orthogonalVectorHestenes_two (a1 a2 a3 : Gn 3) :
+    toG3 (orthogonalVectorHestenes [a1, a2, a3] 2) =
+      G3.mul (G3.reverse (G3.wedge (toG3 a1) (toG3 a2))) (G3.vol3 (toG3 a1) (toG3 a2) (toG3 a3)) := by
+  rw [show orthogonalVectorHestenes [a1, a2, a3] 2
+      = reverse (outer a1 a2) * outer (outer a1 a2) a3 from rfl, toG3_mul, toG3_reverse, toG3_outer,
+    toG3_outer, toG3_outer, G3.vol3]
+
+/-- The second vector with the inverse, of a frame of 2, the left side of
+    `G2.hestenes_inverse_second`. -/
+theorem toG2_orthogonalVectorHestenesInverse_one (a1 a2 : Gn 2) :
+    toG2 (orthogonalVectorHestenesInverse [a1, a2] 1) =
+      G2.mul (G2.inverse (toG2 a1)) (G2.wedge (toG2 a1) (toG2 a2)) := by
+  rw [show orthogonalVectorHestenesInverse [a1, a2] 1 = inverse a1 * outer a1 a2 from rfl, toG2_mul,
+    toG2_inverse, toG2_outer]
+
+/-- The third vector with the inverse, of a frame of 3, the left side of
+    `G3.hestenes_inverse_third`. -/
+theorem toG3_orthogonalVectorHestenesInverse_two (a1 a2 a3 : Gn 3) :
+    toG3 (orthogonalVectorHestenesInverse [a1, a2, a3] 2) =
+      G3.mul (G3.inverse (G3.wedge (toG3 a1) (toG3 a2))) (G3.vol3 (toG3 a1) (toG3 a2) (toG3 a3)) := by
+  rw [show orthogonalVectorHestenesInverse [a1, a2, a3] 2
+      = inverse (outer a1 a2) * outer (outer a1 a2) a3 from rfl, toG3_mul, toG3_inverse, toG3_outer,
+    toG3_outer, toG3_outer, G3.vol3]
+
+/-- **The peel's coordinates in 𝒢₂** are `G2.peelFirst` and `G2.peelLast`. -/
+theorem peelCoordinates_eq_peel_toG2 (a1 a2 y : Gn 2) :
+    peelCoordinates [a1, a2] 2 y =
+      [G2.peelFirst (toG2 a1) (toG2 a2) (toG2 y), G2.peelLast (toG2 a1) (toG2 a2) (toG2 y)] := by
+  have h2 : scalarProduct (orthogonalVector [a1, a2] 1) y / magnitudeSquared (orthogonalVector [a1, a2] 1)
+      = G2.peelLast (toG2 a1) (toG2 a2) (toG2 y) := by
+    rw [G2.peelLast, ← toG2_orthogonalVector_one, toG2_scalarProduct, toG2_magnitudeSquared]
+  have h1 : scalarProduct a1 (y - G2.peelLast (toG2 a1) (toG2 a2) (toG2 y) • a2) / magnitudeSquared a1
+      = G2.peelFirst (toG2 a1) (toG2 a2) (toG2 y) := by
+    rw [G2.peelFirst, ← toG2_smul, ← toG2_sub, toG2_scalarProduct, toG2_magnitudeSquared]
+  rw [← h1, ← h2]
+  rfl
+
+/-- **The peel's coordinates in 𝒢₃** are `G3.peelFirst`, `G3.peelMid` and `G3.peelLast`. -/
+theorem peelCoordinates_eq_peel_toG3 (a1 a2 a3 y : Gn 3) :
+    peelCoordinates [a1, a2, a3] 3 y =
+      [G3.peelFirst (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y),
+        G3.peelMid (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y),
+        G3.peelLast (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y)] := by
+  have h3 : scalarProduct (orthogonalVector [a1, a2, a3] 2) y
+        / magnitudeSquared (orthogonalVector [a1, a2, a3] 2)
+      = G3.peelLast (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) := by
+    rw [G3.peelLast, ← toG3_orthogonalVector_two, toG3_scalarProduct, toG3_magnitudeSquared]
+  have h2 : scalarProduct (orthogonalVector [a1, a2, a3] 1)
+          (y - G3.peelLast (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) • a3)
+        / magnitudeSquared (orthogonalVector [a1, a2, a3] 1)
+      = G3.peelMid (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) := by
+    rw [G3.peelMid, ← toG3_orthogonalVector_one a1 a2 a3, ← toG3_smul, ← toG3_sub, toG3_scalarProduct,
+      toG3_magnitudeSquared]
+  have h1 : scalarProduct a1 (y - G3.peelLast (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) • a3
+          - G3.peelMid (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) • a2) / magnitudeSquared a1
+      = G3.peelFirst (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) := by
+    rw [G3.peelFirst, ← toG3_smul, ← toG3_sub, ← toG3_smul, ← toG3_sub, toG3_scalarProduct,
+      toG3_magnitudeSquared]
+  rw [← h1, ← h2, ← h3]
+  rfl
+
+/-- The inverse by peeling crosses to `G2.invPeel`. -/
+theorem toG2_invPeel (a1 a2 y : Gn 2) :
+    toG2 (invPeel ![a1, a2] y) = G2.invPeel (toG2 a1) (toG2 a2) (toG2 y) := by
+  rw [invPeel, Fin.sum_univ_two, show List.ofFn ![a1, a2] = [a1, a2] from rfl, peelCoordinates_eq_peel_toG2,
+    G2.invPeel, ← toG2_e1, ← toG2_e2]
+  rfl
+
+/-- The inverse by peeling crosses to `G3.invPeel`. -/
+theorem toG3_invPeel (a1 a2 a3 y : Gn 3) :
+    toG3 (invPeel ![a1, a2, a3] y) = G3.invPeel (toG3 a1) (toG3 a2) (toG3 a3) (toG3 y) := by
+  rw [invPeel, Fin.sum_univ_three, show List.ofFn ![a1, a2, a3] = [a1, a2, a3] from rfl,
+    peelCoordinates_eq_peel_toG3, G3.invPeel, G3.comb, ← toG3_e1, ← toG3_e2, ← toG3_e3]
+  rfl
+
+/-! ## What is built on the projection -/
+
+-- chain
+/-- The rotation built from projection and rejection crosses to `G2.projRotation`. -/
+theorem toG2_projRotation (f t v : Gn 2) :
+    toG2 (projRotation f t v) = G2.projRotation (toG2 f) (toG2 t) (toG2 v) := by
+  calc toG2 (projRotation f t v)
+    -- the definition, and a sum becomes a sum of `G2.lean`
+    _ = G2.add (toG2 (project (outer f t) v * normalize f * normalize t))
+          (toG2 (reject (outer f t) v)) := rfl
+    -- so do the products
+    _ = G2.add (G2.mul (G2.mul (toG2 (project (outer f t) v)) (toG2 (normalize f))) (toG2 (normalize t)))
+          (toG2 (reject (outer f t) v)) := by rw [toG2_mul, toG2_mul]
+    -- and the projection, the rejection, the unit vectors and the plane
+    _ = G2.add (G2.mul (G2.mul (G2.project (G2.wedge (toG2 f) (toG2 t)) (toG2 v)) (G2.normalize (toG2 f)))
+            (G2.normalize (toG2 t)))
+          (G2.reject (G2.wedge (toG2 f) (toG2 t)) (toG2 v)) := by
+        rw [toG2_project, toG2_reject, toG2_normalize, toG2_normalize, toG2_outer]
+    -- which is the definition in `G2.lean`
+    _ = G2.projRotation (toG2 f) (toG2 t) (toG2 v) := rfl
+
+-- chain
+/-- The rotation built from projection and rejection crosses to `G3.projRotation`. -/
+theorem toG3_projRotation (f t v : Gn 3) :
+    toG3 (projRotation f t v) = G3.projRotation (toG3 f) (toG3 t) (toG3 v) := by
+  calc toG3 (projRotation f t v)
+    -- the definition, and a sum becomes a sum of `G3.lean`
+    _ = G3.add (toG3 (project (outer f t) v * normalize f * normalize t))
+          (toG3 (reject (outer f t) v)) := rfl
+    -- so do the products
+    _ = G3.add (G3.mul (G3.mul (toG3 (project (outer f t) v)) (toG3 (normalize f))) (toG3 (normalize t)))
+          (toG3 (reject (outer f t) v)) := by rw [toG3_mul, toG3_mul]
+    -- and the projection, the rejection, the unit vectors and the plane
+    _ = G3.add (G3.mul (G3.mul (G3.project (G3.wedge (toG3 f) (toG3 t)) (toG3 v)) (G3.normalize (toG3 f)))
+            (G3.normalize (toG3 t)))
+          (G3.reject (G3.wedge (toG3 f) (toG3 t)) (toG3 v)) := by
+        rw [toG3_project, toG3_reject, toG3_normalize, toG3_normalize, toG3_outer]
+    -- which is the definition in `G3.lean`
+    _ = G3.projRotation (toG3 f) (toG3 t) (toG3 v) := rfl
+
+-- chain
+/-- The projection onto a plane by its normal crosses to `G3.project_plane`. -/
+theorem toG3_project_plane (a b c : Gn 3) :
+    toG3 (project_plane a b c) = G3.project_plane (toG3 a) (toG3 b) (toG3 c) := by
+  calc toG3 (project_plane a b c)
+    -- the definition, and a difference becomes one of `G3.lean`
+    _ = G3.sub (toG3 c) (toG3 (project (dual (outer a b)) c)) := rfl
+    -- so do the projection, the dual and the plane
+    _ = G3.sub (toG3 c) (G3.project (G3.dual (G3.wedge (toG3 a) (toG3 b))) (toG3 c)) := by
+        rw [toG3_project, toG3_dual, toG3_outer]
+    -- which is the definition in `G3.lean`
+    _ = G3.project_plane (toG3 a) (toG3 b) (toG3 c) := rfl
+
+/-! ## The even multivector and the rotor -/
+
+/-- **Even in 𝒢₂:** a multivector is its own even part exactly when `G2.IsEvenVersor` says its odd
+    coefficients are 0. -/
+theorem isEven_iff_isEvenVersor_toG2 {R : Gn 2} : IsEven R ↔ G2.IsEvenVersor (toG2 R) := by
+  constructor
+  · intro h
+    have h' : G2.evenPart (toG2 R) = toG2 R := by rw [← toG2_evenPart, h]
+    rw [← h']
+    simp [G2.IsEvenVersor, G2.evenPart, G2.rVectorPart, G2.add, G2.smul, G2.one, G2.e_12]
+  · intro h
+    have h' : toG2 (evenPart R) = toG2 R := by
+      obtain ⟨h1, h2⟩ := h
+      rw [toG2_evenPart]
+      ext <;> simp [G2.evenPart, G2.rVectorPart, G2.add, h1, h2, G2.smul, G2.one, G2.e_12]
+    rw [IsEven, ← ofG2_toG2 (evenPart R), h', ofG2_toG2]
+
+/-- **A rotor in 𝒢₂:** `Gn.IsRotor` is `G2.IsRotor`. Here an even multivector of magnitude 1 has
+    `R*R̃ = 1` and takes vectors to vectors, so `G2.IsRotor` need not ask for either. -/
+theorem isRotor_iff_isRotor_toG2 {R : Gn 2} : IsRotor R ↔ G2.IsRotor (toG2 R) := by
+  constructor
+  · rintro ⟨heven, hunit, -⟩
+    refine ⟨isEven_iff_isEvenVersor_toG2.mp heven, ?_⟩
+    have h : toG2 (R * reverse R) = G2.one := by rw [hunit, toG2_one]
+    rw [toG2_mul, toG2_reverse] at h
+    rw [G2.magnitudeSquared, h]; rfl
+  · intro h
+    refine ⟨isEven_iff_isEvenVersor_toG2.mpr h.1, ?_, fun v hv => ?_⟩
+    · have h' : toG2 (R * reverse R) = toG2 1 := by
+        rw [toG2_mul, toG2_reverse, G2.mul_reverse_self_of_isEvenVersor h.1, h.2, G2.one_smul, toG2_one]
+      rw [← ofG2_toG2 (R * reverse R), h', ofG2_toG2]
+    · have h' := isVector_ofG2 (G2.isVector_rotorSandwich h (isVector_toG2 hv))
+      rwa [← toG2_rotorSandwich, ofG2_toG2] at h'
+
+/-- **Even in 𝒢₃:** a multivector is its own even part exactly when `G3.IsEvenVersor` says its odd
+    coefficients are 0. -/
+theorem isEven_iff_isEvenVersor_toG3 {R : Gn 3} : IsEven R ↔ G3.IsEvenVersor (toG3 R) := by
+  constructor
+  · intro h
+    have h' : G3.evenPart (toG3 R) = toG3 R := by rw [← toG3_evenPart, h]
+    rw [← h']
+    simp [G3.IsEvenVersor, G3.evenPart, G3.rVectorPart, G3.add]
+  · intro h
+    have h' : toG3 (evenPart R) = toG3 R := by
+      obtain ⟨h1, h2, h3, h123⟩ := h
+      rw [toG3_evenPart]
+      ext <;> simp [G3.evenPart, G3.rVectorPart, G3.add, h1, h2, h3, h123]
+    rw [IsEven, ← ofG3_toG3 (evenPart R), h', ofG3_toG3]
+
+/-- **A rotor in 𝒢₃:** `Gn.IsRotor` is `G3.IsRotor`. Here an even multivector of magnitude 1 has
+    `R*R̃ = 1` and takes vectors to vectors, so `G3.IsRotor` need not ask for either. -/
+theorem isRotor_iff_isRotor_toG3 {R : Gn 3} : IsRotor R ↔ G3.IsRotor (toG3 R) := by
+  constructor
+  · rintro ⟨heven, hunit, -⟩
+    refine ⟨isEven_iff_isEvenVersor_toG3.mp heven, ?_⟩
+    have h : toG3 (R * reverse R) = G3.one := by rw [hunit, toG3_one]
+    rw [toG3_mul, toG3_reverse] at h
+    rw [G3.magnitudeSquared, h]; rfl
+  · intro h
+    refine ⟨isEven_iff_isEvenVersor_toG3.mpr h.1, ?_, fun v hv => ?_⟩
+    · have h' : toG3 (R * reverse R) = toG3 1 := by
+        rw [toG3_mul, toG3_reverse, G3.mul_reverse_self_of_isEvenVersor h.1, h.2, G3.one_smul, toG3_one]
+      rw [← ofG3_toG3 (R * reverse R), h', ofG3_toG3]
+    · have h' := isVector_ofG3 (G3.isVector_rotorSandwich h (isVector_toG3 hv))
+      rwa [← toG3_rotorSandwich, ofG3_toG3] at h'
 
 end Gn
 

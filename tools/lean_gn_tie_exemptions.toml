@@ -9,6 +9,7 @@
 sum = "adds a list of terms, so that a long sum is written as a list; in Gn the sum is Mathlib's"
 
 [G2]
+evenVersor = "a constructor: the even multivector with two given coefficients, as vec is for a vector"
 sum = "adds a list of terms, so that a long sum is written as a list; in Gn the sum is Mathlib's"
 rotPlane = "the book's bootstrap: a rotation of two coordinates, in coordinates on purpose (tasks/reference/reduction-to-natural-basis.md)"
 rot90 = "the book's bootstrap: the quarter turn of two coordinates, in coordinates on purpose"
@@ -27,6 +28,7 @@ segmentMidpoint = "a point of a figure, (a + b)/2, written with add and smul"
 scaleNonUniform = "the stretch of the two axes, a coordinate map by definition (Python's scale_non_uniform)"
 
 [G3]
+evenVersor = "a constructor: the even multivector with four given coefficients, as vec is for a vector"
 sum = "adds a list of terms, so that a long sum is written as a list; in Gn the sum is Mathlib's"
 bivector = "a constructor: the bivector with three given coefficients, as vec is for a vector"
 trivector = "a constructor: the trivector with a given coefficient"

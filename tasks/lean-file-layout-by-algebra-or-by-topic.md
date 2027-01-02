@@ -87,7 +87,7 @@ B. **One file per algebra for the definitions, topic files for the theorems.**
 `G1.lean`, `G2.lean`, `G3.lean` and `Gn.lean` each hold every definition of their
 algebra, with the one or two laws a later definition needs; the theorems about each
 topic stay in topic files. A reader finds every definition of `G2` in `G2.lean`. Cost:
-112 of the 194 coordinate definitions are outside the three core files and move into
+113 of the 195 coordinate definitions are outside the three core files and move into
 them, and a definition's first laws move with it where a later definition depends on
 them.
 
@@ -147,8 +147,8 @@ Milestones are written once the layout is chosen.
    by a tool), with a one-line file saying why where `Gn` has nothing to state (the
    natural-basis constructions)? The recommendation is yes.
 4. Should this wait until the audit's repairs
-   (`tasks/lean-audit-g1-g2-g3-against-gn.md`) are done, so that definitions are not
-   moved and changed in the same weeks? The recommendation is yes.
+   (`tasks/archive/2027/01/01/lean-audit-g1-g2-g3-against-gn.md`) are done, so that
+   definitions are not moved and changed in the same weeks? The recommendation is yes.
 5. Are `G1.lean`'s operations to be brought level with `G2` and `G3` as part of this
    (`G1` has the algebra and none of the later operations), or left as they are? The
    recommendation is to leave them: a projection in one dimension teaches nothing.

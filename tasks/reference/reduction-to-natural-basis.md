@@ -368,9 +368,9 @@ rotation collapses to the pure rotor action `v·f̂·t̂` (`projRotation_eq_vec_
 3D construction's degenerate base case, side by side with it. The same structural
 √-handling applies: the one √-bearing identity stays confined to `key_reverse_sq`
 (`|f| * |t| * R̃² = |R|² * (f t)`, closed by `linear_combination` against
-`(|f| * |t|)² = |f|² * |t|²`). The 2D isometry needs only
-`magnitudeSquared f, magnitudeSquared t ≠ 0` (it comes straight from
-`magnitudeSquared_mul_three_vec` + unit `f̂`/`t̂`, independent of route-equivalence).
+`(|f| * |t|)² = |f|² * |t|²`). The 2D theorems take the plane hypothesis
+`magnitudeSquared (f∧t) ≠ 0`, as the 3D ones do, and the isometry comes straight from
+`magnitudeSquared_mul_three_vec` + unit `f̂`/`t̂`, independent of route-equivalence.
 
 **Cross-product capstone — done** (2026-10-22, `cross_via_reduction` in
 `proofs/GacalcProofs/CrossNaturalBasis.lean`, all three forms: Lean + symbolic-Python

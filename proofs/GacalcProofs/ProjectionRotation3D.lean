@@ -67,13 +67,13 @@ theorem reject_in_plane_self {f t : G3} (hf : IsVector f) (ht : IsVector t) :
 
 /-- `(f · (f∧t)) · reverse(f∧t) = |f∧t|²*f` — a polynomial identity: the in-plane projection
     numerator recovers `f` scaled by the plane's squared magnitude. -/
-theorem inner_vb_mul_reverse_self {f t : G3} (hf : IsVector f) (ht : IsVector t) :
-    mul (inner_vb f (wedge f t))
+theorem inner_mul_reverse_self {f t : G3} (hf : IsVector f) (ht : IsVector t) :
+    mul (inner f (wedge f t))
         (reverse (wedge f t))
       = smul (magnitudeSquared (wedge f t)) f := by
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
-  simp only [inner_vb, wedge_table, reverse_table, mul_table, smul, vec, magnitudeSquared]
+  simp only [inner_table, wedge_table, reverse_table, mul_table, smul, vec, magnitudeSquared]
   ext <;> ring
 
 /-- **The projection of `f` onto the `f∧t` plane is `f`** (for a nondegenerate plane `|f∧t|² ≠ 0`). -/
@@ -82,8 +82,8 @@ theorem project_in_plane_self {f t : G3} (hf : IsVector f) (ht : IsVector t)
     project (wedge f t) f = f := by
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
-  rw [project_vb_eq hf (isBivector_wedge hf ht), inverse]
-  rw [GacalcProofs.G3.mul_smul, inner_vb_mul_reverse_self hf ht, GacalcProofs.G3.smul_smul,
+  rw [project_of_isVector hf, inverse]
+  rw [GacalcProofs.G3.mul_smul, inner_mul_reverse_self hf ht, GacalcProofs.G3.smul_smul,
       one_div_mul_cancel hn, GacalcProofs.G3.one_smul]
 
 /-! ### Properties of the rotation -/
@@ -146,11 +146,11 @@ theorem magnitudeSquared_mul_vec {M a : G3} (ha : IsVector a) :
   simp only [magnitudeSquared, mul_table, reverse_table, vec]; ring
 
 /-- **The projection is one scalar times a polynomial:** `project_B v = (1/|B|²)*((v·B)*B̃)`, for a
-    vector `v` and a plane `B`. Unfolds `inverse`; lets a proof pull the only division out before it
+    vector `v`. Unfolds `inverse`; lets a proof pull the only division out before it
     touches coordinates. -/
-theorem project_eq_smul {B v : G3} (hB : IsBivector B) (hv : IsVector v) :
-    project B v = smul (1 / magnitudeSquared B) (mul (inner_vb v B) (reverse B)) := by
-  rw [project_vb_eq hv hB, inverse, GacalcProofs.G3.mul_smul]
+theorem project_eq_smul {v : G3} (hv : IsVector v) (B : G3) :
+    project B v = smul (1 / magnitudeSquared B) (mul (inner v B) (reverse B)) := by
+  rw [project_of_isVector hv, inverse, GacalcProofs.G3.mul_smul]
 
 /-- **The rejection is one scalar times a polynomial:** `reject_B v = (1/|B|²)*((v∧B)*B̃)`. -/
 theorem reject_eq_smul (B v : G3) :
@@ -167,9 +167,9 @@ theorem project_perp_reject_of_isBivector {B v : G3} (hB : IsBivector B) (hv : I
   obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
   have hd := magnitudeSquared_biv p q r
   rw [hd] at hn
-  rw [project_vb_eq hv hB]
-  simp only [reject, inner_vb, inverse, hd]
-  simp only [mul_table, reverse_table, smul, wedge_table, vec, bivector, zero]
+  rw [project_of_isVector hv]
+  simp only [reject, inverse, hd]
+  simp only [inner_table, mul_table, reverse_table, smul, wedge_table, vec, bivector, zero]
   field_simp [hn]
   ring
 
@@ -203,8 +203,8 @@ theorem inplane_perp_reject {f t v : G3} (hf : IsVector f) (ht : IsVector t) (hv
     obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
     obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
     obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
-    rw [project_eq_smul (isBivector_wedge hf ht) hv]
-    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [smul, mul_table, inner_vb, reverse_table, wedge_table, vec] <;> ring
+    rw [project_eq_smul hv]
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [smul, mul_table, inner_table, reverse_table, wedge_table, vec] <;> ring
   have hRv : IsVector (reject (wedge f t) v) := by
     obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
     obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
@@ -332,12 +332,12 @@ theorem versor_mul_project_eq {f t v : G3} (hf : IsVector f) (ht : IsVector t) (
         (project (wedge f t) v)
       = mul (project (wedge f t) v)
             (reverse (versorFromVectors f t)) := by
-  rw [project_eq_smul (isBivector_wedge hf ht) hv, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul]
+  rw [project_eq_smul hv, GacalcProofs.G3.mul_smul, GacalcProofs.G3.smul_mul]
   refine congrArg (smul _) ?_
   obtain ⟨a1, a2, a3, rfl⟩ := exists_vec hf
   obtain ⟨b1, b2, b3, rfl⟩ := exists_vec ht
   obtain ⟨c1, c2, c3, rfl⟩ := exists_vec hv
-  simp only [versorFromVectors, inner_vb, wedge_table, mul_table, reverse_table, add, smul, one, vec]
+  simp only [versorFromVectors, inner_table, wedge_table, mul_table, reverse_table, add, smul, one, vec]
   ext <;> ring
 
 /-- **The perpendicular (reject) part commutes with the versor:** `R Rⱼ = Rⱼ R` for
