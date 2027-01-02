@@ -106,3 +106,20 @@ error, `make check-notebooks` reports 0 errors, and the format gate passes.
   2027-01-02).
 - Everything is on one branch, which also holds the page and the answers for the two
   book tasks. Made by the agent, who was told to use one branch.
+- The layout of a proof: `show_proof` puts the reasons beside the lines, or above them
+  when the widest line and the longest reason do not fit side by side. Made by the agent
+  after looking at the pages in a browser.
+
+## The claims of the 2D notebook, sorted
+
+The cells that open with a bold claim numbered 180 before the work, 114 of them with no
+**Why** in the cell. Read one by one:
+
+| What they are | What was done |
+| -- | -- |
+| Definitions and names (length, parallel, a sheet, the dot, a rotor), and gacalc's names for them | nothing to prove |
+| A step of a construction, with its result computed under it | the computation is the proof |
+| A claim with its reason in the same sentence ("since", "because", "so") | left as it is |
+| A claim proved by the computation or the check under it | left as it is |
+| Missing a reason, 16 | a **Why** added: the order of a scale and a slide; twice a quarter turn; the order of a slide and a turn; `a` lands on `b`; the dot in either order; the triangle is half; the product in the other order; a vector plus an area has no inverse of this form; a matrix's columns; composing multiplies matrices; what four maps do to areas; the diagonal is the signed area; what a shear and a stretch do not keep |
+| Missing a proof, milestones 2 and 3 | the product, the wedge, the dot, the size, `a * a`, the inverse, projection, rejection, the swap, the whole plane, reflection, the sandwich and the dual, each a chain with a reason on every line |

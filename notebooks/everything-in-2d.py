@@ -699,6 +699,9 @@ set_basis_names()
 # %% [markdown]
 # **The order of two functions matters.** $T_{b} \circ S_{m}$ scales and then slides;
 # $S_{m} \circ T_{b}$ slides and then scales, and the slide is scaled with it.
+#
+# **Why:** $m * (x + b) = m * x + m * b$, and that is not $m * x + b$ unless $m$ is
+# $1$ or $b$ is $0$.
 
 # %%
 slide_then_scale: InvertibleFunction[Vector] = uniform_scale(m=m) @ translate(b=shift)
@@ -1126,6 +1129,9 @@ show_equal(
 # %% [markdown]
 # So each part of $\vec{\mathbf{x}}$ turns onto the other axis, and the turned parts add
 # up to the turned vector. Twice is a half turn:
+#
+# The first turn gives $-x_2$ and $x_1$. The second trades those and changes the sign
+# of the new first one: $-x_1$ and $-x_2$.
 
 # %%
 figures.turns(
@@ -1628,6 +1634,10 @@ sheet_figures.sheet(function=turn_then_slide, values=values)
 # %% [markdown]
 # **The order matters.** Slide first and turn after, and the slide is turned too: the
 # origin lands at $R_\theta(\vec{\mathbf{b}})$.
+#
+# **Why:** the turn is linear, so $R_\theta(\vec{\mathbf{x}} + \vec{\mathbf{b}}) =
+# R_\theta(\vec{\mathbf{x}}) + R_\theta(\vec{\mathbf{b}})$. The turn first and the
+# slide after would add $\vec{\mathbf{b}}$ itself.
 
 # %%
 slide_then_turn: InvertibleFunction[Vector] = rotation_by(theta) @ slide
@@ -1827,6 +1837,11 @@ show_equal(
 # %% [markdown]
 # **$\vec{\mathbf{a}}$ lands on $\vec{\mathbf{b}}$'s direction and keeps its own
 # length:**
+#
+# **Why:** turn 1 puts $\vec{\mathbf{a}}$ on the $\vec{\mathbf{e}}_1$ axis. Turn 2
+# takes that axis to the direction of $\vec{\mathbf{b}}'$. Turn 3 takes
+# $\vec{\mathbf{b}}'$ back to $\vec{\mathbf{b}}$, and the vector on its line goes with
+# it. No turn changes a length.
 
 # %%
 rotation_from_to(from_vector=a, to_vector=b)(a).simplified()
@@ -2407,6 +2422,9 @@ show_equal(
 # $\vec{\mathbf{a}} \cdot \vec{\mathbf{b}} = |\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \cos(\theta)$:**
 # $|\vec{\mathbf{a}}|$ times the signed length of $\vec{\mathbf{b}}$'s projection onto
 # $\vec{\mathbf{a}}$. It is the same in either order.
+#
+# **Why** the same: the order of the two vectors changes the sign of $\theta$ only,
+# and $\cos(-\theta) = \cos(\theta)$.
 
 # %%
 a.dot(b)
@@ -2474,6 +2492,9 @@ figures.area(
 
 # %% [markdown]
 # **The triangle of the two vectors is half of it.**
+#
+# **Why:** the diagonal cuts the parallelogram into two triangles with the same three
+# sides.
 
 # %%
 figures.half_area(a=a, b=b, values=values)
@@ -2516,6 +2537,9 @@ a ^ a
 # **In the other order the product is
 # $\vec{\mathbf{b}} * \vec{\mathbf{a}} = \vec{\mathbf{a}} \cdot \vec{\mathbf{b}} - \vec{\mathbf{a}} \wedge \vec{\mathbf{b}}$.**
 # So the dot is half the sum of the two orders, and the wedge half the difference.
+#
+# **Why:** swapping the two keeps the dot and flips the wedge, as shown above. Add the
+# two orders and the wedges cancel; subtract them and the dots do.
 
 # %%
 b * a
@@ -3287,6 +3311,13 @@ show_equal(
 # **A vector plus an area has no inverse of this form.** $\tilde{C} * C$ is then more
 # than a number, so there is nothing to divide by, and gacalc's `inverse` raises an
 # error for such an element.
+#
+# **Why:** for the vector $\vec{\mathbf{x}}$ plus the area $I$, the two mixed products,
+# $\vec{\mathbf{x}} * I$ and $\tilde{I} * \vec{\mathbf{x}}$, are equal and do not
+# cancel:
+
+# %%
+show((x + e_12).reverse() * (x + e_12))
 
 # %% [markdown]
 # ## From Hestenes' definitions to coordinates
@@ -4846,6 +4877,9 @@ show_equal(
 # %% [markdown]
 # **The diagonal multiplies to the signed area,** base times height.
 #
+# **Why:** $a'_1$ is $|\vec{\mathbf{a}}|$, the base, and $b'_2$ is how far
+# $\vec{\mathbf{b}}$ reaches across it, the signed height.
+#
 # **Check:**
 
 # %%
@@ -4889,6 +4923,11 @@ show_equal(frame.coefficients()[1][0], coordinate_1(b_turned) / coordinate_1(a_t
 # $\vec{\mathbf{e}}_2$; write those two vectors as the columns of a matrix. The frame's
 # map $f$ has the columns $\vec{\mathbf{a}}$ and $\vec{\mathbf{b}}$:
 
+#
+# **Why** two vectors are enough: every $\vec{\mathbf{x}}$ is
+# $x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2$, and a linear map sends that
+# to $x_1$ of the first column plus $x_2$ of the second.
+
 
 # %%
 def matrix_of_columns(first: Vector, second: Vector) -> sympy.Matrix:
@@ -4913,6 +4952,12 @@ Q_matrix
 # %% [markdown]
 # **Composing two linear maps multiplies their matrices, so $Q * R = F$.** The product
 # of the two matrices, simplified, is $f$'s matrix:
+#
+# **Why:** the first column of $F$ is
+# $f(\vec{\mathbf{e}}_1) = Q(R(\vec{\mathbf{e}}_1))$. $R(\vec{\mathbf{e}}_1)$ is the
+# first column of $R$, two numbers, and $Q$ sends them to that many of each of its own
+# columns. That is the rule for multiplying the matrix $Q$ by a column. The second
+# column is the same.
 
 # %%
 (Q_matrix * R_matrix).applyfunc(sympy.simplify)
@@ -4943,6 +4988,8 @@ show_equal(
 
 # %% [markdown]
 # **An even stretch by $k$ multiplies areas by $k^2$:**
+#
+# **Why:** one $k$ comes out of each of the two vectors.
 
 # %%
 show_equal(
@@ -4954,6 +5001,9 @@ show_equal(
 
 # %% [markdown]
 # **A stretch with its own factor for each axis multiplies them by $m_1 * m_2$:**
+#
+# **Why:** the unit square becomes a rectangle with sides $m_1$ and $m_2$, and a
+# linear map multiplies every area by the same number.
 
 # %%
 show_equal(
@@ -4967,6 +5017,12 @@ show_equal(
 # **A shear leaves them alone.** A shear moves each point sideways by $k$ times its
 # height. It is the slide of a cell along its base, from "Making the frame
 # perpendicular", done to the whole sheet.
+
+#
+# **Why:** the unit square keeps its base $\vec{\mathbf{e}}_1$, and its other side
+# becomes $\vec{\mathbf{e}}_2 + k * \vec{\mathbf{e}}_1$. Then $\vec{\mathbf{e}}_1
+# \wedge (\vec{\mathbf{e}}_2 + k * \vec{\mathbf{e}}_1) = \vec{\mathbf{e}}_1 \wedge
+# \vec{\mathbf{e}}_2$, since $\vec{\mathbf{e}}_1 \wedge \vec{\mathbf{e}}_1 = 0$.
 
 
 # %%
@@ -4992,6 +5048,9 @@ show_equal(
 
 # %% [markdown]
 # **So does a rotation,** which keeps every length and every angle:
+#
+# **Why:** the area is $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}| * \sin(\theta)$, the
+# two lengths and the angle from the first to the second.
 
 # %%
 show_equal(
@@ -5007,6 +5066,13 @@ show_equal(
 # **similar** when an even stretch is allowed too: every length is multiplied by the
 # same $|k|$, every angle is kept, and every area is multiplied by $k^2$. A stretch with
 # two factors and a shear keep neither lengths nor angles.
+#
+# **Why** the last: the shear sends $\vec{\mathbf{e}}_2$ to
+# $\vec{\mathbf{e}}_2 + k * \vec{\mathbf{e}}_1$, which is longer than $1$ and no
+# longer perpendicular to $\vec{\mathbf{e}}_1$. A stretch by $2$ and $1$ sends
+# $\vec{\mathbf{e}}_1 + \vec{\mathbf{e}}_2$ to
+# $2 * \vec{\mathbf{e}}_1 + \vec{\mathbf{e}}_2$, and its angle from the
+# $\vec{\mathbf{e}}_1$ axis is no longer half of a right angle.
 
 # %% [markdown]
 # ## The dual
