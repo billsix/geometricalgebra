@@ -109,8 +109,7 @@ From the toctrees in `book/docs/index.rst` and each page's own toctree:
   exists and is in a toctree, that every solid arrow runs forward in the teaching order
   (the toctrees of `book/docs/index.rst`, each page followed by its own toctree's pages,
   then the results of one page in file order), and that every `lean` name is declared in
-  `proofs/GacalcProofs/`. It exits 1 on a problem. It is not a gate yet:
-  `tasks/wire-proof-graph-check-into-make-docs.md` proposes one.
+  `proofs/GacalcProofs/`. It exits 1 on a problem.
 - The graph file is the only hand-kept source. `make docs` runs
   `tools/check_proof_graph.py --write-views book/docs/_generated` (in
   `entrypoint/docs.sh`), which writes the first page's view (one box per page, titled as
