@@ -42,8 +42,8 @@
 #
 # In gacalc it is `A.exp()`, for a plain number or a bivector. A vector has no
 # exponential here: it squares to a positive number, and gacalc raises an error for
-# one. The book does not teach the exponential by name; its entry in the library
-# reference is {py:meth}`~gacalc.base.MultiVectorBase.exp`.
+# one. {doc}`../geometric-product` names it, where the rotor of the plane is introduced;
+# its entry in the library reference is {py:meth}`~gacalc.base.MultiVectorBase.exp`.
 #
 # The rotor it makes turns vectors as {doc}`reference-rotation` shows, and the figures
 # are there.

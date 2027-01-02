@@ -74,6 +74,21 @@ rotor :math:`\cos(\theta/2) - \sin(\theta/2) * \vec{\mathbf{e}}_1 * \vec{\mathbf
 companion notebook checks that the two give the same answer. (gacalc's Lean proofs name the two
 objects ``fullAngleRotor`` and ``rotor``, and prove them equal in effect.)
 
+In precalculus :math:`\cos(\theta) + \sin(\theta) * i` is also written :math:`e^{\theta * i}`. Our
+:math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` squares to :math:`-1` as :math:`i` does, so the
+full-angle rotor has the same name, the **exponential** of the angle times the unit of area:
+
+.. twin: GacalcProofs.G2.expBivector_eq_fullAngleRotor
+
+.. math::
+   :label: eq-rotor-exponential
+
+   e^{\theta * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2}
+     = \cos(\theta) + \sin(\theta) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2.
+
+(:doc:`notebooks/reference-exponential`; Lean: ``expBivector_eq_fullAngleRotor`` in
+``proofs/GacalcProofs/Exp.lean``.)
+
 Rotation is distributive
 ------------------------
 

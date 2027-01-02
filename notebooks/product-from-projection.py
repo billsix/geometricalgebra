@@ -296,6 +296,47 @@ values_with_c: list[tuple[sympy.Symbol, Real]] = [
 ]
 
 # %% [markdown]
+# ### The angle: one point of the unit circle
+#
+# The dot product over $|\vec{\mathbf{a}}| * |\vec{\mathbf{b}}|$ is the cosine of the
+# angle from $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$:
+
+# %%
+cosine: Real = a.dot(b).scalar_part() / (a.magnitude() * b.magnitude())
+cosine
+
+# %% [markdown]
+# and the wedge's number over the same lengths is its sine, with a sign:
+
+# %%
+sine: Real = a.wedge(b).coefficient(Bivector.e_12) / (a.magnitude() * b.magnitude())
+sine
+
+# %% [markdown]
+# Their squares add to $1$, so the two numbers are a point of the unit circle, which is
+# at exactly one angle:
+
+# %%
+show_equal(
+    r"\cos(\theta)^2 + \sin(\theta)^2",
+    sympy.simplify(sympy.sympify(cosine**2 + sine**2)),
+    sympy.Integer(1),
+)
+
+# %% [markdown]
+# `atan2` reads that angle from the two numbers. At the plot values, from
+# $\vec{\mathbf{a}}$ to $\vec{\mathbf{b}}$:
+
+# %%
+at_values(sympy.atan2(sine, cosine), values)
+
+# %% [markdown]
+# and from $\vec{\mathbf{b}}$ to $\vec{\mathbf{a}}$, the same turn the other way:
+
+# %%
+at_values(sympy.atan2(-sine, cosine), values)
+
+# %% [markdown]
 # ### Perpendicular: the quarter turn of a side has dot product 0 with it
 #
 # The perpendicular bisector of the segment from $\vec{\mathbf{a}}$ to

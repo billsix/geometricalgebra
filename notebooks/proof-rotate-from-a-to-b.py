@@ -110,7 +110,8 @@ show_equal(
 )
 
 # %% [markdown]
-# Each order is the single rotation by $\theta_1 + \theta_2$:
+# Rotations add their angles: each order is the single rotation by
+# $\theta_1 + \theta_2$:
 
 # %%
 x.rotate(theta_1 + theta_2).simplified()
@@ -119,6 +120,7 @@ x.rotate(theta_1 + theta_2).simplified()
 # It equals the first order's:
 
 # %%
+# twin: GacalcProofs.rot_add
 show_equal(
     r"R_{\theta_2}(R_{\theta_1}(\vec{\mathbf{x}}))",
     first_then_second,
