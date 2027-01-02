@@ -104,12 +104,12 @@ From the toctrees in `book/docs/index.rst` and each page's own toctree:
 - Where a Lean proof takes a different route than the page, the graph follows the page
   (see "Where the Lean route differs" below).
 - When a page or notebook adds, removes or changes what a construction calls, update the
-  graph in the same change, then run `python tools/check_proof_graph.py`. It checks that
-  every node's page exists and is in a toctree, that every solid arrow runs forward in
-  the teaching order (the toctrees of `book/docs/index.rst`, each page followed by its
-  own toctree's pages, then the results of one page in file order), and that every
-  `lean` name is declared in `proofs/GacalcProofs/`. It exits 1 on a problem. It is not
-  a gate yet: `tasks/wire-proof-graph-check-into-make-docs.md` proposes one.
+  graph in the same change, then run `python tools/check_proof_graph.py` (`make format`
+  runs it too, so CI's format job does on every push). It checks that every node's page
+  exists and is in a toctree, that every solid arrow runs forward in the teaching order
+  (the toctrees of `book/docs/index.rst`, each page followed by its own toctree's pages,
+  then the results of one page in file order), and that every `lean` name is declared in
+  `proofs/GacalcProofs/`. It exits 1 on a problem.
 - The graph file is the only hand-kept source. `make docs` runs
   `tools/check_proof_graph.py --write-views book/docs/_generated` (in
   `entrypoint/docs.sh`), which writes the first page's view (one box per page, titled as

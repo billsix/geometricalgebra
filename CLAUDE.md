@@ -526,12 +526,12 @@ containerized `make` target over a "run it on your host" instruction.
 - **`entrypoint/format.sh`** (via `make format`, the real gate) — `ruff check --fix`,
   `ruff format`, `ty check` (`src` including the generated g1–g3,
   `tests`/`tools`/`notebooks`, all clean), `tools/check_changelog.py` (the
-  version↔changelog guard), and `tools/find_hand_built_symbolic.py` (a symbolic vector
-  comes from a constructor), then mdformat over the Markdown (88 columns, the root
-  `.mdformat.toml`). `make check-changelog` runs that guard alone on the host. The
-  vendored Emacs tree is excluded via `extend-exclude` in `pyproject.toml [tool.ruff]`,
-  **not** a CLI flag (`ruff format` rejects `--extend-exclude`) — don't "fix"
-  `format.sh` to pass it.
+  version↔changelog guard), `tools/find_hand_built_symbolic.py` (a symbolic vector comes
+  from a constructor) and `tools/check_proof_graph.py` (the book's proof dependency
+  graph), then mdformat over the Markdown (88 columns, the root `.mdformat.toml`).
+  `make check-changelog` runs that guard alone on the host. The vendored Emacs tree is
+  excluded via `extend-exclude` in `pyproject.toml [tool.ruff]`, **not** a CLI flag
+  (`ruff format` rejects `--extend-exclude`) — don't "fix" `format.sh` to pass it.
 
 - **`make ci-local`** (local only) — runs the `make` lines in `.github/workflows/`
   (`checks.yml` and `lean.yml`) with images built without the layer cache, then a

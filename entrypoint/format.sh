@@ -45,6 +45,10 @@ python tools/find_hand_built_symbolic.py || status=1
 # OpenGL bindings and capabilities are set through gacalc.gl.gl_state's context
 # managers (tasks/reference/gl-toolkit.md); the checker exits 1 on a direct call.
 python tools/check_gl_state_calls.py || status=1
+# The book's proof dependency graph names pages, an order and Lean theorems that exist
+# (tasks/reference/teaching-order-and-dependencies.md, "Keeping the graph true"); the
+# checker exits 1 on a renamed page or theorem, or a result used before it is proved.
+python tools/check_proof_graph.py || status=1
 # The repo's Markdown (mdformat, configured by the root .mdformat.toml).
 bash entrypoint/format-markdown.sh || status=1
 exit $status
