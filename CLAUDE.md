@@ -152,11 +152,12 @@ need:
   under an `\underbrace`; `match_terms=True` numbers a law's two sides against each
   other; a long chain is one flat block, every `=` in one column and a row for each
   blade, and two ends that print alike need a name:
-  `tasks/reference/equality-chain-layout.md`); and `at_values(value, values)`, which
-  substitutes plot values into a symbolic result (`values_for(p, [2, 0.5, 0])` makes the
-  pairs for a vector built by `G.symbolic_vector(prefix="p")`), and `show(*values)` /
-  `kind(value)`, each value shown as `Type:  <LaTeX>`; every notebook imports them from
-  here.
+  `tasks/reference/equality-chain-layout.md`); `show_proof(name, value, *steps)`, a
+  proof with a reason on every line, each step a (LaTeX, value, reason) checked equal to
+  the first; and `at_values(value, values)`, which substitutes plot values into a
+  symbolic result (`values_for(p, [2, 0.5, 0])` makes the pairs for a vector built by
+  `G.symbolic_vector(prefix="p")`), and `show(*values)` / `kind(value)`, each value
+  shown as `Type:  <LaTeX>`; every notebook imports them from here.
 - **Reference notebooks state identities and never demonstrate them** (no `show_equal`
   or `show_mult` there); each stated form is asserted in
   `tests/test_reference_notebook_identities.py`. Rules:

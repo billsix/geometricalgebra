@@ -1,66 +1,21 @@
-# `everything-in-2d.py`: a proof of everything it does, the dual and project/reject first
+# The 2D notebook proves every claim, and has a companion for space
 
-**Status:** in progress on the branch `everything-in-2d-and-3d` (go-ahead: William
-Emerison Six <billsix@gmail.com>, 2027-01-02)
+**Done:** 2027-01-02, on the branch `everything-in-2d-and-3d`. Asked for by William
+Emerison Six <billsix@gmail.com>: the notebook "should have proofs of everything we do",
+with what the Lean proofs had and it lacked, written for a high school or early college
+student, and a 3D notebook done the same way.
 
-**Priority:** 3
+`notebooks/everything-in-2d.py` proves its claims with a reason on each line, from
+Hestenes' definitions down to coordinates. `notebooks/everything-in-3d.py` is new and
+does the same for space, in thirteen sections from vectors to frames. Neither is a page
+of the book. The book gained one page, `book/docs/why-projection-works.rst`. The rules
+both notebooks follow are in `tasks/reference/demo-and-book-notebooks.md`, and the
+display of a proof in `tasks/reference/equality-chain-layout.md`.
 
-**Difficulty:** 5
+## What the Lean proofs had and the 2D notebook did not
 
-**Created:** 2027-01-02 (asked for by William Emerison Six <billsix@gmail.com>: the
-notebook "should have proofs of everything we do", with the proof that the dual is
-perpendicular, and project and reject, shown in it)
-
-## BLUF
-
-`notebooks/everything-in-2d.py` holds all of 2D in one place. Make it prove what it
-claims, with a reason on each line, and bring into it the work the Lean proofs did from
-Hestenes' definitions on `Gn` down to coordinates, written for a high school or early
-college student. Then make its twin for space, `notebooks/everything-in-3d.py`. Done
-means every claim in the 2D notebook has a proof, is a definition, or is listed here
-with the reason; the 3D notebook covers the same operations in space with their proofs;
-and both run from top to bottom.
-
-## Context
-
-Read first: `tasks/reference/demo-and-book-notebooks.md` (the paragraph on the
-standalone notebook: a bold claim, its figure, **Why**, **Check**) and
-`tasks/reference/book-notebook-teaching-style.md` (item 14, which kinds of check are not
-shown). The notebook is not a page of the book.
-
-**What is there today** (read 2027-01-02, at commit `2035f5fd`):
-
-- **The dual is perpendicular: proved already,** in the section "The dual". The steps
-  are the book's (`book/docs/dual.rst`): the dot is the grade 0 part, regroup,
-  `a * a = |a|²`, and a number times `I⁻¹` has no grade 0 part. It is spread over nine
-  cells, has no **Why** label, and its middle step, `a * a = |a|²`, is stated and not
-  shown.
-- **Project and reject as products: a short proof,** in "The same operations, as
-  products". It multiplies and divides by `a`, says that one part is along `a` and the
-  other across, and uses "there is only one such split", proved in "Project onto a,
-  reject from a". It is four lines of prose; no line of it is computed.
-- **Missing:** the reason from the parts. With `x = c * a + r` and `r` perpendicular to
-  `a`, `(c * a) * a = c * |a|²` is a number, `r * a = r ∧ a` is all area, and `a⁻¹`
-  returns each part.
-- **Missing:** projecting onto the whole plane, where each vector is its own projection
-  and the rejection is 0. This is where swapping two perpendicular vectors is needed.
-- **The rest:** of 180 cells that open with a bold claim, 114 have no **Why** in the
-  cell. That is a rough count by a script: many are definitions, steps of a longer
-  derivation, or have their reason in the same sentence, and each has to be read.
-
-**The proofs to draw on:** `proofs/GacalcProofs/OrthogonalProducts.lean`
-(`project_line_add`, `reject_line_add`, `swap_adjacent`, `right_mul_mul`,
-`project_bivector_eq_self`, `reject_bivector_eq_zero`) and `dual_perp_dot` in
-`proofs/GacalcProofs/Predicates2D.lean`. The notebook's first code cell lists its Lean
-twins.
-
-**Related:** `tasks/book-page-projection-by-swapping-orthogonal-vectors.md` is the book
-page on the same argument. A draft for the plane, `book/docs/why-projection-works.rst`,
-is in the working tree, uncommitted, for the maintainer to read.
-
-**What the Lean proofs have that the 2D notebook does not** (survey of 2027-01-02; 31
-chains marked `-- chain` start at a definition and end in coordinates, and the notebook
-cites none of them):
+31 chains marked `-- chain` start at a definition and end in coordinates, and the
+notebook cited none of them. Each row below is now in the notebook.
 
 | The Lean work | Where | In the notebook before |
 | -- | -- | -- |
@@ -77,38 +32,48 @@ cites none of them):
 
 ## Milestones
 
-The check of each notebook milestone: the notebook runs from top to bottom with no
-error, `make check-notebooks` reports 0 errors, and the format gate passes.
-
 1. **A proof can be shown:** `gacalc.nbdisplay.show_proof` prints a chain with a reason
-   on each line and raises if a line is not equal to the one before. Check: its tests
-   pass.
+   on each line and raises if a line is not equal to the first. Commit: `63a45f12`.
 2. **The 2D notebook goes from Hestenes' definitions to coordinates** for the product,
-   the dot, the wedge, the size and the inverse.
+   the dot, the wedge, the size and the inverse. Commit: `225f8437`.
 3. **Projection, rejection, reflection and the dual are proved in the 2D notebook,**
-   line by line, the whole plane included.
-4. **Every other claim of the 2D notebook is sorted,** and the missing proofs are
-   written. Check: the table below has no "missing".
-5. **The 3D notebook runs, from vectors to the product,** and to projection, rejection,
-   reflection, the dual and the cross product.
+   line by line, the whole plane included. Commit: `9caedf2e`.
+4. **Every other claim of the 2D notebook is sorted,** and the missing reasons are
+   written. Commit: `f54cfbf5`.
+5. **The 3D notebook runs from vectors to the cross product and volume.** Commit:
+   `cb6c92b6`.
 6. **The 3D notebook is complete:** rotations, frames and the algebra in one place.
-7. **One voice:** this document as a done-record, and the notebooks' reference
-   documents.
+   Commit: `736214e3`.
+7. **One voice:** this record and the reference documents.
+
+The book page came in its own commit, `37e76668`.
 
 ## Decisions
 
+By William Emerison Six <billsix@gmail.com>, 2027-01-02:
+
 - A theorem's proof shows every line, computed; a claim that is one step keeps its short
-  **Why** (William Emerison Six <billsix@gmail.com>, 2027-01-02).
-- The book keeps its own page, `book/docs/why-projection-works.rst`, and it is the plane
-  half of `tasks/book-page-projection-by-swapping-orthogonal-vectors.md` (William
-  Emerison Six <billsix@gmail.com>, 2027-01-02).
-- The 3D notebook is part of this task (William Emerison Six <billsix@gmail.com>,
-  2027-01-02).
-- Everything is on one branch, which also holds the page and the answers for the two
-  book tasks. Made by the agent, who was told to use one branch.
-- The layout of a proof: `show_proof` puts the reasons beside the lines, or above them
-  when the widest line and the longest reason do not fit side by side. Made by the agent
-  after looking at the pages in a browser.
+  **Why**.
+- The book keeps its own page on why projection works, as the plane half of
+  `tasks/book-page-projection-by-swapping-orthogonal-vectors.md`.
+- The 3D notebook is part of this work, and all of it is on one branch.
+
+By the agent, told to use its discretion:
+
+- **The 3D notebook starts from the product,** where the 2D one ends with it. The plane
+  is taken as known, so repeating its constructions in space would prove again what the
+  rules already give.
+- **A plane is written as `u * v` with `u` and `v` perpendicular** before anything is
+  proved about it. Every proof about a plane is then a count of swaps.
+- **The rotation by an angle is computed over the floor.** With a general unit plane the
+  check carries nested square roots and did not finish in 45 seconds. The rotation
+  itself is shown for a general number plus area, which needs no square root.
+- **The frame example has whole numbers,** because its symbols fill a page; the
+  reciprocal vectors are symbolic.
+- **A check with fractions in nine symbols is stated without its denominator,** times
+  `|B|²` or before dividing by the volume.
+- `show_proof` puts the reasons beside the lines, or above them when the two do not fit
+  side by side, decided by looking at the pages in a browser.
 
 ## The claims of the 2D notebook, sorted
 

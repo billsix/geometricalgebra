@@ -1,7 +1,7 @@
 # Book: a short abstract algebra tutorial, from what the Lean proofs use
 
-**Status:** in progress on the branch `everything-in-2d-and-3d` (go-ahead: William
-Emerison Six <billsix@gmail.com>, 2027-01-02); milestones 1 to 3 are reached
+**Status:** approved, pages not started (go-ahead: William Emerison Six
+<billsix@gmail.com>, 2027-01-02); milestones 1 to 3 are reached
 
 **Not blocked any more:** github.com/billsix/impo builds Judson's *Abstract Algebra:
 Theory and Applications*

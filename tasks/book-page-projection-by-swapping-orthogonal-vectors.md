@@ -1,7 +1,7 @@
 # Book page: projection and rejection, from swapping orthogonal vectors
 
-**Status:** in progress on the branch `everything-in-2d-and-3d` (go-ahead: William
-Emerison Six <billsix@gmail.com>, 2027-01-02)
+**Status:** approved, the plane half is written (go-ahead: William Emerison Six
+<billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 6
 
