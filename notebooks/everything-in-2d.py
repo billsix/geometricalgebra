@@ -61,9 +61,10 @@
 # last section says what each kind is.
 #
 # **A proof or a check is one line of code here,** such as
-# `proofs.dot_keeps_the_part_along(x=x, a=a)`. It works out every line for the vectors it
-# is given, stops with an error if two sides differ, and shows them. To read its code, put
-# `??` after the name, without the parentheses. To try other vectors, pass them.
+# `proofs.dot_keeps_the_part_along(x=x, a=a)`. It works out every line for the vectors
+# it is given, stops with an error if two sides differ, and shows them. To read its
+# code, put `??` after the name, without the parentheses. To try other vectors, pass
+# them.
 #
 # **Taken as known:** arithmetic; Pythagoras and its converse; the sine and cosine of
 # any angle, read from a circle; and that two triangles with the same three side lengths

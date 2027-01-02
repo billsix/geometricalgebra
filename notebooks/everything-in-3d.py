@@ -54,9 +54,10 @@
 # 13. The algebra, in one place
 #
 # **A proof or a check is one line of code here,** such as
-# `proofs.dot_keeps_the_part_along(x=x, a=a)`. It works out every line for the vectors it
-# is given, stops with an error if two sides differ, and shows them. To read its code, put
-# `??` after the name, without the parentheses. To try other vectors, pass them.
+# `proofs.dot_keeps_the_part_along(x=x, a=a)`. It works out every line for the vectors
+# it is given, stops with an error if two sides differ, and shows them. To read its
+# code, put `??` after the name, without the parentheses. To try other vectors, pass
+# them.
 #
 # **Taken as known:** the plane, from *Everything in 2D*; arithmetic; Pythagoras and
 # its converse; and the sine and cosine.
