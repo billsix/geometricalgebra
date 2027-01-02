@@ -1057,6 +1057,11 @@ def show_equal(
         )
 
 
+#: A proof whose widest line and longest reason together are longer than this, in
+#: visible characters, has its reasons above its lines and not beside them.
+_PROOF_LINE_WIDTH: int = 72
+
+
 def proof_latex(
     start: str,
     start_value: MultiVectorBase | Real,
@@ -1071,10 +1076,12 @@ def proof_latex(
         start: LaTeX for what the proof starts from.
         start_value: its value.
         *lines: for each line, its LaTeX, its value, and the reason it equals the
-            line before. A reason is text, with any math between ``$`` signs.
+            line before. A reason is text, with any math between ``$`` signs. A
+            newline in the LaTeX starts another row of the same line.
 
     Returns:
-        str: one ``aligned`` block: every ``=`` in one column, the reasons in another.
+        str: one ``aligned`` block: every ``=`` in one column, and the reasons in
+        another, or each above its line when the two do not fit side by side.
 
     Raises:
         ValueError: there is no line, or a line's value is not equal to the start.
@@ -1092,7 +1099,6 @@ def proof_latex(
     """
     if not lines:
         raise ValueError("a proof needs at least one line")
-    rows: list[str] = []
     text: str
     value: MultiVectorBase | Real
     reason: str
@@ -1101,10 +1107,24 @@ def proof_latex(
             _require_equal(start_value, value)
         except ValueError as error:
             raise ValueError(f"the line {text!r} ({reason}): {error}") from error
-        rows.append(f"&= {text} && \\text{{{reason}}}")
-    return (
-        "\\begin{aligned}" + f"{start} " + " \\\\[0.5ex] ".join(rows) + "\\end{aligned}"
+    beside: bool = all(
+        latex_visible_length(start) + latex_visible_length(row)
+        <= _PROOF_LINE_WIDTH - max(latex_visible_length(each[2]) for each in lines)
+        for line in lines
+        for row in line[0].split("\n")
     )
+    first: bool = True
+    rows: list[str] = []
+    for text, _, reason in lines:
+        broken: str = text.replace("\n", " \\\\ & \\phantom{{}={}} \\quad ")
+        lead: str = f"{start} " if first else ""
+        first = False
+        rows.append(
+            f"{lead}&= {broken} && \\text{{{reason}}}"
+            if beside
+            else f"{lead}& \\quad \\text{{{reason}:}} \\\\ &= {broken}"
+        )
+    return "\\begin{aligned}" + " \\\\[0.5ex] ".join(rows) + "\\end{aligned}"
 
 
 def show_proof(

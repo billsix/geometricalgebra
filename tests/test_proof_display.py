@@ -47,3 +47,16 @@ def test_a_false_line_is_refused_and_named() -> None:
 def test_a_proof_needs_a_line() -> None:
     with pytest.raises(ValueError, match="at least one line"):
         proof_latex("k", 1)
+
+
+def test_reasons_go_above_the_lines_when_a_line_is_wide() -> None:
+    wide: str = " + ".join(["k"] * 40)
+    proof: str = proof_latex("40 k", 40, (wide, 40, "add them"), ("40", 40, "count"))
+    assert "&&" not in proof
+    assert proof.index("add them") < proof.index(wide)
+
+
+def test_a_newline_starts_another_row_of_the_same_line() -> None:
+    proof: str = proof_latex("2", 2, ("1\n + 1", 2, "count"))
+    assert proof.count("&= ") == 1
+    assert r"\\ & \phantom{{}={}} \quad  + 1" in proof

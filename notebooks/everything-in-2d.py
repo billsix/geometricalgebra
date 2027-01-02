@@ -48,13 +48,14 @@
 # 10. The geometric product, its dot and its wedge; the angle; a triangle's area
 # 11. The rules for $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$, and more than two
 #     factors; general elements, grades, the reverse, the size, the inverse
-# 12. The same operations, as products; the exponential and rotors
-# 13. A frame, and making it perpendicular
-# 14. QR, matrices, and what a linear map does to areas
-# 15. The dual
-# 16. The reciprocal frame
-# 17. The frame's inverse, four ways
-# 18. The algebra, in one place: its rules, its laws, and its kinds of element
+# 12. From Hestenes' definitions to coordinates
+# 13. The same operations, as products; the exponential and rotors
+# 14. A frame, and making it perpendicular
+# 15. QR, matrices, and what a linear map does to areas
+# 16. The dual
+# 17. The reciprocal frame
+# 18. The frame's inverse, four ways
+# 19. The algebra, in one place: its rules, its laws, and its kinds of element
 #
 # The code names the kind of each value it binds: `Vector`, `Bivector`, `Versor`. The
 # last section says what each kind is.
@@ -139,6 +140,7 @@ from gacalc.nbdisplay import (
     show,
     show_equal,
     show_mult,
+    show_proof,
     values_for,
 )
 from gacalc.transforms import (
@@ -2901,6 +2903,60 @@ show_mult(at_values(a, values), at_values(b, values))
 show_mult(a, b)
 
 # %% [markdown]
+# **The same thing as a proof, one step at a time.** Each line says why it equals the
+# line above it.
+
+# %%
+a_1: Real = coordinate_1(a)
+a_2: Real = coordinate_2(a)
+b_1: Real = coordinate_1(b)
+b_2: Real = coordinate_2(b)
+# twin: GacalcProofs.Gn.Dim2.mul_coords
+show_proof(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{b}}",
+    a * b,
+    (
+        r"(a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2) * (b_1 * \vec{\mathbf{e}}_1 + b_2 * \vec{\mathbf{e}}_2)",
+        (G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2)
+        * (G.from_real(b_1) * e_1 + G.from_real(b_2) * e_2),
+        r"each vector in coordinates",
+    ),
+    (
+        r"(a_1 * \vec{\mathbf{e}}_1) * (b_1 * \vec{\mathbf{e}}_1) + (a_1 * \vec{\mathbf{e}}_1) * (b_2 * \vec{\mathbf{e}}_2)"
+        r" + (a_2 * \vec{\mathbf{e}}_2) * (b_1 * \vec{\mathbf{e}}_1) + (a_2 * \vec{\mathbf{e}}_2) * (b_2 * \vec{\mathbf{e}}_2)",
+        (G.from_real(a_1) * e_1) * (G.from_real(b_1) * e_1)
+        + (G.from_real(a_1) * e_1) * (G.from_real(b_2) * e_2)
+        + (G.from_real(a_2) * e_2) * (G.from_real(b_1) * e_1)
+        + (G.from_real(a_2) * e_2) * (G.from_real(b_2) * e_2),
+        r"the product distributes over a sum",
+    ),
+    (
+        r"a_1 * b_1 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1) + a_1 * b_2 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)"
+        r" + a_2 * b_1 * (\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_1) + a_2 * b_2 * (\vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_2)",
+        G.from_real(a_1 * b_1) * (e_1 * e_1)
+        + G.from_real(a_1 * b_2) * (e_1 * e_2)
+        + G.from_real(a_2 * b_1) * (e_2 * e_1)
+        + G.from_real(a_2 * b_2) * (e_2 * e_2),
+        r"numbers move to the front",
+    ),
+    (
+        r"a_1 * b_1 * 1 + a_1 * b_2 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)"
+        r" - a_2 * b_1 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) + a_2 * b_2 * 1",
+        G.from_real(a_1 * b_1)
+        + G.from_real(a_1 * b_2) * (e_1 * e_2)
+        - G.from_real(a_2 * b_1) * (e_1 * e_2)
+        + G.from_real(a_2 * b_2),
+        r"the rules for $\vec{\mathbf{e}}_1$ and $\vec{\mathbf{e}}_2$",
+    ),
+    (
+        r"(a_1 * b_1 + a_2 * b_2) + (a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2",
+        G.from_real(a_1 * b_1 + a_2 * b_2)
+        + G.from_real(a_1 * b_2 - a_2 * b_1) * (e_1 * e_2),
+        r"collect the numbers, and collect the areas",
+    ),
+)
+
+# %% [markdown]
 # **Check:** it is the product built above.
 
 # %%
@@ -3231,6 +3287,330 @@ show_equal(
 # **A vector plus an area has no inverse of this form.** $\tilde{C} * C$ is then more
 # than a number, so there is nothing to divide by, and gacalc's `inverse` raises an
 # error for such an element.
+
+# %% [markdown]
+# ## From Hestenes' definitions to coordinates
+#
+# The sections above started from pictures and arrived at the product. The book gacalc
+# follows, *Clifford Algebra to Geometric Calculus* by Hestenes and Sobczyk, goes the
+# other way. It starts from the product and defines everything else with one tool,
+# **keeping a grade**. Its formulas are short because one formula serves every number
+# of dimensions.
+#
+# Short is not the same as easy to read. Here each formula is filled in for the plane,
+# one step at a time, until only coordinates are left. They are the same coordinates
+# the pictures gave.
+#
+# **What the grade parts of a vector are.** $\vec{\mathbf{a}}$ is all grade $1$. So
+# its grade $1$ part is itself, and its other two parts are $0$:
+
+# %%
+show(a.r_vector_part(0), a.r_vector_part(1), a.r_vector_part(2))
+
+# %% [markdown]
+# ### The wedge
+#
+# **Hestenes' definition** (page 6, equation 1.22): take every grade part of the first
+# and every grade part of the second, multiply the two, and keep only the grade that
+# is the **sum** of their grades.
+#
+# $$A \wedge B = \sum_r \sum_s \langle \langle A \rangle_r * \langle B \rangle_s \rangle_{r + s}$$
+#
+# In the plane $r$ and $s$ each run over $0$, $1$ and $2$, so this is nine terms. As a
+# program:
+
+
+# %%
+def wedge_by_grades(first: G, second: G) -> G:
+    """Hestenes' definition of the wedge, equation 1.22, in the plane."""
+    return sum(
+        (
+            G.from_blade_dict(
+                (first.r_vector_part(r) * second.r_vector_part(s))
+                .r_vector_part(r + s)
+                .to_blade_dict()
+            )
+            for r in range(3)
+            for s in range(3)
+        ),
+        start=G.zero(),
+    )
+
+
+# %% [markdown]
+# **For two vectors, eight of the nine terms are $0$,** since a vector has only a
+# grade $1$ part. The one left is $r = 1$, $s = 1$, which keeps grade $2$.
+
+# %%
+a_general: G = G.from_blade_dict(a.to_blade_dict())
+b_general: G = G.from_blade_dict(b.to_blade_dict())
+# twin: GacalcProofs.Gn.Dim2.outer_vec_coords
+show_proof(
+    r"\vec{\mathbf{a}} \wedge \vec{\mathbf{b}}",
+    a ^ b,
+    (
+        r"\sum_r \sum_s \langle \langle \vec{\mathbf{a}} \rangle_r"
+        r" * \langle \vec{\mathbf{b}} \rangle_s \rangle_{r + s}",
+        wedge_by_grades(a_general, b_general),
+        r"the definition",
+    ),
+    (
+        r"\langle \langle \vec{\mathbf{a}} \rangle_1 * \langle \vec{\mathbf{b}} \rangle_1 \rangle_{1 + 1}",
+        (a.r_vector_part(1) * b.r_vector_part(1)).r_vector_part(2),
+        r"a vector's other grade parts are $0$",
+    ),
+    (
+        r"\langle \vec{\mathbf{a}} * \vec{\mathbf{b}} \rangle_2",
+        (a * b).r_vector_part(2),
+        r"a vector is its own grade $1$ part",
+    ),
+    (
+        r"\langle (a_1 * b_1 + a_2 * b_2)"
+        r" + (a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 \rangle_2",
+        (
+            G.from_real(a_1 * b_1 + a_2 * b_2)
+            + G.from_real(a_1 * b_2 - a_2 * b_1) * (e_1 * e_2)
+        ).r_vector_part(2),
+        r"the product in coordinates",
+    ),
+    (
+        r"(a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2",
+        G.from_real(a_1 * b_2 - a_2 * b_1) * (e_1 * e_2),
+        r"keep grade $2$, drop the number",
+    ),
+)
+
+# %% [markdown]
+# **For any two elements,** the nine terms are these. A dash is a term that is always
+# $0$: its grade would be above $2$, and the plane has no such grade.
+#
+# | | $\langle B \rangle_0$ | $\langle B \rangle_1$ | $\langle B \rangle_2$ |
+# | -- | -- | -- | -- |
+# | $\langle A \rangle_0$ | grade $0$ | grade $1$ | grade $2$ |
+# | $\langle A \rangle_1$ | grade $1$ | grade $2$ | - |
+# | $\langle A \rangle_2$ | grade $2$ | - | - |
+#
+# **Check:** the nine terms, added, are gacalc's wedge.
+
+# %%
+# twin: GacalcProofs.G2.wedge_table
+show_equal(r"\text{nine terms}", wedge_by_grades(C, D), C ^ D, r"C \wedge D")
+
+# %% [markdown]
+# ### The dot
+#
+# **Hestenes' definition** (page 6, equation 1.21): the same, but keep the grade that
+# is the **difference** of the two, without its sign. A number has no dot with
+# anything, so $r$ and $s$ start at $1$.
+#
+# $$A \cdot B = \sum_{r \ge 1} \sum_{s \ge 1} \langle \langle A \rangle_r * \langle B \rangle_s \rangle_{|r - s|}$$
+
+
+# %%
+def dot_by_grades(first: G, second: G) -> G:
+    """Hestenes' definition of the dot, equation 1.21, in the plane."""
+    return sum(
+        (
+            G.from_blade_dict(
+                (first.r_vector_part(r) * second.r_vector_part(s))
+                .r_vector_part(abs(r - s))
+                .to_blade_dict()
+            )
+            for r in range(1, 3)
+            for s in range(1, 3)
+        ),
+        start=G.zero(),
+    )
+
+
+# %%
+# twin: GacalcProofs.Gn.Dim2.inner_vec_coords
+# twin: GacalcProofs.Gn.Dim2.scalarProduct_coords
+show_proof(
+    r"\vec{\mathbf{a}} \cdot \vec{\mathbf{b}}",
+    a.dot(b),
+    (
+        r"\sum_{r \ge 1} \sum_{s \ge 1} \langle \langle \vec{\mathbf{a}} \rangle_r"
+        r" * \langle \vec{\mathbf{b}} \rangle_s \rangle_{|r - s|}",
+        dot_by_grades(a_general, b_general),
+        r"the definition",
+    ),
+    (
+        r"\langle \langle \vec{\mathbf{a}} \rangle_1 * \langle \vec{\mathbf{b}} \rangle_1 \rangle_{|1 - 1|}",
+        (a.r_vector_part(1) * b.r_vector_part(1)).r_vector_part(0),
+        r"a vector's other grade parts are $0$",
+    ),
+    (
+        r"\langle \vec{\mathbf{a}} * \vec{\mathbf{b}} \rangle_0",
+        (a * b).r_vector_part(0),
+        r"a vector is its own grade $1$ part",
+    ),
+    (
+        r"\langle (a_1 * b_1 + a_2 * b_2)"
+        r" + (a_1 * b_2 - a_2 * b_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 \rangle_0",
+        (
+            G.from_real(a_1 * b_1 + a_2 * b_2)
+            + G.from_real(a_1 * b_2 - a_2 * b_1) * (e_1 * e_2)
+        ).r_vector_part(0),
+        r"the product in coordinates",
+    ),
+    (
+        r"a_1 * b_1 + a_2 * b_2",
+        a_1 * b_1 + a_2 * b_2,
+        r"keep the number, drop the area",
+    ),
+)
+
+# %% [markdown]
+# **So for two vectors the dot is the grade $0$ part of the product and the wedge is
+# the grade $2$ part,** and the two together are the whole product.
+#
+# **Check:** the four terms of the definition, for any two elements, are gacalc's dot.
+
+# %%
+# twin: GacalcProofs.G2.inner_table
+show_equal(r"\text{four terms}", dot_by_grades(C, D), C.dot(D), r"C \cdot D")
+
+# %% [markdown]
+# **A vector times anything is its dot plus its wedge,**
+# $\vec{\mathbf{a}} * C = \vec{\mathbf{a}} \cdot C + \vec{\mathbf{a}} \wedge C$.
+#
+# **Why:** multiply $\vec{\mathbf{a}}$ by each grade part of $C$. Times a number,
+# nothing changes grade, and the wedge keeps it. Times a vector, the result has grades
+# $0$ and $2$: one for the dot and one for the wedge. Times an area, the result is a
+# vector, grade $2 - 1$, and the dot keeps it. Nothing is dropped and nothing is kept
+# twice.
+#
+# **Check:**
+
+# %%
+show_equal(
+    r"\vec{\mathbf{a}} * C",
+    a * C,
+    a.dot(C) + (a ^ C),
+    r"\vec{\mathbf{a}} \cdot C + \vec{\mathbf{a}} \wedge C",
+)
+
+# %% [markdown]
+# ### The reverse and the size
+#
+# **The reverse of a grade $r$ part is itself times $1$ or $-1$.** Writing $r$
+# perpendicular factors in the other order moves the last one past $r - 1$ others, the
+# next past $r - 2$, and so on: $r * (r - 1) / 2$ swaps, each a change of sign. That
+# is $0$ swaps for a number, $0$ for a vector and $1$ for an area.
+#
+# $$\tilde{C} = \langle C \rangle_0 + \langle C \rangle_1 - \langle C \rangle_2$$
+#
+# **Check:**
+
+# %%
+# twin: GacalcProofs.G2.reverse_table
+show_equal(
+    r"\tilde{C}",
+    C.reverse(),
+    C.r_vector_part(0) + C.r_vector_part(1) - C.r_vector_part(2),
+    r"\langle C \rangle_0 + \langle C \rangle_1 - \langle C \rangle_2",
+)
+
+# %% [markdown]
+# **The size is made so that it is never negative.** $\langle C * C \rangle_0$ would
+# not do: $I * I = -1$. The reverse puts the second sign in, and $\tilde{I} * I = 1$.
+
+# %%
+c_0: Real = C.r_vector_part(0).scalar_part()
+c_1: Real = C.coefficient(G.e_1)
+c_2: Real = C.coefficient(G.e_2)
+c_12: Real = C.coefficient(G.e_12)
+# twin: GacalcProofs.Gn.Dim2.magnitudeSquared_coords
+show_proof(
+    r"|C|^2",
+    C.magnitude_squared(),
+    (
+        r"\langle \tilde{C} * C \rangle_0",
+        (C.reverse() * C).r_vector_part(0),
+        r"the definition",
+    ),
+    (
+        r"c_0 * c_0 + (c_1 * \vec{\mathbf{e}}_1) * (c_1 * \vec{\mathbf{e}}_1) + (c_2 * \vec{\mathbf{e}}_2) * (c_2 * \vec{\mathbf{e}}_2)"
+        r" + (-c_{12} * I) * (c_{12} * I)",
+        G.from_real(c_0 * c_0)
+        + (G.from_real(c_1) * e_1) * (G.from_real(c_1) * e_1)
+        + (G.from_real(c_2) * e_2) * (G.from_real(c_2) * e_2)
+        + (G.from_real(-c_12) * (e_1 * e_2)) * (G.from_real(c_12) * (e_1 * e_2)),
+        r"only a piece times itself is a number",
+    ),
+    (
+        r"c_0^2 + c_1^2 + c_2^2 + c_{12}^2",
+        c_0**2 + c_1**2 + c_2**2 + c_12**2,
+        r"$\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1 = \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_2 = 1$ and $I * I = -1$",
+    ),
+)
+
+# %% [markdown]
+# **For a vector that is Pythagoras,** $|\vec{\mathbf{a}}|^2 = a_1^2 + a_2^2$, and
+# since a vector is its own reverse, it is also $\vec{\mathbf{a}} * \vec{\mathbf{a}}$:
+
+# %%
+# twin: GacalcProofs.G2.mul_vec_self
+show_proof(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{a}}",
+    a * a,
+    (
+        r"(a_1 * a_1 + a_2 * a_2) + (a_1 * a_2 - a_2 * a_1) * \vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2",
+        G.from_real(a_1 * a_1 + a_2 * a_2)
+        + G.from_real(a_1 * a_2 - a_2 * a_1) * (e_1 * e_2),
+        r"the product in coordinates, with $\vec{\mathbf{b}} = \vec{\mathbf{a}}$",
+    ),
+    (r"a_1^2 + a_2^2", a_1**2 + a_2**2, r"$a_1 * a_2 = a_2 * a_1$, so the area is $0$"),
+    (r"|\vec{\mathbf{a}}|^2", a.magnitude_squared(), r"Pythagoras"),
+)
+
+# %% [markdown]
+# ### The inverse
+#
+# **Hestenes' formula is the reverse over the size squared,**
+# $C^{-1} = \tilde{C} / |C|^2$. For a vector it is the vector over its length squared.
+# Here is the whole reason it deserves the name:
+
+# %%
+# twin: GacalcProofs.Gn.mul_inverse_vec
+# twin: GacalcProofs.Gn.inverse_vec
+show_proof(
+    r"\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1}",
+    a * a.inverse(),
+    (
+        r"\vec{\mathbf{a}} * \left(\frac{1}{|\vec{\mathbf{a}}|^2} * \tilde{\vec{\mathbf{a}}}\right)",
+        a * (G.from_real(1 / a.magnitude_squared()) * a.reverse()),
+        r"the definition of the inverse",
+    ),
+    (
+        r"\vec{\mathbf{a}} * \left(\frac{1}{|\vec{\mathbf{a}}|^2} * \vec{\mathbf{a}}\right)",
+        a * (G.from_real(1 / a.magnitude_squared()) * a),
+        r"a vector is its own reverse",
+    ),
+    (
+        r"\frac{1}{|\vec{\mathbf{a}}|^2} * (\vec{\mathbf{a}} * \vec{\mathbf{a}})",
+        G.from_real(1 / a.magnitude_squared()) * (a * a),
+        r"numbers move to the front",
+    ),
+    (
+        r"\frac{1}{|\vec{\mathbf{a}}|^2} * |\vec{\mathbf{a}}|^2",
+        (1 / a.magnitude_squared()) * a.magnitude_squared(),
+        r"$\vec{\mathbf{a}} * \vec{\mathbf{a}} = |\vec{\mathbf{a}}|^2$, above",
+    ),
+    (r"1", 1, r"a number over itself, and $\vec{\mathbf{a}}$ is not zero"),
+)
+
+# %% [markdown]
+# **In coordinates:**
+
+# %%
+show_equal(
+    r"\vec{\mathbf{a}}^{-1}",
+    a.inverse(),
+    G.from_real(a_1 / (a_1**2 + a_2**2)) * e_1
+    + G.from_real(a_2 / (a_1**2 + a_2**2)) * e_2,
+)
 
 # %% [markdown]
 # ## The same operations, as products
