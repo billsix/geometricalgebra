@@ -65,7 +65,7 @@ toctree, the captioned, numbered parts, the API reference, then the appendix):
   notebook that is a page by itself), canonical-form, notation, one-dimension,
   multiplication, trigonometry, sets, vectors-as-number-lines, vector-addition,
   geometry-from-vectors, rotate (proof pages `proof-rotate`,
-  `proof-rotate-from-a-to-b`), geometric-product, plotting-a-table,
+  `proof-rotate-from-a-to-b`), plotting-a-table, geometric-product,
   rotation-graph-paper, relative-graph-paper, projection (`proof-projection`),
   product-from-projection (`rotation-from-vectors`), reflection, orthogonal, dual,
   defining-g2, levels-of-abstraction, interactive-calculator.
@@ -362,7 +362,7 @@ the rotation from one to the other, with no angle named (the geometric-product r
 
 - **Prose + companion notebook** (gacalc + sympy/plot): canonical-form, notation,
   one-dimension, vectors-as-number-lines, relative-graph-paper, vector-addition,
-  geometry-from-vectors, rotate, geometric-product, plotting-a-table, projection,
+  geometry-from-vectors, rotate, plotting-a-table, geometric-product, projection,
   product-from-projection, reflection, orthogonal, dual, defining-g2,
   levels-of-abstraction, three-dimensions, projection-rejection-3d, frames-qr
   (`frame-qr-2d`, `frame-qr-3d`), angle-in-any-dimension, and the proof pages
@@ -416,8 +416,8 @@ freely.*
   happening**. As built (2026-12-01,
   `tasks/archive/2026/12/01/one-dimension-teach-plotting-from-scratch.md`): a table,
   each row as dots on two number lines, the stacked rows and the head-tilt ("up" as a
-  choice), then the scale and translate as relative number lines, one per step; the turn
-  by `e_1 * e_2` is on `plotting-a-table`.
+  choice), then the scale and translate as relative number lines, one per step; the
+  quarter turn that plots the table is on `plotting-a-table`.
 
 **C. Review of familiar math (relate to what they know)**
 

@@ -32,16 +32,15 @@
 # Companion to *Plotting a Table*. As a child you plotted a function by filling in a
 # table of inputs and outputs and marking the points. *One Dimension* drew each row of
 # that table on one line: the input $\vec{\mathbf{x}}$ and the output
-# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}})$. This notebook takes the
-# next step. Multiplying the output by $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ turns
-# it a quarter turn, so it points along $\vec{\mathbf{e}}_2$, and the input plus the
-# turned output is the point $(x_1, y_1)$ you used to mark on graph paper. The notebook
-# computes the table, the turn and the plot with symbols, then checks why the product
-# turns a vector.
+# $\vec{\mathbf{y}} = f(\vec{\mathbf{x}})$. This notebook takes the next step. The
+# quarter turn of *Proof: Rotate* points the output along $\vec{\mathbf{e}}_2$, and the
+# input plus the turned output is the point $(x_1, y_1)$ you used to mark on graph
+# paper. The notebook computes the table, the turn and the plot with symbols.
 #
 # Every formula is computed with symbols; numbers appear only to draw the figures.
 
 # %%
+# twin: GacalcProofs.G2.plotted_point_eq_rot90
 # twin: GacalcProofs.G2.plotted_point_eq
 import sympy
 
@@ -130,32 +129,24 @@ figures.one_row(output_number=output_number, outputs=outputs)
 # %% [markdown]
 # ## Turn the output
 #
-# The output is an arrow along $\vec{\mathbf{e}}_1$. Multiply it on the right by
-# $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$, the product that turns a vector a
-# quarter turn (*The Geometric Product*). The unit plane:
+# The output is an arrow along $\vec{\mathbf{e}}_1$. Its quarter turn,
+# $R_{\pi/2}(\vec{\mathbf{y}})$ (*Proof: Rotate*):
 
 # %%
-i: Versor = e_1 * e_2
-i
-
-# %% [markdown]
-# The output, multiplied by it:
-
-# %%
-turned: Vector = f(x) * i
+turned: Vector = f(x).rotate_90_degrees()
 turned
 
 # %% [markdown]
 # The same number, $y_1 = m * x_1 + b_1$, now sits on $\vec{\mathbf{e}}_2$. Why: the
-# output is $y_1 * \vec{\mathbf{e}}_1$, and
-# $\vec{\mathbf{e}}_1 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)$ has two equal unit
-# vectors side by side, which multiply to $1$, leaving $\vec{\mathbf{e}}_2$. The product
-# of the two factors, computed:
+# quarter turn trades the two coordinates and changes one sign,
 
 # %%
-e_1 * i
+x_general: Vector = G.symbolic_vector(prefix="x")
+x_general.rotate_90_degrees()
 
 # %% [markdown]
+# and the output's $\vec{\mathbf{e}}_2$ coordinate is $0$.
+#
 # The length did not change. The square of the output's length:
 
 # %%
@@ -169,7 +160,7 @@ turned.magnitude_squared()
 
 # %% [markdown]
 # They are equal. At the row $x_1 = 2$, drawn: the output, dashed green along
-# $\vec{\mathbf{e}}_1$, and the output after the product, purple along
+# $\vec{\mathbf{e}}_1$, and the output after the turn, purple along
 # $\vec{\mathbf{e}}_2$, a quarter turn counterclockwise.
 
 # %%
@@ -182,7 +173,7 @@ figures.turn(output_number=output_number)
 # $p(\vec{\mathbf{x}})$:
 
 # %%
-plotted: Vector = x + f(x) * i
+plotted: Vector = x + f(x).rotate_90_degrees()
 plotted
 
 # %% [markdown]
@@ -221,95 +212,20 @@ figures.point(output_number=output_number)
 # %% [markdown]
 # Now every row of the table, $x = -5$ to $x = 5$. The purple dots are the graph of
 # $y = m * x + b$ that you plotted by hand, drawn here as inputs plus turned outputs.
-# No head-tilting is needed: the product did the turn.
+# No head-tilting is needed: the quarter turn did it.
 
 # %%
 figures.graph(inputs=inputs, outputs=outputs)
 
 # %% [markdown]
-# ## Why the product turns a vector 90°
+# ## The other way
 #
-# Three facts, each computed.
-#
-# **First,** $\vec{\mathbf{e}}_1 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) =
-# \vec{\mathbf{e}}_2$: the first two factors are the same unit vector and cancel.
+# The direction of the turn matters. Turned clockwise instead, the output points along
+# $-\vec{\mathbf{e}}_2$, so the graph comes out upside down:
 
 # %%
-e_1 * (e_1 * e_2)
-
-# %% [markdown]
-# **Second,** the same product sends $\vec{\mathbf{e}}_2$ to $-\vec{\mathbf{e}}_1$.
-# Swapping $\vec{\mathbf{e}}_2$ past $\vec{\mathbf{e}}_1$ costs one sign, and then the
-# two $\vec{\mathbf{e}}_2$ cancel.
-
-# %%
-e_2 * (e_1 * e_2)
-
-# %% [markdown]
-# So an arrow $\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2$
-# goes to $-x_2 * \vec{\mathbf{e}}_1 + x_1 * \vec{\mathbf{e}}_2$. With symbols for
-# $x_1$ and $x_2$:
-
-# %%
-x_general: Vector = G.symbolic_vector(prefix="x")
-x_general
-
-# %% [markdown]
-# and the arrow after the product:
-
-# %%
-turned_x: Vector = x_general * i
-turned_x
-
-# %% [markdown]
-# Same length (the square of the length of each):
-
-# %%
-x_general.magnitude_squared()
-
-# %%
-turned_x.magnitude_squared()
-
-# %% [markdown]
-# and perpendicular: the dot product of the two arrows is $0$.
-
-# %%
-x_general.dot(turned_x).scalar_part()
-
-# %% [markdown]
-# The turn is counterclockwise: $\vec{\mathbf{e}}_1$ goes to $\vec{\mathbf{e}}_2$. This
-# is the quarter turn $R_{\pi/2}(\vec{\mathbf{x}})$ of *The Geometric
-# Product*, one operation with one name.
-#
-# **Third,** doing it twice gives $-\vec{\mathbf{x}}$: two quarter turns are a half
-# turn.
-
-# %%
-turned_x * i
-
-# %% [markdown]
-# That is why $(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * (\vec{\mathbf{e}}_1 *
-# \vec{\mathbf{e}}_2) = -1$:
-
-# %%
-i * i
-
-# %% [markdown]
-# ## The other side, and the other sign
-#
-# The side matters. Multiply the output on the *left* instead:
-# $(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * \vec{\mathbf{e}}_1$.
-
-# %%
-i * e_1
-
-# %% [markdown]
-# The vector is turned the other way, clockwise, so the plotted point lands below the
-# axis, and the graph comes out upside down:
-
-# %%
-plotted_left: Vector = x + i * f(x)
-plotted_left
+plotted_clockwise: Vector = x - f(x).rotate_90_degrees()
+plotted_clockwise
 
 # %% [markdown]
 # Drawn for the whole table, each turned output pointing down from its input:
@@ -336,10 +252,10 @@ def square(vector: Vector) -> Vector:
 square(x)
 
 # %% [markdown]
-# Turned by $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$ and put at the tip of the input:
+# Turned a quarter turn and put at the tip of the input:
 
 # %%
-parabola_point: Vector = x + square(x) * i
+parabola_point: Vector = x + square(x).rotate_90_degrees()
 parabola_point
 
 # %% [markdown]
@@ -348,3 +264,19 @@ parabola_point
 
 # %%
 figures.parabola()
+
+# %% [markdown]
+# ## The same turn, as a product
+#
+# The next page, *The Geometric Product*, writes the quarter turn as a multiplication on
+# the right by $\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2$. The plotted point in that form
+# is the same point:
+
+# %%
+i: Versor = e_1 * e_2
+show_equal(
+    r"\vec{\mathbf{x}} + R_{\pi/2}(f(\vec{\mathbf{x}}))",
+    plotted,
+    x + f(x) * i,
+    r"\vec{\mathbf{x}} + f(\vec{\mathbf{x}}) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)",
+)

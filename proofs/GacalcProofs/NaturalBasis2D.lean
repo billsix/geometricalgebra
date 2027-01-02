@@ -54,16 +54,30 @@ theorem rot90_eq_mul_e12 {v : G2} (hv : IsVector v) : rot90 v = mul v e_12 := by
   simp only [rot90, vec, mul_table, e_12, hvs, hv12]
   ext <;> simp only <;> ring
 
-/-- **An output along `e₁`, multiplied on the right by `e₁*e₂`, points along `e₂`** (the book's
-    `eq-turned-output`, `book/docs/plotting-a-table.rst`): `(y*e₁)*(e₁*e₂) = y*e₂`. The two equal unit
+/-- **An output along `e₁`, turned a quarter turn, points along `e₂`** (the book's
+    `eq-turned-output`, `book/docs/plotting-a-table.rst`). `y` is a genuine scalar, the output's
+    number. -/
+theorem rot90_smul_e1 (y : ℝ) : rot90 (smul y e_1) = smul y e_2 := by
+  simp only [rot90, vec, smul, e_1, e_2]
+  ext <;> simp only <;> ring
+
+-- twin: GacalcProofs.G2.plotted_point_eq_rot90
+/-- **A table's point, by turning the output** (the book's `eq-plotted-point`): the input `x*e₁`
+    plus the quarter turn of its output `y*e₁` is `x*e₁ + y*e₂`, the point `(x, y)` on graph
+    paper. -/
+theorem plotted_point_eq_rot90 (x y : ℝ) :
+    add (smul x e_1) (rot90 (smul y e_1)) = add (smul x e_1) (smul y e_2) := by
+  rw [rot90_smul_e1]
+
+/-- **An output along `e₁`, multiplied on the right by `e₁*e₂`, points along `e₂`:** `(y*e₁)*(e₁*e₂) = y*e₂`. The two equal unit
     vectors side by side multiply to `1`. `y` is a genuine scalar, the output's number. -/
 theorem smul_e1_mul_e12 (y : ℝ) : mul (smul y e_1) e_12 = smul y e_2 := by
   simp only [mul_table, smul, e_1, e_2, e_12]
   ext <;> simp only <;> ring
 
 -- twin: GacalcProofs.G2.plotted_point_eq
-/-- **A table's point, by turning the output** (the book's `eq-plotted-point`): the input `x*e₁`
-    plus its output `y*e₁` multiplied on the right by `e₁*e₂` is `x*e₁ + y*e₂`, the point `(x, y)` on
+/-- **A table's point, with the turn as a product** (the book's `eq-plotted-point-product`): the
+    input `x*e₁` plus its output `y*e₁` multiplied on the right by `e₁*e₂` is `x*e₁ + y*e₂`, the point `(x, y)` on
     graph paper. -/
 theorem plotted_point_eq (x y : ℝ) :
     add (smul x e_1) (mul (smul y e_1) e_12) = add (smul x e_1) (smul y e_2) := by
