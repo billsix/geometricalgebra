@@ -1,6 +1,7 @@
 # Three separate windows for the double integral, and a guide to immediate-mode GUIs
 
-**Status:** proposed — needs go-ahead
+**Status:** approved 2027-01-02 (William Emerison Six <billsix@gmail.com>), to start
+after the ten tasks approved that day
 
 **Priority:** 5
 
