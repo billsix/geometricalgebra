@@ -124,6 +124,9 @@ ignore = ["N806"]
 # and tools/check_notebook_prose_width.py (run by entrypoint/format.sh) keeps their prose
 # paragraphs at 88.
 "notebooks/*.py" = ["E501"]
+# A check or a proof takes its values by the letter the displayed formula uses for them,
+# and for a general element, an area or a versor that letter is a capital.
+"src/gacalc/everything/*.py" = ["N803"]
 "book/figures/epix/*.py" = ["E501"]
 
 [tool.ty.environment]

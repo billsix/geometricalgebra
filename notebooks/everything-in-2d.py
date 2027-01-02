@@ -124,6 +124,8 @@ from gacalc.epixscene.figures import reflection as reflection_figures
 from gacalc.epixscene.figures import relative_graph_paper as sheet_figures
 from gacalc.epixscene.figures import vector_addition as addition_figures
 from gacalc.epixscene.figures import vectors_as_number_lines as number_line_figures
+from gacalc.everything import checks_2d as checks
+from gacalc.everything import proofs_2d as proofs
 from gacalc.frame import Frame, InverseMethod
 from gacalc.functions import (
     ROTATION_NAME,
@@ -3676,27 +3678,7 @@ rejection
 # two parts of the product in between:
 
 # %%
-# twin: GacalcProofs.Gn.project_add_reject
-show_proof(
-    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1} + (\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-    x.dot(a) * a.inverse() + (x ^ a) * a.inverse(),
-    (
-        r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}} + \vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        (x.dot(a) + (x ^ a)) * a.inverse(),
-        r"the product distributes over a sum",
-    ),
-    (
-        r"(\vec{\mathbf{x}} * \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        (x * a) * a.inverse(),
-        r"the dot plus the wedge is the product",
-    ),
-    (
-        r"\vec{\mathbf{x}} * (\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1})",
-        x * (a * a.inverse()),
-        r"grouping does not matter",
-    ),
-    (r"\vec{\mathbf{x}}", x, r"$\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = 1$"),
-)
+proofs.projection_plus_rejection(x=x, a=a)
 
 # %% [markdown]
 # **But why is the first one the part along $\vec{\mathbf{a}}$, and the second the
@@ -3721,73 +3703,13 @@ show(x_along * a, x_across * a)
 # **The dot keeps $\vec{\mathbf{p}}$ and loses $\vec{\mathbf{r}}$:**
 
 # %%
-# twin: GacalcProofs.G2.project_line_add
-show_proof(
-    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-    x.dot(a) * a.inverse(),
-    (
-        r"((\vec{\mathbf{p}} + \vec{\mathbf{r}}) \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        (x_along + x_across).dot(a) * a.inverse(),
-        r"$\vec{\mathbf{x}}$ is the sum of its two parts",
-    ),
-    (
-        r"(\vec{\mathbf{p}} \cdot \vec{\mathbf{a}} + \vec{\mathbf{r}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        (x_along.dot(a) + x_across.dot(a)) * a.inverse(),
-        r"the dot distributes over a sum",
-    ),
-    (
-        r"(\vec{\mathbf{p}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        x_along.dot(a) * a.inverse(),
-        r"$\vec{\mathbf{r}}$ is perpendicular to $\vec{\mathbf{a}}$",
-    ),
-    (
-        r"(\vec{\mathbf{p}} * \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        (x_along * a) * a.inverse(),
-        r"$\vec{\mathbf{p}}$ is parallel to $\vec{\mathbf{a}}$, so the product is all dot",
-    ),
-    (
-        r"\vec{\mathbf{p}} * (\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1})",
-        x_along * (a * a.inverse()),
-        r"grouping does not matter",
-    ),
-    (r"\vec{\mathbf{p}}", x_along, r"$\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = 1$"),
-)
+proofs.dot_keeps_the_part_along(x=x, a=a)
 
 # %% [markdown]
 # **The wedge keeps $\vec{\mathbf{r}}$ and loses $\vec{\mathbf{p}}$:**
 
 # %%
-# twin: GacalcProofs.G2.reject_line_add
-show_proof(
-    r"(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-    (x ^ a) * a.inverse(),
-    (
-        r"((\vec{\mathbf{p}} + \vec{\mathbf{r}}) \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        ((x_along + x_across) ^ a) * a.inverse(),
-        r"$\vec{\mathbf{x}}$ is the sum of its two parts",
-    ),
-    (
-        r"(\vec{\mathbf{p}} \wedge \vec{\mathbf{a}} + \vec{\mathbf{r}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        ((x_along ^ a) + (x_across ^ a)) * a.inverse(),
-        r"the wedge distributes over a sum",
-    ),
-    (
-        r"(\vec{\mathbf{r}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        (x_across ^ a) * a.inverse(),
-        r"$\vec{\mathbf{p}}$ is parallel to $\vec{\mathbf{a}}$",
-    ),
-    (
-        r"(\vec{\mathbf{r}} * \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-        (x_across * a) * a.inverse(),
-        r"$\vec{\mathbf{r}}$ is perpendicular to $\vec{\mathbf{a}}$, so the product is all wedge",
-    ),
-    (
-        r"\vec{\mathbf{r}} * (\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1})",
-        x_across * (a * a.inverse()),
-        r"grouping does not matter",
-    ),
-    (r"\vec{\mathbf{r}}", x_across, r"$\vec{\mathbf{a}} * \vec{\mathbf{a}}^{-1} = 1$"),
-)
+proofs.wedge_keeps_the_part_across(x=x, a=a)
 
 # %% [markdown]
 # **Read by grades,** each part leaves grade $1$ and comes back to it, by a different
@@ -3807,55 +3729,10 @@ show_proof(
 # %%
 x_coordinate_1: Real = coordinate_1(x)
 x_coordinate_2: Real = coordinate_2(x)
-# twin: GacalcProofs.Gn.project_vec
-# twin: GacalcProofs.Gn.Dim2.project_coords
-show_proof(
-    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-    x.dot(a) * a.inverse(),
-    (
-        r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \left(\frac{1}{|\vec{\mathbf{a}}|^2} * \vec{\mathbf{a}}\right)",
-        x.dot(a) * (G.from_real(1 / a.magnitude_squared()) * a),
-        r"the inverse of a vector",
-    ),
-    (
-        r"\frac{\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}}{|\vec{\mathbf{a}}|^2} * \vec{\mathbf{a}}",
-        G.from_real(x.dot(a).scalar_part() / a.magnitude_squared()) * a,
-        r"two numbers in front make one",
-    ),
-    (
-        r"\frac{x_1 * a_1 + x_2 * a_2}{a_1^2 + a_2^2} * (a_1 * \vec{\mathbf{e}}_1 + a_2 * \vec{\mathbf{e}}_2)",
-        G.from_real((x_coordinate_1 * a_1 + x_coordinate_2 * a_2) / (a_1**2 + a_2**2))
-        * (G.from_real(a_1) * e_1 + G.from_real(a_2) * e_2),
-        r"everything in coordinates",
-    ),
-)
+proofs.projection_in_coordinates(x=x, a=a)
 
 # %%
-# twin: GacalcProofs.Gn.Dim2.reject_coords
-show_proof(
-    r"(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-    (x ^ a) * a.inverse(),
-    (
-        r"((x_1 * a_2 - x_2 * a_1) * I) * \left(\frac{1}{|\vec{\mathbf{a}}|^2} * \vec{\mathbf{a}}\right)",
-        (G.from_real(x_coordinate_1 * a_2 - x_coordinate_2 * a_1) * e_12)
-        * (G.from_real(1 / a.magnitude_squared()) * a),
-        r"the wedge in coordinates, and the inverse",
-    ),
-    (
-        r"\frac{x_1 * a_2 - x_2 * a_1}{|\vec{\mathbf{a}}|^2} * (I * \vec{\mathbf{a}})",
-        G.from_real(
-            (x_coordinate_1 * a_2 - x_coordinate_2 * a_1) / a.magnitude_squared()
-        )
-        * (e_12 * a),
-        r"numbers move to the front",
-    ),
-    (
-        r"\frac{x_1 * a_2 - x_2 * a_1}{a_1^2 + a_2^2} * (a_2 * \vec{\mathbf{e}}_1 - a_1 * \vec{\mathbf{e}}_2)",
-        G.from_real((x_coordinate_1 * a_2 - x_coordinate_2 * a_1) / (a_1**2 + a_2**2))
-        * (G.from_real(a_2) * e_1 - G.from_real(a_1) * e_2),
-        r"$I * \vec{\mathbf{e}}_1 = -\vec{\mathbf{e}}_2$ and $I * \vec{\mathbf{e}}_2 = \vec{\mathbf{e}}_1$",
-    ),
-)
+proofs.rejection_in_coordinates(x=x, a=a)
 
 # %% [markdown]
 # The last vector is $\vec{\mathbf{a}}$ turned a quarter, so the whole is
@@ -3865,20 +3742,10 @@ show_proof(
 # definition of `reject`:
 
 # %%
-show_equal(
-    r"(\vec{\mathbf{x}} \cdot \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-    projection,
-    a.project(onto=a)(x),
-    r"\text{gacalc's projection}",
-)
+checks.gacalc_projection_as_a_product(projection=projection, a=a, x=x)
 
 # %%
-show_equal(
-    r"(\vec{\mathbf{x}} \wedge \vec{\mathbf{a}}) * \vec{\mathbf{a}}^{-1}",
-    rejection,
-    a.reject(away_from=a)(x),
-    r"\text{gacalc's rejection}",
-)
+checks.gacalc_rejection_as_a_product(rejection=rejection, a=a, x=x)
 
 # %% [markdown]
 # ### Swapping two perpendicular factors
