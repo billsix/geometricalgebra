@@ -244,6 +244,39 @@ record: `tasks/archive/2026/12/08/notebook-figure-helpers.md`).
   `relative-graph-paper` run alone hashed differently from the same notebook in the
   all-notebooks run, before and after alike (cause not traced).
 
+## Checks and proofs as named calls
+
+In the two "everything" notebooks a cell holds no LaTeX. Each proof, and each check that
+displays a name, is a function of `gacalc.everything`, and the cell calls it:
+`proofs.dot_keeps_the_part_along(x=x, a=a)` (William Emerison Six <billsix@gmail.com>,
+2027-01-02: a novice wants "to learn what's output", not to meet parameter lists full of
+LaTeX and Python).
+
+- **The function takes the notebook's own values, by keyword.** A call with no arguments
+  would not say what it is about, and a reader could not try other vectors.
+- **A value computed only for the proof is computed inside it**, as `x_along` is. A
+  value that the prose names or a cell displays stays in the notebook.
+- **The name says the claim** (`height_is_perpendicular_to_p`), and the docstring states
+  it in one sentence. The `# twin:` comment goes with the proof.
+- **The modules, for each notebook:** `operations_<n>d` has the functions the notebook
+  builds, `checks_<n>d` its equalities, and `proofs_<n>d` its chains with reasons. They
+  import no ePiX. `N803` is off there, because a parameter has its formula's letter.
+- **A cell that is short and has no LaTeX stays as it is:** `a + b`,
+  `show_equal(a + b, b + a)`.
+- **The imports cell opens collapsed** (`# %% jupyter={"source_hidden": true}`). That is
+  JupyterLab's setting; an HTML or LaTeX export still prints the cell.
+- **Test:** `tests/test_everything_notebooks.py` takes each call from the notebook and
+  makes it with the notebook's symbols and again with numbers. A function that no cell
+  calls fails it.
+
+The other notebooks keep their checks in the cell until the maintainer has reviewed
+these two (`tasks/book-notebooks-readable-code-review.md`).
+
+**Before rewriting a notebook's code, record what it displays, and compare afterward.**
+Record it twice first: if the two records differ, the record is at fault. Compare a
+figure by its eepic commands, because two runs give different PNG bytes, and leave out
+an output's plain text when it has LaTeX, because that text can hold a memory address.
+
 ## ePiX and the type checkers
 
 Since epix-mirror `33d0194` (its

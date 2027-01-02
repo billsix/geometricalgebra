@@ -158,6 +158,11 @@ need:
   symbolic result (`values_for(p, [2, 0.5, 0])` makes the pairs for a vector built by
   `G.symbolic_vector(prefix="p")`), and `show(*values)` / `kind(value)`, each value
   shown as `Type:  <LaTeX>`; every notebook imports them from here.
+- `src/gacalc/everything/` — what `notebooks/everything-in-2d.py` and
+  `everything-in-3d.py` compute and show, one name per step: `operations_<n>d`,
+  `checks_<n>d` and `proofs_<n>d`. **A cell there holds no LaTeX**; it calls
+  `proofs.dot_keeps_the_part_along(x=x, a=a)`. Rules:
+  `tasks/reference/demo-and-book-notebooks.md`, "Checks and proofs as named calls".
 - **Reference notebooks state identities and never demonstrate them** (no `show_equal`
   or `show_mult` there); each stated form is asserted in
   `tests/test_reference_notebook_identities.py`. Rules:
