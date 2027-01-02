@@ -1,6 +1,7 @@
 # Book: move "Plotting a table" to follow the quarter turn
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress on the branch `book-plot-a-table-after-the-quarter-turn`
+(go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 5
 
