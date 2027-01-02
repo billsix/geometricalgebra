@@ -37,9 +37,11 @@ import GacalcProofs.ReciprocalFrame3D
 import GacalcProofs.GeneralInverse
 import GacalcProofs.RightTriangle
 import GacalcProofs.HalfwayVector
+import GacalcProofs.OrthogonalProducts
 import GacalcProofs.Gn
 import GacalcProofs.GnAngle
 import GacalcProofs.GnWedgeList
+import GacalcProofs.GnOrthogonalProducts
 import GacalcProofs.GnG2G3
 import GacalcProofs.GnMathlibBridge
 import GacalcProofs.GnOperations

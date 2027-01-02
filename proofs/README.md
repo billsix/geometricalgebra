@@ -117,11 +117,14 @@ implementation.
     right triangle, then `a·b = |a|*|b|*cos(θ)` and `|a∧b| = |a|*|b|*sin(θ)` as
     theorems, and exactly one such angle exists — the book page
     `book/docs/angle-in-any-dimension.rst`); `GnWedgeList.lean` (the wedge of `k`
-    vectors: base times height, and the height always exists); `GnG2G3.lean` (at
-    `n = 1, 2, 3` it is `G1`/`G2`/`G3`, and `Trig.lean`'s cosine and sine are the
-    triangle angle's); `GnOperations.lean` (the inverse, projection, rejection,
-    reflection, sandwich and dual for any `n`); `GnMathlibBridge.lean` (the triangle
-    angle is Mathlib's `angle`, and 𝒢ₙ is Mathlib's `CliffordAlgebra`).
+    vectors: base times height, and the height always exists);
+    `GnOrthogonalProducts.lean` (projection and rejection on a product of orthogonal
+    vectors, from swapping two of them; `OrthogonalProducts.lean` is the same for a line
+    and a plane in 𝒢₂ and 𝒢₃); `GnG2G3.lean` (at `n = 1, 2, 3` it is `G1`/`G2`/`G3`, and
+    `Trig.lean`'s cosine and sine are the triangle angle's); `GnOperations.lean` (the
+    inverse, projection, rejection, reflection, sandwich and dual for any `n`);
+    `GnMathlibBridge.lean` (the triangle angle is Mathlib's `angle`, and 𝒢ₙ is Mathlib's
+    `CliffordAlgebra`).
   - *Bridges to Mathlib:* `MathlibBridge.lean` — the from-scratch objects ARE the
     standard ones: `scalarProduct` is `inner` on `EuclideanSpace` (so `real_inner_comm`
     and Cauchy–Schwarz apply: `abs_dot_le_magnitude_mul`), the wedge is the `2×2`

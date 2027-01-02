@@ -42,6 +42,23 @@ across `a` anticommutes with `a`. That is also why the mirror `b * rej_b(a)` is
 `−(a ∧ b)` (`mul_reject_antisymm`) while the dot's mirror is unchanged
 (`mul_project_symm`).
 
+### The same for a plane, and for any number of orthogonal vectors
+
+The theorem is the case of one vector. For a product `B = b₁ b₂ … bₖ` of orthogonal
+vectors, none of them zero, and `a = a_∥ + a_⊥` with `a_∥` in their span:
+
+```
+a_∥ B = a·B        (down a grade)
+a_⊥ B = a∧B        (up a grade)
+```
+
+The reason is one fact, that two adjacent orthogonal vectors may be exchanged for a
+minus sign. In `bᵢ B` the `bᵢ` of `B` moves to the front and meets its equal, and
+`bᵢ bᵢ = |bᵢ|²` is a number, so `k − 1` vectors are left. In `a_⊥ B` nothing meets its
+equal, so there are `k + 1`. Multiplying by `B⁻¹` then returns each part. Lean:
+`proofs/GacalcProofs/GnOrthogonalProducts.lean` (any `k`) and `OrthogonalProducts.lean`
+(a line and a plane, in 𝒢₂ and 𝒢₃).
+
 ## Proof (unboxed, skippable)
 
 Two facts about the geometric product of vectors, both from `uv = u·v + u∧v`:
