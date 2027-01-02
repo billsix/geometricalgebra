@@ -418,8 +418,9 @@ theorem inner_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) :
 theorem dot_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : dot a b = smul (scalarProduct a b) one :=
   inner_vec ha hb
 
-/-- **The number read out of the dot product of two vectors is their scalar product.** A proof
-    about `(dot a b).s` starts by rewriting with this. -/
+/-- **The number read out of the dot product of two vectors is their scalar product.** A
+    statement writes the number as `scalarProduct a b`; this is the link for a proof that meets
+    `(dot a b).s`. -/
 theorem dot_s_vec {a b : G1} (ha : IsVector a) (hb : IsVector b) : (dot a b).s = scalarProduct a b := by
   rw [dot_vec ha hb]; simp only [smul, one, _root_.mul_one]
 

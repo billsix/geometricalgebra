@@ -47,8 +47,8 @@ theorem mul_project_eq_dot {a b : G2} (ha : IsVector a) (hb : IsVector b) (han :
     mul a (project a b) = dot a b := by
   rw [dot_vec ha hb]
   -- the projection is a number times `a`, the number comes out, and `a a = |a|²` cancels `a·a`
-  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]; exact han
-  rw [project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, GacalcProofs.G2.mul_smul, mul_vec_self ha, ← dot_self_vec_eq_magnitudeSquared ha, dot_s_vec ha ha, scalarProduct_comm b a]
+  have hdaa : scalarProduct a a ≠ 0 := by rw [dot_self_vec_eq_magnitudeSquared ha]; exact han
+  rw [project_vec_eq ha hb, GacalcProofs.G2.mul_smul, mul_vec_self ha, ← dot_self_vec_eq_magnitudeSquared ha, scalarProduct_comm b a]
   ext <;> simp only [smul, scalar, MulZeroClass.mul_zero]
   field_simp
 
@@ -59,10 +59,10 @@ theorem mul_project_eq_dot {a b : G2} (ha : IsVector a) (hb : IsVector b) (han :
 theorem mul_reject_eq_wedge {a b : G2} (ha : IsVector a) (hb : IsVector b) (han : magnitudeSquared a ≠ 0) :
     mul a (reject a b) = wedge a b := by
   -- the rejection is ⊥ `a`, so the product is pure wedge; and the wedge ignores the part along `a`
-  have hdaa : scalarProduct a a ≠ 0 := by rw [← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]; exact han
+  have hdaa : scalarProduct a a ≠ 0 := by rw [dot_self_vec_eq_magnitudeSquared ha]; exact han
   have hperp : scalarProduct a (sub b (project a b)) = 0 := by rw [scalarProduct_comm]; exact ((dot_eq_zero_iff (hb.sub (isVector_project ha hb)) ha).mp (reject_perp_dot ha hb ((dot_ne_zero_iff ha ha).mpr hdaa)))
   rw [reject_vec_eq ha hb han, mul_eq_wedge_of_perp ha (hb.sub (isVector_project ha hb)) ((dot_eq_zero_iff ha (hb.sub (isVector_project ha hb))).mpr hperp), wedge_sub_right,
-    project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, wedge_smul_right, wedge_self_vec ha]
+    project_vec_eq ha hb, wedge_smul_right, wedge_self_vec ha]
   ext <;> simp only [sub, smul] <;> ring
 
 /-- **The mirror of the dot:** `b*proj_b a = a*proj_a b`, both `a·b`. Projecting the other way and
@@ -96,9 +96,8 @@ theorem mul_eq_mul_project_add_mul_reject {a b : G2} (ha : IsVector a) (hb : IsV
     to a vector `v` equals `v*(â*b̂)`, the right product with the two unit vectors. -/
 theorem rotPlane_fromTo_eq_vec_mul {a b v : G2} (ha : IsVector a) (hb : IsVector b)
     (hv : IsVector v) (hma : magnitude a ≠ 0) (hmb : magnitude b ≠ 0) :
-    rotPlane ((dot a b).s / (magnitude a * magnitude b)) ((wedge a b).c12 / (magnitude a * magnitude b)) v
+    rotPlane (scalarProduct a b / (magnitude a * magnitude b)) ((wedge a b).c12 / (magnitude a * magnitude b)) v
       = mul v (mul (normalize a) (normalize b)) := by
-  rw [dot_s_vec ha hb]
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
   obtain ⟨hvs, hv12⟩ := hv
@@ -151,12 +150,11 @@ theorem cs_unit_unalign {b : G2} (hbv : IsVector b) (hb : magnitude b ≠ 0) :
     `R u · R w = u · w`. -/
 theorem rotateFromToProj_preserves_dot {a b u w : G2} (ha : IsVector a) (hb : IsVector b)
     (hu : IsVector u) (hw : IsVector w) (hma : magnitude a ≠ 0) (hmb : magnitude b ≠ 0) :
-    (dot (rotateFromToProj a b u) (rotateFromToProj a b w)).s = (dot u w).s := by
+    scalarProduct (rotateFromToProj a b u) (rotateFromToProj a b w) = scalarProduct u w := by
   rw [rotateFromToProj_eq_unalign_align hb hu, rotateFromToProj_eq_unalign_align hb hw]
   simp only [unalignNB, alignNB]
-  rw [rotPlane_preserves_dot _ _ (cs_unit_unalign hb hmb) (isVector_rotPlane _ _ hu)
-      (isVector_rotPlane _ _ hw),
-    rotPlane_preserves_dot _ _ (cs_unit ha hma) hu hw]
+  rw [rotPlane_preserves_dot _ _ (cs_unit_unalign hb hmb) _ _,
+    rotPlane_preserves_dot _ _ (cs_unit ha hma) _ _]
 
 /-- A scalar multiple of a vector is a vector. -/
 theorem isVector_smul_of_isVector (k : ℝ) {a : G2} (ha : IsVector a) : IsVector (smul k a) :=
@@ -208,9 +206,8 @@ theorem rotateFromToProj_normalize {a b : G2} (ha : IsVector a) (hma : magnitude
     `v*(â*b̂)`. -/
 theorem rotPlane_fromTo_eq_rotateFromToProj {a b v : G2} (ha : IsVector a) (hb : IsVector b)
     (hv : IsVector v) (hma : magnitude a ≠ 0) (hmb : magnitude b ≠ 0) :
-    rotPlane ((dot a b).s / (magnitude a * magnitude b)) ((wedge a b).c12 / (magnitude a * magnitude b)) v
+    rotPlane (scalarProduct a b / (magnitude a * magnitude b)) ((wedge a b).c12 / (magnitude a * magnitude b)) v
       = rotateFromToProj a b v := by
-  rw [dot_s_vec ha hb]
-  rw [← dot_s_vec ha hb, rotPlane_fromTo_eq_vec_mul ha hb hv hma hmb, rotateFromToProj_eq_vec_mul ha hb hv]
+  rw [rotPlane_fromTo_eq_vec_mul ha hb hv hma hmb, rotateFromToProj_eq_vec_mul ha hb hv]
 
 end GacalcProofs.G2

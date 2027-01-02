@@ -81,8 +81,7 @@ theorem dual_s (A : G3) : (dual A).s = A.c123 := by
     `a (b∧c)`, which is that of `a ∧ b ∧ c`. Both are the 3×3 determinant `det[a, b, c]`. -/
 theorem dot_cross_eq_signedVolume {a b c : G3}
     (ha : IsVector a) (hb : IsVector b) (hc : IsVector c) :
-    (dot a (cross b c)).s = signedVolume a b c := by
-  rw [dot_s_vec ha (isVector_cross hb hc)]
+    scalarProduct a (cross b c) = signedVolume a b c := by
   rw [scalarProduct, cross, dual, ← GacalcProofs.G3.mul_assoc]
   show (dual (mul a (wedge b c))).s = _
   rw [dual_s, mul_biv_eq_inner_add_wedge ha (isBivector_wedge hb hc), signedVolume, wedge_assoc]

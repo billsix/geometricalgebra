@@ -406,30 +406,33 @@ the leaves touch coordinates.** (Follow-up audit:
 
 `scalarProduct a b` is a real number, `(mul a b).s` (Hestenes and Sobczyk eq. 1.44);
 `dot a b`, which is `inner a b`, is a multivector (eq. 1.21). For two vectors they hold
-the same number (`inner_vec`). The book, the Python (`a.dot(b).scalar_part()`, 110
-times, against 19 of `scalar_product(`) and Hestenes (`a · b`, eq. 1.1 to 1.8) all write
-the dot product for two vectors, and so do the Lean statements.
+the same number (`inner_vec`). A page and Hestenes write `a · b` for both; Lean has to
+say which one it means.
 
-**The rule (William Emerison Six <billsix@gmail.com>, 2027-01-01):** a statement about
-two vectors is written with `dot`, in one of two forms.
+**The rule (William Emerison Six <billsix@gmail.com>, 2027-01-01 and 2027-01-02), the
+same in `G1`, `G2`, `G3` and `Gn`:** a statement about two vectors is written in one of
+two forms.
 
 - **`dot a b`**, a multivector, where the product is a multivector or is compared with
   zero: `mul a b = add (dot a b) (wedge a b)`, `dot (project a b) (reject a b) = zero`.
   It reads as the page does.
-- **`(dot a b).s`**, the number read out, where the number enters arithmetic:
-  `project a b = smul ((dot b a).s / (dot a a).s) a`. A sum compared with zero is
-  arithmetic: `magnitude a * magnitude b + (dot a b).s ≠ 0`.
+- **`scalarProduct a b`**, the number, where it enters arithmetic:
+  `project a b = smul (scalarProduct b a / scalarProduct a a) a`. A sum compared with
+  zero is arithmetic: `magnitude a * magnitude b + scalarProduct a b ≠ 0`. The number is
+  not written `(dot a b).s`.
 
-`scalarProduct a b` is for the statements that are about the scalar product: its laws
-(for all multivectors), its links to `dot` and to coordinates, and a statement whose
-operand is a product or a reverse, or that holds for any two multivectors
-(`sandwich_preserves_scalarProduct`). A theorem named for the product it states says
-`dot` in its name (`cross_perp_left_dot`, `dot_self_vec_eq_magnitudeSquared`,
-`mul_eq_dot_add_wedge`), and so do its `twin:` tags and the book's citations.
+`scalarProduct a b` is also the form of its own laws (for all multivectors), and of a
+statement whose operand is a product or a reverse, or that holds for any two
+multivectors (`sandwich_preserves_scalarProduct`). A theorem named for the product it
+states says `dot` in its name (`cross_perp_left_dot`,
+`dot_self_vec_eq_magnitudeSquared`, `mul_eq_dot_add_wedge`), and so do its `twin:` tags
+and the book's citations.
 
 **A theorem about vectors carries the `IsVector` hypotheses that `dot` needs**, one for
-each vector of its statement (`rotPlane_preserves_dot`, `coord1_of_perp`, the peel's
-`_eq_coordinate` theorems, `dot_eq_zero_of_cosine`).
+each vector of its statement (`coord1_of_perp`, `dot_eq_zero_of_cosine`). One stated
+with the number needs them only where its proof does: `rotPlane_preserves_dot` holds for
+every multivector and carries none, and the peel's `_eq_coordinate` theorems ask it of
+the frame's vectors and not of the multivector they peel.
 
 **How a proof reaches the number.** Four links carry every such proof, in `G1`, `G2` and
 `G3`, below `inner_vec`:
@@ -441,13 +444,13 @@ each vector of its statement (`rotPlane_preserves_dot`, `coord1_of_perp`, the pe
 | `dot_eq_zero_iff` | `dot a b = zero ↔ scalarProduct a b = 0` |
 | `dot_ne_zero_iff` | `dot a b ≠ zero ↔ scalarProduct a b ≠ 0` |
 
-`Gn` has `dot_vec` (`dot a b = scalarProduct a b • 1`). A proof starts by rewriting its
-goal and its hypotheses with them (`rw [dot_s_vec ha hb]`,
-`rw [dot_eq_zero_iff ha hb] at h`) and then runs in terms of `scalarProduct`, whose laws
-(`scalarProduct_add_left`, `scalarProduct_comm`) and coordinate forms
+`Gn` has `dot_vec` (`dot a b = scalarProduct a b • 1`) and `dot_eq_zero_iff`. A proof
+starts by rewriting its goal and its hypotheses with them
+(`rw [dot_eq_zero_iff ha hb] at h`) and then runs in terms of `scalarProduct`, whose
+laws (`scalarProduct_add_left`, `scalarProduct_comm`) and coordinate forms
 (`scalarProduct_vec`) it uses. A proof that uses a theorem stated with `dot` rewrites
 with the theorem and then with the link
-(`rw [project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha]`), or reads a fact back
+(`rw [mul_eq_dot_add_wedge ha hb, dot_vec ha hb]`), or reads a fact back
 (`(dot_eq_zero_iff hp hr).mp (project_perp_reject ha hb han)`).
 
 **Each link needs both operands to be vectors**, by a hypothesis or by a theorem. Every
@@ -462,40 +465,11 @@ frame's area hypothesis) and `isVector_reject_plane` (`G3`: a rejection from a p
 that is not degenerate). A new vector-valued operation gets its `isVector_` theorem
 beside its definition, above the first statement that needs it.
 
-**What still says `scalarProduct` though it is about two vectors** (2027-01-01): 14
-theorems of `Gn`, where a multivector has no `.s` field and the form of "the number read
-out" is undecided; `G3.scalarProduct_reject_plane_reject_line`, whose evidence is proved
-in a file that imports its own; and the definitions `frameMap`, `invReciprocal`,
-`peelLast`, `peelMid` and `peelFirst`, which take any multivector and are right only for
-vectors. The list and the open questions:
-`tasks/lean-restate-vector-theorems-with-dot.md`.
-
-**A definition that takes every multivector states the formula that is right for every
-multivector** (William Emerison Six <billsix@gmail.com>, 2027-01-01); the form for
-vectors is a theorem with vector hypotheses. `cosine` is `⟨ã b⟩ / (|a| * |b|)` in `Gn`,
-`G2` and `G3`, with `cosine_vec` for vectors, as `project` is Hestenes' three cases with
-`project_of_isVector` and `project_vec_eq`. **A tie checks a coordinate definition
-against `Gn`; it does not check `Gn`.** While `Gn.project`, `G2.project` and
-`G3.project` were all `(A·B)*B⁻¹` they agreed with each other for every multivector and
-differed from Python's `project` on a scalar part and on a grade above the blade's
-(`tasks/review/2027/01/01/lean-g1-g2-g3-against-gn.md`, finding 1), so a new `Gn`
-definition is read against the body of the Python operation and the page its docstring
-cites, and a difference is tried with numbers, before anything is built on it.
-`python tools/check_lean_gn_ties.py` lists each definition of the `G1`, `G2` and `G3`
-namespaces that no theorem of the `Gn` files ties to `Gn` (`--all` lists every one with
-its ties); a definition that needs no tie is in `tools/lean_gn_tie_exemptions.toml` with
-its reason. It is a report and exits 0. Each Python operation's `Gn` definition and its
-ties: `tasks/reference/lean-python-operation-map.md`; the audit of every `G1`, `G2` and
-`G3` definition against this rule:
-`tasks/archive/2027/01/01/lean-audit-g1-g2-g3-against-gn.md`.
-
-The table of the 82 theorems that have `scalarProduct` in their statement, by class:
-`tasks/reference/lean-scalar-product-statements.md`. The records:
-`tasks/archive/2027/01/01/lean-dot-or-scalar-product-in-each-vector-theorem.md` (the
-investigation, when 177 said it),
-`tasks/archive/2027/01/01/lean-dot-links-and-missing-vector-theorems.md`,
-`tasks/archive/2027/01/01/lean-gn-wedge-as-a-spelling-of-outer.md` and
-`tasks/archive/2027/01/01/lean-vector-hypotheses-for-scalar-product-theorems.md`.
+**The definitions `frameMap`, `invReciprocal`, `peelLast`, `peelMid` and `peelFirst`**
+take every multivector, so they are written with `scalarProduct`, and each is tied to
+its `Gn` form. The four `…preserves_scalarProduct` theorems of a sandwich hold for any
+two multivectors and keep that name. How the theorems came to this form:
+`tasks/reference/lean-scalar-product-statements.md`.
 
 ### Coordinates only when needed: the rule in full
 
@@ -782,9 +756,9 @@ NOT a `_cos`/`_sin` suffix on the geometric theorem.
 
 **Student-facing sine/cosine forms (`StudentTrigForms.lean`) rest on, never replace,
 dot/wedge.** `cosine a b` is `⟨ã b⟩ / (|a| * |b|)` (Hestenes and Sobczyk eq. 1.53b),
-which for two vectors is `(dot a b).s / (|a| * |b|)` (`cosine_vec`), and the division
-carries a subtlety: in Lean/Mathlib `x / 0 = 0` (junk value), so for a zero vector
-`cosine = 0/0 = 0` — true but meaningless (the angle is undefined). Thus
+which for a vector `a` is `scalarProduct a b / (|a| * |b|)` (`cosine_vec`), and the
+division carries a subtlety: in Lean/Mathlib `x / 0 = 0` (junk value), so for a zero
+vector `cosine = 0/0 = 0` — true but meaningless (the angle is undefined). Thus
 `scalarProduct a b = 0 → cos(θ) = 0` always, but `cos(θ) = 0 → scalarProduct = 0` only
 for nonzero `|a|, |b|` — **`cos(θ) = 0` is logically weaker than `scalarProduct = 0`**
 (same for `sin(θ) = 0` vs `wedge = 0`). So the `cos`/`sin` corollaries in
@@ -1492,9 +1466,8 @@ separate, intentional part of the library.
   lengths), `lagrange`, `abs_scalarProduct_le` (Cauchy–Schwarz); vectors from
   coordinates (`vec`, `scalarProduct_vec`, `magnitudeSquared_vec`).
 
-- `GnAngle.lean` — the angle from the right triangle: `Perp`,
-  `perp_iff_scalarProduct_eq_zero`, `IsAngleBetween`,
-  `scalarProduct_eq_magnitude_mul_cos` (`a·b = |a|*|b|*cos(θ)`),
+- `GnAngle.lean` — the angle from the right triangle: `Perp`, `perp_iff_dot_eq_zero`,
+  `IsAngleBetween`, `scalarProduct_eq_magnitude_mul_cos` (`a·b = |a|*|b|*cos(θ)`),
   `magnitude_wedge_eq_magnitude_mul_sin` (`|a∧b| = |a|*|b|*sin(θ)`),
   `existsUnique_angle` (two nonzero vectors have exactly one such angle). Book page
   `book/docs/angle-in-any-dimension.rst`; twins in `tests/test_angle_any_dimension.py`

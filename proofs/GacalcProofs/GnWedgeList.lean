@@ -168,7 +168,7 @@ theorem wedgeList_span {L : List (Gn n)} (hL : ∀ a ∈ L, IsVector a) {p : Gn 
 
 /-- A vector perpendicular to every factor passes through their wedge, with a sign for each. -/
 theorem perp_mul_wedgeList {L : List (Gn n)} (hL : ∀ a ∈ L, IsVector a) {r : Gn n}
-    (hr : IsVector r) (hperp : ∀ a ∈ L, scalarProduct a r = 0) :
+    (hr : IsVector r) (hperp : ∀ a ∈ L, dot a r = 0) :
     r * wedgeList L = involute (wedgeList L) * r := by
   induction L with
   | nil => simp [wedgeList, involute_one]
@@ -178,7 +178,7 @@ theorem perp_mul_wedgeList {L : List (Gn n)} (hL : ∀ a ∈ L, IsVector a) {r :
     set W := wedgeList L
     have hra : r * a = -(a * r) := by
       have h := mul_add_mul_swap ha hr
-      rw [hperp a (by simp), mul_zero, zero_smul, add_comm] at h
+      rw [(dot_eq_zero_iff ha hr).mp (hperp a (by simp)), mul_zero, zero_smul, add_comm] at h
       exact eq_neg_of_add_eq_zero_left h
     have ih2 : r * involute W = W * r := by
       have h := congrArg involute ih'
@@ -200,7 +200,7 @@ theorem perp_mul_wedgeList {L : List (Gn n)} (hL : ∀ a ∈ L, IsVector a) {r :
 theorem magnitude_wedgeList_cons {L : List (Gn n)} (hL : ∀ a ∈ L, IsVector a) {p r : Gn n}
     (hp : p ∈ Submodule.span ℝ {a | a ∈ L}) (hr : IsVector r) (hperp : ∀ a ∈ L, Perp a r) :
     magnitude (wedgeList ((p + r) :: L)) = magnitude (wedgeList L) * magnitude r := by
-  have hcomm := perp_mul_wedgeList hL hr fun a ha => (perp_iff_scalarProduct_eq_zero (hL a ha) hr).mp (hperp a ha)
+  have hcomm := perp_mul_wedgeList hL hr fun a ha => (perp_iff_dot_eq_zero (hL a ha) hr).mp (hperp a ha)
   have h2 : r * involute (wedgeList L) = wedgeList L * r := by
     have h := congrArg involute hcomm
     rw [involute_mul, involute_mul, involute_involute, involute_vec hr, neg_mul, mul_neg] at h
@@ -216,21 +216,24 @@ theorem magnitude_wedgeList_cons {L : List (Gn n)} (hL : ∀ a ∈ L, IsVector a
     (Gram–Schmidt, `book/docs/frames-qr.rst`). -/
 
 /-- A vector perpendicular to each of the `aᵢ` is perpendicular to every combination of them. -/
-theorem scalarProduct_eq_zero_of_mem_span {L : List (Gn n)} {r : Gn n} (hperp : ∀ a ∈ L, scalarProduct a r = 0)
-    {p : Gn n} (hp : p ∈ Submodule.span ℝ {a | a ∈ L}) : scalarProduct p r = 0 := by
-  induction hp using Submodule.span_induction with
-  | mem v hv => exact hperp v hv
-  | zero => simp [scalarProduct]
-  | add u v _ _ hu hv => rw [scalarProduct_add_left, hu, hv, add_zero]
-  | smul k v _ hv => rw [scalarProduct_smul_left, hv, mul_zero]
+theorem dot_eq_zero_of_mem_span {L : List (Gn n)} (hL : ∀ a ∈ L, IsVector a) {r : Gn n}
+    (hr : IsVector r) (hperp : ∀ a ∈ L, dot a r = 0) {p : Gn n}
+    (hp : p ∈ Submodule.span ℝ {a | a ∈ L}) : dot p r = 0 := by
+  have h : IsVector p ∧ scalarProduct p r = 0 := by
+    induction hp using Submodule.span_induction with
+    | mem v hv => exact ⟨hL v hv, (dot_eq_zero_iff (hL v hv) hr).mp (hperp v hv)⟩
+    | zero => exact ⟨fun S _ => rfl, by simp [scalarProduct]⟩
+    | add u v _ _ hu hv => exact ⟨hu.1.add hv.1, by rw [scalarProduct_add_left, hu.2, hv.2, add_zero]⟩
+    | smul k v _ hv => exact ⟨hv.1.smul k, by rw [scalarProduct_smul_left, hv.2, mul_zero]⟩
+  exact (dot_eq_zero_iff h.1 hr).mpr h.2
 
 /-- The split, with "perpendicular" as `a·r = 0`. One more vector `a` in the list: split `a` itself
     against the others, `a = pa + ra`, and `b`, `b = pb + rb`; then what is left of `rb` after its
     part along `ra` is perpendicular to the others and to `a`. When `ra = 0` (`a` is a combination of
     the others) nothing is taken, since Lean's `x / 0` is `0`. -/
-theorem exists_span_add_scalarProduct_eq_zero {L : List (Gn n)} (hL : ∀ a ∈ L, IsVector a) :
+theorem exists_span_add_dot_eq_zero {L : List (Gn n)} (hL : ∀ a ∈ L, IsVector a) :
     ∀ {b : Gn n}, IsVector b → ∃ p r : Gn n, p ∈ Submodule.span ℝ {a | a ∈ L} ∧ IsVector r ∧
-      (∀ a ∈ L, scalarProduct a r = 0) ∧ b = p + r := by
+      (∀ a ∈ L, dot a r = 0) ∧ b = p + r := by
   induction L with
   | nil =>
     intro b hb
@@ -251,16 +254,21 @@ theorem exists_span_add_scalarProduct_eq_zero {L : List (Gn n)} (hL : ∀ a ∈ 
       · rw [h0, mul_zero, sub_zero, magnitudeSquared_eq_zero.mp h0]; simp [scalarProduct]
       · have hkn : k * magnitudeSquared ra = scalarProduct ra rb := by rw [hk]; field_simp
         rw [hkn, sub_self]
-    have hperpL : ∀ c ∈ L, scalarProduct c (rb - k • ra) = 0 := fun c hc => by
-      rw [scalarProduct_sub_right, scalarProduct_smul_right, hperpb c hc, hperpa c hc, mul_zero, sub_zero]
+    have hr : IsVector (rb - k • ra) := hrb.sub (hra.smul k)
+    have hperpL : ∀ c ∈ L, dot c (rb - k • ra) = 0 := fun c hc => by
+      rw [dot_eq_zero_iff (hL' c hc) hr, scalarProduct_sub_right, scalarProduct_smul_right,
+        (dot_eq_zero_iff (hL' c hc) hrb).mp (hperpb c hc),
+        (dot_eq_zero_iff (hL' c hc) hra).mp (hperpa c hc), mul_zero, sub_zero]
     have hara : a - pa = ra := by rw [hsplita]; abel
     refine ⟨pb + k • (a - pa), rb - k • ra, ?_, hrb.sub (hra.smul k), ?_, ?_⟩
     · exact Submodule.add_mem _ (hsub hpb)
         (Submodule.smul_mem _ _ (Submodule.sub_mem _ hamem (hsub hpa)))
     · intro c hc
       rcases List.mem_cons.mp hc with hca | hc'
-      · rw [hca, hsplita, scalarProduct_add_left, hrr, add_zero]
-        exact scalarProduct_eq_zero_of_mem_span hperpL hpa
+      · have hpar := dot_eq_zero_of_mem_span hL' hr hperpL hpa
+        have hpav : IsVector pa := by rw [← sub_eq_of_eq_add hsplita]; exact ha.sub hra
+        rw [hca, dot_eq_zero_iff ha hr, hsplita, scalarProduct_add_left, hrr, add_zero]
+        exact (dot_eq_zero_iff hpav hr).mp hpar
       · exact hperpL c hc'
     · rw [hara, hsplitb]; module
 
@@ -269,8 +277,8 @@ theorem exists_span_add_scalarProduct_eq_zero {L : List (Gn n)} (hL : ∀ a ∈ 
 theorem exists_span_add_perp {L : List (Gn n)} (hL : ∀ a ∈ L, IsVector a) {b : Gn n}
     (hb : IsVector b) : ∃ p r : Gn n, p ∈ Submodule.span ℝ {a | a ∈ L} ∧ IsVector r ∧
       (∀ a ∈ L, Perp a r) ∧ b = p + r := by
-  obtain ⟨p, r, hp, hr, hperp, hsplit⟩ := exists_span_add_scalarProduct_eq_zero hL hb
-  exact ⟨p, r, hp, hr, fun a ha => (perp_iff_scalarProduct_eq_zero (hL a ha) hr).mpr (hperp a ha), hsplit⟩
+  obtain ⟨p, r, hp, hr, hperp, hsplit⟩ := exists_span_add_dot_eq_zero hL hb
+  exact ⟨p, r, hp, hr, fun a ha => (perp_iff_dot_eq_zero (hL a ha) hr).mpr (hperp a ha), hsplit⟩
 
 /-- **Volume is base times height, for any vectors at all**: `b` has a height `r` over the `aᵢ`,
     perpendicular to each and differing from `b` by a combination of them, and

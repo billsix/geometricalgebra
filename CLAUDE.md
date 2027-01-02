@@ -615,17 +615,17 @@ containerized `make` target over a "run it on your host" instruction.
   declarations in that order (`tasks/reference/algebra-teaching-order.md`).
   **`scalarProduct`, `inner` and `dot` mean in Lean what `scalar_product`,
   `inner_product` and `dot` mean in Python** (`dot` is `inner`). **A statement about two
-  vectors is written with `dot`:** `dot a b` where the product is a multivector or is
-  compared with zero, `(dot a b).s` where the number enters arithmetic; `scalarProduct`
-  is for its own laws and for a statement where the scalar product is the operation
-  meant (`tasks/reference/lean-ga-proof-architecture.md`, "Dot or scalar product in a
-  statement about two vectors"). **Every Python operation has a `Gn` definition, tied to
-  its `G1`/`G2`/`G3` forms by `toG1_`/`toG2_`/`toG3_` theorems, under the Python name in
-  the casing of the Lean files** (`absSin` for `abs_sin`); a definition that takes every
-  multivector states the formula that is right for every multivector, and the form for
-  vectors is a theorem. The table of them, with the few that are not:
-  `tasks/reference/lean-python-operation-map.md`. `python tools/check_lean_gn_ties.py`
-  lists the coordinate definitions with no tie (a report); the audit of all of them:
+  vectors is written in one of two ways:** `dot a b` where the product is a multivector
+  or is compared with zero, and `scalarProduct a b` where the number enters arithmetic,
+  in `G1`, `G2`, `G3` and `Gn` alike (`tasks/reference/lean-ga-proof-architecture.md`,
+  "Dot or scalar product in a statement about two vectors"). **Every Python operation
+  has a `Gn` definition, tied to its `G1`/`G2`/`G3` forms by `toG1_`/`toG2_`/`toG3_`
+  theorems, under the Python name in the casing of the Lean files** (`absSin` for
+  `abs_sin`); a definition that takes every multivector states the formula that is right
+  for every multivector, and the form for vectors is a theorem. The table of them, with
+  the few that are not: `tasks/reference/lean-python-operation-map.md`.
+  `python tools/check_lean_gn_ties.py` lists the coordinate definitions with no tie (a
+  report); the audit of all of them:
   `tasks/review/2027/01/01/lean-g1-g2-g3-against-gn.md`. `mul` is written out over pairs
   of basis blades, and `wedge`, `inner` and `reverse` over the grades, each with a
   `_table` theorem that proves its coordinate form, and a proof in coordinates names the

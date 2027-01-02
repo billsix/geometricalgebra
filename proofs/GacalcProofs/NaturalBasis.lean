@@ -75,18 +75,14 @@ theorem isVector_rotXZ {v : G3} (hv : IsVector v) (c s : ℝ) : IsVector (rotXZ 
 
 /-- **`rotXY` preserves the dot product** when `c² + s² = 1` (it is a rotation): the cross terms
     cancel and `(c²+s²)` scales the in-plane part back to itself. -/
-theorem rotXY_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {u v : G3}
-    (hu : IsVector u) (hv : IsVector v) :
-    (dot (rotXY c s u) (rotXY c s v)).s = (dot u v).s := by
-  rw [dot_s_vec (isVector_rotXY hu c s) (isVector_rotXY hv c s), dot_s_vec hu hv]
+theorem rotXY_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G3) :
+    scalarProduct (rotXY c s u) (rotXY c s v) = scalarProduct u v := by
   simp only [scalarProduct, rotXY_apply, mul_table]
   linear_combination (u.c1 * v.c1 + u.c2 * v.c2) * hcs
 
 /-- **`rotXZ` preserves the dot product** when `c² + s² = 1`. -/
-theorem rotXZ_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {u v : G3}
-    (hu : IsVector u) (hv : IsVector v) :
-    (dot (rotXZ c s u) (rotXZ c s v)).s = (dot u v).s := by
-  rw [dot_s_vec (isVector_rotXZ hu c s) (isVector_rotXZ hv c s), dot_s_vec hu hv]
+theorem rotXZ_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) (u v : G3) :
+    scalarProduct (rotXZ c s u) (rotXZ c s v) = scalarProduct u v := by
   simp only [scalarProduct, rotXZ_apply, mul_table]
   linear_combination (u.c1 * v.c1 + u.c3 * v.c3) * hcs
 
@@ -102,13 +98,13 @@ theorem rotXZ_preserves_dot (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {u v : G3}
 theorem project_rotXY_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b : G3} (ha : IsVector a)
     (hb : IsVector b) : project (rotXY c s a) (rotXY c s b) = rotXY c s (project a b) := by
   rw [project_vec_eq (isVector_rotXY ha c s) (isVector_rotXY hb c s), project_vec_eq ha hb, rotXY_smul,
-    rotXY_preserves_dot c s hcs hb ha, rotXY_preserves_dot c s hcs ha ha]
+    rotXY_preserves_dot c s hcs _ _, rotXY_preserves_dot c s hcs _ _]
 
 /-- **Projection is equivariant under the xz-plane rotation**, for vectors. -/
 theorem project_rotXZ_equivariant (c s : ℝ) (hcs : c ^ 2 + s ^ 2 = 1) {a b : G3} (ha : IsVector a)
     (hb : IsVector b) : project (rotXZ c s a) (rotXZ c s b) = rotXZ c s (project a b) := by
   rw [project_vec_eq (isVector_rotXZ ha c s) (isVector_rotXZ hb c s), project_vec_eq ha hb, rotXZ_smul,
-    rotXZ_preserves_dot c s hcs hb ha, rotXZ_preserves_dot c s hcs ha ha]
+    rotXZ_preserves_dot c s hcs _ _, rotXZ_preserves_dot c s hcs _ _]
 
 /-- The **vector rejection** (perpendicular component) `b − proj_a b`. For a vector `a` with
     `a·a ≠ 0` this equals the Hestenes rejection `(b∧a)a⁻¹` (`reject_vec_eq`). -/
@@ -138,8 +134,8 @@ theorem mul_project_eq_dot {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b
     mul a (project a b) = dot b a := by
   rw [dot_vec hb_isv ha_isv]
   have hdaa : scalarProduct a a ≠ 0 := by
-    rw [← dot_s_vec ha_isv ha_isv, dot_self_vec_eq_magnitudeSquared ha_isv]; exact ha
-  rw [project_vec_eq ha_isv hb_isv, dot_s_vec hb_isv ha_isv, dot_s_vec ha_isv ha_isv, GacalcProofs.G3.mul_smul, mul_vec_self ha_isv, ← dot_self_vec_eq_magnitudeSquared ha_isv, dot_s_vec ha_isv ha_isv]
+    rw [dot_self_vec_eq_magnitudeSquared ha_isv]; exact ha
+  rw [project_vec_eq ha_isv hb_isv, GacalcProofs.G3.mul_smul, mul_vec_self ha_isv, ← dot_self_vec_eq_magnitudeSquared ha_isv]
   simp only [smul, scalar, zero]
   ext <;> field_simp <;> ring
 
@@ -294,7 +290,7 @@ noncomputable def unalignNB (b v : G3) : G3 :=
     vector `v` and `m ≠ 0` — the elementary step done along `e₁`, where no product is
     needed to project. -/
 theorem project_onto_x_axis (m : ℝ) (hm : m ≠ 0) {v : G3} (hv : IsVector v) : project (vec m 0 0) v = vec v.c1 0 0 := by
-  rw [project_vec_eq (isVector_vec m 0 0) hv, dot_s_vec hv (isVector_vec m 0 0), dot_s_vec (isVector_vec m 0 0) (isVector_vec m 0 0)]
+  rw [project_vec_eq (isVector_vec m 0 0) hv]
   simp only [scalarProduct, mul_table, smul, vec]
   ext <;> field_simp <;> ring
 

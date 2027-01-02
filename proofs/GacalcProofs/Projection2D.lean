@@ -54,16 +54,14 @@ theorem project_of_isVector {b : G2} (hb : IsVector b) (a : G2) :
     The divisor is written `scalarProduct a a`, the form the proofs that use this theorem
     rewrite with; for a vector it is `magnitudeSquared a` (`dot_self_vec_eq_magnitudeSquared`). -/
 theorem project_vec_eq {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    project a b = smul ((dot b a).s / (dot a a).s) a := by
-  rw [dot_s_vec hb ha, dot_s_vec ha ha]
-  rw [project_of_isVector hb, inner_vec hb ha, scalar_mul, inverse, reverse_of_isVector ha, smul_smul,
-    ← dot_s_vec ha ha, dot_self_vec_eq_magnitudeSquared ha]
+    project a b = smul (scalarProduct b a / scalarProduct a a) a := by
+  rw [project_of_isVector hb, inner_vec hb ha, scalar_mul, inverse, reverse_of_isVector ha, smul_smul, dot_self_vec_eq_magnitudeSquared ha]
   congr 1
   ring
 
 /-- The projection of a vector onto a vector is a vector: a number times `a`. -/
 theorem isVector_project {a b : G2} (ha : IsVector a) (hb : IsVector b) : IsVector (project a b) := by
-  rw [project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha]; exact ha.smul _
+  rw [project_vec_eq ha hb]; exact ha.smul _
 
 /-- Hestenes rejection `reject_B A = (A ∧ B) B⁻¹`. -/
 noncomputable def reject (awayFrom a : G2) : G2 := mul (wedge a awayFrom) (inverse awayFrom)
@@ -75,7 +73,7 @@ theorem reject_perp_dot {a b : G2} (ha : IsVector a) (hb : IsVector b)
     (haa : dot a a ≠ zero) : dot (sub b (project a b)) a = zero := by
   rw [dot_ne_zero_iff ha ha] at haa
   rw [dot_eq_zero_iff (hb.sub (isVector_project ha hb)) ha]
-  rw [scalarProduct_sub_left, project_vec_eq ha hb, dot_s_vec hb ha, dot_s_vec ha ha, scalarProduct_smul_left]
+  rw [scalarProduct_sub_left, project_vec_eq ha hb, scalarProduct_smul_left]
   field_simp
   ring
 

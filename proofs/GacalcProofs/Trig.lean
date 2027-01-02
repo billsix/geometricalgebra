@@ -14,8 +14,7 @@ namespace GacalcProofs.G3
 
 /-- **Lagrange, as a property** (object form): `(a·b)² + |a∧b|² = |a|²*|b|²` for vectors `a`, `b`. -/
 theorem lagrange_property {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    (dot a b).s ^ 2 + magnitudeSquared (wedge a b) = magnitudeSquared a * magnitudeSquared b := by
-  rw [dot_s_vec ha hb]
+    scalarProduct a b ^ 2 + magnitudeSquared (wedge a b) = magnitudeSquared a * magnitudeSquared b := by
   obtain ⟨_, ha12, ha13, ha23, ha123⟩ := ha
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   simp only [scalarProduct, magnitudeSquared, wedge_table, mul_table, reverse_table, ha12, ha13, ha23, ha123,
@@ -29,9 +28,9 @@ noncomputable def cosine (a b : G3) : ℝ :=
   scalarProduct (reverse a) b / (magnitude a * magnitude b)
 
 /-- **For two vectors the cosine is `(a·b)/(|a|*|b|)`:** a vector is its own reverse. -/
-theorem cosine_vec {a b : G3} (ha : IsVector a) (hb : IsVector b) :
-    cosine a b = (dot a b).s / (magnitude a * magnitude b) := by
-  rw [cosine, reverse_of_isVector ha, dot_s_vec ha hb]
+theorem cosine_vec {a : G3} (ha : IsVector a) (b : G3) :
+    cosine a b = scalarProduct a b / (magnitude a * magnitude b) := by
+  rw [cosine, reverse_of_isVector ha]
 
 /-- `sin` of the angle between two vectors, from the outer product: `|a∧b|/(|a|*|b|)` (≥ 0). -/
 noncomputable def absSin (a b : G3) : ℝ := magnitude (wedge a b) / (magnitude a * magnitude b)
@@ -42,8 +41,7 @@ theorem cos_sq_add_sin_sq {a b : G3} (ha_isv : IsVector a) (hb_isv : IsVector b)
     (ha : magnitudeSquared a ≠ 0) (hb : magnitudeSquared b ≠ 0) :
     cosine a b ^ 2 + absSin a b ^ 2 = 1 := by
   have hla := lagrange_property ha_isv hb_isv
-  rw [dot_s_vec ha_isv hb_isv] at hla
-  rw [cosine_vec ha_isv hb_isv, dot_s_vec ha_isv hb_isv]
+  rw [cosine_vec ha_isv _]
   simp only [absSin, magnitude, div_pow, mul_pow, Real.sq_sqrt (magnitudeSquared_nonneg a),
              Real.sq_sqrt (magnitudeSquared_nonneg b), Real.sq_sqrt (magnitudeSquared_nonneg (wedge a b))]
   rw [← add_div, hla]
@@ -80,8 +78,7 @@ namespace GacalcProofs.G2
 
 /-- **Lagrange, as a property** (object form, 2D): `(a·b)² + |a∧b|² = |a|²*|b|²` for vectors `a`, `b`. -/
 theorem lagrange_property {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    (dot a b).s ^ 2 + magnitudeSquared (wedge a b) = magnitudeSquared a * magnitudeSquared b := by
-  rw [dot_s_vec ha hb]
+    scalarProduct a b ^ 2 + magnitudeSquared (wedge a b) = magnitudeSquared a * magnitudeSquared b := by
   obtain ⟨has, ha12⟩ := ha
   obtain ⟨hbs, hb12⟩ := hb
   simp only [scalarProduct, magnitudeSquared, wedge_table, mul_table, reverse_table, has, ha12, hbs, hb12]
@@ -94,9 +91,9 @@ noncomputable def cosine (a b : G2) : ℝ :=
   scalarProduct (reverse a) b / (magnitude a * magnitude b)
 
 /-- **For two vectors the cosine is `(a·b)/(|a|*|b|)`:** a vector is its own reverse. -/
-theorem cosine_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :
-    cosine a b = (dot a b).s / (magnitude a * magnitude b) := by
-  rw [cosine, reverse_of_isVector ha, dot_s_vec ha hb]
+theorem cosine_vec {a : G2} (ha : IsVector a) (b : G2) :
+    cosine a b = scalarProduct a b / (magnitude a * magnitude b) := by
+  rw [cosine, reverse_of_isVector ha]
 
 /-- `sin` from the outer product (2D). -/
 noncomputable def absSin (a b : G2) : ℝ := magnitude (wedge a b) / (magnitude a * magnitude b)
@@ -106,8 +103,7 @@ theorem cos_sq_add_sin_sq {a b : G2} (ha_isv : IsVector a) (hb_isv : IsVector b)
     (ha : magnitudeSquared a ≠ 0) (hb : magnitudeSquared b ≠ 0) :
     cosine a b ^ 2 + absSin a b ^ 2 = 1 := by
   have hla := lagrange_property ha_isv hb_isv
-  rw [dot_s_vec ha_isv hb_isv] at hla
-  rw [cosine_vec ha_isv hb_isv, dot_s_vec ha_isv hb_isv]
+  rw [cosine_vec ha_isv _]
   simp only [absSin, magnitude, div_pow, mul_pow, Real.sq_sqrt (magnitudeSquared_nonneg a),
              Real.sq_sqrt (magnitudeSquared_nonneg b), Real.sq_sqrt (magnitudeSquared_nonneg (wedge a b))]
   rw [← add_div, hla]

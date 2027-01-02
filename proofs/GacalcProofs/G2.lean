@@ -773,8 +773,9 @@ theorem inner_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :
 theorem dot_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) : dot a b = scalar (scalarProduct a b) :=
   inner_vec ha hb
 
-/-- **The number read out of the dot product of two vectors is their scalar product.** A proof
-    about `(dot a b).s` starts by rewriting with this. -/
+/-- **The number read out of the dot product of two vectors is their scalar product.** A
+    statement writes the number as `scalarProduct a b`; this is the link for a proof that meets
+    `(dot a b).s`. -/
 theorem dot_s_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) : (dot a b).s = scalarProduct a b := by
   rw [dot_vec ha hb]; rfl
 
@@ -908,8 +909,7 @@ theorem reverse_mul_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :
   rw [reverse_mul, reverse_of_isVector ha, reverse_of_isVector hb]
 
 /-- `a · a = |a|²` for a vector `a` (2D twin of `G3.dot_self_vec_eq_magnitudeSquared`). -/
-theorem dot_self_vec_eq_magnitudeSquared {a : G2} (ha : IsVector a) : (dot a a).s = magnitudeSquared a := by
-  rw [dot_s_vec ha ha]
+theorem dot_self_vec_eq_magnitudeSquared {a : G2} (ha : IsVector a) : scalarProduct a a = magnitudeSquared a := by
   obtain ⟨has, ha12⟩ := ha
   simp only [scalarProduct, magnitudeSquared, mul_table, reverse_table, has, ha12]
   ring
@@ -926,8 +926,8 @@ theorem mul_vec_self {a : G2} (ha : IsVector a) :
 theorem magnitudeSquared_add_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
     magnitudeSquared (add u v) = magnitudeSquared u + magnitudeSquared v := by
   rw [dot_eq_zero_iff hu hv] at h
-  rw [← dot_self_vec_eq_magnitudeSquared (hu.add hv), dot_s_vec (hu.add hv) (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
-    h, ← dot_s_vec hu hu, dot_self_vec_eq_magnitudeSquared hu, ← dot_s_vec hv hv, dot_self_vec_eq_magnitudeSquared hv]
+  rw [← dot_self_vec_eq_magnitudeSquared (hu.add hv), scalarProduct_add_left, scalarProduct_add_right, scalarProduct_add_right, scalarProduct_comm v u,
+    h, dot_self_vec_eq_magnitudeSquared hu, dot_self_vec_eq_magnitudeSquared hv]
   ring
 
 /-- **Pythagoras with one leg flipped**: if `u·v = 0` then `|u − v|² = |u|² + |v|²` too. Turning a leg
@@ -935,8 +935,8 @@ theorem magnitudeSquared_add_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector
 theorem magnitudeSquared_sub_of_perp {u v : G2} (hu : IsVector u) (hv : IsVector v) (h : dot u v = zero) :
     magnitudeSquared (sub u v) = magnitudeSquared u + magnitudeSquared v := by
   rw [dot_eq_zero_iff hu hv] at h
-  rw [← dot_self_vec_eq_magnitudeSquared (hu.sub hv), dot_s_vec (hu.sub hv) (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
-    h, ← dot_s_vec hu hu, dot_self_vec_eq_magnitudeSquared hu, ← dot_s_vec hv hv, dot_self_vec_eq_magnitudeSquared hv]
+  rw [← dot_self_vec_eq_magnitudeSquared (hu.sub hv), scalarProduct_sub_left, scalarProduct_sub_right, scalarProduct_sub_right, scalarProduct_comm v u,
+    h, dot_self_vec_eq_magnitudeSquared hu, dot_self_vec_eq_magnitudeSquared hv]
   ring
 
 end G2
