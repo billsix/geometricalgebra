@@ -58,8 +58,8 @@ printed once, between them.
 
 A value too wide to print (over `4 * LATEX_LINE_WIDTH` characters, or holding a fraction
 wider than a line) is still checked; its name stands for it. With no name the side is
-absent, and a chain of two such values prints nothing:
-`tasks/show-equal-displays-nothing.md`.
+absent, so a chain whose values are all too wide needs two names, and
+`equality_chain_latex` raises `ValueError` when it has fewer.
 
 ## What it must render in
 

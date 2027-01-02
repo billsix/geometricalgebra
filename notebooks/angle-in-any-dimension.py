@@ -115,7 +115,12 @@ legs_squared
 # $\vec{\mathbf{a}}$ nonzero (the rejection divides by its squared length):
 
 # %%
-show_equal(hypotenuse_squared, legs_squared)
+show_equal(
+    r"|\vec{\mathbf{a}} + \vec{\mathbf{r}}|^2",
+    hypotenuse_squared,
+    legs_squared,
+    r"|\vec{\mathbf{a}}|^2 + |\vec{\mathbf{r}}|^2",
+)
 
 # %% [markdown]
 # ## The cosine: how far $\vec{\mathbf{b}}$ reaches along $\vec{\mathbf{a}}$

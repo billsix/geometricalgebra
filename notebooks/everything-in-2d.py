@@ -3581,8 +3581,10 @@ show_equal(sandwich, rotation)
 
 # %%
 show_equal(
+    r"R * \vec{\mathbf{x}} * \tilde{R}",
     R * x * R.reverse(),
     G.from_real(h.magnitude_squared()) * rotation,
+    r"|\vec{\mathbf{h}}|^2 * R_{\theta}(\vec{\mathbf{x}})",
 )
 
 # %% [markdown]
@@ -3598,7 +3600,12 @@ show_equal(
 # **Check:** the two reflections are the sandwich.
 
 # %%
-show_equal((h * reflection * h.inverse()).simplified(), sandwich)
+show_equal(
+    r"\vec{\mathbf{h}} * (\vec{\mathbf{a}} * \vec{\mathbf{x}} * \vec{\mathbf{a}}^{-1}) * \vec{\mathbf{h}}^{-1}",
+    (h * reflection * h.inverse()).simplified(),
+    sandwich,
+    r"R * \vec{\mathbf{x}} * R^{-1}",
+)
 
 # %% [markdown]
 # **In gacalc** $R$ is `G.versor_from_vectors(from_vector=a, to_vector=b)`. The

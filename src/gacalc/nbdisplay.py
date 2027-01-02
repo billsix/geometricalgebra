@@ -925,8 +925,9 @@ def equality_chain_latex(
         and a long side with a row for each blade.
 
     Raises:
-        ValueError: fewer than two steps; two values that are not equal; or two
-            ends that print alike with a name on neither.
+        ValueError: fewer than two steps; two values that are not equal; two ends
+            that print alike with a name on neither; or values all too wide to print
+            without two names to stand for them.
 
     Example:
         >>> from gacalc.g2 import G
@@ -943,6 +944,7 @@ def equality_chain_latex(
     first: MultiVectorBase | Real | None = None
     first_text: str | None = None
     ends_alike: bool = False
+    value_shown: bool = False
     shown: list[Side] = []
     step: str | MultiVectorBase | Real
     for step in steps:
@@ -963,6 +965,7 @@ def equality_chain_latex(
         by_terms: Side | None = _cancelling_side(_value_dict(step))
         # a value too wide to print is still checked, and its name stands for it
         printable: bool = _fits(_side_text(built))
+        value_shown = value_shown or printable
         middle: list[Side] = [] if by_terms is None else [by_terms]
         if first is None:
             first = step
@@ -1002,6 +1005,12 @@ def equality_chain_latex(
             *_matched_sides(_value_dict(values[0]), _value_dict(values[1])),
             *([("", [step], "")] for step in steps[-1:] if isinstance(step, str)),
         ]
+    # no value could be printed, and there are not two names to write in their place
+    if first is not None and not value_shown and len(chain) < 2:
+        raise ValueError(
+            "no side is short enough to print, so the chain would show no equation: "
+            "name both sides, as in show_equal('L', left, right, 'R')"
+        )
     # both sides print alike: still write the equality, not one bare side
     if len(chain) == 1:
         chain = [chain[0], chain[0]]

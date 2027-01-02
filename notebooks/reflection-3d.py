@@ -291,7 +291,12 @@ figures.across_normal(
 # cancel. So the two are equal:
 
 # %%
-show_equal(B * x * B.inverse(), n * x * n.inverse())
+show_equal(
+    r"B * \vec{\mathbf{x}} * B^{-1}",
+    B * x * B.inverse(),
+    n * x * n.inverse(),
+    r"\vec{\mathbf{n}} * \vec{\mathbf{x}} * \vec{\mathbf{n}}^{-1}",
+)
 
 # %% [markdown]
 # Both are the reflection across the normal, and the mirror in the plane is minus
