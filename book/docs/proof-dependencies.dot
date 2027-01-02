@@ -23,7 +23,7 @@ digraph proof_dependencies {
         projection [label="Projection proj_a(x)\nproof-projection", lean="projectNB_eq_project"];
         rejection [label="Rejection rej_a(x)\nproof-projection", lean="rejectNB_eq_reject"];
         rotation_as_product [label="Rotation is a product, x * R;\ne₁₂ * e₁₂ = −1\ngeometric-product", lean="vec_mul_fullAngleRotor, rot_add_vec"];
-        plotted_table [label="A table plotted in the plane,\nx + f(x) * (e₁ * e₂)\nplotting-a-table", lean="plotted_point_eq"];
+        plotted_table [label="A table plotted in the plane,\nx + R_{π/2}(f(x))\nplotting-a-table", lean="plotted_point_eq_rot90"];
         product_from_projection [label="a * b = |a| * (b'₁ + b'₂ * e₁₂)\nproduct-from-projection", lean="mul_eq_magnitude_smul_alignNB"];
         dot_and_wedge [label="a * b = a · b + a ∧ b\nproduct-from-projection", lean="mul_eq_dot_add_wedge"];
         angle_area [label="Angle, perpendicular, parallel,\narea from the dot and wedge\nproduct-from-projection", lean="project_eq_magnitude_mul_cos, area_eq_base_mul_height, wedge_eq_zero_iff_parallel"];
@@ -54,7 +54,7 @@ digraph proof_dependencies {
         base_projection -> rejection;
         quarter -> rotation_as_product;
         rotation_by_angle -> rotation_as_product;
-        rotation_as_product -> plotted_table;
+        quarter -> plotted_table;
         rotation_from_to -> product_from_projection;
         projection -> product_from_projection;
         rejection -> product_from_projection;

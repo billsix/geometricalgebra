@@ -65,8 +65,8 @@ draws every result separately, with the comparisons as well, and lists what each
    vector-addition
    geometry-from-vectors
    rotate
-   geometric-product
    plotting-a-table
+   geometric-product
    rotation-graph-paper
    relative-graph-paper
    projection

@@ -63,18 +63,18 @@ From the toctrees in `book/docs/index.rst` and each page's own toctree:
   parallel and area wait for the dot and wedge, in `product-from-projection`'s last
   section) → `rotate` (its proofs: `proof-rotate`, the quarter turn and the rotation by
   an angle; then `proof-rotate-from-a-to-b`, the rotation from one direction to another)
-  → `geometric-product` (rotation as multiplication by a rotor) → `plotting-a-table` (a
-  table's output turned by `e₁ * e₂` and plotted; uses only the quarter turn as a
-  product) → `rotation-graph-paper` → `relative-graph-paper` (a rotation then a
-  translate, read two ways) → `projection` (its proof `proof-projection`, built on
-  `rotation_from_to` and the base cases onto `e₁`) → `product-from-projection` (the
-  product from projection and rejection; its child page `rotation-from-vectors`, the
-  rotor from the product) → `reflection` → `orthogonal` → `dual` → `defining-g2` →
-  `levels-of-abstraction` → `interactive-calculator`. `orthogonal` uses only what comes
-  before it: the angle measure of `product-from-projection` (`eq-angle-measure`), the
-  quarter turn of `plotting-a-table`, and projection and rejection from `projection`;
-  its last section only *points forward* to `frames-qr` (the same step in space), which
-  it does not use.
+  → `plotting-a-table` (a table's output turned a quarter turn and plotted; uses only
+  `proof-rotate`, and its last section points forward to the product) →
+  `geometric-product` (rotation as multiplication by a rotor) → `rotation-graph-paper` →
+  `relative-graph-paper` (a rotation then a translate, read two ways) → `projection`
+  (its proof `proof-projection`, built on `rotation_from_to` and the base cases onto
+  `e₁`) → `product-from-projection` (the product from projection and rejection; its
+  child page `rotation-from-vectors`, the rotor from the product) → `reflection` →
+  `orthogonal` → `dual` → `defining-g2` → `levels-of-abstraction` →
+  `interactive-calculator`. `orthogonal` uses only what comes before it: the angle
+  measure of `product-from-projection` (`eq-angle-measure`), the quarter turn of
+  `proof-rotate`, and projection and rejection from `projection`; its last section only
+  *points forward* to `frames-qr` (the same step in space), which it does not use.
 - **Part II, space:** `three-dimensions` → `blade-square-sign` →
   `projection-rejection-3d` (its proofs `proof-projection-3d`, `proof-cross`) →
   `dual-3d` (the dual of a plane, after `dual`) → `reflection-3d` (across a vector and

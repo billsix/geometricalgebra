@@ -24,7 +24,8 @@ In :doc:`proof-rotate` we derived, from high-school trigonometry, that rotating 
    R_{\theta}(\vec{\mathbf{x}}) = \cos(\theta) * \vec{\mathbf{x}} + \sin(\theta) * R_{\pi/2}(\vec{\mathbf{x}}),
    \qquad R_{\pi/2}(\vec{\mathbf{x}}) = \begin{bmatrix} -x_2 \\ x_1 \end{bmatrix}.
 
-The 90° rotation :math:`(-x_2, x_1)` is the key. **It is a product.** Write
+The 90° rotation :math:`(-x_2, x_1)` is the key; :doc:`plotting-a-table` used it alone, to turn a
+table's outputs up. **It is a product.** Write
 the two basis directions as :math:`\vec{\mathbf{e}}_1` and :math:`\vec{\mathbf{e}}_2`, and define their *geometric
 product* :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` — call it :math:`\mathbf{e}_{12}`. Multiplying :math:`\vec{\mathbf{x}}` by
 :math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` on the right turns it 90°:

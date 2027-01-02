@@ -21,7 +21,7 @@ Long before this book you plotted functions from a table. You wrote the inputs i
 out each output beneath it, and marked a point for each column on graph paper.
 :doc:`one-dimension` drew each column of that table on one line: the input :math:`\vec{\mathbf{x}}` and the
 output :math:`\vec{\mathbf{y}}`, both pointing along :math:`\vec{\mathbf{e}}_1`, and ended by asking you to tilt your head
-to see the graph. This chapter replaces the tilt with a multiplication.
+to see the graph. This chapter replaces the tilt with the quarter turn of :doc:`proof-rotate`.
 
 The table
 ---------
@@ -58,19 +58,21 @@ Each column is two arrows on one line. The input is :math:`\vec{\mathbf{x}} = x_
 Turn the output
 ---------------
 
-:doc:`geometric-product` found that multiplying a vector on the right by
-:math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2` turns it a quarter turn. Multiply the output by it:
+:doc:`proof-rotate` turned a vector a quarter turn counterclockwise by trading its two coordinates
+and changing one sign (beside equation :eq:`eq-rotate-formula`): :math:`R_{\pi/2}` sends
+:math:`x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2` to
+:math:`-x_2 * \vec{\mathbf{e}}_1 + x_1 * \vec{\mathbf{e}}_2`. The output has no
+:math:`\vec{\mathbf{e}}_2` part, so turning it gives
 
 .. math::
    :label: eq-turned-output
 
-   \vec{\mathbf{y}} * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
-   = y_1 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_1) * \vec{\mathbf{e}}_2
+   R_{\pi/2}(\vec{\mathbf{y}})
+   = R_{\pi/2}(y_1 * \vec{\mathbf{e}}_1)
    = y_1 * \vec{\mathbf{e}}_2.
 
-The two equal unit vectors side by side multiply to :math:`1`, and what is left is
-:math:`\vec{\mathbf{e}}_2`. The output has the same number :math:`y_1` and the same length, but
-it now points along :math:`\vec{\mathbf{e}}_2`, a quarter turn counterclockwise from where it was.
+The output has the same number :math:`y_1` and the same length, but it now points along
+:math:`\vec{\mathbf{e}}_2`, a quarter turn counterclockwise from where it was.
 
 Plot
 ----
@@ -81,51 +83,22 @@ input:
 .. math::
    :label: eq-plotted-point
 
-   p(\vec{\mathbf{x}}) = \vec{\mathbf{x}} + f(\vec{\mathbf{x}}) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
+   p(\vec{\mathbf{x}}) = \vec{\mathbf{x}} + R_{\pi/2}(f(\vec{\mathbf{x}}))
         = x_1 * \vec{\mathbf{e}}_1 + y_1 * \vec{\mathbf{e}}_2.
 
 That is the point you marked on graph paper: :math:`x_1` steps along :math:`\vec{\mathbf{e}}_1`,
 then :math:`y_1` steps along :math:`\vec{\mathbf{e}}_2`. Do it for every column of the table and
 the dots fall on the line :math:`y_1 = m * x_1 + b_1`, the same line :doc:`one-dimension` asked you to
-find by tilting your head. The product did the tilt. (The Lean proofs state equation
-:eq:`eq-plotted-point` as ``plotted_point_eq`` in ``proofs/GacalcProofs/NaturalBasis2D.lean``.)
+find by tilting your head. The quarter turn did the tilt. (The Lean proofs state equation
+:eq:`eq-plotted-point` as ``plotted_point_eq_rot90`` in ``proofs/GacalcProofs/NaturalBasis2D.lean``.)
 
-Why it turns 90°
-----------------
+The other way
+-------------
 
-Three facts, each checked in the companion notebook.
-
-**An arrow along** :math:`\vec{\mathbf{e}}_1` **leaves along** :math:`\vec{\mathbf{e}}_2`. This is
-equation :eq:`eq-turned-output` read for a single unit arrow:
-:math:`\vec{\mathbf{e}}_1 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = \vec{\mathbf{e}}_2`.
-
-**An arrow along** :math:`\vec{\mathbf{e}}_2` **leaves along** :math:`-\vec{\mathbf{e}}_1`.
-Swapping :math:`\vec{\mathbf{e}}_2` past :math:`\vec{\mathbf{e}}_1` costs one sign, and then the two
-:math:`\vec{\mathbf{e}}_2` cancel:
-
-.. math::
-
-   \vec{\mathbf{e}}_2 * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2)
-   = -\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2 * \vec{\mathbf{e}}_2
-   = -\vec{\mathbf{e}}_1.
-
-So every arrow :math:`\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2` goes to
-:math:`-x_2 * \vec{\mathbf{e}}_1 + x_1 * \vec{\mathbf{e}}_2`. It has the same length, and it is
-perpendicular to the arrow it came from, because their dot product,
-:math:`x_1 * (-x_2) + x_2 * x_1`, is :math:`0`. This is the quarter turn
-:math:`R_{\pi/2}(\vec{\mathbf{x}})` of :doc:`geometric-product`, the same operation
-under the same name.
-
-**Doing it twice gives** :math:`-\vec{\mathbf{x}}`. Two quarter turns are a half turn, which is why
-:math:`(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) = -1`.
-
-The other side
---------------
-
-The side matters. Multiplying the output on the *left*, by
-:math:`(\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2) * \vec{\mathbf{y}}`, turns
-it the other way, to :math:`-y_1 * \vec{\mathbf{e}}_2`. Every dot lands below the axis and the
-graph comes out upside down. The book multiplies on the right.
+The direction of the turn matters. Turn the output clockwise instead, to
+:math:`-R_{\pi/2}(\vec{\mathbf{y}}) = -y_1 * \vec{\mathbf{e}}_2`, and every dot with a positive output
+lands below the axis: the graph comes out upside down. Counterclockwise is the turn that carries
+:math:`\vec{\mathbf{e}}_1` to :math:`\vec{\mathbf{e}}_2`, and it is the one this book uses.
 
 A table that is not a line
 --------------------------
@@ -135,6 +108,19 @@ plotted next, which needs no constants. The output :math:`x_1 * x_1 * \vec{\math
 :math:`x_1 * x_1 * \vec{\mathbf{e}}_2`, and the point
 :math:`p(\vec{\mathbf{x}}) = x_1 * \vec{\mathbf{e}}_1 + x_1 * x_1 * \vec{\mathbf{e}}_2` traces the curve. Any
 function whose outputs point along :math:`\vec{\mathbf{e}}_1` can be plotted this way.
+
+The same turn, as a product
+---------------------------
+
+The next page, :doc:`geometric-product`, writes the quarter turn as a multiplication, on the right by
+:math:`\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2`. In that form the plotted point is
+
+.. math::
+   :label: eq-plotted-point-product
+
+   p(\vec{\mathbf{x}}) = \vec{\mathbf{x}} + f(\vec{\mathbf{x}}) * (\vec{\mathbf{e}}_1 * \vec{\mathbf{e}}_2),
+
+the same point (``plotted_point_eq`` in the same Lean file). Nothing before that page needs it.
 
 The companion notebook computes each step with symbols, checks :eq:`eq-plotted-point` against the
 point written out directly, and draws the table, the turn and the plot.

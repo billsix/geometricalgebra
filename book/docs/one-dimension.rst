@@ -69,7 +69,7 @@ appeared only because the rows were stacked in order, one step apart, in a secon
 function knows nothing about. On graph paper you put each output up, at a right angle to its input,
 and got the same line. Nothing in :math:`f` points up; its input and its output both point along
 :math:`\vec{\mathbf{e}}_1`. "Up" was a choice, and :doc:`plotting-a-table` makes it with a
-multiplication, once the book has a second direction to point in.
+quarter turn, once the book has a second direction to point in.
 
 Two steps, counted on relative number lines
 -------------------------------------------
@@ -108,7 +108,7 @@ line the point is simply two marks from its :math:`0`. The function moved the nu
 stayed on its mark.
 
 What is still missing is the second direction that "up" needs. :doc:`plotting-a-table` brings it in,
-and turns the tilt of your head into a multiplication.
+and turns the tilt of your head into a quarter turn.
 
 .. toctree::
    :maxdepth: 1

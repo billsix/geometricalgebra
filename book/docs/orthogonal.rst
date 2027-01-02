@@ -43,7 +43,7 @@ their dot product being zero:
 the product is all wedge, in ``proofs/GacalcProofs/StudentTrigForms.lean``.)
 
 The test needs no angle and no square root, and it also covers the zero vector, which is orthogonal to
-every vector. The quarter turn of :doc:`plotting-a-table` is the first example: the vector
+every vector. The quarter turn of :doc:`proof-rotate` is the first example: the vector
 :math:`\vec{\mathbf{x}} = x_1 * \vec{\mathbf{e}}_1 + x_2 * \vec{\mathbf{e}}_2` and its quarter turn
 :math:`-x_2 * \vec{\mathbf{e}}_1 + x_1 * \vec{\mathbf{e}}_2` have dot product
 :math:`x_1 * (-x_2) + x_2 * x_1 = 0`.
