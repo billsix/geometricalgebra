@@ -1,6 +1,8 @@
 # Prove the reference-notebook identities marked "(proof: to be written)"
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress on the branch
+`prove-the-reference-notebook-identities-marked-to-be-written` (go-ahead: William
+Emerison Six <billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 6
 
