@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# install-epix-stubs.sh -- give an image built WITHOUT ePiX (USE_EPIX=0, e.g. the lean
-# image CI uses) the types of the `epix` Python package, so ty and pyright can check
+# install-epix-stubs.sh -- give an image built WITHOUT ePiX (USE_EPIX=0)
+# the types of the `epix` Python package, so ty and pyright can check
 # gacalc.epixscene and the notebooks that draw ePiX figures. It fetches the package's
 # typed sources from github.com/billsix/epix-mirror at the pinned commit -- the extension
 # stub _epix.pyi and the pure-Python modules -- and installs them into the venv as a

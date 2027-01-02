@@ -2,23 +2,24 @@
 
 USE_SPYDER ?= 0
 # Optional-feature flags. Full image by default; a LEAN image is opt-in with
-# MINIMAL_IMAGE=1, which flips each feature OFF -- `make image MINIMAL_IMAGE=1`
-# drops Emacs, the TeX distribution, the Lean theorem-prover toolchain, and the
+# MINIMAL_IMAGE=1, which flips each feature but ePiX OFF -- `make image MINIMAL_IMAGE=1`
+# drops Emacs, the book's TeX distribution, the Lean theorem-prover toolchain, and the
 # Sphinx-book stack, NONE of which the `make test` gate needs (pytest + doctests
-# run on the always-installed numpy/sympy/pytest venv). Measured 2026-11-20: lean 3.4 GB vs
-# full 17.1 GB. MINIMAL_IMAGE is a BUILD-CONTENT signal and is deliberately SEPARATE
+# run on the always-installed numpy/sympy/pytest venv). Measured 2027-01-02: lean 4.4 GB vs
+# full 17.3 GB. MINIMAL_IMAGE is a BUILD-CONTENT signal and is deliberately SEPARATE
 # from NESTED_PODMAN (a RUN-capability signal, used only by PODMAN_RUN_FLAGS below):
 # the sandbox does NOT auto-set MINIMAL_IMAGE, so a nested `make image` builds the
 # full image unless you ask for lean. Override any single flag too (e.g.
 # `make image MINIMAL_IMAGE=1 BUILD_DOCS=1`). A bare `podman build` stays lean
-# regardless (each Dockerfile ARG defaults to 0). USE_SPYDER stays 0 everywhere.
+# regardless (each Dockerfile ARG but USE_EPIX defaults to 0). USE_SPYDER stays 0 everywhere.
 # Convention: runClaudeInContainer tasks/reference/minimal-nested-images.md.
 USE_EMACS   ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)
 BUILD_DOCS  ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)
 USE_JUPYTER ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)
 USE_LEAN    ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)
 # ePiX (the book's LaTeX-native figure tool, pinned by the Dockerfile's EPIX_COMMIT ARG).
-USE_EPIX    ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)
+# On in the lean image too: every figure is drawn with it, so the tests can draw them.
+USE_EPIX    ?= 1
 # texExpToPng, for the graphing calculators' TeX labels (gacalc.gl.labels).
 USE_TEX_LABELS ?= $(if $(filter 1,$(MINIMAL_IMAGE)),0,1)
 

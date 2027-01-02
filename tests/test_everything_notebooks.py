@@ -15,7 +15,7 @@
 A notebook names a function of ``gacalc.everything`` and passes its own values. This
 test takes those calls from the notebook, so the two cannot drift apart, and makes each
 one twice: with the notebook's symbols, and with a number in place of each coordinate.
-The figures are left out, because the lean image has no ePiX.
+It also draws every figure of the two notebooks, where ePiX is installed.
 """
 
 import ast
@@ -132,6 +132,28 @@ def with_numbers(call: Call) -> Call | None:
         for position, symbol in enumerate(coordinates, start=1)
     ]
     return {name: at_values(value, numbers) for name, value in values.items()}
+
+
+@pytest.mark.parametrize("which", ["2d", "3d"])
+def test_every_figure_draws(which: str) -> None:
+    pytest.importorskip("epix")
+    tree: ast.Module = ast.parse(
+        (NOTEBOOKS / f"everything-in-{which}.py").read_text(encoding="utf-8")
+    )
+    drawing: set[str] = figure_names(tree)
+    namespace: dict[str, object] = {}
+    drawn: int = 0
+    for node in tree.body:
+        names: set[str] = {n.id for n in ast.walk(node) if isinstance(n, ast.Name)}
+        if not isinstance(node, ast.Expr):
+            exec(compile(ast.Module([node], []), which, "exec"), namespace)
+        elif names & drawing:
+            figure: object = eval(
+                compile(ast.Expression(node.value), which, "eval"), namespace
+            )
+            assert getattr(figure, "eepic", ""), ast.unparse(node)
+            drawn += 1
+    assert drawn
 
 
 every_function: pytest.MarkDecorator = pytest.mark.parametrize(

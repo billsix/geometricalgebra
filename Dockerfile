@@ -5,7 +5,7 @@ RUN --mount=type=cache,target=/var/cache/libdnf5 \
     echo "keepcache=True" >> /etc/dnf/dnf.conf && \
     dnf upgrade -y
 
-# Every optional-feature ARG defaults to 0 so a bare `podman build` stays lean; the
+# Every optional-feature ARG but USE_EPIX defaults to 0 so a bare `podman build` stays lean; the
 # Makefile passes each flag's real value (full by default, host or nested; lean with
 # `make image MINIMAL_IMAGE=1` -- see the Makefile flag block and runClaudeInContainer
 # tasks/reference/minimal-nested-images.md). Each ARG is declared just before the
@@ -166,8 +166,9 @@ RUN --mount=type=bind,source=entrypoint/04-install-docs.sh,target=/usr/local/bin
 
 # USE_EPIX bakes the maintainer's ePiX mirror (C++ figure library + the epix/elaps
 # drivers) for the book's LaTeX-native figures; EPIX_COMMIT is the ONE place its pin
-# lives (tasks/archive/2026/10/07/epix-plot-integration.md). `make test` needs neither.
-ARG USE_EPIX=0
+# lives (tasks/archive/2026/10/07/epix-plot-integration.md). On by
+# default, in the lean image too: without it `make test` skips the tests that draw.
+ARG USE_EPIX=1
 ARG EPIX_COMMIT=fd02850e3f398c4888e010037965616442d915df
 
 # ePiX (github.com/billsix/epix-mirror), pinned to EPIX_COMMIT, built from source with
@@ -176,8 +177,7 @@ ARG EPIX_COMMIT=fd02850e3f398c4888e010037965616442d915df
 # Two host-runnable scripts: 06-install-epix.sh (dnf: git, meson/g++, ghostscript,
 # ImageMagick, the TeX set epix's own render script names) then install-epix.sh (shallow
 # git fetch of the pinned commit, meson install). Gated on USE_EPIX; placed before
-# COPY src so a code edit never rebuilds it. Without ePiX (USE_EPIX=0, the lean image CI
-# checks in), install-epix-stubs.sh installs only epix's type stubs from the same commit,
+# COPY src so a code edit never rebuilds it. Without ePiX (USE_EPIX=0), install-epix-stubs.sh installs only epix's type stubs from the same commit,
 # so ty and pyright still check the code that draws with it. The fetch is the only
 # network use and happens at build time; the installed tools run offline.
 RUN --mount=type=bind,source=entrypoint/06-install-epix.sh,target=/usr/local/bin/06-install-epix.sh \

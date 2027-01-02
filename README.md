@@ -342,7 +342,7 @@ the `Makefile` (`podman`, falling back to `docker`):
 
 ```sh
 make image                  # full image: every optional feature on (see the table)
-make image MINIMAL_IMAGE=1  # lean image (~3.4 GB vs ~17.1 GB): only what `make test` needs
+make image MINIMAL_IMAGE=1  # lean image (~4.4 GB vs ~17.3 GB): only what `make test` needs
 make shell                  # dev shell in the image; make test / make docs / make lean
 ```
 
@@ -357,8 +357,8 @@ make test-full   # everything, slow tests included (~27 minutes); what CI runs
 > frame tests; mark a new one the same way (CLAUDE.md, "Dev workflow").
 
 The optional features are build flags. The **Makefile defaults every one to on**, and
-`MINIMAL_IMAGE=1` flips them all off; any single flag can be overridden on the command
-line (`make image USE_LEAN=0`, or `make image MINIMAL_IMAGE=1 USE_EPIX=1`).
+`MINIMAL_IMAGE=1` flips them all off but ePiX; any single flag can be overridden on the
+command line (`make image USE_LEAN=0`, or `make image MINIMAL_IMAGE=1 BUILD_DOCS=1`).
 
 | Flag | Default | What it adds | Needed by |
 | -- | -- | -- | -- |
@@ -366,13 +366,13 @@ line (`make image USE_LEAN=0`, or `make image MINIMAL_IMAGE=1 USE_EPIX=1`).
 | `BUILD_DOCS` | 1 | Sphinx + the LuaLaTeX stack | `make docs` |
 | `USE_JUPYTER` | 1 | pandoc + XeLaTeX for notebook "Export to PDF" | notebook PDF export |
 | `USE_LEAN` | 1 | Lean 4 + a baked Mathlib (several GB, the slow layer) | `make lean` |
-| `USE_EPIX` | 1 | ePiX (github.com/billsix/epix-mirror) + its Python package, for the book's figures | `make docs` |
+| `USE_EPIX` | 1 | ePiX (github.com/billsix/epix-mirror) + its Python package, for every figure; on in the lean image too | `make docs`, the notebooks, the tests that draw |
 | `USE_TEX_LABELS` | 1 | `texExpToPng`, for TeX labels | the OpenGL graphers' labels |
 | `USE_SPYDER` | 0 | the Spyder IDE | `make spyder` |
 
-The `Dockerfile`'s own `ARG`s all default to **0**, so a bare `podman build` that
-bypasses the Makefile produces the lean image; the Makefile passes the real values with
-`--build-arg`.
+The `Dockerfile`'s own `ARG`s default to **0**, except `USE_EPIX`, so a bare
+`podman build` that bypasses the Makefile produces the lean image; the Makefile passes
+the real values with `--build-arg`.
 
 > `USE_EPIX=1` fetches one pinned commit of epix-mirror from GitHub during the build
 > (the `EPIX_COMMIT` ARG in the `Dockerfile` is the single place that pin lives) and

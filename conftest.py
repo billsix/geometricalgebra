@@ -13,9 +13,9 @@
 
 """Collection settings shared by the whole test run.
 
-``gacalc.epixscene`` imports ePiX, which the lean image (``MINIMAL_IMAGE=1``, as CI
-builds it) leaves out. ``--doctest-modules`` imports every module under ``src``, so
-there the package is skipped instead of failing collection.
+``gacalc.epixscene`` imports ePiX, which an image built with ``USE_EPIX=0`` leaves out.
+``--doctest-modules`` imports every module under ``src``, so there the package is
+skipped instead of failing collection.
 """
 
 import importlib.util

@@ -208,8 +208,8 @@ both work.
   github.com/billsix/epix-mirror and installs its Python package editable from
   `/opt/epix-src/python`. So `gacalc.epixscene` imports only where ePiX is installed.
   `import gacalc` never loads it (`tests/test_epixscene_import_boundary.py`), and the
-  root `conftest.py` skips its doctest collection where `epix` is missing (the lean CI
-  image).
+  root `conftest.py` skips its doctest collection where `epix` is missing (an image
+  built with `USE_EPIX=0`).
 
 ## Figure modules: a figure cell is one call
 
@@ -267,7 +267,7 @@ LaTeX and Python).
   JupyterLab's setting; an HTML or LaTeX export still prints the cell.
 - **Test:** `tests/test_everything_notebooks.py` takes each call from the notebook and
   makes it with the notebook's symbols and again with numbers. A function that no cell
-  calls fails it.
+  calls fails it. It also draws every figure of the two notebooks.
 
 The other notebooks keep their checks in the cell until the maintainer has reviewed
 these two (`tasks/book-notebooks-readable-code-review.md`).
@@ -281,16 +281,17 @@ an output's plain text when it has LaTeX, because that text can hold a memory ad
 
 Since epix-mirror `33d0194` (its
 `tasks/archive/2026/11/19/ship-python-type-information.md`), epix ships `py.typed` and a
-generated `_epix.pyi`. Both checkers see those types in both images:
+generated `_epix.pyi`. Both checkers see those types either way:
 
-- **Full image (`USE_EPIX=1`):** `entrypoint/install-epix.sh` installs epix editable in
+- **With ePiX (`USE_EPIX=1`, the default, lean image included):**
+  `entrypoint/install-epix.sh` installs epix editable in
   `--config-settings editable_mode=compat`, a plain path `.pth` the checkers follow. The
   default editable mode is a setuptools import hook (`__editable___epix_*_finder.py`),
   which static checkers cannot read.
-- **Lean image (`USE_EPIX=0`, CI):** `entrypoint/install-epix-stubs.sh` fetches epix's
-  typed sources at the pinned `EPIX_COMMIT` into a PEP 561 stub-only package,
-  `epix-stubs`, in the venv. Python never imports it, so `import epix` still fails there
-  (the conftest relies on that).
+- **Without it (`USE_EPIX=0`):** `entrypoint/install-epix-stubs.sh` fetches epix's typed
+  sources at the pinned `EPIX_COMMIT` into a PEP 561 stub-only package, `epix-stubs`, in
+  the venv. Python never imports it, so `import epix` still fails there (the conftest
+  relies on that).
 
 Before that, pyright excluded the 31 live-figure notebooks, and ty allowed `epix` to be
 unresolved (`tasks/archive/2026/11/19/epix-type-stubs-for-pyright.md`). Without the

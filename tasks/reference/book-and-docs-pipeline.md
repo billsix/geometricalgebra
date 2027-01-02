@@ -157,14 +157,15 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
   as `from gacalc.epixscene.scene2d import …`. ePiX is not on PyPI, so the package
   imports only where ePiX is installed: `import gacalc` never loads it
   (`tests/test_epixscene_import_boundary.py`), and the root `conftest.py` skips its
-  doctest collection when `epix` is missing (the lean CI image). The type checkers see
-  ePiX's types either way: a `USE_EPIX=1` image installs it in compat editable mode, and
-  a `USE_EPIX=0` image installs only its stubs (`entrypoint/install-epix-stubs.sh`).
-  Each module keeps its CC0 dedication. The helpers that hold one prebuilt figure set's
-  constants (`_rotation_scene`, `_addition_scene`, `_projection_scene`,
-  `_graphpaper_scene`, `_bootstrap_scene`, `_rotate_ab_scene`, `_geometry_scene`) stay
-  beside their figures in `book/figures/epix/`, `_`-prefixed so the renderer skips them.
-  The renderer runs each figure from that directory, so they import as siblings.
+  doctest collection when `epix` is missing (an image built with `USE_EPIX=0`). The type
+  checkers see ePiX's types either way: a `USE_EPIX=1` image installs it in compat
+  editable mode, and a `USE_EPIX=0` image installs only its stubs
+  (`entrypoint/install-epix-stubs.sh`). Each module keeps its CC0 dedication. The
+  helpers that hold one prebuilt figure set's constants (`_rotation_scene`,
+  `_addition_scene`, `_projection_scene`, `_graphpaper_scene`, `_bootstrap_scene`,
+  `_rotate_ab_scene`, `_geometry_scene`) stay beside their figures in
+  `book/figures/epix/`, `_`-prefixed so the renderer skips them. The renderer runs each
+  figure from that directory, so they import as siblings.
   - `src/gacalc/epixscene/scene2d.py` is the **generic** 2D stage and primitives every
     figure builds from: colours, `polar`, `unit_circle_scene` (the disc-and-axes stage,
     with a `disc: bool = True` toggle so a figure that doesn't need the circle still
@@ -300,9 +301,9 @@ percent-format `.py` under **`book/figures/epix/`** that builds the scene inside
   (`figure not rendered: elaps`) on a page that large. A bigger picture uses
   `bootstrap_live.scene_around`, which fits its points into a fixed width (found porting
   the explorations, 2026-12-01).
-- **Gotcha:** a lean image (`MINIMAL_IMAGE=1`, so `USE_EPIX=0`) has no `elaps`; the
-  renderer exits 2 with a message naming the flag, and `make docs` stops there — the
-  book needs the full image anyway (`BUILD_DOCS=1`).
+- **Gotcha:** an image built with `USE_EPIX=0` has no `elaps`; the renderer exits 2 with
+  a message naming the flag, and `make docs` stops there — the book needs the full image
+  anyway (`BUILD_DOCS=1`).
 
 ## ePiX in the image
 

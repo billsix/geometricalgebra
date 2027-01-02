@@ -174,7 +174,7 @@ def main() -> int:
     if shutil.which("elaps") is None:
         print(
             "render_epix_figures: `elaps` not found -- this image was built without\n"
-            "ePiX (USE_EPIX=0, e.g. MINIMAL_IMAGE=1); rebuild with plain `make image`\n"
+            "ePiX (USE_EPIX=0); rebuild with plain `make image`\n"
             "or USE_EPIX=1.",
             file=sys.stderr,
         )

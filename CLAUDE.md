@@ -571,7 +571,7 @@ containerized `make` target over a "run it on your host" instruction.
   reports even a same-type re-annotation; no notebook carries a per-line
   `pyright: ignore`). It checks every notebook, the ePiX ones included: an image with
   ePiX installs it in compat editable mode so pyright and ty can follow it to its
-  `py.typed` and `_epix.pyi`, and the lean image installs only those types
+  `py.typed` and `_epix.pyi`, and an image with `USE_EPIX=0` installs only those types
   (`entrypoint/install-epix-stubs.sh`). It must **not** hardcode `pythonVersion` (a
   mismatch with the image's Python makes pyright emit spurious "refers to itself" errors
   — let it auto-detect).
@@ -642,21 +642,22 @@ containerized `make` target over a "run it on your host" instruction.
   **`make update-emacs-packages`** — refresh the vendored Emacs packages
   (maintainer-only, rarely).
 
-- **`make image MINIMAL_IMAGE=1`** — a **lean image** (~3.4 GB vs the full ~17.1 GB,
-  measured 2026-11-20) that still runs the full `make test` gate. `MINIMAL_IMAGE=1`
-  flips the six optional-feature flags off
-  (`USE_EMACS`/`BUILD_DOCS`/`USE_JUPYTER`/`USE_LEAN`/`USE_EPIX`/`USE_TEX_LABELS` → 0),
-  dropping Emacs, the TeX distribution (both the nbconvert-PDF `03` and the Sphinx-book
-  `04` LaTeX), the Lean 4 theorem-prover toolchain, the Sphinx doc stack, ePiX, and the
-  graphers' `texExpToPng` labels — none of which pytest/doctests need. Use it for: the
-  test/lint gate, fast CI, and building nested inside a
-  runClaudeInContainer/runCrushInContainer sandbox where the full image is wasteful.
-  **`MINIMAL_IMAGE` is a build-content signal, deliberately separate from
-  `NESTED_PODMAN`** (which is run-capability only, used by `PODMAN_RUN_FLAGS`); the
-  sandbox does **not** auto-set it, so a plain nested `make image` builds the full image
-  unless you ask for lean. What the lean image *cannot* do: `make docs` (needs
-  `BUILD_DOCS=1`), notebook "Export to PDF" (`USE_JUPYTER=1`), Lean proofs
-  (`USE_LEAN=1`), ePiX figures (`USE_EPIX=1`), TeX labels in the graphers
+- **`make image MINIMAL_IMAGE=1`** — a **lean image** (~4.4 GB vs the full ~17.3 GB,
+  measured 2027-01-02) that still runs the full `make test` gate. `MINIMAL_IMAGE=1`
+  flips five optional-feature flags off
+  (`USE_EMACS`/`BUILD_DOCS`/`USE_JUPYTER`/`USE_LEAN`/`USE_TEX_LABELS` → 0), dropping
+  Emacs, the TeX distribution (both the nbconvert-PDF `03` and the Sphinx-book `04`
+  LaTeX), the Lean 4 theorem-prover toolchain, the Sphinx doc stack, and the graphers'
+  `texExpToPng` labels — none of which pytest/doctests need. **ePiX stays in** (William
+  Emerison Six <billsix@gmail.com>, 2027-01-02), so the tests draw figures in CI too; it
+  adds about 0.7 GB, and `USE_EPIX=0` leaves it out. Use it for: the test/lint gate,
+  fast CI, and building nested inside a runClaudeInContainer/runCrushInContainer sandbox
+  where the full image is wasteful. **`MINIMAL_IMAGE` is a build-content signal,
+  deliberately separate from `NESTED_PODMAN`** (which is run-capability only, used by
+  `PODMAN_RUN_FLAGS`); the sandbox does **not** auto-set it, so a plain nested
+  `make image` builds the full image unless you ask for lean. What the lean image
+  *cannot* do: `make docs` (needs `BUILD_DOCS=1`), notebook "Export to PDF"
+  (`USE_JUPYTER=1`), Lean proofs (`USE_LEAN=1`), TeX labels in the graphers
   (`USE_TEX_LABELS=1`), or an in-container Emacs (`USE_EMACS=1`) — pass the specific
   flag to add one back (e.g. `make image MINIMAL_IMAGE=1 BUILD_DOCS=1`). Convention:
   runClaudeInContainer `tasks/reference/minimal-nested-images.md`.
