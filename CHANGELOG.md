@@ -23,6 +23,8 @@ the `git log` and `tasks/archive/` for the older history.
 - **`nbdisplay.show_proof` and `proof_latex`** display a proof as a chain of equalities
   with a reason on each line, and raise `ValueError` if a line is not equal to the
   start.
+- **`gacalc.everything`**, the functions, checks and proofs that the notebooks
+  `everything-in-2d.py` and `everything-in-3d.py` call.
 
 ## [0.4.0] — 2026-12-31
 

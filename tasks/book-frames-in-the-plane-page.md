@@ -25,7 +25,9 @@ means his decision, and if yes the page, its notebook, the nodes and `make docs`
   eight.
 - Material that exists: `notebooks/everything-in-2d.py` (a frame and its map, the
   perpendicular pair, QR, the reciprocal frame from the dual `a^1 = n / (n · a)`, the
-  inverse four ways) and `notebooks/frame-qr-2d.py`.
+  inverse four ways) and `notebooks/frame-qr-2d.py`. The 2D notebook's functions and
+  checks are in `src/gacalc/everything/` (`operations_2d`, `checks_2d`), so the page's
+  notebook can call them or copy from them.
 - The graph draws `dual_of_plane -> reciprocal_frame` today. Proposed node:
   `frame_in_plane`, built from `orthogonal`, `dual_perp` and `dot_and_wedge`; `frames`
   and `reciprocal_frame` in Part II then generalize it.

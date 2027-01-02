@@ -95,3 +95,8 @@ coordinates"; the title follows the direction the pages read in, and is one line
 
 **Pages for the other chains** (scalar product, inner product, reverse, projection,
 cross product) are not planned until the maintainer has read this one.
+
+- **A second form of these chains exists:** `src/gacalc/everything/proofs_2d.py` and
+  `proofs_3d.py` hold `wedge_in_coordinates` and `dot_in_coordinates`, with a reason on
+  every line (`show_proof`). Whether this page's notebook uses such a call is question 2
+  of `tasks/book-notebooks-readable-code-review.md`.

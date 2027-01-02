@@ -9,8 +9,8 @@
 # WHY tag-gated, not per-push (maintainer decision, 2026-09-28): a Mathlib-backed
 # `lake build` is heavy (large dependency; `lake exe cache get` / build), so gating
 # it on `v*` tags keeps the per-push format/test/generated checks fast. The flags
-# build the lean image plus Lean (MINIMAL_IMAGE=1 USE_LEAN=1): no docs, ePiX, TeX,
-# Jupyter or Emacs.
+# build the lean image plus Lean (MINIMAL_IMAGE=1 USE_LEAN=1): no docs, Jupyter or
+# Emacs.
 # checkout is pinned @v5 (Node 24; @v4 is Node 20, being deprecated).
 name: lean
 

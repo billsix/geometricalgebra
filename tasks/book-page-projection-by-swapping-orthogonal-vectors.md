@@ -48,3 +48,8 @@ plane.
 - The plane half is written: `book/docs/why-projection-works.rst` (William Emerison Six
   <billsix@gmail.com>, 2027-01-02; its level was approved with the recommendations).
   Left: the plane in space, and the companion notebook.
+- The companion notebook's proofs exist as named calls in `src/gacalc/everything/`:
+  `proofs_2d` (`swapping_perpendicular_factors`, `dot_keeps_the_part_along`,
+  `projection_onto_the_whole_plane`) and `proofs_3d` (`dot_keeps_the_part_in_the_plane`,
+  `wedge_keeps_the_height`). A new proof there follows
+  `tasks/reference/demo-and-book-notebooks.md`, "Checks and proofs as named calls".

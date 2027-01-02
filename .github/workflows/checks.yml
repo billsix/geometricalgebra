@@ -7,7 +7,7 @@
 # runs on the ubuntu-latest runner (Docker) and on the maintainer's podman host.
 #
 # Every job builds the lean image (MINIMAL_IMAGE=1): the base toolchain these gates
-# need, without Lean/Mathlib, ePiX, TeX, Sphinx or Emacs.
+# need, with ePiX (and the TeX it uses), without Lean/Mathlib, Sphinx or Emacs.
 #
 # These jobs NEVER modify the repo: `make check-format` runs the formatter inside
 # the disposable runner and then FAILS on any `git diff` (no commit/push), and
@@ -51,9 +51,8 @@ jobs:
       - name: make check-regions
         run: make check-regions MINIMAL_IMAGE=1
 
-  # basedpyright over notebooks/. The lean image has no ePiX, but it carries epix's type
-  # stubs (entrypoint/install-epix-stubs.sh), so the notebooks that draw with it are
-  # checked too. basedpyright is a pinned /venv package (constraints.txt).
+  # basedpyright over notebooks/. The lean image has ePiX, whose package carries its
+  # types, so the notebooks that draw with it are checked too. basedpyright is a pinned /venv package (constraints.txt).
   notebooks:
     runs-on: ubuntu-latest
     steps:

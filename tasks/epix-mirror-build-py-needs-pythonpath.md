@@ -25,7 +25,7 @@ no longer needed.
 - The work is in another repository; it needs that repository mounted. The maintainer
   pushes there.
 - gacalc's side: `entrypoint/install-epix.sh` and the `EPIX_COMMIT` ARG in the
-  `Dockerfile`; the stubs for the lean image: `entrypoint/install-epix-stubs.sh`.
+  `Dockerfile`; the stubs for an image without ePiX: `entrypoint/install-epix-stubs.sh`.
 - The source task says the workaround stays harmless once the upstream fix exists, so
   nothing breaks if this waits.
 

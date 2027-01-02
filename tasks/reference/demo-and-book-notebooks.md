@@ -208,8 +208,8 @@ both work.
   github.com/billsix/epix-mirror and installs its Python package editable from
   `/opt/epix-src/python`. So `gacalc.epixscene` imports only where ePiX is installed.
   `import gacalc` never loads it (`tests/test_epixscene_import_boundary.py`), and the
-  root `conftest.py` skips its doctest collection where `epix` is missing (the lean CI
-  image).
+  root `conftest.py` skips its doctest collection where `epix` is missing (an image
+  built with `USE_EPIX=0`).
 
 ## Figure modules: a figure cell is one call
 
@@ -244,20 +244,54 @@ record: `tasks/archive/2026/12/08/notebook-figure-helpers.md`).
   `relative-graph-paper` run alone hashed differently from the same notebook in the
   all-notebooks run, before and after alike (cause not traced).
 
+## Checks and proofs as named calls
+
+In the two "everything" notebooks a cell holds no LaTeX. Each proof, and each check that
+displays a name, is a function of `gacalc.everything`, and the cell calls it:
+`proofs.dot_keeps_the_part_along(x=x, a=a)` (William Emerison Six <billsix@gmail.com>,
+2027-01-02: a novice wants "to learn what's output", not to meet parameter lists full of
+LaTeX and Python).
+
+- **The function takes the notebook's own values, by keyword.** A call with no arguments
+  would not say what it is about, and a reader could not try other vectors.
+- **A value computed only for the proof is computed inside it**, as `x_along` is. A
+  value that the prose names or a cell displays stays in the notebook.
+- **The name says the claim** (`height_is_perpendicular_to_p`), and the docstring states
+  it in one sentence. The `# twin:` comment goes with the proof.
+- **The modules, for each notebook:** `operations_<n>d` has the functions the notebook
+  builds, `checks_<n>d` its equalities, and `proofs_<n>d` its chains with reasons. They
+  import no ePiX. `N803` is off there, because a parameter has its formula's letter.
+- **A cell that is short and has no LaTeX stays as it is:** `a + b`,
+  `show_equal(a + b, b + a)`.
+- **The imports cell opens collapsed** (`# %% jupyter={"source_hidden": true}`). That is
+  JupyterLab's setting; an HTML or LaTeX export still prints the cell.
+- **Test:** `tests/test_everything_notebooks.py` takes each call from the notebook and
+  makes it with the notebook's symbols and again with numbers. A function that no cell
+  calls fails it. It also draws every figure of the two notebooks.
+
+The other notebooks keep their checks in the cell until the maintainer has reviewed
+these two (`tasks/book-notebooks-readable-code-review.md`).
+
+**Before rewriting a notebook's code, record what it displays, and compare afterward.**
+Record it twice first: if the two records differ, the record is at fault. Compare a
+figure by its eepic commands, because two runs give different PNG bytes, and leave out
+an output's plain text when it has LaTeX, because that text can hold a memory address.
+
 ## ePiX and the type checkers
 
 Since epix-mirror `33d0194` (its
 `tasks/archive/2026/11/19/ship-python-type-information.md`), epix ships `py.typed` and a
-generated `_epix.pyi`. Both checkers see those types in both images:
+generated `_epix.pyi`. Both checkers see those types either way:
 
-- **Full image (`USE_EPIX=1`):** `entrypoint/install-epix.sh` installs epix editable in
+- **With ePiX (`USE_EPIX=1`, the default, lean image included):**
+  `entrypoint/install-epix.sh` installs epix editable in
   `--config-settings editable_mode=compat`, a plain path `.pth` the checkers follow. The
   default editable mode is a setuptools import hook (`__editable___epix_*_finder.py`),
   which static checkers cannot read.
-- **Lean image (`USE_EPIX=0`, CI):** `entrypoint/install-epix-stubs.sh` fetches epix's
-  typed sources at the pinned `EPIX_COMMIT` into a PEP 561 stub-only package,
-  `epix-stubs`, in the venv. Python never imports it, so `import epix` still fails there
-  (the conftest relies on that).
+- **Without it (`USE_EPIX=0`):** `entrypoint/install-epix-stubs.sh` fetches epix's typed
+  sources at the pinned `EPIX_COMMIT` into a PEP 561 stub-only package, `epix-stubs`, in
+  the venv. Python never imports it, so `import epix` still fails there (the conftest
+  relies on that).
 
 Before that, pyright excluded the 31 live-figure notebooks, and ty allowed `epix` to be
 unresolved (`tasks/archive/2026/11/19/epix-type-stubs-for-pyright.md`). Without the
