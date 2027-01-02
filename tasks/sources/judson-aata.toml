@@ -1,0 +1,111 @@
+# Outline of Judson, Abstract Algebra: Theory and Applications, the open textbook that
+# "Geometry 2" cites for the abstract algebra its proofs use. Format and rules: the
+# external-source-outlines.md reference doc of github.com/billsix/runClaudeInContainer.
+# Coverage is NOT recorded here: run /source-coverage judson-aata.
+#
+# Only the sections that bear on the proofs are entered; which notion is used where is in
+# tasks/reference/abstract-algebra-in-the-proofs.md.
+#
+# Where each field came from (2027-01-02): titles, numbers and addresses from the contents
+# of the author's web edition, each address fetched. The titles and numbers are the same
+# in the edition github.com/billsix/impo builds, whose page names differ. The summaries
+# are this project's own words.
+# No entry has a decision yet: the outline of the tutorial waits for the maintainer
+# (tasks/book-abstract-algebra-tutorial.md).
+#
+# License and use: the GNU Free Documentation License allows copying under its own
+# conditions, which this book avoids by citing and linking, and writing in its own words.
+
+citation = "Judson, *Abstract Algebra: Theory and Applications*, judsonbooks.org"
+title = "Abstract Algebra: Theory and Applications"
+authors = ["Thomas W. Judson"]
+licence = "GNU Free Documentation License"
+url = "https://judsonbooks.org/abstract-algebra-theory-and-applications/"
+entered = 2027-01-02
+
+[[entries]]
+id = "groups"
+number = "3"
+title = "Groups"
+url = "https://judsonbooks.org/aata-files/aata-html/groups.html"
+
+[[entries]]
+id = "groups/definitions"
+number = "3.2"
+title = "Definitions and Examples"
+url = "https://judsonbooks.org/aata-files/aata-html/groups-section-defnitions.html"
+summary = "a set with one associative operation, an identity and inverses; abelian when the order does not matter"
+
+[[entries]]
+id = "groups/subgroups"
+number = "3.3"
+title = "Subgroups"
+url = "https://judsonbooks.org/aata-files/aata-html/groups-section-subgroups.html"
+summary = "a part of a group that is a group by itself"
+
+[[entries]]
+id = "homomorphisms"
+number = "11"
+title = "Homomorphisms"
+url = "https://judsonbooks.org/aata-files/aata-html/homomorph.html"
+
+[[entries]]
+id = "homomorphisms/groups"
+number = "11.1"
+title = "Group Homomorphisms"
+url = "https://judsonbooks.org/aata-files/aata-html/homomorph-section-group-homomorphisms.html"
+summary = "a map that carries one operation to the other"
+
+[[entries]]
+id = "rings"
+number = "16"
+title = "Rings"
+url = "https://judsonbooks.org/aata-files/aata-html/rings.html"
+
+[[entries]]
+id = "rings/definitions"
+number = "16.1"
+title = "Rings"
+url = "https://judsonbooks.org/aata-files/aata-html/rings-section-definitions.html"
+summary = "an abelian group under addition with an associative product that distributes over it; commutative or not, with a 1 or not"
+
+[[entries]]
+id = "rings/domains-and-fields"
+number = "16.2"
+title = "Integral Domains and Fields"
+url = "https://judsonbooks.org/aata-files/aata-html/rings-section-domains-and-fields.html"
+summary = "when a product can be 0 without a factor being 0, and rings in which every nonzero element has an inverse"
+
+[[entries]]
+id = "rings/homomorphisms"
+number = "16.3"
+title = "Ring Homomorphisms and Ideals"
+url = "https://judsonbooks.org/aata-files/aata-html/rings-section-homomorphisms.html"
+summary = "a map that carries both operations"
+
+[[entries]]
+id = "vector-spaces"
+number = "20"
+title = "Vector Spaces"
+url = "https://judsonbooks.org/aata-files/aata-html/vect.html"
+
+[[entries]]
+id = "vector-spaces/definitions"
+number = "20.1"
+title = "Definitions and Examples"
+url = "https://judsonbooks.org/aata-files/aata-html/section-vect-definitions-and-examples.html"
+summary = "an abelian group whose elements can be multiplied by the numbers of a field"
+
+[[entries]]
+id = "vector-spaces/subspaces"
+number = "20.2"
+title = "Subspaces"
+url = "https://judsonbooks.org/aata-files/aata-html/vect-section-subspaces.html"
+summary = "a part of a vector space that is one by itself; the span of some vectors"
+
+[[entries]]
+id = "vector-spaces/independence"
+number = "20.3"
+title = "Linear Independence"
+url = "https://judsonbooks.org/aata-files/aata-html/vect-section-linear-independence.html"
+summary = "independent vectors, a basis and the dimension"

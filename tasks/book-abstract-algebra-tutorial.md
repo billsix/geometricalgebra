@@ -1,15 +1,14 @@
 # Book: a short abstract algebra tutorial, from what the Lean proofs use
 
-**Status:** blocked
+**Status:** in progress on the branch `book-abstract-algebra-tutorial` (go-ahead:
+William Emerison Six <billsix@gmail.com>, 2027-01-02); steps 1 to 3 are done and the
+outline waits for the maintainer
 
-**Blocked on:** github.com/billsix/impo builds Judson's *Abstract Algebra: Theory and
-Applications* (its `tasks/add-judson-abstract-algebra-book.md` is done)
+**Not blocked any more:** github.com/billsix/impo builds Judson's *Abstract Algebra:
+Theory and Applications*
+(`tasks/archive/impo/2027/01/01/add-judson-abstract-algebra-book.md` there).
 
-**Recheck:** in a checkout of github.com/billsix/impo,
-`ls tasks/archive/impo/*/*/*/add-judson-abstract-algebra-book.md` prints a path once
-that task is archived
-
-**Priority:** 8 (blocked)
+**Priority:** 8
 
 **Difficulty:** 5
 
@@ -27,13 +26,14 @@ the maintainer, and the tutorial in the book with its citations.
 ## Context
 
 **The open book.** The candidate the maintainer named is Judson's *Abstract Algebra:
-Theory and Applications* (https://judsonbooks.org/aata/; source
+Theory and Applications*
+(https://judsonbooks.org/abstract-algebra-theory-and-applications/; source
 https://github.com/twjudson/aata, PreTeXt, GNU Free Documentation License). It exists
 and its source is public, so it is the book to cite, and impo builds it first. Its
 chapters that bear on this are Groups, Rings, Vector Spaces, Homomorphisms, Isomorphisms
-and Permutation Groups. Other open books were not searched for yet (plan, step 3). The
-maintainer also owns a Dover book on the subject, the fallback for anything no open book
-covers.
+and Permutation Groups. Two others were compared
+(`tasks/reference/abstract-algebra-in-the-proofs.md`, "Open textbooks"). The maintainer
+also owns a Dover book on the subject, the fallback for anything no open book covers.
 
 **Licenses.** This book may cite and link to Judson freely. Copying his text or figures
 would bring the GFDL's conditions with it, so the tutorial is in our own words.
@@ -63,29 +63,68 @@ Read also: `tasks/reference/algebra-teaching-order.md`,
 `tasks/reference/lean-for-gacalc.md` (what the proofs' notation is explained to mean
 today).
 
-## Plan
+## Milestones
 
-1. **The scan.** For every file of `proofs/GacalcProofs/`: each Mathlib structure or
-   class, each homomorphism, each law cited by name and each tactic above, with the
-   declarations that use it. Save the commands as
-   `tasks/adhoc/book-abstract-algebra-tutorial/discover.sh`. Include what is used and
-   not named.
-2. **The reference document,** `tasks/reference/abstract-algebra-in-the-proofs.md`: one
-   row per notion, with where it is used, an example from the algebra, and a verdict
-   (teach, mention, or leave to the citation) with its reason.
-3. **The sources:** look for other open textbooks, compare their coverage of the "teach"
-   rows with Judson's, and record the section of each to cite. Outline Judson's relevant
-   sections in `tasks/sources/` (key `judson-aata`).
-4. **The outline goes to the maintainer** before any page is written.
-5. **The tutorial,** in the place the outline gives it, tagged with `covers:`.
+1. **The survey is written:** `tasks/reference/abstract-algebra-in-the-proofs.md` has a
+   row for each notion, with where it is used, an example and a verdict. Check:
+   `bash tasks/adhoc/book-abstract-algebra-tutorial/discover.sh` prints the counts it
+   gives.
+2. **The source is chosen and outlined:** `tasks/sources/judson-aata.toml`. Check:
+   `/source-coverage judson-aata` reads it with no problem line.
+3. **The maintainer has approved the outline** below (open question 1).
+4. **The first page is in the book,** tagged with `covers:`. Check: `make docs` builds
+   it and `python tools/check_proof_graph.py` exits 0.
+5. **The second page is in the book.** Check: the same.
+6. **One voice:** this document as a done-record.
+
+Milestones 1 and 2 are committed together, since the survey's verdicts decide what the
+outline holds.
+
+## The outline, for approval
+
+**Page 1, "The Laws of Adding and Multiplying,"** in Part I after `multiplication`.
+About a page and a half, no Lean, with numbers and high-school examples only, since the
+plane's product comes later:
+
+1. The laws of `+` on numbers: grouping, order, 0, opposites. A set with them is an
+   **abelian group**. Example: the integers; then steps along a line.
+2. The laws of `*`: grouping, 1, and multiplying out. With those of `+`, a **ring**.
+   Examples: the integers, polynomials.
+3. Order is a separate law: a ring may be **commutative** or not. Example: put on socks,
+   then shoes. The plane's product will give up this law and keep the others.
+4. Dividing is a separate law too: a ring in which every number but 0 has an inverse,
+   and order does not matter, is a **field**. Examples: the fractions and the real
+   numbers are, the integers are not.
+5. A table of the laws, with a column to fill in for the plane's product, which
+   `defining-g2` then fills.
+
+It cites Judson 3.2, 16.1 and 16.2.
+
+**Page 2, "The Structures Behind the Proofs,"** in the reference part, before
+`proof-dependencies`. About two pages, for a reader who opens the Lean files:
+
+1. The plane's algebra is a ring, each law with its theorem in `G2.lean`, and not a
+   commutative one. `(1 + e_1) * (1 - e_1) = 0` shows that it is not like the numbers.
+2. Numbers times multivectors: a vector space, and with the product an **algebra** over
+   the real numbers.
+3. Span, basis and dimension, for the height of a box and the 2ⁿ blades.
+4. Maps that keep the operations: linear maps and homomorphisms, for "this is Mathlib's
+   Clifford algebra".
+5. The rotations as a group: the nonzero even versors multiply and have inverses.
+6. What `ring`, `field_simp`, `abel`, `module` and `noncomm_ring` each assume.
+
+It cites Judson 3.2, 11.1, 16.3 and 20.1 to 20.3.
 
 ## Open questions
 
-1. Which Dover book is it (author and title)? It is needed only for a notion that no
-   open book covers; *A Book of Abstract Algebra* by Charles C. Pinter is a guess.
-2. Who is the tutorial for: (a) a reader of the whole book, so it comes before the
-   algebra is introduced, or (b) a reader of the proofs, so it comes before the first
-   page that shows Lean? The maintainer asked for the beginning of the book. The
-   recommendation is to keep it there, as one short page on the laws of addition and
-   multiplication, and to leave modules, algebras and homomorphisms to a second page
-   beside the proofs, since the first pages assume only school algebra.
+1. Is this outline approved: page 1 after `multiplication` in Part I, and page 2 in the
+   reference part before `proof-dependencies`? Recommended: yes.
+
+The Dover book is not needed: Judson covers every notion of page 1, and the one thing it
+does not define, an algebra over the real numbers, takes a sentence.
+
+## Decisions
+
+- The tutorial is one short page on the laws of addition and multiplication at the start
+  of the book; modules, algebras and homomorphisms go to a second page beside the proofs
+  (William Emerison Six <billsix@gmail.com>, 2027-01-02).
