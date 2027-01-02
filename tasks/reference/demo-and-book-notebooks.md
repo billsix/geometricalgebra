@@ -51,6 +51,18 @@ none to a Lean file without being asked (William Emerison Six <billsix@gmail.com
 `everything-in-2d-half-angle-versor.md` and
 `everything-in-2d-parallel-and-perpendicular-tests.md` beside it).
 
+**A claim that takes more than one step is proved with `show_proof`**, a chain with a
+reason on every line, each line checked equal to the first; the lines follow the Lean
+chain of the same result where there is one. A claim of one step keeps its short
+**Why**. (William Emerison Six <billsix@gmail.com>, 2027-01-02.)
+
+The second standalone notebook, **`everything-in-3d.py`**, runs the other way. The plane
+is taken as known, so it starts from the product's rules with a third basis vector and
+proves the rest from them, and each picture shows what was proved. A line gets the
+plane's proof again, word for word; a plane gets its own, with the plane written as a
+product of two perpendicular vectors. A check whose sides are fractions in nine symbols
+is stated without the denominator.
+
 A third kind, the **reference notebook** (`reference-<operation>.py`), is a lookup page,
 not a lesson (2026-11-29,
 `tasks/archive/2026/11/29/reference-notebooks-per-operation-replace-cheat-sheets.md`):

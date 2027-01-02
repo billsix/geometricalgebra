@@ -25,6 +25,10 @@ There are four kinds, and one notebook that stands alone:
   each built from the ones before it, with the algebra's rules and kinds of element
   gathered at the end. Every claim has a picture, a short derivation and a symbolic
   check, and each rederived operation is checked against gacalc's own.
+- **`everything-in-3d.py`** is its companion for space, also not in the book. It starts
+  from the product's rules and proves everything else from them, line by line: the dot
+  and the wedge, Hestenes' definitions filled in to coordinates, projection, rejection
+  and reflection for a line and a plane, the dual, the cross product and volume.
 
 The notebooks that draw figures use ePiX, which the project's container image builds; it
 is not on PyPI.
