@@ -6,9 +6,10 @@
 
 **Difficulty:** 4
 
-**Source:** the task `everything-notebooks-readable-code-for-a-novice`, decision 4
-(William Emerison Six <billsix@gmail.com>, 2027-01-02): "make a follow up task and ask
-me for my review with specifics of the work that was done".
+**Source:** decision 4 of
+`tasks/archive/2027/01/02/everything-notebooks-readable-code-for-a-novice.md` (William
+Emerison Six <billsix@gmail.com>, 2027-01-02): "make a follow up task and ask me for my
+review with specifics of the work that was done".
 
 ## BLUF
 
