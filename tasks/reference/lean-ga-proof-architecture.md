@@ -1479,6 +1479,19 @@ separate, intentional part of the library.
   the part along each vector in turn (`exists_span_add_perp`,
   `exists_height_magnitude_wedgeList`).
 
+- `GnOrthogonalProducts.lean` — what projection and rejection do, from one fact: two
+  adjacent orthogonal vectors in a product may be exchanged for a minus sign
+  (`swap_adjacent`). `OrthogonalFactors L` says that the list `L` holds nonzero vectors,
+  each orthogonal to the others. A vector of their span times the product goes down a
+  grade (`span_mul_prod`), a vector perpendicular to all goes up
+  (`perp_mul_prod_eq_wedge`), so `project L.prod (p + r) = p` and
+  `reject L.prod (p + r) = r` (`project_prod_add`, `reject_prod_add`).
+  `OrthogonalProducts.lean` is the same argument written out in 𝒢₂ and 𝒢₃ for a line
+  (`project_line_add`, `reject_line_add`) and a plane (`project_bivector_eq_self`;
+  `project_plane_add`, `reject_plane_add`), and for a plane `a∧b` whose vectors are not
+  orthogonal (`project_reject_wedge_plane`). Twins in
+  `tests/test_orthogonal_products.py`.
+
 - `GnG2G3.lean` — 𝒢ₙ at `n = 1, 2, 3` is the hand-written algebra: `toG1`/`toG2`/`toG3`
   carry the product (`toG2_mul`), the sum, `toG2_reverse`, `toG2_magnitudeSquared`,
   `toG2_scalarProduct`, `toG2_rVectorPart`, `toG2_outer` and `toG2_inner` for all
