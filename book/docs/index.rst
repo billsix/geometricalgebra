@@ -73,6 +73,7 @@ draws every result separately, with the comparisons as well, and lists what each
    product-from-projection
    reflection
    orthogonal
+   why-projection-works
    dual
    defining-g2
    levels-of-abstraction
