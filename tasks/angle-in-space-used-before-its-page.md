@@ -1,6 +1,7 @@
 # The angle between vectors in space is used before the page that defines it
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress on the branch `angle-in-space-used-before-its-page` (go-ahead:
+William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 5
 
@@ -39,13 +40,7 @@ angle in space before the book has defined it.
    node to the pages that now use it), and run `python tools/check_proof_graph.py` and
    `make docs`.
 
-## Open questions
+## Decisions
 
-1. Which fix: (a) move `angle-in-any-dimension` to right after
-   `projection-rejection-3d`'s child pages (before `dual-3d`), with its last section
-   pointing forward to `frames-qr` for the height; (b) keep the order and have `dual-3d`
-   state its result as dot products being zero (the orthogonal test of `orthogonal`,
-   `eq-orthogonal`) with no cosine, and drop the sine from `proof-cross`'s goal; or (c)
-   leave it and say on those pages that the angle in space is defined later?
-   Recommendation: (a), since the page needs only projection, rejection and the product
-   in space, all taught before `dual-3d`.
+- `angle-in-any-dimension` moves to before `dual-3d`, (a), and its last section points
+  forward to `frames-qr` (William Emerison Six <billsix@gmail.com>, 2027-01-02).
