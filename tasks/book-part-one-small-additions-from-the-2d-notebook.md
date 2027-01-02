@@ -1,6 +1,8 @@
 # Book, Part I: four small additions the 2D notebook showed were missing
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress on the branch
+`book-part-one-small-additions-from-the-2d-notebook` (go-ahead: William Emerison Six
+<billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 5
 
@@ -56,9 +58,7 @@ passes.
    `make check-notebooks`, and `make docs` where a book page or figure changed;
    `make ci-local` before the merge request.
 
-## Open questions
+## Decisions
 
-1. Where does `rotation_adds_angles` sit in the graph: between `rotation_by_angle` and
-   `commute`, with the page `proof-rotate` stating it first (the source task's
-   proposal), or on `proof-rotate-from-a-to-b`, where it is derived today (the agent's
-   recommendation, since no page then moves)?
+- `rotation_adds_angles` stays on `proof-rotate-from-a-to-b`, where it is derived, and
+  no page moves (William Emerison Six <billsix@gmail.com>, 2027-01-02).
