@@ -1055,3 +1055,71 @@ def show_equal(
                 ),
             ),
         )
+
+
+def proof_latex(
+    start: str,
+    start_value: MultiVectorBase | Real,
+    *lines: tuple[str, MultiVectorBase | Real, str],
+) -> str:
+    r"""The LaTeX of a proof by a chain of equalities, a reason beside each line.
+
+    Each line is written by hand, since the form of the line is the step being made.
+    Its value is checked equal to the start, so a wrong line cannot be displayed.
+
+    Args:
+        start: LaTeX for what the proof starts from.
+        start_value: its value.
+        *lines: for each line, its LaTeX, its value, and the reason it equals the
+            line before. A reason is text, with any math between ``$`` signs.
+
+    Returns:
+        str: one ``aligned`` block: every ``=`` in one column, the reasons in another.
+
+    Raises:
+        ValueError: there is no line, or a line's value is not equal to the start.
+
+    Example:
+        >>> from gacalc.g2 import e_1, e_2
+        >>> print(
+        ...     proof_latex(
+        ...         "e_2 * e_1",
+        ...         e_2 * e_1,
+        ...         ("-1 * e_1 * e_2", -1 * (e_1 * e_2), "a swap negates"),
+        ...     )
+        ... )
+        \begin{aligned}e_2 * e_1 &= -1 * e_1 * e_2 && \text{a swap negates}\end{aligned}
+    """
+    if not lines:
+        raise ValueError("a proof needs at least one line")
+    rows: list[str] = []
+    text: str
+    value: MultiVectorBase | Real
+    reason: str
+    for text, value, reason in lines:
+        try:
+            _require_equal(start_value, value)
+        except ValueError as error:
+            raise ValueError(f"the line {text!r} ({reason}): {error}") from error
+        rows.append(f"&= {text} && \\text{{{reason}}}")
+    return (
+        "\\begin{aligned}" + f"{start} " + " \\\\[0.5ex] ".join(rows) + "\\end{aligned}"
+    )
+
+
+def show_proof(
+    start: str,
+    start_value: MultiVectorBase | Real,
+    *lines: tuple[str, MultiVectorBase | Real, str],
+) -> None:
+    """Display (in a notebook) a proof: a chain of equalities, a reason on each line.
+
+    See ``proof_latex``. ``show_equal`` is for comparing two sides; this is for the
+    steps between them.
+
+    Args:
+        start: LaTeX for what the proof starts from.
+        start_value: its value.
+        *lines: for each line, its LaTeX, its value and its reason.
+    """
+    display(Math(proof_latex(start, start_value, *lines)))
