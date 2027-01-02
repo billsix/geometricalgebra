@@ -1,41 +1,22 @@
-# `frame-qr-2d` calls `Q` a rotation, which fails for a clockwise frame
+# `frame-qr-2d` says when `Q` is a rotation and when it also flips
 
-**Status:** in progress on the branch `frame-qr-2d-q-flips-for-a-clockwise-frame`
-(go-ahead: William Emerison Six <billsix@gmail.com>, 2027-01-02)
+**Status:** done 2027-01-02 (go-ahead: William Emerison Six <billsix@gmail.com>,
+2027-01-02)
 
-**Priority:** 7
+**Commit:** `c57526b1`
 
-**Difficulty:** 2
+`notebooks/frame-qr-2d.py` called the `Q` of its QR factoring a rotation. That holds for
+a counterclockwise frame only. For a clockwise one the wedge of `Q`'s two columns is
+`-1 * e_12`, so `Q` is a rotation and a flip. The notebook now states the condition and
+shows the wedge for both: the frame of its figures gives `+1`, and the same two vectors
+exchanged give `-1`.
 
-## BLUF
+The cause is that `Q`'s second column is the unit vector of the second frame vector's
+rejection from the first, which points clockwise of the first column when the frame is
+clockwise. `notebooks/everything-in-2d.py` avoids it: its `Q` is the rotation from `e_1`
+to `a`, and the sign stays in the corner of `R`.
 
-`notebooks/frame-qr-2d.py` says the `Q` of its QR factoring is a rotation. By reasoning,
-not yet by a run, that holds only when the frame is counterclockwise; for a clockwise
-frame its `Q` also flips. Done means the claim is checked with a clockwise frame, and
-the notebook (and `book/docs/` page, if it says the same) either states the condition or
-builds `Q` so that it is always a rotation.
+## Decision
 
-## Context
-
-- Found 2026-12-25 while writing the QR section of `notebooks/everything-in-2d.py`
-  (record: `tasks/archive/2026/12/25/everything-in-2d-notebook.md`).
-- `frame-qr-2d.py` takes `Q`'s columns as the unit vectors of the orthogonal set,
-  `u_2 = w_2 / |w_2|`, where `w_2` is the rejection of the second frame vector from the
-  first. For a clockwise frame the rejection points clockwise of `u_1`, so the pair
-  `u_1`, `u_2` is a rotation followed by a flip.
-- `everything-in-2d.py` avoids this: its `Q` is the rotation from `e_1` to `a`, so `u_2`
-  is the quarter turn of `u_1`, and the sign stays in the corner of `R` (the signed
-  height). Its text notes that `Frame.orthonormal_vectors()[1]` is the negative of that
-  `u_2` for a clockwise frame.
-- The plot values of `frame-qr-2d.py` are counterclockwise, so nothing shows today.
-
-## First step
-
-Run `frame-qr-2d.py` with a clockwise frame (exchange its two frame vectors) and look at
-whether `Q` keeps orientation: the wedge of its two columns is `+1 * e_12` for a
-rotation and `-1 * e_12` for a flip.
-
-## Decisions
-
-- If the run confirms it, the notebook states the condition and `Q` stays as it is
-  built, (a) (William Emerison Six <billsix@gmail.com>, 2027-01-02).
+The notebook states the condition and `Q` is built as before (William Emerison Six
+<billsix@gmail.com>, 2027-01-02).
