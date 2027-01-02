@@ -1,6 +1,7 @@
 # Run the proof graph check in `make docs` (and CI)
 
-**Status:** proposed — needs go-ahead
+**Status:** in progress on the branch `wire-proof-graph-check-into-make-docs` (go-ahead:
+William Emerison Six <billsix@gmail.com>, 2027-01-02)
 
 **Priority:** 6
 
@@ -40,10 +41,7 @@ step.
 4. Update `tasks/reference/teaching-order-and-dependencies.md` and `CLAUDE.md`'s
    `make docs` or `make format` bullet.
 
-## Open questions
+## Decisions
 
-1. Where should the check run: (a) at the end of `make docs`, failing it like the
-   overflow check (only where the book is built, not in CI), (b) in `make format`
-   (`entrypoint/format.sh`, so CI's format job runs it on every push), or (c) both?
-   Recommendation: (b), since it is cheap, needs only the lean image, and CI would catch
-   a broken graph on every push.
+- The check runs in `make format` (`entrypoint/format.sh`), (b), so CI's format job runs
+  it on every push (William Emerison Six <billsix@gmail.com>, 2027-01-02).
