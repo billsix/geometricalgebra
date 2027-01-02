@@ -161,7 +161,8 @@ dot_with_bivector
 # %% [markdown]
 # It is $\vec{\mathbf{v}}$ turned a quarter turn,
 # $-v_2 * \vec{\mathbf{e}}_1 + v_1 * \vec{\mathbf{e}}_2$, times the number in $B$,
-# $a_1 * b_2 - a_2 * b_1$. (proof: to be written)
+# $a_1 * b_2 - a_2 * b_1$. Proof: `dot_wedge_eq_signedArea_smul_rot90` in
+# `proofs/GacalcProofs/Measures.lean`.
 
 # %% [markdown]
 # The order matters: $B \cdot \vec{\mathbf{v}}$ is the negative,
@@ -251,7 +252,7 @@ dot_with_plane
 # %% [markdown]
 # That is
 # $(\vec{\mathbf{w}} \cdot \vec{\mathbf{p}}) * \vec{\mathbf{q}} - (\vec{\mathbf{w}} \cdot \vec{\mathbf{q}}) * \vec{\mathbf{p}}$.
-# (proof: to be written)
+# Proof: `dot_wedge_eq_sub` in `proofs/GacalcProofs/Contractions.lean`.
 
 # %% [markdown]
 # The values used to draw the figure of space. Change them and rerun.

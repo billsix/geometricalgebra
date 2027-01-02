@@ -76,6 +76,7 @@ def test_dot_product() -> None:
         a.dot(b).scalar_part(),
     )
     # The plane, a vector and a bivector: a quarter turn times the number in B
+    # twin: GacalcProofs.G2.dot_wedge_eq_signedArea_smul_rot90
     assert_same(
         v.dot(a ^ b).simplified(),
         g2.G.from_real(a.signed_area(b)) * v.rotate_90_degrees(),
@@ -83,6 +84,7 @@ def test_dot_product() -> None:
     # Space, two vectors: the plain-number part of the product
     assert_same((p * q).scalar_part(), p.dot(q).scalar_part())
     # Space, a vector and a bivector: (w . p) * q - (w . q) * p
+    # twin: GacalcProofs.G3.dot_wedge_eq_sub
     assert_same(
         w.dot(p ^ q).simplified(),
         g3.G.from_real(w.dot(p).scalar_part()) * q
@@ -139,6 +141,7 @@ def test_projection_rejection() -> None:
         g2.G.from_real((a_1 * b_1 + a_2 * b_2) / (a_1**2 + a_2**2)) * a,
     )
     # The plane, the rejection: one number times a turned a quarter turn
+    # twin: GacalcProofs.G2.reject_eq_signedArea_div_smul_rot90
     assert_same(
         b.rejected_away_from(a).simplified(),
         g2.G.from_real((a_1 * b_2 - a_2 * b_1) / (a_1**2 + a_2**2))
@@ -159,6 +162,7 @@ def test_reciprocal_frame() -> None:
         (b * (a ^ b).inverse()).simplified(),
     )
     # Space: the first reciprocal vector is q x w over the signed volume
+    # twin: GacalcProofs.G3.recip1_eq_smul_cross
     assert_same(
         reciprocal_frame([p, q, w])[0].simplified(),
         (g3.G.from_real(1 / p.signed_volume(q, w)) * q.cross(w)).simplified(),
@@ -196,6 +200,7 @@ def test_reverse() -> None:
 
 def test_rotation() -> None:
     # The plane, a quarter turn: the vector times the unit of area
+    # twin: GacalcProofs.G2.rot90_eq_mul_e12
     assert_same(v.rotate_90_degrees(), v * g2.e_12)
     # The plane, any angle: the vector times cos + sin * e_12
     turn: g2.Versor = (
@@ -206,8 +211,10 @@ def test_rotation() -> None:
 
 def test_scalar_product_contractions() -> None:
     # The plane: a vector contracted into a bivector is their dot product
+    # twin: GacalcProofs.G2.leftContraction_vec_bivector
     assert_same((a < (a ^ b)).simplified(), a.dot(a ^ b).simplified())
     # Space
+    # twin: GacalcProofs.G3.leftContraction_vec_bivector
     plane: g3.Bivector = (p ^ q).simplified()
     assert_same((w < plane).simplified(), w.dot(plane).simplified())
 
@@ -220,6 +227,7 @@ def test_wedge_product() -> None:
     # Space, two vectors: the grade-2 part of the product
     assert_same((p * q).r_vector_part(2), (p ^ q).simplified())
     # Space, three vectors: the signed volume times the unit of volume
+    # twin: GacalcProofs.G3.wedge_wedge_eq_signedVolume_smul
     assert_same(
         (w ^ p ^ q).simplified(), g3.G.from_real(w.signed_volume(p, q)) * g3.e_123
     )

@@ -2,6 +2,7 @@ import GacalcProofs.G2
 import GacalcProofs.G3
 import GacalcProofs.Trig
 import GacalcProofs.Cross
+import GacalcProofs.NaturalBasis2D
 
 /-! # Measures: area, volume, signed area (Williamson & Trotter 1979)
 
@@ -30,6 +31,19 @@ theorem magnitudeSquared_wedge3_eq_signedVolume_sq {a b c : G3}
   simp only [magnitudeSquared, signedVolume, wedge_table, mul_table, reverse_table,
     has, ha12, ha13, ha23, ha123, hbs, hb12, hb13, hb23, hb123, hcs, hc12, hc13, hc23, hc123]
   ring
+
+-- twin: GacalcProofs.G3.wedge_wedge_eq_signedVolume_smul
+/-- **The wedge of three vectors is their signed volume times the unit of volume:**
+    `w ∧ (p ∧ q) = signedVolume w p q * e₁₂₃`, sign included. -/
+theorem wedge_wedge_eq_signedVolume_smul {w p q : G3}
+    (hw : IsVector w) (hp : IsVector p) (hq : IsVector q) :
+    wedge w (wedge p q) = smul (signedVolume w p q) e_123 := by
+  rw [← wedge_assoc]
+  obtain ⟨hws, hw12, hw13, hw23, hw123⟩ := hw
+  obtain ⟨hps, hp12, hp13, hp23, hp123⟩ := hp
+  obtain ⟨hqs, hq12, hq13, hq23, hq123⟩ := hq
+  ext <;> simp [signedVolume, wedge_table, smul, e_123,
+    hws, hw12, hw13, hw23, hw123, hps, hp12, hp13, hp23, hp123, hqs, hq12, hq13, hq23, hq123]
 
 /-- `volume² = signedVolume²` — so `volume = |signedVolume| = |det[a,b,c]|`. -/
 theorem volume_sq_vec {a b c : G3} (ha : IsVector a) (hb : IsVector b) (hc : IsVector c) :
@@ -75,6 +89,30 @@ theorem area_sq_vec {a b : G2} (ha : IsVector a) (hb : IsVector b) :
   simp only [area, magnitude]
   rw [Real.sq_sqrt (by rw [magnitudeSquared_wedge_eq_signedArea_sq ha hb]; exact sq_nonneg _)]
   exact magnitudeSquared_wedge_eq_signedArea_sq ha hb
+
+-- twin: GacalcProofs.G2.dot_wedge_eq_signedArea_smul_rot90
+/-- **A vector dotted with a bivector, in the plane:** `v · (a ∧ b) = signedArea a b * rot90 v`, the
+    vector turned a quarter turn, times the number in the bivector. -/
+theorem dot_wedge_eq_signedArea_smul_rot90 {v a b : G2}
+    (hv : IsVector v) (ha : IsVector a) (hb : IsVector b) :
+    dot v (wedge a b) = smul (signedArea a b) (rot90 v) := by
+  obtain ⟨_, hv12⟩ := hv
+  obtain ⟨has, ha12⟩ := ha
+  obtain ⟨hbs, hb12⟩ := hb
+  ext <;> simp [dot, inner, sum, rVectorPart, signedArea, rot90, vec, wedge_table, mul_table, add, zero, smul, one,
+    e_1, e_2, e_12, hv12, has, ha12, hbs, hb12] <;> ring
+
+-- twin: GacalcProofs.G2.reject_eq_signedArea_div_smul_rot90
+/-- **The rejection in the plane is one number times the quarter turn of `a`:**
+    `rej_a x = signedArea a x / |a|² * rot90 a`, for vectors with `|a|² ≠ 0`. -/
+theorem reject_eq_signedArea_div_smul_rot90 {a x : G2} (ha : IsVector a) (hx : IsVector x)
+    (han : magnitudeSquared a ≠ 0) :
+    reject a x = smul (signedArea a x / magnitudeSquared a) (rot90 a) := by
+  rw [eq_vec_of_isVector ha] at han ⊢
+  rw [eq_vec_of_isVector hx]
+  rw [magnitudeSquared_vec] at han ⊢
+  rw [reject, inverse, magnitudeSquared_vec, reverse_vec]
+  ext <;> simp only [signedArea, rot90, vec, wedge_table, mul_table, smul] <;> field_simp <;> ring
 
 end G2
 

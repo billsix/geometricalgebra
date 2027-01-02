@@ -1,3 +1,4 @@
+import GacalcProofs.Cross
 import GacalcProofs.Projection3D
 
 /-! # The reciprocal frame in 𝒢₃, and `Frame`'s two inverses
@@ -135,6 +136,20 @@ theorem recip1_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ} (hD : det3 p1 p2 p3 r1 r2 
   simp only [recip1, inverse, magnitudeSquared_vol3_vec]
   ext <;> simp only [vol3, mul_table, smul, reverse_table, wedge_table, vec] <;> field_simp <;>
     (try simp only [det3]) <;> ring
+
+-- twin: GacalcProofs.G3.recip1_eq_smul_cross
+/-- **The first reciprocal vector is a cross product over the signed volume:**
+    `a¹ = (a₂ × a₃) / signedVolume a₁ a₂ a₃`, for three vectors whose signed volume is not zero. -/
+theorem recip1_eq_smul_cross {a1 a2 a3 : G3} (ha1 : IsVector a1) (ha2 : IsVector a2)
+    (ha3 : IsVector a3) (hV : signedVolume a1 a2 a3 ≠ 0) :
+    recip1 a1 a2 a3 = smul (1 / signedVolume a1 a2 a3) (cross a2 a3) := by
+  rw [eq_vec_of_isVector ha1, eq_vec_of_isVector ha2, eq_vec_of_isVector ha3] at hV ⊢
+  have hdet : signedVolume (vec a1.c1 a1.c2 a1.c3) (vec a2.c1 a2.c2 a2.c3) (vec a3.c1 a3.c2 a3.c3)
+      = det3 a1.c1 a1.c2 a1.c3 a2.c1 a2.c2 a2.c3 a3.c1 a3.c2 a3.c3 := by
+    simp only [signedVolume, wedge_table, vec, det3]; ring
+  rw [hdet] at hV ⊢
+  rw [recip1_vec hV, cross_vec]
+  ext <;> simp only [smul, vec] <;> ring
 
 theorem recip2_vec {p1 p2 p3 r1 r2 r3 t1 t2 t3 : ℝ} (hD : det3 p1 p2 p3 r1 r2 r3 t1 t2 t3 ≠ 0) :
     recip2 (vec p1 p2 p3) (vec r1 r2 r3) (vec t1 t2 t3)

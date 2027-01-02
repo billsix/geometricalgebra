@@ -43,6 +43,16 @@ noncomputable def rightContraction (a b : G2) : G2 :=
     rVectorPart 1 (mul (rVectorPart 2 a) (rVectorPart 1 b)),
     rVectorPart 0 (mul (rVectorPart 2 a) (rVectorPart 2 b))]
 
+-- twin: GacalcProofs.G2.leftContraction_vec_bivector
+/-- **A vector contracted into a bivector is their dot product** (𝒢₂): `a ⌋ B = a · B`. Both keep
+    the grade-1 part of `a*B`; they differ only where a grade is 0. -/
+theorem leftContraction_vec_bivector {a B : G2} (ha : IsVector a) (hB : IsBivector B) :
+    leftContraction a B = dot a B := by
+  obtain ⟨has, ha12⟩ := ha
+  obtain ⟨hBs, hB1, hB2⟩ := hB
+  ext <;> simp [leftContraction, dot, inner, sum, rVectorPart, mul_table, add, zero, smul, one, e_1, e_2, e_12,
+    has, ha12, hBs, hB1, hB2]
+
 end G2
 
 namespace G3
@@ -182,6 +192,26 @@ theorem leftContraction_scalar_vec (α : ℝ) {b : G3} (hb : IsVector b) :
   obtain ⟨hbs, hb12, hb13, hb23, hb123⟩ := hb
   ext <;> simp [leftContraction, sum, rVectorPart, mul_table, add, zero, scalar, smul,
     hbs, hb12, hb13, hb23, hb123]
+
+-- twin: GacalcProofs.G3.leftContraction_vec_bivector
+/-- **A vector contracted into a bivector is their dot product** (𝒢₃): `a ⌋ B = a · B`. Both keep
+    the grade-1 part of `a*B`; they differ only where a grade is 0. -/
+theorem leftContraction_vec_bivector {a B : G3} (ha : IsVector a) (hB : IsBivector B) :
+    leftContraction a B = dot a B := by
+  obtain ⟨has, ha12, ha13, ha23, ha123⟩ := ha
+  obtain ⟨hBs, hB1, hB2, hB3, hB123⟩ := hB
+  ext <;> simp [leftContraction, dot, inner, sum, rVectorPart, mul_table, add, zero,
+    has, ha12, ha13, ha23, ha123, hBs, hB1, hB2, hB3, hB123]
+
+-- twin: GacalcProofs.G3.dot_wedge_eq_sub
+/-- **A vector dotted with a plane** (𝒢₃): `w · (p ∧ q) = (w·p)*q − (w·q)*p`, for three vectors. -/
+theorem dot_wedge_eq_sub {w p q : G3} (hw : IsVector w) (hp : IsVector p) (hq : IsVector q) :
+    dot w (wedge p q) = sub (smul (scalarProduct w p) q) (smul (scalarProduct w q) p) := by
+  obtain ⟨hws, hw12, hw13, hw23, hw123⟩ := hw
+  obtain ⟨hps, hp12, hp13, hp23, hp123⟩ := hp
+  obtain ⟨hqs, hq12, hq13, hq23, hq123⟩ := hq
+  ext <;> simp [dot, inner, sum, rVectorPart, wedge_table, mul_table, add, sub, zero, smul, scalarProduct,
+    hws, hw12, hw13, hw23, hw123, hps, hp12, hp13, hp23, hp123, hqs, hq12, hq13, hq23, hq123] <;> ring
 
 end G3
 

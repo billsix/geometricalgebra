@@ -104,7 +104,8 @@ rejection
 # %% [markdown]
 # It is the number $\frac{a_1 * x_2 - a_2 * x_1}{a_1^2 + a_2^2}$ times
 # $\vec{\mathbf{a}}$ turned a quarter turn,
-# $-a_2 * \vec{\mathbf{e}}_1 + a_1 * \vec{\mathbf{e}}_2$. (proof: to be written)
+# $-a_2 * \vec{\mathbf{e}}_1 + a_1 * \vec{\mathbf{e}}_2$. Proof:
+# `reject_eq_signedArea_div_smul_rot90` in `proofs/GacalcProofs/Measures.lean`.
 
 # %% [markdown]
 # The values used to draw the figure. Change them and rerun.
