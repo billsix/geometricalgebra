@@ -5,7 +5,7 @@
 
 **Source:** `tasks/review/2026/12/26/repo-review.md` §9.2 F19
 
-**Commit:** `ec3b15b4`
+**Commit:** `7a37e153`
 
 Eight sentences in six reference notebooks ended "(proof: to be written)": a test
 checked the identity and nothing proved it. (The review counted seven; one more is the

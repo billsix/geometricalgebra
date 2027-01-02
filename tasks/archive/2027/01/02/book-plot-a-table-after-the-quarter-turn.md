@@ -8,7 +8,7 @@
 **Source:** `tasks/archive/2026/12/26/everything-in-2d-and-the-book.md`, "Unit 2",
 proposal 1; `tasks/review/2026/12/26/repo-review.md` §3.2
 
-**Commit:** `f19197f8`
+**Commit:** `616b69fd`
 
 `book/docs/plotting-a-table.rst` comes right after the page that builds the quarter
 turn, and turns each output with `R_{π/2}`. It used to sit after `geometric-product` and

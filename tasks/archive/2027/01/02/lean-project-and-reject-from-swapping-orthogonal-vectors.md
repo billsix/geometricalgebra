@@ -17,7 +17,7 @@ that one fact, `Gn`, `G2` and `G3` now prove what `project` and `reject` do to a
 The check was `bash proofs/check.sh` (`[lean] OK`, exit 0) and
 `python tools/check_one_step_proofs.py` (119 chains, no fault), with 9 tests in
 `tests/test_orthogonal_products.py`. Milestones 1 to 4 were checked and committed
-together: `efc3e2c3`.
+together: `bd89dbdc`.
 
 1. **The swap:** `swap_adjacent` in the three algebras, and `Gn.vec_anticomm_perp`.
 2. **A line, in `G2` and `G3`:** `project_line_add`, `reject_line_add`.

@@ -38,7 +38,7 @@ The check of each was `bash proofs/check.sh` (`[lean] OK`, exit 0) and
    `cosine_vec` for vectors.
 8. **The number is `scalarProduct a b` in all four algebras,** and the theorems of `Gn`
    that compare the product with zero say `dot`, through `Gn.dot_eq_zero_iff`. Commit:
-   `e61302bb`.
+   `318adbf4`.
 9. **One voice:** this record.
 
 ## Decisions
@@ -62,4 +62,4 @@ The check of each was `bash proofs/check.sh` (`[lean] OK`, exit 0) and
    two multivectors.
 
 The codemods that made the edits were one-shot, and are in the history of
-`tasks/adhoc/lean-restate-vector-theorems-with-dot/` up to commit `e61302bb`.
+`tasks/adhoc/lean-restate-vector-theorems-with-dot/` up to commit `318adbf4`.
